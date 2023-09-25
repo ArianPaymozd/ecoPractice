@@ -1,0 +1,12 @@
+{
+  "name": "resize-canvas-image",
+  "version": "1.0.0",
+  "description": "resize an image of type (HTMLImageElement, SVGImageElement, HTMLVideoElement, HTMLCanvasElement, ImageBitmap, OffscreenCanvas, VideoFrame) and return the data url",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "react-spring": "9.7.1"
+  }
+}

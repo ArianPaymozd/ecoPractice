@@ -1,0 +1,89 @@
+@import "variables";
+.project-card {
+    display: grid;
+    grid-template-rows: 3em 1fr;
+    /* position: relative; */
+    height: 18em;
+    max-width: 30em;
+    margin: 0;
+    border: none;
+    border-radius: $borderRadius;
+    box-shadow: $boxShadow;
+    overflow: hidden;
+  }
+  
+  .project-name {
+    background-color: $darkGreen;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    margin: 0;
+    height: 3em;
+  }
+
+  .project-name-input {
+    background-color: $darkGreen;
+    color: white;
+    font-weight: bold;
+    border: none;
+    height: 3em;
+  }
+  
+  .project-name > span {
+      margin: 0px 10px
+  }
+  
+  .project-app-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(13em, 13em));
+      grid-gap: 1em;
+      justify-content: space-evenly;
+      margin: 10px
+  }
+  
+  .app-name {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 0 4px;
+      background-color: $darkGreen;
+      color: white;
+      padding: 3px;
+      border-radius: $borderRadius;
+  }
+  
+  .sub-project-container {
+      height: 12em;
+      width: 13em;
+      overflow: auto;
+  }
+  
+  
+  .delete-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: white;
+      height: 2em;
+      width: 2em;
+      border: none;
+      border-radius: $borderRadius;
+      flex-shrink: 0;
+      font-size: 12px;
+      border: 1px solid #CDC6A5;
+      color: black
+  }
+  
+  
+  .sub-project {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: none;
+      border-radius: $borderRadius;
+      padding: 2px;
+      margin: 1em 1px;
+      box-shadow: $boxShadow;
+  }

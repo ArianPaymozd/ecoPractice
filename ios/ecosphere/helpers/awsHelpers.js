@@ -1,0 +1,54 @@
+import AWS from 'aws-sdk';
+
+AWS.config.update({
+    accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
+    secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
+});
+
+export const deleteFromAWS = async (bucket, region, projectID, subProjectID) => {
+    AWS.config.update({ region: region });
+    const s3 = new AWS.S3({ apiVersion: '2006-03-01' });
+    let bucketParams = {
+        Bucket: bucket,
+        Prefix: `/${projectID}/${subProjectID}`,
+    };
+    const deleteParams = {
+        Bucket: bucket,
+        Delete: { Objects: [] },
+    };
+    s3.listObjects(bucketParams, function (err, listedObjects) {
+        listedObjects.Contents.forEach(({ Key }) => {
+            deleteParams.Delete.Objects.push({ Key });
+        });
+
+        s3.deleteObjects(deleteParams, function (err, data) {
+            if (err) console.log(err, err.stack); // an error occurred
+            else console.log(data); // successful response
+        });
+    });
+}
+
+const createPaths = (bucketName, pathString, projectID, aaID) => {
+    AWS.config.update({ region: process.env.REACT_APP_ECOSCAN_REGION });
+    const path = `${projectID}/${aaID}/${pathString}`;
+    const objectParams = { Bucket: bucketName, Key: path };
+    const uploadPromise = new AWS.S3({ apiVersion: '2006-03-01' })
+        .putObject(objectParams)
+        .on('httpUploadProgress', function (progresss) {})
+        .promise();
+
+    uploadPromise.then(function (data) {
+        console.log('Successfully created path ' + path);
+    });
+};
+  
+export const createPredefinedPathsOnAWs = (projectID, aaID) => {
+    const bucketName = process.env.REACT_APP_ECOSCAN_BUCKET;
+    createPaths(bucketName, 'jpgTiles/', projectID, aaID);
+    createPaths(bucketName, 'json/', projectID, aaID);
+    createPaths(bucketName, 'kmz/', projectID, aaID);
+    createPaths(bucketName, 'stitchedimage/', projectID, aaID);
+    createPaths(bucketName, 'attr0Images/', projectID, aaID);
+  };
+
+

@@ -1,0 +1,114 @@
+.check-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+.checkbox-page {
+  max-width: 35em;
+  margin: auto;
+}
+
+.checkbox-container {
+  display: grid;
+  grid-template-columns: 20% 20% 60%;
+  margin: 1em;
+}
+
+.checkbox-one-container {
+  display: grid;
+  grid-template-columns: 1% 15% 70%;
+  margin: 1em;
+  align-items: center;
+  justify-items: left;
+}
+
+.col-descriptions {
+  display: grid;
+  grid-template-columns: 20% 20% 60%;
+  margin: 2em 1em 0;
+  font-size: 12px;
+}
+
+.col-description {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+}
+
+.checkbox-page-description {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  margin-left: 1em;
+}
+
+.checkbox-page-text-field {
+  -webkit-appearance: none;
+  margin-top: 2em;
+  margin-bottom: 0;
+  width: 11em;
+  max-width: 11em;
+  height: 4em;
+  font-family: 'Roboto';
+  background-color: white;
+  border: none;
+  border-radius: 2px;
+  box-shadow: 1px 1px 6px -1px #b6b6b6;
+  padding: 1.5em;
+}
+
+.checkbox {
+  height: 1em;
+  width: 1em;
+}
+
+@media only screen and (min-width: 1000px) {
+  .checkbox {
+    height: 1.5em;
+    width: 1.5em;
+  }
+
+  .check-page {
+    padding: 3em;
+  }
+
+  .checkbox-page {
+    max-width: 50em;
+    margin: auto;
+    font-size: 1.4em;
+  }
+
+  .col-descriptions {
+    display: grid;
+    grid-template-columns: 20% 20% 60%;
+    margin: 0em 1em 0;
+    font-size: 0.9em;
+  }
+
+  .col-description {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+  }
+
+  .checkbox-page-description {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    margin-left: 1em;
+  }
+
+  .checkbox-page-text-field {
+    -webkit-appearance: none;
+    width: 10em;
+    height: 2em;
+    max-width: 10em;
+    font-size: 1.4em;
+    padding: 2em;
+  }
+}

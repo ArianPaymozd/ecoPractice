@@ -1,0 +1,87 @@
+@mixin size($height, $width) {
+    height: $height;
+    width: $width;
+}
+
+@mixin full-height($width) {
+  width: $width;
+  height: 100vh;
+  max-height: -webkit-fill-available;
+}
+
+@mixin flex-center($direction) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: $direction;
+}
+
+@mixin responsive-grid($height, $width, $gap: 1em) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax($width, $width));
+  grid-template-rows: $height;
+  grid-gap: 1em;
+  justify-content: space-evenly;
+}
+
+@mixin inputBaseStyle {
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  background: none;
+}
+
+@mixin inputStyle {
+  display: flex;
+  align-items: center;
+  border-radius: $borderRadiusLogin;
+  border: $inputBorder;
+  background-color: $inputBackgroundColor;
+  transition: all 0.5s;
+}
+
+@mixin buttonStyle ($borderStyle: 1px solid white, $background, $borderColor) {
+  outline: none;
+  border: $borderStyle;
+  border-radius: $borderRadiusLogin;
+  background: $background;
+  border-color: $borderColor;
+  transition: all 0.5s;
+}
+
+@mixin gridBase {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(24, 1fr);
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+}
+
+// Small devices
+@mixin sm {
+  @media (min-width: 576px) {
+    @content;
+  }
+}
+
+// Medium devices
+@mixin md {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+// Large devices
+@mixin lg {
+  @media (min-width: 992px) {
+    @content;
+  }
+}
+
+// Extra large devices
+@mixin xl {
+  @media (min-width: 1200px) {
+    @content;
+  }
+}

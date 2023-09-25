@@ -1,0 +1,30 @@
+{
+  "name": "menu-buttons",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/MenuButtons.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "rm -rf dist && NODE_ENV=production babel src --out-dir dist --copy-files"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/hanaresources/ecoanalytics-dev.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://gitlab.com/hanaresources/ecoanalytics-dev/issues"
+  },
+  "homepage": "https://gitlab.com/hanaresources/ecoanalytics-dev#readme",
+  "dependencies": {
+    "@babel/polyfill": "^7.12.1",
+    "react": "^18.2.0",
+    "react-spring": "9.7.1"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.19.3",
+    "@babel/core": "^7.19.6",
+    "@babel/preset-env": "^7.19.4"
+  }
+}

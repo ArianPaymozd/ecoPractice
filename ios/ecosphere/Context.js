@@ -1,0 +1,114 @@
+import React, { useContext, useRef, useState } from 'react';
+import { getAAs, getDocs, getStations } from './helpers/fetchHelpers';
+
+const GlobalContext = React.createContext();
+
+export function useGlobalState() {
+  return useContext(GlobalContext);
+}
+
+export function ContextProvider({ children }) {
+  const [pageState, setPageState] = useState(0);
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [userEmail, setUserEmail] = useState('');
+  const userEmailRef = useRef(null);
+  userEmailRef.current = userEmail;
+  const [authState, setAuthState] = useState('');
+  const [orgCode, setOrgCode] = useState('');
+  const [orgName, setOrgName] = useState('');
+  const [orgTier, setOrgTier] = useState(0);
+  const [projects, setProjects] = useState([])
+  const [filtered, setFiltered] = useState([])
+  const [showCreatePage, setShowCreatePage] = useState(false)
+  const [projectAAs, setProjectAAs] = useState([])
+  const [filteredAAs, setFilteredAAs] = useState([])
+  const [orgs, setOrgs] = useState([])
+  const [projectStations, setProjectStations] = useState([])
+  const [filteredStations, setFilteredStations] = useState([])
+  const [projectDocs, setProjectDocs] = useState([])
+  const [filteredDocs, setFilteredDocs] = useState([])
+  const [projectID, setProjectID] = useState('')
+  const [selectedApp, setSelectedApp] = useState('ecosphere')
+  const [firstName, setFirstName] = useState("")
+  const [lastName, setLastName] = useState("")
+  const [license, setLicense] = useState(false)
+
+
+  const getProjectAAs = async (projectID) => {
+    const aas = await getAAs(projectID)
+    setProjectAAs(aas.length ? aas[0].projObj : [])
+    setFilteredAAs(aas.length ? aas[0].projObj : [])
+}
+
+const getProjectStations = async (projectID) => {
+  const stations = await getStations(projectID)
+  setProjectStations(stations.length ? stations[0].projObj : [])
+  setFilteredStations(stations.length ? stations[0].projObj : [])
+}
+
+
+const getProjectDocs = async (projectID) => {
+  const docs = await getDocs(projectID)
+  setProjectDocs(docs.length ? docs : [])
+  setFilteredDocs(docs.length ? docs : [])
+}
+
+  return (
+    <GlobalContext.Provider
+      value={{
+        authState,
+        password,
+        confirmPassword,
+        userEmail,
+        pageState,
+        projects,
+        filtered,
+        showCreatePage,
+        projectAAs,
+        projectStations,
+        projectDocs,
+        projectID,
+        selectedApp,
+        orgCode,
+        orgName,
+        orgTier,
+        orgs,
+        firstName,
+        lastName,
+        license,
+        filteredAAs,
+        filteredStations,
+        filteredDocs,
+        setFilteredDocs,
+        setFilteredAAs,
+        setFilteredStations,
+        setLicense,
+        setFirstName,
+        setLastName,
+        setOrgs,
+        setOrgTier,
+        setOrgName,
+        setOrgCode,
+        setSelectedApp,
+        setProjectID,
+        setProjectAAs,
+        setProjectStations,
+        setProjectDocs,
+        setShowCreatePage,
+        setFiltered,
+        setProjects,
+        setAuthState,
+        setUserEmail,
+        setConfirmPassword,
+        setPassword,
+        setPageState,
+        getProjectAAs,
+        getProjectStations,
+        getProjectDocs
+      }}
+    >
+      {children}
+    </GlobalContext.Provider>
+  );
+}
