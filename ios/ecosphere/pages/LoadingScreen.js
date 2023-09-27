@@ -23,48 +23,51 @@ const LoadingScreen = (props) => {
   };
   const token = getToken();
   const handleLoad = async () => {
-    const matchToken = await checkToken(token);
-    if (!matchToken.auth) {
-      await AsyncStorage.removeItem('token');
-      setTimeout(() => {
-        animate.start({ opacity: 0 });
-        //      props.fadeLoadingDiv();
-        setTimeout(() => {
-          if (query.get('trial')) {
-            setPageState(6)
-          }
-          setPageState(1);
-          //      props.setLoadingState(false);
-        }, 400);
-      }, 2000);
-    } else {
-      setTimeout(async () => {
-        animate.start({ opacity: 0 });
-        setUserEmail(matchToken.userEmail);
-        setFirstName(matchToken.user.firstName)
-        setLastName(matchToken.user.lastName)
-        await AsyncStorage.setItem('role', JSON.stringify(matchToken.role))
-        const queryString = window.location.search
-        const urlParams = new URLSearchParams(queryString)
-        const orgCode = urlParams.get('org')
-         if (orgCode !== undefined) await AsyncStorage.setItem('orgCode', JSON.stringify(orgCode))
-        // setLoadingState(false);
-        setAuthState(true);
-        //      props.fadeLoadingDiv();
-        const hasOrg = await checkOrg(matchToken.userEmail, setOrgCode, setOrgs)
-        setTimeout(() => {
-          if (orgCode || !hasOrg) {
-            setPageState(2)
-          } else {
-            if (query.get('trial')) {
-              setPageState(6)
-            } else {
-              setPageState(3)
-            }
-          }
-        }, 400);
-      }, 2000);
-    }
+    setTimeout(() => {
+      setPageState(1)
+    }, 1000)
+    // const matchToken = await checkToken(token);
+    // if (!matchToken.auth) {
+    //   await AsyncStorage.removeItem('token');
+    //   setTimeout(() => {
+    //     animate.start({ opacity: 0 });
+    //     //      props.fadeLoadingDiv();
+    //     setTimeout(() => {
+    //       if (query.get('trial')) {
+    //         setPageState(6)
+    //       }
+    //       setPageState(1);
+    //       //      props.setLoadingState(false);
+    //     }, 400);
+    //   }, 2000);
+    // } else {
+    //   setTimeout(async () => {
+    //     animate.start({ opacity: 0 });
+    //     setUserEmail(matchToken.userEmail);
+    //     setFirstName(matchToken.user.firstName)
+    //     setLastName(matchToken.user.lastName)
+    //     await AsyncStorage.setItem('role', JSON.stringify(matchToken.role))
+    //     const queryString = window.location.search
+    //     const urlParams = new URLSearchParams(queryString)
+    //     const orgCode = urlParams.get('org')
+    //      if (orgCode !== undefined) await AsyncStorage.setItem('orgCode', JSON.stringify(orgCode))
+    //     // setLoadingState(false);
+    //     setAuthState(true);
+    //     //      props.fadeLoadingDiv();
+    //     const hasOrg = await checkOrg(matchToken.userEmail, setOrgCode, setOrgs)
+    //     setTimeout(() => {
+    //       if (orgCode || !hasOrg) {
+    //         setPageState(2)
+    //       } else {
+    //         if (query.get('trial')) {
+    //           setPageState(6)
+    //         } else {
+    //           setPageState(3)
+    //         }
+    //       }
+    //     }, 400);
+    //   }, 2000);
+    // }
   }
 
 
@@ -93,14 +96,14 @@ const LoadingScreen = (props) => {
       }, 500);
     };
   });
+  const AnimatedView = animated(View)
 
   return (
-    <View className="loading-page">
-      <View className="loading-wrapper">
-        <animated.View style={style}>
+    <View style={{height: 1000}} className="loading-page">
+      <View style={{height: 1000}} className="loading-wrapper">
+        <AnimatedView  style={{height: 1000}}>
           <EAAnimation />
-          <Text>asdasda</Text>
-        </animated.View>
+        </AnimatedView>
         <View>{/* <PropagateLoader color={'#ffffff'} size={15} /> */}</View>
       </View>
     </View>

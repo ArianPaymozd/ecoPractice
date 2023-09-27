@@ -1,6 +1,6 @@
 import React from 'react';
 import { useGlobalState } from '../Context';
-// import Catalog from './Catalog';
+import Catalog from './Catalog';
 import LoadingScreen from './LoadingScreen';
 import LoginPage from './LoginPage';
 // import OrgJoin from './OrgJoin';
@@ -11,11 +11,13 @@ const RenderPage = (props) => {
   const { pageState } = useGlobalState();
   switch (pageState) {
     case 0:
+      return <LoadingScreen />;
+    case 1:
       return <LoginPage />;
     // case 2:
     //   return <OrgJoin />;
-    // case 3: 
-    //   return <Catalog />
+    case 3: 
+      return <Catalog />
     // case 4: 
     //   return <StripeStatusPage status={true} />
     // case 5: 
