@@ -213,6 +213,22 @@ export const deleteStation = async (stationID) => {
     })
 }
 
+// EDIT
+
+export const editProject = async (projectID, projObj) => {
+  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/projects`, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        projectID: projectID,
+        projObj: projObj
+      }),
+  })
+}
+
 
 // READ
 
@@ -301,6 +317,7 @@ export const updateProject = async (project) => {
 
 
 export const checkToken = async (token) => {
+  console.log(token)
     const tokenData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/tokens`, {
       method: 'POST',
       headers: {

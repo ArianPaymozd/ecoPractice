@@ -31,7 +31,8 @@ export const handleCreateProject = async (newProjectName, setShowCreatePage, set
       await createAAObject(falsyObject.projectID)
       await createStationObject(falsyObject.projectID)
       const projects = await getProjects(orgCode)
-      setShowCreatePage(false);
+      console.log(projects, orgCode)
+      // setShowCreatePage(false);
       setProjects(projects[0].projObj);
       setFiltered(projects[0].projObj);
       if (projects[0].projObj.length <= 1) {

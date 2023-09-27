@@ -1,7 +1,9 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useGlobalState } from '../Context';
-import { StyleSheet, Text, View } from 'react-native';
+import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { checkOrg, getProjects } from '../helpers/fetchHelpers';
+import Project from '../components/Project';
+import { handleCreateProject } from '../helpers/catalogHelpers';
 
 const Catalog = (props) => {
   const {
@@ -38,6 +40,8 @@ const Catalog = (props) => {
     setFilteredDocs,
     getProjectDocs,
   } = useGlobalState();
+  const [showModal, setShowModal] = useState(false)
+  const [newName, setNewName] = useState("")
 
   const handleSelectedProject = async (projectID, idx) => {
     setProjectID(projectID)
@@ -73,30 +77,47 @@ const Catalog = (props) => {
     fillProjects()
   }, [])
   return (
-    <View>
-      {projectAAs.map((aa, idx) => {
-        return (
-          <Text style={styles.text} key={idx}>{aa.aaName}</Text>
-        )
-      })}
-      {projectStations.map((station, idx) => {
-        return (
-          <Text style={styles.text} key={idx}>{station.stationName}</Text>
-        )
-      })}
+    <ScrollView style={styles.page}>
+    {projects.map((project, idx) => {
+      return (
+        <Project projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
+      )
+    })}
+    {/* {projectAAs.map((aa, idx) => {
+      return (
+        <Text style={styles.text} key={idx}>{aa.aaName}</Text>
+      )
+    })}
+    {projectStations.map((station, idx) => {
+      return (
+        <Text style={styles.text} key={idx}>{station.stationName}</Text>
+      )
+    })} */}
+    <TouchableOpacity onPress={() => setShowCreatePage(prev => !prev)}><Text>+</Text></TouchableOpacity>
+      {showCreatePage ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : null}
+      {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null}
       
-    </View>
+    </ScrollView>
   )
 };
 
 
 const styles = StyleSheet.create({
-  text: {
-    height: 40,
-    margin: 50,
+  project: {
+    height: 100,
+    margin: 10,
+    marginTop: 50,
     borderWidth: 1,
     padding: 10,
   },
+  assetButtonContainer: {
+    display: "flex",
+    flexDirection: "row"
+  },
+  page: {
+    overflow: "auto",
+    height: "100%"
+  }
 });
 
 

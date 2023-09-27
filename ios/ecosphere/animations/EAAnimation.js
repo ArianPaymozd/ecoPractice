@@ -55,7 +55,6 @@ const EAAnimation = (props) => {
     />
   </svg>`
 
-  console.log(xml)
 
   return (
     <SvgCss xml={xml} width="100%" height="100%" />

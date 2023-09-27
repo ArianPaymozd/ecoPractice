@@ -21,53 +21,45 @@ const LoadingScreen = (props) => {
     const userToken = JSON.parse(tokenString);
     return userToken;
   };
-  const token = getToken();
   const handleLoad = async () => {
-    setTimeout(() => {
-      setPageState(1)
-    }, 1000)
-    // const matchToken = await checkToken(token);
-    // if (!matchToken.auth) {
-    //   await AsyncStorage.removeItem('token');
-    //   setTimeout(() => {
-    //     animate.start({ opacity: 0 });
-    //     //      props.fadeLoadingDiv();
-    //     setTimeout(() => {
-    //       if (query.get('trial')) {
-    //         setPageState(6)
-    //       }
-    //       setPageState(1);
-    //       //      props.setLoadingState(false);
-    //     }, 400);
-    //   }, 2000);
-    // } else {
-    //   setTimeout(async () => {
-    //     animate.start({ opacity: 0 });
-    //     setUserEmail(matchToken.userEmail);
-    //     setFirstName(matchToken.user.firstName)
-    //     setLastName(matchToken.user.lastName)
-    //     await AsyncStorage.setItem('role', JSON.stringify(matchToken.role))
-    //     const queryString = window.location.search
-    //     const urlParams = new URLSearchParams(queryString)
-    //     const orgCode = urlParams.get('org')
-    //      if (orgCode !== undefined) await AsyncStorage.setItem('orgCode', JSON.stringify(orgCode))
-    //     // setLoadingState(false);
-    //     setAuthState(true);
-    //     //      props.fadeLoadingDiv();
-    //     const hasOrg = await checkOrg(matchToken.userEmail, setOrgCode, setOrgs)
-    //     setTimeout(() => {
-    //       if (orgCode || !hasOrg) {
-    //         setPageState(2)
-    //       } else {
-    //         if (query.get('trial')) {
-    //           setPageState(6)
-    //         } else {
-    //           setPageState(3)
-    //         }
-    //       }
-    //     }, 400);
-    //   }, 2000);
-    // }
+    AsyncStorage.getAllKeys((err, keys) => {
+      AsyncStorage.multiGet(keys, (error, stores) => {
+        stores.map((result, i, store) => {
+          console.log({ [store[i][0]]: store[i][1] });
+          return true;
+        });
+      });
+    });
+    const token = await getToken();
+    const matchToken = await checkToken(token);
+    if (!matchToken.auth) {
+      await AsyncStorage.removeItem('token');
+      setTimeout(() => {
+        animate.start({ opacity: 0 });
+        //      props.fadeLoadingDiv();
+        setTimeout(() => {
+          setPageState(1);
+          //      props.setLoadingState(false);
+        }, 400);
+      }, 2000);
+    } else {
+      setTimeout(async () => {
+        animate.start({ opacity: 0 });
+        setUserEmail(matchToken.userEmail);
+        setFirstName(matchToken.user.firstName)
+        setLastName(matchToken.user.lastName)
+        // await AsyncStorage.setItem('role', JSON.stringify(matchToken.role))
+        setAuthState(true);
+        const hasOrg = await checkOrg(matchToken.userEmail, setOrgCode, setOrgs)
+        setTimeout(() => {
+          if (!hasOrg) {
+            setPageState(2)
+          } else {
+            setPageState(3)
+          }
+        }, 400);
+      }, 2000);
+    }
   }
 
 
@@ -89,13 +81,13 @@ const LoadingScreen = (props) => {
     //   }, 3000);
     // } 
     handleLoad()
-    return () => {
-      setTimeout(() => {
-        // animate.start({ opacity: 0 });
-        //      props.fadeLoginDiv();
-      }, 500);
-    };
-  });
+    // return () => {
+    //   setTimeout(() => {
+    //     // animate.start({ opacity: 0 });
+    //     //      props.fadeLoginDiv();
+    //   }, 500);
+    // };
+  }, []);
   const AnimatedView = animated(View)
 
   return (

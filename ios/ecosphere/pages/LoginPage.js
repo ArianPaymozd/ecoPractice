@@ -1,5 +1,5 @@
 import { useState } from "react";
-import {Button, StyleSheet, TextInput, View} from "react-native"
+import {Button, StyleSheet, Text, TextInput, View} from "react-native"
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useGlobalState } from "../Context";
 import { checkOrg } from "../helpers/fetchHelpers";
@@ -13,7 +13,7 @@ const LoginPage = (props) => {
   const {setOrgCode, setOrgs, setFirstName, setLastName, setAuthState, setPageState, userEmail, setUserEmail} = useGlobalState()
 
   const handleLogin = async () => {
-    await AsyncStorage.clear()
+    // await AsyncStorage.clear()
     const authData =  await loginUser({
       userEmail: userEmail.toLowerCase(),
       password: password,
@@ -57,6 +57,7 @@ const LoginPage = (props) => {
       onPress={() => handleLogin()}
         title="Press me"
       />
+      {showError ? <Text>{errorMessage}</Text> : null}
     </View>
   )
 };
