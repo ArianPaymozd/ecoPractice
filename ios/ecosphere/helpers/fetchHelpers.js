@@ -213,22 +213,6 @@ export const deleteStation = async (stationID) => {
     })
 }
 
-// EDIT
-
-export const editProject = async (projectID, projObj) => {
-  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/projects`, {
-      method: 'PUT',
-      headers: {
-        'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        projectID: projectID,
-        projObj: projObj
-      }),
-  })
-}
-
 
 // READ
 
@@ -299,19 +283,50 @@ export const getDocs = async (projectID) => {
 
 // UPDATE
 
-export const updateProject = async (project) => {
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/projects`, {
-        method: 'put',
-        headers: {
-          'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          projObj: project,
-        }),
-      })
+
+export const editProject = async (projectID, projObj) => {
+  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/projects`, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        projectID: projectID,
+        projObj: projObj
+      }),
+  })
 }
 
+export const editAA = async (aaID, aaName) => {
+  await fetch(`${REACT_APP_ECOSCAN_SERVER}/api/project/update-value`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        aaID: aaID,
+        key: "aaName",
+        value: aaName
+      }),
+  })
+}
+
+
+export const editStation = async (stationID, stationName) => {
+  await fetch(`${REACT_APP_ECOSCAN_SERVER}//api/project/update-name`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        stationID: stationID,
+        stationName, stationName
+      }),
+  })
+}
 
 // CHECKS
 
@@ -393,3 +408,19 @@ export const checkTrial = async (key) => {
       })
       return data
   }
+
+// FAVORITE 
+
+export const favoriteProject = async (projectID, status) => {
+  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project/favorite`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      projectID: projectID,
+      status: status
+    })
+  })
+}

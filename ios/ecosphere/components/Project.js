@@ -9,11 +9,13 @@ import { useEffect, useState } from 'react';
 import { useGlobalState } from '../Context';
 import { handleDeleteAA, handleDeleteProject, handleDeleteStation, redirect } from '../helpers/projectHandlers';
 import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { editProject } from '../helpers/fetchHelpers';
+import { editProject, favoriteProject } from '../helpers/fetchHelpers';
+import { fillProjects } from '../helpers/catalogHelpers';
 
-const Modal = ({ visible, position, onClose, projectID, setEditing, editing }) => {
-    const {setFiltered, orgCode, projectAAs, projectStations, setProjects, setProjectID, getProjectAAs, getProjectStations, getProjectDocs} = useGlobalState()
+const Modal = ({ visible, position, onClose, projectID, setEditing, editing, favorite }) => {
+    const {setFiltered, orgCode, projectAAs, projectStations, setProjects, setProjectID, getProjectAAs, getProjectStations, userEmail, setOrgCode, setOrgs, setLicense, orgs} = useGlobalState()
     if (!visible) return null;
+
   
     const modalStyle = {
       display: 'flex',
@@ -36,6 +38,7 @@ const Modal = ({ visible, position, onClose, projectID, setEditing, editing }) =
     await getProjectStations(projectID)
     // await getProjectDocs(projectID)
   }
+
   
     return (
       <View style={modalStyle}>
@@ -43,12 +46,9 @@ const Modal = ({ visible, position, onClose, projectID, setEditing, editing }) =
           <Text>Close</Text>
           <TouchableOpacity onPress={onClose}><Text>...</Text></TouchableOpacity>
         </View>
-        {/* {<View className='options-modal-item'>
-          <View>Edit Project</View>
-          <View><FaPencilAlt size={20}/></View>
-        </View>} */
         
-        <Button title="Edit Project" onPress={setEditing} />}
+        <Button title="Favorite Project" onPress={() => handleFavoriteProject()} />
+        <Button title="Edit Project" onPress={setEditing} />
         {/* <View className='options-modal-item'>
           <View>Delete Project</View>
           <View><FaTrashAlt size={20} onClick={() => handleDeleteProject(projectID, projectAAs, projectStations, setProjects, setFiltered, orgCode, handleSelectedProject)}/></View>
@@ -59,8 +59,9 @@ const Modal = ({ visible, position, onClose, projectID, setEditing, editing }) =
     );
 };
 
-const Project = ({projectName, projectID, showProjectName = true, projObj}) => {
-    const {projects, setProjects} = useGlobalState()
+const Project = ({projectName, projectID, showProjectName = true, projObj, favorite}) => {
+    const {projects, setProjects,setFiltered, setProjectID, orgCode,
+      userEmail, setOrgCode, setOrgs, setLicense, orgs} = useGlobalState()
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [editing, setEditing] = useState(false)
     const [newName, setNewName] = useState(projectName)
@@ -81,8 +82,22 @@ const Project = ({projectName, projectID, showProjectName = true, projObj}) => {
       newProj.projectName = newName
       await editProject(projectID, newProj)
     }
+
+
+    const handleSelectedProject = async (projectID) => {
+      setProjectID(projectID)
+      await getProjectAAs(projectID)
+      await getProjectStations(projectID)
+      // await getProjectDocs(projectID)
+    }
+
+    const handleFavoriteProject = async () => {
+      await favoriteProject(projectID, !favorite)
+      await fillProjects(setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
+    }
     return (
     <View style={styles.project}>
+      <TouchableOpacity onPress={() => handleFavoriteProject()}><View style={{width: 10, height: 10, backgroundColor: favorite ? "yellow" : "white", borderWidth: 1}}/></TouchableOpacity>
       {editing ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : <Text>{projectName}</Text>}
       {editing ? <Button title="Submit" onPress={handleSubmit} /> : null}
       <Modal 
@@ -92,6 +107,7 @@ const Project = ({projectName, projectID, showProjectName = true, projObj}) => {
           projectID={projectID}
           setEditing={handleEditing}
           editing={editing}
+          favorite={favorite}
       />
       <TouchableOpacity onPress={handleButtonClick}>
         <Text>...</Text>

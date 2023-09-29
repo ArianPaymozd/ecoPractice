@@ -3,6 +3,8 @@ import { FaPlus } from 'react-icons/fa';
 import { BsFillXSquareFill } from 'react-icons/bs';
 import { useGlobalState } from '../Context';
 import { handleCreateAA, handleCreateDoc, handleCreateStation } from '../helpers/catalogHelpers';
+import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Svg, SvgXml } from 'react-native-svg';
 
 const AddProjAssets = (props) => {
   const [name, setName] = useState("")
@@ -23,24 +25,24 @@ const AddProjAssets = (props) => {
     }
   }
   return (
-      <div 
+      <View 
         className='col-item-wrapper' 
         style={{display: props.display}}
       >
-        <div className='add-asset-wrapper'>
-          <div className='col-item'>
-            <div className='col-item-title'>
+        <View className='add-asset-wrapper'>
+          <View className='col-item'>
+            <View className='col-item-title'>
               {/* <span className='col-item-aaName'>AA1</span> */}
-              <input placeholder={`Add ${app === 'ecoscan' ? 'AA' : 'Station'}`} value={name} onChange={(e) => setName(e.target.value)} />
-              <BsFillXSquareFill size={20} onClick={() => props.toggleHandler(null)}/>
-            </div>
-          </div>
-          <div className='col-item-open'>
-            <span className='open-item' onClick={() => handleCreate()}>Save asset for {app}</span>
-            <FaPlus size={20} />
-          </div>
-        </div>
-      </div>
+              <TextInput placeholder={`Add ${app === 'ecoscan' ? 'AA' : 'Station'}`} value={name} onChangeText={setName} />
+              <TouchableOpacity onPress={() => props.toggleHandler(null)}><Text>X</Text></TouchableOpacity>
+            </View>
+          </View>
+          <View className='col-item-open'>
+            <TouchableOpacity onPress={() => handleCreate()}><Text className='open-item'>Save asset for {app}</Text></TouchableOpacity>
+            <Text>+</Text>
+          </View>
+        </View>
+      </View>
   );
 };
 

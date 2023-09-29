@@ -1,16 +1,11 @@
-import {
-    FaGripVertical, FaBell, FaCog, 
-    FaUsers, FaEllipsisV, FaPlusSquare,
-    FaLeaf, FaChevronRight, FaPencilAlt,
-    FaTrashAlt
-  } from 'react-icons/fa';
-import { BsFillXSquareFill } from 'react-icons/bs';
+
 import { useEffect, useState } from 'react';
 import { useGlobalState } from '../Context';
 import { handleDeleteAA, handleDeleteStation, redirect } from '../helpers/projectHandlers';
-import Button2 from 'button2';
+import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { editAA, editStation } from '../helpers/fetchHelpers';
 
-const Modal = ({ visible, position, onClose, app, idx }) => {
+const Modal = ({ visible, position, onClose, app, idx, setEditing }) => {
     const {getProjectAAs, getProjectStations, getProjectDocs, projectAAs, projectStations, projectID} = useGlobalState()
     if (!visible) return null;
 
@@ -45,38 +40,58 @@ const Modal = ({ visible, position, onClose, app, idx }) => {
       backgroundColor: '#37393d',
       borderRadius: '6px',
       padding: '10px',
-      boxShadow: '0px 7px 15px rgba(0, 0, 0, 0.3)'
+      boxShadow: '0px 7px 15px rgba(0, 0, 0, 0.3)',
+      zIndex: 2
     };
   
     return (
-      <div style={modalStyle}>
-        <div className='options-modal-item'>
-          <div>Options</div>
-          <div><BsFillXSquareFill size={20} onClick={onClose} /></div>
-        </div>
-        {app === 'ecoscan' && <Button2 small={true} frontColor1="#222222" frontColor2="#292b2e" backColor="#2d2f33" text="Edit Project" customClass="options-modal-item"  />}
-        {/* <div className='options-modal-item'>
-          <div>Delete {app === 'ecoscan' ? 'AA' : 'Station'}</div>
-          <div><FaTrashAlt size={20} onClick={() => app !== 'ecoscan' ? handleDeleteStation(idx, false, projectStations, projectID, getProjectStations) : handleDeleteAA(idx, false, projectAAs, projectID, getProjectAAs)}/></div>
-        </div> */
-        <Button2 small={true} frontColor1="#222222" frontColor2="#292b2e" backColor="#2d2f33" text={`Delete ${text[app]}`} customClass="options-modal-item" handler={() => handleDelete()} />}
-      </div>
+      <View style={modalStyle}>
+        <View className='options-modal-item'>
+          <Text>Options</Text>
+          <TouchableOpacity onPress={onClose}><Text>...</Text></TouchableOpacity>
+        </View>
+        
+        <Button title="Edit Project" onPress={setEditing} />
+        <Button title="Delete Project" onPress={async () => {handleDelete(); onClose()}} />
+        
+      </View>
     );
 };
 
 const SubProject = (props) => {
-    const {subProjectName = "", info, date, app, idx, projectName} = props
-    const {projectAAs, projectDocs, projectStations, projectID, firstName, lastName} = useGlobalState()
+    const {subProjectName = "", info, date, app, idx, projectName, subProjectID} = props
+    const {projectAAs, projectDocs, projectStations, projectID, firstName, lastName, getProjectAAs} = useGlobalState()
     const [isModalVisible, setIsModalVisible] = useState(false);
+    const [editing, setEditing] = useState(false)
+    const [newName, setNewName] = useState(subProjectName)
     const [buttonPosition, setButtonPosition] = useState({ top: 0, right: 0 });
     const handleCloseModal = () => {
       setIsModalVisible(false);
     };
+    const handleEditing = () => {
+      setEditing(prev => !prev)
+    }
     const handleButtonClick = (event) => {
-        const buttonRect = event.target.getBoundingClientRect();
-        setButtonPosition({ top: buttonRect.top, right: window.innerWidth - buttonRect.right });
+        // const buttonRect = event.target.getBoundingClientRect();
+        // setButtonPosition({ top: buttonRect.top, right: window.innerWidth - buttonRect.right });
         setIsModalVisible(!isModalVisible);
       };
+    const handleSubmit = async () => {
+      switch (app) {
+        case 'ecoscan':
+          await editAA(subProjectID, newName)
+          await getProjectAAs(projectID)
+          break;
+        case 'ecosnap':
+          await editStation(subProjectID, newName)
+          break;
+        // case 'ecodocs':
+        //   await handleCreateDoc(projectID, props.toggleHandler, getProjectDocs, setSelectedApp)
+        //   break;
+        default: 
+          return null
+      }
+    }
 
 
     const handleRedirect = async () => {
@@ -93,42 +108,61 @@ const SubProject = (props) => {
       }
     }
     return (
-      <div className='col-item-wrapper'>
-        <div className='col-item'>
-            <div className='col-item-title'>
-            <span className='col-item-subProjectName'>{subProjectName}</span>
-            <FaEllipsisV 
-                size='0.5em' 
-                onClick={handleButtonClick}
-            />
-            <Modal 
-                visible={isModalVisible} 
-                position={buttonPosition} 
-                onClose={handleCloseModal}
-                app={app}
-                idx={idx}
-            />
-            </div>
-            <div className='col-item-body'>
-            <span>{date}</span>
-            <span>Riverine</span>
-            <span>{info}...</span>
-            </div>
-            {app === 'ecoscan' && <div className='col-assignee-wrapper'>
-                <div className='user-images-wrapper'>
+      <View style={styles.project} className='col-item-wrapper'>
+        <View style={styles.info} className='col-item'>
+            <View className='col-item-title'>
+              {editing ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : <Text>{subProjectName}</Text>}
+              {editing ? <Button title="Submit" onPress={handleSubmit} /> : null}
+              <TouchableOpacity onPress={handleButtonClick}>
+                <Text>...</Text>
+              </TouchableOpacity>
+            </View>
+            <View className='col-item-body'>
+              <Text>{date}</Text>
+              <Text>Riverine</Text>
+              <Text>{info}...</Text>
+            </View>
+            {app === 'ecoscan' && <View className='col-assignee-wrapper'>
+                <View className='user-images-wrapper'>
                     {/* image */}
-                </div>
-                <div>
-                    <span className='add-assignees-btn'>+ Add Assignees</span>
-                </div>
-            </div>}
+                </View>
+                <View>
+                    <Text className='add-assignees-btn'>+ Add Assignees</Text>
+                </View>
+            </View>}
             
-        </div>
-        <div className='col-item-open'>
-                <span onClick={() => handleRedirect()} className='open-item'>Open {subProjectName} in {app}</span>
-                <FaChevronRight />
-            </div>
-        </div>
+        </View>
+        <Modal 
+            visible={isModalVisible} 
+            position={buttonPosition} 
+            onClose={handleCloseModal}
+            app={app}
+            idx={idx}
+            setEditing={handleEditing}
+        />
+        <View className='col-item-open'>
+                <Text onClick={() => handleRedirect()} className='open-item'>Open {subProjectName} in {app}</Text>
+                <Text>{">"}</Text>
+            </View>
+        </View>
     )
 }
+
+
+const styles = StyleSheet.create({
+  project: {
+    height: 180,
+    margin: 10,
+    marginTop: 50,
+    borderWidth: 1,
+    padding: 10,
+  },
+  info: {
+    width: 200
+  },
+  page: {
+    overflow: "auto",
+    height: "100%"
+  }
+});
 export default SubProject

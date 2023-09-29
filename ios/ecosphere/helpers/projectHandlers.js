@@ -54,8 +54,13 @@ export const handleDeleteAA = async (idx, group, projectAAs, cardProjectID, getP
 }
 
 export const handleDeleteStation = async (idx, group, projectStations, cardProjectID, getProjectStations) => {
-    await deleteFromAWS(process.env.REACT_APP_ECOSNAP_BUCKET, process.env.REACT_APP_ECOSNAP_REGION, cardProjectID, projectStations[idx].stationID)
     await deleteStation(projectStations[idx].stationID)
+    try {
+        await deleteFromAWS(process.env.REACT_APP_ECOSNAP_BUCKET, process.env.REACT_APP_ECOSNAP_REGION, cardProjectID, projectStations[idx].stationID)
+    } catch (err) {
+        console.log(err)
+    }
+    
     group !== true && getProjectStations(cardProjectID)
 }
 
