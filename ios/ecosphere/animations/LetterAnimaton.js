@@ -1,17 +1,15 @@
 import { useState } from 'react';
 import React from 'react';
-import { useSpring, animated, a } from '@react-spring/native';
 import { Path } from 'react-native-svg';
 
 
 function useAnimatedPath({ toggle, delay }) {
   const [length, setLength] = useState(null);
-  const animatedStyle = useSpring({
-    config: { mass: 5, tension: 1000, friction: 300 },
+  const animatedStyle = {
     strokeDashoffset: length,
     strokeDasharray: length,
     delay, 
-  });
+  }
 
   return {
     style: animatedStyle,
@@ -27,11 +25,11 @@ function useAnimatedPath({ toggle, delay }) {
 function Letter({ color, background, d, toggle, delay, fillDelay }) {
 
   const animatedStyle = useAnimatedPath({ toggle, delay });
-  const animationFillStyle = useSpring({
+  const animationFillStyle = {
     fill: color,
-    fillOpacity: toggle ? 1 : 0,
+    fillOpacity: 1,
     delay: fillDelay,
-  });
+  };
 
   return (
     <path

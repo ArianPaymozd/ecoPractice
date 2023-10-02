@@ -12,7 +12,6 @@ import { useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const LoadingScreen = (props) => {
-  const [style, animate] = useSpring(() => ({ opacity: 1 }));
   const { setPageState, setAuthState, setUserEmail, setOrgCode, setOrgs, setFirstName, setLastName } =
     useGlobalState();
 
@@ -35,7 +34,6 @@ const LoadingScreen = (props) => {
     if (!matchToken.auth) {
       await AsyncStorage.removeItem('token');
       setTimeout(() => {
-        animate.start({ opacity: 0 });
         //      props.fadeLoadingDiv();
         setTimeout(() => {
           setPageState(1);
@@ -44,7 +42,6 @@ const LoadingScreen = (props) => {
       }, 2000);
     } else {
       setTimeout(async () => {
-        animate.start({ opacity: 0 });
         setUserEmail(matchToken.userEmail);
         setFirstName(matchToken.user.firstName)
         setLastName(matchToken.user.lastName)
@@ -88,14 +85,13 @@ const LoadingScreen = (props) => {
     //   }, 500);
     // };
   }, []);
-  const AnimatedView = animated(View)
 
   return (
     <View style={{height: 1000}} className="loading-page">
       <View style={{height: 1000}} className="loading-wrapper">
-        <AnimatedView  style={{height: 1000}}>
+        <View  style={{height: 1000}}>
           <EAAnimation />
-        </AnimatedView>
+        </View>
         <View>{/* <PropagateLoader color={'#ffffff'} size={15} /> */}</View>
       </View>
     </View>

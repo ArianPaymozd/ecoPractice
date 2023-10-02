@@ -8,6 +8,8 @@ import SubProject from '../components/SubProject';
 import AddProject from '../components/AddProject';
 import AddProjAssets from '../components/AddProjAssets';
 import Fuse from "fuse.js"
+import AppStyles from "../sass/App.scss"
+import { useSpring, animated } from '@react-spring/native';
 
 const Catalog = (props) => {
   const {
@@ -45,6 +47,7 @@ const Catalog = (props) => {
     getProjectDocs,
   } = useGlobalState();
   const [showModal, setShowModal] = useState(false)
+  const [showText, setShowText] = useState(false)
   const [showAddAssetState, setShowAddAssetState] = useState(false)
   const [newName, setNewName] = useState("")
   const [projectSearch, setProjectSearch] = useState("")
@@ -52,6 +55,9 @@ const Catalog = (props) => {
   const [stationSearch, setStationSearch] = useState("")
   const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
   const [omnibarHoverState, setOmnibarHoverState] = useState(null);
+  const animatedStyle = useSpring({
+    opacity: showText ? 1 : 0
+  })
   const fuseOptions = {
     // isCaseSensitive: false,
     // includeScore: false,
@@ -136,6 +142,7 @@ const Catalog = (props) => {
     setFilteredStations(name.length ? newFiltered : projectStations)
     setStationSearch(name)
   }
+  const AnimatedText = animated(Text)
 
 
   useEffect(() => {
@@ -144,7 +151,7 @@ const Catalog = (props) => {
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
   return (
-    <View style={{display: 'flex', flex: 1, height: deviceHeight}}>
+    <View style={{display: 'flex', flex: 1, height: deviceHeight, }}>
       {omnibarSelectionState === "projects" 
       ? <ScrollView style={styles.page}>
         <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
@@ -223,9 +230,11 @@ const Catalog = (props) => {
       </View> : null}
       {omnibarSelectionState === "settings" ? <View style={styles.page}>
         <Text>Settings</Text>
+        <AnimatedText style={{...animatedStyle, ...AppStyles.text}}>HELLO</AnimatedText>
+        <Button title="show" onPress={() => setShowText(prev => !prev)} />
       </View> : null}
       <View style={styles.mainNav}>
-        <TouchableOpacity style={styles.addProjectButton} onPress={() => setShowCreatePage(prev => !prev)}><Text style={{color: "white", fontSize: 40, height: 54}}>+</Text></TouchableOpacity>
+        <TouchableOpacity style={AppStyles.addProjectButton} onPress={() => setShowCreatePage(prev => !prev)}><Text style={{color: "white", fontSize: 40, height: 54}}>+</Text></TouchableOpacity>
         <Button title="Projects" onPress={() => setOmnibarSelectionState("projects")} />
         <Button title="Org" onPress={() => setOmnibarSelectionState("org")} />
         <Button title="Alerts" onPress={() => setOmnibarSelectionState("alerts")} />
@@ -265,18 +274,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  addProjectButton: {
-    position: "absolute",
-    top: -20,
-    backgroundColor: "blue",
-    height: 40,
-    width: 40,
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    borderRadius: 50,
-    color: "blue"
-  }
 });
 
 
