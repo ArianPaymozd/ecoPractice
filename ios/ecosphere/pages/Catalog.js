@@ -151,8 +151,9 @@ const Catalog = (props) => {
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
   return (
-    <View style={{display: 'flex', flex: 1, height: deviceHeight, }}>
-      {omnibarSelectionState === "projects" 
+    <View style={{...AppStyles.grid, height: deviceHeight, }}>
+      <View style={{...AppStyles.gridItem}}></View>
+      {/* {omnibarSelectionState === "projects" 
       ? <ScrollView style={styles.page}>
         <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity>
@@ -239,7 +240,7 @@ const Catalog = (props) => {
         <Button title="Org" onPress={() => setOmnibarSelectionState("org")} />
         <Button title="Alerts" onPress={() => setOmnibarSelectionState("alerts")} />
         <Button title="Settings" onPress={() => setOmnibarSelectionState("settings")} />
-      </View>
+      </View> */}
     </View>
   )
 };
