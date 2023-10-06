@@ -123,16 +123,13 @@ const Project = ({projectName, projectID, showProjectName = true, projObj, favor
 
 const styles = StyleSheet.create({
   project: {
-    height: 100,
-    margin: 10,
-    marginTop: 50,
     borderWidth: 1,
-    padding: 10,
+    height: "100%"
   },
   assetButtonContainer: {
     display: "flex",
     flexDirection: "row",
-    width: 200
+    width: "100%"
   },
   page: {
     overflow: "auto",

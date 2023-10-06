@@ -151,14 +151,11 @@ const SubProject = (props) => {
 
 const styles = StyleSheet.create({
   project: {
-    height: 180,
-    margin: 10,
-    marginTop: 50,
     borderWidth: 1,
-    padding: 10,
+    height: "100%"
   },
   info: {
-    width: 200
+    width: "100%"
   },
   page: {
     overflow: "auto",

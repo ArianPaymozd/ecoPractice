@@ -10,6 +10,7 @@ import AddProjAssets from '../components/AddProjAssets';
 import Fuse from "fuse.js"
 import AppStyles from "../sass/App.scss"
 import { useSpring, animated } from '@react-spring/native';
+import { gridPosition } from '../../styleMixins';
 
 const Catalog = (props) => {
   const {
@@ -144,6 +145,159 @@ const Catalog = (props) => {
   }
   const AnimatedText = animated(Text)
 
+  const renderFavorites = () => {
+    const chunkSize = 2;
+
+    const chunks = [];
+    const favorites = filtered.filter(proj => proj.favorite)
+
+    for (let i = 0; i < favorites.length; i += chunkSize) {
+      const chunk = favorites.slice(i, i + chunkSize);
+      chunks.push(chunk);
+    }
+
+    return chunks.map((chunk, idx) => {
+      return (
+        <View style={{
+          display: "flex",
+          width: deviceWidth,
+          height: 100,
+          flexDirection: "row"
+        }}>
+          <View style={{...gridPosition(1, 5, 0, 0, 2), flex: 1}}>
+            <Project favorite={chunk[0].favorite} projObj={chunk[0]} key={idx} projectName={chunk[0].projectName} projectID={chunk[0].projectID} />
+          </View>
+          {chunk.length > 1 
+          ? <View style={{...gridPosition(6, 10, 0, 0, 2), flex: 1}}>
+            <Project favorite={chunk[1].favorite} projObj={chunk[1]} key={idx} projectName={chunk[1].projectName} projectID={chunk[1].projectID} />
+          </View>
+          : null}
+        </View>
+      )
+    })
+  }
+
+
+  const renderProjects = () => {
+    const chunkSize = 2;
+
+    const chunks = [];
+    const projects = filtered.filter(proj => !proj.favorite)
+
+    for (let i = 0; i < projects.length; i += chunkSize) {
+      const chunk = projects.slice(i, i + chunkSize);
+      chunks.push(chunk);
+    }
+
+    return chunks.map((chunk, idx) => {
+      return (
+        <View key={idx} style={{
+          display: "flex",
+          width: deviceWidth,
+          height: 100,
+          flexDirection: "row"
+        }}>
+          <View style={{...gridPosition(1, 5, 0, 0, 2), flex: 1}}>
+            <Project favorite={chunk[0].favorite} projObj={chunk[0]} key={idx} projectName={chunk[0].projectName} projectID={chunk[0].projectID} />
+          </View>
+          {chunk.length > 1 
+          ? <View style={{...gridPosition(6, 10, 0, 0, 2), flex: 1}}>
+            <Project favorite={chunk[1].favorite} projObj={chunk[1]} key={idx} projectName={chunk[1].projectName} projectID={chunk[1].projectID} />
+          </View>
+          : null}
+        </View>
+      )
+    })
+  }
+
+
+  const renderAAs = () => {
+    const chunkSize = 2;
+
+    const chunks = [];
+
+    for (let i = 0; i < filteredAAs.length; i += chunkSize) {
+      const chunk = filteredAAs.slice(i, i + chunkSize);
+      chunks.push(chunk);
+    }
+
+    return chunks.map((chunk, idx) => {
+      return (
+        <View key={idx} style={{
+          display: "flex",
+          width: deviceWidth,
+          height: 150,
+          flexDirection: "row"
+        }}>
+          <View style={{...gridPosition(1, 5, 0, 0, 3), flex: 1}}>
+            <SubProject key={idx} subProjectID={chunk[0].aaID} idx={idx} subProjectName={chunk[0].aaName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={chunk[0].confinedState ? "Confined" : "Non-Confined"} date={chunk[0].date} app="ecoscan" />
+          </View>
+          {chunk.length > 1 
+          ? <View style={{...gridPosition(6, 10, 0, 0, 3), flex: 1}}>
+            <SubProject key={idx} subProjectID={chunk[1].aaID} idx={idx} subProjectName={chunk[1].aaName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={chunk[1].confinedState ? "Confined" : "Non-Confined"} date={chunk[1].date} app="ecoscan" />
+          </View>
+          : null}
+        </View>
+      )
+    })
+  }
+
+
+  const renderStations = () => {
+    const chunkSize = 2;
+
+    const chunks = [];
+
+    for (let i = 0; i < filteredStations.length; i += chunkSize) {
+      const chunk = filteredStations.slice(i, i + chunkSize);
+      chunks.push(chunk);
+    }
+
+    return chunks.map((chunk, idx) => {
+      let displayDate1 = ""
+      if (chunk[0].stationData) {
+        const dates = Object.keys(chunk[0].stationData)
+        let earliest = Infinity
+        for (const date of dates) {
+          const curDate = parseInt(date.replace(/-/g, ""))
+          if (curDate < earliest) {
+            earliest = curDate
+            displayDate1 = date
+          }
+        }
+      }
+      let displayDate2 = ""
+      if (chunk.length > 1 & chunk[1].stationData) {
+        const dates = Object.keys(chunk[1].stationData)
+        let earliest = Infinity
+        for (const date of dates) {
+          const curDate = parseInt(date.replace(/-/g, ""))
+          if (curDate < earliest) {
+            earliest = curDate
+            displayDate2 = date
+          }
+        }
+      }
+      return (
+        <View key={idx} style={{
+          display: "flex",
+          width: deviceWidth,
+          height: 150,
+          flexDirection: "row"
+        }}>
+          <View style={{...gr), flex: 1}}>
+          <SubProject key={idx} subProjectID={chunk[0].stationID} idx={idx} subProjectName={chunk[0].stationName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={`(${chunk[0].coordinates.length ? chunk[0].coordinates[0] : ''}), (${chunk[0].coordinates.length ? chunk[0].coordinates[1] : ''})`} date={displayDate1} app="ecosnap" />
+          </View>
+          {chunk.length > 1 
+          ? <View style={{...gridPosition(6, 10, 0, 0, 3), flex: 1}}>
+            <SubProject key={idx} subProjectID={chunk[1].stationID} idx={idx} subProjectName={chunk[1].stationName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={`(${chunk[1].coordinates.length ? chunk[1].coordinates[0] : ''}), (${chunk[1].coordinates.length ? chunk[1].coordinates[1] : ''})`} date={displayDate2} app="ecosnap" />
+          </View>
+          : null}
+        </View>
+      )
+    })
+  }
+
 
   useEffect(() => {
     fillProjects()
@@ -151,9 +305,8 @@ const Catalog = (props) => {
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
   return (
-    <View style={{...AppStyles.grid, height: deviceHeight, }}>
-      <View style={{...AppStyles.gridItem}}></View>
-      {/* {omnibarSelectionState === "projects" 
+    <View style={{ height: deviceHeight, width: deviceWidth }}>
+      {omnibarSelectionState === "projects" 
       ? <ScrollView style={styles.page}>
         <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity>
@@ -183,44 +336,21 @@ const Catalog = (props) => {
           toggleHandler={setShowAddAssetState}
         />
         <Text>FAVORITES</Text>
-        {filtered.map((project, idx) => {
-          if (!project.favorite) return
-          return (
-            <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
-          )
-        })}
+        <View style={{display: "flex", flexDirection: "column"}}>
+          {renderFavorites()}
+        </View>
         <Text>Projects</Text>
-        {filtered.map((project, idx) => {
-          if ( project.favorite) return
-          return (
-            <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
-          )
-        })}
+        <View style={{display: "flex", flexDirection: "column"}}>
+          {renderProjects()}
+        </View>
         <Text>AAs</Text>
-        {filteredAAs.map((aa, idx) => {
-          return (
-            <SubProject key={idx} subProjectID={aa.aaID} idx={idx} subProjectName={aa.aaName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={aa.confinedState ? "Confined" : "Non-Confined"} date={aa.date} app="ecoscan" />
-          )
-        })}
+        <View style={{display: "flex", flexDirection: "column"}}>
+          {renderAAs()}
+        </View>
         <Text>Stations</Text>
-        {filteredStations.map((station, idx) => {
-          let displayDate = ""
-          if (station.stationData) {
-            const dates = Object.keys(station.stationData)
-            let earliest = Infinity
-            for (const date of dates) {
-              const curDate = parseInt(date.replace(/-/g, ""))
-              if (curDate < earliest) {
-                earliest = curDate
-                displayDate = date
-              }
-            }
-          }
-            return (
-              <SubProject key={idx} subProjectID={station.stationID} idx={idx} subProjectName={station.stationName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={`(${station.coordinates.length ? station.coordinates[0] : ''}), (${station.coordinates.length ? station.coordinates[1] : ''})`} date={displayDate} app="ecosnap" />
-            )
-          })
-        }
+        <View style={{display: "flex", flexDirection: "column"}}>
+          {renderStations()}
+        </View>
           
       </ScrollView> : null}
       {omnibarSelectionState === "org" ? <View style={styles.page}>
@@ -240,7 +370,7 @@ const Catalog = (props) => {
         <Button title="Org" onPress={() => setOmnibarSelectionState("org")} />
         <Button title="Alerts" onPress={() => setOmnibarSelectionState("alerts")} />
         <Button title="Settings" onPress={() => setOmnibarSelectionState("settings")} />
-      </View> */}
+      </View>
     </View>
   )
 };

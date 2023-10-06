@@ -85,3 +85,14 @@
     @content;
   }
 }
+
+@mixin grid-position($start, $end, $row-gap: 0) {
+  // Calculate the width and margin based on the starting and ending grid columns
+  flex-basis: calc(#{(100% / 12 * ($end - $start + 1))} - #{$row-gap});
+  // Optional: Adjust margin or padding if you want a gap
+}
+
+@mixin grid-row($order, $height: auto) {
+  order: $order;
+  height: $height;
+}
