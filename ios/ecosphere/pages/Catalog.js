@@ -285,7 +285,7 @@ const Catalog = (props) => {
           height: 150,
           flexDirection: "row"
         }}>
-          <View style={{...gr), flex: 1}}>
+          <View style={{...gridPosition(1, 5, 0, 0, 3), flex: 1}}>
           <SubProject key={idx} subProjectID={chunk[0].stationID} idx={idx} subProjectName={chunk[0].stationName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={`(${chunk[0].coordinates.length ? chunk[0].coordinates[0] : ''}), (${chunk[0].coordinates.length ? chunk[0].coordinates[1] : ''})`} date={displayDate1} app="ecosnap" />
           </View>
           {chunk.length > 1 
