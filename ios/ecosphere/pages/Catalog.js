@@ -11,6 +11,7 @@ import Fuse from "fuse.js"
 import AppStyles from "../sass/App.scss"
 import { useSpring, animated } from '@react-spring/native';
 import { gridPosition } from '../../styleMixins';
+import { gridArea } from '../helpers/layoutHelpers';
 
 const Catalog = (props) => {
   const {
@@ -151,28 +152,15 @@ const Catalog = (props) => {
     const chunks = [];
     const favorites = filtered.filter(proj => proj.favorite)
 
-    for (let i = 0; i < favorites.length; i += chunkSize) {
-      const chunk = favorites.slice(i, i + chunkSize);
-      chunks.push(chunk);
-    }
-
-    return chunks.map((chunk, idx) => {
+    return favorites.map((project, idx) => {
+      let rowStart = (Math.floor(idx / 2) * 7) + Math.floor(idx / 2)
+      const colStart = idx % 2 === 0 ? 1 : 5
+      let rowEnd = (Math.floor(idx / 2) * 7 + 7) + Math.floor(idx / 2)
+      const colEnd = idx % 2 === 0 ? 4 : 8
       return (
-        <View style={{
-          display: "flex",
-          width: deviceWidth,
-          height: 100,
-          flexDirection: "row"
-        }}>
-          <View style={{...gridPosition(1, 5, 0, 0, 2), flex: 1}}>
-            <Project favorite={chunk[0].favorite} projObj={chunk[0]} key={idx} projectName={chunk[0].projectName} projectID={chunk[0].projectID} />
+          <View style={{...gridArea(40, 9, [rowStart + 3, colStart, rowEnd + 3, colEnd])}}>
+            <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
           </View>
-          {chunk.length > 1 
-          ? <View style={{...gridPosition(6, 10, 0, 0, 2), flex: 1}}>
-            <Project favorite={chunk[1].favorite} projObj={chunk[1]} key={idx} projectName={chunk[1].projectName} projectID={chunk[1].projectID} />
-          </View>
-          : null}
-        </View>
       )
     })
   }
@@ -189,23 +177,17 @@ const Catalog = (props) => {
       chunks.push(chunk);
     }
 
-    return chunks.map((chunk, idx) => {
+    const favorites = filtered.filter(proj => proj.favorite)
+
+    return projects.map((project, idx) => {
+      let rowStart = (Math.ceil((idx + favorites.length) / 2) * 7) + Math.ceil((idx + favorites.length) / 2)
+      const colStart = idx % 2 === 0 ? 1 : 5
+      let rowEnd = (Math.ceil((idx + favorites.length) / 2) * 7 + 7) + Math.ceil((idx + favorites.length) / 2)
+      const colEnd = idx % 2 === 0 ? 4 : 8
       return (
-        <View key={idx} style={{
-          display: "flex",
-          width: deviceWidth,
-          height: 100,
-          flexDirection: "row"
-        }}>
-          <View style={{...gridPosition(1, 5, 0, 0, 2), flex: 1}}>
-            <Project favorite={chunk[0].favorite} projObj={chunk[0]} key={idx} projectName={chunk[0].projectName} projectID={chunk[0].projectID} />
+          <View style={{...gridArea(40, 9, [rowStart + 6, colStart, rowEnd + 6, colEnd])}}>
+            <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
           </View>
-          {chunk.length > 1 
-          ? <View style={{...gridPosition(6, 10, 0, 0, 2), flex: 1}}>
-            <Project favorite={chunk[1].favorite} projObj={chunk[1]} key={idx} projectName={chunk[1].projectName} projectID={chunk[1].projectID} />
-          </View>
-          : null}
-        </View>
       )
     })
   }
@@ -335,21 +317,20 @@ const Catalog = (props) => {
           } 
           toggleHandler={setShowAddAssetState}
         />
-        <Text>FAVORITES</Text>
-        <View style={{display: "flex", flexDirection: "column"}}>
+        <View style={{position: "relative", height: 500, marginTop: 10}}>
+          <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
           {renderFavorites()}
-        </View>
-        <Text>Projects</Text>
-        <View style={{display: "flex", flexDirection: "column"}}>
-          {renderProjects()}
-        </View>
-        <Text>AAs</Text>
-        <View style={{display: "flex", flexDirection: "column"}}>
-          {renderAAs()}
-        </View>
-        <Text>Stations</Text>
-        <View style={{display: "flex", flexDirection: "column"}}>
-          {renderStations()}
+          <Text style={{...gridArea(40, 9, [Math.ceil((filtered.filter(proj => proj.favorite).length / 2)) * 7 + 4, 1, Math.ceil((filtered.filter(proj => proj.favorite).length / 2) * 7 + 8), 8])}}>PROJECTS</Text>
+            {renderProjects()}
+          {/* <Text>AAs</Text>
+          <View style={{display: "flex", flexDirection: "column"}}>
+            {renderAAs()}
+          </View>
+          <Text>Stations</Text>
+          <View style={{display: "flex", flexDirection: "column"}}>
+            {renderStations()}
+          </View> */}
+
         </View>
           
       </ScrollView> : null}

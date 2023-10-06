@@ -61,7 +61,7 @@ const Modal = ({ visible, position, onClose, projectID, setEditing, editing, fav
 
 const Project = ({projectName, projectID, showProjectName = true, projObj, favorite}) => {
     const {projects, setProjects,setFiltered, setProjectID, orgCode,
-      userEmail, setOrgCode, setOrgs, setLicense, orgs} = useGlobalState()
+      userEmail, setOrgCode, setOrgs, setLicense, orgs, getProjectAAs, getProjectStations,} = useGlobalState()
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [editing, setEditing] = useState(false)
     const [newName, setNewName] = useState(projectName)
