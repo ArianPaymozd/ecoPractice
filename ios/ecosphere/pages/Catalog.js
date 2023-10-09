@@ -12,6 +12,7 @@ import AppStyles from "../sass/App.scss"
 import { useSpring, animated } from '@react-spring/native';
 import { gridPosition } from '../../styleMixins';
 import { gridArea } from '../helpers/layoutHelpers';
+import DropDownPicker from 'react-native-dropdown-picker';
 
 const Catalog = (props) => {
   const {
@@ -50,8 +51,13 @@ const Catalog = (props) => {
   } = useGlobalState();
   const [showModal, setShowModal] = useState(false)
   const [showText, setShowText] = useState(false)
-  const [showAddAssetState, setShowAddAssetState] = useState(false)
+  const [openDropdown, setOpenDropdown] = useState(false)
+  const [listView, setListView] = useState(false)
+  const [showAddAssetState, setShowAddAssetState] = useState("")
   const [newName, setNewName] = useState("")
+  const [newClient, setNewClient] = useState("")
+  const [newNumber, setNewNumber] = useState("")
+  const [sortState, setSortState] = useState("")
   const [projectSearch, setProjectSearch] = useState("")
   const [aaSearch, setAASearch] = useState("")
   const [stationSearch, setStationSearch] = useState("")
@@ -121,7 +127,7 @@ const Catalog = (props) => {
     for (const item of result) {
       newFiltered.push(item.item)
     }
-    setFiltered(name.length ? newFiltered : projects)
+    setFiltered(newFiltered)
     setProjectSearch(name)
   }
 
@@ -170,7 +176,6 @@ const Catalog = (props) => {
     const chunkSize = 2;
 
     const chunks = [];
-    const projects = filtered.filter(proj => !proj.favorite)
 
     for (let i = 0; i < projects.length; i += chunkSize) {
       const chunk = projects.slice(i, i + chunkSize);
@@ -179,13 +184,13 @@ const Catalog = (props) => {
 
     const favorites = filtered.filter(proj => proj.favorite)
 
-    return projects.map((project, idx) => {
-      let rowStart = (Math.ceil((idx + favorites.length) / 2) * 7) + Math.ceil((idx + favorites.length) / 2)
+    return filtered.map((project, idx) => {
+      const rowStart = listView ? idx * 6 + idx + 6 : (Math.floor((idx) / 2) * 7) + Math.floor((idx) / 2) + 6
       const colStart = idx % 2 === 0 ? 1 : 5
-      let rowEnd = (Math.ceil((idx + favorites.length) / 2) * 7 + 7) + Math.ceil((idx + favorites.length) / 2)
+      const rowEnd = listView ? rowStart + 6 : (Math.floor((idx) / 2) * 7 + 7) + Math.floor((idx) / 2) + 6
       const colEnd = idx % 2 === 0 ? 4 : 8
       return (
-          <View style={{...gridArea(40, 9, [rowStart + 6, colStart, rowEnd + 6, colEnd])}}>
+          <View key={idx} style={{...gridArea(40, 9, [rowStart, listView ? 1 : colStart, rowEnd, listView ? 8 : colEnd])}}>
             <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
           </View>
       )
@@ -280,47 +285,91 @@ const Catalog = (props) => {
     })
   }
 
+  const handleSort = async (sort) => {
+    const newList = filtered 
+    setSortState(sort)
+    switch (sort) {
+      case "name":
+        await newList.sort((a, b) => {
+          if (a.projectName < b.projectName) {
+            return -1
+          }
+          if (a.projectName > b.projectName) {
+            return 1
+          }
+          return 0
+        })
+        break;
+      case "client":
+        await newList.sort((a, b) => {
+          if (a.projectClient < b.projectClient) {
+            return -1
+          }
+          if (a.projectClient > b.projectClient) {
+            return 1
+          }
+          return 0
+        })
+        break;
+      case "number":
+        await newList.sort((a, b) => {
+          if (a.projectNumber < b.projectNumber) {
+            return -1
+          }
+          if (a.projectNumber > b.projectNumber) {
+            return 1
+          }
+          return 0
+        })
+        break;
+      default :
+      return
+    }
+    setFiltered(newList)
+  }
+
+
 
   useEffect(() => {
     fillProjects()
   }, [])
+
+
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
   return (
     <View style={{ height: deviceHeight, width: deviceWidth }}>
       {omnibarSelectionState === "projects" 
       ? <ScrollView style={styles.page}>
-        <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity>
-        {showCreatePage ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : null}
-        <TextInput placeholder="Search Project" style={{borderWidth: 1}} value={projectSearch} onChangeText={handleProjectSearch} />
-        <TextInput placeholder="Search AA" style={{borderWidth: 1}} value={aaSearch} onChangeText={handleAASearch} />
-        <TextInput placeholder="Search Station" style={{borderWidth: 1}} value={stationSearch} onChangeText={handleStationSearch} />
-        {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null}
+        {/* <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity> */}
+        {/* {showCreatePage ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : null} */}
+        <Button title="Close Search" onPress={() => {setFiltered(projects); setProjectSearch("")}} />
+        <TextInput onPressOut={() => {setFiltered([]); setProjectSearch("")}} onEndEditing={() => {setFiltered(projects); setProjectSearch("")}} placeholder="Search Project" style={{borderWidth: 1}} value={projectSearch} onChangeText={handleProjectSearch} />
+        {/* <TextInput placeholder="Search AA" style={{borderWidth: 1}} value={aaSearch} onChangeText={handleAASearch} />
+        <TextInput placeholder="Search Station" style={{borderWidth: 1}} value={stationSearch} onChangeText={handleStationSearch} /> */}
+        <DropDownPicker
+          open={openDropdown}
+          value={sortState}
+          items={[
+            {label: "Project Name", value: "name"},
+            {label: "Project Client", value: "client"},
+            {label: "Project Number", value: "number"},
+          ]}
+          setOpen={setOpenDropdown}
+          // setValue={setSortState}
+          onSelectItem={(item) => handleSort(item.value)}
+
+          theme="DARK"
+        />
+        <Button title={`${listView ? "list" : "grid"}`} onPress={() => setListView(prev => !prev)} />
+        {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
 
         
-        <AddProjAssets 
-          app='ecosnap'
-          display={
-            showAddAssetState === 'ecosnap' 
-            ? 'block'
-            : 'none'
-          } 
-          toggleHandler={setShowAddAssetState}
-        />
-        <AddProjAssets 
-          app='ecoscan'
-          display={
-            showAddAssetState === 'ecoscan' 
-            ? 'block'
-            : 'none'
-          } 
-          toggleHandler={setShowAddAssetState}
-        />
         <View style={{position: "relative", height: 500, marginTop: 10}}>
-          <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
-          {renderFavorites()}
-          <Text style={{...gridArea(40, 9, [Math.ceil((filtered.filter(proj => proj.favorite).length / 2)) * 7 + 4, 1, Math.ceil((filtered.filter(proj => proj.favorite).length / 2) * 7 + 8), 8])}}>PROJECTS</Text>
+          {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
+          {renderFavorites()} */}
+          <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>PROJECTS</Text>
             {renderProjects()}
           {/* <Text>AAs</Text>
           <View style={{display: "flex", flexDirection: "column"}}>
@@ -351,6 +400,38 @@ const Catalog = (props) => {
         <Button title="Org" onPress={() => setOmnibarSelectionState("org")} />
         <Button title="Alerts" onPress={() => setOmnibarSelectionState("alerts")} />
         <Button title="Settings" onPress={() => setOmnibarSelectionState("settings")} />
+      </View>
+      <View style={{ height: deviceHeight / 3, width: deviceWidth, position: 'absolute', bottom: showCreatePage ? 0 : -deviceHeight / 3, backgroundColor: 'gray' }}>
+        {showAddAssetState === "" ? <>
+          <Button title="Close" onPress={() => setShowCreatePage(false)} />
+          <Button title="New Project" onPress={() => setShowAddAssetState("ecosphere")} />
+          <Button title="New AA" onPress={() => setShowAddAssetState("ecoscan")} />
+          <Button title="New Station" onPress={() => setShowAddAssetState("ecosnap")} />
+        </> : <Button title="Back" onPress={() => setShowAddAssetState("")} />}
+        {showAddAssetState === "ecosphere" ? <>
+          <TextInput placeholder="Project Name" style={{borderWidth: 1}} value={newName} onChangeText={setNewName} />
+          <TextInput placeholder="Project Client" style={{borderWidth: 1}} value={newClient} onChangeText={setNewClient} />
+          <TextInput placeholder="Project Number" style={{borderWidth: 1}} value={newNumber} onChangeText={setNewNumber} />
+          <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber)} />
+        </> : null}
+        <AddProjAssets 
+          app='ecosnap'
+          display={
+            showAddAssetState === 'ecosnap' 
+            ? 'block'
+            : 'none'
+          } 
+          toggleHandler={setShowAddAssetState}
+        />
+        <AddProjAssets 
+          app='ecoscan'
+          display={
+            showAddAssetState === 'ecoscan' 
+            ? 'block'
+            : 'none'
+          } 
+          toggleHandler={setShowAddAssetState}
+        />
       </View>
     </View>
   )

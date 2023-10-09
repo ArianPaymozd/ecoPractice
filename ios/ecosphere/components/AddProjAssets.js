@@ -34,12 +34,10 @@ const AddProjAssets = (props) => {
             <View className='col-item-title'>
               {/* <span className='col-item-aaName'>AA1</span> */}
               <TextInput placeholder={`Add ${app === 'ecoscan' ? 'AA' : 'Station'}`} value={name} onChangeText={setName} />
-              <TouchableOpacity onPress={() => props.toggleHandler(null)}><Text>X</Text></TouchableOpacity>
             </View>
           </View>
           <View className='col-item-open'>
             <TouchableOpacity onPress={() => handleCreate()}><Text className='open-item'>Save asset for {app}</Text></TouchableOpacity>
-            <Text>+</Text>
           </View>
         </View>
       </View>

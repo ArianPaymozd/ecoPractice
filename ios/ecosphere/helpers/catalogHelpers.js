@@ -21,12 +21,14 @@ export const handleSearch = (search, setFiltered, filtered, projects) => {
     }
   };
 
-export const handleCreateProject = async (newProjectName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode) => {
+export const handleCreateProject = async (newProjectName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber) => {
     falsyObject.projectName = newProjectName
     falsyObject.projectID = [...Array(64)]
       .map(() => Math.floor(Math.random() * 16).toString(16))
       .join('');
     falsyObject.orgCode = orgCode
+    falsyObject.client = newClient
+    falsyObject.projectNumber = newNumber
       await createProject(falsyObject, orgCode)
       await createAAObject(falsyObject.projectID)
       await createStationObject(falsyObject.projectID)
