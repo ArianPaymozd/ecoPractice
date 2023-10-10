@@ -113,8 +113,7 @@ const Project = ({projectName, projectID, showProjectName = true, projObj, favor
         <Text>...</Text>
       </TouchableOpacity>
       <View style={styles.assetButtonContainer}>
-        <Button title="ecoScan" />
-        <Button title="ecoSnap" />
+        <Button title="Open" onPress={() => handleSelectedProject(projectID)} />
       </View>
     </View>
     )

@@ -2,7 +2,7 @@ import { createPredefinedPathsOnAWs } from "./awsHelpers";
 import { falsyAAObject, falsyObject } from "./falsyObjects";
 import { checkOrg, createAA, createAAObject, createDoc, createOrgInvite, createProject, createStation, createStationObject, getProjects } from "./fetchHelpers";
 
-export const fillProjects = async (setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, select=true,) => {
+export const fillProjects = async (setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, select=false,) => {
   await checkOrg(userEmail, setOrgCode, setOrgs)
     const projectsArr = await getProjects(orgCode)
     setProjects(projectsArr[0].projObj);

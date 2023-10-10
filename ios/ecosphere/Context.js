@@ -1,5 +1,6 @@
 import React, { useContext, useRef, useState } from 'react';
 import { getAAs, getDocs, getStations } from './helpers/fetchHelpers';
+import { Dimensions } from 'react-native';
 
 const GlobalContext = React.createContext();
 
@@ -29,11 +30,14 @@ export function ContextProvider({ children }) {
   const [projectDocs, setProjectDocs] = useState([])
   const [filteredDocs, setFilteredDocs] = useState([])
   const [projectID, setProjectID] = useState('')
-  const [selectedApp, setSelectedApp] = useState('ecosphere')
+  const [selectedApp, setSelectedApp] = useState('')
   const [firstName, setFirstName] = useState("")
   const [lastName, setLastName] = useState("")
   const [license, setLicense] = useState(false)
+  const [showAddAssetState, setShowAddAssetState] = useState("")
 
+  var deviceHeight = Dimensions.get('window').height;
+  var deviceWidth = Dimensions.get('window').width;
 
   const getProjectAAs = async (projectID) => {
     const aas = await getAAs(projectID)
@@ -80,6 +84,10 @@ const getProjectDocs = async (projectID) => {
         filteredAAs,
         filteredStations,
         filteredDocs,
+        deviceHeight,
+        deviceWidth,
+        showAddAssetState,
+        setShowAddAssetState,
         setFilteredDocs,
         setFilteredAAs,
         setFilteredStations,
