@@ -6,6 +6,7 @@ import { useState } from "react";
 import Fuse from "fuse.js"
 import Project from "../components/Project";
 import SubProject from "../components/SubProject"
+import Modal from "../components/Modal";
 
 const Projects = () => {
     const {
@@ -167,7 +168,7 @@ const Projects = () => {
 
 
   const projectPage = (
-    <>
+    <ScrollView>
       <Button title="Close Search" onPress={() => {setFiltered(projects); setProjectSearch("")}} />
       <TextInput onPressOut={() => {setFiltered([]); setProjectSearch("")}} onEndEditing={() => {setFiltered(projects); setProjectSearch("")}} placeholder="Search Project" style={{borderWidth: 1}} value={projectSearch} onChangeText={handleProjectSearch} />
       {/* <TextInput placeholder="Search AA" style={{borderWidth: 1}} value={aaSearch} onChangeText={handleAASearch} />
@@ -205,14 +206,13 @@ const Projects = () => {
         </View> */}
 
       </View>
-    </>
+    </ScrollView>
   )
 
 
 
   const appPage = (
     <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
-      <Button title="Back" onPress={() => setProjectID("")} />
       <View style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "blue"}}>
         <Text>ecoScan</Text>
         <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
@@ -228,6 +228,7 @@ const Projects = () => {
         <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
         <Button title={`Assets ${filteredAAs.length}`}/>
       </View>
+      <Button title="Back" onPress={() => setProjectID("")} />
     </View>
   )
 
@@ -236,8 +237,8 @@ const Projects = () => {
       case "ecoscan" :
         return (
           <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
-            <Button title="Back" onPress={() => setSelectedApp("")} />
             {renderAAs()}
+            <Button title="Back" onPress={() => setSelectedApp("")} />
           </View>
         )
       case "ecosnap":
@@ -269,14 +270,16 @@ const Projects = () => {
   }
 
   return (
-    <ScrollView style={styles.page}>
+    <View style={{...styles.page, height: deviceHeight, width: deviceWidth, position: "relative"}}>
+      <Modal 
+      />
       {/* <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
       <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity> */}
       {/* {showCreatePage ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : null} */}
       
 
       {renderProjectPage()}
-    </ScrollView>
+    </View>
 
   )
 }
@@ -298,7 +301,7 @@ const styles = StyleSheet.create({
   page: {
     overflow: "auto",
     flex: .9,
-    paddingTop: 40 
+    paddingTop: 40 ,
   },
   mainNav: {
     position: "relative",

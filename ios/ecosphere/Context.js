@@ -35,6 +35,8 @@ export function ContextProvider({ children }) {
   const [lastName, setLastName] = useState("")
   const [license, setLicense] = useState(false)
   const [showAddAssetState, setShowAddAssetState] = useState("")
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [modalProjectID, setModalProjectID] = useState("")
 
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
@@ -87,6 +89,10 @@ const getProjectDocs = async (projectID) => {
         deviceHeight,
         deviceWidth,
         showAddAssetState,
+        isModalVisible,
+        modalProjectID, 
+        setModalProjectID,
+        setIsModalVisible,
         setShowAddAssetState,
         setFilteredDocs,
         setFilteredAAs,

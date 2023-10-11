@@ -28,6 +28,7 @@ const CreatePage = () => {
   const [selectingAsset, setSelectingAsset] = useState(false)
   const [selectedProjectID, setSelectedProjectID] = useState("")
   const [stations, setStations] = useState([])
+  const [creatingFolder, setCreatingFolder] = useState(false)
   const [AAs, setAAs] = useState([])
   useEffect(() => {
     if (projectID.length) {
@@ -79,11 +80,17 @@ const CreatePage = () => {
 
   return (
     <View style={{ height: deviceHeight / 3, width: deviceWidth, position: 'absolute', bottom: showCreatePage ? 0 : -deviceHeight / 3, backgroundColor: 'gray' }}>
-      {showAddAssetState === "" ? <>
+      {showAddAssetState === "" & !creatingFolder ? <>
         <Button title="Close" onPress={() => setShowCreatePage(false)} />
         <Button title="New Project" onPress={() => setShowAddAssetState("ecosphere")} />
+        <Button title="New Folder" onPress={() => setCreatingFolder(true)} />
         <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} />
-      </> : <Button title="Back" onPress={() => setShowAddAssetState("")} />}
+      </> : creatingFolder ? null : <Button title="Back" onPress={() => setShowAddAssetState("")} />}
+      {showAddAssetState === "" & creatingFolder ? <>
+        <TextInput placeholder="Folder Name" style={{borderWidth: 1}} value={newName} onChangeText={setNewName} />
+        <Button title="Cancel" onPress={() => setCreatingFolder(false)} />
+        <Button title="Create Folder" />
+      </> : null}
       {showAddAssetState === "ecosphere" ? <>
         <TextInput placeholder="Project Name" style={{borderWidth: 1}} value={newName} onChangeText={setNewName} />
         <TextInput placeholder="Project Client" style={{borderWidth: 1}} value={newClient} onChangeText={setNewClient} />
