@@ -1,4 +1,4 @@
-
+import { gridArea } from '../helpers/layoutHelpers';
 // import PropagateLoader from 'react-spinners/PropagateLoader';
 import { useSpring, animated } from '@react-spring/native';
 
@@ -87,12 +87,9 @@ const LoadingScreen = (props) => {
   }, []);
 
   return (
-    <View style={{height: 1000}} className="loading-page">
-      <View style={{height: 1000}} className="loading-wrapper">
-        <View  style={{height: 1000}}>
-          <EAAnimation />
-        </View>
-        <View>{/* <PropagateLoader color={'#ffffff'} size={15} /> */}</View>
+    <View style={{flex: 1}}>
+      <View style={{...gridArea(844, 9, [300, 2, 544, 8])}}>
+        <EAAnimation />
       </View>
     </View>
   );

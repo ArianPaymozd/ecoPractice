@@ -1,10 +1,14 @@
 import { useState } from "react";
-import {Button, StyleSheet, Text, TextInput, View} from "react-native"
+import { 
+  Button, StyleSheet, Text, 
+  TextInput, View, TouchableOpacity 
+} from "react-native"
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useGlobalState } from "../Context";
 import { checkOrg } from "../helpers/fetchHelpers";
 import { loginUser } from "../helpers/loginHelpers";
-
+import { gridArea } from '../helpers/layoutHelpers';
+import LogoAnimation from '../animations/LogoAnimation';
 
 const LoginPage = (props) => {
   const [password, setPassword] = useState("")
@@ -39,36 +43,95 @@ const LoginPage = (props) => {
       }
     }
   }
+
   return (
-    <View>
-      <TextInput
-        style={styles.input}
-        onChangeText={setUserEmail}
-        placeholder="Email"
-        value={userEmail}
-      />
-      <TextInput
-        onChangeText={setPassword}
-        value={password}
-        placeholder="Password"
-        style={styles.input}
-      />
-      <Button
-      onPress={() => handleLogin()}
-        title="Press me"
-      />
-      {showError ? <Text>{errorMessage}</Text> : null}
+    <View style={{flex: 1}}>
+      <View style={{...gridArea(844, 9, [60, 2, 89, 7])}}>
+        <LogoAnimation />
+      </View>
+      <View style={{...gridArea(844, 9, [209, 1, 239, 8]), ...styles.welcome}}>
+        <Text style={{...styles.welcomeText}}>Welcome back!</Text>
+      </View>
+      <View style={{...gridArea(844, 9, [293, 1, 326, 8]), ...styles.inputBorder}}>
+        <TextInput
+          onChangeText={setUserEmail}
+          placeholder="Email Address"
+          value={userEmail}
+          style={styles.inputText}
+          placeholderTextColor={styles.placeInputText.color}
+          placeholderStyle={styles.placeInputText}
+        />
+      </View>
+      <View style={{...gridArea(844, 9, [366, 1, 399, 8]), ...styles.inputBorder}}>
+        <TextInput
+          onChangeText={setPassword}
+          placeholder="Password"
+          value={password}
+          style={styles.inputText}
+          placeholderTextColor={styles.placeInputText.color}
+          placeholderStyle={styles.placeInputText}
+        />
+      </View>
+      <View style={{...gridArea(844, 9, [411, 1, 429, 8])}}>
+        {showError ? <Text>{errorMessage}</Text> : null}
+      </View>
+      <View style={{...gridArea(844, 9, [608, 1, 666, 8])}}>
+        <TouchableOpacity style={styles.logInBtn}>
+          <Text style={styles.logInText}>Log In</Text>
+        </TouchableOpacity>
+        {/* <Button
+          onPress={() => handleLogin()}
+          title="Log In"
+        /> */}
+      </View>
+      <View style={{...gridArea(844, 9, [690, 1, 708, 8]), flexDirection: 'row', justifyContent: 'center'}}>
+        <Text>
+          <Text style={styles.resetPassPrompt}>Having trouble logging in? </Text>
+          <Text style={styles.resetPassBtn}>Reset Password</Text>
+        </Text>
+      </View>
     </View>
   )
 };
 
 const styles = StyleSheet.create({
-  input: {
-    height: 40,
-    margin: 50,
-    borderWidth: 1,
-    padding: 10,
+  welcomeText: {
+    color: '#F1F1F1',
+    fontSize: 20,
+    fontFamily: 'Poppins-Regular'
   },
+  inputText: {
+    color: '#F1F1F1',
+    fontSize: 14,
+    fontFamily: 'Poppins-Regular'
+  },
+  placeInputText: {
+    color: '#9A9A9A',
+  },
+  inputBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: '#9A9A9A'
+  },
+  logInBtn: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#76B1CC',
+    height: '100%',
+    borderRadius: 50
+  },
+  logInText: {
+    color: '#F1F1F1',
+    fontWeight: 'bold'
+  },
+  resetPassPrompt: {
+    color: '#CCCCCC'
+  },
+  resetPassBtn: {
+    color: '#85C7E6',
+    fontWeight: 'bold'
+  }
 });
+
 
 export default LoginPage;
