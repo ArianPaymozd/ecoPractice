@@ -21,6 +21,7 @@ const LoadingScreen = (props) => {
     return userToken;
   };
   const handleLoad = async () => {
+    // await AsyncStorage.clear()
     AsyncStorage.getAllKeys((err, keys) => {
       AsyncStorage.multiGet(keys, (error, stores) => {
         stores.map((result, i, store) => {

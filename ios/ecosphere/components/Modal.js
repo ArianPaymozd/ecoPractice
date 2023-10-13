@@ -6,7 +6,7 @@ import { editAA, editProject, favoriteProject } from "../helpers/fetchHelpers";
 import { gridArea } from "../helpers/layoutHelpers";
 import { useState } from "react";
 
-const Modal = ({ app }) => {
+const Modal = ({ app = "ecosphere" }) => {
     const { filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, setProjectID, getProjectAAs, getProjectStations, userEmail, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible} = useGlobalState()
     if (!isModalVisible) return null;
     const [deleting, setDeleting] = useState(false)

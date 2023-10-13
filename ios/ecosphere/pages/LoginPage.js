@@ -9,15 +9,25 @@ import { checkOrg } from "../helpers/fetchHelpers";
 import { loginUser } from "../helpers/loginHelpers";
 import { gridArea } from '../helpers/layoutHelpers';
 import LogoAnimation from '../animations/LogoAnimation';
+import PasswordReset from "../components/PasswordReset";
+import TransferRequest from "../components/TransferRequest";
+import AccountDisabled from "../components/AccountDisabled";
+import BufferScreen from "../components/BufferScreen";
 
 const LoginPage = (props) => {
   const [password, setPassword] = useState("")
   const [showError, setShowError] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [resetingPassword, setResetingPassword] = useState(false)
+  const [hasRequest, setHasRequest] = useState(false)
+  const [accountDisabled, setAccountDisabled] = useState(false);
+  const [buffering, setBuffering] = useState(false);
+  const [hidePass, setHidePass] = useState(true)
   const {setOrgCode, setOrgs, setFirstName, setLastName, setAuthState, setPageState, userEmail, setUserEmail} = useGlobalState()
 
   const handleLogin = async () => {
-    // await AsyncStorage.clear()
+    await AsyncStorage.clear()
+    setBuffering(true)
     const authData =  await loginUser({
       userEmail: userEmail.toLowerCase(),
       password: password,
@@ -27,6 +37,7 @@ const LoginPage = (props) => {
     //   setErrorMessage('Please Confirm Your Email')
     // }
     if (showError) {
+      setBuffering(false)
       setErrorMessage(authData.message)
     } else {
       setAuthState(authData.auth);
@@ -42,6 +53,7 @@ const LoginPage = (props) => {
         }
       }
     }
+    setBuffering(false)
   }
 
   return (
@@ -66,17 +78,22 @@ const LoginPage = (props) => {
         <TextInput
           onChangeText={setPassword}
           placeholder="Password"
+          secureTextEntry={hidePass}
           value={password}
           style={styles.inputText}
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={styles.placeInputText}
+        />
+        <Button
+          title={hidePass ? "show pass" : "hide pass"}
+          onPress={() => setHidePass(prev => !prev)}
         />
       </View>
       <View style={{...gridArea(844, 9, [411, 1, 429, 8])}}>
         {showError ? <Text>{errorMessage}</Text> : null}
       </View>
       <View style={{...gridArea(844, 9, [608, 1, 666, 8])}}>
-        <TouchableOpacity style={styles.logInBtn}>
+        <TouchableOpacity onPress={() => handleLogin()} style={styles.logInBtn}>
           <Text style={styles.logInText}>Log In</Text>
         </TouchableOpacity>
         {/* <Button
@@ -87,9 +104,13 @@ const LoginPage = (props) => {
       <View style={{...gridArea(844, 9, [690, 1, 708, 8]), flexDirection: 'row', justifyContent: 'center'}}>
         <Text>
           <Text style={styles.resetPassPrompt}>Having trouble logging in? </Text>
-          <Text style={styles.resetPassBtn}>Reset Password</Text>
+          <TouchableOpacity onPress={() => setResetingPassword(true)} ><Text style={styles.resetPassBtn}>Reset Password</Text></TouchableOpacity>
         </Text>
       </View>
+      <PasswordReset visible={resetingPassword} setVisible={setResetingPassword} />
+      <TransferRequest  visible={hasRequest} setVisible={setHasRequest}  />
+      <AccountDisabled visible={accountDisabled} setVisible={setAccountDisabled} />
+      <BufferScreen visible={buffering} />
     </View>
   )
 };
