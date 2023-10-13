@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { useGlobalState } from '../Context';
-import { Dimensions, Settings, View } from 'react-native';
+import { Dimensions, View } from 'react-native';
 import { checkOrg, getProjects } from '../helpers/fetchHelpers';
 import Fuse from "fuse.js"
 import Projects from '../catalogPages/Projects';
 import OrgSettings from '../catalogPages/OrgSettings';
 import Alerts from '../catalogPages/Alerts';
 import CreatePage from '../catalogPages/CreatePage';
+import Settings from '../catalogPages/Settings';
 import MainNav from '../components/MainNav';
+import { gridArea } from '../helpers/layoutHelpers';
 
 const Catalog = (props) => {
   const {
@@ -152,8 +154,8 @@ const Catalog = (props) => {
   return (
     <View style={{ height: deviceHeight, width: deviceWidth }}>
       {renderPage()}
-      <MainNav setOmnibarSelectionState={setOmnibarSelectionState} />
       {showCreatePage ? <CreatePage /> : null}
+      <MainNav setOmnibarSelectionState={setOmnibarSelectionState} />
     </View>
   )
 };
