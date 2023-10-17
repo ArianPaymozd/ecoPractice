@@ -1,11 +1,163 @@
-import { Text, View } from "react-native"
-
+import { Button, Text, TextInput, View } from "react-native"
+import { useGlobalState } from "../Context"
+import {gridArea} from "../helpers/layoutHelpers"
+import DropDownPicker from "react-native-dropdown-picker"
+import { useEffect, useState } from "react"
 const OrgSettings = () => {
-    return (
-        <View>
-            <Text>
+    const {deviceHeight, deviceWidth, orgs, orgCode, setOrgCode} = useGlobalState()
+    const [openDropdown, setOpenDropdown] = useState(false)
+    const [showLicensePage, setShowLicensePage] = useState(false)
+    const [dropdownItems, setDropdownItems] = useState([])
+    const [selectedApp, setSelectedApp] = useState("")
+    const [cancelingSub, setCancelingSub] = useState(false)
+    const [canceledSub, setCanceledSub] = useState(false)
+    const [showInvite, setShowInvite] = useState(false)
+    const [showLeave, setShowLeave] = useState(false)
+    const [showTransfer, setShowTransfer] = useState(false)
+    const [org, setOrg] = useState(orgs.filter(org => org.orgCode === orgCode)[0])
+    useEffect(() => {
+        const items = orgs.map(org => {
+            return {label: org.orgName, value: org.orgCode}
+        })
+        console.log(items)
+        setDropdownItems(items)
+    }, [])
 
-            </Text>
+    useEffect(() => {
+        const org = orgs.filter(org => org.orgCode === orgCode)[0]
+        setOrg(org)
+    }, [orgCode])
+
+    const mainPage = (
+        <>
+            <View style={{display: "flex", flexDirection: "row", justifyContent: "space-between"}}>
+                <Text>Organization</Text>
+                <View style={{display: "flex", flexDirection: "row", justifyContent: "center"}}>
+                    <Button title="invite" onPress={() => setShowInvite(true)} />
+                    <Button title="transfer" onPress={() => setShowTransfer(true)} />
+                    <Button title="leave" onPress={() => setShowLeave(true)} />
+                </View>
+            </View>
+            {dropdownItems.length ? <DropDownPicker
+                open={openDropdown}
+                value={orgs.filter(org => org.orgCode === orgCode)[0].orgName}
+                items={dropdownItems}
+                setOpen={setOpenDropdown}
+                // setValue={setSortState}
+                onSelectItem={(item) => setOrgCode(item.value)}
+
+                theme="DARK"
+            /> : null}
+            <View style={{...gridArea(40, 9, [8, 1, 10, 8]), display: "flex", flexDirection: "row"}} >
+                <Button title="Buy Licenses" style={{width: "50%"}} />
+                <Button title="Update Payment" style={{width: "50%"}} />
+            </View>
+            <View style={{...gridArea(40, 9, [10, 1, 18, 4]), backgroundColor: "blue"}}>
+                <Text>ecoScan</Text>
+                <Button title="quantity" onPress={() => {setSelectedApp("ecoScan"); setShowLicensePage(true)}} />
+            </View>
+            <View style={{...gridArea(40, 9, [10, 5, 18, 8]), backgroundColor: "blue"}}>
+                <Text>ecoSnap</Text>
+                <Button title="quantity" onPress={() => {setSelectedApp("ecoSnap"); setShowLicensePage(true)}} />
+            </View>
+            <View style={{...gridArea(40, 9, [19, 1, 27, 4]), backgroundColor: "blue"}}>
+                <Text>ecoDocs</Text>
+                <Button title="quantity" onPress={() => {setSelectedApp("ecoDocs"); setShowLicensePage(true)}} />
+            </View>
+            {showInvite || showLeave ? <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
+                </View> : null}
+            {showInvite 
+            ? <View style={{backgroundColor: "black", ...gridArea(40, 9, [27, 0, 40, 9])}}>
+                <Button title="X" onPress={() => setShowInvite(false)} />
+                <Text style={{color: "white"}}>Organization Invite</Text>
+                <Text style={{color: "white"}}>Email Address</Text>
+                <TextInput style={{color: "white", borderWidth: 1, borderColor: "white"}} placeholderTextColor="white" placeholder="Enter email address" />
+                <View style={{display: "flex", flexDirection: "row"}}>
+                    <Button title="Cancel" onPress={() => setShowInvite(false)} />
+                    <Button title="Invite" onPress={() => setShowInvite(false)} />
+                </View>
+            </View>
+            : null}
+            {showLeave 
+            ? <View style={{backgroundColor: "black", ...gridArea(40, 9, [15, 1, 25, 8])}}>
+                <Button title="X" onPress={() => setShowLeave(false)} />
+                <Text style={{color: "white"}}>Leave Organization</Text>
+                <Text style={{color: "white"}}>
+                    Are you sure you want to leave your organization? You will need to be invited to regain access to your organization’s contents.
+                </Text>
+                <View style={{display: "flex", flexDirection: "row"}}>
+                    <Button title="Cancel" onPress={() => setShowLeave(false)} />
+                    <Button title="Leave" onPress={() => setShowLeave(false)} />
+                </View>
+            </View>
+            : null}
+            {showTransfer 
+            ? <View style={{backgroundColor: "black", ...gridArea(40, 9, [15, 1, 25, 8])}}>
+                <Button title="X" onPress={() => setShowTransfer(false)} />
+                <Text style={{color: "white"}}>Transfer Request</Text>
+                <Text style={{color: "white"}}>
+                    Requesting a transfer will notify the current organization owner of your request to take ownership of ecoAnalytics. 
+                 </Text>
+                <Text style={{color: "white"}}>
+                    Organization owners will have 1 week to respond to your request before it is automatically accepted.
+                </Text>
+                <Text style={{color: "white"}}>
+                    While a request is active, no other administrators can send a transfer request for ecoAnalytics.
+                </Text>
+                <View style={{display: "flex", flexDirection: "row"}}>
+                    <Button title="Cancel" onPress={() => setShowTransfer(false)} />
+                    <Button title="Send Request" onPress={() => setShowTransfer(false)} />
+                </View>
+            </View>
+            : null}
+        </>
+    )
+
+    const licensePage = (
+        <>
+            <Button title="back" onPress={() => setShowLicensePage(false)} />
+            <Text>{selectedApp}</Text>
+            {org.userList && org.userList.map((user, idx) => {
+                const rowStart = 5 + (idx * 3) + 3 + (idx )
+                const colStart = 1
+                const rowEnd = rowStart + 3
+                const colEnd = 8
+                return (
+                    <View style={{...gridArea(40, 9, [rowStart, colStart, rowEnd, colEnd]), display: "flex", flexDirection: "row"}}>
+                        <Text>{user}</Text>
+                        <Button title={org.assignedUsers.includes(user) ? "assigned" : "unassigned"} />
+                    </View>
+                )
+            })}
+            {canceledSub || cancelingSub ? <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
+                </View> : null}
+            {cancelingSub 
+            ?   <View style={{...gridArea(40, 9, [15, 1, 25, 8]), backgroundColor: "black", }}>
+                <Text style={{color: "white"}}>
+                    Are you sure you want to cancel your subscription for ecoScan? You will lose access to ecoScan’s features. If you cancel your subcription now, you will continue to have access to ecoScan until 10/25/24.
+                </Text>
+                <Button title="Keep Plan" onPress={() => setCancelingSub(false)} />
+                <Button title="Cancel Subscription" onPress={() => {setCancelingSub(false); setCanceledSub(true)}} />
+            </View>
+            : null}
+            {canceledSub 
+            ?   <View style={{...gridArea(40, 9, [15, 1, 25, 8]), backgroundColor: "black", }}>
+                <Text style={{color: "white"}}>
+                    Your subscription for ecoScan has been cancelled and you will no longer be billed. You will continue to have access to ecoScan until the end of your current billing cycle on: 10/25/24.
+                </Text>
+                <Button title="Return" onPress={() => setCanceledSub(false)} />
+            </View>
+            : null}
+            <View style={{...gridArea(40, 9, [35, 1, 37, 8])}}>
+                <Button title="Cancel Subscription" onPress={() => setCancelingSub(true)} />
+            </View>
+            
+        </>
+    )
+
+    return (
+        <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "gray", paddingTop: 50, position: "relative", zIndex: 2}}>
+            {showLicensePage ? licensePage : mainPage}
         </View>
     )
 }

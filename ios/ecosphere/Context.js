@@ -11,7 +11,7 @@ export function useGlobalState() {
 export function ContextProvider({ children }) {
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [confirmPassword,setConfirmPassword] = useState('');
   const [userEmail, setUserEmail] = useState('');
   const userEmailRef = useRef(null);
   userEmailRef.current = userEmail;

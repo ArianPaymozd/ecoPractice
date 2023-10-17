@@ -28,7 +28,7 @@ const Projects = () => {
   
     const [openDropdown, setOpenDropdown] = useState(false)
     const [listView, setListView] = useState(false)
-  
+    const [searching, setSearching] = useState(false)
     const [sortState, setSortState] = useState("")
     const [projectSearch, setProjectSearch] = useState("")
     const fuseOptions = {
@@ -169,11 +169,13 @@ const Projects = () => {
 
   const projectPage = (
     <ScrollView>
-      <Button title="Close Search" onPress={() => {setFiltered(projects); setProjectSearch("")}} />
-      <TextInput onPressOut={() => {setFiltered([]); setProjectSearch("")}} onEndEditing={() => {setFiltered(projects); setProjectSearch("")}} placeholder="Search Project" style={{borderWidth: 1}} value={projectSearch} onChangeText={handleProjectSearch} />
+      <Text>Projets</Text>
+      {!searching ? <Button title="Search" onPress={() => {setFiltered([]); setProjectSearch(""); setSearching(true)}} /> : null}
+      {searching ? <><Button title="Close Search" onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}} />
+      <TextInput placeholder="Search Project" style={{borderWidth: 1}} value={projectSearch} onChangeText={handleProjectSearch} /></> : null}
       {/* <TextInput placeholder="Search AA" style={{borderWidth: 1}} value={aaSearch} onChangeText={handleAASearch} />
       <TextInput placeholder="Search Station" style={{borderWidth: 1}} value={stationSearch} onChangeText={handleStationSearch} /> */}
-      <DropDownPicker
+      {!searching ? <DropDownPicker
         open={openDropdown}
         value={sortState}
         items={[
@@ -186,15 +188,14 @@ const Projects = () => {
         onSelectItem={(item) => handleSort(item.value)}
 
         theme="DARK"
-      />
-      <Button title={`${listView ? "list" : "grid"}`} onPress={() => setListView(prev => !prev)} />
+      /> : null}
+      {filtered.length ? <Button title={`${listView ? "list" : "grid"}`} onPress={() => setListView(prev => !prev)} /> : null}
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
 
       
       <View style={{position: "relative", height: 500, marginTop: 10}}>
         {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
-        <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>PROJECTS</Text>
           {renderProjects()}
         {/* <Text>AAs</Text>
         <View style={{display: "flex", flexDirection: "column"}}>
