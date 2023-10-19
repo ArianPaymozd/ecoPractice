@@ -3,8 +3,9 @@ import { useGlobalState } from "../Context"
 import {gridArea} from "../helpers/layoutHelpers"
 import DropDownPicker from "react-native-dropdown-picker"
 import { useEffect, useState } from "react"
+import AsyncStorage from "@react-native-async-storage/async-storage"
 const OrgSettings = () => {
-    const {deviceHeight, deviceWidth, orgs, orgCode, setOrgCode} = useGlobalState()
+    const {deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, userEmail} = useGlobalState()
     const [openDropdown, setOpenDropdown] = useState(false)
     const [showLicensePage, setShowLicensePage] = useState(false)
     const [dropdownItems, setDropdownItems] = useState([])
@@ -15,6 +16,7 @@ const OrgSettings = () => {
     const [showLeave, setShowLeave] = useState(false)
     const [showTransfer, setShowTransfer] = useState(false)
     const [org, setOrg] = useState(orgs.filter(org => org.orgCode === orgCode)[0])
+    const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
     useEffect(() => {
         const items = orgs.map(org => {
             return {label: org.orgName, value: org.orgCode}
@@ -22,11 +24,27 @@ const OrgSettings = () => {
         console.log(items)
         setDropdownItems(items)
     }, [])
+    
 
     useEffect(() => {
         const org = orgs.filter(org => org.orgCode === orgCode)[0]
         setOrg(org)
     }, [orgCode])
+
+    const handleTransfer = async () => {
+      await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/request-transfer`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          orgCode: orgCode,
+          userEmail: userEmail,
+        }),
+      })
+      setShowTransfer(false)
+    }
 
     const mainPage = (
         <>
@@ -106,7 +124,7 @@ const OrgSettings = () => {
                 </Text>
                 <View style={{display: "flex", flexDirection: "row"}}>
                     <Button title="Cancel" onPress={() => setShowTransfer(false)} />
-                    <Button title="Send Request" onPress={() => setShowTransfer(false)} />
+                    <Button title="Send Request" onPress={() => handleTransfer()} />
                 </View>
             </View>
             : null}

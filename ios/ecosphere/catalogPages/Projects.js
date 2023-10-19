@@ -131,7 +131,7 @@ const Projects = () => {
       const rowEnd = listView ? rowStart + 6 : (Math.floor((idx) / 2) * 7 + 7) + Math.floor((idx) / 2) + 6
       const colEnd = idx % 2 === 0 ? 4 : 8
       return (
-        <View style={{...gridArea(40, 9, [rowStart, listView ? 1 : colStart, rowEnd, listView ? 8 : colEnd])}}>
+        <View key={idx} style={{...gridArea(40, 9, [rowStart, listView ? 1 : colStart, rowEnd, listView ? 8 : colEnd])}}>
           <SubProject key={idx} subProjectID={aa.aaID} idx={idx} subProjectName={aa.aaName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={aa.confinedState ? "Confined" : "Non-Confined"} date={aa.date} app="ecoscan" />
         </View>
       )
@@ -159,7 +159,7 @@ const Projects = () => {
       const rowEnd = listView ? rowStart + 6 : (Math.floor((idx) / 2) * 7 + 7) + Math.floor((idx) / 2) + 6
       const colEnd = idx % 2 === 0 ? 4 : 8
       return (
-        <View style={{...gridArea(40, 9, [rowStart, listView ? 1 : colStart, rowEnd, listView ? 8 : colEnd])}}>
+        <View key={idx} style={{...gridArea(40, 9, [rowStart, listView ? 1 : colStart, rowEnd, listView ? 8 : colEnd])}}>
           <SubProject key={idx} subProjectID={station.stationID} idx={idx} subProjectName={station.stationName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={`(${station.coordinates.length ? station.coordinates[0] : ''}), (${station.coordinates.length ? station.coordinates[1] : ''})`} date={displayDate} app="ecosnap" />
         </View>
       )
@@ -229,6 +229,7 @@ const Projects = () => {
         <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
         <Button title={`Assets ${filteredAAs.length}`}/>
       </View>
+
       <Button title="Back" onPress={() => setProjectID("")} />
     </View>
   )

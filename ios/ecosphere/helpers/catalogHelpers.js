@@ -27,7 +27,7 @@ export const handleCreateProject = async (newProjectName, setShowCreatePage, set
       .map(() => Math.floor(Math.random() * 16).toString(16))
       .join('');
     falsyObject.orgCode = orgCode
-    falsyObject.client = newClient
+    falsyObject.projectClient = newClient
     falsyObject.projectNumber = newNumber
       await createProject(falsyObject, orgCode)
       await createAAObject(falsyObject.projectID)
@@ -56,9 +56,9 @@ export const handleCreateAA = async (aaName, projectID, setShowCreatePage, getPr
       .map(() => Math.floor(Math.random() * 16).toString(16))
       .join('');
     falsyAAObject.aaName = aaName
-    const aaID = await createAA(falsyAAObject, projectID)
-    createPredefinedPathsOnAWs(projectID, aaID);
-    setShowCreatePage(null);
+    await createAA(falsyAAObject, projectID)
+    // createPredefinedPathsOnAWs(projectID, aaID);
+    setShowCreatePage("");
     getProjectAAs(projectID)
     setSelectedApp('ecosphere')
 }
@@ -68,7 +68,7 @@ export const handleCreateStation = async (stationName, projectID, setShowCreateP
       .map(() => Math.floor(Math.random() * 16).toString(16))
       .join('');
     await createStation(projectID, ID,  stationName, projectName)
-    setShowCreatePage(null);
+    setShowCreatePage("");
     getProjectStations(projectID)
     setSelectedApp('ecosphere')
 }
@@ -76,7 +76,7 @@ export const handleCreateStation = async (stationName, projectID, setShowCreateP
 
 export const handleCreateDoc = async (docName, projectID, setShowCreatePage, getProjectDocs, setSelectedApp) => {
   await createDoc(projectID, docName)
-  setShowCreatePage(null);
+  setShowCreatePage("");
   getProjectDocs(projectID)
   setSelectedApp('ecosphere')
 }
