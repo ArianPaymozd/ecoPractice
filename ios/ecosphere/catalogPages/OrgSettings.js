@@ -15,6 +15,7 @@ const OrgSettings = () => {
     const [showInvite, setShowInvite] = useState(false)
     const [showLeave, setShowLeave] = useState(false)
     const [showTransfer, setShowTransfer] = useState(false)
+    const [inviteRecipient, setInviteRecipient] = useState("")
     const [org, setOrg] = useState(orgs.filter(org => org.orgCode === orgCode)[0])
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
     useEffect(() => {
@@ -33,7 +34,7 @@ const OrgSettings = () => {
 
     const handleTransfer = async () => {
       await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/request-transfer`, {
-        method: 'PUT',
+        method: 'POST',
         headers: {
           'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
           'Content-Type': 'application/json',
@@ -45,6 +46,37 @@ const OrgSettings = () => {
       })
       setShowTransfer(false)
     }
+
+
+    const handleInvite = async () => {
+        await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/invite`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            orgCode: orgCode,
+            userEmail: inviteRecipient,
+          }),
+        })
+        setShowInvite(false)
+      }
+
+    const handleLeave = async () => {
+        await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/leave`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            orgCode: orgCode,
+            userEmail: userEmail,
+          }),
+        })
+        setShowLeave(false)
+      }
 
     const mainPage = (
         <>
@@ -82,36 +114,33 @@ const OrgSettings = () => {
                 <Text>ecoDocs</Text>
                 <Button title="quantity" onPress={() => {setSelectedApp("ecoDocs"); setShowLicensePage(true)}} />
             </View>
-            {showInvite || showLeave ? <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
+            {showInvite || showLeave || showLeave ? <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
                 </View> : null}
             {showInvite 
             ? <View style={{backgroundColor: "black", ...gridArea(40, 9, [27, 0, 40, 9])}}>
-                <Button title="X" onPress={() => setShowInvite(false)} />
                 <Text style={{color: "white"}}>Organization Invite</Text>
                 <Text style={{color: "white"}}>Email Address</Text>
-                <TextInput style={{color: "white", borderWidth: 1, borderColor: "white"}} placeholderTextColor="white" placeholder="Enter email address" />
+                <TextInput style={{color: "white", borderWidth: 1, borderColor: "white"}} value={inviteRecipient} onChangeText={setInviteRecipient} placeholderTextColor="white" placeholder="Enter email address" />
                 <View style={{display: "flex", flexDirection: "row"}}>
                     <Button title="Cancel" onPress={() => setShowInvite(false)} />
-                    <Button title="Invite" onPress={() => setShowInvite(false)} />
+                    <Button title="Invite" onPress={() => handleInvite()} />
                 </View>
             </View>
             : null}
             {showLeave 
             ? <View style={{backgroundColor: "black", ...gridArea(40, 9, [15, 1, 25, 8])}}>
-                <Button title="X" onPress={() => setShowLeave(false)} />
                 <Text style={{color: "white"}}>Leave Organization</Text>
                 <Text style={{color: "white"}}>
                     Are you sure you want to leave your organization? You will need to be invited to regain access to your organization’s contents.
                 </Text>
                 <View style={{display: "flex", flexDirection: "row"}}>
                     <Button title="Cancel" onPress={() => setShowLeave(false)} />
-                    <Button title="Leave" onPress={() => setShowLeave(false)} />
+                    <Button title="Leave" onPress={() => handleLeave()} />
                 </View>
             </View>
             : null}
             {showTransfer 
             ? <View style={{backgroundColor: "black", ...gridArea(40, 9, [15, 1, 25, 8])}}>
-                <Button title="X" onPress={() => setShowTransfer(false)} />
                 <Text style={{color: "white"}}>Transfer Request</Text>
                 <Text style={{color: "white"}}>
                     Requesting a transfer will notify the current organization owner of your request to take ownership of ecoAnalytics. 

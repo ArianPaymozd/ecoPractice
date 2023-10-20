@@ -2,16 +2,32 @@ import { Button, ScrollView, Text, TextInput, View } from "react-native"
 import { useGlobalState } from "../Context"
 import User from "../components/User"
 import { gridArea } from "../helpers/layoutHelpers";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import * as DocumentPicker from 'expo-document-picker';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const Settings = () => {
-    const {deviceHeight, deviceWidth, orgs, setOrgCode, setPageState} = useGlobalState()
+    const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
+    const {deviceHeight, deviceWidth, orgs, setOrgCode, setPageState, userEmail, firstName, lastName} = useGlobalState()
     const [selectedSetting, setSelectedSetting] = useState("")
+    const [password, setPassword] = useState("")
+    const [confirmPassword, setConfirmPassword] = useState("")
+    const [newPassword, setNewPassword] = useState("")
     const [hideOldPass, setHideOldPass] = useState(true)
     const [hideNewPass, setHideNewPass] = useState(true)
     const [hideConfirmPass, setHideConfirmPass] = useState(true)
+    const [newFirstName, setNewFirstName] = useState("")
+    const [newLastName, setNewLastName] = useState("")
+
+    useEffect(() => {
+        setNewFirstName(firstName)
+        setNewLastName(lastName)
+    }, [])
+
+    const handleLogout = async () => {
+        await AsyncStorage.clear()
+        setPageState(0)
+    }
 
 
     const handleDocumentSelection = async () => {
@@ -21,6 +37,76 @@ const Settings = () => {
         console.warn(err);
         }
     };
+
+    const handleUpdatePassword = async () => {
+        if (newPassword !== confirmPassword) return
+        await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/password`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            userEmail,
+            password,
+            newPassword
+          }),
+        })
+    }
+
+
+    const handleUpdateUser = async () => {
+        await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            userEmail,
+            firstName: newFirstName,
+            lastName: newLastName
+          }),
+        })
+        setSelectedSetting("")
+    }
+
+
+
+    const handleDisableUser = async () => {
+        await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/disable`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            userEmail,
+            password
+          }),
+        })
+        setSelectedSetting("")
+        setPassword("")
+        await handleLogout()
+    }
+
+
+    const handleDeleteUser = async () => {
+        await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/delete`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            userEmail,
+            password
+          }),
+        })
+        setSelectedSetting("")
+        setPassword("")
+        await handleLogout()
+    }
     
     const renderSetting = () => {
         switch (selectedSetting) {
@@ -31,12 +117,16 @@ const Settings = () => {
                 <Button title="Change Picture" onPress={() => handleDocumentSelection()} />
                 <TextInput
                     placeholder="First Name" 
+                    value={newFirstName}
+                    onChangeText={setNewFirstName}
                 />
                 <TextInput
                     placeholder="Last Name" 
+                    value={newLastName}
+                    onChangeText={setNewLastName}
                 />
                 <Button title="Cancel" onPress={() => setSelectedSetting("")} />
-                <Button title="Save" onPress={() => setSelectedSetting("")} />
+                <Button title="Save" onPress={() => handleUpdateUser()} />
 
                 </View>
             )
@@ -69,6 +159,8 @@ const Settings = () => {
                         <TextInput
                             placeholder="Enter old password" 
                             secureTextEntry={hideOldPass}
+                            value={password}
+                            onChangeText={setPassword}
                         />
                         <Button
                         title={hideOldPass ? "show pass" : "hide pass"}
@@ -78,6 +170,8 @@ const Settings = () => {
                         <TextInput
                             placeholder="Enter new password" 
                             secureTextEntry={hideNewPass}
+                            value={newPassword}
+                            onChangeText={setNewPassword}
                         />
                         <Button
                         title={hideNewPass ? "show pass" : "hide pass"}
@@ -87,11 +181,14 @@ const Settings = () => {
                         <TextInput
                             placeholder="Re-enter password" 
                             secureTextEntry={hideConfirmPass}
+                            value={confirmPassword}
+                            onChangeText={setConfirmPassword}
                         />
                         <Button
                         title={hideConfirmPass ? "show pass" : "hide pass"}
                         onPress={() => setHideConfirmPass(prev => !prev)}
                         />
+                        <Button title="Save" onPress={() => handleUpdatePassword()} />
                     </View>
                 )
             case "disable" :
@@ -108,8 +205,8 @@ const Settings = () => {
                             title={hideConfirmPass ? "show pass" : "hide pass"}
                             onPress={() => setHideConfirmPass(prev => !prev)}
                         />
-                        <Button title="Cancel" onPress={() => setSelectedSetting("")} />
-                        <Button title="Disable" onPress={() => setSelectedSetting("")} />
+                        <Button title="Cancel" onPress={() => {setSelectedSetting(""); setPassword("")}} />
+                        <Button title="Disable" onPress={() => handleDisableUser()} />
                     </View>
                 )
             case "delete" :
@@ -126,8 +223,8 @@ const Settings = () => {
                             title={hideConfirmPass ? "show pass" : "hide pass"}
                             onPress={() => setHideConfirmPass(prev => !prev)}
                         />
-                        <Button title="Cancel" onPress={() => setSelectedSetting("")} />
-                        <Button title="Delete" onPress={() => setSelectedSetting("")} />
+                        <Button title="Cancel" onPress={() => {setSelectedSetting(""); setPassword("")}} />
+                        <Button title="Delete" onPress={() => handleDeleteUser()} />
                     </View>
                 )
             case "tos" :
@@ -377,10 +474,6 @@ const Settings = () => {
         }
     }
 
-    const handleLogout = async () => {
-        await AsyncStorage.clear()
-        setPageState(0)
-    }
     return (
         <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "gray", paddingTop: 50, position: "relative", zIndex: selectedSetting.length ? 3 : 2}}>
             <User />

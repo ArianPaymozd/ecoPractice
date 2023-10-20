@@ -274,6 +274,7 @@ const Projects = () => {
   return (
     <View style={{...styles.page, height: deviceHeight, width: deviceWidth, position: "relative"}}>
       <Modal 
+      app={selectedApp.length ? selectedApp : "ecosphere"}
       />
       {/* <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
       <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity> */}

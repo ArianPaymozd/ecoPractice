@@ -19,11 +19,9 @@ const LoginPage = (props) => {
   const [showError, setShowError] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [resetingPassword, setResetingPassword] = useState(false)
-  const [hasRequest, setHasRequest] = useState(false)
-  const [accountDisabled, setAccountDisabled] = useState(false);
   const [buffering, setBuffering] = useState(false);
   const [hidePass, setHidePass] = useState(true)
-  const {setOrgCode, setOrgs, setFirstName, setLastName, setAuthState, setPageState, userEmail, setUserEmail} = useGlobalState()
+  const {setOrgCode, setOrgs, setFirstName, setLastName, setAuthState, setPageState, userEmail, setUserEmail, hasRequest, accountDisabled, setHasRequest, setAccountDisabled} = useGlobalState()
 
   const handleLogin = async () => {
     await AsyncStorage.clear()
@@ -45,7 +43,8 @@ const LoginPage = (props) => {
         await AsyncStorage.setItem('token', JSON.stringify(authData.token))
         setFirstName(authData.user.firstName)
         setLastName(authData.user.lastName)
-        const hasOrg = await checkOrg(userEmail.toLowerCase(), setOrgCode, setOrgs)
+        const {hasOrg, hasRequest} = await checkOrg(userEmail.toLowerCase(), setOrgCode, setOrgs, setHasRequest, true)
+        if (hasRequest) return
         if (!hasOrg) {
           setPageState(2)
         } else {
@@ -108,7 +107,7 @@ const LoginPage = (props) => {
         </Text>
       </View>
       <PasswordReset visible={resetingPassword} setVisible={setResetingPassword} />
-      <TransferRequest  visible={hasRequest} setVisible={setHasRequest}  />
+      <TransferRequest />
       <AccountDisabled visible={accountDisabled} setVisible={setAccountDisabled} />
       <BufferScreen visible={buffering} />
     </View>

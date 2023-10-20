@@ -12,7 +12,7 @@ import { useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const LoadingScreen = (props) => {
-  const { setPageState, setAuthState, setUserEmail, setOrgCode, setOrgs, setFirstName, setLastName } =
+  const { setPageState, setAuthState, setUserEmail, setOrgCode, setOrgs, setFirstName, setLastName, hasRequest, accountDisabled, setHasRequest, setAccountDisabled } =
     useGlobalState();
 
   const getToken = async () => {
@@ -48,7 +48,7 @@ const LoadingScreen = (props) => {
         setLastName(matchToken.user.lastName)
         // await AsyncStorage.setItem('role', JSON.stringify(matchToken.role))
         setAuthState(true);
-        const hasOrg = await checkOrg(matchToken.userEmail, setOrgCode, setOrgs)
+        const hasOrg = await checkOrg(matchToken.userEmail, setOrgCode, setOrgs, setHasRequest)
         setTimeout(() => {
           if (!hasOrg) {
             setPageState(2)

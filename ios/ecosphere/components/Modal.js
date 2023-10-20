@@ -2,7 +2,7 @@ import { Button, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { handleDeleteAA, handleDeleteProject, handleDeleteStation } from "../helpers/projectHandlers";
 import { useGlobalState } from "../Context";
 import { fillProjects } from "../helpers/catalogHelpers";
-import { editAA, editProject, favoriteProject } from "../helpers/fetchHelpers";
+import { editAA, editProject, favoriteAA, favoriteProject, favoriteStation } from "../helpers/fetchHelpers";
 import { gridArea } from "../helpers/layoutHelpers";
 import { useState } from "react";
 
@@ -46,8 +46,20 @@ const Modal = ({ app = "ecosphere" }) => {
 
 
   const handleFavoriteProject = async () => {
-    await favoriteProject(modalProjectID, !projects.filter(proj => proj.projectID === modalProjectID)[0].favorite)
-    await fillProjects(setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
+    switch (app) {
+      case "ecosphere":
+        await favoriteProject(modalProjectID, !projects.filter(proj => proj.projectID === modalProjectID)[0].favorite)
+        await fillProjects(setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
+        break;
+      case "ecoscan":
+        await favoriteAA(modalProjectID, !projectAAs.filter(proj => proj.aaID === modalProjectID)[0].favorite)
+        await getProjectAAs(modalProjectID)
+        break;
+        case 'ecosnap':
+          await favoriteStation(modalProjectID, !projectStations.filter(proj => proj.stationID === modalProjectID)[0].favorite)
+          await getProjectStations(modalProjectID)
+          break;
+    }
   }
 
   const handleSubmit = async () => {
@@ -66,8 +78,6 @@ const Modal = ({ app = "ecosphere" }) => {
           await editStation(modalProjectID, newName)
           await getProjectStations(modalProjectID)
           break;
-
-
     }
   }
 

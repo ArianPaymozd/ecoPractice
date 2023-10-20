@@ -315,7 +315,7 @@ export const editAA = async (aaID, aaName) => {
 
 
 export const editStation = async (stationID, stationName) => {
-  await fetch(`${REACT_APP_ECOSCAN_SERVER}//api/project/update-name`, {
+  await fetch(`${REACT_APP_ECOSCAN_SERVER}//api/project/rename`, {
       method: 'POST',
       headers: {
         'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -323,7 +323,7 @@ export const editStation = async (stationID, stationName) => {
       },
       body: JSON.stringify({
         stationID: stationID,
-        stationName, stationName
+        newName, stationName
       }),
   })
 }
@@ -362,7 +362,7 @@ export const checkTrial = async (key) => {
 }
 
 
-  export const checkOrg = async (userEmail, setOrgCode, setOrgs) => {
+  export const checkOrg = async (userEmail, setOrgCode, setOrgs, setHasRequest, returnHasRequest = false) => {
     const orgData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/org`, {
       method: 'POST',
       headers: {
@@ -374,13 +374,16 @@ export const checkTrial = async (key) => {
     const obj = await orgData.json()
     console.log(obj)
     setOrgs(obj)
+    if (obj[0].transferRequests.length > 0) {
+      setHasRequest(true)
+    }
     // await AsyncStorage.setItem("role", obj[0].role)
     if (obj.length === 0) {
-        return false
+        return returnHasRequest ? {hasOrg: false, hasRequest: obj[0].transferRequests.length > 0} : false
     } else {
         setOrgCode(obj[0].orgCode)
         if (obj[0].customerID) await AsyncStorage.setItem('customerID', JSON.stringify(obj[0].customerID))
-        return true
+        return returnHasRequest ? {hasOrg: true, hasRequest: obj[0].transferRequests.length > 0} : true
     }
   }
 
@@ -421,6 +424,34 @@ export const favoriteProject = async (projectID, status) => {
     body: JSON.stringify({
       projectID: projectID,
       status: status
+    })
+  })
+}
+
+
+export const favoriteAA = async (aaID, status) => {
+  await fetch(`${REACT_APP_ECOSCAN_SERVER}/api/project/favorite`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      aaID: aaID,
+      favorite: status
+    })
+  })
+}
+export const favoriteStation = async (stationID, status) => {
+  await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/favorite`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      stationID: stationID,
+      favorite: status
     })
   })
 }
