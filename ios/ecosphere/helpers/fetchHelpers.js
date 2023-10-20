@@ -379,7 +379,7 @@ export const checkTrial = async (key) => {
     }
     // await AsyncStorage.setItem("role", obj[0].role)
     if (obj.length === 0) {
-        return returnHasRequest ? {hasOrg: false, hasRequest: obj[0].transferRequests.length > 0} : false
+        return returnHasRequest ? {hasOrg: false, hasRequest: false} : false
     } else {
         setOrgCode(obj[0].orgCode)
         if (obj[0].customerID) await AsyncStorage.setItem('customerID', JSON.stringify(obj[0].customerID))

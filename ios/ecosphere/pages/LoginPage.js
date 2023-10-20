@@ -44,7 +44,10 @@ const LoginPage = (props) => {
         setFirstName(authData.user.firstName)
         setLastName(authData.user.lastName)
         const {hasOrg, hasRequest} = await checkOrg(userEmail.toLowerCase(), setOrgCode, setOrgs, setHasRequest, true)
-        if (hasRequest) return
+        if (hasRequest) {
+          setBuffering(false)
+          return
+        }
         if (!hasOrg) {
           setPageState(2)
         } else {

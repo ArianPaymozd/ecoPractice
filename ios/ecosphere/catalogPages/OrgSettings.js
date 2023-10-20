@@ -5,7 +5,7 @@ import DropDownPicker from "react-native-dropdown-picker"
 import { useEffect, useState } from "react"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 const OrgSettings = () => {
-    const {deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, userEmail} = useGlobalState()
+    const {deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, userEmail, setPageState, setHasRequest} = useGlobalState()
     const [openDropdown, setOpenDropdown] = useState(false)
     const [showLicensePage, setShowLicensePage] = useState(false)
     const [dropdownItems, setDropdownItems] = useState([])
@@ -30,6 +30,10 @@ const OrgSettings = () => {
     useEffect(() => {
         const org = orgs.filter(org => org.orgCode === orgCode)[0]
         setOrg(org)
+        if (org.transferRequests.length) {
+            setHasRequest(true)
+            setPageState(1)
+        }
     }, [orgCode])
 
     const handleTransfer = async () => {
