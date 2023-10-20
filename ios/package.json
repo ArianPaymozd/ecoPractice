@@ -13,7 +13,9 @@
     "@react-spring/native": "9.7.3",
     "aws-sdk": "2.1399.0",
     "expo": "~49.0.12",
+    "expo-document-picker": "~11.5.4",
     "expo-font": "~11.4.0",
+    "expo-image-picker": "^14.5.0",
     "expo-status-bar": "~1.6.0",
     "fuse.js": "6.6.2",
     "node-sass": "9.0.0",
@@ -24,8 +26,7 @@
     "react-native-document-picker": "9.0.1",
     "react-native-dropdown-picker": "5.4.6",
     "react-native-sass-transformer": "2.0.0",
-    "react-native-svg": "13.14.0",
-    "expo-document-picker": "~11.5.4"
+    "react-native-svg": "13.14.0"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0"

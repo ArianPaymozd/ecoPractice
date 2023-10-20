@@ -48,6 +48,21 @@ const createPaths = (bucketName, pathString, projectID, aaID) => {
         console.log('Successfully created path ' + path);
     });
 };
+
+export const editProfilePicture = async (userEmail, file) => {
+    AWS.config.update({ region: REACT_APP_ECOSPHERE_REGION });
+    const params = {
+      Body: file,
+      Bucket: REACT_APP_ECOSPHERE_BUCKET,
+      Key: `${userEmail}/profile/${file.name}`
+    };
+    const upload = new AWS.S3({apiVersion: "2006-03-01"}).putObject(params)
+    .on('httpUploadProgress', (evt) => {
+      console.log(Math.round((evt.loaded / evt.total) * 100))
+    })
+    .promise()
+    await upload
+}
   
 export const createPredefinedPathsOnAWs = (projectID, aaID) => {
     const bucketName = REACT_APP_ECOSCAN_BUCKET;

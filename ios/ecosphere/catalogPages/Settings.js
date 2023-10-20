@@ -3,8 +3,9 @@ import { useGlobalState } from "../Context"
 import User from "../components/User"
 import { gridArea } from "../helpers/layoutHelpers";
 import { useEffect, useState } from "react";
-import * as DocumentPicker from 'expo-document-picker';
+import * as ImagePicker from 'expo-image-picker';
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { editProfilePicture } from "../helpers/awsHelpers";
 
 const Settings = () => {
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
@@ -31,11 +32,19 @@ const Settings = () => {
 
 
     const handleDocumentSelection = async () => {
-        try {
-        const response = await DocumentPicker.getDocumentAsync();
-        } catch (err) {
-        console.warn(err);
-        }
+        let result = await ImagePicker.launchImageLibraryAsync({
+          mediaTypes: ImagePicker.MediaTypeOptions.All,
+          allowsEditing: true,
+          aspect: [4, 4],
+          quality: 1,
+        });
+    
+        console.log(result);
+        await editProfilePicture(userEmail, result.assets[0])
+    
+        // if (!result.canceled) {
+        //   setImage(result.assets[0].uri);
+        // }
     };
 
     const handleUpdatePassword = async () => {
@@ -113,20 +122,21 @@ const Settings = () => {
             case "profile": 
             return (
                 <View style={{position: 'absolute', bottom: 0, left: 0, height: deviceHeight * .8, width: deviceWidth, maxHeight: deviceHeight * .8, zIndex: 2, backgroundColor: "blue"}}>
-                <Text>Edit Profile</Text>
-                <Button title="Change Picture" onPress={() => handleDocumentSelection()} />
-                <TextInput
-                    placeholder="First Name" 
-                    value={newFirstName}
-                    onChangeText={setNewFirstName}
-                />
-                <TextInput
-                    placeholder="Last Name" 
-                    value={newLastName}
-                    onChangeText={setNewLastName}
-                />
-                <Button title="Cancel" onPress={() => setSelectedSetting("")} />
-                <Button title="Save" onPress={() => handleUpdateUser()} />
+                    <Text>Edit Profile</Text>
+                    <Image source={{ uri: `` }} style={{ width: 200, height: 200 }} />
+                    <Button title="Change Picture" onPress={() => handleDocumentSelection()} />
+                    <TextInput
+                        placeholder="First Name" 
+                        value={newFirstName}
+                        onChangeText={setNewFirstName}
+                    />
+                    <TextInput
+                        placeholder="Last Name" 
+                        value={newLastName}
+                        onChangeText={setNewLastName}
+                    />
+                    <Button title="Cancel" onPress={() => setSelectedSetting("")} />
+                    <Button title="Save" onPress={() => handleUpdateUser()} />
 
                 </View>
             )

@@ -6,9 +6,9 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const TransferRequest = () => {
 
-    const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
     const {deviceHeight, deviceWidth, orgCode, orgs, setHasRequest, hasRequest} = useGlobalState()
     const [org, setOrg] = useState({})
+    const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
 
     useEffect(() => {
       const curOrg = orgs.filter(org => org.orgCode === orgCode)[0]

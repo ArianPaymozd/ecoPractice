@@ -12,8 +12,7 @@ import { useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const LoadingScreen = (props) => {
-  const { setPageState, setAuthState, setUserEmail, setOrgCode, setOrgs, setFirstName, setLastName, hasRequest, accountDisabled, setHasRequest, setAccountDisabled } =
-    useGlobalState();
+  const { setPageState, setAuthState, setUserEmail, setOrgCode, setOrgs, setFirstName, setLastName, hasRequest, accountDisabled, setHasRequest, setAccountDisabled } = useGlobalState();
 
   const getToken = async () => {
     const tokenString = await AsyncStorage.getItem('token');
