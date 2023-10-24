@@ -455,3 +455,48 @@ export const favoriteStation = async (stationID, status) => {
     })
   })
 }
+
+export const moveProject = async (projectID, folder) => {
+  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project/move`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      projectID: projectID,
+      folder: folder
+    })
+  })
+}
+
+
+export const createFolder = async (orgCode, folder) => {
+  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/folder`, {
+    method: 'PUT',
+    headers: {
+      'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      orgCode: orgCode,
+      folder: folder
+    })
+  })
+}
+
+
+export const getFolders = async (orgCode) => {
+  const foldersData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/folder`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      orgCode: orgCode
+    })
+  })
+  const folders = await foldersData.json()
+  return folders
+}

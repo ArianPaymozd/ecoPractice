@@ -1,5 +1,5 @@
 import React, { useContext, useRef, useState } from 'react';
-import { getAAs, getDocs, getStations } from './helpers/fetchHelpers';
+import { getAAs, getDocs, getFolders, getStations } from './helpers/fetchHelpers';
 import { Dimensions } from 'react-native';
 
 const GlobalContext = React.createContext();
@@ -25,6 +25,7 @@ export function ContextProvider({ children }) {
   const [projectAAs, setProjectAAs] = useState([])
   const [filteredAAs, setFilteredAAs] = useState([])
   const [orgs, setOrgs] = useState([])
+  const [folders, setFolders] = useState([])
   const [projectStations, setProjectStations] = useState([])
   const [filteredStations, setFilteredStations] = useState([])
   const [projectDocs, setProjectDocs] = useState([])
@@ -62,6 +63,12 @@ const getProjectDocs = async (projectID) => {
   setFilteredDocs(docs.length ? docs : [])
 }
 
+const getOrgFolders = async (orgCode) => {
+  const folders = await getFolders(orgCode)
+  console.log(folders,"FOLDERS")
+  setFolders(folders.length ? folders[0].folders : [])
+}
+
   return (
     <GlobalContext.Provider
       value={{
@@ -95,6 +102,9 @@ const getProjectDocs = async (projectID) => {
         modalProjectID, 
         hasRequest,
         accountDisabled,
+        folders,
+        getOrgFolders,
+        setFolders,
         setHasRequest,
         setAccountDisabled,
         setModalProjectID,

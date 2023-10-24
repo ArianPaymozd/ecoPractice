@@ -1,17 +1,21 @@
-import { Button, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Button, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { handleDeleteAA, handleDeleteProject, handleDeleteStation } from "../helpers/projectHandlers";
 import { useGlobalState } from "../Context";
 import { fillProjects } from "../helpers/catalogHelpers";
-import { editAA, editProject, favoriteAA, favoriteProject, favoriteStation } from "../helpers/fetchHelpers";
+import { editAA, editProject, favoriteAA, favoriteProject, favoriteStation, moveProject } from "../helpers/fetchHelpers";
 import { gridArea } from "../helpers/layoutHelpers";
 import { useState } from "react";
 
-const Modal = ({ app = "ecosphere" }) => {
-    const { filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, setProjectID, getProjectAAs, getProjectStations, userEmail, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible} = useGlobalState()
-    if (!isModalVisible) return null;
+const Modal = ({ app = "ecosphere" }) => { 
+    const { filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, setProjectID, getProjectAAs, getProjectStations, userEmail, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible, folders, projectID} = useGlobalState()
+   
     const [deleting, setDeleting] = useState(false)
     const [editing, setEditing] = useState(false)
+    const [moving, setMoving] = useState(false)
     const [newName, setNewName] = useState("")
+    const [selectedFolder, setSelectedFolder] = useState("")
+
+  if (!isModalVisible) return null;
 
   
     const modalStyle = {
@@ -42,6 +46,11 @@ const Modal = ({ app = "ecosphere" }) => {
     // await getProjectStations(modalProjectID)
     // // await getProjectDocs(projectID)
     handleCloseModal()
+  }
+
+  const handleMove = async () => {
+    await moveProject(modalProjectID, selectedFolder)
+    await fillProjects(setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
   }
 
 
@@ -116,18 +125,36 @@ const Modal = ({ app = "ecosphere" }) => {
       <>
         {!deleting 
           ? <View style={modalStyle}>
-            {!editing ? <><View className='options-modal-item'>
-              <Text>Close</Text>
-              <TouchableOpacity onPress={() => handleCloseModal()}><Text>...</Text></TouchableOpacity>
-            </View>
-            
-            <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} />
-            <Button title={`Edit ${names[app]}`} onPress={() => {setEditing(true); setNewName(projects.filter(proj => proj.projectID === modalProjectID)[0].projectName)}} />
-            {/* <View className='options-modal-item'>
-              <View>Delete Project</View>
-              <View><FaTrashAlt size={20} onClick={() => handleDeleteProject(projectID, projectAAs, projectStations, setProjects, setFiltered, orgCode, handleSelectedProject)}/></View>
-            </View> */}
-            <Button title={`Delete ${names[app]}`} onPress={() => {setDeleting(true)}} /></>
+            {!editing 
+              ? <>
+                {!moving ?
+                 <><View className='options-modal-item'>
+                    <Text>Close</Text>
+                    <TouchableOpacity onPress={() => handleCloseModal()}><Text>...</Text></TouchableOpacity>
+                  </View>
+                  
+                  <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} />
+                  <Button title={`Rename ${names[app]}`} onPress={() => {setEditing(true); setNewName(projects.filter(proj => proj.projectID === modalProjectID)[0].projectName)}} />
+                  {/* <View className='options-modal-item'>
+                    <View>Delete Project</View>
+                    <View><FaTrashAlt size={20} onClick={() => handleDeleteProject(projectID, projectAAs, projectStations, setProjects, setFiltered, orgCode, handleSelectedProject)}/></View>
+                  </View> */}
+                  {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
+                  <Button title={`Delete ${names[app]}`} onPress={() => {setDeleting(true)}} /></>
+                  : <View style={modalStyle}>
+                    <Button title="Back" onPress={() => {setMoving(false); setSelectedFolder("")}} />
+                    <ScrollView>
+                      {folders.map((folder, idx) => {
+                        return (
+                          <Button title={selectedFolder === folder || (projects.filter(project => project.projectID === modalProjectID)[0].folder === folder & !selectedFolder.length) ? `${folder} (selected)` : folder} onPress={() => setSelectedFolder(folder)} key={idx} />
+                        )
+                      })}
+                    </ScrollView>
+                    <Button title="Cancel" onPress={() => {setMoving(false); setSelectedFolder("")}} />
+                    <Button title="Move" onPress={() => {handleMove()}} />
+                  </View>
+                }
+              </>
             : <View style={modalStyle}>
               <TextInput placeholder="New Name" style={{borderWidth: 1}} value={newName} onChangeText={setNewName} />
               <Button title="Cancel" onPress={() => setEditing(false)} />

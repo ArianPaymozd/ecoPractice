@@ -27,7 +27,8 @@ const Catalog = (props) => {
     setOrgs,
     setLicense,
     setFilteredAAs,
-    showCreatePage
+    showCreatePage,
+    getOrgFolders
   } = useGlobalState();
   const [showText, setShowText] = useState(false)
   const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
@@ -146,6 +147,7 @@ const Catalog = (props) => {
 
   useEffect(() => {
     fillProjects()
+    getOrgFolders(orgCode)
   }, [])
 
 

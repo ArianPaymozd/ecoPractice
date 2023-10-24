@@ -2,7 +2,7 @@ import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View
 import { useGlobalState } from "../Context";
 import DropDownPicker from "react-native-dropdown-picker";
 import { gridArea } from "../helpers/layoutHelpers";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Fuse from "fuse.js"
 import Project from "../components/Project";
 import SubProject from "../components/SubProject"
@@ -30,7 +30,8 @@ const Projects = () => {
     const [listView, setListView] = useState(false)
     const [searching, setSearching] = useState(false)
     const [sortState, setSortState] = useState("")
-    const [projectSearch, setProjectSearch] = useState("")
+    const [sortedProjects, setSortedProjects] = useState([])
+    const [projectSearch, setProjectSearch] = useState("number")
     const fuseOptions = {
       // isCaseSensitive: false,
       // includeScore: false,
@@ -63,63 +64,139 @@ const Projects = () => {
       setFiltered(newFiltered)
       setProjectSearch(name)
     }
+
+    useEffect(() => {
+      handleSort("number")
+    }, [])
   
     const handleSort = async (sort) => {
-      const newList = filtered 
-      setSortState(sort)
-      switch (sort) {
-        case "name":
-          await newList.sort((a, b) => {
-            if (a.projectName < b.projectName) {
-              return -1
-            }
-            if (a.projectName > b.projectName) {
-              return 1
-            }
-            return 0
-          })
-          break;
-        case "client":
-          await newList.sort((a, b) => {
-            if (a.projectClient < b.projectClient) {
-              return -1
-            }
-            if (a.projectClient > b.projectClient) {
-              return 1
-            }
-            return 0
-          })
-          break;
-        case "number":
-          await newList.sort((a, b) => {
-            if (a.projectNumber < b.projectNumber) {
-              return -1
-            }
-            if (a.projectNumber > b.projectNumber) {
-              return 1
-            }
-            return 0
-          })
-          break;
-        default :
-        return
+      try {
+        const newList = filtered 
+        setSortState(sort)
+        switch (sort) {
+          case "name":
+            await newList.sort((a, b) => {
+              if (a.projectName < b.projectName) {
+                return -1
+              }
+              if (a.projectName > b.projectName) {
+                return 1
+              }
+              return 0
+            })
+            break;
+          case "client":
+            await newList.sort((a, b) => {
+              if (a.projectClient === undefined) a.projectClient = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              if (b.projectClient === undefined) b.projectClient = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+  
+              if (a.projectClient < b.projectClient) {
+                return -1
+              }
+              if (a.projectClient > b.projectClient) {
+                return 1
+              }
+              return 0
+            })
+            break;
+          case "number":
+            await newList.sort((a, b) => {
+              if (a.projectNumber === undefined) a.projectNumber = 99999999999
+              if (b.projectNumber === undefined) b.projectNumber = 99999999999
+              if (a.projectNumber < b.projectNumber) {
+                return -1
+              }
+              if (a.projectNumber > b.projectNumber) {
+                return 1
+              }
+              return 0
+            })
+            break;
+          case "folder":
+            await newList.sort((a, b) => {
+              if (a.folder === undefined) a.folder = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              if (b.folder === undefined) b.folder = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              if (a.folder < b.folder) {
+                return -1
+              }
+              if (a.folder > b.folder) {
+                return 1
+              }
+              return 0
+            })
+            break;
+          default :
+          return
+        }
+        let curValue = []
+        const newSorted = []
+        for (const idx in newList) {
+          const sortMap = {
+            "number": "projectNumber",
+            "client": "projectClient",
+            "name": "projectName",
+            "folder": "folder"
+          }
+          const project = newList[idx]
+          if (!curValue.length ) {
+            curValue.push(project)
+          } else if ( newList[idx - 1] &&  project[sortMap[sort]] === newList[idx - 1][sortMap[sort]]) {
+            curValue.push(project)
+
+          } else {
+            newSorted.push(curValue)
+            curValue = [project]
+          }
+        }
+        if (curValue.length) {
+          newSorted.push(curValue)
+          curValue = []
+        }
+        setSortedProjects(newSorted)
+        setFiltered(newList)
+      } catch (err) {
+        console.error(err)
       }
-      setFiltered(newList)
     }
 
 
   const renderProjects = () => {
-    return filtered.map((project, idx) => {
-      const rowStart = listView ? idx * 6 + idx + 6 : (Math.floor((idx) / 2) * 7) + Math.floor((idx) / 2) + 6
-      const colStart = idx % 2 === 0 ? 1 : 5
-      const rowEnd = listView ? rowStart + 6 : (Math.floor((idx) / 2) * 7 + 7) + Math.floor((idx) / 2) + 6
-      const colEnd = idx % 2 === 0 ? 4 : 8
-      return (
-        <View key={idx} style={{...gridArea(40, 9, [rowStart, listView ? 1 : colStart, rowEnd, listView ? 8 : colEnd])}}>
-          <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
+    const result = []
+    for (const idx in sortedProjects) {
+      const sortMap = {
+        "number": "projectNumber",
+        "client": "projectClient",
+        "name": "projectName",
+        "folder": "folder"
+      }
+      let rowsBefore = 0
+      for (let i = 0; i < idx; i++) {
+        const projectRows = listView ? sortedProjects[i].length * 6 : Math.ceil(sortedProjects[i].length / 2) * 8
+        rowsBefore += (projectRows + 2 + Math.ceil(sortedProjects[i].length / 2) )
+      }
+      const start = 5
+      const group = sortedProjects[idx]
+      const hRowStart = start + rowsBefore
+      const hRowEnd = hRowStart + 2
+      result.push(
+        <View  key={group[0][sortMap[sortState]]} style={{...gridArea(40, 9, [hRowStart, 1, hRowEnd, 8])}}>
+          <Text>{group[0][sortMap[sortState]]}</Text>
         </View>
       )
-    })
+      group.forEach((project, idx) => {
+        const rowStart = listView ? idx * 6 + idx : (Math.floor((idx) / 2) * 7) + Math.floor((idx) / 2)
+        const colStart = idx % 2 === 0 ? 1 : 5
+        const rowEnd = listView ? rowStart + 6 : (Math.floor((idx) / 2) * 7 + 7) + Math.floor((idx) / 2)
+        const colEnd = idx % 2 === 0 ? 4 : 8
+        result.push(
+          <View key={idx} style={{...gridArea(40, 9, [rowStart + hRowEnd, listView ? 1 : colStart, rowEnd + hRowEnd, listView ? 8 : colEnd])}}>
+            <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
+          </View>
+        )
+      })
+
+    }
+    return result
   }
 
 
@@ -182,6 +259,7 @@ const Projects = () => {
           {label: "Project Name", value: "name"},
           {label: "Project Client", value: "client"},
           {label: "Project Number", value: "number"},
+          {label: "Folder", value: "folder"},
         ]}
         setOpen={setOpenDropdown}
         // setValue={setSortState}

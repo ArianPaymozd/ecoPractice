@@ -5,7 +5,7 @@ import { useGlobalState } from "../Context";
 import { useEffect, useState } from "react";
 import { gridArea } from "../helpers/layoutHelpers";
 import Project from "../components/Project";
-import { getAAs, getStations } from "../helpers/fetchHelpers";
+import { createFolder, getAAs, getStations } from "../helpers/fetchHelpers";
 
 const CreatePage = () => {
   const {
@@ -20,8 +20,10 @@ const CreatePage = () => {
     projectID,
     selectedApp,
     filtered,
+    getOrgFolders
   } = useGlobalState();
   const [newName, setNewName] = useState("")
+  const [newFolder, setNewFolder] = useState("")
   const [newClient, setNewClient] = useState("")
   const [newNumber, setNewNumber] = useState("")
   const [listView, setListView] = useState(false)
@@ -62,6 +64,11 @@ const CreatePage = () => {
     // await getProjectDocs(projectID)
   }
 
+  const handleCreateFolder = async () => {
+    await createFolder(orgCode, newFolder)
+    await getOrgFolders(orgCode)
+  }
+
 
   const renderProjects = () => {
     return filtered.map((project, idx) => {
@@ -87,9 +94,9 @@ const CreatePage = () => {
         <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} />
       </> : creatingFolder ? null : <Button title="Back" onPress={() => setShowAddAssetState("")} />}
       {showAddAssetState === "" & creatingFolder ? <>
-        <TextInput placeholder="Folder Name" style={{borderWidth: 1}} value={newName} onChangeText={setNewName} />
+        <TextInput placeholder="Folder Name" style={{borderWidth: 1}} value={newFolder} onChangeText={setNewFolder} />
         <Button title="Cancel" onPress={() => setCreatingFolder(false)} />
-        <Button title="Create Folder" />
+        <Button title="Create Folder" onPress={() => handleCreateFolder()} />
       </> : null}
       {showAddAssetState === "ecosphere" ? <>
         <TextInput placeholder="Project Name" style={{borderWidth: 1}} value={newName} onChangeText={setNewName} />
