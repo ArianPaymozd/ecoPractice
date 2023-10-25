@@ -24,13 +24,13 @@ const LoadingScreen = (props) => {
     AsyncStorage.getAllKeys((err, keys) => {
       AsyncStorage.multiGet(keys, (error, stores) => {
         stores.map((result, i, store) => {
-          console.log({ [store[i][0]]: store[i][1] });
           return true;
         });
       });
     });
     const token = await getToken();
     const matchToken = await checkToken(token);
+    console.log(matchToken)
     if (!matchToken.auth) {
       await AsyncStorage.removeItem('token');
       setTimeout(() => {

@@ -8,6 +8,7 @@ const PasswordReset = ({visible, setVisible}) => {
     if (!visible) return
     const [sent, setSent] = useState(false)
     const [email, setEmail] = useState("")
+    const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
 
     const modalStyle = {
         display: 'flex',
@@ -23,6 +24,21 @@ const PasswordReset = ({visible, setVisible}) => {
         boxShadow: '0px 7px 15px rgba(0, 0, 0, 0.3)',
         zIndex: 2
       };
+
+    const handleSendEmail = async () => {
+      const sentData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/reset-link`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json"
+        },
+        body: JSON.stringify({
+          userEmail: email
+        })
+      })
+      if (sentData.ok) {
+        setSent(true)
+      }
+    }
     return (
         <>
           {!sent 
@@ -31,7 +47,7 @@ const PasswordReset = ({visible, setVisible}) => {
                 <Text>Please enter the email associated with your account below to begine the recovery process</Text>
                 <TextInput placeholder="Enter Email" style={{borderWidth: 1}} value={email} onChangeText={setEmail} />
                 <Button title="Cancel" onPress={() => setVisible(false)} />
-                <Button title="Send" onPress={async () => setSent(true)} />
+                <Button title="Send" onPress={() => handleSendEmail()} />
               </View>
             : <View style={{...gridArea(40, 9, [15, 1, 25, 8]), backgroundColor: '#37393d', zIndex: 2}}>
               <Text>Reset Link Sent</Text>

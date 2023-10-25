@@ -78,7 +78,6 @@ const Catalog = (props) => {
   const fillProjects = async() => {
     await checkOrg(userEmail, setOrgCode, setOrgs)
     const projectsArr = await getProjects(orgCode)
-    console.log(projectsArr)
     setProjects(projectsArr[0].projObj);
     setFiltered(projectsArr[0].projObj);
     setLicense(orgs.filter(org => org.orgCode === orgCode)[0].assigned)

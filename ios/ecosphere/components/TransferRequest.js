@@ -12,10 +12,8 @@ const TransferRequest = () => {
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
 
     useEffect(() => {
-      console.log("ASDASD")
       const curOrg = orgs.filter(org => org.orgCode === orgCode)[0]
       setOrg(curOrg)
-      console.log("REQUEST", hasRequest, curOrg)
     }, [])
 
     const modalStyle = {

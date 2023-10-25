@@ -29,9 +29,10 @@ const Projects = () => {
     const [openDropdown, setOpenDropdown] = useState(false)
     const [listView, setListView] = useState(false)
     const [searching, setSearching] = useState(false)
-    const [sortState, setSortState] = useState("")
+    const [sortState, setSortState] = useState("number")
     const [sortedProjects, setSortedProjects] = useState([])
-    const [projectSearch, setProjectSearch] = useState("number")
+    const [renderedProjects, setRenderedProjects] = useState([])
+    const [projectSearch, setProjectSearch] = useState("")
     const fuseOptions = {
       // isCaseSensitive: false,
       // includeScore: false,
@@ -66,8 +67,12 @@ const Projects = () => {
     }
 
     useEffect(() => {
-      handleSort("number")
-    }, [])
+      renderProjects(sortedProjects, sortState)
+    }, [listView])
+
+    useEffect(() => {
+      handleSort(sortState)
+    }, [JSON.stringify(filtered)])
   
     const handleSort = async (sort) => {
       try {
@@ -91,11 +96,17 @@ const Projects = () => {
               if (b.projectClient === undefined) b.projectClient = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
   
               if (a.projectClient < b.projectClient) {
+                if (a.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectClient = "No Client"
+                if (b.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectClient = "No Client"
                 return -1
               }
               if (a.projectClient > b.projectClient) {
+                if (a.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectClient = "No Client"
+                if (b.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectClient = "No Client"
                 return 1
               }
+              if (a.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectClient = "No Client"
+              if (b.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectClient = "No Client"
               return 0
             })
             break;
@@ -104,6 +115,8 @@ const Projects = () => {
               if (a.projectNumber === undefined) a.projectNumber = 99999999999
               if (b.projectNumber === undefined) b.projectNumber = 99999999999
               if (a.projectNumber < b.projectNumber) {
+                if (a.projectNumber === 99999999999) a.projectNumber = "No Number"
+                if (b.projectNumber === 99999999999) b.projectNumber = "No Number"
                 return -1
               }
               if (a.projectNumber > b.projectNumber) {
@@ -117,11 +130,17 @@ const Projects = () => {
               if (a.folder === undefined) a.folder = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
               if (b.folder === undefined) b.folder = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
               if (a.folder < b.folder) {
+                if (a.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.folder = "No Folder"
+                if (b.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.folder = "No Folder"
                 return -1
               }
               if (a.folder > b.folder) {
+                if (a.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.folder = "No Folder"
+                if (b.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.folder = "No Folder"
                 return 1
               }
+              if (a.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.folder = "No Folder"
+              if (b.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.folder = "No Folder"
               return 0
             })
             break;
@@ -138,14 +157,26 @@ const Projects = () => {
             "folder": "folder"
           }
           const project = newList[idx]
-          if (!curValue.length ) {
-            curValue.push(project)
-          } else if ( newList[idx - 1] &&  project[sortMap[sort]] === newList[idx - 1][sortMap[sort]]) {
-            curValue.push(project)
+          if (sort === "name") {
+            if (!curValue.length ) {
+              curValue.push(project)
+            } else if ( newList[idx - 1] &&  project[sortMap[sort]][0] === newList[idx - 1][sortMap[sort]][0]) {
+              curValue.push(project)
 
+            } else {
+              newSorted.push(curValue)
+              curValue = [project]
+            }
           } else {
-            newSorted.push(curValue)
-            curValue = [project]
+            if (!curValue.length ) {
+              curValue.push(project)
+            } else if ( newList[idx - 1] &&  project[sortMap[sort]] === newList[idx - 1][sortMap[sort]]) {
+              curValue.push(project)
+
+            } else {
+              newSorted.push(curValue)
+              curValue = [project]
+            }
           }
         }
         if (curValue.length) {
@@ -154,14 +185,15 @@ const Projects = () => {
         }
         setSortedProjects(newSorted)
         setFiltered(newList)
+        await renderProjects(newSorted, sort)
       } catch (err) {
         console.error(err)
       }
     }
 
 
-  const renderProjects = () => {
-    const result = []
+  const renderProjects = async (sortedProjects, sortState) => {
+    let result = []
     for (const idx in sortedProjects) {
       const sortMap = {
         "number": "projectNumber",
@@ -179,8 +211,8 @@ const Projects = () => {
       const hRowStart = start + rowsBefore
       const hRowEnd = hRowStart + 2
       result.push(
-        <View  key={group[0][sortMap[sortState]]} style={{...gridArea(40, 9, [hRowStart, 1, hRowEnd, 8])}}>
-          <Text>{group[0][sortMap[sortState]]}</Text>
+        <View  key={sortState === "name" ? group[0][sortMap[sortState]][0].toUpperCase() : group[0][sortMap[sortState]]} style={{...gridArea(40, 9, [hRowStart, 1, hRowEnd, 8])}}>
+          <Text>{sortState === "name" ? group[0][sortMap[sortState]][0].toUpperCase() : group[0][sortMap[sortState]]}</Text>
         </View>
       )
       group.forEach((project, idx) => {
@@ -189,14 +221,13 @@ const Projects = () => {
         const rowEnd = listView ? rowStart + 6 : (Math.floor((idx) / 2) * 7 + 7) + Math.floor((idx) / 2)
         const colEnd = idx % 2 === 0 ? 4 : 8
         result.push(
-          <View key={idx} style={{...gridArea(40, 9, [rowStart + hRowEnd, listView ? 1 : colStart, rowEnd + hRowEnd, listView ? 8 : colEnd])}}>
+          <View key={project.projectID} style={{...gridArea(40, 9, [rowStart + hRowEnd, listView ? 1 : colStart, rowEnd + hRowEnd, listView ? 8 : colEnd])}}>
             <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
           </View>
         )
       })
-
     }
-    return result
+    setRenderedProjects(result)
   }
 
 
@@ -245,7 +276,7 @@ const Projects = () => {
 
 
   const projectPage = (
-    <ScrollView>
+    <View>
       <Text>Projets</Text>
       {!searching ? <Button title="Search" onPress={() => {setFiltered([]); setProjectSearch(""); setSearching(true)}} /> : null}
       {searching ? <><Button title="Close Search" onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}} />
@@ -271,10 +302,12 @@ const Projects = () => {
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
 
       
-      <View style={{position: "relative", height: 500, marginTop: 10}}>
+      <ScrollView style={{height: "100%"}}>
         {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
-          {renderProjects()}
+        <View style={{position: "relative", height: 600}}>
+          {renderedProjects}
+        </View>
         {/* <Text>AAs</Text>
         <View style={{display: "flex", flexDirection: "column"}}>
           {renderAAs()}
@@ -284,8 +317,8 @@ const Projects = () => {
           {renderStations()}
         </View> */}
 
-      </View>
-    </ScrollView>
+      </ScrollView>
+    </View>
   )
 
 

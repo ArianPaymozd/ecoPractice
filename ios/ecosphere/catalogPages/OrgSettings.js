@@ -22,7 +22,6 @@ const OrgSettings = () => {
         const items = orgs.map(org => {
             return {label: org.orgName, value: org.orgCode}
         })
-        console.log(items)
         setDropdownItems(items)
     }, [])
 

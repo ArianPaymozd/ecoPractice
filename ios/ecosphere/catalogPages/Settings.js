@@ -39,7 +39,6 @@ const Settings = () => {
           quality: 1,
         });
     
-        console.log(result);
         await editProfilePicture(userEmail, result.assets[0])
     
         // if (!result.canceled) {
@@ -83,20 +82,26 @@ const Settings = () => {
 
 
     const handleDisableUser = async () => {
-        await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/disable`, {
+        const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/disable`, {
           method: 'POST',
           headers: {
             'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            userEmail,
-            password
+            userEmail: userEmail,
+            password: password,
+            status: true
           }),
         })
-        setSelectedSetting("")
-        setPassword("")
-        await handleLogout()
+        if (data.ok) {
+            setSelectedSetting("")
+            setPassword("")
+            await handleLogout()
+        } else {
+            const res = await data.json()
+            console.log(res, password)
+        }
     }
 
 
@@ -209,6 +214,8 @@ const Settings = () => {
                         <Text>Password *</Text>
                         <TextInput
                             placeholder="Enter Password" 
+                            value={password}
+                            onChangeText={setPassword}
                             secureTextEntry={hideConfirmPass}
                         />
                         <Button

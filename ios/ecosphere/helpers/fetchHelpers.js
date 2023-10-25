@@ -332,7 +332,6 @@ export const editStation = async (stationID, stationName) => {
 
 
 export const checkToken = async (token) => {
-  console.log(token)
     const tokenData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/tokens`, {
       method: 'POST',
       headers: {
@@ -341,7 +340,6 @@ export const checkToken = async (token) => {
       }
     })
     const tokenRes = await tokenData.json()
-    console.log(tokenRes)
     return tokenRes
   }
 
@@ -372,7 +370,6 @@ export const checkTrial = async (key) => {
       body: JSON.stringify({userEmail: userEmail}),
     })
     const obj = await orgData.json()
-    console.log(obj)
     setOrgs(obj)
     if (obj[0].transferRequests.length > 0) {
       setHasRequest(true)

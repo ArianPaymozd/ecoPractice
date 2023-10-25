@@ -65,7 +65,6 @@ const getProjectDocs = async (projectID) => {
 
 const getOrgFolders = async (orgCode) => {
   const folders = await getFolders(orgCode)
-  console.log(folders,"FOLDERS")
   setFolders(folders.length ? folders[0].folders : [])
 }
 

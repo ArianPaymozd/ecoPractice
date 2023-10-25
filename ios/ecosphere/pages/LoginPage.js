@@ -34,6 +34,11 @@ const LoginPage = (props) => {
     //   setShowError(true)
     //   setErrorMessage('Please Confirm Your Email')
     // }
+    if (authData.user.disabled) {
+      setAccountDisabled(true)
+      setBuffering(false)
+      return
+    }
     if (showError) {
       setBuffering(false)
       setErrorMessage(authData.message)
@@ -111,7 +116,7 @@ const LoginPage = (props) => {
       </View>
       <PasswordReset visible={resetingPassword} setVisible={setResetingPassword} />
       <TransferRequest />
-      <AccountDisabled visible={accountDisabled} setVisible={setAccountDisabled} />
+      <AccountDisabled visible={accountDisabled} setVisible={setAccountDisabled} password={password} handleLogin={() => handleLogin()} />
       <BufferScreen visible={buffering} />
     </View>
   )
