@@ -4,6 +4,7 @@ import {gridArea} from "../helpers/layoutHelpers"
 import DropDownPicker from "react-native-dropdown-picker"
 import { useEffect, useState } from "react"
 import AsyncStorage from "@react-native-async-storage/async-storage"
+import Stripe from "../components/Stripe"
 const OrgSettings = () => {
     const {deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, userEmail, setPageState, setHasRequest, getOrgFolders} = useGlobalState()
     const [openDropdown, setOpenDropdown] = useState(false)
@@ -15,6 +16,7 @@ const OrgSettings = () => {
     const [showInvite, setShowInvite] = useState(false)
     const [showLeave, setShowLeave] = useState(false)
     const [showTransfer, setShowTransfer] = useState(false)
+    const [showStripe, setShowStripe] = useState(false)
     const [inviteRecipient, setInviteRecipient] = useState("")
     const [org, setOrg] = useState(orgs.filter(org => org.orgCode === orgCode)[0])
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
@@ -105,7 +107,7 @@ const OrgSettings = () => {
                 theme="DARK"
             /> : null}
             <View style={{...gridArea(40, 9, [8, 1, 10, 8]), display: "flex", flexDirection: "row"}} >
-                <Button title="Buy Licenses" style={{width: "50%"}} />
+                <Button title="Buy Licenses" style={{width: "50%"}} onPress={() => setShowStripe(true)} />
                 <Button title="Update Payment" style={{width: "50%"}} />
             </View>
             <View style={{...gridArea(40, 9, [10, 1, 18, 4]), backgroundColor: "blue"}}>
@@ -162,6 +164,9 @@ const OrgSettings = () => {
                     <Button title="Send Request" onPress={() => handleTransfer()} />
                 </View>
             </View>
+            : null}
+            {showStripe 
+            ? <View style={{height: deviceHeight, width: deviceWidth, position: 'aboslute', top: 0, left: 0, zIndex: 10, backgroundColor: "black"}}><Stripe /></View>
             : null}
         </>
     )
