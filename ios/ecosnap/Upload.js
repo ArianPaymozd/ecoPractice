@@ -1,0 +1,403 @@
+import { Button, Text, TextInput, View } from "react-native"
+import React, { useRef, useState } from 'react';
+import { useGlobalState } from './Context';
+import {  point } from '@turf/helpers';
+import bearing from '@turf/bearing';
+import distance from '@turf/distance';
+import AWS from 'aws-sdk';
+import * as ImagePicker from 'expo-image-picker';
+
+const Upload = () => {
+    const {projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, stationID, projectID, getStations} = useGlobalState()
+    const stationObjectRef = useRef({})
+    const imageObjectRef = useRef({
+      'type': 'Feature',
+      'geometry': {
+        'type': 'Point',
+        'coordinates': [
+          0,
+          0
+        ]
+      },
+    })
+    const [progress, setProgress] = useState({
+      'N': {progress: 0, image: ""},
+      'NE': {progress: 0, image: ""},
+      'E': {progress: 0, image: ""},
+      'SE': {progress: 0, image: ""},
+      'S': {progress: 0, image: ""},
+      'SW': {progress: 0, image: ""},
+      'W': {progress: 0, image: ""},
+      'NW': {progress: 0, image: ""}
+    })
+    const [ files, setFiles ] = useState("")
+    const [create, setCreate] = useState(0)
+    const [parse, setParse] = useState(true)
+    const [newStationName, setNewStationName] = useState("")
+  
+  
+    const getDirection = (getBearing) => {
+      if (getBearing <= 22.5 && getBearing >= -22.5) {
+        return 'N';
+      } else if (getBearing <= 112.5 && getBearing >= 67.5) {
+        return 'E';
+      } else if (
+        (getBearing <= 180 && getBearing >= 157.5) ||
+        (getBearing <= -157.5 && getBearing > -180)
+      ) {
+        return 'S';
+      } else if (getBearing >= -112.5 && getBearing <= -67.5) {
+        return 'W';
+      } else if (getBearing > 22.5 && getBearing < 67.5) {
+        return 'NE';
+      } else if (getBearing > 112.5 && getBearing < 157.5) {
+        return 'SE';
+      } else if (getBearing < -112.5 && getBearing > -157.5) {
+        return 'SW';
+      } else if (getBearing < -22.5 && getBearing > -67.5) {
+        return 'NW';
+      } else {
+        return '';
+      }
+    };
+  
+    const toBase64 = file => new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = error => reject(error);
+    });
+  
+    const findDirection = async (file, stationObject, centroidFeature, passedDate = "", passedDir = "") => {
+    //   try {
+  
+        //getting the center point of all coordinates
+          //getting direction between center and first image
+            const coordinates = file.exif;
+            console.log(file.exif)
+        //     const createdPointFromFirstFileCoordinates = point([
+        //       coordinates.longitude,
+        //       coordinates.latitude,
+        //     ]);
+  
+        //     const getBearing = bearing(
+        //       createdPointFromFirstFileCoordinates,
+        //       centroidFeature
+        //     );
+  
+        //     const getDistance = distance(
+        //       createdPointFromFirstFileCoordinates,
+        //       centroidFeature
+        //     );
+  
+        //     const getCreatedTime = async () => {
+        //       const exA = await exifr.parse(file);
+        //       const dateA = new Date(exA.CreateDate);
+        //       const year = dateA.getFullYear();
+        //       const month = dateA.getMonth();
+        //       const day = dateA.getDate();
+        //       return `${year}-${month + 1 < 10 ? 0 : ""}${month + 1}-${day < 10 ? 0 : ""}${day}`;
+        //     };
+        //     const datURL = await toBase64(file)
+        //     const dir = passedDir.length === 0 ? getDirection(Number(getBearing)) : passedDir
+        //     const date = passedDate.length === 0 ? await getCreatedTime() : passedDate
+        //     const tempObject = {
+        //       fileData: file,
+        //       createdAt: date,
+        //       bearingAngle: getBearing,
+        //       distance: getDistance,
+        //       bearingDirection: dir,
+        //       coordinates: coordinates,
+        //       caption: ""
+        //     };
+        //     if (!stationObject[date]) {
+        //       stationObject[date] = {}
+        //     }
+            
+        //     if (FileReader && file) {
+        //       var fr = new FileReader();
+        //       fr.onload = function () {
+        //         setProgress(prev => ({
+        //           ...prev,
+        //           [dir]: {
+        //             ...prev[dir],
+        //             image: fr.result
+        //           }
+        //         }))
+        //       }
+        //       fr.readAsDataURL(file);
+        //     }
+  
+        //     stationObject[date][dir] = tempObject
+        //   }
+          //check for duplicates in directions inside the results array
+          // resultsArray.sort(function (a, b) {
+          //   return a.createdAt - b.createdAt;
+          // });
+          // console.log(resultsArray);
+    //   catch (error) {
+    //   }
+    }
+  
+    const parseImage = async (file, imagesObject) => {
+      try {
+        await exifr.gps(file).then(async (coordinates) => {
+            imagesObject.geometry.coordinates[0] += coordinates.longitude
+            imagesObject.geometry.coordinates[1] += coordinates.latitude
+          }
+        );
+      } catch (err) {
+        console.log(err);
+        setParse(false)
+        setSelectingCoord(true)
+      }
+    };
+  
+    const createPredefinedPathsOnAWs = async (stationID, date) => {
+      const bucketName = process.env.REACT_APP_BUCKET;
+      createPaths(bucketName, stationID,  date, 'N/');
+      createPaths(bucketName, stationID,  date, 'S/');
+      createPaths(bucketName, stationID,  date, 'E/');
+      createPaths(bucketName, stationID,  date, 'W/');
+      createPaths(bucketName,  stationID,  date,'NE/');
+      createPaths(bucketName,  stationID,  date,'NW/');
+      createPaths(bucketName,  stationID,  date,'SE/');
+      createPaths(bucketName,  stationID,  date,'SW/');
+      };
+  
+      const createPaths = (bucketName, stationID, date, pathString) => {
+      AWS.config.update({ region: process.env.REACT_APP_REGION });
+      const path = `${projectID}/${stationID}/${date}/${pathString}`;
+      const objectParams = { Bucket: bucketName, Key: path };
+      const uploadPromise = new AWS.S3({ apiVersion: '2006-03-01' })
+          .putObject(objectParams)
+          .on('httpUploadProgress', function (progresss) {})
+          .promise();
+  
+      uploadPromise.then(function (data) {
+          console.log('Successfully created path ' + path);
+      });
+      };
+  
+      const fetchFromAWS = (prefix) => {
+        AWS.config.update({ region: process.env.REACT_APP_REGION });
+        const s3 = new AWS.S3({ apiVersion: '2006-03-01' });
+        let link;
+        let bucketParams = {
+          Bucket: process.env.REACT_APP_BUCKET,
+          Prefix: prefix,
+        };
+    
+        let p = new Promise(function (resolve, reject) {
+          s3.listObjects(bucketParams, function (err, data) {
+            if (err) {
+              console.log('Error', err);
+              return reject(err);
+            } else {
+              const bucket = process.env.REACT_APP_BUCKET;
+              const region = process.env.REACT_APP_REGION;
+              const key = data.Contents[0]?.Key.replaceAll(' ', '+');
+    
+              link = `https://${bucket}.s3.${region}.amazonaws.com/${key}`;
+    
+              resolve(link);
+            }
+          });
+        });
+        return p;
+      };
+  
+    const handleAutoSelect = async (files) => {
+
+
+    let result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: "Images",
+        quality: 8,
+        exif: true,
+        allowsMultipleSelection: true
+      });
+      setFiles(result)
+      console.log(result.assets[0])
+  
+    //   for (const file of files) {
+    //     await parseImage(file, imageObjectRef.current)
+    //   }
+    //   imageObjectRef.current.geometry.coordinates[0] /= 8
+    //   imageObjectRef.current.geometry.coordinates[1] /= 8
+    //   for (const file of files) {
+    //     await findDirection(file, stationObjectRef.current, imageObjectRef.current)
+    //   }
+    }
+    const handleImages = async (e) => {
+      if (files.length <= 0 || files === undefined) return
+      const imageArray = []
+      const bucketName = process.env.REACT_APP_BUCKET;
+      const newStationID = [...Array(16)]
+                          .map(() => Math.floor(Math.random() * 16).toString(16))
+                          .join('') 
+      const imageObject = imageObjectRef.current
+      const stationObject = stationObjectRef.current
+      if (stationID.length === 0) {
+        let stationNum = 0
+        for (const station of stationData) {
+          if (station.stationNumber && station.stationNumber > stationNum) stationNum = station.stationNumber
+        }
+        const newProjectID = {
+          projectID: projectID,
+          stationName: newStationName,
+          coordinates: imageObject.geometry.coordinates,
+          stationID: newStationID,
+          projectName: projectName,
+          stationNumber: stationNum + 1
+        }
+        // await createPredefinedPathsOnAWs(newProjectID.stationID, Object.keys(stationObject)[0])
+        // console.log(stationObject)
+        for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
+          const image = stationObject[Object.keys(stationObject)[0]][dir].fileData
+          const params = {
+            Body: image,
+            Bucket: bucketName,
+            Key: `${newProjectID.projectID}/${newProjectID.stationID}/${Object.keys(stationObject)[0]}/${dir}/${stationObject[Object.keys(stationObject)[0]][dir].fileData.name}`
+          };
+          const upload = new AWS.S3({apiVersion: "2006-03-01"}).putObject(params)
+          .on('httpUploadProgress', (evt) => {
+            setProgress(prev => ({
+              ...prev,
+              [dir]: {
+                ...prev[dir],
+                progress: Math.round((evt.loaded / evt.total) * 100)
+              }
+            }))
+          })
+          .promise()
+          await upload
+          const signedParams = {Bucket: params.Bucket, Key: params.Key, Expires: 2628002};
+          const url = myBucket.getSignedUrl('getObject', signedParams);
+          const imageLink = url
+          stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink
+          imageArray.push({
+            stationID: newStationID,
+            date: Object.keys(stationObject)[0],
+            dir: dir,
+            image: imageLink
+          })
+        }
+        newProjectID.stationData = stationObject
+        newProjectID.images = imageArray
+        await fetch(`${process.env.REACT_APP_ECOSNAP_PROXY}/project`, {
+          method: "PUT",
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `JWT ${JSON.parse(localStorage.getItem('token'))}`,
+          },
+          body: JSON.stringify({
+            projectID: projectID,
+            projObj: newProjectID
+          }),
+        })
+        imageObject.properties = {
+          "name": newProjectID.stationName,
+          "id": newProjectID.stationID
+        }
+        setFeatureCollection(prev => ({
+          ...prev,
+          features: [
+            ...prev.features,
+            imageObject
+          ]
+        }))
+        setStationData(prev => ([
+          ...prev,
+          newProjectID
+        ]))
+      } else {
+        // setStationData(prev => ({
+        //   ...prev,
+        //   [stationID]: {
+        //     ...prev[stationID],
+        //     [(stationObject)]: stationObject
+        //   }
+        // }))
+        const newStationData = {
+          ...stationData,
+          [stationID]: {
+            ...stationObject,
+            ...stationData[stationID]
+          }
+        }
+        for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
+          const image = stationObject[Object.keys(stationObject)[0]][dir].fileData
+          const params = {
+            Body: image,
+            Bucket: bucketName,
+            Key: `${projectID}/${stationID}/${Object.keys(stationObject)[0]}/${dir}/${stationObject[Object.keys(stationObject)[0]][dir].fileData.name}`
+          };
+          const upload = myBucket.putObject(params)
+          .on('httpUploadProgress', (evt) => {
+            setProgress(prev => ({
+              ...prev,
+              [dir]: {
+                ...prev[dir],
+                progress: Math.round((evt.loaded / evt.total) * 100)
+              }
+            }))
+          })
+          .promise()
+          await upload
+          const signedParams = {Bucket: params.Bucket, Key: params.Key, Expires: 2628002};
+          const url = myBucket.getSignedUrl('getObject', signedParams);
+          const imageLink = url
+          stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink
+          imageArray.push({
+            stationID: stationID,
+            date: Object.keys(stationObject)[0],
+            dir: dir,
+            image: imageLink
+          })
+        }
+        const data = await fetch(`${process.env.REACT_APP_ECOSNAP_PROXY}/projects`, {
+          method: "PUT",
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `JWT ${JSON.parse(localStorage.getItem('token'))}`,
+          },
+          body: JSON.stringify({
+            date: Object.keys(stationObject)[0],
+            stationID: stationID,
+            stationObject: stationObject,
+            images: imageArray
+          }),
+        })
+        const dataJson = await data.json()
+        setStationData(newStationData)
+      }
+      await getStations()
+      setNewStationName("")
+      setCreate(0)
+    }
+
+
+    return (
+        <View className='auto-upload' style={{height: "100%", width: "100%"}}>
+            {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
+            {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
+            {/* <input
+                onChange={(e) => handleImages(e)}
+                type="file"
+                ref={autoUploadInput}
+                style={{ display: 'none' }}
+                multiple
+            /> */}
+            <Button title="Pick an image from camera roll" onPress={handleAutoSelect} />
+            {Object.keys(progress).map((key) => {
+                if (!progress[key].image.length) return
+                return (
+                    <Text>{progress[key].progress}</Text>
+                )
+            })}
+            {files.length === 8 ? <Button onPress={() => setFiles([])} title="Clear" /> : <Text>Please add 8 photos at a time</Text>}
+        </View>
+    )
+}
+
+export default Upload

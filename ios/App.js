@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 import Ecosphere from './ecosphere/Ecosphere';
 import * as Font from 'expo-font';
+import Ecosnap from './ecosnap';
 
 export default function App() {
   const [fontLoaded, setFontLoaded] = useState(false);
@@ -24,7 +25,8 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <Ecosphere />
+      {/* <Ecosphere /> */}
+      <Ecosnap />
     </View>
   );
 }
