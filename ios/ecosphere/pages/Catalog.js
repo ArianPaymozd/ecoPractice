@@ -10,13 +10,12 @@ import CreatePage from '../catalogPages/CreatePage';
 import Settings from '../catalogPages/Settings';
 import MainNav from '../components/MainNav';
 import { gridArea } from '../helpers/layoutHelpers';
+import { useUniversalState } from '../../Context';
 
 const Catalog = (props) => {
   const {
     setProjects,
     setFiltered,
-    userEmail,
-    setProjectID,
     getProjectAAs,
     getProjectStations,
     orgCode,
@@ -30,6 +29,7 @@ const Catalog = (props) => {
     showCreatePage,
     getOrgFolders
   } = useGlobalState();
+  const {userEmail, setProjectID} = useUniversalState()
   const [showText, setShowText] = useState(false)
   const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
   const fuseOptions = {

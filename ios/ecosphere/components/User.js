@@ -6,6 +6,7 @@
 
 import { Text, View } from "react-native"
 import { useGlobalState } from "../Context"
+import { useUniversalState } from "../../Context"
 
 // const Modal = ({ visible, position, onClose }) => {
 //     const {orgs, setOrgCode, setProjects, setProjectID, setFiltered, getProjectAAs, getProjectStations, getProjectDocs, userEmail, setOrgs, setLicense} = useGlobalState()
@@ -52,7 +53,8 @@ import { useGlobalState } from "../Context"
 // };
 
 const User = () => {
-  const {firstName, lastName, orgs, orgCode, userEmail} = useGlobalState()
+  const { orgs, orgCode} = useGlobalState()
+  const {userEmail, firstName, lastName,} = useUniversalState()
     // const [isModalVisible, setIsModalVisible] = useState(false);
     // const [buttonPosition, setButtonPosition] = useState({ top: 0, right: 0 });
 

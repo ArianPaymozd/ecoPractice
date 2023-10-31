@@ -4,9 +4,11 @@ import { useGlobalState } from "../Context"
 import TextField from "text-field"
 import { createOrg, joinOrg } from "../helpers/fetchHelpers"
 import { getOrgCode, handleCreateOrg, handleJoinOrg } from "../helpers/orgHelpers"
+import { useUniversalState } from "../../Context"
 
  const OrgJoin = (props) => {
-    const {orgCode, orgName, orgTier, setOrgCode, setOrgName, setOrgTier, userEmail, setPageState} = useGlobalState()
+    const {orgCode, orgName, orgTier, setOrgCode, setOrgName, setOrgTier, setPageState} = useGlobalState()
+    const {userEmail} = useUniversalState()
     const [choiceState, setChoiceState] = useState(0)
 
 

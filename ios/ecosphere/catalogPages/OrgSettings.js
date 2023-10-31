@@ -5,8 +5,10 @@ import DropDownPicker from "react-native-dropdown-picker"
 import { useEffect, useState } from "react"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import Stripe from "../components/Stripe"
+import { useUniversalState } from "../../Context"
 const OrgSettings = () => {
-    const {deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, userEmail, setPageState, setHasRequest, getOrgFolders} = useGlobalState()
+    const {deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, setPageState, setHasRequest, getOrgFolders} = useGlobalState()
+    const {userEmail} = useUniversalState()
     const [openDropdown, setOpenDropdown] = useState(false)
     const [showLicensePage, setShowLicensePage] = useState(false)
     const [dropdownItems, setDropdownItems] = useState([])

@@ -12,11 +12,13 @@ import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View
 import { editProject, favoriteProject } from '../helpers/fetchHelpers';
 import { fillProjects } from '../helpers/catalogHelpers';
 import Modal from './Modal';
+import { useUniversalState } from '../../Context';
 
 
 const Project = ({projectName, projectID, showProjectName = true, projObj, favorite}) => {
-    const {projects, setProjects,setFiltered, setProjectID, orgCode,
-      userEmail, setOrgCode, setOrgs, setLicense, orgs, getProjectAAs, getProjectStations, isModalVisible, setIsModalVisible, setModalProjectID} = useGlobalState()
+    const {projects, setProjects,setFiltered, orgCode, setOrgCode, setOrgs, setLicense, orgs, getProjectAAs, getProjectStations, isModalVisible, setIsModalVisible, setModalProjectID} = useGlobalState()
+    const { setProjectID} = useUniversalState()
+    const {userEmail} = useUniversalState()
     const [editing, setEditing] = useState(false)
     const [newName, setNewName] = useState(projectName)
     const [buttonPosition, setButtonPosition] = useState({ top: 0, right: 0 });

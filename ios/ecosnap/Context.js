@@ -1,5 +1,6 @@
 import React, { useContext, useRef, useState } from 'react';
 import { Dimensions } from 'react-native';
+import { useUniversalState } from '../Context';
 
 const GlobalContext = React.createContext();
 
@@ -8,12 +9,8 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
-  const [projectID, setProjectID] = useState("")
   const [curStation, setCurStation] = useState({})
   const [page, setPage] = useState(0)
-  const [stationID, setStationID] = useState("")
-  const stationIDRef = useRef(null)
-  stationIDRef.current = stationID
   const [relocating, setRelocating] = useState(false)
   const relocatingRef = useRef(null)
   relocatingRef.current = relocating
@@ -34,15 +31,14 @@ export function ContextProvider({ children }) {
     'type': 'FeatureCollection',
     'features': []
   })
+  const {projectID, stationID} = useUniversalState()
+  const stationIDRef = useRef(null)
+  stationIDRef.current = stationID
 
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
 
   const getStations = async (renew = false) => {
-    setProjectID(localStorage.getItem('projectID'))
-    if (localStorage.getItem('subProjectID') !== "undefined") {
-      setStationID(localStorage.getItem('subProjectID'))
-    }
     let data = await fetch(`${process.env.REACT_APP_ECOSNAP_PROXY}/projects`, { 
         method: 'POST',
         headers: {
@@ -119,7 +115,6 @@ export function ContextProvider({ children }) {
     <GlobalContext.Provider
       value={{
         featureCollection,
-        stationID,
         stationIDRef,
         stationData,
         stationDataRef,
@@ -127,7 +122,6 @@ export function ContextProvider({ children }) {
         date1,
         date2,
         page,
-        projectID,
         selectedCoord,
         selectingCoord,
         selectingCoordRef,
@@ -147,13 +141,11 @@ export function ContextProvider({ children }) {
         setSelectedCoord,
         setSelectingCoord,
         getStations,
-        setProjectID,
         setPage,
         setDate1,
         setDate2,
         setCurStation,
         setStationData,
-        setStationID,
         setFeatureCollection
       }}
     >

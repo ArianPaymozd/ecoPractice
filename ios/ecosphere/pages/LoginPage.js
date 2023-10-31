@@ -13,6 +13,7 @@ import PasswordReset from "../components/PasswordReset";
 import TransferRequest from "../components/TransferRequest";
 import AccountDisabled from "../components/AccountDisabled";
 import BufferScreen from "../components/BufferScreen";
+import { useUniversalState } from "../../Context";
 
 const LoginPage = (props) => {
   const [password, setPassword] = useState("")
@@ -21,7 +22,8 @@ const LoginPage = (props) => {
   const [resetingPassword, setResetingPassword] = useState(false)
   const [buffering, setBuffering] = useState(false);
   const [hidePass, setHidePass] = useState(true)
-  const {setOrgCode, setOrgs, setFirstName, setLastName, setAuthState, setPageState, userEmail, setUserEmail, hasRequest, accountDisabled, setHasRequest, setAccountDisabled} = useGlobalState()
+  const {setOrgCode, setOrgs, setPageState, hasRequest, accountDisabled, setHasRequest, setAccountDisabled} = useGlobalState()
+  const {userEmail, setUserEmail, setFirstName, setLastName, setAuthState} = useUniversalState()
 
   const handleLogin = async () => {
     await AsyncStorage.clear()

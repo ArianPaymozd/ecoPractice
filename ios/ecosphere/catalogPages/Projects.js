@@ -7,14 +7,13 @@ import Fuse from "fuse.js"
 import Project from "../components/Project";
 import SubProject from "../components/SubProject"
 import Modal from "../components/Modal";
+import { useUniversalState } from "../../Context";
 
 const Projects = () => {
     const {
       projects,
       filtered,
       setFiltered,
-      projectID,
-      setProjectID,
       deviceHeight,
       deviceWidth,
       filteredAAs,
@@ -25,6 +24,7 @@ const Projects = () => {
       selectedApp,
       setSelectedApp
     } = useGlobalState();
+    const {projectID, setProjectID} = useUniversalState()
   
     const [openDropdown, setOpenDropdown] = useState(false)
     const [listView, setListView] = useState(false)

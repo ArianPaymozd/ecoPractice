@@ -5,11 +5,13 @@ import { useGlobalState } from '../Context';
 import { handleCreateAA, handleCreateDoc, handleCreateStation } from '../helpers/catalogHelpers';
 import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Svg, SvgXml } from 'react-native-svg';
+import { useUniversalState } from '../../Context';
 
 const AddProjAssets = (props) => {
   const [name, setName] = useState("")
   const {app} = props
-  const {projectID, getProjectStations, getProjectDocs, getProjectAAs, setSelectedApp, projects} = useGlobalState()
+  const { getProjectStations, getProjectDocs, getProjectAAs, setSelectedApp, projects} = useGlobalState()
+  const {projectID} = useUniversalState()
 
   const handleCreate = async () => {
     switch (app) {

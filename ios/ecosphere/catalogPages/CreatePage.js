@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { gridArea } from "../helpers/layoutHelpers";
 import Project from "../components/Project";
 import { createFolder, getAAs, getStations } from "../helpers/fetchHelpers";
+import { useUniversalState } from "../../Context";
 
 const CreatePage = () => {
   const {
@@ -13,15 +14,14 @@ const CreatePage = () => {
     setFiltered,
     showCreatePage,
     setShowCreatePage,
-    setProjectID,
     orgCode,
     setShowAddAssetState,
     showAddAssetState,
-    projectID,
     selectedApp,
     filtered,
     getOrgFolders
   } = useGlobalState();
+  const {projectID, setProjectID} = useUniversalState()
   const [newName, setNewName] = useState("")
   const [newFolder, setNewFolder] = useState("")
   const [newClient, setNewClient] = useState("")

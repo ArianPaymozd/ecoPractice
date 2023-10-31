@@ -5,9 +5,12 @@ import { fillProjects } from "../helpers/catalogHelpers";
 import { editAA, editProject, favoriteAA, favoriteProject, favoriteStation, moveProject } from "../helpers/fetchHelpers";
 import { gridArea } from "../helpers/layoutHelpers";
 import { useState } from "react";
+import { useUniversalState } from "../../Context";
 
 const Modal = ({ app = "ecosphere" }) => { 
-    const { filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, setProjectID, getProjectAAs, getProjectStations, userEmail, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible, folders, projectID} = useGlobalState()
+    const { filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, getProjectAAs, getProjectStations, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible, folders} = useGlobalState()
+    const {setProjectID} = useUniversalState()
+    const {userEmail} = useUniversalState()
    
     const [deleting, setDeleting] = useState(false)
     const [editing, setEditing] = useState(false)

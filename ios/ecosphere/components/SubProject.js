@@ -4,9 +4,11 @@ import { useGlobalState } from '../Context';
 import { handleDeleteAA, handleDeleteStation, redirect } from '../helpers/projectHandlers';
 import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { editAA, editStation } from '../helpers/fetchHelpers';
+import { useUniversalState } from '../../Context';
 
 const Modal = ({ visible, position, onClose, app, idx, setEditing }) => {
-    const {getProjectAAs, getProjectStations, getProjectDocs, projectAAs, projectStations, projectID} = useGlobalState()
+    const {getProjectAAs, getProjectStations, getProjectDocs, projectAAs, projectStations} = useGlobalState()
+    const {projectID} = useUniversalState()
     if (!visible) return null;
 
     const handleDelete = async () => {
@@ -60,7 +62,8 @@ const Modal = ({ visible, position, onClose, app, idx, setEditing }) => {
 
 const SubProject = (props) => {
     const {subProjectName = "", info, date, app, idx, projectName, subProjectID} = props
-    const {projectAAs, projectDocs, projectStations, projectID, firstName, lastName, getProjectAAs} = useGlobalState()
+    const {projectAAs, projectDocs, projectStations, getProjectAAs} = useGlobalState()
+    const {projectID, setAppState, setStationID, firstName, lastName} = useUniversalState()
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [editing, setEditing] = useState(false)
     const [newName, setNewName] = useState(subProjectName)
@@ -100,7 +103,8 @@ const SubProject = (props) => {
           await redirect(`${process.env.REACT_APP_ECOSCAN_FRONT}`, projectID, projectAAs[idx].aaID, projectName)
           break;
         case 'ecosnap':
-          await redirect(`${process.env.REACT_APP_ECOSNAP_FRONT}`, projectID, projectStations[idx].stationID, projectName, firstName, lastName)
+          setStationID(subProjectID)
+          setAppState(1)
           break;
         case 'ecodocs':
           await redirect(`${process.env.REACT_APP_ECODOCS_FRONT}`, projectID, projectDocs[idx].docID, projectName)
@@ -141,7 +145,7 @@ const SubProject = (props) => {
             setEditing={handleEditing}
         />
         <View className='col-item-open'>
-                <Text onClick={() => handleRedirect()} className='open-item'>Open {subProjectName} in {app}</Text>
+                <TouchableOpacity  onPress={() => handleRedirect()} ><Text className='open-item'>Open {subProjectName} in {app}</Text></TouchableOpacity>
                 <Text>{">"}</Text>
             </View>
         </View>

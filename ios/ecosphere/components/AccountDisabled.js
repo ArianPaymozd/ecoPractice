@@ -2,11 +2,13 @@
 import { Button, Text, View } from "react-native"
 import { useGlobalState } from "../Context"
 import AsyncStorage from "@react-native-async-storage/async-storage"
+import { useUniversalState } from "../../Context"
 
 const AccountDisabled = ({visible, setVisible, handleLogin, password}) => {
     if (!visible) return
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
-    const {deviceHeight, deviceWidth, userEmail} = useGlobalState()
+    const {deviceHeight, deviceWidth} = useGlobalState()
+    const {userEmail} = useUniversalState()
 
     const handleReactivate = async () => {
         await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/disable`, {

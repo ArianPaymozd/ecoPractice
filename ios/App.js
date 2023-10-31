@@ -4,6 +4,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import Ecosphere from './ecosphere/Ecosphere';
 import * as Font from 'expo-font';
 import Ecosnap from './ecosnap';
+import { ContextProvider, useUniversalState } from './Context';
+import RenderApp from './RenderApp';
 
 export default function App() {
   const [fontLoaded, setFontLoaded] = useState(false);
@@ -23,11 +25,13 @@ export default function App() {
     return <View />; // Return loading screen or a spinner here maybe?
   }
 
+
   return (
-    <View style={styles.container}>
-      {/* <Ecosphere /> */}
-      <Ecosnap />
-    </View>
+    <ContextProvider>
+      <View style={styles.container}>
+        <RenderApp />
+      </View>
+    </ContextProvider>
   );
 }
 

@@ -31,6 +31,7 @@ import User from './User';
 import { About, PrivacyPolicy, TOS } from './TextBlocks';
 import Button2 from 'button2';
 import ProgressBar from './ProgressBar';
+import { useUniversalState } from '../Context';
 
 
 
@@ -47,7 +48,8 @@ const myBucket = new AWS.S3({
 })
 
 function Project() {
-  const {omnibarSelectionState, setOmnibarSelectionState, projectName, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation, stationID, setStationID, date1, setDate1, date2, setDate2, projectID, getStations, setCurStation} = useGlobalState()
+  const {omnibarSelectionState, setOmnibarSelectionState, projectName, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation,  date1, setDate1, date2, setDate2, getStations, setCurStation} = useGlobalState()
+  const {projectID, stationID, setStationID,} = useUniversalState()
   const autoUploadInput = useRef(null)
   const updateImageOne = useRef(null)
   const updateImageTwo = useRef(null)

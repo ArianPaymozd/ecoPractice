@@ -6,10 +6,12 @@ import { useEffect, useState } from "react";
 import * as ImagePicker from 'expo-image-picker';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { editProfilePicture } from "../helpers/awsHelpers";
+import { useUniversalState } from "../../Context";
 
 const Settings = () => {
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
-    const {deviceHeight, deviceWidth, orgs, setOrgCode, setPageState, userEmail, firstName, lastName} = useGlobalState()
+    const {deviceHeight, deviceWidth, orgs, setOrgCode, setPageState} = useGlobalState()
+    const {userEmail, firstName, lastName} = useUniversalState()
     const [selectedSetting, setSelectedSetting] = useState("")
     const [password, setPassword] = useState("")
     const [confirmPassword, setConfirmPassword] = useState("")

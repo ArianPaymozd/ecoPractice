@@ -10,9 +10,11 @@ import StripeStatusPage from './StripeStatusPage';
 import { checkOrg, checkToken } from '../helpers/fetchHelpers';
 import { useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useUniversalState } from '../../Context';
 
 const LoadingScreen = (props) => {
-  const { setPageState, setAuthState, setUserEmail, setOrgCode, setOrgs, setFirstName, setLastName, accountDisabled, setHasRequest, setAccountDisabled } = useGlobalState();
+  const { setPageState, setOrgCode, setOrgs,  accountDisabled, setHasRequest, setAccountDisabled } = useGlobalState();
+  const {setUserEmail, userEmail, setFirstName, setLastName, setAuthState} = useUniversalState()
 
   const getToken = async () => {
     const tokenString = await AsyncStorage.getItem('token');

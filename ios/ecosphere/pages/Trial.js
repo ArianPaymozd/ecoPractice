@@ -9,19 +9,18 @@ import {
   FaLinkedin, FaInstagramSquare
 } from 'react-icons/fa';
 import { checkTrial } from "../helpers/fetchHelpers";
+import { useUniversalState } from "../../Context";
 
 const Trial = (props) => {
     const {
-      userEmail,
       password,
       confirmPassword,
-      setAuthState,
       setPassword,
       setConfirmPassword,
-      setUserEmail,
       setPageState,
       setOrgCode
     } = useGlobalState();
+    const {userEmail, setUserEmail, setAuthState} = useUniversalState()
     const [showError, setShowError] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
     const [formState, setFormState] = useState(false)

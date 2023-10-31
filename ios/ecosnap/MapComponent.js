@@ -5,11 +5,13 @@ import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import '@mapbox/mapbox-gl-geocoder/dist/mapbox-gl-geocoder.css';
 import { useGlobalState } from './Context';
 import bbox from '@turf/bbox';
+import { useUniversalState } from '../Context';
 
 mapboxgl.accessToken = 'pk.eyJ1IjoidmFycmVuLWVjbyIsImEiOiJja3JwZXA3N2wwaXN2Mm9tdzBsdGF5OW9pIn0.WEMuFGOXBc3Q8uKqBc7rGw';
 
 const MapComponent = (props) => {
-  const {relocatingRef, stationIDRef, getStations, setRelocating, featureCollection, setStationID, stationDataRef, setCurStation, setDate1, setDate2, selectingCoordRef, setSelectedCoord, setSelectingCoord, setMap, stationData} = useGlobalState()
+  const {relocatingRef, getStations, setRelocating, featureCollection, stationDataRef, setCurStation, setDate1, setDate2, selectingCoordRef, setSelectedCoord, setSelectingCoord, setMap, stationData} = useGlobalState()
+  const {stationIDRef, setStationID} = useUniversalState()
   const {open, setDir, setCaption1, setCaption2} = props
   const map = useRef(null)
   const mapContainer = useRef(null)

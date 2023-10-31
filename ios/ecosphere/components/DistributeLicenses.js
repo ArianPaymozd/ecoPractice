@@ -1,13 +1,15 @@
 import Button from "button"
 import { useEffect, useState } from "react"
 import { useGlobalState } from "../Context"
+import { useUniversalState } from "../../Context"
 
 const DistributeLicenses = ({ecosphere}) => {
     const [error, setError] = useState("")
     const [total, setTotal] = useState(0)
     const [available, setAvailable] = useState(0)
     const [users, setUsers] = useState([])
-    const {orgCode, setProjects, setFiltered, setProjectID, userEmail, setOrgCode, setOrgs, setLicense, orgs, getProjectAAs, getProjectStations, getProjectDocs} = useGlobalState()
+    const {orgCode, setProjects, setFiltered, setOrgCode, setOrgs, setLicense, orgs, getProjectAAs, getProjectStations, getProjectDocs} = useGlobalState()
+    const {userEmail, setProjectID} = useUniversalState()
     const [assignedUsers, setAssignedUsers] = useState([])
     const handleSelectedProject = async (projectID, idx) => {
       setProjectID(projectID)

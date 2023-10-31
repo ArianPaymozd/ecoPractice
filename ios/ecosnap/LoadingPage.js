@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import LoadingScreen from 'loading-page'
 import { useGlobalState } from "./Context";
 import AWS from 'aws-sdk';
+import { useUniversalState } from "../Context";
 
 AWS.config.update({
   accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
@@ -10,9 +11,9 @@ AWS.config.update({
 
 const LoadingPage = (props) => {
     const {getStations, setPage, setProjectName, setOmnibarSelectionState, setCurStation, setDate1, setDate2} = useGlobalState()
+    const {stationID, projectID} = useUniversalState()
     
     const cleanData = async () => {
-        const projectID = localStorage.getItem('projectID')
         await fetch(`${process.env.REACT_APP_ECOSNAP_PROXY}/project/clean-data`, { 
             method: 'POST',
             headers: {
@@ -32,8 +33,8 @@ const LoadingPage = (props) => {
         } catch (err) { 
             console.log(err)
         }
-        if (projects.some(project => project.stationID === localStorage.getItem('subProjectID'))) {
-            const station = projects.filter(project => project.stationID === localStorage.getItem('subProjectID'))[0]
+        if (projects.some(project => project.stationID === stationID)) {
+            const station = projects.filter(project => project.stationID === stationID)[0]
             setOmnibarSelectionState(station.stationData ? 'photos' : 'create')
             setCurStation(station)
             station.stationData && setDate1(Object.keys(station.stationData)[0])
