@@ -13,8 +13,8 @@ const MainNav = () => {
   return (
     <View style={styles.mainNav}>
       <Button title="Upload" onPress={() => setOmnibarSelectionState("upload")} />
-      <Button title="Gallery"  />
-      <Button title="Map"  />
+      <Button title="Gallery" onPress={() => setOmnibarSelectionState("gallery")}/>
+      <Button title="Map" onPress={() => setOmnibarSelectionState("map")}/>
       <Button title="Export"  />
     </View>
   )

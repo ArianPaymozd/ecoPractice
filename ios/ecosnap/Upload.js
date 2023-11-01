@@ -1,4 +1,4 @@
-import { Button, Image, Text, TextInput, View } from "react-native"
+import { Button, Image, ScrollView, Text, TextInput, View } from "react-native"
 import React, { useEffect, useRef, useState } from 'react';
 import { useGlobalState } from './Context';
 import {  point } from '@turf/helpers';
@@ -29,8 +29,9 @@ const myBucket = new AWS.S3({
 })
 
 const Upload = () => {
-    const {projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations} = useGlobalState()
-    const {projectID, stationID} = useUniversalState()
+    const {projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations, selectedCoord} = useGlobalState()
+    const {projectID, stationID, deviceHeight, deviceWidth} = useUniversalState()
+    const [uploadState, setUploadState] = useState("auto")
     const stationObjectRef = useRef({})
     const imageObjectRef = useRef({
       'type': 'Feature',
@@ -56,6 +57,17 @@ const Upload = () => {
     const [create, setCreate] = useState(0)
     const [parse, setParse] = useState(true)
     const [newStationName, setNewStationName] = useState("")
+    const [manualStationObj, setManualStationObj] = useState({})
+    const [manualImageObj, setManualImageObj] = useState({
+      'type': 'Feature',
+      'geometry': {
+        'type': 'Point',
+        'coordinates': [
+          0,
+          0
+        ]
+      },
+    })
   
   
     const getDirection = (getBearing) => {
@@ -171,6 +183,10 @@ const Upload = () => {
   
     const parseImage = async (file, imagesObject) => {
       try {
+        const longRef = file.exif.GPSLongitudeRef === "W" ? 1 : 1
+        const latRef = file.exif.GPSLatitudeRef === "S" ? 1 : 1
+        file.exif.GPSLongitude = file.exif.GPSLongitude * longRef
+        file.exif.GPSLatitude = file.exif.GPSLatitude * latRef
         imagesObject.geometry.coordinates[0] += file.exif.GPSLongitude
         imagesObject.geometry.coordinates[1] += file.exif.GPSLatitude
       } catch (err) {
@@ -250,7 +266,6 @@ const Upload = () => {
       }
       imageObjectRef.current.geometry.coordinates[0] /= 8
       imageObjectRef.current.geometry.coordinates[1] /= 8
-      console.log(imageObjectRef.current.geometry.coordinates, "COORDS")
       for (const file of result.assets) {
         await findDirection(file, stationObjectRef.current, imageObjectRef.current)
       }
@@ -405,14 +420,223 @@ const Upload = () => {
         const dataJson = await data.json()
         setStationData(newStationData)
       }
+      await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
+        method: "POST",
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({
+          coordinates: imageObject.geometry.coordinates,
+          stationID: stationID,
+        }),
+      })
       await getStations()
       setNewStationName("")
       setCreate(0)
+    }  
+
+
+
+    const parseManualPic = async (direction) => {
+      let result = await ImagePicker.launchImageLibraryAsync({
+          mediaTypes: "Images",
+          quality: 1,
+          exif: true,
+          allowsMultipleSelection: false
+        });
+      const file = result.assets[0]
+      setFiles(prev => ([
+        ...prev,
+        file
+      ]))
+      const imageObject = manualImageObj
+      const stationObject = manualStationObj
+      if (parse && selectedCoord.length === 0) {
+        try {
+          await parseImage(file, imageObject)
+        } catch (error) {
+          console.log(error)
+          return
+        }
+      } else {
+        imageObject.geometry.coordinates = selectedCoord
+      }
+      setProgress(prev => ({
+        ...prev,
+        [direction]: {
+          ...prev[direction],
+          image: file.uri
+        }
+      }))
+
+  
+      const getCreatedTime = async () => {
+        const dateA = file.exif.DateTimeOriginal
+        const year = dateA.substring(0, 4);
+        const month = dateA.substring(5, 7);
+        const day = dateA.substring(8, 10);
+        return `${year}-${month}-${day}`;
+      };
+  
+      const tempObject = {
+        fileData: file,
+        createdAt: await getCreatedTime(),
+        bearingDirection: direction,
+        coordinates: imageObject.geometry.coordinates,
+      };
+  
+      if (!stationObject[tempObject.createdAt]) {
+        stationObject[tempObject.createdAt] = {}
+      }
+      stationObject[tempObject.createdAt][tempObject.bearingDirection] = tempObject
+      setManualImageObj(imageObject)
+      setManualStationObj(stationObject)
+    }
+  
+    const handleManualUpload = async () => {
+      const bucketName = REACT_APP_BUCKET;
+      const imageArray = []
+      const newStationID = [...Array(16)]
+                          .map(() => Math.floor(Math.random() * 16).toString(16))
+                          .join('') 
+      const stationObject = manualStationObj
+      const imageObject = manualImageObj
+      console.log(stationObject)
+      if (stationID.length === 0) {
+        const newProjectID = {
+          projectID: projectID,
+          stationName: newStationName,
+          coordinates: imageObject.geometry.coordinates,
+          stationID: newStationID
+        }
+        await createPredefinedPathsOnAWs(newProjectID.stationID, Object.keys(stationObject)[0])
+        for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
+          const image = await fetchImageFromUri(progress[dir].image)
+          const params = {
+            Body: image,
+            Bucket: bucketName,
+            Key: `${newProjectID.projectID}/${newStationID}/${Object.keys(stationObject)[0]}/${dir}/${stationObject[Object.keys(stationObject)[0]][dir].fileData.name}`
+          };
+          const upload = new AWS.S3({apiVersion: "2006-03-01"}).putObject(params)
+          .on('httpUploadProgress', (evt) => {
+              // console.log(Math.round((evt.loaded / evt.total) * 100))
+              setProgress(prev => ({
+                ...prev,
+                [dir]: {
+                  ...prev[dir],
+                  progress: Math.round((evt.loaded / evt.total) * 100)
+                }
+              }))
+          })
+          .promise()
+          await upload
+          const signedParams = {Bucket: params.Bucket, Key: params.Key, Expires: 2628002};
+          const url = myBucket.getSignedUrl('getObject', signedParams);
+          const imageLink = url
+          stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink
+          imageArray.push({
+            stationID: stationID,
+            date: Object.keys(stationObject)[0],
+            dir: dir,
+            image: imageLink
+          })
+        }
+        newProjectID.stationData = stationObject
+        await fetch(`${REACT_APP_ECOSNAP_PROXY}/project`, {
+          method: "PUT",
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: JSON.stringify({
+            projectID: projectID,
+            projObj: newProjectID
+          }),
+        })
+        imageObject.properties = {
+          "name": newProjectID.stationName,
+          "id": newProjectID.stationID
+        }
+        setFeatureCollection(prev => ({
+          ...prev,
+          features: [
+            ...prev.features,
+            imageObject
+          ]
+        }))
+        setStationData(prev => ([
+          ...prev,
+          newProjectID
+        ]))
+      } else {
+        // setStationData(prev => ({
+        //   ...prev,
+        //   [stationID]: {
+        //     ...prev[stationID],
+        //     [(stationObject)]: stationObject
+        //   }
+        // }))
+        for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
+          const image = await fetchImageFromUri(progress[dir].image)
+          const params = {
+            Body: image,
+            Bucket: bucketName,
+            Key: `${projectID}/${stationID}/${Object.keys(stationObject)[0]}/${dir}/${stationObject[Object.keys(stationObject)[0]][dir].fileData.fileName}`
+          };
+          const upload = new AWS.S3({apiVersion: "2006-03-01"}).putObject(params)
+          .on('httpUploadProgress', (evt) => {
+            setProgress(prev => ({
+              ...prev,
+              [dir]: {
+                ...prev[dir],
+                progress: Math.round((evt.loaded / evt.total) * 100)
+              }
+            }))
+          })
+          .promise()
+          await upload
+          const signedParams = {Bucket: params.Bucket, Key: params.Key, Expires: 2628002};
+          const url = myBucket.getSignedUrl('getObject', signedParams);
+          const imageLink = url
+          stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink
+          imageArray.push({
+            stationID: stationID,
+            date: Object.keys(stationObject)[0],
+            dir: dir,
+            image: imageLink
+          })
+        }
+        const newStationData = {
+          ...stationData,
+          [stationID]: {
+            ...stationObject,
+            ...stationData[stationID]
+          }
+        }
+        const data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
+          method: "PUT",
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: JSON.stringify({
+            date: Object.keys(stationObject)[0],
+            stationID: stationID,
+            stationObject: stationObject,
+            images: imageArray
+          }),
+        })
+        const dataJson = await data.json()
+        setStationData(newStationData)
+      }
     }
 
 
     return (
         <View className='auto-upload' style={{height: "100%", width: "100%", paddingTop: 50}}>
+          <Button title={uploadState} onPress={() => setUploadState(prev => prev === "auto" ? "manual" : "auto")} />
+          {uploadState === "auto" ? <>
             {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
             {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
             {/* <input
@@ -422,17 +646,39 @@ const Upload = () => {
                 style={{ display: 'none' }}
                 multiple
             /> */}
-            <Button title="Pick an image from camera roll" onPress={handleAutoSelect} />
+            <Button title="Pick an image from camera roll" onPress={() => handleAutoSelect()} />
             {Object.keys(progress).map((key) => {
                 if (!progress[key].image) return
                 return (
-                  <>
+                  <View key={key}>
                     <Image source={{ uri: progress[key].image }} style={{ width: 200, height: 200 }} />
                     <Text style={{color: "white"}}>{progress[key].progress}</Text>
-                  </>
+                  </View>
                 )
             })}
             {files.length === 8 ? <Button onPress={() => setFiles([])} title="Clear" /> : <Text>Please add 8 photos at a time</Text>}
+          </>
+          : <ScrollView style={{height: deviceHeight * .8 }}>
+
+            {files.length === 8 ? <Button onPress={() => handleManualUpload()} title="Upload" /> : <Text>Please add 8 photos at a time</Text>}
+            <Image source={{ uri: progress.N.image }} style={{ width: 200, height: 200 }} />
+            <Button title="Pick North Image" onPress={() => parseManualPic("N")} />
+            <Image source={{ uri: progress.S.image }} style={{ width: 200, height: 200 }} />
+            <Button title="Pick South Image" onPress={() => parseManualPic("S")} />
+            <Image source={{ uri: progress.E.image }} style={{ width: 200, height: 200 }} />
+            <Button title="Pick East Image" onPress={() => parseManualPic("E")} />
+            <Image source={{ uri: progress.W.image }} style={{ width: 200, height: 200 }} />
+            <Button title="Pick West Image" onPress={() => parseManualPic("W")} />
+            <Image source={{ uri: progress.NE.image }} style={{ width: 200, height: 200 }} />
+            <Button title="Pick North East Image" onPress={() => parseManualPic("NE")} />
+            <Image source={{ uri: progress.NW.image }} style={{ width: 200, height: 200 }} />
+            <Button title="Pick North West Image" onPress={() => parseManualPic("NW")} />
+            <Image source={{ uri: progress.SE.image }} style={{ width: 200, height: 200 }} />
+            <Button title="Pick South East Image" onPress={() => parseManualPic("SE")} />
+            <Image source={{ uri: progress.SW.image }} style={{ width: 200, height: 200 }} />
+            <Button title="Pick South West Image" onPress={() => parseManualPic("SW")} />
+            <View style={{ width: 200, height: 200 }} />
+          </ScrollView>}
         </View>
     )
 }

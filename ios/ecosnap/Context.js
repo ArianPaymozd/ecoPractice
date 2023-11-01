@@ -1,6 +1,7 @@
-import React, { useContext, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Dimensions } from 'react-native';
 import { useUniversalState } from '../Context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const GlobalContext = React.createContext();
 
@@ -38,15 +39,24 @@ export function ContextProvider({ children }) {
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
 
+
+  REACT_APP_BUCKET="photostationapp"
+  REACT_APP_REGION="us-west-1"
+  REACT_APP_ACCESS_KEY_ID="AKIAR7SMBABK7YSCLHUX"
+  REACT_APP_SECRET_ACCESS_KEY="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"
+  REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
+  REACT_APP_ECOSPHERE_FRONT="https://ecoanalytics.org/dashboard"
+  REACT_APP_ECOSNAP_PROXY="https://ecoanalytics.org/ecosnap/api"
+
   const getStations = async (renew = false) => {
-    let data = await fetch(`${process.env.REACT_APP_ECOSNAP_PROXY}/projects`, { 
+    let data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, { 
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': `JWT ${JSON.parse(localStorage.getItem('token'))}`,
+            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         },
         body: JSON.stringify({
-            projectID: localStorage.getItem('projectID'),
+            projectID: projectID,
         }),
     })
     let stationsJson = await data.json()
@@ -75,24 +85,24 @@ export function ContextProvider({ children }) {
       for (const image of images) {
         const expiration = parseInt(image.image.split("Expires=")[1].split("&")[0])
         if (Date.now() / 1000 > expiration) {
-          await fetch(`${process.env.REACT_APP_ECOSNAP_PROXY}/project/renew`, { 
+          await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/renew`, { 
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `JWT ${JSON.parse(localStorage.getItem('token'))}`,
+                'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
             },
-            body: JSON.stringify({...image, projectID: localStorage.getItem('projectID')}),
+            body: JSON.stringify({...image, projectID: await AsyncStorage.getItem('projectID')}),
           })
         }
       }
-      data = await fetch(`${process.env.REACT_APP_ECOSNAP_PROXY}/projects`, { 
+      data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, { 
           method: 'POST',
           headers: {
               'Content-Type': 'application/json',
-              'Authorization': `JWT ${JSON.parse(localStorage.getItem('token'))}`,
+              'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
           },
           body: JSON.stringify({
-              projectID: localStorage.getItem('projectID'),
+              projectID: await AsyncStorage.getItem('projectID'),
           }),
       })
       stationsJson = await data.json()
@@ -111,6 +121,10 @@ export function ContextProvider({ children }) {
     return projObj
   }
 
+
+  useEffect(() => {
+    getStations()
+  }, [])
   return (
     <GlobalContext.Provider
       value={{

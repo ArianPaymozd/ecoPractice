@@ -3,6 +3,8 @@ import { Dimensions, Text, View } from 'react-native';
 import MainNav from './MainNav';
 import { useGlobalState } from './Context';
 import Upload from './Upload';
+import Gallery from './Gallery';
+import MapComponent from './MapComponent';
 
 function App() {
   const {omnibarSelectionState, deviceHeight, deviceWidth} = useGlobalState()
@@ -11,6 +13,10 @@ function App() {
     switch (omnibarSelectionState) {
       case "upload":
         return <Upload />
+      case "gallery":
+        return <Gallery />
+      case "map":
+        return <MapComponent />
     }
   }
   return (
