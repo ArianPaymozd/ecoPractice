@@ -15,7 +15,7 @@ const MainNav = () => {
       <Button title="Upload" onPress={() => setOmnibarSelectionState("upload")} />
       <Button title="Gallery" onPress={() => setOmnibarSelectionState("gallery")}/>
       <Button title="Map" onPress={() => setOmnibarSelectionState("map")}/>
-      <Button title="Export"  />
+      <Button title="Export" onPress={() => setOmnibarSelectionState("export")}/>
     </View>
   )
 }

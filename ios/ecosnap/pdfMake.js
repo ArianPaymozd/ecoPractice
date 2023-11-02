@@ -20,7 +20,7 @@ const exportPDF = (exports, images, projectName, stationData, preview) => {
 
   const createTable = (item, images, lastDate, idx) => {
     return (
-      <table  id="mytable" style={{display: 'none'}}>
+     ` <table  id="mytable" style={{display: 'none'}}>
       <tbody>
         <tr>
           <td align="left" colspan="7">{projectName}</td>
@@ -28,28 +28,28 @@ const exportPDF = (exports, images, projectName, stationData, preview) => {
           <td align="left" colspan="3">Direction: {item.dir}</td>
         </tr>
         <tr>
-          <td colspan="4" align="center"><img src={item.map}/></td>
-          <td colspan="4"><img src={images[0].images}/></td>
-          <td colspan="4">{images.length > 1 ? <img src={images[1].image} /> : `${lastDate + 1} PHOTO TO BE ADDED`}</td>
+          <td colspan="4" align="center"><img src={${item.map}}/></td>
+          <td colspan="4"><img src={${images[0].images}}/></td>
+          <td colspan="4">{images.length > 1 ? <img src={${images[1].image}} /> : ${lastDate + 1} PHOTO TO BE ADDED}</td>
         </tr>
         <tr>
-          {/* <td colspan="4" align="center">{item.stationName} <br/> {`(${item.coords[1].toFixed(6)}, ${item.coords[0].toFixed(6)})`}</td> */}
-          <td colspan="4" align="center">{item.stationName} <br/> {`0.0000`}</td>
-          <td colspan="4">{`Photo 1: ${images[0].date}. ${images[0].caption}`}</td>
-          <td colspan="4">{images.length > 1 ? `Photo 2: ${images[1].date}. ${images[1].caption}` : `Placeholder for ${lastDate + 1} photo`}</td>
+          {/* <td colspan="4" align="center">{${item.stationName}} <br/> {(${item.coords[1].toFixed(6)}, ${item.coords[0].toFixed(6)})}</td> */}
+          <td colspan="4" align="center">{${item.stationName}} <br/> {0.0000}</td>
+          <td colspan="4">{Photo 1: ${images[0].date}. ${images[0].caption}}</td>
+          <td colspan="4">{${images.length > 1 ? `Photo 2: ${images[1].date}. ${images[1].caption}` : `Placeholder for ${lastDate + 1} photo`}}</td>
         </tr>
         <tr>
-          <td colspan="4" align="center">{`${lastDate + (Math.abs(images.length  % 3) + 1)} PHOTO TO BE ADDED`}</td>
-          <td colspan="4">{`${lastDate + (Math.abs(images.length % 3) + 2)} PHOTO TO BE ADDED`}</td>
-          <td colspan="4">{`${lastDate + (Math.abs(images.length % 3) + 3)} PHOTO TO BE ADDED`}</td>
+          <td colspan="4" align="center">{${lastDate + (Math.abs(images.length  % 3) + 1)} PHOTO TO BE ADDED}</td>
+          <td colspan="4">{${lastDate + (Math.abs(images.length % 3) + 2)} PHOTO TO BE ADDED}</td>
+          <td colspan="4">{${lastDate + (Math.abs(images.length % 3) + 3)} PHOTO TO BE ADDED}</td>
         </tr>
         <tr>
-          <td colspan="4" align="center">{`Placeholder for ${lastDate + (Math.abs(images.length  % 3) + 1)} photo`}</td>
-          <td colspan="4" align="center">{`Placeholder for ${lastDate + (Math.abs(images.length  % 3) + 2)} photo`}</td>
-          <td colspan="4" align="center">{`Placeholder for ${lastDate + (Math.abs(images.length  % 3) + 3)} photo`}</td>
+          <td colspan="4" align="center">{Placeholder for ${lastDate + (Math.abs(images.length  % 3) + 1)} photo}</td>
+          <td colspan="4" align="center">{Placeholder for ${lastDate + (Math.abs(images.length  % 3) + 2)} photo}</td>
+          <td colspan="4" align="center">{Placeholder for ${lastDate + (Math.abs(images.length  % 3) + 3)} photo}</td>
         </tr>
       </tbody>
-    </table>
+    </table>`
     )
   }
   const done = {}

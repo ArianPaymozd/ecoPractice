@@ -5,6 +5,7 @@ import { useGlobalState } from './Context';
 import Upload from './Upload';
 import Gallery from './Gallery';
 import MapComponent from './MapComponent';
+import Export from './Export';
 
 function App() {
   const {omnibarSelectionState, deviceHeight, deviceWidth} = useGlobalState()
@@ -17,6 +18,8 @@ function App() {
         return <Gallery />
       case "map":
         return <MapComponent />
+      case "export":
+        return <Export />
     }
   }
   return (

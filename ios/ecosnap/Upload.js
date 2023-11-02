@@ -147,6 +147,7 @@ const Upload = () => {
             if (!stationObject[date]) {
               stationObject[date] = {}
             }
+            console.log(file.uri !== undefined)
 
             setProgress(prev => ({
               ...prev,
@@ -647,15 +648,18 @@ const Upload = () => {
                 multiple
             /> */}
             <Button title="Pick an image from camera roll" onPress={() => handleAutoSelect()} />
-            {Object.keys(progress).map((key) => {
-                if (!progress[key].image) return
-                return (
-                  <View key={key}>
-                    <Image source={{ uri: progress[key].image }} style={{ width: 200, height: 200 }} />
-                    <Text style={{color: "white"}}>{progress[key].progress}</Text>
-                  </View>
-                )
-            })}
+            <ScrollView>
+              <Text>{JSON.stringify(Object.values(progress))}</Text>
+              {Object.keys(progress).map((key) => {
+                  if (!progress[key].image) return
+                  return (
+                    <View key={key}>
+                      <Image source={{ uri: progress[key].image }} style={{ width: 200, height: 200 }} />
+                      <Text style={{color: "white"}}>{progress[key].progress}</Text>
+                    </View>
+                  )
+              })}
+            </ScrollView>
             {files.length === 8 ? <Button onPress={() => setFiles([])} title="Clear" /> : <Text>Please add 8 photos at a time</Text>}
           </>
           : <ScrollView style={{height: deviceHeight * .8 }}>
