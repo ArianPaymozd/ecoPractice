@@ -11,6 +11,7 @@ import { checkOrg, checkToken } from '../helpers/fetchHelpers';
 import { useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useUniversalState } from '../../Context';
+import * as Device from 'expo-device';
 
 const LoadingScreen = (props) => {
   const { setPageState, setOrgCode, setOrgs,  accountDisabled, setHasRequest, setAccountDisabled } = useGlobalState();
@@ -22,6 +23,7 @@ const LoadingScreen = (props) => {
     return userToken;
   };
   const handleLoad = async () => {
+    console.log(Device.deviceType)
     // await AsyncStorage.clear()
     AsyncStorage.getAllKeys((err, keys) => {
       AsyncStorage.multiGet(keys, (error, stores) => {

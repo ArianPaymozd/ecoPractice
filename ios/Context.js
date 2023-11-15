@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Dimensions } from 'react-native';
 
 const GlobalContext = React.createContext();
@@ -18,9 +18,17 @@ export function ContextProvider({ children }) {
   const [aaID, setAAID] = useState('')
   const [firstName, setFirstName] = useState("")
   const [lastName, setLastName] = useState("")
+  const [orientation, setOrientation] = useState("portrait")
 
-  var deviceHeight = Dimensions.get('window').height;
-  var deviceWidth = Dimensions.get('window').width;
+  const deviceHeight = Dimensions.get('window').height;
+  const deviceWidth = Dimensions.get('window').width;
+
+  useEffect(() => {
+    Dimensions.addEventListener("change", () => {
+      const dim = Dimensions.get("window")
+      setOrientation(dim.width >= dim.height ? "landscape" : "portrait") 
+    })
+  }, [])
 
 
   return (
@@ -37,6 +45,7 @@ export function ContextProvider({ children }) {
         deviceWidth,
         stationID,
         aaID,
+        orientation,
         setAAID,
         setStationID,
         setAppState,

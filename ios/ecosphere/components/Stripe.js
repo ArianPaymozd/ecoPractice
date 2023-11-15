@@ -6,7 +6,7 @@ import NumericInput from 'react-native-numeric-input'
 import { useGlobalState } from '../Context';
 
 const Stripe = () =>  {
-  const publishableKey = "pk_test_51MMFdXFce1N0AM8KRrt0Ziful3VqIniX3AUHMNUru6AxRL3ySEsaFKjnBWmpU951t5IieleUw2l8czCBn9ZHxycV00ts3RFFr4"
+  const publishableKey = "pk_test_51OAGUgJ9bfDVQdY8MpQNxtSFZnDGwwWD714ArMb40UoOicr67x2bcoEafRs8722DX7WPbjwXnePmbkgjpCgwi5an00wyUlpSBd"
   const {orgCode, orgs} = useGlobalState()
   const { initPaymentSheet, presentPaymentSheet } = useStripe();
   const [loading, setLoading] = useState(false);

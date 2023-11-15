@@ -8,6 +8,8 @@ import AWS from 'aws-sdk';
 import * as ImagePicker from 'expo-image-picker';
 import { useUniversalState } from "../Context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import GuidedCamera from "./Camera";
+import { Dimensions } from "react-native";
 
 REACT_APP_BUCKET="photostationapp"
 REACT_APP_REGION="us-west-1"
@@ -30,8 +32,10 @@ const myBucket = new AWS.S3({
 
 const Upload = () => {
     const {projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations, selectedCoord} = useGlobalState()
-    const {projectID, stationID, deviceHeight, deviceWidth} = useUniversalState()
-    const [uploadState, setUploadState] = useState("auto")
+    const {projectID, stationID, deviceHeight, deviceWidth, orientation, setOrientation} = useUniversalState()
+    const [uploadState, setUploadState] = useState("")
+    const orientationRef = useRef(null)
+    orientationRef.current = orientation
     const stationObjectRef = useRef({})
     const imageObjectRef = useRef({
       'type': 'Feature',
@@ -184,8 +188,8 @@ const Upload = () => {
   
     const parseImage = async (file, imagesObject) => {
       try {
-        const longRef = file.exif.GPSLongitudeRef === "W" ? 1 : 1
-        const latRef = file.exif.GPSLatitudeRef === "S" ? 1 : 1
+        const longRef = file.exif.GPSLongitudeRef === "W" ? -1 : 1
+        const latRef = file.exif.GPSLatitudeRef === "S" ? -1 : 1
         file.exif.GPSLongitude = file.exif.GPSLongitude * longRef
         file.exif.GPSLatitude = file.exif.GPSLatitude * latRef
         imagesObject.geometry.coordinates[0] += file.exif.GPSLongitude
@@ -632,12 +636,8 @@ const Upload = () => {
         setStationData(newStationData)
       }
     }
-
-
-    return (
-        <View className='auto-upload' style={{height: "100%", width: "100%", paddingTop: 50}}>
-          <Button title={uploadState} onPress={() => setUploadState(prev => prev === "auto" ? "manual" : "auto")} />
-          {uploadState === "auto" ? <>
+    const autoPage = (
+      <>
             {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
             {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
             {/* <input
@@ -662,7 +662,10 @@ const Upload = () => {
             </ScrollView>
             {files.length === 8 ? <Button onPress={() => setFiles([])} title="Clear" /> : <Text>Please add 8 photos at a time</Text>}
           </>
-          : <ScrollView style={{height: deviceHeight * .8 }}>
+    )
+
+    const manualPage = (
+      <ScrollView style={{height: deviceHeight * .8 }}>
 
             {files.length === 8 ? <Button onPress={() => handleManualUpload()} title="Upload" /> : <Text>Please add 8 photos at a time</Text>}
             <Image source={{ uri: progress.N.image }} style={{ width: 200, height: 200 }} />
@@ -682,7 +685,31 @@ const Upload = () => {
             <Image source={{ uri: progress.SW.image }} style={{ width: 200, height: 200 }} />
             <Button title="Pick South West Image" onPress={() => parseManualPic("SW")} />
             <View style={{ width: 200, height: 200 }} />
-          </ScrollView>}
+          </ScrollView>
+    )
+
+    const turnPage = (<View>
+      <Text>Please turn your phone to landscape mode</Text>
+    </View>)
+
+    const renderPage = () => {
+      switch (uploadState) {
+        case "auto":
+          return autoPage
+        case "manual":
+          return manualPage
+        case "camera": 
+          return orientationRef.current === "landscape" ? <GuidedCamera /> : turnPage
+      }
+    }
+
+
+    return (
+        <View className='auto-upload' style={{height: "100%", width: "100%", paddingTop: 50}}>
+          {!uploadState.length ? <><Button title="Auto" onPress={() => setUploadState("auto")} />
+          <Button title="Manual" onPress={() => setUploadState("manual")} />
+          <Button title="Camera" onPress={() => setUploadState("camera")} /></> : <Button title="Back" onPress={() => setUploadState("")} />}
+          {renderPage()}
         </View>
     )
 }
