@@ -25,7 +25,7 @@ export function ContextProvider({ children }) {
 
   useEffect(() => {
     Dimensions.addEventListener("change", () => {
-      const dim = Dimensions.get("window")
+      const dim = Dimensions.get("screen")
       setOrientation(dim.width >= dim.height ? "landscape" : "portrait") 
     })
   }, [])

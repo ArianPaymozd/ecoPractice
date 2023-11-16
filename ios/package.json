@@ -28,6 +28,7 @@
     "expo-font": "~11.4.0",
     "expo-image-picker": "^14.5.0",
     "expo-print": "12.6.0",
+    "expo-sensors": "^12.5.0",
     "expo-sharing": "11.7.0",
     "expo-splash-screen": "~0.20.5",
     "expo-status-bar": "~1.6.0",

@@ -2,8 +2,9 @@ import {StatusBar} from 'expo-status-bar'
 import React, { useState } from 'react'
 import {StyleSheet, Text, View, TouchableOpacity, Alert, ImageBackground, Image} from 'react-native'
 import {Camera} from 'expo-camera'
+
 let camera = Camera
-export default function GuidedCamera() {
+export default function GuidedCamera({orientation, zRotation}) {
   const [startCamera, setStartCamera] = useState(false)
   const [previewVisible, setPreviewVisible] = useState(false)
   const [capturedImage, setCapturedImage] = useState(null)
@@ -119,6 +120,8 @@ export default function GuidedCamera() {
                       {cameraType === 'front' ? '🤳' : '📷'}
                     </Text>
                   </TouchableOpacity>
+                  <Text>{orientation}</Text>
+                  <Text>{zRotation}</Text>
                 </View>
                 <View
                   style={{

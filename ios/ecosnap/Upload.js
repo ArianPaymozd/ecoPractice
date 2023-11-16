@@ -10,6 +10,7 @@ import { useUniversalState } from "../Context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import GuidedCamera from "./Camera";
 import { Dimensions } from "react-native";
+import { DeviceMotion, Magnetometer, MagnetometerMeasurement } from "expo-sensors";
 
 REACT_APP_BUCKET="photostationapp"
 REACT_APP_REGION="us-west-1"
@@ -31,8 +32,60 @@ const myBucket = new AWS.S3({
 })
 
 const Upload = () => {
-    const {projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations, selectedCoord} = useGlobalState()
-    const {projectID, stationID, deviceHeight, deviceWidth, orientation, setOrientation} = useUniversalState()
+    const {projectName, setSelecting, deviceHeight, deviceWidth, orientation, setOrientation, stationID} = useUniversalState()
+    const [deviceOrientation, setDeviceOrientation] = useState(null);
+    const [{ alpha, beta, gamma }, setData] = useState({
+      alpha: 0,
+      beta: 0,
+      gamma: 0,
+    });
+    const [subscription, setSubscription] = useState(null);
+  
+    const _slow = () => DeviceMotion.setUpdateInterval(1000);
+    const _fast = () => DeviceMotion.setUpdateInterval(16);
+  
+    const _subscribe = () => {
+      DeviceMotion.setUpdateInterval(16)
+      setSubscription(
+        DeviceMotion.addListener(res => {
+          setData(res.rotation)
+        })
+      );
+    };
+  
+    const _unsubscribe = () => {
+      subscription && subscription.remove();
+      setSubscription(null);
+    };
+  
+    useEffect(() => {
+      _subscribe();
+
+      DeviceMotion.setUpdateInterval(100)
+      return () => _unsubscribe();
+    }, []);
+    const calculateDeviceOrientation = (magnetometerValues) => {
+      let angle = 0;
+      if (magnetometerValues) {
+        const { x, y } = magnetometerValues;
+        if (Math.atan2(y, x) >= 0) {
+          angle = Math.atan2(y, x) * (180 / Math.PI);
+        } else {
+          angle = (Math.atan2(y, x) + 2 * Math.PI) * (180 / Math.PI);
+        }
+      }
+      return Math.round(angle >= 90 ? angle - 90 : angle + 270);
+    }
+    
+    useEffect(() => {
+      Magnetometer.setUpdateInterval(1000);
+      const subscription = Magnetometer.addListener((values) => {
+        setDeviceOrientation(calculateDeviceOrientation(values));
+      });
+  
+      return () => subscription.remove();
+    }, []);
+
     const [uploadState, setUploadState] = useState("")
     const orientationRef = useRef(null)
     orientationRef.current = orientation
@@ -258,7 +311,7 @@ const Upload = () => {
     const handleAutoSelect = async (files) => {
 
 
-    let result = await ImagePicker.launchImageLibraryAsync({
+      let result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: "Images",
         quality: 8,
         exif: true,
@@ -638,59 +691,60 @@ const Upload = () => {
     }
     const autoPage = (
       <>
-            {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
-            {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
-            {/* <input
-                onChange={(e) => handleImages(e)}
-                type="file"
-                ref={autoUploadInput}
-                style={{ display: 'none' }}
-                multiple
-            /> */}
-            <Button title="Pick an image from camera roll" onPress={() => handleAutoSelect()} />
-            <ScrollView>
-              <Text>{JSON.stringify(Object.values(progress))}</Text>
-              {Object.keys(progress).map((key) => {
-                  if (!progress[key].image) return
-                  return (
-                    <View key={key}>
-                      <Image source={{ uri: progress[key].image }} style={{ width: 200, height: 200 }} />
-                      <Text style={{color: "white"}}>{progress[key].progress}</Text>
-                    </View>
-                  )
-              })}
-            </ScrollView>
-            {files.length === 8 ? <Button onPress={() => setFiles([])} title="Clear" /> : <Text>Please add 8 photos at a time</Text>}
-          </>
+        {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
+        {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
+        {/* <input
+            onChange={(e) => handleImages(e)}
+            type="file"
+            ref={autoUploadInput}
+            style={{ display: 'none' }}
+            multiple
+        /> */}
+        <Button title="Pick an image from camera roll" onPress={() => handleAutoSelect()} />
+        <ScrollView>
+          <Text>{JSON.stringify(Object.values(progress))}</Text>
+          {Object.keys(progress).map((key) => {
+              if (!progress[key].image) return
+              return (
+                <View key={key}>
+                  <Image source={{ uri: progress[key].image }} style={{ width: 200, height: 200 }} />
+                  <Text style={{color: "white"}}>{progress[key].progress}</Text>
+                </View>
+              )
+          })}
+        </ScrollView>
+        {files.length === 8 ? <Button onPress={() => setFiles([])} title="Clear" /> : <Text>Please add 8 photos at a time</Text>}
+      </>
     )
 
     const manualPage = (
       <ScrollView style={{height: deviceHeight * .8 }}>
-
-            {files.length === 8 ? <Button onPress={() => handleManualUpload()} title="Upload" /> : <Text>Please add 8 photos at a time</Text>}
-            <Image source={{ uri: progress.N.image }} style={{ width: 200, height: 200 }} />
-            <Button title="Pick North Image" onPress={() => parseManualPic("N")} />
-            <Image source={{ uri: progress.S.image }} style={{ width: 200, height: 200 }} />
-            <Button title="Pick South Image" onPress={() => parseManualPic("S")} />
-            <Image source={{ uri: progress.E.image }} style={{ width: 200, height: 200 }} />
-            <Button title="Pick East Image" onPress={() => parseManualPic("E")} />
-            <Image source={{ uri: progress.W.image }} style={{ width: 200, height: 200 }} />
-            <Button title="Pick West Image" onPress={() => parseManualPic("W")} />
-            <Image source={{ uri: progress.NE.image }} style={{ width: 200, height: 200 }} />
-            <Button title="Pick North East Image" onPress={() => parseManualPic("NE")} />
-            <Image source={{ uri: progress.NW.image }} style={{ width: 200, height: 200 }} />
-            <Button title="Pick North West Image" onPress={() => parseManualPic("NW")} />
-            <Image source={{ uri: progress.SE.image }} style={{ width: 200, height: 200 }} />
-            <Button title="Pick South East Image" onPress={() => parseManualPic("SE")} />
-            <Image source={{ uri: progress.SW.image }} style={{ width: 200, height: 200 }} />
-            <Button title="Pick South West Image" onPress={() => parseManualPic("SW")} />
-            <View style={{ width: 200, height: 200 }} />
-          </ScrollView>
+        {files.length === 8 ? <Button onPress={() => handleManualUpload()} title="Upload" /> : <Text>Please add 8 photos at a time</Text>}
+        <Image source={{ uri: progress.N.image }} style={{ width: 200, height: 200 }} />
+        <Button title="Pick North Image" onPress={() => parseManualPic("N")} />
+        <Image source={{ uri: progress.S.image }} style={{ width: 200, height: 200 }} />
+        <Button title="Pick South Image" onPress={() => parseManualPic("S")} />
+        <Image source={{ uri: progress.E.image }} style={{ width: 200, height: 200 }} />
+        <Button title="Pick East Image" onPress={() => parseManualPic("E")} />
+        <Image source={{ uri: progress.W.image }} style={{ width: 200, height: 200 }} />
+        <Button title="Pick West Image" onPress={() => parseManualPic("W")} />
+        <Image source={{ uri: progress.NE.image }} style={{ width: 200, height: 200 }} />
+        <Button title="Pick North East Image" onPress={() => parseManualPic("NE")} />
+        <Image source={{ uri: progress.NW.image }} style={{ width: 200, height: 200 }} />
+        <Button title="Pick North West Image" onPress={() => parseManualPic("NW")} />
+        <Image source={{ uri: progress.SE.image }} style={{ width: 200, height: 200 }} />
+        <Button title="Pick South East Image" onPress={() => parseManualPic("SE")} />
+        <Image source={{ uri: progress.SW.image }} style={{ width: 200, height: 200 }} />
+        <Button title="Pick South West Image" onPress={() => parseManualPic("SW")} />
+        <View style={{ width: 200, height: 200 }} />
+      </ScrollView>
     )
 
-    const turnPage = (<View>
-      <Text>Please turn your phone to landscape mode</Text>
-    </View>)
+    const turnPage = (
+      <View>
+        <Text>Please turn your phone to landscape mode</Text>
+      </View>
+    )
 
     const renderPage = () => {
       switch (uploadState) {
@@ -699,7 +753,8 @@ const Upload = () => {
         case "manual":
           return manualPage
         case "camera": 
-          return orientationRef.current === "landscape" ? <GuidedCamera /> : turnPage
+          // return orientationRef.current === "landscape" ? <GuidedCamera zRotation={z} orientation={deviceOrientation} /> : turnPage
+          return <GuidedCamera zRotation={JSON.stringify([ beta, gamma])} orientation={deviceOrientation} />
       }
     }
 

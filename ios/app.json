@@ -3,7 +3,7 @@
     "name": "ios",
     "slug": "ios",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "splash": {
@@ -48,6 +48,12 @@
         "expo-image-picker",
         {
           "photosPermission": "The app accesses your photos to let you share them with your friends."
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Allow ecoAnalytics to access your device motion."
         }
       ]
     ]
