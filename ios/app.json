@@ -55,6 +55,12 @@
         {
           "motionPermission": "Allow ecoAnalytics to access your device motion."
         }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location."
+        }
       ]
     ]
   }

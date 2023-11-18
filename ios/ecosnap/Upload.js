@@ -10,7 +10,11 @@ import { useUniversalState } from "../Context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import GuidedCamera from "./Camera";
 import { Dimensions } from "react-native";
-import { DeviceMotion, Magnetometer, MagnetometerMeasurement } from "expo-sensors";
+import { Accelerometer, DeviceMotion, Magnetometer, MagnetometerMeasurement } from "expo-sensors";
+import * as Location from 'expo-location';
+Location.watchHeadingAsync((value) => {
+      // handle value
+});
 
 REACT_APP_BUCKET="photostationapp"
 REACT_APP_REGION="us-west-1"
@@ -34,23 +38,25 @@ const myBucket = new AWS.S3({
 const Upload = () => {
     const {projectName, setSelecting, deviceHeight, deviceWidth, orientation, setOrientation, stationID} = useUniversalState()
     const [deviceOrientation, setDeviceOrientation] = useState(null);
-    const [{ alpha, beta, gamma }, setData] = useState({
-      alpha: 0,
-      beta: 0,
-      gamma: 0,
-    });
+    const deviceOrientationRef = useRef(null)
+    deviceOrientationRef.current = deviceOrientation
+    const [deviceBearing, setDeviceBearing] = useState(0)
+    const deviceBearingRef = useRef(null)
+    deviceBearingRef.current = deviceBearing
+
+    const [dir, setDir] = useState("")
     const [subscription, setSubscription] = useState(null);
   
     const _slow = () => DeviceMotion.setUpdateInterval(1000);
-    const _fast = () => DeviceMotion.setUpdateInterval(16);
   
     const _subscribe = () => {
-      DeviceMotion.setUpdateInterval(16)
+      DeviceMotion.setUpdateInterval(1000)
       setSubscription(
         DeviceMotion.addListener(res => {
-          setData(res.rotation)
+          if (Math.abs((res.rotation.gamma * 60) - deviceOrientationRef.current)  > 1) setDeviceOrientation((res.rotation.gamma * 60))
         })
       );
+      DeviceMotion.setUpdateInterval(1000)
     };
   
     const _unsubscribe = () => {
@@ -59,36 +65,30 @@ const Upload = () => {
     };
   
     useEffect(() => {
+      DeviceMotion.setUpdateInterval(1000)
       _subscribe();
+      DeviceMotion.setUpdateInterval(1000)
 
-      DeviceMotion.setUpdateInterval(100)
       return () => _unsubscribe();
     }, []);
-    const calculateDeviceOrientation = (magnetometerValues) => {
-      let angle = 0;
-      if (magnetometerValues) {
-        const { x, y } = magnetometerValues;
-        if (Math.atan2(y, x) >= 0) {
-          angle = Math.atan2(y, x) * (180 / Math.PI);
-        } else {
-          angle = (Math.atan2(y, x) + 2 * Math.PI) * (180 / Math.PI);
-        }
-      }
-      return Math.round(angle >= 90 ? angle - 90 : angle + 270);
+
+    const getLocation = async() => {
+      await Location.requestForegroundPermissionsAsync()
     }
-    
     useEffect(() => {
-      Magnetometer.setUpdateInterval(1000);
-      const subscription = Magnetometer.addListener((values) => {
-        setDeviceOrientation(calculateDeviceOrientation(values));
+      getLocation()
+      Location.watchHeadingAsync((value) => {
+        if (Math.abs(value.magHeading - deviceBearingRef.current) > 1) {
+          setDeviceBearing(value.magHeading)
+          setDir(getDirection(value.magHeading))
+        }
       });
-  
-      return () => subscription.remove();
-    }, []);
+      Location.watchPositionAsync({}, (value) => {
+        // console.log(value.coords.altitude)
+      });
+    })
 
     const [uploadState, setUploadState] = useState("")
-    const orientationRef = useRef(null)
-    orientationRef.current = orientation
     const stationObjectRef = useRef({})
     const imageObjectRef = useRef({
       'type': 'Feature',
@@ -753,8 +753,8 @@ const Upload = () => {
         case "manual":
           return manualPage
         case "camera": 
-          // return orientationRef.current === "landscape" ? <GuidedCamera zRotation={z} orientation={deviceOrientation} /> : turnPage
-          return <GuidedCamera zRotation={JSON.stringify([ beta, gamma])} orientation={deviceOrientation} />
+          return orientation === "landscape" ? <GuidedCamera orientation={deviceBearing - deviceOrientation} /> : turnPage
+          // return <GuidedCamera orientation={deviceOrientation} />
       }
     }
 

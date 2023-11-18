@@ -4,10 +4,10 @@ import {StyleSheet, Text, View, TouchableOpacity, Alert, ImageBackground, Image}
 import {Camera} from 'expo-camera'
 
 let camera = Camera
-export default function GuidedCamera({orientation, zRotation}) {
+export default function GuidedCamera({orientation, zRotation, aligned}) {
   const [startCamera, setStartCamera] = useState(false)
   const [previewVisible, setPreviewVisible] = useState(false)
-  const [capturedImage, setCapturedImage] = useState(null)
+  const [capturedImage, setCapturedImage] = useState([])
   const [cameraType, setCameraType] = useState(Camera.Constants.Type.back)
   const [flashMode, setFlashMode] = useState('off')
 
@@ -23,9 +23,9 @@ export default function GuidedCamera({orientation, zRotation}) {
   const __takePicture = async () => {
     const photo = await camera.takePictureAsync()
     console.log(photo)
-    setPreviewVisible(true)
+    // setPreviewVisible(true)
     //setStartCamera(false)
-    setCapturedImage(photo)
+    setCapturedImage(prev => ([...prev, photo]))
   }
   const __savePhoto = () => {}
   const __retakePicture = () => {
@@ -141,7 +141,7 @@ export default function GuidedCamera({orientation, zRotation}) {
                       alignItems: 'center'
                     }}
                   >
-                    <TouchableOpacity
+                    {aligned ? <TouchableOpacity
                       onPress={__takePicture}
                       style={{
                         width: 70,
@@ -150,7 +150,7 @@ export default function GuidedCamera({orientation, zRotation}) {
                         borderRadius: 50,
                         backgroundColor: '#fff'
                       }}
-                    />
+                    /> : null}
                   </View>
                 </View>
               </View>
