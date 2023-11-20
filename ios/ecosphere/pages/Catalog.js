@@ -156,7 +156,7 @@ const Catalog = (props) => {
     <View style={{ height: deviceHeight, width: deviceWidth }}>
       {renderPage()}
       {showCreatePage ? <CreatePage /> : null}
-      <MainNav setOmnibarSelectionState={setOmnibarSelectionState} />
+      <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} />
     </View>
   )
 };
