@@ -106,7 +106,7 @@ const CreatePage = () => {
             <View style={{width: 60, height: '100%', alignItems: 'center'}}>
               <TouchableOpacity 
                 style={styles.closeCreatePageBtn} 
-                onPress={() => setShowCreatePage(prev => !prev)}
+                onPress={() => setSelectingAsset(true)}
               >
                 <EcoNewAsset />
               </TouchableOpacity>
@@ -120,7 +120,7 @@ const CreatePage = () => {
             <View style={{width: 60, height: '100%', alignItems: 'center'}}>
               <TouchableOpacity 
                 style={styles.closeCreatePageBtn} 
-                onPress={() => setShowCreatePage(prev => !prev)}
+                onPress={() => setCreatingFolder(true)}
               >
                 <EcoNewFolder />
               </TouchableOpacity>
@@ -134,7 +134,7 @@ const CreatePage = () => {
             <View style={{}}>
               <TouchableOpacity 
                 style={styles.closeCreatePageBtn} 
-                onPress={() => setShowCreatePage(prev => !prev)}
+                onPress={() => setShowAddAssetState("ecosphere")}
               >
                 <EcoNewProject />
               </TouchableOpacity>

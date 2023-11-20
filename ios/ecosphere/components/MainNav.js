@@ -29,31 +29,31 @@ const MainNav = ({setOmnibarSelectionState}) => {
           title="Projects" 
           onPress={() => setOmnibarSelectionState("projects")} 
         /> */}
-        <View style={{alignItems: 'center'}}>
+        <TouchableOpacity onPress={() => setOmnibarSelectionState("projects")}  style={{alignItems: 'center'}}>
           <EcoFolder width={22} style={{marginBottom: 8}}/>
           <Text style={{color: '#F1F1F1', fontSize: 13}}>Projects</Text>
-        </View>
+        </TouchableOpacity>
       </View>
       <View style={{...gridArea(844, 9, [0, 3, 844, 4]), justifyContent: 'center'}}>
         {/* <Button title="Org" onPress={() => setOmnibarSelectionState("org")} /> */}
-        <View style={{alignItems: 'center'}}>
+        <TouchableOpacity onPress={() => setOmnibarSelectionState("org")} style={{alignItems: 'center'}}>
           <EcoOrgGroup width={27} style={{marginBottom: 8}}/>
           <Text style={{color: '#5A5A5A', fontSize: 13}}>Organization</Text>
-        </View>
+        </TouchableOpacity>
       </View>
       <View style={{...gridArea(844, 9, [0, 5, 844, 6]), justifyContent: 'center'}}>
         {/* <Button title="Alerts" onPress={() => setOmnibarSelectionState("alerts")} /> */}
-        <View style={{alignItems: 'center'}}>
+        <TouchableOpacity onPress={() => setOmnibarSelectionState("alerts")} style={{alignItems: 'center'}}>
           <EcoDataGraph width={25} style={{marginBottom: 8}}/>
           <Text style={{color: '#5A5A5A', fontSize: 13}}>Data</Text>
-        </View>
+        </TouchableOpacity>
       </View>
       <View style={{...gridArea(844, 9, [0, 7, 844, 8]), justifyContent: 'center'}}>
         {/* <Button title="Settings" onPress={() => setOmnibarSelectionState("settings")} /> */}
-        <View style={{alignItems: 'center'}}>
+        <TouchableOpacity onPress={() => setOmnibarSelectionState("settings")} style={{alignItems: 'center'}}>
           <EcoProfile width={22} style={{marginBottom: 8}}/>
           <Text style={{color: '#5A5A5A', fontSize: 13}}>Profile</Text>
-        </View>
+        </TouchableOpacity>
       </View>
     </View>
   )
@@ -63,7 +63,8 @@ const styles = StyleSheet.create({
   mainNavBar: {
     backgroundColor: '#2A2A2A',
     borderTopLeftRadius: 14,
-    borderTopRightRadius: 14
+    borderTopRightRadius: 14,
+    zIndex: 100
   },
   createPageBtn: {
     height: '100%',
