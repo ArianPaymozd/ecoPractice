@@ -12,9 +12,6 @@ import GuidedCamera from "./Camera";
 import { Dimensions } from "react-native";
 import { Accelerometer, DeviceMotion, Magnetometer, MagnetometerMeasurement } from "expo-sensors";
 import * as Location from 'expo-location';
-Location.watchHeadingAsync((value) => {
-      // handle value
-});
 
 REACT_APP_BUCKET="photostationapp"
 REACT_APP_REGION="us-west-1"
@@ -75,6 +72,37 @@ const Upload = () => {
     const getLocation = async() => {
       await Location.requestForegroundPermissionsAsync()
     }
+
+    const getDeviceDirection = (returnBearing = false) => {
+      let bearing = deviceBearing - deviceOrientation
+      if (bearing > 360) bearing = bearing - 360
+      if (bearing < 0) bearing = bearing + 360
+      if (!returnBearing) {
+        switch (true) {
+          case (bearing >= -3 && bearing <= 3 ):
+            return "N"
+          case (bearing >= 42 && bearing <= 48 ):
+            return "NE"
+          case (bearing >= 87 && bearing <= 93 ):
+            return "E"
+          case (bearing >= 132 && bearing <= 138 ):
+            return "SE"
+          case (bearing >= 177 && bearing <= 183 ):
+            return "S"
+          case (bearing >= 222 && bearing <= 228 ):
+            return "SW"
+          case (bearing >= 267 && bearing <= 273 ):
+            return "W"
+          case (bearing >= 312 && bearing <= 318 ):
+            return "NW"
+          default: 
+            return bearing
+        }
+      } else {
+        return bearing
+      }
+    }
+
     useEffect(() => {
       getLocation()
       Location.watchHeadingAsync((value) => {
@@ -753,7 +781,7 @@ const Upload = () => {
         case "manual":
           return manualPage
         case "camera": 
-          return orientation === "landscape" ? <GuidedCamera orientation={deviceBearing - deviceOrientation} /> : turnPage
+          return orientation === "landscape" ? <GuidedCamera dir={getDeviceDirection()} orientation={getDeviceDirection(true)} /> : turnPage
           // return <GuidedCamera orientation={deviceOrientation} />
       }
     }

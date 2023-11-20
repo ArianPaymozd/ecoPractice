@@ -4,7 +4,7 @@ import {StyleSheet, Text, View, TouchableOpacity, Alert, ImageBackground, Image}
 import {Camera} from 'expo-camera'
 
 let camera = Camera
-export default function GuidedCamera({orientation, zRotation, aligned}) {
+export default function GuidedCamera({orientation, dir}) {
   const [startCamera, setStartCamera] = useState(false)
   const [previewVisible, setPreviewVisible] = useState(false)
   const [capturedImage, setCapturedImage] = useState([])
@@ -121,7 +121,7 @@ export default function GuidedCamera({orientation, zRotation, aligned}) {
                     </Text>
                   </TouchableOpacity>
                   <Text>{orientation}</Text>
-                  <Text>{zRotation}</Text>
+                  <Text>{dir}</Text>
                 </View>
                 <View
                   style={{
@@ -141,7 +141,7 @@ export default function GuidedCamera({orientation, zRotation, aligned}) {
                       alignItems: 'center'
                     }}
                   >
-                    {aligned ? <TouchableOpacity
+                    {dir.length <= 2 ? <TouchableOpacity
                       onPress={__takePicture}
                       style={{
                         width: 70,
