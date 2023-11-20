@@ -1,5 +1,4 @@
 import { Button, StyleSheet, Text, TouchableOpacity, View } from "react-native"
-import AppStyles from "../sass/App.scss"
 import { useGlobalState } from "../Context";
 import { gridArea } from "../helpers/layoutHelpers";
 
@@ -10,7 +9,7 @@ const MainNav = ({setOmnibarSelectionState}) => {
   } = useGlobalState();
   return (
     <View style={styles.mainNav}>
-      <TouchableOpacity style={AppStyles.addProjectButton} onPress={() => setShowCreatePage(prev => !prev)}><Text style={{color: "white", fontSize: 40, height: 54}}>+</Text></TouchableOpacity>
+      <TouchableOpacity onPress={() => setShowCreatePage(prev => !prev)}><Text style={{color: "white", fontSize: 40, height: 54}}>+</Text></TouchableOpacity>
       <Button title="Projects" onPress={() => setOmnibarSelectionState("projects")} />
       <Button title="Org" onPress={() => setOmnibarSelectionState("org")} />
       <Button title="Alerts" onPress={() => setOmnibarSelectionState("alerts")} />

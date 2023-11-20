@@ -4,16 +4,25 @@ import {
   TextInput, View, TouchableOpacity 
 } from "react-native"
 import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import { useGlobalState } from "../Context";
+import { useUniversalState } from "../../Context";
+
 import { checkOrg } from "../helpers/fetchHelpers";
 import { loginUser } from "../helpers/loginHelpers";
 import { gridArea } from '../helpers/layoutHelpers';
-import LogoAnimation from '../animations/LogoAnimation';
+
 import PasswordReset from "../components/PasswordReset";
 import TransferRequest from "../components/TransferRequest";
 import AccountDisabled from "../components/AccountDisabled";
 import BufferScreen from "../components/BufferScreen";
-import { useUniversalState } from "../../Context";
+
+import LogoAnimation from '../animations/LogoAnimation';
+
+import EcoEyeOpen from '../assets/icons/EcoEyeOpen.svg';
+import EcoEyeClosed from '../assets/icons/EcoEyeClosed.svg';
+
+
 
 const LoginPage = (props) => {
   const [password, setPassword] = useState("")
@@ -83,7 +92,7 @@ const LoginPage = (props) => {
           placeholderStyle={styles.placeInputText}
         />
       </View>
-      <View style={{...gridArea(844, 9, [366, 1, 399, 8]), ...styles.inputBorder}}>
+      <View style={{...gridArea(844, 9, [366, 1, 399, 8]), ...styles.inputBorder, justifyContent: 'space-between'}}>
         <TextInput
           onChangeText={setPassword}
           placeholder="Password"
@@ -93,10 +102,9 @@ const LoginPage = (props) => {
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={styles.placeInputText}
         />
-        <Button
-          title={hidePass ? "show pass" : "hide pass"}
-          onPress={() => setHidePass(prev => !prev)}
-        />
+        <TouchableOpacity onPress={() => setHidePass(prev => !prev)}>
+          {hidePass ? <EcoEyeClosed /> : <EcoEyeOpen />}
+        </TouchableOpacity>
       </View>
       <View style={{...gridArea(844, 9, [411, 1, 429, 8])}}>
         {showError ? <Text>{errorMessage}</Text> : null}
@@ -111,10 +119,12 @@ const LoginPage = (props) => {
         /> */}
       </View>
       <View style={{...gridArea(844, 9, [690, 1, 708, 8]), flexDirection: 'row', justifyContent: 'center'}}>
-        <Text>
+        <View style={{flexDirection: 'row', justifyContent: 'center'}}>
           <Text style={styles.resetPassPrompt}>Having trouble logging in? </Text>
-          <TouchableOpacity onPress={() => setResetingPassword(true)} ><Text style={styles.resetPassBtn}>Reset Password</Text></TouchableOpacity>
-        </Text>
+          <TouchableOpacity onPress={() => setResetingPassword(true)}>
+            <Text style={styles.resetPassBtn}>Reset Password</Text>
+          </TouchableOpacity>
+        </View>
       </View>
       <PasswordReset visible={resetingPassword} setVisible={setResetingPassword} />
       <TransferRequest />
@@ -140,7 +150,9 @@ const styles = StyleSheet.create({
   },
   inputBorder: {
     borderBottomWidth: 1,
-    borderBottomColor: '#9A9A9A'
+    borderBottomColor: '#9A9A9A',
+    flexDirection: 'row',
+    alignItems: 'center'
   },
   logInBtn: {
     flexDirection: 'row',

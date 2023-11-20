@@ -1,5 +1,4 @@
 import { Button, StyleSheet, Text, TouchableOpacity, View } from "react-native"
-import AppStyles from "../ecosphere/sass/App.scss"
 // import { useGlobalState } from "../Context";
 import { gridArea } from "./layoutHelpers";
 import { useGlobalState } from "./Context";
