@@ -2,6 +2,7 @@ import {StatusBar} from 'expo-status-bar'
 import React, { useState } from 'react'
 import {StyleSheet, Text, View, TouchableOpacity, Alert, ImageBackground, Image} from 'react-native'
 import {Camera} from 'expo-camera'
+import Compass from './Compass'
 
 let camera = Camera
 export default function GuidedCamera({orientation, dir}) {
@@ -10,6 +11,25 @@ export default function GuidedCamera({orientation, dir}) {
   const [capturedImage, setCapturedImage] = useState([])
   const [cameraType, setCameraType] = useState(Camera.Constants.Type.back)
   const [flashMode, setFlashMode] = useState('off')
+
+  const alignmentMap = {
+    0: {name: "North", value: "N", bearing: 0},
+    1: {name: "North East", value: "NE", bearing: 45},
+    2: {name: "East", value: "E", bearing: 90},
+    3: {name: "South East", value: "SE", bearing: 135},
+    4: {name: "South", value: "S", bearing: 180},
+    5: {name: "South West", value: "SW", bearing: 225},
+    6: {name: "West", value: "W", bearing: 270},
+    7: {name: "North West", value: "NW", bearing: 315}
+  }
+
+  const displayText = () => {
+    if (capturedImage.length >= 8) return "All Done"
+    const info = alignmentMap[capturedImage.length]
+    const turnDirection = info.bearing - orientation > 0 ? "right" : "left"
+    if (dir === info.value) return "Take a picture"
+    return `Please turn ${Math.abs(Math.round(info.bearing - orientation))} degrees ${turnDirection} to face ${info.name}`
+  }
 
   const __startCamera = async () => {
     const {status} = await Camera.requestCameraPermissionsAsync()
@@ -25,7 +45,10 @@ export default function GuidedCamera({orientation, dir}) {
     console.log(photo)
     // setPreviewVisible(true)
     //setStartCamera(false)
-    setCapturedImage(prev => ([...prev, photo]))
+    setCapturedImage(prev => ([...prev, {
+      photo: photo,
+
+    }]))
   }
   const __savePhoto = () => {}
   const __retakePicture = () => {
@@ -77,6 +100,9 @@ export default function GuidedCamera({orientation, dir}) {
                   flexDirection: 'row'
                 }}
               >
+                <View >
+                  <Text>{displayText()}</Text>
+                </View>
                 <View
                   style={{
                     position: 'absolute',
@@ -120,8 +146,6 @@ export default function GuidedCamera({orientation, dir}) {
                       {cameraType === 'front' ? '🤳' : '📷'}
                     </Text>
                   </TouchableOpacity>
-                  <Text>{orientation}</Text>
-                  <Text>{dir}</Text>
                 </View>
                 <View
                   style={{
@@ -141,7 +165,7 @@ export default function GuidedCamera({orientation, dir}) {
                       alignItems: 'center'
                     }}
                   >
-                    {dir.length <= 2 ? <TouchableOpacity
+                    {capturedImage.length < 8 && alignmentMap[capturedImage.length].value === dir ? <TouchableOpacity
                       onPress={__takePicture}
                       style={{
                         width: 70,
@@ -152,6 +176,9 @@ export default function GuidedCamera({orientation, dir}) {
                       }}
                     /> : null}
                   </View>
+                </View>
+                <View style={{position: "absolute", bottom: 90, left: 0}}>
+                  <Compass/>
                 </View>
               </View>
             </Camera>
