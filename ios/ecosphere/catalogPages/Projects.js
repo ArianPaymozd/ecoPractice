@@ -393,10 +393,15 @@ const Projects = () => {
       
 
       {renderProjectPage()}
+      <View style={{...gridArea(844, 9, [76, 1, 118, 8])}}>
+        <Text style={{...styles.headerText}}>Projects</Text>
+      </View>
     </View>
+    
+
 
   )
-}
+};
 
 
 
@@ -407,6 +412,11 @@ const styles = StyleSheet.create({
     marginTop: 50,
     borderWidth: 1,
     padding: 10,
+  },
+  headerText: {
+    color: '#F1F1F1',
+    fontSize: 28,
+    fontFamily: 'Poppins-Regular'
   },
   assetButtonContainer: {
     display: "flex",
