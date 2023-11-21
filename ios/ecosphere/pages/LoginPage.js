@@ -138,14 +138,12 @@ const styles = StyleSheet.create({
   welcomeText: {
     color: '#F1F1F1',
     fontSize: 20,
-    fontFamily: 'Poppins-Regular',
-    fontWeight: '500'
+    fontFamily: 'Poppins-Medium',
   },
   inputText: {
     color: '#F1F1F1',
     fontSize: 14,
-    fontFamily: 'Poppins-Regular',
-    fontWeight: '500'
+    fontFamily: 'Poppins-Medium'
   },
   placeInputText: {
     color: '#cccccc',
@@ -167,7 +165,7 @@ const styles = StyleSheet.create({
   },
   logInText: {
     color: '#F1F1F1',
-    fontWeight: '600',
+    fontFamily: "Poppins-SemiBold",
     fontSize: 16
   },
   resetPassPrompt: {
@@ -178,8 +176,7 @@ const styles = StyleSheet.create({
   resetPassBtn: {
     color: '#93DDFF',
     fontSize: 14,
-    fontFamily: 'Poppins-Regular',
-    fontWeight: '600'
+    fontFamily: 'Poppins-SemiBold',
 
   }
 });
