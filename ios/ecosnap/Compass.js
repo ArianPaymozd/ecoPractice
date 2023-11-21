@@ -1,0 +1,38 @@
+import { Text, View } from "react-native"
+import { useUniversalState } from "../Context"
+import { TextPath } from "react-native-svg"
+
+const Compass = ({bearing, dir}) => {
+    const {deviceWidth} = useUniversalState()
+    const renderTicks = () => {
+        const dirMap = {
+          0: {name: "North", value: "N", bearing: 0},
+          45: {name: "North East", value: "NE", bearing: 45},
+          90: {name: "East", value: "E", bearing: 90},
+          135: {name: "South East", value: "SE", bearing: 135},
+          180: {name: "South", value: "S", bearing: 180},
+          225: {name: "South West", value: "SW", bearing: 225},
+          270: {name: "West", value: "W", bearing: 270},
+          315: {name: "North West", value: "NW", bearing: 315}
+        }
+        const arr = Array(360).fill("")
+        return arr.map((tick, idx) => {
+            return (
+                dirMap[idx] ? <View style={{height: 20, width: 2, backgroundColor: "white", margin: 3, position: "relative", overflow: "visible"}}><Text style={{position: "absolute", top: -30, left: dirMap[idx].value.length > 1 ? -9 : -4, width: dirMap[idx].value.length > 1 ? 19 : 8}}>{dirMap[idx].value}</Text></View> : <View style={{height: 5, width: 2, backgroundColor: "white", margin: 3}}></View>
+            )
+        })
+    }
+
+    return (
+        <View style={{width: deviceWidth, height: 20, display: "flex", flexDirection: "row", position: "relative"}}>
+            <View style={{display: "flex", flexDirection: "row", alignItems: "center", position: "absolute"}}>
+                {renderTicks()}
+            </View>
+            <View style={{display: "flex", flexDirection: "row", alignItems: "center", position: "absolute"}}>
+                {renderTicks()}
+            </View>
+        </View>
+    )
+}
+
+export default Compass
