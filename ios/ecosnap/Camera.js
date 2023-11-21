@@ -3,9 +3,11 @@ import React, { useState } from 'react'
 import {StyleSheet, Text, View, TouchableOpacity, Alert, ImageBackground, Image} from 'react-native'
 import {Camera} from 'expo-camera'
 import Compass from './Compass'
+import { useUniversalState } from '../Context'
 
 let camera = Camera
 export default function GuidedCamera({orientation, dir}) {
+  const {deviceWidth} = useUniversalState()
   const [startCamera, setStartCamera] = useState(false)
   const [previewVisible, setPreviewVisible] = useState(false)
   const [capturedImage, setCapturedImage] = useState([])
@@ -102,6 +104,7 @@ export default function GuidedCamera({orientation, dir}) {
               >
                 <View >
                   <Text>{displayText()}</Text>
+                  <Text>{orientation}</Text>
                 </View>
                 <View
                   style={{
@@ -178,7 +181,7 @@ export default function GuidedCamera({orientation, dir}) {
                   </View>
                 </View>
                 <View style={{position: "absolute", bottom: 90, left: 0}}>
-                  <Compass/>
+                  <Compass bearing={(-Math.round(orientation) * 13) + (deviceWidth / 2)}/>
                 </View>
               </View>
             </Camera>

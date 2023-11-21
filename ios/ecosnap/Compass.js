@@ -1,9 +1,14 @@
 import { Text, View } from "react-native"
 import { useUniversalState } from "../Context"
 import { TextPath } from "react-native-svg"
+import { useEffect, useState } from "react"
 
 const Compass = ({bearing, dir}) => {
     const {deviceWidth} = useUniversalState()
+    const [firstLeft, setFirstLeft] = useState(-2520 + (deviceWidth / 2))
+    const [secondLeft, setSecondLeft] = useState(deviceWidth / 2)
+
+
     const renderTicks = () => {
         const dirMap = {
           0: {name: "North", value: "N", bearing: 0},
@@ -18,17 +23,22 @@ const Compass = ({bearing, dir}) => {
         const arr = Array(360).fill("")
         return arr.map((tick, idx) => {
             return (
-                dirMap[idx] ? <View style={{height: 20, width: 2, backgroundColor: "white", margin: 3, position: "relative", overflow: "visible"}}><Text style={{position: "absolute", top: -30, left: dirMap[idx].value.length > 1 ? -9 : -4, width: dirMap[idx].value.length > 1 ? 19 : 8}}>{dirMap[idx].value}</Text></View> : <View style={{height: 5, width: 2, backgroundColor: "white", margin: 3}}></View>
+                dirMap[idx] ? <View key={idx} style={{height: 20, width: 1, backgroundColor: "white", margin: 6, position: "relative", overflow: "visible"}}><Text style={{position: "absolute", top: -30, left: dirMap[idx].value.length > 1 ? -9 : -4, width: dirMap[idx].value.length > 1 ? 19 : 9}}>{dirMap[idx].value}</Text></View> : <View key={idx} style={{height: 5, width: 1, backgroundColor: "white", margin: 6}}></View>
             )
         })
     }
 
     return (
         <View style={{width: deviceWidth, height: 20, display: "flex", flexDirection: "row", position: "relative"}}>
-            <View style={{display: "flex", flexDirection: "row", alignItems: "center", position: "absolute"}}>
+            {/* <View style={{display: "flex", flexDirection: "row", alignItems: "center", position: "absolute", right: deviceWidth - secondLeft}}>
+                {renderTickty
+                    
+                    
+                    ^s()}
+            </View> */}
+            <View style={{display: "flex", flexDirection: "row", alignItems: "center", position: "absolute", left: bearing - 4680}}>
                 {renderTicks()}
-            </View>
-            <View style={{display: "flex", flexDirection: "row", alignItems: "center", position: "absolute"}}>
+                {renderTicks()}
                 {renderTicks()}
             </View>
         </View>
