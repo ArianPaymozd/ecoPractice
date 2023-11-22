@@ -1,4 +1,4 @@
-import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from "react-native";
 import { useGlobalState } from "../Context";
 import DropDownPicker from "react-native-dropdown-picker";
 import { gridArea } from "../helpers/layoutHelpers";
@@ -12,6 +12,7 @@ import { useUniversalState } from "../../Context";
 import EcoRow from '../assets/icons/EcoRow.svg';
 import EcoGrid from '../assets/icons/EcoGrid.svg';
 import EcoSearch from '../assets/icons/EcoSearch.svg';
+import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
 
 const Projects = () => {
     const {
@@ -285,9 +286,26 @@ const Projects = () => {
       <View style={{...gridArea(844, 9, [76, 1, 118, 8])}}>
         <Text style={{...styles.headerText}}>Projects</Text>
       </View>
-      {!searching ? <Button title="Search" onPress={() => {setFiltered([]); setProjectSearch(""); setSearching(true)}} /> : null}
-      {searching ? <><Button title="Close Search" onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}} />
-      <TextInput placeholder="Search Project" style={{borderWidth: 1}} value={projectSearch} onChangeText={handleProjectSearch} /></> : null}
+      {!searching 
+      ? <View style={{...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end'}}>
+          {true ? 
+            <TouchableOpacity onPress={() => setListView(prev => !prev)}>
+              {listView ? <EcoRow /> : <EcoGrid />}
+            </TouchableOpacity> 
+          : null}
+          <TouchableOpacity style={{marginLeft: 20}} onPress={() => {setFiltered([]); setProjectSearch(""); setSearching(true)}}>
+            <EcoSearch />
+          </TouchableOpacity>
+        </View>
+      : null}
+      {searching 
+      ? <View>
+          <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}}>
+            <EcoSearchBackArrow />
+          </Pressable>
+          <TextInput placeholder="Search Project" style={{borderWidth: 1}} value={projectSearch} onChangeText={handleProjectSearch} />
+        </View>
+      : null}
       {/* <TextInput placeholder="Search AA" style={{borderWidth: 1}} value={aaSearch} onChangeText={handleAASearch} />
       <TextInput placeholder="Search Station" style={{borderWidth: 1}} value={stationSearch} onChangeText={handleStationSearch} /> */}
       {!searching ? <DropDownPicker
@@ -306,13 +324,6 @@ const Projects = () => {
         theme="DARK"
       /> : null}
 
-      <View style={{...gridArea(844, 9, [87, 7, 108, 8])}}>
-        {true ? 
-          <TouchableOpacity onPress={() => setListView(prev => !prev)}>
-            {listView ? <EcoRow /> : <EcoGrid />}
-          </TouchableOpacity> 
-        : null}
-      </View>
 
       
 
