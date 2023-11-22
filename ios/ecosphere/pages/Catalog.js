@@ -27,7 +27,8 @@ const Catalog = (props) => {
     setLicense,
     setFilteredAAs,
     showCreatePage,
-    getOrgFolders
+    getOrgFolders,
+    searching
   } = useGlobalState();
   const {userEmail, setProjectID} = useUniversalState()
   const [showText, setShowText] = useState(false)
@@ -156,7 +157,7 @@ const Catalog = (props) => {
     <View style={{ height: deviceHeight, width: deviceWidth }}>
       {renderPage()}
       {showCreatePage ? <CreatePage /> : null}
-      <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} />
+      {!searching ? <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} /> : null}
     </View>
   )
 };

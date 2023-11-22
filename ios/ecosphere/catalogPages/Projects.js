@@ -26,13 +26,14 @@ const Projects = () => {
       setShowAddAssetState,
       showCreatePage,
       selectedApp,
-      setSelectedApp
+      setSelectedApp,
+      searching, 
+      setSearching
     } = useGlobalState();
     const {projectID, setProjectID} = useUniversalState()
   
     const [openDropdown, setOpenDropdown] = useState(false)
     const [listView, setListView] = useState(false)
-    const [searching, setSearching] = useState(false)
     const [sortState, setSortState] = useState("number")
     const [sortedProjects, setSortedProjects] = useState([])
     const [renderedProjects, setRenderedProjects] = useState([])

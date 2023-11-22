@@ -40,6 +40,7 @@ export function ContextProvider({ children }) {
   const [modalProjectID, setModalProjectID] = useState("")
   const [hasRequest, setHasRequest] = useState(false)
   const [accountDisabled, setAccountDisabled] = useState(false);
+  const [searching, setSearching] = useState(false)
 
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
@@ -102,6 +103,8 @@ const getOrgFolders = async (orgCode) => {
         hasRequest,
         accountDisabled,
         folders,
+        searching,
+        setSearching,
         getOrgFolders,
         setFolders,
         setHasRequest,
