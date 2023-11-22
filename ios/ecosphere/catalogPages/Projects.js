@@ -287,7 +287,7 @@ const Projects = () => {
         <Text style={{...styles.headerText}}>Projects</Text>
       </View>
       {!searching 
-      ? <View style={{...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end'}}>
+      ? <View style={{...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 10}}>
           {true ? 
             <TouchableOpacity onPress={() => setListView(prev => !prev)}>
               {listView ? <EcoRow /> : <EcoGrid />}
