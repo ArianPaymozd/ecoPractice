@@ -79,7 +79,7 @@ const LoginPage = (props) => {
       <View style={{...gridArea(844, 9, [60, 2, 89, 7])}}>
         <LogoAnimation />
       </View>
-      <View style={{...gridArea(844, 9, [209, 1, 239, 8]), ...styles.welcome}}>
+      <View style={{...gridArea(844, 9, [209, 1, 239, 8])}}>
         <Text style={{...styles.welcomeText}}>Welcome back!</Text>
       </View>
       <View style={{...gridArea(844, 9, [293, 1, 326, 8]), ...styles.inputBorder}}>
@@ -89,7 +89,7 @@ const LoginPage = (props) => {
           value={userEmail}
           style={styles.inputText}
           placeholderTextColor={styles.placeInputText.color}
-          placeholderStyle={styles.placeInputText}
+          placeholderStyle={styles.placeInputText.fontFamily}
         />
       </View>
       <View style={{...gridArea(844, 9, [366, 1, 399, 8]), ...styles.inputBorder, justifyContent: 'space-between'}}>
@@ -100,7 +100,7 @@ const LoginPage = (props) => {
           value={password}
           style={styles.inputText}
           placeholderTextColor={styles.placeInputText.color}
-          placeholderStyle={styles.placeInputText}
+          placeholderStyle={styles.placeInputText.fontFamily}
         />
         <TouchableOpacity onPress={() => setHidePass(prev => !prev)}>
           {hidePass ? <EcoEyeClosed /> : <EcoEyeOpen />}
@@ -118,7 +118,7 @@ const LoginPage = (props) => {
           title="Log In"
         /> */}
       </View>
-      <View style={{...gridArea(844, 9, [690, 1, 708, 8]), flexDirection: 'row', justifyContent: 'center'}}>
+      <View style={{...gridArea(844, 9, [690, 1, 710, 8]), flexDirection: 'row', justifyContent: 'center'}}>
         <View style={{flexDirection: 'row', justifyContent: 'center'}}>
           <Text style={styles.resetPassPrompt}>Having trouble logging in? </Text>
           <TouchableOpacity onPress={() => setResetingPassword(true)}>
@@ -138,19 +138,20 @@ const styles = StyleSheet.create({
   welcomeText: {
     color: '#F1F1F1',
     fontSize: 20,
-    fontFamily: 'Poppins-Regular'
+    fontFamily: 'Poppins-Medium',
   },
   inputText: {
     color: '#F1F1F1',
     fontSize: 14,
-    fontFamily: 'Poppins-Regular'
+    fontFamily: 'Poppins-Medium'
   },
   placeInputText: {
-    color: '#9A9A9A',
+    color: '#cccccc',
+    fontFamily: 'Poppins-Regular'
   },
   inputBorder: {
-    borderBottomWidth: 1,
-    borderBottomColor: '#9A9A9A',
+    borderBottomWidth: 1.5,
+    borderBottomColor: '#717171',
     flexDirection: 'row',
     alignItems: 'center'
   },
@@ -164,14 +165,19 @@ const styles = StyleSheet.create({
   },
   logInText: {
     color: '#F1F1F1',
-    fontWeight: 'bold'
+    fontFamily: "Poppins-SemiBold",
+    fontSize: 16
   },
   resetPassPrompt: {
-    color: '#CCCCCC'
+    color: '#f1f1f1',
+    fontFamily: 'Poppins-Regular',
+    fontSize: 14
   },
   resetPassBtn: {
-    color: '#85C7E6',
-    fontWeight: 'bold'
+    color: '#93DDFF',
+    fontSize: 14,
+    fontFamily: 'Poppins-SemiBold',
+
   }
 });
 

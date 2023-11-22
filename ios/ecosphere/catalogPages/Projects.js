@@ -9,6 +9,10 @@ import SubProject from "../components/SubProject"
 import Modal from "../components/Modal";
 import { useUniversalState } from "../../Context";
 
+import EcoRow from '../assets/icons/EcoRow.svg';
+import EcoGrid from '../assets/icons/EcoGrid.svg';
+import EcoSearch from '../assets/icons/EcoSearch.svg';
+
 const Projects = () => {
     const {
       projects,
@@ -277,7 +281,9 @@ const Projects = () => {
 
   const projectPage = (
     <View>
-      <Text>Projets</Text>
+      <View style={{...gridArea(844, 9, [76, 1, 118, 8])}}>
+        <Text style={{...styles.headerText}}>Projects</Text>
+      </View>
       {!searching ? <Button title="Search" onPress={() => {setFiltered([]); setProjectSearch(""); setSearching(true)}} /> : null}
       {searching ? <><Button title="Close Search" onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}} />
       <TextInput placeholder="Search Project" style={{borderWidth: 1}} value={projectSearch} onChangeText={handleProjectSearch} /></> : null}
@@ -298,7 +304,17 @@ const Projects = () => {
 
         theme="DARK"
       /> : null}
-      {filtered.length ? <Button title={`${listView ? "list" : "grid"}`} onPress={() => setListView(prev => !prev)} /> : null}
+
+      <View style={{...gridArea(844, 9, [87, 7, 108, 8])}}>
+        {true ? 
+          <TouchableOpacity onPress={() => setListView(prev => !prev)}>
+            {listView ? <EcoRow /> : <EcoGrid />}
+          </TouchableOpacity> 
+        : null}
+      </View>
+
+      
+
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
 
       
@@ -393,10 +409,16 @@ const Projects = () => {
       
 
       {renderProjectPage()}
+
+
+
+
     </View>
+    
+
 
   )
-}
+};
 
 
 
@@ -407,6 +429,11 @@ const styles = StyleSheet.create({
     marginTop: 50,
     borderWidth: 1,
     padding: 10,
+  },
+  headerText: {
+    color: '#F1F1F1',
+    fontSize: 28,
+    fontFamily: 'Poppins-SemiBold'
   },
   assetButtonContainer: {
     display: "flex",
