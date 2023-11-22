@@ -1,4 +1,4 @@
-import { Text, View } from "react-native"
+import { Image, Text, View } from "react-native"
 import { useUniversalState } from "../Context"
 import { TextPath } from "react-native-svg"
 import { useEffect, useState } from "react"
@@ -23,7 +23,7 @@ const Compass = ({bearing, dir}) => {
         const arr = Array(360).fill("")
         return arr.map((tick, idx) => {
             return (
-                dirMap[idx] ? <View key={idx} style={{height: 20, width: 1, backgroundColor: "white", margin: 6, position: "relative", overflow: "visible"}}><Text style={{position: "absolute", top: -30, left: dirMap[idx].value.length > 1 ? -9 : -4, width: dirMap[idx].value.length > 1 ? 19 : 9}}>{dirMap[idx].value}</Text></View> : <View key={idx} style={{height: 5, width: 1, backgroundColor: "white", margin: 6}}></View>
+                dirMap[idx] ? <View key={idx} style={{height: 20, width: 1, backgroundColor: "white", margin: 6, position: "relative", overflow: "visible"}}><Text style={{position: "absolute", top: -30, left: dirMap[idx].value.length > 1 ? -9 : -4, width: dirMap[idx].value.length > 1 ? 19 : 9}}></Text></View> : <View key={idx} style={{height: 5, width: 1, backgroundColor: "white", margin: 6}}></View>
             )
         })
     }
@@ -37,9 +37,12 @@ const Compass = ({bearing, dir}) => {
                     ^s()}
             </View> */}
             <View style={{display: "flex", flexDirection: "row", alignItems: "center", position: "absolute", left: bearing - 4680}}>
-                {renderTicks()}
-                {renderTicks()}
-                {renderTicks()}
+                {/* {renderTicks()} */}
+                {/* {renderTicks()}
+                {renderTicks()} */}
+                <Image style={{height: 40, width: 4680}} source={require('./ecoSnap-ticks.png')} />
+                <Image style={{height: 40, width: 4680}} source={require('./ecoSnap-ticks.png')} />
+                <Image style={{height: 40, width: 4680}} source={require('./ecoSnap-ticks.png')} />
             </View>
         </View>
     )
