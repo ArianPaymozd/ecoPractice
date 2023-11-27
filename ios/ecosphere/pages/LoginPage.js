@@ -171,11 +171,11 @@ const styles = StyleSheet.create({
   resetPassPrompt: {
     color: '#f1f1f1',
     fontFamily: 'Poppins-Regular',
-    fontSize: 14
+    fontSize: 13.5
   },
   resetPassBtn: {
     color: '#93DDFF',
-    fontSize: 14,
+    fontSize: 13.5,
     fontFamily: 'Poppins-SemiBold',
 
   }

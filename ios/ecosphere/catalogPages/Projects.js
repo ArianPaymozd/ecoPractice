@@ -309,6 +309,7 @@ const Projects = () => {
       {/* <TextInput placeholder="Search AA" style={{borderWidth: 1}} value={aaSearch} onChangeText={handleAASearch} />
       <TextInput placeholder="Search Station" style={{borderWidth: 1}} value={stationSearch} onChangeText={handleStationSearch} /> */}
       {!searching ? <DropDownPicker
+        style={{...gridArea(844, 9, [154, 1, 200, 8]), ...styles.sortingDropdown}}
         open={openDropdown}
         value={sortState}
         items={[
@@ -323,6 +324,18 @@ const Projects = () => {
 
         theme="DARK"
       /> : null}
+
+
+      <View style={{...gridArea(844, 9, [232, 1, 118, 8]), flexDirection: 'row'}}>
+        <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1', marginRight: 256}}>
+          0000
+        </Text>
+        
+        <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 15, color: '#93ddff'}}>
+          View All
+        </Text>
+      </View>
+      
 
 
       
@@ -468,6 +481,17 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
+  sortingDropdown: {
+    borderRadius: 6, 
+    backgroundColor: '#0d0d0d', 
+    borderColor: '#696969', 
+    fontFamily: 'Poppins-Regular', 
+    color: '#f1f1f1', 
+    paddingHorizontal: 16, 
+    fontSize: 14,
+    paddingVertical: 12,
+  },
+  
 });
 
 export default Projects
