@@ -308,8 +308,8 @@ const Projects = () => {
       : null}
       {/* <TextInput placeholder="Search AA" style={{borderWidth: 1}} value={aaSearch} onChangeText={handleAASearch} />
       <TextInput placeholder="Search Station" style={{borderWidth: 1}} value={stationSearch} onChangeText={handleStationSearch} /> */}
-      {!searching ? <DropDownPicker
-        style={{...gridArea(844, 9, [154, 1, 200, 8]), ...styles.sortingDropdown}}
+      {!searching ? <View style={{...gridArea(844, 9, [154, 1, 200, 8])}}><DropDownPicker
+        style={{...styles.sortingDropdown}}
         open={openDropdown}
         value={sortState}
         items={[
@@ -323,17 +323,19 @@ const Projects = () => {
         onSelectItem={(item) => handleSort(item.value)}
 
         theme="DARK"
-      /> : null}
+      /> 
+      </View>
+      : null}
 
 
-      <View style={{...gridArea(844, 9, [232, 1, 118, 8]), flexDirection: 'row'}}>
+      <View style={{...gridArea(844, 9, [232, 1, 256, 8]), flexDirection: 'row', alignItems: 'center'}}>
         <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1', marginRight: 256}}>
           0000
         </Text>
         
-        <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 15, color: '#93ddff'}}>
-          View All
-        </Text>
+        <TouchableOpacity>
+          <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 15, color: '#93ddff'}}>View All</Text>
+        </TouchableOpacity>
       </View>
       
 
@@ -489,8 +491,10 @@ const styles = StyleSheet.create({
     color: '#f1f1f1', 
     paddingHorizontal: 16, 
     fontSize: 14,
-    paddingVertical: 12,
   },
+  projectEntry: {
+    borderRadius: 7,
+  }
   
 });
 
