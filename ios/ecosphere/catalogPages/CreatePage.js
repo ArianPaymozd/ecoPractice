@@ -102,47 +102,38 @@ const CreatePage = () => {
       <View style={{...gridArea(844, 9, [540, 0, 844, 9])}}>
         {showAddAssetState === "" & !creatingFolder ? <>
           {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
-          <View style={{...gridArea(100, 9, [0, 3, 15, 7]), flexDirection: 'row', alignItems: 'center'}}>
-            <View style={{width: 60, height: '100%', alignItems: 'center'}}>
-              <TouchableOpacity 
-                style={styles.closeCreatePageBtn} 
-                onPress={() => setSelectingAsset(true)}
-              >
-                <EcoNewAsset />
-              </TouchableOpacity>
+          <TouchableOpacity onPress={() => setSelectingAsset(true)}>
+            <View style={{height: 37, marginRight: 108, marginLeft: 110, marginBottom: 0, flexDirection: 'row', alignItems: 'center'}}>
+              <View style={{width: 37, height: '100%', alignItems: 'center', ...styles.closeCreatePageBtn}}>
+                <EcoNewAsset height={20}/>
+              </View>
+              <View style={styles.createPageOption}>
+                  <Text style={{...styles.caption}}>New Asset</Text>
+              </View>
             </View>
-            <View style={styles.createPageOption}>
-              <Text style={{color: 'white'}}>New Asset</Text>
-            </View>
-          </View>
+          </TouchableOpacity>
           {/* <Button title="New Folder" onPress={() => setCreatingFolder(true)} /> */}
-          <View style={{...gridArea(100, 9, [15, 3, 30, 7]), flexDirection: 'row', alignItems: 'center'}}>
-            <View style={{width: 60, height: '100%', alignItems: 'center'}}>
-              <TouchableOpacity 
-                style={styles.closeCreatePageBtn} 
-                onPress={() => setCreatingFolder(true)}
-              >
-                <EcoNewFolder />
-              </TouchableOpacity>
+          <TouchableOpacity onPress={() => setCreatingFolder(true)}>
+            <View style={{height: 37, flexDirection: 'row', alignItems: 'center', marginRight: 104, marginLeft: 108}}>
+              <View style={{width: 37, height: '100%', alignItems: 'center', ...styles.closeCreatePageBtn}}>
+                  <EcoNewFolder/>
+              </View>
+              <View style={styles.createPageOption}>
+                <Text style={{...styles.caption}}>New Folder</Text>
+              </View>
             </View>
-            <View style={styles.createPageOption}>
-              <Text style={{color: 'white'}}>New Folder</Text>
-            </View>
-          </View>
+          </TouchableOpacity>
           {/* <Button title="New Project" onPress={() => setShowAddAssetState("ecosphere")} /> */}
-          <View style={{...gridArea(100, 9, [30, 3, 50, 7]), flexDirection: 'row', alignItems: 'center'}}>
-            <View style={{}}>
-              <TouchableOpacity 
-                style={styles.closeCreatePageBtn} 
-                onPress={() => setShowAddAssetState("ecosphere")}
-              >
-                <EcoNewProject />
-              </TouchableOpacity>
+          <TouchableOpacity onPress={() => setShowAddAssetState("ecosphere")}>
+            <View style={{height: 52, marginRight: 99, marginLeft: 100, flexDirection: 'row', alignItems: 'center'}}>
+              <View style={{width: 52, height: '100%', alignItems: 'center', ...styles.closeCreatePageBtn}}>
+                <EcoNewProject/>
+              </View>
+              <View style={styles.createPageOption}>
+                <Text style={{...styles.caption}}>New Project</Text>
+              </View>
             </View>
-            <View style={styles.createPageOption}>
-              <Text style={{color: 'white'}}>New Project</Text>
-            </View>
-          </View>
+            </TouchableOpacity>
           <View style={{...gridArea(100, 9, [55, 0, 75, 9]), alignItems: 'center'}}>
             {/* <Button title="Close" onPress={() => setShowCreatePage(false)} /> */}
             <TouchableOpacity 
@@ -234,7 +225,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20, 
     paddingVertical: 8, 
     marginLeft: 12
-  }
+  },
+  caption: {
+    color: '#f1f1f1',
+    fontFamily: 'Lato',
+    fontSize: 16,
+    fontWeight: 500
+  },
+
 });
 
 
