@@ -99,11 +99,11 @@ const CreatePage = () => {
 
   return (
     <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}}>
-      <View style={{...gridArea(844, 9, [540, 0, 844, 9])}}>
+      <View style={{...gridArea(844, 9, [540, 0, 844, 9]), borderWidth: 1, borderColor:'white'}}>
         {showAddAssetState === "" & !creatingFolder ? <>
           {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
           <TouchableOpacity onPress={() => setSelectingAsset(true)}>
-            <View style={{height: 37, marginRight: 108, marginLeft: 110, marginBottom: 0, flexDirection: 'row', alignItems: 'center'}}>
+            <View style={{height: 37, borderWidth: 1, borderColor:'white', flexDirection: 'row', alignItems: 'center'}}>
               <View style={{width: 37, height: '100%', alignItems: 'center', ...styles.closeCreatePageBtn}}>
                 <EcoNewAsset height={20}/>
               </View>
@@ -114,7 +114,7 @@ const CreatePage = () => {
           </TouchableOpacity>
           {/* <Button title="New Folder" onPress={() => setCreatingFolder(true)} /> */}
           <TouchableOpacity onPress={() => setCreatingFolder(true)}>
-            <View style={{height: 37, flexDirection: 'row', alignItems: 'center', marginRight: 104, marginLeft: 108}}>
+            <View style={{height: 37, borderWidth: 1, borderColor:'white', flexDirection: 'row', alignItems: 'center'}}>
               <View style={{width: 37, height: '100%', alignItems: 'center', ...styles.closeCreatePageBtn}}>
                   <EcoNewFolder/>
               </View>
@@ -125,7 +125,7 @@ const CreatePage = () => {
           </TouchableOpacity>
           {/* <Button title="New Project" onPress={() => setShowAddAssetState("ecosphere")} /> */}
           <TouchableOpacity onPress={() => setShowAddAssetState("ecosphere")}>
-            <View style={{height: 52, marginRight: 99, marginLeft: 100, flexDirection: 'row', alignItems: 'center'}}>
+            <View style={{height: 52, borderWidth: 1, borderColor:'white', flexDirection: 'row', alignItems: 'center'}}>
               <View style={{width: 52, height: '100%', alignItems: 'center', ...styles.closeCreatePageBtn}}>
                 <EcoNewProject/>
               </View>
