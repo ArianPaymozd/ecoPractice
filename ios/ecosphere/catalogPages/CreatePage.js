@@ -164,11 +164,12 @@ const CreatePage = () => {
           
           <TextInput 
             placeholder="Project Name" 
-            style={{borderWidth: 1, ...styles.inputBox}} 
+            style={{borderWidth: 1, ...styles.inputBox, ...styles.inputText}}
             value={newName} 
             onChangeText={setNewName} 
             placeholderTextColor={styles.placeholderInputText.color}
             placeholderStyle={styles.placeholderInputText.fontFamily}
+
           />
           
           <TextInput placeholder="Project Client" style={{borderWidth: 1}} value={newClient} onChangeText={setNewClient} />

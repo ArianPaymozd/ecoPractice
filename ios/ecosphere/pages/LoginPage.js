@@ -31,7 +31,7 @@ const LoginPage = (props) => {
   const [resetingPassword, setResetingPassword] = useState(false)
   const [hidePass, setHidePass] = useState(true)
   const {setOrgCode, setOrgs, setPageState, hasRequest, accountDisabled, setHasRequest, setAccountDisabled} = useGlobalState()
-  const {userEmail, setUserEmail, setFirstName, setLastName, setAuthState} = useUniversalState()
+  const {userEmail, setUserEmail, setFirstName, setLastName, setAuthState, setBuffering} = useUniversalState()
 
   const handleLogin = async () => {
     await AsyncStorage.clear()
