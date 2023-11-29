@@ -104,9 +104,9 @@ const CreatePage = () => {
           {showAddAssetState === "" & !creatingFolder ? <>
             {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
             <TouchableOpacity onPress={() => setSelectingAsset(true)}>
-              <View style={{height: 37, flexDirection: 'row', alignItems: 'center', marginBottom: 19}}>
+              <View style={{height: 37, flexDirection: 'row', marginBottom: 19}}>
                 <View style={{width: 52, alignItems: 'center'}}>
-                  <View style={{width: 37, height: '100%', alignItems: 'center', ...styles.closeCreatePageBtn}}>
+                  <View style={{width: 37, height: '100%', ...styles.closeCreatePageBtn}}>
                     <EcoNewAsset height={20}/>
                   </View>
                 </View>
@@ -119,7 +119,7 @@ const CreatePage = () => {
             <TouchableOpacity onPress={() => setCreatingFolder(true)}>
               <View style={{height: 37, flexDirection: 'row', alignItems: 'center', marginBottom: 12}}>
                 <View style={{width: 52, alignItems: 'center'}}>
-                  <View style={{width: 37, height: '100%', alignItems: 'center', ...styles.closeCreatePageBtn}}>
+                  <View style={{width: 37, height: '100%', ...styles.closeCreatePageBtn}}>
                     <EcoNewFolder/>
                   </View>
                 </View>
@@ -132,7 +132,7 @@ const CreatePage = () => {
             <TouchableOpacity onPress={() => setShowAddAssetState("ecosphere")}>
               <View style={{height: 52, flexDirection: 'row', alignItems: 'center', marginBottom: 19}}>
                 <View style={{}}>
-                  <View style={{width: 52, height: '100%', alignItems: 'center', ...styles.closeCreatePageBtn}}>
+                  <View style={{width: 52, height: '100%', ...styles.closeCreatePageBtn}}>
                     <EcoNewProject/>
                   </View>
                 </View>
@@ -145,7 +145,7 @@ const CreatePage = () => {
               <TouchableOpacity onPress={() => setShowCreatePage(prev => !prev)}>
                 {/* <Text style={{color: "white", fontSize: 20, height: 54}}>x</Text> */}
                 <View style={{height: 58, flexDirection: 'row', justifyContent: 'center'}}>
-                  <View style={{width: 58, height: '100%', alignItems: 'center', ...styles.closeCreatePageBtn}}>
+                  <View style={{width: 58, height: '100%', ...styles.closeCreatePageBtn}}>
                     <EcoCloseX/>
                   </View>
                 </View>
@@ -210,7 +210,7 @@ const CreatePage = () => {
               </View>
             </View>
             <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 52}}>
-              <TouchableOpacity style={{...styles.backButton, width: 171}} onPress={() => setShowAddAssetState("")}>
+              <TouchableOpacity style={{...styles.backButton}} onPress={() => setShowAddAssetState("")}>
                   <Text style={{...styles.buttonText}}>Back</Text>
               </TouchableOpacity>
               <TouchableOpacity style={{...styles.createButton}} onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber)}>
@@ -281,6 +281,7 @@ const styles = StyleSheet.create({
     borderWidth: '1px',
     justifyContent: 'center',
     alignItems: 'center',
+    width: 58
   },
   createPageOption: {
     height: 35,
