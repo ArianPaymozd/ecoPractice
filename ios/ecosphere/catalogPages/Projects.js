@@ -218,7 +218,7 @@ const Projects = () => {
       const hRowEnd = hRowStart + 2
       result.push(
         <View  key={sortState === "name" ? group[0][sortMap[sortState]][0].toUpperCase() : group[0][sortMap[sortState]]} style={{...gridArea(40, 9, [hRowStart, 1, hRowEnd, 8])}}>
-          <Text>{sortState === "name" ? group[0][sortMap[sortState]][0].toUpperCase() : group[0][sortMap[sortState]]}</Text>
+          <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? group[0][sortMap[sortState]][0].toUpperCase() : group[0][sortMap[sortState]]}</Text>
         </View>
       )
       group.forEach((project, idx) => {
@@ -326,18 +326,6 @@ const Projects = () => {
       /> 
       </View>
       : null}
-
-
-      <View style={{...gridArea(844, 9, [232, 1, 256, 8]), flexDirection: 'row', alignItems: 'center'}}>
-        <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1', marginRight: 256}}>
-          0000
-        </Text>
-        
-        <TouchableOpacity>
-          <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 15, color: '#93ddff'}}>View All</Text>
-        </TouchableOpacity>
-      </View>
-      
 
 
       
