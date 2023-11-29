@@ -243,7 +243,6 @@ const Upload = () => {
             if (!stationObject[date]) {
               stationObject[date] = {}
             }
-            console.log(file.uri !== undefined)
 
             setProgress(prev => ({
               ...prev,
@@ -606,7 +605,6 @@ const Upload = () => {
                           .join('') 
       const stationObject = manualStationObj
       const imageObject = manualImageObj
-      console.log(stationObject)
       if (stationID.length === 0) {
         const newProjectID = {
           projectID: projectID,
@@ -615,6 +613,7 @@ const Upload = () => {
           stationID: newStationID
         }
         await createPredefinedPathsOnAWs(newProjectID.stationID, Object.keys(stationObject)[0])
+        let bufferProgress = 0
         for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
           const image = await fetchImageFromUri(progress[dir].image)
           const params = {
@@ -624,7 +623,7 @@ const Upload = () => {
           };
           const upload = new AWS.S3({apiVersion: "2006-03-01"}).putObject(params)
           .on('httpUploadProgress', (evt) => {
-              // console.log(Math.round((evt.loaded / evt.total) * 100))
+              console.log(Math.round((evt.loaded / evt.total) * 100))
               // setProgress(prev => ({
               //   ...prev,
               //   [dir]: {
@@ -632,7 +631,9 @@ const Upload = () => {
               //     progress: Math.round((evt.loaded / evt.total) * 100)
               //   }
               // }))
-              setBufferProgress(prev => prev + (evt.loaded / evt.total) /8)
+            // console.log(bufferProgress, ((evt.loaded / evt.total) / 8))
+            bufferProgress += ((evt.loaded / evt.total) / 8)
+            setBufferProgress(bufferProgress)
           })
           .promise()
           await upload
@@ -646,6 +647,8 @@ const Upload = () => {
             dir: dir,
             image: imageLink
           })
+          bufferProgress += 1
+          setBufferProgress(bufferProgress / 8)
         }
         newProjectID.stationData = stationObject
         await fetch(`${REACT_APP_ECOSNAP_PROXY}/project`, {
@@ -690,8 +693,9 @@ const Upload = () => {
             Bucket: bucketName,
             Key: `${projectID}/${stationID}/${Object.keys(stationObject)[0]}/${dir}/${stationObject[Object.keys(stationObject)[0]][dir].fileData.fileName}`
           };
-          const upload = new AWS.S3({apiVersion: "2006-03-01"}).putObject(params)
+          const upload = new AWS.S3({apiVersion: "2006-03-01"}).upload(params)
           .on('httpUploadProgress', (evt) => {
+            console.log(Math.round((evt.loaded / evt.total) * 100))
             // setProgress(prev => ({
             //   ...prev,
             //   [dir]: {
@@ -699,8 +703,9 @@ const Upload = () => {
             //     progress: Math.round((evt.loaded / evt.total) * 100)
             //   }
             // }))
+            // console.log(evt, bufferProgress, ((evt.loaded / evt.total) / 8))
             bufferProgress += ((evt.loaded / evt.total) /8)
-            setBufferProgress(progress)
+            setBufferProgress(bufferProgress)
           })
           .promise()
           await upload
@@ -714,6 +719,8 @@ const Upload = () => {
             dir: dir,
             image: imageLink
           })
+          bufferProgress += 1
+          setBufferProgress(bufferProgress / 8)
         }
         const newStationData = [
           ...stationData,
@@ -805,7 +812,7 @@ const Upload = () => {
         case "manual":
           return manualPage
         case "camera": 
-          return orientation === "landscape" ? (!stationData.filter(station => station.stationID === stationID)[0].coordinates.length ? null : <GuidedCamera upload={() => handleManualUpload()} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} />) : turnPage
+          return orientation === "landscape" ? (!stationData.filter(station => station.stationID === stationID)[0].coordinates.length ? null : <GuidedCamera upload={handleManualUpload} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} />) : turnPage
           // return <GuidedCamera orientation={deviceOrientation}/>
       }
     }
