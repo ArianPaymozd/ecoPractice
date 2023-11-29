@@ -34,7 +34,7 @@ const myBucket = new AWS.S3({
 
 const Upload = () => {
   const {omnibarSelectionState, setOmnibarSelectionState, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation,  date1, setDate1, date2, setDate2, getStations, setCurStation} = useGlobalState()
-    const {projectName, setSelecting, deviceHeight, deviceWidth, orientation, setOrientation, stationID, setBuffering} = useUniversalState()
+    const {projectName, projectID, setSelecting, deviceHeight, deviceWidth, orientation, setOrientation, stationID, setBuffering, setBufferProgress} = useUniversalState()
     const [deviceOrientation, setDeviceOrientation] = useState(null);
     const deviceOrientationRef = useRef(null)
     deviceOrientationRef.current = deviceOrientation
@@ -58,7 +58,7 @@ const Upload = () => {
       DeviceMotion.setUpdateInterval(1000)
       setSubscription(
         DeviceMotion.addListener(res => {
-          if (Math.abs((res.rotation.gamma * 60) - deviceOrientationRef.current)  > 1) setDeviceOrientation((res.rotation.gamma * 60))
+          if (uploadState === "camera" && Math.abs((res.rotation.gamma * 60) - deviceOrientationRef.current)  > 1) setDeviceOrientation((res.rotation.gamma * 60))
         })
       );
       DeviceMotion.setUpdateInterval(1000)
@@ -112,17 +112,19 @@ const Upload = () => {
     }
 
     useEffect(() => {
-      getLocation()
-      Location.watchHeadingAsync((value) => {
-        if (Math.abs(value.magHeading - deviceBearingRef.current) > 1) {
-          setDeviceBearing(value.magHeading)
-          setDir(getDirection(value.magHeading))
-        }
-      });
-      Location.watchPositionAsync({}, (value) => {
-        if (Math.abs(value.coords.latitude - location.latitude) > 1 || Math.abs(value.coords.longitude - location.longitude) > 1 || Math.abs(value.coords.altitude - location.altitude) > 1)
-        setLocation(value.coords)
-      });
+      if (uploadState === "camera") {
+        getLocation()
+        Location.watchHeadingAsync((value) => {
+          if (Math.abs(value.magHeading - deviceBearingRef.current) > 1) {
+            setDeviceBearing(value.magHeading)
+            setDir(getDirection(value.magHeading))
+          }
+        });
+        Location.watchPositionAsync({}, (value) => {
+          if (Math.abs(value.coords.latitude - location.latitude) > 1 || Math.abs(value.coords.longitude - location.longitude) > 1 || Math.abs(value.coords.altitude - location.altitude) > 1)
+          setLocation(value.coords)
+        });
+      }
     })
 
     const [uploadState, setUploadState] = useState("")
@@ -595,6 +597,7 @@ const Upload = () => {
     }
   
     const handleManualUpload = async () => {
+      setUploadState("")
       setBuffering(true)
       const bucketName = REACT_APP_BUCKET;
       const imageArray = []
@@ -604,7 +607,6 @@ const Upload = () => {
       const stationObject = manualStationObj
       const imageObject = manualImageObj
       console.log(stationObject)
-      const progress = 0
       if (stationID.length === 0) {
         const newProjectID = {
           projectID: projectID,
@@ -623,13 +625,14 @@ const Upload = () => {
           const upload = new AWS.S3({apiVersion: "2006-03-01"}).putObject(params)
           .on('httpUploadProgress', (evt) => {
               // console.log(Math.round((evt.loaded / evt.total) * 100))
-              setProgress(prev => ({
-                ...prev,
-                [dir]: {
-                  ...prev[dir],
-                  progress: Math.round((evt.loaded / evt.total) * 100)
-                }
-              }))
+              // setProgress(prev => ({
+              //   ...prev,
+              //   [dir]: {
+              //     ...prev[dir],
+              //     progress: Math.round((evt.loaded / evt.total) * 100)
+              //   }
+              // }))
+              setBufferProgress(prev => prev + (evt.loaded / evt.total) /8)
           })
           .promise()
           await upload
@@ -679,6 +682,7 @@ const Upload = () => {
         //     [(stationObject)]: stationObject
         //   }
         // }))
+        let bufferProgress = 0
         for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
           const image = await fetchImageFromUri(progress[dir].image)
           const params = {
@@ -688,13 +692,15 @@ const Upload = () => {
           };
           const upload = new AWS.S3({apiVersion: "2006-03-01"}).putObject(params)
           .on('httpUploadProgress', (evt) => {
-            setProgress(prev => ({
-              ...prev,
-              [dir]: {
-                ...prev[dir],
-                progress: Math.round((evt.loaded / evt.total) * 100)
-              }
-            }))
+            // setProgress(prev => ({
+            //   ...prev,
+            //   [dir]: {
+            //     ...prev[dir],
+            //     progress: Math.round((evt.loaded / evt.total) * 100)
+            //   }
+            // }))
+            bufferProgress += ((evt.loaded / evt.total) /8)
+            setBufferProgress(progress)
           })
           .promise()
           await upload
@@ -709,13 +715,13 @@ const Upload = () => {
             image: imageLink
           })
         }
-        const newStationData = {
+        const newStationData = [
           ...stationData,
-          [stationID]: {
+          {
             ...stationObject,
             ...stationData[stationID]
           }
-        }
+        ]
         const data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
           method: "PUT",
           headers: {
@@ -732,7 +738,8 @@ const Upload = () => {
         const dataJson = await data.json()
         setStationData(newStationData)
       }
-      setBuffering(true)
+      setBuffering(false)
+      setOmnibarSelectionState("gallery")
     }
     const autoPage = (
       <>

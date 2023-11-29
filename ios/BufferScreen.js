@@ -1,4 +1,4 @@
-import { View } from "react-native"
+import { Text, View } from "react-native"
 import { useUniversalState } from "./Context"
 
 const BufferScreen = ({visible}) => {
@@ -7,8 +7,9 @@ const BufferScreen = ({visible}) => {
     const width = deviceWidth * .5
     return (
         <View style={{width: deviceWidth, height: deviceHeight, position: "absolute", top: 0, left: 0, zIndex: 1000, backgroundColor: "blue"}}>
-            <View style={{backgroundColor: "black", width: width, height: 20, left: deviceWidth / 2 - (width / 2), bottom: 200, position: "absolute", justifyContent: "center", alignItems: "center"}}>
+            <View style={{backgroundColor: "black", width: width, height: 20, left: deviceWidth / 2 - (width / 2), bottom: 200, position: "absolute", justifyContent: "center", alignItems: "flex-start"}}>
                 <View style={{backgroundColor: "white", width: (width - 4) * (bufferProgress), height: 16}} />
+                <Text style={{color: "white"}}>{bufferProgress}</Text>
             </View>
         </View>
     )
