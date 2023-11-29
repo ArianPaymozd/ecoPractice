@@ -163,7 +163,7 @@ const CreatePage = () => {
         <View style={{...gridArea(844, 9, [273, 0, 844, 9]), ...styles.slideUp}}>
           <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
             <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 28}}>
-              <TouchableOpacity onPress={() => setShowAddAssetState("")}>
+              <TouchableOpacity onPress={() => setShowCreatePage(prev => !prev)}>
                 <EcoCloseX />
               </TouchableOpacity>
               <View style={{marginLeft: 20}}>
