@@ -160,22 +160,82 @@ const CreatePage = () => {
       </> : null}
 
       {showAddAssetState === "ecosphere" ? 
-        <View style={{...gridArea(844, 9, [273, 0, 844, 9]), ...styles.slideUp, borderColor: 'white', borderWidth: 1}}>
-          
-          <TextInput 
-            placeholder="Project Name" 
-            style={{borderWidth: 1, ...styles.inputBox, ...styles.inputText}}
-            value={newName} 
-            onChangeText={setNewName} 
-            placeholderTextColor={styles.placeholderInputText.color}
-            placeholderStyle={styles.placeholderInputText.fontFamily}
+        <View style={{...gridArea(844, 9, [273, 0, 844, 9]), ...styles.slideUp}}>
+          <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+            
+            <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 28}}>
+              <TouchableOpacity onPress={() => setShowAddAssetState("")}>
+                <View>
+                  <EcoCloseX />
+                </View>
+              </TouchableOpacity>
 
-          />
-          
-          <TextInput placeholder="Project Client" style={{borderWidth: 1}} value={newClient} onChangeText={setNewClient} />
-          <TextInput placeholder="Project Number" style={{borderWidth: 1}} value={newNumber} onChangeText={setNewNumber} />
-          <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber)} />
-          <Button title="Back" onPress={() => setShowAddAssetState("")} />
+              <View style={{marginLeft: 20}}>
+                <Text style={{...styles.header}}>New Project</Text>
+              </View>
+            </View>
+
+            <View style={{marginTop: 36}}>
+              <Text style={{...styles.inputText}}>Project Name *</Text>
+
+              <View style={{marginTop: 12}}>
+                <TextInput 
+                  placeholder="Project Name" 
+                  style={{...styles.inputBox, ...styles.inputText}}
+                  value={newName} 
+                  onChangeText={setNewName} 
+                  placeholderTextColor={styles.placeholderInputText.color}
+                  placeholderStyle={styles.placeholderInputText.fontFamily}
+                />
+              </View>
+            </View>
+
+            <View style={{marginTop: 44}}>
+              <Text style={{...styles.inputText}}>Project Client *</Text>
+              
+              <View style={{marginTop: 12}}>
+                <TextInput 
+                  placeholder="Project Client" 
+                  style={{...styles.inputBox, ...styles.inputText}}
+                  value={newClient} 
+                  onChangeText={setNewClient}
+                  placeholderTextColor={styles.placeholderInputText.color}
+                  placeholderStyle={styles.placeholderInputText.fontFamily}
+                />
+              </View>
+            </View>
+
+            <View style={{marginTop: 44}}>
+              <Text style={{...styles.inputText}}>Project Number *</Text>
+              
+              <View style={{marginTop: 12}}>
+                <TextInput 
+                  placeholder="Project Number" 
+                  style={{...styles.inputBox, ...styles.inputText}}
+                  value={newNumber} 
+                  onChangeText={setNewNumber} 
+                  placeholderTextColor={styles.placeholderInputText.color}
+                  placeholderStyle={styles.placeholderInputText.fontFamily}
+                />
+              </View>
+            </View>
+            
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 52}}>
+              
+              <View style={{...gridArea(844, 9, [0, 1, 844, 5])}}>
+                <TouchableOpacity style={{...styles.backButton}} onPress={() => setShowAddAssetState("")}>
+                    <Text style={{...styles.buttonText}}>Back</Text>
+                </TouchableOpacity>
+              </View>
+
+              <View style={{...gridArea(844, 9, [0, 6, 844, 8])}}>
+                <TouchableOpacity style={{...styles.createButton}} onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber)}>
+                    <Text style={{...styles.buttonText}}>Back</Text>
+                </TouchableOpacity>
+              </View>
+
+            </View>
+          </View>
         </View> 
       : null}
 
@@ -256,12 +316,12 @@ const styles = StyleSheet.create({
   },
   inputBox: {
     borderColor: 'rgba(204, 204, 204, 0.6)',
-    borderBottomColor: '#717171',
     borderRadius: 9,
     backgroundColor: '#2a2a2a',
     paddingBottom: 15,
     paddingTop: 15,
     paddingLeft: 24,
+    borderWidth: 1
   },
   slideUp: {
     backgroundColor: '#1e1e1e', 
@@ -277,7 +337,29 @@ const styles = StyleSheet.create({
     color: '#f1f1f1',
     fontFamily: 'Poppins-Medium',
     fontSize: 14
+  },
+  header: {
+    color: '#f1f1f1',
+    fontSize: 20,
+    fontFamily: 'Poppins-SemiBold'
+  },
+  backButton: {
+    backgroundColor: '#3f3f3f',
+    borderRadius: 9999,
+    paddingVertical: 12
+  },
+
+  createButton: {
+    backgroundColor: '#76b1cc',
+    borderRadius: 9999,
+    paddingVertical: 12
+  },
+  buttonText: {
+    color: '#f1f1f1',
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 16
   }
+
 
 });
 
