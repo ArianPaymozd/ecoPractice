@@ -33,13 +33,21 @@ const myBucket = new AWS.S3({
 })
 
 const Upload = () => {
-    const {projectName, setSelecting, deviceHeight, deviceWidth, orientation, setOrientation, stationID} = useUniversalState()
+  const {omnibarSelectionState, setOmnibarSelectionState, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation,  date1, setDate1, date2, setDate2, getStations, setCurStation} = useGlobalState()
+    const {projectName, setSelecting, deviceHeight, deviceWidth, orientation, setOrientation, stationID, setBuffering} = useUniversalState()
     const [deviceOrientation, setDeviceOrientation] = useState(null);
     const deviceOrientationRef = useRef(null)
     deviceOrientationRef.current = deviceOrientation
     const [deviceBearing, setDeviceBearing] = useState(0)
     const deviceBearingRef = useRef(null)
+    const [assistedPhotos, setAssistedPhotos] = useState([])
+    const [loading, setLoading] = useState(false)
     deviceBearingRef.current = deviceBearing
+    const [location, setLocation] = useState({
+      longitude: 0,
+      latitude: 0,
+      altitude: 0
+    })
 
     const [dir, setDir] = useState("")
     const [subscription, setSubscription] = useState(null);
@@ -112,7 +120,8 @@ const Upload = () => {
         }
       });
       Location.watchPositionAsync({}, (value) => {
-        // console.log(value.coords.altitude)
+        if (Math.abs(value.coords.latitude - location.latitude) > 1 || Math.abs(value.coords.longitude - location.longitude) > 1 || Math.abs(value.coords.altitude - location.altitude) > 1)
+        setLocation(value.coords)
       });
     })
 
@@ -524,14 +533,19 @@ const Upload = () => {
 
 
 
-    const parseManualPic = async (direction) => {
-      let result = await ImagePicker.launchImageLibraryAsync({
+    const parseManualPic = async (direction, assisted = false, photo = null) => {
+      let file
+      if (!assisted) {
+        let result = await ImagePicker.launchImageLibraryAsync({
           mediaTypes: "Images",
           quality: 1,
           exif: true,
           allowsMultipleSelection: false
         });
-      const file = result.assets[0]
+        file = result.assets[0]
+      } else {
+        file = photo
+      }
       setFiles(prev => ([
         ...prev,
         file
@@ -581,6 +595,7 @@ const Upload = () => {
     }
   
     const handleManualUpload = async () => {
+      setBuffering(true)
       const bucketName = REACT_APP_BUCKET;
       const imageArray = []
       const newStationID = [...Array(16)]
@@ -589,6 +604,7 @@ const Upload = () => {
       const stationObject = manualStationObj
       const imageObject = manualImageObj
       console.log(stationObject)
+      const progress = 0
       if (stationID.length === 0) {
         const newProjectID = {
           projectID: projectID,
@@ -716,6 +732,7 @@ const Upload = () => {
         const dataJson = await data.json()
         setStationData(newStationData)
       }
+      setBuffering(true)
     }
     const autoPage = (
       <>
@@ -781,8 +798,8 @@ const Upload = () => {
         case "manual":
           return manualPage
         case "camera": 
-          return orientation === "landscape" ? <GuidedCamera dir={getDeviceDirection()} orientation={getDeviceDirection(true)} /> : turnPage
-          // return <GuidedCamera orientation={deviceOrientation} />
+          return orientation === "landscape" ? (!stationData.filter(station => station.stationID === stationID)[0].coordinates.length ? null : <GuidedCamera upload={() => handleManualUpload()} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} />) : turnPage
+          // return <GuidedCamera orientation={deviceOrientation}/>
       }
     }
 

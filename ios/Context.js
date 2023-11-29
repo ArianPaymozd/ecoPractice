@@ -19,14 +19,18 @@ export function ContextProvider({ children }) {
   const [firstName, setFirstName] = useState("")
   const [lastName, setLastName] = useState("")
   const [orientation, setOrientation] = useState("portrait")
+  const [buffering, setBuffering] = useState(false);
+  const [bufferProgress, setBufferProgress] = useState(0)
 
-  const deviceHeight = Dimensions.get('window').height;
-  const deviceWidth = Dimensions.get('window').width;
+  let deviceHeight = Dimensions.get('window').height;
+  let deviceWidth = Dimensions.get('window').width;
 
   useEffect(() => {
     Dimensions.addEventListener("change", () => {
       const dim = Dimensions.get("screen")
       setOrientation(dim.width >= dim.height ? "landscape" : "portrait") 
+      deviceHeight = Dimensions.get('window').height;
+      deviceWidth = Dimensions.get('window').width;
     })
   }, [])
 
@@ -46,6 +50,10 @@ export function ContextProvider({ children }) {
         stationID,
         aaID,
         orientation,
+        buffering,
+        bufferProgress,
+        setBufferProgress,
+        setBuffering,
         setAAID,
         setStationID,
         setAppState,

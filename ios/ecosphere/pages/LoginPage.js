@@ -15,7 +15,7 @@ import { gridArea } from '../helpers/layoutHelpers';
 import PasswordReset from "../components/PasswordReset";
 import TransferRequest from "../components/TransferRequest";
 import AccountDisabled from "../components/AccountDisabled";
-import BufferScreen from "../components/BufferScreen";
+import BufferScreen from "../../BufferScreen";
 
 import LogoAnimation from '../animations/LogoAnimation';
 
@@ -29,7 +29,6 @@ const LoginPage = (props) => {
   const [showError, setShowError] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [resetingPassword, setResetingPassword] = useState(false)
-  const [buffering, setBuffering] = useState(false);
   const [hidePass, setHidePass] = useState(true)
   const {setOrgCode, setOrgs, setPageState, hasRequest, accountDisabled, setHasRequest, setAccountDisabled} = useGlobalState()
   const {userEmail, setUserEmail, setFirstName, setLastName, setAuthState} = useUniversalState()
@@ -129,7 +128,7 @@ const LoginPage = (props) => {
       <PasswordReset visible={resetingPassword} setVisible={setResetingPassword} />
       <TransferRequest />
       <AccountDisabled visible={accountDisabled} setVisible={setAccountDisabled} password={password} handleLogin={() => handleLogin()} />
-      <BufferScreen visible={buffering} />
+      <BufferScreen />
     </View>
   )
 };

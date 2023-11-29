@@ -36,13 +36,13 @@ const Compass = ({bearing, dir}) => {
                     
                     ^s()}
             </View> */}
-            <View style={{display: "flex", flexDirection: "row", alignItems: "center", position: "absolute", left: bearing - 4680}}>
+            <View style={{width: "100%", display: "flex", flexDirection: "row", alignItems: "center", position: "absolute", left: bearing - 585 }}>
                 {/* {renderTicks()} */}
                 {/* {renderTicks()}
                 {renderTicks()} */}
-                <Image style={{height: 40, width: 4680}} source={require('./ecoSnap-ticks.png')} />
-                <Image style={{height: 40, width: 4680}} source={require('./ecoSnap-ticks.png')} />
-                <Image style={{height: 40, width: 4680}} source={require('./ecoSnap-ticks.png')} />
+                <Image resizeMode="contain" style={{overflow: "visible", height: 40, width: 585}} source={require('./ecoSnap-optimize-start-ticks.png')} />
+                <Image resizeMode="contain" style={{overflow: "hidden", height: 40, width: 4680}} source={require('./ecoSnap-ticks.png')} />
+                <Image resizeMode="contain" style={{overflow: "visible", height: 40, width: 1170}} source={require('./ecoSnap-optimize-end-ticks.png')} />
             </View>
         </View>
     )

@@ -6,11 +6,10 @@ import Compass from './Compass'
 import { useUniversalState } from '../Context'
 
 let camera = Camera
-export default function GuidedCamera({orientation, dir}) {
+export default function GuidedCamera({orientation, dir, location, parse, capturedImage, setCapturedImage, upload}) {
   const {deviceWidth} = useUniversalState()
   const [startCamera, setStartCamera] = useState(false)
   const [previewVisible, setPreviewVisible] = useState(false)
-  const [capturedImage, setCapturedImage] = useState([])
   const [cameraType, setCameraType] = useState(Camera.Constants.Type.back)
   const [flashMode, setFlashMode] = useState('off')
 
@@ -43,14 +42,12 @@ export default function GuidedCamera({orientation, dir}) {
     }
   }
   const __takePicture = async () => {
-    const photo = await camera.takePictureAsync()
-    console.log(photo)
-    // setPreviewVisible(true)
-    //setStartCamera(false)
-    setCapturedImage(prev => ([...prev, {
-      photo: photo,
-
-    }]))
+    const photo = await camera.takePictureAsync({exif: true, additionalExif: {
+      GPSLatitude: location.latitude,
+      GPSLongitude: location.logitude,
+      GPSAltitude: location.altitude,
+    }})
+    await parse(alignmentMap[capturedImage.length].value, true, photo)
   }
   const __savePhoto = () => {}
   const __retakePicture = () => {
@@ -183,6 +180,34 @@ export default function GuidedCamera({orientation, dir}) {
                 <View style={{position: "absolute", bottom: 90, left: 0}}>
                   <Compass bearing={(-Math.round(orientation) * 13) + (deviceWidth / 2)}/>
                 </View>
+                {
+                  capturedImage.length === 8 
+                  ? <View
+                    style={{
+                      position: 'absolute',
+                      right: '5%',
+                      top: '10%',
+                    }}
+                  >
+                    <TouchableOpacity
+                      onPress={() => upload()}
+                      style={{
+                        borderRadius: '50%',
+                        height: 25,
+                        width: 25
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontSize: 20
+                        }}
+                      >
+                        ⬆
+                      </Text>
+                    </TouchableOpacity>
+                  </View> 
+                  : null
+                }
               </View>
             </Camera>
           )}
