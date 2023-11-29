@@ -150,7 +150,7 @@ const CreatePage = () => {
                   </View>
                 </View>
               </TouchableOpacity>
-          </> : creatingFolder ? null : <Button title="Back" onPress={() => setShowAddAssetState("")} />}
+          </> : null}
         </View>
       </View>
       {showAddAssetState === "" & creatingFolder ? <>
@@ -174,6 +174,7 @@ const CreatePage = () => {
           <TextInput placeholder="Project Client" style={{borderWidth: 1}} value={newClient} onChangeText={setNewClient} />
           <TextInput placeholder="Project Number" style={{borderWidth: 1}} value={newNumber} onChangeText={setNewNumber} />
           <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber)} />
+          <Button title="Back" onPress={() => setShowAddAssetState("")} />
         </View> 
       : null}
 
