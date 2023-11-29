@@ -99,7 +99,7 @@ const CreatePage = () => {
 
   return (
     <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, backgroundColor: 'rgba(0, 0, 0, 0.83)'}}>
-      <View style={{...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'center'}}>
+      <View style={{...gridArea(844, 9, [530, 0, 844, 9]), zIndex: 9999, flexDirection: 'column', alignItems: 'center'}}>
         <View>
           {showAddAssetState === "" & !creatingFolder ? <>
             {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
@@ -160,9 +160,16 @@ const CreatePage = () => {
       </> : null}
 
       {showAddAssetState === "ecosphere" ? 
-        <View style={{...gridArea(844, 9, [273, 0, 844, 9]), backgroundColor: '#1e1e1e', borderTopLeftRadius: 24, borderTopRightRadius: 24, borderColor: 'white', borderWidth: 1}}>
+        <View style={{...gridArea(844, 9, [273, 0, 844, 9]), ...styles.slideUp, borderColor: 'white', borderWidth: 1}}>
           
-          <TextInput placeholder="Project Name" style={{borderWidth: 1}} value={newName} onChangeText={setNewName} />
+          <TextInput 
+            placeholder="Project Name" 
+            style={{borderWidth: 1, ...styles.inputBox}} 
+            value={newName} 
+            onChangeText={setNewName} 
+            placeholderTextColor={styles.placeholderInputText.color}
+            placeholderStyle={styles.placeholderInputText.fontFamily}
+          />
           
           <TextInput placeholder="Project Client" style={{borderWidth: 1}} value={newClient} onChangeText={setNewClient} />
           <TextInput placeholder="Project Number" style={{borderWidth: 1}} value={newNumber} onChangeText={setNewNumber} />
@@ -171,7 +178,7 @@ const CreatePage = () => {
       : null}
 
       {!selectedProjectID.length && selectingAsset ? 
-      <View style={{ height: deviceHeight * .8, width: deviceWidth, position: 'absolute', bottom: showCreatePage ? 0 : -deviceHeight * .8, backgroundColor: 'gray', zIndex: 2000}}>
+      <View style={{ height: deviceHeight * .8, width: deviceWidth, position: 'absolute', bottom: showCreatePage ? 0 : -deviceHeight * .8, backgroundColor: 'gray', zIndex: 2}}>
         <Button title="Back" onPress={() => {setSelectingAsset(false)}}/>
         {renderProjects()}
       </View>
@@ -250,6 +257,24 @@ const styles = StyleSheet.create({
     borderBottomColor: '#717171',
     borderRadius: 9,
     backgroundColor: '#2a2a2a',
+    paddingBottom: 15,
+    paddingTop: 15,
+    paddingLeft: 24,
+  },
+  slideUp: {
+    backgroundColor: '#1e1e1e', 
+    borderTopLeftRadius: 24, 
+    borderTopRightRadius: 24, 
+  },
+  placeholderInputText: {
+    color: '#cccccc',
+    fontFamily: 'Poppins-Regular',
+    fontSize: 14
+  },
+  inputText: {
+    color: '#f1f1f1',
+    fontFamily: 'Poppins-Medium',
+    fontSize: 14
   }
 
 });
