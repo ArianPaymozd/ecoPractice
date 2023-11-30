@@ -18,6 +18,7 @@ import EcoCloseX from '../assets/icons/EcoCloseX.svg';
 import EcoNewProject from '../assets/icons/EcoNewProject.svg';
 import EcoNewFolder from '../assets/icons/EcoNewFolder.svg';
 import EcoNewAsset from '../assets/icons/EcoNewAsset.svg';
+import EcoBack from '../assets/icons/EcoBack.svg';
 
 
 const CreatePage = () => {
@@ -179,7 +180,7 @@ const CreatePage = () => {
                   placeholder="Folder Name" 
                   style={{...styles.inputBox, ...styles.inputText}} 
                   value={newName} 
-                  onChangeText={setNewName}
+                  onChangeText={setNewFolder}
                   placeholderTextColor={styles.placeholderInputText.color}
                   placeholderStyle={styles.placeholderInputText.fontFamily}
                 />
@@ -262,13 +263,26 @@ const CreatePage = () => {
       : null}
 
       {!selectedProjectID.length && selectingAsset ? 
-        <View style={{ height: deviceHeight * .8, width: deviceWidth, position: 'absolute', bottom: showCreatePage ? 0 : -deviceHeight * .8, backgroundColor: 'gray', zIndex: 2}}>
-          <Button title="Back" onPress={() => {setSelectingAsset(false)}}/>
+        <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2}}>
+            <View style={{ ...gridArea(844, 9, [0, 1, 844, 8])}}>
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <TouchableOpacity onPress={() => {setSelectingAsset(false)}}>
+                  <EcoBack />
+                </TouchableOpacity>
+
+                <View style={{marginLeft: 20}}>
+                    <Text style={{...styles.header}}>New Asset</Text>
+                </View>
+              </View>
+
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+              </View>
+            </View>
           {renderProjects()}
         </View>
         : null}
         {selectedProjectID && selectingAsset && !showAddAssetState.length ?
-          <View style={{ height: deviceHeight * .8, width: deviceWidth, position: 'absolute', bottom: showCreatePage ? 0 : -deviceHeight * .8, backgroundColor: 'gray' }} >
+          <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2}} >
             <Button title="Back" onPress={() => setSelectedProjectID("")} />
             <TouchableOpacity onPress={() => setShowAddAssetState("ecoscan")} style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "blue"}}>
               <Text>ecoScan</Text>
