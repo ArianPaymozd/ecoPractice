@@ -153,11 +153,43 @@ const CreatePage = () => {
           </> : null}
         </View>
       </View>
-      {showAddAssetState === "" & creatingFolder ? <>
-        <TextInput placeholder="Folder Name" style={{borderWidth: 1}} value={newName} onChangeText={setNewName} />
-        <Button title="Cancel" onPress={() => setCreatingFolder(false)} />
-        <Button title="Create Folder" />
-      </> : null}
+      {showAddAssetState === "" & creatingFolder ?
+        <View style={{...gridArea(844, 9, [521, 0, 844, 9]), ...styles.slideUp}}>
+          <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+            <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 28}}>
+              
+              <TouchableOpacity onPress={() => {setShowAddAssetState(""); setShowCreatePage(prev => !prev)}}>
+                <EcoCloseX />
+              </TouchableOpacity>
+              <View style={{marginLeft: 20}}>
+                <Text style={{...styles.header}}>New Folder</Text>
+              </View>
+            </View>
+            <View style={{marginTop: 36}}>
+              <Text style={{...styles.inputText}}>Folder Name *</Text>
+              <View style={{marginTop: 12}}>
+                <TextInput 
+                  placeholder="Folder Name" 
+                  style={{...styles.inputBox, ...styles.inputText}} 
+                  value={newName} 
+                  onChangeText={setNewName}
+                  placeholderTextColor={styles.placeholderInputText.color}
+                  placeholderStyle={styles.placeholderInputText.fontFamily}
+                />
+              </View>
+            </View>
+            
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 52}}>
+              <TouchableOpacity style={{...styles.backButton}}  onPress={() => setCreatingFolder(false)}>
+                <Text style={{...styles.buttonText}}>Back</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={{...styles.createButton}} onPress={() => setCreatingFolder(true)}>
+                <Text style={{...styles.buttonText}}>Create Folder</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      : null}
 
       {showAddAssetState === "ecosphere" ? 
         <View style={{...gridArea(844, 9, [273, 0, 844, 9]), ...styles.slideUp}}>
@@ -222,27 +254,27 @@ const CreatePage = () => {
       : null}
 
       {!selectedProjectID.length && selectingAsset ? 
-      <View style={{ height: deviceHeight * .8, width: deviceWidth, position: 'absolute', bottom: showCreatePage ? 0 : -deviceHeight * .8, backgroundColor: 'gray', zIndex: 2}}>
-        <Button title="Back" onPress={() => {setSelectingAsset(false)}}/>
-        {renderProjects()}
-      </View>
-      : null}
-      {selectedProjectID && selectingAsset && !showAddAssetState.length ?
-        <View style={{ height: deviceHeight * .8, width: deviceWidth, position: 'absolute', bottom: showCreatePage ? 0 : -deviceHeight * .8, backgroundColor: 'gray' }} >
-          <Button title="Back" onPress={() => setSelectedProjectID("")} />
-          <TouchableOpacity onPress={() => setShowAddAssetState("ecoscan")} style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "blue"}}>
-            <Text>ecoScan</Text>
-            <Text>Assets {AAs.length}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => setShowAddAssetState("ecosnap")} style={{...gridArea(40, 9, [5, 5, 10, 8]), backgroundColor: "purple"}}>
-            <Text>ecoSnap</Text>
-            <Text>Assets {stations.length}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={{...gridArea(40, 9, [11, 1, 16, 4]), backgroundColor: "yellow"}}>
-            <Text>ecoDocs</Text>
-            <Text>Assets {stations.length}</Text>
-          </TouchableOpacity>
+        <View style={{ height: deviceHeight * .8, width: deviceWidth, position: 'absolute', bottom: showCreatePage ? 0 : -deviceHeight * .8, backgroundColor: 'gray', zIndex: 2}}>
+          <Button title="Back" onPress={() => {setSelectingAsset(false)}}/>
+          {renderProjects()}
         </View>
+        : null}
+        {selectedProjectID && selectingAsset && !showAddAssetState.length ?
+          <View style={{ height: deviceHeight * .8, width: deviceWidth, position: 'absolute', bottom: showCreatePage ? 0 : -deviceHeight * .8, backgroundColor: 'gray' }} >
+            <Button title="Back" onPress={() => setSelectedProjectID("")} />
+            <TouchableOpacity onPress={() => setShowAddAssetState("ecoscan")} style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "blue"}}>
+              <Text>ecoScan</Text>
+              <Text>Assets {AAs.length}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => setShowAddAssetState("ecosnap")} style={{...gridArea(40, 9, [5, 5, 10, 8]), backgroundColor: "purple"}}>
+              <Text>ecoSnap</Text>
+              <Text>Assets {stations.length}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={{...gridArea(40, 9, [11, 1, 16, 4]), backgroundColor: "yellow"}}>
+              <Text>ecoDocs</Text>
+              <Text>Assets {stations.length}</Text>
+            </TouchableOpacity>
+          </View>
        : null
       }
       {selectedProjectID.length && showAddAssetState.length ?
