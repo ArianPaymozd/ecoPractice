@@ -39,6 +39,7 @@ const Projects = () => {
     const [sortedProjects, setSortedProjects] = useState([])
     const [renderedProjects, setRenderedProjects] = useState([])
     const [projectSearch, setProjectSearch] = useState("")
+    const [expantionMap, setExpantionMap] = useState({})
     const fuseOptions = {
       // isCaseSensitive: false,
       // includeScore: false,
@@ -74,7 +75,7 @@ const Projects = () => {
 
     useEffect(() => {
       renderProjects(sortedProjects, sortState)
-    }, [listView])
+    }, [listView, JSON.stringify(expantionMap)])
 
     useEffect(() => {
       handleSort(sortState)
@@ -200,6 +201,7 @@ const Projects = () => {
 
   const renderProjects = async (sortedProjects, sortState) => {
     let result = []
+    let expantions = {}
     for (const idx in sortedProjects) {
       const sortMap = {
         "number": "projectNumber",
@@ -207,31 +209,31 @@ const Projects = () => {
         "name": "projectName",
         "folder": "folder"
       }
-      let rowsBefore = 0
-      for (let i = 0; i < idx; i++) {
-        const projectRows = listView ? sortedProjects[i].length * 6 : Math.ceil(sortedProjects[i].length / 2) * 8
-        rowsBefore += (projectRows + 2 + Math.ceil(sortedProjects[i].length / 2) )
-      }
-      const start = 5
       const group = sortedProjects[idx]
-      const hRowStart = start + rowsBefore
-      const hRowEnd = hRowStart + 2
-      result.push(
-        <View  key={sortState === "name" ? group[0][sortMap[sortState]][0].toUpperCase() : group[0][sortMap[sortState]]} style={{...gridArea(40, 9, [hRowStart, 1, hRowEnd, 8])}}>
-          <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? group[0][sortMap[sortState]][0].toUpperCase() : group[0][sortMap[sortState]]}</Text>
-        </View>
-      )
+      const expandable = []
+      const projectHeight = 150
+      const projectWidth = listView ? deviceWidth - 10 : (deviceWidth / 2) - 10
       group.forEach((project, idx) => {
-        const rowStart = listView ? idx * 6 + idx : (Math.floor((idx) / 2) * 7) + Math.floor((idx) / 2)
-        const colStart = idx % 2 === 0 ? 1 : 5
-        const rowEnd = listView ? rowStart + 6 : (Math.floor((idx) / 2) * 7 + 7) + Math.floor((idx) / 2)
-        const colEnd = idx % 2 === 0 ? 4 : 8
-        result.push(
-          <View key={project.projectID} style={{...gridArea(40, 9, [rowStart + hRowEnd, listView ? 1 : colStart, rowEnd + hRowEnd, listView ? 8 : colEnd])}}>
+        expandable.push(
+          <View key={project.projectID} style={{ margin: 5, height: projectHeight, width: projectWidth}}>
             <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
           </View>
         )
       })
+      const label = group[0][sortMap[sortState]]
+      result.push(
+        <View  key={sortState === "name" ? label.toUpperCase() : label} style={{ margin: 5, marginVertical: 10}}>
+          <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? label.toUpperCase() : label}</Text>
+          {expandable.length > 10 ? <Button onPress={() => {setExpantionMap(prev => ({
+            ...prev,
+            [label]: prev[label] === true ? false : true
+          }))}} title={expantionMap[label] === true ? "View Less" : "View All"} /> : null}
+        </View>
+      )
+      console.log(expandable.length)
+      const expandedHeight = listView ? (projectHeight + 10) * expandable.length  : (projectHeight + 10) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1)
+      const collapsedHeight = listView ? (projectHeight + 10) * 10  : (projectHeight + 10) * 5
+      result.push(<View style={{ overflow: "hidden", marginBottom: 5, height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight, flexWrap: "wrap", flexDirection: "row"}}>{expandable}</View>)
     }
     setRenderedProjects(result)
   }
@@ -308,7 +310,7 @@ const Projects = () => {
       : null}
       {/* <TextInput placeholder="Search AA" style={{borderWidth: 1}} value={aaSearch} onChangeText={handleAASearch} />
       <TextInput placeholder="Search Station" style={{borderWidth: 1}} value={stationSearch} onChangeText={handleStationSearch} /> */}
-      {!searching ? <View style={{...gridArea(844, 9, [154, 1, 200, 8])}}><DropDownPicker
+      {!searching ? <View style={{...gridArea(844, 9, [154, 1, 200, 8]), zIndex: 100}}><DropDownPicker
         style={{...styles.sortingDropdown}}
         textStyle={{...styles.dropdownFont}}
         open={openDropdown}
@@ -335,12 +337,10 @@ const Projects = () => {
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
 
       
-      <ScrollView style={{height: "100%"}}>
+      <ScrollView style={{height: deviceHeight - 450, marginTop: 200}}>
         {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
-        <View style={{position: "relative", height: 600}}>
           {renderedProjects}
-        </View>
         {/* <Text>AAs</Text>
         <View style={{display: "flex", flexDirection: "column"}}>
           {renderAAs()}
