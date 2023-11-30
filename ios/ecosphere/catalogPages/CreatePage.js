@@ -319,15 +319,7 @@ const CreatePage = () => {
               /> 
             </View>
             : null}
-            
-            <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 52}}>
-              <TouchableOpacity style={{...styles.backButton}} onPress={() => setShowAddAssetState("")}>
-                  <Text style={{...styles.buttonText}}>Back</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={{...styles.createButton}} onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber)}>
-                <Text style={{...styles.buttonText}}>Continue</Text>
-              </TouchableOpacity>
-            </View>
+
 
             </View>
           {renderProjects()}
