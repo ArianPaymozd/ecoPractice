@@ -636,6 +636,15 @@ const styles = StyleSheet.create({
     borderRightColor: '#696969', 
     borderBottomColor: '#696969',
     borderWidth: 1
+  }, 
+  disabledButton: {
+    backgroundColor: '#3f3f3f',
+    borderRadius: 9999,
+    paddingVertical: 12,
+    width: 171, 
+    flexDirection: 'row', 
+    justifyContent: 'center', 
+    color: '#727272'
   }
 
 
