@@ -43,6 +43,7 @@ const CreatePage = () => {
   const [selectedProjectID, setSelectedProjectID] = useState("")
   const [stations, setStations] = useState([])
   const [creatingFolder, setCreatingFolder] = useState(false)
+  const [folderError, setFolderError] = useState("")
   const [AAs, setAAs] = useState([])
   useEffect(() => {
     if (projectID.length) {
@@ -77,8 +78,14 @@ const CreatePage = () => {
   }
 
   const handleCreateFolder = async () => {
+    if (!newFolder.length || newFolder[0] === " ") {
+      setFolderError("Please enter a folder name")
+      return
+    }
     await createFolder(orgCode, newFolder)
     await getOrgFolders(orgCode)
+    setFolderError("")
+    setCreatingFolder(false)
   }
 
 
@@ -176,6 +183,7 @@ const CreatePage = () => {
                   placeholderTextColor={styles.placeholderInputText.color}
                   placeholderStyle={styles.placeholderInputText.fontFamily}
                 />
+                {folderError.length ? <Text>{folderError}</Text> : null}
               </View>
             </View>
             
@@ -183,7 +191,7 @@ const CreatePage = () => {
               <TouchableOpacity style={{...styles.backButton}}  onPress={() => setCreatingFolder(false)}>
                 <Text style={{...styles.buttonText}}>Back</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={{...styles.createButton}} onPress={() => setCreatingFolder(true)}>
+              <TouchableOpacity style={{...styles.createButton}} onPress={() => handleCreateFolder()}>
                 <Text style={{...styles.buttonText}}>Create Folder</Text>
               </TouchableOpacity>
             </View>
