@@ -3,6 +3,7 @@ import { Button, Dimensions, Text,
   TextInput, TouchableOpacity, View,
   StyleSheet 
 } from "react-native"
+import DropDownPicker from "react-native-dropdown-picker";
 
 import AddProjAssets from "../components/AddProjAssets"
 import Project from "../components/Project";
@@ -19,15 +20,20 @@ import EcoNewProject from '../assets/icons/EcoNewProject.svg';
 import EcoNewFolder from '../assets/icons/EcoNewFolder.svg';
 import EcoNewAsset from '../assets/icons/EcoNewAsset.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
+import EcoGrid from '../assets/icons/EcoGrid.svg';
+import EcoSearch from '../assets/icons/EcoSearch.svg'; 
+import EcoRow from '../assets/icons/EcoRow.svg'
 
 
 const CreatePage = () => {
   const {
     setProjects,
     setFiltered,
+    searching,
     showCreatePage,
     setShowCreatePage,
     orgCode,
+    setSearching,
     setShowAddAssetState,
     showAddAssetState,
     selectedApp,
@@ -37,7 +43,9 @@ const CreatePage = () => {
   const {projectID, setProjectID} = useUniversalState()
   const [newName, setNewName] = useState("")
   const [newFolder, setNewFolder] = useState("")
+  const [openDropdown, setOpenDropdown] = useState(false)
   const [newClient, setNewClient] = useState("")
+  const [sortState, setSortState] = useState("number")
   const [newNumber, setNewNumber] = useState("")
   const [listView, setListView] = useState(false)
   const [selectingAsset, setSelectingAsset] = useState(false)
@@ -45,6 +53,7 @@ const CreatePage = () => {
   const [stations, setStations] = useState([])
   const [creatingFolder, setCreatingFolder] = useState(false)
   const [folderError, setFolderError] = useState("")
+  const [projectSearch, setProjectSearch] = useState("")
   const [AAs, setAAs] = useState([])
   useEffect(() => {
     if (projectID.length) {
@@ -265,18 +274,51 @@ const CreatePage = () => {
       {!selectedProjectID.length && selectingAsset ? 
         <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2}}>
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8])}}>
-              <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                <TouchableOpacity onPress={() => {setSelectingAsset(false)}}>
-                  <EcoBack />
-                </TouchableOpacity>
+              <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 32}}>
+                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                  <TouchableOpacity onPress={() => {setSelectingAsset(false)}}>
+                    <EcoBack />
+                  </TouchableOpacity>
 
-                <View style={{marginLeft: 20}}>
-                    <Text style={{...styles.header}}>New Asset</Text>
+                  <Text style={{...styles.header, marginLeft: 20}}>New Asset</Text>
                 </View>
-              </View>
+                
+                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                  {true ? 
+                    <TouchableOpacity onPress={() => setListView(prev => !prev)}>
+                      {listView ? <EcoRow /> : <EcoGrid />}
+                    </TouchableOpacity> 
+                  : null}
 
-              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                  <TouchableOpacity style={{marginLeft: 20}} onPress={() => {setFiltered([]); setProjectSearch(""); setSearching(true)}}>
+                    <EcoSearch />
+                  </TouchableOpacity>
+                </View>
+                
               </View>
+        
+              <Text style={{...styles.subtitle, marginTop: 8, marginLeft: 33}}>Select a project to add an asset to.</Text>
+
+              {!searching ? <View style={{marginTop: 36}}><DropDownPicker
+                style={{...styles.sortingDropdown}}
+                textStyle={{...styles.dropdownFont}}
+
+                open={openDropdown}
+                value={sortState}
+                items={[
+                  {label: "Project Name", value: "name", containerStyle: {...styles.dropdownExpanded}},
+                  {label: "Project Client", value: "client", containerStyle: {...styles.dropdownExpanded}},
+                  {label: "Project Number", value: "number", containerStyle: {...styles.dropdownExpanded}},
+                  {label: "Folder", value: "folder", containerStyle: {...styles.dropdownExpandedEnd}},
+                ]}
+                setOpen={setOpenDropdown}
+                // setValue={setSortState}
+                onSelectItem={(item) => handleSort(item.value)}
+
+                theme="DARK"
+              /> 
+            </View>
+            : null}
             </View>
           {renderProjects()}
         </View>
@@ -284,7 +326,7 @@ const CreatePage = () => {
         {selectedProjectID && selectingAsset && !showAddAssetState.length ?
           <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2}} >
             <Button title="Back" onPress={() => setSelectedProjectID("")} />
-            <TouchableOpacity onPress={() => setShowAddAssetState("ecoscan")} style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "blue"}}>
+            <TouchableOpacity onPress={() => setShowAddAssetState("ecosca   n")} style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "blue"}}>
               <Text>ecoScan</Text>
               <Text>Assets {AAs.length}</Text>
             </TouchableOpacity>
@@ -402,6 +444,39 @@ const styles = StyleSheet.create({
     color: '#f1f1f1',
     fontFamily: 'Poppins-SemiBold',
     fontSize: 16,
+  },
+  subtitle: {
+    color: '#cccccc',
+    fontFamily: 'Poppins-Regular',
+    fontSize: 13
+  },
+  sortingDropdown: {
+    borderRadius: 6, 
+    backgroundColor: '#0d0d0d', 
+    borderColor: '#696969', 
+    paddingHorizontal: 16, 
+    borderWidth: 1
+  },
+  dropdownFont: {
+    fontSize: 14,
+    fontFamily: 'Poppins-Regular', 
+    color: '#f1f1f1'
+  },
+  dropdownExpanded: {
+    backgroundColor: '#0d0d0d', 
+    paddingHorizontal: 16, 
+    borderLeftColor: '#696969',
+    borderRightColor: '#696969', 
+    borderWidth: 1
+  },
+
+  dropdownExpandedEnd: {
+    backgroundColor: '#0d0d0d', 
+    paddingHorizontal: 16, 
+    borderLeftColor: '#696969',
+    borderRightColor: '#696969', 
+    borderBottomColor: '#696969',
+    borderWidth: 1
   }
 
 

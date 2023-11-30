@@ -475,13 +475,33 @@ const styles = StyleSheet.create({
     borderRadius: 6, 
     backgroundColor: '#0d0d0d', 
     borderColor: '#696969', 
-    fontFamily: 'Poppins-Regular', 
-    color: '#f1f1f1', 
     paddingHorizontal: 16, 
-    fontSize: 14,
+    borderWidth: 1
   },
   projectEntry: {
     borderRadius: 7,
+  },
+
+  dropdownFont: {
+    fontSize: 14,
+    fontFamily: 'Poppins-Regular', 
+    color: '#f1f1f1'
+  },
+  dropdownExpanded: {
+    backgroundColor: '#0d0d0d', 
+    paddingHorizontal: 16, 
+    borderLeftColor: '#696969',
+    borderRightColor: '#696969', 
+    borderWidth: 1
+  },
+
+  dropdownExpandedEnd: {
+    backgroundColor: '#0d0d0d', 
+    paddingHorizontal: 16, 
+    borderLeftColor: '#696969',
+    borderRightColor: '#696969', 
+    borderBottomColor: '#696969',
+    borderWidth: 1
   }
   
 });
