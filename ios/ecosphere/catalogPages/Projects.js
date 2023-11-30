@@ -310,17 +310,19 @@ const Projects = () => {
       <TextInput placeholder="Search Station" style={{borderWidth: 1}} value={stationSearch} onChangeText={handleStationSearch} /> */}
       {!searching ? <View style={{...gridArea(844, 9, [154, 1, 200, 8])}}><DropDownPicker
         style={{...styles.sortingDropdown}}
+        textStyle={{...styles.dropdownFont}}
         open={openDropdown}
         value={sortState}
         items={[
-          {label: "Project Name", value: "name"},
-          {label: "Project Client", value: "client"},
-          {label: "Project Number", value: "number"},
-          {label: "Folder", value: "folder"},
+          {label: "Project Name", value: "name", containerStyle: {...styles.dropdownExpanded}},
+          {label: "Project Client", value: "client", containerStyle: {...styles.dropdownExpanded}},
+          {label: "Project Number", value: "number", containerStyle: {...styles.dropdownExpanded}},
+          {label: "Folder", value: "folder", containerStyle: {...styles.dropdownExpandedEnd}},
         ]}
         setOpen={setOpenDropdown}
         // setValue={setSortState}
         onSelectItem={(item) => handleSort(item.value)}
+        zIndex={999999}
 
         theme="DARK"
       /> 

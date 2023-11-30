@@ -319,6 +319,16 @@ const CreatePage = () => {
               /> 
             </View>
             : null}
+            
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 52}}>
+              <TouchableOpacity style={{...styles.backButton}} onPress={() => setShowAddAssetState("")}>
+                  <Text style={{...styles.buttonText}}>Back</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={{...styles.createButton}} onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber)}>
+                <Text style={{...styles.buttonText}}>Continue</Text>
+              </TouchableOpacity>
+            </View>
+
             </View>
           {renderProjects()}
         </View>
@@ -477,6 +487,15 @@ const styles = StyleSheet.create({
     borderRightColor: '#696969', 
     borderBottomColor: '#696969',
     borderWidth: 1
+  }, 
+  disabledButton: {
+    backgroundColor: '#3f3f3f',
+    borderRadius: 9999,
+    paddingVertical: 12,
+    width: 171, 
+    flexDirection: 'row', 
+    justifyContent: 'center', 
+    color: '#727272'
   }
 
 
