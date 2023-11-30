@@ -224,10 +224,13 @@ const Projects = () => {
       result.push(
         <View  key={sortState === "name" ? label.toUpperCase() : label} style={{ margin: 5, marginVertical: 10}}>
           <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? label.toUpperCase() : label}</Text>
-          {expandable.length > 10 ? <Button onPress={() => {setExpantionMap(prev => ({
-            ...prev,
-            [label]: prev[label] === true ? false : true
-          }))}} title={expantionMap[label] === true ? "View Less" : "View All"} /> : null}
+          {expandable.length > 10 ? <Button onPress={() => {
+            setExpantionMap(prev => ({
+              ...prev,
+              [label]: prev[label] === true ? false : true
+            }));
+            setFiltered(expantionMap[label] ? projects : filtered.filter(project => project[sortMap[sortState]] === label))
+          }} title={expantionMap[label] === true ? "View Less" : "View All"} /> : null}
         </View>
       )
       console.log(expandable.length)
