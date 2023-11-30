@@ -779,6 +779,7 @@ const Upload = () => {
     const manualPage = (
       <ScrollView style={{height: deviceHeight * .8 }}>
         {files.length === 8 ? <Button onPress={() => handleManualUpload()} title="Upload" /> : <Text>Please add 8 photos at a time</Text>}
+        <Button onPress={() => setFiles([])} title="Clear" />
         <Image source={{ uri: progress.N.image }} style={{ width: 200, height: 200 }} />
         <Button title="Pick North Image" onPress={() => parseManualPic("N")} />
         <Image source={{ uri: progress.S.image }} style={{ width: 200, height: 200 }} />
