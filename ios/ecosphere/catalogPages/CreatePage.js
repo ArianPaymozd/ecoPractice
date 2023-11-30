@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Button, Dimensions, Text, 
   TextInput, TouchableOpacity, View,
-  StyleSheet 
+  StyleSheet, 
+  ScrollView
 } from "react-native"
 import DropDownPicker from "react-native-dropdown-picker";
 
@@ -55,6 +56,10 @@ const CreatePage = () => {
   const [folderError, setFolderError] = useState("")
   const [projectSearch, setProjectSearch] = useState("")
   const [AAs, setAAs] = useState([])
+
+  const [sortedProjects, setSortedProjects] = useState([])
+  const [renderedProjects, setRenderedProjects] = useState([])
+  const [expantionMap, setExpantionMap] = useState({})
   useEffect(() => {
     if (projectID.length) {
       handleSelectedProject(projectID)
@@ -98,20 +103,172 @@ const CreatePage = () => {
     setCreatingFolder(false)
   }
 
+    
+  const handleSort = async (sort) => {
+    try {
+      const newList = filtered 
+      setSortState(sort)
+      switch (sort) {
+        case "name":
+          await newList.sort((a, b) => {
+            if (a.projectName < b.projectName) {
+              return -1
+            }
+            if (a.projectName > b.projectName) {
+              return 1
+            }
+            return 0
+          })
+          break;
+        case "client":
+          await newList.sort((a, b) => {
+            if (a.projectClient === undefined) a.projectClient = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+            if (b.projectClient === undefined) b.projectClient = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
 
-  const renderProjects = () => {
-    return filtered.map((project, idx) => {
-      const rowStart = listView ? idx * 6 + idx + 6 : (Math.floor((idx) / 2) * 7) + Math.floor((idx) / 2) + 6
-      const colStart = idx % 2 === 0 ? 1 : 5
-      const rowEnd = listView ? rowStart + 6 : (Math.floor((idx) / 2) * 7 + 7) + Math.floor((idx) / 2) + 6
-      const colEnd = idx % 2 === 0 ? 4 : 8
-      return (
-        <TouchableOpacity onPress={() => handleSelectedProject(project.projectID)} key={idx} style={{...gridArea(40, 9, [rowStart, listView ? 1 : colStart, rowEnd, listView ? 8 : colEnd])}}>
-          <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
-        </TouchableOpacity >
-      )
-    })
+            if (a.projectClient < b.projectClient) {
+              if (a.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectClient = "No Client"
+              if (b.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectClient = "No Client"
+              return -1
+            }
+            if (a.projectClient > b.projectClient) {
+              if (a.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectClient = "No Client"
+              if (b.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectClient = "No Client"
+              return 1
+            }
+            if (a.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectClient = "No Client"
+            if (b.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectClient = "No Client"
+            return 0
+          })
+          break;
+        case "number":
+          await newList.sort((a, b) => {
+            if (a.projectNumber === undefined) a.projectNumber = 99999999999
+            if (b.projectNumber === undefined) b.projectNumber = 99999999999
+            if (a.projectNumber < b.projectNumber) {
+              if (a.projectNumber === 99999999999) a.projectNumber = "No Number"
+              if (b.projectNumber === 99999999999) b.projectNumber = "No Number"
+              return -1
+            }
+            if (a.projectNumber > b.projectNumber) {
+              return 1
+            }
+            return 0
+          })
+          break;
+        case "folder":
+          await newList.sort((a, b) => {
+            if (a.folder === undefined) a.folder = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+            if (b.folder === undefined) b.folder = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+            if (a.folder < b.folder) {
+              if (a.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.folder = "No Folder"
+              if (b.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.folder = "No Folder"
+              return -1
+            }
+            if (a.folder > b.folder) {
+              if (a.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.folder = "No Folder"
+              if (b.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.folder = "No Folder"
+              return 1
+            }
+            if (a.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.folder = "No Folder"
+            if (b.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.folder = "No Folder"
+            return 0
+          })
+          break;
+        default :
+        return
+      }
+      let curValue = []
+      const newSorted = []
+      for (const idx in newList) {
+        const sortMap = {
+          "number": "projectNumber",
+          "client": "projectClient",
+          "name": "projectName",
+          "folder": "folder"
+        }
+        const project = newList[idx]
+        if (sort === "name") {
+          if (!curValue.length ) {
+            curValue.push(project)
+          } else if ( newList[idx - 1] &&  project[sortMap[sort]][0] === newList[idx - 1][sortMap[sort]][0]) {
+            curValue.push(project)
+
+          } else {
+            newSorted.push(curValue)
+            curValue = [project]
+          }
+        } else {
+          if (!curValue.length ) {
+            curValue.push(project)
+          } else if ( newList[idx - 1] &&  project[sortMap[sort]] === newList[idx - 1][sortMap[sort]]) {
+            curValue.push(project)
+
+          } else {
+            newSorted.push(curValue)
+            curValue = [project]
+          }
+        }
+      }
+      if (curValue.length) {
+        newSorted.push(curValue)
+        curValue = []
+      }
+      setSortedProjects(newSorted)
+      setFiltered(newList)
+      await renderProjects(newSorted, sort)
+    } catch (err) {
+      console.error(err)
+    }
   }
+
+
+  
+  const renderProjects = async (sortedProjects, sortState) => {
+    let result = []
+    for (const idx in sortedProjects) {
+      const sortMap = {
+        "number": "projectNumber",
+        "client": "projectClient",
+        "name": "projectName",
+        "folder": "folder"
+      }
+      const group = sortedProjects[idx]
+      const expandable = []
+      const projectHeight = 150
+      const projectWidth = listView ? ((deviceWidth / 9) * 8) - 10 : (((deviceWidth / 9) * 8.27) / 2) - 10
+      group.forEach((project, idx) => {
+        expandable.push(
+          <View key={project.projectID} style={{ margin: 5, height: projectHeight, width: projectWidth}}>
+            <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
+          </View>
+        )
+      })
+      const label = group[0][sortMap[sortState]]
+      result.push(
+        <View  key={sortState === "name" ? label.toUpperCase() : label} style={{ margin: 5, marginVertical: 10}}>
+          <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? label.toUpperCase() : label}</Text>
+          {expandable.length > 10 ? <Button onPress={() => {setExpantionMap(prev => ({
+            ...prev,
+            [label]: prev[label] === true ? false : true
+          }))}} title={expantionMap[label] === true ? "View Less" : "View All"} /> : null}
+        </View>
+      )
+      console.log(expandable.length)
+      const expandedHeight = listView ? (projectHeight + 10) * expandable.length  : (projectHeight + 10) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1)
+      const collapsedHeight = listView ? (projectHeight + 10) * 10  : (projectHeight + 10) * 5
+      result.push(<View style={{ overflow: "hidden", marginBottom: 5, height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight, flexWrap: "wrap", flexDirection: "row"}}>{expandable}</View>)
+    }
+    setRenderedProjects(result)
+  }
+
+
+  useEffect(() => {
+    handleSort(sortState)
+  }, [JSON.stringify(filtered)])
+  useEffect(() => {
+    renderProjects(sortedProjects, sortState)
+  }, [listView, JSON.stringify(expantionMap)])
+
 
 
   return (
@@ -299,7 +456,7 @@ const CreatePage = () => {
         
               <Text style={{...styles.subtitle, marginTop: 8, marginLeft: 33}}>Select a project to add an asset to.</Text>
 
-              {!searching ? <View style={{marginTop: 36}}><DropDownPicker
+              {!searching ? <View style={{...gridArea(844, 9, [130, 1, 176, 8]), zIndex: 100}}><DropDownPicker
                 style={{...styles.sortingDropdown}}
                 textStyle={{...styles.dropdownFont}}
 
@@ -319,8 +476,10 @@ const CreatePage = () => {
               /> 
             </View>
             : null}
+            <ScrollView style={{height: deviceHeight - 450, marginTop: 120}}>
+              {renderedProjects}
+            </ScrollView>
             </View>
-          {renderProjects()}
         </View>
         : null}
         {selectedProjectID && selectingAsset && !showAddAssetState.length ?
@@ -455,7 +614,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#0d0d0d', 
     borderColor: '#696969', 
     paddingHorizontal: 16, 
-    borderWidth: 1
+    borderWidth: 1,
   },
   dropdownFont: {
     fontSize: 14,
@@ -467,7 +626,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16, 
     borderLeftColor: '#696969',
     borderRightColor: '#696969', 
-    borderWidth: 1
+    borderWidth: 1,
   },
 
   dropdownExpandedEnd: {
