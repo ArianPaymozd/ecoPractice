@@ -65,7 +65,7 @@ const Project = ({projectName, projectID, showProjectName = true, projObj, favor
 
         <View>
           <Text>{projObj.projectName}</Text>
-          <Text>client</Text>
+          <Text>{}</Text>
           <Text>num</Text>
         </View>
         
@@ -93,6 +93,21 @@ const styles = StyleSheet.create({
   page: {
     overflow: "auto",
     height: "100%"
+  }, 
+  projectNameText: {
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 14,
+    color: '#f1f1f1'
+  }, 
+  projectClientText: {
+    fontFamily: 'Poppins-Medium', 
+    fontSize: 11, 
+    color: '#cccccc'
+  },
+  projectNumberText: {
+    fontFamily: 'Poppins-SemiBold', 
+    fontSize: 12, 
+    color: '#f1f1f1'
   }
 });
 
