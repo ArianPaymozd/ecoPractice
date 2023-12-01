@@ -1,7 +1,7 @@
 import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from "react-native";
 import { useGlobalState } from "../Context";
 import DropDownPicker from "react-native-dropdown-picker";
-import { gridArea } from "../helpers/layoutHelpers";
+import { gridArea } from "../../layoutHelpers";
 import { useEffect, useState } from "react";
 import Fuse from "fuse.js"
 import Project from "../components/Project";

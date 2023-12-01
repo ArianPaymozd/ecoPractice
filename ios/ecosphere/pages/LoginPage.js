@@ -10,7 +10,7 @@ import { useUniversalState } from "../../Context";
 
 import { checkOrg } from "../helpers/fetchHelpers";
 import { loginUser } from "../helpers/loginHelpers";
-import { gridArea } from '../helpers/layoutHelpers';
+import { gridArea } from '../../layoutHelpers';
 
 import PasswordReset from "../components/PasswordReset";
 import TransferRequest from "../components/TransferRequest";

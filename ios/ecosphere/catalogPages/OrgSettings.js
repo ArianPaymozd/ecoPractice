@@ -1,6 +1,6 @@
 import { Button, Text, TextInput, View } from "react-native"
 import { useGlobalState } from "../Context"
-import {gridArea} from "../helpers/layoutHelpers"
+import {gridArea} from "../../layoutHelpers"
 import DropDownPicker from "react-native-dropdown-picker"
 import { useEffect, useState } from "react"
 import AsyncStorage from "@react-native-async-storage/async-storage"

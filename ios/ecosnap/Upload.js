@@ -12,7 +12,7 @@ import GuidedCamera from "./Camera";
 import { Dimensions } from "react-native";
 import { Accelerometer, DeviceMotion, Magnetometer, MagnetometerMeasurement } from "expo-sensors";
 import * as Location from 'expo-location';
-
+import { gridArea } from "../layoutHelpers";
 REACT_APP_BUCKET="photostationapp"
 REACT_APP_REGION="us-west-1"
 REACT_APP_ACCESS_KEY_ID="AKIAR7SMBABK7YSCLHUX"
@@ -42,6 +42,8 @@ const Upload = () => {
     const deviceBearingRef = useRef(null)
     const [assistedPhotos, setAssistedPhotos] = useState([])
     const [loading, setLoading] = useState(false)
+    const [uploadProjectID, setUploadProjectID] = useState("")
+    const [clearing, setClearing] = useState(false)
     deviceBearingRef.current = deviceBearing
     const [location, setLocation] = useState({
       longitude: 0,
@@ -68,6 +70,7 @@ const Upload = () => {
       subscription && subscription.remove();
       setSubscription(null);
     };
+
   
     useEffect(() => {
       DeviceMotion.setUpdateInterval(1000)
@@ -752,6 +755,7 @@ const Upload = () => {
       <>
         {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
         {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
+        {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : <Text>Please add 8 photos at a time</Text>}
         {/* <input
             onChange={(e) => handleImages(e)}
             type="file"
@@ -772,14 +776,13 @@ const Upload = () => {
               )
           })}
         </ScrollView>
-        {files.length === 8 ? <Button onPress={() => setFiles([])} title="Clear" /> : <Text>Please add 8 photos at a time</Text>}
       </>
     )
 
     const manualPage = (
       <ScrollView style={{height: deviceHeight * .8 }}>
         {files.length === 8 ? <Button onPress={() => handleManualUpload()} title="Upload" /> : <Text>Please add 8 photos at a time</Text>}
-        <Button onPress={() => setFiles([])} title="Clear" />
+        {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
         <Image source={{ uri: progress.N.image }} style={{ width: 200, height: 200 }} />
         <Button title="Pick North Image" onPress={() => parseManualPic("N")} />
         <Image source={{ uri: progress.S.image }} style={{ width: 200, height: 200 }} />
@@ -820,12 +823,21 @@ const Upload = () => {
 
 
     return (
-        <View className='auto-upload' style={{height: "100%", width: "100%", paddingTop: 50}}>
+        <>{uploadProjectID.length ? <View className='auto-upload' style={{height: "100%", width: "100%", paddingTop: 50}}>
           {!uploadState.length ? <><Button title="Auto" onPress={() => setUploadState("auto")} />
           <Button title="Manual" onPress={() => setUploadState("manual")} />
           <Button title="Camera" onPress={() => setUploadState("camera")} /></> : <Button title="Back" onPress={() => setUploadState("")} />}
+          {clearing ? <View style={{...gridArea(844, 9, [400, 1, 444, 8]), zIndex: 100}}>
+            <Text>Are you sure you want to clear all your photos? This action is irreversible and will permanently clear all of your currently uploaded photos.</Text>
+            <Button title="Cancel" onPress={() => setClearing(false)} />
+            <Button title="Delete" onPress={() => setFiles([])} />
+          </View> : null}
           {renderPage()}
-        </View>
+        </View> : <View style={{padding: 40}}>
+          {stationData.map((station, idx) => {
+            return <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} />
+          })}
+        </View>}</>
     )
 }
 

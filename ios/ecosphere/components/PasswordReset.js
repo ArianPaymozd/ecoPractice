@@ -1,7 +1,7 @@
 import { Button, Text, TextInput, View } from "react-native";
 import { useGlobalState } from "../Context";
 import { useState } from "react";
-import { gridArea } from "../helpers/layoutHelpers";
+import { gridArea } from "../../layoutHelpers";
 
 const PasswordReset = ({visible, setVisible}) => {
     const {deviceHeight, deviceWidth} = useGlobalState()

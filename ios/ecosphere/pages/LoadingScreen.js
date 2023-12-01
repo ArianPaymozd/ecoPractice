@@ -1,4 +1,4 @@
-import { gridArea } from '../helpers/layoutHelpers';
+import { gridArea } from '../../layoutHelpers';
 // import PropagateLoader from 'react-spinners/PropagateLoader';
 import { useSpring, animated } from '@react-spring/native';
 
