@@ -290,11 +290,11 @@ const Projects = () => {
 
 
   const projectPage = (
-    <View>
+    <>
       <View style={{...gridArea(844, 9, [76, 1, 118, 8])}}>
         <Text style={{...styles.headerText}}>Projects</Text>
       </View>
-      {!searching 
+      {/* {!searching 
       ? <View style={{...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 10}}>
           {true ? 
             <TouchableOpacity onPress={() => setListView(prev => !prev)}>
@@ -305,7 +305,7 @@ const Projects = () => {
             <EcoSearch />
           </TouchableOpacity>
         </View>
-      : null}
+      : null} */}
       {searching 
       ? <View>
           <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}}>
@@ -341,9 +341,8 @@ const Projects = () => {
       
 
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
-
-      
-      <ScrollView style={{height: deviceHeight - 450, marginTop: 300}}>
+    <View>
+      <ScrollView style={{height: deviceHeight -350, position: "absolute", top: 180}}>
         {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
           {renderedProjects}
@@ -357,7 +356,10 @@ const Projects = () => {
         </View> */}
 
       </ScrollView>
+
     </View>
+      
+    </>
   )
 
 
