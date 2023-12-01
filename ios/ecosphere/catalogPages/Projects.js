@@ -34,7 +34,7 @@ const Projects = () => {
     const {projectID, setProjectID} = useUniversalState()
   
     const [openDropdown, setOpenDropdown] = useState(false)
-    const [listView, setListView] = useState(false)
+    const [listView, setListView] = useState(true)
     const [sortState, setSortState] = useState("number")
     const [sortedProjects, setSortedProjects] = useState([])
     const [renderedProjects, setRenderedProjects] = useState([])
@@ -295,7 +295,7 @@ const Projects = () => {
       ? <View style={{...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 10}}>
           {true ? 
             <TouchableOpacity onPress={() => setListView(prev => !prev)}>
-              {listView ? <EcoRow /> : <EcoGrid />}
+              {!listView ? <EcoRow /> : <EcoGrid />}
             </TouchableOpacity> 
           : null}
           <TouchableOpacity style={{marginLeft: 20}} onPress={() => {setFiltered([]); setProjectSearch(""); setSearching(true)}}>

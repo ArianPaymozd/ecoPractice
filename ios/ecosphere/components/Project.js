@@ -14,6 +14,8 @@ import { fillProjects } from '../helpers/catalogHelpers';
 import Modal from './Modal';
 import { useUniversalState } from '../../Context';
 
+import EcoMore from '../assets/icons/EcoMore.svg';
+
 
 const Project = ({projectName, projectID, showProjectName = true, projObj, favorite}) => {
     const {projects, setProjects,setFiltered, orgCode, setOrgCode, setOrgs, setLicense, orgs, getProjectAAs, getProjectStations, isModalVisible, setIsModalVisible, setModalProjectID} = useGlobalState()
@@ -51,25 +53,37 @@ const Project = ({projectName, projectID, showProjectName = true, projObj, favor
       await fillProjects(setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
     }
     return (
-    <View style={styles.project}>
-      <TouchableOpacity onPress={() => handleFavoriteProject()}><View style={{width: 10, height: 10, backgroundColor: favorite ? "yellow" : "white", borderWidth: 1}}/></TouchableOpacity>
-      {editing ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : <Text>{projectName}</Text>}
-      {editing ? <Button title="Submit" onPress={handleSubmit} /> : null}
-      <TouchableOpacity onPress={handleButtonClick}>
-        <Text>...</Text>
-      </TouchableOpacity>
-      <View style={styles.assetButtonContainer}>
-        <Button title="Open" onPress={() => handleSelectedProject(projectID)} />
+    <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
+      <View style={styles.project}>
+        <TouchableOpacity onPress={() => handleFavoriteProject()}><View style={{width: 10, height: 10, backgroundColor: favorite ? "yellow" : "white", borderWidth: 1}}/></TouchableOpacity>
+        {editing ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : <Text>{projectName}</Text>}
+        {editing ? <Button title="Submit" onPress={handleSubmit} /> : null}
+        
+        <TouchableOpacity onPress={handleButtonClick}>
+          <EcoMore />
+        </TouchableOpacity>
+
+        <View>
+          <Text>{projObj.projectName}</Text>
+          <Text>client</Text>
+          <Text>num</Text>
+        </View>
+        
+        <View style={styles.assetButtonContainer}>
+
+        </View>
       </View>
-    </View>
+    </TouchableOpacity>
     )
 }
 
 
 const styles = StyleSheet.create({
   project: {
-    borderWidth: 1,
-    height: "100%"
+    height: "100%",
+    backgroundColor: 'rgba(90, 90, 90, 0.48)',
+    borderRadius: 7,
+
   },
   assetButtonContainer: {
     display: "flex",

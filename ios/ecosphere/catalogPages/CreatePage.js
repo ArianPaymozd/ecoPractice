@@ -49,7 +49,7 @@ const CreatePage = () => {
   const [newClient, setNewClient] = useState("")
   const [sortState, setSortState] = useState("number")
   const [newNumber, setNewNumber] = useState("")
-  const [listView, setListView] = useState(false)
+  const [listView, setListView] = useState(true)
   const [selectingAsset, setSelectingAsset] = useState(false)
   const [selectedProjectID, setSelectedProjectID] = useState("")
   const [stations, setStations] = useState([])
@@ -248,7 +248,8 @@ const CreatePage = () => {
       result.push(
         <View  key={sortState === "name" ? label.toUpperCase() : label} style={{ margin: 5, marginVertical: 10}}>
           <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? label.toUpperCase() : label}</Text>
-          {expandable.length > 10 ? <Button onPress={() => {
+          {expandable.length > 10 ? <Button style={{fontFamily: 'Poppins-Semibold', fontSize: 15, color: '#93ddff'}}
+          onPress={() => {
             setExpantionMap(prev => ({
               ...prev,
               [label]: prev[label] === true ? false : true
@@ -447,7 +448,7 @@ const CreatePage = () => {
                 <View style={{flexDirection: 'row', alignItems: 'center'}}>
                   {true ? 
                     <TouchableOpacity onPress={() => setListView(prev => !prev)}>
-                      {listView ? <EcoRow /> : <EcoGrid />}
+                      {!listView ? <EcoRow /> : <EcoGrid />}
                     </TouchableOpacity> 
                   : null}
 
@@ -460,10 +461,9 @@ const CreatePage = () => {
         
               <Text style={{...styles.subtitle, marginTop: 8, marginLeft: 33}}>Select a project to add an asset to.</Text>
 
-              {!searching ? <View style={{...gridArea(844, 9, [130, 1, 176, 8]), zIndex: 100}}><DropDownPicker
+              {!searching ? <View style={{...gridArea(844, 9, [130, 0, 176, 9]), zIndex: 100}}><DropDownPicker
                 style={{...styles.sortingDropdown}}
                 textStyle={{...styles.dropdownFont}}
-
                 open={openDropdown}
                 value={sortState}
                 items={[
@@ -480,12 +480,25 @@ const CreatePage = () => {
               /> 
             </View>
             : null}
+            
             <ScrollView style={{height: deviceHeight - 450, marginTop: 120}}>
               {renderedProjects}
             </ScrollView>
+
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', marginBottom: 36}}>
+              <TouchableOpacity style={{...styles.backButton}} onPress={() => setShowAddAssetState("")}>
+                  <Text style={{...styles.buttonText}}>Back</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={{...styles.createButton}} onPress={() => setShowCreatePage(false)}>
+                <Text style={{...styles.buttonText}}>Continue</Text>
+              </TouchableOpacity>
+            </View>
+
             </View>
         </View>
         : null}
+        
+        
         {selectedProjectID && selectingAsset && !showAddAssetState.length ?
           <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2}} >
             <Button title="Back" onPress={() => setSelectedProjectID("")} />
@@ -649,6 +662,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row', 
     justifyContent: 'center', 
     color: '#727272'
+  }, 
+  darkGradient: {
   }
 
 
