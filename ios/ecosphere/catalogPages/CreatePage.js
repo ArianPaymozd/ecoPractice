@@ -10,7 +10,7 @@ import AddProjAssets from "../components/AddProjAssets"
 import Project from "../components/Project";
 
 import { handleCreateProject } from "../helpers/catalogHelpers";
-import { gridArea } from "../helpers/layoutHelpers";
+import { gridArea } from "../../layoutHelpers";
 import { createFolder, getAAs, getStations } from "../helpers/fetchHelpers";
 
 import { useGlobalState } from "../Context";

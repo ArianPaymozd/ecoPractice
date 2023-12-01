@@ -3,7 +3,7 @@ import { handleDeleteAA, handleDeleteProject, handleDeleteStation } from "../hel
 import { useGlobalState } from "../Context";
 import { fillProjects } from "../helpers/catalogHelpers";
 import { editAA, editProject, favoriteAA, favoriteProject, favoriteStation, moveProject } from "../helpers/fetchHelpers";
-import { gridArea } from "../helpers/layoutHelpers";
+import { gridArea } from "../../layoutHelpers";
 import { useState } from "react";
 import { useUniversalState } from "../../Context";
 

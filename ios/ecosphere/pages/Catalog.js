@@ -9,7 +9,7 @@ import Alerts from '../catalogPages/Alerts';
 import CreatePage from '../catalogPages/CreatePage';
 import Settings from '../catalogPages/Settings';
 import MainNav from '../components/MainNav';
-import { gridArea } from '../helpers/layoutHelpers';
+import { gridArea } from '../../layoutHelpers';
 import { useUniversalState } from '../../Context';
 
 const Catalog = (props) => {

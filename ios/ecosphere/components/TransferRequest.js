@@ -1,7 +1,7 @@
 import { Button, Text, TextInput, View } from "react-native";
 import { useGlobalState } from "../Context";
 import { useEffect, useState } from "react";
-import { gridArea } from "../helpers/layoutHelpers";
+import { gridArea } from "../../layoutHelpers";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const TransferRequest = () => {

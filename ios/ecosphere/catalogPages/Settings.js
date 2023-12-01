@@ -1,7 +1,7 @@
 import { Button, ScrollView, Text, TextInput, View } from "react-native"
 import { useGlobalState } from "../Context"
 import User from "../components/User"
-import { gridArea } from "../helpers/layoutHelpers";
+import { gridArea } from "../../layoutHelpers";
 import { useEffect, useState } from "react";
 import * as ImagePicker from 'expo-image-picker';
 import AsyncStorage from "@react-native-async-storage/async-storage";

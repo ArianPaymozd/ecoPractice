@@ -2,7 +2,7 @@ import { Button, StyleSheet, Text, TouchableOpacity, View } from "react-native"
 
 import { useGlobalState } from "../Context";
 
-import { gridArea } from "../helpers/layoutHelpers";
+import { gridArea } from "../../layoutHelpers";
 
 import EcoFolder from '../assets/icons/EcoFolder.svg';
 import EcoOrgGroup from '../assets/icons/EcoOrgGroup.svg';
