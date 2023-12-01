@@ -88,26 +88,34 @@ const Projects = () => {
         switch (sort) {
           case "name":
             await newList.sort((a, b) => {
-              if (a.projectName < b.projectName) {
+              if (!a.projectName) a.projectName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              if (!b.projectName) b.projectName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              if (a.projectName.toLowerCase() < b.projectName.toLowerCase()) {
+                if (a.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectName = "No Name"
+                if (b.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectName = "No Name"
                 return -1
               }
-              if (a.projectName > b.projectName) {
+              if (a.projectName.toLowerCase() > b.projectName.toLowerCase()) {
+                if (a.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectName = "No Name"
+                if (b.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectName = "No Name"
                 return 1
               }
+              if (a.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectName = "No Name"
+              if (b.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectName = "No Name"
               return 0
             })
             break;
           case "client":
             await newList.sort((a, b) => {
-              if (a.projectClient === undefined) a.projectClient = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-              if (b.projectClient === undefined) b.projectClient = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              if (!a.projectClient) a.projectClient = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              if (!b.projectClient) b.projectClient = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
   
-              if (a.projectClient < b.projectClient) {
+              if (a.projectClient.toLowerCase() < b.projectClient.toLowerCase()) {
                 if (a.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectClient = "No Client"
                 if (b.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectClient = "No Client"
                 return -1
               }
-              if (a.projectClient > b.projectClient) {
+              if (a.projectClient.toLowerCase() > b.projectClient.toLowerCase()) {
                 if (a.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectClient = "No Client"
                 if (b.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectClient = "No Client"
                 return 1
@@ -119,8 +127,8 @@ const Projects = () => {
             break;
           case "number":
             await newList.sort((a, b) => {
-              if (a.projectNumber === undefined) a.projectNumber = 99999999999
-              if (b.projectNumber === undefined) b.projectNumber = 99999999999
+              if (!a.projectNumber) a.projectNumber = 99999999999
+              if (!b.projectNumber) b.projectNumber = 99999999999
               if (a.projectNumber < b.projectNumber) {
                 if (a.projectNumber === 99999999999) a.projectNumber = "No Number"
                 if (b.projectNumber === 99999999999) b.projectNumber = "No Number"
@@ -134,14 +142,14 @@ const Projects = () => {
             break;
           case "folder":
             await newList.sort((a, b) => {
-              if (a.folder === undefined) a.folder = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-              if (b.folder === undefined) b.folder = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-              if (a.folder < b.folder) {
+              if (!a.folder) a.folder = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              if (!b.folder) b.folder = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              if (a.folder.toLowerCase() < b.folder.toLowerCase()) {
                 if (a.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.folder = "No Folder"
                 if (b.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.folder = "No Folder"
                 return -1
               }
-              if (a.folder > b.folder) {
+              if (a.folder.toLowerCase() > b.folder.toLowerCase()) {
                 if (a.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.folder = "No Folder"
                 if (b.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.folder = "No Folder"
                 return 1
