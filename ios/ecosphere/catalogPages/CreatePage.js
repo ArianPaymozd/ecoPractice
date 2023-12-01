@@ -489,9 +489,6 @@ const CreatePage = () => {
               <TouchableOpacity style={{...styles.backButton}} onPress={() => setShowAddAssetState("")}>
                   <Text style={{...styles.buttonText}}>Back</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={{...styles.createButton}} onPress={() => setShowCreatePage(false)}>
-                <Text style={{...styles.buttonText}}>Continue</Text>
-              </TouchableOpacity>
             </View>
 
             </View>

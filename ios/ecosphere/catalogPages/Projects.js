@@ -211,18 +211,21 @@ const Projects = () => {
       }
       const group = sortedProjects[idx]
       const expandable = []
-      const projectHeight = 150
-      const projectWidth = listView ? deviceWidth - 10 : (deviceWidth / 2) - 10
+      const projectHeight = listView ? 116 : 154
+      const projectWidth = listView ? deviceWidth - 24 : (deviceWidth / 2) - 24
+      const projectVerticalMargin = listView ? 8 : 10
+      const projectTotalVerticalMargin = projectVerticalMargin * 2
+
       group.forEach((project, idx) => {
         expandable.push(
-          <View key={project.projectID} style={{ margin: 5, height: projectHeight, width: projectWidth}}>
+          <View key={project.projectID} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
             <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
           </View>
         )
       })
       const label = group[0][sortMap[sortState]]
       result.push(
-        <View  key={sortState === "name" ? label.toUpperCase() : label} style={{ margin: 5, marginVertical: 10}}>
+        <View  key={sortState === "name" ? label.toUpperCase() : label} style={{ margin: 8, marginTop: 32}}>
           <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? label.toUpperCase() : label}</Text>
           {expandable.length > 10 ? <Button onPress={() => {
             setExpantionMap(prev => ({
@@ -234,9 +237,9 @@ const Projects = () => {
         </View>
       )
       console.log(expandable.length)
-      const expandedHeight = listView ? (projectHeight + 10) * expandable.length  : (projectHeight + 10) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1)
-      const collapsedHeight = listView ? (projectHeight + 10) * 10  : (projectHeight + 10) * 5
-      result.push(<View style={{ overflow: "hidden", marginBottom: 5, height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight, flexWrap: "wrap", flexDirection: "row"}}>{expandable}</View>)
+      const expandedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * expandable.length  : (projectHeight + projectTotalVerticalMargin) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1)
+      const collapsedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * 10  : (projectHeight + projectTotalVerticalMargin) * 5
+      result.push(<View style={{ overflow: "hidden", marginBottom: 28, height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight, flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>{expandable}</View>)
     }
     setRenderedProjects(result)
   }
@@ -340,7 +343,7 @@ const Projects = () => {
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
 
       
-      <ScrollView style={{height: deviceHeight - 450, marginTop: 200}}>
+      <ScrollView style={{height: deviceHeight - 450, marginTop: 300}}>
         {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
           {renderedProjects}
