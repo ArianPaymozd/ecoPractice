@@ -212,7 +212,7 @@ const Projects = () => {
       const group = sortedProjects[idx]
       const expandable = []
       const projectHeight = listView ? 116 : 154
-      const projectWidth = listView ? deviceWidth - 24 : (deviceWidth / 2) - 24
+      const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 28
       const projectVerticalMargin = listView ? 8 : 10
       const projectTotalVerticalMargin = projectVerticalMargin * 2
 
@@ -225,7 +225,7 @@ const Projects = () => {
       })
       const label = group[0][sortMap[sortState]]
       result.push(
-        <View  key={sortState === "name" ? label.toUpperCase() : label} style={{ margin: 8, marginTop: 32}}>
+        <View  key={sortState === "name" ? label.toUpperCase() : label} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12}}>
           <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? label.toUpperCase() : label}</Text>
           {expandable.length > 10 ? <Button onPress={() => {
             setExpantionMap(prev => ({
@@ -294,7 +294,7 @@ const Projects = () => {
       <View style={{...gridArea(844, 9, [76, 1, 118, 8])}}>
         <Text style={{...styles.headerText}}>Projects</Text>
       </View>
-      {/* {!searching 
+      {!searching 
       ? <View style={{...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 10}}>
           {true ? 
             <TouchableOpacity onPress={() => setListView(prev => !prev)}>
@@ -305,7 +305,7 @@ const Projects = () => {
             <EcoSearch />
           </TouchableOpacity>
         </View>
-      : null} */}
+      : null}
       {searching 
       ? <View>
           <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}}>

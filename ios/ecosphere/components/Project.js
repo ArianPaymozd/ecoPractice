@@ -54,11 +54,11 @@ const Project = ({projectName, projectID, showProjectName = true, projObj, favor
     }
     return (
     <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
-      <View style={styles.project}>
+      <View style={{...styles.project, paddingHorizontal: 16,}}>
         <View>
           <TouchableOpacity onPress={() => handleFavoriteProject()}><View style={{width: 10, height: 10, backgroundColor: favorite ? "yellow" : "white", borderWidth: 1}}/></TouchableOpacity>
           
-          <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
+          <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16}}>
             {editing ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : <Text style={{...styles.projectNameText}}>{projectName}</Text>}
             {editing ? <Button title="Submit" onPress={handleSubmit} /> : null}
             
@@ -67,8 +67,8 @@ const Project = ({projectName, projectID, showProjectName = true, projObj, favor
             </TouchableOpacity>
           </View>
 
-          <Text style={{...styles.projectClientText}}>{projObj.projectClient}</Text>
-          <Text style={{...styles.projectNumberText}}>{projObj.projectNumber}</Text>
+          <View style={{marginTop: 24}}><Text style={{...styles.projectClientText}}>{projObj.projectClient}</Text></View>
+          <View style={{marginTop: 4}}><Text style={{...styles.projectNumberText}}>{projObj.projectNumber}</Text></View>
         </View>
         
         <View style={styles.assetButtonContainer}>
