@@ -3,7 +3,9 @@ import MapView, { Marker } from "react-native-maps"
 import { useUniversalState } from '../Context';
 import { useGlobalState } from './Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
+import GreyPin from "./pin-grey.svg"
+import RedPin from "./pin-red.svg"
 
 REACT_APP_ECOSNAP_PROXY="https://ecoanalytics.org/ecosnap/api"
 
@@ -19,7 +21,7 @@ const MapComponent = (props) => {
     let long = 0
     let parsed = 0
     for (const station of stationData) {
-      if (station.coordinates && station.coordinates.length === 2) {
+      if (station.coordinates.length === 2) {
         lat += station.coordinates[1]
         long += station.coordinates[0]
         parsed += 1
@@ -60,11 +62,22 @@ const MapComponent = (props) => {
 
       </View>
       {stationData.map((station, idx) => {
-        return <Marker
+        if (station.coordinates.length) return <Marker
           key={idx}
           coordinate={{ latitude: station.coordinates[1], longitude: station.coordinates[0] }}
           title={station.stationName}
           draggable
+          pinColor={'red'}
+          onDragEnd={(e) => relocateStation({stationID: station.stationID, ...e.nativeEvent.coordinate})}
+       />
+      })}
+      {stationData.map((station, idx) => {
+        if (!station.coordinates.length) return <Marker
+          key={idx}
+          coordinate={{ latitude: initialLocation[1], longitude: initialLocation[0] }}
+          title={station.stationName}
+          draggable
+          pinColor={'tan'}
           onDragEnd={(e) => relocateStation({stationID: station.stationID, ...e.nativeEvent.coordinate})}
         />
       })}
