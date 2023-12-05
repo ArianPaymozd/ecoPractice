@@ -1,4 +1,4 @@
-import { Button, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Button, ScrollView, Text, TextInput, TouchableOpacity, View, StyleSheet } from "react-native";
 import { handleDeleteAA, handleDeleteProject, handleDeleteStation } from "../helpers/projectHandlers";
 import { useGlobalState } from "../Context";
 import { fillProjects } from "../helpers/catalogHelpers";
@@ -6,6 +6,8 @@ import { editAA, editProject, favoriteAA, favoriteProject, favoriteStation, move
 import { gridArea } from "../../layoutHelpers";
 import { useState } from "react";
 import { useUniversalState } from "../../Context";
+
+import EcoCloseX from '../assets/icons/EcoCloseX.svg';
 
 const Modal = ({ app = "ecosphere" }) => { 
     const { filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, getProjectAAs, getProjectStations, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible, folders} = useGlobalState()
@@ -19,24 +21,6 @@ const Modal = ({ app = "ecosphere" }) => {
     const [selectedFolder, setSelectedFolder] = useState("")
 
   if (!isModalVisible) return null;
-
-  
-    const modalStyle = {
-      display: 'flex',
-      flexDirection: 'column',
-      position: 'absolute',
-      bottom: 0,
-      right: 0,
-      height: deviceHeight / 4,
-      width: deviceWidth,
-      backgroundColor: '#37393d',
-      borderRadius: 6,
-      padding: 10,
-      boxShadow: '0px 7px 15px rgba(0, 0, 0, 0.3)',
-      zIndex: 2
-    };
-
-
 
   const handleCloseModal = () => {
     setIsModalVisible(false);
@@ -125,15 +109,16 @@ const Modal = ({ app = "ecosphere" }) => {
   }
   
     return (
-      <>
+      <View style={{...styles.modalStyle, ...gridArea(844, 9, [547, 0, 844, 9])}}>
         {!deleting 
-          ? <View style={modalStyle}>
+          ? <>
             {!editing 
               ? <>
                 {!moving ?
                  <><View className='options-modal-item'>
-                    <Text>Close</Text>
-                    <TouchableOpacity onPress={() => handleCloseModal()}><Text>...</Text></TouchableOpacity>
+                    <TouchableOpacity onPress={() => handleCloseModal()}>
+                      <EcoCloseX />
+                    </TouchableOpacity>
                   </View>
                   
                   <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} />
@@ -144,7 +129,7 @@ const Modal = ({ app = "ecosphere" }) => {
                   </View> */}
                   {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
                   <Button title={`Delete ${names[app]}`} onPress={() => {setDeleting(true)}} /></>
-                  : <View style={modalStyle}>
+                  : <View style={{...styles.modalStyle}}>
                     <Button title="Back" onPress={() => {setMoving(false); setSelectedFolder("")}} />
                     <ScrollView>
                       {folders.map((folder, idx) => {
@@ -158,20 +143,34 @@ const Modal = ({ app = "ecosphere" }) => {
                   </View>
                 }
               </>
-            : <View style={modalStyle}>
+            : <View style={{...styles.modalStyle}}>
               <TextInput placeholder="New Name" style={{borderWidth: 1}} value={newName} onChangeText={setNewName} />
               <Button title="Cancel" onPress={() => setEditing(false)} />
               <Button title="Submit" onPress={async () => await handleSubmit()} />
             </View>}
-          </View>
+          </>
           : <View style={{...gridArea(40, 9, [15, 1, 25, 8]), backgroundColor: '#37393d', zIndex: 2}}>
             <Text>Delete {names[app]}</Text>
             <Text>Are you sure you want to delete {projects.filter(proj => proj.projectID === modalProjectID)[0].projectName}</Text>
             <Button title="Delete" onPress={async () => {await handleDelete()}}/>
             <Button title="Cancel" onPress={() => setDeleting(false)}/>
           </View>}
-      </>
+      </View>
     );
 };
+
+const styles = StyleSheet.create({
+
+  modalStyle: {
+    display: 'flex',
+    flexDirection: 'column',
+    backgroundColor: '#1e1e1e',
+    borderRadius: 6,
+    padding: 10,
+    boxShadow: '0px 7px 15px rgba(0, 0, 0, 0.3)',
+    zIndex: 9999999999
+  }
+
+});
 
 export default Modal

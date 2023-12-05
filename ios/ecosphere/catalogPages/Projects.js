@@ -30,6 +30,7 @@ const Projects = () => {
       setSelectedApp,
       searching, 
       setSearching,
+      isModalVisible,
       setIsModalVisible, 
       setModalProjectID
     } = useGlobalState();
@@ -370,7 +371,7 @@ const Projects = () => {
     <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
       <View style={{flexDirection: 'row', marginTop: 40, justifyContent: 'space-between', alignItems: 'center'}}>
         <Button title="Back" onPress={() => {setProjectID('')}} />
-        <Button title="More" onPress={() => {setSelectedProjectID(""); setProjectID('')}} />
+        <Button title="More" onPress={() => {setIsModalVisible(!isModalVisible); setModalProjectID(projectID)}} />
       </View>
       <View>
         <Text></Text>
