@@ -29,7 +29,9 @@ const Projects = () => {
       selectedApp,
       setSelectedApp,
       searching, 
-      setSearching
+      setSearching,
+      setIsModalVisible, 
+      setModalProjectID
     } = useGlobalState();
     const {projectID, setProjectID} = useUniversalState()
   
@@ -366,23 +368,28 @@ const Projects = () => {
 
   const appPage = (
     <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
-      <View style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "blue"}}>
+      <View style={{flexDirection: 'row', marginTop: 40, justifyContent: 'space-between', alignItems: 'center'}}>
+        <Button title="Back" onPress={() => {setProjectID('')}} />
+        <Button title="More" onPress={() => {setSelectedProjectID(""); setProjectID('')}} />
+      </View>
+      <View>
+        <Text></Text>
+      </View>
+      <View style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "#A9C7E1"}}>
         <Text>ecoScan</Text>
         <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
         <Button title={`Assets ${filteredAAs.length}`} onPress={() => setSelectedApp("ecoscan")}/>
       </View>
-      <View style={{...gridArea(40, 9, [5, 5, 10, 8]), backgroundColor: "purple"}}>
+      <View style={{...gridArea(40, 9, [5, 5, 10, 8]), backgroundColor: "#BFACE4"}}>
         <Text>ecoSnap</Text>
         <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecosnap")}}/>
         <Button title={`Assets ${filteredStations.length}`} onPress={() => setSelectedApp("ecosnap")}/>
       </View>
-      <View style={{...gridArea(40, 9, [11, 1, 16, 4]), backgroundColor: "yellow"}}>
+      <View style={{...gridArea(40, 9, [11, 1, 16, 4]), backgroundColor: "#DCC38C"}}>
         <Text>ecoDocs</Text>
         <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
         <Button title={`Assets ${filteredAAs.length}`}/>
       </View>
-
-      <Button title="Back" onPress={() => setProjectID("")} />
     </View>
   )
 

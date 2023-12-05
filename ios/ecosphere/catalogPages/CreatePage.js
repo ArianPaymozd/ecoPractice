@@ -235,21 +235,23 @@ const CreatePage = () => {
       }
       const group = sortedProjects[idx]
       const expandable = []
-      const projectHeight = 150
-      const projectWidth = listView ? ((deviceWidth / 9) * 8) - 10 : (((deviceWidth / 9) * 8.27) / 2) - 10
+      const projectHeight = listView ? 116 : 154
+      const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 28
+      const projectVerticalMargin = listView ? 8 : 10
+      const projectTotalVerticalMargin = projectVerticalMargin * 2
+
       group.forEach((project, idx) => {
         expandable.push(
-          <View key={project.projectID} style={{ margin: 5, height: projectHeight, width: projectWidth}}>
+          <View key={project.projectID} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
             <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
           </View>
         )
       })
       const label = group[0][sortMap[sortState]]
       result.push(
-        <View  key={sortState === "name" ? label.toUpperCase() : label} style={{ margin: 5, marginVertical: 10}}>
+        <View  key={sortState === "name" ? label.toUpperCase() : label} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12}}>
           <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? label.toUpperCase() : label}</Text>
-          {expandable.length > 10 ? <Button style={{fontFamily: 'Poppins-Semibold', fontSize: 15, color: '#93ddff'}}
-          onPress={() => {
+          {expandable.length > 3 ? <Button onPress={() => {
             setExpantionMap(prev => ({
               ...prev,
               [label]: prev[label] === true ? false : true
@@ -259,12 +261,13 @@ const CreatePage = () => {
         </View>
       )
       console.log(expandable.length)
-      const expandedHeight = listView ? (projectHeight + 10) * expandable.length  : (projectHeight + 10) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1)
-      const collapsedHeight = listView ? (projectHeight + 10) * 10  : (projectHeight + 10) * 5
-      result.push(<View style={{ overflow: "hidden", marginBottom: 5, height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight, flexWrap: "wrap", flexDirection: "row"}}>{expandable}</View>)
+      const expandedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * expandable.length  : (projectHeight + projectTotalVerticalMargin) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1)
+      const collapsedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * 10  : (projectHeight + projectTotalVerticalMargin) * 5
+      result.push(<View style={{ overflow: "hidden", marginBottom: 28, height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight, flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>{expandable}</View>)
     }
     setRenderedProjects(result)
   }
+
 
 
   useEffect(() => {
@@ -486,8 +489,8 @@ const CreatePage = () => {
             </ScrollView>
 
             <View style={{flexDirection: 'row', justifyContent: 'space-between', marginBottom: 36}}>
-              <TouchableOpacity style={{...styles.backButton}} onPress={() => setShowAddAssetState("")}>
-                  <Text style={{...styles.buttonText}}>Back</Text>
+              <TouchableOpacity style={{...styles.closeButton}} onPress={() => {setShowAddAssetState(""); setShowCreatePage(prev => !prev)}}>
+                  <Text style={{...styles.buttonText}}>Cancel</Text>
               </TouchableOpacity>
             </View>
 
@@ -498,16 +501,16 @@ const CreatePage = () => {
         
         {selectedProjectID && selectingAsset && !showAddAssetState.length ?
           <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2}} >
-            <Button title="Back" onPress={() => setSelectedProjectID("")} />
-            <TouchableOpacity onPress={() => setShowAddAssetState("ecosca   n")} style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "blue"}}>
+            <Button title="Back" onPress={() => {setSelectedProjectID(""); setProjectID('')}} />
+            <TouchableOpacity onPress={() => setShowAddAssetState("ecoscan")} style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "#A9C7E1"}}>
               <Text>ecoScan</Text>
               <Text>Assets {AAs.length}</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => setShowAddAssetState("ecosnap")} style={{...gridArea(40, 9, [5, 5, 10, 8]), backgroundColor: "purple"}}>
+            <TouchableOpacity onPress={() => setShowAddAssetState("ecosnap")} style={{...gridArea(40, 9, [5, 5, 10, 8]), backgroundColor: "#BFACE4"}}>
               <Text>ecoSnap</Text>
               <Text>Assets {stations.length}</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={{...gridArea(40, 9, [11, 1, 16, 4]), backgroundColor: "yellow"}}>
+            <TouchableOpacity style={{...gridArea(40, 9, [11, 1, 16, 4]), backgroundColor: "#DCC38C"}}>
               <Text>ecoDocs</Text>
               <Text>Assets {stations.length}</Text>
             </TouchableOpacity>
@@ -516,24 +519,19 @@ const CreatePage = () => {
       }
       {selectedProjectID.length && showAddAssetState.length ?
       <>
-        <AddProjAssets 
-          app='ecosnap'
-          display={
-            showAddAssetState === 'ecosnap' 
-            ? 'block'
-            : 'none'
-          } 
-          toggleHandler={setShowAddAssetState}
-        />
-        <AddProjAssets 
-          app='ecoscan'
-          display={
-            showAddAssetState === 'ecoscan' 
-            ? 'block'
-            : 'none'
-          } 
-          toggleHandler={setShowAddAssetState}
-        />
+        {showAddAssetState === 'ecosnap' ? 
+          <AddProjAssets 
+            app='ecosnap'
+            toggleHandler={setShowAddAssetState}
+          />
+        : null}
+        
+        {showAddAssetState === 'ecoscan' ? 
+          <AddProjAssets 
+            app='ecoscan'
+            toggleHandler={setShowAddAssetState}
+          />
+        : null}
       </>
       : null}
     </View>
@@ -602,6 +600,15 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     width: 171, 
     flexDirection: 'row', 
+    justifyContent: 'center'
+  },
+
+  closeButton: {
+    backgroundColor: '#3f3f3f',
+    borderRadius: 9999,
+    paddingVertical: 12,
+    flexDirection: 'row', 
+    width: 358,
     justifyContent: 'center'
   },
 

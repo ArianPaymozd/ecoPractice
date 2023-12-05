@@ -6,12 +6,17 @@ import { handleCreateAA, handleCreateDoc, handleCreateStation } from '../helpers
 import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Svg, SvgXml } from 'react-native-svg';
 import { useUniversalState } from '../../Context';
+import { gridArea } from "../../layoutHelpers";
+
+import EcoBack from '../assets/icons/EcoBack.svg';
+
+
 
 const AddProjAssets = (props) => {
   const [name, setName] = useState("")
   const {app} = props
-  const { getProjectStations, getProjectDocs, getProjectAAs, setSelectedApp, projects} = useGlobalState()
-  const {projectID} = useUniversalState()
+  const { getProjectStations, getProjectDocs, getProjectAAs, setSelectedApp, projects, setShowAddAssetState, setShowCreatePage} = useGlobalState()
+  const {projectID, setProjectID} = useUniversalState()
 
   const handleCreate = async () => {
     switch (app) {
@@ -27,23 +32,95 @@ const AddProjAssets = (props) => {
     }
   }
   return (
-      <View 
-        className='col-item-wrapper' 
-        style={{display: props.display}}
-      >
-        <View className='add-asset-wrapper'>
-          <View className='col-item'>
-            <View className='col-item-title'>
-              {/* <span className='col-item-aaName'>AA1</span> */}
-              <TextInput placeholder={`Add ${app === 'ecoscan' ? 'AA' : 'Station'}`} value={name} onChangeText={setName} />
-            </View>
+    <View style={{...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp}}>
+      <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+        <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 28}}>
+          <TouchableOpacity onPress={() => setShowAddAssetState("")}>
+            <EcoBack />
+          </TouchableOpacity>
+          <View style={{marginLeft: 20}}>
+            <Text style={{...styles.header}}>New Asset - {app}</Text>
           </View>
-          <View className='col-item-open'>
-            <TouchableOpacity onPress={() => handleCreate()}><Text className='open-item'>Save asset for {app}</Text></TouchableOpacity>
+        </View>
+        <View style={{}}>
+            <View style={{marginTop: 36}}>
+              {/* <span className='col-item-aaName'>AA1</span> */}
+              <TextInput 
+                placeholder={`New Asset Name`} 
+                value={name} 
+                onChangeText={setName} 
+                style={{...styles.inputBox, ...styles.inputText}} 
+                placeholderTextColor={styles.placeholderInputText.color}
+                placeholderStyle={styles.placeholderInputText.fontFamily}
+              />
+            </View>
+          <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 52}}>
+            <TouchableOpacity style={{...styles.backButton}}  onPress={() => {setProjectID(''); setShowAddAssetState(""); setShowCreatePage(prev => !prev)}}>
+                <Text style={{...styles.buttonText}}>Cancel</Text>
+              </TouchableOpacity>
+            <TouchableOpacity onPress={() => handleCreate()} style={{...styles.createButton}}>
+              <Text style={{...styles.buttonText}}>Create</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </View>
+    </View>
   );
 };
+
+const styles = StyleSheet.create({
+  header: {
+    color: '#f1f1f1',
+    fontSize: 20,
+    fontFamily: 'Poppins-SemiBold'
+  },
+  backButton: {
+    backgroundColor: '#3f3f3f',
+    borderRadius: 9999,
+    paddingVertical: 12,
+    width: 171, 
+    flexDirection: 'row', 
+    justifyContent: 'center'
+  },
+  createButton: {
+    backgroundColor: '#76b1cc',
+    borderRadius: 9999,
+    paddingVertical: 12,
+    width: 171, 
+    flexDirection: 'row', 
+    justifyContent: 'center'
+  },
+  buttonText: {
+    color: '#f1f1f1',
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 16,
+  },
+  slideUp: {
+    backgroundColor: '#1e1e1e', 
+    borderTopLeftRadius: 24, 
+    borderTopRightRadius: 24,
+    zIndex: 100
+  },
+  inputBox: {
+    borderColor: 'rgba(204, 204, 204, 0.6)',
+    borderRadius: 9,
+    backgroundColor: '#2a2a2a',
+    paddingBottom: 15,
+    paddingTop: 15,
+    paddingLeft: 24,
+    borderWidth: 1
+  },
+  placeholderInputText: {
+    color: '#cccccc',
+    fontFamily: 'Poppins-Regular',
+    fontSize: 14
+  },
+  inputText: {
+    color: '#f1f1f1',
+    fontFamily: 'Poppins-Medium',
+    fontSize: 14
+  },
+
+});
 
 export default AddProjAssets;
