@@ -2,20 +2,38 @@ import { Button, StyleSheet, Text, TouchableOpacity, View } from "react-native"
 // import { useGlobalState } from "../Context";
 import { gridArea } from "./layoutHelpers";
 import { useGlobalState } from "./Context";
+import { useUniversalState } from "../Context";
 
 
 const MainNav = () => {
-    const {setOmnibarSelectionState} = useGlobalState()
+    const {setOmnibarSelectionState, leaving, setLeaving} = useGlobalState()
+    const {setAppState, setProjectID} = useUniversalState()
 //   const {
 //     setShowCreatePage,
 //   } = useGlobalState();
   return (
-    <View style={styles.mainNav}>
-      <Button title="Upload" onPress={() => setOmnibarSelectionState("upload")} />
-      <Button title="Gallery" onPress={() => setOmnibarSelectionState("gallery")}/>
-      <Button title="Map" onPress={() => setOmnibarSelectionState("map")}/>
-      <Button title="Export" onPress={() => setOmnibarSelectionState("export")}/>
-    </View>
+    <>
+
+      {leaving 
+        ? <View style={{...gridArea(844, 9, [360, 1, 484, 8]), backgroundColor: "gray"}}>
+          <Text>
+            Are you sure you want to leave EcoSnap? You will return to EcoSphere.
+          </Text>
+          <Button title="Cancel" onPress={() => setLeaving(false)} />
+          <Button title="Leave" onPress={() => {
+            setAppState(0);
+            setProjectID("")
+          }} />
+          </View>
+        : null
+      }
+      <View style={styles.mainNav}>
+        <Button title="Upload" onPress={() => setOmnibarSelectionState("upload")} />
+        <Button title="Gallery" onPress={() => setOmnibarSelectionState("gallery")}/>
+        <Button title="Map" onPress={() => setOmnibarSelectionState("map")}/>
+        <Button title="Export" onPress={() => setOmnibarSelectionState("export")}/>
+      </View>
+    </>
   )
 }
 

@@ -10,6 +10,7 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
+  const [leaving, setLeaving] = useState(false)
   const [curStation, setCurStation] = useState({})
   const [page, setPage] = useState(0)
   const [relocating, setRelocating] = useState(false)
@@ -147,6 +148,8 @@ export function ContextProvider({ children }) {
         omnibarSelectionState,
         deviceHeight,
         deviceWidth,
+        leaving,
+        setLeaving,
         setOmnibarSelectionState,
         setProjectName,
         setImages,
