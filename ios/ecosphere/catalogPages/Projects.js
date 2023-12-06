@@ -321,11 +321,17 @@ const Projects = () => {
         </View>
       : null}
       {searching 
-      ? <View>
+      ? <View style={{...gridArea(844, 9, [60, 1, 100, 8]), flexDirection: 'row', alignItems:'center'}}>
           <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}}>
             <EcoSearchBackArrow />
           </Pressable>
-          <TextInput placeholder="Search Project" style={{borderWidth: 1}} value={projectSearch} onChangeText={handleProjectSearch} />
+          <TextInput 
+            autoFocus={true}
+            placeholder="Search Project" 
+            style={{...styles.searchBar}} 
+            value={projectSearch} 
+            onChangeText={handleProjectSearch} 
+          />
         </View>
       : null}
       {/* <TextInput placeholder="Search AA" style={{borderWidth: 1}} value={aaSearch} onChangeText={handleAASearch} />
@@ -503,6 +509,11 @@ const styles = StyleSheet.create({
   assetButtonContainer: {
     display: "flex",
     flexDirection: "row"
+  },
+  searchBar: {
+    borderColor: '#3886C7', 
+    backgroundColor: '#0D0D0D',
+    color: '#f1f1f1'
   },
   page: {
     overflow: "auto",
