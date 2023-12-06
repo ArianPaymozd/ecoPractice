@@ -487,7 +487,7 @@ const styles = StyleSheet.create({
     color: '#1e1e1e',
     fontSize: 16,
     fontFamily: 'Poppins-SemiBold'
-  }
+  },
   assetButtonContainer: {
     display: "flex",
     flexDirection: "row"
