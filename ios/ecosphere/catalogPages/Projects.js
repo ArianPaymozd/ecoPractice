@@ -13,6 +13,8 @@ import EcoRow from '../assets/icons/EcoRow.svg';
 import EcoGrid from '../assets/icons/EcoGrid.svg';
 import EcoSearch from '../assets/icons/EcoSearch.svg';
 import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
+import EcoMore from '../assets/icons/EcoMore.svg';
+import EcoBack from '../assets/icons/EcoBack.svg';
 
 const Projects = () => {
     const {
@@ -369,22 +371,30 @@ const Projects = () => {
 
   const appPage = (
     <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: styles.backgroundC}}>
-      <View style={{flexDirection: 'row', marginTop: 40, justifyContent: 'space-between', alignItems: 'center'}}>
-        <Button title="Back" onPress={() => {setProjectID('')}} />
-        <Button title="More" onPress={() => {setIsModalVisible(!isModalVisible); setModalProjectID(projectID)}} />
+      <View style={{...gridArea(844, 9, [87, 1, 108, 8]), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+        <TouchableOpacity onPress={() => {setProjectID('')}}>
+          <EcoBack />
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => {setIsModalVisible(!isModalVisible); setModalProjectID(projectID)}}>
+          <EcoMore />
+        </TouchableOpacity>
       </View>
-      <View>
-        <Text></Text>
+      <View style={{...gridArea(844, 9, [140, 1, 173, 8])}}>
+        <Text style={{...styles.header2}}>test</Text>
       </View>
-      <View style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "#A9C7E1"}}>
-        <Text>ecoScan</Text>
-        <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
-        <Button title={`Assets ${filteredAAs.length}`} onPress={() => setSelectedApp("ecoscan")}/>
-      </View>
-      <View style={{...gridArea(40, 9, [5, 5, 10, 8]), backgroundColor: "#BFACE4"}}>
-        <Text>ecoSnap</Text>
-        <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecosnap")}}/>
-        <Button title={`Assets ${filteredStations.length}`} onPress={() => setSelectedApp("ecosnap")}/>
+      <View style={{...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between'}}>
+        <View style={{backgroundColor: "#A9C7E1"}}>
+          <View>
+            <Text>ecoScan</Text>
+            <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
+          </View>
+          <Button title={`Assets ${filteredAAs.length}`} onPress={() => setSelectedApp("ecoscan")}/>
+        </View>
+        <View style={{backgroundColor: "#BFACE4"}}>
+          <Text>ecoSnap</Text>
+          <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecosnap")}}/>
+          <Button title={`Assets ${filteredStations.length}`} onPress={() => setSelectedApp("ecosnap")}/>
+        </View>
       </View>
       <View style={{...gridArea(40, 9, [11, 1, 16, 4]), backgroundColor: "#DCC38C"}}>
         <Text>ecoDocs</Text>
@@ -468,6 +478,16 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontFamily: 'Poppins-SemiBold'
   },
+  header2: {
+    color: '#F1F1F1',
+    fontSize: 22,
+    fontFamily: 'Poppins-SemiBold'
+  },
+  appName: {
+    color: '#1e1e1e',
+    fontSize: 16,
+    fontFamily: 'Poppins-SemiBold'
+  }
   assetButtonContainer: {
     display: "flex",
     flexDirection: "row"
