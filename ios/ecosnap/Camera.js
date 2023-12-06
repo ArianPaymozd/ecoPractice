@@ -32,7 +32,6 @@ export default function GuidedCamera({orientation, dir, location, parse, capture
     return `Please turn ${Math.abs(Math.round(info.bearing - orientation))} degrees ${turnDirection} to face ${info.name}`
   }
   useEffect(() => {
-    console.log("SDADASD")
     __startCamera()
   }, [])
 

@@ -4,13 +4,13 @@ import { useGlobalState } from "../Context";
 import { fillProjects } from "../helpers/catalogHelpers";
 import { editAA, editProject, favoriteAA, favoriteProject, favoriteStation, moveProject } from "../helpers/fetchHelpers";
 import { gridArea } from "../../layoutHelpers";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useUniversalState } from "../../Context";
 
 import EcoCloseX from '../assets/icons/EcoCloseX.svg';
 
 const Modal = ({ app = "ecosphere" }) => { 
-    const { filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, getProjectAAs, getProjectStations, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible, folders} = useGlobalState()
+    const { getOrgFolders, filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, getProjectAAs, getProjectStations, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible, folders} = useGlobalState()
     const {setProjectID} = useUniversalState()
     const {userEmail} = useUniversalState()
    
@@ -19,8 +19,12 @@ const Modal = ({ app = "ecosphere" }) => {
     const [moving, setMoving] = useState(false)
     const [newName, setNewName] = useState("")
     const [selectedFolder, setSelectedFolder] = useState("")
+    useEffect(() => {
+      getOrgFolders(orgCode)
+    }, [])
 
   if (!isModalVisible) return null;
+
 
   const handleCloseModal = () => {
     setIsModalVisible(false);
