@@ -42,7 +42,7 @@ const CreatePage = () => {
     getOrgFolders,
     projects
   } = useGlobalState();
-  const {projectID, setProjectID} = useUniversalState()
+  const {projectID, setProjectID, setBuffering} = useUniversalState()
   const [newName, setNewName] = useState("")
   const [newFolder, setNewFolder] = useState("")
   const [openDropdown, setOpenDropdown] = useState(false)
@@ -87,9 +87,11 @@ const CreatePage = () => {
   }
 
   const handleSelectedProject = async (projectID) => {
+    setBuffering(true)
     setSelectedProjectID(projectID)
     await getProjectAAs(projectID)
     await getProjectStations(projectID)
+    setBuffering(false)
     // await getProjectDocs(projectID)
   }
 

@@ -1,5 +1,5 @@
 import {StatusBar} from 'expo-status-bar'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import {StyleSheet, Text, View, TouchableOpacity, Alert, ImageBackground, Image} from 'react-native'
 import {Camera} from 'expo-camera'
 import Compass from './Compass'
@@ -31,6 +31,9 @@ export default function GuidedCamera({orientation, dir, location, parse, capture
     if (dir === info.value) return "Take a picture"
     return `Please turn ${Math.abs(Math.round(info.bearing - orientation))} degrees ${turnDirection} to face ${info.name}`
   }
+  useEffect(() => {
+    __startCamera()
+  }, [])
 
   const __startCamera = async () => {
     const {status} = await Camera.requestCameraPermissionsAsync()

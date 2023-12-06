@@ -19,7 +19,7 @@ import EcoMore from '../assets/icons/EcoMore.svg';
 
 const Project = ({projectName, projectID, showProjectName = true, projObj, favorite}) => {
     const {projects, setProjects,setFiltered, orgCode, setOrgCode, setOrgs, setLicense, orgs, getProjectAAs, getProjectStations, isModalVisible, setIsModalVisible, setModalProjectID} = useGlobalState()
-    const { setProjectID} = useUniversalState()
+    const { setProjectID, setBuffering} = useUniversalState()
     const {userEmail} = useUniversalState()
     const [editing, setEditing] = useState(false)
     const [newName, setNewName] = useState(projectName)
@@ -43,9 +43,11 @@ const Project = ({projectName, projectID, showProjectName = true, projObj, favor
       await editProject(projectID, newProj)
     }
     const handleSelectedProject = async (projectID) => {
+      setBuffering(true)
       setProjectID(projectID)
       await getProjectAAs(projectID)
       await getProjectStations(projectID)
+      setBuffering(false)
       // await getProjectDocs(projectID)
     }
     const handleFavoriteProject = async () => {
