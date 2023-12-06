@@ -8,7 +8,7 @@ import { useUniversalState } from '../Context'
 let camera = Camera
 export default function GuidedCamera({orientation, dir, location, parse, capturedImage, setCapturedImage, upload}) {
   const {deviceWidth} = useUniversalState()
-  const [startCamera, setStartCamera] = useState(false)
+  const [startCamera, setStartCamera] = useState(true)
   const [previewVisible, setPreviewVisible] = useState(false)
   const [cameraType, setCameraType] = useState(Camera.Constants.Type.back)
   const [flashMode, setFlashMode] = useState('off')
@@ -32,6 +32,7 @@ export default function GuidedCamera({orientation, dir, location, parse, capture
     return `Please turn ${Math.abs(Math.round(info.bearing - orientation))} degrees ${turnDirection} to face ${info.name}`
   }
   useEffect(() => {
+    console.log("SDADASD")
     __startCamera()
   }, [])
 

@@ -816,7 +816,7 @@ const Upload = () => {
         case "manual":
           return manualPage
         case "camera": 
-          return orientation === "landscape" ? (!stationData.filter(station => station.stationID === stationID)[0].coordinates.length ? null : <GuidedCamera upload={handleManualUpload} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} />) : turnPage
+          return orientation === "landscape" ? <GuidedCamera upload={handleManualUpload} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} /> : turnPage
           // return <GuidedCamera orientation={deviceOrientation}/>
       }
     }
