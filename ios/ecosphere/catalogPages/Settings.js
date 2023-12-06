@@ -1,4 +1,4 @@
-import { Button, ScrollView, Text, TextInput, View } from "react-native"
+import { Button, Image, ScrollView, Text, TextInput, View } from "react-native"
 import { useGlobalState } from "../Context"
 import User from "../components/User"
 import { gridArea } from "../../layoutHelpers";

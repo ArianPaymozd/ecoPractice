@@ -21,12 +21,12 @@ const Gallery = () => {
             return {label: date, value: date}
         })
         setDateDropdown(info)
-        console.log(curStation)
     }, [JSON.stringify(curStation)])
 
     return (
         <View>
-            {curStation.stationData ? <><Image style={{height: 200, width: 200}} source={{uri: curStation.stationData[date1][dir].fileData}} />
+            {Object.keys(curStation.stationData).length ? <>
+            <Image style={{height: 200, width: 200}} source={{uri: curStation.stationData[date1][dir].fileData}} />
             <DropDownPicker
                 open={dropdown1}
                 value={date1}
@@ -47,7 +47,8 @@ const Gallery = () => {
                 onSelectItem={(item) => setDate2(item.value)}
 
                 theme="DARK"
-            /></> : null}
+            />
+            </> : null}
             <Button onPress={() => setDir("N")} title="NORTH" />
             <Button onPress={() => setDir("S")} title="SOUTH" />
             <Button onPress={() => setDir("W")} title="WEST" />

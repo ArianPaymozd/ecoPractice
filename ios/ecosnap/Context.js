@@ -49,7 +49,7 @@ export function ContextProvider({ children }) {
   REACT_APP_ECOSPHERE_FRONT="https://ecoanalytics.org/dashboard"
   REACT_APP_ECOSNAP_PROXY="https://ecoanalytics.org/ecosnap/api"
 
-  const getStations = async (renew = false) => {
+  const getStations = async (renew = false, passedStationID = stationID) => {
     let data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, { 
         method: 'POST',
         headers: {
@@ -113,8 +113,9 @@ export function ContextProvider({ children }) {
     setFeatureCollection(features)
     setStationData(projObj)
     setImages(images)
-    if (stationID.length > 0) {
-      const cur = projObj.filter(station => station.stationID === stationID)[0]
+    if (passedStationID.length > 0) {
+      const cur = projObj.filter(station => station.stationID === passedStationID)[0]
+      console.log(cur)
       setCurStation(cur)
       setDate1(Object.keys(cur.stationData)[0])
       setDate2(Object.keys(cur.stationData)[0])
