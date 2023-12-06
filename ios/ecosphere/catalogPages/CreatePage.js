@@ -355,7 +355,7 @@ const CreatePage = () => {
                 <TextInput 
                   placeholder="Folder Name" 
                   style={{...styles.inputBox, ...styles.inputText}} 
-                  value={newName} 
+                  value={newFolder} 
                   onChangeText={setNewFolder}
                   placeholderTextColor={styles.placeholderInputText.color}
                   placeholderStyle={styles.placeholderInputText.fontFamily}
