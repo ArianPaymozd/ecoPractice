@@ -67,9 +67,9 @@ export const handleCreateStation = async (stationName, projectID, setShowCreateP
       .map(() => Math.floor(Math.random() * 16).toString(16))
       .join('');
     await createStation(projectID, ID,  stationName, projectName)
-    setShowCreatePage("");
+    //setShowCreatePage("");
     getProjectStations(projectID)
-    setSelectedApp('ecosphere')
+    setSelectedApp('ecosnap')
 }
 
 

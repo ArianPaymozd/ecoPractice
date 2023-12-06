@@ -13,6 +13,8 @@ import EcoRow from '../assets/icons/EcoRow.svg';
 import EcoGrid from '../assets/icons/EcoGrid.svg';
 import EcoSearch from '../assets/icons/EcoSearch.svg';
 import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
+import EcoMore from '../assets/icons/EcoMore.svg';
+import EcoBack from '../assets/icons/EcoBack.svg';
 
 const Projects = () => {
     const {
@@ -29,7 +31,10 @@ const Projects = () => {
       selectedApp,
       setSelectedApp,
       searching, 
-      setSearching
+      setSearching,
+      isModalVisible,
+      setIsModalVisible, 
+      setModalProjectID
     } = useGlobalState();
     const {projectID, setProjectID} = useUniversalState()
   
@@ -219,18 +224,21 @@ const Projects = () => {
       }
       const group = sortedProjects[idx]
       const expandable = []
-      const projectHeight = 150
-      const projectWidth = listView ? deviceWidth - 10 : (deviceWidth / 2) - 10
+      const projectHeight = listView ? 116 : 154
+      const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 28
+      const projectVerticalMargin = listView ? 8 : 10
+      const projectTotalVerticalMargin = projectVerticalMargin * 2
+
       group.forEach((project, idx) => {
         expandable.push(
-          <View key={project.projectID} style={{ margin: 5, height: projectHeight, width: projectWidth}}>
+          <View key={project.projectID} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
             <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
           </View>
         )
       })
       const label = group[0][sortMap[sortState]]
       result.push(
-        <View  key={sortState === "name" ? label.toUpperCase() : label} style={{ margin: 5, marginVertical: 10}}>
+        <View  key={sortState === "name" ? label.toUpperCase() : label} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12}}>
           <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? label.toUpperCase() : label}</Text>
           {expandable.length > 10 ? <Button onPress={() => {
             setExpantionMap(prev => ({
@@ -242,9 +250,9 @@ const Projects = () => {
         </View>
       )
       console.log(expandable.length)
-      const expandedHeight = listView ? (projectHeight + 10) * expandable.length  : (projectHeight + 10) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1)
-      const collapsedHeight = listView ? (projectHeight + 10) * 10  : (projectHeight + 10) * 5
-      result.push(<View style={{ overflow: "hidden", marginBottom: 5, height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight, flexWrap: "wrap", flexDirection: "row"}}>{expandable}</View>)
+      const expandedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * expandable.length  : (projectHeight + projectTotalVerticalMargin) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1)
+      const collapsedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * 10  : (projectHeight + projectTotalVerticalMargin) * 5
+      result.push(<View style={{ overflow: "hidden", marginBottom: 28, height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight, flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>{expandable}</View>)
     }
     setRenderedProjects(result)
   }
@@ -295,7 +303,7 @@ const Projects = () => {
 
 
   const projectPage = (
-    <View>
+    <>
       <View style={{...gridArea(844, 9, [76, 1, 118, 8])}}>
         <Text style={{...styles.headerText}}>Projects</Text>
       </View>
@@ -346,9 +354,8 @@ const Projects = () => {
       
 
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
-
-      
-      <ScrollView style={{height: deviceHeight - 450, marginTop: 200}}>
+    <View>
+      <ScrollView style={{height: deviceHeight -350, position: "absolute", top: 180}}>
         {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
           {renderedProjects}
@@ -362,30 +369,46 @@ const Projects = () => {
         </View> */}
 
       </ScrollView>
+
     </View>
+      
+    </>
   )
 
 
 
   const appPage = (
-    <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
-      <View style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "blue"}}>
-        <Text>ecoScan</Text>
-        <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
-        <Button title={`Assets ${filteredAAs.length}`} onPress={() => setSelectedApp("ecoscan")}/>
+    <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: styles.backgroundC}}>
+      <View style={{...gridArea(844, 9, [87, 1, 108, 8]), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+        <TouchableOpacity onPress={() => {setProjectID('')}}>
+          <EcoBack />
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => {setIsModalVisible(!isModalVisible); setModalProjectID(projectID)}}>
+          <EcoMore />
+        </TouchableOpacity>
       </View>
-      <View style={{...gridArea(40, 9, [5, 5, 10, 8]), backgroundColor: "purple"}}>
-        <Text>ecoSnap</Text>
-        <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecosnap")}}/>
-        <Button title={`Assets ${filteredStations.length}`} onPress={() => setSelectedApp("ecosnap")}/>
+      <View style={{...gridArea(844, 9, [140, 1, 173, 8])}}>
+        <Text style={{...styles.header2}}>test</Text>
       </View>
-      <View style={{...gridArea(40, 9, [11, 1, 16, 4]), backgroundColor: "yellow"}}>
+      <View style={{...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between'}}>
+        <View style={{backgroundColor: "#A9C7E1"}}>
+          <View>
+            <Text>ecoScan</Text>
+            <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
+          </View>
+          <Button title={`Assets ${filteredAAs.length}`} onPress={() => setSelectedApp("ecoscan")}/>
+        </View>
+        <View style={{backgroundColor: "#BFACE4"}}>
+          <Text>ecoSnap</Text>
+          <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecosnap")}}/>
+          <Button title={`Assets ${filteredStations.length}`} onPress={() => setSelectedApp("ecosnap")}/>
+        </View>
+      </View>
+      <View style={{...gridArea(40, 9, [11, 1, 16, 4]), backgroundColor: "#DCC38C"}}>
         <Text>ecoDocs</Text>
         <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
         <Button title={`Assets ${filteredAAs.length}`}/>
       </View>
-
-      <Button title="Back" onPress={() => setProjectID("")} />
     </View>
   )
 
@@ -407,7 +430,7 @@ const Projects = () => {
         )
       default :
         return (
-          <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
+          <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'purple', zIndex: 50 }} >
           </View>
         )
 
@@ -463,6 +486,16 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontFamily: 'Poppins-SemiBold'
   },
+  header2: {
+    color: '#F1F1F1',
+    fontSize: 22,
+    fontFamily: 'Poppins-SemiBold'
+  },
+  appName: {
+    color: '#1e1e1e',
+    fontSize: 16,
+    fontFamily: 'Poppins-SemiBold'
+  },
   assetButtonContainer: {
     display: "flex",
     flexDirection: "row"
@@ -515,6 +548,9 @@ const styles = StyleSheet.create({
     borderRightColor: '#696969', 
     borderBottomColor: '#696969',
     borderWidth: 1
+  },
+  backgroundC: {
+    backgroundColor: '#1e1e1e',
   }
   
 });
