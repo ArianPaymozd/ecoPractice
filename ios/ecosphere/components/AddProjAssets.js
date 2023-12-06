@@ -58,7 +58,7 @@ const AddProjAssets = (props) => {
             <TouchableOpacity style={{...styles.backButton}}  onPress={() => {setProjectID(''); setShowAddAssetState(""); setShowCreatePage(prev => !prev)}}>
                 <Text style={{...styles.buttonText}}>Cancel</Text>
               </TouchableOpacity>
-            <TouchableOpacity onPress={() => handleCreate()} style={{...styles.createButton}}>
+            <TouchableOpacity onPress={() => {handleCreate(); setShowAddAssetState(""); setShowCreatePage(prev => !prev)}} style={{...styles.createButton}}>
               <Text style={{...styles.buttonText}}>Create</Text>
             </TouchableOpacity>
           </View>

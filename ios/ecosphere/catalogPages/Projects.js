@@ -368,7 +368,7 @@ const Projects = () => {
 
 
   const appPage = (
-    <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
+    <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: styles.backgroundC}}>
       <View style={{flexDirection: 'row', marginTop: 40, justifyContent: 'space-between', alignItems: 'center'}}>
         <Button title="Back" onPress={() => {setProjectID('')}} />
         <Button title="More" onPress={() => {setIsModalVisible(!isModalVisible); setModalProjectID(projectID)}} />
@@ -412,7 +412,7 @@ const Projects = () => {
         )
       default :
         return (
-          <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
+          <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'purple', zIndex: 50 }} >
           </View>
         )
 
@@ -520,6 +520,9 @@ const styles = StyleSheet.create({
     borderRightColor: '#696969', 
     borderBottomColor: '#696969',
     borderWidth: 1
+  },
+  backgroundC: {
+    backgroundColor: '#1e1e1e',
   }
   
 });
