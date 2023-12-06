@@ -3,7 +3,7 @@ import MapView, { Marker } from "react-native-maps"
 import { useUniversalState } from '../Context';
 import { useGlobalState } from './Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Button, Text, View } from 'react-native';
+import { Button, ScrollView, Text, View } from 'react-native';
 import GreyPin from "./pin-grey.svg"
 import RedPin from "./pin-red.svg"
 import {gridArea} from "./layoutHelpers"
@@ -11,27 +11,34 @@ REACT_APP_ECOSNAP_PROXY="https://ecoanalytics.org/ecosnap/api"
 
 
 const MapComponent = (props) => {
-  const {curStation, stationData, getStations, setLeaving, setOmnibarSelectionState} = useGlobalState()
+  const {curStation, setStationData, stationData, getStations, setLeaving, setOmnibarSelectionState} = useGlobalState()
   const {deviceHeight, deviceWIdth, setStationID} = useUniversalState()
   const [initialLocation, setInitialLocation] = useState([])
   const [showFavorites, setShowFavorites] = useState(false)
   const [newLocation, setNewLocation] = useState([])
   const [selectedStation, setSelectedStation] = useState(null)
   const [relocating, setRelocating] = useState(false)
+  const [moved, setMoved] = useState(false)
+  const [oldLocation ,setOldLocation] = useState([])
+  const [unplaced ,setUnplaced] = useState([])
+  const [placed, setPlaced] = useState([])
+  const [showSelectionPopUp, setShowSelectionPopUp] = useState(false)
   const mapRef = useRef(null)
 
-  // useEffect(() => {
-  //   const coords = []
-  //   for (const station of stationData) {
-  //     if (station.coordinates.length === 2) {
-  //       coords.push(station.coordinates.reverse())
-  //     }
-  //   }
-  //   console.log(coords)
-  //   if (mapRef !== null) mapRef.current.onMapReady(() => {
-  //     console.log("ready")
-  //   })
-  // }, [JSON.stringify(mapRef)])
+  useEffect(() => {
+    const placed = []
+    const unplaced = []
+    for (const station of stationData) {
+      if (!station.coordinates.length || station.unplaced) {
+        station.unplaced = true
+        unplaced.push(station)
+      } else {
+        placed.push(station)
+      }
+    }
+    setPlaced(placed)
+    setUnplaced(unplaced)
+  }, [JSON.stringify(stationData)])
 
   const zoomToStations = () => {
     const coords = []
@@ -52,8 +59,15 @@ const MapComponent = (props) => {
 
   }
 
-  const relocateStation = async ({latitude, longitude, stationID}) => {
-    console.log([longitude, latitude])
+  const selectUnplacedMarker = (station) => {
+    setNewLocation(initialLocation)
+    setSelectedStation(station)
+    setRelocating(false);
+    setShowSelectionPopUp(false)
+  }
+
+  const relocateStation = async (stationID) => {
+    const coords = stationData.filter(station => stationID === station.stationID)[0].coordinates
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
       method: "POST",
       headers: {
@@ -61,16 +75,18 @@ const MapComponent = (props) => {
         'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       },
       body: JSON.stringify({
-        coordinates: [longitude, latitude],
+        coordinates: coords,
         stationID: stationID,
       }),
     })
+    setMoved(false)
     await getStations()
   }
   return (
     <>
       <MapView
         ref={ref => mapRef.current = ref}
+        onLongPress={() => {setShowSelectionPopUp(false); setNewLocation([]); setSelectedStation(null); setStationID(""); setMoved(false)}}
         style={{height: deviceHeight, width: deviceWIdth}}
         onRegionChangeComplete={(region) => {
           if (initialLocation.length) return
@@ -84,30 +100,58 @@ const MapComponent = (props) => {
         // longitudeDelta: 0.0421,
         // }}
       >
-        {stationData.map((station, idx) => {
-          if (showFavorites && !station.favorite) return
+        {placed.map((station, idx) => {
+          if ((showFavorites && !station.favorite)) return
           if (station.coordinates.length) return <Marker
-            onSelect={() => {setNewLocation(station.coordinates); setSelectedStation(station); setStationID(station.stationID); setRelocating(false)}}
-            onDeselect={() => {setNewLocation([]); setSelectedStation(null); setStationID("")}}
-            onDrag={(e) => {[e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude]}}
-            key={idx}
-            coordinate={{ latitude: station.coordinates[1], longitude: station.coordinates[0] }}
-            title={station.stationName}
-            draggable={selectedStation !== null && relocating && station.stationID === station.stationID}
-            pinColor={'red'}
-            // onDragEnd={(e) => relocateStation({stationID: station.stationID, ...e.nativeEvent.coordinate})}
-        />
+              onSelect={() => {setNewLocation(station.coordinates); setSelectedStation(station); setRelocating(false);}}
+              // onDeselect={() => {setNewLocation([]); setSelectedStation(null); setStationID(""); setMoved(false)}}
+              onDrag={(e) => {setNewLocation([e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude])}}
+              onDragEnd={(e) => {setMoved(true); setStationData(stationData.map(movedStation => {
+                if (movedStation.stationID === station.stationID) movedStation.coordinates = [e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude]
+                return movedStation
+              }))}}
+              onDragStart={(e) => {setOldLocation([e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude])}}
+              key={idx}
+              coordinate={{ latitude: station.coordinates[1], longitude: station.coordinates[0] }}
+              title={null}
+              draggable={selectedStation !== null && relocating && station.stationID === station.stationID}
+              // pinColor={'red'}
+              // onDragEnd={(e) => relocateStation({stationID: station.stationID, ...e.nativeEvent.coordinate})}
+            >
+              {selectedStation && selectedStation.stationID === station.stationID 
+              ? <Text style={{position: "absolute", top: -20, width: 100}}>
+                {station.stationName}
+              </Text>
+              : null}
+              <RedPin  width={selectedStation && selectedStation.stationID === station.stationID ? 30 : 15}/>
+            </Marker>
         })}
-        {stationData.map((station, idx) => {
-          if (showFavorites && !station.favorite) return
-          if (!station.coordinates.length) return <Marker
+        {unplaced.map((station, idx) => {
+          if (!selectedStation && idx !== 0 && !relocating) return
+          if (selectedStation && selectedStation.stationID !== station.stationID && relocating && selectedStation.unplaced) return
+          return <Marker
+            onPress={() => {setShowSelectionPopUp(true)}}
+            onSelect={() => null}
+            // onDeselect={() => {setShowSelectionPopUp(false); setNewLocation([]); setSelectedStation(null); setStationID(""); setMoved(false)}}
+            onDrag={(e) => {setNewLocation([e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude])}}
+            onDragEnd={(e) => {setMoved(true); setStationData(stationData.map(movedStation => {
+              if (movedStation.stationID === station.stationID) movedStation.coordinates = [e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude]
+              return movedStation
+            }))}}
+            onDragStart={() => {setOldLocation(initialLocation)}}
             key={idx}
-            coordinate={{ latitude: initialLocation[1], longitude: initialLocation[0] }}
-            title={station.stationName}
-            draggable
-            pinColor={'tan'}
-            onDragEnd={(e) => setNewLocation([e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude])}
-          />
+            coordinate={station.coordinates.length ? { latitude: station.coordinates[1], longitude: station.coordinates[0] } : { latitude: initialLocation[1], longitude: initialLocation[0] }}
+            title={null}
+            draggable={relocating}
+          >
+            {selectedStation && selectedStation.stationID === station.stationID 
+            ? <Text style={{position: "absolute", top: -20, width: 100}}>
+              {station.stationName}
+            </Text>
+            : null}
+            {idx === 0 && !selectedStation ?  <Text style={{position: "absolute", top: -20, width: 100}}>{unplaced.length}</Text> : null}
+            <GreyPin width={selectedStation && selectedStation.stationID === station.stationID ? 30 : 15} />
+          </Marker>
         })}
 
   {/* <Marker
@@ -117,7 +161,7 @@ const MapComponent = (props) => {
       </MapView>
       <View style={{...gridArea(844, 9, [0, 0, 150, 9]), backgroundColor: "black", flexDirection: 'row', alignItems: "center", justifyContent: "space-between"}}>
           <View style={{flexDirection: 'row', alignItems: "space-between"}}>
-            <Button onPress={() => setLeaving(true)} title="leave" />
+            <Button onPress={() => {setLeaving(true); setStationID(selectedStation.stationID)}} title="leave" />
             <Text style={{color: "white"}}>Map</Text>
           </View>
           <Button title="show favorites" onPress={() => setShowFavorites(prev => !prev)} />
@@ -125,10 +169,48 @@ const MapComponent = (props) => {
       {selectedStation 
         ? <View style={{...gridArea(844, 9, [185, 7, 700, 9]), alignItems: "center", justifyContent: "space-between"}}>
             <View>
-              <Button onPress={() => setRelocating(true)} title={relocating ? "relocating" : "relocate"} />
+              <Button onPress={() => setRelocating(prev => !prev)} title={relocating ? "relocating" : "relocate"} />
               <Button onPress={() => {Object.keys(selectedStation.stationData).length ? setOmnibarSelectionState("gallery") : setOmnibarSelectionState("upload")}} title="photos" />
             </View>
               <Button onPress={() => zoomToStations()} title="center" />
+        </View>
+        : null
+      }
+      {newLocation.length
+      ? <View style={{...gridArea(844, 9, [200, 3, 215, 6]), backgroundColor: "gray", justifyContent: "center", alignItems: "center"}}>
+        <Text style={{color: "white"}}>{Math.abs(newLocation[1]).toFixed(4)}{newLocation[1] >= 0 ? "N" : "S"} {Math.abs(newLocation[0]).toFixed(4)}{newLocation[0] >= 0 ? "E" : "W"}</Text>
+      </View>
+      : null}
+      {moved
+        ? <View style={{...gridArea(844, 9, [700, 0, 770, 9]), flexDirection: "row", justifyContent: "center", alignItems: "center"}}>
+            <Button onPress={() => {setStationData(stationData.map(movedStation => {
+                if (movedStation.stationID === selectedStation.stationID) movedStation.coordinates = oldLocation
+                return movedStation
+              })); setMoved(false)}} title="Cancel" />
+            <Button onPress={() => relocateStation(selectedStation.stationID)} title="Confirm" />
+        </View>
+        : null
+      }
+      {showSelectionPopUp
+        ? <View style={{...gridArea(844, 9, [600, 0, 770, 9]), backgroundColor: "gray", justifyContent: "center", alignItems: "center"}}>
+          <Button onPress={() => setShowSelectionPopUp(false)} title="back" />
+          <Text>Location Needed ({unplaced.length})</Text>
+          <ScrollView>
+          {unplaced.map((station, idx) => {
+            return (
+              <View style={{width: 400, flexDirection: "row", justifyContent: "space-between"}}>
+                {Object.keys(station.stationData).length 
+                ? <Image style={{height: 200, width: 200}} source={{uri: station.stationData[Object.keys(station.stationData)[0]]["N"].fileData}} />
+                : <Text>No Images For This Station</Text>}
+                <View>
+                  <Text>{station.stationName}</Text>
+                  <Text>Location Required</Text>
+                  <Button onPress={() => selectUnplacedMarker(station)} title="select" />
+                </View>
+              </View>
+            )
+          })}
+          </ScrollView>
         </View>
         : null
       }
