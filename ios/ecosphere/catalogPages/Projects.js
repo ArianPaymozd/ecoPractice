@@ -15,6 +15,7 @@ import EcoSearch from '../assets/icons/EcoSearch.svg';
 import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
 import EcoMore from '../assets/icons/EcoMore.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
+import EcoAddAsset from '../assets/icons/EcoAddAsset.svg';
 
 const Projects = () => {
     const {
@@ -392,9 +393,10 @@ const Projects = () => {
       </View>
       <View style={{...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between'}}>
         <View style={{backgroundColor: "#A9C7E1"}}>
-          <View>
-            <Text>ecoScan</Text>
-            <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
+          <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+            <Text style={{...styles.appName}}>ecoScan</Text>
+            <TouchableOpacity onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}>
+            </TouchableOpacity>
           </View>
           <Button title={`Assets ${filteredAAs.length}`} onPress={() => setSelectedApp("ecoscan")}/>
         </View>
@@ -404,10 +406,12 @@ const Projects = () => {
           <Button title={`Assets ${filteredStations.length}`} onPress={() => setSelectedApp("ecosnap")}/>
         </View>
       </View>
-      <View style={{...gridArea(40, 9, [11, 1, 16, 4]), backgroundColor: "#DCC38C"}}>
-        <Text>ecoDocs</Text>
-        <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
-        <Button title={`Assets ${filteredAAs.length}`}/>
+      <View style={{...gridArea(844, 9, [355, 1, 473, 8])}}>
+        <View style={{backgroundColor: "#DCC38C"}}>
+          <Text>ecoDocs</Text>
+          <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
+          <Button title={`Assets ${filteredAAs.length}`}/>
+        </View>
       </View>
     </View>
   )
