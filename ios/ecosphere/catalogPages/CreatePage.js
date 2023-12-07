@@ -42,7 +42,8 @@ const CreatePage = () => {
     getOrgFolders,
     projects,
     populateCreatePage,
-    setPopulateCreatePage
+    setPopulateCreatePage,
+    folders
   } = useGlobalState();
   const {projectID, setProjectID, setBuffering} = useUniversalState()
   const [newName, setNewName] = useState("")
@@ -59,6 +60,8 @@ const CreatePage = () => {
   const [folderError, setFolderError] = useState("")
   const [projectSearch, setProjectSearch] = useState("")
   const [AAs, setAAs] = useState([])
+  const [openFolderDropdown, setOpenFolderDropdown] = useState(false)
+  const [selectedFolder, setSelectedFolder] = useState("")
 
   const [sortedProjects, setSortedProjects] = useState([])
   const [renderedProjects, setRenderedProjects] = useState([])
@@ -71,6 +74,10 @@ const CreatePage = () => {
       setShowAddAssetState(selectedApp)
     }
   }, [projectID])
+
+  useEffect(() => {
+    getOrgFolders(orgCode)
+  }, [])
 
   const closePage = () => {
     setPopulateCreatePage(false)
@@ -441,11 +448,27 @@ const CreatePage = () => {
                 />
               </View>
             </View>
+
+            <View ><DropDownPicker
+                style={{...styles.sortingDropdown}}
+                textStyle={{...styles.dropdownFont}}
+                open={openFolderDropdown}
+                value={selectedFolder}
+                items={folders.map(folder => {
+                  return {label: folder, value: folder, containerStyle: {...styles.dropdownExpanded}}
+                })}
+                setOpen={setOpenFolderDropdown}
+                // setValue={setSortState}
+                onSelectItem={(item) => setSelectedFolder(item.value)}
+
+                theme="DARK"
+              /> 
+            </View>
             <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 52}}>
               <TouchableOpacity style={{...styles.backButton}} onPress={() => setShowAddAssetState("")}>
                   <Text style={{...styles.buttonText}}>Back</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={{...styles.createButton}} onPress={() => {handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber); closePage()}}>
+              <TouchableOpacity style={{...styles.createButton}} onPress={() => {handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber, selectedFolder); closePage()}}>
                 <Text style={{...styles.buttonText}}>Create Project</Text>
               </TouchableOpacity>
             </View>

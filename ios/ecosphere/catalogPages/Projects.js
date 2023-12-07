@@ -331,7 +331,7 @@ const Projects = () => {
             onBlur={() => setSearchFocusState(false)}
             onFocus={() => setSearchFocusState(true)}
             placeholder="Search Project" 
-            placeholderTextColor={}
+            placeholderTextColor={"gray"}
             color='#f1f1f1'
             style={{...styles.searchBar}} 
             value={projectSearch} 

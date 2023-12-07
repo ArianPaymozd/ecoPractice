@@ -11,7 +11,7 @@ import { useUniversalState } from "../../Context";
 const Settings = () => {
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
     const {deviceHeight, deviceWidth, orgs, setOrgCode, setPageState} = useGlobalState()
-    const {userEmail, firstName, lastName} = useUniversalState()
+    const {userEmail, firstName, lastName, setProfilePicture} = useUniversalState()
     const [selectedSetting, setSelectedSetting] = useState("")
     const [password, setPassword] = useState("")
     const [confirmPassword, setConfirmPassword] = useState("")
@@ -21,6 +21,7 @@ const Settings = () => {
     const [hideConfirmPass, setHideConfirmPass] = useState(true)
     const [newFirstName, setNewFirstName] = useState("")
     const [newLastName, setNewLastName] = useState("")
+    const [newProfilePicture, setNewProfilePicture] = useState(null)
 
     useEffect(() => {
         setNewFirstName(firstName)
@@ -40,12 +41,7 @@ const Settings = () => {
           aspect: [4, 4],
           quality: 1,
         });
-    
-        await editProfilePicture(userEmail, result.assets[0])
-    
-        // if (!result.canceled) {
-        //   setImage(result.assets[0].uri);
-        // }
+        setNewProfilePicture(result.assets[0])
     };
 
     const handleUpdatePassword = async () => {
@@ -66,6 +62,7 @@ const Settings = () => {
 
 
     const handleUpdateUser = async () => {
+        console.log("ASDASD")
         await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update`, {
           method: 'POST',
           headers: {
@@ -78,6 +75,12 @@ const Settings = () => {
             lastName: newLastName
           }),
         })
+        if (newProfilePicture) {
+            const link = await editProfilePicture(userEmail, newProfilePicture)
+            console.log(link)
+            setProfilePicture(link)
+        }
+        setNewProfilePicture(null)
         setSelectedSetting("")
     }
 
@@ -130,7 +133,7 @@ const Settings = () => {
             return (
                 <View style={{position: 'absolute', bottom: 0, left: 0, height: deviceHeight * .8, width: deviceWidth, maxHeight: deviceHeight * .8, zIndex: 2, backgroundColor: "blue"}}>
                     <Text>Edit Profile</Text>
-                    <Image source={{ uri: `` }} style={{ width: 200, height: 200 }} />
+                    {newProfilePicture ? <Image source={{ uri: newProfilePicture.uri }} style={{ width: 200, height: 200 }} /> : null}
                     <Button title="Change Picture" onPress={() => handleDocumentSelection()} />
                     <TextInput
                         placeholder="First Name" 
@@ -142,7 +145,7 @@ const Settings = () => {
                         value={newLastName}
                         onChangeText={setNewLastName}
                     />
-                    <Button title="Cancel" onPress={() => setSelectedSetting("")} />
+                    <Button title="Cancel" onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}} />
                     <Button title="Save" onPress={() => handleUpdateUser()} />
 
                 </View>

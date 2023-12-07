@@ -1,16 +1,26 @@
 import AWS from 'aws-sdk';
+import { updateProfilePicture } from './fetchHelpers';
 
 
 const REACT_APP_ECOSCAN_REGION="us-east-1"
 const REACT_APP_ECOSCAN_BUCKET="ecoscantests"
+const REACT_APP_ECOSPHERE_BUCKET="ecospheretest"
 const REACT_APP_ECOSNAP_REGION="us-west-1"
-const REACT_APP_ACCESS_KEY_ID="AKIAR7SMBABKXYI76AEN"
-const REACT_APP_SECRET_ACCESS_KEY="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"
+const REACT_APP_ECOSPHERE_REGION="us-west-1"
+const REACT_APP_ACCESS_KEY_ID="AKIAR7SMBABK7YSCLHUX"
+const REACT_APP_SECRET_ACCESS_KEY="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"
 
 AWS.config.update({
     accessKeyId: REACT_APP_ACCESS_KEY_ID,
     secretAccessKey: REACT_APP_SECRET_ACCESS_KEY,
 });
+
+
+const fetchImageFromUri = async (uri) => {
+    const response = await fetch(uri);
+    const blob = await response.blob();
+    return blob;
+  };
 
 export const deleteFromAWS = async (bucket, region, projectID, subProjectID) => {
     AWS.config.update({ region: region });
@@ -50,9 +60,14 @@ const createPaths = (bucketName, pathString, projectID, aaID) => {
 };
 
 export const editProfilePicture = async (userEmail, file) => {
+    const myBucket = new AWS.S3({
+        params: { Bucket: REACT_APP_ECOSPHERE_BUCKET},
+        region: REACT_APP_ECOSPHERE_REGION,
+    })
+    const image = await fetchImageFromUri(file.uri)
     AWS.config.update({ region: REACT_APP_ECOSPHERE_REGION });
     const params = {
-      Body: file,
+      Body: image,
       Bucket: REACT_APP_ECOSPHERE_BUCKET,
       Key: `${userEmail}/profile/${file.name}`
     };
@@ -62,6 +77,12 @@ export const editProfilePicture = async (userEmail, file) => {
     })
     .promise()
     await upload
+
+    const signedParams = {Bucket: params.Bucket, Key: params.Key, Expires: 2628002};
+    const url = myBucket.getSignedUrl('getObject', signedParams);
+    const imageLink = url
+    await updateProfilePicture(userEmail, imageLink)
+    return imageLink
 }
   
 export const createPredefinedPathsOnAWs = (projectID, aaID) => {

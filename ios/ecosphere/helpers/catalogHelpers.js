@@ -21,8 +21,9 @@ export const handleSearch = (search, setFiltered, filtered, projects) => {
     }
   };
 
-export const handleCreateProject = async (newProjectName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber) => {
+export const handleCreateProject = async (newProjectName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber, folder) => {
     falsyObject.projectName = newProjectName
+    falsyObject.folder = folder
     falsyObject.projectID = [...Array(64)]
       .map(() => Math.floor(Math.random() * 16).toString(16))
       .join('');

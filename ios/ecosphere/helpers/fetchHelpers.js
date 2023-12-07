@@ -497,3 +497,17 @@ export const getFolders = async (orgCode) => {
   const folders = await foldersData.json()
   return folders
 }
+
+export const updateProfilePicture = async (userEmail, link) => {
+  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/profile-picture`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      userEmail: userEmail,
+      link: link
+    })
+  })
+}
