@@ -40,7 +40,9 @@ const CreatePage = () => {
     selectedApp,
     filtered,
     getOrgFolders,
-    projects
+    projects,
+    populateCreatePage,
+    setPopulateCreatePage
   } = useGlobalState();
   const {projectID, setProjectID, setBuffering} = useUniversalState()
   const [newName, setNewName] = useState("")
@@ -62,13 +64,21 @@ const CreatePage = () => {
   const [renderedProjects, setRenderedProjects] = useState([])
   const [expantionMap, setExpantionMap] = useState({})
   useEffect(() => {
-    if (projectID.length) {
+    if (projectID.length && populateCreatePage) {
       handleSelectedProject(projectID)
     }
-    if (selectedApp.length) {
+    if (selectedApp.length && populateCreatePage) {
       setShowAddAssetState(selectedApp)
     }
   }, [projectID])
+
+  const closePage = () => {
+    setPopulateCreatePage(false)
+    setCreatingFolder(false)
+    setShowAddAssetState("")
+    setSelectedProjectID("")
+    setShowCreatePage(false)
+  }
 
 
   const deviceHeight = Dimensions.get('window').height;
@@ -105,6 +115,7 @@ const CreatePage = () => {
     setFolderError("")
     setCreatingFolder(false)
   }
+
 
     
   const handleSort = async (sort) => {
@@ -245,7 +256,11 @@ const CreatePage = () => {
       group.forEach((project, idx) => {
         expandable.push(
           <View key={project.projectID} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
-            <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
+            <TouchableOpacity onPress={() => handleSelectedProject(project.projectID)}>
+              <View style={{pointerEvents: "none"}}>
+                <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
+              </View>
+            </TouchableOpacity>
           </View>
         )
       })
@@ -326,7 +341,7 @@ const CreatePage = () => {
               </View>
               </TouchableOpacity>
               {/* <Button title="Close" onPress={() => setShowCreatePage(false)} /> */}
-              <TouchableOpacity onPress={() => setShowCreatePage(prev => !prev)}>
+              <TouchableOpacity onPress={() => closePage()}>
                 {/* <Text style={{color: "white", fontSize: 20, height: 54}}>x</Text> */}
                 <View style={{height: 58, flexDirection: 'row', justifyContent: 'center'}}>
                   <View style={{width: 58, height: '100%', ...styles.closeCreatePageBtn}}>
@@ -342,7 +357,7 @@ const CreatePage = () => {
           <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
             <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 28}}>
               
-              <TouchableOpacity onPress={() => {setShowAddAssetState(""); setShowCreatePage(prev => !prev)}}>
+              <TouchableOpacity onPress={() => {closePage()}}>
                 <EcoCloseX />
               </TouchableOpacity>
               <View style={{marginLeft: 20}}>
@@ -380,7 +395,7 @@ const CreatePage = () => {
         <View style={{...gridArea(844, 9, [273, 0, 844, 9]), ...styles.slideUp}}>
           <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
             <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 28}}>
-              <TouchableOpacity onPress={() => {setShowAddAssetState(""); setShowCreatePage(prev => !prev)}}>
+              <TouchableOpacity onPress={() => {closePage()}}>
                 <EcoCloseX />
               </TouchableOpacity>
               <View style={{marginLeft: 20}}>
@@ -430,7 +445,7 @@ const CreatePage = () => {
               <TouchableOpacity style={{...styles.backButton}} onPress={() => setShowAddAssetState("")}>
                   <Text style={{...styles.buttonText}}>Back</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={{...styles.createButton}} onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber)}>
+              <TouchableOpacity style={{...styles.createButton}} onPress={() => {handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber); closePage()}}>
                 <Text style={{...styles.buttonText}}>Create Project</Text>
               </TouchableOpacity>
             </View>
@@ -491,7 +506,7 @@ const CreatePage = () => {
             </ScrollView>
 
             <View style={{flexDirection: 'row', justifyContent: 'space-between', marginBottom: 36}}>
-              <TouchableOpacity style={{...styles.closeButton}} onPress={() => {setShowAddAssetState(""); setShowCreatePage(prev => !prev)}}>
+              <TouchableOpacity style={{...styles.closeButton}} onPress={() => {closePage()}}>
                   <Text style={{...styles.buttonText}}>Cancel</Text>
               </TouchableOpacity>
             </View>
@@ -503,7 +518,7 @@ const CreatePage = () => {
         
         {selectedProjectID && selectingAsset && !showAddAssetState.length ?
           <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2}} >
-            <Button title="Back" onPress={() => {setSelectedProjectID(""); setProjectID('')}} />
+            <Button title="Back" onPress={() => {setSelectedProjectID("")}} />
             <TouchableOpacity onPress={() => setShowAddAssetState("ecoscan")} style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "#A9C7E1"}}>
               <Text>ecoScan</Text>
               <Text>Assets {AAs.length}</Text>
@@ -524,14 +539,16 @@ const CreatePage = () => {
         {showAddAssetState === 'ecosnap' ? 
           <AddProjAssets 
             app='ecosnap'
-            toggleHandler={setShowAddAssetState}
+            toggleHandler={closePage}
+            projectID={selectedProjectID}
           />
         : null}
         
         {showAddAssetState === 'ecoscan' ? 
           <AddProjAssets 
             app='ecoscan'
-            toggleHandler={setShowAddAssetState}
+            toggleHandler={closePage}
+            projectID={selectedProjectID}
           />
         : null}
       </>
