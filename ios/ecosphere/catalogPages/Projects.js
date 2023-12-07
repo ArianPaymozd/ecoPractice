@@ -46,6 +46,7 @@ const Projects = () => {
     const [renderedProjects, setRenderedProjects] = useState([])
     const [projectSearch, setProjectSearch] = useState("")
     const [expantionMap, setExpantionMap] = useState({})
+    const [searchFocusState, setSearchFocusState] = useState(true)
     const fuseOptions = {
       // isCaseSensitive: false,
       // includeScore: false,
@@ -321,13 +322,17 @@ const Projects = () => {
         </View>
       : null}
       {searching 
-      ? <View style={{...gridArea(844, 9, [60, 1, 100, 8]), flexDirection: 'row', alignItems:'center'}}>
+      ? <View style={{...gridArea(844, 9, [60, 1, 100, 8]), borderWidth: 1.25, borderColor: searchFocusState ? '#3886C7' : '#696969', flexDirection: 'row', alignItems:'center'}}>
           <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}}>
             <EcoSearchBackArrow />
           </Pressable>
           <TextInput 
             autoFocus={true}
+            onBlur={() => setSearchFocusState(false)}
+            onFocus={() => setSearchFocusState(true)}
             placeholder="Search Project" 
+            placeholderTextColor={}
+            color='#f1f1f1'
             style={{...styles.searchBar}} 
             value={projectSearch} 
             onChangeText={handleProjectSearch} 
