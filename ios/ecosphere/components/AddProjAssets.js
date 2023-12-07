@@ -14,9 +14,9 @@ import EcoBack from '../assets/icons/EcoBack.svg';
 
 const AddProjAssets = (props) => {
   const [name, setName] = useState("")
-  const {app} = props
+  const {app, toggleHandler, projectID} = props
   const { getProjectStations, getProjectDocs, getProjectAAs, setSelectedApp, projects, setShowAddAssetState, setShowCreatePage} = useGlobalState()
-  const {projectID, setProjectID, setBuffering} = useUniversalState()
+  const { setProjectID, setBuffering} = useUniversalState()
 
   const handleCreate = async () => {
     switch (app) {
@@ -33,8 +33,8 @@ const AddProjAssets = (props) => {
         await handleCreateDoc(name, projectID, props.toggleHandler, getProjectDocs, setSelectedApp)
         break;
     }
-    setShowAddAssetState("")
-    setShowCreatePage(prev => !prev)
+    setProjectID(projectID)
+    toggleHandler()
   }
   return (
     <View style={{...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp}}>
@@ -60,10 +60,10 @@ const AddProjAssets = (props) => {
               />
             </View>
           <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 52}}>
-            <TouchableOpacity style={{...styles.backButton}}  onPress={() => {setProjectID(''); setShowAddAssetState(""); setShowCreatePage(prev => !prev)}}>
+            <TouchableOpacity style={{...styles.backButton}}  onPress={() => {toggleHandler()}}>
                 <Text style={{...styles.buttonText}}>Cancel</Text>
               </TouchableOpacity>
-            <TouchableOpacity onPress={() => {handleCreate() }} style={{...styles.createButton}}>
+            <TouchableOpacity onPress={() => {handleCreate()}} style={{...styles.createButton}}>
               <Text style={{...styles.buttonText}}>Create</Text>
             </TouchableOpacity>
           </View>

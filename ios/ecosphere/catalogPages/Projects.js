@@ -35,7 +35,8 @@ const Projects = () => {
       setSearching,
       isModalVisible,
       setIsModalVisible, 
-      setModalProjectID
+      setModalProjectID,
+      setPopulateCreatePage
     } = useGlobalState();
     const {projectID, setProjectID} = useUniversalState()
   
@@ -260,14 +261,14 @@ const Projects = () => {
 
 
   const renderAAs = () => {
+    
 
     return filteredAAs.map((aa, idx) => {
-      const rowStart = listView ? idx * 6 + idx + 6 : (Math.floor((idx) / 2) * 7) + Math.floor((idx) / 2) + 6
-      const colStart = idx % 2 === 0 ? 1 : 5
-      const rowEnd = listView ? rowStart + 6 : (Math.floor((idx) / 2) * 7 + 7) + Math.floor((idx) / 2) + 6
-      const colEnd = idx % 2 === 0 ? 4 : 8
+      const projectHeight = listView ? 116 : 154
+      const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 28
+      const projectVerticalMargin = listView ? 8 : 10
       return (
-        <View key={idx} style={{...gridArea(40, 9, [rowStart, listView ? 1 : colStart, rowEnd, listView ? 8 : colEnd])}}>
+        <View key={idx} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
           <SubProject key={idx} subProjectID={aa.aaID} idx={idx} subProjectName={aa.aaName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={aa.confinedState ? "Confined" : "Non-Confined"} date={aa.date} app="ecoscan" />
         </View>
       )
@@ -290,12 +291,11 @@ const Projects = () => {
           }
         }
       }
-      const rowStart = listView ? idx * 6 + idx + 6 : (Math.floor((idx) / 2) * 7) + Math.floor((idx) / 2) + 6
-      const colStart = idx % 2 === 0 ? 1 : 5
-      const rowEnd = listView ? rowStart + 6 : (Math.floor((idx) / 2) * 7 + 7) + Math.floor((idx) / 2) + 6
-      const colEnd = idx % 2 === 0 ? 4 : 8
+      const projectHeight = listView ? 116 : 154
+      const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 28
+      const projectVerticalMargin = listView ? 8 : 10
       return (
-        <View key={idx} style={{...gridArea(40, 9, [rowStart, listView ? 1 : colStart, rowEnd, listView ? 8 : colEnd])}}>
+        <View key={idx} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
           <SubProject key={idx} subProjectID={station.stationID} idx={idx} subProjectName={station.stationName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={`(${station.coordinates.length ? station.coordinates[0] : ''}), (${station.coordinates.length ? station.coordinates[1] : ''})`} date={displayDate} app="ecosnap" />
         </View>
       )
@@ -401,21 +401,21 @@ const Projects = () => {
         <View style={{backgroundColor: "#A9C7E1"}}>
           <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
             <Text style={{...styles.appName}}>ecoScan</Text>
-            <TouchableOpacity onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}>
+            <TouchableOpacity onPress={() => {setPopulateCreatePage(true); setShowCreatePage(true); setShowAddAssetState("ecoscan")}}>
             </TouchableOpacity>
           </View>
           <Button title={`Assets ${filteredAAs.length}`} onPress={() => setSelectedApp("ecoscan")}/>
         </View>
         <View style={{backgroundColor: "#BFACE4"}}>
           <Text>ecoSnap</Text>
-          <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecosnap")}}/>
+          <Button title="+" onPress={() => {setPopulateCreatePage(true); setShowCreatePage(true); setShowAddAssetState("ecosnap")}}/>
           <Button title={`Assets ${filteredStations.length}`} onPress={() => setSelectedApp("ecosnap")}/>
         </View>
       </View>
       <View style={{...gridArea(844, 9, [355, 1, 473, 8])}}>
         <View style={{backgroundColor: "#DCC38C"}}>
           <Text>ecoDocs</Text>
-          <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
+          <Button title="+" onPress={() => {setPopulateCreatePage(true); setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
           <Button title={`Assets ${filteredAAs.length}`}/>
         </View>
       </View>
@@ -427,7 +427,11 @@ const Projects = () => {
       case "ecoscan" :
         return (
           <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
-            {renderAAs()}
+            <ScrollView>
+              <View style={{ flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>
+                {renderAAs()}
+              </View>
+            </ScrollView>
             <Button title="Back" onPress={() => setSelectedApp("")} />
           </View>
         )
@@ -435,7 +439,11 @@ const Projects = () => {
         return (
           <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
           <Button title="Back" onPress={() => setSelectedApp("")} />
-            {renderStations()}
+            <ScrollView style={{height: deviceHeight -350, width: deviceWidth, position: 'absolute', top: 180}}>
+              <View style={{ flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>
+                {renderStations()}
+              </View>
+            </ScrollView>
           </View>
         )
       default :
