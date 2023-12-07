@@ -86,7 +86,7 @@ const LoginPage = (props) => {
           onChangeText={setUserEmail}
           placeholder="Email Address"
           value={userEmail}
-          style={styles.inputText}
+          style={{...styles.inputText, flex: 1}}
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={styles.placeInputText.fontFamily}
         />
@@ -97,7 +97,7 @@ const LoginPage = (props) => {
           placeholder="Password"
           secureTextEntry={hidePass}
           value={password}
-          style={styles.inputText}
+          style={{...styles.inputText, flex: 1}}
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={styles.placeInputText.fontFamily}
         />
@@ -141,8 +141,9 @@ const styles = StyleSheet.create({
   },
   inputText: {
     color: '#F1F1F1',
+    height: 33,
     fontSize: 14,
-    fontFamily: 'Poppins-Medium'
+    fontFamily: 'Poppins-Medium', 
   },
   placeInputText: {
     color: '#cccccc',

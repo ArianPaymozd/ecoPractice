@@ -16,6 +16,7 @@ import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
 import EcoMore from '../assets/icons/EcoMore.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
 import EcoAddAsset from '../assets/icons/EcoAddAsset.svg';
+import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 
 const Projects = () => {
     const {
@@ -307,7 +308,7 @@ const Projects = () => {
   const projectPage = (
     <>
       <View style={{...gridArea(844, 9, [76, 1, 118, 8])}}>
-        <Text style={{...styles.headerText}}>Projects</Text>
+        {!searching ? <Text style={{...styles.headerText}}>Projects</Text> : null}
       </View>
       {!searching 
       ? <View style={{...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 10}}>
@@ -322,8 +323,8 @@ const Projects = () => {
         </View>
       : null}
       {searching 
-      ? <View style={{...gridArea(844, 9, [60, 1, 100, 8]), borderWidth: 1.25, borderColor: searchFocusState ? '#3886C7' : '#696969', flexDirection: 'row', alignItems:'center'}}>
-          <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}}>
+      ? <View style={{...gridArea(844, 9, [68, 1, 112, 8]), ...styles.searchBarView, borderColor: searchFocusState ? '#3886C7' : '#696969', flexDirection: 'row', alignItems:'center'}}>
+          <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}} style={{...styles.searchButtonPadding}}>
             <EcoSearchBackArrow />
           </Pressable>
           <TextInput 
@@ -331,9 +332,9 @@ const Projects = () => {
             onBlur={() => setSearchFocusState(false)}
             onFocus={() => setSearchFocusState(true)}
             placeholder="Search Project" 
-            placeholderTextColor={}
-            color='#f1f1f1'
-            style={{...styles.searchBar}} 
+            placeholderTextColor={styles.searchBarPlaceholderText.color}
+            placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
+            style={{...styles.searchBar, ...styles.searchBarInputText}} 
             value={projectSearch} 
             onChangeText={handleProjectSearch} 
           />
@@ -367,7 +368,7 @@ const Projects = () => {
 
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
     <View>
-      <ScrollView style={{height: deviceHeight -350, position: "absolute", top: 180}}>
+      <ScrollView style={{height: deviceHeight - 300, position: "absolute", top: !searching ? 140 : 54}}>
         {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
           {renderedProjects}
@@ -403,13 +404,20 @@ const Projects = () => {
         <Text style={{...styles.header2}}>test</Text>
       </View>
       <View style={{...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between'}}>
-        <View style={{backgroundColor: "#A9C7E1"}}>
+        <View style={{backgroundColor: "#A9C7E1", borderRadius: 8, height: 118, width: (deviceWidth / 2) - 28, padding: 16}}>
           <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
             <Text style={{...styles.appName}}>ecoScan</Text>
             <TouchableOpacity onPress={() => {setPopulateCreatePage(true); setShowCreatePage(true); setShowAddAssetState("ecoscan")}}>
+              <View style={{...styles.addAssetButton}}>
+                <EcoAddAsset />
+              </View>
             </TouchableOpacity>
           </View>
-          <Button title={`Assets ${filteredAAs.length}`} onPress={() => setSelectedApp("ecoscan")}/>
+          <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+            <Button title={`Assets ${filteredAAs.length}`} onPress={() => setSelectedApp("ecoscan")}/>
+            <Text>Assets: {filteredAAs.length}</Text>
+            <EcoAppPageArrow />
+          </View>
         </View>
         <View style={{backgroundColor: "#BFACE4"}}>
           <Text>ecoSnap</Text>
@@ -442,12 +450,19 @@ const Projects = () => {
         )
       case "ecosnap":
         return (
-          <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
-          <Button title="Back" onPress={() => setSelectedApp("")} />
+          <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: styles.backgroundC, borderWidth: 1, borderColor: 'white' }} >
+            <View style={{...gridArea(844, 9, [87, 1, 108, 8]), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+              <TouchableOpacity onPress={() => setSelectedApp("")}>
+                <EcoBack />
+              </TouchableOpacity>
+            </View>
+            <View style={{...gridArea(844, 9, [150, 1, 171, 3]), borderWidth: 1, borderColor: 'white'}}>
+              <TouchableOpacity>
+                <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14}}>New Asset +</Text>
+              </TouchableOpacity>
+            </View>
             <ScrollView style={{height: deviceHeight -350, width: deviceWidth, position: 'absolute', top: 180}}>
-              <View style={{ flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>
-                {renderStations()}
-              </View>
+              {renderStations()}
             </ScrollView>
           </View>
         )
@@ -524,14 +539,30 @@ const styles = StyleSheet.create({
     flexDirection: "row"
   },
   searchBar: {
-    borderColor: '#3886C7', 
     backgroundColor: '#0D0D0D',
-    color: '#f1f1f1'
+    flex: 1,
+  },
+  searchBarView: {
+    borderRadius: 5, 
+    borderWidth: 1.35, 
+    paddingRight: 16,
+    backgroundColor: '#0D0D0D',
+  },
+  searchButtonPadding: {
+    paddingHorizontal: 16,
+    height: 40, 
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   page: {
     overflow: "auto",
     flex: .9,
     paddingTop: 40 ,
+  },
+  addAssetButton: {
+    padding: 9,
+    backgroundColor: '#f6f6f6',
+    borderRadius: 7,
   },
   mainNav: {
     position: "relative",
@@ -550,12 +581,21 @@ const styles = StyleSheet.create({
     backgroundColor: '#0d0d0d', 
     borderColor: '#696969', 
     paddingHorizontal: 16, 
-    borderWidth: 1
+
   },
   projectEntry: {
     borderRadius: 7,
   },
-
+  searchBarPlaceholderText: {
+    fontSize: 14,
+    fontFamily: 'Lato-Regular', 
+    color: '#7c7c7c'
+  },
+  searchBarInputText: {
+    fontSize: 14,
+    fontFamily: 'Lato-Regular', 
+    color: '#f1f1f1'
+  },
   dropdownFont: {
     fontSize: 14,
     fontFamily: 'Poppins-Regular', 
