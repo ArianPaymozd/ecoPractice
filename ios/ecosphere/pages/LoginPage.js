@@ -49,7 +49,7 @@ const LoginPage = (props) => {
       setBuffering(false)
       return
     }
-    if (showError) {
+    if (authData.auth && showError) {
       setBuffering(false)
       setErrorMessage(authData.message)
     } else {

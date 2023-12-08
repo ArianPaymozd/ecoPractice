@@ -16,6 +16,9 @@ const Settings = () => {
     const [password, setPassword] = useState("")
     const [confirmPassword, setConfirmPassword] = useState("")
     const [newPassword, setNewPassword] = useState("")
+    const [passwordMessage, setPasswordMessage] = useState("")
+    const [passwordError, setPasswordError] = useState(false)
+
     const [hideOldPass, setHideOldPass] = useState(true)
     const [hideNewPass, setHideNewPass] = useState(true)
     const [hideConfirmPass, setHideConfirmPass] = useState(true)
@@ -27,6 +30,16 @@ const Settings = () => {
         setNewFirstName(firstName)
         setNewLastName(lastName)
     }, [])
+
+    useEffect(() => {
+        let timer1 = setTimeout(() => {
+            setPasswordMessage("")
+            setPasswordError(false)
+        }, 2000);
+        return () => {
+          clearTimeout(timer1);
+        };
+    }, [passwordMessage])
 
     const handleLogout = async () => {
         await AsyncStorage.clear()
@@ -45,19 +58,34 @@ const Settings = () => {
     };
 
     const handleUpdatePassword = async () => {
-        if (newPassword !== confirmPassword) return
-        await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/password`, {
-          method: 'POST',
-          headers: {
-            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            userEmail,
-            password,
-            newPassword
-          }),
-        })
+        try {
+            if (newPassword !== confirmPassword) return
+            const newPass = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/password`, {
+            method: 'POST',
+            headers: {
+                'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                userEmail,
+                password,
+                newPassword
+            }),
+            })
+            if (!newPass.ok) {
+                const error = await newPass.json()
+                setPasswordError(true)
+                setPasswordMessage("An error has occured, please try again")
+            } else {
+                setPasswordError(false)
+                setPasswordMessage("Your password has been successfuly updated!")
+            }
+            setSelectedSetting("")
+        } catch (err) {
+            setPasswordError(true)
+            setPasswordMessage("An error has occured, please try again")
+            setSelectedSetting("")
+        }
     }
 
 
@@ -524,6 +552,11 @@ const Settings = () => {
                 </View>{
                 renderSetting()}
             </>
+            : null}
+            {passwordMessage.length 
+            ? <View style={{backgroundColor: passwordError ? "red" : "green"}}>
+                <Text style={{color: "white"}}>{passwordMessage}</Text>
+            </View>
             : null}
         </View>
     )
