@@ -7,6 +7,7 @@ import Fuse from "fuse.js"
 import Project from "../components/Project";
 import SubProject from "../components/SubProject"
 import Modal from "../components/Modal";
+import AppPageItem from "../components/AppPageItem";
 import { useUniversalState } from "../../Context";
 
 import EcoRow from '../assets/icons/EcoRow.svg';
@@ -404,21 +405,23 @@ const Projects = () => {
         <Text style={{...styles.header2}}>test</Text>
       </View>
       <View style={{...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between'}}>
-        <View style={{backgroundColor: "#A9C7E1", borderRadius: 8, height: 118, width: (deviceWidth / 2) - 28, padding: 16}}>
-          <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
-            <Text style={{...styles.appName}}>ecoScan</Text>
-            <TouchableOpacity onPress={() => {setPopulateCreatePage(true); setShowCreatePage(true); setShowAddAssetState("ecoscan")}}>
-              <View style={{...styles.addAssetButton}}>
-                <EcoAddAsset />
-              </View>
-            </TouchableOpacity>
+         {/* <TouchableOpacity onPress={() => setSelectedApp("ecoscan")}>
+          <View style={{backgroundColor: "#A9C7E1", borderRadius: 8, height: 118, width: (deviceWidth / 2) - 28, padding: 16}}>
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+              <Text style={{...styles.appName}}>ecoScan</Text>
+              <TouchableOpacity onPress={() => {setPopulateCreatePage(true); setShowCreatePage(true); setShowAddAssetState("ecoscan")}} style={{zIndex:5}}>
+                <View style={{...styles.addAssetButton}}>
+                  <EcoAddAsset />
+                </View>
+              </TouchableOpacity>
+            </View>
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 38}}>
+              <Text>Assets: {filteredAAs.length}</Text>
+              <EcoAppPageArrow />
+            </View>
           </View>
-          <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
-            <Button title={`Assets ${filteredAAs.length}`} onPress={() => setSelectedApp("ecoscan")}/>
-            <Text>Assets: {filteredAAs.length}</Text>
-            <EcoAppPageArrow />
-          </View>
-        </View>
+        </TouchableOpacity>  */}
+        <AppPageItem />
         <View style={{backgroundColor: "#BFACE4"}}>
           <Text>ecoSnap</Text>
           <Button title="+" onPress={() => {setPopulateCreatePage(true); setShowCreatePage(true); setShowAddAssetState("ecosnap")}}/>
@@ -450,7 +453,7 @@ const Projects = () => {
         )
       case "ecosnap":
         return (
-          <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: styles.backgroundC, borderWidth: 1, borderColor: 'white' }} >
+          <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: "gray", borderWidth: 1, borderColor: 'white' }} >
             <View style={{...gridArea(844, 9, [87, 1, 108, 8]), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
               <TouchableOpacity onPress={() => setSelectedApp("")}>
                 <EcoBack />
