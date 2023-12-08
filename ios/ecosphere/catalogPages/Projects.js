@@ -402,38 +402,29 @@ const Projects = () => {
         </TouchableOpacity>
       </View>
       <View style={{...gridArea(844, 9, [140, 1, 173, 8])}}>
-        <Text style={{...styles.header2}}>test</Text>
+        <Text style={{...styles.header2}}>{filtered.filter(project => project.projectID === projectID)[0].projectName}</Text>
       </View>
       <View style={{...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between'}}>
-         {/* <TouchableOpacity onPress={() => setSelectedApp("ecoscan")}>
-          <View style={{backgroundColor: "#A9C7E1", borderRadius: 8, height: 118, width: (deviceWidth / 2) - 28, padding: 16}}>
-            <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
-              <Text style={{...styles.appName}}>ecoScan</Text>
-              <TouchableOpacity onPress={() => {setPopulateCreatePage(true); setShowCreatePage(true); setShowAddAssetState("ecoscan")}} style={{zIndex:5}}>
-                <View style={{...styles.addAssetButton}}>
-                  <EcoAddAsset />
-                </View>
-              </TouchableOpacity>
-            </View>
-            <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 38}}>
-              <Text>Assets: {filteredAAs.length}</Text>
-              <EcoAppPageArrow />
-            </View>
-          </View>
-        </TouchableOpacity>  */}
-        <AppPageItem />
-        <View style={{backgroundColor: "#BFACE4"}}>
-          <Text>ecoSnap</Text>
-          <Button title="+" onPress={() => {setPopulateCreatePage(true); setShowCreatePage(true); setShowAddAssetState("ecosnap")}}/>
-          <Button title={`Assets ${filteredStations.length}`} onPress={() => setSelectedApp("ecosnap")}/>
-        </View>
+        <AppPageItem 
+          app='ecoscan'
+          appName='ecoScan'
+          assetObj={filteredAAs}
+          appColor='#A9C7E1'
+        />
+        <AppPageItem 
+          app='ecosnap'
+          appName='ecoSnap'
+          assetObj={filteredStations}
+          appColor='#BFACE4'
+        />
       </View>
-      <View style={{...gridArea(844, 9, [355, 1, 473, 8])}}>
-        <View style={{backgroundColor: "#DCC38C"}}>
-          <Text>ecoDocs</Text>
-          <Button title="+" onPress={() => {setPopulateCreatePage(true); setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
-          <Button title={`Assets ${filteredAAs.length}`}/>
-        </View>
+      <View style={{...gridArea(844, 9, [355, 1, 473, 8]), flexDirection: 'row', justifyContent: 'space-between', marginTop: 24}}>
+        <AppPageItem 
+          app='ecodocs'
+          appName='ecoDocs'
+          assetObj={filteredAAs}
+          appColor='#DCC38C'
+        />
       </View>
     </View>
   )

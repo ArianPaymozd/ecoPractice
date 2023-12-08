@@ -17,18 +17,18 @@ const AppPageItem = (props) => {
 
   return (
     <View>
-      <TouchableOpacity onPress={() => setSelectedApp("ecoscan")}>
-        <View style={{backgroundColor: "#A9C7E1", borderRadius: 8, height: 118, width: (deviceWidth / 2) - 28, padding: 16}}>
+      <TouchableOpacity onPress={() => setSelectedApp(props.app)}>
+        <View style={{backgroundColor: props.appColor, borderRadius: 8, height: 118, width: (deviceWidth / 2) - 28, padding: 16}}>
           <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
-            <Text style={{...styles.appName}}>ecoScan</Text>
-            <TouchableOpacity onPress={() => {setPopulateCreatePage(true); setShowCreatePage(true); setShowAddAssetState("ecoscan")}} style={{zIndex:5}}>
+            <Text style={{...styles.appName}}>{props.appName}</Text>
+            <TouchableOpacity onPress={() => {setPopulateCreatePage(true); setShowCreatePage(true); setShowAddAssetState(props.app)}} style={{zIndex:5}}>
               <View style={{...styles.addAssetButton}}>
                 <EcoAddAsset />
               </View>
             </TouchableOpacity>
           </View>
           <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 38}}>
-            <Text>Assets: {filteredAAs.length}</Text>
+            <Text>Assets: {props.assetObj.length}</Text>
             <EcoAppPageArrow />
           </View>
         </View>
