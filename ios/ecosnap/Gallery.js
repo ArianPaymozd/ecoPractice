@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react"
 import { useGlobalState } from "./Context"
-import { Button, Image, View } from "react-native"
+import { Button, Image, View, Text } from "react-native"
 import DropDownPicker from "react-native-dropdown-picker"
+import { gridArea } from "./layoutHelpers"
 
 const Gallery = () => {
     const [dir, setDir] = useState("N")
@@ -49,14 +50,23 @@ const Gallery = () => {
                 theme="DARK"
             />
             </> : null}
-            <Button onPress={() => setDir("N")} title="NORTH" />
-            <Button onPress={() => setDir("S")} title="SOUTH" />
-            <Button onPress={() => setDir("W")} title="WEST" />
-            <Button onPress={() => setDir("E")} title="EAST" />
-            <Button onPress={() => setDir("NE")} title="NORTH EAST" />
-            <Button onPress={() => setDir("NW")} title="NORTH WEST" />
-            <Button onPress={() => setDir("SW")} title="SOUTH WEST" />
-            <Button onPress={() => setDir("SE")} title="SOUTH EAST" />
+            <View style={{...gridArea(844, 9, [0, 0, 150, 9]), backgroundColor: "black"}}>
+                <View style={{flexDirection: 'row', alignItems: "space-between"}}>
+                    <Button onPress={() => {setLeaving(true)}} title="leave" />
+                    <Text style={{color: "white"}}>Gallery</Text>
+                </View>
+                <View style={{marginTop: 50}}>
+                    <Button title="show favorites" onPress={() => setShowFavorites(prev => !prev)} />
+                    <Button onPress={() => setDir("N")} title="NORTH" />
+                    <Button onPress={() => setDir("S")} title="SOUTH" />
+                    <Button onPress={() => setDir("W")} title="WEST" />
+                    <Button onPress={() => setDir("E")} title="EAST" />
+                    <Button onPress={() => setDir("NE")} title="NORTH EAST" />
+                    <Button onPress={() => setDir("NW")} title="NORTH WEST" />
+                    <Button onPress={() => setDir("SW")} title="SOUTH WEST" />
+                    <Button onPress={() => setDir("SE")} title="SOUTH EAST" />
+                </View>
+            </View>
         </View>
     )
 

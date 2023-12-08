@@ -58,7 +58,7 @@ const EAAnimation = (props) => {
 
   return (
     // <SvgCss xml={xml} width="100%" height="100%" />
-    <Svg viewBox="0 0 891.93 476.24">
+    <Svg width={props.width} height={props.height} viewBox="0 0 891.93 476.24">
       <Path
         d="M229.11,424.23c13.41,0,25.8,7.22,25.8,25.8s-12.39,25.8-25.8,25.8H0V74.37H229.11c13.41,0,25.8,7.23,25.8,25.8S242.52,126,229.11,126H51.6V249.3h75.85c13.42,0,25.8,7.22,25.8,25.8s-12.38,25.8-25.8,25.8H51.6V424.23Z"
         stroke="#93ddff"
