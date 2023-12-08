@@ -1,5 +1,5 @@
 import AWS from 'aws-sdk';
-import { updateProfilePicture } from './fetchHelpers';
+import { updateLogo, updateProfilePicture } from './fetchHelpers';
 
 
 const REACT_APP_ECOSCAN_REGION="us-east-1"
@@ -82,6 +82,33 @@ export const editProfilePicture = async (userEmail, file) => {
     const url = myBucket.getSignedUrl('getObject', signedParams);
     const imageLink = url
     await updateProfilePicture(userEmail, imageLink)
+    return imageLink
+}
+
+
+export const editLogo = async (orgCode, file) => {
+    const myBucket = new AWS.S3({
+        params: { Bucket: REACT_APP_ECOSPHERE_BUCKET},
+        region: REACT_APP_ECOSPHERE_REGION,
+    })
+    const image = await fetchImageFromUri(file.uri)
+    AWS.config.update({ region: REACT_APP_ECOSPHERE_REGION });
+    const params = {
+      Body: image,
+      Bucket: REACT_APP_ECOSPHERE_BUCKET,
+      Key: `${orgCode}/logo/${file.name}`
+    };
+    const upload = new AWS.S3({apiVersion: "2006-03-01"}).putObject(params)
+    .on('httpUploadProgress', (evt) => {
+      console.log(Math.round((evt.loaded / evt.total) * 100))
+    })
+    .promise()
+    await upload
+
+    const signedParams = {Bucket: params.Bucket, Key: params.Key, Expires: 2628002};
+    const url = myBucket.getSignedUrl('getObject', signedParams);
+    const imageLink = url
+    await updateLogo(orgCode, imageLink)
     return imageLink
 }
   

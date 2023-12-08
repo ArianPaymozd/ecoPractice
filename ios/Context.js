@@ -22,6 +22,8 @@ export function ContextProvider({ children }) {
   const [buffering, setBuffering] = useState(false);
   const [bufferProgress, setBufferProgress] = useState(0)
   const [profilePicture, setProfilePicture] = useState("")
+  const [logo, setLogo] = useState("")
+  
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -54,6 +56,8 @@ export function ContextProvider({ children }) {
         buffering,
         bufferProgress,
         profilePicture,
+        logo,
+        setLogo,
         setProfilePicture,
         setBufferProgress,
         setBuffering,
