@@ -31,7 +31,7 @@ const LoginPage = (props) => {
   const [resetingPassword, setResetingPassword] = useState(false)
   const [hidePass, setHidePass] = useState(true)
   const {setOrgCode, setOrgs, setPageState, hasRequest, accountDisabled, setHasRequest, setAccountDisabled} = useGlobalState()
-  const {userEmail, setUserEmail, setFirstName, setLastName, setAuthState, setBuffering} = useUniversalState()
+  const {userEmail, setUserEmail, setFirstName, setLastName, setAuthState, setBuffering, setProfilePicture} = useUniversalState()
 
   const handleLogin = async () => {
     await AsyncStorage.clear()
@@ -49,7 +49,7 @@ const LoginPage = (props) => {
       setBuffering(false)
       return
     }
-    if (showError) {
+    if (authData.auth && showError) {
       setBuffering(false)
       setErrorMessage(authData.message)
     } else {
@@ -59,6 +59,7 @@ const LoginPage = (props) => {
         setFirstName(authData.user.firstName)
         setLastName(authData.user.lastName)
         const {hasOrg, hasRequest} = await checkOrg(userEmail.toLowerCase(), setOrgCode, setOrgs, setHasRequest, true)
+        if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture)
         if (hasRequest) {
           setBuffering(false)
           return
