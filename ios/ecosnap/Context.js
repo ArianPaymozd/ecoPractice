@@ -28,6 +28,9 @@ export function ContextProvider({ children }) {
   const [map, setMap] = useState(true)
   const [images, setImages] = useState([])
   const [projectName, setProjectName] = useState("")
+  const [uploadProjectID, setUploadProjectID] = useState("")
+  const [selectUploadStation, setSelectUploadStation] = useState(true)
+  const [uploadState, setUploadState] = useState("")
   const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
   const [featureCollection, setFeatureCollection] = useState({
     'type': 'FeatureCollection',
@@ -150,6 +153,12 @@ export function ContextProvider({ children }) {
         deviceHeight,
         deviceWidth,
         leaving,
+        uploadState,
+        selectUploadStation,
+        uploadProjectID,
+        setUploadProjectID,
+        setSelectUploadStation,
+        setUploadState,
         setLeaving,
         setOmnibarSelectionState,
         setProjectName,

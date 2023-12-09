@@ -399,7 +399,7 @@ const CreatePage = () => {
       : null}
 
       {showAddAssetState === "ecosphere" ? 
-        <View style={{...gridArea(844, 9, [273, 0, 844, 9]), ...styles.slideUp}}>
+        <View style={{...gridArea(844, 9, [125, 0, 844, 9]), ...styles.slideUp}}>
           <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
             <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 28}}>
               <TouchableOpacity onPress={() => {closePage()}}>
@@ -449,20 +449,25 @@ const CreatePage = () => {
               </View>
             </View>
 
-            <View ><DropDownPicker
-                style={{...styles.sortingDropdown}}
-                textStyle={{...styles.dropdownFont}}
-                open={openFolderDropdown}
-                value={selectedFolder}
-                items={folders.map(folder => {
-                  return {label: folder, value: folder, containerStyle: {...styles.dropdownExpanded}}
-                })}
-                setOpen={setOpenFolderDropdown}
-                // setValue={setSortState}
-                onSelectItem={(item) => setSelectedFolder(item.value)}
+            <View style={{marginTop: 44}}>
+              <Text style={{...styles.inputText}}>Folder Location (Optional)</Text>
+              <View style={{marginTop: 12}}>
+              <DropDownPicker
+                  style={{...styles.sortingDropdown}}
+                  placeholder="Select a folder"
+                  textStyle={{...styles.dropdownFont}}
+                  open={openFolderDropdown}
+                  value={selectedFolder}
+                  items={folders.map(folder => {
+                    return {label: folder, value: folder, containerStyle: {...styles.dropdownExpanded}}
+                  })}
+                  setOpen={setOpenFolderDropdown}
+                  // setValue={setSortState}
+                  onSelectItem={(item) => setSelectedFolder(item.value)}
 
-                theme="DARK"
-              /> 
+                  theme="DARK"
+                /> 
+              </View>
             </View>
             <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 52}}>
               <TouchableOpacity style={{...styles.backButton}} onPress={() => setShowAddAssetState("")}>
