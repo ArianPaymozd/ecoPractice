@@ -7,7 +7,6 @@ import Ecosnap from './ecosnap';
 import { ContextProvider, useUniversalState } from './Context';
 import RenderApp from './RenderApp';
 import BufferScreen from './BufferScreen';
-import Opening from './ecosnap/Opening';
 
 export default function App() {
   const [fontLoaded, setFontLoaded] = useState(false);
@@ -34,7 +33,6 @@ export default function App() {
   return (
     <ContextProvider>
       <View style={styles.container}>
-        <Opening />
         <RenderApp />
         <BufferScreen />
         
