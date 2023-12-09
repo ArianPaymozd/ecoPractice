@@ -44,14 +44,17 @@ const LoginPage = (props) => {
     //   setShowError(true)
     //   setErrorMessage('Please Confirm Your Email')
     // }
+    console.log(authData)
+    if (authData === undefined) {
+      setBuffering(false)
+      setShowError(true)
+      setErrorMessage("Incorrect password")
+      return
+    }
     if (authData.user.disabled) {
       setAccountDisabled(true)
       setBuffering(false)
       return
-    }
-    if (authData.auth && showError) {
-      setBuffering(false)
-      setErrorMessage(authData.message)
     } else {
       setAuthState(authData.auth);
       if (authData.auth) {
