@@ -33,7 +33,7 @@ const myBucket = new AWS.S3({
 })
 
 const Upload = () => {
-  const {omnibarSelectionState, setOmnibarSelectionState, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation,  date1, setDate1, date2, setDate2, getStations, setCurStation} = useGlobalState()
+  const {omnibarSelectionState, setOmnibarSelectionState, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation,  date1, setDate1, date2, setDate2, getStations, setCurStation, setUploadState, uploadStat, selectUploadStation, setSelectUploadStation, uploadState, uploadProjectID, setUploadProjectID} = useGlobalState()
     const {projectName, projectID, setSelecting, deviceHeight, deviceWidth, orientation, setOrientation, stationID, setBuffering, setBufferProgress} = useUniversalState()
     const [deviceOrientation, setDeviceOrientation] = useState(null);
     const deviceOrientationRef = useRef(null)
@@ -42,7 +42,6 @@ const Upload = () => {
     const deviceBearingRef = useRef(null)
     const [assistedPhotos, setAssistedPhotos] = useState([])
     const [loading, setLoading] = useState(false)
-    const [uploadProjectID, setUploadProjectID] = useState("")
     const [clearing, setClearing] = useState(false)
     deviceBearingRef.current = deviceBearing
     const [location, setLocation] = useState({
@@ -113,6 +112,11 @@ const Upload = () => {
         return bearing
       }
     }
+    // useEffect(() => {
+    //   return () => {
+    //     setUploadProjectID("")
+    //   }
+    // })
 
     useEffect(() => {
       if (uploadState === "camera") {
@@ -130,7 +134,6 @@ const Upload = () => {
       }
     })
 
-    const [uploadState, setUploadState] = useState("")
     const stationObjectRef = useRef({})
     const imageObjectRef = useRef({
       'type': 'Feature',

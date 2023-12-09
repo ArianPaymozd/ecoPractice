@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Dimensions, Text, View } from 'react-native';
 import MainNav from './MainNav';
 import { useGlobalState } from './Context';
@@ -6,10 +6,20 @@ import Upload from './Upload';
 import Gallery from './Gallery';
 import MapComponent from './MapComponent';
 import Export from './Export';
+import Opening from './Opening';
+import { useUniversalState } from '../Context'
 
 function App() {
-  const {omnibarSelectionState, deviceHeight, deviceWidth} = useGlobalState()
-
+  const {stationID} = useUniversalState()
+  const {omnibarSelectionState, deviceHeight, deviceWidth, getStations, setOmnibarSelectionState} = useGlobalState()
+  const hasPictures = async () => {
+    const stations = await getStations(false, stationID)
+    const station = stations.filter(station => station.stationID === stationID)[0]
+    if (!Object.keys(station.stationData).length) setOmnibarSelectionState("open")
+  }
+  useEffect(() => {
+    hasPictures()
+  }, [])
   const render = () => {
     switch (omnibarSelectionState) {
       case "upload":
@@ -20,6 +30,8 @@ function App() {
         return <MapComponent />
       case "export":
         return <Export />
+      case "open":
+        return <Opening />
     }
   }
   return (
