@@ -34,7 +34,7 @@ export default function App() {
   return (
     <ContextProvider>
       <View style={styles.container}>
-        <Opening />
+        {/* <Opening /> */}
         <RenderApp />
         <BufferScreen />
         
