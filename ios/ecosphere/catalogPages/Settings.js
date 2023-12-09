@@ -7,11 +7,12 @@ import * as ImagePicker from 'expo-image-picker';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { editLogo, editProfilePicture } from "../helpers/awsHelpers";
 import { useUniversalState } from "../../Context";
+import { checkToken } from "../helpers/fetchHelpers";
 
 const Settings = () => {
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
     const {deviceHeight, deviceWidth, orgs, setOrgCode, setPageState, orgCode} = useGlobalState()
-    const {userEmail, firstName, lastName, setProfilePicture, setLogo} = useUniversalState()
+    const {userEmail, firstName, lastName, setProfilePicture, setLogo, logo, setFirstName, setLastName} = useUniversalState()
     const [selectedSetting, setSelectedSetting] = useState("")
     const [password, setPassword] = useState("")
     const [confirmPassword, setConfirmPassword] = useState("")
@@ -30,7 +31,7 @@ const Settings = () => {
     useEffect(() => {
         setNewFirstName(firstName)
         setNewLastName(lastName)
-    }, [])
+    }, [firstName, lastName])
 
     useEffect(() => {
         let timer1 = setTimeout(() => {
@@ -109,6 +110,14 @@ const Settings = () => {
     }
 
 
+    const getToken = async () => {
+        const tokenString = await AsyncStorage.getItem('token');
+        const userToken = JSON.parse(tokenString);
+        return userToken;
+    };
+
+
+
     const handleUpdateUser = async () => {
         console.log("ASDASD")
         await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update`, {
@@ -128,6 +137,10 @@ const Settings = () => {
             console.log(link)
             setProfilePicture(link)
         }
+        const token = await getToken()
+        const matchToken = await checkToken(token);
+        setFirstName(matchToken.user.firstName)
+        setLastName(matchToken.user.lastName)
         setNewProfilePicture(null)
         setSelectedSetting("")
     }
@@ -216,8 +229,9 @@ const Settings = () => {
                         <Text>Organization Logo</Text>
                         <Button title="Select 📑" onPress={() => handleLogoSelection()} />
 
+                        {!newLogo && logo.length ? <Image source={{ uri: logo }} style={{ width: 200, height: 200 }} /> : null}
                         {newLogo ? <Image source={{ uri: newLogo.uri }} style={{ width: 200, height: 200 }} /> : null}
-                        <Button title="Back" onPress={() => setSelectedSetting("")} />
+                        <Button title="Back" onPress={() => {setSelectedSetting(""); setNewLogo(null)}} />
                         {newLogo ? <Button title="save" onPress={() => handleUpdateLogo()}/> : null}
                     </View>
                 )
