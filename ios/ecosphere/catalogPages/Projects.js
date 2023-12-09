@@ -402,8 +402,7 @@ const Projects = () => {
         </TouchableOpacity>
       </View>
       <View style={{...gridArea(844, 9, [140, 1, 173, 8])}}>
-        {/* <Text style={{...styles.header2}}>{filtered.filter(project => project.projectID === projectID)[0].projectName}</Text> */}
-        <Text style={{...styles.header2}}>text</Text>
+        {projectID.length && filtered.length ? <Text style={{...styles.header2}}>{filtered.filter(project => project.projectID === projectID)[0].projectName}</Text> : null}
       </View>
       <View style={{...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between'}}>
         <AppPageItem 

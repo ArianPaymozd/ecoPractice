@@ -11,7 +11,7 @@ import EcoCloseX from '../assets/icons/EcoCloseX.svg';
 
 const Modal = ({ app = "ecosphere" }) => { 
     const { getOrgFolders, filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, getProjectAAs, getProjectStations, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible, folders} = useGlobalState()
-    const {setProjectID} = useUniversalState()
+    const {setProjectID, setLogo} = useUniversalState()
     const {userEmail} = useUniversalState()
    
     const [deleting, setDeleting] = useState(false)
@@ -41,15 +41,15 @@ const Modal = ({ app = "ecosphere" }) => {
 
   const handleMove = async () => {
     await moveProject(modalProjectID, selectedFolder)
-    await fillProjects(setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
+    await fillProjects(setLogo, setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
   }
 
 
   const handleFavoriteProject = async () => {
     switch (app) {
       case "ecosphere":
-        await favoriteProject(modalProjectID, !projects.filter(proj => proj.projectID === modalProjectID)[0].favorite)
-        await fillProjects(setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
+        await favoriteProject(setLogo, modalProjectID, !projects.filter(proj => proj.projectID === modalProjectID)[0].favorite)
+        await fillProjects(setLogo, setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
         break;
       case "ecoscan":
         await favoriteAA(modalProjectID, !projectAAs.filter(proj => proj.aaID === modalProjectID)[0].favorite)
@@ -68,7 +68,7 @@ const Modal = ({ app = "ecosphere" }) => {
         newProj = projects.filter(proj => proj.projectID === modalProjectID)[0]
         newProj.projectName = newName
         await editProject(modalProjectID, newProj)
-        await fillProjects(setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
+        await fillProjects(setLogo, setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
         break;
       case "ecoscan":
         await editAA(modalProjectID, newName)

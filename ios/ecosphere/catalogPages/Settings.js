@@ -5,13 +5,13 @@ import { gridArea } from "../../layoutHelpers";
 import { useEffect, useState } from "react";
 import * as ImagePicker from 'expo-image-picker';
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { editProfilePicture } from "../helpers/awsHelpers";
+import { editLogo, editProfilePicture } from "../helpers/awsHelpers";
 import { useUniversalState } from "../../Context";
 
 const Settings = () => {
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
-    const {deviceHeight, deviceWidth, orgs, setOrgCode, setPageState} = useGlobalState()
-    const {userEmail, firstName, lastName, setProfilePicture} = useUniversalState()
+    const {deviceHeight, deviceWidth, orgs, setOrgCode, setPageState, orgCode} = useGlobalState()
+    const {userEmail, firstName, lastName, setProfilePicture, setLogo} = useUniversalState()
     const [selectedSetting, setSelectedSetting] = useState("")
     const [password, setPassword] = useState("")
     const [confirmPassword, setConfirmPassword] = useState("")
@@ -25,6 +25,7 @@ const Settings = () => {
     const [newFirstName, setNewFirstName] = useState("")
     const [newLastName, setNewLastName] = useState("")
     const [newProfilePicture, setNewProfilePicture] = useState(null)
+    const [newLogo, setNewLogo] = useState(null)
 
     useEffect(() => {
         setNewFirstName(firstName)
@@ -49,12 +50,23 @@ const Settings = () => {
 
     const handleDocumentSelection = async () => {
         let result = await ImagePicker.launchImageLibraryAsync({
-          mediaTypes: ImagePicker.MediaTypeOptions.All,
+          mediaTypes: ImagePicker.MediaTypeOptions.Images,
           allowsEditing: true,
           aspect: [4, 4],
           quality: 1,
         });
         setNewProfilePicture(result.assets[0])
+    };
+
+
+    const handleLogoSelection = async () => {
+        let result = await ImagePicker.launchImageLibraryAsync({
+          mediaTypes: ImagePicker.MediaTypeOptions.Images,
+          allowsEditing: true,
+          aspect: [4, 4],
+          quality: 1,
+        });
+        setNewLogo(result.assets[0])
     };
 
     const handleUpdatePassword = async () => {
@@ -86,6 +98,14 @@ const Settings = () => {
             setPasswordMessage("An error has occured, please try again")
             setSelectedSetting("")
         }
+    }
+
+    const handleUpdateLogo = async () => {
+        const link = await editLogo(orgCode, newLogo)
+        console.log(link)
+        setLogo(link)
+        setNewLogo(null)
+        setSelectedSetting("")
     }
 
 
@@ -185,7 +205,7 @@ const Settings = () => {
                         <Button title="Back" onPress={() => setSelectedSetting("")} />
                         {orgs.map((org, idx) => {
                             return (
-                                <Button title={org.orgName} onPress={() => setOrgCode(org.orgCode)} key={idx} />
+                                <Button title={org.orgName} onPress={() => {setOrgCode(org.orgCode); if (org.logo) setLogo(org.logo)}} key={idx} />
                             )
                         })}
                     </View>
@@ -194,8 +214,11 @@ const Settings = () => {
                 return (
                     <View style={{position: 'absolute', bottom: 0, left: 0, height: deviceHeight * .8, width: deviceWidth, maxHeight: deviceHeight * .8, zIndex: 2, backgroundColor: "blue"}}>
                         <Text>Organization Logo</Text>
+                        <Button title="Select 📑" onPress={() => handleLogoSelection()} />
+
+                        {newLogo ? <Image source={{ uri: newLogo.uri }} style={{ width: 200, height: 200 }} /> : null}
                         <Button title="Back" onPress={() => setSelectedSetting("")} />
-                        <Button title="Select 📑" onPress={() => handleDocumentSelection()} />
+                        {newLogo ? <Button title="save" onPress={() => handleUpdateLogo()}/> : null}
                     </View>
                 )
             case "password" :

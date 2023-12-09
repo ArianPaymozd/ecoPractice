@@ -30,7 +30,7 @@ const Catalog = (props) => {
     getOrgFolders,
     searching
   } = useGlobalState();
-  const {userEmail, setProjectID} = useUniversalState()
+  const {userEmail, setProjectID, setLogo} = useUniversalState()
   const [showText, setShowText] = useState(false)
   const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
   const fuseOptions = {
@@ -77,7 +77,7 @@ const Catalog = (props) => {
   }
 
   const fillProjects = async() => {
-    await checkOrg(userEmail, setOrgCode, setOrgs)
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs)
     const projectsArr = await getProjects(orgCode)
     setProjects(projectsArr[0].projObj);
     setFiltered(projectsArr[0].projObj);

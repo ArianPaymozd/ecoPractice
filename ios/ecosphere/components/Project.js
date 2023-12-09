@@ -19,7 +19,7 @@ import EcoMore from '../assets/icons/EcoMore.svg';
 
 const Project = ({projectName, projectID, showProjectName = true, projObj, favorite}) => {
     const {projects, setProjects,setFiltered, orgCode, setOrgCode, setOrgs, setLicense, orgs, getProjectAAs, getProjectStations, isModalVisible, setIsModalVisible, setModalProjectID} = useGlobalState()
-    const { setProjectID, setBuffering} = useUniversalState()
+    const { setProjectID, setBuffering, setLogo} = useUniversalState()
     const {userEmail} = useUniversalState()
     const [editing, setEditing] = useState(false)
     const [newName, setNewName] = useState(projectName)
@@ -52,7 +52,7 @@ const Project = ({projectName, projectID, showProjectName = true, projObj, favor
     }
     const handleFavoriteProject = async () => {
       await favoriteProject(projectID, !favorite)
-      await fillProjects(setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
+      await fillProjects(setLogo, setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
     }
     return (
     <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
