@@ -15,7 +15,7 @@ import * as Device from 'expo-device';
 
 const LoadingScreen = (props) => {
   const { setPageState, setOrgCode, setOrgs,  accountDisabled, setHasRequest, setAccountDisabled } = useGlobalState();
-  const {setUserEmail, userEmail, setFirstName, setLastName, setAuthState} = useUniversalState()
+  const {setUserEmail, userEmail, setFirstName, setLastName, setAuthState, setProfilePicture, setLogo} = useUniversalState()
 
   const getToken = async () => {
     const tokenString = await AsyncStorage.getItem('token');
@@ -46,12 +46,14 @@ const LoadingScreen = (props) => {
       }, 2000);
     } else {
       setTimeout(async () => {
+
+        if (matchToken.user.profilePicture) setProfilePicture(matchToken.user.profilePicture)
         setUserEmail(matchToken.userEmail);
         setFirstName(matchToken.user.firstName)
         setLastName(matchToken.user.lastName)
         // await AsyncStorage.setItem('role', JSON.stringify(matchToken.role))
         setAuthState(true);
-        const {hasOrg, hasRequest} = await checkOrg(matchToken.userEmail.toLowerCase(), setOrgCode, setOrgs, setHasRequest, true)
+        const {hasOrg, hasRequest} = await checkOrg(setLogo, matchToken.userEmail.toLowerCase(), setOrgCode, setOrgs, setHasRequest, true)
         setTimeout(() => {
           if (!hasOrg) {
             setPageState(2)

@@ -31,7 +31,7 @@ const LoginPage = (props) => {
   const [resetingPassword, setResetingPassword] = useState(false)
   const [hidePass, setHidePass] = useState(true)
   const {setOrgCode, setOrgs, setPageState, hasRequest, accountDisabled, setHasRequest, setAccountDisabled} = useGlobalState()
-  const {userEmail, setUserEmail, setFirstName, setLastName, setAuthState, setBuffering} = useUniversalState()
+  const {userEmail, setUserEmail, setFirstName, setLastName, setAuthState, setBuffering, setProfilePicture, setLogo} = useUniversalState()
 
   const handleLogin = async () => {
     await AsyncStorage.clear()
@@ -44,21 +44,25 @@ const LoginPage = (props) => {
     //   setShowError(true)
     //   setErrorMessage('Please Confirm Your Email')
     // }
+    console.log(authData)
+    if (authData === undefined) {
+      setBuffering(false)
+      setShowError(true)
+      setErrorMessage("Incorrect password")
+      return
+    }
     if (authData.user.disabled) {
       setAccountDisabled(true)
       setBuffering(false)
       return
-    }
-    if (showError) {
-      setBuffering(false)
-      setErrorMessage(authData.message)
     } else {
       setAuthState(authData.auth);
       if (authData.auth) {
         await AsyncStorage.setItem('token', JSON.stringify(authData.token))
         setFirstName(authData.user.firstName)
         setLastName(authData.user.lastName)
-        const {hasOrg, hasRequest} = await checkOrg(userEmail.toLowerCase(), setOrgCode, setOrgs, setHasRequest, true)
+        const {hasOrg, hasRequest} = await checkOrg(setLogo, userEmail.toLowerCase(), setOrgCode, setOrgs, setHasRequest, true)
+        if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture)
         if (hasRequest) {
           setBuffering(false)
           return
@@ -86,7 +90,7 @@ const LoginPage = (props) => {
           onChangeText={setUserEmail}
           placeholder="Email Address"
           value={userEmail}
-          style={styles.inputText}
+          style={{...styles.inputText, flex: 1}}
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={styles.placeInputText.fontFamily}
         />
@@ -97,7 +101,7 @@ const LoginPage = (props) => {
           placeholder="Password"
           secureTextEntry={hidePass}
           value={password}
-          style={styles.inputText}
+          style={{...styles.inputText, flex: 1}}
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={styles.placeInputText.fontFamily}
         />
@@ -141,8 +145,9 @@ const styles = StyleSheet.create({
   },
   inputText: {
     color: '#F1F1F1',
+    height: 33,
     fontSize: 14,
-    fontFamily: 'Poppins-Medium'
+    fontFamily: 'Poppins-Medium', 
   },
   placeInputText: {
     color: '#cccccc',

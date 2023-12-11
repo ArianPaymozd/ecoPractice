@@ -40,9 +40,12 @@ const CreatePage = () => {
     selectedApp,
     filtered,
     getOrgFolders,
-    projects
+    projects,
+    populateCreatePage,
+    setPopulateCreatePage,
+    folders
   } = useGlobalState();
-  const {projectID, setProjectID} = useUniversalState()
+  const {projectID, setProjectID, setBuffering} = useUniversalState()
   const [newName, setNewName] = useState("")
   const [newFolder, setNewFolder] = useState("")
   const [openDropdown, setOpenDropdown] = useState(false)
@@ -57,18 +60,32 @@ const CreatePage = () => {
   const [folderError, setFolderError] = useState("")
   const [projectSearch, setProjectSearch] = useState("")
   const [AAs, setAAs] = useState([])
+  const [openFolderDropdown, setOpenFolderDropdown] = useState(false)
+  const [selectedFolder, setSelectedFolder] = useState("")
 
   const [sortedProjects, setSortedProjects] = useState([])
   const [renderedProjects, setRenderedProjects] = useState([])
   const [expantionMap, setExpantionMap] = useState({})
   useEffect(() => {
-    if (projectID.length) {
+    if (projectID.length && populateCreatePage) {
       handleSelectedProject(projectID)
     }
-    if (selectedApp.length) {
+    if (selectedApp.length && populateCreatePage) {
       setShowAddAssetState(selectedApp)
     }
   }, [projectID])
+
+  useEffect(() => {
+    getOrgFolders(orgCode)
+  }, [])
+
+  const closePage = () => {
+    setPopulateCreatePage(false)
+    setCreatingFolder(false)
+    setShowAddAssetState("")
+    setSelectedProjectID("")
+    setShowCreatePage(false)
+  }
 
 
   const deviceHeight = Dimensions.get('window').height;
@@ -87,9 +104,11 @@ const CreatePage = () => {
   }
 
   const handleSelectedProject = async (projectID) => {
+    setBuffering(true)
     setSelectedProjectID(projectID)
     await getProjectAAs(projectID)
     await getProjectStations(projectID)
+    setBuffering(false)
     // await getProjectDocs(projectID)
   }
 
@@ -103,6 +122,7 @@ const CreatePage = () => {
     setFolderError("")
     setCreatingFolder(false)
   }
+
 
     
   const handleSort = async (sort) => {
@@ -243,7 +263,11 @@ const CreatePage = () => {
       group.forEach((project, idx) => {
         expandable.push(
           <View key={project.projectID} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
-            <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
+            <TouchableOpacity onPress={() => handleSelectedProject(project.projectID)}>
+              <View style={{pointerEvents: "none"}}>
+                <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
+              </View>
+            </TouchableOpacity>
           </View>
         )
       })
@@ -324,7 +348,7 @@ const CreatePage = () => {
               </View>
               </TouchableOpacity>
               {/* <Button title="Close" onPress={() => setShowCreatePage(false)} /> */}
-              <TouchableOpacity onPress={() => setShowCreatePage(prev => !prev)}>
+              <TouchableOpacity onPress={() => closePage()}>
                 {/* <Text style={{color: "white", fontSize: 20, height: 54}}>x</Text> */}
                 <View style={{height: 58, flexDirection: 'row', justifyContent: 'center'}}>
                   <View style={{width: 58, height: '100%', ...styles.closeCreatePageBtn}}>
@@ -340,7 +364,7 @@ const CreatePage = () => {
           <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
             <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 28}}>
               
-              <TouchableOpacity onPress={() => {setShowAddAssetState(""); setShowCreatePage(prev => !prev)}}>
+              <TouchableOpacity onPress={() => {closePage()}}>
                 <EcoCloseX />
               </TouchableOpacity>
               <View style={{marginLeft: 20}}>
@@ -353,7 +377,7 @@ const CreatePage = () => {
                 <TextInput 
                   placeholder="Folder Name" 
                   style={{...styles.inputBox, ...styles.inputText}} 
-                  value={newName} 
+                  value={newFolder} 
                   onChangeText={setNewFolder}
                   placeholderTextColor={styles.placeholderInputText.color}
                   placeholderStyle={styles.placeholderInputText.fontFamily}
@@ -375,10 +399,10 @@ const CreatePage = () => {
       : null}
 
       {showAddAssetState === "ecosphere" ? 
-        <View style={{...gridArea(844, 9, [273, 0, 844, 9]), ...styles.slideUp}}>
+        <View style={{...gridArea(844, 9, [125, 0, 844, 9]), ...styles.slideUp}}>
           <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
             <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 28}}>
-              <TouchableOpacity onPress={() => {setShowAddAssetState(""); setShowCreatePage(prev => !prev)}}>
+              <TouchableOpacity onPress={() => {closePage()}}>
                 <EcoCloseX />
               </TouchableOpacity>
               <View style={{marginLeft: 20}}>
@@ -424,11 +448,32 @@ const CreatePage = () => {
                 />
               </View>
             </View>
+
+            <View style={{marginTop: 44}}>
+              <Text style={{...styles.inputText}}>Folder Location (Optional)</Text>
+              <View style={{marginTop: 12}}>
+              <DropDownPicker
+                  style={{...styles.sortingDropdown}}
+                  placeholder="Select a folder"
+                  textStyle={{...styles.dropdownFont}}
+                  open={openFolderDropdown}
+                  value={selectedFolder}
+                  items={folders.map(folder => {
+                    return {label: folder, value: folder, containerStyle: {...styles.dropdownExpanded}}
+                  })}
+                  setOpen={setOpenFolderDropdown}
+                  // setValue={setSortState}
+                  onSelectItem={(item) => setSelectedFolder(item.value)}
+
+                  theme="DARK"
+                /> 
+              </View>
+            </View>
             <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 52}}>
               <TouchableOpacity style={{...styles.backButton}} onPress={() => setShowAddAssetState("")}>
                   <Text style={{...styles.buttonText}}>Back</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={{...styles.createButton}} onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber)}>
+              <TouchableOpacity style={{...styles.createButton}} onPress={() => {handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber, selectedFolder); closePage()}}>
                 <Text style={{...styles.buttonText}}>Create Project</Text>
               </TouchableOpacity>
             </View>
@@ -489,7 +534,7 @@ const CreatePage = () => {
             </ScrollView>
 
             <View style={{flexDirection: 'row', justifyContent: 'space-between', marginBottom: 36}}>
-              <TouchableOpacity style={{...styles.closeButton}} onPress={() => {setShowAddAssetState(""); setShowCreatePage(prev => !prev)}}>
+              <TouchableOpacity style={{...styles.closeButton}} onPress={() => {closePage()}}>
                   <Text style={{...styles.buttonText}}>Cancel</Text>
               </TouchableOpacity>
             </View>
@@ -501,7 +546,7 @@ const CreatePage = () => {
         
         {selectedProjectID && selectingAsset && !showAddAssetState.length ?
           <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2}} >
-            <Button title="Back" onPress={() => {setSelectedProjectID(""); setProjectID('')}} />
+            <Button title="Back" onPress={() => {setSelectedProjectID("")}} />
             <TouchableOpacity onPress={() => setShowAddAssetState("ecoscan")} style={{...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: "#A9C7E1"}}>
               <Text>ecoScan</Text>
               <Text>Assets {AAs.length}</Text>
@@ -522,14 +567,16 @@ const CreatePage = () => {
         {showAddAssetState === 'ecosnap' ? 
           <AddProjAssets 
             app='ecosnap'
-            toggleHandler={setShowAddAssetState}
+            toggleHandler={closePage}
+            projectID={selectedProjectID}
           />
         : null}
         
         {showAddAssetState === 'ecoscan' ? 
           <AddProjAssets 
             app='ecoscan'
-            toggleHandler={setShowAddAssetState}
+            toggleHandler={closePage}
+            projectID={selectedProjectID}
           />
         : null}
       </>

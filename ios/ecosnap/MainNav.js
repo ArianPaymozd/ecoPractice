@@ -6,7 +6,7 @@ import { useUniversalState } from "../Context";
 
 
 const MainNav = () => {
-    const {setOmnibarSelectionState, leaving, setLeaving} = useGlobalState()
+    const {setOmnibarSelectionState, leaving, setLeaving, setUploadProjectID} = useGlobalState()
     const {setAppState, setProjectID} = useUniversalState()
 //   const {
 //     setShowCreatePage,
@@ -28,10 +28,10 @@ const MainNav = () => {
         : null
       }
       <View style={styles.mainNav}>
-        <Button title="Upload" onPress={() => setOmnibarSelectionState("upload")} />
-        <Button title="Gallery" onPress={() => setOmnibarSelectionState("gallery")}/>
-        <Button title="Map" onPress={() => setOmnibarSelectionState("map")}/>
-        <Button title="Export" onPress={() => setOmnibarSelectionState("export")}/>
+        <Button title="Upload" onPress={() => {setUploadProjectID(""); setOmnibarSelectionState("upload")}} />
+        <Button title="Gallery" onPress={() => {setUploadProjectID(""); setOmnibarSelectionState("gallery")}}/>
+        <Button title="Map" onPress={() => {setUploadProjectID(""); setOmnibarSelectionState("map")}}/>
+        <Button title="Export" onPress={() => {setUploadProjectID(""); setOmnibarSelectionState("export")}}/>
       </View>
     </>
   )

@@ -7,6 +7,7 @@ import Fuse from "fuse.js"
 import Project from "../components/Project";
 import SubProject from "../components/SubProject"
 import Modal from "../components/Modal";
+import AppPageItem from "../components/AppPageItem";
 import { useUniversalState } from "../../Context";
 
 import EcoRow from '../assets/icons/EcoRow.svg';
@@ -15,6 +16,8 @@ import EcoSearch from '../assets/icons/EcoSearch.svg';
 import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
 import EcoMore from '../assets/icons/EcoMore.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
+import EcoAddAsset from '../assets/icons/EcoAddAsset.svg';
+import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 
 const Projects = () => {
     const {
@@ -34,7 +37,8 @@ const Projects = () => {
       setSearching,
       isModalVisible,
       setIsModalVisible, 
-      setModalProjectID
+      setModalProjectID,
+      setPopulateCreatePage
     } = useGlobalState();
     const {projectID, setProjectID} = useUniversalState()
   
@@ -45,6 +49,7 @@ const Projects = () => {
     const [renderedProjects, setRenderedProjects] = useState([])
     const [projectSearch, setProjectSearch] = useState("")
     const [expantionMap, setExpantionMap] = useState({})
+    const [searchFocusState, setSearchFocusState] = useState(true)
     const fuseOptions = {
       // isCaseSensitive: false,
       // includeScore: false,
@@ -259,14 +264,14 @@ const Projects = () => {
 
 
   const renderAAs = () => {
+    
 
     return filteredAAs.map((aa, idx) => {
-      const rowStart = listView ? idx * 6 + idx + 6 : (Math.floor((idx) / 2) * 7) + Math.floor((idx) / 2) + 6
-      const colStart = idx % 2 === 0 ? 1 : 5
-      const rowEnd = listView ? rowStart + 6 : (Math.floor((idx) / 2) * 7 + 7) + Math.floor((idx) / 2) + 6
-      const colEnd = idx % 2 === 0 ? 4 : 8
+      const projectHeight = listView ? 116 : 154
+      const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 28
+      const projectVerticalMargin = listView ? 8 : 10
       return (
-        <View key={idx} style={{...gridArea(40, 9, [rowStart, listView ? 1 : colStart, rowEnd, listView ? 8 : colEnd])}}>
+        <View key={idx} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
           <SubProject key={idx} subProjectID={aa.aaID} idx={idx} subProjectName={aa.aaName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={aa.confinedState ? "Confined" : "Non-Confined"} date={aa.date} app="ecoscan" />
         </View>
       )
@@ -289,12 +294,11 @@ const Projects = () => {
           }
         }
       }
-      const rowStart = listView ? idx * 6 + idx + 6 : (Math.floor((idx) / 2) * 7) + Math.floor((idx) / 2) + 6
-      const colStart = idx % 2 === 0 ? 1 : 5
-      const rowEnd = listView ? rowStart + 6 : (Math.floor((idx) / 2) * 7 + 7) + Math.floor((idx) / 2) + 6
-      const colEnd = idx % 2 === 0 ? 4 : 8
+      const projectHeight = listView ? 116 : 154
+      const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 28
+      const projectVerticalMargin = listView ? 8 : 10
       return (
-        <View key={idx} style={{...gridArea(40, 9, [rowStart, listView ? 1 : colStart, rowEnd, listView ? 8 : colEnd])}}>
+        <View key={idx} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
           <SubProject key={idx} subProjectID={station.stationID} idx={idx} subProjectName={station.stationName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={`(${station.coordinates.length ? station.coordinates[0] : ''}), (${station.coordinates.length ? station.coordinates[1] : ''})`} date={displayDate} app="ecosnap" />
         </View>
       )
@@ -305,7 +309,7 @@ const Projects = () => {
   const projectPage = (
     <>
       <View style={{...gridArea(844, 9, [76, 1, 118, 8])}}>
-        <Text style={{...styles.headerText}}>Projects</Text>
+        {!searching ? <Text style={{...styles.headerText}}>Projects</Text> : null}
       </View>
       {!searching 
       ? <View style={{...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 10}}>
@@ -320,11 +324,21 @@ const Projects = () => {
         </View>
       : null}
       {searching 
-      ? <View>
-          <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}}>
+      ? <View style={{...gridArea(844, 9, [68, 1, 112, 8]), ...styles.searchBarView, borderColor: searchFocusState ? '#3886C7' : '#696969', flexDirection: 'row', alignItems:'center'}}>
+          <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}} style={{...styles.searchButtonPadding}}>
             <EcoSearchBackArrow />
           </Pressable>
-          <TextInput placeholder="Search Project" style={{borderWidth: 1}} value={projectSearch} onChangeText={handleProjectSearch} />
+          <TextInput 
+            autoFocus={true}
+            onBlur={() => setSearchFocusState(false)}
+            onFocus={() => setSearchFocusState(true)}
+            placeholder="Search Project" 
+            placeholderTextColor={styles.searchBarPlaceholderText.color}
+            placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
+            style={{...styles.searchBar, ...styles.searchBarInputText}} 
+            value={projectSearch} 
+            onChangeText={handleProjectSearch} 
+          />
         </View>
       : null}
       {/* <TextInput placeholder="Search AA" style={{borderWidth: 1}} value={aaSearch} onChangeText={handleAASearch} />
@@ -355,7 +369,7 @@ const Projects = () => {
 
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
     <View>
-      <ScrollView style={{height: deviceHeight -350, position: "absolute", top: 180}}>
+      <ScrollView style={{height: deviceHeight - 300, position: "absolute", top: !searching ? 140 : 54}}>
         {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
           {renderedProjects}
@@ -388,26 +402,29 @@ const Projects = () => {
         </TouchableOpacity>
       </View>
       <View style={{...gridArea(844, 9, [140, 1, 173, 8])}}>
-        <Text style={{...styles.header2}}>test</Text>
+        {projectID.length && filtered.length ? <Text style={{...styles.header2}}>{filtered.filter(project => project.projectID === projectID)[0].projectName}</Text> : null}
       </View>
       <View style={{...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between'}}>
-        <View style={{backgroundColor: "#A9C7E1"}}>
-          <View>
-            <Text>ecoScan</Text>
-            <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
-          </View>
-          <Button title={`Assets ${filteredAAs.length}`} onPress={() => setSelectedApp("ecoscan")}/>
-        </View>
-        <View style={{backgroundColor: "#BFACE4"}}>
-          <Text>ecoSnap</Text>
-          <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecosnap")}}/>
-          <Button title={`Assets ${filteredStations.length}`} onPress={() => setSelectedApp("ecosnap")}/>
-        </View>
+        <AppPageItem 
+          app='ecoscan'
+          appName='ecoScan'
+          assetObj={filteredAAs}
+          appColor='#A9C7E1'
+        />
+        <AppPageItem 
+          app='ecosnap'
+          appName='ecoSnap'
+          assetObj={filteredStations}
+          appColor='#BFACE4'
+        />
       </View>
-      <View style={{...gridArea(40, 9, [11, 1, 16, 4]), backgroundColor: "#DCC38C"}}>
-        <Text>ecoDocs</Text>
-        <Button title="+" onPress={() => {setShowCreatePage(true); setShowAddAssetState("ecoscan")}}/>
-        <Button title={`Assets ${filteredAAs.length}`}/>
+      <View style={{...gridArea(844, 9, [355, 1, 473, 8]), flexDirection: 'row', justifyContent: 'space-between', marginTop: 24}}>
+        <AppPageItem 
+          app='ecodocs'
+          appName='ecoDocs'
+          assetObj={filteredAAs}
+          appColor='#DCC38C'
+        />
       </View>
     </View>
   )
@@ -417,15 +434,30 @@ const Projects = () => {
       case "ecoscan" :
         return (
           <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
-            {renderAAs()}
+            <ScrollView>
+              <View style={{ flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>
+                {renderAAs()}
+              </View>
+            </ScrollView>
             <Button title="Back" onPress={() => setSelectedApp("")} />
           </View>
         )
       case "ecosnap":
         return (
-          <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
-          <Button title="Back" onPress={() => setSelectedApp("")} />
-            {renderStations()}
+          <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: "gray", borderWidth: 1, borderColor: 'white' }} >
+            <View style={{...gridArea(844, 9, [87, 1, 108, 8]), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+              <TouchableOpacity onPress={() => setSelectedApp("")}>
+                <EcoBack />
+              </TouchableOpacity>
+            </View>
+            <View style={{...gridArea(844, 9, [150, 1, 171, 3]), borderWidth: 1, borderColor: 'white'}}>
+              <TouchableOpacity>
+                <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14}}>New Asset +</Text>
+              </TouchableOpacity>
+            </View>
+            <ScrollView style={{height: deviceHeight -350, width: deviceWidth, position: 'absolute', top: 180}}>
+              {renderStations()}
+            </ScrollView>
           </View>
         )
       default :
@@ -500,10 +532,31 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row"
   },
+  searchBar: {
+    backgroundColor: '#0D0D0D',
+    flex: 1,
+  },
+  searchBarView: {
+    borderRadius: 5, 
+    borderWidth: 1.35, 
+    paddingRight: 16,
+    backgroundColor: '#0D0D0D',
+  },
+  searchButtonPadding: {
+    paddingHorizontal: 16,
+    height: 40, 
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   page: {
     overflow: "auto",
     flex: .9,
     paddingTop: 40 ,
+  },
+  addAssetButton: {
+    padding: 9,
+    backgroundColor: '#f6f6f6',
+    borderRadius: 7,
   },
   mainNav: {
     position: "relative",
@@ -522,12 +575,21 @@ const styles = StyleSheet.create({
     backgroundColor: '#0d0d0d', 
     borderColor: '#696969', 
     paddingHorizontal: 16, 
-    borderWidth: 1
+
   },
   projectEntry: {
     borderRadius: 7,
   },
-
+  searchBarPlaceholderText: {
+    fontSize: 14,
+    fontFamily: 'Lato-Regular', 
+    color: '#7c7c7c'
+  },
+  searchBarInputText: {
+    fontSize: 14,
+    fontFamily: 'Lato-Regular', 
+    color: '#f1f1f1'
+  },
   dropdownFont: {
     fontSize: 14,
     fontFamily: 'Poppins-Regular', 

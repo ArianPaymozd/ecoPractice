@@ -360,7 +360,7 @@ export const checkTrial = async (key) => {
 }
 
 
-  export const checkOrg = async (userEmail, setOrgCode, setOrgs, setHasRequest, returnHasRequest = false) => {
+  export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, returnHasRequest = false) => {
     const orgData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/org`, {
       method: 'POST',
       headers: {
@@ -379,6 +379,7 @@ export const checkTrial = async (key) => {
         return returnHasRequest ? {hasOrg: false, hasRequest: false} : false
     } else {
         setOrgCode(obj[0].orgCode)
+        if (obj[0].logo) setLogo(obj[0].logo)
         if (obj[0].customerID) await AsyncStorage.setItem('customerID', JSON.stringify(obj[0].customerID))
         return returnHasRequest ? {hasOrg: true, hasRequest: obj[0].transferRequests.length > 0} : true
     }
@@ -496,4 +497,33 @@ export const getFolders = async (orgCode) => {
   })
   const folders = await foldersData.json()
   return folders
+}
+
+export const updateProfilePicture = async (userEmail, link) => {
+  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/profile-picture`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      userEmail: userEmail,
+      link: link
+    })
+  })
+}
+
+
+export const updateLogo = async (orgCode, link) => {
+  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/logo`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      orgCode: orgCode,
+      link: link
+    })
+  })
 }

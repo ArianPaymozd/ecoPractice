@@ -11,8 +11,8 @@ REACT_APP_ECOSNAP_PROXY="https://ecoanalytics.org/ecosnap/api"
 
 
 const MapComponent = (props) => {
-  const {curStation, setStationData, stationData, getStations, setLeaving, setOmnibarSelectionState} = useGlobalState()
-  const {deviceHeight, deviceWIdth, setStationID} = useUniversalState()
+  const {curStation, setStationData, stationData, getStations, setLeaving, setOmnibarSelectionState, setCurStation} = useGlobalState()
+  const {deviceHeight, deviceWidth, setStationID} = useUniversalState()
   const [initialLocation, setInitialLocation] = useState([])
   const [showFavorites, setShowFavorites] = useState(false)
   const [newLocation, setNewLocation] = useState([])
@@ -59,11 +59,17 @@ const MapComponent = (props) => {
 
   }
 
-  const selectUnplacedMarker = (station) => {
-    setNewLocation(initialLocation)
+  const selectMarker = (station) => {
+    getStations(false, station.stationID)
+    setStationID(station.stationID)
+    setNewLocation(station.unplaced ? initialLocation : station.coordinates)
     setSelectedStation(station)
     setRelocating(false);
     setShowSelectionPopUp(false)
+  }
+
+  const goToGallery = async () => {
+    Object.keys(selectedStation.stationData).length ? setOmnibarSelectionState("gallery") : setOmnibarSelectionState("upload")
   }
 
   const relocateStation = async (stationID) => {
@@ -80,14 +86,14 @@ const MapComponent = (props) => {
       }),
     })
     setMoved(false)
-    await getStations()
+    await getStations(false, stationID)
   }
   return (
     <>
       <MapView
         ref={ref => mapRef.current = ref}
         onLongPress={() => {setShowSelectionPopUp(false); setNewLocation([]); setSelectedStation(null); setStationID(""); setMoved(false)}}
-        style={{height: deviceHeight, width: deviceWIdth}}
+        style={{height: deviceHeight, width: deviceWidth}}
         onRegionChangeComplete={(region) => {
           if (initialLocation.length) return
           setInitialLocation([region.longitude, region.latitude])
@@ -103,7 +109,8 @@ const MapComponent = (props) => {
         {placed.map((station, idx) => {
           if ((showFavorites && !station.favorite)) return
           if (station.coordinates.length) return <Marker
-              onSelect={() => {setNewLocation(station.coordinates); setSelectedStation(station); setRelocating(false);}}
+              onSelect={() => null}
+              onPress={() => {selectMarker(station)}}
               // onDeselect={() => {setNewLocation([]); setSelectedStation(null); setStationID(""); setMoved(false)}}
               onDrag={(e) => {setNewLocation([e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude])}}
               onDragEnd={(e) => {setMoved(true); setStationData(stationData.map(movedStation => {
@@ -161,7 +168,7 @@ const MapComponent = (props) => {
       </MapView>
       <View style={{...gridArea(844, 9, [0, 0, 150, 9]), backgroundColor: "black", flexDirection: 'row', alignItems: "center", justifyContent: "space-between"}}>
           <View style={{flexDirection: 'row', alignItems: "space-between"}}>
-            <Button onPress={() => {setLeaving(true); setStationID(selectedStation.stationID)}} title="leave" />
+            <Button onPress={() => {setLeaving(true)}} title="leave" />
             <Text style={{color: "white"}}>Map</Text>
           </View>
           <Button title="show favorites" onPress={() => setShowFavorites(prev => !prev)} />
@@ -170,7 +177,7 @@ const MapComponent = (props) => {
         ? <View style={{...gridArea(844, 9, [185, 7, 700, 9]), alignItems: "center", justifyContent: "space-between"}}>
             <View>
               <Button onPress={() => setRelocating(prev => !prev)} title={relocating ? "relocating" : "relocate"} />
-              <Button onPress={() => {Object.keys(selectedStation.stationData).length ? setOmnibarSelectionState("gallery") : setOmnibarSelectionState("upload")}} title="photos" />
+              <Button onPress={() => {goToGallery()}} title="photos" />
             </View>
               <Button onPress={() => zoomToStations()} title="center" />
         </View>
@@ -205,7 +212,7 @@ const MapComponent = (props) => {
                 <View>
                   <Text>{station.stationName}</Text>
                   <Text>Location Required</Text>
-                  <Button onPress={() => selectUnplacedMarker(station)} title="select" />
+                  <Button onPress={() => selectMarker(station)} title="select" />
                 </View>
               </View>
             )

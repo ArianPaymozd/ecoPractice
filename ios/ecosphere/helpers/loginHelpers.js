@@ -37,7 +37,7 @@ export const signupUser = async (credentials, password, confirmPassword, setShow
     }
   }
 
-export const handleSubmit = async (userEmail, password, setShowError, setErrorMessage, formState, showError, setOrgCode, setPageState, confirmPassword, setAuthState, setOrgs, setFirstName, setLastName) => {
+export const handleSubmit = async (setLogo, userEmail, password, setShowError, setErrorMessage, formState, showError, setOrgCode, setPageState, confirmPassword, setAuthState, setOrgs, setFirstName, setLastName) => {
     localStorage.clear()
     const authData =  formState ? await loginUser({
       userEmail: userEmail.toLowerCase(),
@@ -63,7 +63,7 @@ export const handleSubmit = async (userEmail, password, setShowError, setErrorMe
         const urlParams = new URLSearchParams(queryString)
         const orgCode = urlParams.get('org')
         if (orgCode !== null) localStorage.setItem('orgCode', JSON.stringify(orgCode))
-        const hasOrg = await checkOrg(userEmail.toLowerCase(), setOrgCode, setOrgs)
+        const hasOrg = await checkOrg(setLogo, userEmail.toLowerCase(), setOrgCode, setOrgs)
         if (orgCode || !hasOrg) {
           setPageState(2)
         } else {

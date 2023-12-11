@@ -2,8 +2,8 @@ import { createPredefinedPathsOnAWs } from "./awsHelpers";
 import { falsyAAObject, falsyObject } from "./falsyObjects";
 import { checkOrg, createAA, createAAObject, createDoc, createOrgInvite, createProject, createStation, createStationObject, getProjects } from "./fetchHelpers";
 
-export const fillProjects = async (setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, select=false,) => {
-  await checkOrg(userEmail, setOrgCode, setOrgs)
+export const fillProjects = async (setLogo, setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, select=false,) => {
+  await checkOrg(setLogo, userEmail, setOrgCode, setOrgs)
     const projectsArr = await getProjects(orgCode)
     setProjects(projectsArr[0].projObj);
     setFiltered(projectsArr[0].projObj);
@@ -21,8 +21,9 @@ export const handleSearch = (search, setFiltered, filtered, projects) => {
     }
   };
 
-export const handleCreateProject = async (newProjectName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber) => {
+export const handleCreateProject = async (newProjectName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode, newClient, newNumber, folder) => {
     falsyObject.projectName = newProjectName
+    falsyObject.folder = folder
     falsyObject.projectID = [...Array(64)]
       .map(() => Math.floor(Math.random() * 16).toString(16))
       .join('');

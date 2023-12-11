@@ -4,7 +4,7 @@
 // import { useState } from "react";
 // import { fillProjects } from "../helpers/catalogHelpers";
 
-import { Text, View } from "react-native"
+import { Image, Text, View } from "react-native"
 import { useGlobalState } from "../Context"
 import { useUniversalState } from "../../Context"
 
@@ -54,7 +54,7 @@ import { useUniversalState } from "../../Context"
 
 const User = () => {
   const { orgs, orgCode} = useGlobalState()
-  const {userEmail, firstName, lastName,} = useUniversalState()
+  const {userEmail, firstName, lastName, profilePicture} = useUniversalState()
     // const [isModalVisible, setIsModalVisible] = useState(false);
     // const [buttonPosition, setButtonPosition] = useState({ top: 0, right: 0 });
 
@@ -68,7 +68,7 @@ const User = () => {
     //   };
     return (
         <View className="user-modal">
-            <Text>{firstName.charAt(0).toUpperCase()}{lastName.charAt(0).toUpperCase()}</Text>
+            {profilePicture.length ? <Image source={{ uri: profilePicture }} style={{ width: 65, height: 65 }} /> : <Text>{firstName.charAt(0).toUpperCase()}{lastName.charAt(0).toUpperCase()}</Text>}
             <View className="user-name-wrapper">
               <Text className="user-name">{firstName} {lastName}</Text>
               <Text className="user-name">{userEmail}</Text>

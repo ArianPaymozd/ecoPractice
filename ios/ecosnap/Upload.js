@@ -1,4 +1,4 @@
-import { Button, Image, ScrollView, Text, TextInput, View } from "react-native"
+import { Alert, Button, Image, ScrollView, Text, TextInput, View } from "react-native"
 import React, { useEffect, useRef, useState } from 'react';
 import { useGlobalState } from './Context';
 import {  point } from '@turf/helpers';
@@ -33,7 +33,7 @@ const myBucket = new AWS.S3({
 })
 
 const Upload = () => {
-  const {omnibarSelectionState, setOmnibarSelectionState, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation,  date1, setDate1, date2, setDate2, getStations, setCurStation} = useGlobalState()
+  const {omnibarSelectionState, setOmnibarSelectionState, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation,  date1, setDate1, date2, setDate2, getStations, setCurStation, setUploadState, uploadStat, selectUploadStation, setSelectUploadStation, uploadState, uploadProjectID, setUploadProjectID} = useGlobalState()
     const {projectName, projectID, setSelecting, deviceHeight, deviceWidth, orientation, setOrientation, stationID, setBuffering, setBufferProgress} = useUniversalState()
     const [deviceOrientation, setDeviceOrientation] = useState(null);
     const deviceOrientationRef = useRef(null)
@@ -42,7 +42,6 @@ const Upload = () => {
     const deviceBearingRef = useRef(null)
     const [assistedPhotos, setAssistedPhotos] = useState([])
     const [loading, setLoading] = useState(false)
-    const [uploadProjectID, setUploadProjectID] = useState("")
     const [clearing, setClearing] = useState(false)
     deviceBearingRef.current = deviceBearing
     const [location, setLocation] = useState({
@@ -113,6 +112,11 @@ const Upload = () => {
         return bearing
       }
     }
+    // useEffect(() => {
+    //   return () => {
+    //     setUploadProjectID("")
+    //   }
+    // })
 
     useEffect(() => {
       if (uploadState === "camera") {
@@ -120,7 +124,7 @@ const Upload = () => {
         Location.watchHeadingAsync((value) => {
           if (Math.abs(value.magHeading - deviceBearingRef.current) > 1) {
             setDeviceBearing(value.magHeading)
-            setDir(getDirection(value.magHeading))
+            setDir(getDroneDirection(value.magHeading))
           }
         });
         Location.watchPositionAsync({}, (value) => {
@@ -130,7 +134,6 @@ const Upload = () => {
       }
     })
 
-    const [uploadState, setUploadState] = useState("")
     const stationObjectRef = useRef({})
     const imageObjectRef = useRef({
       'type': 'Feature',
@@ -169,7 +172,7 @@ const Upload = () => {
     })
   
   
-    const getDirection = (getBearing) => {
+    const getDroneDirection = (getBearing) => {
       if (getBearing <= 22.5 && getBearing >= -22.5) {
         return 'N';
       } else if (getBearing <= 112.5 && getBearing >= 67.5) {
@@ -193,6 +196,29 @@ const Upload = () => {
         return '';
       }
     };
+
+    const getPhoneDirection = (bearing) => {
+      switch (true) {
+        case (bearing > 338 || bearing <= 23 ):
+          return "N"
+        case (bearing > 23 && bearing <= 68 ):
+          return "NE"
+        case (bearing > 68 && bearing <= 113 ):
+          return "E"
+        case (bearing >= 114 && bearing <= 158 ):
+          return "SE"
+        case (bearing > 158 && bearing <= 203 ):
+          return "S"
+        case (bearing > 203 && bearing <= 248 ):
+          return "SW"
+        case (bearing > 248 && bearing <= 293 ):
+          return "W"
+        case (bearing > 293 && bearing <= 338 ):
+          return "NW"
+        default: 
+          return bearing
+      }
+    }
   
     const toBase64 = file => new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -200,22 +226,45 @@ const Upload = () => {
       reader.onload = () => resolve(reader.result);
       reader.onerror = error => reject(error);
     });
+    const AsyncAlert = async () => new Promise((resolve) => {
+      Alert.alert(
+        'Were these pictures taken with a drone?',
+        'if not please use manual upload',
+        [
+          {
+            text: 'Yes',
+            onPress: () => {
+              resolve(true);
+            },
+          },
+          {
+            text: 'No',
+            onPress: () => {
+              resolve(false);
+            },
+          }
+        ],
+        { cancelable: false },
+      );
+    });
+    
   
-    const findDirection = async (file, stationObject, centroidFeature, passedDate = "", passedDir = "") => {
+    const findDirection = async (file, stationObject, centroidFeature, isDrone = true) => {
       try {
-  
         //getting the center point of all coordinates
           //getting direction between center and first image
             const coordinates = file.exif
+            const longRef = coordinates.GPSLongitudeRef === "W" ? -1 : 1
+            const latRef = coordinates.GPSLatitudeRef === "S" ? -1 : 1
             const createdPointFromFirstFileCoordinates = point([
-              coordinates.GPSLongitude,
-              coordinates.GPSLatitude,
+              coordinates.GPSLongitude * longRef,
+              coordinates.GPSLatitude * latRef,
             ]);
   
             const getBearing = bearing(
               createdPointFromFirstFileCoordinates,
               centroidFeature
-            );
+            ) 
   
             const getDistance = distance(
               createdPointFromFirstFileCoordinates,
@@ -223,7 +272,7 @@ const Upload = () => {
             );
 
   
-            const getCreatedTime = async () => {
+            const getCreatedTime = () => {
               const dateA = coordinates.DateTimeOriginal
               const year = dateA.substring(0, 4);
               const month = dateA.substring(5, 7);
@@ -232,8 +281,8 @@ const Upload = () => {
             };
 
             // const datURL = await toBase64(file)
-            const dir = passedDir.length === 0 ? getDirection(Number(getBearing)) : passedDir
-            const date = passedDate.length === 0 ? await getCreatedTime() : passedDate
+            const dir = isDrone ? getDroneDirection(Number(getBearing)) : getPhoneDirection(coordinates.GPSImgDirection)
+            const date = getCreatedTime()
             const tempObject = {
               fileData: file,
               createdAt: date,
@@ -284,10 +333,10 @@ const Upload = () => {
       try {
         const longRef = file.exif.GPSLongitudeRef === "W" ? -1 : 1
         const latRef = file.exif.GPSLatitudeRef === "S" ? -1 : 1
-        file.exif.GPSLongitude = file.exif.GPSLongitude * longRef
-        file.exif.GPSLatitude = file.exif.GPSLatitude * latRef
-        imagesObject.geometry.coordinates[0] += file.exif.GPSLongitude
-        imagesObject.geometry.coordinates[1] += file.exif.GPSLatitude
+        // file.exif.GPSLongitude = file.exif.GPSLongitude * longRef
+        // file.exif.GPSLatitude = file.exif.GPSLatitude * latRef
+        imagesObject.geometry.coordinates[0] += file.exif.GPSLongitude* longRef
+        imagesObject.geometry.coordinates[1] += file.exif.GPSLatitude* latRef
       } catch (err) {
         console.log(err);
         setParse(false)
@@ -350,23 +399,26 @@ const Upload = () => {
       };
   
     const handleAutoSelect = async (files) => {
-
-
       let result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: "Images",
         quality: 8,
         exif: true,
         allowsMultipleSelection: true
       });
+      let isDrone = false
+      if (!result.assets[0].exif || !result.assets[0].exif.GPSImgDirection) {
+        const answer = await AsyncAlert();
+        isDrone = answer
+      }
       setFiles(result.assets)
-  
+      console.log(result.assets.length)
       for (const file of result.assets) {
         await parseImage(file, imageObjectRef.current)
       }
       imageObjectRef.current.geometry.coordinates[0] /= 8
       imageObjectRef.current.geometry.coordinates[1] /= 8
       for (const file of result.assets) {
-        await findDirection(file, stationObjectRef.current, imageObjectRef.current)
+        await findDirection(file, stationObjectRef.current, imageObjectRef.current, null, null, isDrone)
       }
     }
 
@@ -533,6 +585,7 @@ const Upload = () => {
       await getStations()
       setNewStationName("")
       setCreate(0)
+      setOmnibarSelectionState("gallery")
     }  
 
 
@@ -765,9 +818,9 @@ const Upload = () => {
         /> */}
         <Button title="Pick an image from camera roll" onPress={() => handleAutoSelect()} />
         <ScrollView>
-          <Text>{JSON.stringify(Object.values(progress))}</Text>
+          <Text>{JSON.stringify(Object.values(progress).length)}</Text>
           {Object.keys(progress).map((key) => {
-              if (!progress[key].image) return
+            if (!progress[key].image.length) return
               return (
                 <View key={key}>
                   <Image source={{ uri: progress[key].image }} style={{ width: 200, height: 200 }} />
@@ -816,7 +869,7 @@ const Upload = () => {
         case "manual":
           return manualPage
         case "camera": 
-          return orientation === "landscape" ? (!stationData.filter(station => station.stationID === stationID)[0].coordinates.length ? null : <GuidedCamera upload={handleManualUpload} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} />) : turnPage
+          return orientation === "landscape" ? <GuidedCamera upload={handleManualUpload} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} /> : turnPage
           // return <GuidedCamera orientation={deviceOrientation}/>
       }
     }

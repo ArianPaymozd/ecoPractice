@@ -1,31 +1,47 @@
-import { Button, ScrollView, Text, TextInput, View } from "react-native"
+import { Button, Image, ScrollView, Text, TextInput, View } from "react-native"
 import { useGlobalState } from "../Context"
 import User from "../components/User"
 import { gridArea } from "../../layoutHelpers";
 import { useEffect, useState } from "react";
 import * as ImagePicker from 'expo-image-picker';
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { editProfilePicture } from "../helpers/awsHelpers";
+import { editLogo, editProfilePicture } from "../helpers/awsHelpers";
 import { useUniversalState } from "../../Context";
+import { checkToken } from "../helpers/fetchHelpers";
 
 const Settings = () => {
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
-    const {deviceHeight, deviceWidth, orgs, setOrgCode, setPageState} = useGlobalState()
-    const {userEmail, firstName, lastName} = useUniversalState()
+    const {deviceHeight, deviceWidth, orgs, setOrgCode, setPageState, orgCode} = useGlobalState()
+    const {userEmail, firstName, lastName, setProfilePicture, setLogo, logo, setFirstName, setLastName} = useUniversalState()
     const [selectedSetting, setSelectedSetting] = useState("")
     const [password, setPassword] = useState("")
     const [confirmPassword, setConfirmPassword] = useState("")
     const [newPassword, setNewPassword] = useState("")
+    const [passwordMessage, setPasswordMessage] = useState("")
+    const [passwordError, setPasswordError] = useState(false)
+
     const [hideOldPass, setHideOldPass] = useState(true)
     const [hideNewPass, setHideNewPass] = useState(true)
     const [hideConfirmPass, setHideConfirmPass] = useState(true)
     const [newFirstName, setNewFirstName] = useState("")
     const [newLastName, setNewLastName] = useState("")
+    const [newProfilePicture, setNewProfilePicture] = useState(null)
+    const [newLogo, setNewLogo] = useState(null)
 
     useEffect(() => {
         setNewFirstName(firstName)
         setNewLastName(lastName)
-    }, [])
+    }, [firstName, lastName])
+
+    useEffect(() => {
+        let timer1 = setTimeout(() => {
+            setPasswordMessage("")
+            setPasswordError(false)
+        }, 2000);
+        return () => {
+          clearTimeout(timer1);
+        };
+    }, [passwordMessage])
 
     const handleLogout = async () => {
         await AsyncStorage.clear()
@@ -35,37 +51,75 @@ const Settings = () => {
 
     const handleDocumentSelection = async () => {
         let result = await ImagePicker.launchImageLibraryAsync({
-          mediaTypes: ImagePicker.MediaTypeOptions.All,
+          mediaTypes: ImagePicker.MediaTypeOptions.Images,
           allowsEditing: true,
           aspect: [4, 4],
           quality: 1,
         });
-    
-        await editProfilePicture(userEmail, result.assets[0])
-    
-        // if (!result.canceled) {
-        //   setImage(result.assets[0].uri);
-        // }
+        setNewProfilePicture(result.assets[0])
+    };
+
+
+    const handleLogoSelection = async () => {
+        let result = await ImagePicker.launchImageLibraryAsync({
+          mediaTypes: ImagePicker.MediaTypeOptions.Images,
+          allowsEditing: true,
+          aspect: [4, 4],
+          quality: 1,
+        });
+        setNewLogo(result.assets[0])
     };
 
     const handleUpdatePassword = async () => {
-        if (newPassword !== confirmPassword) return
-        await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/password`, {
-          method: 'POST',
-          headers: {
-            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            userEmail,
-            password,
-            newPassword
-          }),
-        })
+        try {
+            if (newPassword !== confirmPassword) return
+            const newPass = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/password`, {
+            method: 'POST',
+            headers: {
+                'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                userEmail,
+                password,
+                newPassword
+            }),
+            })
+            if (!newPass.ok) {
+                const error = await newPass.json()
+                setPasswordError(true)
+                setPasswordMessage("An error has occured, please try again")
+            } else {
+                setPasswordError(false)
+                setPasswordMessage("Your password has been successfuly updated!")
+            }
+            setSelectedSetting("")
+        } catch (err) {
+            setPasswordError(true)
+            setPasswordMessage("An error has occured, please try again")
+            setSelectedSetting("")
+        }
+    }
+
+    const handleUpdateLogo = async () => {
+        const link = await editLogo(orgCode, newLogo)
+        console.log(link)
+        setLogo(link)
+        setNewLogo(null)
+        setSelectedSetting("")
     }
 
 
+    const getToken = async () => {
+        const tokenString = await AsyncStorage.getItem('token');
+        const userToken = JSON.parse(tokenString);
+        return userToken;
+    };
+
+
+
     const handleUpdateUser = async () => {
+        console.log("ASDASD")
         await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update`, {
           method: 'POST',
           headers: {
@@ -78,6 +132,16 @@ const Settings = () => {
             lastName: newLastName
           }),
         })
+        if (newProfilePicture) {
+            const link = await editProfilePicture(userEmail, newProfilePicture)
+            console.log(link)
+            setProfilePicture(link)
+        }
+        const token = await getToken()
+        const matchToken = await checkToken(token);
+        setFirstName(matchToken.user.firstName)
+        setLastName(matchToken.user.lastName)
+        setNewProfilePicture(null)
         setSelectedSetting("")
     }
 
@@ -130,7 +194,7 @@ const Settings = () => {
             return (
                 <View style={{position: 'absolute', bottom: 0, left: 0, height: deviceHeight * .8, width: deviceWidth, maxHeight: deviceHeight * .8, zIndex: 2, backgroundColor: "blue"}}>
                     <Text>Edit Profile</Text>
-                    <Image source={{ uri: `` }} style={{ width: 200, height: 200 }} />
+                    {newProfilePicture ? <Image source={{ uri: newProfilePicture.uri }} style={{ width: 200, height: 200 }} /> : null}
                     <Button title="Change Picture" onPress={() => handleDocumentSelection()} />
                     <TextInput
                         placeholder="First Name" 
@@ -142,7 +206,7 @@ const Settings = () => {
                         value={newLastName}
                         onChangeText={setNewLastName}
                     />
-                    <Button title="Cancel" onPress={() => setSelectedSetting("")} />
+                    <Button title="Cancel" onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}} />
                     <Button title="Save" onPress={() => handleUpdateUser()} />
 
                 </View>
@@ -154,7 +218,7 @@ const Settings = () => {
                         <Button title="Back" onPress={() => setSelectedSetting("")} />
                         {orgs.map((org, idx) => {
                             return (
-                                <Button title={org.orgName} onPress={() => setOrgCode(org.orgCode)} key={idx} />
+                                <Button title={org.orgName} onPress={() => {setOrgCode(org.orgCode); if (org.logo) setLogo(org.logo)}} key={idx} />
                             )
                         })}
                     </View>
@@ -163,8 +227,12 @@ const Settings = () => {
                 return (
                     <View style={{position: 'absolute', bottom: 0, left: 0, height: deviceHeight * .8, width: deviceWidth, maxHeight: deviceHeight * .8, zIndex: 2, backgroundColor: "blue"}}>
                         <Text>Organization Logo</Text>
-                        <Button title="Back" onPress={() => setSelectedSetting("")} />
-                        <Button title="Select 📑" onPress={() => handleDocumentSelection()} />
+                        <Button title="Select 📑" onPress={() => handleLogoSelection()} />
+
+                        {!newLogo && logo.length ? <Image source={{ uri: logo }} style={{ width: 200, height: 200 }} /> : null}
+                        {newLogo ? <Image source={{ uri: newLogo.uri }} style={{ width: 200, height: 200 }} /> : null}
+                        <Button title="Back" onPress={() => {setSelectedSetting(""); setNewLogo(null)}} />
+                        {newLogo ? <Button title="save" onPress={() => handleUpdateLogo()}/> : null}
                     </View>
                 )
             case "password" :
@@ -521,6 +589,11 @@ const Settings = () => {
                 </View>{
                 renderSetting()}
             </>
+            : null}
+            {passwordMessage.length 
+            ? <View style={{backgroundColor: passwordError ? "red" : "green"}}>
+                <Text style={{color: "white"}}>{passwordMessage}</Text>
+            </View>
             : null}
         </View>
     )
