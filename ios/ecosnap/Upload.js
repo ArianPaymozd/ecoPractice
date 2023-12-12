@@ -50,6 +50,7 @@ const Upload = () => {
       altitude: 0
     })
 
+
     const [dir, setDir] = useState("")
     const [subscription, setSubscription] = useState(null);
   
@@ -170,6 +171,21 @@ const Upload = () => {
         ]
       },
     })
+
+
+    const clearPhotos = () => {
+      setFiles([])
+      setProgress({
+        'N': {progress: 0, image: ""},
+        'NE': {progress: 0, image: ""},
+        'E': {progress: 0, image: ""},
+        'SE': {progress: 0, image: ""},
+        'S': {progress: 0, image: ""},
+        'SW': {progress: 0, image: ""},
+        'W': {progress: 0, image: ""},
+        'NW': {progress: 0, image: ""}
+      })
+    }
   
   
     const getDroneDirection = (getBearing) => {
@@ -883,7 +899,7 @@ const Upload = () => {
           {clearing ? <View style={{...gridArea(844, 9, [400, 1, 444, 8]), zIndex: 100}}>
             <Text>Are you sure you want to clear all your photos? This action is irreversible and will permanently clear all of your currently uploaded photos.</Text>
             <Button title="Cancel" onPress={() => setClearing(false)} />
-            <Button title="Delete" onPress={() => setFiles([])} />
+            <Button title="Delete" onPress={() => clearPhotos()} />
           </View> : null}
           {renderPage()}
         </View> : <View style={{padding: 40}}>
