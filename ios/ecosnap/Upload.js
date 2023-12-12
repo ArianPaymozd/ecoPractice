@@ -13,6 +13,7 @@ import { Dimensions } from "react-native";
 import { Accelerometer, DeviceMotion, Magnetometer, MagnetometerMeasurement } from "expo-sensors";
 import * as Location from 'expo-location';
 import { gridArea } from "../layoutHelpers";
+import ARCamera from "./ARCamera";
 REACT_APP_BUCKET="photostationapp"
 REACT_APP_REGION="us-west-1"
 REACT_APP_ACCESS_KEY_ID="AKIAR7SMBABK7YSCLHUX"
@@ -869,8 +870,9 @@ const Upload = () => {
         case "manual":
           return manualPage
         case "camera": 
-          return orientation === "landscape" ? <GuidedCamera upload={handleManualUpload} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} /> : turnPage
+          // return orientation === "landscape" ? <GuidedCamera upload={handleManualUpload} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} /> : turnPage
           // return <GuidedCamera orientation={deviceOrientation}/>
+          return <ARCamera />
       }
     }
 
