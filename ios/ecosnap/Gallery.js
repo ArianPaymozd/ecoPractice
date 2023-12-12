@@ -53,10 +53,10 @@ const Gallery = () => {
     const startEditing = () => {
         setEditing(true)
         setNewStationName(curStation.stationName)
-        setNewCaption1(curStation[date1][dir].caption)
-        setNewImage1(curStation[date1][dir].fileData)
-        setNewCaption2(curStation[date2][dir].caption)
-        setNewImage2(curStation[date2][dir].fileData)
+        setNewCaption1(curStation.stationData[date1][dir].caption)
+        setNewImage1(curStation.stationData[date1][dir].fileData)
+        setNewCaption2(curStation.stationData[date2][dir].caption)
+        setNewImage2(curStation.stationData[date2][dir].fileData)
     }
 
 

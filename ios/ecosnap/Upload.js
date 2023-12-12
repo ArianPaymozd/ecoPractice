@@ -887,7 +887,6 @@ const Upload = () => {
           </View> : null}
           {renderPage()}
         </View> : <View style={{padding: 40}}>
-          <Text>{JSON.stringify(stationData)}</Text>
           {stationData.map((station, idx) => {
             return <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} />
           })}
