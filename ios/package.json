@@ -48,7 +48,8 @@
     "react-native-numeric-input": "1.9.1",
     "react-native-svg": "13.14.0",
     "react-native-svg-transformer": "^1.1.0",
-    "react-native-webview": "13.6.2"
+    "react-native-webview": "13.6.2",
+    "expo-dev-client": "~2.4.12"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0"
