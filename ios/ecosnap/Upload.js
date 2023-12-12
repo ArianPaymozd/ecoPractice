@@ -895,7 +895,7 @@ const Upload = () => {
         <>{uploadProjectID.length ? <View className='auto-upload' style={{height: "100%", width: "100%", paddingTop: 50}}>
           {!uploadState.length ? <><Button title="Auto" onPress={() => setUploadState("auto")} />
           <Button title="Manual" onPress={() => setUploadState("manual")} />
-          <Button title="Camera" onPress={() => setUploadState("camera")} /></> : <Button title="Back" onPress={() => setUploadState("")} />}
+          <Button title="Camera" onPress={() => setUploadState("camera")} /></> : <Button title="Back" onPress={() => {setUploadState(""); clearPhotos()}} />}
           {clearing ? <View style={{...gridArea(844, 9, [400, 1, 444, 8]), zIndex: 100}}>
             <Text>Are you sure you want to clear all your photos? This action is irreversible and will permanently clear all of your currently uploaded photos.</Text>
             <Button title="Cancel" onPress={() => setClearing(false)} />
