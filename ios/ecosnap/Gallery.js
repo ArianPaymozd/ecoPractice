@@ -35,7 +35,7 @@ const Gallery = () => {
 
     useEffect(() => {
         getStations()
-    }, [])
+    }, [stationID])
     
     useEffect(() => {
         if (Object.keys(curStation).length === 0) return
@@ -152,7 +152,7 @@ const Gallery = () => {
                             theme="DARK"
                         />    
                     </View>
-                    <Image style={{height: 159, width: 358}} source={{uri: curStation.stationData[date1][dir].fileData}} />
+                    {curStation !== undefined && Object.keys(curStation.stationData).length && date1 ? <Image style={{height: 159, width: 358}} source={{uri: curStation.stationData[date1][dir].fileData}} /> : null}
                     <View style={{width: 171}}>
                         <DropDownPicker
                             open={dropdown2}
@@ -165,7 +165,7 @@ const Gallery = () => {
                             theme="DARK"
                         />
                     </View>
-                    <Image style={{height: 159, width: 358}} source={{uri: curStation.stationData[date2][dir].fileData}} />
+                    {curStation !== undefined && Object.keys(curStation.stationData).length && date2 ? <Image style={{height: 159, width: 358}} source={{uri: curStation.stationData[date2][dir].fileData}} /> : null}
                     </> : null}
                 </ScrollView>
                 : <ScrollView>
@@ -199,7 +199,7 @@ const Gallery = () => {
                 {editing 
                 ? <View>
                     <Button title="Save" />
-                    <Button title="Cancel" />
+                    <Button title="Cancel" onPress={() => setEditing(false)} />
                 </View>
                 : null}
             </View>
