@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
 import { useGlobalState } from "./Context"
-import { Button, Image, View, Text } from "react-native"
+import { Button, Image, View, Text, TouchableOpacity, ScrollView } from "react-native"
 import DropDownPicker from "react-native-dropdown-picker"
 import { gridArea } from "./layoutHelpers"
+import { useUniversalState } from "../Context";
 
 
 const Gallery = () => {
@@ -11,8 +12,12 @@ const Gallery = () => {
     const [dropdown1, setDropdown1] = useState(false)
     const [dropdown2, setDropdown2] = useState(false)
     const [directionDropdown, setDirectionDropdown] = useState(false)
+    const [photoStationDropdown, setPhotoStationDropdown] = useState(false)
+    const [photoStationName, setPhotoStationName] = useState("")
 
-    const {projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations, selectedCoord, date1, setDate1, date2, setDate2, curStation, setLeaving} = useGlobalState()
+    const { projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations, selectedCoord, date1, setDate1, date2, setDate2, curStation, setLeaving} = useGlobalState()
+    const { stationID, setStationID } = useUniversalState()
+
 
     useEffect(() => {
         getStations()
@@ -26,13 +31,32 @@ const Gallery = () => {
         setDateDropdown(info)
     }, [JSON.stringify(curStation)])
 
+    useEffect(() => {
+        console.log('test');
+    }, [stationID]);
+
     return (
         <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "black"}}>
-            <View style={{...gridArea(844, 9, [68, 1, 150, 8]), flexDirection: 'row', alignItems: "space-between", borderWidth: 1, borderColor: 'white'}}>
+            <View style={{...gridArea(844, 9, [68, 1, 150, 8]), flexDirection: 'row', alignItems: "center"}}>
                 <Button onPress={() => {setLeaving(true)}} title="leave" />
                 <Text style={{color: "white"}}>Gallery</Text>
             </View>
-            <View style={{...gridArea(844, 9, [150, 1, 200, 8])}}>
+            <View style={{...gridArea(844, 9, [125, 1, 235, 8]), flexDirection: 'row', justifyContent: "space-between", alignItems: 'center', zIndex: 99}}>
+                <View style={{width: 171}}>
+                    <DropDownPicker
+                        open={photoStationDropdown}
+                        setOpen={setPhotoStationDropdown}
+                        items={stationData.map((station) => {
+                            return {label: station.stationName, value: station.stationID}
+                        })}
+                        value={stationID}
+                        onSelectItem={(item) => setStationID(item.value)}
+
+                    />
+                </View>
+                <TouchableOpacity><Text style={{color: 'white'}}>Edit</Text></TouchableOpacity>
+            </View>
+            <View style={{...gridArea(844, 9, [245, 1, 300, 8]), zIndex: 9}}>
                 {/* <Button title="show favorites" onPress={() => setShowFavorites(prev => !prev)} /> */}
                 <DropDownPicker
                     // <Button onPress={() => setDir("N")} title="NORTH" />
@@ -57,34 +81,42 @@ const Gallery = () => {
                         {label: "Northwest", value: "NW"},
                     ]}
                     onSelectItem={(item) => setDir(item.value)}
-                    zIndex={999999}
                 />
             </View>
-            <View style={{...gridArea(844, 9, [240, 1, 844, 8])}}>
-                {Object.keys(curStation.stationData).length ? <>
-                <DropDownPicker
-                    open={dropdown1}
-                    value={date1}
-                    items={dateDropdown}
-                    setOpen={setDropdown1}
-                    // setValue={setSortState}
-                    onSelectItem={(item) => setDate1(item.value)}
+            <View style={{...gridArea(844, 9, [325, 1, 844, 8])}}> 
+                <ScrollView>
+                    {Object.keys(curStation.stationData).length ? <> 
+                    <View style={{width: 171}}>
+                        <DropDownPicker
+                            open={dropdown1}
+                            value={date1}
+                            items={dateDropdown}
+                            setOpen={setDropdown1}
+                            // setValue={setSortState}
+                            onSelectItem={(item) => setDate1(item.value)}
 
-                    theme="DARK"
-                />
-                <Image style={{height: 200, width: 200}} source={{uri: curStation.stationData[date1][dir].fileData}} />
-                <DropDownPicker
-                    open={dropdown2}
-                    value={date2}
-                    items={dateDropdown}
-                    setOpen={setDropdown2}
-                    // setValue={setSortState}
-                    onSelectItem={(item) => setDate2(item.value)}
+                            theme="DARK"
+                        />
+                        
+                    </View>
+                    
+                    <Image style={{height: 159, width: 358}} source={{uri: curStation.stationData[date1][dir].fileData}} />
 
-                    theme="DARK"
-                />
-                <Image style={{height: 200, width: 200}} source={{uri: curStation.stationData[date2][dir].fileData}} />
-                </> : null}
+                    <View style={{width: 171}}>
+                        <DropDownPicker
+                            open={dropdown2}
+                            value={date2}
+                            items={dateDropdown}
+                            setOpen={setDropdown2}
+                            // setValue={setSortState}
+                            onSelectItem={(item) => setDate2(item.value)}
+
+                            theme="DARK"
+                        />
+                    </View>
+                    <Image style={{height: 159, width: 358}} source={{uri: curStation.stationData[date2][dir].fileData}} />
+                    </> : null}
+                </ScrollView>
             </View>
         </View>
     )
