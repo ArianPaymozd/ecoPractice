@@ -36,6 +36,7 @@ const Gallery = () => {
     useEffect(() => {
         getStations()
     }, [])
+    
     useEffect(() => {
         if (Object.keys(curStation).length === 0) return
         const dates = Object.keys(curStation.stationData)
