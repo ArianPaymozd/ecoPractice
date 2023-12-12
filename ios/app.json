@@ -39,6 +39,9 @@
     },
     "plugins": [
       [
+        "@viro-community/react-viro"
+      ],
+      [
         "expo-document-picker",
         {
           "iCloudContainerEnvironment": "Production"
