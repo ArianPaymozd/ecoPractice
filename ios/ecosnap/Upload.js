@@ -13,6 +13,8 @@ import { Dimensions } from "react-native";
 import { Accelerometer, DeviceMotion, Magnetometer, MagnetometerMeasurement } from "expo-sensors";
 import * as Location from 'expo-location';
 import { gridArea } from "../layoutHelpers";
+import DateTimePicker from '@react-native-community/datetimepicker';
+
 REACT_APP_BUCKET="photostationapp"
 REACT_APP_REGION="us-west-1"
 REACT_APP_ACCESS_KEY_ID="AKIAR7SMBABK7YSCLHUX"
@@ -43,12 +45,17 @@ const Upload = () => {
     const [assistedPhotos, setAssistedPhotos] = useState([])
     const [loading, setLoading] = useState(false)
     const [clearing, setClearing] = useState(false)
+    const [manualDate, setManualDate] = useState()
     deviceBearingRef.current = deviceBearing
     const [location, setLocation] = useState({
       longitude: 0,
       latitude: 0,
       altitude: 0
     })
+
+    useEffect(() => {
+      setManualDate(new Date())
+    }, [])
 
 
     const [dir, setDir] = useState("")
@@ -643,18 +650,19 @@ const Upload = () => {
         }
       }))
 
-  
-      const getCreatedTime = async () => {
-        const dateA = file.exif.DateTimeOriginal
-        const year = dateA.substring(0, 4);
-        const month = dateA.substring(5, 7);
-        const day = dateA.substring(8, 10);
-        return `${year}-${month}-${day}`;
-      };
+      // console.log(JSON.stringify(manualDate).substring(1,11))
+      // const getCreatedTime = async () => {
+      //   const dateA = file.exif.DateTimeOriginal
+      //   const year = dateA.substring(0, 4);
+      //   const month = dateA.substring(5, 7);
+      //   const day = dateA.substring(8, 10);
+      //   return `${year}-${month}-${day}`;
+      // };
+      const date = JSON.stringify(manualDate).substring(1,11)
   
       const tempObject = {
         fileData: file,
-        createdAt: await getCreatedTime(),
+        createdAt: date,
         bearingDirection: direction,
         coordinates: imageObject.geometry.coordinates,
       };
@@ -820,6 +828,11 @@ const Upload = () => {
       setBuffering(false)
       setOmnibarSelectionState("gallery")
     }
+
+    const onDateSelect = (event, selectedDate) => {
+      const currentDate = selectedDate;
+      setManualDate(currentDate);
+    };
     const autoPage = (
       <>
         {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
@@ -850,6 +863,7 @@ const Upload = () => {
 
     const manualPage = (
       <ScrollView style={{height: deviceHeight * .8 }}>
+        <DateTimePicker mode="date"  value={manualDate} onChange={onDateSelect} />
         {files.length === 8 ? <Button onPress={() => handleManualUpload()} title="Upload" /> : <Text>Please add 8 photos at a time</Text>}
         {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
         <Image source={{ uri: progress.N.image }} style={{ width: 200, height: 200 }} />
