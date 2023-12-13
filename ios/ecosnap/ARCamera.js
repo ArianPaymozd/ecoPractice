@@ -7,8 +7,10 @@ import {
   ViroARSceneNavigator,
 } from '@viro-community/react-viro';
 import Geolocation from '@react-native-community/geolocation';
+import { useGlobalState } from './Context';
 
 const HelloWorldSceneAR = () => {
+  const {uploadProjectID, stationData} = useGlobalState()
   const [text, setText] = useState('Initializing AR...');
   const [pos, setPos] = useState([0, 1, -2])
   const [rotation, setRotation] = useState([0, 0, 0])
@@ -24,6 +26,7 @@ const HelloWorldSceneAR = () => {
 
 const transformPointToAR = (lat, long) => {
  var objPoint = latLongToMerc(lat, long);
+
  var devicePoint = latLongToMerc(47.618534, -122.338478);
  console.log("objPointZ: " + objPoint.y + ", objPointX: " + objPoint.x)
  // latitude(north,south) maps to the z axis in AR
@@ -39,14 +42,16 @@ function onInitialized(state, reason) {
     Geolocation.getCurrentPosition((pos) => {
       const currentDeviceLat = pos.coords.latitude
       const currentDeviceLong = pos.coords.longitude
-      var objPoint = latLongToMerc(32.71489, -117.15915);
+      const pinCoords = stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates
+      var objPoint = latLongToMerc(pinCoords[1], pinCoords[0]);
       var devicePoint = latLongToMerc(currentDeviceLat, currentDeviceLong);
       console.log("objPointZ: " + objPoint.y + ", objPointX: " + objPoint.x)
       // latitude(north,south) maps to the z axis in AR
       // longitude(east, west) maps to the x axis in AR
       var objFinalPosZ = objPoint.y - devicePoint.y;
       var objFinalPosX = objPoint.x - devicePoint.x;
-      console.log([objFinalPosX, -objFinalPosZ, currentDeviceLong, currentDeviceLat])
+      // console.log([objFinalPosX, -objFinalPosZ, currentDeviceLong, currentDeviceLat])
+      console.log([objFinalPosX, 0, -objFinalPosZ])
       setPos([objFinalPosX, 0, -objFinalPosZ])
     })
       setText('Hello World!');
@@ -59,17 +64,9 @@ function onInitialized(state, reason) {
     <ViroARScene onTrackingUpdated={onInitialized}>
       <ViroText
         text={text}
-        scale={[.5, .5, .5]}
-        // rotation={[0, pos[2] < 0 ? 0 : 180, 0]}
-        rotation={[0, 180, 0]}
-        position={[0, 0, 1]}
-        style={styles.helloWorldTextStyle}
-      />
-      <ViroText
-        text={text}
-        scale={[.5, .5, .5]}
-        rotation={[0, 180, 0]}
-        position={[1, 0, 1]}
+        scale={[1, 1, 1]}
+        // rotation={[0, 180, 0]}
+        position={pos}
         style={styles.helloWorldTextStyle}
       />
     </ViroARScene>
