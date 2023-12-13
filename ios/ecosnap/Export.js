@@ -1,4 +1,4 @@
-import { Button, Image, Text, TouchableOpacity, View } from "react-native";
+import { Button, Image, Text, TouchableOpacity, View, ScrollView } from "react-native";
 import * as Print from 'expo-print';
 import { useUniversalState } from "../Context";
 import { shareAsync } from "expo-sharing";
@@ -130,22 +130,26 @@ const Export = () => {
     return (
         <View style={{height: deviceHeight, width: deviceWidth, paddingTop: "10%"}}>
             <Button title="Export" onPress={() => print()} />
-            {
-                stationData.map((station, idx) => {
-                    return images.map((image) => {
-                    if (image.stationID === station.stationID) {
-                        return (
-                        <TouchableOpacity onPress={() => handleCheck(image.date, image.dir, idx)}>
-                            <Image style={{width: '8em'}} source={{uri: image.image}} />
-                            <Text>{image.date}</Text>
-                            <Text>{image.dir}</Text>
-                            <Text>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "true" : "false"}</Text>
-                        </TouchableOpacity>
-                        )
-                    }
-                    })
-                })
-            }
+            <ScrollView>  
+              {
+                  stationData.map((station, idx) => {
+                      return images.map((image) => {
+                      if (image.stationID === station.stationID) {
+                          return (
+                            <View style={{borderColor: 'white', borderWidth: 1}}>
+                              <TouchableOpacity onPress={() => handleCheck(image.date, image.dir, idx)}>
+                                  <Image style={{width: '8em'}} source={{uri: image.image}} />
+                                  <Text style={{color: 'white'}}>{image.date}</Text>
+                                  <Text style={{color: 'white'}}>{image.dir}</Text>
+                                  <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text>
+                              </TouchableOpacity>
+                            </View>
+                          )
+                      }
+                      })
+                  })
+              }
+            </ScrollView>  
             <Canvas ref={canvasRef} />
         </View>
     )

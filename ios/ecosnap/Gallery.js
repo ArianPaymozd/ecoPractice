@@ -19,8 +19,8 @@ const Gallery = () => {
     const [newStationName, setNewStationName] = useState(null)
     const [newImage1, setNewImage1] = useState(null)
     const [newImage2, setNewImage2] = useState(null)
-    const [newaption1, setNewCaption1] = useState(null)
-    const [newaption2, setNewCaption2] = useState(null)
+    const [newCaption1, setNewCaption1] = useState(null)
+    const [newCaption2, setNewCaption2] = useState(null)
     const { projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations, selectedCoord, date1, setDate1, date2, setDate2, curStation, setLeaving} = useGlobalState()
     const { stationID, setStationID } = useUniversalState()
 
@@ -83,18 +83,18 @@ const Gallery = () => {
                 <Button onPress={() => {setLeaving(true)}} title="leave" />
                 {!editing 
                 ? <Text style={{color: "white"}}>Gallery</Text>
-                : <View>
+                : <View style={{borderColor: 'white', borderWidth: 1}}>
                     <TextInput 
-                        placeholder={curStation.staionName} 
+                        placeholder={curStation.stationName}
                         value={newStationName} 
                         onChangeText={setNewStationName} 
-                        style={{}} 
+                        style={{color: 'white'}} 
                         placeholderTextColor={{}}
                         placeholderStyle={{}}
                     />
                 </View>}
             </View>
-            <View style={{...gridArea(844, 9, [125, 1, 235, 8]), flexDirection: 'row', justifyContent: "space-between", alignItems: 'center', zIndex: 99}}>
+            {!editing ? <View style={{...gridArea(844, 9, [125, 1, 235, 8]), flexDirection: 'row', justifyContent: "space-between", alignItems: 'center', zIndex: 99}}>
                 <View style={{width: 171}}>
                     <DropDownPicker
                         open={photoStationDropdown}
@@ -107,9 +107,9 @@ const Gallery = () => {
                     />
                 </View>
                 {!editing ? <TouchableOpacity onPress={() => startEditing()}><Text style={{color: 'white'}}>Edit</Text></TouchableOpacity> : null}
-            </View>
+            </View> : null}
             <Button title="edit" onPress={() => setEditing(false)} />
-            <View style={{...gridArea(844, 9, [245, 1, 300, 8]), zIndex: 9}}>
+            <View style={!editing ? {...gridArea(844, 9, [245, 1, 300, 8]), zIndex: 9} : {...gridArea(844, 9, [150, 1, 300, 8]), zIndex: 9}}>
                 {/* <Button title="show favorites" onPress={() => setShowFavorites(prev => !prev)} /> */}
                 <DropDownPicker
                     // <Button onPress={() => setDir("N")} title="NORTH" />
@@ -136,11 +136,11 @@ const Gallery = () => {
                     onSelectItem={(item) => setDir(item.value)}
                 />
             </View>
-            <View style={{...gridArea(844, 9, [325, 1, 844, 8])}}> 
+            <View style={!editing ? {...gridArea(844, 9, [325, 1, 844, 8])} : {...gridArea(844, 9, [225, 1, 844, 8])}}> 
                 {!editing 
                 ? <ScrollView>
                     {Object.keys(curStation.stationData).length ? <> 
-                    <View style={{width: 171}}>
+                    <View style={{width: 171, zIndex: 9}}>
                         <DropDownPicker
                             open={dropdown1}
                             value={date1}
@@ -152,8 +152,9 @@ const Gallery = () => {
                             theme="DARK"
                         />    
                     </View>
-                    {curStation !== undefined && Object.keys(curStation.stationData).length && date1 ? <Image style={{height: 159, width: 358}} source={{uri: curStation.stationData[date1][dir].fileData}} /> : null}
-                    <View style={{width: 171}}>
+                    {curStation !== undefined && Object.keys(curStation.stationData).length && date1 ? 
+                    <Image style={{height: 159, width: 358}} source={{uri: curStation.stationData[date1][dir].fileData}} /> : null}
+                    <View style={{width: 171, zIndex: 9}}>
                         <DropDownPicker
                             open={dropdown2}
                             value={date2}
@@ -165,7 +166,8 @@ const Gallery = () => {
                             theme="DARK"
                         />
                     </View>
-                    {curStation !== undefined && Object.keys(curStation.stationData).length && date2 ? <Image style={{height: 159, width: 358}} source={{uri: curStation.stationData[date2][dir].fileData}} /> : null}
+                    {curStation !== undefined && Object.keys(curStation.stationData).length && date2 ? 
+                    <Image style={{height: 159, width: 358}} source={{uri: curStation.stationData[date2][dir].fileData}} /> : null}
                     </> : null}
                 </ScrollView>
                 : <ScrollView>
@@ -182,7 +184,15 @@ const Gallery = () => {
                         />    
                     </View>
                     <Image style={{height: 159, width: 358}} source={{uri: newImage1}} />
-                    <View style={{width: 171}}>
+                    <TextInput 
+                        placeholder='Add caption (optional)' 
+                        value={newCaption1} 
+                        onChangeText={setNewCaption1} 
+                        style={{color: 'white'}} 
+                        placeholderTextColor='white'
+                        placeholderStyle={{}}
+                    />
+                    <View style={{width: 171, marginTop: 20}}>
                         <DropDownPicker
                             open={dropdown2}
                             value={date2}
@@ -195,13 +205,19 @@ const Gallery = () => {
                         />
                     </View>
                     <Image style={{height: 159, width: 358}} source={{uri: newImage2}} />
+                    <TextInput 
+                        placeholder='Add caption (optional)' 
+                        value={newCaption2} 
+                        onChangeText={setNewCaption2} 
+                        style={{color: 'white'}} 
+                        placeholderTextColor='white'
+                        placeholderStyle={{}}
+                    />
+                    <View>
+                        <Button title="Save" />
+                        <Button title='Cancel' onPress={() => setEditing(false)} />
+                    </View>
                 </ScrollView>}
-                {editing 
-                ? <View>
-                    <Button title="Save" />
-                    <Button title="Cancel" onPress={() => setEditing(false)} />
-                </View>
-                : null}
             </View>
         </View>
     )
