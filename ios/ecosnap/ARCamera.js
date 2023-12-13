@@ -5,8 +5,12 @@ import {
   ViroText,
   ViroConstants,
   ViroARSceneNavigator,
+  Viro360Image,
+  ViroImage,
 } from '@viro-community/react-viro';
 import Geolocation from '@react-native-community/geolocation';
+import RedPin from "./pin-red.svg"
+
 import { useGlobalState } from './Context';
 
 const HelloWorldSceneAR = () => {
@@ -54,7 +58,6 @@ function onInitialized(state, reason) {
       console.log([objFinalPosX, 0, -objFinalPosZ])
       setPos([objFinalPosX, 0, -objFinalPosZ])
     })
-      setText('Hello World!');
   } else if (state === 1) {
     // Handle loss of tracking
   }
@@ -62,9 +65,9 @@ function onInitialized(state, reason) {
 
   return (
     <ViroARScene onTrackingUpdated={onInitialized}>
-      <ViroText
-        text={text}
-        scale={[1, 1, 1]}
+      <ViroImage
+        source={require("./red-pin-big.png")}
+        scale={[1, 1 ,1]}
         // rotation={[0, 180, 0]}
         position={pos}
         style={styles.helloWorldTextStyle}
