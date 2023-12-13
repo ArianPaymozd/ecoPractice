@@ -23,15 +23,15 @@ const HelloWorldSceneAR = () => {
 }
 
 const transformPointToAR = (lat, long) => {
- var objPoint = latLongToMerc(lat, long);
- var devicePoint = latLongToMerc(47.618534, -122.338478);
- console.log("objPointZ: " + objPoint.y + ", objPointX: " + objPoint.x)
- // latitude(north,south) maps to the z axis in AR
- // longitude(east, west) maps to the x axis in AR
- var objFinalPosZ = objPoint.y - devicePoint.y;
- var objFinalPosX = objPoint.x - devicePoint.x;
- //flip the z, as negative z(is in front of us which is north, pos z is behind(south).
- return ({x:objFinalPosX, z:-objFinalPosZ});
+  var objPoint = latLongToMerc(lat, long);
+  var devicePoint = latLongToMerc(47.618534, -122.338478);
+  console.log("objPointZ: " + objPoint.y + ", objPointX: " + objPoint.x)
+  // latitude(north,south) maps to the z axis in AR
+  // longitude(east, west) maps to the x axis in AR
+  var objFinalPosZ = objPoint.y - devicePoint.y;
+  var objFinalPosX = objPoint.x - devicePoint.x;
+  //flip the z, as negative z(is in front of us which is north, pos z is behind(south).
+  return ({x:objFinalPosX, z:-objFinalPosZ});
 }
 
 function onInitialized(state, reason) {
@@ -57,14 +57,14 @@ function onInitialized(state, reason) {
 
   return (
     <ViroARScene onTrackingUpdated={onInitialized}>
-      <ViroText
+      {/* <ViroText
         text={text}
         scale={[.5, .5, .5]}
         // rotation={[0, pos[2] < 0 ? 0 : 180, 0]}
         rotation={[0, 180, 0]}
         position={[0, 0, 1]}
         style={styles.helloWorldTextStyle}
-      />
+      /> */}
       <ViroText
         text={text}
         scale={[.5, .5, .5]}

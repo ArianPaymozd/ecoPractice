@@ -5,6 +5,7 @@ import DropDownPicker from "react-native-dropdown-picker"
 import { gridArea } from "./layoutHelpers"
 import { useUniversalState } from "../Context";
 import AsyncStorage from "@react-native-async-storage/async-storage"
+import * as ImagePicker from 'expo-image-picker';
 
 
 const Gallery = () => {
@@ -22,7 +23,7 @@ const Gallery = () => {
     const [newCaption1, setNewCaption1] = useState(null)
     const [newCaption2, setNewCaption2] = useState(null)
     const { projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations, selectedCoord, date1, setDate1, date2, setDate2, curStation, setLeaving} = useGlobalState()
-    const { stationID, setStationID } = useUniversalState()
+    const { stationID, setStationID, projectID } = useUniversalState()
 
     REACT_APP_BUCKET="photostationapp"
     REACT_APP_REGION="us-west-1"
@@ -32,6 +33,11 @@ const Gallery = () => {
     REACT_APP_ECOSPHERE_FRONT="https://ecoanalytics.org/dashboard"
     REACT_APP_ECOSNAP_PROXY="https://ecoanalytics.org/ecosnap/api"
 
+
+    const myBucket = new AWS.S3({
+        params: { Bucket: REACT_APP_BUCKET},
+        region: REACT_APP_REGION,
+    })
 
     useEffect(() => {
         getStations()
@@ -60,12 +66,69 @@ const Gallery = () => {
     }
 
 
-    const handleSaveCaption = async (caption, date, dir) => {
+
+  const fetchImageFromUri = async (uri) => {
+    const response = await fetch(uri);
+    const blob = await response.blob();
+    return blob;
+  };
+
+    const handleSaveImage = async (date, file) => {
+        AWS.config.update({ region: REACT_APP_REGION });
+        const s3 = new AWS.S3({ apiVersion: '2006-03-01' });
+        let bucketParams = {
+          Bucket: REACT_APP_BUCKET,
+          Prefix: `${projectID}/${stationID}/${date}/${dir}/`,
+        };
+        const deleteParams = {
+          Bucket: REACT_APP_BUCKET,
+          Delete: { Objects: [] },
+        };
+        s3.listObjects(bucketParams, function (err, listedObjects) {
+          listedObjects.Contents.forEach(({ Key }) => {
+            deleteParams.Delete.Objects.push({ Key });
+          });
+    
+          s3.deleteObjects(deleteParams, function (err, data) {
+            if (err) console.log(err, err.stack); // an error occurred
+          });
+        });
+        const image = await fetchImageFromUri(file)
+        const params = {
+          Body: image,
+          Bucket: REACT_APP_BUCKET,
+          Key: `${projectID}/${stationID}/${date}/${dir}/${file.name}`
+        };
+        const upload = new AWS.S3({apiVersion: "2006-03-01"}).putObject(params)
+        .on('httpUploadProgress', (evt) => {
+            console.log(Math.round((evt.loaded / evt.total) * 100))
+        })
+        .promise()
+        await upload
+        const signedParams = {Bucket: params.Bucket, Key: params.Key, Expires: 2628002};
+        const url = myBucket.getSignedUrl('getObject', signedParams);
+        const imageLink = url
+        await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/update-image`, {
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: JSON.stringify({
+            stationID: stationID,
+            date: date,
+            dir: dir,
+            image: imageLink
+          }),
+        })
+    }
+
+    const handleSaveCaption = async (caption, date) => {
         await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/update-caption`, {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `JWT ${JSON.parse(AsyncStorage.getItem('token'))}`,
+                'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
             },
             body: JSON.stringify({
                 stationID: stationID,
@@ -74,7 +137,50 @@ const Gallery = () => {
                 caption: caption
             }),
         })
-        await getStations()
+    }
+
+    const handleSaveName = async () => {
+        await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/rename`, {
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            },
+            body: JSON.stringify({
+                stationID: stationID,
+                newName: newStationName
+            }),
+        })
+    }
+
+    const handleImageSelect = async (image) => {
+        let result = await ImagePicker.launchImageLibraryAsync({
+          mediaTypes: "Images",
+          allowsMultipleSelection: false
+        });
+        if (image === 1) {
+            setNewImage1(result.assets[0].uri)
+        } else {
+            setNewImage2(result.assets[0].uri)
+        }
+      }
+
+    const handleSave = async () => {
+        if (newImage1 !== curStation.stationData[date1][dir].fileData) {
+            await handleSaveImage(date1, newImage1)
+        }
+        if (newImage2 !== curStation.stationData[date2][dir].fileData) {
+            await handleSaveImage(date2, newImage2)
+        }
+        if (newCaption1 !== curStation.stationData[date1][dir].caption) {
+            await handleSaveCaption(newCaption1, date1)
+        }
+        if (newCaption2 !== curStation.stationData[date2][dir].caption) {
+            await handleSaveCaption(newCaption2)
+        }
+        if (newStationName !== curStation.stationName) {
+            await handleSaveName()
+        }
     }
 
     return (
@@ -184,6 +290,7 @@ const Gallery = () => {
                         />    
                     </View>
                     <Image style={{height: 159, width: 358}} source={{uri: newImage1}} />
+                    <Button title="replace" onPress={() => handleImageSelect(1)} />
                     <TextInput 
                         placeholder='Add caption (optional)' 
                         value={newCaption1} 
@@ -205,6 +312,7 @@ const Gallery = () => {
                         />
                     </View>
                     <Image style={{height: 159, width: 358}} source={{uri: newImage2}} />
+                    <Button title="replace" onPress={() => handleImageSelect(2)} />
                     <TextInput 
                         placeholder='Add caption (optional)' 
                         value={newCaption2} 
@@ -214,7 +322,7 @@ const Gallery = () => {
                         placeholderStyle={{}}
                     />
                     <View>
-                        <Button title="Save" />
+                        <Button title="Save" onPress={() => handleSave()} />
                         <Button title='Cancel' onPress={() => setEditing(false)} />
                     </View>
                 </ScrollView>}
