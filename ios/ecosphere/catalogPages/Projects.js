@@ -16,8 +16,6 @@ import EcoSearch from '../assets/icons/EcoSearch.svg';
 import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
 import EcoMore from '../assets/icons/EcoMore.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
-import EcoAddAsset from '../assets/icons/EcoAddAsset.svg';
-import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 
 const Projects = () => {
     const {
@@ -448,6 +446,9 @@ const Projects = () => {
             <View style={{...gridArea(844, 9, [87, 1, 108, 8]), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
               <TouchableOpacity onPress={() => setSelectedApp("")}>
                 <EcoBack />
+              </TouchableOpacity>
+              <TouchableOpacity>
+                
               </TouchableOpacity>
             </View>
             <View style={{...gridArea(844, 9, [150, 1, 171, 3]), borderWidth: 1, borderColor: 'white'}}>

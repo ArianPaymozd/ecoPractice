@@ -1,4 +1,4 @@
-import { Button, Image, ScrollView, Text, TextInput, View } from "react-native"
+import { Button, Image, ScrollView, StyleSheet, Text, TextInput, View } from "react-native"
 import { useGlobalState } from "../Context"
 import User from "../components/User"
 import { gridArea } from "../../layoutHelpers";
@@ -562,7 +562,10 @@ const Settings = () => {
     }
 
     return (
-        <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "gray", paddingTop: 50, position: "relative", zIndex: selectedSetting.length ? 3 : 2}}>
+        <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "#1e1e1e", zIndex: selectedSetting.length ? 3 : 2}}>
+            <View style={{...gridArea(844, 9, [76, 1, 106, 2])}}>
+                <Text style={{...styles.header}}>Profile</Text>
+            </View>
             <User />
             <Button title="Edit Profile" onPress={() => setSelectedSetting("profile")} />
             <View style={{...gridArea(40, 9, [10, 1, 15, 8])}}>
@@ -597,6 +600,14 @@ const Settings = () => {
             : null}
         </View>
     )
-}
+};
+
+const styles =  StyleSheet.create({
+    header: {
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: 20,
+      color: '#f1f1f1'  
+    },
+});
 
 export default Settings

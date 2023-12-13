@@ -48,9 +48,9 @@ const Modal = ({ visible, position, onClose, app, idx, setEditing }) => {
   
     return (
       <View style={modalStyle}>
-        <View className='options-modal-item'>
+        <View>
           <Text>Options</Text>
-          <TouchableOpacity onPress={onClose}><Text>...</Text></TouchableOpacity>
+          {/* <TouchableOpacity onPress={onClose}><Text>...</Text></TouchableOpacity> */}
         </View>
         
         <Button title="Edit Project" onPress={setEditing} />
