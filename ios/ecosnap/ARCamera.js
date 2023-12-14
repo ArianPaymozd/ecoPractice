@@ -21,13 +21,14 @@ const HelloWorldSceneAR = () => {
   const [showCircle, setShowCircle] = useState(false)
 
 
- const latLongToMerc = (lat_deg, lon_deg) => {
-  var lon_rad = (lon_deg / 180.0 * Math.PI)
-  var lat_rad = (lat_deg / 180.0 * Math.PI)
-  var sm_a = 6378137.0
-  var xmeters  = sm_a * lon_rad
-  var ymeters = sm_a * Math.log((Math.sin(lat_rad) + 1) / Math.cos(lat_rad))
-  return ({x:xmeters, y:ymeters});
+ const latLongToMerc = (lat, lon) => {
+  var rMajor = 6378137; //Equatorial Radius, WGS84
+  var shift  = Math.PI * rMajor;
+  var x      = lon * shift / 180;
+  var y      = Math.log(Math.tan((90 + lat) * Math.PI / 360)) / (Math.PI / 180);
+  y = y * shift / 180;
+ 
+  return ({x:x, y:y});
 }
 
     const getLocation = async() => {
@@ -37,7 +38,6 @@ const HelloWorldSceneAR = () => {
 useEffect(() => {
   getLocation()
   const subscription = Location.watchPositionAsync({accuracy: 5, distanceInterval: 1}, (value) => {
-    console.log(value)
     const currentDeviceLat = value.coords.latitude
     const currentDeviceLong = value.coords.longitude
     const pinCoords = stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates
@@ -45,7 +45,8 @@ useEffect(() => {
     var devicePoint = latLongToMerc(currentDeviceLat, currentDeviceLong);
     var objFinalPosY = objPoint.y - devicePoint.y;
     var objFinalPosX = objPoint.x - devicePoint.x;
-    if (objFinalPosX <= 3 && objFinalPosY <= 3) {
+    // console.log(objFinalPosX, objFinalPosY)
+    if (Math.abs(objFinalPosX) <= 3 && Math.abs(objFinalPosY) <= 3) {
       setShowCircle(true)
     } else {
       setShowCircle(false)
@@ -94,6 +95,7 @@ function onInitialized(state, reason) {
       <ViroImage
         source={!showCircle ? require("./red-pin-big.png") : require("./blue-circle-big.png")}
         scale={[1, 1 ,1]}
+        transformBehaviors={["billboard"]}
         position={pos}
         style={styles.helloWorldTextStyle}
       />
