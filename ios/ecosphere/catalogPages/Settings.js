@@ -572,133 +572,135 @@ const Settings = () => {
 
     return (
         <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
-            <ScrollView style={{backgroundColor: "#1e1e1e", zIndex: selectedSetting.length ? 3 : 2, height: deviceHeight, position: 'absolute'}}>
-                <View style={{top: 76}}>
-                    <Text style={{...styles.header}}>Profile</Text>
-                </View>
-                <View style={{top: 112}}>
-                    <User />
-                <TouchableOpacity onPress={() => setSelectedSetting("profile")} style={{...styles.blueIcon, left: deviceWidth-66}}>
-                    <EcoUserProfileEdit />
-                </TouchableOpacity>
-                </View>
-                <View style={{top: 160}}>
-                    <Text style={{...styles.sectionHeader}}>ACCOUNT</Text>
-                    <TouchableOpacity onPress={() => setSelectedSetting("switch")}>
-                        <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.topBox, top: 8}}>
-                            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row'}}>
-                                    <EcoUPSwitchOrganization />
+            <ScrollView style={{backgroundColor: "#1e1e1e", zIndex: selectedSetting.length ? 3 : 2}}>
+                <View style={{height: 1200}}>
+                    <View style={{top: 76}}>
+                        <Text style={{...styles.header}}>Profile</Text>
+                    </View>
+                    <View style={{top: 112}}>
+                        <User />
+                    <TouchableOpacity onPress={() => setSelectedSetting("profile")} style={{...styles.blueIcon, left: deviceWidth-66}}>
+                        <EcoUserProfileEdit />
+                    </TouchableOpacity>
+                    </View>
+                    <View style={{top: 160}}>
+                        <Text style={{...styles.sectionHeader}}>ACCOUNT</Text>
+                        <TouchableOpacity onPress={() => setSelectedSetting("switch")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.topBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                    <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row'}}>
+                                        <EcoUPSwitchOrganization />
+                                    </View>
+                                    <Text style={{...styles.sectionText, marginLeft: 16}}>Switch Organization</Text>
                                 </View>
-                                <Text style={{...styles.sectionText, marginLeft: 16}}>Switch Organization</Text>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
                             </View>
-                            <View style={{justifyContent: 'flex-end'}}>
-                                <EcoUPArrow />
+                        </TouchableOpacity>
+                        <TouchableOpacity onPress={() => setSelectedSetting("logo")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.bottomBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
+                                            <EcoUPOrgLogo />
+                                        </View>
+                                    <Text style={{...styles.sectionText, marginLeft: 16}}>Organization Logo</Text>
+                                </View>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
                             </View>
-                        </View>
-                    </TouchableOpacity>
-                    <TouchableOpacity onPress={() => setSelectedSetting("logo")}>
-                        <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.bottomBox, top: 8}}>
-                            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                    <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
-                                        <EcoUPOrgLogo />
-                                    </View>
-                                <Text style={{...styles.sectionText, marginLeft: 16}}>Organization Logo</Text>
+                        </TouchableOpacity>
+                    </View>
+                    <View style={{top: 208}}>
+                        <Text style={{...styles.sectionHeader}}>ACCOUNT MANAGEMENT</Text>
+                        <TouchableOpacity onPress={() => setSelectedSetting("password")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.topBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
+                                            <EcoUPChangePass />
+                                        </View>
+                                    <Text style={{...styles.sectionText, marginLeft: 16}}>Change Password</Text>
+                                </View>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
                             </View>
-                            <View style={{justifyContent: 'flex-end'}}>
-                                <EcoUPArrow />
+                        </TouchableOpacity>
+                        <TouchableOpacity onPress={() => setSelectedSetting("disable")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.middleBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
+                                            <EcoUPDisable />
+                                        </View>
+                                    <Text style={{...styles.sectionText, marginLeft: 16}}>Disable Account</Text>
+                                </View>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
                             </View>
-                        </View>
-                    </TouchableOpacity>
+                        </TouchableOpacity>
+                        <TouchableOpacity onPress={() => setSelectedSetting("delete")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.bottomBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
+                                            <EcoUPDelete/>
+                                        </View>
+                                    <Text style={{...styles.redText, marginLeft: 16}}>Delete Account</Text>
+                                </View>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
+                            </View>
+                        </TouchableOpacity>
+                    </View>
+                    <View style={{top: 256}}>
+                        <Text style={{...styles.sectionHeader}}>LEGAL</Text>
+                        <TouchableOpacity onPress={() => setSelectedSetting("tos")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.middleBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
+                                            <EcoUPDocs />
+                                        </View>
+                                    <Text style={{...styles.sectionText, marginLeft: 16}}>Terms of Service</Text>
+                                </View>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
+                            </View>
+                        </TouchableOpacity>
+                        <TouchableOpacity onPress={() => setSelectedSetting("privacy")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.middleBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
+                                            <EcoUPDocs />
+                                        </View>
+                                    <Text style={{...styles.sectionText, marginLeft: 16}}>Privacy Policy</Text>
+                                </View>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
+                            </View>
+                        </TouchableOpacity>
+                    </View>
+                    <View style={{top: 292}}>
+                        <TouchableOpacity onPress={() => handleLogout()}>
+                            <Text style={{...styles.redText}}>Logout</Text>
+                        </TouchableOpacity>
+                    </View>
+                    {selectedSetting.length 
+                    ? <>
+                        <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
+                        </View>{
+                        renderSetting()}
+                    </>
+                    : null}
+                    {passwordMessage.length 
+                    ? <View style={{backgroundColor: passwordError ? "red" : "green"}}>
+                        <Text style={{color: "white"}}>{passwordMessage}</Text>
+                    </View>
+                    : null}
                 </View>
-                <View style={{top: 208}}>
-                    <Text style={{...styles.sectionHeader}}>ACCOUNT MANAGEMENT</Text>
-                    <TouchableOpacity onPress={() => setSelectedSetting("password")}>
-                        <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.topBox, top: 8}}>
-                            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                    <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
-                                        <EcoUPChangePass />
-                                    </View>
-                                <Text style={{...styles.sectionText, marginLeft: 16}}>Change Password</Text>
-                            </View>
-                            <View style={{justifyContent: 'flex-end'}}>
-                                <EcoUPArrow />
-                            </View>
-                        </View>
-                    </TouchableOpacity>
-                    <TouchableOpacity onPress={() => setSelectedSetting("disable")}>
-                        <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.middleBox, top: 8}}>
-                            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                    <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
-                                        <EcoUPDisable />
-                                    </View>
-                                <Text style={{...styles.sectionText, marginLeft: 16}}>Disable Account</Text>
-                            </View>
-                            <View style={{justifyContent: 'flex-end'}}>
-                                <EcoUPArrow />
-                            </View>
-                        </View>
-                    </TouchableOpacity>
-                    <TouchableOpacity onPress={() => setSelectedSetting("delete")}>
-                        <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.bottomBox, top: 8}}>
-                            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                    <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
-                                        <EcoUPDelete/>
-                                    </View>
-                                <Text style={{...styles.redText, marginLeft: 16}}>Delete Account</Text>
-                            </View>
-                            <View style={{justifyContent: 'flex-end'}}>
-                                <EcoUPArrow />
-                            </View>
-                        </View>
-                    </TouchableOpacity>
-                </View>
-                <View style={{top: 256}}>
-                    <Text style={{...styles.sectionHeader}}>LEGAL</Text>
-                    <TouchableOpacity onPress={() => setSelectedSetting("tos")}>
-                        <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.middleBox, top: 8}}>
-                            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                    <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
-                                        <EcoUPDocs />
-                                    </View>
-                                <Text style={{...styles.sectionText, marginLeft: 16}}>Terms of Service</Text>
-                            </View>
-                            <View style={{justifyContent: 'flex-end'}}>
-                                <EcoUPArrow />
-                            </View>
-                        </View>
-                    </TouchableOpacity>
-                    <TouchableOpacity onPress={() => setSelectedSetting("privacy")}>
-                        <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.middleBox, top: 8}}>
-                            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                    <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
-                                        <EcoUPDocs />
-                                    </View>
-                                <Text style={{...styles.sectionText, marginLeft: 16}}>Privacy Policy</Text>
-                            </View>
-                            <View style={{justifyContent: 'flex-end'}}>
-                                <EcoUPArrow />
-                            </View>
-                        </View>
-                    </TouchableOpacity>
-                </View>
-                <View style={{top: 292}}>
-                    <TouchableOpacity onPress={() => handleLogout()}>
-                        <Text style={{...styles.redText}}>Logout</Text>
-                    </TouchableOpacity>
-                </View>
-                {selectedSetting.length 
-                ? <>
-                    <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
-                    </View>{
-                    renderSetting()}
-                </>
-                : null}
-                {passwordMessage.length 
-                ? <View style={{backgroundColor: passwordError ? "red" : "green"}}>
-                    <Text style={{color: "white"}}>{passwordMessage}</Text>
-                </View>
-                : null}
             </ScrollView>
     </View>
     )
