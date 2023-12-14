@@ -67,12 +67,15 @@ const User = () => {
     //     setIsModalVisible(!isModalVisible);
     //   };
     return (
-        <View style={{...styles.profileBox, padding: 20}}>
-            {profilePicture.length ? <Image source={{ uri: profilePicture }} style={{ width: 114, height: 114, borderRadius: 9999 }} /> : <Text>{firstName.charAt(0).toUpperCase()}{lastName.charAt(0).toUpperCase()}</Text>}
+        <View style={{...styles.profileBox, padding: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
             <View>
               <Text style={{...styles.nameStyle}}>{firstName} {lastName}</Text>
-              <Text style={{...styles.emailStyle}}>{userEmail}</Text>
-              <Text style={{...styles.organizationStyle}}>{orgs.filter(org => org.orgCode === orgCode)[0].orgName}</Text>
+              <Text style={{...styles.emailStyle, marginTop: 21}}>{userEmail}</Text>
+              <Text style={{...styles.organizationStyle, marginTop: 4}}>{orgs.filter(org => org.orgCode === orgCode)[0].orgName}</Text>
+            </View>
+            <View>
+                {profilePicture.length ? <Image source={{ uri: profilePicture }} style={{ width: 114, height: 114, borderRadius: 9999 }} /> 
+                    : <Text>{firstName.charAt(0).toUpperCase()}{lastName.charAt(0).toUpperCase()}</Text>}
             </View>
             {/* <FaEllipsisV 
                 size='0.5em' 
