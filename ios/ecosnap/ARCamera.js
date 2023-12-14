@@ -19,6 +19,8 @@ const HelloWorldSceneAR = () => {
   const [pos, setPos] = useState([0, 1, -2])
   const [rotation, setRotation] = useState([0, 0, 0])
   const [showCircle, setShowCircle] = useState(false)
+
+
  const latLongToMerc = (lat_deg, lon_deg) => {
   var lon_rad = (lon_deg / 180.0 * Math.PI)
   var lat_rad = (lat_deg / 180.0 * Math.PI)
@@ -89,18 +91,12 @@ function onInitialized(state, reason) {
 
   return (
     <ViroARScene onTrackingInitialized={onInitialized}>
-      {!showCircle ? <ViroImage
-        source={require("./red-pin-big.png")}
+      <ViroImage
+        source={!showCircle ? require("./red-pin-big.png") : require("./blue-circle-big.png")}
         scale={[1, 1 ,1]}
         position={pos}
         style={styles.helloWorldTextStyle}
-      /> : <ViroImage
-      source={require("./blue-circle-big.png")}
-      scale={[100, 100 ,100]}
-      rotation={[-90, 0, 0]}
-      position={[pos[0], -100, pos[2]]}
-      style={styles.helloWorldTextStyle}
-    />}
+      />
     </ViroARScene>
   );
 };
