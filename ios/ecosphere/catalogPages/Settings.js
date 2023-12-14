@@ -17,6 +17,8 @@ import EcoUPDelete from '../assets/icons/EcoUPDelete.svg';
 import EcoUPDisable from '../assets/icons/EcoUPDisable.svg';
 import EcoUPDocs from '../assets/icons/EcoUPDocs.svg';
 import EcoUPOrgLogo from '../assets/icons/EcoUPOrgLogo.svg';
+import EcoUPCamera from '../assets/icons/EcoUPCamera.svg';
+import EcoBack from '../assets/icons/EcoBack.svg';
 
 const Settings = () => {
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
@@ -201,10 +203,21 @@ const Settings = () => {
         switch (selectedSetting) {
             case "profile": 
             return (
-                <View style={{position: 'absolute', bottom: 0, left: 0, height: deviceHeight * .8, width: deviceWidth, maxHeight: deviceHeight * .8, zIndex: 2, backgroundColor: "blue"}}>
-                    <Text>Edit Profile</Text>
-                    {newProfilePicture ? <Image source={{ uri: newProfilePicture.uri }} style={{ width: 200, height: 200 }} /> : null}
-                    <Button title="Change Picture" onPress={() => handleDocumentSelection()} />
+                <View style={{...gridArea(844, 9, [56, 0, 844, 9]), ...styles.popup, zIndex: 2}}>
+                    <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 32}}>
+                        <View style={{width: 29}}>
+                            <TouchableOpacity onPress={() => {setSelectedSetting(""); setNewLogo(null)}}>
+                                <EcoBack />
+                            </TouchableOpacity>
+                        </View>
+                        <Text style={{...styles.header}}>Edit Profile</Text>
+                    </View>
+                    <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 40}}>
+                        {newProfilePicture ? <Image source={{ uri: newProfilePicture.uri }} style={{ width: 124, height: 124, borderRadius: 9999 }} /> : null}
+                        <TouchableOpacity style={{...styles.blueIcon}} onPress={() => handleDocumentSelection()}>
+                            <EcoUPCamera />
+                        </TouchableOpacity>
+                    </View>
                     <TextInput
                         placeholder="First Name" 
                         value={newFirstName}
@@ -234,14 +247,28 @@ const Settings = () => {
                 )
             case "logo" :
                 return (
-                    <View style={{position: 'absolute', bottom: 0, left: 0, height: deviceHeight * .8, width: deviceWidth, maxHeight: deviceHeight * .8, zIndex: 2, backgroundColor: "blue"}}>
-                        <Text>Organization Logo</Text>
-                        <Button title="Select 📑" onPress={() => handleLogoSelection()} />
+                    <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 2}}>
+                        <View style={{...gridArea(844, 9, [56, 0, 844, 9]), ...styles.popup}}>
+                            <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 32}}>
+                                    <View style={{width: 29}}>
+                                        <TouchableOpacity onPress={() => {setSelectedSetting(""); setNewLogo(null)}}>
+                                            <EcoBack />
+                                        </TouchableOpacity>
+                                    </View>
+                                    <Text style={{...styles.header}}>Organization Logo</Text>
+                                </View>
+                                <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 8}}>
+                                    <View style={{width: 29}}></View>
+                                    <Text style={{...styles.subtitle}}>Upload an organization logo to display on your exported documents.</Text>
+                                </View>
+                                <Button title="Select 📑" onPress={() => handleLogoSelection()} />
 
-                        {!newLogo && logo.length ? <Image source={{ uri: logo }} style={{ width: 200, height: 200 }} /> : null}
-                        {newLogo ? <Image source={{ uri: newLogo.uri }} style={{ width: 200, height: 200 }} /> : null}
-                        <Button title="Back" onPress={() => {setSelectedSetting(""); setNewLogo(null)}} />
-                        {newLogo ? <Button title="save" onPress={() => handleUpdateLogo()}/> : null}
+                                {!newLogo && logo.length ? <Image source={{ uri: logo }} style={{ width: 200, height: 200 }} /> : null}
+                                {newLogo ? <Image source={{ uri: newLogo.uri }} style={{ width: 200, height: 200 }} /> : null}
+                                {newLogo ? <Button title="save" onPress={() => handleUpdateLogo()}/> : null}
+                            </View>
+                        </View>
                     </View>
                 )
             case "password" :
@@ -571,9 +598,9 @@ const Settings = () => {
     }
 
     return (
-        <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+        <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
             <ScrollView style={{backgroundColor: "#1e1e1e", zIndex: selectedSetting.length ? 3 : 2}}>
-                <View style={{height: 1150}}>
+                <View style={{...gridArea(844, 9, [0, 1, 844, 8]), height: 1150}}>
                     <View style={{top: 76}}>
                         <Text style={{...styles.header}}>Profile</Text>
                     </View>
@@ -713,12 +740,20 @@ const styles =  StyleSheet.create({
       color: '#f1f1f1'  
     },
 
+    subtitle:{
+        fontFamily: 'Poppins-Regular', 
+        color: '#cccccc',
+        fontSize: 13
+    },
+
     blueIcon: {
         backgroundColor: '#76b1cc',
         padding: 8, 
         borderRadius: 9999,
         height: 32, 
         width: 32,
+        alignItems: 'center', 
+        justifyContent: 'center'
     },
 
     sectionHeader: {
@@ -764,6 +799,13 @@ const styles =  StyleSheet.create({
         fontFamily: 'Poppins-Bold',
         fontSize: 14,
     },
+
+    popup: {
+        borderTopLeftRadius: 24, 
+        borderTopRightRadius: 24, 
+        backgroundColor: 'pink',
+    },
+
 });
 
 export default Settings
