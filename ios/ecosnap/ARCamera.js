@@ -1,5 +1,5 @@
-import React, {useState, useEffect} from 'react';
-import {StyleSheet} from 'react-native';
+import React, {useState, useEffect, useRef} from 'react';
+import {Platform, StyleSheet, Text, View} from 'react-native';
 import {
   ViroARScene,
   ViroText,
@@ -11,87 +11,181 @@ import {
 import Geolocation from '@react-native-community/geolocation';
 import RedPin from "./pin-red.svg"
 import * as Location from 'expo-location';
+import {fromLatLngToPoint} from 'mercator-projection';
 import { useGlobalState } from './Context';
+import distance from '@turf/distance';
+import { point } from '@turf/helpers';
+import { useUniversalState } from '../Context';
 
-const HelloWorldSceneAR = () => {
+
+
+export default ARCamera = (props) => {
+  
   const {uploadProjectID, stationData} = useGlobalState()
+  const {deviceHeight, deviceWidth} = useUniversalState()
   const [text, setText] = useState('Initializing AR...');
-  const [pos, setPos] = useState([0, 1, -2])
   const [rotation, setRotation] = useState([0, 0, 0])
   const [showCircle, setShowCircle] = useState(false)
+  const [userPos, setUserPos] = useState(null)
+  const [positionGathered, setPositionGathered] = useState(false)
+  const navigatorRef = useRef(null)
 
 
- const latLongToMerc = (lat, lon) => {
-  var rMajor = 6378137; //Equatorial Radius, WGS84
-  var shift  = Math.PI * rMajor;
-  var x      = lon * shift / 180;
-  var y      = Math.log(Math.tan((90 + lat) * Math.PI / 360)) / (Math.PI / 180);
-  y = y * shift / 180;
- 
-  return ({x:x, y:y});
-}
 
-    const getLocation = async() => {
-      await Location.requestForegroundPermissionsAsync()
+
+  const getLocation = async() => {
+    await Location.requestForegroundPermissionsAsync()
+  }
+
+  const getUserPosition = async () => {
+    let latTotal = 0
+    let lngTotal = 0
+    let weightTotal = 0
+    const interval = setInterval(() => {
+      Geolocation.getCurrentPosition((pos) => {
+        const coords = pos.coords
+        lngTotal += coords.longitude * coords.accuracy
+        latTotal += coords.latitude * coords.accuracy
+        weightTotal += coords.accuracy
+      },
+      () => {},
+      {
+        enableHighAccuracy: true
+      })
+    }, 10)
+    setTimeout(() => {
+      clearInterval(interval)
+      setUserPos([latTotal / weightTotal, lngTotal / weightTotal])
+      setPositionGathered(true)
+      console.log([latTotal / weightTotal, lngTotal / weightTotal])
+
+    }, 10000)
+  }
+
+  useEffect(() => {
+    getUserPosition()
+    // getLocation()
+    // const subscription = Location.watchPositionAsync({accuracy: 5, distanceInterval: 1}, (value) => {
+    //   const currentDeviceLat = value.coords.latitude
+    //   const currentDeviceLong = value.coords.longitude
+    //   const pinCoords = stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates
+    //   var objPoint = fromLatLngToPoint(pinCoords[1], pinCoords[0]);
+    //   var devicePoint = fromLatLngToPoint(currentDeviceLat, currentDeviceLong);
+    //   var objFinalPosY = objPoint.y - devicePoint.y;
+    //   var objFinalPosX = objPoint.x - devicePoint.x;
+    //   // console.log(objFinalPosX, objFinalPosY)
+    //   if (Math.abs(objFinalPosX) <= 3 && Math.abs(objFinalPosY) <= 3) {
+    //     setShowCircle(true)
+    //   } else {
+    //     setShowCircle(false)
+    //   }
+    // });
+    // return () => subscription.remove()
+  }, [])
+
+  const Scene = (props) => {
+    const [pos, setPos] = useState([0, 1, 2])
+    const getDistance = async () => {
+        const currentDeviceLat = userPos[0]
+        const currentDeviceLong = userPos[1]
+        const [pointLong, pointLat] = stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates
+        const coordsC = [currentDeviceLat, pointLong]
+        const coordsD = [pointLat, currentDeviceLong]
+        const pointA = point([currentDeviceLat, currentDeviceLong])
+        const pointC = point(coordsC)
+        const pointD = point(coordsD)
+        const distanceX = distance(
+          pointA,
+          pointC
+        );
+        const distanceY = distance(
+          pointA,
+          pointD
+        );
+        // return {x: distanceX / 1000, y: distanceY / 1000}
+        console.log([distanceX * 1000 , 0, distanceY * 1000 ])
+        setPos([-distanceX * 1000 , 0, distanceY * 1000 ])
     }
 
-useEffect(() => {
-  getLocation()
-  const subscription = Location.watchPositionAsync({accuracy: 5, distanceInterval: 1}, (value) => {
-    const currentDeviceLat = value.coords.latitude
-    const currentDeviceLong = value.coords.longitude
-    const pinCoords = stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates
-    var objPoint = latLongToMerc(pinCoords[1], pinCoords[0]);
-    var devicePoint = latLongToMerc(currentDeviceLat, currentDeviceLong);
-    var objFinalPosY = objPoint.y - devicePoint.y;
-    var objFinalPosX = objPoint.x - devicePoint.x;
-    // console.log(objFinalPosX, objFinalPosY)
-    if (Math.abs(objFinalPosX) <= 3 && Math.abs(objFinalPosY) <= 3) {
-      setShowCircle(true)
-    } else {
-      setShowCircle(false)
-    }
-  });
-  return () => subscription.remove()
-}, [])
+    const latLongToMerc = (latDeg,  longDeg) => {
+      // From: https://gist.github.com/scaraveos/5409402 
+      const longRad = (longDeg / 180.0) * Math.PI;
+      const latRad = (latDeg / 180.0) * Math.PI;
+      const smA = 6378137.0;
+      const xmeters = smA * longRad;
+      const ymeters = smA * Math.log((Math.sin(latRad) + 1) / Math.cos(latRad));
+      return { x: xmeters, y: ymeters };
+    };
 
-const transformPointToAR = (lat, long) => {
- var objPoint = latLongToMerc(lat, long);
+    const transformGpsToAR = (lat, lng) => {
+      // const isAndroid = Platform.OS === 'android';
+      const [longObj, latObj] = stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates
+      const latMobile = userPos[0];
+      const longMobile = userPos[1];
 
- var devicePoint = latLongToMerc(47.618534, -122.338478);
- console.log("objPointZ: " + objPoint.y + ", objPointX: " + objPoint.x)
- // latitude(north,south) maps to the z axis in AR
- // longitude(east, west) maps to the x axis in AR
- var objFinalPosZ = objPoint.y - devicePoint.y;
- var objFinalPosX = objPoint.x - devicePoint.x;
- //flip the z, as negative z(is in front of us which is north, pos z is behind(south).
- return ({x:objFinalPosX, z:-objFinalPosZ});
-}
+      const deviceObjPoint = latLongToMerc(latObj, longObj);
+      const mobilePoint = latLongToMerc(latMobile, longMobile);
+      const objDeltaY = deviceObjPoint.y - mobilePoint.y;
+      const objDeltaX = deviceObjPoint.x - mobilePoint.x;
 
-function onInitialized(state, reason) {
-  // if (state === 2) {
-    Geolocation.getCurrentPosition((pos) => {
-      const currentDeviceLat = pos.coords.latitude
-      const currentDeviceLong = pos.coords.longitude
-      const pinCoords = stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates
-      var objPoint = latLongToMerc(pinCoords[1], pinCoords[0]);
-      var devicePoint = latLongToMerc(currentDeviceLat, currentDeviceLong);
-      console.log("objPointZ: " + objPoint.y + ", objPointX: " + objPoint.x)
-      // latitude(north,south) maps to the z axis in AR
-      // longitude(east, west) maps to the x axis in AR
-      var objFinalPosZ = objPoint.y - devicePoint.y;
-      var objFinalPosX = objPoint.x - devicePoint.x;
-      // console.log([objFinalPosX, -objFinalPosZ, currentDeviceLong, currentDeviceLat])
-      console.log([objFinalPosX, 0, -objFinalPosZ])
-      setPos([objFinalPosX, 0, -objFinalPosZ])
-    })
-  // } else if (state === 1) {
-  //   // Handle loss of tracking
-  // }
-}
+      // if (isAndroid) {
+      //   let degree      = this.state.compassHeading;
+      //   let angleRadian = (degree * Math.PI) / 180;
+      //   let newObjX     = objDeltaX * Math.cos(angleRadian) - objDeltaY * Math.sin(angleRadian);
+      //   let newObjY     = objDeltaX * Math.sin(angleRadian) + objDeltaY * Math.cos(angleRadian);
+      //   return { x: newObjX, z: -newObjY };
+      // }
 
-  return (
-    <ViroARScene onTrackingInitialized={onInitialized}>
+      setPos([objDeltaX , 0, -objDeltaY])
+    };
+
+    // const getEquatorDistance = async () => {
+    //   const currentDeviceLat = userPos[0]
+    //   const currentDeviceLong = userPos[1]
+    //   const coordsC = [currentDeviceLat, 0]
+    //   const coordsD = [0, currentDeviceLong]
+    //   const pointA = point([currentDeviceLat, currentDeviceLong])
+    //   const pointC = point(coordsC)
+    //   const pointD = point(coordsD)
+    //   const distanceX = distance(
+    //     pointA,
+    //     pointC
+    //   );
+    //   const distanceY = distance(
+    //     pointA,
+    //     pointD
+    //   );
+    //   console.log([distanceX * 1000 , 0, distanceY * 1000 ], navigatorRef.current.props)
+    //   navigatorRef.current.setWorldOrigin()
+    //   // props.arSceneNavigator.setWorldOrigin({position: [distanceX * 1000 , 0, distanceY * 1000 ]})
+
+    //   await getDistance()
+
+    // }
+
+    async function onInitialized(state, reason) {
+      transformGpsToAR()
+      // if (state === 2) {
+        // Geolocation.getCurrentPosition((pos) => {
+          // const currentDeviceLat = pos.coords.latitude
+          // const currentDeviceLong = pos.coords.longitude
+          // const pinCoords = stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates
+          // var objPoint = fromLatLngToPoint({lat: pinCoords[1], lng: pinCoords[0]});
+          // var devicePoint = fromLatLngToPoint({lat: currentDeviceLat, lng: currentDeviceLong});
+          // // latitude(north,south) maps to the z axis in AR
+          // // longitude(east, west) maps to the x axis in AR
+          // var objFinalPosZ = objPoint.y * 1000 - devicePoint.y * 1000;
+          // var objFinalPosX = objPoint.x * 1000 - devicePoint.x * 1000;
+          // // console.log([objFinalPosX, -objFinalPosZ, currentDeviceLong, currentDeviceLat])
+          // console.log([objFinalPosX, 0, -objFinalPosZ])
+          // const {x, y} = getDistance()
+          // setPos([x , 0, -y ])
+        // })
+      // } else if (state === 1) {
+      //   // Handle loss of tracking
+      // }
+  }
+    return <ViroARScene ref={navigatorRef} onTrackingInitialized={onInitialized}>
       <ViroImage
         source={!showCircle ? require("./red-pin-big.png") : require("./blue-circle-big.png")}
         scale={[1, 1 ,1]}
@@ -99,20 +193,20 @@ function onInitialized(state, reason) {
         position={pos}
         style={styles.helloWorldTextStyle}
       />
+      
     </ViroARScene>
-  );
-};
-
-export default () => {
+  }
   return (
-    <ViroARSceneNavigator
+    <>{positionGathered ? <ViroARSceneNavigator
       autofocus={true}
-      worldAlignment="GravityAndHeading"
+      worldAlignment={'GravityAndHeading'}
       initialScene={{
-        scene: HelloWorldSceneAR,
+        scene: Scene
       }}
       style={styles.f1}
-    />
+    /> : <View style={{height: deviceHeight, width: deviceWidth, justifyContent: "center", alignItems: "center"}}>
+      <Text>Loading</Text>
+    </View>}</>
   );
 };
 
