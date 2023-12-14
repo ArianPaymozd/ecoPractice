@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {StyleSheet} from 'react-native';
 import {
   ViroARScene,
@@ -10,7 +10,7 @@ import {
 } from '@viro-community/react-viro';
 import Geolocation from '@react-native-community/geolocation';
 import RedPin from "./pin-red.svg"
-
+import * as Location from 'expo-location';
 import { useGlobalState } from './Context';
 
 const HelloWorldSceneAR = () => {
@@ -18,7 +18,7 @@ const HelloWorldSceneAR = () => {
   const [text, setText] = useState('Initializing AR...');
   const [pos, setPos] = useState([0, 1, -2])
   const [rotation, setRotation] = useState([0, 0, 0])
-
+  const [showCircle, setShowCircle] = useState(false)
  const latLongToMerc = (lat_deg, lon_deg) => {
   var lon_rad = (lon_deg / 180.0 * Math.PI)
   var lat_rad = (lat_deg / 180.0 * Math.PI)
@@ -27,6 +27,30 @@ const HelloWorldSceneAR = () => {
   var ymeters = sm_a * Math.log((Math.sin(lat_rad) + 1) / Math.cos(lat_rad))
   return ({x:xmeters, y:ymeters});
 }
+
+    const getLocation = async() => {
+      await Location.requestForegroundPermissionsAsync()
+    }
+
+useEffect(() => {
+  getLocation()
+  const subscription = Location.watchPositionAsync({accuracy: 5, distanceInterval: 1}, (value) => {
+    console.log(value)
+    const currentDeviceLat = value.coords.latitude
+    const currentDeviceLong = value.coords.longitude
+    const pinCoords = stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates
+    var objPoint = latLongToMerc(pinCoords[1], pinCoords[0]);
+    var devicePoint = latLongToMerc(currentDeviceLat, currentDeviceLong);
+    var objFinalPosY = objPoint.y - devicePoint.y;
+    var objFinalPosX = objPoint.x - devicePoint.x;
+    if (objFinalPosX <= 3 && objFinalPosY <= 3) {
+      setShowCircle(true)
+    } else {
+      setShowCircle(false)
+    }
+  });
+  return () => subscription.remove()
+}, [])
 
 const transformPointToAR = (lat, long) => {
  var objPoint = latLongToMerc(lat, long);
@@ -42,7 +66,7 @@ const transformPointToAR = (lat, long) => {
 }
 
 function onInitialized(state, reason) {
-  if (state === 2) {
+  // if (state === 2) {
     Geolocation.getCurrentPosition((pos) => {
       const currentDeviceLat = pos.coords.latitude
       const currentDeviceLong = pos.coords.longitude
@@ -58,20 +82,25 @@ function onInitialized(state, reason) {
       console.log([objFinalPosX, 0, -objFinalPosZ])
       setPos([objFinalPosX, 0, -objFinalPosZ])
     })
-  } else if (state === 1) {
-    // Handle loss of tracking
-  }
+  // } else if (state === 1) {
+  //   // Handle loss of tracking
+  // }
 }
 
   return (
-    <ViroARScene onTrackingUpdated={onInitialized}>
-      <ViroImage
+    <ViroARScene onTrackingInitialized={onInitialized}>
+      {showCircle ? <ViroImage
         source={require("./red-pin-big.png")}
         scale={[1, 1 ,1]}
-        // rotation={[0, 180, 0]}
         position={pos}
         style={styles.helloWorldTextStyle}
-      />
+      /> : <ViroImage
+      source={require("./blue-circle-big.png")}
+      scale={[100, 100 ,100]}
+      rotation={[-90, 0, 0]}
+      position={[pos[0], -100, pos[2]]}
+      style={styles.helloWorldTextStyle}
+    />}
     </ViroARScene>
   );
 };
