@@ -573,7 +573,7 @@ const Settings = () => {
     return (
         <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
             <ScrollView style={{backgroundColor: "#1e1e1e", zIndex: selectedSetting.length ? 3 : 2}}>
-                <View style={{height: 1200}}>
+                <View style={{height: 1150}}>
                     <View style={{top: 76}}>
                         <Text style={{...styles.header}}>Profile</Text>
                     </View>
@@ -657,7 +657,7 @@ const Settings = () => {
                     <View style={{top: 256}}>
                         <Text style={{...styles.sectionHeader}}>LEGAL</Text>
                         <TouchableOpacity onPress={() => setSelectedSetting("tos")}>
-                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.middleBox, top: 8}}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.topBox, top: 8}}>
                                 <View style={{flexDirection: 'row', alignItems: 'center'}}>
                                         <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
                                             <EcoUPDocs />
@@ -670,7 +670,7 @@ const Settings = () => {
                             </View>
                         </TouchableOpacity>
                         <TouchableOpacity onPress={() => setSelectedSetting("privacy")}>
-                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.middleBox, top: 8}}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.bottomBox, top: 8}}>
                                 <View style={{flexDirection: 'row', alignItems: 'center'}}>
                                         <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
                                             <EcoUPDocs />
@@ -683,7 +683,7 @@ const Settings = () => {
                             </View>
                         </TouchableOpacity>
                     </View>
-                    <View style={{top: 292}}>
+                    <View style={{top: 292, flexDirection: 'row', justifyContent:'center'}}>
                         <TouchableOpacity onPress={() => handleLogout()}>
                             <Text style={{...styles.redText}}>Logout</Text>
                         </TouchableOpacity>
