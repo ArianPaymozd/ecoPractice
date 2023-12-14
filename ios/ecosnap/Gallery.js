@@ -174,9 +174,11 @@ const Gallery = () => {
         }
         if (newCaption1 !== curStation.stationData[date1][dir].caption) {
             await handleSaveCaption(newCaption1, date1)
+            await getStations()
         }
         if (newCaption2 !== curStation.stationData[date2][dir].caption) {
             await handleSaveCaption(newCaption2)
+            await getStations()
         }
         if (newStationName !== curStation.stationName) {
             await handleSaveName()
@@ -277,53 +279,55 @@ const Gallery = () => {
                     </> : null}
                 </ScrollView>
                 : <ScrollView>
-                    <View style={{width: 171}}>
-                        <DropDownPicker
-                            open={dropdown1}
-                            value={date1}
-                            items={dateDropdown}
-                            setOpen={setDropdown1}
-                            // setValue={setSortState}
-                            onSelectItem={(item) => setDate1(item.value)}
+                    <View style={{height:750}}>
+                        <View style={{width: 171}}>
+                            <DropDownPicker
+                                open={dropdown1}
+                                value={date1}
+                                items={dateDropdown}
+                                setOpen={setDropdown1}
+                                // setValue={setSortState}
+                                onSelectItem={(item) => setDate1(item.value)}
 
-                            theme="DARK"
-                        />    
-                    </View>
-                    <Image style={{height: 159, width: 358}} source={{uri: newImage1}} />
-                    <Button title="replace" onPress={() => handleImageSelect(1)} />
-                    <TextInput 
-                        placeholder='Add caption (optional)' 
-                        value={newCaption1} 
-                        onChangeText={setNewCaption1} 
-                        style={{color: 'white'}} 
-                        placeholderTextColor='white'
-                        placeholderStyle={{}}
-                    />
-                    <View style={{width: 171, marginTop: 20}}>
-                        <DropDownPicker
-                            open={dropdown2}
-                            value={date2}
-                            items={dateDropdown}
-                            setOpen={setDropdown2}
-                            // setValue={setSortState}
-                            onSelectItem={(item) => setDate2(item.value)}
-
-                            theme="DARK"
+                                theme="DARK"
+                            />    
+                        </View>
+                        <Image style={{height: 159, width: 358}} source={{uri: newImage1}} />
+                        <Button title="replace" onPress={() => handleImageSelect(1)} />
+                        <TextInput 
+                            placeholder='Add caption (optional)' 
+                            value={newCaption1} 
+                            onChangeText={setNewCaption1} 
+                            style={{color: 'white'}} 
+                            placeholderTextColor='white'
+                            placeholderStyle={{}}
                         />
-                    </View>
-                    <Image style={{height: 159, width: 358}} source={{uri: newImage2}} />
-                    <Button title="replace" onPress={() => handleImageSelect(2)} />
-                    <TextInput 
-                        placeholder='Add caption (optional)' 
-                        value={newCaption2} 
-                        onChangeText={setNewCaption2} 
-                        style={{color: 'white'}} 
-                        placeholderTextColor='white'
-                        placeholderStyle={{}}
-                    />
-                    <View>
-                        <Button title="Save" onPress={() => handleSave()} />
-                        <Button title='Cancel' onPress={() => setEditing(false)} />
+                        <View style={{width: 171, marginTop: 20}}>
+                            <DropDownPicker
+                                open={dropdown2}
+                                value={date2}
+                                items={dateDropdown}
+                                setOpen={setDropdown2}
+                                // setValue={setSortState}
+                                onSelectItem={(item) => setDate2(item.value)}
+
+                                theme="DARK"
+                            />
+                        </View>
+                        <Image style={{height: 159, width: 358}} source={{uri: newImage2}} />
+                        <Button title="replace" onPress={() => handleImageSelect(2)} />
+                        <TextInput 
+                            placeholder='Add caption (optional)' 
+                            value={newCaption2} 
+                            onChangeText={setNewCaption2} 
+                            style={{color: 'white'}} 
+                            placeholderTextColor='white'
+                            placeholderStyle={{}}
+                        />
+                        <View>
+                            <Button title="Save" onPress={() => handleSave()} />
+                            <Button title='Cancel' onPress={() => setEditing(false)} />
+                        </View>
                     </View>
                 </ScrollView>}
             </View>
