@@ -89,7 +89,7 @@ function onInitialized(state, reason) {
 
   return (
     <ViroARScene onTrackingInitialized={onInitialized}>
-      {showCircle ? <ViroImage
+      {!showCircle ? <ViroImage
         source={require("./red-pin-big.png")}
         scale={[1, 1 ,1]}
         position={pos}
