@@ -174,15 +174,15 @@ const Gallery = () => {
         }
         if (newCaption1 !== curStation.stationData[date1][dir].caption) {
             await handleSaveCaption(newCaption1, date1)
-            await getStations()
         }
         if (newCaption2 !== curStation.stationData[date2][dir].caption) {
             await handleSaveCaption(newCaption2)
-            await getStations()
         }
         if (newStationName !== curStation.stationName) {
             await handleSaveName()
         }
+
+        await getStations()
     }
 
     return (
