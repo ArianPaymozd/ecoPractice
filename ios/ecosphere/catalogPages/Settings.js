@@ -715,13 +715,19 @@ const Settings = () => {
                             <Text style={{...styles.redText}}>Logout</Text>
                         </TouchableOpacity>
                     </View>
+                </View>
+                <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
                     {selectedSetting.length 
-                    ? <>
-                        <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
-                        </View>{
-                        renderSetting()}
-                    </>
+                    ? <View>
+                        <View 
+                            style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}
+                        >
+                        </View>
+                        {renderSetting()}
+                    </View>
                     : null}
+                </View>
+                <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
                     {passwordMessage.length 
                     ? <View style={{backgroundColor: passwordError ? "red" : "green"}}>
                         <Text style={{color: "white"}}>{passwordMessage}</Text>
