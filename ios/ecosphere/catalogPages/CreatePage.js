@@ -453,7 +453,7 @@ const CreatePage = () => {
               <Text style={{...styles.inputText}}>Folder Location (Optional)</Text>
               <View style={{marginTop: 12}}>
               <DropDownPicker
-                  style={{...styles.sortingDropdown}}
+                  style={{...styles.inputBox, ...styles.inputText}}
                   placeholder="Select a folder"
                   textStyle={{...styles.dropdownFont}}
                   open={openFolderDropdown}

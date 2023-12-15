@@ -212,25 +212,48 @@ const Settings = () => {
                         </View>
                         <Text style={{...styles.header}}>Edit Profile</Text>
                     </View>
-                    <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 40}}>
+                    <View style={{flexDirection: 'row', alignItems: 'flex-end', justifyContent:'center', marginTop: 40}}>
                         {newProfilePicture ? <Image source={{ uri: newProfilePicture.uri }} style={{ width: 124, height: 124, borderRadius: 9999 }} /> : null}
                         <TouchableOpacity style={{...styles.blueIcon}} onPress={() => handleDocumentSelection()}>
                             <EcoUPCamera />
                         </TouchableOpacity>
                     </View>
-                    <TextInput
-                        placeholder="First Name" 
-                        value={newFirstName}
-                        onChangeText={setNewFirstName}
-                    />
-                    <TextInput
-                        placeholder="Last Name" 
-                        value={newLastName}
-                        onChangeText={setNewLastName}
-                    />
-                    <Button title="Cancel" onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}} />
-                    <Button title="Save" onPress={() => handleUpdateUser()} />
-
+                    <View style={{marginTop:32}}>
+                        <Text style={{...styles.inputQuestion}}>First Name *</Text>
+                    </View>
+                    <View style={{marginTop: 20, ...styles.inputLine}}>
+                        <TextInput
+                            placeholder="First Name" 
+                            value={newFirstName}
+                            onChangeText={setNewFirstName}
+                            style={{...styles.inputText, flex:1}}
+                            placeholderTextColor={{...styles.placeInputText.color}}
+                            placeholderStyle={{...styles.placeInputText.fontFamily}}
+                        />
+                    </View>
+                    <View style={{marginTop: 48}}>
+                        <Text style={{...styles.inputQuestion}}>Last Name *</Text>
+                    </View>
+                    <View style={{marginTop: 20, ...styles.inputLine}}>
+                        <TextInput
+                            placeholder="Last Name" 
+                            value={newLastName}
+                            onChangeText={setNewLastName}
+                            style={{...styles.inputText, flex:1}}
+                            placeholderTextColor={{...styles.placeInputText.color}}
+                            placeholderStyle={{...styles.placeInputText.fontFamily}}
+                        />
+                    </View>
+                    <View style={{justifyContent: 'space-evenly', alignItems: 'flex-end', marginBottom: 44, flexDirection:'row'}}>
+                        <TouchableOpacity style={{...styles.grayButton}} onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}}>
+                            <Text style={{...styles.buttonText}}>Cancel</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity style={{...styles.blueButton}} onPress={() => handleUpdateUser()}>
+                            <Text style={{...styles.buttonText}}>Save</Text>
+                        </TouchableOpacity>
+                        {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}} />
+                        <Button title="Save" onPress={() => handleUpdateUser()} /> */}
+                    </View>
                 </View>
             )
             case "switch" :
@@ -811,6 +834,51 @@ const styles =  StyleSheet.create({
         borderTopRightRadius: 24, 
         backgroundColor: 'pink',
     },
+
+    inputText: {
+        color: '#F1F1F1',
+        height: 33,
+        fontSize: 14,
+        fontFamily: 'Poppins-Medium', 
+    },
+
+    placeInputText: {
+        color: '#cccccc', 
+        fontFamily: 'Poppins-Regular'
+    },
+
+    inputLine: {
+        borderBottomWidth: 1.5,
+        borderBottomColor: '#717171',
+        flexDirection: 'row',
+        alignItems: 'center'
+    },
+
+    inputQuestion: {
+        fontFamily: 'Poppins-Medium', 
+        fontSize: 13, 
+        color: '#cccccc'
+    },
+
+    buttonText: {
+        fontFamily: 'Poppins-SemiBold', 
+        fontSize: 16, 
+        color: '#f1f1f1'
+    }, 
+    
+    grayButton: {
+        backgroundColor: '#3f3f3f', 
+        borderRadius: 999,
+        width: 171, 
+        paddingVertical: 12
+    },
+
+    blueButton: {
+        backgroundColor: '#76b1cc', 
+        borderRadius: 999,
+        width: 171, 
+        paddingVertical: 12
+    }
 
 });
 
