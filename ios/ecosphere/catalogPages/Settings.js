@@ -621,7 +621,7 @@ const Settings = () => {
     }
 
     return (
-        <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
+        <>{!selectedSetting.length ? <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
             <ScrollView style={{backgroundColor: "#1e1e1e", zIndex: selectedSetting.length ? 3 : 2}}>
                 <View style={{height: 1150}}>
                     <View style={{top: 76}}>
@@ -738,13 +738,6 @@ const Settings = () => {
                             <Text style={{...styles.redText}}>Logout</Text>
                         </TouchableOpacity>
                     </View>
-                    {selectedSetting.length 
-                    ? <>
-                        <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
-                        </View>{
-                        renderSetting()}
-                    </>
-                    : null}
                     {passwordMessage.length 
                     ? <View style={{backgroundColor: passwordError ? "red" : "green"}}>
                         <Text style={{color: "white"}}>{passwordMessage}</Text>
@@ -752,7 +745,11 @@ const Settings = () => {
                     : null}
                 </View>
             </ScrollView>
-    </View>
+    </View> : <>
+        <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
+        </View>{
+        renderSetting()}
+    </>}</>
     )
 };
 
