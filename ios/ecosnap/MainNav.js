@@ -4,6 +4,12 @@ import { gridArea } from "./layoutHelpers";
 import { useGlobalState } from "./Context";
 import { useUniversalState } from "../Context";
 
+import EcoCloudUpload from './assets/icons/EcoCloudUpload.svg';
+import EcoExport from './assets/icons/EcoExport.svg';
+import EcoGallery from './assets/icons/EcoGallery.svg';
+import EcoMap from './assets/icons/EcoMap.svg';
+
+
 
 const MainNav = () => {
     const {setOmnibarSelectionState, leaving, setLeaving, setUploadProjectID} = useGlobalState()
@@ -27,11 +33,31 @@ const MainNav = () => {
           </View>
         : null
       }
-      <View style={styles.mainNav}>
-        <Button title="Upload" onPress={() => {setUploadProjectID(""); setOmnibarSelectionState("upload")}} />
-        <Button title="Gallery" onPress={() => {setUploadProjectID(""); setOmnibarSelectionState("gallery")}}/>
-        <Button title="Map" onPress={() => {setUploadProjectID(""); setOmnibarSelectionState("map")}}/>
-        <Button title="Export" onPress={() => {setUploadProjectID(""); setOmnibarSelectionState("export")}}/>
+      <View style={{...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar}}>
+        <View style={{...gridArea(844, 9, [0, 1, 844, 2]), justifyContent: 'center'}}>
+          <TouchableOpacity style={{alignItems: 'center'}} onPress={() => {setUploadProjectID(""); setOmnibarSelectionState("upload")}}>
+            <EcoCloudUpload width={22} style={{marginBottom: 8}}/>
+            <Text style={{color: '#F1F1F1'}}>Upload</Text>
+          </TouchableOpacity>
+        </View>
+        <View style={{...gridArea(844, 9, [0, 3, 844, 4]), justifyContent: 'center'}}>
+          <TouchableOpacity style={{alignItems: 'center'}} onPress={() => {setUploadProjectID(""); setOmnibarSelectionState("gallery")}}>
+            <EcoGallery width={22} style={{marginBottom: 8}}/>
+            <Text style={{color: '#5A5A5A'}}>Gallery</Text>
+          </TouchableOpacity>
+        </View>
+        <View style={{...gridArea(844, 9, [0, 5, 844, 6]), justifyContent: 'center'}}>
+          <TouchableOpacity style={{alignItems: 'center'}} onPress={() => {setUploadProjectID(""); setOmnibarSelectionState("map")}}>
+            <EcoMap width={22} style={{marginBottom: 8}}/>
+            <Text style={{color: '#5A5A5A'}}>Map</Text>
+          </TouchableOpacity>
+        </View>
+        <View style={{...gridArea(844, 9, [0, 7, 844, 8]), justifyContent: 'center'}}>
+          <TouchableOpacity style={{alignItems: 'center'}} onPress={() => {setUploadProjectID(""); setOmnibarSelectionState("export")}}>
+            <EcoExport width={22} style={{marginBottom: 8}}/>
+            <Text style={{color: '#5A5A5A'}}>Export</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </>
   )
@@ -54,15 +80,10 @@ const styles = StyleSheet.create({
     flex: .9,
     paddingTop: 40 
   },
-  mainNav: {
-    ...gridArea(40, 9, [37, 0, 41, 9]),
-    // position: "relative",
-    // bottom: 0,
-    // left: 0,
-    borderWidth: 1,
-    // flex: .1,
+  mainNavBar: {
+    borderRadius: 14,
     zIndex: 2,
-    backgroundColor: "gray",
+    backgroundColor: '#2A2A2A',
     display: "flex",
     flexDirection: "row",
     justifyContent: "center",
