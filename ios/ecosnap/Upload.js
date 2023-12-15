@@ -46,7 +46,7 @@ const Upload = () => {
     const [assistedPhotos, setAssistedPhotos] = useState([])
     const [loading, setLoading] = useState(false)
     const [clearing, setClearing] = useState(false)
-    const [manualDate, setManualDate] = useState()
+    const [manualDate, setManualDate] = useState(new Date())
     deviceBearingRef.current = deviceBearing
     const [location, setLocation] = useState({
       longitude: 0,
@@ -54,9 +54,9 @@ const Upload = () => {
       altitude: 0
     })
 
-    useEffect(() => {
-      setManualDate(new Date())
-    }, [])
+    // useEffect(() => {
+    //   setManualDate(new Date())
+    // }, [])
 
 
     const [dir, setDir] = useState("")
@@ -125,7 +125,7 @@ const Upload = () => {
       return () => {
         setUploadProjectID("")
       }
-    })
+    }, [])
 
     useEffect(() => {
       if (uploadState === "camera") {
@@ -595,15 +595,15 @@ const Upload = () => {
         const dataJson = await data.json()
         setStationData(newStationData)
       }
-      await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
-        method: "POST",
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        },
-        body: JSON.stringify({
-          coordinates: imageObject.geometry.coordinates,
-          stationID: stationID,
+        await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: JSON.stringify({
+            coordinates: imageObject.geometry.coordinates,
+            stationID: stationID,
         }),
       })
       await getStations()
