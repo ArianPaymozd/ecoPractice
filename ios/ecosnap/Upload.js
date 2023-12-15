@@ -14,6 +14,7 @@ import { Accelerometer, DeviceMotion, Magnetometer, MagnetometerMeasurement } fr
 import * as Location from 'expo-location';
 import { gridArea } from "../layoutHelpers";
 import DateTimePicker from '@react-native-community/datetimepicker';
+import ARCamera from "./ARCamera";
 
 REACT_APP_BUCKET="photostationapp"
 REACT_APP_REGION="us-west-1"
@@ -61,35 +62,35 @@ const Upload = () => {
     const [dir, setDir] = useState("")
     const [subscription, setSubscription] = useState(null);
   
-    const _slow = () => DeviceMotion.setUpdateInterval(1000);
+    // const _slow = () => DeviceMotion.setUpdateInterval(1000);
   
-    const _subscribe = () => {
-      DeviceMotion.setUpdateInterval(1000)
-      setSubscription(
-        DeviceMotion.addListener(res => {
-          if (uploadState === "camera" && Math.abs((res.rotation.gamma * 60) - deviceOrientationRef.current)  > 1) setDeviceOrientation((res.rotation.gamma * 60))
-        })
-      );
-      DeviceMotion.setUpdateInterval(1000)
-    };
+    // const _subscribe = () => {
+    //   DeviceMotion.setUpdateInterval(1000)
+    //   setSubscription(
+    //     DeviceMotion.addListener(res => {
+    //       if (uploadState === "camera" && Math.abs((res.rotation.gamma * 60) - deviceOrientationRef.current)  > 1) setDeviceOrientation((res.rotation.gamma * 60))
+    //     })
+    //   );
+    //   DeviceMotion.setUpdateInterval(1000)
+    // };
   
-    const _unsubscribe = () => {
-      subscription && subscription.remove();
-      setSubscription(null);
-    };
+    // const _unsubscribe = () => {
+    //   subscription && subscription.remove();
+    //   setSubscription(null);
+    // };
 
   
-    useEffect(() => {
-      DeviceMotion.setUpdateInterval(1000)
-      _subscribe();
-      DeviceMotion.setUpdateInterval(1000)
+    // useEffect(() => {
+    //   DeviceMotion.setUpdateInterval(1000)
+    //   _subscribe();
+    //   DeviceMotion.setUpdateInterval(1000)
 
-      return () => _unsubscribe();
-    }, []);
+    //   return () => _unsubscribe();
+    // }, []);
 
-    const getLocation = async() => {
-      await Location.requestForegroundPermissionsAsync()
-    }
+    // const getLocation = async() => {
+    //   await Location.requestForegroundPermissionsAsync()
+    // }
 
     const getDeviceDirection = (returnBearing = false) => {
       let bearing = deviceBearing - deviceOrientation
@@ -126,21 +127,21 @@ const Upload = () => {
     //   }
     // })
 
-    useEffect(() => {
-      if (uploadState === "camera") {
-        getLocation()
-        Location.watchHeadingAsync((value) => {
-          if (Math.abs(value.magHeading - deviceBearingRef.current) > 1) {
-            setDeviceBearing(value.magHeading)
-            setDir(getDroneDirection(value.magHeading))
-          }
-        });
-        Location.watchPositionAsync({}, (value) => {
-          if (Math.abs(value.coords.latitude - location.latitude) > 1 || Math.abs(value.coords.longitude - location.longitude) > 1 || Math.abs(value.coords.altitude - location.altitude) > 1)
-          setLocation(value.coords)
-        });
-      }
-    })
+    // useEffect(() => {
+    //   if (uploadState === "camera") {
+    //     getLocation()
+    //     Location.watchHeadingAsync((value) => {
+    //       if (Math.abs(value.magHeading - deviceBearingRef.current) > 1) {
+    //         setDeviceBearing(value.magHeading)
+    //         setDir(getDroneDirection(value.magHeading))
+    //       }
+    //     });
+    //     Location.watchPositionAsync({}, (value) => {
+    //       if (Math.abs(value.coords.latitude - location.latitude) > 1 || Math.abs(value.coords.longitude - location.longitude) > 1 || Math.abs(value.coords.altitude - location.altitude) > 1)
+    //       setLocation(value.coords)
+    //     });
+    //   }
+    // })
 
     const stationObjectRef = useRef({})
     const imageObjectRef = useRef({
@@ -899,8 +900,9 @@ const Upload = () => {
         case "manual":
           return manualPage
         case "camera": 
-          return orientation === "landscape" ? <GuidedCamera upload={handleManualUpload} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} /> : turnPage
+          // return orientation === "landscape" ? <GuidedCamera upload={handleManualUpload} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} /> : turnPage
           // return <GuidedCamera orientation={deviceOrientation}/>
+          return <ARCamera />
       }
     }
 
