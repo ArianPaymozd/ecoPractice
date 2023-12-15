@@ -38,49 +38,66 @@ export default ARCamera = (props) => {
   }
 
   const getUserPosition = async () => {
-    let latTotal = 0
-    let lngTotal = 0
-    let weightTotal = 0
-    const interval = setInterval(() => {
-      Geolocation.getCurrentPosition((pos) => {
-        const coords = pos.coords
-        lngTotal += coords.longitude * coords.accuracy
-        latTotal += coords.latitude * coords.accuracy
-        weightTotal += coords.accuracy
-      },
-      () => {},
-      {
-        enableHighAccuracy: true
-      })
-    }, 10)
-    setTimeout(() => {
-      clearInterval(interval)
-      setUserPos([latTotal / weightTotal, lngTotal / weightTotal])
-      setPositionGathered(true)
-      console.log([latTotal / weightTotal, lngTotal / weightTotal])
+    let latLngQueue = []; 
+    const maxObservations = 50;
+    const interval = setInterval(async () => {
+      const pos = await Location.getCurrentPositionAsync({accuracy: 6, distanceInterval: 1})
+      const coords = pos.coords;
+      latLngQueue.push({ latitude: coords.latitude, longitude: coords.longitude });
+      if (latLngQueue.length > maxObservations) {
+        latLngQueue.shift(); 
+      }
+    }, 10);
 
-    }, 10000)
+    setTimeout(async () => {
+
+      await Location.getCurrentPositionAsync({accuracy: 6, distanceInterval: 1})
+      clearInterval(interval);
+
+      let latWeightedSum = 0;
+      let lngWeightedSum = 0;
+      let totalWeights = 0;
+
+      for (let i = 0; i < latLngQueue.length; i++) {
+        let weight = maxObservations - i; 
+        latWeightedSum += latLngQueue[i].latitude * weight;
+        lngWeightedSum += latLngQueue[i].longitude * weight;
+        totalWeights += weight;
+      }
+
+      const avgLat = latWeightedSum / totalWeights;
+      const avgLng = lngWeightedSum / totalWeights;
+
+      setUserPos([avgLat, avgLng]);
+      setPositionGathered(true);
+      console.log([avgLat, avgLng]);
+    }, 10000);
+
   }
+
+  // const getUserPosition = async () => {
+  //   let latTotal = 0
+  //   let lngTotal = 0
+  //   let weightTotal = 0
+  //   const interval = setInterval(async () => {
+  //     const pos = await Location.getCurrentPositionAsync({accuracy: 6, distanceInterval: 1})
+  //       const coords = pos.coords
+  //       lngTotal += coords.longitude * coords.accuracy
+  //       latTotal += coords.latitude * coords.accuracy
+  //       weightTotal += coords.accuracy
+  //   }, 10)
+  //   setTimeout(async () => {
+  //     await Location.getCurrentPositionAsync({accuracy: 6, distanceInterval: 1})
+  //     clearInterval(interval)
+  //     setUserPos([latTotal / weightTotal, lngTotal / weightTotal])
+  //     setPositionGathered(true)
+  //     console.log(latTotal, lngTotal, weightTotal)
+
+  //   }, 10000)
+  // }
 
   useEffect(() => {
     getUserPosition()
-    // getLocation()
-    // const subscription = Location.watchPositionAsync({accuracy: 5, distanceInterval: 1}, (value) => {
-    //   const currentDeviceLat = value.coords.latitude
-    //   const currentDeviceLong = value.coords.longitude
-    //   const pinCoords = stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates
-    //   var objPoint = fromLatLngToPoint(pinCoords[1], pinCoords[0]);
-    //   var devicePoint = fromLatLngToPoint(currentDeviceLat, currentDeviceLong);
-    //   var objFinalPosY = objPoint.y - devicePoint.y;
-    //   var objFinalPosX = objPoint.x - devicePoint.x;
-    //   // console.log(objFinalPosX, objFinalPosY)
-    //   if (Math.abs(objFinalPosX) <= 3 && Math.abs(objFinalPosY) <= 3) {
-    //     setShowCircle(true)
-    //   } else {
-    //     setShowCircle(false)
-    //   }
-    // });
-    // return () => subscription.remove()
   }, [])
 
   const Scene = (props) => {
@@ -162,6 +179,27 @@ export default ARCamera = (props) => {
     //   await getDistance()
 
     // }
+
+    useEffect(() => {
+      // getLocation()
+      const subscription = Location.watchPositionAsync({accuracy: 5, distanceInterval: 1}, (value) => {
+        const currentDeviceLat = value.coords.latitude
+        const currentDeviceLong = value.coords.longitude
+        const pinCoords = stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates
+        var objPoint = latLongToMerc(pinCoords[1], pinCoords[0]);
+        var devicePoint = latLongToMerc(currentDeviceLat, currentDeviceLong);
+        var objFinalPosY = objPoint.y - devicePoint.y;
+        var objFinalPosX = objPoint.x - devicePoint.x;
+        // console.log(objFinalPosX, objFinalPosY)
+        // transformGpsToAR()
+        if (Math.abs(objFinalPosX) <= 5 && Math.abs(objFinalPosY) <= 5) {
+          setShowCircle(true)
+        } else {
+          setShowCircle(false)
+        }
+      });
+      return () => subscription.remove()
+    }, [])
 
     async function onInitialized(state, reason) {
       transformGpsToAR()
