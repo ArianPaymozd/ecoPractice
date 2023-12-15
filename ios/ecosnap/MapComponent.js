@@ -11,7 +11,7 @@ REACT_APP_ECOSNAP_PROXY="https://ecoanalytics.org/ecosnap/api"
 
 
 const MapComponent = (props) => {
-  const {curStation, setStationData, stationData, getStations, setLeaving, setOmnibarSelectionState, setCurStation} = useGlobalState()
+  const {curStation, setStationData, stationData, getStations, setLeaving, setOmnibarSelectionState, setCurStation, setUploadProjectID} = useGlobalState()
   const {deviceHeight, deviceWidth, setStationID} = useUniversalState()
   const [initialLocation, setInitialLocation] = useState([])
   const [showFavorites, setShowFavorites] = useState(false)
@@ -64,6 +64,7 @@ const MapComponent = (props) => {
     setStationID(station.stationID)
     setNewLocation(station.unplaced ? initialLocation : station.coordinates)
     setSelectedStation(station)
+    setUploadProjectID(station.stationID)
     setRelocating(false);
     setShowSelectionPopUp(false)
   }
