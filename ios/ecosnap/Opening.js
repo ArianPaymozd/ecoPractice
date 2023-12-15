@@ -17,7 +17,7 @@ const Opening = (props) => {
 
   return (
     <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'black', zIndex: 999999999999999}}>
-      <View style={{...gridArea(844, 9, [70, 1, 228, 2]), borderWidth: 1, borderColor: 'white'}}>
+      <View style={{...gridArea(844, 9, [70, 1, 228, 2]), borderWidth: 1, borderColor: 'white', zIndex: 9}}>
         <Button onPress={() => {setLeaving(true)}} title="leave" />
       </View>
       <View style={{...gridArea(844, 9, [228, 3, 560, 8]), borderWidth: 1, borderColor: 'white'}}>

@@ -13,7 +13,9 @@ import { Dimensions } from "react-native";
 import { Accelerometer, DeviceMotion, Magnetometer, MagnetometerMeasurement } from "expo-sensors";
 import * as Location from 'expo-location';
 import { gridArea } from "../layoutHelpers";
+import DateTimePicker from '@react-native-community/datetimepicker';
 import ARCamera from "./ARCamera";
+
 REACT_APP_BUCKET="photostationapp"
 REACT_APP_REGION="us-west-1"
 REACT_APP_ACCESS_KEY_ID="AKIAR7SMBABK7YSCLHUX"
@@ -44,12 +46,18 @@ const Upload = () => {
     const [assistedPhotos, setAssistedPhotos] = useState([])
     const [loading, setLoading] = useState(false)
     const [clearing, setClearing] = useState(false)
+    const [manualDate, setManualDate] = useState()
     deviceBearingRef.current = deviceBearing
     const [location, setLocation] = useState({
       longitude: 0,
       latitude: 0,
       altitude: 0
     })
+
+    useEffect(() => {
+      setManualDate(new Date())
+    }, [])
+
 
     const [dir, setDir] = useState("")
     const [subscription, setSubscription] = useState(null);
@@ -171,6 +179,21 @@ const Upload = () => {
         ]
       },
     })
+
+
+    const clearPhotos = () => {
+      setFiles([])
+      setProgress({
+        'N': {progress: 0, image: ""},
+        'NE': {progress: 0, image: ""},
+        'E': {progress: 0, image: ""},
+        'SE': {progress: 0, image: ""},
+        'S': {progress: 0, image: ""},
+        'SW': {progress: 0, image: ""},
+        'W': {progress: 0, image: ""},
+        'NW': {progress: 0, image: ""}
+      })
+    }
   
   
     const getDroneDirection = (getBearing) => {
@@ -628,18 +651,19 @@ const Upload = () => {
         }
       }))
 
-  
-      const getCreatedTime = async () => {
-        const dateA = file.exif.DateTimeOriginal
-        const year = dateA.substring(0, 4);
-        const month = dateA.substring(5, 7);
-        const day = dateA.substring(8, 10);
-        return `${year}-${month}-${day}`;
-      };
+      // console.log(JSON.stringify(manualDate).substring(1,11))
+      // const getCreatedTime = async () => {
+      //   const dateA = file.exif.DateTimeOriginal
+      //   const year = dateA.substring(0, 4);
+      //   const month = dateA.substring(5, 7);
+      //   const day = dateA.substring(8, 10);
+      //   return `${year}-${month}-${day}`;
+      // };
+      const date = JSON.stringify(manualDate).substring(1,11)
   
       const tempObject = {
         fileData: file,
-        createdAt: await getCreatedTime(),
+        createdAt: date,
         bearingDirection: direction,
         coordinates: imageObject.geometry.coordinates,
       };
@@ -805,6 +829,11 @@ const Upload = () => {
       setBuffering(false)
       setOmnibarSelectionState("gallery")
     }
+
+    const onDateSelect = (event, selectedDate) => {
+      const currentDate = selectedDate;
+      setManualDate(currentDate);
+    };
     const autoPage = (
       <>
         {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
@@ -835,6 +864,7 @@ const Upload = () => {
 
     const manualPage = (
       <ScrollView style={{height: deviceHeight * .8 }}>
+        <DateTimePicker mode="date"  value={manualDate} onChange={onDateSelect} />
         {files.length === 8 ? <Button onPress={() => handleManualUpload()} title="Upload" /> : <Text>Please add 8 photos at a time</Text>}
         {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
         <Image source={{ uri: progress.N.image }} style={{ width: 200, height: 200 }} />
@@ -881,11 +911,11 @@ const Upload = () => {
         <>{uploadProjectID.length ? <View className='auto-upload' style={{height: "100%", width: "100%", paddingTop: 50}}>
           {!uploadState.length ? <><Button title="Auto" onPress={() => setUploadState("auto")} />
           <Button title="Manual" onPress={() => setUploadState("manual")} />
-          <Button title="Camera" onPress={() => setUploadState("camera")} /></> : <Button title="Back" onPress={() => setUploadState("")} />}
+          <Button title="Camera" onPress={() => setUploadState("camera")} /></> : <Button title="Back" onPress={() => {setUploadState(""); clearPhotos()}} />}
           {clearing ? <View style={{...gridArea(844, 9, [400, 1, 444, 8]), zIndex: 100}}>
             <Text>Are you sure you want to clear all your photos? This action is irreversible and will permanently clear all of your currently uploaded photos.</Text>
             <Button title="Cancel" onPress={() => setClearing(false)} />
-            <Button title="Delete" onPress={() => setFiles([])} />
+            <Button title="Delete" onPress={() => clearPhotos()} />
           </View> : null}
           {renderPage()}
         </View> : <View style={{padding: 40}}>

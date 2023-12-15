@@ -28,7 +28,7 @@ const AppPageItem = (props) => {
             </TouchableOpacity>
           </View>
           <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 38}}>
-            <Text>Assets: {props.assetObj.length}</Text>
+            <Text>Assets: <Text style={{fontFamily: 'Poppins-Bold'}}>{props.assetObj.length}</Text></Text>
             <EcoAppPageArrow />
           </View>
         </View>

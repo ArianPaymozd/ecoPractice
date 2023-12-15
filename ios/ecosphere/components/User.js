@@ -4,7 +4,7 @@
 // import { useState } from "react";
 // import { fillProjects } from "../helpers/catalogHelpers";
 
-import { Image, Text, View } from "react-native"
+import { Image, Text, View, StyleSheet } from "react-native"
 import { useGlobalState } from "../Context"
 import { useUniversalState } from "../../Context"
 
@@ -67,12 +67,15 @@ const User = () => {
     //     setIsModalVisible(!isModalVisible);
     //   };
     return (
-        <View className="user-modal">
-            {profilePicture.length ? <Image source={{ uri: profilePicture }} style={{ width: 65, height: 65 }} /> : <Text>{firstName.charAt(0).toUpperCase()}{lastName.charAt(0).toUpperCase()}</Text>}
-            <View className="user-name-wrapper">
-              <Text className="user-name">{firstName} {lastName}</Text>
-              <Text className="user-name">{userEmail}</Text>
-              <Text className="user-org-name">{orgs.filter(org => org.orgCode === orgCode)[0].orgName}</Text>
+        <View style={{...styles.profileBox, padding: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
+            <View>
+              <Text style={{...styles.nameStyle}}>{firstName} {lastName}</Text>
+              <Text style={{...styles.emailStyle, marginTop: 21}}>{userEmail}</Text>
+              <Text style={{...styles.organizationStyle, marginTop: 4}}>{orgs.filter(org => org.orgCode === orgCode)[0].orgName}</Text>
+            </View>
+            <View>
+                {profilePicture.length ? <Image source={{ uri: profilePicture }} style={{ width: 114, height: 114, borderRadius: 9999 }} /> 
+                    : <Text>{firstName.charAt(0).toUpperCase()}{lastName.charAt(0).toUpperCase()}</Text>}
             </View>
             {/* <FaEllipsisV 
                 size='0.5em' 
@@ -87,7 +90,32 @@ const User = () => {
 
     
     )
-}
+};
+
+const styles = StyleSheet.create ({
+    profileBox: {
+        borderRadius: 8, 
+        backgroundColor: 'rgba(0, 0, 0, 0.3)',
+    },
+
+    nameStyle: {
+        fontFamily: 'Poppins-SemiBold',
+        fontSize: 24, 
+        color: '#f1f1f1',
+    },
+
+    organizationStyle: {
+        fontFamily: 'Poppins-Medium',
+        fontSize: 13,
+        color: '#f1f1f1',
+    },
+
+    emailStyle: {
+        fontFamily: 'Poppins-Medium',
+        fontSize: 12,
+        color: '#cccccc',
+    },
+});
 
 
 export default User

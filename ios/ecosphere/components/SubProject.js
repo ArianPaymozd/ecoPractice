@@ -48,9 +48,9 @@ const Modal = ({ visible, position, onClose, app, idx, setEditing }) => {
   
     return (
       <View style={modalStyle}>
-        <View className='options-modal-item'>
+        <View>
           <Text>Options</Text>
-          <TouchableOpacity onPress={onClose}><Text>...</Text></TouchableOpacity>
+          {/* <TouchableOpacity onPress={onClose}><Text>...</Text></TouchableOpacity> */}
         </View>
         
         <Button title="Edit Project" onPress={setEditing} />
@@ -112,43 +112,46 @@ const SubProject = (props) => {
       }
     }
     return (
-      <View style={styles.project} className='col-item-wrapper'>
-        <View style={styles.info} className='col-item'>
-            <View className='col-item-title'>
-              {editing ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : <Text>{subProjectName}</Text>}
-              {editing ? <Button title="Submit" onPress={handleSubmit} /> : null}
-              <TouchableOpacity onPress={handleButtonClick}>
-                <Text>...</Text>
-              </TouchableOpacity>
-            </View>
-            <View className='col-item-body'>
-              <Text>{date}</Text>
-              <Text>Riverine</Text>
-              <Text>{info}...</Text>
-            </View>
-            {app === 'ecoscan' && <View className='col-assignee-wrapper'>
-                <View className='user-images-wrapper'>
-                    {/* image */}
+       <TouchableOpacity onPress={() => handleRedirect()}>
+          <View style={styles.project}>
+            <View style={styles.info}>
+                <View>
+                  {editing ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : <Text>{subProjectName}</Text>}
+                  {editing ? <Button title="Submit" onPress={handleSubmit} /> : null}
+                  <TouchableOpacity onPress={handleButtonClick}>
+                    <Text>[MORE]...</Text>
+                  </TouchableOpacity>
                 </View>
                 <View>
-                    <Text className='add-assignees-btn'>+ Add Assignees</Text>
+                  <Text>{date}</Text>
+                  <Text>Riverine</Text>
+                  <Text>{info}...</Text>
                 </View>
-            </View>}
-            
-        </View>
-        <Modal 
-            visible={isModalVisible} 
-            position={buttonPosition} 
-            onClose={handleCloseModal}
-            app={app}
-            idx={idx}
-            setEditing={handleEditing}
-        />
-        <View className='col-item-open'>
-                <TouchableOpacity  onPress={() => handleRedirect()} ><Text className='open-item'>Open {subProjectName} in {app}</Text></TouchableOpacity>
-                <Text>{">"}</Text>
+                {app === 'ecoscan' && <View>
+                    <View>
+                        {/* image */}
+                    </View>
+                    <View>
+                        <Text>+ Add Assignees</Text>
+                    </View>
+                </View>}
+                
             </View>
-        </View>
+            <Modal 
+                visible={isModalVisible} 
+                position={buttonPosition} 
+                onClose={handleCloseModal}
+                app={app}
+                idx={idx}
+                setEditing={handleEditing}
+            />
+            <View>
+              <TouchableOpacity  onPress={() => handleRedirect()}><Text>Open {subProjectName} in {app}</Text>
+              </TouchableOpacity>
+              <Text>{">"}</Text>
+            </View>
+          </View>
+        </TouchableOpacity>
     )
 }
 
@@ -156,6 +159,7 @@ const SubProject = (props) => {
 const styles = StyleSheet.create({
   project: {
     borderWidth: 1,
+    backgroundColor: 'gray',
     height: "100%"
   },
   info: {

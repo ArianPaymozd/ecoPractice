@@ -1,4 +1,4 @@
-import { Button, Image, ScrollView, Text, TextInput, View } from "react-native"
+import { Button, Image, ScrollView, StyleSheet, Text, TextInput, View, TouchableOpacity } from "react-native"
 import { useGlobalState } from "../Context"
 import User from "../components/User"
 import { gridArea } from "../../layoutHelpers";
@@ -8,6 +8,17 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { editLogo, editProfilePicture } from "../helpers/awsHelpers";
 import { useUniversalState } from "../../Context";
 import { checkToken } from "../helpers/fetchHelpers";
+
+import EcoUserProfileEdit from '../assets/icons/EcoUserProfileEdit.svg';
+import EcoUPArrow from '../assets/icons/EcoUPArrow.svg';
+import EcoUPSwitchOrganization from '../assets/icons/EcoUPSwitchOrganization.svg';
+import EcoUPChangePass from '../assets/icons/EcoUPChangePass.svg';
+import EcoUPDelete from '../assets/icons/EcoUPDelete.svg';
+import EcoUPDisable from '../assets/icons/EcoUPDisable.svg';
+import EcoUPDocs from '../assets/icons/EcoUPDocs.svg';
+import EcoUPOrgLogo from '../assets/icons/EcoUPOrgLogo.svg';
+import EcoUPCamera from '../assets/icons/EcoUPCamera.svg';
+import EcoBack from '../assets/icons/EcoBack.svg';
 
 const Settings = () => {
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
@@ -192,23 +203,57 @@ const Settings = () => {
         switch (selectedSetting) {
             case "profile": 
             return (
-                <View style={{position: 'absolute', bottom: 0, left: 0, height: deviceHeight * .8, width: deviceWidth, maxHeight: deviceHeight * .8, zIndex: 2, backgroundColor: "blue"}}>
-                    <Text>Edit Profile</Text>
-                    {newProfilePicture ? <Image source={{ uri: newProfilePicture.uri }} style={{ width: 200, height: 200 }} /> : null}
-                    <Button title="Change Picture" onPress={() => handleDocumentSelection()} />
-                    <TextInput
-                        placeholder="First Name" 
-                        value={newFirstName}
-                        onChangeText={setNewFirstName}
-                    />
-                    <TextInput
-                        placeholder="Last Name" 
-                        value={newLastName}
-                        onChangeText={setNewLastName}
-                    />
-                    <Button title="Cancel" onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}} />
-                    <Button title="Save" onPress={() => handleUpdateUser()} />
-
+                <View style={{...gridArea(844, 9, [56, 0, 844, 9]), ...styles.popup, zIndex: 2}}>
+                    <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 32}}>
+                        <View style={{width: 29}}>
+                            <TouchableOpacity onPress={() => {setSelectedSetting(""); setNewLogo(null)}}>
+                                <EcoBack />
+                            </TouchableOpacity>
+                        </View>
+                        <Text style={{...styles.header}}>Edit Profile</Text>
+                    </View>
+                    <View style={{flexDirection: 'row', alignItems: 'flex-end', justifyContent:'center', marginTop: 40}}>
+                        {newProfilePicture ? <Image source={{ uri: newProfilePicture.uri }} style={{ width: 124, height: 124, borderRadius: 9999 }} /> : null}
+                        <TouchableOpacity style={{...styles.blueIcon}} onPress={() => handleDocumentSelection()}>
+                            <EcoUPCamera />
+                        </TouchableOpacity>
+                    </View>
+                    <View style={{marginTop:32}}>
+                        <Text style={{...styles.inputQuestion}}>First Name *</Text>
+                    </View>
+                    <View style={{marginTop: 20, ...styles.inputLine}}>
+                        <TextInput
+                            placeholder="First Name" 
+                            value={newFirstName}
+                            onChangeText={setNewFirstName}
+                            style={{...styles.inputText, flex:1}}
+                            placeholderTextColor={{...styles.placeInputText.color}}
+                            placeholderStyle={{...styles.placeInputText.fontFamily}}
+                        />
+                    </View>
+                    <View style={{marginTop: 48}}>
+                        <Text style={{...styles.inputQuestion}}>Last Name *</Text>
+                    </View>
+                    <View style={{marginTop: 20, ...styles.inputLine}}>
+                        <TextInput
+                            placeholder="Last Name" 
+                            value={newLastName}
+                            onChangeText={setNewLastName}
+                            style={{...styles.inputText, flex:1}}
+                            placeholderTextColor={{...styles.placeInputText.color}}
+                            placeholderStyle={{...styles.placeInputText.fontFamily}}
+                        />
+                    </View>
+                    <View style={{justifyContent: 'space-evenly', alignItems: 'flex-end', marginBottom: 44, flexDirection:'row'}}>
+                        <TouchableOpacity style={{...styles.grayButton}} onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}}>
+                            <Text style={{...styles.buttonText}}>Cancel</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity style={{...styles.blueButton}} onPress={() => handleUpdateUser()}>
+                            <Text style={{...styles.buttonText}}>Save</Text>
+                        </TouchableOpacity>
+                        {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}} />
+                        <Button title="Save" onPress={() => handleUpdateUser()} /> */}
+                    </View>
                 </View>
             )
             case "switch" :
@@ -225,14 +270,28 @@ const Settings = () => {
                 )
             case "logo" :
                 return (
-                    <View style={{position: 'absolute', bottom: 0, left: 0, height: deviceHeight * .8, width: deviceWidth, maxHeight: deviceHeight * .8, zIndex: 2, backgroundColor: "blue"}}>
-                        <Text>Organization Logo</Text>
-                        <Button title="Select 📑" onPress={() => handleLogoSelection()} />
+                    <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 2}}>
+                        <View style={{...gridArea(844, 9, [56, 0, 844, 9]), ...styles.popup}}>
+                            <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 32}}>
+                                    <View style={{width: 29}}>
+                                        <TouchableOpacity onPress={() => {setSelectedSetting(""); setNewLogo(null)}}>
+                                            <EcoBack />
+                                        </TouchableOpacity>
+                                    </View>
+                                    <Text style={{...styles.header}}>Organization Logo</Text>
+                                </View>
+                                <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 8}}>
+                                    <View style={{width: 29}}></View>
+                                    <Text style={{...styles.subtitle}}>Upload an organization logo to display on your exported documents.</Text>
+                                </View>
+                                <Button title="Select 📑" onPress={() => handleLogoSelection()} />
 
-                        {!newLogo && logo.length ? <Image source={{ uri: logo }} style={{ width: 200, height: 200 }} /> : null}
-                        {newLogo ? <Image source={{ uri: newLogo.uri }} style={{ width: 200, height: 200 }} /> : null}
-                        <Button title="Back" onPress={() => {setSelectedSetting(""); setNewLogo(null)}} />
-                        {newLogo ? <Button title="save" onPress={() => handleUpdateLogo()}/> : null}
+                                {!newLogo && logo.length ? <Image source={{ uri: logo }} style={{ width: 200, height: 200 }} /> : null}
+                                {newLogo ? <Image source={{ uri: newLogo.uri }} style={{ width: 200, height: 200 }} /> : null}
+                                {newLogo ? <Button title="save" onPress={() => handleUpdateLogo()}/> : null}
+                            </View>
+                        </View>
                     </View>
                 )
             case "password" :
@@ -562,41 +621,265 @@ const Settings = () => {
     }
 
     return (
-        <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "gray", paddingTop: 50, position: "relative", zIndex: selectedSetting.length ? 3 : 2}}>
-            <User />
-            <Button title="Edit Profile" onPress={() => setSelectedSetting("profile")} />
-            <View style={{...gridArea(40, 9, [10, 1, 15, 8])}}>
-                <Text>Account</Text>
-                <Button title="Switch Organization" onPress={() => setSelectedSetting("switch")} />
-                <Button title="Organization Logo" onPress={() => setSelectedSetting("logo")} />
-            </View>
-            <View style={{...gridArea(40, 9, [20, 1, 25, 8])}}>
-                <Text>Account Management</Text>
-                <Button title="Change Password" onPress={() => setSelectedSetting("password")} />
-                <Button title="Disable Account" onPress={() => setSelectedSetting("disable")} />
-                <Button title="Delete Account" onPress={() => setSelectedSetting("delete")} />
-            </View>
-            <View style={{...gridArea(40, 9, [30, 1, 35, 8])}}>
-                <Button title="Terms Of Service" onPress={() => setSelectedSetting("tos")} />
-                <Button title="Privacy Policy" onPress={() => setSelectedSetting("privacy")} />
-            </View>
-            <View style={{...gridArea(40, 9, [35, 1, 37, 8])}}>
-                <Button title="Logout" onPress={() => handleLogout()} />
-            </View>
-            {selectedSetting.length 
-            ? <>
-                <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
-                </View>{
-                renderSetting()}
-            </>
-            : null}
-            {passwordMessage.length 
-            ? <View style={{backgroundColor: passwordError ? "red" : "green"}}>
-                <Text style={{color: "white"}}>{passwordMessage}</Text>
-            </View>
-            : null}
-        </View>
+        <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
+            <ScrollView style={{backgroundColor: "#1e1e1e", zIndex: selectedSetting.length ? 3 : 2}}>
+                <View style={{...gridArea(844, 9, [0, 1, 844, 8]), height: 1150, zIndex: 4}}>
+                    <View style={{top: 76}}>
+                        <Text style={{...styles.header}}>Profile</Text>
+                    </View>
+                    <View style={{top: 112}}>
+                        <User />
+                    <TouchableOpacity onPress={() => setSelectedSetting("profile")} style={{...styles.blueIcon, left: deviceWidth-66}}>
+                        <EcoUserProfileEdit />
+                    </TouchableOpacity>
+                    </View>
+                    <View style={{top: 160}}>
+                        <Text style={{...styles.sectionHeader}}>ACCOUNT</Text>
+                        <TouchableOpacity onPress={() => setSelectedSetting("switch")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.topBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                    <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row'}}>
+                                        <EcoUPSwitchOrganization />
+                                    </View>
+                                    <Text style={{...styles.sectionText, marginLeft: 16}}>Switch Organization</Text>
+                                </View>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
+                            </View>
+                        </TouchableOpacity>
+                        <TouchableOpacity onPress={() => setSelectedSetting("logo")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.bottomBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
+                                            <EcoUPOrgLogo />
+                                        </View>
+                                    <Text style={{...styles.sectionText, marginLeft: 16}}>Organization Logo</Text>
+                                </View>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
+                            </View>
+                        </TouchableOpacity>
+                    </View>
+                    <View style={{top: 208}}>
+                        <Text style={{...styles.sectionHeader}}>ACCOUNT MANAGEMENT</Text>
+                        <TouchableOpacity onPress={() => setSelectedSetting("password")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.topBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
+                                            <EcoUPChangePass />
+                                        </View>
+                                    <Text style={{...styles.sectionText, marginLeft: 16}}>Change Password</Text>
+                                </View>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
+                            </View>
+                        </TouchableOpacity>
+                        <TouchableOpacity onPress={() => setSelectedSetting("disable")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.middleBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
+                                            <EcoUPDisable />
+                                        </View>
+                                    <Text style={{...styles.sectionText, marginLeft: 16}}>Disable Account</Text>
+                                </View>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
+                            </View>
+                        </TouchableOpacity>
+                        <TouchableOpacity onPress={() => setSelectedSetting("delete")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.bottomBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
+                                            <EcoUPDelete/>
+                                        </View>
+                                    <Text style={{...styles.redText, marginLeft: 16}}>Delete Account</Text>
+                                </View>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
+                            </View>
+                        </TouchableOpacity>
+                    </View>
+                    <View style={{top: 256}}>
+                        <Text style={{...styles.sectionHeader}}>LEGAL</Text>
+                        <TouchableOpacity onPress={() => setSelectedSetting("tos")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.topBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
+                                            <EcoUPDocs />
+                                        </View>
+                                    <Text style={{...styles.sectionText, marginLeft: 16}}>Terms of Service</Text>
+                                </View>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
+                            </View>
+                        </TouchableOpacity>
+                        <TouchableOpacity onPress={() => setSelectedSetting("privacy")}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.bottomBox, top: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
+                                            <EcoUPDocs />
+                                        </View>
+                                    <Text style={{...styles.sectionText, marginLeft: 16}}>Privacy Policy</Text>
+                                </View>
+                                <View style={{justifyContent: 'flex-end'}}>
+                                    <EcoUPArrow />
+                                </View>
+                            </View>
+                        </TouchableOpacity>
+                    </View>
+                    <View style={{top: 292, flexDirection: 'row', justifyContent:'center'}}>
+                        <TouchableOpacity onPress={() => handleLogout()}>
+                            <Text style={{...styles.redText}}>Logout</Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+                <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
+                    {selectedSetting.length 
+                    ? <View>
+                        <View 
+                            style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}
+                        >
+                        </View>
+                        {renderSetting()}
+                    </View>
+                    : null}
+                </View>
+                <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
+                    {passwordMessage.length 
+                    ? <View style={{backgroundColor: passwordError ? "red" : "green"}}>
+                        <Text style={{color: "white"}}>{passwordMessage}</Text>
+                    </View>
+                    : null}
+                </View>
+            </ScrollView>
+    </View>
     )
-}
+};
+
+const styles =  StyleSheet.create({
+    header: {
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: 20,
+      color: '#f1f1f1'  
+    },
+
+    subtitle:{
+        fontFamily: 'Poppins-Regular', 
+        color: '#cccccc',
+        fontSize: 13
+    },
+
+    blueIcon: {
+        backgroundColor: '#76b1cc',
+        padding: 8, 
+        borderRadius: 9999,
+        height: 32, 
+        width: 32,
+        alignItems: 'center', 
+        justifyContent: 'center'
+    },
+
+    sectionHeader: {
+        fontFamily: 'Poppins-SemiBold',
+        fontSize: 12,
+        color: '#cccccc'
+    },
+
+    sectionText: {
+        color: '#cccccc',
+        fontSize: 14,
+        fontFamily: 'Poppins-Medium'
+    }, 
+
+    topBox: {
+        borderTopLeftRadius: 8, 
+        borderTopRightRadius: 8,
+        backgroundColor: 'rgba(0,0,0,0.3)',
+        paddingVertical: 20,
+        paddingHorizontal: 24, 
+        borderBottomWidth: 1,
+        borderColor: '#3f3f3f'
+    },
+
+    middleBox: {
+        backgroundColor: 'rgba(0,0,0,0.3)',
+        paddingVertical: 20,
+        paddingHorizontal: 24, 
+        borderBottomWidth: 1,
+        borderColor: '#3f3f3f'
+    },
+
+    bottomBox: {
+        borderBottomLeftRadius: 8, 
+        borderBottomRightRadius: 8, 
+        backgroundColor: 'rgba(0,0,0,0.3)',
+        paddingVertical: 20,
+        paddingHorizontal: 24
+    },
+
+    redText: {
+        color: '#cf6679',
+        fontFamily: 'Poppins-Bold',
+        fontSize: 14,
+    },
+
+    popup: {
+        borderTopLeftRadius: 24, 
+        borderTopRightRadius: 24, 
+        backgroundColor: 'pink',
+    },
+
+    inputText: {
+        color: '#F1F1F1',
+        height: 33,
+        fontSize: 14,
+        fontFamily: 'Poppins-Medium', 
+    },
+
+    placeInputText: {
+        color: '#cccccc', 
+        fontFamily: 'Poppins-Regular'
+    },
+
+    inputLine: {
+        borderBottomWidth: 1.5,
+        borderBottomColor: '#717171',
+        flexDirection: 'row',
+        alignItems: 'center'
+    },
+
+    inputQuestion: {
+        fontFamily: 'Poppins-Medium', 
+        fontSize: 13, 
+        color: '#cccccc'
+    },
+
+    buttonText: {
+        fontFamily: 'Poppins-SemiBold', 
+        fontSize: 16, 
+        color: '#f1f1f1'
+    }, 
+    
+    grayButton: {
+        backgroundColor: '#3f3f3f', 
+        borderRadius: 999,
+        width: 171, 
+        paddingVertical: 12
+    },
+
+    blueButton: {
+        backgroundColor: '#76b1cc', 
+        borderRadius: 999,
+        width: 171, 
+        paddingVertical: 12
+    }
+
+});
 
 export default Settings

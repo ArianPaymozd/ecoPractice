@@ -30,6 +30,17 @@ export default ARCamera = (props) => {
   const navigatorRef = useRef(null)
 
 
+const transformPointToAR = (lat, long) => {
+  var objPoint = latLongToMerc(lat, long);
+  var devicePoint = latLongToMerc(47.618534, -122.338478);
+  console.log("objPointZ: " + objPoint.y + ", objPointX: " + objPoint.x)
+  // latitude(north,south) maps to the z axis in AR
+  // longitude(east, west) maps to the x axis in AR
+  var objFinalPosZ = objPoint.y - devicePoint.y;
+  var objFinalPosX = objPoint.x - devicePoint.x;
+  //flip the z, as negative z(is in front of us which is north, pos z is behind(south).
+  return ({x:objFinalPosX, z:-objFinalPosZ});
+}
 
 
   const getLocation = async() => {
