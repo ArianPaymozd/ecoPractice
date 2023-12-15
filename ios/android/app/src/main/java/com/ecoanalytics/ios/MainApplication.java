@@ -1,4 +1,4 @@
-package com.ios;
+package com.ecoanalytics.ios;
 
 import android.app.Application;
 import android.content.res.Configuration;
