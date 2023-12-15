@@ -25,7 +25,6 @@ export default ARCamera = (props) => {
   const {deviceHeight, deviceWidth} = useUniversalState()
   const [text, setText] = useState('Initializing AR...');
   const [rotation, setRotation] = useState([0, 0, 0])
-  const [showCircle, setShowCircle] = useState(false)
   const [userPos, setUserPos] = useState(null)
   const [positionGathered, setPositionGathered] = useState(false)
   const navigatorRef = useRef(null)
@@ -102,6 +101,7 @@ export default ARCamera = (props) => {
 
   const Scene = (props) => {
     const [pos, setPos] = useState([0, 1, 2])
+    const [showCircle, setShowCircle] = useState(false)
     const getDistance = async () => {
         const currentDeviceLat = userPos[0]
         const currentDeviceLong = userPos[1]
@@ -192,6 +192,7 @@ export default ARCamera = (props) => {
         var objFinalPosX = objPoint.x - devicePoint.x;
         // console.log(objFinalPosX, objFinalPosY)
         // transformGpsToAR()
+        // console.log(objFinalPosX, objFinalPosY)
         if (Math.abs(objFinalPosX) <= 5 && Math.abs(objFinalPosY) <= 5) {
           setShowCircle(true)
         } else {
@@ -227,7 +228,8 @@ export default ARCamera = (props) => {
       <ViroImage
         source={!showCircle ? require("./red-pin-big.png") : require("./blue-circle-big.png")}
         scale={[1, 1 ,1]}
-        transformBehaviors={["billboard"]}
+        transformBehaviors={!showCircle ? ["billboard"] : null}
+        rotation={!showCircle ? null : [-90, 0, 0]}
         position={pos}
         style={styles.helloWorldTextStyle}
       />
