@@ -203,56 +203,60 @@ const Settings = () => {
         switch (selectedSetting) {
             case "profile": 
             return (
-                <View style={{...gridArea(844, 9, [56, 0, 844, 9]), ...styles.popup, zIndex: 2}}>
-                    <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 32}}>
-                        <View style={{width: 29}}>
-                            <TouchableOpacity onPress={() => {setSelectedSetting(""); setNewLogo(null)}}>
-                                <EcoBack />
-                            </TouchableOpacity>
+                <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
+                    <View style={{...gridArea(844, 9, [56, 0, 844, 9]), ...styles.popup, zIndex: 2}}>
+                        <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 32}}>
+                                <View style={{width: 29}}>
+                                    <TouchableOpacity onPress={() => {setSelectedSetting(""); setNewLogo(null)}}>
+                                        <EcoBack />
+                                    </TouchableOpacity>
+                                </View>
+                                <Text style={{...styles.header}}>Edit Profile</Text>
+                            </View>
+                            <View style={{flexDirection: 'row', alignItems: 'flex-end', justifyContent:'center', marginTop: 40}}>
+                                {newProfilePicture ? <Image source={{ uri: newProfilePicture.uri }} style={{ width: 124, height: 124, borderRadius: 9999 }} /> : null}
+                                <TouchableOpacity style={{...styles.blueIcon}} onPress={() => handleDocumentSelection()}>
+                                    <EcoUPCamera />
+                                </TouchableOpacity>
+                            </View>
+                            <View style={{marginTop:32}}>
+                                <Text style={{...styles.inputQuestion}}>First Name *</Text>
+                            </View>
+                            <View style={{marginTop: 20, ...styles.inputLine}}>
+                                <TextInput
+                                    placeholder="First Name" 
+                                    value={newFirstName}
+                                    onChangeText={setNewFirstName}
+                                    style={{...styles.inputText, flex:1}}
+                                    placeholderTextColor={{...styles.placeInputText.color}}
+                                    placeholderStyle={{...styles.placeInputText.fontFamily}}
+                                />
+                            </View>
+                            <View style={{marginTop: 48}}>
+                                <Text style={{...styles.inputQuestion}}>Last Name *</Text>
+                            </View>
+                            <View style={{marginTop: 20, ...styles.inputLine}}>
+                                <TextInput
+                                    placeholder="Last Name" 
+                                    value={newLastName}
+                                    onChangeText={setNewLastName}
+                                    style={{...styles.inputText, flex:1}}
+                                    placeholderTextColor={{...styles.placeInputText.color}}
+                                    placeholderStyle={{...styles.placeInputText.fontFamily}}
+                                />
+                            </View>
+                            <View style={{justifyContent: 'space-evenly', marginBottom: 44, flexDirection:'row'}}>
+                                <TouchableOpacity style={{...styles.grayButton, alignItems: 'center'}} onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}}>
+                                    <Text style={{...styles.buttonText}}>Cancel</Text>
+                                </TouchableOpacity>
+                                <TouchableOpacity style={{...styles.blueButton, alignItems: 'center'}} onPress={() => handleUpdateUser()}>
+                                    <Text style={{...styles.buttonText}}>Save</Text>
+                                </TouchableOpacity>
+                                {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}} />
+                                <Button title="Save" onPress={() => handleUpdateUser()} /> */}
+                            </View>
                         </View>
-                        <Text style={{...styles.header}}>Edit Profile</Text>
-                    </View>
-                    <View style={{flexDirection: 'row', alignItems: 'flex-end', justifyContent:'center', marginTop: 40}}>
-                        {newProfilePicture ? <Image source={{ uri: newProfilePicture.uri }} style={{ width: 124, height: 124, borderRadius: 9999 }} /> : null}
-                        <TouchableOpacity style={{...styles.blueIcon}} onPress={() => handleDocumentSelection()}>
-                            <EcoUPCamera />
-                        </TouchableOpacity>
-                    </View>
-                    <View style={{marginTop:32}}>
-                        <Text style={{...styles.inputQuestion}}>First Name *</Text>
-                    </View>
-                    <View style={{marginTop: 20, ...styles.inputLine}}>
-                        <TextInput
-                            placeholder="First Name" 
-                            value={newFirstName}
-                            onChangeText={setNewFirstName}
-                            style={{...styles.inputText, flex:1}}
-                            placeholderTextColor={{...styles.placeInputText.color}}
-                            placeholderStyle={{...styles.placeInputText.fontFamily}}
-                        />
-                    </View>
-                    <View style={{marginTop: 48}}>
-                        <Text style={{...styles.inputQuestion}}>Last Name *</Text>
-                    </View>
-                    <View style={{marginTop: 20, ...styles.inputLine}}>
-                        <TextInput
-                            placeholder="Last Name" 
-                            value={newLastName}
-                            onChangeText={setNewLastName}
-                            style={{...styles.inputText, flex:1}}
-                            placeholderTextColor={{...styles.placeInputText.color}}
-                            placeholderStyle={{...styles.placeInputText.fontFamily}}
-                        />
-                    </View>
-                    <View style={{justifyContent: 'space-evenly', alignItems: 'flex-end', marginBottom: 44, flexDirection:'row'}}>
-                        <TouchableOpacity style={{...styles.grayButton}} onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}}>
-                            <Text style={{...styles.buttonText}}>Cancel</Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity style={{...styles.blueButton}} onPress={() => handleUpdateUser()}>
-                            <Text style={{...styles.buttonText}}>Save</Text>
-                        </TouchableOpacity>
-                        {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}} />
-                        <Button title="Save" onPress={() => handleUpdateUser()} /> */}
                     </View>
                 </View>
             )
@@ -621,9 +625,9 @@ const Settings = () => {
     }
 
     return (
-        <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
+        <>{!selectedSetting.length ? <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
             <ScrollView style={{backgroundColor: "#1e1e1e", zIndex: selectedSetting.length ? 3 : 2}}>
-                <View style={{...gridArea(844, 9, [0, 1, 844, 8]), height: 1150, zIndex: 4}}>
+                <View style={{height: 1150}}>
                     <View style={{top: 76}}>
                         <Text style={{...styles.header}}>Profile</Text>
                     </View>
@@ -738,19 +742,6 @@ const Settings = () => {
                             <Text style={{...styles.redText}}>Logout</Text>
                         </TouchableOpacity>
                     </View>
-                </View>
-                <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
-                    {selectedSetting.length 
-                    ? <View>
-                        <View 
-                            style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}
-                        >
-                        </View>
-                        {renderSetting()}
-                    </View>
-                    : null}
-                </View>
-                <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
                     {passwordMessage.length 
                     ? <View style={{backgroundColor: passwordError ? "red" : "green"}}>
                         <Text style={{color: "white"}}>{passwordMessage}</Text>
@@ -758,9 +749,14 @@ const Settings = () => {
                     : null}
                 </View>
             </ScrollView>
-    </View>
+    </View> : <>
+        <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
+        </View>{
+        renderSetting()}
+    </>}</>
     )
 };
+
 
 const styles =  StyleSheet.create({
     header: {
@@ -832,7 +828,7 @@ const styles =  StyleSheet.create({
     popup: {
         borderTopLeftRadius: 24, 
         borderTopRightRadius: 24, 
-        backgroundColor: 'pink',
+        backgroundColor: '#1e1e1e',
     },
 
     inputText: {

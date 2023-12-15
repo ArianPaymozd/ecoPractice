@@ -61,7 +61,7 @@ const LoginPage = (props) => {
         await AsyncStorage.setItem('token', JSON.stringify(authData.token))
         setFirstName(authData.user.firstName)
         setLastName(authData.user.lastName)
-        const {hasOrg, hasRequest} = await checkOrg(setLogo, userEmail.toLowerCase(), setOrgCode, setOrgs, setHasRequest, true)
+        const {hasOrg, hasRequest} = await checkOrg(setLogo, authData.user.userEmail.toLowerCase(), setOrgCode, setOrgs, setHasRequest, true)
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture)
         if (hasRequest) {
           setBuffering(false)
