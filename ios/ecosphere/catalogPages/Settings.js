@@ -623,7 +623,7 @@ const Settings = () => {
     return (
         <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
             <ScrollView style={{backgroundColor: "#1e1e1e", zIndex: selectedSetting.length ? 3 : 2}}>
-                <View style={{...gridArea(844, 9, [0, 1, 844, 8]), height: 1150, zIndex: 4}}>
+                <View style={{height: 1150}}>
                     <View style={{top: 76}}>
                         <Text style={{...styles.header}}>Profile</Text>
                     </View>
@@ -738,19 +738,13 @@ const Settings = () => {
                             <Text style={{...styles.redText}}>Logout</Text>
                         </TouchableOpacity>
                     </View>
-                </View>
-                <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
                     {selectedSetting.length 
-                    ? <View>
-                        <View 
-                            style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}
-                        >
-                        </View>
-                        {renderSetting()}
-                    </View>
+                    ? <>
+                        <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
+                        </View>{
+                        renderSetting()}
+                    </>
                     : null}
-                </View>
-                <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
                     {passwordMessage.length 
                     ? <View style={{backgroundColor: passwordError ? "red" : "green"}}>
                         <Text style={{color: "white"}}>{passwordMessage}</Text>
@@ -761,6 +755,7 @@ const Settings = () => {
     </View>
     )
 };
+
 
 const styles =  StyleSheet.create({
     header: {
