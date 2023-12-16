@@ -3,7 +3,7 @@ import MapView, { Marker } from "react-native-maps"
 import { useUniversalState } from '../Context';
 import { useGlobalState } from './Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Button, ScrollView, Text, View } from 'react-native';
+import { Button, Image, ScrollView, Text, View } from 'react-native';
 import GreyPin from "./pin-grey.svg"
 import RedPin from "./pin-red.svg"
 import {gridArea} from "./layoutHelpers"
