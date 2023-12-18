@@ -36,7 +36,7 @@ const myBucket = new AWS.S3({
 })
 
 const Upload = () => {
-  const {omnibarSelectionState, setOmnibarSelectionState, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation,  date1, setDate1, date2, setDate2, getStations, setCurStation, setUploadState, uploadStat, selectUploadStation, setSelectUploadStation, uploadState, uploadProjectID, setUploadProjectID} = useGlobalState()
+  const {omnibarSelectionState, setOmnibarSelectionState, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation,  date1, setDate1, date2, setDate2, getStations, setCurStation, setUploadState, selectUploadStation, setSelectUploadStation, uploadState, uploadProjectID, setUploadProjectID} = useGlobalState()
     const {projectName, projectID, setSelecting, deviceHeight, deviceWidth, orientation, setOrientation, stationID, setBuffering, setBufferProgress} = useUniversalState()
     const [deviceOrientation, setDeviceOrientation] = useState(null);
     const deviceOrientationRef = useRef(null)
@@ -53,6 +53,11 @@ const Upload = () => {
       latitude: 0,
       altitude: 0
     })
+    useEffect(() => {
+      if (!uploadState.length) {
+        setUploadState("auto")
+      }
+    }, [])
 
     // useEffect(() => {
     //   setManualDate(new Date())

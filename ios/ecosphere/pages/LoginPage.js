@@ -34,10 +34,14 @@ const LoginPage = (props) => {
   const {userEmail, setUserEmail, setFirstName, setLastName, setAuthState, setBuffering, setProfilePicture, setLogo} = useUniversalState()
 
   const handleLogin = async () => {
-    await AsyncStorage.clear()
+    try {
+      await AsyncStorage.clear()
+    } catch (err) {
+      console.log("storage clear")
+    }
     setBuffering(true)
     const authData =  await loginUser({
-      userEmail: userEmail.toLowerCase(),
+      userEmail: userEmail,
       password: password,
     }, setShowError, setErrorMessage) 
     // if (formState) {
@@ -46,6 +50,7 @@ const LoginPage = (props) => {
     // }
     console.log(authData)
     if (authData === undefined) {
+      setPassword("")
       setBuffering(false)
       setShowError(true)
       setErrorMessage("Incorrect password")
@@ -61,7 +66,7 @@ const LoginPage = (props) => {
         await AsyncStorage.setItem('token', JSON.stringify(authData.token))
         setFirstName(authData.user.firstName)
         setLastName(authData.user.lastName)
-        const {hasOrg, hasRequest} = await checkOrg(setLogo, authData.user.userEmail.toLowerCase(), setOrgCode, setOrgs, setHasRequest, true)
+        const {hasOrg, hasRequest} = await checkOrg(setLogo, authData.user.userEmail, setOrgCode, setOrgs, setHasRequest, true)
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture)
         if (hasRequest) {
           setBuffering(false)
@@ -77,6 +82,10 @@ const LoginPage = (props) => {
     setBuffering(false)
   }
 
+  const lowercaseEmail = (email) => {
+    setUserEmail(email.toLowerCase())
+  }
+
   return (
     <View style={{flex: 1}}>
       <View style={{...gridArea(844, 9, [60, 2, 89, 7])}}>
@@ -87,7 +96,7 @@ const LoginPage = (props) => {
       </View>
       <View style={{...gridArea(844, 9, [293, 1, 326, 8]), ...styles.inputBorder}}>
         <TextInput
-          onChangeText={setUserEmail}
+          onChangeText={lowercaseEmail}
           placeholder="Email Address"
           value={userEmail}
           style={{...styles.inputText, flex: 1}}

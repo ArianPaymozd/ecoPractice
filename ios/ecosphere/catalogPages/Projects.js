@@ -38,7 +38,7 @@ const Projects = () => {
       setModalProjectID,
       setPopulateCreatePage
     } = useGlobalState();
-    const {projectID, setProjectID} = useUniversalState()
+    const {projectID, setProjectID, setBuffering} = useUniversalState()
   
     const [openDropdown, setOpenDropdown] = useState(false)
     const [listView, setListView] = useState(true)
@@ -452,7 +452,7 @@ const Projects = () => {
               </TouchableOpacity>
             </View>
             <View style={{...gridArea(844, 9, [150, 1, 171, 3]), borderWidth: 1, borderColor: 'white'}}>
-              <TouchableOpacity>
+              <TouchableOpacity onPress={() => {setBuffering(true); setPopulateCreatePage(true), setShowCreatePage(true)}}>
                 <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14}}>New Asset +</Text>
               </TouchableOpacity>
             </View>

@@ -15,7 +15,11 @@ function App() {
   const hasPictures = async () => {
     const stations = await getStations(false, stationID)
     const station = stations.filter(station => station.stationID === stationID)[0]
-    if (!Object.keys(station.stationData).length) setOmnibarSelectionState("open")
+    if (!Object.keys(station.stationData).length) {
+      setOmnibarSelectionState("open")
+    } else {
+      setOmnibarSelectionState("gallery")
+    }
   }
   useEffect(() => {
     hasPictures()

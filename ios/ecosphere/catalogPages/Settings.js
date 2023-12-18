@@ -22,8 +22,8 @@ import EcoBack from '../assets/icons/EcoBack.svg';
 
 const Settings = () => {
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
-    const {deviceHeight, deviceWidth, orgs, setOrgCode, setPageState, orgCode} = useGlobalState()
-    const {userEmail, firstName, lastName, setProfilePicture, setLogo, logo, setFirstName, setLastName} = useUniversalState()
+    const {deviceHeight, deviceWidth, orgs, setOrgCode, setPageState, orgCode, setProjects, setFiltered} = useGlobalState()
+    const {userEmail, firstName, lastName, setProfilePicture, setLogo, logo, setFirstName, setLastName, setUserEmail, setAuthState, setProjectID} = useUniversalState()
     const [selectedSetting, setSelectedSetting] = useState("")
     const [password, setPassword] = useState("")
     const [confirmPassword, setConfirmPassword] = useState("")
@@ -56,6 +56,15 @@ const Settings = () => {
 
     const handleLogout = async () => {
         await AsyncStorage.clear()
+        setFiltered([])
+        setProjects([])
+        setUserEmail('');
+        setAuthState('');
+        setProjectID('')
+        setFirstName("")
+        setLastName("")
+        setProfilePicture("")
+        setLogo("")
         setPageState(0)
     }
 
@@ -83,7 +92,11 @@ const Settings = () => {
 
     const handleUpdatePassword = async () => {
         try {
-            if (newPassword !== confirmPassword) return
+            if (newPassword !== confirmPassword) {
+                setPasswordError(true)
+                setPasswordMessage("Passwords do not match")
+                return
+            }
             const newPass = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/password`, {
             method: 'POST',
             headers: {
@@ -91,9 +104,9 @@ const Settings = () => {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                userEmail,
-                password,
-                newPassword
+                userEmail: userEmail,
+                password: password,
+                newPassword: newPassword
             }),
             })
             if (!newPass.ok) {

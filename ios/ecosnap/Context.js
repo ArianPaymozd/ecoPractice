@@ -30,8 +30,8 @@ export function ContextProvider({ children }) {
   const [projectName, setProjectName] = useState("")
   const [uploadProjectID, setUploadProjectID] = useState("")
   const [selectUploadStation, setSelectUploadStation] = useState(true)
-  const [uploadState, setUploadState] = useState("")
-  const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
+  const [uploadState, setUploadState] = useState("auto")
+  const [omnibarSelectionState, setOmnibarSelectionState] = useState('');
   const [featureCollection, setFeatureCollection] = useState({
     'type': 'FeatureCollection',
     'features': []
