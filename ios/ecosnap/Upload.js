@@ -164,7 +164,7 @@ const Upload = () => {
       'W': {progress: 0, image: ""},
       'NW': {progress: 0, image: ""}
     })
-    const [ files, setFiles ] = useState("")
+    const [ files, setFiles ] = useState([])
     const [create, setCreate] = useState(0)
     const [parse, setParse] = useState(true)
     const [newStationName, setNewStationName] = useState("")
@@ -623,14 +623,13 @@ const Upload = () => {
           exif: true,
           allowsMultipleSelection: false
         });
+        if (!result.assets) return
         file = result.assets[0]
       } else {
         file = photo
       }
-      setFiles(prev => ([
-        ...prev,
-        file
-      ]))
+      const newFiles = files.filter(file => file.dir !== direction)
+      setFiles([...newFiles, {dir: direction, file: file}])
       const imageObject = manualImageObj
       const stationObject = manualStationObj
       if (parse && selectedCoord.length === 0) {
@@ -867,21 +866,21 @@ const Upload = () => {
         <DateTimePicker mode="date"  value={manualDate} onChange={onDateSelect} />
         {files.length === 8 ? <Button onPress={() => handleManualUpload()} title="Upload" /> : <Text>Please add 8 photos at a time</Text>}
         {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
-        <Image source={{ uri: progress.N.image }} style={{ width: 200, height: 200 }} />
+        {progress.N.image.length ? <Image source={{ uri: progress.N.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
         <Button title="Pick North Image" onPress={() => parseManualPic("N")} />
-        <Image source={{ uri: progress.S.image }} style={{ width: 200, height: 200 }} />
+        {progress.S.image.length ? <Image source={{ uri: progress.S.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
         <Button title="Pick South Image" onPress={() => parseManualPic("S")} />
-        <Image source={{ uri: progress.E.image }} style={{ width: 200, height: 200 }} />
+        {progress.E.image.length ? <Image source={{ uri: progress.E.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
         <Button title="Pick East Image" onPress={() => parseManualPic("E")} />
-        <Image source={{ uri: progress.W.image }} style={{ width: 200, height: 200 }} />
+        {progress.W.image.length ? <Image source={{ uri: progress.W.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
         <Button title="Pick West Image" onPress={() => parseManualPic("W")} />
-        <Image source={{ uri: progress.NE.image }} style={{ width: 200, height: 200 }} />
+        {progress.NE.image.length ? <Image source={{ uri: progress.NE.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
         <Button title="Pick North East Image" onPress={() => parseManualPic("NE")} />
-        <Image source={{ uri: progress.NW.image }} style={{ width: 200, height: 200 }} />
+        {progress.NW.image.length ? <Image source={{ uri: progress.NW.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
         <Button title="Pick North West Image" onPress={() => parseManualPic("NW")} />
-        <Image source={{ uri: progress.SE.image }} style={{ width: 200, height: 200 }} />
+        {progress.SE.image.length ? <Image source={{ uri: progress.SE.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
         <Button title="Pick South East Image" onPress={() => parseManualPic("SE")} />
-        <Image source={{ uri: progress.SW.image }} style={{ width: 200, height: 200 }} />
+        {progress.SW.image.length ? <Image source={{ uri: progress.SW.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
         <Button title="Pick South West Image" onPress={() => parseManualPic("SW")} />
         <View style={{ width: 200, height: 200 }} />
       </ScrollView>

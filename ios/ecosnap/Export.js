@@ -133,10 +133,10 @@ const Export = () => {
             <ScrollView>  
               {
                   stationData.map((station, idx) => {
-                      return images.map((image) => {
+                      return images.map((image, imgIDX) => {
                       if (image.stationID === station.stationID) {
                           return (
-                            <View style={{borderColor: 'white', borderWidth: 1}}>
+                            <View key={idx + imgIDX} style={{borderColor: 'white', borderWidth: 1}}>
                               <TouchableOpacity onPress={() => handleCheck(image.date, image.dir, idx)}>
                                   <Image style={{width: '8em'}} source={{uri: image.image}} />
                                   <Text style={{color: 'white'}}>{image.date}</Text>

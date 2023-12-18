@@ -69,6 +69,16 @@ const MapComponent = (props) => {
     setShowSelectionPopUp(false)
   }
 
+
+  const deselectMarker = (station) => {
+    getStations(false, selectedStation.stationID)
+    setNewLocation([])
+    setSelectedStation(null)
+    setUploadProjectID("")
+    setRelocating(false);
+    setShowSelectionPopUp(false)
+  }
+
   const goToGallery = async () => {
     Object.keys(selectedStation.stationData).length ? setOmnibarSelectionState("gallery") : setOmnibarSelectionState("upload")
   }
@@ -108,7 +118,7 @@ const MapComponent = (props) => {
         // }}
       >
         {placed.map((station, idx) => {
-          if ((showFavorites && !station.favorite)) return
+          if ((showFavorites && !station.favorite) || (selectedStation && selectedStation.stationID !== station.stationID)) return
           if (station.coordinates.length) return <Marker
               onSelect={() => null}
               onPress={() => {selectMarker(station)}}
@@ -122,7 +132,7 @@ const MapComponent = (props) => {
               key={idx}
               coordinate={{ latitude: station.coordinates[1], longitude: station.coordinates[0] }}
               title={null}
-              draggable={selectedStation !== null && relocating && station.stationID === station.stationID}
+              draggable={selectedStation !== null}
               // pinColor={'red'}
               // onDragEnd={(e) => relocateStation({stationID: station.stationID, ...e.nativeEvent.coordinate})}
             >
@@ -135,7 +145,7 @@ const MapComponent = (props) => {
             </Marker>
         })}
         {unplaced.map((station, idx) => {
-          if (!selectedStation && idx !== 0 && !relocating) return
+          if ((!selectedStation && idx !== 0 && !relocating) || (selectedStation && selectedStation.stationID !== station.stationID)) return
           if (selectedStation && selectedStation.stationID !== station.stationID && relocating && selectedStation.unplaced) return
           return <Marker
             onPress={() => {setShowSelectionPopUp(true)}}
@@ -150,7 +160,7 @@ const MapComponent = (props) => {
             key={idx}
             coordinate={station.coordinates.length ? { latitude: station.coordinates[1], longitude: station.coordinates[0] } : { latitude: initialLocation[1], longitude: initialLocation[0] }}
             title={null}
-            draggable={relocating}
+            draggable={selectedStation !== null}
           >
             {selectedStation && selectedStation.stationID === station.stationID 
             ? <Text style={{position: "absolute", top: -20, width: 100}}>
@@ -169,7 +179,7 @@ const MapComponent = (props) => {
       </MapView>
       <View style={{...gridArea(844, 9, [0, 0, 150, 9]), backgroundColor: "black", flexDirection: 'row', alignItems: "center", justifyContent: "space-between"}}>
           <View style={{flexDirection: 'row', alignItems: "space-between"}}>
-            <Button onPress={() => {setLeaving(true)}} title="leave" />
+            {!selectedStation ? <Button onPress={() => {setLeaving(true)}} title="leave" /> : <Button title="deselect" onPress={() => {deselectMarker()}} />}
             <Text style={{color: "white"}}>Map</Text>
           </View>
           <Button title="show favorites" onPress={() => setShowFavorites(prev => !prev)} />
@@ -206,7 +216,7 @@ const MapComponent = (props) => {
           <ScrollView>
           {unplaced.map((station, idx) => {
             return (
-              <View style={{width: 400, flexDirection: "row", justifyContent: "space-between"}}>
+              <View key={idx} style={{width: 400, flexDirection: "row", justifyContent: "space-between"}}>
                 {Object.keys(station.stationData).length 
                 ? <Image style={{height: 200, width: 200}} source={{uri: station.stationData[Object.keys(station.stationData)[0]]["N"].fileData}} />
                 : <Text>No Images For This Station</Text>}

@@ -241,7 +241,7 @@ const Projects = () => {
       })
       const label = group[0][sortMap[sortState]]
       result.push(
-        <View  key={sortState === "name" ? label.toUpperCase() : label} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12}}>
+        <View  key={`${idx}label`} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12}}>
           <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? label.toUpperCase() : label}</Text>
           {expandable.length > 10 ? <Button onPress={() => {
             setExpantionMap(prev => ({
@@ -255,7 +255,7 @@ const Projects = () => {
       console.log(expandable.length)
       const expandedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * expandable.length  : (projectHeight + projectTotalVerticalMargin) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1)
       const collapsedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * 10  : (projectHeight + projectTotalVerticalMargin) * 5
-      result.push(<View style={{ overflow: "hidden", marginBottom: 28, height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight, flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>{expandable}</View>)
+      result.push(<View key={result.length} style={{ overflow: "hidden", marginBottom: 28, height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight, flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>{expandable}</View>)
     }
     setRenderedProjects(result)
   }

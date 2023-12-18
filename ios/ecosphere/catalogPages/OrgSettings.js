@@ -183,7 +183,7 @@ const OrgSettings = () => {
                 const rowEnd = rowStart + 3
                 const colEnd = 8
                 return (
-                    <View style={{...gridArea(40, 9, [rowStart, colStart, rowEnd, colEnd]), display: "flex", flexDirection: "row"}}>
+                    <View key={idx} style={{...gridArea(40, 9, [rowStart, colStart, rowEnd, colEnd]), display: "flex", flexDirection: "row"}}>
                         <Text>{user}</Text>
                         <Button title={org.assignedUsers.includes(user) ? "assigned" : "unassigned"} />
                     </View>

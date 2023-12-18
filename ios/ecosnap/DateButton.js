@@ -18,7 +18,7 @@ const DateButton = (props) => {
             <a.div style={optionStyles} className="date-button-input">
                 {dates.map((date, idx) => {
                     return (
-                        <Button customClass="datepicker-option" handler={() => handler(date)} text={date} />
+                        <Button key={idx} customClass="datepicker-option" handler={() => handler(date)} text={date} />
                     )
                 })}
             </a.div>
