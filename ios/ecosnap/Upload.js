@@ -1,4 +1,4 @@
-import { Alert, Button, Image, ScrollView, Text, TextInput, View } from "react-native"
+import { Alert, Button, Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native"
 import React, { useEffect, useRef, useState } from 'react';
 import { useGlobalState } from './Context';
 import {  point } from '@turf/helpers';
@@ -15,6 +15,10 @@ import * as Location from 'expo-location';
 import { gridArea } from "../layoutHelpers";
 import DateTimePicker from '@react-native-community/datetimepicker';
 import ARCamera from "./ARCamera";
+
+import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
+import EcoForwardArrow from './assets/icons/EcoForwardArrow.svg';
+import EcoLeave from './assets/icons/EcoLeave.svg';
 
 REACT_APP_BUCKET="photostationapp"
 REACT_APP_REGION="us-west-1"
@@ -918,12 +922,62 @@ const Upload = () => {
             <Button title="Delete" onPress={() => clearPhotos()} />
           </View> : null}
           {renderPage()}
-        </View> : <View style={{padding: 40}}>
-          {stationData.map((station, idx) => {
-            return <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} />
-          })}
+        </View> 
+        : <View style={{...gridArea(844, 9, [0, 1, 444, 8])}}>
+          <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 68}}>
+            <TouchableOpacity style={{width: 30}}>
+              <EcoLeave />
+            </TouchableOpacity>
+            <Text style={styles.headerText}>Upload</Text>
+          </View>
+          <View style={styles.subHeaderContainer}>
+            <Text style={styles.subHeaderText}>Select a <Text style={{fontWeight: 'bold'}}>photo station</Text> to upload photos to.</Text>
+          </View>
+          <View style={{marginBottom: 28}}>
+            <TouchableOpacity>
+              <Text style={{color: '#93DDFF', fontWeight: 'bold', fontSize: 15}}>New Photo Station +</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={{height: 505}}>
+            <ScrollView>
+              {stationData.map((station, idx) => {
+                // return <View style={{height: 51, backgroundColor: '#5A5A5A', borderRadius: 9, marginBottom: 16}}>
+                //   <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} />
+                // </View>
+                return <TouchableOpacity onPress={() => setUploadProjectID(station.stationID)}>
+                  <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 51, backgroundColor: '#5A5A5A', borderRadius: 9, marginBottom: 16}}>
+                    {/* <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} /> */}
+                    <Text style={{fontFamily: 'Poppins-SemiBold', color: '#F1F1F1', fontSize: 15, marginLeft: 16}}>{station.stationName}</Text>
+                    <View style={{marginRight: 18}}>
+                      <EcoForwardArrow />
+                    </View>
+                  </View>
+                </TouchableOpacity>
+              })}
+            </ScrollView>
+            </View>
         </View>}</>
     )
 }
+
+const styles = StyleSheet.create({
+  headerText: {
+    color: '#F1F1F1',
+    fontSize: 28,
+    fontFamily: 'Poppins-SemiBold'
+  },
+  subHeaderContainer: {
+    flexDirection: 'row', 
+    justifyContent: 'center', 
+    paddingTop: 12, 
+    paddingBottom: 20, 
+    borderBottomWidth: 1,
+    borderColor: '#CCCCCC',
+    marginBottom: 28
+  },
+  subHeaderText: {
+    color: '#F1F1F1',
+  }
+});
 
 export default Upload
