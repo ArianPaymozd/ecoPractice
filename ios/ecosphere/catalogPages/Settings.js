@@ -19,6 +19,8 @@ import EcoUPDocs from '../assets/icons/EcoUPDocs.svg';
 import EcoUPOrgLogo from '../assets/icons/EcoUPOrgLogo.svg';
 import EcoUPCamera from '../assets/icons/EcoUPCamera.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
+import EcoEyeOpen from '../assets/icons/EcoEyeOpen.svg';
+import EcoEyeClosed from '../assets/icons/EcoEyeClosed.svg';
 
 const Settings = () => {
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
@@ -214,8 +216,8 @@ const Settings = () => {
                                 </View>
                                 <Text style={{...styles.header}}>Edit Profile</Text>
                             </View>
-                            <View style={{flexDirection: 'row', alignItems: 'flex-end', justifyContent:'center', marginTop: 40}}>
-                                {newProfilePicture ? <Image source={{ uri: newProfilePicture.uri }} style={{ width: 124, height: 124, borderRadius: 9999 }} /> : null}
+                            <View style={{flexDirection: 'row', alignItems: 'flex-end', justifyContent:'center', marginTop: 40, borderColor: 'white', borderWidth: 1}}>
+                                {newProfilePicture ? <Image source={{ uri: newProfilePicture.uri }} style={{ width: 140, height: 140, borderRadius: 9999 }} /> : null}
                                 <TouchableOpacity style={{...styles.blueIcon}} onPress={() => handleDocumentSelection()}>
                                     <EcoUPCamera />
                                 </TouchableOpacity>
@@ -246,7 +248,7 @@ const Settings = () => {
                                     placeholderStyle={{...styles.placeInputText.fontFamily}}
                                 />
                             </View>
-                            <View style={{justifyContent: 'space-evenly', marginBottom: 44, flexDirection:'row'}}>
+                            <View style={{justifyContent: 'space-evenly', marginTop:200, flexDirection:'row'}}>
                                 <TouchableOpacity style={{...styles.grayButton, alignItems: 'center'}} onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}}>
                                     <Text style={{...styles.buttonText}}>Cancel</Text>
                                 </TouchableOpacity>
@@ -277,66 +279,110 @@ const Settings = () => {
                     <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 2}}>
                         <View style={{...gridArea(844, 9, [56, 0, 844, 9]), ...styles.popup}}>
                             <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
-                                <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 32}}>
-                                    <View style={{width: 29}}>
-                                        <TouchableOpacity onPress={() => {setSelectedSetting(""); setNewLogo(null)}}>
+                                <View style={{marginTop: 32, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+                                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        <TouchableOpacity style={{width: 29}} onPress={() => {setSelectedSetting(""); setNewLogo(null)}}>
                                             <EcoBack />
                                         </TouchableOpacity>
+                                        <Text style={{...styles.header}}>Organization Logo</Text>
                                     </View>
-                                    <Text style={{...styles.header}}>Organization Logo</Text>
+                                    <View>
+                                    {newLogo ? 
+                                        <TouchableOpacity onPress={() => handleUpdateLogo()}>
+                                            <Text style={{...styles.saveText}}>
+                                                Save
+                                            </Text>
+                                        </TouchableOpacity>
+                                    : null}
+                                    </View>                                    
                                 </View>
-                                <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 8}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 10}}>
                                     <View style={{width: 29}}></View>
                                     <Text style={{...styles.subtitle}}>Upload an organization logo to display on your exported documents.</Text>
                                 </View>
-                                <Button title="Select 📑" onPress={() => handleLogoSelection()} />
-
-                                {!newLogo && logo.length ? <Image source={{ uri: logo }} style={{ width: 200, height: 200 }} /> : null}
-                                {newLogo ? <Image source={{ uri: newLogo.uri }} style={{ width: 200, height: 200 }} /> : null}
-                                {newLogo ? <Button title="save" onPress={() => handleUpdateLogo()}/> : null}
+                                <View style={{marginTop: 40, ...styles.dashedBorder, alignItems: 'center', height: 230, justifyContent: 'center'}}>
+                                    <TouchableOpacity onPress={() => handleLogoSelection()}>
+                                        {!newLogo && logo.length ? <Image source={{ uri: logo }} style={{width: 350, height: 220, borderRadius: 10}} /> : null}
+                                        {newLogo ? <Image source={{ uri: newLogo.uri }} style={{ width: 359, height: 230, borderRadius: 10}} /> : null}
+                                    </TouchableOpacity>
+                                </View>
+                                <TouchableOpacity onPress={() => handleLogoSelection()}>
+                                    <View style={{marginTop: 48, alignItems: 'center', ...styles.longBlueButton}}>
+                                        <Text style={{...styles.longButtonText}}>Select Photo</Text>
+                                    </View>
+                                </TouchableOpacity>
                             </View>
                         </View>
                     </View>
                 )
             case "password" :
                 return (
-                    <View style={{position: 'absolute', bottom: 0, left: 0, height: deviceHeight * .8, width: deviceWidth, maxHeight: deviceHeight * .8, zIndex: 2, backgroundColor: "blue"}}>
-                        <Text>Change Password</Text>
-                        <Button title="Back" onPress={() => setSelectedSetting("")} />
-                        <Text>Old Password*</Text>
-                        <TextInput
-                            placeholder="Enter old password" 
-                            secureTextEntry={hideOldPass}
-                            value={password}
-                            onChangeText={setPassword}
-                        />
-                        <Button
-                        title={hideOldPass ? "show pass" : "hide pass"}
-                        onPress={() => setHideOldPass(prev => !prev)}
-                        />
-                        <Text>New Password*</Text>
-                        <TextInput
-                            placeholder="Enter new password" 
-                            secureTextEntry={hideNewPass}
-                            value={newPassword}
-                            onChangeText={setNewPassword}
-                        />
-                        <Button
-                        title={hideNewPass ? "show pass" : "hide pass"}
-                        onPress={() => setHideNewPass(prev => !prev)}
-                        />
-                        <Text>Confirm New Password*</Text>
-                        <TextInput
-                            placeholder="Re-enter password" 
-                            secureTextEntry={hideConfirmPass}
-                            value={confirmPassword}
-                            onChangeText={setConfirmPassword}
-                        />
-                        <Button
-                        title={hideConfirmPass ? "show pass" : "hide pass"}
-                        onPress={() => setHideConfirmPass(prev => !prev)}
-                        />
-                        <Button title="Save" onPress={() => handleUpdatePassword()} />
+                    <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
+                        <View style={{...gridArea(844, 9, [56, 0, 844, 9]), ...styles.popup, zIndex: 2}}>
+                            <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 32}}>
+                                    <View style={{width: 29}}>
+                                        <TouchableOpacity onPress={() => {setSelectedSetting("")}}>
+                                            <EcoBack />
+                                        </TouchableOpacity>
+                                    </View>
+                                    <Text style={{...styles.header}}>Change Password</Text>
+                                </View>
+                                <View style={{marginTop:52}}>
+                                    <Text style={{...styles.inputQuestion}}>Old Password *</Text>
+                                </View>
+                                <View style={{marginTop: 20, ...styles.inputLine}}>
+                                    <TextInput
+                                        placeholder="Enter old password" 
+                                        secureTextEntry={hideOldPass}
+                                        value={password}
+                                        onChangeText={setPassword}
+                                        style={{...styles.inputText, flex:1}}
+                                        placeholderTextColor={{...styles.placeInputText.color}}
+                                        placeholderStyle={{...styles.placeInputText.fontFamily}}
+                                    />
+                                    <TouchableOpacity onPress={() => setHideOldPass(prev => !prev)}>
+                                        {hideOldPass ? <EcoEyeClosed /> : <EcoEyeOpen />}
+                                    </TouchableOpacity>
+                                </View>
+                                <View style={{marginTop:48}}>
+                                    <Text style={{...styles.inputQuestion}}>New Password *</Text>
+                                </View>
+                                <View style={{marginTop: 20, ...styles.inputLine}}>
+                                    <TextInput
+                                        placeholder="Enter new password" 
+                                        secureTextEntry={hideNewPass}
+                                        value={newPassword}
+                                        onChangeText={setNewPassword}
+                                        style={{...styles.inputText, flex:1}}
+                                        placeholderTextColor={{...styles.placeInputText.color}}
+                                        placeholderStyle={{...styles.placeInputText.fontFamily}}
+                                    />
+                                    <TouchableOpacity onPress={() => setHideNewPass(prev => !prev)}>
+                                        {hideNewPass ? <EcoEyeClosed /> : <EcoEyeOpen />}
+                                    </TouchableOpacity>
+                                </View>
+                                <View style={{marginTop:48}}>
+                                    <Text style={{...styles.inputQuestion}}>Confirm New Password *</Text>
+                                </View>
+                                <View style={{marginTop: 20, ...styles.inputLine}}>
+                                    <TextInput
+                                        placeholder="Re-enter new password" 
+                                        secureTextEntry={hideConfirmPass}
+                                        value={confirmPassword}
+                                        onChangeText={setConfirmPassword}
+                                        style={{...styles.inputText, flex:1}}
+                                        placeholderTextColor={{...styles.placeInputText.color}}
+                                        placeholderStyle={{...styles.placeInputText.fontFamily}}
+                                    />
+                                    <TouchableOpacity onPress={() => setHideConfirmPass(prev => !prev)}>
+                                        {hideConfirmPass ? <EcoEyeClosed /> : <EcoEyeOpen />}
+                                    </TouchableOpacity>
+                                </View>
+
+                                <Button title="Save" onPress={() => handleUpdatePassword()} />
+                            </View>
+                        </View>
                     </View>
                 )
             case "disable" :
@@ -655,7 +701,7 @@ const Settings = () => {
                         <TouchableOpacity onPress={() => setSelectedSetting("logo")}>
                             <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.bottomBox, top: 8}}>
                                 <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row', }}>
+                                        <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row'}}>
                                             <EcoUPOrgLogo />
                                         </View>
                                     <Text style={{...styles.sectionText, marginLeft: 16}}>Organization Logo</Text>
@@ -874,7 +920,32 @@ const styles =  StyleSheet.create({
         borderRadius: 999,
         width: 171, 
         paddingVertical: 12
-    }
+    },
+
+    longBlueButton: {
+        backgroundColor: '#76b1cc', 
+        borderRadius: 999, 
+        paddingVertical: 14
+    },
+
+    longButtonText: {
+        color: '#f1f1f1', 
+        fontFamily: 'Poppins-SemiBold',
+        fontSize: 16,
+    },
+
+    saveText: {
+        color: "#93ddff",
+        fontFamily: 'Poppins-SemiBold', 
+        fontSize: 17
+    },
+
+    dashedBorder: {
+        borderColor: '#717171',
+        borderWidth: 2,
+        borderStyle: 'dashed', 
+        borderRadius: 10
+    },
 
 });
 
