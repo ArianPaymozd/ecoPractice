@@ -42,6 +42,7 @@ export function ContextProvider({ children }) {
   const [accountDisabled, setAccountDisabled] = useState(false);
   const [searching, setSearching] = useState(false)
   const [populateCreatePage, setPopulateCreatePage] = useState(false)
+  const [showMainNav, setShowMainNav] = useState(true)
 
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
@@ -106,6 +107,8 @@ const getOrgFolders = async (orgCode) => {
         folders,
         searching,
         populateCreatePage,
+        showMainNav,
+        setShowMainNav,
         setPopulateCreatePage,
         setSearching,
         getOrgFolders,

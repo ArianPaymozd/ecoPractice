@@ -36,7 +36,8 @@ const Projects = () => {
       isModalVisible,
       setIsModalVisible, 
       setModalProjectID,
-      setPopulateCreatePage
+      setPopulateCreatePage,
+      setShowMainNav
     } = useGlobalState();
     const {projectID, setProjectID, setBuffering} = useUniversalState()
   
@@ -316,14 +317,14 @@ const Projects = () => {
               {!listView ? <EcoRow /> : <EcoGrid />}
             </TouchableOpacity> 
           : null}
-          <TouchableOpacity style={{marginLeft: 20}} onPress={() => {setFiltered([]); setProjectSearch(""); setSearching(true)}}>
+          <TouchableOpacity style={{marginLeft: 20}} onPress={() => {setFiltered([]); setProjectSearch(""); setSearching(true); setShowMainNav(false)}}>
             <EcoSearch />
           </TouchableOpacity>
         </View>
       : null}
       {searching 
       ? <View style={{...gridArea(844, 9, [68, 1, 112, 8]), ...styles.searchBarView, borderColor: searchFocusState ? '#3886C7' : '#696969', flexDirection: 'row', alignItems:'center'}}>
-          <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}} style={{...styles.searchButtonPadding}}>
+          <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false); setShowMainNav(true)}} style={{...styles.searchButtonPadding}}>
             <EcoSearchBackArrow />
           </Pressable>
           <TextInput 

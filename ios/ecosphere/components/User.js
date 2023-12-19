@@ -73,9 +73,14 @@ const User = () => {
               <Text style={{...styles.emailStyle, marginTop: 21}}>{userEmail}</Text>
               <Text style={{...styles.organizationStyle, marginTop: 4}}>{orgs.filter(org => org.orgCode === orgCode)[0].orgName}</Text>
             </View>
-            <View>
+            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent:'center', width: 114, height: 114, postion: 'relative'}}>
                 {profilePicture.length ? <Image source={{ uri: profilePicture }} style={{ width: 114, height: 114, borderRadius: 9999 }} /> 
-                    : <Text>{firstName.charAt(0).toUpperCase()}{lastName.charAt(0).toUpperCase()}</Text>}
+                    :
+                    <View style={{backgroundColor: '#3f3f3f', borderRadius: 9999, width: 114, height: 114, alignItems: 'center', justifyContent: 'center'}}>
+                        <Text style={{color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: 40}}>
+                        {firstName.charAt(0).toUpperCase()}{lastName.charAt(0).toUpperCase()}
+                        </Text>
+                    </View>}
             </View>
             {/* <FaEllipsisV 
                 size='0.5em' 

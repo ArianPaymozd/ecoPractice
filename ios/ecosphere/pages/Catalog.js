@@ -22,6 +22,7 @@ const Catalog = (props) => {
     projectAAs,
     projectStations,
     orgs,
+    showMainNav,
     setOrgCode,
     setOrgs,
     setLicense,
@@ -157,7 +158,7 @@ const Catalog = (props) => {
     <View style={{ height: deviceHeight, width: deviceWidth }}>
       {renderPage()}
       {showCreatePage ? <CreatePage /> : null}
-      {!searching ? <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} /> : null}
+      {showMainNav ? <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} /> : null}
     </View>
   )
 };
