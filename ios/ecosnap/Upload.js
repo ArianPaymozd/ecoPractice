@@ -40,7 +40,7 @@ const myBucket = new AWS.S3({
 })
 
 const Upload = () => {
-  const {omnibarSelectionState, setOmnibarSelectionState, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation,  date1, setDate1, date2, setDate2, getStations, setCurStation, setUploadState, selectUploadStation, setSelectUploadStation, uploadState, uploadProjectID, setUploadProjectID} = useGlobalState()
+  const {omnibarSelectionState, setOmnibarSelectionState, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation,  date1, setDate1, date2, setDate2, getStations, setCurStation, setUploadState, selectUploadStation, setSelectUploadStation, uploadState, uploadProjectID, setUploadProjectID, setLeaving} = useGlobalState()
     const {projectName, projectID, setSelecting, deviceHeight, deviceWidth, orientation, setOrientation, stationID, setBuffering, setBufferProgress} = useUniversalState()
     const [deviceOrientation, setDeviceOrientation] = useState(null);
     const deviceOrientationRef = useRef(null)
@@ -919,10 +919,10 @@ const Upload = () => {
         <>
         {uploadProjectID.length ? <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
           <View style={{flexDirection: 'row', marginTop: 75, paddingBottom: 26, borderColor: '#CCCCCC', borderBottomWidth: 1}}>
-            <TouchableOpacity style={{width: 27}} onPress={() => {setUploadState(""); clearPhotos()}}>
+            <TouchableOpacity style={{width: 27}} onPress={() => {setUploadState(""); clearPhotos(); setUploadProjectID("")}}>
               <EcoBackArrow />
             </TouchableOpacity>
-            <Text style={{fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold'}}>StationNamePlaceholder</Text>
+            <Text style={{fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold'}}>{stationData.filter(station => station.stationID === uploadProjectID)[0].stationName}</Text>
           </View>
           <View style={{flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24}}>
             <Pressable onPress={() => setUploadState("camera")}>
@@ -948,14 +948,14 @@ const Upload = () => {
           </View> : null} */}
           {clearing ? <View style={{...gridArea(844, 9, [400, 1, 444, 8]), zIndex: 100}}>
             <Text>Are you sure you want to clear all your photos? This action is irreversible and will permanently clear all of your currently uploaded photos.</Text>
-            <Button title="Cancel" onPress={() => setClearing(false)} />
-            <Button title="Delete" onPress={() => clearPhotos()} />
+            <Button title="Cancel" onPress={() => {setClearing(false); setClearing(false)}} />
+            <Button title="Delete" onPress={() => {clearPhotos(); setClearing(false)}} />
           </View> : null}
           {renderPage()}
         </View> 
         : <View style={{...gridArea(844, 9, [0, 1, 444, 8])}}>
           <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 68}}>
-            <TouchableOpacity style={{width: 30}}>
+            <TouchableOpacity onPress={() => setLeaving(true)} style={{width: 30}}>
               <EcoLeave />
             </TouchableOpacity>
             <Text style={styles.headerText}>Upload</Text>
@@ -974,7 +974,7 @@ const Upload = () => {
                 // return <View style={{height: 51, backgroundColor: '#5A5A5A', borderRadius: 9, marginBottom: 16}}>
                 //   <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} />
                 // </View>
-                return <TouchableOpacity onPress={() => setUploadProjectID(station.stationID)}>
+                return <TouchableOpacity onPress={() => {setUploadProjectID(station.stationID); setUploadState("auto")}}>
                   <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 51, backgroundColor: '#5A5A5A', borderRadius: 9, marginBottom: 16}}>
                     {/* <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} /> */}
                     <Text style={{fontFamily: 'Poppins-SemiBold', color: '#F1F1F1', fontSize: 15, marginLeft: 16}}>{station.stationName}</Text>
