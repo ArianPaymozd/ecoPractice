@@ -1,4 +1,4 @@
-import { Alert, Button, Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native"
+import { Alert, Button, Image, ScrollView, StyleSheet, Text, TextInput, Pressable, TouchableOpacity, View } from "react-native"
 import React, { useEffect, useRef, useState } from 'react';
 import { useGlobalState } from './Context';
 import {  point } from '@turf/helpers';
@@ -843,7 +843,7 @@ const Upload = () => {
       setManualDate(currentDate);
     };
     const autoPage = (
-      <>
+      <View style={{backgroundColor: '#5A5A5A', borderRadius: 20, height: 358, marginTop: 60}}>
         {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
         {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
         {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : <Text>Please add 8 photos at a time</Text>}
@@ -867,7 +867,7 @@ const Upload = () => {
               )
           })}
         </ScrollView>
-      </>
+      </View>
     )
 
     const manualPage = (
@@ -916,10 +916,36 @@ const Upload = () => {
 
 
     return (
-        <>{uploadProjectID.length ? <View className='auto-upload' style={{height: "100%", width: "100%", paddingTop: 50}}>
-          {!uploadState.length ? <><Button title="Auto" onPress={() => setUploadState("auto")} />
-          <Button title="Manual" onPress={() => setUploadState("manual")} />
-          <Button title="Camera" onPress={() => setUploadState("camera")} /></> : <Button title="Back" onPress={() => {setUploadState(""); clearPhotos()}} />}
+        <>
+        {uploadProjectID.length ? <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+          <View style={{flexDirection: 'row', marginTop: 75, paddingBottom: 26, borderColor: '#CCCCCC', borderBottomWidth: 1}}>
+            <TouchableOpacity style={{width: 27}} onPress={() => {setUploadState(""); clearPhotos()}}>
+              <EcoBackArrow />
+            </TouchableOpacity>
+            <Text style={{fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold'}}>StationNamePlaceholder</Text>
+          </View>
+          <View style={{flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24}}>
+            <Pressable onPress={() => setUploadState("camera")}>
+              <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Camera</Text>
+            </Pressable>
+            <Pressable onPress={() => setUploadState("auto")}>
+              <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Auto</Text>
+            </Pressable>
+            <Pressable onPress={() => setUploadState("manual")}>
+              <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Manual</Text>
+            </Pressable>
+          </View>
+          {/* {!uploadState.length ? <View style={{flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24}}>
+            <Pressable onPress={() => setUploadState("camera")}>
+              <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Camera</Text>
+            </Pressable>
+            <Pressable onPress={() => setUploadState("auto")}>
+              <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Auto</Text>
+            </Pressable>
+            <Pressable onPress={() => setUploadState("manual")}>
+              <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Manual</Text>
+            </Pressable>
+          </View> : null} */}
           {clearing ? <View style={{...gridArea(844, 9, [400, 1, 444, 8]), zIndex: 100}}>
             <Text>Are you sure you want to clear all your photos? This action is irreversible and will permanently clear all of your currently uploaded photos.</Text>
             <Button title="Cancel" onPress={() => setClearing(false)} />
