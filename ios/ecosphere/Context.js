@@ -55,8 +55,26 @@ export function ContextProvider({ children }) {
 
 const getProjectStations = async (projectID) => {
   const stations = await getStations(projectID)
-  setProjectStations(stations.length ? stations[0].projObj : [])
-  setFilteredStations(stations.length ? stations[0].projObj : [])
+  const newList = stations[0].projObj
+  await newList.sort((a, b) => {
+    if (!a.stationName) a.stationName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    if (!b.stationName) b.stationName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    if (a.stationName.toLowerCase() < b.stationName.toLowerCase()) {
+      if (a.stationName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.stationName = "No Name"
+      if (b.stationName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.stationName = "No Name"
+      return -1
+    }
+    if (a.stationName.toLowerCase() > b.stationName.toLowerCase()) {
+      if (a.stationName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.stationName = "No Name"
+      if (b.stationName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.stationName = "No Name"
+      return 1
+    }
+    if (a.stationName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.stationName = "No Name"
+    if (b.stationName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.stationName = "No Name"
+    return 0
+  })
+  setProjectStations(stations.length ? newList : [])
+  setFilteredStations(stations.length ? newList : [])
 }
 
 

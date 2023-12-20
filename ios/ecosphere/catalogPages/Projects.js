@@ -399,7 +399,6 @@ const Projects = () => {
 
 
   const renderStations = () => {
-
     return filteredStations.map((station, idx) => {
       let displayDate = ""
       if (station.stationData) {
@@ -616,7 +615,9 @@ const Projects = () => {
             </View>
             <View style={{...gridArea(844, 9, [341, 1, 844, 8])}}>
               <ScrollView>
-                {renderStations()}
+                <View style={{ flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>
+                  {renderStations()}
+                </View>
               </ScrollView>
             </View>
           </View>
