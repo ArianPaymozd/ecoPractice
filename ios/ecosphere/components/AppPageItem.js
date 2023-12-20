@@ -17,7 +17,7 @@ const AppPageItem = (props) => {
 
   return (
     <View>
-      <TouchableOpacity onPress={() => setSelectedApp(props.app)}>
+      <TouchableOpacity onPress={() => {setSelectedApp(props.app); if (props.sort) props.sort("date")}}>
         <View style={{backgroundColor: props.appColor, borderRadius: 8, height: 118, width: (deviceWidth / 2) - 28, padding: 16}}>
           <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
             <Text style={{...styles.appName}}>{props.appName}</Text>

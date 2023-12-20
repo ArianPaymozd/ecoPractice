@@ -23,6 +23,7 @@ const Projects = () => {
       filtered,
       setFiltered,
       deviceHeight,
+      setFilteredAAs,
       deviceWidth,
       filteredAAs,
       filteredStations,
@@ -44,6 +45,8 @@ const Projects = () => {
     const [openDropdown, setOpenDropdown] = useState(false)
     const [listView, setListView] = useState(true)
     const [sortState, setSortState] = useState("number")
+    const [aaSortState, setAASortState] = useState("date")
+    const [sortedAAs, setSortedAAs] = useState([])
     const [sortedProjects, setSortedProjects] = useState([])
     const [renderedProjects, setRenderedProjects] = useState([])
     const [projectSearch, setProjectSearch] = useState("")
@@ -89,6 +92,17 @@ const Projects = () => {
     useEffect(() => {
       handleSort(sortState)
     }, [JSON.stringify(filtered)])
+
+    useEffect(() => {
+      handleAASort(aaSortState)
+    }, [JSON.stringify(filteredAAs)])
+
+    // useEffect(() => {
+    //   if (selectedApp === "ecoscan") {
+    //     setAASortState("date")
+    //     handleAASort("date")
+    //   }
+    // }, [selectedApp])
   
     const handleSort = async (sort) => {
       try {
@@ -216,6 +230,112 @@ const Projects = () => {
     }
 
 
+    const handleAASort = async (sort) => {
+      try {
+        const newList = filteredAAs 
+        setAASortState(sort)
+        switch (sort) {
+          case "name":
+            await newList.sort((a, b) => {
+              if (!a.aaName) a.aaName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              if (!b.aaName) b.aaName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              if (a.aaName.toLowerCase() < b.aaName.toLowerCase()) {
+                if (a.aaName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.aaName = "No Name"
+                if (b.aaName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.aaName = "No Name"
+                return -1
+              }
+              if (a.aaName.toLowerCase() > b.aaName.toLowerCase()) {
+                if (a.aaName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.aaName = "No Name"
+                if (b.aaName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.aaName = "No Name"
+                return 1
+              }
+              if (a.aaName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.aaName = "No Name"
+              if (b.aaName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.aaName = "No Name"
+              console.log(a.aaName)
+              return 0
+            })
+            break;
+          case "biologist":
+            await newList.sort((a, b) => {
+              if (!a.leadBiologist) a.leadBiologist = {name: "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"}
+              if (!b.leadBiologist) b.leadBiologist = {name: "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"}
+  
+              if (a.leadBiologist.name.toLowerCase() < b.leadBiologist.name.toLowerCase()) {
+                if (a.leadBiologist.name === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.leadBiologist.name = "No Lead Biologist"
+                if (b.leadBiologist.name === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.leadBiologist.name = "No Lead Biologist"
+                return -1
+              }
+              if (a.leadBiologist.name.toLowerCase() > b.leadBiologist.name.toLowerCase()) {
+                if (a.leadBiologist.name === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.leadBiologist.name = "No Lead Biologist"
+                if (b.leadBiologist.name === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.leadBiologist.name = "No Lead Biologist"
+                return 1
+              }
+              if (a.leadBiologist.name === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.leadBiologist.name = "No Lead Biologist"
+              if (b.leadBiologist.name === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.leadBiologist.name = "No Lead Biologist"
+              return 0
+            })
+            break;
+          case "date":
+            await newList.sort((a, b) => {
+              if (!a.date) a.date = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              if (!b.date) b.date = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+              if (a.date < b.date) {
+                if (a.date === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.date = "No Date"
+                if (b.date === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.date = "No Date"
+                return -1
+              }
+              if (a.date > b.date) {
+                return 1
+              }
+              return 0
+            })
+            break;
+          default :
+            return
+        }
+        let curValue = []
+        const newSorted = []
+        // for (const idx in newList) {
+        //   const sortMap = {
+        //     "date": "date",
+        //     "biologist": "leadBiologist",
+        //     "name": "aaName",
+        //   }
+        //   const project = newList[idx]
+        //   if (sort === "name") {
+        //     if (!curValue.length ) {
+        //       curValue.push(project)
+        //     } else if ( newList[idx - 1] &&  project[sortMap[sort]][0] === newList[idx - 1][sortMap[sort]][0]) {
+        //       curValue.push(project)
+        //     } else {
+        //       newSorted.push(curValue)
+        //       curValue = [project]
+        //     }
+        //   } else {
+        //     if (!curValue.length ) {
+        //       curValue.push(project)
+        //     } else if ( newList[idx - 1] &&  project[sortMap[sort]] === newList[idx - 1][sortMap[sort]]) {
+        //       curValue.push(project)
+
+        //     } else {
+        //       newSorted.push(curValue)
+        //       curValue = [project]
+        //     }
+        //   }
+        // }
+        // if (curValue.length) {
+        //   newSorted.push(curValue)
+        //   curValue = []
+        // }
+        setSortedAAs(newList)
+        setFilteredAAs(newList)
+        // await renderProjects(newSorted, sort)
+      } catch (err) {
+        console.error(err)
+      }
+    }
+
+
   const renderProjects = async (sortedProjects, sortState) => {
     let result = []
     let expantions = {}
@@ -265,7 +385,7 @@ const Projects = () => {
   const renderAAs = () => {
     
 
-    return filteredAAs.map((aa, idx) => {
+    return sortedAAs.map((aa, idx) => {
       const projectHeight = listView ? 116 : 154
       const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 28
       const projectVerticalMargin = listView ? 8 : 10
@@ -433,11 +553,32 @@ const Projects = () => {
       case "ecoscan" :
         return (
           <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
-            <ScrollView>
-              <View style={{ flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>
-                {renderAAs()}
-              </View>
-            </ScrollView>
+            <View style={{...gridArea(844, 9, [104, 1, 140, 8]), zIndex: 100}}>
+              <DropDownPicker
+                style={{...styles.sortingDropdown}}
+                textStyle={{...styles.dropdownFont}}
+                open={openDropdown}
+                value={aaSortState}
+                items={[
+                  {label: "AA Name", value: "name", containerStyle: {...styles.dropdownExpanded}},
+                  {label: "Lead Biologist", value: "biologist", containerStyle: {...styles.dropdownExpanded}},
+                  {label: "Date", value: "dae", containerStyle: {...styles.dropdownExpanded}},
+                ]}
+                setOpen={setOpenDropdown}
+                // setValue={setSortState}
+                onSelectItem={(item) => handleAASort(item.value)}
+                zIndex={999999}
+        
+                theme="DARK"
+              /> 
+            </View>
+            <View>
+              <ScrollView style={{height: deviceHeight - 300, position: "absolute", top: !searching ? 190 : 54}}>
+                <View style={{ flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>
+                  {renderAAs()}
+                </View>
+              </ScrollView>
+            </View>
             <Button title="Back" onPress={() => setSelectedApp("")} />
           </View>
         )

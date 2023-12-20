@@ -31,6 +31,7 @@ export function ContextProvider({ children }) {
   const [uploadProjectID, setUploadProjectID] = useState("")
   const [selectUploadStation, setSelectUploadStation] = useState(true)
   const [uploadState, setUploadState] = useState("auto")
+  const [ showMainNav,setShowMainNav ] = useState(true)
   const [omnibarSelectionState, setOmnibarSelectionState] = useState('');
   const [featureCollection, setFeatureCollection] = useState({
     'type': 'FeatureCollection',
@@ -156,6 +157,8 @@ export function ContextProvider({ children }) {
         uploadState,
         selectUploadStation,
         uploadProjectID,
+        showMainNav,
+        setShowMainNav,
         setUploadProjectID,
         setSelectUploadStation,
         setUploadState,

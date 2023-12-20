@@ -16,13 +16,13 @@ const AddProjAssets = (props) => {
   const [name, setName] = useState("")
   const {app, toggleHandler, projectID} = props
   const { getProjectStations, getProjectDocs, getProjectAAs, setSelectedApp, projects, setShowAddAssetState, setShowCreatePage} = useGlobalState()
-  const { setProjectID, setBuffering} = useUniversalState()
+  const { setProjectID, setBuffering, userEmail, firstName, lastName} = useUniversalState()
 
   const handleCreate = async () => {
     switch (app) {
       case 'ecoscan':
         setSelectedApp('ecoscan')
-        await handleCreateAA(name, projectID, props.toggleHandler, getProjectAAs, setSelectedApp)
+        await handleCreateAA(name, projectID, props.toggleHandler, getProjectAAs, setSelectedApp, userEmail, firstName, lastName)
         break;
       case 'ecosnap':
         setSelectedApp('ecosnap')

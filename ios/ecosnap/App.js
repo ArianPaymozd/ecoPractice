@@ -11,7 +11,7 @@ import { useUniversalState } from '../Context'
 
 function App() {
   const {stationID} = useUniversalState()
-  const {omnibarSelectionState, deviceHeight, deviceWidth, getStations, setOmnibarSelectionState} = useGlobalState()
+  const {omnibarSelectionState, deviceHeight, deviceWidth, getStations, setOmnibarSelectionState, showMainNav} = useGlobalState()
   const hasPictures = async () => {
     const stations = await getStations(false, stationID)
     const station = stations.filter(station => station.stationID === stationID)[0]
@@ -44,7 +44,7 @@ function App() {
       {/* <div id="export"></div> */}
       <View style={{width: deviceWidth, height: deviceHeight}}>
         {render()}
-        <MainNav />
+        {showMainNav ? <MainNav /> : null}
       </View>
     </>
   );

@@ -1,19 +1,27 @@
-import { Button, Image, Text, TouchableOpacity, View, ScrollView } from "react-native";
+import { Button, Image, Text, TouchableOpacity, View, ScrollView, StyleSheet } from "react-native";
 import * as Print from 'expo-print';
 import { useUniversalState } from "../Context";
 import { shareAsync } from "expo-sharing";
 import { WebView } from 'react-native-webview';
 import { useGlobalState } from "./Context";
+import { gridArea } from "../layoutHelpers";
 import { useRef, useState } from "react";
 import Canvas, {Image as CanvasImage, Path2D, ImageData} from 'react-native-canvas';
+import CalendarPicker from "react-native-calendar-picker";
  
 
 
 const Export = () => {
-    const {images, stationData} = useGlobalState()
+    const {images, stationData, setShowMainNav} = useGlobalState()
     const {deviceHeight, deviceWidth, stationID} = useUniversalState()
     const [exports, setExports] = useState([])
     const canvasRef = useRef(null)
+    const [showFilter, setShowFilter] = useState(false)
+    const [filterSize, setFilterSize] = useState([400, 0, 844, 9])
+    const [filterState, setFilterState] = useState("")
+    const [selectedDate, setSelectedDate] = useState(null)
+    const [selectedDirs, setSelectedDirs] = useState([])
+    const [selectedStations, setSelectedStations] = useState([])
 
     const handleCheck = (date, dir, idx) => {
       if (exports.length >= 500) return
@@ -127,31 +135,184 @@ const Export = () => {
         const { uri } = await Print.printToFileAsync( {html} );
         await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
       };
-    return (
-        <View style={{height: deviceHeight, width: deviceWidth, paddingTop: "10%"}}>
-            <Button title="Export" onPress={() => print()} />
-            <ScrollView>  
-              {
-                  stationData.map((station, idx) => {
-                      return images.map((image, imgIDX) => {
-                      if (image.stationID === station.stationID) {
-                          return (
-                            <View key={idx + imgIDX} style={{borderColor: 'white', borderWidth: 1}}>
-                              <TouchableOpacity onPress={() => handleCheck(image.date, image.dir, idx)}>
-                                  <Image style={{width: '8em'}} source={{uri: image.image}} />
-                                  <Text style={{color: 'white'}}>{image.date}</Text>
-                                  <Text style={{color: 'white'}}>{image.dir}</Text>
-                                  <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text>
-                              </TouchableOpacity>
-                            </View>
-                          )
-                      }
-                      })
-                  })
-              }
-            </ScrollView>  
-            <Canvas ref={canvasRef} />
+
+    const filterPage = () => {
+      //replace 400 with your initial start row in the variable below
+      const defaultFilterArea = [400, 0, 844, 9]
+      const defaultFilterHeight = Math.round(((844 - 400) / 844) * deviceHeight)
+      const backButtonHeight = defaultFilterHeight * .15
+      const dateButtonHeight = defaultFilterHeight * .2
+      const directionButtonHeight = defaultFilterHeight * .25
+      const photoStationButtonHeight = defaultFilterHeight * .2
+      const dirButtonStyle = {height: 90, width: deviceWidth * .19, marginHorizontal: deviceWidth * .027, marginVertical: 5}
+      const stationButtonStyle = {height: 90, width: deviceWidth * .19, backgroundColor: "gray", marginHorizontal: deviceWidth * .027, marginVertical: 5}
+      const directions = ["N", "S", "E", "W", "NE", "SE", "NW", "SW"]
+      const openDate = () => {
+        if (filterState === "date") {
+          setFilterState("")
+          setFilterSize(defaultFilterArea)
+        } else {
+          setFilterState("date")
+          setFilterSize([74, 0, 844, 9])
+        }
+      }
+      const openDir = () => {
+        if (filterState === "dir") {
+          setFilterState("")
+          setFilterSize(defaultFilterArea)
+        } else {
+          setFilterState("dir")
+          setFilterSize([218, 0, 844, 9])
+        }
+      }
+      const openStation = () => {
+        if (filterState === "station") {
+          setFilterState("")
+          setFilterSize(defaultFilterArea)
+        } else {
+          setFilterState("station")
+          setFilterSize([218, 0, 844, 9])
+        }
+      }
+      const setDate = (date) => {
+        setSelectedDate(JSON.stringify(date).substring(1, 11))
+      }
+      const setDirs = (dir) => {
+        console.log(selectedDirs)
+        if (selectedDirs.includes(dir)) {
+          const newDirs = selectedDirs.filter(i => i !== dir)
+          setSelectedDirs(newDirs)
+        } else {
+          setSelectedDirs(prev => ([
+            ...prev,
+            dir
+          ]))
+        }
+      }
+      const setStations = (stationID) => {
+        if (selectedStations.includes(stationID)) {
+          const newStations = selectedStations.filter(i => i !== stationID)
+          setSelectedStations(newStations)
+        } else {
+          setSelectedStations(prev => ([
+            ...prev,
+            stationID
+          ]))
+        }
+      }
+      const clearFilters = () => {
+        setSelectedDate(null)
+        setSelectedDirs([])
+        setSelectedStations([])
+      }
+      return (
+        <View style={{...gridArea(844, 9, filterSize), backgroundColor: "black"}}>
+        <TouchableOpacity onPress={() => {setShowFilter(false); setShowMainNav(true)}}>
+          <View style={{height: backButtonHeight}}>
+            <Text style={{color: "white"}}>Back</Text>
+          </View>
+        </TouchableOpacity>
+          <TouchableOpacity onPress={() => {openDate()}}>
+            <View style={{height: dateButtonHeight}}>
+              <Text style={{color: "white"}}>Date</Text>
+            </View>
+          </TouchableOpacity>
+          {
+            filterState === "date" 
+            ? <CalendarPicker onDateChange={setDate} textStyle={{color: "white"}} todayTextStyle={{color: "white"}}/> 
+            : null
+          }
+          <TouchableOpacity onPress={() => openDir()}>
+            <View style={{height: directionButtonHeight}}>
+              <Text style={{color: "white"}}>Directions</Text>
+            </View>
+          </TouchableOpacity>
+          {
+            filterState === "dir" 
+            ? <View style={{width: deviceWidth, height: 200, flexWrap: "wrap", flexDirection: "row"}}>
+              {directions.map((dir, idx) => {
+                return (
+                  <TouchableOpacity key={idx} onPress={() => {setDirs(dir)}}>
+                    <View style={{...dirButtonStyle, backgroundColor: selectedDirs.includes(dir) ? "blue" : "gray"}}>
+                      <Text style={{color: "white"}}>{dir}</Text>
+                    </View>
+                  </TouchableOpacity>
+                )
+              })}
+            </View>
+            : null
+          }
+          <TouchableOpacity onPress={() => openStation()}>
+            <View style={{height: photoStationButtonHeight}}>
+              <Text style={{color: "white"}}>Photo Stations</Text>
+            </View>            
+          </TouchableOpacity>
+          {
+            filterState === "station" 
+            ? <ScrollView style={{width: deviceWidth}}><View style={{width: deviceWidth, height: Math.ceil(stationData.length / 4) * 90, flexWrap: "wrap", flexDirection: "row"}}>
+              <TouchableOpacity onPress={() => {
+                const all = []
+                for (const station of stationData) {
+                  all.push(station.stationID)
+                }
+                console.log(all)
+                setSelectedStations(all)
+              }}>
+                <View style={{...stationButtonStyle, backgroundColor: selectedStations.length === stationData.length ? "blue" : "gray"}}>
+                  <Text style={{color: "white"}}>All</Text>
+                </View>
+              </TouchableOpacity>
+              {stationData.map((station, idx) => {
+                return (<TouchableOpacity key={idx} onPress={() => {setStations(station.stationID)}}>
+                  <View style={{...stationButtonStyle, backgroundColor: selectedStations.includes(station.stationID) ? "blue" : "gray"}}>
+                    <Text style={{color: "white"}}>{station.stationName}</Text>
+                  </View>
+                </TouchableOpacity>)
+              })}
+            </View>
+            </ScrollView>
+            : null
+          }
+          <View style={{flexDirection: "row"}}>
+            <Button title="Clear" onPress={() => clearFilters()}/>
+            <Button title="Apply" />
+          </View>
         </View>
+      )
+    }
+
+    return (
+        <>
+          {
+            !showFilter 
+              ? <View style={{height: deviceHeight, width: deviceWidth, paddingTop: "10%"}}>
+                <Button title="Export" onPress={() => print()} />
+                <Button title="Filter" onPress={() => {setShowFilter(true); setShowMainNav(false)}} />
+                <ScrollView>  
+                  {
+                      stationData.map((station, idx) => {
+                          return images.map((image, imgIDX) => {
+                          if (image.stationID === station.stationID) {
+                              return (
+                                <View key={idx + imgIDX} style={{borderColor: 'white', borderWidth: 1}}>
+                                  <TouchableOpacity onPress={() => handleCheck(image.date, image.dir, idx)}>
+                                      <Image style={{width: '8em'}} source={{uri: image.image}} />
+                                      <Text style={{color: 'white'}}>{image.date}</Text>
+                                      <Text style={{color: 'white'}}>{image.dir}</Text>
+                                      <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text>
+                                  </TouchableOpacity>
+                                </View>
+                              )
+                          }
+                          })
+                      })
+                  }
+                </ScrollView>  
+                <Canvas ref={canvasRef} />
+            </View>
+            : filterPage()
+          }
+        </>
     )
 }
 

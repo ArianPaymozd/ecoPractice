@@ -46,7 +46,7 @@ const createDate = async () => {
   
 }
 
-export const handleCreateAA = async (aaName, projectID, setShowCreatePage, getProjectAAs, setSelectedApp) => {
+export const handleCreateAA = async (aaName, projectID, setShowCreatePage, getProjectAAs, setSelectedApp, bilogistEmail, biologistFirstName, bilogistLastName) => {
   const dateA = new Date()
   const year = dateA.getFullYear();
   const month = dateA.getMonth();
@@ -56,6 +56,9 @@ export const handleCreateAA = async (aaName, projectID, setShowCreatePage, getPr
       .map(() => Math.floor(Math.random() * 16).toString(16))
       .join('');
     falsyAAObject.aaName = aaName
+    console.log(falsyAAObject.aaName, "ADSASDASDDAS NAME")
+    falsyAAObject.biologists = [{userEmail: bilogistEmail, name: `${biologistFirstName} ${bilogistLastName}`}]
+    falsyAAObject.leadBiologist = {userEmail: bilogistEmail, name: `${biologistFirstName} ${bilogistLastName}`}
     await createAA(falsyAAObject, projectID)
     // createPredefinedPathsOnAWs(projectID, aaID);
     setShowCreatePage("");
