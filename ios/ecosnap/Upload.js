@@ -19,6 +19,8 @@ import ARCamera from "./ARCamera";
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoForwardArrow from './assets/icons/EcoForwardArrow.svg';
 import EcoLeave from './assets/icons/EcoLeave.svg';
+import EcoCloudUpload from './assets/icons/EcoCloudUpload.svg';
+import EcoCirclePlus from './assets/icons/EcoCirclePlus.svg';
 
 REACT_APP_BUCKET="photostationapp"
 REACT_APP_REGION="us-west-1"
@@ -843,25 +845,45 @@ const Upload = () => {
       setManualDate(currentDate);
     };
     const autoPage = (
-      <View style={{backgroundColor: '#5A5A5A', borderRadius: 20, height: 358, marginTop: 60}}>
-        {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
-        {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
-        {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : <Text>Please add 8 photos at a time</Text>}
-        {/* <input
-            onChange={(e) => handleImages(e)}
-            type="file"
-            ref={autoUploadInput}
-            style={{ display: 'none' }}
-            multiple
-        /> */}
-        <Button title="Pick an image from camera roll" onPress={() => handleAutoSelect()} />
+      <View>
+        <View style={{backgroundColor: '#5A5A5A', borderRadius: 20, height: 358, marginTop: 60}}>
+          {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
+          {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
+          <View style={{height: 45, flexDirection: 'row', justifyContent: 'center', marginTop: 116, marginBottom: 40}}>
+            <EcoCloudUpload width={63} height={45} />
+          </View>
+          {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : 
+            <View style={{flexDirection: 'row', justifyContent: 'center'}}>
+              <Text style={{fontFamily: 'Poppins', color: '#EDEDED'}}>
+                Browse and select
+                <Text style={{fontWeight: 'bold', color: '#93DDFF'}}> 8 </Text> 
+                photos you wish to upload
+              </Text>
+            </View>
+          }
+          {/* <input
+              onChange={(e) => handleImages(e)}
+              type="file"
+              ref={autoUploadInput}
+              style={{ display: 'none' }}
+              multiple
+          /> */}
+          <View style={{...gridArea(360, 9, [330, 3, 390, 6]), flexDirection: 'row', justifyContent: 'center'}}>
+            <TouchableOpacity 
+              style={styles.selectImagesBtn} 
+              onPress={() => handleAutoSelect()}
+            >
+              <Text style={{color: "white", fontSize: 40, height: 54}}>+</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
         <ScrollView>
-          <Text>{JSON.stringify(Object.values(progress).length)}</Text>
+          {/* <Text>{JSON.stringify(Object.values(progress).length)}</Text> */}
           {Object.keys(progress).map((key) => {
             if (!progress[key].image.length) return
               return (
                 <View key={key}>
-                  <Image source={{ uri: progress[key].image }} style={{ width: 200, height: 200 }} />
+                  <Image source={{ uri: progress[key].image }} style={{width: 358, height: 159, borderRadius: 7}} />
                   <Text style={{color: "white"}}>{progress[key].progress}</Text>
                 </View>
               )
@@ -871,28 +893,109 @@ const Upload = () => {
     )
 
     const manualPage = (
-      <ScrollView style={{height: deviceHeight * .8 }}>
+      <View>
         <DateTimePicker mode="date"  value={manualDate} onChange={onDateSelect} />
-        {files.length === 8 ? <Button onPress={() => handleManualUpload()} title="Upload" /> : <Text>Please add 8 photos at a time</Text>}
-        {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
-        {progress.N.image.length ? <Image source={{ uri: progress.N.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
-        <Button title="Pick North Image" onPress={() => parseManualPic("N")} />
-        {progress.S.image.length ? <Image source={{ uri: progress.S.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
-        <Button title="Pick South Image" onPress={() => parseManualPic("S")} />
-        {progress.E.image.length ? <Image source={{ uri: progress.E.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
-        <Button title="Pick East Image" onPress={() => parseManualPic("E")} />
-        {progress.W.image.length ? <Image source={{ uri: progress.W.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
-        <Button title="Pick West Image" onPress={() => parseManualPic("W")} />
-        {progress.NE.image.length ? <Image source={{ uri: progress.NE.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
-        <Button title="Pick North East Image" onPress={() => parseManualPic("NE")} />
-        {progress.NW.image.length ? <Image source={{ uri: progress.NW.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
-        <Button title="Pick North West Image" onPress={() => parseManualPic("NW")} />
-        {progress.SE.image.length ? <Image source={{ uri: progress.SE.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
-        <Button title="Pick South East Image" onPress={() => parseManualPic("SE")} />
-        {progress.SW.image.length ? <Image source={{ uri: progress.SW.image }} style={{ width: 200, height: 200 }} /> : <View style={{width: 200, height: 200}}></View>}
-        <Button title="Pick South West Image" onPress={() => parseManualPic("SW")} />
-        <View style={{ width: 200, height: 200 }} />
-      </ScrollView>
+        <ScrollView style={{height: deviceHeight * .8 }}>
+          {files.length === 8 ? <Button onPress={() => handleManualUpload()} title="Upload" /> : null}
+          {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
+          <View style={{marginTop: 16}}>
+            {progress.N.image.length 
+            ? <Image source={{ uri: progress.N.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
+            : <TouchableOpacity onPress={() => parseManualPic("N")}>
+              <View style={styles.manualPhotoSelect}>
+                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>North</Text>
+                <View style={{marginRight: 20}}>
+                  <EcoCirclePlus />
+                </View>
+              </View>
+            </TouchableOpacity>}
+          </View>
+          <View style={{marginTop: 16}}>
+            {progress.NE.image.length 
+            ? <Image source={{ uri: progress.NE.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
+            : <TouchableOpacity onPress={() => parseManualPic("NE")}>
+              <View style={styles.manualPhotoSelect}>
+                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>Northeast</Text>
+                <View style={{marginRight: 20}}>
+                  <EcoCirclePlus />
+                </View>
+              </View>
+            </TouchableOpacity>}
+          </View>
+          <View style={{marginTop: 16}}>
+            {progress.E.image.length 
+            ? <Image source={{ uri: progress.E.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
+            : <TouchableOpacity onPress={() => parseManualPic("E")}>
+              <View style={styles.manualPhotoSelect}>
+                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>East</Text>
+                <View style={{marginRight: 20}}>
+                  <EcoCirclePlus />
+                </View>
+              </View>
+            </TouchableOpacity>}
+          </View>
+          <View style={{marginTop: 16}}>
+            {progress.SE.image.length 
+            ? <Image source={{ uri: progress.SE.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
+            : <TouchableOpacity onPress={() => parseManualPic("SE")}>
+              <View style={styles.manualPhotoSelect}>
+                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>Southeast</Text>
+                <View style={{marginRight: 20}}>
+                  <EcoCirclePlus />
+                </View>
+              </View>
+            </TouchableOpacity>}
+          </View>
+          <View style={{marginTop: 16}}>
+            {progress.S.image.length 
+            ? <Image source={{ uri: progress.S.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
+            : <TouchableOpacity onPress={() => parseManualPic("S")}>
+              <View style={styles.manualPhotoSelect}>
+                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>South</Text>
+                <View style={{marginRight: 20}}>
+                  <EcoCirclePlus />
+                </View>
+              </View>
+            </TouchableOpacity>}
+          </View>
+          <View style={{marginTop: 16}}>
+            {progress.SW.image.length 
+            ? <Image source={{ uri: progress.SW.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
+            : <TouchableOpacity onPress={() => parseManualPic("SW")}>
+              <View style={styles.manualPhotoSelect}>
+                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>Southwest</Text>
+                <View style={{marginRight: 20}}>
+                  <EcoCirclePlus />
+                </View>
+              </View>
+            </TouchableOpacity>}
+          </View>
+          <View style={{marginTop: 16}}>
+            {progress.W.image.length 
+            ? <Image source={{ uri: progress.W.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
+            : <TouchableOpacity onPress={() => parseManualPic("W")}>
+              <View style={styles.manualPhotoSelect}>
+                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>West</Text>
+                <View style={{marginRight: 20}}>
+                  <EcoCirclePlus />
+                </View>
+              </View>
+            </TouchableOpacity>}
+          </View>
+          <View style={{marginTop: 16}}>
+            {progress.NW.image.length 
+            ? <Image source={{ uri: progress.NW.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
+            : <TouchableOpacity onPress={() => parseManualPic("NW")}>
+              <View style={styles.manualPhotoSelect}>
+                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>Northwest</Text>
+                <View style={{marginRight: 20}}>
+                  <EcoCirclePlus />
+                </View>
+              </View>
+            </TouchableOpacity>}
+          </View>
+        </ScrollView>
+      </View>
     )
 
     const turnPage = (
@@ -985,7 +1088,7 @@ const Upload = () => {
                 </TouchableOpacity>
               })}
             </ScrollView>
-            </View>
+          </View>
         </View>}</>
     )
 }
@@ -1007,7 +1110,25 @@ const styles = StyleSheet.create({
   },
   subHeaderText: {
     color: '#F1F1F1',
-  }
+  },
+  selectImagesBtn: {
+    height: '100%',
+    aspectRatio: 1,
+    backgroundColor: '#76B1CC',
+    borderRadius: 9999,
+    borderWidth: '1px',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  manualPhotoSelect: {
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
+    alignItems: 'center', 
+    backgroundColor: '#2A2A2A', 
+    height: 51, 
+    borderRadius: 9, 
+    borderColor: '#CCCCCC', 
+    borderWidth: 1}
 });
 
 export default Upload
