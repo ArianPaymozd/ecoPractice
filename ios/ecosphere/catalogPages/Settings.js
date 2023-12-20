@@ -21,6 +21,7 @@ import EcoUPCamera from '../assets/icons/EcoUPCamera.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
 import EcoEyeOpen from '../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../assets/icons/EcoEyeClosed.svg';
+import Picker from "../../Picker";
 
 const Settings = () => {
     const REACT_APP_ECOSPHERE_SERVER="https://ecoanalytics.org"
@@ -40,6 +41,7 @@ const Settings = () => {
     const [newLastName, setNewLastName] = useState("")
     const [newProfilePicture, setNewProfilePicture] = useState(null)
     const [newLogo, setNewLogo] = useState(null)
+    const [showOrgPicker, setShowOrgPicker] = useState(false)
 
     useEffect(() => {
         setNewFirstName(firstName)
@@ -222,6 +224,11 @@ const Settings = () => {
         await handleLogout()
     }
     
+    const handleOrgSwitch = (org) => {
+        setOrgCode(org.orgCode)
+        if (org.logo) setLogo(org.logo)
+    }
+
     const renderSetting = () => {
         switch (selectedSetting) {
             case "profile": 
@@ -761,7 +768,7 @@ const Settings = () => {
                     </View>
                     <View style={{top: 160}}>
                         <Text style={{...styles.sectionHeader}}>ACCOUNT</Text>
-                        <TouchableOpacity onPress={() => setSelectedSetting("switch")}>
+                        <TouchableOpacity onPress={() => setShowOrgPicker(true)}>
                             <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...styles.topBox, top: 8}}>
                                 <View style={{flexDirection: 'row', alignItems: 'center'}}>
                                     <View style={{height: 20, width: 28, justifyContent: 'center', flexDirection: 'row'}}>
@@ -875,7 +882,9 @@ const Settings = () => {
         <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
         </View>{
         renderSetting()}
-    </>}</>
+    </>}
+    {showOrgPicker ? <Picker name="Switch Organization" toggler={setShowOrgPicker} set={handleOrgSwitch} items={orgs.map((org, idx) => { return ({label: org.orgName, value: org})})} /> : null}
+    </>
     )
 };
 

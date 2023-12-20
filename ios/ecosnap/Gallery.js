@@ -26,7 +26,6 @@ const Gallery = () => {
     const [newImage2, setNewImage2] = useState(null)
     const [newCaption1, setNewCaption1] = useState(null)
     const [newCaption2, setNewCaption2] = useState(null)
-    const [showDate1Picker, setShowDate1Picker] = useState(false)
     const { projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations, selectedCoord, date1, setDate1, date2, setDate2, curStation, setLeaving} = useGlobalState()
     const { stationID, setStationID, projectID } = useUniversalState()
 
@@ -214,15 +213,9 @@ const Gallery = () => {
             </View>
             {!editing ? <View style={{...gridArea(844, 9, [125, 1, 235, 8]), flexDirection: 'row', justifyContent: "space-between", alignItems: 'center', zIndex: 99}}>
                 <View style={{width: 171}}>
-                    <DropDownPicker
-                        open={photoStationDropdown}
-                        setOpen={setPhotoStationDropdown}
-                        items={stationData.map((station) => {
-                            return {label: station.stationName, value: station.stationID}
-                        })}
-                        value={stationID}
-                        onSelectItem={(item) => setStationID(item.value)}
-                    />
+                <TouchableOpacity onPress={() => setPhotoStationDropdown(true)}>
+                    <Text style={{color: "white"}}>{stationData.filter(station => station.stationID === stationID)[0].stationName} 🔻</Text>
+                </TouchableOpacity>
                 </View>
                 {!editing 
                 ? <TouchableOpacity onPress={() => startEditing()}>
@@ -233,30 +226,9 @@ const Gallery = () => {
             <Button title="edit" onPress={() => setEditing(false)} />
             <View style={!editing ? {...gridArea(844, 9, [245, 1, 300, 8]), zIndex: 9} : {...gridArea(844, 9, [150, 1, 300, 8]), zIndex: 9}}>
                 {/* <Button title="show favorites" onPress={() => setShowFavorites(prev => !prev)} /> */}
-                <DropDownPicker
-                    // <Button onPress={() => setDir("N")} title="NORTH" />
-                    // <Button onPress={() => setDir("S")} title="SOUTH" />
-                    // <Button onPress={() => setDir("W")} title="WEST" />
-                    // <Button onPress={() => setDir("E")} title="EAST" />
-                    // <Button onPress={() => setDir("NE")} title="NORTH EAST" />
-                    // <Button onPress={() => setDir("NW")} title="NORTH WEST" />
-                    // <Button onPress={() => setDir("SW")} title="SOUTH WEST" />
-                    // <Button onPress={() => setDir("SE")} title="SOUTH EAST" />
-                    open={directionDropdown}
-                    setOpen= {setDirectionDropdown}
-                    value={dir}
-                    items={[
-                        {label: "North", value: "N"},
-                        {label: "Northeast", value: "NE"},
-                        {label: "East", value: "E"},
-                        {label: "Southeast", value: "SE"},
-                        {label: "South", value: "S"},
-                        {label: "Southwest", value: "SW"},
-                        {label: "West", value: "W"},
-                        {label: "Northwest", value: "NW"},
-                    ]}
-                    onSelectItem={(item) => setDir(item.value)}
-                />
+                <TouchableOpacity onPress={() => setDirectionDropdown(true)}>
+                    <Text style={{color: "white"}}>{dir} 🔻</Text>
+                </TouchableOpacity>
             </View>
             <View style={!editing ? {...gridArea(844, 9, [325, 1, 844, 8])} : {...gridArea(844, 9, [225, 1, 844, 8])}}> 
                 {!editing 
@@ -264,7 +236,7 @@ const Gallery = () => {
                     {Object.keys(curStation.stationData).length 
                     ? <> 
                         <View style={{width: 171, zIndex: 9}}>
-                            <TouchableOpacity onPress={() => setShowDate1Picker(true)}>
+                            <TouchableOpacity onPress={() => setDropdown1(true)}>
                                 <Text style={{color: "white"}}>{date1} 🔻</Text>
                             </TouchableOpacity>
                         </View>
@@ -272,14 +244,9 @@ const Gallery = () => {
                         ? <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date1][dir].fileData}} /> 
                         : null}
                         <View style={{width: 171, zIndex: 9}}>
-                            <DropDownPicker
-                                open={dropdown2}
-                                value={date2}
-                                items={dateDropdown}
-                                setOpen={setDropdown2}
-                                onSelectItem={(item) => setDate2(item.value)}
-                                theme="DARK"
-                            />
+                            <TouchableOpacity onPress={() => setDropdown2(true)}>
+                                <Text style={{color: "white"}}>{date2} 🔻</Text>
+                            </TouchableOpacity>
                         </View>
                         {curStation !== undefined && Object.keys(curStation.stationData).length && date2 
                         ? <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date2][dir].fileData}} /> 
@@ -290,16 +257,9 @@ const Gallery = () => {
                 : <ScrollView>
                     <View style={{height:750}}>
                         <View style={{width: 171}}>
-                            <DropDownPicker
-                                open={dropdown1}
-                                value={date1}
-                                items={dateDropdown}
-                                setOpen={setDropdown1}
-                                // setValue={setSortState}
-                                onSelectItem={(item) => setDate1(item.value)}
-
-                                theme="DARK"
-                            />    
+                            <TouchableOpacity onPress={() => setDropdown1(true)}>
+                                <Text style={{color: "white"}}>{date1} 🔻</Text>
+                            </TouchableOpacity>
                         </View>
                         <Image style={{height: 159, width: 358}} source={{uri: newImage1}} />
                         <Button title="replace" onPress={() => handleImageSelect(1)} />
@@ -312,16 +272,9 @@ const Gallery = () => {
                             placeholderStyle={{}}
                         />
                         <View style={{width: 171, marginTop: 20}}>
-                            <DropDownPicker
-                                open={dropdown2}
-                                value={date2}
-                                items={dateDropdown}
-                                setOpen={setDropdown2}
-                                // setValue={setSortState}
-                                onSelectItem={(item) => setDate2(item.value)}
-
-                                theme="DARK"
-                            />
+                            <TouchableOpacity onPress={() => setDropdown2(true)}>
+                                <Text style={{color: "white"}}>{date2} 🔻</Text>
+                            </TouchableOpacity>
                         </View>
                         <Image style={{height: 159, width: 358}} source={{uri: newImage2}} />
                         <Button title="replace" onPress={() => handleImageSelect(2)} />
@@ -341,7 +294,10 @@ const Gallery = () => {
                 </ScrollView>}
             </View>
         </View>
-        {showDate1Picker ? <Picker set={setDate1} items={dateDropdown} toggler={setShowDate1Picker} name="Change Date" /> : null}
+        {dropdown1 ? <Picker set={setDate1} items={dateDropdown} toggler={setDropdown1} name="Change Date" /> : null}
+        {dropdown2 ? <Picker set={setDate2} items={dateDropdown} toggler={setDropdown2} name="Change Date" /> : null}
+        {photoStationDropdown ? <Picker set={setStationID} items={stationData.map((station) => { return {label: station.stationName, value: station.stationID}})} toggler={setPhotoStationDropdown} name="Change Photo Station" /> : null}
+        {directionDropdown ? <Picker set={setDir} items={[{label: "North", value: "N"}, {label: "Northeast", value: "NE"}, {label: "East", value: "E"}, {label: "Southeast", value: "SE"}, {label: "South", value: "S"}, {label: "Southwest", value: "SW"}, {label: "West", value: "W"}, {label: "Northwest", value: "NW"}]} toggler={setDirectionDropdown} name="Change Cardinal Direction" /> : null}
         </>
     )
 }

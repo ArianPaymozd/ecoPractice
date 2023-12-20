@@ -17,7 +17,7 @@ const Picker = ({items, set, toggler, name}) => {
     const modalHeight = fullHeight >= 788 ? 56 : 844 - fullHeight
     return (
         <>
-            <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "black", opacity: .8, zIndex: 2000}}></View>
+            <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "black", opacity: .95, zIndex: 2000}}></View>
             <View style={{...gridArea(844, 9, [modalHeight, 0, 844, 9]), backgroundColor: "black", zIndex: 2001}}>
                 <View style={{flexDirection: "row", height: titleHeight, width: deviceWidth}} >
                     <Button title="close" onPress={() => toggler(false)} />
@@ -28,7 +28,7 @@ const Picker = ({items, set, toggler, name}) => {
                     return (
                         <TouchableOpacity onPress={() => set(item.value)}>
                             <View style={{height: itemHeight, width: deviceWidth}}>
-                                <Text style={{color: "white"}}>{item.value}</Text>
+                                <Text style={{color: "white"}}>{item.label}</Text>
                             </View>
                         </TouchableOpacity>
                     )
@@ -38,7 +38,7 @@ const Picker = ({items, set, toggler, name}) => {
                         return (
                             <TouchableOpacity onPress={() => set(item.value)}>
                                 <View style={{height: itemHeight, width: deviceWidth}}>
-                                    <Text style={{color: "white"}}>{item.value}</Text>
+                                    <Text style={{color: "white"}}>{item.label}</Text>
                                 </View>
                             </TouchableOpacity>
                         )

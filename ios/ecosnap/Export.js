@@ -22,6 +22,7 @@ const Export = () => {
     const [selectedDate, setSelectedDate] = useState(null)
     const [selectedDirs, setSelectedDirs] = useState([])
     const [selectedStations, setSelectedStations] = useState([])
+    const [filteredImages, setFilteredImages] = useState(images)
 
     const handleCheck = (date, dir, idx) => {
       if (exports.length >= 500) return
@@ -204,6 +205,27 @@ const Export = () => {
         setSelectedDate(null)
         setSelectedDirs([])
         setSelectedStations([])
+        setFilteredImages(images)
+      }
+      const applyFilters = () => {
+        let newImages = images
+        if (selectedDate) {
+          console.log("ASDASDAS")
+          newImages = newImages.filter(img => {
+            return img.date === selectedDate
+          })
+        } if (selectedStations.length) {
+          newImages = newImages.filter(img => {
+            return selectedStations.includes(img.stationID)
+          })
+        } if (selectedDirs.length) {
+          newImages = newImages.filter(img => {
+            return selectedDirs.includes(img.dir)
+          })
+        }
+        setFilteredImages(newImages)
+        setShowFilter(false)
+        setShowMainNav(true)
       }
       return (
         <View style={{...gridArea(844, 9, filterSize), backgroundColor: "black"}}>
@@ -275,7 +297,7 @@ const Export = () => {
           }
           <View style={{flexDirection: "row"}}>
             <Button title="Clear" onPress={() => clearFilters()}/>
-            <Button title="Apply" />
+            <Button title="Apply" onPress={() => applyFilters()} />
           </View>
         </View>
       )
@@ -291,7 +313,7 @@ const Export = () => {
                 <ScrollView>  
                   {
                       stationData.map((station, idx) => {
-                          return images.map((image, imgIDX) => {
+                          return filteredImages.map((image, imgIDX) => {
                           if (image.stationID === station.stationID) {
                               return (
                                 <View key={idx + imgIDX} style={{borderColor: 'white', borderWidth: 1}}>
