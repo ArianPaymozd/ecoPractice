@@ -21,6 +21,7 @@ import EcoForwardArrow from './assets/icons/EcoForwardArrow.svg';
 import EcoLeave from './assets/icons/EcoLeave.svg';
 import EcoCloudUpload from './assets/icons/EcoCloudUpload.svg';
 import EcoCirclePlus from './assets/icons/EcoCirclePlus.svg';
+import CalendarPicker from "react-native-calendar-picker";
 
 REACT_APP_BUCKET="photostationapp"
 REACT_APP_REGION="us-west-1"
@@ -42,7 +43,7 @@ const myBucket = new AWS.S3({
 })
 
 const Upload = () => {
-  const {omnibarSelectionState, setOmnibarSelectionState, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation,  date1, setDate1, date2, setDate2, getStations, setCurStation, setUploadState, selectUploadStation, setSelectUploadStation, uploadState, uploadProjectID, setUploadProjectID, setLeaving} = useGlobalState()
+  const {omnibarSelectionState, setOmnibarSelectionState, images, setRelocating, map, setMap, selectedCoord, setSelectingCoord, setSelectedCoord, selectingCoord, setFeatureCollection, setStationData, stationData, curStation,  date1, setDate1, date2, setDate2, getStations, setCurStation, setUploadState, selectUploadStation, setSelectUploadStation, uploadState, uploadProjectID, setUploadProjectID, setLeaving, setShowMainNav} = useGlobalState()
     const {projectName, projectID, setSelecting, deviceHeight, deviceWidth, orientation, setOrientation, stationID, setBuffering, setBufferProgress} = useUniversalState()
     const [deviceOrientation, setDeviceOrientation] = useState(null);
     const deviceOrientationRef = useRef(null)
@@ -52,7 +53,8 @@ const Upload = () => {
     const [assistedPhotos, setAssistedPhotos] = useState([])
     const [loading, setLoading] = useState(false)
     const [clearing, setClearing] = useState(false)
-    const [manualDate, setManualDate] = useState(new Date())
+    const [manualDate, setManualDate] = useState("")
+    const [showDatePicker, setShowDatePicker] = useState(false)
     deviceBearingRef.current = deviceBearing
     const [location, setLocation] = useState({
       longitude: 0,
@@ -64,6 +66,23 @@ const Upload = () => {
         setUploadState("auto")
       }
     }, [])
+
+    useEffect(() => {
+      return () => {
+        setShowMainNav(true)
+      }
+    }, [])
+
+    const dirs = [
+      {label: "North", value: "N"},
+      {label: "Northeast", value: "NE"},
+      {label: "East", value: "E"},
+      {label: "Southeast", value: "SE"},
+      {label: "South", value: "S"},
+      {label: "Southwest", value: "SW"},
+      {label: "West", value: "W"},
+      {label: "Northwest", value: "NW"},
+    ]
 
     // useEffect(() => {
     //   setManualDate(new Date())
@@ -840,13 +859,29 @@ const Upload = () => {
       setOmnibarSelectionState("gallery")
     }
 
+    const setDate = (date) => {
+      setManualDate(JSON.stringify(date).substring(1, 11))
+    }
+    
+    const confirmManulaDate = () => {
+      const curDate = Object.keys(manualStationObj)[0]
+      const newStationObj = {
+        [manualDate]: manualStationObj[curDate]
+      }
+      for (const dir of dirs) {
+        newStationObj[manualDate][dir.value].createdAt = manualDate
+      }
+      setManualStationObj(newStationObj)
+      setShowDatePicker(false)
+    }
+
     const onDateSelect = (event, selectedDate) => {
       const currentDate = selectedDate;
       setManualDate(currentDate);
     };
     const autoPage = (
       <View>
-        <View style={{backgroundColor: '#5A5A5A', borderRadius: 20, height: 358, marginTop: 60}}>
+        {files.length !== 8 ? <View style={{backgroundColor: '#5A5A5A', borderRadius: 20, height: 358, marginTop: 60}}>
           {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
           {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
           <View style={{height: 45, flexDirection: 'row', justifyContent: 'center', marginTop: 116, marginBottom: 40}}>
@@ -876,15 +911,15 @@ const Upload = () => {
               <Text style={{color: "white", fontSize: 40, height: 54}}>+</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </View> : <Text style={{color: "white"}}>{Object.keys(stationObjectRef.current)[0]}</Text>}
         <ScrollView>
           {/* <Text>{JSON.stringify(Object.values(progress).length)}</Text> */}
-          {Object.keys(progress).map((key) => {
-            if (!progress[key].image.length) return
+          {dirs.map(({label, value}) => {
+            if (!progress[value].image.length) return
               return (
-                <View key={key}>
-                  <Image source={{ uri: progress[key].image }} style={{width: 358, height: 159, borderRadius: 7}} />
-                  <Text style={{color: "white"}}>{progress[key].progress}</Text>
+                <View key={value}>
+                  <Image source={{ uri: progress[value].image }} style={{width: 358, height: 159, borderRadius: 7}} />
+                  <Text style={{color: "white"}}>{label}</Text>
                 </View>
               )
           })}
@@ -894,17 +929,24 @@ const Upload = () => {
 
     const manualPage = (
       <View>
-        <DateTimePicker mode="date"  value={manualDate} onChange={onDateSelect} />
+        <Text style={{color: "white"}}>{manualDate.length ? manualDate : null}</Text>
+        <Button title="set date" onPress={() => setShowDatePicker(true)} />
         <ScrollView style={{height: deviceHeight * .8 }}>
           {files.length === 8 ? <Button onPress={() => handleManualUpload()} title="Upload" /> : null}
           {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
-          {Object.keys(progress).map((dir, idx) => {
-            return (<View style={{marginTop: 16}}>
-              {progress[dir].image.length 
-              ? <Image source={{ uri: progress[dir].image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
-              : <TouchableOpacity onPress={() => parseManualPic(dir)}>
+          {dirs.map(({label, value}, idx) => {
+            return (<View key={idx} style={{marginTop: 16}}>
+              {progress[value].image.length 
+              ? <View>
+                <Image source={{ uri: progress[value].image }} style={{ width: 358, height: 159, borderRadius: 7 }} />
+                <View style={{flexDirection: "row"}}>
+                  <Text>{label}</Text>
+                  <Button title="Replace" onPress={() => parseManualPic(value)} />
+                </View>
+              </View>
+              : <TouchableOpacity onPress={() => parseManualPic(value)}>
                 <View style={styles.manualPhotoSelect}>
-                  <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>{dir}</Text>
+                  <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>{label}</Text>
                   <View style={{marginRight: 20}}>
                     <EcoCirclePlus />
                   </View>
@@ -912,103 +954,13 @@ const Upload = () => {
               </TouchableOpacity>}
             </View>)
           })}
-          {/* <View style={{marginTop: 16}}>
-            {progress.N.image.length 
-            ? <Image source={{ uri: progress.N.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
-            : <TouchableOpacity onPress={() => parseManualPic("N")}>
-              <View style={styles.manualPhotoSelect}>
-                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>North</Text>
-                <View style={{marginRight: 20}}>
-                  <EcoCirclePlus />
-                </View>
-              </View>
-            </TouchableOpacity>}
-          </View>
-          <View style={{marginTop: 16}}>
-            {progress.NE.image.length 
-            ? <Image source={{ uri: progress.NE.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
-            : <TouchableOpacity onPress={() => parseManualPic("NE")}>
-              <View style={styles.manualPhotoSelect}>
-                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>Northeast</Text>
-                <View style={{marginRight: 20}}>
-                  <EcoCirclePlus />
-                </View>
-              </View>
-            </TouchableOpacity>}
-          </View>
-          <View style={{marginTop: 16}}>
-            {progress.E.image.length 
-            ? <Image source={{ uri: progress.E.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
-            : <TouchableOpacity onPress={() => parseManualPic("E")}>
-              <View style={styles.manualPhotoSelect}>
-                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>East</Text>
-                <View style={{marginRight: 20}}>
-                  <EcoCirclePlus />
-                </View>
-              </View>
-            </TouchableOpacity>}
-          </View>
-          <View style={{marginTop: 16}}>
-            {progress.SE.image.length 
-            ? <Image source={{ uri: progress.SE.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
-            : <TouchableOpacity onPress={() => parseManualPic("SE")}>
-              <View style={styles.manualPhotoSelect}>
-                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>Southeast</Text>
-                <View style={{marginRight: 20}}>
-                  <EcoCirclePlus />
-                </View>
-              </View>
-            </TouchableOpacity>}
-          </View>
-          <View style={{marginTop: 16}}>
-            {progress.S.image.length 
-            ? <Image source={{ uri: progress.S.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
-            : <TouchableOpacity onPress={() => parseManualPic("S")}>
-              <View style={styles.manualPhotoSelect}>
-                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>South</Text>
-                <View style={{marginRight: 20}}>
-                  <EcoCirclePlus />
-                </View>
-              </View>
-            </TouchableOpacity>}
-          </View>
-          <View style={{marginTop: 16}}>
-            {progress.SW.image.length 
-            ? <Image source={{ uri: progress.SW.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
-            : <TouchableOpacity onPress={() => parseManualPic("SW")}>
-              <View style={styles.manualPhotoSelect}>
-                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>Southwest</Text>
-                <View style={{marginRight: 20}}>
-                  <EcoCirclePlus />
-                </View>
-              </View>
-            </TouchableOpacity>}
-          </View>
-          <View style={{marginTop: 16}}>
-            {progress.W.image.length 
-            ? <Image source={{ uri: progress.W.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
-            : <TouchableOpacity onPress={() => parseManualPic("W")}>
-              <View style={styles.manualPhotoSelect}>
-                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>West</Text>
-                <View style={{marginRight: 20}}>
-                  <EcoCirclePlus />
-                </View>
-              </View>
-            </TouchableOpacity>}
-          </View>
-          <View style={{marginTop: 16}}>
-            {progress.NW.image.length 
-            ? <Image source={{ uri: progress.NW.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
-            : <TouchableOpacity onPress={() => parseManualPic("NW")}>
-              <View style={styles.manualPhotoSelect}>
-                <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>Northwest</Text>
-                <View style={{marginRight: 20}}>
-                  <EcoCirclePlus />
-                </View>
-              </View>
-            </TouchableOpacity>}
-          </View> */}
         </ScrollView>
+        {showDatePicker 
+        ? <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 1000, backgroundColor: "black"}}>
+          <CalendarPicker onDateChange={setDate} textStyle={{color: "white"}} todayTextStyle={{color: "white"}}/> 
+          <Button title="Cancel"  onPress={() => {setManualDate(""); setShowDatePicker(false)}}/>
+          <Button title="Confirm" onPress={() => confirmManulaDate()} />
+        </View> : null}
       </View>
     )
 
@@ -1036,19 +988,19 @@ const Upload = () => {
         <>
         {uploadProjectID.length ? <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
           <View style={{flexDirection: 'row', marginTop: 75, paddingBottom: 26, borderColor: '#CCCCCC', borderBottomWidth: 1}}>
-            <TouchableOpacity style={{width: 27}} onPress={() => {setUploadState(""); clearPhotos(); setUploadProjectID("")}}>
+            <TouchableOpacity style={{width: 27}} onPress={() => {setUploadState(""); clearPhotos(); setUploadProjectID(""); setShowMainNav(true)}}>
               <EcoBackArrow />
             </TouchableOpacity>
             <Text style={{fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold'}}>{stationData.filter(station => station.stationID === uploadProjectID)[0].stationName}</Text>
           </View>
           <View style={{flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24}}>
-            <Pressable onPress={() => setUploadState("camera")}>
+            <Pressable onPress={() => {setUploadState("camera"); clearPhotos()}}>
               <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Camera</Text>
             </Pressable>
-            <Pressable onPress={() => setUploadState("auto")}>
+            <Pressable onPress={() => {setUploadState("auto"); clearPhotos()}}>
               <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Auto</Text>
             </Pressable>
-            <Pressable onPress={() => setUploadState("manual")}>
+            <Pressable onPress={() => {setUploadState("manual"); clearPhotos()}}>
               <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Manual</Text>
             </Pressable>
           </View>
@@ -1091,7 +1043,7 @@ const Upload = () => {
                 // return <View style={{height: 51, backgroundColor: '#5A5A5A', borderRadius: 9, marginBottom: 16}}>
                 //   <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} />
                 // </View>
-                return <TouchableOpacity onPress={() => {setUploadProjectID(station.stationID); setUploadState("auto")}}>
+                return <TouchableOpacity onPress={() => {setUploadProjectID(station.stationID); setUploadState("auto"); setShowMainNav(false)}}>
                   <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 51, backgroundColor: '#5A5A5A', borderRadius: 9, marginBottom: 16}}>
                     {/* <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} /> */}
                     <Text style={{fontFamily: 'Poppins-SemiBold', color: '#F1F1F1', fontSize: 15, marginLeft: 16}}>{station.stationName}</Text>

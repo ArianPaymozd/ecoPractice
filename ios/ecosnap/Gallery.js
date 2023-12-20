@@ -8,6 +8,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage"
 import * as ImagePicker from 'expo-image-picker';
 
 import EcoLeave from './assets/icons/EcoLeave.svg';
+import Picker from "../Picker"
 
 
 
@@ -25,6 +26,7 @@ const Gallery = () => {
     const [newImage2, setNewImage2] = useState(null)
     const [newCaption1, setNewCaption1] = useState(null)
     const [newCaption2, setNewCaption2] = useState(null)
+    const [showDate1Picker, setShowDate1Picker] = useState(false)
     const { projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations, selectedCoord, date1, setDate1, date2, setDate2, curStation, setLeaving} = useGlobalState()
     const { stationID, setStationID, projectID } = useUniversalState()
 
@@ -189,6 +191,7 @@ const Gallery = () => {
     }
 
     return (
+        <>
         <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "#222222"}}>
             <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
                 <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 68}}>
@@ -261,14 +264,9 @@ const Gallery = () => {
                     {Object.keys(curStation.stationData).length 
                     ? <> 
                         <View style={{width: 171, zIndex: 9}}>
-                            <DropDownPicker
-                                open={dropdown1}
-                                value={date1}
-                                items={dateDropdown}
-                                setOpen={setDropdown1}
-                                onSelectItem={(item) => setDate1(item.value)}
-                                theme="DARK"
-                            />    
+                            <TouchableOpacity onPress={() => setShowDate1Picker(true)}>
+                                <Text style={{color: "white"}}>{date1} 🔻</Text>
+                            </TouchableOpacity>
                         </View>
                         {curStation !== undefined && Object.keys(curStation.stationData).length && date1 
                         ? <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date1][dir].fileData}} /> 
@@ -343,6 +341,8 @@ const Gallery = () => {
                 </ScrollView>}
             </View>
         </View>
+        {showDate1Picker ? <Picker set={setDate1} items={dateDropdown} toggler={setShowDate1Picker} name="Change Date" /> : null}
+        </>
     )
 }
 
