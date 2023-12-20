@@ -413,7 +413,7 @@ const Projects = () => {
         }
       }
       const projectHeight = listView ? 116 : 154
-      const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 28
+      const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 24
       const projectVerticalMargin = listView ? 8 : 10
       return (
         <View key={idx} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
@@ -584,8 +584,8 @@ const Projects = () => {
       case "ecosnap":
         return (
           <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: "#1e1e1e"}} >
-            <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
-              <View style={{marginTop: 87, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+            <View style={{...gridArea(844, 9, [87, 1, 844, 8])}}>
+              <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
                 <TouchableOpacity onPress={() => setSelectedApp("")}>
                   <EcoBack />
                 </TouchableOpacity>
@@ -601,21 +601,21 @@ const Projects = () => {
                 </View>
 
               </View>
-              <View style={{marginTop: 32}}>
-                <Text style={{...styles.header2}}>{filtered.filter(project => project.projectID === projectID)[0].projectName}</Text>
+              <View style={{marginTop: 30}}>
+                <Text style={{...styles.header2}}>Photo Stations</Text>
               </View>
               <View style={{marginTop: 8}}>
-                <Text style={{...styles.appNameText}}>{selectedApp}</Text>
+                <Text style={{...styles.appNameText}}>{selectedApp} - {filtered.filter(project => project.projectID === projectID)[0].projectName}</Text>
               </View>
-              <View style={{marginTop: 32}}>
+              <View style={{marginTop: 36}}>
                 <TouchableOpacity onPress={() => {setBuffering(true); setPopulateCreatePage(true), setShowCreatePage(true)}}>
                   <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14}}>New Asset +</Text>
                 </TouchableOpacity>
               </View>
             </View>
-            <View style={{...gridArea(844, 9, [341, 1, 844, 8])}}>
+            <View style={{...gridArea(844, 9, [286, 1, 844, 8])}}>
               <ScrollView>
-                <View style={{ flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>
+                <View style={{ flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-between'}}>
                   {renderStations()}
                 </View>
               </ScrollView>
