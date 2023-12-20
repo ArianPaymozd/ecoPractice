@@ -1,4 +1,4 @@
-import { Button, Text, TextInput, View } from "react-native"
+import { Button, Text, TextInput, View, StyleSheet, TouchableOpacity } from "react-native"
 import { useGlobalState } from "../Context"
 import {gridArea} from "../../layoutHelpers"
 import DropDownPicker from "react-native-dropdown-picker"
@@ -6,6 +6,13 @@ import { useEffect, useState } from "react"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import Stripe from "../components/Stripe"
 import { useUniversalState } from "../../Context"
+
+import EcoInvite from '../assets/icons/EcoInvite.svg';
+import EcoTransfer from '../assets/icons/EcoTransfer.svg';
+import EcoLeaveOrg from '../assets/icons/EcoLeaveOrg.svg';
+import EcoBuyLicense from '../assets/icons/EcoBuyLicense.svg';
+import EcoUpdatePay from '../assets/icons/EcoUpdatePay.svg';
+
 const OrgSettings = () => {
     const {deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, setPageState, setHasRequest, getOrgFolders} = useGlobalState()
     const {userEmail} = useUniversalState()
@@ -90,87 +97,108 @@ const OrgSettings = () => {
 
     const mainPage = (
         <>
-            <View style={{display: "flex", flexDirection: "row", justifyContent: "space-between"}}>
-                <Text>Organization</Text>
-                <View style={{display: "flex", flexDirection: "row", justifyContent: "center"}}>
-                    <Button title="invite" onPress={() => setShowInvite(true)} />
-                    <Button title="transfer" onPress={() => setShowTransfer(true)} />
-                    <Button title="leave" onPress={() => setShowLeave(true)} />
-                </View>
-            </View>
-            {dropdownItems.length ? <DropDownPicker
-                open={openDropdown}
-                value={orgs.filter(org => org.orgCode === orgCode)[0].orgName}
-                items={dropdownItems}
-                setOpen={setOpenDropdown}
-                // setValue={setSortState}
-                onSelectItem={(item) => setOrgCode(item.value)}
+            <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e'}}>
+                <View style={{...gridArea(844, 9, [80, 1, 844, 8])}}>
+                    <View style={{flexDirection: "row", justifyContent: "space-between"}}>
+                        <Text style={{...styles.header}}>Organization</Text>
+                        <View style={{flexDirection: "row", justifyContent: "space-evenly", alignItems: 'center'}}>
+                            <TouchableOpacity onPress={() => setShowInvite(true)}>
+                                <EcoInvite />
+                            </TouchableOpacity>
+                            <TouchableOpacity style={{marginLeft: 16}} onPress={() => setShowTransfer(true)}>
+                                <EcoTransfer />
+                            </TouchableOpacity>
+                            <TouchableOpacity  style={{marginLeft: 16}} onPress={() => setShowLeave(true)}>
+                                <EcoLeaveOrg />
+                            </TouchableOpacity>
+                            {/* <Button title="invite" onPress={() => setShowInvite(true)} />
+                            <Button title="transfer" onPress={() => setShowTransfer(true)} />
+                            <Button title="leave" onPress={() => setShowLeave(true)} /> */}
+                        </View>
+                    </View>
+                    <View style={{marginTop: 8}}>
+                        {dropdownItems.length ? <DropDownPicker
+                            open={openDropdown}
+                            value={orgs.filter(org => org.orgCode === orgCode)[0].orgName}
+                            items={dropdownItems}
+                            setOpen={setOpenDropdown}
+                            // setValue={setSortState}
+                            onSelectItem={(item) => setOrgCode(item.value)}
 
-                theme="DARK"
-            /> : null}
-            <View style={{...gridArea(40, 9, [8, 1, 10, 8]), display: "flex", flexDirection: "row"}} >
-                <Button title="Buy Licenses" style={{width: "50%"}} onPress={() => setShowStripe(true)} />
-                <Button title="Update Payment" style={{width: "50%"}} />
-            </View>
-            <View style={{...gridArea(40, 9, [10, 1, 18, 4]), backgroundColor: "blue"}}>
-                <Text>ecoScan</Text>
-                <Button title="quantity" onPress={() => {setSelectedApp("ecoScan"); setShowLicensePage(true)}} />
-            </View>
-            <View style={{...gridArea(40, 9, [10, 5, 18, 8]), backgroundColor: "blue"}}>
-                <Text>ecoSnap</Text>
-                <Button title="quantity" onPress={() => {setSelectedApp("ecoSnap"); setShowLicensePage(true)}} />
-            </View>
-            <View style={{...gridArea(40, 9, [19, 1, 27, 4]), backgroundColor: "blue"}}>
-                <Text>ecoDocs</Text>
-                <Button title="quantity" onPress={() => {setSelectedApp("ecoDocs"); setShowLicensePage(true)}} />
-            </View>
-            {showInvite || showLeave || showLeave ? <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
-                </View> : null}
-            {showInvite 
-            ? <View style={{backgroundColor: "black", ...gridArea(40, 9, [27, 0, 40, 9])}}>
-                <Text style={{color: "white"}}>Organization Invite</Text>
-                <Text style={{color: "white"}}>Email Address</Text>
-                <TextInput style={{color: "white", borderWidth: 1, borderColor: "white"}} value={inviteRecipient} onChangeText={setInviteRecipient} placeholderTextColor="white" placeholder="Enter email address" />
-                <View style={{display: "flex", flexDirection: "row"}}>
-                    <Button title="Cancel" onPress={() => setShowInvite(false)} />
-                    <Button title="Invite" onPress={() => handleInvite()} />
+                            theme="DARK"
+                        /> : null}
+                    </View>
+                    <View style={{flexDirection: "row"}} >
+                        <TouchableOpacity onPress={() => setShowStripe(true)}>
+                            <View style={{flexDirection: 'row', alignItems: 'center', ...styles.grayTab}}>
+                                <EcoBuyLicense />
+                                <Text style={{...styles.subText}}>Buy Licenses</Text>
+                            </View>
+                        </TouchableOpacity>
+                        <Button title="Buy Licenses" style={{width: "50%"}} onPress={() => setShowStripe(true)} />
+                        <Button title="Update Payment" style={{width: "50%"}} />
+                    </View>                                                                                                                                                                                                                                                                                                                                         
+                    <View style={{...gridArea(40, 9, [10, 1, 18, 4]), backgroundColor: "blue"}}>
+                        <Text>ecoScan</Text>
+                        <Button title="quantity" onPress={() => {setSelectedApp("ecoScan"); setShowLicensePage(true)}} />
+                    </View>
+                    <View style={{...gridArea(40, 9, [10, 5, 18, 8]), backgroundColor: "blue"}}>
+                        <Text>ecoSnap</Text>
+                        <Button title="quantity" onPress={() => {setSelectedApp("ecoSnap"); setShowLicensePage(true)}} />
+                    </View>
+                    <View style={{...gridArea(40, 9, [19, 1, 27, 4]), backgroundColor: "blue"}}>
+                        <Text>ecoDocs</Text>
+                        <Button title="quantity" onPress={() => {setSelectedApp("ecoDocs"); setShowLicensePage(true)}} />
+                    </View>
+                    {showInvite || showLeave || showLeave ? <View style={{height: deviceHeight, width: deviceWidth, backgroundColor: "black", paddingTop: 50, position: "absolute", top: 0, left: 0, opacity: .5}}>
+                        </View> : null}
+                    {showInvite 
+                    ? <View style={{backgroundColor: "black", ...gridArea(40, 9, [27, 0, 40, 9])}}>
+                        <Text style={{color: "white"}}>Organization Invite</Text>
+                        <Text style={{color: "white"}}>Email Address</Text>
+                        <TextInput style={{color: "white", borderWidth: 1, borderColor: "white"}} value={inviteRecipient} onChangeText={setInviteRecipient} placeholderTextColor="white" placeholder="Enter email address" />
+                        <View style={{display: "flex", flexDirection: "row"}}>
+                            <Button title="Cancel" onPress={() => setShowInvite(false)} />
+                            <Button title="Invite" onPress={() => handleInvite()} />
+                        </View>
+                    </View>
+                    : null}
+                    {showLeave 
+                    ? <View style={{backgroundColor: "black", ...gridArea(40, 9, [15, 1, 25, 8])}}>
+                        <Text style={{color: "white"}}>Leave Organization</Text>
+                        <Text style={{color: "white"}}>
+                            Are you sure you want to leave your organization? You will need to be invited to regain access to your organization’s contents.
+                        </Text>
+                        <View style={{display: "flex", flexDirection: "row"}}>
+                            <Button title="Cancel" onPress={() => setShowLeave(false)} />
+                            <Button title="Leave" onPress={() => handleLeave()} />
+                        </View>
+                    </View>
+                    : null}
+                    {showTransfer 
+                    ? <View style={{backgroundColor: "black", ...gridArea(40, 9, [15, 1, 25, 8])}}>
+                        <Text style={{color: "white"}}>Transfer Request</Text>
+                        <Text style={{color: "white"}}>
+                            Requesting a transfer will notify the current organization owner of your request to take ownership of ecoAnalytics. 
+                        </Text>
+                        <Text style={{color: "white"}}>
+                            Organization owners will have 1 week to respond to your request before it is automatically accepted.
+                        </Text>
+                        <Text style={{color: "white"}}>
+                            While a request is active, no other administrators can send a transfer request for ecoAnalytics.
+                        </Text>
+                        <View style={{display: "flex", flexDirection: "row"}}>
+                            <Button title="Cancel" onPress={() => setShowTransfer(false)} />
+                            <Button title="Send Request" onPress={() => handleTransfer()} />
+                        </View>
+                    </View>
+                    : null}
+                    {showStripe 
+                    ? <View style={{height: deviceHeight, width: deviceWidth, position: 'aboslute', top: 0, left: 0, zIndex: 10, backgroundColor: "black"}}><Stripe /></View>
+                    : null}
+                    </View>
                 </View>
-            </View>
-            : null}
-            {showLeave 
-            ? <View style={{backgroundColor: "black", ...gridArea(40, 9, [15, 1, 25, 8])}}>
-                <Text style={{color: "white"}}>Leave Organization</Text>
-                <Text style={{color: "white"}}>
-                    Are you sure you want to leave your organization? You will need to be invited to regain access to your organization’s contents.
-                </Text>
-                <View style={{display: "flex", flexDirection: "row"}}>
-                    <Button title="Cancel" onPress={() => setShowLeave(false)} />
-                    <Button title="Leave" onPress={() => handleLeave()} />
-                </View>
-            </View>
-            : null}
-            {showTransfer 
-            ? <View style={{backgroundColor: "black", ...gridArea(40, 9, [15, 1, 25, 8])}}>
-                <Text style={{color: "white"}}>Transfer Request</Text>
-                <Text style={{color: "white"}}>
-                    Requesting a transfer will notify the current organization owner of your request to take ownership of ecoAnalytics. 
-                 </Text>
-                <Text style={{color: "white"}}>
-                    Organization owners will have 1 week to respond to your request before it is automatically accepted.
-                </Text>
-                <Text style={{color: "white"}}>
-                    While a request is active, no other administrators can send a transfer request for ecoAnalytics.
-                </Text>
-                <View style={{display: "flex", flexDirection: "row"}}>
-                    <Button title="Cancel" onPress={() => setShowTransfer(false)} />
-                    <Button title="Send Request" onPress={() => handleTransfer()} />
-                </View>
-            </View>
-            : null}
-            {showStripe 
-            ? <View style={{height: deviceHeight, width: deviceWidth, position: 'aboslute', top: 0, left: 0, zIndex: 10, backgroundColor: "black"}}><Stripe /></View>
-            : null}
-        </>
+            </>
     )
 
     const licensePage = (
@@ -220,6 +248,28 @@ const OrgSettings = () => {
             {showLicensePage ? licensePage : mainPage}
         </View>
     )
-}
+};
+
+const styles = StyleSheet.create({
+    header: {
+        color: '#f1f1f1', 
+        fontFamily: 'Poppins-SemiBold', 
+        fontSize: 28,
+    },
+
+    subText: {
+        color: '#cccccc', 
+        fontFamily: 'Poppins-SemiBold', 
+        fontSize: 14,
+    },
+
+    grayTab: {
+        borderRadius: 7, 
+        borderColor: 'rgba(204, 204, 204, 0.7)',
+        borderWidth: 1.25,
+        width: 171,
+        paddingVertical: 12,
+    },
+});
 
 export default OrgSettings
