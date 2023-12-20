@@ -898,7 +898,21 @@ const Upload = () => {
         <ScrollView style={{height: deviceHeight * .8 }}>
           {files.length === 8 ? <Button onPress={() => handleManualUpload()} title="Upload" /> : null}
           {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
-          <View style={{marginTop: 16}}>
+          {Object.keys(progress).map((dir, idx) => {
+            return (<View style={{marginTop: 16}}>
+              {progress[dir].image.length 
+              ? <Image source={{ uri: progress[dir].image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
+              : <TouchableOpacity onPress={() => parseManualPic(dir)}>
+                <View style={styles.manualPhotoSelect}>
+                  <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>{dir}</Text>
+                  <View style={{marginRight: 20}}>
+                    <EcoCirclePlus />
+                  </View>
+                </View>
+              </TouchableOpacity>}
+            </View>)
+          })}
+          {/* <View style={{marginTop: 16}}>
             {progress.N.image.length 
             ? <Image source={{ uri: progress.N.image }} style={{ width: 358, height: 159, borderRadius: 7 }} /> 
             : <TouchableOpacity onPress={() => parseManualPic("N")}>
@@ -993,7 +1007,7 @@ const Upload = () => {
                 </View>
               </View>
             </TouchableOpacity>}
-          </View>
+          </View> */}
         </ScrollView>
       </View>
     )

@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "1.19.3",
+    "@react-native-community/datetimepicker": "7.2.0",
     "@react-native-community/geolocation": "^3.1.0",
     "@react-spring/native": "9.7.3",
     "@stripe/stripe-react-native": "^0.33.0",
@@ -37,11 +38,13 @@
     "expo-status-bar": "~1.6.0",
     "fuse.js": "6.6.2",
     "mercator-projection": "0.0.2",
+    "moment": "^2.29.4",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-icons": "4.9.0",
     "react-native": "0.72.5",
     "react-native-blob-util": "0.19.2",
+    "react-native-calendar-picker": "7.1.4",
     "react-native-canvas": "0.1.39",
     "react-native-document-picker": "9.0.1",
     "react-native-dropdown-picker": "5.4.6",
@@ -50,8 +53,7 @@
     "react-native-numeric-input": "1.9.1",
     "react-native-svg": "13.14.0",
     "react-native-svg-transformer": "^1.1.0",
-    "react-native-webview": "13.6.2",
-    "@react-native-community/datetimepicker": "7.2.0"
+    "react-native-webview": "13.6.2"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0"
