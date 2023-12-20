@@ -33,7 +33,8 @@ const Settings = () => {
     const [newPassword, setNewPassword] = useState("")
     const [passwordMessage, setPasswordMessage] = useState("")
     const [passwordError, setPasswordError] = useState(false)
-
+    const [deleteError, setDeleteError] = useState(false)
+    const [deleteErrorMessage, setDeleteErrorMessage] = useState("")
     const [hideOldPass, setHideOldPass] = useState(true)
     const [hideNewPass, setHideNewPass] = useState(true)
     const [hideConfirmPass, setHideConfirmPass] = useState(true)
@@ -163,7 +164,7 @@ const Settings = () => {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            userEmail,
+            userEmail: userEmail,
             firstName: newFirstName,
             lastName: newLastName
           }),
@@ -208,17 +209,24 @@ const Settings = () => {
 
 
     const handleDeleteUser = async () => {
-        await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/delete`, {
+        const delete = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/delete`, {
           method: 'POST',
           headers: {
             'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            userEmail,
-            password
+            userEmail: userEmail,
+            password: password
           }),
         })
+        if (!delete.ok) {
+            setDeleteError(true)
+            setDeleteErrorMessage("Password is incorrect. Please try again")
+            return
+        }
+        setDeleteError(false)
+        setDeleteErrorMessage("")
         setSelectedSetting("")
         setPassword("")
         await handleLogout()
@@ -500,19 +508,25 @@ const Settings = () => {
                                     style={{...styles.inputText, flex:1}}
                                     placeholderTextColor={styles.placeInputText.color}
                                     placeholderStyle={{...styles.placeInputText.fontFamily}}
+                                    onChange={setPassword}
                                 />
                                 <TouchableOpacity onPress={() => setHideConfirmPass(prev => !prev)}>
                                     {hideConfirmPass ? <EcoEyeClosed /> : <EcoEyeOpen />}
                                 </TouchableOpacity>
                             </View>
+                            {deleteError 
+                            ? <View>
+                                <Text>{deleteErrorMessage}</Text>
+                            </View>
+                            : null}
                             {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setPassword("")}} />
                             <Button title="Delete" onPress={() => handleDeleteUser()} /> */}
                             <View style={{marginTop: 52, flexDirection: 'row', justifyContent: 'space-between'}}>
                                 <TouchableOpacity style={{...styles.popupCancel, alignItems: 'center'}} onPress={() => {setSelectedSetting(""); setPassword("")}}>
                                     <Text style={{...styles.popupButtonText}}>Cancel</Text>
                                 </TouchableOpacity>
-                                <TouchableOpacity style={{...styles.popupButton, backgroundColor: '#3f3f3f', alignItems:'center', justifyContent: 'center'}} onPress={() => handleDeleteUser()}>
-                                    <Text style={{...styles.popupButtonText, color: '#727272'}}>Disable</Text>
+                                <TouchableOpacity disabled={password.length} style={{...styles.popupButton, backgroundColor: password.length ? "red" : '#3f3f3f', alignItems:'center', justifyContent: 'center'}} onPress={() => handleDeleteUser()}>
+                                    <Text style={{...styles.popupButtonText, color: '#727272'}}>Delete</Text>
                                 </TouchableOpacity>
                             </View>
                         </View>

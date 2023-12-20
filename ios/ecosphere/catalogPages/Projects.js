@@ -38,12 +38,13 @@ const Projects = () => {
       setIsModalVisible, 
       setModalProjectID,
       setPopulateCreatePage,
-      setShowMainNav
+      setShowMainNav,
+      listView,
+      setListView
     } = useGlobalState();
     const {projectID, setProjectID, setBuffering} = useUniversalState()
   
     const [openDropdown, setOpenDropdown] = useState(false)
-    const [listView, setListView] = useState(true)
     const [sortState, setSortState] = useState("number")
     const [aaSortState, setAASortState] = useState("date")
     const [sortedAAs, setSortedAAs] = useState([])

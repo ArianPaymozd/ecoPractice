@@ -14,6 +14,7 @@ export function ContextProvider({ children }) {
   const [confirmPassword,setConfirmPassword] = useState('');
   const [userEmail, setUserEmail] = useState('');
   const userEmailRef = useRef(null);
+  const [listView, setListView] = useState(true)
   userEmailRef.current = userEmail;
   const [authState, setAuthState] = useState('');
   const [orgCode, setOrgCode] = useState('');
@@ -126,6 +127,8 @@ const getOrgFolders = async (orgCode) => {
         searching,
         populateCreatePage,
         showMainNav,
+        listView,
+        setListView,
         setShowMainNav,
         setPopulateCreatePage,
         setSearching,
