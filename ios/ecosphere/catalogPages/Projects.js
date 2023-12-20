@@ -36,7 +36,8 @@ const Projects = () => {
       isModalVisible,
       setIsModalVisible, 
       setModalProjectID,
-      setPopulateCreatePage
+      setPopulateCreatePage,
+      setShowMainNav
     } = useGlobalState();
     const {projectID, setProjectID, setBuffering} = useUniversalState()
   
@@ -227,7 +228,7 @@ const Projects = () => {
       }
       const group = sortedProjects[idx]
       const expandable = []
-      const projectHeight = listView ? 116 : 154
+      const projectHeight = listView ? 120 : 154
       const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 28
       const projectVerticalMargin = listView ? 8 : 10
       const projectTotalVerticalMargin = projectVerticalMargin * 2
@@ -316,14 +317,14 @@ const Projects = () => {
               {!listView ? <EcoRow /> : <EcoGrid />}
             </TouchableOpacity> 
           : null}
-          <TouchableOpacity style={{marginLeft: 20}} onPress={() => {setFiltered([]); setProjectSearch(""); setSearching(true)}}>
+          <TouchableOpacity style={{marginLeft: 20}} onPress={() => {setFiltered([]); setProjectSearch(""); setSearching(true); setShowMainNav(false)}}>
             <EcoSearch />
           </TouchableOpacity>
         </View>
       : null}
       {searching 
       ? <View style={{...gridArea(844, 9, [68, 1, 112, 8]), ...styles.searchBarView, borderColor: searchFocusState ? '#3886C7' : '#696969', flexDirection: 'row', alignItems:'center'}}>
-          <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false)}} style={{...styles.searchButtonPadding}}>
+          <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false); setShowMainNav(true)}} style={{...styles.searchButtonPadding}}>
             <EcoSearchBackArrow />
           </Pressable>
           <TextInput 
@@ -442,23 +443,41 @@ const Projects = () => {
         )
       case "ecosnap":
         return (
-          <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: "gray", borderWidth: 1, borderColor: 'white' }} >
-            <View style={{...gridArea(844, 9, [87, 1, 108, 8]), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
-              <TouchableOpacity onPress={() => setSelectedApp("")}>
-                <EcoBack />
-              </TouchableOpacity>
-              <TouchableOpacity>
-                
-              </TouchableOpacity>
+          <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: "#1e1e1e"}} >
+            <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+              <View style={{marginTop: 87, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+                <TouchableOpacity onPress={() => setSelectedApp("")}>
+                  <EcoBack />
+                </TouchableOpacity>
+                <View style={{alignItems: 'center', flexDirection: 'row'}}>
+                  {true ? 
+                    <TouchableOpacity onPress={() => setListView(prev => !prev)}>
+                      {!listView ? <EcoRow /> : <EcoGrid />}
+                    </TouchableOpacity> 
+                  : null}
+                  <TouchableOpacity style={{marginLeft: 20}} onPress={() => {}}>
+                    <EcoSearch />
+                  </TouchableOpacity>
+                </View>
+
+              </View>
+              <View style={{marginTop: 32}}>
+                <Text style={{...styles.header2}}>{filtered.filter(project => project.projectID === projectID)[0].projectName}</Text>
+              </View>
+              <View style={{marginTop: 8}}>
+                <Text style={{...styles.appNameText}}>{selectedApp}</Text>
+              </View>
+              <View style={{marginTop: 32}}>
+                <TouchableOpacity onPress={() => {setBuffering(true); setPopulateCreatePage(true), setShowCreatePage(true)}}>
+                  <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14}}>New Asset +</Text>
+                </TouchableOpacity>
+              </View>
             </View>
-            <View style={{...gridArea(844, 9, [150, 1, 171, 3]), borderWidth: 1, borderColor: 'white'}}>
-              <TouchableOpacity onPress={() => {setBuffering(true); setPopulateCreatePage(true), setShowCreatePage(true)}}>
-                <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14}}>New Asset +</Text>
-              </TouchableOpacity>
+            <View style={{...gridArea(844, 9, [341, 1, 844, 8])}}>
+              <ScrollView>
+                {renderStations()}
+              </ScrollView>
             </View>
-            <ScrollView style={{height: deviceHeight -350, width: deviceWidth, position: 'absolute', top: 180}}>
-              {renderStations()}
-            </ScrollView>
           </View>
         )
       default :
@@ -614,7 +633,12 @@ const styles = StyleSheet.create({
   },
   backgroundC: {
     backgroundColor: '#1e1e1e',
-  }
+  }, 
+  appNameText: {
+    color: '#cccccc', 
+    fontFamily: 'Poppins-SemiBold', 
+    fontSize: 14,
+  },
   
 });
 

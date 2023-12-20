@@ -56,7 +56,7 @@ const Project = ({projectName, projectID, showProjectName = true, projObj, favor
     }
     return (
     <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
-      <View style={{...styles.project, paddingHorizontal: 16,}}>
+      <View style={{...styles.project, paddingHorizontal: 16}}>
         <View>
           <TouchableOpacity onPress={() => handleFavoriteProject()}><View style={{width: 10, height: 10, backgroundColor: favorite ? "yellow" : "white", borderWidth: 1}}/></TouchableOpacity>
           

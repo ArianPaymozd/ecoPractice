@@ -6,6 +6,8 @@ import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'rea
 import { editAA, editStation } from '../helpers/fetchHelpers';
 import { useUniversalState } from '../../Context';
 
+import EcoMore from '../assets/icons/EcoMore.svg';
+
 const Modal = ({ visible, position, onClose, app, idx, setEditing }) => {
     const {getProjectAAs, getProjectStations, getProjectDocs, projectAAs, projectStations} = useGlobalState()
     const {projectID} = useUniversalState()
@@ -113,30 +115,28 @@ const SubProject = (props) => {
     }
     return (
        <TouchableOpacity onPress={() => handleRedirect()}>
-          <View style={styles.project}>
-            <View style={styles.info}>
-                <View>
-                  {editing ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : <Text>{subProjectName}</Text>}
-                  {editing ? <Button title="Submit" onPress={handleSubmit} /> : null}
-                  <TouchableOpacity onPress={handleButtonClick}>
-                    <Text>[MORE]...</Text>
-                  </TouchableOpacity>
-                </View>
-                <View>
-                  <Text>{date}</Text>
-                  <Text>Riverine</Text>
-                  <Text>{info}...</Text>
-                </View>
-                {app === 'ecoscan' && <View>
-                    <View>
-                        {/* image */}
-                    </View>
-                    <View>
-                        <Text>+ Add Assignees</Text>
-                    </View>
-                </View>}
-                
-            </View>
+          <View style={{...styles.project, paddingHorizontal: 16}}>
+              <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+                {editing ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : <Text style={{...styles.assetNameText}}>{subProjectName}</Text>}
+                {editing ? <Button title="Submit" onPress={handleSubmit} /> : null}
+                <TouchableOpacity style={{...styles.moreButtonPadding}} onPress={handleButtonClick}>
+                  <EcoMore />
+                </TouchableOpacity>
+              </View>
+              <View style={{marginTop: 10}}>
+                <Text style={{...styles.assetCreatorText}}>Name</Text>
+              </View>
+              <View style={{marginTop:8}}>
+                <Text style={{...styles.assetDateText}}>{date}</Text>
+                {/* <Text>Riverine</Text>
+                <Text>{info}...</Text> */}
+              </View>
+              
+                {/* {app === 'ecoscan' && <View>
+                  <View>
+                      <Text>+ Add Assignees</Text>
+                  </View>
+                </View>} */}
             <Modal 
                 visible={isModalVisible} 
                 position={buttonPosition} 
@@ -145,11 +145,11 @@ const SubProject = (props) => {
                 idx={idx}
                 setEditing={handleEditing}
             />
-            <View>
+            {/* <View>
               <TouchableOpacity  onPress={() => handleRedirect()}><Text>Open {subProjectName} in {app}</Text>
               </TouchableOpacity>
               <Text>{">"}</Text>
-            </View>
+            </View> */}
           </View>
         </TouchableOpacity>
     )
@@ -157,18 +157,42 @@ const SubProject = (props) => {
 
 
 const styles = StyleSheet.create({
+  
   project: {
-    borderWidth: 1,
-    backgroundColor: 'gray',
-    height: "100%"
+    height: "100%",
+    backgroundColor: 'rgba(90, 90, 90, 0.48)',
+    borderRadius: 7,
   },
   info: {
     width: "100%", 
     color: 'white'
   },
+  assetNameText: {
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 14,
+    color: '#f1f1f1'
+  }, 
+  assetCreatorText: {
+    fontFamily: 'Poppins-Medium', 
+    fontSize: 11, 
+    color: '#cccccc'
+  },
+  assetDateText: {
+    fontFamily: 'Poppins-SemiBold', 
+    fontSize: 12, 
+    color: '#f1f1f1'
+  },
   page: {
     overflow: "auto",
     height: "100%"
-  }
+  },
+  moreButtonPadding: {
+    paddingLeft: 28,
+    height: 56, 
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
 });
+
 export default SubProject
