@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react"
 import { useGlobalState } from "./Context"
-import { Button, Image, View, Text, TouchableOpacity, ScrollView, TextInput } from "react-native"
+import { Button, Image, View, Text, TouchableOpacity, ScrollView, StyleSheet, TextInput } from "react-native"
 import DropDownPicker from "react-native-dropdown-picker"
 import { gridArea } from "./layoutHelpers"
 import { useUniversalState } from "../Context";
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import * as ImagePicker from 'expo-image-picker';
+
+import EcoLeave from './assets/icons/EcoLeave.svg';
+
 
 
 const Gallery = () => {
@@ -186,21 +189,25 @@ const Gallery = () => {
     }
 
     return (
-        <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "black"}}>
-            <View style={{...gridArea(844, 9, [68, 1, 150, 8]), flexDirection: 'row', alignItems: "center"}}>
-                <Button onPress={() => {setLeaving(true)}} title="leave" />
-                {!editing 
-                ? <Text style={{color: "white"}}>Gallery</Text>
-                : <View style={{borderColor: 'white', borderWidth: 1}}>
-                    <TextInput 
-                        placeholder={curStation.stationName}
-                        value={newStationName} 
-                        onChangeText={setNewStationName} 
-                        style={{color: 'white'}} 
-                        placeholderTextColor={{}}
-                        placeholderStyle={{}}
-                    />
-                </View>}
+        <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "#222222"}}>
+            <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+                <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 68}}>
+                    <TouchableOpacity onPress={() => setLeaving(true)} style={{width: 39}}>
+                        <EcoLeave />
+                    </TouchableOpacity>
+                    {!editing 
+                    ? <Text style={styles.headerText}>Gallery</Text>
+                    : <View style={{borderColor: 'white', borderWidth: 1}}>
+                        <TextInput 
+                            placeholder={curStation.stationName}
+                            value={newStationName} 
+                            onChangeText={setNewStationName} 
+                            style={{color: 'white'}} 
+                            placeholderTextColor={{}}
+                            placeholderStyle={{}}
+                        />
+                    </View>}
+                </View>
             </View>
             {!editing ? <View style={{...gridArea(844, 9, [125, 1, 235, 8]), flexDirection: 'row', justifyContent: "space-between", alignItems: 'center', zIndex: 99}}>
                 <View style={{width: 171}}>
@@ -214,7 +221,11 @@ const Gallery = () => {
                         onSelectItem={(item) => setStationID(item.value)}
                     />
                 </View>
-                {!editing ? <TouchableOpacity onPress={() => startEditing()}><Text style={{color: 'white'}}>Edit</Text></TouchableOpacity> : null}
+                {!editing 
+                ? <TouchableOpacity onPress={() => startEditing()}>
+                    <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93DDFF'}}>Edit</Text>
+                </TouchableOpacity> 
+                : null}
             </View> : null}
             <Button title="edit" onPress={() => setEditing(false)} />
             <View style={!editing ? {...gridArea(844, 9, [245, 1, 300, 8]), zIndex: 9} : {...gridArea(844, 9, [150, 1, 300, 8]), zIndex: 9}}>
@@ -247,36 +258,36 @@ const Gallery = () => {
             <View style={!editing ? {...gridArea(844, 9, [325, 1, 844, 8])} : {...gridArea(844, 9, [225, 1, 844, 8])}}> 
                 {!editing 
                 ? <ScrollView>
-                    {Object.keys(curStation.stationData).length ? <> 
-                    <View style={{width: 171, zIndex: 9}}>
-                        <DropDownPicker
-                            open={dropdown1}
-                            value={date1}
-                            items={dateDropdown}
-                            setOpen={setDropdown1}
-                            // setValue={setSortState}
-                            onSelectItem={(item) => setDate1(item.value)}
-
-                            theme="DARK"
-                        />    
-                    </View>
-                    {curStation !== undefined && Object.keys(curStation.stationData).length && date1 ? 
-                    <Image style={{height: 159, width: 358}} source={{uri: curStation.stationData[date1][dir].fileData}} /> : null}
-                    <View style={{width: 171, zIndex: 9}}>
-                        <DropDownPicker
-                            open={dropdown2}
-                            value={date2}
-                            items={dateDropdown}
-                            setOpen={setDropdown2}
-                            // setValue={setSortState}
-                            onSelectItem={(item) => setDate2(item.value)}
-
-                            theme="DARK"
-                        />
-                    </View>
-                    {curStation !== undefined && Object.keys(curStation.stationData).length && date2 ? 
-                    <Image style={{height: 159, width: 358}} source={{uri: curStation.stationData[date2][dir].fileData}} /> : null}
-                    </> : null}
+                    {Object.keys(curStation.stationData).length 
+                    ? <> 
+                        <View style={{width: 171, zIndex: 9}}>
+                            <DropDownPicker
+                                open={dropdown1}
+                                value={date1}
+                                items={dateDropdown}
+                                setOpen={setDropdown1}
+                                onSelectItem={(item) => setDate1(item.value)}
+                                theme="DARK"
+                            />    
+                        </View>
+                        {curStation !== undefined && Object.keys(curStation.stationData).length && date1 
+                        ? <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date1][dir].fileData}} /> 
+                        : null}
+                        <View style={{width: 171, zIndex: 9}}>
+                            <DropDownPicker
+                                open={dropdown2}
+                                value={date2}
+                                items={dateDropdown}
+                                setOpen={setDropdown2}
+                                onSelectItem={(item) => setDate2(item.value)}
+                                theme="DARK"
+                            />
+                        </View>
+                        {curStation !== undefined && Object.keys(curStation.stationData).length && date2 
+                        ? <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date2][dir].fileData}} /> 
+                        : null}
+                    </> 
+                    : null}
                 </ScrollView>
                 : <ScrollView>
                     <View style={{height:750}}>
@@ -333,7 +344,14 @@ const Gallery = () => {
             </View>
         </View>
     )
-
 }
+
+const styles = StyleSheet.create({
+    headerText: {
+        color: '#F1F1F1',
+        fontSize: 28,
+        fontFamily: 'Poppins-SemiBold'
+    }
+});
 
 export default Gallery

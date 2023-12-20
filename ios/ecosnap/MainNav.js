@@ -19,20 +19,21 @@ const MainNav = () => {
 //   } = useGlobalState();
   return (
     <>
-
       {leaving 
-        ? <View style={{...gridArea(844, 9, [360, 1, 484, 8]), backgroundColor: "gray"}}>
-          <Text>
-            Are you sure you want to leave EcoSnap? You will return to EcoSphere.
-          </Text>
+      ? <View style={{...gridArea(844, 9, [360, 1, 484, 8]), backgroundColor: "1E1E1E"}}>
+        <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: 16, color: '#F1F1F1'}}>Leave EcoSnap</Text>
+        <Text style={{fontFamily: 'Poppins', fontSize: 13, color: '#F1F1F1'}}>
+          Are you sure you want to leave<Text style={{fontWeight: 'bold'}}> EcoSnap</Text>? You will return to <Text style={{fontWeight: 'bold'}}>EcoSphere</Text>.
+        </Text>
+        <View>
           <Button title="Cancel" onPress={() => setLeaving(false)} />
           <Button title="Leave" onPress={() => {
             setAppState(0);
             setProjectID("")
           }} />
-          </View>
-        : null
-      }
+        </View>
+      </View>
+      : null}
       <View style={{...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar}}>
         <View style={{...gridArea(844, 9, [0, 1, 844, 2]), justifyContent: 'center'}}>
           <TouchableOpacity style={{alignItems: 'center'}} onPress={() => {setUploadProjectID(""); setOmnibarSelectionState("upload")}}>
