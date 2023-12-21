@@ -1,4 +1,4 @@
-import { Button, ScrollView, Text, TextInput, TouchableOpacity, View, StyleSheet } from "react-native";
+import { Button, ScrollView, Text, TextInput, TouchableOpacity, Pressable, View, StyleSheet } from "react-native";
 import { handleDeleteAA, handleDeleteProject, handleDeleteStation } from "../helpers/projectHandlers";
 import { useGlobalState } from "../Context";
 import { fillProjects } from "../helpers/catalogHelpers";
@@ -8,6 +8,10 @@ import { useEffect, useState } from "react";
 import { useUniversalState } from "../../Context";
 
 import EcoCloseX from '../assets/icons/EcoCloseX.svg';
+import EcoStarOpen from '../assets/icons/EcoStarOpen.svg';
+import EcoUserProfileEdit from '../assets/icons/EcoUserProfileEdit.svg';
+import EcoMove from '../assets/icons/EcoMove.svg';
+import EcoTrashcan from '../assets/icons/EcoTrashcan.svg';
 
 const Modal = ({ app = "ecosphere" }) => { 
     const { getOrgFolders, filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, getProjectAAs, getProjectStations, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible, folders} = useGlobalState()
@@ -113,27 +117,56 @@ const Modal = ({ app = "ecosphere" }) => {
   }
   
     return (
-      <View style={{...styles.modalStyle, ...gridArea(844, 9, [547, 0, 844, 9])}}>
-        {!deleting 
+      <View style={{...styles.modalStyle, ...gridArea(844, 9, [0, 0, 844, 9])}}>
+        <View style={{...gridArea(844, 9, [496, 0, 844, 9]), backgroundColor: '#1E1E1E', borderTopLeftRadius: 24, borderTopRightRadius: 24}}>
+          {!deleting 
           ? <>
             {!editing 
               ? <>
-                {!moving ?
-                 <><View className='options-modal-item'>
+                {!moving 
+                ? <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+                  <View style={{marginTop: 28, marginBottom: 15}}>
                     <TouchableOpacity onPress={() => handleCloseModal()}>
                       <EcoCloseX />
                     </TouchableOpacity>
                   </View>
+                  <Pressable style={{flexDirection: 'row', marginTop: 28}} onPress={() => handleFavoriteProject()}>
+                    <View style={{width: 40}}>
+                      <EcoStarOpen />
+                    </View>
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15}}>Favorite</Text>
+                  </Pressable>
+                  <Pressable style={{flexDirection: 'row', marginTop: 28}} onPress={() => {setEditing(true); setNewName(projects.filter(proj => proj.projectID === modalProjectID)[0].projectName)}}>
+                    <View style={{width: 40}}>
+                      <EcoUserProfileEdit />
+                    </View>
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15}}>Rename</Text>
+                  </Pressable>
+                  {app === 'ecosphere' 
+                  ? <Pressable style={{flexDirection: 'row', marginTop: 28}} onPress={() => {setMoving(true)}}>
+                    <View style={{width: 40}}>
+                      <EcoMove />
+                    </View>
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15}}>Move</Text>
+                  </Pressable>
+                  : null}
+                  <Pressable style={{flexDirection: 'row', marginTop: 28}} onPress={() => {setDeleting(true)}}>
+                    <View style={{width: 40}}>
+                      <EcoTrashcan />
+                    </View>
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15}}>Delete</Text>
+                  </Pressable>
                   
-                  <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} />
-                  <Button title={`Rename ${names[app]}`} onPress={() => {setEditing(true); setNewName(projects.filter(proj => proj.projectID === modalProjectID)[0].projectName)}} />
+                  {/* <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} /> */}
+                  {/* <Button title={`Rename ${names[app]}`} onPress={() => {setEditing(true); setNewName(projects.filter(proj => proj.projectID === modalProjectID)[0].projectName)}} /> */}
                   {/* <View className='options-modal-item'>
                     <View>Delete Project</View>
                     <View><FaTrashAlt size={20} onClick={() => handleDeleteProject(projectID, projectAAs, projectStations, setProjects, setFiltered, orgCode, handleSelectedProject)}/></View>
                   </View> */}
-                  {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
-                  <Button title={`Delete ${names[app]}`} onPress={() => {setDeleting(true)}} /></>
-                  : <View style={{...styles.modalStyle}}>
+                  {/* {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
+                  <Button title={`Delete ${names[app]}`} onPress={() => {setDeleting(true)}} /> */}
+                </View>
+                : <View style={{...styles.modalStyle}}>
                     <Button title="Back" onPress={() => {setMoving(false); setSelectedFolder("")}} />
                     <ScrollView>
                       {folders.map((folder, idx) => {
@@ -159,6 +192,7 @@ const Modal = ({ app = "ecosphere" }) => {
             <Button title="Delete" onPress={async () => {await handleDelete()}}/>
             <Button title="Cancel" onPress={() => setDeleting(false)}/>
           </View>}
+        </View>
       </View>
     );
 };
@@ -168,10 +202,7 @@ const styles = StyleSheet.create({
   modalStyle: {
     display: 'flex',
     flexDirection: 'column',
-    backgroundColor: '#1e1e1e',
-    borderRadius: 6,
-    padding: 10,
-    boxShadow: '0px 7px 15px rgba(0, 0, 0, 0.3)',
+    backgroundColor: 'rgba(0, 0, 0, 0.76)',
     zIndex: 9999999999
   }
 

@@ -64,7 +64,7 @@ const Project = ({projectName, projectID, showProjectName = true, projObj, favor
             {editing ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : <Text style={{...styles.projectNameText}}>{projectName}</Text>}
             {editing ? <Button title="Submit" onPress={handleSubmit} /> : null}
             
-            <TouchableOpacity onPress={handleButtonClick} style={{...styles.buttonPadding}}>
+            <TouchableOpacity onPress={handleButtonClick} style={{...styles.projectMoreBtn}}>
               <EcoMore />
             </TouchableOpacity>
           </View>
@@ -114,9 +114,10 @@ const styles = StyleSheet.create({
     color: '#f1f1f1'
   },
 
-  buttonPadding: {
-    width: 20, 
-    height: 20, 
+  projectMoreBtn: {
+    zIndex: 30,
+    width: 25, 
+    height: 25, 
     justifyContent: 'flex-end', 
     flexDirection: 'row'
   }

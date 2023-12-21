@@ -487,7 +487,7 @@ const Projects = () => {
       
 
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
-    <View>
+    <View style={{...gridArea(844, 9, [50, 1, 844, 8])}}>
       <ScrollView style={{height: deviceHeight - 300, position: "absolute", top: !searching ? 140 : 54}}>
         {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
@@ -646,9 +646,7 @@ const Projects = () => {
 
   return (
     <View style={{...styles.page, height: deviceHeight, width: deviceWidth, position: "relative"}}>
-      <Modal 
-      app={selectedApp.length ? selectedApp : "ecosphere"}
-      />
+      <Modal app={selectedApp.length ? selectedApp : "ecosphere"} />
       {/* <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
       <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity> */}
       {/* {showCreatePage ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : null} */}

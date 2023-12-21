@@ -157,7 +157,12 @@ const SubProject = (props) => {
 
 
 const styles = StyleSheet.create({
-  
+  modalStyle:{
+    display: 'flex',
+    flexDirection: 'column',
+    backgroundColor: 'rgba(0, 0, 0, 0.76)',
+    zIndex: 9999999999
+  },
   project: {
     height: "100%",
     backgroundColor: 'rgba(90, 90, 90, 0.48)',
@@ -192,7 +197,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
-
 });
 
 export default SubProject

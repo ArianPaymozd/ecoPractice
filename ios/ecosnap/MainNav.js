@@ -20,17 +20,29 @@ const MainNav = () => {
   return (
     <>
       {leaving 
-      ? <View style={{...gridArea(844, 9, [360, 1, 484, 8]), backgroundColor: "1E1E1E"}}>
-        <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: 16, color: '#F1F1F1'}}>Leave EcoSnap</Text>
-        <Text style={{fontFamily: 'Poppins', fontSize: 13, color: '#F1F1F1'}}>
-          Are you sure you want to leave<Text style={{fontWeight: 'bold'}}> EcoSnap</Text>? You will return to <Text style={{fontWeight: 'bold'}}>EcoSphere</Text>.
-        </Text>
-        <View>
-          <Button title="Cancel" onPress={() => setLeaving(false)} />
-          <Button title="Leave" onPress={() => {
-            setAppState(0);
-            setProjectID("")
-          }} />
+      ? 
+      <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}}>
+        <View style={{...gridArea(844, 9, [308, 1, 535, 8]), ...styles.leavePopup}}>
+          <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: 16, color: '#F1F1F1'}}>Leave EcoSnap</Text>
+          <Text style={{...styles.leavePopupBodyText}}>
+            Are you sure you want to leave<Text style={{fontWeight: 'bold'}}> EcoSnap</Text>? You will return to <Text style={{fontWeight: 'bold'}}>EcoSphere</Text>.
+          </Text>
+          <View style={{marginTop: 52, flexDirection: 'row', justifyContent: 'space-between'}}>
+            {/* <Button title="Cancel" onPress={() => setLeaving(false)} />
+            <Button title="Leave" onPress={() => {
+              setAppState(0);
+              setProjectID("")
+            }} /> */}
+            <TouchableOpacity style={{...styles.leavePopupCancel}} onPress={() => setLeaving(false)}>
+              <Text style={{...styles.leavePopupBtnText}}>Cancel</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={{...styles.leavePopupBtn}} onPress={() => {
+              setAppState(0);
+              setProjectID("")
+            }}>
+              <Text style={{...styles.leavePopupBtnText}}>Leave</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
       : null}
@@ -90,6 +102,39 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
+  leavePopup: {
+    borderRadius: 7,
+    backgroundColor: '#1E1E1E',
+    paddingHorizontal:16, 
+    paddingVertical: 24
+  },
+  leavePopupBodyText: {
+    fontFamily: 'Poppins', 
+    fontSize: 13, 
+    color: '#F1F1F1', 
+    marginTop: 20
+  },
+  leavePopupCancel: {
+    borderColor: '#5d5d5d', 
+    borderWidth: 1.5, 
+    width: 155,
+    paddingVertical: 13, 
+    borderRadius: 9999,
+    alignItems: 'center'
+  },
+  leavePopupBtn: { 
+    width: 155,
+    paddingVertical: 13,
+    borderRadius: 9999,
+    backgroundColor: '#cf6679', 
+    alignItems:'center', 
+    justifyContent: 'center'
+  },
+  leavePopupBtnText: {
+    fontFamily: 'Poppins-Bold', 
+    fontSize: 14,
+    color: '#f1f1f1'
+  }
 });
 
 export default MainNav
