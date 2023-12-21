@@ -1048,7 +1048,7 @@ const Upload = () => {
                 // return <View style={{height: 51, backgroundColor: '#5A5A5A', borderRadius: 9, marginBottom: 16}}>
                 //   <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} />
                 // </View>
-                return <TouchableOpacity onPress={() => {setUploadProjectID(station.stationID); setUploadState("auto"); setShowMainNav(false)}}>
+                return <TouchableOpacity key={idx} onPress={() => {setUploadProjectID(station.stationID); setUploadState("auto"); setShowMainNav(false)}}>
                   <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 51, backgroundColor: '#5A5A5A', borderRadius: 9, marginBottom: 16}}>
                     {/* <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} /> */}
                     <Text style={{fontFamily: 'Poppins-SemiBold', color: '#F1F1F1', fontSize: 15, marginLeft: 16}}>{station.stationName}</Text>

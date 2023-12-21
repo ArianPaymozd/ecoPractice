@@ -260,7 +260,7 @@ const transformPointToAR = (lat, long) => {
       }}
       style={{height: deviceHeight, width: deviceWidth, position: "absolute", top: 0, left: 0}}
     /> : <View style={{height: deviceHeight, width: deviceWidth, justifyContent: "center", alignItems: "center"}}>
-      <Text>Loading</Text>
+      <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: 30, color: '#F1F1F1'}}>Loading</Text>
     </View>}
     {showButton ? <View style={{position: "absolute", top: deviceHeight / 2, left: deviceWidth / 2}}><Button onPress={() => props.setCameraState("pam")} title="go to pam" /></View> : null}
     </>
