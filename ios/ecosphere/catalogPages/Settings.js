@@ -209,7 +209,7 @@ const Settings = () => {
 
 
     const handleDeleteUser = async () => {
-        const delete = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/delete`, {
+        const deleteAccount = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/delete`, {
           method: 'POST',
           headers: {
             'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -220,7 +220,7 @@ const Settings = () => {
             password: password
           }),
         })
-        if (!delete.ok) {
+        if (!deleteAccount.ok) {
             setDeleteError(true)
             setDeleteErrorMessage("Password is incorrect. Please try again")
             return
