@@ -156,7 +156,6 @@ const Settings = () => {
 
 
     const handleUpdateUser = async () => {
-        console.log("ASDASD")
         await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update`, {
           method: 'POST',
           headers: {

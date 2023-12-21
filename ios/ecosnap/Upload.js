@@ -22,6 +22,7 @@ import EcoLeave from './assets/icons/EcoLeave.svg';
 import EcoCloudUpload from './assets/icons/EcoCloudUpload.svg';
 import EcoCirclePlus from './assets/icons/EcoCirclePlus.svg';
 import CalendarPicker from "react-native-calendar-picker";
+import { Camera } from "expo-camera";
 
 REACT_APP_BUCKET="photostationapp"
 REACT_APP_REGION="us-west-1"
@@ -55,6 +56,7 @@ const Upload = () => {
     const [clearing, setClearing] = useState(false)
     const [manualDate, setManualDate] = useState("")
     const [showDatePicker, setShowDatePicker] = useState(false)
+    const [cameraState, setCameraState] = useState(null)
     deviceBearingRef.current = deviceBearing
     const [location, setLocation] = useState({
       longitude: 0,
@@ -98,7 +100,7 @@ const Upload = () => {
       DeviceMotion.setUpdateInterval(1000)
       setSubscription(
         DeviceMotion.addListener(res => {
-          if (uploadState === "camera" && Math.abs((res.rotation.gamma * 60) - deviceOrientationRef.current)  > 1) setDeviceOrientation((res.rotation.gamma * 60))
+          if (uploadState === "camera" && cameraState === "pam" && Math.abs((res.rotation.gamma * 60) - deviceOrientationRef.current)  > 1) setDeviceOrientation((res.rotation.gamma * 60))
         })
       );
       DeviceMotion.setUpdateInterval(1000)
@@ -158,7 +160,7 @@ const Upload = () => {
     }, [])
 
     useEffect(() => {
-      if (uploadState === "camera") {
+      if (uploadState === "camera" && cameraState === "pam") {
         getLocation()
         Location.watchHeadingAsync((value) => {
           if (Math.abs(value.magHeading - deviceBearingRef.current) > 1) {
@@ -977,16 +979,19 @@ const Upload = () => {
         case "manual":
           return manualPage
         case "camera": 
-          return orientation === "landscape" ? <GuidedCamera upload={handleManualUpload} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} /> : turnPage
-          // return <GuidedCamera orientation={deviceOrientation}/>
-          // return <ARCamera />
+          switch (cameraState) {
+            case "ar":
+              return orientation !== "landscape" ? <ARCamera setCameraState={setCameraState}/> : null
+            case "pam":
+              return orientation === "landscape" ? <GuidedCamera setCameraState={setCameraState} upload={handleManualUpload} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} /> : turnPage
+          }
       }
     }
 
 
     return (
         <>
-        {uploadProjectID.length ? <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+        {uploadState !== "camera" ? <>{uploadProjectID.length ? <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
           <View style={{flexDirection: 'row', marginTop: 75, paddingBottom: 26, borderColor: '#CCCCCC', borderBottomWidth: 1}}>
             <TouchableOpacity style={{width: 27}} onPress={() => {setUploadState(""); clearPhotos(); setUploadProjectID(""); setShowMainNav(true)}}>
               <EcoBackArrow />
@@ -994,7 +999,7 @@ const Upload = () => {
             <Text style={{fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold'}}>{stationData.filter(station => station.stationID === uploadProjectID)[0].stationName}</Text>
           </View>
           <View style={{flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24}}>
-            <Pressable onPress={() => {setUploadState("camera"); clearPhotos()}}>
+            <Pressable onPress={() => {setUploadState("camera"); clearPhotos(); stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates.length ? setCameraState("ar") : setCameraState("pam")}}>
               <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Camera</Text>
             </Pressable>
             <Pressable onPress={() => {setUploadState("auto"); clearPhotos()}}>
@@ -1055,7 +1060,9 @@ const Upload = () => {
               })}
             </ScrollView>
           </View>
-        </View>}</>
+        </View>}</> : <>
+          {renderPage()}
+          </>}</>
     )
 }
 

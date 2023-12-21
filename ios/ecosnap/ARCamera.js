@@ -1,5 +1,5 @@
 import React, {useState, useEffect, useRef} from 'react';
-import {Platform, StyleSheet, Text, View} from 'react-native';
+import {Button, Platform, StyleSheet, Text, View} from 'react-native';
 import {
   ViroARScene,
   ViroText,
@@ -28,6 +28,7 @@ export default ARCamera = (props) => {
   const [userPos, setUserPos] = useState(null)
   const [positionGathered, setPositionGathered] = useState(false)
   const navigatorRef = useRef(null)
+  const [showButton, setShowButton] = useState(false)
 
 
 const transformPointToAR = (lat, long) => {
@@ -206,8 +207,10 @@ const transformPointToAR = (lat, long) => {
         // console.log(objFinalPosX, objFinalPosY)
         if (Math.abs(objFinalPosX) <= 5 && Math.abs(objFinalPosY) <= 5) {
           setShowCircle(true)
+          setShowButton(true)
         } else {
           setShowCircle(false)
+          setShowButton(false)
         }
       });
       return () => subscription.remove()
@@ -248,21 +251,26 @@ const transformPointToAR = (lat, long) => {
     </ViroARScene>
   }
   return (
-    <>{positionGathered ? <ViroARSceneNavigator
+    <>
+    {positionGathered ? <ViroARSceneNavigator
       autofocus={true}
       worldAlignment={'GravityAndHeading'}
       initialScene={{
         scene: Scene
       }}
-      style={styles.f1}
+      style={{height: deviceHeight, width: deviceWidth, position: "absolute", top: 0, left: 0}}
     /> : <View style={{height: deviceHeight, width: deviceWidth, justifyContent: "center", alignItems: "center"}}>
       <Text>Loading</Text>
-    </View>}</>
+    </View>}
+    {showButton ? <View style={{position: "absolute", top: deviceHeight / 2, left: deviceWidth / 2}}><Button onPress={() => props.setCameraState("pam")} title="go to pam" /></View> : null}
+    </>
   );
 };
 
 var styles = StyleSheet.create({
-  f1: {flex: 1},
+  f1: {
+  
+  },
   helloWorldTextStyle: {
     fontFamily: 'Arial',
     fontSize: 30,
