@@ -38,6 +38,7 @@ const Settings = () => {
     const [deleteErrorMessage, setDeleteErrorMessage] = useState("")
     const [hideOldPass, setHideOldPass] = useState(true)
     const [hideNewPass, setHideNewPass] = useState(true)
+    const [profileSuccess, setProfileSuccess] = useState("")
     const [hideConfirmPass, setHideConfirmPass] = useState(true)
     const [newFirstName, setNewFirstName] = useState("")
     const [newLastName, setNewLastName] = useState("")
@@ -51,6 +52,15 @@ const Settings = () => {
         setNewFirstName(firstName)
         setNewLastName(lastName)
     }, [firstName, lastName])
+
+    useEffect(() => {
+        let timer1 = setTimeout(() => {
+            setProfileSuccess("")
+        }, 2000);
+        return () => {
+          clearTimeout(timer1);
+        };
+    }, [profileSuccess])
 
     useEffect(() => {
         let timer1 = setTimeout(() => {
@@ -190,6 +200,7 @@ const Settings = () => {
         setLastName(matchToken.user.lastName)
         setNewProfilePicture(null)
         setSelectedSetting("")
+        setProfileSuccess("Your name has been updated!")
     }
 
 
@@ -285,7 +296,7 @@ const Settings = () => {
                         <View style={{marginTop:32}}>
                             <Text style={{...styles.inputQuestion}}>First Name *</Text>
                         </View>
-                        <View style={{ marginTop: 20, ...(newFirstName.length  & !changeNameError ? styles.inputLine : styles.errorLine) }}>
+                        <View style={{ marginTop: 20, ...(!newFirstName.length  && changeNameError ? styles.errorLine : styles.inputLine) }}>
                             <TextInput
                                 placeholder="First Name" 
                                 value={newFirstName}
@@ -294,7 +305,7 @@ const Settings = () => {
                                 placeholderTextColor={styles.placeInputText.color}
                                 placeholderStyle={{...styles.placeInputText.fontFamily}}
                             />
-                            {!newFirstName.length & changeNameError 
+                            {!newFirstName.length && changeNameError 
                                 ? <View>
                                     <Text>{changeNameErrorMessage}</Text>
                                 </View>
@@ -304,7 +315,7 @@ const Settings = () => {
                         <View style={{marginTop: 48}}>
                             <Text style={{...styles.inputQuestion}}>Last Name *</Text>
                         </View>
-                        <View style={{ marginTop: 20, ...(newLastName.length && !changeNameError ? styles.inputLine : styles.errorLine) }}>
+                        <View style={{ marginTop: 20, ...(!newLastName.length && changeNameError ? styles.errorLine : styles.inputLine) }}>
                             <TextInput
                                 placeholder="Last Name" 
                                 value={newLastName}
