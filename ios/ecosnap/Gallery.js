@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useGlobalState } from "./Context"
-import { Button, Image, View, Text, TouchableOpacity, ScrollView, StyleSheet, TextInput } from "react-native"
+import { Button, Image, View, Text, TouchableOpacity, ScrollView, StyleSheet, TextInput, KeyboardAvoidingView, Platform } from "react-native"
 import DropDownPicker from "react-native-dropdown-picker"
 import { gridArea } from "./layoutHelpers"
 import { useUniversalState } from "../Context";
@@ -196,7 +196,7 @@ const Gallery = () => {
 
     return (
         <>
-        <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "#222222"}}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "#222222"}}>
             <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
                 <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 68}}>
                     {!editing 
@@ -278,6 +278,12 @@ const Gallery = () => {
                                 <EcoSnapEmptyPic/>
                                 </View>}
                         </View>
+                        {curStation !== undefined && Object.keys(curStation.stationData).length && date2 
+                        ? <View>
+                            <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date2][dir].fileData}} />
+                            <Text>{curStation.stationData[date2][dir].caption}</Text>
+                        </View>
+                        : null}
                     </> 
                     : null}
                 </ScrollView>
@@ -320,7 +326,7 @@ const Gallery = () => {
                     </View>
                 </ScrollView>}
             </View>
-        </View>
+        </KeyboardAvoidingView>
         {dropdown1 ? <Picker set={setDate1} items={dateDropdown} toggler={setDropdown1} name="Change Date" /> : null}
         {dropdown2 ? <Picker set={setDate2} items={dateDropdown} toggler={setDropdown2} name="Change Date" /> : null}
         {photoStationDropdown ? <Picker set={setStationID} items={stationData.map((station) => { return {label: station.stationName, value: station.stationID}})} toggler={setPhotoStationDropdown} name="Change Photo Station" /> : null}

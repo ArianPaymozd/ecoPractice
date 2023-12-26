@@ -64,9 +64,8 @@ const Modal = ({ visible, position, onClose, app, idx, setEditing }) => {
 
 const SubProject = (props) => {
     const {subProjectName = "", info, date, app, idx, projectName, subProjectID} = props
-    const {projectAAs, projectDocs, projectStations, getProjectAAs} = useGlobalState()
+    const {projectAAs, projectDocs, projectStations, getProjectAAs, isModalVisible, setIsModalVisible, setModalProjectID, setShowMainNav} = useGlobalState()
     const {projectID, setAppState, setStationID, firstName, lastName} = useUniversalState()
-    const [isModalVisible, setIsModalVisible] = useState(false);
     const [editing, setEditing] = useState(false)
     const [newName, setNewName] = useState(subProjectName)
     const [buttonPosition, setButtonPosition] = useState({ top: 0, right: 0 });
@@ -79,7 +78,9 @@ const SubProject = (props) => {
     const handleButtonClick = (event) => {
         // const buttonRect = event.target.getBoundingClientRect();
         // setButtonPosition({ top: buttonRect.top, right: window.innerWidth - buttonRect.right });
-        setIsModalVisible(!isModalVisible);
+        setIsModalVisible(true);
+        setModalProjectID(subProjectID)
+        setShowMainNav(false)
       };
     const handleSubmit = async () => {
       switch (app) {
@@ -137,14 +138,6 @@ const SubProject = (props) => {
                       <Text>+ Add Assignees</Text>
                   </View>
                 </View>} */}
-            <Modal 
-                visible={isModalVisible} 
-                position={buttonPosition} 
-                onClose={handleCloseModal}
-                app={app}
-                idx={idx}
-                setEditing={handleEditing}
-            />
             {/* <View>
               <TouchableOpacity  onPress={() => handleRedirect()}><Text>Open {subProjectName} in {app}</Text>
               </TouchableOpacity>

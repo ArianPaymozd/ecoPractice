@@ -914,6 +914,8 @@ const Upload = () => {
             </TouchableOpacity>
           </View>
         </View> : <Text style={{color: "white"}}>{Object.keys(stationObjectRef.current)[0]}</Text>}
+        {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
+          {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
         <ScrollView>
           {/* <Text>{JSON.stringify(Object.values(progress).length)}</Text> */}
           {dirs.map(({label, value}) => {

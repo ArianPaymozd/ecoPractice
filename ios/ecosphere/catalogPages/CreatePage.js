@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { Button, Dimensions, Text, 
   TextInput, TouchableOpacity, View,
   StyleSheet, 
-  ScrollView
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform
 } from "react-native"
 import DropDownPicker from "react-native-dropdown-picker";
 
@@ -304,7 +306,7 @@ const CreatePage = () => {
 
 
   return (
-    <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, backgroundColor: 'rgba(0, 0, 0, 0.83)'}}>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}  style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, backgroundColor: 'rgba(0, 0, 0, 0.83)'}}>
       <View style={{...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'center'}}>
         <View>
           {showAddAssetState === "" & !creatingFolder ? <>
@@ -581,7 +583,7 @@ const CreatePage = () => {
         : null}
       </>
       : null}
-    </View>
+    </KeyboardAvoidingView>
 
   )
 }

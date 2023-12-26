@@ -128,15 +128,22 @@ const OrgSettings = () => {
                             theme="DARK"
                         /> : null}
                     </View>
-                    <View style={{flexDirection: "row"}} >
+                    <View style={{flexDirection: "row", marginTop: 28, justifyContent: 'space-between'}} >
                         <TouchableOpacity onPress={() => setShowStripe(true)}>
-                            <View style={{flexDirection: 'row', alignItems: 'center', ...styles.grayTab}}>
+                            <View style={{flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab}}>
                                 <EcoBuyLicense />
-                                <Text style={{...styles.subText}}>Buy Licenses</Text>
+                                <Text style={{...styles.subText, marginLeft: 12}}>Buy Licenses</Text>
                             </View>
                         </TouchableOpacity>
-                        <Button title="Buy Licenses" style={{width: "50%"}} onPress={() => setShowStripe(true)} />
-                        <Button title="Update Payment" style={{width: "50%"}} />
+                        <TouchableOpacity>
+                            <View style={{flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab}}>
+                                <EcoUpdatePay />
+                                <Text style={{...styles.subText, marginLeft: 12}}>Update Payment</Text>
+                            </View>
+                        </TouchableOpacity>
+
+                        {/* <Button title="Buy Licenses" style={{width: "50%"}} onPress={() => setShowStripe(true)} />
+                        <Button title="Update Payment" style={{width: "50%"}} /> */}
                     </View>                                                                                                                                                                                                                                                                                                                                         
                     <View style={{...gridArea(40, 9, [10, 1, 18, 4]), backgroundColor: "blue"}}>
                         <Text>ecoScan</Text>

@@ -1,4 +1,4 @@
-import { Button, Image, ScrollView, StyleSheet, Text, TextInput, View, TouchableOpacity } from "react-native"
+import { Button, Image, ScrollView, StyleSheet, Text, TextInput, View, TouchableOpacity, KeyboardAvoidingView, Platform } from "react-native"
 import { useGlobalState } from "../Context"
 import User from "../components/User"
 import { gridArea } from "../../layoutHelpers";
@@ -21,6 +21,7 @@ import EcoUPCamera from '../assets/icons/EcoUPCamera.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
 import EcoEyeOpen from '../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../assets/icons/EcoEyeClosed.svg';
+import EcoError from '../assets/icons/EcoError.svg';
 import Picker from "../../Picker";
 
 const Settings = () => {
@@ -37,17 +38,29 @@ const Settings = () => {
     const [deleteErrorMessage, setDeleteErrorMessage] = useState("")
     const [hideOldPass, setHideOldPass] = useState(true)
     const [hideNewPass, setHideNewPass] = useState(true)
+    const [profileSuccess, setProfileSuccess] = useState("")
     const [hideConfirmPass, setHideConfirmPass] = useState(true)
     const [newFirstName, setNewFirstName] = useState("")
     const [newLastName, setNewLastName] = useState("")
     const [newProfilePicture, setNewProfilePicture] = useState(null)
     const [newLogo, setNewLogo] = useState(null)
     const [showOrgPicker, setShowOrgPicker] = useState(false)
+    const [changeNameError, setChangeNameError] = useState(false)
+    const [changeNameErrorMessage, setchangeNameErrorMessage] = useState("")
 
     useEffect(() => {
         setNewFirstName(firstName)
         setNewLastName(lastName)
     }, [firstName, lastName])
+
+    useEffect(() => {
+        let timer1 = setTimeout(() => {
+            setProfileSuccess("")
+        }, 2000);
+        return () => {
+          clearTimeout(timer1);
+        };
+    }, [profileSuccess])
 
     useEffect(() => {
         let timer1 = setTimeout(() => {
@@ -78,6 +91,7 @@ const Settings = () => {
         setLastName("")
         setProfilePicture("")
         setLogo("")
+        setShowMainNav(true)
         setPageState(0)
     }
 
@@ -156,6 +170,14 @@ const Settings = () => {
 
 
     const handleUpdateUser = async () => {
+        console.log("ASDASD")
+        
+        if (!newFirstName.length || !newLastName.length) {
+            setChangeNameError(true)
+            setchangeNameErrorMessage("Please enter a valid name.")
+            return
+        }
+
         await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update`, {
           method: 'POST',
           headers: {
@@ -179,6 +201,7 @@ const Settings = () => {
         setLastName(matchToken.user.lastName)
         setNewProfilePicture(null)
         setSelectedSetting("")
+        setProfileSuccess("Your name has been updated!")
     }
 
 
@@ -274,7 +297,7 @@ const Settings = () => {
                         <View style={{marginTop:32}}>
                             <Text style={{...styles.inputQuestion}}>First Name *</Text>
                         </View>
-                        <View style={{marginTop: 20, ...styles.inputLine}}>
+                        <View style={{ marginTop: 20, ...(!newFirstName.length  && changeNameError ? styles.errorLine : styles.inputLine) }}>
                             <TextInput
                                 placeholder="First Name" 
                                 value={newFirstName}
@@ -283,19 +306,31 @@ const Settings = () => {
                                 placeholderTextColor={styles.placeInputText.color}
                                 placeholderStyle={{...styles.placeInputText.fontFamily}}
                             />
+                            {!newFirstName.length && changeNameError 
+                                ? <View>
+                                    <Text>{changeNameErrorMessage}</Text>
+                                </View>
+                                : null
+                            }
                         </View>
                         <View style={{marginTop: 48}}>
                             <Text style={{...styles.inputQuestion}}>Last Name *</Text>
                         </View>
-                        <View style={{marginTop: 20, ...styles.inputLine}}>
+                        <View style={{ marginTop: 20, ...(!newLastName.length && changeNameError ? styles.errorLine : styles.inputLine) }}>
                             <TextInput
                                 placeholder="Last Name" 
                                 value={newLastName}
                                 onChangeText={setNewLastName}
-                                style={{...styles.inputText, flex:1}}
+                                style={{...styles.inputText, flex:1, }}
                                 placeholderTextColor={styles.placeInputText.color}
                                 placeholderStyle={{...styles.placeInputText.fontFamily}}
                             />
+                            {!newLastName.length && changeNameError 
+                                ? <View>
+                                    <Text>{changeNameErrorMessage}</Text>
+                                </View>
+                                : null
+                            }
                         </View>
                     </View>
                     <View style={{...gridArea(844, 9, [700, 1, 844, 8])}}>
@@ -449,7 +484,7 @@ const Settings = () => {
                 )
             case "disable" :
                 return (
-                    <View style={{...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 2, alignItems: 'center', justifyContent: 'center'}}>
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 2, alignItems: 'center', justifyContent: 'center'}}>
                         <View style={{...styles.popup, paddingHorizontal:16, paddingVertical: 24}}>
                             <Text style={{...styles.popupHeader}}>Disable Account</Text>
                             <Text style={{marginTop:20, ...styles.normalText}}>Disabling your account will temporarily deactivate your account and gray your name from your existing organizations on EcoSphere.{"\n\n"}Your license(s) will also be returned to your organization administrator(s).{"\n\n"}You can reactivate your account anytime by logging back in.</Text>
@@ -481,11 +516,11 @@ const Settings = () => {
                             </View>
 
                         </View>
-                    </View>
+                    </KeyboardAvoidingView>
                 )
             case "delete" :
                 return (
-                    <View style={{...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 2, alignItems: 'center', justifyContent: 'center'}}>
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 2, alignItems: 'center', justifyContent: 'center'}}>
                         <View style={{...styles.popup, paddingHorizontal:16, paddingVertical: 24}}>
                             <Text style={{...styles.popupHeader, fontFamily: 'Poppins-Bold'}}>DELETE ACCOUNT?</Text>
                             <View style={{...styles.redPopup, marginTop: 20}}>
@@ -529,7 +564,7 @@ const Settings = () => {
                                 </TouchableOpacity>
                             </View>
                         </View>
-                    </View>
+                    </KeyboardAvoidingView>
                 )
             case "tos" :
                 return (
@@ -1054,6 +1089,19 @@ const styles =  StyleSheet.create({
         width: 155,
         paddingVertical: 13, 
         borderRadius: 9999,
+    },
+
+    errorText: {
+        fontFamily: 'Poppins-SemiBold', 
+        fontSize: 12,
+        color: '#cf6679',
+    },
+
+    errorLine: {
+        borderBottomWidth: 2,
+        borderBottomColor: '#cf6679',
+        flexDirection: 'row',
+        alignItems: 'center'
     },
 
     popupButton: { 
