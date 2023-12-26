@@ -21,6 +21,7 @@ import EcoUPCamera from '../assets/icons/EcoUPCamera.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
 import EcoEyeOpen from '../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../assets/icons/EcoEyeClosed.svg';
+import EcoError from '../assets/icons/EcoError.svg';
 import Picker from "../../Picker";
 
 const Settings = () => {
@@ -37,17 +38,29 @@ const Settings = () => {
     const [deleteErrorMessage, setDeleteErrorMessage] = useState("")
     const [hideOldPass, setHideOldPass] = useState(true)
     const [hideNewPass, setHideNewPass] = useState(true)
+    const [profileSuccess, setProfileSuccess] = useState("")
     const [hideConfirmPass, setHideConfirmPass] = useState(true)
     const [newFirstName, setNewFirstName] = useState("")
     const [newLastName, setNewLastName] = useState("")
     const [newProfilePicture, setNewProfilePicture] = useState(null)
     const [newLogo, setNewLogo] = useState(null)
     const [showOrgPicker, setShowOrgPicker] = useState(false)
+    const [changeNameError, setChangeNameError] = useState(false)
+    const [changeNameErrorMessage, setchangeNameErrorMessage] = useState("")
 
     useEffect(() => {
         setNewFirstName(firstName)
         setNewLastName(lastName)
     }, [firstName, lastName])
+
+    useEffect(() => {
+        let timer1 = setTimeout(() => {
+            setProfileSuccess("")
+        }, 2000);
+        return () => {
+          clearTimeout(timer1);
+        };
+    }, [profileSuccess])
 
     useEffect(() => {
         let timer1 = setTimeout(() => {
@@ -157,6 +170,14 @@ const Settings = () => {
 
 
     const handleUpdateUser = async () => {
+        console.log("ASDASD")
+        
+        if (!newFirstName.length || !newLastName.length) {
+            setChangeNameError(true)
+            setchangeNameErrorMessage("Please enter a valid name.")
+            return
+        }
+
         await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update`, {
           method: 'POST',
           headers: {
@@ -180,6 +201,7 @@ const Settings = () => {
         setLastName(matchToken.user.lastName)
         setNewProfilePicture(null)
         setSelectedSetting("")
+        setProfileSuccess("Your name has been updated!")
     }
 
 
@@ -275,7 +297,7 @@ const Settings = () => {
                         <View style={{marginTop:32}}>
                             <Text style={{...styles.inputQuestion}}>First Name *</Text>
                         </View>
-                        <View style={{marginTop: 20, ...styles.inputLine}}>
+                        <View style={{ marginTop: 20, ...(!newFirstName.length  && changeNameError ? styles.errorLine : styles.inputLine) }}>
                             <TextInput
                                 placeholder="First Name" 
                                 value={newFirstName}
@@ -284,19 +306,31 @@ const Settings = () => {
                                 placeholderTextColor={styles.placeInputText.color}
                                 placeholderStyle={{...styles.placeInputText.fontFamily}}
                             />
+                            {!newFirstName.length && changeNameError 
+                                ? <View>
+                                    <Text>{changeNameErrorMessage}</Text>
+                                </View>
+                                : null
+                            }
                         </View>
                         <View style={{marginTop: 48}}>
                             <Text style={{...styles.inputQuestion}}>Last Name *</Text>
                         </View>
-                        <View style={{marginTop: 20, ...styles.inputLine}}>
+                        <View style={{ marginTop: 20, ...(!newLastName.length && changeNameError ? styles.errorLine : styles.inputLine) }}>
                             <TextInput
                                 placeholder="Last Name" 
                                 value={newLastName}
                                 onChangeText={setNewLastName}
-                                style={{...styles.inputText, flex:1}}
+                                style={{...styles.inputText, flex:1, }}
                                 placeholderTextColor={styles.placeInputText.color}
                                 placeholderStyle={{...styles.placeInputText.fontFamily}}
                             />
+                            {!newLastName.length && changeNameError 
+                                ? <View>
+                                    <Text>{changeNameErrorMessage}</Text>
+                                </View>
+                                : null
+                            }
                         </View>
                     </View>
                     <View style={{...gridArea(844, 9, [700, 1, 844, 8])}}>
@@ -1055,6 +1089,19 @@ const styles =  StyleSheet.create({
         width: 155,
         paddingVertical: 13, 
         borderRadius: 9999,
+    },
+
+    errorText: {
+        fontFamily: 'Poppins-SemiBold', 
+        fontSize: 12,
+        color: '#cf6679',
+    },
+
+    errorLine: {
+        borderBottomWidth: 2,
+        borderBottomColor: '#cf6679',
+        flexDirection: 'row',
+        alignItems: 'center'
     },
 
     popupButton: { 
