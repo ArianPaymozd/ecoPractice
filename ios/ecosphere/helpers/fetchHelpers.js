@@ -441,6 +441,7 @@ export const favoriteAA = async (aaID, status) => {
   })
 }
 export const favoriteStation = async (stationID, status) => {
+  console.log(status)
   await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/favorite`, {
     method: 'POST',
     headers: {
