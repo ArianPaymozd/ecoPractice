@@ -18,7 +18,7 @@ import EcoMore from '../assets/icons/EcoMore.svg';
 
 
 const Project = ({projectName, projectID, showProjectName = true, projObj, favorite}) => {
-    const {projects, setProjects,setFiltered, orgCode, setOrgCode, setOrgs, setLicense, orgs, getProjectAAs, getProjectStations, isModalVisible, setIsModalVisible, setModalProjectID} = useGlobalState()
+    const {projects, setProjects,setFiltered, orgCode, setOrgCode, setOrgs, setLicense, orgs, getProjectAAs, getProjectStations, isModalVisible, setIsModalVisible, setModalProjectID, setShowMainNav} = useGlobalState()
     const { setProjectID, setBuffering, setLogo} = useUniversalState()
     const {userEmail} = useUniversalState()
     const [editing, setEditing] = useState(false)
@@ -34,8 +34,9 @@ const Project = ({projectName, projectID, showProjectName = true, projObj, favor
     const handleButtonClick = (event) => {
       // const buttonRect = event.target.getBoundingClientRect();
       // setButtonPosition({ top: buttonRect.top, right: window.innerWidth - buttonRect.right });
-      setIsModalVisible(!isModalVisible);
+      setIsModalVisible(true);
       setModalProjectID(projectID)
+      setShowMainNav(false)
     };
     const handleSubmit = async () => {
       newProj = projObj
@@ -64,7 +65,7 @@ const Project = ({projectName, projectID, showProjectName = true, projObj, favor
             {editing ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : <Text style={{...styles.projectNameText}}>{projectName}</Text>}
             {editing ? <Button title="Submit" onPress={handleSubmit} /> : null}
             
-            <TouchableOpacity onPress={handleButtonClick} style={{...styles.buttonPadding}}>
+            <TouchableOpacity onPress={handleButtonClick} style={{...styles.projectMoreBtn}}>
               <EcoMore />
             </TouchableOpacity>
           </View>
@@ -114,9 +115,10 @@ const styles = StyleSheet.create({
     color: '#f1f1f1'
   },
 
-  buttonPadding: {
-    width: 20, 
-    height: 20, 
+  projectMoreBtn: {
+    zIndex: 30,
+    width: 25, 
+    height: 25, 
     justifyContent: 'flex-end', 
     flexDirection: 'row'
   }

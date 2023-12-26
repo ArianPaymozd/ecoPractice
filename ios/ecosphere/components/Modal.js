@@ -1,4 +1,4 @@
-import { Button, ScrollView, Text, TextInput, TouchableOpacity, View, StyleSheet } from "react-native";
+import { Button, ScrollView, Text, TextInput, TouchableOpacity, Pressable, View, StyleSheet, Platform, KeyboardAvoidingView } from "react-native";
 import { handleDeleteAA, handleDeleteProject, handleDeleteStation } from "../helpers/projectHandlers";
 import { useGlobalState } from "../Context";
 import { fillProjects } from "../helpers/catalogHelpers";
@@ -8,12 +8,15 @@ import { useEffect, useState } from "react";
 import { useUniversalState } from "../../Context";
 
 import EcoCloseX from '../assets/icons/EcoCloseX.svg';
+import EcoStarOpen from '../assets/icons/EcoStarOpen.svg';
+import EcoUserProfileEdit from '../assets/icons/EcoUserProfileEdit.svg';
+import EcoMove from '../assets/icons/EcoMove.svg';
+import EcoTrashcan from '../assets/icons/EcoTrashcan.svg';
 
 const Modal = ({ app = "ecosphere" }) => { 
-    const { getOrgFolders, filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, getProjectAAs, getProjectStations, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible, folders} = useGlobalState()
-    const {setProjectID, setLogo} = useUniversalState()
-    const {userEmail} = useUniversalState()
-   
+    const { getOrgFolders, filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, getProjectAAs, getProjectStations, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible, folders, setShowMainNav} = useGlobalState()
+    const {setProjectID, setLogo, projectID, userEmail} = useUniversalState()
+    const [selected, setSelected] = useState(null)
     const [deleting, setDeleting] = useState(false)
     const [editing, setEditing] = useState(false)
     const [moving, setMoving] = useState(false)
@@ -22,6 +25,22 @@ const Modal = ({ app = "ecosphere" }) => {
     useEffect(() => {
       getOrgFolders(orgCode)
     }, [])
+    useEffect(() => {
+      switch (app) {
+        case 'ecosphere':
+          const newSelected = projects.filter(proj => proj.projectID === modalProjectID)[0]
+          // console.log(newSelected)
+          setSelected(projects.filter(proj => proj.projectID === modalProjectID)[0])
+          break;
+        case 'ecoscan':
+          setSelected(projectAAs.filter(aa => aa.aaID === modalProjectID)[0])
+          break;
+        case 'ecosnap':
+          setSelected(projectStations.filter(station => station.stationID === modalProjectID)[0])
+          break;
+      }
+
+    }, [modalProjectID])
 
   if (!isModalVisible) return null;
 
@@ -29,6 +48,7 @@ const Modal = ({ app = "ecosphere" }) => {
   const handleCloseModal = () => {
     setIsModalVisible(false);
     setModalProjectID("")
+    setShowMainNav(true)
   };
 
   const handleSelectedProject = async (modalProjectID) => {
@@ -46,18 +66,19 @@ const Modal = ({ app = "ecosphere" }) => {
 
 
   const handleFavoriteProject = async () => {
+    const status = selected.favorite === undefined ? true : !selected.favorite
     switch (app) {
       case "ecosphere":
-        await favoriteProject(setLogo, modalProjectID, !projects.filter(proj => proj.projectID === modalProjectID)[0].favorite)
+        await favoriteProject(setLogo, modalProjectID, status)
         await fillProjects(setLogo, setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
         break;
       case "ecoscan":
-        await favoriteAA(modalProjectID, !projectAAs.filter(proj => proj.aaID === modalProjectID)[0].favorite)
+        await favoriteAA(modalProjectID, status)
         await getProjectAAs(modalProjectID)
         break;
         case 'ecosnap':
-          await favoriteStation(modalProjectID, !projectStations.filter(proj => proj.stationID === modalProjectID)[0].favorite)
-          await getProjectStations(modalProjectID)
+          await favoriteStation(modalProjectID, status)
+          // await getProjectStations(modalProjectID)
           break;
     }
   }
@@ -106,6 +127,26 @@ const Modal = ({ app = "ecosphere" }) => {
 
   }
 
+
+  const getProjectName = () => {
+    switch (app) {
+      case 'ecosphere':
+        return selected.projectName
+      case 'ecoscan':
+        return selected.aaName
+      case 'ecosnap':
+        return selected.stationName
+    }
+  }
+
+  const getSubtitle = () => {
+    if (app === 'ecosphere') {
+      return selected.projectNumber
+    } else {
+      return projects.filter(proj => proj.projectID === projectID)[0].projectName
+    }
+  }
+
   const names = {
     "ecosphere": "Project",
     "ecoscan": "AA",
@@ -113,27 +154,56 @@ const Modal = ({ app = "ecosphere" }) => {
   }
   
     return (
-      <View style={{...styles.modalStyle, ...gridArea(844, 9, [547, 0, 844, 9])}}>
-        {!deleting 
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{...styles.modalStyle, ...gridArea(844, 9, [0, 0, 844, 9])}}>
+        <Pressable onPress={() => handleCloseModal()} style={{...styles.modalStyle, ...gridArea(844, 9, [0, 0, 844, 9])}}></Pressable>
+        <View style={{...gridArea(844, 9, [496, 0, 844, 9]), backgroundColor: '#1E1E1E', borderTopLeftRadius: 24, borderTopRightRadius: 24, zIndex: 99999999999}}>
+          {!deleting 
           ? <>
             {!editing 
               ? <>
-                {!moving ?
-                 <><View className='options-modal-item'>
-                    <TouchableOpacity onPress={() => handleCloseModal()}>
-                      <EcoCloseX />
-                    </TouchableOpacity>
+                {!moving 
+                ? <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+                  <View style={{marginTop: 28, marginBottom: 15}}>
+                    <Text>{selected ? getProjectName() : null}</Text>
+                    <Text>{selected ? getSubtitle() : null}</Text>
                   </View>
+                  <Pressable style={{flexDirection: 'row', marginTop: 28}} onPress={() => handleFavoriteProject()}>
+                    <View style={{width: 40}}>
+                      <EcoStarOpen />
+                    </View>
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15}}>Favorite</Text>
+                  </Pressable>
+                  <Pressable style={{flexDirection: 'row', marginTop: 28}} onPress={() => {setEditing(true); setNewName(getProjectName())}}>
+                    <View style={{width: 40}}>
+                      <EcoUserProfileEdit />
+                    </View>
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15}}>Rename</Text>
+                  </Pressable>
+                  {app === 'ecosphere' 
+                  ? <Pressable style={{flexDirection: 'row', marginTop: 28}} onPress={() => {setMoving(true)}}>
+                    <View style={{width: 40}}>
+                      <EcoMove />
+                    </View>
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15}}>Move</Text>
+                  </Pressable>
+                  : null}
+                  <Pressable style={{flexDirection: 'row', marginTop: 28}} onPress={() => {setDeleting(true)}}>
+                    <View style={{width: 40}}>
+                      <EcoTrashcan />
+                    </View>
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15}}>Delete</Text>
+                  </Pressable>
                   
-                  <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} />
-                  <Button title={`Rename ${names[app]}`} onPress={() => {setEditing(true); setNewName(projects.filter(proj => proj.projectID === modalProjectID)[0].projectName)}} />
+                  {/* <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} /> */}
+                  {/* <Button title={`Rename ${names[app]}`} onPress={() => {setEditing(true); setNewName(projects.filter(proj => proj.projectID === modalProjectID)[0].projectName)}} /> */}
                   {/* <View className='options-modal-item'>
                     <View>Delete Project</View>
                     <View><FaTrashAlt size={20} onClick={() => handleDeleteProject(projectID, projectAAs, projectStations, setProjects, setFiltered, orgCode, handleSelectedProject)}/></View>
                   </View> */}
-                  {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
-                  <Button title={`Delete ${names[app]}`} onPress={() => {setDeleting(true)}} /></>
-                  : <View style={{...styles.modalStyle}}>
+                  {/* {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
+                  <Button title={`Delete ${names[app]}`} onPress={() => {setDeleting(true)}} /> */}
+                </View>
+                : <View style={{...styles.modalStyle}}>
                     <Button title="Back" onPress={() => {setMoving(false); setSelectedFolder("")}} />
                     <ScrollView>
                       {folders.map((folder, idx) => {
@@ -159,7 +229,8 @@ const Modal = ({ app = "ecosphere" }) => {
             <Button title="Delete" onPress={async () => {await handleDelete()}}/>
             <Button title="Cancel" onPress={() => setDeleting(false)}/>
           </View>}
-      </View>
+        </View>
+      </KeyboardAvoidingView>
     );
 };
 
@@ -168,10 +239,7 @@ const styles = StyleSheet.create({
   modalStyle: {
     display: 'flex',
     flexDirection: 'column',
-    backgroundColor: '#1e1e1e',
-    borderRadius: 6,
-    padding: 10,
-    boxShadow: '0px 7px 15px rgba(0, 0, 0, 0.3)',
+    backgroundColor: 'rgba(0, 0, 0, 0.76)',
     zIndex: 9999999999
   }
 
