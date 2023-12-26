@@ -1,4 +1,4 @@
-import { Button, ScrollView, Text, TextInput, TouchableOpacity, Pressable, View, StyleSheet } from "react-native";
+import { Button, ScrollView, Text, TextInput, TouchableOpacity, Pressable, View, StyleSheet, Platform, KeyboardAvoidingView } from "react-native";
 import { handleDeleteAA, handleDeleteProject, handleDeleteStation } from "../helpers/projectHandlers";
 import { useGlobalState } from "../Context";
 import { fillProjects } from "../helpers/catalogHelpers";
@@ -14,7 +14,7 @@ import EcoMove from '../assets/icons/EcoMove.svg';
 import EcoTrashcan from '../assets/icons/EcoTrashcan.svg';
 
 const Modal = ({ app = "ecosphere" }) => { 
-    const { getOrgFolders, filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, getProjectAAs, getProjectStations, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible, folders} = useGlobalState()
+    const { getOrgFolders, filteredAAs, filteredStations, setFiltered, orgCode, projectAAs, projectStations, setProjects, getProjectAAs, getProjectStations, setOrgCode, setOrgs, setLicense, orgs, deviceHeight, deviceWidth, projects, modalProjectID, setModalProjectID, isModalVisible, setIsModalVisible, folders, setShowMainNav} = useGlobalState()
     const {setProjectID, setLogo, projectID, userEmail} = useUniversalState()
     const [selected, setSelected] = useState(null)
     const [deleting, setDeleting] = useState(false)
@@ -48,6 +48,7 @@ const Modal = ({ app = "ecosphere" }) => {
   const handleCloseModal = () => {
     setIsModalVisible(false);
     setModalProjectID("")
+    setShowMainNav(true)
   };
 
   const handleSelectedProject = async (modalProjectID) => {
@@ -153,7 +154,7 @@ const Modal = ({ app = "ecosphere" }) => {
   }
   
     return (
-      <View style={{...styles.modalStyle, ...gridArea(844, 9, [0, 0, 844, 9])}}>
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{...styles.modalStyle, ...gridArea(844, 9, [0, 0, 844, 9])}}>
         <Pressable onPress={() => handleCloseModal()} style={{...styles.modalStyle, ...gridArea(844, 9, [0, 0, 844, 9])}}></Pressable>
         <View style={{...gridArea(844, 9, [496, 0, 844, 9]), backgroundColor: '#1E1E1E', borderTopLeftRadius: 24, borderTopRightRadius: 24, zIndex: 99999999999}}>
           {!deleting 
@@ -229,7 +230,7 @@ const Modal = ({ app = "ecosphere" }) => {
             <Button title="Cancel" onPress={() => setDeleting(false)}/>
           </View>}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     );
 };
 

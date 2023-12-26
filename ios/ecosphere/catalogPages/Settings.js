@@ -1,4 +1,4 @@
-import { Button, Image, ScrollView, StyleSheet, Text, TextInput, View, TouchableOpacity } from "react-native"
+import { Button, Image, ScrollView, StyleSheet, Text, TextInput, View, TouchableOpacity, KeyboardAvoidingView, Platform } from "react-native"
 import { useGlobalState } from "../Context"
 import User from "../components/User"
 import { gridArea } from "../../layoutHelpers";
@@ -78,6 +78,7 @@ const Settings = () => {
         setLastName("")
         setProfilePicture("")
         setLogo("")
+        setShowMainNav(true)
         setPageState(0)
     }
 
@@ -449,7 +450,7 @@ const Settings = () => {
                 )
             case "disable" :
                 return (
-                    <View style={{...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 2, alignItems: 'center', justifyContent: 'center'}}>
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 2, alignItems: 'center', justifyContent: 'center'}}>
                         <View style={{...styles.popup, paddingHorizontal:16, paddingVertical: 24}}>
                             <Text style={{...styles.popupHeader}}>Disable Account</Text>
                             <Text style={{marginTop:20, ...styles.normalText}}>Disabling your account will temporarily deactivate your account and gray your name from your existing organizations on EcoSphere.{"\n\n"}Your license(s) will also be returned to your organization administrator(s).{"\n\n"}You can reactivate your account anytime by logging back in.</Text>
@@ -481,11 +482,11 @@ const Settings = () => {
                             </View>
 
                         </View>
-                    </View>
+                    </KeyboardAvoidingView>
                 )
             case "delete" :
                 return (
-                    <View style={{...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 2, alignItems: 'center', justifyContent: 'center'}}>
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 2, alignItems: 'center', justifyContent: 'center'}}>
                         <View style={{...styles.popup, paddingHorizontal:16, paddingVertical: 24}}>
                             <Text style={{...styles.popupHeader, fontFamily: 'Poppins-Bold'}}>DELETE ACCOUNT?</Text>
                             <View style={{...styles.redPopup, marginTop: 20}}>
@@ -529,7 +530,7 @@ const Settings = () => {
                                 </TouchableOpacity>
                             </View>
                         </View>
-                    </View>
+                    </KeyboardAvoidingView>
                 )
             case "tos" :
                 return (

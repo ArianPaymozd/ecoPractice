@@ -18,7 +18,7 @@ import EcoMore from '../assets/icons/EcoMore.svg';
 
 
 const Project = ({projectName, projectID, showProjectName = true, projObj, favorite}) => {
-    const {projects, setProjects,setFiltered, orgCode, setOrgCode, setOrgs, setLicense, orgs, getProjectAAs, getProjectStations, isModalVisible, setIsModalVisible, setModalProjectID} = useGlobalState()
+    const {projects, setProjects,setFiltered, orgCode, setOrgCode, setOrgs, setLicense, orgs, getProjectAAs, getProjectStations, isModalVisible, setIsModalVisible, setModalProjectID, setShowMainNav} = useGlobalState()
     const { setProjectID, setBuffering, setLogo} = useUniversalState()
     const {userEmail} = useUniversalState()
     const [editing, setEditing] = useState(false)
@@ -34,8 +34,9 @@ const Project = ({projectName, projectID, showProjectName = true, projObj, favor
     const handleButtonClick = (event) => {
       // const buttonRect = event.target.getBoundingClientRect();
       // setButtonPosition({ top: buttonRect.top, right: window.innerWidth - buttonRect.right });
-      setIsModalVisible(!isModalVisible);
+      setIsModalVisible(true);
       setModalProjectID(projectID)
+      setShowMainNav(false)
     };
     const handleSubmit = async () => {
       newProj = projObj

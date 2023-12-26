@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, Text, TouchableWithoutFeedback, View } from 'react-native';
 import Ecosphere from './ecosphere/Ecosphere';
 import * as Font from 'expo-font';
 import Ecosnap from './ecosnap';
@@ -32,11 +32,15 @@ export default function App() {
 
   return (
     <ContextProvider>
-      <View style={styles.container}>
-        <RenderApp />
-        <BufferScreen />
-        
-      </View>
+      <TouchableWithoutFeedback onPress={
+        Keyboard.dismiss
+      }>
+        <View style={styles.container}>
+          <RenderApp />
+          <BufferScreen />
+          
+        </View>
+      </TouchableWithoutFeedback>
     </ContextProvider>
   );
 }
