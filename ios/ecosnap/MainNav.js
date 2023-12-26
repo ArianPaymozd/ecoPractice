@@ -25,7 +25,7 @@ const MainNav = () => {
         <View style={{...gridArea(844, 9, [308, 1, 535, 8]), ...styles.leavePopup}}>
           <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: 16, color: '#F1F1F1'}}>Leave EcoSnap</Text>
           <Text style={{...styles.leavePopupBodyText}}>
-            Are you sure you want to leave<Text style={{fontWeight: 'bold'}}> EcoSnap</Text>? You will return to <Text style={{fontWeight: 'bold'}}>EcoSphere</Text>.
+            Are you sure you want to leave<Text style={{fontFamily: 'Poppins-SemiBold'}}> EcoSnap</Text>? You will return to <Text style={{fontFamily: 'Poppins-SemiBold'}}>EcoSphere</Text>.
           </Text>
           <View style={{marginTop: 52, flexDirection: 'row', justifyContent: 'space-between'}}>
             {/* <Button title="Cancel" onPress={() => setLeaving(false)} />
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     paddingVertical: 24
   },
   leavePopupBodyText: {
-    fontFamily: 'Poppins', 
+    fontFamily: 'Poppins-Regular', 
     fontSize: 13, 
     color: '#F1F1F1', 
     marginTop: 20
