@@ -8,6 +8,11 @@ import AsyncStorage from "@react-native-async-storage/async-storage"
 import * as ImagePicker from 'expo-image-picker';
 
 import EcoLeave from './assets/icons/EcoLeave.svg';
+import EcoSnapDropDownPin from './assets/icons/EcoSnapDropDownPin.svg';
+import EcoSnapEmptyPic from './assets/icons/EcoSnapEmptyPic.svg';
+import EcoSnapBluePencil from './assets/icons/EcoSnapBluePencil.svg';
+import EcoSnapDropDownArrow from './assets/icons/EcoSnapDropDownArrow.svg';
+
 import Picker from "../Picker"
 
 
@@ -194,63 +199,85 @@ const Gallery = () => {
         <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "#222222"}}>
             <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
                 <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 68}}>
-                    <TouchableOpacity onPress={() => setLeaving(true)} style={{width: 39}}>
-                        <EcoLeave />
-                    </TouchableOpacity>
                     {!editing 
-                    ? <Text style={styles.headerText}>Gallery</Text>
-                    : <View style={{borderColor: 'white', borderWidth: 1}}>
+                    ? <>
+                        <TouchableOpacity onPress={() => setLeaving(true)} style={{width: 39}}>
+                            <EcoLeave />
+                        </TouchableOpacity>
+                        <Text style={styles.headerText}>Gallery</Text>
+                        </>
+                    : <>
                         <TextInput 
                             placeholder={curStation.stationName}
                             value={newStationName} 
                             onChangeText={setNewStationName} 
-                            style={{color: 'white'}} 
-                            placeholderTextColor={{}}
-                            placeholderStyle={{}}
+                            style={{...styles.headerText}} 
                         />
-                    </View>}
+                        <View style={{marginRight: 12}}>
+                            <EcoSnapBluePencil />
+                        </View>
+                    </>}
                 </View>
             </View>
-            {!editing ? <View style={{...gridArea(844, 9, [125, 1, 235, 8]), flexDirection: 'row', justifyContent: "space-between", alignItems: 'center', zIndex: 99}}>
-                <View style={{width: 171}}>
-                <TouchableOpacity onPress={() => setPhotoStationDropdown(true)}>
-                    <Text style={{color: "white"}}>{stationData.filter(station => station.stationID === stationID)[0].stationName} 🔻</Text>
-                </TouchableOpacity>
+            {!editing ? <View style={{...gridArea(844, 9, [118, 1, 142, 8]), flexDirection: 'row', justifyContent: "flex-end", zIndex: 99}}>
+                <View style={{width: 319, justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center'}}>
+                    <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setPhotoStationDropdown(true)}>
+                        <View style={{marginRight: 8}}>
+                            <EcoSnapDropDownPin />
+                        </View>
+                        <Text style={{...styles.subheaderText}}>{stationData.filter(station => station.stationID === stationID)[0].stationName}</Text>
+                        <View style={{marginLeft: 18}}>  
+                            <EcoSnapDropDownArrow />
+                        </View>
+                    </TouchableOpacity>
+                    {!editing 
+                    ? <TouchableOpacity onPress={() => startEditing()}>
+                        <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93DDFF', fontSize: 16}}>Edit</Text>
+                    </TouchableOpacity> 
+                    : null}
                 </View>
-                {!editing 
-                ? <TouchableOpacity onPress={() => startEditing()}>
-                    <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93DDFF'}}>Edit</Text>
-                </TouchableOpacity> 
-                : null}
             </View> : null}
+            {!editing? <View style={{...gridArea(844, 9, [158, 1, 159, 8]), ...styles.line}}></View> : <View style={{...gridArea(844, 9, [126, 1, 127, 8])}}></View>}
             <Button title="edit" onPress={() => setEditing(false)} />
-            <View style={!editing ? {...gridArea(844, 9, [245, 1, 300, 8]), zIndex: 9} : {...gridArea(844, 9, [150, 1, 300, 8]), zIndex: 9}}>
+            <View style={!editing ? {...gridArea(844, 9, [183, 1, 212, 8]), zIndex: 9} : {...gridArea(844, 9, [150, 1, 300, 8]), zIndex: 9}}>
                 {/* <Button title="show favorites" onPress={() => setShowFavorites(prev => !prev)} /> */}
-                <TouchableOpacity onPress={() => setDirectionDropdown(true)}>
-                    <Text style={{color: "white"}}>{dir} 🔻</Text>
+                <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setDirectionDropdown(true)}>
+                    <Text style={{...styles.directionText}}>{dir}</Text>
+                    <View style={{marginLeft: 10}}>  
+                        <EcoSnapDropDownArrow />
+                    </View>
                 </TouchableOpacity>
             </View>
-            <View style={!editing ? {...gridArea(844, 9, [325, 1, 844, 8])} : {...gridArea(844, 9, [225, 1, 844, 8])}}> 
+            <View style={!editing ? {...gridArea(844, 9, [248, 1, 844, 8])} : {...gridArea(844, 9, [225, 1, 844, 8])}}> 
                 {!editing 
                 ? <ScrollView>
                     {Object.keys(curStation.stationData).length 
                     ? <> 
-                        <View style={{width: 171, zIndex: 9}}>
-                            <TouchableOpacity onPress={() => setDropdown1(true)}>
-                                <Text style={{color: "white"}}>{date1} 🔻</Text>
-                            </TouchableOpacity>
-                        </View>
+                        <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setDropdown1(true)}>
+                            {date1 ? <Text style={{...styles.dateText}}>{date1}</Text> : <Text style={{...styles.emptyDateText}}>Empty Date</Text>}
+                            <View style={{marginLeft: 10}}>  
+                                <EcoSnapDropDownArrow />
+                            </View>
+                        </TouchableOpacity>
                         {curStation !== undefined && Object.keys(curStation.stationData).length && date1 
-                        ? <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date1][dir].fileData}} /> 
-                        : null}
-                        <View style={{width: 171, zIndex: 9}}>
-                            <TouchableOpacity onPress={() => setDropdown2(true)}>
-                                <Text style={{color: "white"}}>{date2} 🔻</Text>
+                        ? <Image style={{height: 159, width: 358, borderRadius: 7, marginTop: 12}} source={{uri: curStation.stationData[date1][dir].fileData}} /> 
+                        : <View style={{...styles.emptyPic}}>
+                            <EcoSnapEmptyPic/>
+                            </View>}
+                        <View style={{...styles.line, marginTop: 24}}></View>
+                        <View style={{marginTop: 24}}>
+                            <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setDropdown2(true)}>
+                                {date2 ? <Text style={{...styles.dateText}}>{date2}</Text> : <Text style={{...styles.emptyDateText}}>Empty Date</Text>}
+                                <View style={{marginLeft: 10}}>  
+                                    <EcoSnapDropDownArrow />
+                                </View>
                             </TouchableOpacity>
+                            {curStation !== undefined && Object.keys(curStation.stationData).length && date2 
+                            ? <Image style={{height: 159, width: 358, borderRadius: 7, marginTop: 12}} source={{uri: curStation.stationData[date2][dir].fileData}} /> 
+                            : <View style={{...styles.emptyPic}}>
+                                <EcoSnapEmptyPic/>
+                                </View>}
                         </View>
-                        {curStation !== undefined && Object.keys(curStation.stationData).length && date2 
-                        ? <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date2][dir].fileData}} /> 
-                        : null}
                     </> 
                     : null}
                 </ScrollView>
@@ -307,7 +334,43 @@ const styles = StyleSheet.create({
         color: '#F1F1F1',
         fontSize: 28,
         fontFamily: 'Poppins-SemiBold'
-    }
+    },
+
+    directionText: {
+        fontFamily: 'Poppins-SemiBold',
+        fontSize: 19, 
+        color: '#ededed'
+    },
+    
+    subheaderText: {
+        color: '#cccccc',
+        fontFamily: 'Poppins-Medium', 
+        fontSize: 13,
+    },
+
+    line: {
+        borderBottomColor: '#5a5a5a',
+        borderBottomWidth: 1
+    },
+
+    dateText: {
+        color: '#ededed', 
+        fontFamily: 'Poppins-Medium',
+        fontSize: 15
+    },
+
+    emptyDateText: {
+        color: '#cccccc', 
+        fontSize: 15,
+        fontFamily: 'Poppins-Italic'
+    },
+
+    emptyPic: {
+        backgroundColor: 'rgba(90, 90, 90, 0.4)',
+        borderRadius: 7,
+        height: 159, 
+        width: 358,
+    },
 });
 
 export default Gallery
