@@ -32,7 +32,7 @@ const Gallery = () => {
     const [newCaption1, setNewCaption1] = useState(null)
     const [newCaption2, setNewCaption2] = useState(null)
     const { projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations, selectedCoord, date1, setDate1, date2, setDate2, curStation, setLeaving} = useGlobalState()
-    const { stationID, setStationID, projectID } = useUniversalState()
+    const { stationID, setStationID, projectID} = useUniversalState()
 
     const dirMap = [
         {label: "North", value: "N"},
@@ -261,7 +261,7 @@ const Gallery = () => {
             <View style={!editing ? {...gridArea(844, 9, [248, 1, 844, 8])} : {...gridArea(844, 9, [225, 1, 844, 8])}}> 
                 {!editing 
                 ? <ScrollView>
-                        <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setDropdown1(true)}>
+                        <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 12}} onPress={() => setDropdown1(true)}>
                             {date1 ? <Text style={{...styles.dateText}}>{date1}</Text> : <Text style={{...styles.emptyDateText}}>Empty Date</Text>}
                             <View style={{marginLeft: 10}}>  
                                 <EcoSnapDropDownArrow />
@@ -270,13 +270,13 @@ const Gallery = () => {
                         {curStation !== undefined && Object.keys(curStation.stationData).length && date1 
                         ? <View>
                             <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date1][dir].fileData}} />
-                            <Text>{curStation.stationData[date1][dir].caption}</Text>
+                            {curStation.stationData[date1][dir].caption.length ? <Text style={{...styles.captionText}}>{curStation.stationData[date1][dir].caption}</Text> : null}
                         </View>
-                        : <View style={{...styles.emptyPic}}>
+                        : <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center'}}>
                             <EcoSnapEmptyPic/>
                         </View>}
-                        <View style={{...styles.line, marginTop: 24}}></View>
-                        <View style={{marginTop: 24}}>
+                        <View style={{...styles.line, marginTop: 24, marginBottom: 24}}></View>
+                        <View style={{marginBottom: 12}}>
                             <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setDropdown2(true)}>
                                 {date2 ? <Text style={{...styles.dateText}}>{date2}</Text> : <Text style={{...styles.emptyDateText}}>Empty Date</Text>}
                                 <View style={{marginLeft: 10}}>  
@@ -287,9 +287,9 @@ const Gallery = () => {
                         {curStation !== undefined && Object.keys(curStation.stationData).length && date2 
                         ? <View>
                             <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date2][dir].fileData}} />
-                            <Text>{curStation.stationData[date2][dir].caption}</Text>
+                            {curStation.stationData[date2][dir].caption.length ? <Text style={{...styles.captionText}}>{curStation.stationData[date2][dir].caption}</Text> : null}
                         </View>
-                        : <View style={{...styles.emptyPic}}>
+                        : <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center'}}>
                         <EcoSnapEmptyPic/>
                         </View>}
                 </ScrollView>
@@ -381,7 +381,13 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(90, 90, 90, 0.4)',
         borderRadius: 7,
         height: 159, 
-        width: 358,
+        width: 359,
+    },
+
+    captionText: {
+        color: '#ededed', 
+        fontFamily: 'Poppins-Regular', 
+        fontSize: 12,
     },
 });
 
