@@ -32,7 +32,7 @@ const Gallery = () => {
     const [newCaption1, setNewCaption1] = useState(null)
     const [newCaption2, setNewCaption2] = useState(null)
     const { projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations, selectedCoord, date1, setDate1, date2, setDate2, curStation, setLeaving} = useGlobalState()
-    const { stationID, setStationID, projectID} = useUniversalState()
+    const { stationID, setStationID, projectID, deviceWidth, deviceHeight} = useUniversalState()
 
     const dirMap = [
         {label: "North", value: "N"},
@@ -231,13 +231,13 @@ const Gallery = () => {
                 </View>
             </View>
             {!editing ? <View style={{...gridArea(844, 9, [118, 1, 142, 8]), flexDirection: 'row', justifyContent: "flex-end", zIndex: 99}}>
-                <View style={{width: '100%', justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center', paddingLeft: 40}}>
+                <View style={{width: '100%', justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center', paddingLeft: 39}}>
                     <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setPhotoStationDropdown(true)}>
                         <View style={{marginRight: 8}}>
                             <EcoSnapDropDownPin />
                         </View>
                         <Text style={{...styles.subheaderText}}>{stationData.filter(station => station.stationID === stationID)[0].stationName}</Text>
-                        <View style={{marginLeft: 18}}>  
+                        <View style={{marginLeft: 22}}>  
                             <EcoSnapDropDownArrow />
                         </View>
                     </TouchableOpacity>
@@ -269,10 +269,10 @@ const Gallery = () => {
                         </TouchableOpacity>
                         {curStation !== undefined && Object.keys(curStation.stationData).length && date1 
                         ? <View>
-                            <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date1][dir].fileData}} />
+                            <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: curStation.stationData[date1][dir].fileData}} />
                             {curStation.stationData[date1][dir].caption.length ? <Text style={{...styles.captionText}}>{curStation.stationData[date1][dir].caption}</Text> : null}
                         </View>
-                        : <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center'}}>
+                        : <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
                             <EcoSnapEmptyPic/>
                         </View>}
                         <View style={{...styles.line, marginTop: 24, marginBottom: 24}}></View>
@@ -286,10 +286,10 @@ const Gallery = () => {
                         </View>
                         {curStation !== undefined && Object.keys(curStation.stationData).length && date2 
                         ? <View>
-                            <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date2][dir].fileData}} />
+                            <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: curStation.stationData[date2][dir].fileData}} />
                             {curStation.stationData[date2][dir].caption.length ? <Text style={{...styles.captionText}}>{curStation.stationData[date2][dir].caption}</Text> : null}
                         </View>
-                        : <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center'}}>
+                        : <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
                         <EcoSnapEmptyPic/>
                         </View>}
                 </ScrollView>
@@ -380,8 +380,7 @@ const styles = StyleSheet.create({
     emptyPic: {
         backgroundColor: 'rgba(90, 90, 90, 0.4)',
         borderRadius: 7,
-        height: 159, 
-        width: 359,
+        height: 159,
     },
 
     captionText: {
