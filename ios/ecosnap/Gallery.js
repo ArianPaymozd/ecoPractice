@@ -34,6 +34,17 @@ const Gallery = () => {
     const { projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations, selectedCoord, date1, setDate1, date2, setDate2, curStation, setLeaving} = useGlobalState()
     const { stationID, setStationID, projectID } = useUniversalState()
 
+    const dirMap = [
+        {label: "North", value: "N"},
+        {label: "Northeast", value: "NE"},
+        {label: "East", value: "E"},
+        {label: "Southeast", value: "SE"},
+        {label: "South", value: "S"},
+        {label: "Southwest", value: "SW"},
+        {label: "West", value: "W"},
+        {label: "Northwest", value: "NW"}
+    ]
+
     REACT_APP_BUCKET="photostationapp"
     REACT_APP_REGION="us-west-1"
     REACT_APP_ACCESS_KEY_ID="AKIAR7SMBABK7YSCLHUX"
@@ -220,7 +231,7 @@ const Gallery = () => {
                 </View>
             </View>
             {!editing ? <View style={{...gridArea(844, 9, [118, 1, 142, 8]), flexDirection: 'row', justifyContent: "flex-end", zIndex: 99}}>
-                <View style={{width: 319, justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center'}}>
+                <View style={{width: '100%', justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center', paddingLeft: 40}}>
                     <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setPhotoStationDropdown(true)}>
                         <View style={{marginRight: 8}}>
                             <EcoSnapDropDownPin />
@@ -238,11 +249,10 @@ const Gallery = () => {
                 </View>
             </View> : null}
             {!editing? <View style={{...gridArea(844, 9, [158, 1, 159, 8]), ...styles.line}}></View> : <View style={{...gridArea(844, 9, [126, 1, 127, 8])}}></View>}
-            <Button title="edit" onPress={() => setEditing(false)} />
             <View style={!editing ? {...gridArea(844, 9, [183, 1, 212, 8]), zIndex: 9} : {...gridArea(844, 9, [150, 1, 300, 8]), zIndex: 9}}>
                 {/* <Button title="show favorites" onPress={() => setShowFavorites(prev => !prev)} /> */}
                 <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setDirectionDropdown(true)}>
-                    <Text style={{...styles.directionText}}>{dir}</Text>
+                    <Text style={{...styles.directionText}}>{dirMap.filter(i => i.value === dir)[0].label}</Text>
                     <View style={{marginLeft: 10}}>  
                         <EcoSnapDropDownArrow />
                     </View>
@@ -251,8 +261,6 @@ const Gallery = () => {
             <View style={!editing ? {...gridArea(844, 9, [248, 1, 844, 8])} : {...gridArea(844, 9, [225, 1, 844, 8])}}> 
                 {!editing 
                 ? <ScrollView>
-                    {Object.keys(curStation.stationData).length 
-                    ? <> 
                         <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setDropdown1(true)}>
                             {date1 ? <Text style={{...styles.dateText}}>{date1}</Text> : <Text style={{...styles.emptyDateText}}>Empty Date</Text>}
                             <View style={{marginLeft: 10}}>  
@@ -260,10 +268,13 @@ const Gallery = () => {
                             </View>
                         </TouchableOpacity>
                         {curStation !== undefined && Object.keys(curStation.stationData).length && date1 
-                        ? <Image style={{height: 159, width: 358, borderRadius: 7, marginTop: 12}} source={{uri: curStation.stationData[date1][dir].fileData}} /> 
+                        ? <View>
+                            <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date1][dir].fileData}} />
+                            <Text>{curStation.stationData[date1][dir].caption}</Text>
+                        </View>
                         : <View style={{...styles.emptyPic}}>
                             <EcoSnapEmptyPic/>
-                            </View>}
+                        </View>}
                         <View style={{...styles.line, marginTop: 24}}></View>
                         <View style={{marginTop: 24}}>
                             <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setDropdown2(true)}>
@@ -272,20 +283,15 @@ const Gallery = () => {
                                     <EcoSnapDropDownArrow />
                                 </View>
                             </TouchableOpacity>
-                            {curStation !== undefined && Object.keys(curStation.stationData).length && date2 
-                            ? <Image style={{height: 159, width: 358, borderRadius: 7, marginTop: 12}} source={{uri: curStation.stationData[date2][dir].fileData}} /> 
-                            : <View style={{...styles.emptyPic}}>
-                                <EcoSnapEmptyPic/>
-                                </View>}
                         </View>
                         {curStation !== undefined && Object.keys(curStation.stationData).length && date2 
                         ? <View>
                             <Image style={{height: 159, width: 358, borderRadius: 7}} source={{uri: curStation.stationData[date2][dir].fileData}} />
                             <Text>{curStation.stationData[date2][dir].caption}</Text>
                         </View>
-                        : null}
-                    </> 
-                    : null}
+                        : <View style={{...styles.emptyPic}}>
+                        <EcoSnapEmptyPic/>
+                        </View>}
                 </ScrollView>
                 : <ScrollView>
                     <View style={{height:750}}>
@@ -330,7 +336,7 @@ const Gallery = () => {
         {dropdown1 ? <Picker set={setDate1} items={dateDropdown} toggler={setDropdown1} name="Change Date" /> : null}
         {dropdown2 ? <Picker set={setDate2} items={dateDropdown} toggler={setDropdown2} name="Change Date" /> : null}
         {photoStationDropdown ? <Picker set={setStationID} items={stationData.map((station) => { return {label: station.stationName, value: station.stationID}})} toggler={setPhotoStationDropdown} name="Change Photo Station" /> : null}
-        {directionDropdown ? <Picker set={setDir} items={[{label: "North", value: "N"}, {label: "Northeast", value: "NE"}, {label: "East", value: "E"}, {label: "Southeast", value: "SE"}, {label: "South", value: "S"}, {label: "Southwest", value: "SW"}, {label: "West", value: "W"}, {label: "Northwest", value: "NW"}]} toggler={setDirectionDropdown} name="Change Cardinal Direction" /> : null}
+        {directionDropdown ? <Picker set={setDir} items={dirMap} toggler={setDirectionDropdown} name="Change Cardinal Direction" /> : null}
         </>
     )
 }

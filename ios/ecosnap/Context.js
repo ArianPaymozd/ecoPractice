@@ -122,7 +122,6 @@ export function ContextProvider({ children }) {
       console.log(cur)
       setCurStation(cur)
       setDate1(Object.keys(cur.stationData)[0])
-      setDate2(Object.keys(cur.stationData)[0])
     }
     return projObj
   }
