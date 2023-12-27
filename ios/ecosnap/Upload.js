@@ -168,12 +168,12 @@ const Upload = () => {
             setDir(getDroneDirection(value.magHeading))
           }
         });
-        Location.watchPositionAsync({}, (value) => {
-          if (Math.abs(value.coords.latitude - location.latitude) > 1 || Math.abs(value.coords.longitude - location.longitude) > 1 || Math.abs(value.coords.altitude - location.altitude) > 1)
-          setLocation(value.coords)
-        });
+        // Location.watchPositionAsync({}, (value) => {
+        //   if (Math.abs(value.coords.latitude - location.latitude) > 1 || Math.abs(value.coords.longitude - location.longitude) > 1 || Math.abs(value.coords.altitude - location.altitude) > 1)
+        //   setLocation(value.coords)
+        // });
       }
-    })
+    }, [uploadState, cameraState])
 
     const stationObjectRef = useRef({})
     const imageObjectRef = useRef({
@@ -690,7 +690,12 @@ const Upload = () => {
       //   const day = dateA.substring(8, 10);
       //   return `${year}-${month}-${day}`;
       // };
-      const date = JSON.stringify(manualDate).substring(1,11)
+      const dateA = new Date()
+      const year = dateA.getFullYear();
+      const month = dateA.getMonth();
+      const day = dateA.getDate();
+      const date = uploadState !== "camera" ? JSON.stringify(manualDate).substring(1,11) : `${year}-${month + 1 < 10 ? 0 : ""}${month + 1}-${day < 10 ? 0 : ""}${day}`
+
   
       const tempObject = {
         fileData: file,

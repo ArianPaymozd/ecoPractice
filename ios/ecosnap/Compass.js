@@ -36,7 +36,7 @@ const Compass = ({bearing, dir}) => {
                     
                     ^s()}
             </View> */}
-            <View style={{width: "100%", display: "flex", flexDirection: "row", alignItems: "center", position: "absolute", left: bearing - 585 }}>
+            <View style={{width: "100%", display: "flex", flexDirection: "row", alignItems: "center", position: "absolute", transform: [{translateX: bearing - 585}] }}>
                 {/* {renderTicks()} */}
                 {/* {renderTicks()}
                 {renderTicks()} */}
