@@ -31,7 +31,7 @@ const Gallery = () => {
     const [newImage2, setNewImage2] = useState(null)
     const [newCaption1, setNewCaption1] = useState(null)
     const [newCaption2, setNewCaption2] = useState(null)
-    const { projectName, setSelectingCoord, setFeatureCollection, setStationData, stationData, getStations, selectedCoord, date1, setDate1, date2, setDate2, curStation, setLeaving} = useGlobalState()
+    const { projectName, setSelectingCoord, setFeatureCollection, setShowMainNav, setStationData, stationData, getStations, selectedCoord, date1, setDate1, date2, setDate2, curStation, setLeaving} = useGlobalState()
     const { stationID, setStationID, projectID, deviceWidth, deviceHeight} = useUniversalState()
 
     const dirMap = [
@@ -79,10 +79,35 @@ const Gallery = () => {
     const startEditing = () => {
         setEditing(true)
         setNewStationName(curStation.stationName)
-        setNewCaption1(curStation.stationData[date1][dir].caption)
-        setNewImage1(curStation.stationData[date1][dir].fileData)
-        setNewCaption2(curStation.stationData[date2][dir].caption)
-        setNewImage2(curStation.stationData[date2][dir].fileData)
+        
+        if (Object.keys(curStation.stationData).length && date1 && date1.length && curStation.stationData[date1][dir]) {
+            setNewImage1(curStation.stationData[date1][dir].fileData)
+            
+            if (curStation.stationData[date1][dir].caption !== undefined) {
+                setNewCaption1(curStation.stationData[date1][dir].caption)
+            }
+        }
+
+        if (Object.keys(curStation.stationData).length && date2 && date2.length && curStation.stationData[date2][dir]) {
+            setNewImage2(curStation.stationData[date2][dir].fileData)
+            
+            if (curStation.stationData[date2][dir].caption !== undefined) {
+                setNewCaption2(curStation.stationData[date2][dir].caption)
+            }
+        }
+
+        setShowMainNav(false);
+
+
+        // setNewCaption1(curStation.stationData[date1][dir].caption)
+        // setNewImage1(curStation.stationData[date1][dir].fileData)
+        // setNewCaption2(curStation.stationData[date2][dir].caption)
+        // setNewImage2(curStation.stationData[date2][dir].fileData)
+    }
+
+    const stopEditing = () => {
+        setEditing(false)
+        setShowMainNav(true)
     }
 
 
@@ -224,7 +249,7 @@ const Gallery = () => {
                             onChangeText={setNewStationName} 
                             style={{...styles.headerText}} 
                         />
-                        <View style={{marginRight: 12}}>
+                        <View style={{marginLeft: 12}}>
                             <EcoSnapBluePencil />
                         </View>
                     </>}
@@ -248,8 +273,8 @@ const Gallery = () => {
                     : null}
                 </View>
             </View> : null}
-            {!editing? <View style={{...gridArea(844, 9, [158, 1, 159, 8]), ...styles.line}}></View> : <View style={{...gridArea(844, 9, [126, 1, 127, 8])}}></View>}
-            <View style={!editing ? {...gridArea(844, 9, [183, 1, 212, 8]), zIndex: 9} : {...gridArea(844, 9, [150, 1, 300, 8]), zIndex: 9}}>
+            {!editing? <View style={{...gridArea(844, 9, [158, 1, 159, 8]), ...styles.line}}></View> : <View style={{...gridArea(844, 9, [126, 1, 127, 8]), ...styles.line}}></View>}
+            <View style={!editing ? {...gridArea(844, 9, [183, 1, 212, 8]), zIndex: 9, width: 'fit-content', borderColor: 'white', borderWidth: 1} : {...gridArea(844, 9, [150, 1, 300, 8]), zIndex: 9, width: 'fit-content'}}>
                 {/* <Button title="show favorites" onPress={() => setShowFavorites(prev => !prev)} /> */}
                 <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setDirectionDropdown(true)}>
                     <Text style={{...styles.directionText}}>{dirMap.filter(i => i.value === dir)[0].label}</Text>
@@ -258,10 +283,10 @@ const Gallery = () => {
                     </View>
                 </TouchableOpacity>
             </View>
-            <View style={!editing ? {...gridArea(844, 9, [248, 1, 844, 8])} : {...gridArea(844, 9, [225, 1, 844, 8])}}> 
+            <View style={!editing ? {...gridArea(844, 9, [248, 1, 844, 8])} : {...gridArea(844, 9, [215, 1, 844, 8])}}> 
                 {!editing 
                 ? <ScrollView>
-                        <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 12}} onPress={() => setDropdown1(true)}>
+                        <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 12, width: 'fit-content', borderColor: 'white', borderWidth: 1}} onPress={() => setDropdown1(true)}>
                             {date1 ? <Text style={{...styles.dateText}}>{date1}</Text> : <Text style={{...styles.emptyDateText}}>Empty Date</Text>}
                             <View style={{marginLeft: 10}}>  
                                 <EcoSnapDropDownArrow />
@@ -277,7 +302,7 @@ const Gallery = () => {
                         </View>}
                         <View style={{...styles.line, marginTop: 24, marginBottom: 24}}></View>
                         <View style={{marginBottom: 12}}>
-                            <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setDropdown2(true)}>
+                            <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', borderColor: 'white', borderWidth: 1}} onPress={() => setDropdown2(true)}>
                                 {date2 ? <Text style={{...styles.dateText}}>{date2}</Text> : <Text style={{...styles.emptyDateText}}>Empty Date</Text>}
                                 <View style={{marginLeft: 10}}>  
                                     <EcoSnapDropDownArrow />
@@ -294,14 +319,22 @@ const Gallery = () => {
                         </View>}
                 </ScrollView>
                 : <ScrollView>
-                    <View style={{height:750}}>
-                        <View style={{width: 171}}>
-                            <TouchableOpacity onPress={() => setDropdown1(true)}>
-                                <Text style={{color: "white"}}>{date1} 🔻</Text>
-                            </TouchableOpacity>
-                        </View>
-                        <Image style={{height: 159, width: 358}} source={{uri: newImage1}} />
-                        <Button title="replace" onPress={() => handleImageSelect(1)} />
+                    <View style={{height:700}}>
+                        <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 12, borderColor: 'white', borderWidth: 1}} onPress={() => setDropdown1(true)}>
+                            <Text style={{...styles.dateText}}>{date1}</Text>
+                            <View style={{marginLeft: 10}}>
+                                <EcoSnapDropDownArrow />
+                            </View>
+                        </TouchableOpacity>
+                        {newImage1 && newImage1 !== undefined ? <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: newImage1}}/> : 
+                        <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
+                            <EcoSnapEmptyPic/>
+                        </View>}
+                        {newImage1 && newImage1 !== undefined ?
+                            <TouchableOpacity style={{borderColor: 'white', borderWidth: 1}} onPress={() => handleImageSelect(1)}>
+                                <Text style={{justifyContent: 'flex-end', ...styles.replaceText}}>Replace</Text>
+                            </TouchableOpacity> : null}
+                        {/* <Button title="replace" onPress={() => handleImageSelect(1)} /> */}
                         <TextInput 
                             placeholder='Add caption (optional)' 
                             value={newCaption1} 
@@ -315,8 +348,10 @@ const Gallery = () => {
                                 <Text style={{color: "white"}}>{date2} 🔻</Text>
                             </TouchableOpacity>
                         </View>
-                        <Image style={{height: 159, width: 358}} source={{uri: newImage2}} />
-                        <Button title="replace" onPress={() => handleImageSelect(2)} />
+                        {newImage2 && newImage2 !== undefined ? <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: newImage2}} /> : <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
+                            <EcoSnapEmptyPic/>
+                            </View>}
+                        <Button title="replace" onPress={() => handleImageSelect(2)} /> 
                         <TextInput 
                             placeholder='Add caption (optional)' 
                             value={newCaption2} 
@@ -327,7 +362,7 @@ const Gallery = () => {
                         />
                         <View>
                             <Button title="Save" onPress={() => handleSave()} />
-                            <Button title='Cancel' onPress={() => setEditing(false)} />
+                            <Button title='Cancel' onPress={() => stopEditing()} />
                         </View>
                     </View>
                 </ScrollView>}
@@ -387,6 +422,31 @@ const styles = StyleSheet.create({
         color: '#ededed', 
         fontFamily: 'Poppins-Regular', 
         fontSize: 12,
+    },
+
+    grayButton: {
+        backgroundColor: '#3f3f3f', 
+        borderRadius:99,
+        height: 48,
+    },
+
+    blueButton: {
+        backgroundColor: '#76B1CC', 
+        borderRadius:99,
+        height: 48,
+    },
+
+    replaceText: {
+        fontSize: 14, 
+        fontFamily: 'Poppins-SemiBold', 
+        color: '#93ddff'
+    }, 
+
+    captionBox: {
+        borderColor: 'rgba(204, 204, 204, 0.55)', 
+        borderWidth: 0.5,
+        backgroundColor: '#2a2a2a', 
+        borderRadius: 9,
     },
 });
 
