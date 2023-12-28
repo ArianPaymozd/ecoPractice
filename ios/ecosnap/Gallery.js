@@ -232,9 +232,9 @@ const Gallery = () => {
 
     return (
         <>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "#222222"}}>
-            <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
-                <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 68}}>
+        <KeyboardAvoidingView behavior={'height'} style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "#222222"}}>
+            <View style={{...gridArea(844, 9, [68, 1, 110, 8])}}>
+                <View style={{flexDirection: 'row', alignItems: 'center'}}>
                     {!editing 
                     ? <>
                         <TouchableOpacity onPress={() => setLeaving(true)} style={{width: 39}}>
@@ -312,7 +312,7 @@ const Gallery = () => {
                         {curStation !== undefined && Object.keys(curStation.stationData).length && date2 
                         ? <View>
                             <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: curStation.stationData[date2][dir].fileData}} />
-                            {curStation.stationData[date2][dir].caption.length ? <Text style={{...styles.captionText}}>{curStation.stationData[date2][dir].caption}</Text> : null}
+                            {curStation.stationData[date2][dir].caption ? <Text style={{...styles.captionText}}>{curStation.stationData[date2][dir].caption}</Text> : null}
                         </View>
                         : <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
                         <EcoSnapEmptyPic/>

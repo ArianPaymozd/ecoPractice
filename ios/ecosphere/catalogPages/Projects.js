@@ -183,11 +183,32 @@ const Projects = () => {
               return 0
             })
             break;
+          case "favorite": 
+          await newList.sort((a, b) => {
+            if (!a.projectName) a.projectName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+            if (!b.projectName) b.projectName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+            if (a.projectName.toLowerCase() < b.projectName.toLowerCase()) {
+              if (a.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectName = "No Name"
+              if (b.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectName = "No Name"
+              return -1
+            }
+            if (a.projectName.toLowerCase() > b.projectName.toLowerCase()) {
+              if (a.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectName = "No Name"
+              if (b.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectName = "No Name"
+              return 1
+            }
+            if (a.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectName = "No Name"
+            if (b.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectName = "No Name"
+            return 0
+          })
+          break;
           default :
           return
         }
         let curValue = []
-        const newSorted = []
+        let newSorted = []
+        const favorites = []
+        const nonFavorites = []
         for (const idx in newList) {
           const sortMap = {
             "number": "projectNumber",
@@ -196,32 +217,42 @@ const Projects = () => {
             "folder": "folder"
           }
           const project = newList[idx]
-          if (sort === "name") {
-            if (!curValue.length ) {
-              curValue.push(project)
-            } else if ( newList[idx - 1] &&  project[sortMap[sort]][0] === newList[idx - 1][sortMap[sort]][0]) {
-              curValue.push(project)
-
-            } else {
-              newSorted.push(curValue)
-              curValue = [project]
-            }
+          if (sort === "favorite") {
+              if (newList[idx].favorite === true) {
+                favorites.push(newList[idx])
+              } else {
+                nonFavorites.push(newList[idx])
+              }
+            newSorted = [favorites, nonFavorites]
           } else {
-            if (!curValue.length ) {
-              curValue.push(project)
-            } else if ( newList[idx - 1] &&  project[sortMap[sort]] === newList[idx - 1][sortMap[sort]]) {
-              curValue.push(project)
+            if (sort === "name") {
+              if (!curValue.length ) {
+                curValue.push(project)
+              } else if ( newList[idx - 1] &&  project[sortMap[sort]][0].toLowerCase() === newList[idx - 1][sortMap[sort]][0].toLowerCase()) {
+                curValue.push(project)
 
-            } else {
-              newSorted.push(curValue)
-              curValue = [project]
+              } else {
+                newSorted.push(curValue)
+                curValue = [project]
+              }
+            }else {
+              if (!curValue.length ) {
+                curValue.push(project)
+              } else if ( newList[idx - 1] &&  project[sortMap[sort]] === newList[idx - 1][sortMap[sort]]) {
+                curValue.push(project)
+
+              } else {
+                newSorted.push(curValue)
+                curValue = [project]
+              }
             }
           }
+          if (curValue.length) {
+            newSorted.push(curValue)
+            curValue = []
+          }
         }
-        if (curValue.length) {
-          newSorted.push(curValue)
-          curValue = []
-        }
+        console.log(newSorted)
         setSortedProjects(newSorted)
         setFiltered(newList)
         await renderProjects(newSorted, sort)
@@ -345,7 +376,8 @@ const Projects = () => {
         "number": "projectNumber",
         "client": "projectClient",
         "name": "projectName",
-        "folder": "folder"
+        "folder": "folder",
+        "favorite": "favorite"
       }
       const group = sortedProjects[idx]
       const expandable = []
@@ -361,7 +393,8 @@ const Projects = () => {
           </View>
         )
       })
-      const label = group[0][sortMap[sortState]]
+      const label = sortState === "favorite" ? group[0][sortMap[sortState]] === true ? "Favorites" : "Non-Favorites" : group[0][sortMap[sortState]]
+      console.log(label)
       result.push(
         <View  key={`${idx}label`} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12}}>
           <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? label.toUpperCase() : label}</Text>
@@ -472,6 +505,7 @@ const Projects = () => {
           {label: "Project Client", value: "client", containerStyle: {...styles.dropdownExpanded}},
           {label: "Project Number", value: "number", containerStyle: {...styles.dropdownExpanded}},
           {label: "Folder", value: "folder", containerStyle: {...styles.dropdownExpandedEnd}},
+          {label: "Favorite", value: "favorite", containerStyle: {...styles.dropdownExpandedEnd}},
         ]}
         setOpen={setOpenDropdown}
         // setValue={setSortState}

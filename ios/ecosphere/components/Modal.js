@@ -69,7 +69,7 @@ const Modal = ({ app = "ecosphere" }) => {
     const status = selected.favorite === undefined ? true : !selected.favorite
     switch (app) {
       case "ecosphere":
-        await favoriteProject(setLogo, modalProjectID, status)
+        await favoriteProject(modalProjectID, status)
         await fillProjects(setLogo, setProjects, setFiltered, setProjectID, orgCode, handleSelectedProject, userEmail, setOrgCode, setOrgs, setLicense, orgs, false)
         break;
       case "ecoscan":
