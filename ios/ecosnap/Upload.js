@@ -953,7 +953,7 @@ const Upload = () => {
       <View>
         <Text style={{color: "white"}}>{manualDate.length ? manualDate : null}</Text>
         <Button title="set date" onPress={() => setShowDatePicker(true)} />
-        <ScrollView style={{height: deviceHeight * .8 }}>
+        <ScrollView style={{height: deviceHeight * .7 }}>
           {files.length ? <Button disabled={files.length !== 8} onPress={() => handleManualUpload()} title="Upload" /> : null}
           {files.length ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
           {dirs.map(({label, value}, idx) => {

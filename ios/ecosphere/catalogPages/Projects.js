@@ -247,10 +247,10 @@ const Projects = () => {
               }
             }
           }
-          if (curValue.length) {
-            newSorted.push(curValue)
-            curValue = []
-          }
+        }
+        if (curValue.length) {
+          newSorted.push(curValue)
+          curValue = []
         }
         console.log(newSorted)
         setSortedProjects(newSorted)
@@ -368,52 +368,51 @@ const Projects = () => {
     }
 
 
-  const renderProjects = async (sortedProjects, sortState) => {
-    let result = []
-    let expantions = {}
-    for (const idx in sortedProjects) {
-      const sortMap = {
-        "number": "projectNumber",
-        "client": "projectClient",
-        "name": "projectName",
-        "folder": "folder",
-        "favorite": "favorite"
-      }
-      const group = sortedProjects[idx]
-      const expandable = []
-      const projectHeight = listView ? 120 : 154
-      const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 28
-      const projectVerticalMargin = listView ? 8 : 10
-      const projectTotalVerticalMargin = projectVerticalMargin * 2
 
-      group.forEach((project, idx) => {
-        expandable.push(
-          <View key={project.projectID} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
-            <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
+    const renderProjects = async (sortedProjects, sortState) => {
+      let result = []
+      let expantions = {}
+      for (const idx in sortedProjects) {
+        const sortMap = {
+          "number": "projectNumber",
+          "client": "projectClient",
+          "name": "projectName",
+          "folder": "folder",
+          "favorite": "favorite"
+        }
+        const group = sortedProjects[idx]
+        const expandable = []
+        const projectHeight = listView ? 120 : 154
+        const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 28
+        const projectVerticalMargin = listView ? 8 : 10
+        const projectTotalVerticalMargin = projectVerticalMargin * 2
+  
+        group.forEach((project, idx) => {
+          expandable.push(
+            <View key={project.projectID} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
+              <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
+            </View>
+          )
+        })
+        const label = sortState === "favorite" ? group[0][sortMap[sortState]] === true ? "Favorites" : "Non-Favorites" : group[0][sortMap[sortState]]
+        result.push(
+          <View  key={`${idx}label`} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12}}>
+            <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? label.toUpperCase()[0] : label}</Text>
+            {expandable.length > 10 ? <Button onPress={() => {
+              setExpantionMap(prev => ({
+                ...prev,
+                [label]: prev[label] === true ? false : true
+              }));
+              setFiltered(expantionMap[label] ? projects : filtered.filter(project => project[sortMap[sortState]] === label))
+            }} title={expantionMap[label] === true ? "View Less" : "View All"} /> : null}
           </View>
         )
-      })
-      const label = sortState === "favorite" ? group[0][sortMap[sortState]] === true ? "Favorites" : "Non-Favorites" : group[0][sortMap[sortState]]
-      console.log(label)
-      result.push(
-        <View  key={`${idx}label`} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12}}>
-          <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? label.toUpperCase() : label}</Text>
-          {expandable.length > 10 ? <Button onPress={() => {
-            setExpantionMap(prev => ({
-              ...prev,
-              [label]: prev[label] === true ? false : true
-            }));
-            setFiltered(expantionMap[label] ? projects : filtered.filter(project => project[sortMap[sortState]] === label))
-          }} title={expantionMap[label] === true ? "View Less" : "View All"} /> : null}
-        </View>
-      )
-      console.log(expandable.length)
-      const expandedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * expandable.length  : (projectHeight + projectTotalVerticalMargin) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1)
-      const collapsedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * 10  : (projectHeight + projectTotalVerticalMargin) * 5
-      result.push(<View key={result.length} style={{ overflow: "hidden", marginBottom: 28, height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight, flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>{expandable}</View>)
+        const expandedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * expandable.length  : (projectHeight + projectTotalVerticalMargin) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1)
+        const collapsedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * 10  : (projectHeight + projectTotalVerticalMargin) * 5
+        result.push(<View key={result.length} style={{ overflow: "hidden", marginBottom: 28, height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight, flexWrap: "wrap", flexDirection: "row", justifyContent: expandable.length > 1 ? 'space-evenly' : 'flex-start', paddingLeft: expandable.length > 1 ? 0 : 5}}>{expandable}</View>)
+      }
+      setRenderedProjects(result)
     }
-    setRenderedProjects(result)
-  }
 
 
   const renderAAs = () => {
