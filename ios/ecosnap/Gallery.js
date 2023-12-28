@@ -384,11 +384,11 @@ const Gallery = () => {
                     </Pressable>
                 </ScrollView>}
                 {editing ?                         
-                    <View style={{flexDirection: 'row'}}>
-                        <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -16, alignItems: 'center', justifyContent: 'center'}} onPress={() => stopEditing()}>
+                    <View style={{flexDirection: 'row', justifyContent: 'space-between', marginBottom: 40}}>
+                        <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => stopEditing()}>
                             <Text style={{...styles.buttonText}}>Cancel</Text>
                         </TouchableOpacity>
-                        <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -16, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleSave()}>
+                        <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleSave()}>
                             <Text style={{...styles.buttonText, color: '#818181'}}>Save</Text>
                         </TouchableOpacity>
                         {/* // <Button title="Save" onPress={() => handleSave()} />
