@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useGlobalState } from "./Context"
-import { Button, Image, View, Text, TouchableOpacity, ScrollView, StyleSheet, TextInput, KeyboardAvoidingView, Platform } from "react-native"
+import { Button, Image, View, Text, TouchableOpacity, ScrollView, StyleSheet, TextInput, KeyboardAvoidingView, Platform, Pressable } from "react-native"
 import DropDownPicker from "react-native-dropdown-picker"
 import { gridArea } from "./layoutHelpers"
 import { useUniversalState } from "../Context";
@@ -283,9 +283,10 @@ const Gallery = () => {
                     </View>
                 </TouchableOpacity>
             </View>
-            <View style={!editing ? {...gridArea(844, 9, [248, 1, 844, 8])} : {...gridArea(844, 9, [215, 1, 844, 8])}}> 
+            <View style={!editing ? {...gridArea(844, 9, [248, 1, 844, 8])} : {...gridArea(844, 9, [215, 1, 844, 8]), zIndex: 100}}> 
                 {!editing 
                 ? <ScrollView>
+                    <Pressable>
                         <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginBottom: 12}} onPress={() => setDropdown1(true)}>
                             {date1 ? <Text style={{...styles.dateText}}>{date1}</Text> : <Text style={{...styles.emptyDateText}}>Empty Date</Text>}
                             <View style={{marginLeft: 10}}>  
@@ -317,9 +318,10 @@ const Gallery = () => {
                         : <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
                         <EcoSnapEmptyPic/>
                         </View>}
+                        </Pressable>
                 </ScrollView>
                 : <ScrollView>
-                    <View style={{height:700}}>
+                    <Pressable style={{height:700}}>
                         <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 12, alignSelf: 'flex-start'}} onPress={() => setDropdown1(true)}>
                             {date1 ? <Text style={{...styles.dateText}}>{date1}</Text> : <Text style={{...styles.emptyDateText}}>Select a Date</Text>}
                             <View style={{marginLeft: 10}}>
@@ -368,7 +370,7 @@ const Gallery = () => {
                             <Button title="Save" onPress={() => handleSave()} />
                             <Button title='Cancel' onPress={() => stopEditing()} />
                         </View>
-                    </View>
+                    </Pressable>
                 </ScrollView>}
             </View>
         </KeyboardAvoidingView>

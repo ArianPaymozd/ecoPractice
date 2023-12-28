@@ -3,7 +3,7 @@ import MapView, { Marker } from "react-native-maps"
 import { useUniversalState } from '../Context';
 import { useGlobalState } from './Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Button, Image, ScrollView, Text, View } from 'react-native';
+import { Button, Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import GreyPin from "./pin-grey.svg"
 import RedPin from "./pin-red.svg"
 import {gridArea} from "./layoutHelpers"
@@ -11,7 +11,7 @@ REACT_APP_ECOSNAP_PROXY="https://ecoanalytics.org/ecosnap/api"
 
 
 const MapComponent = (props) => {
-  const {curStation, setStationData, stationData, getStations, setLeaving, setOmnibarSelectionState, setCurStation, setUploadProjectID} = useGlobalState()
+  const {curStation, setStationData, stationData, getStations, setLeaving, setOmnibarSelectionState, setCurStation, setUploadProjectID, setShowMainNav} = useGlobalState()
   const {deviceHeight, deviceWidth, setStationID} = useUniversalState()
   const [initialLocation, setInitialLocation] = useState([])
   const [showFavorites, setShowFavorites] = useState(false)
@@ -67,6 +67,7 @@ const MapComponent = (props) => {
     setUploadProjectID(station.stationID)
     setRelocating(false);
     setShowSelectionPopUp(false)
+    setShowMainNav(false)
   }
 
 
@@ -77,6 +78,8 @@ const MapComponent = (props) => {
     setUploadProjectID("")
     setRelocating(false);
     setShowSelectionPopUp(false)
+    setMoved(false)
+    setShowMainNav(true)
   }
 
   const goToGallery = async () => {
@@ -103,7 +106,7 @@ const MapComponent = (props) => {
     <>
       <MapView
         ref={ref => mapRef.current = ref}
-        onLongPress={() => {setShowSelectionPopUp(false); setNewLocation([]); setSelectedStation(null); setStationID(""); setMoved(false)}}
+        onLongPress={() => {deselectMarker(); setMoved(false)}}
         style={{height: deviceHeight, width: deviceWidth}}
         onRegionChangeComplete={(region) => {
           if (initialLocation.length) return
@@ -148,7 +151,7 @@ const MapComponent = (props) => {
           if ((!selectedStation && idx !== 0 && !relocating) || (selectedStation && selectedStation.stationID !== station.stationID)) return
           if (selectedStation && selectedStation.stationID !== station.stationID && relocating && selectedStation.unplaced) return
           return <Marker
-            onPress={() => {setShowSelectionPopUp(true)}}
+            onPress={() => {setShowSelectionPopUp(true); setShowMainNav(false)}}
             onSelect={() => null}
             // onDeselect={() => {setShowSelectionPopUp(false); setNewLocation([]); setSelectedStation(null); setStationID(""); setMoved(false)}}
             onDrag={(e) => {setNewLocation([e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude])}}
@@ -179,39 +182,35 @@ const MapComponent = (props) => {
       </MapView>
       <View style={{...gridArea(844, 9, [0, 0, 150, 9]), backgroundColor: "black", flexDirection: 'row', alignItems: "center", justifyContent: "space-between"}}>
           <View style={{flexDirection: 'row', alignItems: "space-between"}}>
-            {!selectedStation ? <Button onPress={() => {setLeaving(true)}} title="leave" /> : <Button title="deselect" onPress={() => {deselectMarker()}} />}
-            <Text style={{color: "white"}}>Map</Text>
+            {!selectedStation ? <TouchableOpacity onPress={() => {setLeaving(true)}}><Text style={{color: "white"}}>Leave</Text></TouchableOpacity> : <TouchableOpacity onPress={() => {deselectMarker()}} ><Text style={{color: "white"}}>Deselect</Text></TouchableOpacity>}
+            <Text style={{color: "white", fontSize: 40, fontWeight: "bold"}}>Map</Text>
           </View>
-          <Button title="show favorites" onPress={() => setShowFavorites(prev => !prev)} />
+          {moved ? <TouchableOpacity onPress={() => relocateStation(selectedStation.stationID)} ><Text style={{color: "white"}}>Save</Text></TouchableOpacity> : null}
       </View>
       {selectedStation 
-        ? <View style={{...gridArea(844, 9, [185, 7, 700, 9]), alignItems: "center", justifyContent: "space-between"}}>
-            <View>
-              <Button onPress={() => setRelocating(prev => !prev)} title={relocating ? "relocating" : "relocate"} />
-              <Button onPress={() => {goToGallery()}} title="photos" />
-            </View>
-              <Button onPress={() => zoomToStations()} title="center" />
+        ? <View style={{...gridArea(844, 9, [650, 7, 700, 9]), alignItems: "center", justifyContent: "space-between"}}>
+              <TouchableOpacity onPress={() => zoomToStations()}><Text>Center</Text></TouchableOpacity>
         </View>
         : null
       }
       {newLocation.length
-      ? <View style={{...gridArea(844, 9, [200, 3, 215, 6]), backgroundColor: "gray", justifyContent: "center", alignItems: "center"}}>
+      ? <View style={{...gridArea(844, 9, [200, 3, 230, 6]), backgroundColor: "gray", justifyContent: "center", alignItems: "center"}}>
+        <Text>(Optional: Drag and drop pin)</Text>
         <Text style={{color: "white"}}>{Math.abs(newLocation[1]).toFixed(4)}{newLocation[1] >= 0 ? "N" : "S"} {Math.abs(newLocation[0]).toFixed(4)}{newLocation[0] >= 0 ? "E" : "W"}</Text>
       </View>
       : null}
       {moved
         ? <View style={{...gridArea(844, 9, [700, 0, 770, 9]), flexDirection: "row", justifyContent: "center", alignItems: "center"}}>
-            <Button onPress={() => {setStationData(stationData.map(movedStation => {
+            <TouchableOpacity onPress={() => {setStationData(stationData.map(movedStation => {
                 if (movedStation.stationID === selectedStation.stationID) movedStation.coordinates = oldLocation
                 return movedStation
-              })); setMoved(false)}} title="Cancel" />
-            <Button onPress={() => relocateStation(selectedStation.stationID)} title="Confirm" />
+              })); setMoved(false)}}><Text>Cancel</Text></TouchableOpacity>
         </View>
         : null
       }
       {showSelectionPopUp
-        ? <View style={{...gridArea(844, 9, [600, 0, 770, 9]), backgroundColor: "gray", justifyContent: "center", alignItems: "center"}}>
-          <Button onPress={() => setShowSelectionPopUp(false)} title="back" />
+        ? <View style={{...gridArea(844, 9, [600, 0, 844, 9]), backgroundColor: "gray", justifyContent: "center", alignItems: "center"}}>
+          <TouchableOpacity onPress={() => {setShowSelectionPopUp(false); setShowMainNav(true)}} ><Text>Back</Text></TouchableOpacity>
           <Text>Location Needed ({unplaced.length})</Text>
           <ScrollView>
           {unplaced.map((station, idx) => {
@@ -223,7 +222,7 @@ const MapComponent = (props) => {
                 <View>
                   <Text>{station.stationName}</Text>
                   <Text>Location Required</Text>
-                  <Button onPress={() => selectMarker(station)} title="select" />
+                  <TouchableOpacity onPress={() => selectMarker(station)}><Text>Select</Text></TouchableOpacity>
                 </View>
               </View>
             )
