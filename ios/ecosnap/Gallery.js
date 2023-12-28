@@ -274,7 +274,7 @@ const Gallery = () => {
                 </View>
             </View> : null}
             {!editing? <View style={{...gridArea(844, 9, [158, 1, 159, 8]), ...styles.line}}></View> : <View style={{...gridArea(844, 9, [126, 1, 127, 8]), ...styles.line}}></View>}
-            <View style={!editing ? {...gridArea(844, 9, [183, 1, 212, 8]), zIndex: 9, width: 'fit-content', borderColor: 'white', borderWidth: 1} : {...gridArea(844, 9, [150, 1, 300, 8]), zIndex: 9, width: 'fit-content'}}>
+            <View style={!editing ? {...gridArea(844, 9, [183, 1, 212, 8]), zIndex: 9, width: 'fit-content'} : {...gridArea(844, 9, [150, 1, 300, 8]), zIndex: 9, width: 'fit-content'}}>
                 {/* <Button title="show favorites" onPress={() => setShowFavorites(prev => !prev)} /> */}
                 <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => setDirectionDropdown(true)}>
                     <Text style={{...styles.directionText}}>{dirMap.filter(i => i.value === dir)[0].label}</Text>
@@ -286,7 +286,7 @@ const Gallery = () => {
             <View style={!editing ? {...gridArea(844, 9, [248, 1, 844, 8])} : {...gridArea(844, 9, [215, 1, 844, 8])}}> 
                 {!editing 
                 ? <ScrollView>
-                        <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 12, width: 'fit-content', borderColor: 'white', borderWidth: 1}} onPress={() => setDropdown1(true)}>
+                        <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginBottom: 12}} onPress={() => setDropdown1(true)}>
                             {date1 ? <Text style={{...styles.dateText}}>{date1}</Text> : <Text style={{...styles.emptyDateText}}>Empty Date</Text>}
                             <View style={{marginLeft: 10}}>  
                                 <EcoSnapDropDownArrow />
@@ -302,7 +302,7 @@ const Gallery = () => {
                         </View>}
                         <View style={{...styles.line, marginTop: 24, marginBottom: 24}}></View>
                         <View style={{marginBottom: 12}}>
-                            <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', borderColor: 'white', borderWidth: 1}} onPress={() => setDropdown2(true)}>
+                            <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start'}} onPress={() => setDropdown2(true)}>
                                 {date2 ? <Text style={{...styles.dateText}}>{date2}</Text> : <Text style={{...styles.emptyDateText}}>Empty Date</Text>}
                                 <View style={{marginLeft: 10}}>  
                                     <EcoSnapDropDownArrow />
@@ -320,8 +320,8 @@ const Gallery = () => {
                 </ScrollView>
                 : <ScrollView>
                     <View style={{height:700}}>
-                        <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 12, borderColor: 'white', borderWidth: 1}} onPress={() => setDropdown1(true)}>
-                            <Text style={{...styles.dateText}}>{date1}</Text>
+                        <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 12, alignSelf: 'flex-start'}} onPress={() => setDropdown1(true)}>
+                            {date1 ? <Text style={{...styles.dateText}}>{date1}</Text> : <Text style={{...styles.emptyDateText}}>Select a Date</Text>}
                             <View style={{marginLeft: 10}}>
                                 <EcoSnapDropDownArrow />
                             </View>
@@ -331,18 +331,22 @@ const Gallery = () => {
                             <EcoSnapEmptyPic/>
                         </View>}
                         {newImage1 && newImage1 !== undefined ?
-                            <TouchableOpacity style={{borderColor: 'white', borderWidth: 1}} onPress={() => handleImageSelect(1)}>
-                                <Text style={{justifyContent: 'flex-end', ...styles.replaceText}}>Replace</Text>
+                            <TouchableOpacity style={{alignSelf: 'flex-start'}} onPress={() => handleImageSelect(1)}>
+                                <Text style={{justifyContent: 'flex-end', ...styles.replaceText, marginTop: 12}}>Replace</Text>
                             </TouchableOpacity> : null}
                         {/* <Button title="replace" onPress={() => handleImageSelect(1)} /> */}
-                        <TextInput 
-                            placeholder='Add caption (optional)' 
-                            value={newCaption1} 
-                            onChangeText={setNewCaption1} 
-                            style={{color: 'white'}} 
-                            placeholderTextColor='white'
-                            placeholderStyle={{}}
-                        />
+                        <View style={{marginTop: 28}}>
+                            <Text style={{...styles.captionHeader, marginBottom: 8}}>CAPTION</Text>
+                            <TextInput 
+                                placeholder='Add caption (optional)' 
+                                value={newCaption1} 
+                                onChangeText={setNewCaption1} 
+                                style={{...styles.captionBox}} 
+                                placeholderTextColor='#cccccc'
+                                placeholderStyle={{...styles.captionPlaceHolderText}}
+                            />
+                        </View>
+                        <View style={{paddingVertical: 32}}><View style={{...styles.line}}></View></View>
                         <View style={{width: 171, marginTop: 20}}>
                             <TouchableOpacity onPress={() => setDropdown2(true)}>
                                 <Text style={{color: "white"}}>{date2} 🔻</Text>
@@ -424,6 +428,18 @@ const styles = StyleSheet.create({
         fontSize: 12,
     },
 
+    captionPlaceHolderText: {
+        color: '#cccccc', 
+        fontFamily: 'Poppins-Italic', 
+        fontSize: 12,
+    },
+
+    captionHeader: {
+        color: '#cccccc', 
+        fontFamily: 'Poppins-SemiBold', 
+        fontSize: 11,
+    },
+
     grayButton: {
         backgroundColor: '#3f3f3f', 
         borderRadius:99,
@@ -447,6 +463,8 @@ const styles = StyleSheet.create({
         borderWidth: 0.5,
         backgroundColor: '#2a2a2a', 
         borderRadius: 9,
+        paddingVertical: 15, 
+        paddingHorizontal: 16,
     },
 });
 
