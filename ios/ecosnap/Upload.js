@@ -67,6 +67,9 @@ const Upload = () => {
       if (!uploadState.length) {
         setUploadState("auto")
       }
+      if (uploadState === "camera") {
+        setCameraState(stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates.length ? "ar" : "pam")
+      }
     }, [])
 
     useEffect(() => {
@@ -168,10 +171,10 @@ const Upload = () => {
             setDir(getDroneDirection(value.magHeading))
           }
         });
-        // Location.watchPositionAsync({}, (value) => {
-        //   if (Math.abs(value.coords.latitude - location.latitude) > 1 || Math.abs(value.coords.longitude - location.longitude) > 1 || Math.abs(value.coords.altitude - location.altitude) > 1)
-        //   setLocation(value.coords)
-        // });
+        Location.watchPositionAsync({}, (value) => {
+          if (Math.abs(value.coords.latitude - location.latitude) > 1 || Math.abs(value.coords.longitude - location.longitude) > 1 || Math.abs(value.coords.altitude - location.altitude) > 1)
+          setLocation(value.coords)
+        });
       }
     }, [uploadState, cameraState])
 
@@ -391,8 +394,8 @@ const Upload = () => {
         const latRef = file.exif.GPSLatitudeRef === "S" ? -1 : 1
         // file.exif.GPSLongitude = file.exif.GPSLongitude * longRef
         // file.exif.GPSLatitude = file.exif.GPSLatitude * latRef
-        imagesObject.geometry.coordinates[0] += file.exif.GPSLongitude* longRef
-        imagesObject.geometry.coordinates[1] += file.exif.GPSLatitude* latRef
+        imagesObject.geometry.coordinates[0] += (file.exif.GPSLongitude* longRef) / 8
+        imagesObject.geometry.coordinates[1] += (file.exif.GPSLatitude* latRef) / 8
       } catch (err) {
         console.log(err);
         setParse(false)
@@ -471,8 +474,6 @@ const Upload = () => {
       for (const file of result.assets) {
         await parseImage(file, imageObjectRef.current)
       }
-      imageObjectRef.current.geometry.coordinates[0] /= 8
-      imageObjectRef.current.geometry.coordinates[1] /= 8
       for (const file of result.assets) {
         await findDirection(file, stationObjectRef.current, imageObjectRef.current, null, null, isDrone)
       }
@@ -627,15 +628,15 @@ const Upload = () => {
         const dataJson = await data.json()
         setStationData(newStationData)
       }
-        await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
-          method: "POST",
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          },
-          body: JSON.stringify({
-            coordinates: imageObject.geometry.coordinates,
-            stationID: stationID,
+      await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
+        method: "POST",
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({
+          coordinates: imageObject.geometry.coordinates,
+          stationID: uploadProjectID,
         }),
       })
       await getStations()
@@ -696,7 +697,7 @@ const Upload = () => {
       const day = dateA.getDate();
       const date = uploadState !== "camera" ? JSON.stringify(manualDate).substring(1,11) : `${year}-${month + 1 < 10 ? 0 : ""}${month + 1}-${day < 10 ? 0 : ""}${day}`
 
-  
+      console.log(imageObject.geometry.coordinates)
       const tempObject = {
         fileData: file,
         createdAt: date,
@@ -846,7 +847,7 @@ const Upload = () => {
             ...stationData[stationID]
           }
         ]
-        const data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
+        await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
           method: "PUT",
           headers: {
             'Content-Type': 'application/json',
@@ -859,8 +860,20 @@ const Upload = () => {
             images: imageArray
           }),
         })
-        const dataJson = await data.json()
-        setStationData(newStationData)
+        if (uploadState === "camera") {
+          await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
+            method: "POST",
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            },
+            body: JSON.stringify({
+              coordinates: imageObject.geometry.coordinates,
+              stationID: uploadProjectID,
+            }),
+          })
+        }
+        await getStations(false, uploadProjectID)
       }
       setBuffering(false)
       setOmnibarSelectionState("gallery")
@@ -988,7 +1001,7 @@ const Upload = () => {
         case "camera": 
           switch (cameraState) {
             case "ar":
-              return orientation !== "landscape" ? <ARCamera setCameraState={setCameraState}/> : null
+              return orientation !== "landscape" ? <ARCamera setCameraState={setCameraState} setUploadState={setUploadState}/> : null
             case "pam":
               return orientation === "landscape" ? <GuidedCamera setCameraState={setCameraState} upload={handleManualUpload} capturedImage={files} setCapturedImage={setFiles} parse={parseManualPic} location={location} dir={getDeviceDirection()} orientation={getDeviceDirection(true)} /> : turnPage
           }

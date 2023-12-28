@@ -47,7 +47,7 @@ export default function GuidedCamera({orientation, dir, location, parse, capture
   const __takePicture = async () => {
     const photo = await camera.takePictureAsync({exif: true, additionalExif: {
       GPSLatitude: location.latitude,
-      GPSLongitude: location.logitude,
+      GPSLongitude: location.longitude,
       GPSAltitude: location.altitude,
     }})
     await parse(alignmentMap[capturedImage.length].value, true, photo)

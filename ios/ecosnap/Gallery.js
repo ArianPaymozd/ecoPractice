@@ -270,7 +270,7 @@ const Gallery = () => {
                         {curStation !== undefined && Object.keys(curStation.stationData).length && date1 
                         ? <View>
                             <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: curStation.stationData[date1][dir].fileData}} />
-                            {curStation.stationData[date1][dir].caption.length ? <Text style={{...styles.captionText}}>{curStation.stationData[date1][dir].caption}</Text> : null}
+                            {curStation.stationData[date1][dir].caption ? <Text style={{...styles.captionText}}>{curStation.stationData[date1][dir].caption}</Text> : null}
                         </View>
                         : <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
                             <EcoSnapEmptyPic/>

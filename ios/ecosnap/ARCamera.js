@@ -51,19 +51,18 @@ const transformPointToAR = (lat, long) => {
   const getUserPosition = async () => {
     let latLngQueue = []; 
     const maxObservations = 50;
-    const interval = setInterval(async () => {
-      const pos = await Location.getCurrentPositionAsync({accuracy: 6, distanceInterval: 1})
-      const coords = pos.coords;
-      latLngQueue.push({ latitude: coords.latitude, longitude: coords.longitude });
-      if (latLngQueue.length > maxObservations) {
-        latLngQueue.shift(); 
-      }
-    }, 10);
+    // const interval = setInterval(async () => {
+      const subscription = Location.watchPositionAsync({accuracy: 5, distanceInterval: 1}, (pos) => {
+        const coords = pos.coords;
+        latLngQueue.push({ latitude: coords.latitude, longitude: coords.longitude });
+        if (latLngQueue.length > maxObservations) {
+          latLngQueue.shift(); 
+        }
+      });
+    // }, 10);
 
     setTimeout(async () => {
-
-      await Location.getCurrentPositionAsync({accuracy: 6, distanceInterval: 1})
-      clearInterval(interval);
+      (await subscription).remove
 
       let latWeightedSum = 0;
       let lngWeightedSum = 0;
@@ -217,7 +216,9 @@ const transformPointToAR = (lat, long) => {
     }, [])
 
     async function onInitialized(state, reason) {
-      transformGpsToAR()
+      if (state === 2) {
+        transformGpsToAR()
+      }
       // if (state === 2) {
         // Geolocation.getCurrentPosition((pos) => {
           // const currentDeviceLat = pos.coords.latitude
@@ -238,7 +239,7 @@ const transformPointToAR = (lat, long) => {
       //   // Handle loss of tracking
       // }
   }
-    return <ViroARScene ref={navigatorRef} onTrackingInitialized={onInitialized}>
+    return <ViroARScene ref={navigatorRef} onTrackingUpdated={onInitialized}>
       <ViroImage
         source={!showCircle ? require("./red-pin-big.png") : require("./blue-circle-big.png")}
         scale={[1, 1 ,1]}
@@ -262,6 +263,7 @@ const transformPointToAR = (lat, long) => {
     /> : <View style={{height: deviceHeight, width: deviceWidth, justifyContent: "center", alignItems: "center"}}>
       <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: 30, color: '#F1F1F1'}}>Loading</Text>
     </View>}
+    <View style={{position: "absolute", top: 50, left: 50}}><Button onPress={() => props.setUploadState("auto")} title="auto" /></View>
     {showButton ? <View style={{position: "absolute", top: deviceHeight / 2, left: deviceWidth / 2}}><Button onPress={() => props.setCameraState("pam")} title="go to pam" /></View> : null}
     </>
   );
