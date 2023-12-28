@@ -11,6 +11,7 @@ import EcoLeave from './assets/icons/EcoLeave.svg';
 import EcoSnapDropDownPin from './assets/icons/EcoSnapDropDownPin.svg';
 import EcoSnapEmptyPic from './assets/icons/EcoSnapEmptyPic.svg';
 import EcoSnapBluePencil from './assets/icons/EcoSnapBluePencil.svg';
+import EcoEmptyCloud from './assets/icons/EcoEmptyCloud.svg';
 import EcoSnapDropDownArrow from './assets/icons/EcoSnapDropDownArrow.svg';
 
 import Picker from "../Picker"
@@ -328,10 +329,12 @@ const Gallery = () => {
                                 <EcoSnapDropDownArrow />
                             </View>
                         </TouchableOpacity>
-                        {newImage1 && newImage1 !== undefined ? <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: newImage1}}/> : 
-                        <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
-                            <EcoSnapEmptyPic/>
-                        </View>}
+                        <TouchableOpacity onPress={() => handleImageSelect(1)}>
+                            {newImage1 && newImage1 !== undefined ? <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: newImage1}}/> : 
+                                <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
+                                    <EcoSnapEmptyPic/>
+                                </View>}
+                        </TouchableOpacity>
                         {newImage1 && newImage1 !== undefined ?
                             <TouchableOpacity style={{alignSelf: 'flex-start'}} onPress={() => handleImageSelect(1)}>
                                 <Text style={{justifyContent: 'flex-end', ...styles.replaceText, marginTop: 12}}>Replace</Text>
@@ -349,29 +352,48 @@ const Gallery = () => {
                             />
                         </View>
                         <View style={{paddingVertical: 32}}><View style={{...styles.line}}></View></View>
-                        <View style={{width: 171, marginTop: 20}}>
-                            <TouchableOpacity onPress={() => setDropdown2(true)}>
-                                <Text style={{color: "white"}}>{date2} 🔻</Text>
+                            <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 12, alignSelf: 'flex-start'}} onPress={() => setDropdown2(true)}>
+                                {date2 ? <Text style={{...styles.dateText}}>{date2}</Text> : <Text style={{...styles.emptyDateText}}>Select a Date</Text>}
+                                <View style={{marginLeft: 10}}>
+                                    <EcoSnapDropDownArrow />
+                                </View>
                             </TouchableOpacity>
-                        </View>
-                        {newImage2 && newImage2 !== undefined ? <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: newImage2}} /> : <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
-                            <EcoSnapEmptyPic/>
-                            </View>}
-                        <Button title="replace" onPress={() => handleImageSelect(2)} /> 
-                        <TextInput 
-                            placeholder='Add caption (optional)' 
-                            value={newCaption2} 
-                            onChangeText={setNewCaption2} 
-                            style={{color: 'white'}} 
-                            placeholderTextColor='white'
-                            placeholderStyle={{}}
-                        />
-                        <View>
-                            <Button title="Save" onPress={() => handleSave()} />
-                            <Button title='Cancel' onPress={() => stopEditing()} />
+                            <TouchableOpacity onPress={() => handleImageSelect(2)}>
+                                {newImage2 && newImage2 !== undefined ? <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: newImage2}} /> : 
+                                    <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
+                                        <EcoEmptyCloud/>
+                                        <Text style={{marginTop: 20, ...styles.subheaderText, color: '#ededed'}}>Select to upload a photo</Text>
+                                    </View>}
+                            </TouchableOpacity>
+                            {newImage2 && newImage2 !== undefined ? 
+                                <TouchableOpacity onPress={() => handleImageSelect(2)}>
+                                    <Text style={{justifyContent: 'flex-end', ...styles.replaceText, marginTop: 12}}>Replace</Text>
+                                </TouchableOpacity>  : null}
+                        {/* <Button title="replace" onPress={() => handleImageSelect(2)} />  */}
+                        <View style={{marginTop: 28}}>
+                            <Text style={{...styles.captionHeader, marginBottom: 8}}>CAPTION</Text>
+                            <TextInput 
+                                placeholder='Add caption (optional)' 
+                                value={newCaption2} 
+                                onChangeText={setNewCaption2} 
+                                style={{...styles.captionBox}} 
+                                placeholderTextColor='white'
+                                placeholderStyle={{}}
+                            />
                         </View>
                     </Pressable>
                 </ScrollView>}
+                {editing ?                         
+                    <View style={{flexDirection: 'row'}}>
+                        <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -16, alignItems: 'center', justifyContent: 'center'}} onPress={() => stopEditing()}>
+                            <Text style={{...styles.buttonText}}>Cancel</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -16, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleSave()}>
+                            <Text style={{...styles.buttonText, color: '#818181'}}>Save</Text>
+                        </TouchableOpacity>
+                        {/* // <Button title="Save" onPress={() => handleSave()} />
+                        // <Button title='Cancel' onPress={() => stopEditing()} /> */}
+                    </View> : null}
             </View>
         </KeyboardAvoidingView>
         {dropdown1 ? <Picker set={setDate1} items={dateDropdown} toggler={setDropdown1} name="Change Date" /> : null}
@@ -393,6 +415,12 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-SemiBold',
         fontSize: 19, 
         color: '#ededed'
+    },
+
+    buttonText: {
+        fontFamily: 'Poppins-SemiBold', 
+        fontSize: 16, 
+        color: '#f1f1f1'
     },
     
     subheaderText: {
