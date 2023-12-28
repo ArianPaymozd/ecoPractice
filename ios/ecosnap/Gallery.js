@@ -326,10 +326,12 @@ const Gallery = () => {
                                 <EcoSnapDropDownArrow />
                             </View>
                         </TouchableOpacity>
-                        {newImage1 && newImage1 !== undefined ? <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: newImage1}}/> : 
-                        <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
-                            <EcoSnapEmptyPic/>
-                        </View>}
+                        <TouchableOpacity onPress={() => handleImageSelect(1)}>
+                            {newImage1 && newImage1 !== undefined ? <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: newImage1}}/> : 
+                                <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
+                                    <EcoSnapEmptyPic/>
+                                </View>}
+                        </TouchableOpacity>
                         {newImage1 && newImage1 !== undefined ?
                             <TouchableOpacity style={{alignSelf: 'flex-start'}} onPress={() => handleImageSelect(1)}>
                                 <Text style={{justifyContent: 'flex-end', ...styles.replaceText, marginTop: 12}}>Replace</Text>
@@ -347,11 +349,12 @@ const Gallery = () => {
                             />
                         </View>
                         <View style={{paddingVertical: 32}}><View style={{...styles.line}}></View></View>
-                        <View style={{width: 171, marginTop: 20}}>
-                            <TouchableOpacity onPress={() => setDropdown2(true)}>
-                                <Text style={{color: "white"}}>{date2} 🔻</Text>
+                            <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 12, alignSelf: 'flex-start'}} onPress={() => setDropdown2(true)}>
+                                {date2 ? <Text style={{...styles.dateText}}>{date2}</Text> : <Text style={{...styles.emptyDateText}}>Select a Date</Text>}
+                                <View style={{marginLeft: 10}}>
+                                    <EcoSnapDropDownArrow />
+                                </View>
                             </TouchableOpacity>
-                        </View>
                         {newImage2 && newImage2 !== undefined ? <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: newImage2}} /> : <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
                             <EcoSnapEmptyPic/>
                             </View>}
