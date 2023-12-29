@@ -377,8 +377,8 @@ const Gallery = () => {
                                 value={newCaption2} 
                                 onChangeText={setNewCaption2} 
                                 style={{...styles.captionBox}} 
-                                placeholderTextColor='white'
-                                placeholderStyle={{}}
+                                placeholderTextColor='#cccccc'
+                                placeholderStyle={styles.captionPlaceHolderText.fontFamily}
                             />
                         </View>
                     </Pressable>
@@ -493,6 +493,7 @@ const styles = StyleSheet.create({
         borderWidth: 0.5,
         backgroundColor: '#2a2a2a', 
         borderRadius: 9,
+        width: '99%',
         paddingVertical: 15, 
         paddingHorizontal: 16,
     },
