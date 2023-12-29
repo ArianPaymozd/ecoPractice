@@ -20,7 +20,7 @@ const Opening = (props) => {
   }
 
   return (
-    <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#222222', zIndex: 999999999999999}}>
+    <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#222222', zIndex: 4}}>
       <View style={{...gridArea(844, 9, [68, 1, 110, 8])}}>
         <TouchableOpacity onPress={() => {setLeaving(true)}}>
           <EcoLeave />
