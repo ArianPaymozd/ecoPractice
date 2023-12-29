@@ -15,7 +15,9 @@ import {fromLatLngToPoint} from 'mercator-projection';
 import { useGlobalState } from './Context';
 import distance from '@turf/distance';
 import { point } from '@turf/helpers';
+import {toMercator} from '@turf/projection'
 import { useUniversalState } from '../Context';
+import bearing from '@turf/bearing';
 
 
 
@@ -144,17 +146,46 @@ const transformPointToAR = (lat, long) => {
       const ymeters = smA * Math.log((Math.sin(latRad) + 1) / Math.cos(latRad));
       return { x: xmeters, y: ymeters };
     };
+    const getQuadrant = (a, b) => {
+      const degree = bearing(a, b)
+      switch (true) {
+        case degree >= 0 && degree <= 90:
+          return [-1, 1]
+        case degree > 90 && degree <= 180:
+          return [1, 1]
+        case degree <= -90 && degree >= -180:
+          return [1, -1]
+        case degree <= 0 && degree >=  -90:
+          return [-1, -1]
+        default:
+          console.log(degree)
+      }
+    }
 
     const transformGpsToAR = (lat, lng) => {
       // const isAndroid = Platform.OS === 'android';
       const [longObj, latObj] = stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates
       const latMobile = userPos[0];
       const longMobile = userPos[1];
+      const pointA = point([latMobile, longMobile])
+      const pointB = point([latObj, longObj])
+      const pointC = point([latMobile, longObj])
+      const pointD = point([latObj, longMobile])
+      const [yDir, xDir] = getQuadrant(pointA, pointB)
+      const xDistance = distance(pointA, pointC, {units: "kilometers"}) * 1000
+      const yDistance = distance(pointA, pointD, {units: "kilometers"}) * 1000
+      const x = xDir * xDistance
+      const y = yDir * yDistance
+      // const pinPoint = point([longObj, latObj])
+      // const pinMerc = toMercator(pinPoint)
+      // const userPoint = point([longMobile, latMobile])
+      // const userMerc = toMercator(userPoint)
 
-      const deviceObjPoint = latLongToMerc(latObj, longObj);
-      const mobilePoint = latLongToMerc(latMobile, longMobile);
-      const objDeltaY = deviceObjPoint.y - mobilePoint.y;
-      const objDeltaX = deviceObjPoint.x - mobilePoint.x;
+      // const deviceObjPoint = latLongToMerc(latObj, longObj);
+      // const mobilePoint = latLongToMerc(latMobile, longMobile);
+      // const objDeltaY = pinMerc.geometry.coordinates[1] - userMerc.geometry.coordinates[1]
+      // const objDeltaX = pinMerc.geometry.coordinates[0] - userMerc.geometry.coordinates[0]
+      // console.log(latLongToMerc(objDeltaY, objDeltaX))
 
       // if (isAndroid) {
       //   let degree      = this.state.compassHeading;
@@ -163,8 +194,9 @@ const transformPointToAR = (lat, long) => {
       //   let newObjY     = objDeltaX * Math.sin(angleRadian) + objDeltaY * Math.cos(angleRadian);
       //   return { x: newObjX, z: -newObjY };
       // }
+      console.log([x, 0, y])
 
-      setPos([objDeltaX , 0, -objDeltaY])
+      setPos([x, 0, y])
     };
 
     // const getEquatorDistance = async () => {

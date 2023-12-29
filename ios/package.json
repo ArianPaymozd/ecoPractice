@@ -20,6 +20,7 @@
     "@turf/center": "6.5.0",
     "@turf/distance": "6.5.0",
     "@turf/helpers": "6.5.0",
+    "@turf/projection": "^6.5.0",
     "@viro-community/react-viro": "^2.23.0",
     "aws-sdk": "2.1399.0",
     "exifr": "7.1.3",
