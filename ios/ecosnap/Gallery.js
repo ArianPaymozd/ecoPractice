@@ -231,6 +231,16 @@ const Gallery = () => {
         await getStations()
     }
 
+    const madeEdits = () => {
+        let res = false
+        if (newStationName !== curStation.stationName) res = true
+        if (newImage1 && newImage1 !== curStation.stationData[date1][dir].fileData) res = true
+        if (newImage2 && newImage2 !== curStation.stationData[date2][dir].fileData) res = true
+        if (newCaption1 && newCaption1 !== curStation.stationData[date1][dir].caption) res = true
+        if (newCaption2 && newCaption2 !== curStation.stationData[date2][dir].caption) res = true
+        return res
+    }
+
     return (
         <>
         <KeyboardAvoidingView behavior={'height'} style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "#222222"}}>
@@ -329,7 +339,7 @@ const Gallery = () => {
                                 <EcoSnapDropDownArrow />
                             </View>
                         </TouchableOpacity>
-                        <TouchableOpacity onPress={() => handleImageSelect(1)}>
+                        <TouchableOpacity disabled={!date1} onPress={() => handleImageSelect(1)}>
                             {newImage1 && newImage1 !== undefined ? <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: newImage1}}/> : 
                                 <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
                                     <EcoSnapEmptyPic/>
@@ -345,6 +355,7 @@ const Gallery = () => {
                             <TextInput 
                                 placeholder='Add caption (optional)' 
                                 value={newCaption1} 
+                                editable={date1}
                                 onChangeText={setNewCaption1} 
                                 style={{...styles.captionBox}} 
                                 placeholderTextColor='#cccccc'
@@ -358,7 +369,7 @@ const Gallery = () => {
                                     <EcoSnapDropDownArrow />
                                 </View>
                             </TouchableOpacity>
-                            <TouchableOpacity onPress={() => handleImageSelect(2)}>
+                            <TouchableOpacity disabled={!date2} onPress={() => handleImageSelect(2)}>
                                 {newImage2 && newImage2 !== undefined ? <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7}} source={{uri: newImage2}} /> : 
                                     <View style={{...styles.emptyPic, alignItems: 'center', justifyContent: 'center', width: deviceWidth - 32}}>
                                         <EcoEmptyCloud/>
@@ -375,6 +386,7 @@ const Gallery = () => {
                             <TextInput 
                                 placeholder='Add caption (optional)' 
                                 value={newCaption2} 
+                                editable={date2}
                                 onChangeText={setNewCaption2} 
                                 style={{...styles.captionBox}} 
                                 placeholderTextColor='white'
@@ -389,7 +401,7 @@ const Gallery = () => {
                             <Text style={{...styles.buttonText}}>Cancel</Text>
                         </TouchableOpacity>
                         <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -16, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleSave()}>
-                            <Text style={{...styles.buttonText, color: '#818181'}}>Save</Text>
+                            <Text style={{...styles.buttonText, color: madeEdits() ? "blue" : '#818181'}}>Save</Text>
                         </TouchableOpacity>
                         {/* // <Button title="Save" onPress={() => handleSave()} />
                         // <Button title='Cancel' onPress={() => stopEditing()} /> */}

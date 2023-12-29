@@ -934,7 +934,8 @@ const Upload = () => {
         </View> : <Text style={{color: "white"}}>{Object.keys(stationObjectRef.current)[0]}</Text>}
         {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
           {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
-        <ScrollView>
+        <ScrollView style={{height: deviceHeight * .7 }}>
+          <Pressable>
           {/* <Text>{JSON.stringify(Object.values(progress).length)}</Text> */}
           {dirs.map(({label, value}) => {
             if (!progress[value].image.length) return
@@ -945,6 +946,7 @@ const Upload = () => {
                 </View>
               )
           })}
+          </Pressable>
         </ScrollView>
       </View>
     )
@@ -954,28 +956,30 @@ const Upload = () => {
         <Text style={{color: "white"}}>{manualDate.length ? manualDate : null}</Text>
         <Button title="set date" onPress={() => setShowDatePicker(true)} />
         <ScrollView style={{height: deviceHeight * .7 }}>
-          {files.length ? <Button disabled={files.length !== 8} onPress={() => handleManualUpload()} title="Upload" /> : null}
-          {files.length ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
-          {dirs.map(({label, value}, idx) => {
-            return (<View key={idx} style={{marginTop: 16}}>
-              {progress[value].image.length 
-              ? <View>
-                <Image source={{ uri: progress[value].image }} style={{ width: 358, height: 159, borderRadius: 7 }} />
-                <View style={{flexDirection: "row"}}>
-                  <Text>{label}</Text>
-                  <Button title="Replace" onPress={() => parseManualPic(value)} />
-                </View>
-              </View>
-              : <TouchableOpacity onPress={() => parseManualPic(value)}>
-                <View style={styles.manualPhotoSelect}>
-                  <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>{label}</Text>
-                  <View style={{marginRight: 20}}>
-                    <EcoCirclePlus />
+          <Pressable>
+            {files.length ? <Button disabled={files.length !== 8} onPress={() => handleManualUpload()} title="Upload" /> : null}
+            {files.length ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
+            {dirs.map(({label, value}, idx) => {
+              return (<View key={idx} style={{marginTop: 16}}>
+                {progress[value].image.length 
+                ? <View>
+                  <Image source={{ uri: progress[value].image }} style={{ width: 358, height: 159, borderRadius: 7 }} />
+                  <View style={{flexDirection: "row"}}>
+                    <Text>{label}</Text>
+                    <Button title="Replace" onPress={() => parseManualPic(value)} />
                   </View>
                 </View>
-              </TouchableOpacity>}
-            </View>)
-          })}
+                : <TouchableOpacity onPress={() => parseManualPic(value)}>
+                  <View style={styles.manualPhotoSelect}>
+                    <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>{label}</Text>
+                    <View style={{marginRight: 20}}>
+                      <EcoCirclePlus />
+                    </View>
+                  </View>
+                </TouchableOpacity>}
+              </View>)
+            })}
+          </Pressable>
         </ScrollView>
         {showDatePicker 
         ? <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 1000, backgroundColor: "black"}}>
@@ -1019,13 +1023,13 @@ const Upload = () => {
             <Text style={{fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold'}}>{stationData.filter(station => station.stationID === uploadProjectID)[0].stationName}</Text>
           </View>
           <View style={{flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24}}>
-            <Pressable onPress={() => {setUploadState("camera"); clearPhotos(); stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates.length ? setCameraState("ar") : setCameraState("pam")}}>
+            <Pressable onPress={() => {setUploadState("camera"); if (uploadState !== 'camera') clearPhotos(); stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates.length ? setCameraState("ar") : setCameraState("pam")}}>
               <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Camera</Text>
             </Pressable>
-            <Pressable onPress={() => {setUploadState("auto"); clearPhotos()}}>
+            <Pressable onPress={() => {setUploadState("auto"); if (uploadState !== 'auto') clearPhotos()}}>
               <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Auto</Text>
             </Pressable>
-            <Pressable onPress={() => {setUploadState("manual"); clearPhotos()}}>
+            <Pressable onPress={() => {setUploadState("manual"); if (uploadState !== 'manual') clearPhotos()}}>
               <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Manual</Text>
             </Pressable>
           </View>
