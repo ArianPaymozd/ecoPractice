@@ -150,13 +150,13 @@ const transformPointToAR = (lat, long) => {
       const degree = bearing(a, b)
       switch (true) {
         case degree >= 0 && degree <= 90:
-          return [-1, 1]
-        case degree > 90 && degree <= 180:
           return [1, 1]
+        case degree > 90 && degree <= 180:
+          return [-1, 1]
         case degree <= -90 && degree >= -180:
-          return [1, -1]
-        case degree <= 0 && degree >=  -90:
           return [-1, -1]
+        case degree <= 0 && degree >=  -90:
+          return [1, -1]
         default:
           console.log(degree)
       }
@@ -171,11 +171,11 @@ const transformPointToAR = (lat, long) => {
       const pointB = point([latObj, longObj])
       const pointC = point([latMobile, longObj])
       const pointD = point([latObj, longMobile])
-      const [yDir, xDir] = getQuadrant(pointA, pointB)
-      const xDistance = distance(pointA, pointC, {units: "kilometers"}) * 1000
-      const yDistance = distance(pointA, pointD, {units: "kilometers"}) * 1000
+      const [xDir, zDir] = getQuadrant(pointA, pointB)
+      const xDistance = distance(pointA, pointD, {units: "kilometers"}) * 1000
+      const zDistance = distance(pointA, pointC, {units: "kilometers"}) * 1000
       const x = xDir * xDistance
-      const y = yDir * yDistance
+      const z = zDir * zDistance
       // const pinPoint = point([longObj, latObj])
       // const pinMerc = toMercator(pinPoint)
       // const userPoint = point([longMobile, latMobile])
@@ -194,9 +194,9 @@ const transformPointToAR = (lat, long) => {
       //   let newObjY     = objDeltaX * Math.sin(angleRadian) + objDeltaY * Math.cos(angleRadian);
       //   return { x: newObjX, z: -newObjY };
       // }
-      console.log([x, 0, y])
+      console.log([x, 0, z])
 
-      setPos([x, 0, y])
+      setPos([x, 0, z])
     };
 
     // const getEquatorDistance = async () => {
