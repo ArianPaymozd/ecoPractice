@@ -1061,6 +1061,7 @@ const Upload = () => {
           <View style={styles.subHeaderContainer}>
             <Text style={styles.subHeaderText}>Select a <Text style={{fontWeight: 'bold'}}>photo station</Text> to upload photos to.</Text>
           </View>
+          <View style={{marginBottom: 28}}><View style={{...styles.line}}></View></View>
           <View style={{marginBottom: 28}}>
             <TouchableOpacity>
               <Text style={{color: '#93DDFF', fontWeight: 'bold', fontSize: 15}}>New Photo Station +</Text>
@@ -1073,7 +1074,7 @@ const Upload = () => {
                 //   <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} />
                 // </View>
                 return <TouchableOpacity key={idx} onPress={() => {setUploadProjectID(station.stationID); setUploadState("auto"); setShowMainNav(false)}}>
-                  <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 51, backgroundColor: '#5A5A5A', borderRadius: 9, marginBottom: 16}}>
+                  <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 51, backgroundColor: 'rgba(90,90,90,0.4)', borderRadius: 9, marginBottom: 16}}>
                     {/* <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} /> */}
                     <Text style={{fontFamily: 'Poppins-SemiBold', color: '#F1F1F1', fontSize: 15, marginLeft: 16}}>{station.stationName}</Text>
                     <View style={{marginRight: 18}}>
@@ -1098,13 +1099,16 @@ const styles = StyleSheet.create({
   },
   subHeaderContainer: {
     flexDirection: 'row', 
-    justifyContent: 'center', 
+    marginLeft: 30,
     paddingTop: 12, 
     paddingBottom: 20, 
-    borderBottomWidth: 1,
-    borderColor: '#CCCCCC',
-    marginBottom: 28
   },
+
+  line: {
+    borderColor: '#rgba(204,204,204,0.6)',
+    borderWidth: 1,
+  }, 
+
   subHeaderText: {
     color: '#F1F1F1',
   },
