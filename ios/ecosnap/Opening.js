@@ -4,6 +4,10 @@ import { Button, Image, View, StyleSheet, Text, TouchableOpacity } from "react-n
 import EAAnimation from '../ecosphere/animations/EAAnimation';
 import { useUniversalState } from "../Context";
 
+import EcoLeave from './assets/icons/EcoLeave.svg';
+import EcoAMUpload from './assets/icons/EcoAMUpload.svg';
+import EcoCamUpload from './assets/icons/EcoCamUpload.svg';
+
 const Opening = (props) => {
   const {setLeaving, setOmnibarSelectionState, setUploadState, setSelectUploadStation, setUploadProjectID} = useGlobalState()
   const {stationID} = useUniversalState()
@@ -16,26 +20,71 @@ const Opening = (props) => {
   }
 
   return (
-    <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'black', zIndex: 999999999999999}}>
-      <View style={{...gridArea(844, 9, [70, 1, 228, 2]), borderWidth: 1, borderColor: 'white', zIndex: 9}}>
-        <Button onPress={() => {setLeaving(true)}} title="leave" />
+    <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#222222', zIndex: 999999999999999}}>
+      <View style={{...gridArea(844, 9, [68, 1, 110, 8])}}>
+        <TouchableOpacity onPress={() => {setLeaving(true)}}>
+          <EcoLeave />
+        </TouchableOpacity>
       </View>
-      <View style={{...gridArea(844, 9, [228, 3, 560, 8]), borderWidth: 1, borderColor: 'white'}}>
+      <View style={{...gridArea(844, 9, [228, 3, 338, 8])}}>
         <EAAnimation 
           width="206"
-          height="111"
-
-        />
+          height="111" />
       </View>
-      <View style={{...gridArea(844, 9, [560, 1, 653, 8]), flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'white'}}>
-        <Button onPress={() => {setPage("auto")}} title="auto" />
-        <Button onPress={() => {setPage("manual")}} title="manual" />
+      <View style={{...gridArea(844, 9, [560, 1, 649, 8]), flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 24}}>
+        <TouchableOpacity onPress={() => {setPage("auto")}} style={{alignItems: 'center'}}>
+          <View style={{...styles.grayCircle, alignItems: 'center', justifyContent: 'center'}}>
+            <EcoAMUpload/>
+          </View>
+          <Text style={{...styles.buttonText}}>Auto Upload</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => {setPage("manual")}} style={{alignItems: 'center'}}>
+          <View style={{...styles.grayCircle, alignItems: 'center', justifyContent: 'center'}}>
+            <EcoAMUpload/>
+          </View>
+          <Text style={{...styles.buttonText}}>Manual Upload</Text>
+        </TouchableOpacity>
+        {/* <Button onPress={() => {setPage("auto")}} title="auto" />
+        <Button onPress={() => {setPage("manual")}} title="manual" /> */}
       </View>
-      <View style={{...gridArea(844, 9, [653, 3, 844, 6]), borderWidth: 1, borderColor: 'white'}}>
-        <Button onPress={() => {setPage("camera")}} title="camera" />
+      <View style={{...gridArea(844, 9, [653, 3, 844, 6])}}>
+        <TouchableOpacity onPress={() => {setPage("camera")}} style={{alignItems: 'center'}}>
+          <View style={{...styles.cameraButton, alignItems: 'center', justifyContent: 'center'}}>
+            <EcoCamUpload/>
+          </View>
+          <Text style={{...styles.buttonText}}>Camera</Text>
+        </TouchableOpacity>
+        {/* <Button onPress={() => {setPage("camera")}} title="camera" /> */}
       </View>
     </View> 
   )
-};
+}
+
+const styles = StyleSheet.create({
+  grayCircle: {
+    width: 60, 
+    height: 60, 
+    borderRadius: 99999,
+    borderColor: '#cccccc', 
+    borderWidth: 1.75, 
+    marginBottom: 8
+  },
+
+  buttonText: {
+    fontSize: 14, 
+    fontFamily: 'Poppins-Medium', 
+    color: '#cccccc'
+  },
+
+  cameraButton: {
+    width: 86, 
+    height: 86, 
+    borderRadius: 99999,
+    backgroundColor: '#3886c7', 
+    marginBottom: 8,
+  },
+
+
+});
 
 export default Opening;

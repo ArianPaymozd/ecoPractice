@@ -357,7 +357,7 @@ const Gallery = () => {
                                 value={newCaption1} 
                                 editable={date1}
                                 onChangeText={setNewCaption1} 
-                                style={{...styles.captionBox}} 
+                                style={{...styles.captionBox, color: '#f1f1f1'}} 
                                 placeholderTextColor='#cccccc'
                                 placeholderStyle={{...styles.captionPlaceHolderText}}
                             />
@@ -388,7 +388,7 @@ const Gallery = () => {
                                 value={newCaption2} 
                                 editable={date2}
                                 onChangeText={setNewCaption2} 
-                                style={{...styles.captionBox}} 
+                                style={{...styles.captionBox, color: '#f1f1f1'}} 
                                 placeholderTextColor='#cccccc'
                                 placeholderStyle={styles.captionPlaceHolderText.fontFamily}
                             />
@@ -400,8 +400,8 @@ const Gallery = () => {
                         <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => stopEditing()}>
                             <Text style={{...styles.buttonText}}>Cancel</Text>
                         </TouchableOpacity>
-                        <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -16, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleSave()}>
-                            <Text style={{...styles.buttonText, color: madeEdits() ? "blue" : '#818181'}}>Save</Text>
+                        <TouchableOpacity style={{...styles.grayButton, backgroundColor: madeEdits() ? "#76b1cc" : '#818181', width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleSave()}>
+                            <Text style={{...styles.buttonText, color: madeEdits() ? "#f1f1f1" : '#818181'}}>Save</Text>
                         </TouchableOpacity>
                         {/* // <Button title="Save" onPress={() => handleSave()} />
                         // <Button title='Cancel' onPress={() => stopEditing()} /> */}
