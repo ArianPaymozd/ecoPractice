@@ -904,143 +904,151 @@ const Upload = () => {
     const autoPage = (
       <View>
         {files.length !== 8 ? 
-        <TouchableOpacity onPress={() => handleAutoSelect()}>
-          <View style={{backgroundColor: 'rgba(90,90,90,0.4)', borderRadius: 20, height: 358, marginTop: 88, justifyContent: 'center', alignItems: 'center'}}>
-            {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
-            {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
-            <View style={{marginBottom: 36}}>
-              <EcoCloudUpload width={63} height={45} />
-            </View>
-            {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : 
-              <View style={{paddingHorizontal: 16}}>
-                <Text style={{fontFamily: 'Poppins-Regular', fontSize: 14, color: '#EDEDED', textAlign: 'center'}}>
-                  Browse and select
-                  <Text style={{fontFamily: 'Poppins-Bold', fontSize: 14, color: '#93DDFF'}}> 8 </Text> 
-                  photos you wish to upload
-                </Text>
+        <View style={{...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 255}}>
+          <TouchableOpacity onPress={() => handleAutoSelect()}>
+            <View style={{backgroundColor: 'rgba(90,90,90,0.4)', borderRadius: 20, height: 358, justifyContent: 'center', alignItems: 'center'}}>
+              {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
+              {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
+              <View style={{marginBottom: 36}}>
+                <EcoCloudUpload width={63} height={45} />
               </View>
-            }
-            {/* <input
-                onChange={(e) => handleImages(e)}
-                type="file"
-                ref={autoUploadInput}
-                style={{ display: 'none' }}
-                multiple
-            /> */}
-            <View style={{...gridArea(360, 9, [330, 3, 390, 6]), flexDirection: 'row', justifyContent: 'center', alignItems: 'center'}}>
-              <TouchableOpacity 
-                style={styles.selectImagesBtn} 
-                onPress={() => handleAutoSelect()}
-              >
-                <EcoUploadAdd/>
+              {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : 
+                <View style={{paddingHorizontal: 16}}>
+                  <Text style={{fontFamily: 'Poppins-Regular', fontSize: 14, color: '#EDEDED', textAlign: 'center'}}>
+                    Browse and select
+                    <Text style={{fontFamily: 'Poppins-Bold', fontSize: 14, color: '#93DDFF'}}> 8 </Text> 
+                    photos you wish to upload
+                  </Text>
+                </View>
+              }
+              {/* <input
+                  onChange={(e) => handleImages(e)}
+                  type="file"
+                  ref={autoUploadInput}
+                  style={{ display: 'none' }}
+                  multiple
+              /> */}
+              <View style={{...gridArea(360, 9, [330, 3, 390, 6]), flexDirection: 'row', justifyContent: 'center', alignItems: 'center'}}>
+                <TouchableOpacity 
+                  style={styles.selectImagesBtn} 
+                  onPress={() => handleAutoSelect()}
+                >
+                  <EcoUploadAdd/>
+                </TouchableOpacity>
+              </View>
+            </View> 
+          </TouchableOpacity> 
+          </View> :
+        <View style={{...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 200, height: deviceHeight * .77}}>
+            <Text style={{...styles.uploadChoiceUnselect, marginBottom: 12, paddingHorizontal: 0}}>{Object.keys(stationObjectRef.current)[0]}</Text>
+            <ScrollView>
+              <Pressable>
+              {/* <Text>{JSON.stringify(Object.values(progress).length)}</Text> */}
+              {dirs.map(({label, value}) => {
+                if (!progress[value].image.length) return
+                  return (
+                    <View key={value}>
+                      <Image source={{ uri: progress[value].image }} style={{width: deviceWidth - 32, height: 159, borderRadius: 7}} />
+                      <Text style={{...styles.directionText, marginTop: 8, marginBottom: 36}}>{label}</Text>
+                    </View>
+                  )
+              })}
+              </Pressable>
+            </ScrollView>
+          {/* {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
+          {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null} */}
+          {files.length === 8 ? 
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#222222', zIndex: 40, marginBottom: 40}}>
+              <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => setClearing(true)}>
+                  <Text style={{...styles.buttonText}}>Clear All</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={{...styles.grayButton, backgroundColor: "#76b1cc", width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleImages()}>
+                  <Text style={{...styles.buttonText, color: "#f1f1f1"}}>Upload</Text>
               </TouchableOpacity>
             </View>
-          </View> 
-        </TouchableOpacity> : 
-        <Text style={{...styles.uploadChoiceUnselect, marginTop: 40, marginBottom: 12, paddingHorizontal: 0}}>{Object.keys(stationObjectRef.current)[0]}</Text>}
-        <ScrollView style={{height: deviceHeight * .7 }}>
-          <Pressable>
-          {/* <Text>{JSON.stringify(Object.values(progress).length)}</Text> */}
-          {dirs.map(({label, value}) => {
-            if (!progress[value].image.length) return
-              return (
-                <View key={value}>
-                  <Image source={{ uri: progress[value].image }} style={{width: deviceWidth - 32, height: 159, borderRadius: 7}} />
-                  <Text style={{...styles.directionText, marginTop: 8, marginBottom: 36}}>{label}</Text>
-                </View>
-              )
-          })}
-          </Pressable>
-        </ScrollView>
-        {/* {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
-        {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null} */}
-        {files.length === 8 ? 
-          <View style={{flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#222222', zIndex: 40, ...gridArea(844, 9, [756, 0, 844, 9])}}>
-            <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => setClearing(true)}>
-                <Text style={{...styles.buttonText}}>Clear All</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={{...styles.grayButton, backgroundColor: "#76b1cc", width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleImages()}>
-                <Text style={{...styles.buttonText, color: "#f1f1f1"}}>Upload</Text>
-            </TouchableOpacity>
-          </View>
-        : null}
+          : null}
+        </View>
+        }
       </View>
     )
 
     const manualPage = (
       <View>
-        <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 20, marginTop: 40, alignSelf: 'flex-start'}} onPress={() => setShowDatePicker(true)}>
-          {manualDate.length ? <Text style={{color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: 16}}>{manualDate}</Text> 
-            : <Text style={{...styles.emptyDateText}}>Select a Date</Text>}
-          <View style={{marginLeft: 10}}>
-            <EcoManualDateEdit />
-          </View>
-        </TouchableOpacity>
-        {/* <Button title="set date" onPress={() => setShowDatePicker(true)} /> */}
-        <ScrollView style={{height: deviceHeight * .7 }}>
-          <Pressable>
-            {/* {files.length ? <Button disabled={files.length !== 8} onPress={() => handleManualUpload()} title="Upload" /> : null}
-            {files.length ? <Button onPress={() => setClearing(true)} title="Clear" /> : null} */}
-            {dirs.map(({label, value}, idx) => {
-              return (<View key={idx}>
-                {progress[value].image.length 
-                ? <View>
-                  <Image source={{ uri: progress[value].image }} style={{ width: deviceWidth - 32, height: 159, borderRadius: 7 }} />
-                  <View style={{flexDirection: "row", justifyContent: 'space-between', alignItems: 'center', marginBottom: 40, marginTop: 8}}>
-                    <Text style={{...styles.directionText}}>{label}</Text>
-                    <TouchableOpacity onPress={() => parseManualPic(value)}>
-                      <Text style={{color: '#98c93c', fontFamily: 'Poppins-SemiBold', fontSize: 14}}>Replace</Text>
-                    </TouchableOpacity>
-                    {/* <Button title="Replace" onPress={() => parseManualPic(value)} /> */}
-                  </View>
-                </View>
-                : <TouchableOpacity onPress={() => parseManualPic(value)}>
-                  <View style={{...styles.manualPhotoSelect, marginBottom: 16}}>
-                    <Text style={{color: '#F1F1F1', fontSize: 14, fontFamily: 'Poppins-Regular'}}>{label}</Text>
-                    <View>
-                      <EcoCirclePlus />
+        <View style={{...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 207, borderWidth: 1, borderColor: 'white', height: deviceHeight * .77}}>
+          <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 20, alignSelf: 'flex-start'}} onPress={() => setShowDatePicker(true)}>
+            {manualDate.length ? <Text style={{color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: 16}}>{manualDate}</Text> 
+              : <Text style={{...styles.emptyDateText}}>Select a Date</Text>}
+            <View style={{marginLeft: 10}}>
+              <EcoManualDateEdit />
+            </View>
+          </TouchableOpacity>
+          {/* <Button title="set date" onPress={() => setShowDatePicker(true)} /> */}
+          <ScrollView style={{height: deviceHeight * .7 }}>
+            <Pressable>
+              {/* {files.length ? <Button disabled={files.length !== 8} onPress={() => handleManualUpload()} title="Upload" /> : null}
+              {files.length ? <Button onPress={() => setClearing(true)} title="Clear" /> : null} */}
+              {dirs.map(({label, value}, idx) => {
+                return (<View key={idx}>
+                  {progress[value].image.length 
+                  ? <View>
+                    <Image source={{ uri: progress[value].image }} style={{ width: deviceWidth - 32, height: 159, borderRadius: 7 }} />
+                    <View style={{flexDirection: "row", justifyContent: 'space-between', alignItems: 'center', marginBottom: 40, marginTop: 8}}>
+                      <Text style={{...styles.directionText}}>{label}</Text>
+                      <TouchableOpacity onPress={() => parseManualPic(value)}>
+                        <Text style={{color: '#98c93c', fontFamily: 'Poppins-SemiBold', fontSize: 14}}>Replace</Text>
+                      </TouchableOpacity>
+                      {/* <Button title="Replace" onPress={() => parseManualPic(value)} /> */}
                     </View>
                   </View>
-                </TouchableOpacity>}
-              </View>)
-            })}
-          </Pressable>
-        </ScrollView>
-        
-        {files.length === 8 ? 
-          <View style={{flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#222222', zIndex: 40, ...gridArea(844, 9, [756, 0, 844, 9])}}>
-            <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => setClearing(true)}>
-                <Text style={{...styles.buttonText}}>Clear All</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={{...styles.grayButton, backgroundColor: "#98c93c", width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleManualUpload()}>
-                <Text style={{...styles.buttonText, color: "#f1f1f1"}}>Upload</Text>
-            </TouchableOpacity>
-          </View>
-        : null}
-        
-        {showDatePicker 
-        ? <View style={{...gridArea(844, 9, [312, 0, 844, 9]), zIndex: 1000, ...styles.datePicker}}>
-          <CalendarPicker 
-            onDateChange={setDate} 
-            textStyle={{color: "#ededed", fontFamily: 'Poppins-Medium', fontSize: 15}} 
-            selectedDayStyle={{backgroundColor: '#76b1cc'}}
-            selectedDayTextStyle={{color: "#ededed", fontFamily: 'Poppins-SemiBold', fontSize: 15}}
-            monthTitleStyle={{color: "#f1f1f1", fontFamily: 'Poppins-Medium', fontSize: 16}}
-            yearTitleStyle={{color: "#f1f1f1", fontFamily: 'Poppins-Medium', fontSize: 16}}
+                  : <TouchableOpacity onPress={() => parseManualPic(value)}>
+                    <View style={{...styles.manualPhotoSelect, marginBottom: 16}}>
+                      <Text style={{color: '#F1F1F1', fontSize: 14, fontFamily: 'Poppins-Regular'}}>{label}</Text>
+                      <View>
+                        <EcoCirclePlus />
+                      </View>
+                    </View>
+                  </TouchableOpacity>}
+                </View>)
+              })}
+            </Pressable>
+          </ScrollView>
+        </View>
           
-
-          /> 
-          {/* <Button title="Cancel"  onPress={() => {setManualDate(""); setShowDatePicker(false)}}/>
-          <Button title="Confirm" onPress={() => confirmManulaDate()} /> */}
-          <View style={{flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#222222', zIndex: 40, ...gridArea(844, 9, [756, 0, 844, 9])}}>
-            <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => {setManualDate(""); setShowDatePicker(false)}}>
-                <Text style={{...styles.buttonText}}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={{...styles.grayButton, backgroundColor: "#98c93c", width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => confirmManulaDate()}>
-                <Text style={{...styles.buttonText, color: "#f1f1f1"}}>Confirm</Text>
-            </TouchableOpacity>S
-          </View>
-        </View> : null}
+          {files.length === 8 ? 
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#222222', zIndex: 40, ...gridArea(844, 9, [756, 0, 844, 9])}}>
+              <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => setClearing(true)}>
+                  <Text style={{...styles.buttonText}}>Clear All</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={{...styles.grayButton, backgroundColor: "#98c93c", width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleManualUpload()}>
+                  <Text style={{...styles.buttonText, color: "#f1f1f1"}}>Upload</Text>
+              </TouchableOpacity>
+            </View>
+          : null}
+          
+          {showDatePicker 
+          ? <View style={{...gridArea(844, 9, [0, 0, 844, 9]), marginTop: 400, zIndex: 1000, ...styles.datePicker, height: deviceHeight * .77, borderWidth: 1, borderColor: 'white'}}>
+            <CalendarPicker 
+              onDateChange={setDate} 
+              textStyle={{color: "#ededed", fontFamily: 'Poppins-Medium', fontSize: 15}} 
+              selectedDayStyle={{backgroundColor: '#76b1cc'}}
+              selectedDayTextStyle={{color: "#ededed", fontFamily: 'Poppins-SemiBold', fontSize: 15}}
+              monthTitleStyle={{color: "#f1f1f1", fontFamily: 'Poppins-SemiBold', fontSize: 16}}
+              yearTitleStyle={{color: "#f1f1f1", fontFamily: 'Poppins-SemiBold', fontSize: 16}}
+              todayBackgroundColor="#141414"
+              todayTextStyle={{color: "#ededed", fontFamily: 'Poppins-Medium', fontSize: 15}} 
+            
+            /> 
+            {/* <Button title="Cancel"  onPress={() => {setManualDate(""); setShowDatePicker(false)}}/>
+            <Button title="Confirm" onPress={() => confirmManulaDate()} /> */}
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', zIndex: 40, ...gridArea(844, 9, [0, 1, 844, 8]), marginBottom: 40, borderWidth: 1, borderColor: 'white'}}>
+              <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => {setManualDate(""); setShowDatePicker(false)}}>
+                  <Text style={{...styles.buttonText}}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={{...styles.grayButton, backgroundColor: "#98c93c", width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => confirmManulaDate()}>
+                  <Text style={{...styles.buttonText, color: "#f1f1f1"}}>Confirm</Text>
+              </TouchableOpacity>
+            </View>
+          </View> : null}
       </View>
     )
 
@@ -1069,7 +1077,8 @@ const Upload = () => {
 
     return (
         <>
-        {uploadState !== "camera" ? <>{uploadProjectID.length ? <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+        {uploadState !== "camera" ? <>{uploadProjectID.length ? <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
+        <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
           <View style={{flexDirection: 'row', marginTop: 75, paddingBottom: 20, borderColor: '#rgba(204,204,204,0.6)', borderBottomWidth: 1, alignItems: 'center'}}>
             <TouchableOpacity style={{width: 30}} onPress={() => {setUploadState(""); clearPhotos(); setUploadProjectID(""); setShowMainNav(true)}}>
               <EcoBackArrow />
@@ -1093,6 +1102,7 @@ const Upload = () => {
               </View>
             </TouchableOpacity>
           </View>
+        </View>
           {/* {!uploadState.length ? <View style={{flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24}}>
             <Pressable onPress={() => setUploadState("camera")}>
               <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Camera</Text>
@@ -1162,7 +1172,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 24, 
     borderTopRightRadius: 24,
     backgroundColor: '#141414', 
-    paddingVertical: 24,
+    paddingVertical: 28,
   },
 
   subHeaderContainer: {
