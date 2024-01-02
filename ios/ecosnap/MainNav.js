@@ -21,7 +21,7 @@ const MainNav = () => {
     <>
       {leaving 
       ? 
-      <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}}>
+      <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)', zIndex: 999}}>
         <View style={{...gridArea(844, 9, [308, 1, 535, 8]), ...styles.leavePopup}}>
           <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: 16, color: '#F1F1F1'}}>Leave EcoSnap</Text>
           <Text style={{...styles.leavePopupBodyText}}>

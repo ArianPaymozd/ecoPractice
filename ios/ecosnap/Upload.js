@@ -19,6 +19,7 @@ import ARCamera from "./ARCamera";
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoForwardArrow from './assets/icons/EcoForwardArrow.svg';
 import EcoLeave from './assets/icons/EcoLeave.svg';
+import EcoUploadAdd from './assets/icons/EcoUploadAdd.svg';
 import EcoCloudUpload from './assets/icons/EcoCloudUpload.svg';
 import EcoCirclePlus from './assets/icons/EcoCirclePlus.svg';
 import CalendarPicker from "react-native-calendar-picker";
@@ -901,17 +902,17 @@ const Upload = () => {
     };
     const autoPage = (
       <View>
-        {files.length !== 8 ? <View style={{backgroundColor: '#5A5A5A', borderRadius: 20, height: 358, marginTop: 60}}>
+        {files.length !== 8 ? <View style={{backgroundColor: 'rgba(90,90,90,0.4)', borderRadius: 20, height: 358, marginTop: 88, justifyContent: 'center', alignItems: 'center'}}>
           {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
           {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
-          <View style={{height: 45, flexDirection: 'row', justifyContent: 'center', marginTop: 116, marginBottom: 40}}>
+          <View style={{marginBottom: 36}}>
             <EcoCloudUpload width={63} height={45} />
           </View>
           {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : 
-            <View style={{flexDirection: 'row', justifyContent: 'center'}}>
-              <Text style={{fontFamily: 'Poppins', color: '#EDEDED'}}>
+            <View style={{paddingHorizontal: 16}}>
+              <Text style={{fontFamily: 'Poppins-Regular', fontSize: 14, color: '#EDEDED', textAlign: 'center'}}>
                 Browse and select
-                <Text style={{fontWeight: 'bold', color: '#93DDFF'}}> 8 </Text> 
+                <Text style={{fontFamily: 'Poppins-Bold', fontSize: 14, color: '#93DDFF'}}> 8 </Text> 
                 photos you wish to upload
               </Text>
             </View>
@@ -923,17 +924,16 @@ const Upload = () => {
               style={{ display: 'none' }}
               multiple
           /> */}
-          <View style={{...gridArea(360, 9, [330, 3, 390, 6]), flexDirection: 'row', justifyContent: 'center'}}>
+          <View style={{...gridArea(360, 9, [330, 3, 390, 6]), flexDirection: 'row', justifyContent: 'center', alignItems: 'center'}}>
             <TouchableOpacity 
               style={styles.selectImagesBtn} 
               onPress={() => handleAutoSelect()}
             >
-              <Text style={{color: "white", fontSize: 40, height: 54}}>+</Text>
+              <EcoUploadAdd/>
             </TouchableOpacity>
           </View>
-        </View> : <Text style={{color: "white"}}>{Object.keys(stationObjectRef.current)[0]}</Text>}
-        {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
-          {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
+        </View> : 
+        <Text style={{...styles.uploadChoiceUnselect, marginTop: 40, marginBottom: 12}}>{Object.keys(stationObjectRef.current)[0]}</Text>}
         <ScrollView style={{height: deviceHeight * .7 }}>
           <Pressable>
           {/* <Text>{JSON.stringify(Object.values(progress).length)}</Text> */}
@@ -941,13 +941,25 @@ const Upload = () => {
             if (!progress[value].image.length) return
               return (
                 <View key={value}>
-                  <Image source={{ uri: progress[value].image }} style={{width: 358, height: 159, borderRadius: 7}} />
-                  <Text style={{color: "white"}}>{label}</Text>
+                  <Image source={{ uri: progress[value].image }} style={{width: deviceWidth - 32, height: 159, borderRadius: 7}} />
+                  <Text style={{...styles.directionText, marginTop: 8, marginBottom: 36}}>{label}</Text>
                 </View>
               )
           })}
           </Pressable>
         </ScrollView>
+        {/* {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
+        {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null} */}
+        {files.length === 8 ? 
+          <View style={{flexDirection: 'row', justifyContent: 'space-between', marginBottom: 40, backgroundColor: '#222222', zIndex: 4}}>
+            <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => setClearing(true)}>
+                <Text style={{...styles.buttonText}}>Clear All</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={{...styles.grayButton, backgroundColor: "#76b1cc", width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleImages()}>
+                <Text style={{...styles.buttonText, color: "#f1f1f1"}}>Upload</Text>
+            </TouchableOpacity>
+          </View>
+        : null}
       </View>
     )
 
@@ -1016,22 +1028,28 @@ const Upload = () => {
     return (
         <>
         {uploadState !== "camera" ? <>{uploadProjectID.length ? <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
-          <View style={{flexDirection: 'row', marginTop: 75, paddingBottom: 26, borderColor: '#CCCCCC', borderBottomWidth: 1}}>
-            <TouchableOpacity style={{width: 27}} onPress={() => {setUploadState(""); clearPhotos(); setUploadProjectID(""); setShowMainNav(true)}}>
+          <View style={{flexDirection: 'row', marginTop: 75, paddingBottom: 20, borderColor: '#rgba(204,204,204,0.6)', borderBottomWidth: 1, alignItems: 'center'}}>
+            <TouchableOpacity style={{width: 30}} onPress={() => {setUploadState(""); clearPhotos(); setUploadProjectID(""); setShowMainNav(true)}}>
               <EcoBackArrow />
             </TouchableOpacity>
             <Text style={{fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold'}}>{stationData.filter(station => station.stationID === uploadProjectID)[0].stationName}</Text>
           </View>
           <View style={{flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24}}>
-            <Pressable onPress={() => {setUploadState("camera"); if (uploadState !== 'camera') clearPhotos(); stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates.length ? setCameraState("ar") : setCameraState("pam")}}>
-              <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Camera</Text>
-            </Pressable>
-            <Pressable onPress={() => {setUploadState("auto"); if (uploadState !== 'auto') clearPhotos()}}>
-              <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Auto</Text>
-            </Pressable>
-            <Pressable onPress={() => {setUploadState("manual"); if (uploadState !== 'manual') clearPhotos()}}>
-              <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Manual</Text>
-            </Pressable>
+            <TouchableOpacity onPress={() => {setUploadState("camera"); if (uploadState !== 'camera') clearPhotos(); stationData.filter(station => station.stationID === uploadProjectID)[0].coordinates.length ? setCameraState("ar") : setCameraState("pam")}}>
+              <View style={uploadState==='camera' ? styles.uploadChoiceLine : null}>
+                <Text style={uploadState==='camera' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>Camera</Text>
+              </View>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => {setUploadState("auto"); if (uploadState !== 'auto') clearPhotos()}}>
+              <View style={uploadState==='auto' ? styles.uploadChoiceLine : null}>
+                <Text style={uploadState==='auto' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>Auto</Text>
+              </View>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => {setUploadState("manual"); if (uploadState !== 'manual') clearPhotos()}}>
+              <View style={uploadState==='manual' ? styles.uploadChoiceLine : null}>
+                <Text style={uploadState==='manual' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>Manual</Text>
+              </View>
+            </TouchableOpacity>
           </View>
           {/* {!uploadState.length ? <View style={{flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24}}>
             <Pressable onPress={() => setUploadState("camera")}>
@@ -1053,13 +1071,13 @@ const Upload = () => {
         </View> 
         : <View style={{...gridArea(844, 9, [0, 1, 444, 8])}}>
           <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 68}}>
-            <TouchableOpacity onPress={() => setLeaving(true)} style={{width: 30}}>
+            <TouchableOpacity onPress={() => setLeaving(true)} style={{width: 39}}>
               <EcoLeave />
             </TouchableOpacity>
             <Text style={styles.headerText}>Upload</Text>
           </View>
           <View style={styles.subHeaderContainer}>
-            <Text style={styles.subHeaderText}>Select a <Text style={{fontWeight: 'bold'}}>photo station</Text> to upload photos to.</Text>
+            <Text style={{...styles.subHeaderText, paddingLeft: 39}}>Select a <Text style={{fontFamily: 'Poppins-Bold', color:'#f1f1f1'}}>photo station</Text> to upload photos to.</Text>
           </View>
           <View style={{marginBottom: 28}}><View style={{...styles.line}}></View></View>
           <View style={{marginBottom: 28}}>
@@ -1098,10 +1116,40 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-SemiBold'
   },
   subHeaderContainer: {
-    flexDirection: 'row', 
-    marginLeft: 30,
     paddingTop: 12, 
     paddingBottom: 20, 
+  },
+
+  uploadChoiceUnselect: {
+    color: '#cccccc',
+    fontSize: 16,
+    fontFamily: 'Poppins-Medium',
+    paddingHorizontal: 8,
+  },
+
+  uploadChoiceSelect: {
+    color: '#f1f1f1',
+    fontSize: 16,
+    fontFamily: 'Poppins-Bold',
+    paddingHorizontal: 8,
+  },
+
+  uploadChoiceLine: {
+    borderBottomWidth: 1.75, 
+    borderBottomColor: '#ededed', 
+    paddingBottom: 4,
+  },
+
+  grayButton: {
+    backgroundColor: '#3f3f3f', 
+    borderRadius:99,
+    height: 48,
+  },
+
+  buttonText: {
+    fontFamily: 'Poppins-SemiBold', 
+    fontSize: 16, 
+    color: '#f1f1f1'
   },
 
   line: {
@@ -1110,14 +1158,16 @@ const styles = StyleSheet.create({
   }, 
 
   subHeaderText: {
-    color: '#F1F1F1',
+    color: '#cccccc',
+    fontSize: 13, 
+    fontFamily: 'Poppins-Medium',
   },
   selectImagesBtn: {
-    height: '100%',
+    height: 60,
+    width: 60,
     aspectRatio: 1,
     backgroundColor: '#76B1CC',
     borderRadius: 9999,
-    borderWidth: '1px',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -1129,7 +1179,13 @@ const styles = StyleSheet.create({
     height: 51, 
     borderRadius: 9, 
     borderColor: '#CCCCCC', 
-    borderWidth: 1}
+    borderWidth: 1},
+
+    directionText: {
+      fontFamily: 'Poppins-Medium', 
+      fontSize: 14, 
+      color: '#ededed'
+    },
 });
 
 export default Upload
