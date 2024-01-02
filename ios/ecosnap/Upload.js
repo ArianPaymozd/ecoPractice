@@ -17,6 +17,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import ARCamera from "./ARCamera";
 
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
+import EcoManualDateEdit from './assets/icons/EcoManualDateEdit.svg';
 import EcoForwardArrow from './assets/icons/EcoForwardArrow.svg';
 import EcoLeave from './assets/icons/EcoLeave.svg';
 import EcoUploadAdd from './assets/icons/EcoUploadAdd.svg';
@@ -902,38 +903,41 @@ const Upload = () => {
     };
     const autoPage = (
       <View>
-        {files.length !== 8 ? <View style={{backgroundColor: 'rgba(90,90,90,0.4)', borderRadius: 20, height: 358, marginTop: 88, justifyContent: 'center', alignItems: 'center'}}>
-          {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
-          {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
-          <View style={{marginBottom: 36}}>
-            <EcoCloudUpload width={63} height={45} />
-          </View>
-          {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : 
-            <View style={{paddingHorizontal: 16}}>
-              <Text style={{fontFamily: 'Poppins-Regular', fontSize: 14, color: '#EDEDED', textAlign: 'center'}}>
-                Browse and select
-                <Text style={{fontFamily: 'Poppins-Bold', fontSize: 14, color: '#93DDFF'}}> 8 </Text> 
-                photos you wish to upload
-              </Text>
+        {files.length !== 8 ? 
+        <TouchableOpacity onPress={() => handleAutoSelect()}>
+          <View style={{backgroundColor: 'rgba(90,90,90,0.4)', borderRadius: 20, height: 358, marginTop: 88, justifyContent: 'center', alignItems: 'center'}}>
+            {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
+            {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
+            <View style={{marginBottom: 36}}>
+              <EcoCloudUpload width={63} height={45} />
             </View>
-          }
-          {/* <input
-              onChange={(e) => handleImages(e)}
-              type="file"
-              ref={autoUploadInput}
-              style={{ display: 'none' }}
-              multiple
-          /> */}
-          <View style={{...gridArea(360, 9, [330, 3, 390, 6]), flexDirection: 'row', justifyContent: 'center', alignItems: 'center'}}>
-            <TouchableOpacity 
-              style={styles.selectImagesBtn} 
-              onPress={() => handleAutoSelect()}
-            >
-              <EcoUploadAdd/>
-            </TouchableOpacity>
-          </View>
-        </View> : 
-        <Text style={{...styles.uploadChoiceUnselect, marginTop: 40, marginBottom: 12}}>{Object.keys(stationObjectRef.current)[0]}</Text>}
+            {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : 
+              <View style={{paddingHorizontal: 16}}>
+                <Text style={{fontFamily: 'Poppins-Regular', fontSize: 14, color: '#EDEDED', textAlign: 'center'}}>
+                  Browse and select
+                  <Text style={{fontFamily: 'Poppins-Bold', fontSize: 14, color: '#93DDFF'}}> 8 </Text> 
+                  photos you wish to upload
+                </Text>
+              </View>
+            }
+            {/* <input
+                onChange={(e) => handleImages(e)}
+                type="file"
+                ref={autoUploadInput}
+                style={{ display: 'none' }}
+                multiple
+            /> */}
+            <View style={{...gridArea(360, 9, [330, 3, 390, 6]), flexDirection: 'row', justifyContent: 'center', alignItems: 'center'}}>
+              <TouchableOpacity 
+                style={styles.selectImagesBtn} 
+                onPress={() => handleAutoSelect()}
+              >
+                <EcoUploadAdd/>
+              </TouchableOpacity>
+            </View>
+          </View> 
+        </TouchableOpacity> : 
+        <Text style={{...styles.uploadChoiceUnselect, marginTop: 40, marginBottom: 12, paddingHorizontal: 0}}>{Object.keys(stationObjectRef.current)[0]}</Text>}
         <ScrollView style={{height: deviceHeight * .7 }}>
           <Pressable>
           {/* <Text>{JSON.stringify(Object.values(progress).length)}</Text> */}
@@ -951,7 +955,7 @@ const Upload = () => {
         {/* {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
         {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null} */}
         {files.length === 8 ? 
-          <View style={{flexDirection: 'row', justifyContent: 'space-between', marginBottom: 40, backgroundColor: '#222222', zIndex: 4}}>
+          <View style={{flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#222222', zIndex: 40, ...gridArea(844, 9, [756, 0, 844, 9])}}>
             <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => setClearing(true)}>
                 <Text style={{...styles.buttonText}}>Clear All</Text>
             </TouchableOpacity>
@@ -965,26 +969,35 @@ const Upload = () => {
 
     const manualPage = (
       <View>
-        <Text style={{color: "white"}}>{manualDate.length ? manualDate : null}</Text>
-        <Button title="set date" onPress={() => setShowDatePicker(true)} />
+        <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 20, marginTop: 40, alignSelf: 'flex-start'}} onPress={() => setShowDatePicker(true)}>
+          {manualDate.length ? <Text style={{color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: 16}}>{manualDate}</Text> 
+            : <Text style={{...styles.emptyDateText}}>Select a Date</Text>}
+          <View style={{marginLeft: 10}}>
+            <EcoManualDateEdit />
+          </View>
+        </TouchableOpacity>
+        {/* <Button title="set date" onPress={() => setShowDatePicker(true)} /> */}
         <ScrollView style={{height: deviceHeight * .7 }}>
           <Pressable>
-            {files.length ? <Button disabled={files.length !== 8} onPress={() => handleManualUpload()} title="Upload" /> : null}
-            {files.length ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
+            {/* {files.length ? <Button disabled={files.length !== 8} onPress={() => handleManualUpload()} title="Upload" /> : null}
+            {files.length ? <Button onPress={() => setClearing(true)} title="Clear" /> : null} */}
             {dirs.map(({label, value}, idx) => {
-              return (<View key={idx} style={{marginTop: 16}}>
+              return (<View key={idx}>
                 {progress[value].image.length 
                 ? <View>
-                  <Image source={{ uri: progress[value].image }} style={{ width: 358, height: 159, borderRadius: 7 }} />
-                  <View style={{flexDirection: "row"}}>
-                    <Text>{label}</Text>
-                    <Button title="Replace" onPress={() => parseManualPic(value)} />
+                  <Image source={{ uri: progress[value].image }} style={{ width: deviceWidth - 32, height: 159, borderRadius: 7 }} />
+                  <View style={{flexDirection: "row", justifyContent: 'space-between', alignItems: 'center', marginBottom: 40, marginTop: 8}}>
+                    <Text style={{...styles.directionText}}>{label}</Text>
+                    <TouchableOpacity onPress={() => parseManualPic(value)}>
+                      <Text style={{color: '#98c93c', fontFamily: 'Poppins-SemiBold', fontSize: 14}}>Replace</Text>
+                    </TouchableOpacity>
+                    {/* <Button title="Replace" onPress={() => parseManualPic(value)} /> */}
                   </View>
                 </View>
                 : <TouchableOpacity onPress={() => parseManualPic(value)}>
-                  <View style={styles.manualPhotoSelect}>
-                    <Text style={{color: '#F1F1F1', fontSize: 14, marginLeft: 20}}>{label}</Text>
-                    <View style={{marginRight: 20}}>
+                  <View style={{...styles.manualPhotoSelect, marginBottom: 16}}>
+                    <Text style={{color: '#F1F1F1', fontSize: 14, fontFamily: 'Poppins-Regular'}}>{label}</Text>
+                    <View>
                       <EcoCirclePlus />
                     </View>
                   </View>
@@ -993,11 +1006,40 @@ const Upload = () => {
             })}
           </Pressable>
         </ScrollView>
+        
+        {files.length === 8 ? 
+          <View style={{flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#222222', zIndex: 40, ...gridArea(844, 9, [756, 0, 844, 9])}}>
+            <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => setClearing(true)}>
+                <Text style={{...styles.buttonText}}>Clear All</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={{...styles.grayButton, backgroundColor: "#98c93c", width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleManualUpload()}>
+                <Text style={{...styles.buttonText, color: "#f1f1f1"}}>Upload</Text>
+            </TouchableOpacity>
+          </View>
+        : null}
+        
         {showDatePicker 
-        ? <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 1000, backgroundColor: "black"}}>
-          <CalendarPicker onDateChange={setDate} textStyle={{color: "white"}} todayTextStyle={{color: "white"}}/> 
-          <Button title="Cancel"  onPress={() => {setManualDate(""); setShowDatePicker(false)}}/>
-          <Button title="Confirm" onPress={() => confirmManulaDate()} />
+        ? <View style={{...gridArea(844, 9, [312, 0, 844, 9]), zIndex: 1000, ...styles.datePicker}}>
+          <CalendarPicker 
+            onDateChange={setDate} 
+            textStyle={{color: "#ededed", fontFamily: 'Poppins-Medium', fontSize: 15}} 
+            selectedDayStyle={{backgroundColor: '#76b1cc'}}
+            selectedDayTextStyle={{color: "#ededed", fontFamily: 'Poppins-SemiBold', fontSize: 15}}
+            monthTitleStyle={{color: "#f1f1f1", fontFamily: 'Poppins-Medium', fontSize: 16}}
+            yearTitleStyle={{color: "#f1f1f1", fontFamily: 'Poppins-Medium', fontSize: 16}}
+          
+
+          /> 
+          {/* <Button title="Cancel"  onPress={() => {setManualDate(""); setShowDatePicker(false)}}/>
+          <Button title="Confirm" onPress={() => confirmManulaDate()} /> */}
+          <View style={{flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#222222', zIndex: 40, ...gridArea(844, 9, [756, 0, 844, 9])}}>
+            <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => {setManualDate(""); setShowDatePicker(false)}}>
+                <Text style={{...styles.buttonText}}>Cancel</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={{...styles.grayButton, backgroundColor: "#98c93c", width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => confirmManulaDate()}>
+                <Text style={{...styles.buttonText, color: "#f1f1f1"}}>Confirm</Text>
+            </TouchableOpacity>S
+          </View>
         </View> : null}
       </View>
     )
@@ -1115,6 +1157,14 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontFamily: 'Poppins-SemiBold'
   },
+
+  datePicker: {
+    borderTopLeftRadius: 24, 
+    borderTopRightRadius: 24,
+    backgroundColor: '#141414', 
+    paddingVertical: 24,
+  },
+
   subHeaderContainer: {
     paddingTop: 12, 
     paddingBottom: 20, 
@@ -1171,15 +1221,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  
+  emptyDateText: {
+    color: "#cccccc", 
+    fontFamily: 'Poppins-Italic', 
+    fontSize: 15,
+  },
+
   manualPhotoSelect: {
     flexDirection: 'row', 
     justifyContent: 'space-between', 
     alignItems: 'center', 
     backgroundColor: '#2A2A2A', 
-    height: 51, 
+    paddingVertical: 15, 
+    paddingHorizontal: 20, 
     borderRadius: 9, 
-    borderColor: '#CCCCCC', 
-    borderWidth: 1},
+    borderColor: 'rgba(204,204,204,0.55)', 
+    borderWidth: 1,
+    },
 
     directionText: {
       fontFamily: 'Poppins-Medium', 
