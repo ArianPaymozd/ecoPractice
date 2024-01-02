@@ -8,6 +8,7 @@ import { gridArea } from "../layoutHelpers";
 import { useRef, useState } from "react";
 import Canvas, {Image as CanvasImage, Path2D, ImageData} from 'react-native-canvas';
 import CalendarPicker from "react-native-calendar-picker";
+import MapView, { Marker } from "react-native-maps";
  
 
 
@@ -23,6 +24,9 @@ const Export = () => {
     const [selectedDirs, setSelectedDirs] = useState([])
     const [selectedStations, setSelectedStations] = useState([])
     const [filteredImages, setFilteredImages] = useState(images)
+    const [renderMap, setRenderMap] = useState(false)
+    const [curMapCoord, setCurMapCoord] = useState(null)
+    const mapRef = useRef(null)
 
     const handleCheck = (date, dir, idx) => {
       if (exports.length >= 500) return
@@ -66,6 +70,7 @@ const Export = () => {
     
 
     const print = async () => {    
+        setRenderMap(true)
         function removeDuplicates(arr) {
           const jsonObject = arr.map(JSON.stringify);
           const uniqueSet = new Set(jsonObject);
@@ -74,7 +79,7 @@ const Export = () => {
           return uniqueArray
         }
       
-        const createTable = (item, images, lastDate, idx) => {
+        const createTable = (item, images, lastDate, idx, ) => {
           return (
            ` <table style={{border: "1px solid black"}}   id="mytable">
             <tbody>
@@ -84,9 +89,9 @@ const Export = () => {
                 <td style="border: '1px solid black'" align="left" colspan="3">Direction: {item.dir}</td>
               </tr>
               <tr>
-                <td style="border: '1px solid black'" colspan="4" align="center"><img src={${item.map}}/></td>
-                <td style="border: '1px solid black'" colspan="4"><img src=${images[0].image}/></td>
-                <td style="border: '1px solid black'" colspan="4">{images.length > 1 ? <img src=${images[1].image} /> : ${lastDate + 1} PHOTO TO BE ADDED}</td>
+                <td style="border: '1px solid black'" colspan="4" align="center"><img style="width: 100" src=${item.map} /></td>
+                <td style="border: '1px solid black'" colspan="4"><img style="width: 100" src=${images[0].image}/></td>
+                <td style="border: '1px solid black'" colspan="4">{images.length > 1 ? <img style="width: 100" src=${images[1].image} /> : ${lastDate + 1} PHOTO TO BE ADDED}</td>
               </tr>
               <tr>
                 {/* <td colspan="4" align="center">{${item.stationName}} <br/> {(${item.coords[1].toFixed(6)}, ${item.coords[0].toFixed(6)})}</td> */}
@@ -110,6 +115,7 @@ const Export = () => {
         }
         const done = {}
         const tables = []
+        const maps = {}
         for (const index in exports) {
           const item = exports[index]
           if (done[item.stationID]) {
@@ -121,6 +127,37 @@ const Export = () => {
           } else {
             done[item.stationID] = {[item.dir]: true}
           }
+          if (!maps[item.stationID]) {
+            const station = stationData.filter(station => station.stationID === item.stationID)[0]
+            setCurMapCoord([station.coordinates[1], station.coordinates[0]])
+            mapRef.current.fitToCoordinates([[station.coordinates[1], station.coordinates[0]]], {
+              // animated: true,
+              edgePadding: {
+                top: 240,
+                right: 40,
+                bottom: 140,
+                left: 40,
+              },
+            })
+            const screenshot = await mapRef.current.takeSnapshot({
+              width: 300,      // optional, when omitted the view-width is used
+              height: 300,     // optional, when omitted the view-height is used
+              format: 'png',   // image formats: 'png', 'jpg' (default: 'png')
+              region: {
+                latitude: station.coordinates[1],
+                longitude: station.coordinates[0],
+                latitudeDelta: 0.0922,
+                longitudeDelta: 0.0421,
+                },
+              quality: 0.8,    // image quality: 0..1 (only relevant for jpg, default: 1)
+              result: 'base64'   // result types: 'file', 'base64' (default: 'file')
+            });
+            // console.log(screenshot)
+            maps[item.stationID] = "data:image/png;base64," + screenshot
+            item.map = "data:image/png;base64," + screenshot
+          } else {
+            item.map = maps[item.stationID]
+          }
           let lastDate = 0
           let curImages = removeDuplicates(images.filter(image => image.stationID === item.stationID && image.dir === item.dir))
           for (const image of curImages) {
@@ -130,7 +167,7 @@ const Export = () => {
             //   image.image = newImage
           }
           const stationNumber = stationData.filter(station => station.stationID === item.stationID)[0].stationNumber
-          tables.push(createTable(item, curImages, lastDate, stationNumber === undefined ? 0 : stationNumber))
+          tables.push(createTable(item, curImages, lastDate, stationNumber === undefined ? 0 : stationNumber, maps))
         }
         const html = tables[0]
         const { uri } = await Print.printToFileAsync( {html} );
@@ -303,6 +340,9 @@ const Export = () => {
       )
     }
 
+
+
+
     return (
         <>
           {
@@ -334,6 +374,13 @@ const Export = () => {
             </View>
             : filterPage()
           }
+          <View style={{opacity: 0}}>
+            <MapView 
+              ref={ref => mapRef.current = ref}
+            >
+              <Marker coordinate={curMapCoord ? {latitude: curMapCoord[0], longitude: curMapCoord[1]} : null} />
+            </MapView>
+          </View>
         </>
     )
 }
