@@ -904,8 +904,8 @@ const Upload = () => {
     const autoPage = (
       <View>
         {files.length !== 8 ? 
-        <View style={{...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 255}}>
-          <TouchableOpacity onPress={() => handleAutoSelect()}>
+        <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+          <TouchableOpacity onPress={() => handleAutoSelect()} style={{marginTop: 255}}>
             <View style={{backgroundColor: 'rgba(90,90,90,0.4)', borderRadius: 20, height: 358, justifyContent: 'center', alignItems: 'center'}}>
               {stationID.length === 0 ? <TextInput onChangeText={setNewStationName} placeholder="Station Name" /> : null}
               {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null}
@@ -974,7 +974,7 @@ const Upload = () => {
 
     const manualPage = (
       <View>
-        <View style={{...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 207, borderWidth: 1, borderColor: 'white', height: deviceHeight * .77}}>
+        <View style={{...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 207, height: deviceHeight * .74}}>
           <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center', marginBottom: 20, alignSelf: 'flex-start'}} onPress={() => setShowDatePicker(true)}>
             {manualDate.length ? <Text style={{color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: 16}}>{manualDate}</Text> 
               : <Text style={{...styles.emptyDateText}}>Select a Date</Text>}
@@ -983,7 +983,7 @@ const Upload = () => {
             </View>
           </TouchableOpacity>
           {/* <Button title="set date" onPress={() => setShowDatePicker(true)} /> */}
-          <ScrollView style={{height: deviceHeight * .7 }}>
+          <ScrollView>
             <Pressable>
               {/* {files.length ? <Button disabled={files.length !== 8} onPress={() => handleManualUpload()} title="Upload" /> : null}
               {files.length ? <Button onPress={() => setClearing(true)} title="Clear" /> : null} */}
@@ -1012,21 +1012,21 @@ const Upload = () => {
               })}
             </Pressable>
           </ScrollView>
+          {files.length == true ? 
+          <View style={{flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#222222', zIndex: 40, marginBottom: 28}}>
+            <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => setClearing(true)}>
+                <Text style={{...styles.buttonText}}>Clear All</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={{...styles.grayButton, backgroundColor: "#98c93c", width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleManualUpload()}>
+                <Text style={{...styles.buttonText, color: "#f1f1f1"}}>Upload</Text>
+            </TouchableOpacity>
+          </View>
+        : null}
         </View>
           
-          {files.length == true ? 
-            <View style={{flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#222222', zIndex: 40, ...gridArea(844, 9, [0, 1, 844, 8])}}>
-              <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => setClearing(true)}>
-                  <Text style={{...styles.buttonText}}>Clear All</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={{...styles.grayButton, backgroundColor: "#98c93c", width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => handleManualUpload()}>
-                  <Text style={{...styles.buttonText, color: "#f1f1f1"}}>Upload</Text>
-              </TouchableOpacity>
-            </View>
-          : null}
-          
-          {showDatePicker 
-          ? <View style={{...gridArea(844, 9, [0, 0, 844, 9]), marginTop: 400, zIndex: 1000, ...styles.datePicker, height: deviceHeight * .77, borderWidth: 1, borderColor: 'white'}}>
+        {showDatePicker 
+        ? 
+          <View style={{ marginTop: 400, zIndex: 1000, ...styles.datePicker, height: deviceHeight}}>
             <CalendarPicker 
               onDateChange={setDate} 
               textStyle={{color: "#ededed", fontFamily: 'Poppins-Medium', fontSize: 15}} 
@@ -1034,13 +1034,13 @@ const Upload = () => {
               selectedDayTextStyle={{color: "#ededed", fontFamily: 'Poppins-SemiBold', fontSize: 15}}
               monthTitleStyle={{color: "#f1f1f1", fontFamily: 'Poppins-SemiBold', fontSize: 16}}
               yearTitleStyle={{color: "#f1f1f1", fontFamily: 'Poppins-SemiBold', fontSize: 16}}
-              todayBackgroundColor="#141414"
+              todayBackgroundColor="#1e1e1e"
               todayTextStyle={{color: "#ededed", fontFamily: 'Poppins-Medium', fontSize: 15}} 
             
             /> 
             {/* <Button title="Cancel"  onPress={() => {setManualDate(""); setShowDatePicker(false)}}/>
             <Button title="Confirm" onPress={() => confirmManulaDate()} /> */}
-            <View style={{flexDirection: 'row', justifyContent: 'space-between', zIndex: 40, ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 350, marginBottom: 40, borderWidth: 1, borderColor: 'white'}}>
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingHorizontal: 16, zIndex: 40, marginTop: 28}}>
               <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => {setManualDate(""); setShowDatePicker(false)}}>
                   <Text style={{...styles.buttonText}}>Cancel</Text>
               </TouchableOpacity>
@@ -1048,8 +1048,9 @@ const Upload = () => {
                   <Text style={{...styles.buttonText, color: "#f1f1f1"}}>Confirm</Text>
               </TouchableOpacity>
             </View>
-          </View> : null}
-      </View>
+          </View>
+          : null}
+    </View>
     )
 
     const turnPage = (
@@ -1076,7 +1077,7 @@ const Upload = () => {
 
 
     return (
-        <>
+      <>
         {uploadState !== "camera" ? <>{uploadProjectID.length ? <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
         <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
           <View style={{flexDirection: 'row', marginTop: 75, paddingBottom: 20, borderColor: '#rgba(204,204,204,0.6)', borderBottomWidth: 1, alignItems: 'center'}}>
@@ -1102,7 +1103,6 @@ const Upload = () => {
               </View>
             </TouchableOpacity>
           </View>
-        </View>
           {/* {!uploadState.length ? <View style={{flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24}}>
             <Pressable onPress={() => setUploadState("camera")}>
               <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Camera</Text>
@@ -1119,41 +1119,45 @@ const Upload = () => {
             <Button title="Cancel" onPress={() => {setClearing(false); setClearing(false)}} />
             <Button title="Delete" onPress={() => {clearPhotos(); setClearing(false)}} />
           </View> : null}
-          {renderPage()}
         </View> 
-        : <View style={{...gridArea(844, 9, [0, 1, 444, 8])}}>
-          <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 68}}>
-            <TouchableOpacity onPress={() => setLeaving(true)} style={{width: 39}}>
-              <EcoLeave />
-            </TouchableOpacity>
-            <Text style={styles.headerText}>Upload</Text>
-          </View>
-          <View style={styles.subHeaderContainer}>
-            <Text style={{...styles.subHeaderText, paddingLeft: 39}}>Select a <Text style={{fontFamily: 'Poppins-Bold', color:'#f1f1f1'}}>photo station</Text> to upload photos to.</Text>
-          </View>
-          <View style={{marginBottom: 28}}><View style={{...styles.line}}></View></View>
-          <View style={{marginBottom: 28}}>
-            <TouchableOpacity>
-              <Text style={{color: '#93DDFF', fontWeight: 'bold', fontSize: 15}}>New Photo Station +</Text>
-            </TouchableOpacity>
-          </View>
-          <View style={{height: 505}}>
-            <ScrollView>
-              {stationData.map((station, idx) => {
-                // return <View style={{height: 51, backgroundColor: '#5A5A5A', borderRadius: 9, marginBottom: 16}}>
-                //   <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} />
-                // </View>
-                return <TouchableOpacity key={idx} onPress={() => {setUploadProjectID(station.stationID); setUploadState("auto"); setShowMainNav(false)}}>
-                  <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 51, backgroundColor: 'rgba(90,90,90,0.4)', borderRadius: 9, marginBottom: 16}}>
-                    {/* <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} /> */}
-                    <Text style={{fontFamily: 'Poppins-SemiBold', color: '#F1F1F1', fontSize: 15, marginLeft: 16}}>{station.stationName}</Text>
-                    <View style={{marginRight: 18}}>
-                      <EcoForwardArrow />
+        {renderPage()} 
+        </View>
+        :
+        <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
+          <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+            <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 68}}>
+              <TouchableOpacity onPress={() => setLeaving(true)} style={{width: 39}}>
+                <EcoLeave />
+              </TouchableOpacity>
+              <Text style={styles.headerText}>Upload</Text>
+            </View>
+            <View style={styles.subHeaderContainer}>
+              <Text style={{...styles.subHeaderText, paddingLeft: 39}}>Select a <Text style={{fontFamily: 'Poppins-Bold', color:'#f1f1f1'}}>photo station</Text> to upload photos to.</Text>
+            </View>
+            <View style={{marginBottom: 28}}><View style={{...styles.line}}></View></View>
+            <View style={{marginBottom: 28}}>
+              <TouchableOpacity>
+                <Text style={{color: '#93DDFF', fontWeight: 'bold', fontSize: 15}}>New Photo Station +</Text>
+              </TouchableOpacity>
+            </View>
+            <View style={{height: 505}}>
+              <ScrollView>
+                {stationData.map((station, idx) => {
+                  // return <View style={{height: 51, backgroundColor: '#5A5A5A', borderRadius: 9, marginBottom: 16}}>
+                  //   <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} />
+                  // </View>
+                  return <TouchableOpacity key={idx} onPress={() => {setUploadProjectID(station.stationID); setUploadState("auto"); setShowMainNav(false)}}>
+                    <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 51, backgroundColor: 'rgba(90,90,90,0.4)', borderRadius: 9, marginBottom: 16}}>
+                      {/* <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} /> */}
+                      <Text style={{fontFamily: 'Poppins-SemiBold', color: '#F1F1F1', fontSize: 15, marginLeft: 16}}>{station.stationName}</Text>
+                      <View style={{marginRight: 18}}>
+                        <EcoForwardArrow />
+                      </View>
                     </View>
-                  </View>
-                </TouchableOpacity>
-              })}
-            </ScrollView>
+                  </TouchableOpacity>
+                })}
+              </ScrollView>
+            </View>
           </View>
         </View>}</> : <>
           {renderPage()}
@@ -1171,7 +1175,7 @@ const styles = StyleSheet.create({
   datePicker: {
     borderTopLeftRadius: 24, 
     borderTopRightRadius: 24,
-    backgroundColor: '#141414', 
+    backgroundColor: '#1e1e1e', 
     paddingVertical: 28,
   },
 
