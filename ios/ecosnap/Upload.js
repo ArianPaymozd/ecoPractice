@@ -1014,8 +1014,8 @@ const Upload = () => {
           </ScrollView>
         </View>
           
-          {files.length === 8 ? 
-            <View style={{flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#222222', zIndex: 40, ...gridArea(844, 9, [756, 0, 844, 9])}}>
+          {files.length == true ? 
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#222222', zIndex: 40, ...gridArea(844, 9, [0, 1, 844, 8])}}>
               <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => setClearing(true)}>
                   <Text style={{...styles.buttonText}}>Clear All</Text>
               </TouchableOpacity>
@@ -1040,7 +1040,7 @@ const Upload = () => {
             /> 
             {/* <Button title="Cancel"  onPress={() => {setManualDate(""); setShowDatePicker(false)}}/>
             <Button title="Confirm" onPress={() => confirmManulaDate()} /> */}
-            <View style={{flexDirection: 'row', justifyContent: 'space-between', zIndex: 40, ...gridArea(844, 9, [0, 1, 844, 8]), marginBottom: 40, borderWidth: 1, borderColor: 'white'}}>
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', zIndex: 40, ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 350, marginBottom: 40, borderWidth: 1, borderColor: 'white'}}>
               <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => {setManualDate(""); setShowDatePicker(false)}}>
                   <Text style={{...styles.buttonText}}>Cancel</Text>
               </TouchableOpacity>
