@@ -1040,7 +1040,7 @@ const Upload = () => {
             /> 
             {/* <Button title="Cancel"  onPress={() => {setManualDate(""); setShowDatePicker(false)}}/>
             <Button title="Confirm" onPress={() => confirmManulaDate()} /> */}
-            <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingHorizontal: 16, zIndex: 40, marginTop: 28}}>
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16, zIndex: 40, marginTop: 28}}>
               <TouchableOpacity style={{...styles.grayButton, width: (deviceWidth/2) -24, alignItems: 'center', justifyContent: 'center'}} onPress={() => {setManualDate(""); setShowDatePicker(false)}}>
                   <Text style={{...styles.buttonText}}>Cancel</Text>
               </TouchableOpacity>
@@ -1114,7 +1114,8 @@ const Upload = () => {
               <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Manual</Text>
             </Pressable>
           </View> : null} */}
-          {clearing ? <View style={{...gridArea(844, 9, [400, 1, 444, 8]), zIndex: 100}}>
+          {clearing ? 
+          <View style={{...gridArea(844, 9, [400, 1, 444, 8]), zIndex: 100}}>
             <Text>Are you sure you want to clear all your photos? This action is irreversible and will permanently clear all of your currently uploaded photos.</Text>
             <Button title="Cancel" onPress={() => {setClearing(false); setClearing(false)}} />
             <Button title="Delete" onPress={() => {clearPhotos(); setClearing(false)}} />
