@@ -3,11 +3,17 @@ import MapView, { Marker } from "react-native-maps"
 import { useUniversalState } from '../Context';
 import { useGlobalState } from './Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Button, Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Button, Image, ScrollView, Text, TouchableOpacity, View, StyleSheet, Pressable } from 'react-native';
 import GreyPin from "./pin-grey.svg"
 import RedPin from "./pin-red.svg"
 import {gridArea} from "./layoutHelpers"
 REACT_APP_ECOSNAP_PROXY="https://ecoanalytics.org/ecosnap/api"
+
+import EcoLeave from './assets/icons/EcoLeave.svg';
+import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
+import EcoCenterMap from './assets/icons/EcoCenterMap.svg';
+import EcoUndo from './assets/icons/EcoUndo.svg';
+import EcoSnapEmptyPic from './assets/icons/EcoSnapEmptyPic.svg';
 
 
 const MapComponent = (props) => {
@@ -144,7 +150,7 @@ const MapComponent = (props) => {
                 {station.stationName}
               </Text>
               : null}
-              <RedPin  width={selectedStation && selectedStation.stationID === station.stationID ? 30 : 15}/>
+              <RedPin  width={selectedStation && selectedStation.stationID === station.stationID ? 28 : 16} height={selectedStation && selectedStation.stationID === station.stationID ? 51 : 30}/>
             </Marker>
         })}
         {unplaced.map((station, idx) => {
@@ -180,59 +186,136 @@ const MapComponent = (props) => {
             title={stationData[0].stationName}
           /> */}
       </MapView>
-      <View style={{...gridArea(844, 9, [0, 0, 150, 9]), backgroundColor: "black", flexDirection: 'row', alignItems: "center", justifyContent: "space-between"}}>
-          <View style={{flexDirection: 'row', alignItems: "space-between"}}>
-            {!selectedStation ? <TouchableOpacity onPress={() => {setLeaving(true)}}><Text style={{color: "white"}}>Leave</Text></TouchableOpacity> : <TouchableOpacity onPress={() => {deselectMarker()}} ><Text style={{color: "white"}}>Deselect</Text></TouchableOpacity>}
-            <Text style={{color: "white", fontSize: 40, fontWeight: "bold"}}>Map</Text>
-          </View>
-          {moved ? <TouchableOpacity onPress={() => relocateStation(selectedStation.stationID)} ><Text style={{color: "white"}}>Save</Text></TouchableOpacity> : null}
+      <View style={{...gridArea(844, 9, [0, 0, 120, 9]), backgroundColor: "#222222"}}>
+            {!selectedStation ? 
+              <View style={{flexDirection: 'row', alignItems: "center", paddingHorizontal: 16, marginTop: 68}}>
+                <TouchableOpacity onPress={() => {setLeaving(true)}} style={{width: 39}}>
+                  <EcoLeave />
+                </TouchableOpacity>
+              <Text style={{...styles.headerText}}>Map</Text>
+              </View> 
+              : 
+              <View style={{flexDirection: 'row', alignItems: "center", paddingHorizontal: 16, marginTop: 68, justifyContent: 'space-between'}}>
+                <TouchableOpacity onPress={() => {deselectMarker()}}  style={{flexDirection: 'row', alignItems: 'center'}}>
+                  <EcoBackArrow/>
+                  <Text style={{color: "#f1f1f1", fontFamily: 'Poppins-Medium', fontSize: 13, marginLeft: 12}}>Map</Text>
+                </TouchableOpacity>
+                <Text style={{...styles.headerText, fontSize: 19, justifyContent: 'center'}}>Station name</Text>
+              
+              {moved ? 
+                <TouchableOpacity onPress={() => relocateStation(selectedStation.stationID)}>
+                  <Text style={{...styles.saveText}}>Save</Text>
+                </TouchableOpacity> : <View style={{width: 43, height: 26}}></View>}
+
+              </View>}
       </View>
+
       {selectedStation 
-        ? <View style={{...gridArea(844, 9, [650, 7, 700, 9]), alignItems: "center", justifyContent: "space-between"}}>
-              <TouchableOpacity onPress={() => zoomToStations()}><Text>Center</Text></TouchableOpacity>
+        ? <View style={{...gridArea(844, 9, [680, 7, 844, 8]), alignItems: "center"}}>
+              <TouchableOpacity onPress={() => zoomToStations()} style={{backgroundColor: '#2A2A2A', padding: 16, paddingRight: 17, borderRadius: 9999, alignSelf: 'flex-end'}}>
+                <EcoCenterMap />
+              </TouchableOpacity>
         </View>
-        : null
-      }
-      {newLocation.length
-      ? <View style={{...gridArea(844, 9, [200, 3, 230, 6]), backgroundColor: "gray", justifyContent: "center", alignItems: "center"}}>
-        <Text>(Optional: Drag and drop pin)</Text>
-        <Text style={{color: "white"}}>{Math.abs(newLocation[1]).toFixed(4)}{newLocation[1] >= 0 ? "N" : "S"} {Math.abs(newLocation[0]).toFixed(4)}{newLocation[0] >= 0 ? "E" : "W"}</Text>
-      </View>
-      : null}
+        : null}
+
       {moved
-        ? <View style={{...gridArea(844, 9, [700, 0, 770, 9]), flexDirection: "row", justifyContent: "center", alignItems: "center"}}>
+        ? <View style={{...gridArea(844, 9, [614, 7, 844, 8]), alignItems: "center"}}>
             <TouchableOpacity onPress={() => {setStationData(stationData.map(movedStation => {
                 if (movedStation.stationID === selectedStation.stationID) movedStation.coordinates = oldLocation
                 return movedStation
-              })); setMoved(false)}}><Text>Cancel</Text></TouchableOpacity>
+              })); setMoved(false)}} style={{backgroundColor: '#2A2A2A', padding: 14, borderRadius: 9999, alignSelf: 'flex-end'}}>
+                <EcoUndo />
+              </TouchableOpacity>
         </View>
-        : null
-      }
+        : null}
+
+      {newLocation.length
+      ? <View style={{...gridArea(844, 9, [189, 2, 244, 7]), ...styles.mapBubble, justifyContent: "center", alignItems: "center"}}>
+        <Text style={{fontSize: 12, fontFamily: 'Poppins-Italic', color: '#f1f1f1'}}>(Optional: Drag and drop pin)</Text>
+        <Text style={{fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1'}}>{Math.abs(newLocation[1]).toFixed(4)}{newLocation[1] >= 0 ? "N" : "S"} {Math.abs(newLocation[0]).toFixed(4)}{newLocation[0] >= 0 ? "E" : "W"}</Text>
+      </View>
+      : null}
+
       {showSelectionPopUp
-        ? <View style={{...gridArea(844, 9, [600, 0, 844, 9]), backgroundColor: "gray", justifyContent: "center", alignItems: "center"}}>
-          <TouchableOpacity onPress={() => {setShowSelectionPopUp(false); setShowMainNav(true)}} ><Text>Back</Text></TouchableOpacity>
-          <Text>Location Needed ({unplaced.length})</Text>
-          <ScrollView>
-          {unplaced.map((station, idx) => {
-            return (
-              <View key={idx} style={{width: 400, flexDirection: "row", justifyContent: "space-between"}}>
-                {Object.keys(station.stationData).length 
-                ? <Image style={{height: 200, width: 200}} source={{uri: station.stationData[Object.keys(station.stationData)[0]]["N"].fileData}} />
-                : <Text>No Images For This Station</Text>}
-                <View>
-                  <Text>{station.stationName}</Text>
-                  <Text>Location Required</Text>
-                  <TouchableOpacity onPress={() => selectMarker(station)}><Text>Select</Text></TouchableOpacity>
-                </View>
+        ? <View style={{...gridArea(844, 9, [408, 0, 844, 9]), ...styles.popup}}>
+            <View style={{...gridArea(844, 9, [0, 1, 844, 8]), paddingTop: 28}}>
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <TouchableOpacity style={{width: 27}} onPress={() => {setShowSelectionPopUp(false); setShowMainNav(true)}} >
+                  <EcoBackArrow />
+                </TouchableOpacity>
+                <Text style={{...styles.headerText, fontSize: 18}}>Unspecified Photo Stations ({unplaced.length})</Text>
               </View>
-            )
-          })}
-          </ScrollView>
+              <View style={{marginLeft: 27}}>
+                <Text style={{...styles.subtitle, marginTop: 12}}>Select a photo station to add a location to.</Text>
+              </View>
+              <View style={{borderBottomWidth: 1, borderBottomColor: 'rgba(204,204,204, 0.6)', marginBottom: 28, marginTop: 20}}></View>
+              <ScrollView>
+                <Pressable>
+                  {unplaced.map((station, idx) => {
+                    return (
+                      // <View key={idx} style={{flexDirection: "row", marginBottom: 44, justifyContent: 'space-between', borderColor: 'white', borderWidth: 1}}>
+                      <TouchableOpacity key={idx} onPress={() => selectMarker(station)} style={{flexDirection: "row", marginBottom: 44, justifyContent: 'space-between'}} >
+                        <View style={{flexDirection:'row'}}>
+                          {Object.keys(station.stationData).length 
+                          ? <Image style={{height: 84, width: 171, borderRadius: 7}} source={{uri: station.stationData[Object.keys(station.stationData)[0]]["N"].fileData}} />
+                          : <View style={{height: 84, width: 171, borderRadius: 7, backgroundColor: 'rgba(90, 90, 90, 0.4)', alignItems: 'center', justifyContent: 'center'}}>
+                              <EcoSnapEmptyPic width={23} height={19}/>
+                            </View>}
+
+                          <View style={{marginLeft: 16}}>
+                            <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: 15, color: 'rgba(241, 241, 241, 0.8)', marginBottom: 12}}>{station.stationName}</Text>
+                            <Text style={{fontSize: 12, fontFamily: 'Poppins-Italic', color: '#fea91d'}}>Missing Location</Text>
+                            {/* <TouchableOpacity onPress={() => selectMarker(station)}><Text>Select</Text></TouchableOpacity> */}
+                          </View>
+                        </View>
+
+                        <View style={{justifyContent: 'center'}}>
+                            <EcoBackArrow style={{ transform: [{ rotateY: '180deg' }] }}/>
+                        </View>
+
+                      </TouchableOpacity>
+                    )
+                  })}
+              </Pressable>
+              </ScrollView>
+            </View>
         </View>
         : null
       }
     </>
   )
-};
+}
+
+const styles = StyleSheet.create({
+  headerText: {
+      color: '#F1F1F1',
+      fontSize: 28,
+      fontFamily: 'Poppins-SemiBold'
+  },
+
+  saveText: {
+    color: '#93ddff', 
+    fontFamily: 'Poppins-SemiBold', 
+    fontSize: 17,
+  },
+
+  mapBubble: {
+    backgroundColor: '#2a2a2a', 
+    borderRadius: 11,
+  },
+
+  popup: {
+    backgroundColor: "#1e1e1e", 
+    borderTopLeftRadius: 24, 
+    borderTopRightRadius: 24, 
+  },
+
+  subtitle: {
+    fontSize: 12.5, 
+    fontFamily: "Poppins-Regular", 
+    color: '#cccccc',
+  },
+
+});
 
 export default MapComponent
