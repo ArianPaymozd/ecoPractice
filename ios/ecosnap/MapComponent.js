@@ -210,28 +210,28 @@ const MapComponent = (props) => {
       </View>
 
       {selectedStation 
-        ? <View style={{...gridArea(844, 9, [680, 7, 844, 9]), alignItems: "center", justifyContent: "space-between"}}>
-          {moved
-            ? <View style={{justifyContent: "center", alignItems: "center", borderWidth: 1, borderColor: 'black'}}>
-                <TouchableOpacity onPress={() => {setStationData(stationData.map(movedStation => {
-                    if (movedStation.stationID === selectedStation.stationID) movedStation.coordinates = oldLocation
-                    return movedStation
-                  })); setMoved(false)}} style={{backgroundColor: '#2A2A2A', padding: 14, borderRadius: 9999, }}>
-                    <EcoUndo />
-                  </TouchableOpacity>
-              </View>
-            : null}
+        ? <View style={{...gridArea(844, 9, [680, 7, 844, 8]), alignItems: "center"}}>
+              <TouchableOpacity onPress={() => zoomToStations()} style={{backgroundColor: '#2A2A2A', padding: 16, paddingRight: 17, borderRadius: 9999, alignSelf: 'flex-end'}}>
+                <EcoCenterMap />
+              </TouchableOpacity>
+        </View>
+        : null}
 
-            <TouchableOpacity onPress={() => zoomToStations()} style={{backgroundColor: '#2A2A2A', padding: 16, paddingRight: 17, borderRadius: 9999, borderWidth: 1, borderColor: 'black'}}>
-              <EcoCenterMap />
-            </TouchableOpacity>
-
-        </View> : null}
+      {moved
+        ? <View style={{...gridArea(844, 9, [614, 7, 844, 8]), alignItems: "center"}}>
+            <TouchableOpacity onPress={() => {setStationData(stationData.map(movedStation => {
+                if (movedStation.stationID === selectedStation.stationID) movedStation.coordinates = oldLocation
+                return movedStation
+              })); setMoved(false)}} style={{backgroundColor: '#2A2A2A', padding: 14, borderRadius: 9999, alignSelf: 'flex-end'}}>
+                <EcoUndo />
+              </TouchableOpacity>
+        </View>
+        : null}
 
       {newLocation.length
-      ? <View style={{...gridArea(844, 9, [200, 3, 230, 6]), backgroundColor: "gray", justifyContent: "center", alignItems: "center"}}>
-        <Text>(Optional: Drag and drop pin)</Text>
-        <Text style={{color: "white"}}>{Math.abs(newLocation[1]).toFixed(4)}{newLocation[1] >= 0 ? "N" : "S"} {Math.abs(newLocation[0]).toFixed(4)}{newLocation[0] >= 0 ? "E" : "W"}</Text>
+      ? <View style={{...gridArea(844, 9, [189, 1, 244, 8]), ...styles.mapBubble, justifyContent: "center", alignItems: "center"}}>
+        <Text style={{fontSize: 12, fontFamily: 'Poppins-Italic', color: '#f1f1f1'}}>(Optional: Drag and drop pin)("\n")</Text>
+        <Text style={{fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1'}}>{Math.abs(newLocation[1]).toFixed(4)}{newLocation[1] >= 0 ? "N" : "S"} {Math.abs(newLocation[0]).toFixed(4)}{newLocation[0] >= 0 ? "E" : "W"}</Text>
       </View>
       : null}
 
@@ -273,6 +273,13 @@ const styles = StyleSheet.create({
     color: '#93ddff', 
     fontFamily: 'Poppins-SemiBold', 
     fontSize: 17,
+  },
+
+  mapBubble: {
+    backgroundColor: '#2a2a2a', 
+    borderRadius: 11,
+    paddingHorizontal: 16, 
+    paddingVertical: 6,
   },
 
 });
