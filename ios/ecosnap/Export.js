@@ -15,10 +15,13 @@ import EcoFilter from './assets/icons/EcoFilter.svg';
 import EcoDownload from './assets/icons/EcoDownload.svg';
 import EcoPreview from './assets/icons/EcoPreview.svg';
 
+import Pdf from 'react-native-pdf';
+
 const Export = () => {
   const { images, stationData, setShowMainNav } = useGlobalState();
   const { deviceHeight, deviceWidth, stationID } = useUniversalState();
   const [exports, setExports] = useState([]);
+  const [pdfUri, setPdfUri] = useState("")
   const canvasRef = useRef(null);
   const [showFilter, setShowFilter] = useState(false);
   const [filterSize, setFilterSize] = useState([400, 0, 844, 9]);
@@ -78,7 +81,7 @@ const Export = () => {
     return res;
   };
 
-  const print = async () => {
+  const print = async (preview = false) => {
     setRenderMap(true);
     function removeDuplicates(arr) {
       const jsonObject = arr.map(JSON.stringify);
@@ -206,7 +209,7 @@ const Export = () => {
     }
     const html = tables[0];
     const { uri } = await Print.printToFileAsync({ html });
-    await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
+    preview ? setPdfUri(uri) : await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
   };
 
   const filterPage = () => {
@@ -419,7 +422,7 @@ const Export = () => {
 
   return (
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
-      {!showFilter ?
+      {!pdfUri.length ? <>{!showFilter ?
         <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 68, justifyContent: 'space-between' }}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -429,7 +432,7 @@ const Export = () => {
               <Text style={{ ...styles.headerText }}>Export</Text>
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <TouchableOpacity style={{ marginRight: 20 }}>
+              <TouchableOpacity onPress={() => print(true)} style={{ marginRight: 20 }}>
                 <EcoPreview />
               </TouchableOpacity>
               <TouchableOpacity onPress={() => print()}>
@@ -493,6 +496,7 @@ const Export = () => {
                               borderRadius: 9999,
                               borderColor: 'rgba(204,204,204,0.8)',
                               borderWidth: 1.75,
+                              backgroundColor: exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "green" : null,
                             }}
                           ></View>
                           {/* <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text> */}
@@ -506,7 +510,44 @@ const Export = () => {
           </ScrollView>
           <Canvas ref={canvasRef} />
         </View>
-      : filterPage()}
+      : filterPage()}</>: 
+      <>{
+        <>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 68, justifyContent: 'space-between' }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: 39 }}>
+              <EcoLeave />
+            </TouchableOpacity>
+            <Text style={{ ...styles.headerText }}>Export</Text>
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <TouchableOpacity onPress={() => print(true)} style={{ marginRight: 20 }}>
+              <EcoPreview />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => print()}>
+              <EcoDownload />
+            </TouchableOpacity>
+          </View>
+        </View>
+        
+        <Pdf
+          source={{uri: pdfUri}}
+          // onLoadComplete={(numberOfPages,filePath) => {
+          //     console.log(`Number of pages: ${numberOfPages}`);
+          // }}
+          // onPageChanged={(page,numberOfPages) => {
+          //     console.log(`Current page: ${page}`);
+          // }}
+          // onError={(error) => {
+          //     console.log(error);
+          // }}
+          // onPressLink={(uri) => {
+          //     console.log(`Link pressed: ${uri}`);
+          // }}
+          // style={styles.pdf}
+          />
+        </>
+        }</>}
       <View style={{ opacity: 0 }}>
         <MapView ref={(ref) => (mapRef.current = ref)}>
           <Marker coordinate={curMapCoord ? { latitude: curMapCoord[0], longitude: curMapCoord[1] } : null} />
