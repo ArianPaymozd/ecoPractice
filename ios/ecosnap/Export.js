@@ -1,4 +1,4 @@
-import { Button, Image, Text, TouchableOpacity, View, ScrollView, StyleSheet } from "react-native";
+import { Button, Image, Text, TouchableOpacity, View, ScrollView, StyleSheet, Touchable } from "react-native";
 import * as Print from 'expo-print';
 import { useUniversalState } from "../Context";
 import { shareAsync } from "expo-sharing";
@@ -9,6 +9,11 @@ import { useRef, useState } from "react";
 import Canvas, {Image as CanvasImage, Path2D, ImageData} from 'react-native-canvas';
 import CalendarPicker from "react-native-calendar-picker";
 import MapView, { Marker } from "react-native-maps";
+
+import EcoLeave from './assets/icons/EcoLeave.svg';
+import EcoFilter from './assets/icons/EcoFilter.svg';
+import EcoDownload from './assets/icons/EcoDownload.svg';
+import EcoPreview from './assets/icons/EcoPreview.svg';
  
 
 
@@ -344,36 +349,73 @@ const Export = () => {
 
 
     return (
-        <>
-          {
-            !showFilter 
-              ? <View style={{height: deviceHeight, width: deviceWidth, paddingTop: "10%"}}>
-                <Button title="Export" onPress={() => print()} />
-                <Button title="Filter" onPress={() => {setShowFilter(true); setShowMainNav(false)}} />
-                <ScrollView>  
-                  {
-                      stationData.map((station, idx) => {
-                          return filteredImages.map((image, imgIDX) => {
-                          if (image.stationID === station.stationID) {
-                              return (
-                                <View key={idx + imgIDX} style={{borderColor: 'white', borderWidth: 1}}>
-                                  <TouchableOpacity onPress={() => handleCheck(image.date, image.dir, idx)}>
-                                      <Image style={{width: '8em'}} source={{uri: image.image}} />
-                                      <Text style={{color: 'white'}}>{image.date}</Text>
-                                      <Text style={{color: 'white'}}>{image.dir}</Text>
-                                      <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text>
-                                  </TouchableOpacity>
-                                </View>
-                              )
-                          }
-                          })
-                      })
-                  }
-                </ScrollView>  
-                <Canvas ref={canvasRef} />
+        <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
+          {!showFilter ? 
+            <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+                <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 68, justifyContent: 'space-between'}}>
+                  <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                    <TouchableOpacity onPress={() => setLeaving(true)} style={{width: 39}}>
+                      <EcoLeave />
+                    </TouchableOpacity>
+                    <Text style={{...styles.headerText}}>Export</Text>
+                  </View>
+                  <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                    <TouchableOpacity style={{marginRight: 20}}>
+                      <EcoPreview />
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={() => print()}>
+                      <EcoDownload />
+                    </TouchableOpacity>
+                  </View>
+              </View>
+
+              <View>
+                <Text style={{...styles.italicText, marginLeft: 39, marginTop: 12}}>Please select photos to export.</Text>
+              </View> 
+
+              <View style={{borderBottomWidth: 1, borderBottomColor: '#5a5a5a', marginTop: 20, marginBottom: 24}}></View>
+
+              <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4}}>
+                <TouchableOpacity>
+                  <Text style={{...styles.semiBold, color: '#93ddff'}}>Select All</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={{flexDirection: 'row', alignItems: 'center'}} onPress={() => {setShowFilter(true); setShowMainNav(false)}}>
+                  <Text style={{...styles.semiBold, color: '#93ddff', marginRight: 8}}>Filter</Text>
+                  <EcoFilter />
+                </TouchableOpacity>
+              </View>
+              
+              {/* <Button title="Export" onPress={() => print()} />
+              <Button title="Filter" onPress={() => {setShowFilter(true); setShowMainNav(false)}} /> */}
+              <ScrollView>  
+                {
+                    stationData.map((station, idx) => {
+                        return filteredImages.map((image, imgIDX) => {
+                        if (image.stationID === station.stationID) {
+                            return (
+                              <View key={idx + imgIDX} style={{borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20}}>
+                                <TouchableOpacity onPress={() => handleCheck(image.date, image.dir, idx)}>
+                                    <Image style={{height: 159, width: deviceWidth - 32, borderRadius: 7, marginBottom: 12}} source={{uri: image.image}} />
+                                      <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
+                                        <View>
+                                          <Text style={{...styles.semiBold, marginBottom: 16}}>{image.dir}</Text>
+                                          <Text style={{...styles.italicText, fontSize: 11, marginBottom: 4}}>{station.stationName}</Text>
+                                          <Text style={{...styles.italicText, color: '#f1f1f1'}}>{image.date}</Text>
+                                        </View>
+                                        <View style={{width: 28, height: 28, borderRadius: 9999, borderColor: 'rgba(204,204,204,0.8)', borderWidth: 1.75}}></View>
+                                        {/* <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text> */}
+                                      </View>
+                                </TouchableOpacity>
+                              </View>
+                            )
+                        }
+                        })
+                    })
+                }
+              </ScrollView>  
+              <Canvas ref={canvasRef} />
             </View>
-            : filterPage()
-          }
+          : filterPage()}
           <View style={{opacity: 0}}>
             <MapView 
               ref={ref => mapRef.current = ref}
@@ -381,8 +423,36 @@ const Export = () => {
               <Marker coordinate={curMapCoord ? {latitude: curMapCoord[0], longitude: curMapCoord[1]} : null} />
             </MapView>
           </View>
-        </>
+          
+        </View>
     )
 }
+
+const styles = StyleSheet.create({
+  headerText: {
+    color: '#F1F1F1',
+    fontSize: 28,
+    fontFamily: 'Poppins-SemiBold'
+  },
+
+  italicText: {
+    fontSize: 12, 
+    fontFamily: 'Poppins-Italic', 
+    color: '#ededed'
+  },
+
+  semiBold: {
+    fontSize: 14, 
+    color: '#ededed', 
+    fontFamily: "Poppins-SemiBold"
+  },
+
+  medium: {
+    fontSize: 13, 
+    fontFamily: 'Poppins-Medium', 
+    color: '#cccccc',
+  },
+
+});
 
 export default Export
