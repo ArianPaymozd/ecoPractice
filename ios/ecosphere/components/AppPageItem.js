@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useGlobalState } from '../Context';
 
@@ -6,50 +6,64 @@ import EcoAddAsset from '../assets/icons/EcoAddAsset.svg';
 import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 
 const AppPageItem = (props) => {
-  const {
-    filteredAAs,
-    setShowCreatePage,
-    setShowAddAssetState,
-    setSelectedApp,
-    deviceWidth,
-    setPopulateCreatePage
-  } = useGlobalState();
+  const { filteredAAs, setShowCreatePage, setShowAddAssetState, setSelectedApp, deviceWidth, setPopulateCreatePage } =
+    useGlobalState();
 
   return (
     <View>
-      <TouchableOpacity onPress={() => {setSelectedApp(props.app); if (props.sort) props.sort("date")}}>
-        <View style={{backgroundColor: props.appColor, borderRadius: 8, height: 118, width: (deviceWidth / 2) - 28, padding: 16}}>
-          <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
-            <Text style={{...styles.appName}}>{props.appName}</Text>
-            <TouchableOpacity onPress={() => {setPopulateCreatePage(true); setShowCreatePage(true); setShowAddAssetState(props.app)}} style={{zIndex:5}}>
-              <View style={{...styles.addAssetButton}}>
+      <TouchableOpacity
+        onPress={() => {
+          setSelectedApp(props.app);
+          if (props.sort) props.sort('date');
+        }}
+      >
+        <View
+          style={{
+            backgroundColor: props.appColor,
+            borderRadius: 8,
+            height: 118,
+            width: deviceWidth / 2 - 28,
+            padding: 16,
+          }}
+        >
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Text style={{ ...styles.appName }}>{props.appName}</Text>
+            <TouchableOpacity
+              onPress={() => {
+                setPopulateCreatePage(true);
+                setShowCreatePage(true);
+                setShowAddAssetState(props.app);
+              }}
+              style={{ zIndex: 5 }}
+            >
+              <View style={{ ...styles.addAssetButton }}>
                 <EcoAddAsset />
               </View>
             </TouchableOpacity>
           </View>
-          <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 38}}>
-            <Text>Assets: <Text style={{fontFamily: 'Poppins-Bold'}}>{props.assetObj.length}</Text></Text>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 38 }}>
+            <Text>
+              Assets: <Text style={{ fontFamily: 'Poppins-Bold' }}>{props.assetObj.length}</Text>
+            </Text>
             <EcoAppPageArrow />
           </View>
         </View>
-      </TouchableOpacity> 
+      </TouchableOpacity>
     </View>
-  )
-
+  );
 };
 
 const styles = StyleSheet.create({
   appName: {
     color: '#1e1e1e',
     fontSize: 16,
-    fontFamily: 'Poppins-SemiBold'
+    fontFamily: 'Poppins-SemiBold',
   },
   addAssetButton: {
     padding: 9,
     backgroundColor: '#f6f6f6',
     borderRadius: 7,
   },
-
 });
 
 export default AppPageItem;

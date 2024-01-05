@@ -11,9 +11,7 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.ecoanalytics.ecoanalytics",
@@ -38,9 +36,7 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      [
-        "@viro-community/react-viro"
-      ],
+      ["@viro-community/react-viro"],
       [
         "expo-document-picker",
         {

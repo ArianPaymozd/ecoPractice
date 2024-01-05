@@ -1,9 +1,5 @@
-const Disabled = ({children}) => {
-    return (
-        <div className="disabled">
-            {children}
-        </div>
-    )
-}
+const Disabled = ({ children }) => {
+  return <div className='disabled'>{children}</div>;
+};
 
-export default Disabled
+export default Disabled;

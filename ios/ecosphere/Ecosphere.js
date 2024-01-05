@@ -3,8 +3,9 @@ import RenderPage from './pages/RenderPage';
 
 function Ecosphere() {
   return (
-    <ContextProvider><RenderPage /></ContextProvider>
-    
+    <ContextProvider>
+      <RenderPage />
+    </ContextProvider>
   );
 }
 

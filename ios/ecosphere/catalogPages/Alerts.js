@@ -1,13 +1,11 @@
-import { Text, View } from "react-native"
+import { Text, View } from 'react-native';
 
 const Alerts = () => {
-    return (
-        <View>
-            <Text>
+  return (
+    <View>
+      <Text></Text>
+    </View>
+  );
+};
 
-            </Text>
-        </View>
-    )
-}
-
-export default Alerts
+export default Alerts;

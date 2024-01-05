@@ -16,16 +16,16 @@ const RenderPage = (props) => {
       return <LoginPage />;
     // case 2:
     //   return <OrgJoin />;
-    case 3: 
-      return <Catalog />
-    // case 4: 
-    //   return <StripeStatusPage status={true} />
-    // case 5: 
-    //   return <StripeStatusPage status={false} />
-    // case 6: 
-    //   return <Trial/>
-    // default:
-      return null
+    case 3:
+      return <Catalog />;
+      // case 4:
+      //   return <StripeStatusPage status={true} />
+      // case 5:
+      //   return <StripeStatusPage status={false} />
+      // case 6:
+      //   return <Trial/>
+      // default:
+      return null;
   }
 };
 

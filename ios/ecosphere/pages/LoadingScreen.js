@@ -14,8 +14,9 @@ import { useUniversalState } from '../../Context';
 import * as Device from 'expo-device';
 
 const LoadingScreen = (props) => {
-  const { setPageState, setOrgCode, setOrgs,  accountDisabled, setHasRequest, setAccountDisabled } = useGlobalState();
-  const {setUserEmail, userEmail, setFirstName, setLastName, setAuthState, setProfilePicture, setLogo} = useUniversalState()
+  const { setPageState, setOrgCode, setOrgs, accountDisabled, setHasRequest, setAccountDisabled } = useGlobalState();
+  const { setUserEmail, userEmail, setFirstName, setLastName, setAuthState, setProfilePicture, setLogo } =
+    useUniversalState();
 
   const getToken = async () => {
     const tokenString = await AsyncStorage.getItem('token');
@@ -23,7 +24,7 @@ const LoadingScreen = (props) => {
     return userToken;
   };
   const handleLoad = async () => {
-    console.log(Device.deviceType)
+    console.log(Device.deviceType);
     // await AsyncStorage.clear()
     AsyncStorage.getAllKeys((err, keys) => {
       AsyncStorage.multiGet(keys, (error, stores) => {
@@ -34,7 +35,7 @@ const LoadingScreen = (props) => {
     });
     const token = await getToken();
     const matchToken = await checkToken(token);
-    console.log(matchToken)
+    console.log(matchToken);
     if (!matchToken.auth) {
       await AsyncStorage.removeItem('token');
       setTimeout(() => {
@@ -46,27 +47,32 @@ const LoadingScreen = (props) => {
       }, 2000);
     } else {
       setTimeout(async () => {
-
-        if (matchToken.user.profilePicture) setProfilePicture(matchToken.user.profilePicture)
+        if (matchToken.user.profilePicture) setProfilePicture(matchToken.user.profilePicture);
         setUserEmail(matchToken.userEmail);
-        setFirstName(matchToken.user.firstName)
-        setLastName(matchToken.user.lastName)
+        setFirstName(matchToken.user.firstName);
+        setLastName(matchToken.user.lastName);
         // await AsyncStorage.setItem('role', JSON.stringify(matchToken.role))
         setAuthState(true);
-        const {hasOrg, hasRequest} = await checkOrg(setLogo, matchToken.userEmail.toLowerCase(), setOrgCode, setOrgs, setHasRequest, true)
+        const { hasOrg, hasRequest } = await checkOrg(
+          setLogo,
+          matchToken.userEmail.toLowerCase(),
+          setOrgCode,
+          setOrgs,
+          setHasRequest,
+          true
+        );
         setTimeout(() => {
           if (!hasOrg) {
-            setPageState(2)
+            setPageState(2);
           } else if (hasRequest) {
-            setPageState(1)
+            setPageState(1);
           } else {
-            setPageState(3)
+            setPageState(3);
           }
         }, 400);
       }, 2000);
     }
-  }
-
+  };
 
   useEffect(() => {
     // const query = new URLSearchParams(window.location.search);
@@ -84,8 +90,8 @@ const LoadingScreen = (props) => {
     //       //      props.setLoadingState(false);
     //     }, 1100);
     //   }, 3000);
-    // } 
-    handleLoad()
+    // }
+    handleLoad();
     // return () => {
     //   setTimeout(() => {
     //     // animate.start({ opacity: 0 });
@@ -95,8 +101,8 @@ const LoadingScreen = (props) => {
   }, []);
 
   return (
-    <View style={{flex: 1}}>
-      <View style={{...gridArea(844, 9, [300, 2, 544, 8])}}>
+    <View style={{ flex: 1 }}>
+      <View style={{ ...gridArea(844, 9, [300, 2, 544, 8]) }}>
         <EAAnimation />
       </View>
     </View>

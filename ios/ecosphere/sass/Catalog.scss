@@ -71,8 +71,6 @@
 //   box-shadow: $boxShadow;
 // }
 
-
-
 // .project-naming-container {
 //   background-color: rgb(252, 252, 252);
 //   height: 20em;
@@ -131,7 +129,7 @@
 //   border: 1px solid #CDC6A5;
 // }
 
-@import "mixins";
+@import 'mixins';
 
 .catalog-omnibar-nav {
   display: flex;
@@ -254,7 +252,6 @@
   transition: all 1s ease;
 }
 
-
 .app-container {
   margin: 1.5em;
   height: 100%;
@@ -296,7 +293,6 @@
   margin: 0.5em 0;
   border-radius: 6px;
 }
-
 
 .top-half-add-col-item {
   background-color: #37393d;
@@ -397,8 +393,6 @@
   flex: 1;
   align-items: center;
 }
-
-
 
 .options-modal-item:not(:first-child) {
   background-color: #222222;
@@ -530,7 +524,8 @@
   outline: none;
 }
 
-.project-naming-submit, .top-half-project-naming-submit {
+.project-naming-submit,
+.top-half-project-naming-submit {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -567,7 +562,7 @@
   align-items: center;
   justify-content: center;
   height: 90%;
-  color:#707070;
+  color: #707070;
 }
 
 .general-settings {

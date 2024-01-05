@@ -1,127 +1,139 @@
-import { useState } from "react";
-import { 
-  Button, StyleSheet, Text, 
-  TextInput, View, TouchableOpacity 
-} from "react-native"
+import { useState } from 'react';
+import { Button, StyleSheet, Text, TextInput, View, TouchableOpacity } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { useGlobalState } from "../Context";
-import { useUniversalState } from "../../Context";
+import { useGlobalState } from '../Context';
+import { useUniversalState } from '../../Context';
 
-import { checkOrg } from "../helpers/fetchHelpers";
-import { loginUser } from "../helpers/loginHelpers";
+import { checkOrg } from '../helpers/fetchHelpers';
+import { loginUser } from '../helpers/loginHelpers';
 import { gridArea } from '../../layoutHelpers';
 
-import PasswordReset from "../components/PasswordReset";
-import TransferRequest from "../components/TransferRequest";
-import AccountDisabled from "../components/AccountDisabled";
-import BufferScreen from "../../BufferScreen";
+import PasswordReset from '../components/PasswordReset';
+import TransferRequest from '../components/TransferRequest';
+import AccountDisabled from '../components/AccountDisabled';
+import BufferScreen from '../../BufferScreen';
 
 import LogoAnimation from '../animations/LogoAnimation';
 
 import EcoEyeOpen from '../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../assets/icons/EcoEyeClosed.svg';
 
-
-
 const LoginPage = (props) => {
-  const [password, setPassword] = useState("")
+  const [password, setPassword] = useState('');
   const [showError, setShowError] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-  const [resetingPassword, setResetingPassword] = useState(false)
-  const [hidePass, setHidePass] = useState(true)
-  const {setOrgCode, setOrgs, setPageState, hasRequest, accountDisabled, setHasRequest, setAccountDisabled} = useGlobalState()
-  const {userEmail, setUserEmail, setFirstName, setLastName, setAuthState, setBuffering, setProfilePicture, setLogo} = useUniversalState()
+  const [resetingPassword, setResetingPassword] = useState(false);
+  const [hidePass, setHidePass] = useState(true);
+  const { setOrgCode, setOrgs, setPageState, hasRequest, accountDisabled, setHasRequest, setAccountDisabled } =
+    useGlobalState();
+  const { userEmail, setUserEmail, setFirstName, setLastName, setAuthState, setBuffering, setProfilePicture, setLogo } =
+    useUniversalState();
 
   const handleLogin = async () => {
     try {
-      await AsyncStorage.clear()
+      await AsyncStorage.clear();
     } catch (err) {
-      console.log("storage clear")
+      console.log('storage clear');
     }
-    setBuffering(true)
-    const authData =  await loginUser({
-      userEmail: userEmail,
-      password: password,
-    }, setShowError, setErrorMessage) 
+    setBuffering(true);
+    const authData = await loginUser(
+      {
+        userEmail: userEmail,
+        password: password,
+      },
+      setShowError,
+      setErrorMessage
+    );
     // if (formState) {
     //   setShowError(true)
     //   setErrorMessage('Please Confirm Your Email')
     // }
-    console.log(authData)
+    console.log(authData);
     if (authData === undefined) {
-      setPassword("")
-      setBuffering(false)
-      setShowError(true)
-      setErrorMessage("Incorrect password")
-      return
+      setPassword('');
+      setBuffering(false);
+      setShowError(true);
+      setErrorMessage('Incorrect password');
+      return;
     }
     if (authData.user.disabled) {
-      setAccountDisabled(true)
-      setBuffering(false)
-      return
+      setAccountDisabled(true);
+      setBuffering(false);
+      return;
     } else {
       setAuthState(authData.auth);
       if (authData.auth) {
-        await AsyncStorage.setItem('token', JSON.stringify(authData.token))
-        setFirstName(authData.user.firstName)
-        setLastName(authData.user.lastName)
-        const {hasOrg, hasRequest} = await checkOrg(setLogo, authData.user.userEmail, setOrgCode, setOrgs, setHasRequest, true)
-        if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture)
+        await AsyncStorage.setItem('token', JSON.stringify(authData.token));
+        setFirstName(authData.user.firstName);
+        setLastName(authData.user.lastName);
+        const { hasOrg, hasRequest } = await checkOrg(
+          setLogo,
+          authData.user.userEmail,
+          setOrgCode,
+          setOrgs,
+          setHasRequest,
+          true
+        );
+        if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
         if (hasRequest) {
-          setBuffering(false)
-          return
+          setBuffering(false);
+          return;
         }
         if (!hasOrg) {
-          setPageState(2)
+          setPageState(2);
         } else {
-          setPageState(3)
+          setPageState(3);
         }
       }
     }
-    setBuffering(false)
-  }
+    setBuffering(false);
+  };
 
   const lowercaseEmail = (email) => {
-    setUserEmail(email.toLowerCase())
-  }
+    setUserEmail(email.toLowerCase());
+  };
 
   return (
-    <View style={{flex: 1}}>
-      <View style={{...gridArea(844, 9, [60, 2, 89, 7])}}>
+    <View style={{ flex: 1 }}>
+      <View style={{ ...gridArea(844, 9, [60, 2, 89, 7]) }}>
         <LogoAnimation />
       </View>
-      <View style={{...gridArea(844, 9, [209, 1, 239, 8])}}>
-        <Text style={{...styles.welcomeText}}>Welcome back!</Text>
+      <View style={{ ...gridArea(844, 9, [209, 1, 239, 8]) }}>
+        <Text style={{ ...styles.welcomeText }}>Welcome back!</Text>
       </View>
-      <View style={{...gridArea(844, 9, [293, 1, 326, 8]), ...styles.inputBorder}}>
+      <View style={{ ...gridArea(844, 9, [293, 1, 326, 8]), ...styles.inputBorder }}>
         <TextInput
           onChangeText={lowercaseEmail}
-          placeholder="Email Address"
+          placeholder='Email Address'
           value={userEmail}
-          style={{...styles.inputText, flex: 1}}
+          style={{ ...styles.inputText, flex: 1 }}
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={styles.placeInputText.fontFamily}
         />
       </View>
-      <View style={{...gridArea(844, 9, [366, 1, 399, 8]), ...styles.inputBorder, justifyContent: 'space-between'}}>
+      <View style={{ ...gridArea(844, 9, [366, 1, 399, 8]), ...styles.inputBorder, justifyContent: 'space-between' }}>
         <TextInput
           onChangeText={setPassword}
-          placeholder="Password"
+          placeholder='Password'
           secureTextEntry={hidePass}
           value={password}
-          style={{...styles.inputText, flex: 1}}
+          style={{ ...styles.inputText, flex: 1 }}
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={styles.placeInputText.fontFamily}
         />
-        <TouchableOpacity onPress={() => setHidePass(prev => !prev)}>
-          {hidePass ? <EcoEyeClosed /> : <EcoEyeOpen />}
+        <TouchableOpacity onPress={() => setHidePass((prev) => !prev)}>
+          {hidePass ?
+            <EcoEyeClosed />
+          : <EcoEyeOpen />}
         </TouchableOpacity>
       </View>
-      <View style={{...gridArea(844, 9, [411, 1, 429, 8])}}>
-        {showError ? <Text>{errorMessage}</Text> : null}
+      <View style={{ ...gridArea(844, 9, [411, 1, 429, 8]) }}>
+        {showError ?
+          <Text>{errorMessage}</Text>
+        : null}
       </View>
-      <View style={{...gridArea(844, 9, [608, 1, 666, 8])}}>
+      <View style={{ ...gridArea(844, 9, [608, 1, 666, 8]) }}>
         <TouchableOpacity onPress={() => handleLogin()} style={styles.logInBtn}>
           <Text style={styles.logInText}>Log In</Text>
         </TouchableOpacity>
@@ -130,8 +142,8 @@ const LoginPage = (props) => {
           title="Log In"
         /> */}
       </View>
-      <View style={{...gridArea(844, 9, [690, 1, 710, 8]), flexDirection: 'row', justifyContent: 'center'}}>
-        <View style={{flexDirection: 'row', justifyContent: 'center'}}>
+      <View style={{ ...gridArea(844, 9, [690, 1, 710, 8]), flexDirection: 'row', justifyContent: 'center' }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
           <Text style={styles.resetPassPrompt}>Having trouble logging in? </Text>
           <TouchableOpacity onPress={() => setResetingPassword(true)}>
             <Text style={styles.resetPassBtn}>Reset Password</Text>
@@ -140,10 +152,15 @@ const LoginPage = (props) => {
       </View>
       <PasswordReset visible={resetingPassword} setVisible={setResetingPassword} />
       <TransferRequest />
-      <AccountDisabled visible={accountDisabled} setVisible={setAccountDisabled} password={password} handleLogin={() => handleLogin()} />
+      <AccountDisabled
+        visible={accountDisabled}
+        setVisible={setAccountDisabled}
+        password={password}
+        handleLogin={() => handleLogin()}
+      />
       <BufferScreen />
     </View>
-  )
+  );
 };
 
 const styles = StyleSheet.create({
@@ -156,17 +173,17 @@ const styles = StyleSheet.create({
     color: '#F1F1F1',
     height: 33,
     fontSize: 14,
-    fontFamily: 'Poppins-Medium', 
+    fontFamily: 'Poppins-Medium',
   },
   placeInputText: {
     color: '#cccccc',
-    fontFamily: 'Poppins-Regular'
+    fontFamily: 'Poppins-Regular',
   },
   inputBorder: {
     borderBottomWidth: 1.5,
     borderBottomColor: '#717171',
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   logInBtn: {
     flexDirection: 'row',
@@ -174,25 +191,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#76B1CC',
     height: '100%',
-    borderRadius: 50
+    borderRadius: 50,
   },
   logInText: {
     color: '#F1F1F1',
-    fontFamily: "Poppins-SemiBold",
-    fontSize: 16
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 16,
   },
   resetPassPrompt: {
     color: '#f1f1f1',
     fontFamily: 'Poppins-Regular',
-    fontSize: 13.5
+    fontSize: 13.5,
   },
   resetPassBtn: {
     color: '#93DDFF',
     fontSize: 13.5,
     fontFamily: 'Poppins-SemiBold',
-
-  }
+  },
 });
-
 
 export default LoginPage;

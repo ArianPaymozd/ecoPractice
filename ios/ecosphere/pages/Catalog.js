@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useGlobalState } from '../Context';
 import { Dimensions, View } from 'react-native';
 import { checkOrg, getProjects } from '../helpers/fetchHelpers';
-import Fuse from "fuse.js"
+import Fuse from 'fuse.js';
 import Projects from '../catalogPages/Projects';
 import OrgSettings from '../catalogPages/OrgSettings';
 import Alerts from '../catalogPages/Alerts';
@@ -29,10 +29,10 @@ const Catalog = (props) => {
     setFilteredAAs,
     showCreatePage,
     getOrgFolders,
-    searching
+    searching,
   } = useGlobalState();
-  const {userEmail, setProjectID, setLogo} = useUniversalState()
-  const [showText, setShowText] = useState(false)
+  const { userEmail, setProjectID, setLogo } = useUniversalState();
+  const [showText, setShowText] = useState(false);
   const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
   const fuseOptions = {
     // isCaseSensitive: false,
@@ -48,54 +48,50 @@ const Catalog = (props) => {
     // ignoreLocation: false,
     // ignoreFieldNorm: false,
     // fieldNormWeight: 1,
-    keys: [
-        "projectName",
-        "aaName",
-        "stationName"
-    ]
+    keys: ['projectName', 'aaName', 'stationName'],
   };
 
-  const fuseAA = new Fuse(projectAAs, fuseOptions)
-  const fuseStation = new Fuse(projectStations, fuseOptions)
+  const fuseAA = new Fuse(projectAAs, fuseOptions);
+  const fuseStation = new Fuse(projectStations, fuseOptions);
 
   const handleSelectedProject = async (projectID, idx) => {
-    setProjectID(projectID)
+    setProjectID(projectID);
     try {
-      await getProjectStations(projectID)
+      await getProjectStations(projectID);
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
     try {
-      await getProjectAAs(projectID)
+      await getProjectAAs(projectID);
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
     // try {
     //   await getProjectDocs(projectID)
     // } catch (error) {
     //   console.log(error)
     // }
-  }
+  };
 
-  const fillProjects = async() => {
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs)
-    const projectsArr = await getProjects(orgCode)
+  const fillProjects = async () => {
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs);
+    const projectsArr = await getProjects(orgCode);
     setProjects(projectsArr[0].projObj);
     setFiltered(projectsArr[0].projObj);
-    setLicense(orgs.filter(org => org.orgCode === orgCode)[0].assigned)
+    setLicense(orgs.filter((org) => org.orgCode === orgCode)[0].assigned);
     // projectsArr[0].projObj.length && setProjectID(projectsArr[0].projObj[0].projectID)
     // handleSelectedProject(projectsArr[0].projObj.length ? projectsArr[0].projObj[0].projectID : "sd", 0)
-  }
+  };
 
   const handleAASearch = (name) => {
-    const result = fuseAA.search(name)
-    const newFiltered = []
+    const result = fuseAA.search(name);
+    const newFiltered = [];
     for (const item of result) {
-      newFiltered.push(item.item)
+      newFiltered.push(item.item);
     }
-    setFilteredAAs(name.length ? newFiltered : projectAAs)
-    setAASearch(name)
-  }
+    setFilteredAAs(name.length ? newFiltered : projectAAs);
+    setAASearch(name);
+  };
 
   // const handleStationSearch = (name) => {
   //   const result = fuseStation.search(name)
@@ -127,43 +123,37 @@ const Catalog = (props) => {
   //   })
   // }
 
-
-
-
   const renderPage = () => {
     switch (omnibarSelectionState) {
       case 'projects':
-        return <Projects setOmnibarSelectionState={setOmnibarSelectionState}/>
+        return <Projects setOmnibarSelectionState={setOmnibarSelectionState} />;
       case 'org':
-        return <OrgSettings/>
+        return <OrgSettings />;
       case 'alerts':
-        return <Alerts/>
+        return <Alerts />;
       case 'settings':
-        return <Settings/>
+        return <Settings />;
     }
-  }
-
-
-
+  };
 
   useEffect(() => {
-    fillProjects()
-    getOrgFolders(orgCode)
-  }, [])
-
+    fillProjects();
+    getOrgFolders(orgCode);
+  }, []);
 
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
   return (
     <View style={{ height: deviceHeight, width: deviceWidth }}>
       {renderPage()}
-      {showCreatePage ? <CreatePage /> : null}
-      {showMainNav ? <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} /> : null}
+      {showCreatePage ?
+        <CreatePage />
+      : null}
+      {showMainNav ?
+        <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} />
+      : null}
     </View>
-  )
+  );
 };
-
-
-
 
 export default Catalog;

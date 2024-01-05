@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
 import { FaPlus } from 'react-icons/fa';
 import { BsFillXSquareFill } from 'react-icons/bs';
 import { useGlobalState } from '../Context';
@@ -6,65 +6,97 @@ import { handleCreateAA, handleCreateDoc, handleCreateStation } from '../helpers
 import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Svg, SvgXml } from 'react-native-svg';
 import { useUniversalState } from '../../Context';
-import { gridArea } from "../../layoutHelpers";
+import { gridArea } from '../../layoutHelpers';
 
 import EcoBack from '../assets/icons/EcoBack.svg';
 
-
-
 const AddProjAssets = (props) => {
-  const [name, setName] = useState("")
-  const {app, toggleHandler, projectID} = props
-  const { getProjectStations, getProjectDocs, getProjectAAs, setSelectedApp, projects, setShowAddAssetState, setShowCreatePage} = useGlobalState()
-  const { setProjectID, setBuffering, userEmail, firstName, lastName} = useUniversalState()
+  const [name, setName] = useState('');
+  const { app, toggleHandler, projectID } = props;
+  const {
+    getProjectStations,
+    getProjectDocs,
+    getProjectAAs,
+    setSelectedApp,
+    projects,
+    setShowAddAssetState,
+    setShowCreatePage,
+  } = useGlobalState();
+  const { setProjectID, setBuffering, userEmail, firstName, lastName } = useUniversalState();
 
   const handleCreate = async () => {
     switch (app) {
       case 'ecoscan':
-        setSelectedApp('ecoscan')
-        await handleCreateAA(name, projectID, props.toggleHandler, getProjectAAs, setSelectedApp, userEmail, firstName, lastName)
+        setSelectedApp('ecoscan');
+        await handleCreateAA(
+          name,
+          projectID,
+          props.toggleHandler,
+          getProjectAAs,
+          setSelectedApp,
+          userEmail,
+          firstName,
+          lastName
+        );
         break;
       case 'ecosnap':
-        setSelectedApp('ecosnap')
-        await handleCreateStation(name, projectID, props.toggleHandler, getProjectStations, setSelectedApp, projects.filter(project => project.projectID === projectID)[0].projectName)
+        setSelectedApp('ecosnap');
+        await handleCreateStation(
+          name,
+          projectID,
+          props.toggleHandler,
+          getProjectStations,
+          setSelectedApp,
+          projects.filter((project) => project.projectID === projectID)[0].projectName
+        );
         break;
       case 'ecodocs':
-        setSelectedApp('ecodocs')
-        await handleCreateDoc(name, projectID, props.toggleHandler, getProjectDocs, setSelectedApp)
+        setSelectedApp('ecodocs');
+        await handleCreateDoc(name, projectID, props.toggleHandler, getProjectDocs, setSelectedApp);
         break;
     }
-    setProjectID(projectID)
-    toggleHandler()
-  }
+    setProjectID(projectID);
+    toggleHandler();
+  };
   return (
-    <View style={{...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp}}>
-      <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
-        <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 28}}>
-          <TouchableOpacity onPress={() => setShowAddAssetState("")}>
+    <View style={{ ...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp }}>
+      <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
+          <TouchableOpacity onPress={() => setShowAddAssetState('')}>
             <EcoBack />
           </TouchableOpacity>
-          <View style={{marginLeft: 20}}>
-            <Text style={{...styles.header}}>New Asset - {app}</Text>
+          <View style={{ marginLeft: 20 }}>
+            <Text style={{ ...styles.header }}>New Asset - {app}</Text>
           </View>
         </View>
         <View style={{}}>
-            <View style={{marginTop: 36}}>
-              {/* <span className='col-item-aaName'>AA1</span> */}
-              <TextInput 
-                placeholder={`New Asset Name`} 
-                value={name} 
-                onChangeText={setName} 
-                style={{...styles.inputBox, ...styles.inputText}} 
-                placeholderTextColor={styles.placeholderInputText.color}
-                placeholderStyle={styles.placeholderInputText.fontFamily}
-              />
-            </View>
-          <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 52}}>
-            <TouchableOpacity style={{...styles.backButton}}  onPress={() => {toggleHandler()}}>
-                <Text style={{...styles.buttonText}}>Cancel</Text>
-              </TouchableOpacity>
-            <TouchableOpacity onPress={() => {handleCreate()}} style={{...styles.createButton}}>
-              <Text style={{...styles.buttonText}}>Create</Text>
+          <View style={{ marginTop: 36 }}>
+            {/* <span className='col-item-aaName'>AA1</span> */}
+            <TextInput
+              placeholder={`New Asset Name`}
+              value={name}
+              onChangeText={setName}
+              style={{ ...styles.inputBox, ...styles.inputText }}
+              placeholderTextColor={styles.placeholderInputText.color}
+              placeholderStyle={styles.placeholderInputText.fontFamily}
+            />
+          </View>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
+            <TouchableOpacity
+              style={{ ...styles.backButton }}
+              onPress={() => {
+                toggleHandler();
+              }}
+            >
+              <Text style={{ ...styles.buttonText }}>Cancel</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                handleCreate();
+              }}
+              style={{ ...styles.createButton }}
+            >
+              <Text style={{ ...styles.buttonText }}>Create</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -77,23 +109,23 @@ const styles = StyleSheet.create({
   header: {
     color: '#f1f1f1',
     fontSize: 20,
-    fontFamily: 'Poppins-SemiBold'
+    fontFamily: 'Poppins-SemiBold',
   },
   backButton: {
     backgroundColor: '#3f3f3f',
     borderRadius: 9999,
     paddingVertical: 12,
-    width: 171, 
-    flexDirection: 'row', 
-    justifyContent: 'center'
+    width: 171,
+    flexDirection: 'row',
+    justifyContent: 'center',
   },
   createButton: {
     backgroundColor: '#76b1cc',
     borderRadius: 9999,
     paddingVertical: 12,
-    width: 171, 
-    flexDirection: 'row', 
-    justifyContent: 'center'
+    width: 171,
+    flexDirection: 'row',
+    justifyContent: 'center',
   },
   buttonText: {
     color: '#f1f1f1',
@@ -101,10 +133,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   slideUp: {
-    backgroundColor: '#1e1e1e', 
-    borderTopLeftRadius: 24, 
+    backgroundColor: '#1e1e1e',
+    borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    zIndex: 100
+    zIndex: 100,
   },
   inputBox: {
     borderColor: 'rgba(204, 204, 204, 0.6)',
@@ -113,19 +145,18 @@ const styles = StyleSheet.create({
     paddingBottom: 15,
     paddingTop: 15,
     paddingLeft: 24,
-    borderWidth: 1
+    borderWidth: 1,
   },
   placeholderInputText: {
     color: '#cccccc',
     fontFamily: 'Poppins-Regular',
-    fontSize: 14
+    fontSize: 14,
   },
   inputText: {
     color: '#f1f1f1',
     fontFamily: 'Poppins-Medium',
-    fontSize: 14
+    fontSize: 14,
   },
-
 });
 
 export default AddProjAssets;

@@ -7,9 +7,9 @@ export const gridArea = (rows, columns, [rowStart, colStart, rowEnd, colEnd]) =>
 
   for (let i = 0; i < colStart; i++) {
     if (i % 2 === 0) {
-      colOffset += 4
+      colOffset += 4;
     } else {
-      colOffset += 20
+      colOffset += 20;
     }
   }
 
@@ -17,9 +17,9 @@ export const gridArea = (rows, columns, [rowStart, colStart, rowEnd, colEnd]) =>
   let colSpan = 0;
   for (let i = colStart; i < colEnd; i++) {
     if (i % 2 === 0) {
-      colSpan += 4
+      colSpan += 4;
     } else {
-      colSpan += 20
+      colSpan += 20;
     }
   }
 
@@ -28,6 +28,6 @@ export const gridArea = (rows, columns, [rowStart, colStart, rowEnd, colEnd]) =>
     left: `${colOffset}%`,
     width: `${colSpan}%`,
     height: `${rowSpan}%`,
-    position: 'absolute'
+    position: 'absolute',
   };
-}
+};

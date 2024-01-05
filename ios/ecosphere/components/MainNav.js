@@ -1,70 +1,72 @@
-import { Button, StyleSheet, Text, TouchableOpacity, View } from "react-native"
+import { Button, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import { useGlobalState } from "../Context";
+import { useGlobalState } from '../Context';
 
-import { gridArea } from "../../layoutHelpers";
+import { gridArea } from '../../layoutHelpers';
 
 import EcoFolder from '../assets/icons/EcoFolder.svg';
 import EcoOrgGroup from '../assets/icons/EcoOrgGroup.svg';
 import EcoDataGraph from '../assets/icons/EcoDataGraph.svg';
 import EcoProfile from '../assets/icons/EcoProfile.svg';
 
-
-const MainNav = ({setOmnibarSelectionState, omnibarSelectionState}) => {
-  const {
-    setShowCreatePage,
-  } = useGlobalState();
+const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
+  const { setShowCreatePage } = useGlobalState();
   return (
-    <View style={{...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar}}>
-      <View style={{...gridArea(109, 9, [-30, 3, 30, 6]), flexDirection: 'row', justifyContent: 'center'}}>
-        <TouchableOpacity 
-          style={styles.createPageBtn} 
-          onPress={() => setShowCreatePage(prev => !prev)}
-        >
-          <Text style={{color: "white", fontSize: 40, height: 54}}>+</Text>
+    <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
+      <View style={{ ...gridArea(109, 9, [-30, 3, 30, 6]), flexDirection: 'row', justifyContent: 'center' }}>
+        <TouchableOpacity style={styles.createPageBtn} onPress={() => setShowCreatePage((prev) => !prev)}>
+          <Text style={{ color: 'white', fontSize: 40, height: 54 }}>+</Text>
         </TouchableOpacity>
       </View>
-      <View style={{...gridArea(844, 9, [0, 1, 844, 2]), justifyContent: 'center'}}>
+      <View style={{ ...gridArea(844, 9, [0, 1, 844, 2]), justifyContent: 'center' }}>
         {/* <Button 
           title="Projects" 
           onPress={() => setOmnibarSelectionState("projects")} 
         /> */}
-        <TouchableOpacity onPress={() => setOmnibarSelectionState("projects")}  style={{alignItems: 'center'}}>
-          <EcoFolder width={22} style={{marginBottom: 8}}/>
-          <Text style={omnibarSelectionState !== "projects" ? {color: '#5A5A5A', fontSize: 13} : styles.selected}>Projects</Text>
+        <TouchableOpacity onPress={() => setOmnibarSelectionState('projects')} style={{ alignItems: 'center' }}>
+          <EcoFolder width={22} style={{ marginBottom: 8 }} />
+          <Text style={omnibarSelectionState !== 'projects' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
+            Projects
+          </Text>
         </TouchableOpacity>
       </View>
-      <View style={{...gridArea(844, 9, [0, 3, 844, 4]), justifyContent: 'center'}}>
+      <View style={{ ...gridArea(844, 9, [0, 3, 844, 4]), justifyContent: 'center' }}>
         {/* <Button title="Org" onPress={() => setOmnibarSelectionState("org")} /> */}
-        <TouchableOpacity onPress={() => setOmnibarSelectionState("org")} style={{alignItems: 'center'}}>
-          <EcoOrgGroup width={27} style={{marginBottom: 8}}/>
-          <Text style={omnibarSelectionState !== "org" ? {color: '#5A5A5A', fontSize: 13} : styles.selected}>Organization</Text>
+        <TouchableOpacity onPress={() => setOmnibarSelectionState('org')} style={{ alignItems: 'center' }}>
+          <EcoOrgGroup width={27} style={{ marginBottom: 8 }} />
+          <Text style={omnibarSelectionState !== 'org' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
+            Organization
+          </Text>
         </TouchableOpacity>
       </View>
-      <View style={{...gridArea(844, 9, [0, 5, 844, 6]), justifyContent: 'center'}}>
+      <View style={{ ...gridArea(844, 9, [0, 5, 844, 6]), justifyContent: 'center' }}>
         {/* <Button title="Alerts" onPress={() => setOmnibarSelectionState("alerts")} /> */}
-        <TouchableOpacity onPress={() => setOmnibarSelectionState("alerts")} style={{alignItems: 'center'}}>
-          <EcoDataGraph width={25} style={{marginBottom: 8}}/>
-          <Text style={omnibarSelectionState !== "alerts" ? {color: '#5A5A5A', fontSize: 13} : styles.selected}>Data</Text>
+        <TouchableOpacity onPress={() => setOmnibarSelectionState('alerts')} style={{ alignItems: 'center' }}>
+          <EcoDataGraph width={25} style={{ marginBottom: 8 }} />
+          <Text style={omnibarSelectionState !== 'alerts' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
+            Data
+          </Text>
         </TouchableOpacity>
       </View>
-      <View style={{...gridArea(844, 9, [0, 7, 844, 8]), justifyContent: 'center'}}>
+      <View style={{ ...gridArea(844, 9, [0, 7, 844, 8]), justifyContent: 'center' }}>
         {/* <Button title="Settings" onPress={() => setOmnibarSelectionState("settings")} /> */}
-        <TouchableOpacity onPress={() => setOmnibarSelectionState("settings")} style={{alignItems: 'center'}}>
-          <EcoProfile width={22} style={{marginBottom: 8}}/>
-          <Text style={omnibarSelectionState !== "settings" ? {color: '#5A5A5A', fontSize: 13} : styles.selected}>Profile</Text>
+        <TouchableOpacity onPress={() => setOmnibarSelectionState('settings')} style={{ alignItems: 'center' }}>
+          <EcoProfile width={22} style={{ marginBottom: 8 }} />
+          <Text style={omnibarSelectionState !== 'settings' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
+            Profile
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
-  )
-}
+  );
+};
 
 const styles = StyleSheet.create({
   mainNavBar: {
     backgroundColor: '#2A2A2A',
     borderTopLeftRadius: 14,
     borderTopRightRadius: 14,
-    zIndex: 100
+    zIndex: 100,
   },
   createPageBtn: {
     height: '100%',
@@ -76,9 +78,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   selected: {
-    color: "#F1F1F1",
-    fontSize: 13
-  }
+    color: '#F1F1F1',
+    fontSize: 13,
+  },
 });
 
-export default MainNav
+export default MainNav;

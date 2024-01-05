@@ -1,14 +1,14 @@
-import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from "react-native";
-import { useGlobalState } from "../Context";
-import DropDownPicker from "react-native-dropdown-picker";
-import { gridArea } from "../../layoutHelpers";
-import { useEffect, useState } from "react";
-import Fuse from "fuse.js"
-import Project from "../components/Project";
-import SubProject from "../components/SubProject"
-import Modal from "../components/Modal";
-import AppPageItem from "../components/AppPageItem";
-import { useUniversalState } from "../../Context";
+import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from 'react-native';
+import { useGlobalState } from '../Context';
+import DropDownPicker from 'react-native-dropdown-picker';
+import { gridArea } from '../../layoutHelpers';
+import { useEffect, useState } from 'react';
+import Fuse from 'fuse.js';
+import Project from '../components/Project';
+import SubProject from '../components/SubProject';
+import Modal from '../components/Modal';
+import AppPageItem from '../components/AppPageItem';
+import { useUniversalState } from '../../Context';
 
 import EcoRow from '../assets/icons/EcoRow.svg';
 import EcoGrid from '../assets/icons/EcoGrid.svg';
@@ -18,514 +18,593 @@ import EcoMore from '../assets/icons/EcoMore.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
 
 const Projects = () => {
-    const {
-      projects,
-      filtered,
-      setFiltered,
-      deviceHeight,
-      setFilteredAAs,
-      deviceWidth,
-      filteredAAs,
-      filteredStations,
-      setShowCreatePage,
-      setShowAddAssetState,
-      showCreatePage,
-      selectedApp,
-      setSelectedApp,
-      searching, 
-      setSearching,
-      isModalVisible,
-      setIsModalVisible, 
-      setModalProjectID,
-      setPopulateCreatePage,
-      setShowMainNav,
-      listView,
-      setListView
-    } = useGlobalState();
-    const {projectID, setProjectID, setBuffering} = useUniversalState()
-  
-    const [openDropdown, setOpenDropdown] = useState(false)
-    const [sortState, setSortState] = useState("number")
-    const [aaSortState, setAASortState] = useState("date")
-    const [sortedAAs, setSortedAAs] = useState([])
-    const [sortedProjects, setSortedProjects] = useState([])
-    const [renderedProjects, setRenderedProjects] = useState([])
-    const [projectSearch, setProjectSearch] = useState("")
-    const [expantionMap, setExpantionMap] = useState({})
-    const [searchFocusState, setSearchFocusState] = useState(true)
-    const fuseOptions = {
-      // isCaseSensitive: false,
-      // includeScore: false,
-      // shouldSort: true,
-      // includeMatches: false,
-      // findAllMatches: false,
-      // minMatchCharLength: 1,
-      // location: 0,
-      // threshold: 0.6,
-      // distance: 100,
-      // useExtendedSearch: false,
-      // ignoreLocation: false,
-      // ignoreFieldNorm: false,
-      // fieldNormWeight: 1,
-      keys: [
-          "projectName",
-          "aaName",
-          "stationName"
-      ]
-    };
-  
-    const fuseProject = new Fuse(projects, fuseOptions)
-  
-    const handleProjectSearch = (name) => {
-      const result = fuseProject.search(name)
-      const newFiltered = []
-      for (const item of result) {
-        newFiltered.push(item.item)
-      }
-      setFiltered(newFiltered)
-      setProjectSearch(name)
+  const {
+    projects,
+    filtered,
+    setFiltered,
+    deviceHeight,
+    setFilteredAAs,
+    deviceWidth,
+    filteredAAs,
+    filteredStations,
+    setShowCreatePage,
+    setShowAddAssetState,
+    showCreatePage,
+    selectedApp,
+    setSelectedApp,
+    searching,
+    setSearching,
+    isModalVisible,
+    setIsModalVisible,
+    setModalProjectID,
+    setPopulateCreatePage,
+    setShowMainNav,
+    listView,
+    setListView,
+  } = useGlobalState();
+  const { projectID, setProjectID, setBuffering } = useUniversalState();
+
+  const [openDropdown, setOpenDropdown] = useState(false);
+  const [sortState, setSortState] = useState('number');
+  const [aaSortState, setAASortState] = useState('date');
+  const [sortedAAs, setSortedAAs] = useState([]);
+  const [sortedProjects, setSortedProjects] = useState([]);
+  const [renderedProjects, setRenderedProjects] = useState([]);
+  const [projectSearch, setProjectSearch] = useState('');
+  const [expantionMap, setExpantionMap] = useState({});
+  const [searchFocusState, setSearchFocusState] = useState(true);
+  const fuseOptions = {
+    // isCaseSensitive: false,
+    // includeScore: false,
+    // shouldSort: true,
+    // includeMatches: false,
+    // findAllMatches: false,
+    // minMatchCharLength: 1,
+    // location: 0,
+    // threshold: 0.6,
+    // distance: 100,
+    // useExtendedSearch: false,
+    // ignoreLocation: false,
+    // ignoreFieldNorm: false,
+    // fieldNormWeight: 1,
+    keys: ['projectName', 'aaName', 'stationName'],
+  };
+
+  const fuseProject = new Fuse(projects, fuseOptions);
+
+  const handleProjectSearch = (name) => {
+    const result = fuseProject.search(name);
+    const newFiltered = [];
+    for (const item of result) {
+      newFiltered.push(item.item);
     }
+    setFiltered(newFiltered);
+    setProjectSearch(name);
+  };
 
-    useEffect(() => {
-      renderProjects(sortedProjects, sortState)
-    }, [listView, JSON.stringify(expantionMap)])
+  useEffect(() => {
+    renderProjects(sortedProjects, sortState);
+  }, [listView, JSON.stringify(expantionMap)]);
 
-    useEffect(() => {
-      handleSort(sortState)
-    }, [JSON.stringify(filtered)])
+  useEffect(() => {
+    handleSort(sortState);
+  }, [JSON.stringify(filtered)]);
 
-    useEffect(() => {
-      handleAASort(aaSortState)
-    }, [JSON.stringify(filteredAAs)])
+  useEffect(() => {
+    handleAASort(aaSortState);
+  }, [JSON.stringify(filteredAAs)]);
 
-    // useEffect(() => {
-    //   if (selectedApp === "ecoscan") {
-    //     setAASortState("date")
-    //     handleAASort("date")
-    //   }
-    // }, [selectedApp])
-  
-    const handleSort = async (sort) => {
-      try {
-        const newList = filtered 
-        setSortState(sort)
-        switch (sort) {
-          case "name":
-            await newList.sort((a, b) => {
-              if (!a.projectName) a.projectName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-              if (!b.projectName) b.projectName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-              if (a.projectName.toLowerCase() < b.projectName.toLowerCase()) {
-                if (a.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectName = "No Name"
-                if (b.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectName = "No Name"
-                return -1
-              }
-              if (a.projectName.toLowerCase() > b.projectName.toLowerCase()) {
-                if (a.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectName = "No Name"
-                if (b.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectName = "No Name"
-                return 1
-              }
-              if (a.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectName = "No Name"
-              if (b.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectName = "No Name"
-              return 0
-            })
-            break;
-          case "client":
-            await newList.sort((a, b) => {
-              if (!a.projectClient) a.projectClient = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-              if (!b.projectClient) b.projectClient = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-  
-              if (a.projectClient.toLowerCase() < b.projectClient.toLowerCase()) {
-                if (a.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectClient = "No Client"
-                if (b.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectClient = "No Client"
-                return -1
-              }
-              if (a.projectClient.toLowerCase() > b.projectClient.toLowerCase()) {
-                if (a.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectClient = "No Client"
-                if (b.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectClient = "No Client"
-                return 1
-              }
-              if (a.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectClient = "No Client"
-              if (b.projectClient === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectClient = "No Client"
-              return 0
-            })
-            break;
-          case "number":
-            await newList.sort((a, b) => {
-              if (!a.projectNumber) a.projectNumber = 99999999999
-              if (!b.projectNumber) b.projectNumber = 99999999999
-              if (a.projectNumber < b.projectNumber) {
-                if (a.projectNumber === 99999999999) a.projectNumber = "No Number"
-                if (b.projectNumber === 99999999999) b.projectNumber = "No Number"
-                return -1
-              }
-              if (a.projectNumber > b.projectNumber) {
-                return 1
-              }
-              return 0
-            })
-            break;
-          case "folder":
-            await newList.sort((a, b) => {
-              if (!a.folder) a.folder = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-              if (!b.folder) b.folder = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-              if (a.folder.toLowerCase() < b.folder.toLowerCase()) {
-                if (a.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.folder = "No Folder"
-                if (b.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.folder = "No Folder"
-                return -1
-              }
-              if (a.folder.toLowerCase() > b.folder.toLowerCase()) {
-                if (a.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.folder = "No Folder"
-                if (b.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.folder = "No Folder"
-                return 1
-              }
-              if (a.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.folder = "No Folder"
-              if (b.folder === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.folder = "No Folder"
-              return 0
-            })
-            break;
-          case "favorite": 
+  // useEffect(() => {
+  //   if (selectedApp === "ecoscan") {
+  //     setAASortState("date")
+  //     handleAASort("date")
+  //   }
+  // }, [selectedApp])
+
+  const handleSort = async (sort) => {
+    try {
+      const newList = filtered;
+      setSortState(sort);
+      switch (sort) {
+        case 'name':
           await newList.sort((a, b) => {
-            if (!a.projectName) a.projectName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-            if (!b.projectName) b.projectName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+            if (!a.projectName) a.projectName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (!b.projectName) b.projectName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
             if (a.projectName.toLowerCase() < b.projectName.toLowerCase()) {
-              if (a.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectName = "No Name"
-              if (b.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectName = "No Name"
-              return -1
+              if (a.projectName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.projectName = 'No Name';
+              if (b.projectName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.projectName = 'No Name';
+              return -1;
             }
             if (a.projectName.toLowerCase() > b.projectName.toLowerCase()) {
-              if (a.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectName = "No Name"
-              if (b.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectName = "No Name"
-              return 1
+              if (a.projectName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.projectName = 'No Name';
+              if (b.projectName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.projectName = 'No Name';
+              return 1;
             }
-            if (a.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.projectName = "No Name"
-            if (b.projectName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.projectName = "No Name"
-            return 0
-          })
+            if (a.projectName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.projectName = 'No Name';
+            if (b.projectName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.projectName = 'No Name';
+            return 0;
+          });
           break;
-          default :
-          return
-        }
-        let curValue = []
-        let newSorted = []
-        const favorites = []
-        const nonFavorites = []
-        for (const idx in newList) {
-          const sortMap = {
-            "number": "projectNumber",
-            "client": "projectClient",
-            "name": "projectName",
-            "folder": "folder"
-          }
-          const project = newList[idx]
-          if (sort === "favorite") {
-              if (newList[idx].favorite === true) {
-                favorites.push(newList[idx])
-              } else {
-                nonFavorites.push(newList[idx])
-              }
-            newSorted = [favorites, nonFavorites]
+        case 'client':
+          await newList.sort((a, b) => {
+            if (!a.projectClient) a.projectClient = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (!b.projectClient) b.projectClient = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+
+            if (a.projectClient.toLowerCase() < b.projectClient.toLowerCase()) {
+              if (a.projectClient === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.projectClient = 'No Client';
+              if (b.projectClient === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.projectClient = 'No Client';
+              return -1;
+            }
+            if (a.projectClient.toLowerCase() > b.projectClient.toLowerCase()) {
+              if (a.projectClient === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.projectClient = 'No Client';
+              if (b.projectClient === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.projectClient = 'No Client';
+              return 1;
+            }
+            if (a.projectClient === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.projectClient = 'No Client';
+            if (b.projectClient === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.projectClient = 'No Client';
+            return 0;
+          });
+          break;
+        case 'number':
+          await newList.sort((a, b) => {
+            if (!a.projectNumber) a.projectNumber = 99999999999;
+            if (!b.projectNumber) b.projectNumber = 99999999999;
+            if (a.projectNumber < b.projectNumber) {
+              if (a.projectNumber === 99999999999) a.projectNumber = 'No Number';
+              if (b.projectNumber === 99999999999) b.projectNumber = 'No Number';
+              return -1;
+            }
+            if (a.projectNumber > b.projectNumber) {
+              return 1;
+            }
+            return 0;
+          });
+          break;
+        case 'folder':
+          await newList.sort((a, b) => {
+            if (!a.folder) a.folder = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (!b.folder) b.folder = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (a.folder.toLowerCase() < b.folder.toLowerCase()) {
+              if (a.folder === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.folder = 'No Folder';
+              if (b.folder === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.folder = 'No Folder';
+              return -1;
+            }
+            if (a.folder.toLowerCase() > b.folder.toLowerCase()) {
+              if (a.folder === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.folder = 'No Folder';
+              if (b.folder === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.folder = 'No Folder';
+              return 1;
+            }
+            if (a.folder === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.folder = 'No Folder';
+            if (b.folder === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.folder = 'No Folder';
+            return 0;
+          });
+          break;
+        case 'favorite':
+          await newList.sort((a, b) => {
+            if (!a.projectName) a.projectName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (!b.projectName) b.projectName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (a.projectName.toLowerCase() < b.projectName.toLowerCase()) {
+              if (a.projectName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.projectName = 'No Name';
+              if (b.projectName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.projectName = 'No Name';
+              return -1;
+            }
+            if (a.projectName.toLowerCase() > b.projectName.toLowerCase()) {
+              if (a.projectName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.projectName = 'No Name';
+              if (b.projectName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.projectName = 'No Name';
+              return 1;
+            }
+            if (a.projectName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.projectName = 'No Name';
+            if (b.projectName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.projectName = 'No Name';
+            return 0;
+          });
+          break;
+        default:
+          return;
+      }
+      let curValue = [];
+      let newSorted = [];
+      const favorites = [];
+      const nonFavorites = [];
+      for (const idx in newList) {
+        const sortMap = {
+          number: 'projectNumber',
+          client: 'projectClient',
+          name: 'projectName',
+          folder: 'folder',
+        };
+        const project = newList[idx];
+        if (sort === 'favorite') {
+          if (newList[idx].favorite === true) {
+            favorites.push(newList[idx]);
           } else {
-            if (sort === "name") {
-              if (!curValue.length ) {
-                curValue.push(project)
-              } else if ( newList[idx - 1] &&  project[sortMap[sort]][0].toLowerCase() === newList[idx - 1][sortMap[sort]][0].toLowerCase()) {
-                curValue.push(project)
-
-              } else {
-                newSorted.push(curValue)
-                curValue = [project]
-              }
-            }else {
-              if (!curValue.length ) {
-                curValue.push(project)
-              } else if ( newList[idx - 1] &&  project[sortMap[sort]] === newList[idx - 1][sortMap[sort]]) {
-                curValue.push(project)
-
-              } else {
-                newSorted.push(curValue)
-                curValue = [project]
-              }
+            nonFavorites.push(newList[idx]);
+          }
+          newSorted = [favorites, nonFavorites];
+        } else {
+          if (sort === 'name') {
+            if (!curValue.length) {
+              curValue.push(project);
+            } else if (
+              newList[idx - 1] &&
+              project[sortMap[sort]][0].toLowerCase() === newList[idx - 1][sortMap[sort]][0].toLowerCase()
+            ) {
+              curValue.push(project);
+            } else {
+              newSorted.push(curValue);
+              curValue = [project];
+            }
+          } else {
+            if (!curValue.length) {
+              curValue.push(project);
+            } else if (newList[idx - 1] && project[sortMap[sort]] === newList[idx - 1][sortMap[sort]]) {
+              curValue.push(project);
+            } else {
+              newSorted.push(curValue);
+              curValue = [project];
             }
           }
         }
-        if (curValue.length) {
-          newSorted.push(curValue)
-          curValue = []
-        }
-        console.log(newSorted)
-        setSortedProjects(newSorted)
-        setFiltered(newList)
-        await renderProjects(newSorted, sort)
-      } catch (err) {
-        console.error(err)
       }
-    }
-
-
-    const handleAASort = async (sort) => {
-      try {
-        const newList = filteredAAs 
-        setAASortState(sort)
-        switch (sort) {
-          case "name":
-            await newList.sort((a, b) => {
-              if (!a.aaName) a.aaName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-              if (!b.aaName) b.aaName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-              if (a.aaName.toLowerCase() < b.aaName.toLowerCase()) {
-                if (a.aaName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.aaName = "No Name"
-                if (b.aaName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.aaName = "No Name"
-                return -1
-              }
-              if (a.aaName.toLowerCase() > b.aaName.toLowerCase()) {
-                if (a.aaName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.aaName = "No Name"
-                if (b.aaName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.aaName = "No Name"
-                return 1
-              }
-              if (a.aaName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.aaName = "No Name"
-              if (b.aaName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.aaName = "No Name"
-              console.log(a.aaName)
-              return 0
-            })
-            break;
-          case "biologist":
-            await newList.sort((a, b) => {
-              if (!a.leadBiologist) a.leadBiologist = {name: "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"}
-              if (!b.leadBiologist) b.leadBiologist = {name: "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"}
-  
-              if (a.leadBiologist.name.toLowerCase() < b.leadBiologist.name.toLowerCase()) {
-                if (a.leadBiologist.name === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.leadBiologist.name = "No Lead Biologist"
-                if (b.leadBiologist.name === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.leadBiologist.name = "No Lead Biologist"
-                return -1
-              }
-              if (a.leadBiologist.name.toLowerCase() > b.leadBiologist.name.toLowerCase()) {
-                if (a.leadBiologist.name === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.leadBiologist.name = "No Lead Biologist"
-                if (b.leadBiologist.name === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.leadBiologist.name = "No Lead Biologist"
-                return 1
-              }
-              if (a.leadBiologist.name === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.leadBiologist.name = "No Lead Biologist"
-              if (b.leadBiologist.name === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.leadBiologist.name = "No Lead Biologist"
-              return 0
-            })
-            break;
-          case "date":
-            await newList.sort((a, b) => {
-              if (!a.date) a.date = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-              if (!b.date) b.date = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-              if (a.date < b.date) {
-                if (a.date === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.date = "No Date"
-                if (b.date === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.date = "No Date"
-                return -1
-              }
-              if (a.date > b.date) {
-                return 1
-              }
-              return 0
-            })
-            break;
-          default :
-            return
-        }
-        let curValue = []
-        const newSorted = []
-        // for (const idx in newList) {
-        //   const sortMap = {
-        //     "date": "date",
-        //     "biologist": "leadBiologist",
-        //     "name": "aaName",
-        //   }
-        //   const project = newList[idx]
-        //   if (sort === "name") {
-        //     if (!curValue.length ) {
-        //       curValue.push(project)
-        //     } else if ( newList[idx - 1] &&  project[sortMap[sort]][0] === newList[idx - 1][sortMap[sort]][0]) {
-        //       curValue.push(project)
-        //     } else {
-        //       newSorted.push(curValue)
-        //       curValue = [project]
-        //     }
-        //   } else {
-        //     if (!curValue.length ) {
-        //       curValue.push(project)
-        //     } else if ( newList[idx - 1] &&  project[sortMap[sort]] === newList[idx - 1][sortMap[sort]]) {
-        //       curValue.push(project)
-
-        //     } else {
-        //       newSorted.push(curValue)
-        //       curValue = [project]
-        //     }
-        //   }
-        // }
-        // if (curValue.length) {
-        //   newSorted.push(curValue)
-        //   curValue = []
-        // }
-        setSortedAAs(newList)
-        setFilteredAAs(newList)
-        // await renderProjects(newSorted, sort)
-      } catch (err) {
-        console.error(err)
+      if (curValue.length) {
+        newSorted.push(curValue);
+        curValue = [];
       }
+      console.log(newSorted);
+      setSortedProjects(newSorted);
+      setFiltered(newList);
+      await renderProjects(newSorted, sort);
+    } catch (err) {
+      console.error(err);
     }
+  };
 
+  const handleAASort = async (sort) => {
+    try {
+      const newList = filteredAAs;
+      setAASortState(sort);
+      switch (sort) {
+        case 'name':
+          await newList.sort((a, b) => {
+            if (!a.aaName) a.aaName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (!b.aaName) b.aaName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (a.aaName.toLowerCase() < b.aaName.toLowerCase()) {
+              if (a.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.aaName = 'No Name';
+              if (b.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.aaName = 'No Name';
+              return -1;
+            }
+            if (a.aaName.toLowerCase() > b.aaName.toLowerCase()) {
+              if (a.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.aaName = 'No Name';
+              if (b.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.aaName = 'No Name';
+              return 1;
+            }
+            if (a.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.aaName = 'No Name';
+            if (b.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.aaName = 'No Name';
+            console.log(a.aaName);
+            return 0;
+          });
+          break;
+        case 'biologist':
+          await newList.sort((a, b) => {
+            if (!a.leadBiologist) a.leadBiologist = { name: 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz' };
+            if (!b.leadBiologist) b.leadBiologist = { name: 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz' };
 
+            if (a.leadBiologist.name.toLowerCase() < b.leadBiologist.name.toLowerCase()) {
+              if (a.leadBiologist.name === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.leadBiologist.name = 'No Lead Biologist';
+              if (b.leadBiologist.name === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.leadBiologist.name = 'No Lead Biologist';
+              return -1;
+            }
+            if (a.leadBiologist.name.toLowerCase() > b.leadBiologist.name.toLowerCase()) {
+              if (a.leadBiologist.name === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.leadBiologist.name = 'No Lead Biologist';
+              if (b.leadBiologist.name === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.leadBiologist.name = 'No Lead Biologist';
+              return 1;
+            }
+            if (a.leadBiologist.name === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.leadBiologist.name = 'No Lead Biologist';
+            if (b.leadBiologist.name === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.leadBiologist.name = 'No Lead Biologist';
+            return 0;
+          });
+          break;
+        case 'date':
+          await newList.sort((a, b) => {
+            if (!a.date) a.date = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (!b.date) b.date = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (a.date < b.date) {
+              if (a.date === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.date = 'No Date';
+              if (b.date === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.date = 'No Date';
+              return -1;
+            }
+            if (a.date > b.date) {
+              return 1;
+            }
+            return 0;
+          });
+          break;
+        default:
+          return;
+      }
+      let curValue = [];
+      const newSorted = [];
+      // for (const idx in newList) {
+      //   const sortMap = {
+      //     "date": "date",
+      //     "biologist": "leadBiologist",
+      //     "name": "aaName",
+      //   }
+      //   const project = newList[idx]
+      //   if (sort === "name") {
+      //     if (!curValue.length ) {
+      //       curValue.push(project)
+      //     } else if ( newList[idx - 1] &&  project[sortMap[sort]][0] === newList[idx - 1][sortMap[sort]][0]) {
+      //       curValue.push(project)
+      //     } else {
+      //       newSorted.push(curValue)
+      //       curValue = [project]
+      //     }
+      //   } else {
+      //     if (!curValue.length ) {
+      //       curValue.push(project)
+      //     } else if ( newList[idx - 1] &&  project[sortMap[sort]] === newList[idx - 1][sortMap[sort]]) {
+      //       curValue.push(project)
 
-    const renderProjects = async (sortedProjects, sortState) => {
-      let result = []
-      let expantions = {}
-      for (const idx in sortedProjects) {
-        const sortMap = {
-          "number": "projectNumber",
-          "client": "projectClient",
-          "name": "projectName",
-          "folder": "folder",
-          "favorite": "favorite"
-        }
-        const group = sortedProjects[idx]
-        const expandable = []
-        const projectHeight = listView ? 120 : 154
-        const projectWidth = listView ? "100%" : (deviceWidth / 2) - 28
-        const projectVerticalMargin = listView ? 8 : 10
-        const projectTotalVerticalMargin = projectVerticalMargin * 2
-  
-        group.forEach((project, idx) => {
-          expandable.push(
-            <View key={project.projectID} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
-              <Project favorite={project.favorite} projObj={project} key={idx} projectName={project.projectName} projectID={project.projectID} />
-            </View>
-          )
-        })
-        const label = sortState === "favorite" ? group[0][sortMap[sortState]] === true ? "Favorites" : "Non-Favorites" : group[0][sortMap[sortState]]
-        result.push(
-          <View  key={`${idx}label`} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12}}>
-            <Text style={{fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1'}}>{sortState === "name" ? label.toUpperCase()[0] : label}</Text>
-            {expandable.length > 10 ? <Button onPress={() => {
-              setExpantionMap(prev => ({
-                ...prev,
-                [label]: prev[label] === true ? false : true
-              }));
-              setFiltered(expantionMap[label] ? projects : filtered.filter(project => project[sortMap[sortState]] === label))
-            }} title={expantionMap[label] === true ? "View Less" : "View All"} /> : null}
+      //     } else {
+      //       newSorted.push(curValue)
+      //       curValue = [project]
+      //     }
+      //   }
+      // }
+      // if (curValue.length) {
+      //   newSorted.push(curValue)
+      //   curValue = []
+      // }
+      setSortedAAs(newList);
+      setFilteredAAs(newList);
+      // await renderProjects(newSorted, sort)
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const renderProjects = async (sortedProjects, sortState) => {
+    let result = [];
+    let expantions = {};
+    for (const idx in sortedProjects) {
+      const sortMap = {
+        number: 'projectNumber',
+        client: 'projectClient',
+        name: 'projectName',
+        folder: 'folder',
+        favorite: 'favorite',
+      };
+      const group = sortedProjects[idx];
+      const expandable = [];
+      const projectHeight = listView ? 120 : 154;
+      const projectWidth = listView ? '100%' : deviceWidth / 2 - 28;
+      const projectVerticalMargin = listView ? 8 : 10;
+      const projectTotalVerticalMargin = projectVerticalMargin * 2;
+
+      group.forEach((project, idx) => {
+        expandable.push(
+          <View
+            key={project.projectID}
+            style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth }}
+          >
+            <Project
+              favorite={project.favorite}
+              projObj={project}
+              key={idx}
+              projectName={project.projectName}
+              projectID={project.projectID}
+            />
           </View>
-        )
-        const expandedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * expandable.length  : (projectHeight + projectTotalVerticalMargin) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1)
-        const collapsedHeight = listView ? (projectHeight + projectTotalVerticalMargin) * 10  : (projectHeight + projectTotalVerticalMargin) * 5
-        result.push(<View key={result.length} style={{ overflow: "hidden", marginBottom: 28, height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight, flexWrap: "wrap", flexDirection: "row", justifyContent: expandable.length > 1 ? 'space-evenly' : 'flex-start', paddingLeft: expandable.length > 1 ? 0 : 5}}>{expandable}</View>)
-      }
-      setRenderedProjects(result)
+        );
+      });
+      const label =
+        sortState === 'favorite' ?
+          group[0][sortMap[sortState]] === true ?
+            'Favorites'
+          : 'Non-Favorites'
+        : group[0][sortMap[sortState]];
+      result.push(
+        <View key={`${idx}label`} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12 }}>
+          <Text style={{ fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1' }}>
+            {sortState === 'name' ? label.toUpperCase()[0] : label}
+          </Text>
+          {expandable.length > 10 ?
+            <Button
+              onPress={() => {
+                setExpantionMap((prev) => ({
+                  ...prev,
+                  [label]: prev[label] === true ? false : true,
+                }));
+                setFiltered(
+                  expantionMap[label] ? projects : filtered.filter((project) => project[sortMap[sortState]] === label)
+                );
+              }}
+              title={expantionMap[label] === true ? 'View Less' : 'View All'}
+            />
+          : null}
+        </View>
+      );
+      const expandedHeight =
+        listView ?
+          (projectHeight + projectTotalVerticalMargin) * expandable.length
+        : (projectHeight + projectTotalVerticalMargin) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1);
+      const collapsedHeight =
+        listView ? (projectHeight + projectTotalVerticalMargin) * 10 : (projectHeight + projectTotalVerticalMargin) * 5;
+      result.push(
+        <View
+          key={result.length}
+          style={{
+            overflow: 'hidden',
+            marginBottom: 28,
+            height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight,
+            flexWrap: 'wrap',
+            flexDirection: 'row',
+            justifyContent: expandable.length > 1 ? 'space-evenly' : 'flex-start',
+            paddingLeft: expandable.length > 1 ? 0 : 5,
+          }}
+        >
+          {expandable}
+        </View>
+      );
     }
-
+    setRenderedProjects(result);
+  };
 
   const renderAAs = () => {
-    
-
     return sortedAAs.map((aa, idx) => {
-      const projectHeight = listView ? 116 : 154
-      const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 28
-      const projectVerticalMargin = listView ? 8 : 10
+      const projectHeight = listView ? 116 : 154;
+      const projectWidth = listView ? deviceWidth - 32 : deviceWidth / 2 - 28;
+      const projectVerticalMargin = listView ? 8 : 10;
       return (
-        <View key={idx} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
-          <SubProject key={idx} subProjectID={aa.aaID} idx={idx} subProjectName={aa.aaName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={aa.confinedState ? "Confined" : "Non-Confined"} date={aa.date} app="ecoscan" />
+        <View key={idx} style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth }}>
+          <SubProject
+            key={idx}
+            subProjectID={aa.aaID}
+            idx={idx}
+            subProjectName={aa.aaName}
+            projectName={projects.filter((project) => project.projectID === projectID)[0].projectName}
+            info={aa.confinedState ? 'Confined' : 'Non-Confined'}
+            date={aa.date}
+            app='ecoscan'
+          />
         </View>
-      )
-    })
-  }
-
+      );
+    });
+  };
 
   const renderStations = () => {
     return filteredStations.map((station, idx) => {
-      let displayDate = ""
+      let displayDate = '';
       if (station.stationData) {
-        const dates = Object.keys(station.stationData)
-        let earliest = Infinity
+        const dates = Object.keys(station.stationData);
+        let earliest = Infinity;
         for (const date of dates) {
-          const curDate = parseInt(date.replace(/-/g, ""))
+          const curDate = parseInt(date.replace(/-/g, ''));
           if (curDate < earliest) {
-            earliest = curDate
-            displayDate = date
+            earliest = curDate;
+            displayDate = date;
           }
         }
       }
-      const projectHeight = listView ? 116 : 154
-      const projectWidth = listView ? deviceWidth - 32 : (deviceWidth / 2) - 24
-      const projectVerticalMargin = listView ? 8 : 10
+      const projectHeight = listView ? 116 : 154;
+      const projectWidth = listView ? deviceWidth - 32 : deviceWidth / 2 - 24;
+      const projectVerticalMargin = listView ? 8 : 10;
       return (
-        <View key={idx} style={{marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth}}>
-          <SubProject key={idx} subProjectID={station.stationID} idx={idx} subProjectName={station.stationName} projectName={projects.filter(project => project.projectID === projectID)[0].projectName} info={`(${station.coordinates.length ? station.coordinates[0] : ''}), (${station.coordinates.length ? station.coordinates[1] : ''})`} date={displayDate} app="ecosnap" />
+        <View key={idx} style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth }}>
+          <SubProject
+            key={idx}
+            subProjectID={station.stationID}
+            idx={idx}
+            subProjectName={station.stationName}
+            projectName={projects.filter((project) => project.projectID === projectID)[0].projectName}
+            info={`(${station.coordinates.length ? station.coordinates[0] : ''}), (${
+              station.coordinates.length ? station.coordinates[1] : ''
+            })`}
+            date={displayDate}
+            app='ecosnap'
+          />
         </View>
-      )
-    })
-  }
-
+      );
+    });
+  };
 
   const projectPage = (
     <>
-      <View style={{...gridArea(844, 9, [76, 1, 118, 8])}}>
-        {!searching ? <Text style={{...styles.headerText}}>Projects</Text> : null}
+      <View style={{ ...gridArea(844, 9, [76, 1, 118, 8]) }}>
+        {!searching ?
+          <Text style={{ ...styles.headerText }}>Projects</Text>
+        : null}
       </View>
-      {!searching 
-      ? <View style={{...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 10}}>
-          {true ? 
-            <TouchableOpacity onPress={() => setListView(prev => !prev)}>
-              {!listView ? <EcoRow /> : <EcoGrid />}
-            </TouchableOpacity> 
+      {!searching ?
+        <View
+          style={{ ...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 10 }}
+        >
+          {true ?
+            <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+              {!listView ?
+                <EcoRow />
+              : <EcoGrid />}
+            </TouchableOpacity>
           : null}
-          <TouchableOpacity style={{marginLeft: 20}} onPress={() => {setFiltered([]); setProjectSearch(""); setSearching(true); setShowMainNav(false)}}>
+          <TouchableOpacity
+            style={{ marginLeft: 20 }}
+            onPress={() => {
+              setFiltered([]);
+              setProjectSearch('');
+              setSearching(true);
+              setShowMainNav(false);
+            }}
+          >
             <EcoSearch />
           </TouchableOpacity>
         </View>
       : null}
-      {searching 
-      ? <View style={{...gridArea(844, 9, [68, 1, 112, 8]), ...styles.searchBarView, borderColor: searchFocusState ? '#3886C7' : '#696969', flexDirection: 'row', alignItems:'center'}}>
-          <Pressable onPress={() => {setFiltered(projects); setProjectSearch(""); setSearching(false); setShowMainNav(true)}} style={{...styles.searchButtonPadding}}>
+      {searching ?
+        <View
+          style={{
+            ...gridArea(844, 9, [68, 1, 112, 8]),
+            ...styles.searchBarView,
+            borderColor: searchFocusState ? '#3886C7' : '#696969',
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}
+        >
+          <Pressable
+            onPress={() => {
+              setFiltered(projects);
+              setProjectSearch('');
+              setSearching(false);
+              setShowMainNav(true);
+            }}
+            style={{ ...styles.searchButtonPadding }}
+          >
             <EcoSearchBackArrow />
           </Pressable>
-          <TextInput 
+          <TextInput
             autoFocus={true}
             onBlur={() => setSearchFocusState(false)}
             onFocus={() => setSearchFocusState(true)}
-            placeholder="Search Project" 
+            placeholder='Search Project'
             placeholderTextColor={styles.searchBarPlaceholderText.color}
             placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
-            style={{...styles.searchBar, ...styles.searchBarInputText}} 
-            value={projectSearch} 
-            onChangeText={handleProjectSearch} 
+            style={{ ...styles.searchBar, ...styles.searchBarInputText }}
+            value={projectSearch}
+            onChangeText={handleProjectSearch}
           />
         </View>
       : null}
       {/* <TextInput placeholder="Search AA" style={{borderWidth: 1}} value={aaSearch} onChangeText={handleAASearch} />
       <TextInput placeholder="Search Station" style={{borderWidth: 1}} value={stationSearch} onChangeText={handleStationSearch} /> */}
-      {!searching ? <View style={{...gridArea(844, 9, [154, 1, 200, 8]), zIndex: 100}}><DropDownPicker
-        style={{...styles.sortingDropdown}}
-        textStyle={{...styles.dropdownFont}}
-        open={openDropdown}
-        value={sortState}
-        items={[
-          {label: "Project Name", value: "name", containerStyle: {...styles.dropdownExpanded}},
-          {label: "Project Client", value: "client", containerStyle: {...styles.dropdownExpanded}},
-          {label: "Project Number", value: "number", containerStyle: {...styles.dropdownExpanded}},
-          {label: "Folder", value: "folder", containerStyle: {...styles.dropdownExpandedEnd}},
-          {label: "Favorite", value: "favorite", containerStyle: {...styles.dropdownExpandedEnd}},
-        ]}
-        setOpen={setOpenDropdown}
-        // setValue={setSortState}
-        onSelectItem={(item) => handleSort(item.value)}
-        zIndex={999999}
-
-        theme="DARK"
-      /> 
-      </View>
+      {!searching ?
+        <View style={{ ...gridArea(844, 9, [154, 1, 200, 8]), zIndex: 100 }}>
+          <DropDownPicker
+            style={{ ...styles.sortingDropdown }}
+            textStyle={{ ...styles.dropdownFont }}
+            open={openDropdown}
+            value={sortState}
+            items={[
+              { label: 'Project Name', value: 'name', containerStyle: { ...styles.dropdownExpanded } },
+              { label: 'Project Client', value: 'client', containerStyle: { ...styles.dropdownExpanded } },
+              { label: 'Project Number', value: 'number', containerStyle: { ...styles.dropdownExpanded } },
+              { label: 'Folder', value: 'folder', containerStyle: { ...styles.dropdownExpandedEnd } },
+              { label: 'Favorite', value: 'favorite', containerStyle: { ...styles.dropdownExpandedEnd } },
+            ]}
+            setOpen={setOpenDropdown}
+            // setValue={setSortState}
+            onSelectItem={(item) => handleSort(item.value)}
+            zIndex={999999}
+            theme='DARK'
+          />
+        </View>
       : null}
 
-
-      
-
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
-    <View style={{...gridArea(844, 9, [50, 1, 844, 8])}}>
-      <ScrollView style={{height: deviceHeight - 300, position: "absolute", top: !searching ? 140 : 54}}>
-        {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
+      <View style={{ ...gridArea(844, 9, [50, 1, 844, 8]) }}>
+        <ScrollView style={{ height: deviceHeight - 300, position: 'absolute', top: !searching ? 140 : 54 }}>
+          {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
           {renderedProjects}
-        {/* <Text>AAs</Text>
+          {/* <Text>AAs</Text>
         <View style={{display: "flex", flexDirection: "column"}}>
           {renderAAs()}
         </View>
@@ -533,171 +612,191 @@ const Projects = () => {
         <View style={{display: "flex", flexDirection: "column"}}>
           {renderStations()}
         </View> */}
-
-      </ScrollView>
-
-    </View>
-      
+        </ScrollView>
+      </View>
     </>
-  )
-
-
+  );
 
   const appPage = (
-    <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: styles.backgroundC}}>
-      <View style={{...gridArea(844, 9, [87, 1, 108, 8]), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
-        <TouchableOpacity onPress={() => {setProjectID('')}}>
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: styles.backgroundC }}>
+      <View
+        style={{
+          ...gridArea(844, 9, [87, 1, 108, 8]),
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
+        <TouchableOpacity
+          onPress={() => {
+            setProjectID('');
+          }}
+        >
           <EcoBack />
         </TouchableOpacity>
-        <TouchableOpacity onPress={() => {setIsModalVisible(!isModalVisible); setModalProjectID(projectID)}}>
+        <TouchableOpacity
+          onPress={() => {
+            setIsModalVisible(!isModalVisible);
+            setModalProjectID(projectID);
+          }}
+        >
           <EcoMore />
         </TouchableOpacity>
       </View>
-      <View style={{...gridArea(844, 9, [140, 1, 173, 8])}}>
-        {projectID.length && filtered.length ? <Text style={{...styles.header2}}>{filtered.filter(project => project.projectID === projectID)[0].projectName}</Text> : null}
+      <View style={{ ...gridArea(844, 9, [140, 1, 173, 8]) }}>
+        {projectID.length && filtered.length ?
+          <Text style={{ ...styles.header2 }}>
+            {filtered.filter((project) => project.projectID === projectID)[0].projectName}
+          </Text>
+        : null}
       </View>
-      <View style={{...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between'}}>
-        <AppPageItem 
-          app='ecoscan'
-          appName='ecoScan'
-          assetObj={filteredAAs}
-          appColor='#A9C7E1'
-        />
-        <AppPageItem 
-          app='ecosnap'
-          appName='ecoSnap'
-          assetObj={filteredStations}
-          appColor='#BFACE4'
-        />
+      <View style={{ ...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between' }}>
+        <AppPageItem app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
+        <AppPageItem app='ecosnap' appName='ecoSnap' assetObj={filteredStations} appColor='#BFACE4' />
       </View>
-      <View style={{...gridArea(844, 9, [355, 1, 473, 8]), flexDirection: 'row', justifyContent: 'space-between', marginTop: 24}}>
-        <AppPageItem 
-          app='ecodocs'
-          appName='ecoDocs'
-          assetObj={filteredAAs}
-          appColor='#DCC38C'
-        />
+      <View
+        style={{
+          ...gridArea(844, 9, [355, 1, 473, 8]),
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          marginTop: 24,
+        }}
+      >
+        <AppPageItem app='ecodocs' appName='ecoDocs' assetObj={filteredAAs} appColor='#DCC38C' />
       </View>
     </View>
-  )
+  );
 
   const assetPage = () => {
     switch (selectedApp) {
-      case "ecoscan" :
+      case 'ecoscan':
         return (
-          <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'gray', zIndex: 50 }} >
-            <View style={{...gridArea(844, 9, [104, 1, 140, 8]), zIndex: 100}}>
+          <View
+            style={{
+              height: deviceHeight,
+              width: deviceWidth,
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              backgroundColor: 'gray',
+              zIndex: 50,
+            }}
+          >
+            <View style={{ ...gridArea(844, 9, [104, 1, 140, 8]), zIndex: 100 }}>
               <DropDownPicker
-                style={{...styles.sortingDropdown}}
-                textStyle={{...styles.dropdownFont}}
+                style={{ ...styles.sortingDropdown }}
+                textStyle={{ ...styles.dropdownFont }}
                 open={openDropdown}
                 value={aaSortState}
                 items={[
-                  {label: "AA Name", value: "name", containerStyle: {...styles.dropdownExpanded}},
-                  {label: "Lead Biologist", value: "biologist", containerStyle: {...styles.dropdownExpanded}},
-                  {label: "Date", value: "dae", containerStyle: {...styles.dropdownExpanded}},
+                  { label: 'AA Name', value: 'name', containerStyle: { ...styles.dropdownExpanded } },
+                  { label: 'Lead Biologist', value: 'biologist', containerStyle: { ...styles.dropdownExpanded } },
+                  { label: 'Date', value: 'dae', containerStyle: { ...styles.dropdownExpanded } },
                 ]}
                 setOpen={setOpenDropdown}
                 // setValue={setSortState}
                 onSelectItem={(item) => handleAASort(item.value)}
                 zIndex={999999}
-        
-                theme="DARK"
-              /> 
+                theme='DARK'
+              />
             </View>
             <View>
-              <ScrollView style={{height: deviceHeight - 300, position: "absolute", top: !searching ? 190 : 54}}>
-                <View style={{ flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-evenly'}}>
+              <ScrollView style={{ height: deviceHeight - 300, position: 'absolute', top: !searching ? 190 : 54 }}>
+                <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-evenly' }}>
                   {renderAAs()}
                 </View>
               </ScrollView>
             </View>
-            <Button title="Back" onPress={() => setSelectedApp("")} />
+            <Button title='Back' onPress={() => setSelectedApp('')} />
           </View>
-        )
-      case "ecosnap":
+        );
+      case 'ecosnap':
         return (
-          <View style={{...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: "#1e1e1e"}} >
-            <View style={{...gridArea(844, 9, [87, 1, 844, 8])}}>
-              <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
-                <TouchableOpacity onPress={() => setSelectedApp("")}>
+          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: '#1e1e1e' }}>
+            <View style={{ ...gridArea(844, 9, [87, 1, 844, 8]) }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                <TouchableOpacity onPress={() => setSelectedApp('')}>
                   <EcoBack />
                 </TouchableOpacity>
-                <View style={{alignItems: 'center', flexDirection: 'row'}}>
-                  {true ? 
-                    <TouchableOpacity onPress={() => setListView(prev => !prev)}>
-                      {!listView ? <EcoRow /> : <EcoGrid />}
-                    </TouchableOpacity> 
+                <View style={{ alignItems: 'center', flexDirection: 'row' }}>
+                  {true ?
+                    <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+                      {!listView ?
+                        <EcoRow />
+                      : <EcoGrid />}
+                    </TouchableOpacity>
                   : null}
-                  <TouchableOpacity style={{marginLeft: 20}} onPress={() => {}}>
+                  <TouchableOpacity style={{ marginLeft: 20 }} onPress={() => {}}>
                     <EcoSearch />
                   </TouchableOpacity>
                 </View>
-
               </View>
-              <View style={{marginTop: 30}}>
-                <Text style={{...styles.header2}}>Photo Stations</Text>
+              <View style={{ marginTop: 30 }}>
+                <Text style={{ ...styles.header2 }}>Photo Stations</Text>
               </View>
-              <View style={{marginTop: 8}}>
-                <Text style={{...styles.appNameText}}>{selectedApp} - {filtered.filter(project => project.projectID === projectID)[0].projectName}</Text>
+              <View style={{ marginTop: 8 }}>
+                <Text style={{ ...styles.appNameText }}>
+                  {selectedApp} - {filtered.filter((project) => project.projectID === projectID)[0].projectName}
+                </Text>
               </View>
-              <View style={{marginTop: 36}}>
-                <TouchableOpacity onPress={() => {setBuffering(true); setPopulateCreatePage(true), setShowCreatePage(true)}}>
-                  <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14}}>New Asset +</Text>
+              <View style={{ marginTop: 36 }}>
+                <TouchableOpacity
+                  onPress={() => {
+                    setBuffering(true);
+                    setPopulateCreatePage(true), setShowCreatePage(true);
+                  }}
+                >
+                  <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>New Asset +</Text>
                 </TouchableOpacity>
               </View>
             </View>
-            <View style={{...gridArea(844, 9, [286, 1, 844, 8])}}>
+            <View style={{ ...gridArea(844, 9, [286, 1, 844, 8]) }}>
               <ScrollView>
-                <View style={{ flexWrap: "wrap", flexDirection: "row", justifyContent: 'space-between'}}>
+                <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>
                   {renderStations()}
                 </View>
               </ScrollView>
             </View>
           </View>
-        )
-      default :
+        );
+      default:
         return (
-          <View style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0, backgroundColor: 'purple', zIndex: 50 }} >
-          </View>
-        )
-
+          <View
+            style={{
+              height: deviceHeight,
+              width: deviceWidth,
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              backgroundColor: 'purple',
+              zIndex: 50,
+            }}
+          ></View>
+        );
     }
-  }
+  };
 
-
-  
   const renderProjectPage = () => {
     if (!projectID.length) {
-      return projectPage
+      return projectPage;
     } else if (projectID.length && !selectedApp.length) {
-      return appPage
+      return appPage;
     } else if (projectID.length && selectedApp.length) {
-      return assetPage()
+      return assetPage();
     }
-  }
+  };
 
   return (
-    <View style={{...styles.page, height: deviceHeight, width: deviceWidth, position: "relative"}}>
-      <Modal app={selectedApp.length ? selectedApp : "ecosphere"} />
+    <View style={{ ...styles.page, height: deviceHeight, width: deviceWidth, position: 'relative' }}>
+      <Modal app={selectedApp.length ? selectedApp : 'ecosphere'} />
       {/* <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
       <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity> */}
       {/* {showCreatePage ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : null} */}
-      
 
       {renderProjectPage()}
-
-
-
-
     </View>
-    
-
-
-  )
+  );
 };
-
-
 
 const styles = StyleSheet.create({
   project: {
@@ -710,42 +809,42 @@ const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
     fontSize: 28,
-    fontFamily: 'Poppins-SemiBold'
+    fontFamily: 'Poppins-SemiBold',
   },
   header2: {
     color: '#F1F1F1',
     fontSize: 22,
-    fontFamily: 'Poppins-SemiBold'
+    fontFamily: 'Poppins-SemiBold',
   },
   appName: {
     color: '#1e1e1e',
     fontSize: 16,
-    fontFamily: 'Poppins-SemiBold'
+    fontFamily: 'Poppins-SemiBold',
   },
   assetButtonContainer: {
-    display: "flex",
-    flexDirection: "row"
+    display: 'flex',
+    flexDirection: 'row',
   },
   searchBar: {
     backgroundColor: '#0D0D0D',
     flex: 1,
   },
   searchBarView: {
-    borderRadius: 5, 
-    borderWidth: 1.35, 
+    borderRadius: 5,
+    borderWidth: 1.35,
     paddingRight: 16,
     backgroundColor: '#0D0D0D',
   },
   searchButtonPadding: {
     paddingHorizontal: 16,
-    height: 40, 
+    height: 40,
     flexDirection: 'row',
     alignItems: 'center',
   },
   page: {
-    overflow: "auto",
-    flex: .9,
-    paddingTop: 40 ,
+    overflow: 'auto',
+    flex: 0.9,
+    paddingTop: 40,
   },
   addAssetButton: {
     padding: 9,
@@ -753,67 +852,65 @@ const styles = StyleSheet.create({
     borderRadius: 7,
   },
   mainNav: {
-    position: "relative",
+    position: 'relative',
     bottom: 0,
     left: 0,
     borderWidth: 1,
-    flex: .1,
-    backgroundColor: "gray",
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
+    flex: 0.1,
+    backgroundColor: 'gray',
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   sortingDropdown: {
-    borderRadius: 6, 
-    backgroundColor: '#0d0d0d', 
-    borderColor: '#696969', 
-    paddingHorizontal: 16, 
-
+    borderRadius: 6,
+    backgroundColor: '#0d0d0d',
+    borderColor: '#696969',
+    paddingHorizontal: 16,
   },
   projectEntry: {
     borderRadius: 7,
   },
   searchBarPlaceholderText: {
     fontSize: 14,
-    fontFamily: 'Lato-Regular', 
-    color: '#7c7c7c'
+    fontFamily: 'Lato-Regular',
+    color: '#7c7c7c',
   },
   searchBarInputText: {
     fontSize: 14,
-    fontFamily: 'Lato-Regular', 
-    color: '#f1f1f1'
+    fontFamily: 'Lato-Regular',
+    color: '#f1f1f1',
   },
   dropdownFont: {
     fontSize: 14,
-    fontFamily: 'Poppins-Regular', 
-    color: '#f1f1f1'
+    fontFamily: 'Poppins-Regular',
+    color: '#f1f1f1',
   },
   dropdownExpanded: {
-    backgroundColor: '#0d0d0d', 
-    paddingHorizontal: 16, 
+    backgroundColor: '#0d0d0d',
+    paddingHorizontal: 16,
     borderLeftColor: '#696969',
-    borderRightColor: '#696969', 
-    borderWidth: 1
+    borderRightColor: '#696969',
+    borderWidth: 1,
   },
 
   dropdownExpandedEnd: {
-    backgroundColor: '#0d0d0d', 
-    paddingHorizontal: 16, 
+    backgroundColor: '#0d0d0d',
+    paddingHorizontal: 16,
     borderLeftColor: '#696969',
-    borderRightColor: '#696969', 
+    borderRightColor: '#696969',
     borderBottomColor: '#696969',
-    borderWidth: 1
+    borderWidth: 1,
   },
   backgroundC: {
     backgroundColor: '#1e1e1e',
-  }, 
+  },
   appNameText: {
-    color: '#cccccc', 
-    fontFamily: 'Poppins-SemiBold', 
+    color: '#cccccc',
+    fontFamily: 'Poppins-SemiBold',
     fontSize: 14,
   },
-  
 });
 
-export default Projects
+export default Projects;

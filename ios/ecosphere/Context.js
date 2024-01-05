@@ -11,84 +11,83 @@ export function useGlobalState() {
 export function ContextProvider({ children }) {
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
-  const [confirmPassword,setConfirmPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [userEmail, setUserEmail] = useState('');
   const userEmailRef = useRef(null);
-  const [listView, setListView] = useState(true)
+  const [listView, setListView] = useState(true);
   userEmailRef.current = userEmail;
   const [authState, setAuthState] = useState('');
   const [orgCode, setOrgCode] = useState('');
   const [orgName, setOrgName] = useState('');
   const [orgTier, setOrgTier] = useState(0);
-  const [projects, setProjects] = useState([])
-  const [filtered, setFiltered] = useState([])
-  const [showCreatePage, setShowCreatePage] = useState(false)
-  const [projectAAs, setProjectAAs] = useState([])
-  const [filteredAAs, setFilteredAAs] = useState([])
-  const [orgs, setOrgs] = useState([])
-  const [folders, setFolders] = useState([])
-  const [projectStations, setProjectStations] = useState([])
-  const [filteredStations, setFilteredStations] = useState([])
-  const [projectDocs, setProjectDocs] = useState([])
-  const [filteredDocs, setFilteredDocs] = useState([])
-  const [projectID, setProjectID] = useState('')
-  const [selectedApp, setSelectedApp] = useState('')
-  const [firstName, setFirstName] = useState("")
-  const [lastName, setLastName] = useState("")
-  const [license, setLicense] = useState(false)
-  const [showAddAssetState, setShowAddAssetState] = useState("")
+  const [projects, setProjects] = useState([]);
+  const [filtered, setFiltered] = useState([]);
+  const [showCreatePage, setShowCreatePage] = useState(false);
+  const [projectAAs, setProjectAAs] = useState([]);
+  const [filteredAAs, setFilteredAAs] = useState([]);
+  const [orgs, setOrgs] = useState([]);
+  const [folders, setFolders] = useState([]);
+  const [projectStations, setProjectStations] = useState([]);
+  const [filteredStations, setFilteredStations] = useState([]);
+  const [projectDocs, setProjectDocs] = useState([]);
+  const [filteredDocs, setFilteredDocs] = useState([]);
+  const [projectID, setProjectID] = useState('');
+  const [selectedApp, setSelectedApp] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [license, setLicense] = useState(false);
+  const [showAddAssetState, setShowAddAssetState] = useState('');
   const [isModalVisible, setIsModalVisible] = useState(false);
-  const [modalProjectID, setModalProjectID] = useState("")
-  const [hasRequest, setHasRequest] = useState(false)
+  const [modalProjectID, setModalProjectID] = useState('');
+  const [hasRequest, setHasRequest] = useState(false);
   const [accountDisabled, setAccountDisabled] = useState(false);
-  const [searching, setSearching] = useState(false)
-  const [populateCreatePage, setPopulateCreatePage] = useState(false)
-  const [showMainNav, setShowMainNav] = useState(true)
+  const [searching, setSearching] = useState(false);
+  const [populateCreatePage, setPopulateCreatePage] = useState(false);
+  const [showMainNav, setShowMainNav] = useState(true);
 
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
 
   const getProjectAAs = async (projectID) => {
-    const aas = await getAAs(projectID)
-    setProjectAAs(aas.length ? aas[0].projObj : [])
-    setFilteredAAs(aas.length ? aas[0].projObj : [])
-}
+    const aas = await getAAs(projectID);
+    setProjectAAs(aas.length ? aas[0].projObj : []);
+    setFilteredAAs(aas.length ? aas[0].projObj : []);
+  };
 
-const getProjectStations = async (projectID) => {
-  const stations = await getStations(projectID)
-  const newList = stations[0].projObj
-  await newList.sort((a, b) => {
-    if (!a.stationName) a.stationName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-    if (!b.stationName) b.stationName = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
-    if (a.stationName.toLowerCase() < b.stationName.toLowerCase()) {
-      if (a.stationName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.stationName = "No Name"
-      if (b.stationName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.stationName = "No Name"
-      return -1
-    }
-    if (a.stationName.toLowerCase() > b.stationName.toLowerCase()) {
-      if (a.stationName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.stationName = "No Name"
-      if (b.stationName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.stationName = "No Name"
-      return 1
-    }
-    if (a.stationName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") a.stationName = "No Name"
-    if (b.stationName === "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz") b.stationName = "No Name"
-    return 0
-  })
-  setProjectStations(stations.length ? newList : [])
-  setFilteredStations(stations.length ? newList : [])
-}
+  const getProjectStations = async (projectID) => {
+    const stations = await getStations(projectID);
+    const newList = stations[0].projObj;
+    await newList.sort((a, b) => {
+      if (!a.stationName) a.stationName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+      if (!b.stationName) b.stationName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+      if (a.stationName.toLowerCase() < b.stationName.toLowerCase()) {
+        if (a.stationName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.stationName = 'No Name';
+        if (b.stationName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.stationName = 'No Name';
+        return -1;
+      }
+      if (a.stationName.toLowerCase() > b.stationName.toLowerCase()) {
+        if (a.stationName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.stationName = 'No Name';
+        if (b.stationName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.stationName = 'No Name';
+        return 1;
+      }
+      if (a.stationName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.stationName = 'No Name';
+      if (b.stationName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.stationName = 'No Name';
+      return 0;
+    });
+    setProjectStations(stations.length ? newList : []);
+    setFilteredStations(stations.length ? newList : []);
+  };
 
+  const getProjectDocs = async (projectID) => {
+    const docs = await getDocs(projectID);
+    setProjectDocs(docs.length ? docs : []);
+    setFilteredDocs(docs.length ? docs : []);
+  };
 
-const getProjectDocs = async (projectID) => {
-  const docs = await getDocs(projectID)
-  setProjectDocs(docs.length ? docs : [])
-  setFilteredDocs(docs.length ? docs : [])
-}
-
-const getOrgFolders = async (orgCode) => {
-  const folders = await getFolders(orgCode)
-  setFolders(folders.length ? folders[0].folders : [])
-}
+  const getOrgFolders = async (orgCode) => {
+    const folders = await getFolders(orgCode);
+    setFolders(folders.length ? folders[0].folders : []);
+  };
 
   return (
     <GlobalContext.Provider
@@ -120,7 +119,7 @@ const getOrgFolders = async (orgCode) => {
         deviceWidth,
         showAddAssetState,
         isModalVisible,
-        modalProjectID, 
+        modalProjectID,
         hasRequest,
         accountDisabled,
         folders,
@@ -164,7 +163,7 @@ const getOrgFolders = async (orgCode) => {
         setPageState,
         getProjectAAs,
         getProjectStations,
-        getProjectDocs
+        getProjectDocs,
       }}
     >
       {children}

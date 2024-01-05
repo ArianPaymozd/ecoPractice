@@ -7,44 +7,47 @@ import Gallery from './Gallery';
 import MapComponent from './MapComponent';
 import Export from './Export';
 import Opening from './Opening';
-import { useUniversalState } from '../Context'
+import { useUniversalState } from '../Context';
 
 function App() {
-  const {stationID} = useUniversalState()
-  const {omnibarSelectionState, deviceHeight, deviceWidth, getStations, setOmnibarSelectionState, showMainNav} = useGlobalState()
+  const { stationID } = useUniversalState();
+  const { omnibarSelectionState, deviceHeight, deviceWidth, getStations, setOmnibarSelectionState, showMainNav } =
+    useGlobalState();
   const hasPictures = async () => {
-    const stations = await getStations(false, stationID)
-    const station = stations.filter(station => station.stationID === stationID)[0]
+    const stations = await getStations(false, stationID);
+    const station = stations.filter((station) => station.stationID === stationID)[0];
     if (!Object.keys(station.stationData).length) {
-      setOmnibarSelectionState("open")
+      setOmnibarSelectionState('open');
     } else {
-      setOmnibarSelectionState("gallery")
+      setOmnibarSelectionState('gallery');
     }
-  }
+  };
   useEffect(() => {
-    hasPictures()
-  }, [])
+    hasPictures();
+  }, []);
   const render = () => {
     switch (omnibarSelectionState) {
-      case "upload":
-        return <Upload />
-      case "gallery":
-        return <Gallery />
-      case "map":
-        return <MapComponent />
-      case "export":
-        return <Export />
-      case "open":
-        return <Opening />
+      case 'upload':
+        return <Upload />;
+      case 'gallery':
+        return <Gallery />;
+      case 'map':
+        return <MapComponent />;
+      case 'export':
+        return <Export />;
+      case 'open':
+        return <Opening />;
     }
-  }
+  };
   return (
     <>
       {/* {page === 0 ? <LoadingPage /> : <Project />} */}
       {/* <div id="export"></div> */}
-      <View style={{width: deviceWidth, height: deviceHeight}}>
+      <View style={{ width: deviceWidth, height: deviceHeight }}>
         {render()}
-        {showMainNav ? <MainNav /> : null}
+        {showMainNav ?
+          <MainNav />
+        : null}
       </View>
     </>
   );

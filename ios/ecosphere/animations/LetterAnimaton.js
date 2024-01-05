@@ -2,14 +2,13 @@ import { useState } from 'react';
 import React from 'react';
 import { Path } from 'react-native-svg';
 
-
 function useAnimatedPath({ toggle, delay }) {
   const [length, setLength] = useState(null);
   const animatedStyle = {
     strokeDashoffset: length,
     strokeDasharray: length,
-    delay, 
-  }
+    delay,
+  };
 
   return {
     style: animatedStyle,
@@ -23,7 +22,6 @@ function useAnimatedPath({ toggle, delay }) {
 }
 
 function Letter({ color, background, d, toggle, delay, fillDelay }) {
-
   const animatedStyle = useAnimatedPath({ toggle, delay });
   const animationFillStyle = {
     fill: color,
@@ -39,7 +37,7 @@ function Letter({ color, background, d, toggle, delay, fillDelay }) {
         ...animatedStyle.style,
       }}
       stroke={color}
-      strokeWidth="15"
+      strokeWidth='15'
       d={d}
     />
   );

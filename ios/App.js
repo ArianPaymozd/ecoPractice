@@ -31,16 +31,12 @@ export default function App() {
     return <View />; // Return loading screen or a spinner here maybe?
   }
 
-
   return (
     <ContextProvider>
-      <TouchableWithoutFeedback onPress={
-        Keyboard.dismiss
-      }>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.container}>
           <RenderApp />
           <BufferScreen />
-          
         </View>
       </TouchableWithoutFeedback>
     </ContextProvider>
