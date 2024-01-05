@@ -145,12 +145,28 @@ const MapComponent = (props) => {
               // pinColor={'red'}
               // onDragEnd={(e) => relocateStation({stationID: station.stationID, ...e.nativeEvent.coordinate})}
             >
-              {selectedStation && selectedStation.stationID === station.stationID 
+              {/* {selectedStation && selectedStation.stationID === station.stationID 
               ? <Text style={{position: "absolute", top: -20, width: 100}}>
                 {station.stationName}
               </Text>
-              : null}
-              <RedPin  width={selectedStation && selectedStation.stationID === station.stationID ? 28 : 16} height={selectedStation && selectedStation.stationID === station.stationID ? 51 : 30}/>
+              : null} */}
+              
+              {selectedStation && selectedStation.stationID === station.stationID 
+                ? 
+                <View style={{alignItems: 'center'}}>
+                  <Text style={{marginBottom: 8, fontSize: 18, color: 'black', fontFamily: 'Poppins-SemiBold'}}>
+                    {station.stationName}
+                  </Text>
+                  <RedPin  width={28} height={51}/>
+                </View>
+              : 
+                <View style={{alignItems: 'center'}}>
+                <Text style={{marginBottom: 4, fontSize: 12, color: 'black', fontFamily: 'Poppins-Medium'}}>
+                  {station.stationName}
+                </Text>
+                <RedPin  width={16} height={30}/>
+                </View>}
+                {/* <RedPin  width={selectedStation && selectedStation.stationID === station.stationID ? 28 : 16} height={selectedStation && selectedStation.stationID === station.stationID ? 51 : 30}/> */}
             </Marker>
         })}
         {unplaced.map((station, idx) => {
@@ -171,13 +187,24 @@ const MapComponent = (props) => {
             title={null}
             draggable={selectedStation !== null}
           >
-            {selectedStation && selectedStation.stationID === station.stationID 
-            ? <Text style={{position: "absolute", top: -20, width: 100}}>
-              {station.stationName}
-            </Text>
-            : null}
-            {idx === 0 && !selectedStation ?  <Text style={{position: "absolute", top: -20, width: 100}}>{unplaced.length}</Text> : null}
-            <GreyPin width={selectedStation && selectedStation.stationID === station.stationID ? 30 : 15} />
+            { selectedStation && selectedStation.stationID === station.stationID || showSelectionPopUp
+            ? 
+              <View style={{alignItems: 'center'}}>
+                <Text style={{marginBottom: 8, fontSize: 18, color: 'black', fontFamily: 'Poppins-SemiBold'}}>
+                  {unplaced.length}
+                </Text>
+                <GreyPin  width={28} height={51}/>
+              </View>
+            : 
+              <View style={{alignItems: 'center'}}>
+              <Text style={{marginBottom: 4, fontSize: 12, color: 'black', fontFamily: 'Poppins-Medium'}}>
+                {station.stationName}
+              </Text>
+              <GreyPin  width={16} height={30}/>
+              </View>
+              }
+            {/* {idx === 0 && !selectedStation ?  <Text style={{position: "absolute", top: -20, width: 100}}>{unplaced.length}</Text> : null}
+            <GreyPin width={selectedStation && selectedStation.stationID === station.stationID ? 28 : 16} height={selectedStation && selectedStation.stationID === station.stationID ? 51 : 30} /> */}
           </Marker>
         })}
 
