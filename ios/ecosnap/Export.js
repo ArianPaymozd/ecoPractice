@@ -92,13 +92,11 @@ const Export = () => {
       return uniqueArray;
     }
     const createTable = (item, images, lastDate, idx) => {
-      console.log("LENGTH", images.length)
       return `
       <html>
         <head>
           <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
           <style>
-
             table {
               border: 1px solid black;
               width: 100%;
@@ -191,6 +189,7 @@ const Export = () => {
               </tr>
             </tbody>
           </table>
+          <div style='height: 16px'></div>
           </body>
           </html`;
     };
@@ -252,7 +251,7 @@ const Export = () => {
       const stationNumber = stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber;
       tables.push(createTable(item, curImages, lastDate, stationNumber === undefined ? 0 : stationNumber, maps));
     }
-    const html = tables.join(" ");
+    const html = tables.join("");
     const { uri } = await Print.printToFileAsync({ html, width: 842, height: 595});
     preview ? setPdfUri(uri) : await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
   };
