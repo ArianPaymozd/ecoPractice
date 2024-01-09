@@ -50,7 +50,7 @@ export default ARCamera = (props) => {
     let latLngQueue = [];
     const maxObservations = 50;
     // const interval = setInterval(async () => {
-    const subscription = Location.watchPositionAsync({ accuracy: 5, distanceInterval: 1 }, (pos) => {
+    const subscription = Location.watchPositionAsync({ accuracy: 6, distanceInterval: 0 }, (pos) => {
       const coords = pos.coords;
       latLngQueue.push({ latitude: coords.latitude, longitude: coords.longitude });
       if (latLngQueue.length > maxObservations) {
@@ -66,15 +66,23 @@ export default ARCamera = (props) => {
       let lngWeightedSum = 0;
       let totalWeights = 0;
 
-      for (let i = 0; i < latLngQueue.length; i++) {
-        let weight = maxObservations - i;
-        latWeightedSum += latLngQueue[i].latitude * weight;
-        lngWeightedSum += latLngQueue[i].longitude * weight;
-        totalWeights += weight;
-      }
+      // for (let i = 0; i < latLngQueue.length; i++) {
+      //   let weight = maxObservations - i;
+      //   latWeightedSum += latLngQueue[i].latitude * weight;
+      //   lngWeightedSum += latLngQueue[i].longitude * weight;
+      //   totalWeights += weight;
+      // }
 
-      const avgLat = latWeightedSum / totalWeights;
-      const avgLng = lngWeightedSum / totalWeights;
+      // const avgLat = latWeightedSum / totalWeights;
+      // const avgLng = lngWeightedSum / totalWeights;
+
+      for (let i = 1; i < latLngQueue.length; i++) {
+          latWeightedSum += latLngQueue[i].latitude
+          lngWeightedSum += latLngQueue[i].longitude
+      }
+      const avgLat = latWeightedSum / (latLngQueue.length - 1);
+      const avgLng = lngWeightedSum / (latLngQueue.length - 1);
+      console.log("USER", [avgLat, avgLng], latLngQueue.length)
 
       setUserPos([avgLat, avgLng]);
       setPositionGathered(true);
@@ -310,6 +318,11 @@ export default ARCamera = (props) => {
       {showButton ?
         <View style={{ position: 'absolute', top: deviceHeight / 2, left: deviceWidth / 2 }}>
           <Button onPress={() => props.setCameraState('pam')} title='go to pam' />
+        </View>
+      : null}
+      {positionGathered ?
+        <View style={{ position: 'absolute', top: 50, right: 50 }}>
+          <Button onPress={() => props.setCameraState('pam')} title='Map' />
         </View>
       : null}
     </>
