@@ -302,7 +302,7 @@ const Export = () => {
         setFilterSize(defaultFilterArea);
       } else {
         setFilterState('station');
-        setFilterSize([218, 0, 844, 9]);
+        setFilterSize([400, 0, 844, 9]);
       }
     };
     const setDate = (date) => {

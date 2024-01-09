@@ -6,8 +6,8 @@ import Compass from './Compass';
 import { useUniversalState } from '../Context';
 
 let camera = Camera;
-export default function GuidedCamera({ orientation, dir, location, parse, capturedImage, setCapturedImage, upload }) {
-  const { deviceWidth } = useUniversalState();
+export default function GuidedCamera({ orientation, dir, location, parse, capturedImage, setCapturedImage, upload, setUploadState }) {
+  const { deviceWidth, deviceHeight } = useUniversalState();
   const [startCamera, setStartCamera] = useState(true);
   const [previewVisible, setPreviewVisible] = useState(false);
   const [cameraType, setCameraType] = useState(Camera.Constants.Type.back);
@@ -81,16 +81,13 @@ export default function GuidedCamera({ orientation, dir, location, parse, captur
   };
   return (
     <View style={styles.container}>
-      {startCamera ?
         <View
           style={{
             flex: 1,
             width: '100%',
           }}
         >
-          {previewVisible && capturedImage ?
-            <CameraPreview photo={capturedImage} savePhoto={__savePhoto} retakePicture={__retakePicture} />
-          : <Camera
+          <Camera
               type={cameraType}
               flashMode={flashMode}
               style={{ flex: 1 }}
@@ -106,151 +103,100 @@ export default function GuidedCamera({ orientation, dir, location, parse, captur
                   flexDirection: 'row',
                 }}
               >
-                <View>
-                  <Text>{displayText()}</Text>
-                  <Text>{orientation}</Text>
-                </View>
+                <TouchableOpacity
+                  style={{
+                    height: 50,
+                    width: 50,
+                    position: "absolute",
+                    top: 20,
+                    left: 30,
+                    backgroundColor: "black",
+                    borderRadius: 50,
+                    justifyContent: "center",
+                    alignItems: "center"
+                  }}
+                  onPress={() => setUploadState("")}
+                >
+                  <Text style={{textAlign: "center", color: "white"}}>Back</Text>
+                </TouchableOpacity>
                 <View
                   style={{
-                    position: 'absolute',
-                    left: '5%',
-                    top: '10%',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
+                    height: 50,
+                    width: 300,
+                    position: "absolute",
+                    top: 20,
+                    left: deviceWidth / 2 - 150,
+                    paddingHorizontal: 30,
+                    paddingVertical: 5,
+                    backgroundColor: "black",
+                    borderRadius: 50
                   }}
                 >
-                  <TouchableOpacity
-                    onPress={__handleFlashMode}
-                    style={{
-                      backgroundColor: flashMode === 'off' ? '#000' : '#fff',
-                      borderRadius: '50%',
-                      height: 25,
-                      width: 25,
-                    }}
-                  >
-                    <Text
-                      style={{
-                        fontSize: 20,
-                      }}
-                    >
-                      ⚡️
-                    </Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    onPress={__switchCamera}
-                    style={{
-                      marginTop: 20,
-                      borderRadius: '50%',
-                      height: 25,
-                      width: 25,
-                    }}
-                  >
-                    <Text
-                      style={{
-                        fontSize: 20,
-                      }}
-                    >
-                      {cameraType === 'front' ? '🤳' : '📷'}
-                    </Text>
-                  </TouchableOpacity>
+                  <Text style={{textAlign: "center", color: "white"}}>{displayText()}</Text>
                 </View>
                 <View
                   style={{
                     position: 'absolute',
-                    bottom: 90,
+                    bottom: 0,
+                    right: 0,
                     flexDirection: 'row',
                     flex: 1,
-                    width: '100%',
+                    width: deviceWidth * .09,
+                    height: deviceHeight,
+                    backgroundColor: "black",
                     padding: 20,
                     justifyContent: 'space-between',
+                    zIndex: 10,
+                    opacity: .9
                   }}
                 >
                   <View
                     style={{
-                      alignSelf: 'center',
-                      flex: 1,
-                      alignItems: 'center',
-                    }}
-                  >
-                    {capturedImage.length < 8 && alignmentMap[capturedImage.length].value === dir ?
-                      <TouchableOpacity
-                        onPress={__takePicture}
-                        style={{
-                          width: 70,
-                          height: 70,
-                          bottom: 0,
-                          borderRadius: 50,
-                          backgroundColor: '#fff',
-                        }}
-                      />
-                    : null}
+                      position: "absolute",
+                      left: 35,
+                      top: (deviceHeight / 3.5),
+                    }}>
+                    <Text style={{color: "white"}}>{capturedImage.length}/8</Text>
                   </View>
-                </View>
-                <View style={{ position: 'absolute', bottom: 90, left: 0 }}>
-                  <Compass bearing={-Math.round(orientation) * 13 + deviceWidth / 2} />
-                </View>
-                {capturedImage.length === 8 ?
-                  <View
+                  <TouchableOpacity
+                    onPress={__takePicture}
+                    disabled={!(capturedImage.length < 8 && alignmentMap[capturedImage.length].value === dir)}
                     style={{
-                      position: 'absolute',
-                      right: '5%',
-                      top: '10%',
+                      width: 70,
+                      height: 70,
+                      position: "absolute",
+                      left: 10,
+                      top: (deviceHeight / 2) - 35,
+                      borderRadius: 50,
+                      backgroundColor: capturedImage.length < 8 && alignmentMap[capturedImage.length].value === dir ? '#fff' : "gray",
                     }}
-                  >
-                    <TouchableOpacity
-                      onPress={() => upload()}
-                      style={{
-                        borderRadius: '50%',
-                        height: 25,
-                        width: 25,
-                      }}
-                    >
-                      <Text
+                  />
+                  {capturedImage.length === 8 ?
+                      <TouchableOpacity
+                        onPress={() => upload()}
                         style={{
-                          fontSize: 20,
+                          position: "absolute",
+                          left: 10,
+                          top: (deviceHeight / 1.2),
                         }}
                       >
-                        ⬆
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                : null}
+                        <Text
+                          style={{
+                            fontSize: 20,
+                            color: "green"
+                          }}
+                        >
+                          Upload
+                        </Text>
+                      </TouchableOpacity>
+                  : null}
+                </View>
+                <View style={{ position: 'absolute', bottom: 40, left: 0 }}>
+                  <Compass bearing={-Math.round(orientation) * 13 + deviceWidth / 2} />
+                </View>
               </View>
             </Camera>
-          }
         </View>
-      : <View
-          style={{
-            flex: 1,
-            backgroundColor: '#fff',
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
-        >
-          <TouchableOpacity
-            onPress={__startCamera}
-            style={{
-              width: 130,
-              borderRadius: 4,
-              backgroundColor: '#14274e',
-              flexDirection: 'row',
-              justifyContent: 'center',
-              alignItems: 'center',
-              height: 40,
-            }}
-          >
-            <Text
-              style={{
-                color: '#fff',
-                fontWeight: 'bold',
-                textAlign: 'center',
-              }}
-            >
-              Take picture
-            </Text>
-          </TouchableOpacity>
-        </View>
-      }
 
       <StatusBar style='auto' />
     </View>
