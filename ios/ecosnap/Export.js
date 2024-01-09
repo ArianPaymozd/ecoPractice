@@ -226,10 +226,13 @@ const Export = () => {
       marginBottom: 24,
       borderRadius: 9999,
     };
-    const totalWidth = deviceWidth - ((deviceWidth / 9) * 2)
+    const totalWidth = deviceWidth * .92
+    const stationRowHeight = Math.ceil(10 / 3) * 56
+    const stationRowNumber = stationRowHeight / (deviceHeight / 844) 
+    const stationRowStart = (844 - stationRowNumber) - 414
     const stationButtonStyle = {
       height: 40,
-      width: (totalWidth/3) - 60,
+      width: (totalWidth/3) - 20,
       // marginHorizontal: deviceWidth * 0.027,
       marginHorizontal: 10,
       marginBottom: 16,
@@ -260,9 +263,10 @@ const Export = () => {
         setFilterSize(defaultFilterArea);
       } else {
         setFilterState('station');
-        setFilterSize([218, 1, 844, 8]);
+        setFilterSize([stationRowStart, 1, 844, 8]);
       }
     };
+
     const setDate = (date) => {
       setSelectedDate(JSON.stringify(date).substring(1, 11));
     };
@@ -461,7 +465,7 @@ const Export = () => {
             <ScrollView style={{ width: deviceWidth }}>
             <View
               style={{
-                width: deviceWidth,
+                width: totalWidth,
                 height: Math.ceil(stationData.length / 4) * 90,
                 flexWrap: 'wrap',
                 flexDirection: 'row',
