@@ -17,10 +17,13 @@ import EcoPreview from './assets/icons/EcoPreview.svg';
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoDownArrow from './assets/icons/EcoDownArrow.svg';
 
+import Pdf from 'react-native-pdf';
+
 const Export = () => {
   const { images, stationData, setShowMainNav } = useGlobalState();
-  const { deviceHeight, deviceWidth, stationID } = useUniversalState();
+  const { deviceHeight, deviceWidth, stationID, projectName} = useUniversalState();
   const [exports, setExports] = useState([]);
+  const [pdfUri, setPdfUri] = useState("")
   const canvasRef = useRef(null);
   const [showFilter, setShowFilter] = useState(false);
   const [filterSize, setFilterSize] = useState([400, 0, 844, 9]);
@@ -38,7 +41,7 @@ const Export = () => {
     let newExports = exports;
     if (
       exports.some(
-        (item) => (item.dir === dir) & (item.date === date) & (item.stationID === stationData[idx].stationID)
+        (item) => (item.dir === dir) && (item.date === date) && (item.stationID === stationData[idx].stationID)
       )
     ) {
       newExports = exports.filter(
@@ -80,73 +83,117 @@ const Export = () => {
     return res;
   };
 
-  const print = async () => {
+  const print = async (preview = false) => {
     setRenderMap(true);
     function removeDuplicates(arr) {
-      const jsonObject = arr.map(JSON.stringify);
+      const jsonObject = arr.map(item => JSON.stringify(item));
       const uniqueSet = new Set(jsonObject);
+      console.log(uniqueSet)
       const uniqueArray = Array.from(uniqueSet).map(JSON.parse);
 
       return uniqueArray;
     }
-
     const createTable = (item, images, lastDate, idx) => {
-      return ` <table style={{border: "1px solid black"}}   id="mytable">
+      return `
+      <html>
+        <head>
+          <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+          <style>
+            table {
+              border: 1px solid black;
+              width: 100%;
+              height: 100%;
+              border-collapse: collapse
+            }
+
+            td {
+              padding: 0;
+              border: 1px solid black;
+              position: relative;
+            }
+
+            tr {
+              height: 40px
+            }
+
+            img {
+              position: absolute;
+              top: 3;
+              left: 3;
+              width: 337;
+              height: 233
+            }
+
+
+          </style>
+        </head>
+        <body>
+         <table cellpadding="0" cellspacing="0" id="mytable">
             <tbody>
               <tr>
-                <td style="border: '1px solid black'" align="left" colspan="7">{projectName}</td>
-                <td style="border: '1px solid black'" align="left" colspan="2">Station No. {idx}</td>
-                <td style="border: '1px solid black'" align="left" colspan="3">Direction: {item.dir}</td>
+                <td align="left" colspan="8">${projectName}</td>
+                <td align="left" colspan="2">Station No. ${idx}</td>
+                <td align="left" colspan="2">Direction: ${item.dir}</td>
               </tr>
               <tr>
-                <td style="border: '1px solid black'" colspan="4" align="center"><img style="width: 100" src=${
+                <td colspan=4 rowspan="3" align=center >2024 PHOTO TO BE ADDED<img src=${
                   item.map
                 } /></td>
-                <td style="border: '1px solid black'" colspan="4"><img style="width: 100" src=${images[0].image}/></td>
-                <td style="border: '1px solid black'" colspan="4">{images.length > 1 ? <img style="width: 100" src=${
-                  images[1].image
-                } /> : ${lastDate + 1} PHOTO TO BE ADDED}</td>
+                <td colspan=4 rowspan="3" align=center><img src="${images[0].image}"/></td>
+                <td colspan=4 rowspan="3" align="center">${images.length > 1 ?` <img src="${images[1].image}"/>` : `${lastDate + 1} PHOTO TO BE ADDED`}</td>
               </tr>
+              <tr></tr>
+              <tr></tr>
               <tr>
-                {/* <td colspan="4" align="center">{${item.stationName}} <br/> {(${item.coords[1].toFixed(
+                <td colspan="4" align="center">${item.stationName} <br/> (${item.coords[1].toFixed(
                   6
-                )}, ${item.coords[0].toFixed(6)})}</td> */}
-                <td style="border: '1px solid black'" colspan="4" align="center">{${
-                  item.stationName
-                }} <br/> {0.0000}</td>
-                <td style="border: '1px solid black'" colspan="4">{Photo 1: ${images[0].date}. ${
-                  images[0].caption
-                }}</td>
-                <td style="border: '1px solid black'" colspan="4">{${
+                )}, ${item.coords[0].toFixed(6)})</td>
+                <td colspan="4" align="center" >Photo 1: ${images[0].date}. ${
+                  images[0].caption ? images[0].caption : ""
+                }</td>
+                <td colspan="4" align="center" >${
                   images.length > 1 ?
-                    `Photo 2: ${images[1].date}. ${images[1].caption}`
+                    `Photo 2: ${images[1].date}. ${images[1].caption ? images[1].caption : ""}`
                   : `Placeholder for ${lastDate + 1} photo`
-                }}</td>
+                }</td>
               </tr>
               <tr>
-                <td style="border: '1px solid black'" colspan="4" align="center">{${
-                  lastDate + (Math.abs(images.length % 3) + 1)
-                } PHOTO TO BE ADDED}</td>
-                <td style="border: '1px solid black'" colspan="4">{${
-                  lastDate + (Math.abs(images.length % 3) + 2)
-                } PHOTO TO BE ADDED}</td>
-                <td style="border: '1px solid black'" colspan="4">{${
-                  lastDate + (Math.abs(images.length % 3) + 3)
-                } PHOTO TO BE ADDED}</td>
+
+                <td colspan="4" rowspan="3" align="center">
+                ${images.length >= 3 ?` <img src="${images[2].image}"/>` : `${lastDate + (Math.abs(images.length % 3) + Math.abs(images.length - 3))} PHOTO TO BE ADDED`}
+                <td colspan="4" rowspan="3" align="center">
+                ${images.length >= 4 ?` <img src="${images[3].image}"/>` : `${lastDate + (Math.abs(images.length % 3) + Math.abs(images.length - 4))} PHOTO TO BE ADDED`}</td>
+                <td colspan="4" rowspan="3" align="center">
+                ${images.length >= 5 ?` <img src="${images[4].image}"/>` : `${lastDate + (Math.abs(images.length % 3) + Math.abs(images.length - 5))} PHOTO TO BE ADDED`}</td>
               </tr>
+              <tr></tr>
+              <tr></tr>
               <tr>
-                <td style="border: '1px solid black'" colspan="4" align="center">{Placeholder for ${
-                  lastDate + (Math.abs(images.length % 3) + 1)
-                } photo}</td>
-                <td style="border: '1px solid black'" colspan="4" align="center">{Placeholder for ${
-                  lastDate + (Math.abs(images.length % 3) + 2)
-                } photo}</td>
-                <td style="border: '1px solid black'" colspan="4" align="center">{Placeholder for ${
-                  lastDate + (Math.abs(images.length % 3) + 3)
-                } photo}</td>
+                <td colspan="4" align="center">
+                ${images.length >= 3 ?`Photo 3: ${images[2].date}. ${
+                  images[2].caption ? images[2].caption : ""
+                }` : `Placeholder for ${
+                  lastDate + (Math.abs(images.length % 3) + Math.abs(images.length - 3))
+                } photo`}
+                </td>
+                <td colspan="4" align="center">
+                ${images.length >= 4 ?`Photo 4: ${images[3].date}. ${
+                  images[3].caption ? images[3].caption : ""
+                }` : `Placeholder for ${
+                  lastDate + (Math.abs(images.length % 3) + Math.abs(images.length - 4))
+                } photo`}</td>
+                <td colspan="4" align="center">
+                ${images.length >= 5 ?`Photo 5: ${images[4].date}. ${
+                  images[4].caption ? images[4].caption : ""
+                }` : `Placeholder for ${
+                  lastDate + (Math.abs(images.length % 3) + Math.abs(images.length - 5))
+                } photo`}</td>
               </tr>
             </tbody>
-          </table>`;
+          </table>
+          <div style='height: 16px'></div>
+          </body>
+          </html`;
     };
     const done = {};
     const tables = [];
@@ -206,9 +253,9 @@ const Export = () => {
       const stationNumber = stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber;
       tables.push(createTable(item, curImages, lastDate, stationNumber === undefined ? 0 : stationNumber, maps));
     }
-    const html = tables[0];
-    const { uri } = await Print.printToFileAsync({ html });
-    await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
+    const html = tables.join("");
+    const { uri } = await Print.printToFileAsync({ html, width: 842, height: 595});
+    preview ? setPdfUri(uri) : await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
   };
 
   const filterPage = () => {
@@ -603,7 +650,7 @@ const Export = () => {
 
   return (
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
-      {!showFilter ?
+      {!pdfUri.length ? <>{!showFilter ?
         <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 68, justifyContent: 'space-between' }}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -613,7 +660,7 @@ const Export = () => {
               <Text style={{ ...styles.headerText }}>Export</Text>
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <TouchableOpacity style={{ marginRight: 20 }}>
+              <TouchableOpacity onPress={() => print(true)} style={{ marginRight: 20 }}>
                 <EcoPreview />
               </TouchableOpacity>
               <TouchableOpacity onPress={() => print()}>
@@ -678,6 +725,7 @@ const Export = () => {
                               borderRadius: 9999,
                               borderColor: 'rgba(204,204,204,0.8)',
                               borderWidth: 1.75,
+                              backgroundColor: exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "green" : null,
                             }}
                           ></View>
                           {/* <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text> */}
@@ -719,7 +767,41 @@ const Export = () => {
           </ScrollView>
           <Canvas ref={canvasRef} />
         </View>
-      : filterPage()}
+      : filterPage()}</>: 
+      <>{
+        <>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 68, justifyContent: 'space-between' }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: 39 }}>
+              <EcoLeave />
+            </TouchableOpacity>
+            <Text style={{ ...styles.headerText }}>Export</Text>
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <TouchableOpacity onPress={async () => await shareAsync(pdfUri, { UTI: '.pdf', mimeType: 'application/pdf' })}>
+              <EcoDownload />
+            </TouchableOpacity>
+          </View>
+        </View>
+        
+        <Pdf
+          source={{uri: pdfUri}}
+          // onLoadComplete={(numberOfPages,filePath) => {
+          //     console.log(`Number of pages: ${numberOfPages}`);
+          // }}
+          // onPageChanged={(page,numberOfPages) => {
+          //     console.log(`Current page: ${page}`);
+          // }}
+          // onError={(error) => {
+          //     console.log(error);
+          // }}
+          // onPressLink={(uri) => {
+          //     console.log(`Link pressed: ${uri}`);
+          // }}
+          style={{...gridArea(844, 9, [80, 0, 780, 9])}}
+          />
+        </>
+        }</>}
       <View style={{ opacity: 0 }}>
         <MapView ref={(ref) => (mapRef.current = ref)}>
           <Marker coordinate={curMapCoord ? { latitude: curMapCoord[0], longitude: curMapCoord[1] } : null} />

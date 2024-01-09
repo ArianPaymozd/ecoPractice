@@ -46,6 +46,7 @@ export default ARCamera = (props) => {
   };
 
   const getUserPosition = async () => {
+    await getLocation()
     let latLngQueue = [];
     const maxObservations = 50;
     // const interval = setInterval(async () => {
@@ -133,19 +134,30 @@ export default ARCamera = (props) => {
       const smA = 6378137.0;
       const xmeters = smA * longRad;
       const ymeters = smA * Math.log((Math.sin(latRad) + 1) / Math.cos(latRad));
-      return { x: xmeters, y: ymeters };
+
+
+    var rMajor = 6378137; //Equatorial Radius, WGS84
+    var shift  = Math.PI * rMajor;
+    var x      = longDeg * shift / 180;
+    var y      = Math.log(Math.tan((90 + latDeg) * Math.PI / 360)) / (Math.PI / 180);
+    y = y * shift / 180;
+    
+    return [{'X': x, 'Y': y}, { x: xmeters, y: ymeters }];
+      // return { x: xmeters, y: ymeters };
     };
+
+    
     const getQuadrant = (a, b) => {
       const degree = bearing(a, b);
       switch (true) {
         case degree >= 0 && degree <= 90:
           return [1, 1];
         case degree > 90 && degree <= 180:
-          return [-1, 1];
+          return [1, -1];
         case degree <= -90 && degree >= -180:
           return [-1, -1];
         case degree <= 0 && degree >= -90:
-          return [1, -1];
+          return [-1, 1];
         default:
           console.log(degree);
       }
@@ -156,15 +168,19 @@ export default ARCamera = (props) => {
       const [longObj, latObj] = stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates;
       const latMobile = userPos[0];
       const longMobile = userPos[1];
-      const pointA = point([latMobile, longMobile]);
-      const pointB = point([latObj, longObj]);
-      const pointC = point([latMobile, longObj]);
-      const pointD = point([latObj, longMobile]);
-      const [xDir, zDir] = getQuadrant(pointA, pointB);
-      const xDistance = distance(pointA, pointD, { units: 'kilometers' }) * 1000;
-      const zDistance = distance(pointA, pointC, { units: 'kilometers' }) * 1000;
-      const x = xDir * xDistance;
-      const z = zDir * zDistance;
+      const longDiff = longMobile - longObj
+      const latDiff = latMobile - latObj
+      const x = (longDiff / 0.00001) * 1.11
+      const z = (latDiff / 0.00001) * 1.11
+      // const pointA = point([latMobile, longMobile]);
+      // const pointB = point([latObj, longObj]);
+      // const pointC = point([latMobile, longObj]);
+      // const pointD = point([latObj, longMobile]);
+      // const [xDir, zDir] = getQuadrant(pointA, pointB);
+      // const xDistance = distance(pointA, pointD, { units: 'kilometers' }) * 1000;
+      // const zDistance = distance(pointA, pointC, { units: 'kilometers' }) * 1000;
+      // const x = xDir * xDistance;
+      // const z = zDir * zDistance;
       // const pinPoint = point([longObj, latObj])
       // const pinMerc = toMercator(pinPoint)
       // const userPoint = point([longMobile, latMobile])
@@ -185,7 +201,7 @@ export default ARCamera = (props) => {
       // }
       console.log([x, 0, z]);
 
-      setPos([x, 0, z]);
+      setPos([-x, 0, z]);
     };
 
     // const getEquatorDistance = async () => {

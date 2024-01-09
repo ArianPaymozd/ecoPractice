@@ -1,6 +1,7 @@
-import React, { useContext, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { getAAs, getDocs, getFolders, getStations } from './helpers/fetchHelpers';
 import { Dimensions } from 'react-native';
+import { useUniversalState } from '../Context';
 
 const GlobalContext = React.createContext();
 
@@ -9,6 +10,7 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
+  const {setProjectName, projectID} = useUniversalState()
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -31,7 +33,6 @@ export function ContextProvider({ children }) {
   const [filteredStations, setFilteredStations] = useState([]);
   const [projectDocs, setProjectDocs] = useState([]);
   const [filteredDocs, setFilteredDocs] = useState([]);
-  const [projectID, setProjectID] = useState('');
   const [selectedApp, setSelectedApp] = useState('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -88,6 +89,11 @@ export function ContextProvider({ children }) {
     const folders = await getFolders(orgCode);
     setFolders(folders.length ? folders[0].folders : []);
   };
+  useEffect(() => {
+    if (!projectID.length) return
+    const projectName = projects.filter(project => project.projectID === projectID)[0].projectName
+    setProjectName(projectName)
+  }, [projectID])
 
   return (
     <GlobalContext.Provider
@@ -103,7 +109,6 @@ export function ContextProvider({ children }) {
         projectAAs,
         projectStations,
         projectDocs,
-        projectID,
         selectedApp,
         orgCode,
         orgName,
@@ -149,7 +154,6 @@ export function ContextProvider({ children }) {
         setOrgName,
         setOrgCode,
         setSelectedApp,
-        setProjectID,
         setProjectAAs,
         setProjectStations,
         setProjectDocs,

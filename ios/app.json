@@ -36,7 +36,12 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      ["@viro-community/react-viro"],
+      [
+        "@viro-community/react-viro",
+        {
+          "androidXrMode": "AR"
+        }
+      ],
       [
         "expo-document-picker",
         {
@@ -66,6 +71,10 @@
         {
           "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location."
         }
+      ],
+      [
+        "@config-plugins/react-native-blob-util",
+        "@config-plugins/react-native-pdf"
       ]
     ],
     "extra": {

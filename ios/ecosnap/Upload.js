@@ -1229,6 +1229,7 @@ const Upload = () => {
           case 'pam':
             return orientation === 'landscape' ?
                 <GuidedCamera
+                  setUploadState={setUploadState}
                   setCameraState={setCameraState}
                   upload={handleManualUpload}
                   capturedImage={files}
