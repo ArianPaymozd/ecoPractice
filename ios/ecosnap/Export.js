@@ -1,4 +1,4 @@
-import { Button, Image, Text, TouchableOpacity, View, ScrollView, StyleSheet, Touchable } from 'react-native';
+import { Button, Image, Text, TouchableOpacity, View, ScrollView, StyleSheet, Touchable, Pressable } from 'react-native';
 import * as Print from 'expo-print';
 import { useUniversalState } from '../Context';
 import { shareAsync } from 'expo-sharing';
@@ -14,6 +14,8 @@ import EcoLeave from './assets/icons/EcoLeave.svg';
 import EcoFilter from './assets/icons/EcoFilter.svg';
 import EcoDownload from './assets/icons/EcoDownload.svg';
 import EcoPreview from './assets/icons/EcoPreview.svg';
+import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
+import EcoDownArrow from './assets/icons/EcoDownArrow.svg';
 
 import Pdf from 'react-native-pdf';
 
@@ -258,24 +260,30 @@ const Export = () => {
 
   const filterPage = () => {
     //replace 400 with your initial start row in the variable below
-    const defaultFilterArea = [400, 0, 844, 9];
+    const defaultFilterArea = [414, 1, 844, 8];
     const defaultFilterHeight = Math.round(((844 - 400) / 844) * deviceHeight);
     const backButtonHeight = defaultFilterHeight * 0.15;
     const dateButtonHeight = defaultFilterHeight * 0.2;
     const directionButtonHeight = defaultFilterHeight * 0.25;
     const photoStationButtonHeight = defaultFilterHeight * 0.2;
     const dirButtonStyle = {
-      height: 90,
+      height: 46,
       width: deviceWidth * 0.19,
       marginHorizontal: deviceWidth * 0.027,
-      marginVertical: 5,
+      marginBottom: 24,
+      borderRadius: 9999,
     };
+    const totalWidth = deviceWidth * .92
+    const stationRowHeight = Math.ceil(10 / 3) * 56
+    const stationRowNumber = stationRowHeight / (deviceHeight / 844) 
+    const stationRowStart = (844 - stationRowNumber) - 414
     const stationButtonStyle = {
-      height: 90,
-      width: deviceWidth * 0.19,
-      backgroundColor: 'gray',
-      marginHorizontal: deviceWidth * 0.027,
-      marginVertical: 5,
+      height: 40,
+      width: (totalWidth/3) - 20,
+      // marginHorizontal: deviceWidth * 0.027,
+      marginHorizontal: 10,
+      marginBottom: 16,
+      borderRadius: 5,
     };
     const directions = ['N', 'S', 'E', 'W', 'NE', 'SE', 'NW', 'SW'];
     const openDate = () => {
@@ -284,7 +292,7 @@ const Export = () => {
         setFilterSize(defaultFilterArea);
       } else {
         setFilterState('date');
-        setFilterSize([74, 0, 844, 9]);
+        setFilterSize([74, 1, 844, 8]);
       }
     };
     const openDir = () => {
@@ -293,7 +301,7 @@ const Export = () => {
         setFilterSize(defaultFilterArea);
       } else {
         setFilterState('dir');
-        setFilterSize([218, 0, 844, 9]);
+        setFilterSize([218, 1, 844, 8]);
       }
     };
     const openStation = () => {
@@ -302,9 +310,10 @@ const Export = () => {
         setFilterSize(defaultFilterArea);
       } else {
         setFilterState('station');
-        setFilterSize([400, 0, 844, 9]);
+        setFilterSize([stationRowStart, 1, 844, 8]);
       }
     };
+
     const setDate = (date) => {
       setSelectedDate(JSON.stringify(date).substring(1, 11));
     };
@@ -354,36 +363,121 @@ const Export = () => {
       setShowMainNav(true);
     };
     return (
-      <View style={{ ...gridArea(844, 9, filterSize), backgroundColor: 'black' }}>
-        <TouchableOpacity
-          onPress={() => {
-            setShowFilter(false);
-            setShowMainNav(true);
-          }}
-        >
-          <View style={{ height: backButtonHeight }}>
-            <Text style={{ color: 'white' }}>Back</Text>
-          </View>
-        </TouchableOpacity>
-        <TouchableOpacity
+      <View style={{ ...gridArea(844, 1, filterSize, 8), backgroundColor: 'black', ...styles.popup }}>
+        <View style={{alignItems: 'center', flexDirection: 'row', marginTop: 28}}>
+          <TouchableOpacity
+            onPress={() => {
+              setShowFilter(false);
+              setShowMainNav(true);
+            }}
+
+            style={{width: 27}}
+          >
+            <EcoBackArrow />
+          </TouchableOpacity>
+          <Text style={{fontSize: 18, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1'}}>Filter</Text>
+        </View>
+        <View style={{...styles.line, paddingBottom: 20}}></View>
+
+        {filterState === 'date' ? 
+          <View style={{paddingVertical: 20, borderBottomWidth: 1, borderBottomColor: '#5a5a5a'}}>
+            <TouchableOpacity onPress={() => openDate()} style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
+              <Text style={{ color:'#ededed', fontSize: 15, fontFamily: 'Poppins-Medium'}}>Date</Text>
+              <EcoDownArrow style={{ transform: [{ rotate: '180deg' }] }} />
+            </TouchableOpacity>
+
+            <View style={{marginTop: 28}}>
+              <CalendarPicker 
+                onDateChange={setDate} 
+                textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
+                selectedDayStyle={{ backgroundColor: '#76b1cc' }}
+                selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}
+                monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
+                yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
+                todayBackgroundColor='#1e1e1e'
+                todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }} />
+            </View>
+          </View> : 
+          <View>
+            <TouchableOpacity onPress={() => openDate()} style={{borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20}}>
+              <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
+                <Text style={{ color:'#ededed', fontSize: 15, fontFamily: 'Poppins-Medium'}}>Date</Text>
+                <EcoDownArrow />
+              </View>
+              {/* {selectedDate.length === 0 ? null : <Text style={{...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 12}}>Selected: {selectedDate}</Text>} */}
+            </TouchableOpacity>  
+          </View>}
+
+        {/* <TouchableOpacity
           onPress={() => {
             openDate();
           }}
         >
-          <View style={{ height: dateButtonHeight }}>
-            <Text style={{ color: 'white' }}>Date</Text>
+          <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20}}>
+            <Text style={{ color:'#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Date</Text>
+            {filterState === 'date' ? <EcoDownArrow style={{ transform: [{ rotate: '180deg' }] }} /> : <EcoDownArrow />}
           </View>
+
         </TouchableOpacity>
         {filterState === 'date' ?
-          <CalendarPicker onDateChange={setDate} textStyle={{ color: 'white' }} todayTextStyle={{ color: 'white' }} />
-        : null}
+          <View style={{paddingVertical: 28}}>
+            <CalendarPicker 
+              onDateChange={setDate} 
+              textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
+              selectedDayStyle={{ backgroundColor: '#76b1cc' }}
+              selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}
+              monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
+              yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
+              todayBackgroundColor='#1e1e1e'
+              todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }} />
+            </View>
+        : null} */}
+
+        {filterState === 'dir' ? 
+          <View style={{paddingVertical: 20, borderBottomWidth: 1, borderBottomColor: '#5a5a5a' }}>
+            <TouchableOpacity onPress={() => openDir()} style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: selectedDirs.length === 0 ? 28 : 0}}>
+              <Text style={{ color:'#ededed', fontSize: 15, fontFamily: 'Poppins-Medium'}}>Direction</Text>
+              <EcoDownArrow style={{ transform: [{ rotate: '180deg' }] }} />
+            </TouchableOpacity>
+            {selectedDirs.length === 0 ? null : <Text style={{...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 16, marginBottom: 28}}>Selected: {selectedDirs.join(', ')}</Text>}
+
+            <View style={{ height: 130, flexWrap: 'wrap', flexDirection: 'row'}}>
+              {directions.map((dir, idx) => {
+                return (
+                  <TouchableOpacity
+                    key={idx}
+                    onPress={() => {
+                      setDirs(dir);
+                    }}
+                  >
+                    <View style={{ ...dirButtonStyle, backgroundColor: selectedDirs.includes(dir) ? '#76b1cc' : '#3f3f3f', alignItems: 'center', justifyContent: 'center' }}>
+                      <Text style={{ ...styles.medium, fontSize: 15, color: selectedDirs.includes(dir) ? "#f1f1f1" : "#cccccc" }}>{dir}</Text>
+                    </View>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </View> : 
+          <View>
+            <TouchableOpacity onPress={() => openDir()} style={{borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20}}>
+              <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
+                <Text style={{ color:'#ededed', fontSize: 15, fontFamily: 'Poppins-Medium'}}>Direction</Text>
+                <EcoDownArrow />
+              </View>
+              {selectedDirs.length === 0 ? null : <Text style={{...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 12}}>Selected: {selectedDirs.join(', ')}</Text>}
+            </TouchableOpacity>  
+          </View>}
+{/* 
         <TouchableOpacity onPress={() => openDir()}>
-          <View style={{ height: directionButtonHeight }}>
-            <Text style={{ color: 'white' }}>Directions</Text>
+          <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 20}}>
+            <Text style={{ color:'#ededed', fontSize: 15, fontFamily: 'Poppins-Medium', marginBottom: filterState === 'dir' ? 28 : 0}}>Direction</Text>
+            {filterState === 'dir' ? <EcoDownArrow style={{ transform: [{ rotate: '180deg' }] }} /> : <EcoDownArrow />}
           </View>
+          {selectedDirs.length === 0 ? null : <Text style={{...styles.italicText, color: '#cccccc', fontSize: 13}}>Selected: {selectedDirs}</Text>}
+          {filterState === 'dir' ? null : <View style={{...styles.line}}></View>}
         </TouchableOpacity>
         {filterState === 'dir' ?
-          <View style={{ width: deviceWidth, height: 200, flexWrap: 'wrap', flexDirection: 'row' }}>
+          <View style={{ height: 140, flexWrap: 'wrap', flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: '#5a5a5a' }}>
             {directions.map((dir, idx) => {
               return (
                 <TouchableOpacity
@@ -392,20 +486,104 @@ const Export = () => {
                     setDirs(dir);
                   }}
                 >
-                  <View style={{ ...dirButtonStyle, backgroundColor: selectedDirs.includes(dir) ? 'blue' : 'gray' }}>
-                    <Text style={{ color: 'white' }}>{dir}</Text>
+                  <View style={{ ...dirButtonStyle, backgroundColor: selectedDirs.includes(dir) ? '#76b1cc' : '#3f3f3f', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ ...styles.medium, fontSize: 15, color: selectedDirs.includes(dir) ? "#f1f1f1" : "#cccccc" }}>{dir}</Text>
                   </View>
                 </TouchableOpacity>
               );
             })}
           </View>
-        : null}
-        <TouchableOpacity onPress={() => openStation()}>
-          <View style={{ height: photoStationButtonHeight }}>
-            <Text style={{ color: 'white' }}>Photo Stations</Text>
-          </View>
-        </TouchableOpacity>
+        : null} */}
+
         {filterState === 'station' ?
+          <View>
+            <View>
+              <TouchableOpacity onPress={() => openStation()} style={{paddingVertical: 20}}>
+                <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
+                  <Text style={{ color:'#ededed', fontSize: 15, fontFamily: 'Poppins-Medium'}}>Photo Station(s)</Text>
+                  <EcoDownArrow />
+                </View>
+                {selectedStations.length === 0 ? null : <Text style={{...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 12}}>Selected:{" "}
+                  {stationData.map((station, idx) => {
+                    if (selectedStations.includes(station.stationID)) return selectedStations[selectedStations.length - 1] === station.stationID ? station.stationName : `${station.stationName}, `
+                    })}</Text>}
+              </TouchableOpacity>  
+            </View>
+            <ScrollView style={{ width: deviceWidth }}>
+            <View
+              style={{
+                width: totalWidth,
+                height: Math.ceil(stationData.length / 4) * 90,
+                flexWrap: 'wrap',
+                flexDirection: 'row',
+              }}
+            >
+              <TouchableOpacity
+                onPress={() => {
+                  if (selectedStations.length === stationData.length) {
+                    setSelectedStations([]);
+                  } else {
+                      const all = [];
+                      for (const station of stationData) {
+                        all.push(station.stationID);
+                      }
+                      console.log(all);
+                      setSelectedStations(all);
+                  }
+                }}
+              >
+                <View
+                  style={{
+                    ...stationButtonStyle,
+                    backgroundColor: selectedStations.length === stationData.length ? '#76b1cc' : '#3f3f3f',
+                  }}
+                >
+                  <Text style={{ color: 'white' }}>{selectedStations.length === stationData.length ? "Deselect" : "All"}</Text>
+                </View>
+              </TouchableOpacity>
+              {stationData.map((station, idx) => {
+                return (
+                  <TouchableOpacity
+                    key={idx}
+                    onPress={() => {
+                      setStations(station.stationID);
+                    }}
+                  >
+                    <View
+                      style={{
+                        ...stationButtonStyle,
+                        backgroundColor: selectedStations.includes(station.stationID) ? '#76b1cc' : '#3f3f3f',
+                      }}
+                    >
+                      <Text style={{ color: 'white' }}>{station.stationName}</Text>
+                    </View>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </ScrollView>
+
+          </View> : 
+          <View>
+            <TouchableOpacity onPress={() => openStation()} style={{paddingVertical: 20}}>
+              <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
+                <Text style={{ color:'#ededed', fontSize: 15, fontFamily: 'Poppins-Medium'}}>Photo Station(s)</Text>
+                <EcoDownArrow />
+              </View>
+              {selectedStations.length === 0 ? null : <Text style={{...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 12}}>Selected:{" "}
+                  {stationData.map((station, idx) => {
+                    if (selectedStations.includes(station.stationID)) return selectedStations[selectedStations.length - 1] === station.stationID ? station.stationName : `${station.stationName}, `
+                    })}</Text>}
+            </TouchableOpacity>  
+          </View>}
+
+        {/* <TouchableOpacity onPress={() => openStation()}>
+          <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20}}>
+            <Text style={{ color:'#ededed', fontSize: 15, fontFamily: 'Poppins-Medium'}}>Photo Station(s)</Text>
+            {filterState === 'station' ? <EcoDownArrow style={{ transform: [{ rotate: '180deg' }] }} /> : <EcoDownArrow />}
+          </View>
+        </TouchableOpacity> */}
+        {/* {filterState === 'station' ?
           <ScrollView style={{ width: deviceWidth }}>
             <View
               style={{
@@ -455,10 +633,16 @@ const Export = () => {
               })}
             </View>
           </ScrollView>
-        : null}
-        <View style={{ flexDirection: 'row' }}>
-          <Button title='Clear' onPress={() => clearFilters()} />
-          <Button title='Apply' onPress={() => applyFilters()} />
+        : null} */}
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 44 }}>
+          <TouchableOpacity onPress={() => clearFilters()} style={{...styles.grayButton, width: deviceWidth / 2 - 24, alignItems: 'center', justifyContent: 'center'}}>
+              <Text style={{...styles.buttonText}}>Clear</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => applyFilters()} style={{...styles.grayButton, width: deviceWidth / 2 - 24, alignItems: 'center', justifyContent: 'center'}}>
+            <Text style={{...styles.buttonText}}>Apply</Text>
+          </TouchableOpacity>
+          {/* <Button title='Clear' onPress={() => clearFilters()} />
+          <Button title='Apply' onPress={() => applyFilters()} /> */}
         </View>
       </View>
     );
@@ -520,7 +704,8 @@ const Export = () => {
                       key={idx + imgIDX}
                       style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20 }}
                     >
-                      <TouchableOpacity onPress={() => handleCheck(image.date, image.dir, idx)}>
+                      {!exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ?
+                      <Pressable onPress={() => handleCheck(image.date, image.dir, idx)}>
                         <Image
                           style={{ height: 159, width: deviceWidth - 32, borderRadius: 7, marginBottom: 12 }}
                           source={{ uri: image.image }}
@@ -545,7 +730,35 @@ const Export = () => {
                           ></View>
                           {/* <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text> */}
                         </View>
-                      </TouchableOpacity>
+                      </Pressable> :
+                      <Pressable onPress={() => handleCheck(image.date, image.dir, idx)}>
+                      <Image
+                        style={{ height: 159, width: deviceWidth - 32, borderRadius: 7, marginBottom: 12, borderColor: '#76B1CC', borderWidth: 2.75 }}
+                        source={{ uri: image.image }}
+                      />
+                      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <View>
+                          <Text style={{ ...styles.semiBold, marginBottom: 16 }}>{image.dir}</Text>
+                          <Text style={{ ...styles.italicText, fontSize: 11, marginBottom: 4 }}>
+                            {station.stationName}
+                          </Text>
+                          <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{image.date}</Text>
+                        </View>
+                        <View
+                          style={{
+                            width: 28,
+                            height: 28,
+                            borderRadius: 9999,
+                            borderColor: '#76B1CC',
+                            borderWidth: 2, 
+                            alignItems: 'center', 
+                            justifyContent: 'center'
+                          }}
+                        ><View style={{backgroundColor: '#76B1CC', borderRadius: 9999, width: 18, height: 18}}></View></View>
+                        {/* <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text> */}
+                      </View>
+                    </Pressable>
+                      }
                     </View>
                   );
                 }
@@ -605,6 +818,12 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-SemiBold',
   },
 
+  popup: {
+    backgroundColor: '#1e1e1e',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+  },
+
   italicText: {
     fontSize: 12,
     fontFamily: 'Poppins-Italic',
@@ -621,6 +840,23 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: 'Poppins-Medium',
     color: '#cccccc',
+  },
+
+  line: {
+    borderBottomColor: '#5a5a5a',
+    borderBottomWidth: 1,
+  },
+
+  grayButton: {
+    backgroundColor: '#3f3f3f',
+    borderRadius: 99,
+    height: 48,
+  },
+
+  buttonText: {
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 16,
+    color: '#f1f1f1',
   },
 });
 
