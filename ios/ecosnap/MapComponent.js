@@ -34,6 +34,7 @@ const MapComponent = (props) => {
   const [newLocation, setNewLocation] = useState([]);
   const [selectedStation, setSelectedStation] = useState(null);
   const [relocating, setRelocating] = useState(false);
+  const [openLocationSearch, setOpenLocationSearch] = useState(false);
   const [moved, setMoved] = useState(false);
   const [oldLocation, setOldLocation] = useState([]);
   const [unplaced, setUnplaced] = useState([]);
@@ -283,9 +284,12 @@ const MapComponent = (props) => {
             title={stationData[0].stationName}
           /> */}
       </MapView>
-      <View style={{ position: "absolute", width: deviceWidth * .9, top: 150, left: (deviceWidth / 2) - (deviceWidth * .45), overflow: "visible"}}>
+      {selectedStation ? <View style={{ position: "absolute", width: deviceWidth * .9, marginTop: 132, left: (deviceWidth / 2) - (deviceWidth * .45), overflow: "visible"}}>
         <GooglePlacesAutocomplete
-          placeholder='Enter Location'
+          placeholder='Search Location'
+          textInputProps={{
+            placeholderTextColor: '#f1f1f1'
+          }}
           minLength={2}
           autoFocus={false}
           returnKeyType={'default'}
@@ -320,9 +324,6 @@ const MapComponent = (props) => {
           onNotFound={() => console.log('no results')}
           query={{key: "AIzaSyB9lzomKWxCr-zWY5HSXVkDd7RN6srZaWY"}}
           styles={{
-            textInputContainer: {
-              backgroundColor: 'black',
-            },
             row: {
               backgroundColor: 'black',
             },
@@ -333,17 +334,23 @@ const MapComponent = (props) => {
               opacity: 0,
             },
             textInput: {
-              height: 38,
-              backgroundColor: 'black',
+              backgroundColor: '#2a2a2a',
               color: 'white',
-              fontSize: 16,
+              fontSize: 14,
+              borderColor: 'rgba(204,204,204,0.55)',
+              borderWidth: 1.5,
+              borderRadius: 6, 
+              flex: 1, 
+              paddingVertical: 13, 
+              paddingHorizontal: 16, 
+              fontFamily: 'Lato-Regular', 
             },
             predefinedPlacesDescription: {
               color: '#1faadb',
             },
           }}
         />
-      </View>
+      </View> : null}
       <View style={{ ...gridArea(844, 9, [0, 0, 120, 9]), backgroundColor: '#222222' }}>
         {!selectedStation ?
           <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, marginTop: 68 }}>
