@@ -30,6 +30,7 @@ import EcoStarOpen from '../assets/icons/EcoStarOpen.svg';
 import EcoUserProfileEdit from '../assets/icons/EcoUserProfileEdit.svg';
 import EcoMove from '../assets/icons/EcoMove.svg';
 import EcoTrashcan from '../assets/icons/EcoTrashcan.svg';
+import EcoFilledStar from '../assets/icons/EcoFilledStar.svg';
 
 const Modal = ({ app = 'ecosphere' }) => {
   const {
@@ -261,18 +262,18 @@ const Modal = ({ app = 'ecosphere' }) => {
               <>
                 {!moving ?
                   <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-                    <View style={{ marginTop: 28, marginBottom: 15 }}>
-                      <Text>{selected ? getProjectName() : null}</Text>
-                      <Text>{selected ? getSubtitle() : null}</Text>
+                    <View style={{ marginTop: 28, borderBottomWidth: 1, borderBottomColor: 'rgba(204,204,204,0.6)', paddingBottom: 16}}>
+                      <Text style={{fontSize: 16, fontFamily: "Poppins-Medium", color: '#f1f1f1'}}>{selected ? getProjectName() : null}</Text>
+                      <Text style={{fontSize: 13, fontFamily: "Poppins-Medium", color: '#cccccc', marginTop: 8}}>{selected ? getSubtitle() : null}</Text>
                     </View>
-                    <Pressable style={{ flexDirection: 'row', marginTop: 28 }} onPress={() => handleFavoriteProject()}>
+                    <Pressable style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }} onPress={() => handleFavoriteProject()}>
                       <View style={{ width: 40 }}>
                         <EcoStarOpen />
                       </View>
                       <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Favorite</Text>
                     </Pressable>
                     <Pressable
-                      style={{ flexDirection: 'row', marginTop: 28 }}
+                      style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                       onPress={() => {
                         setEditing(true);
                         setNewName(getProjectName());
@@ -285,7 +286,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                     </Pressable>
                     {app === 'ecosphere' ?
                       <Pressable
-                        style={{ flexDirection: 'row', marginTop: 28 }}
+                        style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                         onPress={() => {
                           setMoving(true);
                         }}
@@ -297,7 +298,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                       </Pressable>
                     : null}
                     <Pressable
-                      style={{ flexDirection: 'row', marginTop: 28 }}
+                      style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                       onPress={() => {
                         setDeleting(true);
                       }}
@@ -317,7 +318,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                     {/* {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
                   <Button title={`Delete ${names[app]}`} onPress={() => {setDeleting(true)}} /> */}
                   </View>
-                : <View style={{ ...styles.modalStyle }}>
+                : <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
                     <Button
                       title='Back'
                       onPress={() => {
@@ -345,7 +346,15 @@ const Modal = ({ app = 'ecosphere' }) => {
                         );
                       })}
                     </ScrollView>
-                    <Button
+                    <View style={{flexDirection: 'row', justifyContent: 'space-between', marginBottom: 36, marginTop: 56}}>
+                      <TouchableOpacity onPress={() => {setMoving(false); setSelectedFolder('');}} style={{...styles.modalButton, width: deviceWidth / 2 - 24, alignItems: 'center', justifyContent: 'center'}}>
+                        <Text style={{...styles.buttonText}}>Cancel</Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity onPress={() => {handleMove();}} style={{...styles.modalButton, backgroundColor: '#76b1cc', flexDirection: 'row', width: deviceWidth / 2 - 24, alignItems: 'center', justifyContent: 'center'}}>
+                        <Text style={{...styles.buttonText}}>Move</Text>
+                      </TouchableOpacity>
+                    </View>
+                    {/* <Button
                       title='Cancel'
                       onPress={() => {
                         setMoving(false);
@@ -357,35 +366,54 @@ const Modal = ({ app = 'ecosphere' }) => {
                       onPress={() => {
                         handleMove();
                       }}
-                    />
+                    /> */}
                   </View>
                 }
               </>
-            : <View style={{ ...styles.modalStyle }}>
+            : <View style={{...gridArea(844, 9, [0, 1, 844, 8]) }}>
+                <Text style={{...styles.headerText, marginTop: 28, marginBottom: 32}}>Rename Project</Text>
                 <TextInput
-                  placeholder='New Name'
-                  style={{ borderWidth: 1 }}
                   value={newName}
+                  style={{ ...styles.inputBox, color: '#f1f1f1' }}
                   onChangeText={setNewName}
                 />
-                <Button title='Cancel' onPress={() => setEditing(false)} />
-                <Button title='Submit' onPress={async () => await handleSubmit()} />
+                {/* <Button title='Cancel' onPress={() => setEditing(false)} />
+                <Button title='Submit' onPress={async () => await handleSubmit()} /> */}
+                <View style={{flexDirection: 'row', justifyContent: 'space-between', marginBottom: 36, marginTop: 56}}>
+                  <TouchableOpacity onPress={() => setEditing(false)} style={{...styles.modalButton, width: deviceWidth / 2 - 24, alignItems: 'center', justifyContent: 'center'}}>
+                    <Text style={{...styles.buttonText}}>Cancel</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity onPress={async () => await handleSubmit()} style={{...styles.modalButton, backgroundColor: '#76b1cc', flexDirection: 'row', width: deviceWidth / 2 - 24, alignItems: 'center', justifyContent: 'center'}}>
+                    <Text style={{...styles.buttonText}}>Save</Text>
+                  </TouchableOpacity>
+                </View>
               </View>
             }
           </>
-        : <View style={{ ...gridArea(40, 9, [15, 1, 25, 8]), backgroundColor: '#37393d', zIndex: 2 }}>
-            <Text>Delete {names[app]}</Text>
-            <Text>
-              Are you sure you want to delete{' '}
-              {projects.filter((proj) => proj.projectID === modalProjectID)[0].projectName}
+        : <View style={{ ...styles.popup, zIndex: 2 , justifyContent: 'center'}}>
+            <Text style={{...styles.headerText}}>Delete {names[app]}</Text>
+            <Text style={{fontSize: 14, fontFamily: 'Poppins-Regular', color: '#cccccc', marginTop: 16}}>
+              Are you sure you want to delete{" "}
+              <Text style={{fontSize: 14, fontFamily: 'Poppins-Medium', color: '#f1f1f1'}}>{projects.filter((proj) => proj.projectID === modalProjectID)[0].projectName}</Text>? 
+              This action is irreversible and will permanently delete its contents.
+              {/* {projects.filter((proj) => proj.projectID === modalProjectID)[0].projectName} */}
             </Text>
-            <Button
+
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 52}}>
+              <TouchableOpacity onPress={() => setDeleting(false)} style={{...styles.modalButton, width: deviceWidth / 2 - 24, alignItems: 'center', justifyContent: 'center'}}>
+                <Text style={{...styles.buttonText}}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={async () => {await handleDelete();}} style={{...styles.modalButton, backgroundColor: '#cf6679', flexDirection: 'row', width: deviceWidth / 2 - 24, alignItems: 'center', justifyContent: 'center'}}>
+                <Text style={{...styles.buttonText}}>Delete</Text>
+              </TouchableOpacity>
+            </View>
+            {/* <Button
               title='Delete'
               onPress={async () => {
                 await handleDelete();
               }}
             />
-            <Button title='Cancel' onPress={() => setDeleting(false)} />
+            <Button title='Cancel' onPress={() => setDeleting(false)} /> */}
           </View>
         }
       </View>
@@ -399,6 +427,41 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     backgroundColor: 'rgba(0, 0, 0, 0.76)',
     zIndex: 9999999999,
+  },
+
+  popup: {
+    borderRadius: 7, 
+    paddingVertical: 24, 
+    paddingHorizontal: 16, 
+    backgroundColor: '#1e1e1e'
+  },
+
+  headerText: {
+    fontSize: 16, 
+    fontFamily: 'Poppins-SemiBold', 
+    color: '#f1f1f1',
+  },
+
+  buttonText: {
+    fontSize: 16, 
+    fontFamily: 'Poppins-SemiBold', 
+    color: '#f1f1f1',
+  },
+
+  modalButton: {
+    height: 48, 
+    backgroundColor: '#3f3f3f', 
+    borderRadius: 99999,
+  },
+
+  inputBox: {
+    borderColor: 'rgba(204, 204, 204, 0.55)',
+    borderWidth: 0.5,
+    backgroundColor: '#2a2a2a',
+    borderRadius: 9,
+    width: '99%',
+    paddingVertical: 15,
+    paddingHorizontal: 16,
   },
 });
 
