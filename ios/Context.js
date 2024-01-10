@@ -23,8 +23,8 @@ export function ContextProvider({ children }) {
   const [bufferProgress, setBufferProgress] = useState(0);
   const [profilePicture, setProfilePicture] = useState('');
   const [logo, setLogo] = useState('');
-  const [projectName, setProjectName] = useState("")
-  const [locationQueue, setLocationQueue] = useState([])
+  const [projectName, setProjectName] = useState('');
+  const [locationQueue, setLocationQueue] = useState([]);
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -48,7 +48,7 @@ export function ContextProvider({ children }) {
     //   }
     //   setLocationQueue(latLngQueue)
     // });
-    return () => subscription.clear()
+    return () => subscription.clear();
   }, []);
 
   return (

@@ -75,9 +75,7 @@ const MapComponent = (props) => {
     });
   };
 
-  const handleAddress = () => {
-    
-  }
+  const handleAddress = () => {};
 
   const selectMarker = (station) => {
     getStations(false, station.stationID);
@@ -284,73 +282,80 @@ const MapComponent = (props) => {
             title={stationData[0].stationName}
           /> */}
       </MapView>
-      {selectedStation ? <View style={{ position: "absolute", width: deviceWidth * .9, marginTop: 132, left: (deviceWidth / 2) - (deviceWidth * .45), overflow: "visible"}}>
-        <GooglePlacesAutocomplete
-          placeholder='Search Location'
-          textInputProps={{
-            placeholderTextColor: '#f1f1f1'
+      {selectedStation ?
+        <View
+          style={{
+            position: 'absolute',
+            width: deviceWidth * 0.9,
+            marginTop: 132,
+            left: deviceWidth / 2 - deviceWidth * 0.45,
+            overflow: 'visible',
           }}
-          minLength={2}
-          autoFocus={false}
-          returnKeyType={'default'}
-          fetchDetails={true}
-          onPress={(data, details = null) => {
-            const coords = details.geometry.location
-            if (selectedStation !== null) {
-              setNewLocation([coords.lat, coords.lng])
-              setMoved(true);
-              setStationData(
-                stationData.map((movedStation) => {
-                  if (movedStation.stationID === selectedStation.stationID)
-                    movedStation.coordinates = [
-                      coords.lng,
-                      coords.lat,
-                    ];
-                  return movedStation;
-                })
-              );
-            }
-            mapRef.current.fitToCoordinates([{latitude: coords.lat, longitude: coords.lng}], {
-              animated: true,
-              edgePadding: {
-                top: 240,
-                right: 40,
-                bottom: 140,
-                left: 40,
+        >
+          <GooglePlacesAutocomplete
+            placeholder='Search Location'
+            textInputProps={{
+              placeholderTextColor: '#f1f1f1',
+            }}
+            minLength={2}
+            autoFocus={false}
+            returnKeyType={'default'}
+            fetchDetails={true}
+            onPress={(data, details = null) => {
+              const coords = details.geometry.location;
+              if (selectedStation !== null) {
+                setNewLocation([coords.lat, coords.lng]);
+                setMoved(true);
+                setStationData(
+                  stationData.map((movedStation) => {
+                    if (movedStation.stationID === selectedStation.stationID)
+                      movedStation.coordinates = [coords.lng, coords.lat];
+                    return movedStation;
+                  })
+                );
+              }
+              mapRef.current.fitToCoordinates([{ latitude: coords.lat, longitude: coords.lng }], {
+                animated: true,
+                edgePadding: {
+                  top: 240,
+                  right: 40,
+                  bottom: 140,
+                  left: 40,
+                },
+              });
+            }}
+            onFail={(error) => console.log(error)}
+            onNotFound={() => console.log('no results')}
+            query={{ key: 'AIzaSyB9lzomKWxCr-zWY5HSXVkDd7RN6srZaWY' }}
+            styles={{
+              row: {
+                backgroundColor: 'black',
               },
-            });
-          }}
-          onFail={error => console.log(error)}
-          onNotFound={() => console.log('no results')}
-          query={{key: "AIzaSyB9lzomKWxCr-zWY5HSXVkDd7RN6srZaWY"}}
-          styles={{
-            row: {
-              backgroundColor: 'black',
-            },
-            description: {
-              color: "white",
-            },
-            poweredContainer: {
-              opacity: 0,
-            },
-            textInput: {
-              backgroundColor: '#2a2a2a',
-              color: 'white',
-              fontSize: 14,
-              borderColor: 'rgba(204,204,204,0.55)',
-              borderWidth: 1.5,
-              borderRadius: 6, 
-              flex: 1, 
-              paddingVertical: 13, 
-              paddingHorizontal: 16, 
-              fontFamily: 'Lato-Regular', 
-            },
-            predefinedPlacesDescription: {
-              color: '#1faadb',
-            },
-          }}
-        />
-      </View> : null}
+              description: {
+                color: 'white',
+              },
+              poweredContainer: {
+                opacity: 0,
+              },
+              textInput: {
+                backgroundColor: '#2a2a2a',
+                color: 'white',
+                fontSize: 14,
+                borderColor: 'rgba(204,204,204,0.55)',
+                borderWidth: 1.5,
+                borderRadius: 6,
+                flex: 1,
+                paddingVertical: 13,
+                paddingHorizontal: 16,
+                fontFamily: 'Lato-Regular',
+              },
+              predefinedPlacesDescription: {
+                color: '#1faadb',
+              },
+            }}
+          />
+        </View>
+      : null}
       <View style={{ ...gridArea(844, 9, [0, 0, 120, 9]), backgroundColor: '#222222' }}>
         {!selectedStation ?
           <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, marginTop: 68 }}>
@@ -414,8 +419,7 @@ const MapComponent = (props) => {
         <View style={{ ...gridArea(844, 9, [614, 7, 844, 8]), alignItems: 'center' }}>
           <TouchableOpacity
             onPress={() => {
-
-              mapRef.current.fitToCoordinates([{latitude: oldLocation[1], longitude: oldLocation[0]}], {
+              mapRef.current.fitToCoordinates([{ latitude: oldLocation[1], longitude: oldLocation[0] }], {
                 animated: true,
                 edgePadding: {
                   top: 240,

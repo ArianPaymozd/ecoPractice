@@ -10,7 +10,7 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
-  const {setProjectName, projectID} = useUniversalState()
+  const { setProjectName, projectID } = useUniversalState();
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -90,10 +90,10 @@ export function ContextProvider({ children }) {
     setFolders(folders.length ? folders[0].folders : []);
   };
   useEffect(() => {
-    if (!projectID.length) return
-    const projectName = projects.filter(project => project.projectID === projectID)[0].projectName
-    setProjectName(projectName)
-  }, [projectID])
+    if (!projectID.length) return;
+    const projectName = projects.filter((project) => project.projectID === projectID)[0].projectName;
+    setProjectName(projectName);
+  }, [projectID]);
 
   return (
     <GlobalContext.Provider

@@ -126,12 +126,12 @@ const OrgSettings = () => {
                 theme='DARK'
               />
             : null} */}
-          <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Text style={{color: '#cccccc', fontSize: 14, fontFamily: 'Poppins-SemiBold'}}></Text>
-            <View style={{ marginLeft: 10 }}>
-              <EcoDropDownArrow />
-            </View>
-          </TouchableOpacity>
+            <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Text style={{ color: '#cccccc', fontSize: 14, fontFamily: 'Poppins-SemiBold' }}></Text>
+              <View style={{ marginLeft: 10 }}>
+                <EcoDropDownArrow />
+              </View>
+            </TouchableOpacity>
           </View>
           <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
             <TouchableOpacity onPress={() => setShowStripe(true)}>

@@ -5,8 +5,6 @@ import { useUniversalState } from './Context';
 import EcoBackArrow from './assets/EcoBackArrow.svg';
 import EcoBlueCheck from './assets/EcoBlueCheck.svg';
 
-
-
 const Picker = ({ items, set, toggler, name }) => {
   const { deviceHeight, deviceWidth } = useUniversalState();
   const titleHeight = 60;
@@ -22,26 +20,31 @@ const Picker = ({ items, set, toggler, name }) => {
   const modalHeight = fullHeight >= 788 ? 56 : 844 - fullHeight;
   return (
     <>
+      <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)', zIndex: 2000 }}></View>
       <View
-        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)', zIndex: 2000 }}
-      ></View>
-      <View style={{ ...gridArea(844, 9, [modalHeight, 0, 844, 9]), backgroundColor: '#1e1e1e', zIndex: 2001, ...styles.popup }}>
+        style={{
+          ...gridArea(844, 9, [modalHeight, 0, 844, 9]),
+          backgroundColor: '#1e1e1e',
+          zIndex: 2001,
+          ...styles.popup,
+        }}
+      >
         {/* <View style={{ flexDirection: 'row', height: titleHeight, width: deviceWidth }}> */}
         {/* <Button title='close' onPress={() => toggler(false)} /> */}
-        <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
-          <View style={{alignItems: 'center', flexDirection: 'row', marginTop: 28}}>
-            <TouchableOpacity onPress={() => toggler(false)} style={{width: 27}}>
+        <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+          <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: 28 }}>
+            <TouchableOpacity onPress={() => toggler(false)} style={{ width: 27 }}>
               <EcoBackArrow />
             </TouchableOpacity>
             <Text style={{ fontSize: 18, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>{name}</Text>
           </View>
-          <View style={{...styles.line, paddingBottom: 20}}></View>
-          <View style={{padding: 4}}></View>
-          
+          <View style={{ ...styles.line, paddingBottom: 20 }}></View>
+          <View style={{ padding: 4 }}></View>
+
           {fullHeight <= 788 ?
             items.map((item, idx) => {
               return (
-                <TouchableOpacity onPress={() => set(item.value)} style={{marginTop: 20}}>
+                <TouchableOpacity onPress={() => set(item.value)} style={{ marginTop: 20 }}>
                   <View style={{ height: itemHeight, width: deviceWidth }}>
                     <Text style={{ color: '#cccccc', fontSize: 15, fontFamily: 'Poppins-Regular' }}>{item.label}</Text>
                   </View>
@@ -51,9 +54,11 @@ const Picker = ({ items, set, toggler, name }) => {
           : <ScrollView style={{ width: deviceWidth, height: maxModalHeight - titleHeight }}>
               {items.map((item, idx) => {
                 return (
-                  <TouchableOpacity onPress={() => set(item.value)} style={{marginTop: 20}}>
+                  <TouchableOpacity onPress={() => set(item.value)} style={{ marginTop: 20 }}>
                     <View style={{ height: itemHeight, width: deviceWidth }}>
-                      <Text style={{ color: '#cccccc', fontSize: 15, fontFamily: 'Poppins-Regular' }}>{item.label}</Text>
+                      <Text style={{ color: '#cccccc', fontSize: 15, fontFamily: 'Poppins-Regular' }}>
+                        {item.label}
+                      </Text>
                     </View>
                   </TouchableOpacity>
                 );
@@ -77,7 +82,6 @@ const styles = StyleSheet.create({
     borderBottomColor: '#5a5a5a',
     borderBottomWidth: 1,
   },
-
 });
 
 export default Picker;

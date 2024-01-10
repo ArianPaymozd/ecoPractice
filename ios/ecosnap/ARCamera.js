@@ -46,7 +46,7 @@ export default ARCamera = (props) => {
   };
 
   const getUserPosition = async () => {
-    await getLocation()
+    await getLocation();
     let latLngQueue = [];
     const maxObservations = 50;
     // const interval = setInterval(async () => {
@@ -77,12 +77,12 @@ export default ARCamera = (props) => {
       // const avgLng = lngWeightedSum / totalWeights;
 
       for (let i = 1; i < latLngQueue.length; i++) {
-          latWeightedSum += latLngQueue[i].latitude
-          lngWeightedSum += latLngQueue[i].longitude
+        latWeightedSum += latLngQueue[i].latitude;
+        lngWeightedSum += latLngQueue[i].longitude;
       }
       const avgLat = latWeightedSum / (latLngQueue.length - 1);
       const avgLng = lngWeightedSum / (latLngQueue.length - 1);
-      console.log("USER", [avgLat, avgLng], latLngQueue.length)
+      console.log('USER', [avgLat, avgLng], latLngQueue.length);
 
       setUserPos([avgLat, avgLng]);
       setPositionGathered(true);
@@ -143,18 +143,19 @@ export default ARCamera = (props) => {
       const xmeters = smA * longRad;
       const ymeters = smA * Math.log((Math.sin(latRad) + 1) / Math.cos(latRad));
 
+      var rMajor = 6378137; //Equatorial Radius, WGS84
+      var shift = Math.PI * rMajor;
+      var x = (longDeg * shift) / 180;
+      var y = Math.log(Math.tan(((90 + latDeg) * Math.PI) / 360)) / (Math.PI / 180);
+      y = (y * shift) / 180;
 
-    var rMajor = 6378137; //Equatorial Radius, WGS84
-    var shift  = Math.PI * rMajor;
-    var x      = longDeg * shift / 180;
-    var y      = Math.log(Math.tan((90 + latDeg) * Math.PI / 360)) / (Math.PI / 180);
-    y = y * shift / 180;
-    
-    return [{'X': x, 'Y': y}, { x: xmeters, y: ymeters }];
+      return [
+        { X: x, Y: y },
+        { x: xmeters, y: ymeters },
+      ];
       // return { x: xmeters, y: ymeters };
     };
 
-    
     const getQuadrant = (a, b) => {
       const degree = bearing(a, b);
       switch (true) {
@@ -176,10 +177,10 @@ export default ARCamera = (props) => {
       const [longObj, latObj] = stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates;
       const latMobile = userPos[0];
       const longMobile = userPos[1];
-      const longDiff = longMobile - longObj
-      const latDiff = latMobile - latObj
-      const x = (longDiff / 0.00001) * 1.11
-      const z = (latDiff / 0.00001) * 1.11
+      const longDiff = longMobile - longObj;
+      const latDiff = latMobile - latObj;
+      const x = (longDiff / 0.00001) * 1.11;
+      const z = (latDiff / 0.00001) * 1.11;
       // const pointA = point([latMobile, longMobile]);
       // const pointB = point([latObj, longObj]);
       // const pointC = point([latMobile, longObj]);
@@ -325,10 +326,16 @@ export default ARCamera = (props) => {
           <View style={{ position: 'absolute', top: 50, right: 50 }}>
             <Button onPress={() => props.setCameraState('pam')} title='Map' />
           </View>
-          <View style={{ position: 'absolute', bottom: 50, right: 50, height: deviceHeight * .3, width: deviceWidth * .8 }}>
-            <Text>
-              Welcome to AR Mode! Begin by walking towards a photo station designated by a pin.
-            </Text>
+          <View
+            style={{
+              position: 'absolute',
+              bottom: 50,
+              right: 50,
+              height: deviceHeight * 0.3,
+              width: deviceWidth * 0.8,
+            }}
+          >
+            <Text>Welcome to AR Mode! Begin by walking towards a photo station designated by a pin.</Text>
           </View>
         </>
       : null}
