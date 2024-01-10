@@ -12,6 +12,7 @@ import EcoTransfer from '../assets/icons/EcoTransfer.svg';
 import EcoLeaveOrg from '../assets/icons/EcoLeaveOrg.svg';
 import EcoBuyLicense from '../assets/icons/EcoBuyLicense.svg';
 import EcoUpdatePay from '../assets/icons/EcoUpdatePay.svg';
+import EcoDropDownArrow from '../assets/icons/EcoDropDownArrow.svg';
 
 const OrgSettings = () => {
   const { deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, setPageState, setHasRequest, getOrgFolders } =
@@ -114,7 +115,7 @@ const OrgSettings = () => {
             </View>
           </View>
           <View style={{ marginTop: 8 }}>
-            {dropdownItems.length ?
+            {/* {dropdownItems.length ?
               <DropDownPicker
                 open={openDropdown}
                 value={orgs.filter((org) => org.orgCode === orgCode)[0].orgName}
@@ -124,7 +125,13 @@ const OrgSettings = () => {
                 onSelectItem={(item) => setOrgCode(item.value)}
                 theme='DARK'
               />
-            : null}
+            : null} */}
+          <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Text style={{color: '#cccccc', fontSize: 14, fontFamily: 'Poppins-SemiBold'}}></Text>
+            <View style={{ marginLeft: 10 }}>
+              <EcoDropDownArrow />
+            </View>
+          </TouchableOpacity>
           </View>
           <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
             <TouchableOpacity onPress={() => setShowStripe(true)}>

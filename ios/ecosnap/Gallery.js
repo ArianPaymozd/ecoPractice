@@ -553,7 +553,7 @@ const Gallery = () => {
               <TouchableOpacity
                 style={{
                   ...styles.grayButton,
-                  backgroundColor: madeEdits() ? '#76b1cc' : '#818181',
+                  backgroundColor: madeEdits() ? '#76b1cc' : '#3f3f3f',
                   width: deviceWidth / 2 - 24,
                   alignItems: 'center',
                   justifyContent: 'center',

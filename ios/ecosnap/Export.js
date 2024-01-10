@@ -21,12 +21,12 @@ import Pdf from 'react-native-pdf';
 
 const Export = () => {
   const { images, stationData, setShowMainNav } = useGlobalState();
-  const { deviceHeight, deviceWidth, stationID, projectName} = useUniversalState();
+  const { deviceHeight, deviceWidth, stationID, projectName } = useUniversalState();
   const [exports, setExports] = useState([]);
   const [pdfUri, setPdfUri] = useState("")
   const canvasRef = useRef(null);
   const [showFilter, setShowFilter] = useState(false);
-  const [filterSize, setFilterSize] = useState([400, 0, 844, 9]);
+  const [filterSize, setFilterSize] = useState([400, 1, 844, 8]);
   const [filterState, setFilterState] = useState('');
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedDirs, setSelectedDirs] = useState([]);
@@ -268,7 +268,7 @@ const Export = () => {
     const photoStationButtonHeight = defaultFilterHeight * 0.2;
     const dirButtonStyle = {
       height: 46,
-      width: deviceWidth * 0.19,
+      width: deviceWidth * 0.17,
       marginHorizontal: deviceWidth * 0.027,
       marginBottom: 24,
       borderRadius: 9999,
@@ -363,7 +363,7 @@ const Export = () => {
       setShowMainNav(true);
     };
     return (
-      <View style={{ ...gridArea(844, 1, filterSize, 8), backgroundColor: 'black', ...styles.popup }}>
+      <View style={{ ...gridArea(844, 9, filterSize), backgroundColor: 'black', ...styles.popup }}>
         <View style={{alignItems: 'center', flexDirection: 'row', marginTop: 28}}>
           <TouchableOpacity
             onPress={() => {
@@ -503,17 +503,21 @@ const Export = () => {
                   <Text style={{ color:'#ededed', fontSize: 15, fontFamily: 'Poppins-Medium'}}>Photo Station(s)</Text>
                   <EcoDownArrow />
                 </View>
-                {selectedStations.length === 0 ? null : <Text style={{...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 12}}>Selected:{" "}
+                {/* {selectedStations.length === 0 ? null : <Text style={{...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 12}}>Selected:{" "}
+                  {stationData.map((station, idx) => {
+                    if (selectedStations.includes(station.stationID)) return selectedStations[selectedStations.length - 1] === station.stationID ? station.stationName : `${station.stationName}, `
+                    })}</Text>} */}
+              </TouchableOpacity>  
+            </View>
+            <ScrollView style={{ width: deviceWidth, height: stationData.length > 15 ? Math.ceil(15 / 3) * 56 : Math.ceil(stationData.length / 3) * 56}}>
+            {selectedStations.length === 0 ? null : <Text style={{...styles.italicText, color: '#cccccc', fontSize: 13}}>Selected:{" "}
                   {stationData.map((station, idx) => {
                     if (selectedStations.includes(station.stationID)) return selectedStations[selectedStations.length - 1] === station.stationID ? station.stationName : `${station.stationName}, `
                     })}</Text>}
-              </TouchableOpacity>  
-            </View>
-            <ScrollView style={{ width: deviceWidth }}>
             <View
               style={{
                 width: totalWidth,
-                height: Math.ceil(stationData.length / 4) * 90,
+                height: Math.ceil(stationData.length / 3) * 56,
                 flexWrap: 'wrap',
                 flexDirection: 'row',
               }}
@@ -770,17 +774,19 @@ const Export = () => {
       : filterPage()}</>: 
       <>{
         <>
-        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 68, justifyContent: 'space-between' }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: 39 }}>
-              <EcoLeave />
-            </TouchableOpacity>
-            <Text style={{ ...styles.headerText }}>Export</Text>
-          </View>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <TouchableOpacity onPress={async () => await shareAsync(pdfUri, { UTI: '.pdf', mimeType: 'application/pdf' })}>
-              <EcoDownload />
-            </TouchableOpacity>
+        <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 68, justifyContent: 'space-between' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: 32 }}>
+                <EcoBackArrow />
+              </TouchableOpacity>
+              <Text style={{ ...styles.headerText }}>Preview</Text>
+            </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <TouchableOpacity onPress={async () => await shareAsync(pdfUri, { UTI: '.pdf', mimeType: 'application/pdf' })}>
+                <EcoDownload />
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
         

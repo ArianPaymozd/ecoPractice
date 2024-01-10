@@ -453,7 +453,7 @@ const MapComponent = (props) => {
       : null}
 
       {showSelectionPopUp ?
-        <View style={{ ...gridArea(844, 9, [408, 0, 844, 9]), ...styles.popup }}>
+        <View style={{ ...gridArea(844, 9, [344, 0, 844, 9]), ...styles.popup }}>
           <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), paddingTop: 28 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <TouchableOpacity
