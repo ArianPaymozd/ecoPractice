@@ -845,7 +845,6 @@ const styles = StyleSheet.create({
   page: {
     overflow: 'auto',
     flex: 0.9,
-    paddingTop: 40,
   },
   addAssetButton: {
     padding: 9,

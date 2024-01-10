@@ -270,7 +270,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                     </View>
                     <Pressable style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }} onPress={() => handleFavoriteProject()}>
                       <View style={{ width: 40 }}>
-                        <EcoStarOpen />
+                        <EcoStarOpen fill={projects.filter((project) => project.projectID === modalProjectID)[0].favorite === true ? '#fdcc0d' : null}/>
                       </View>
                       <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Favorite</Text>
                     </Pressable>
