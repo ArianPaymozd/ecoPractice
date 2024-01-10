@@ -15,6 +15,7 @@ import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoCenterMap from './assets/icons/EcoCenterMap.svg';
 import EcoUndo from './assets/icons/EcoUndo.svg';
 import EcoSnapEmptyPic from './assets/icons/EcoSnapEmptyPic.svg';
+import { Input } from '@rneui/base';
 
 const MapComponent = (props) => {
   const {
