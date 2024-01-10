@@ -3,7 +3,7 @@ import MapView, { Marker } from 'react-native-maps';
 import { useUniversalState } from '../Context';
 import { useGlobalState } from './Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Button, Image, ScrollView, Text, TouchableOpacity, View, StyleSheet, Pressable } from 'react-native';
+import { Button, Image, ScrollView, Text, TouchableOpacity, View, StyleSheet, Pressable, TextInput } from 'react-native';
 import GreyPin from './pin-grey.svg';
 import RedPin from './pin-red.svg';
 import { gridArea } from './layoutHelpers';
@@ -28,7 +28,7 @@ const MapComponent = (props) => {
     setUploadProjectID,
     setShowMainNav,
   } = useGlobalState();
-  const { deviceHeight, deviceWidth, setStationID } = useUniversalState();
+  const { deviceHeight, deviceWidth, setStationID, keyboardVisible } = useUniversalState();
   const [initialLocation, setInitialLocation] = useState([]);
   const [showFavorites, setShowFavorites] = useState(false);
   const [newLocation, setNewLocation] = useState([]);
@@ -284,7 +284,13 @@ const MapComponent = (props) => {
       </MapView>
       {selectedStation ?
         <View
-          style={{
+          style={keyboardVisible 
+          ? {
+            ...gridArea(844, 9, [0, 0, 844, 9]),
+            zIndex: 100,
+            backgroundColor: "black"
+          } 
+          : {
             position: 'absolute',
             width: deviceWidth * 0.9,
             marginTop: 132,
@@ -294,11 +300,14 @@ const MapComponent = (props) => {
         >
           <GooglePlacesAutocomplete
             placeholder='Search Location'
-            textInputProps={{
-              placeholderTextColor: '#f1f1f1',
-            }}
             minLength={2}
             autoFocus={false}
+            textInputProps={{
+              InputComp: Input,
+              placeholderTextColor: '#f1f1f1',
+              leftIcon: { type: 'font-awesome', name: 'chevron-left' },
+              errorStyle: { color: 'red' },
+            }}
             returnKeyType={'default'}
             fetchDetails={true}
             onPress={(data, details = null) => {
