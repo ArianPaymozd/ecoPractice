@@ -125,6 +125,7 @@ const MapComponent = (props) => {
   return (
     <>
       <MapView
+        showsUserLocation={true}
         ref={(ref) => (mapRef.current = ref)}
         onLongPress={() => {
           deselectMarker();

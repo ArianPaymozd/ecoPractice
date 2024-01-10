@@ -7,6 +7,7 @@ import {
   ViroARSceneNavigator,
   Viro360Image,
   ViroImage,
+  ViroFlexView,
 } from '@viro-community/react-viro';
 import Geolocation from '@react-native-community/geolocation';
 import RedPin from './pin-red.svg';
@@ -118,6 +119,7 @@ export default ARCamera = (props) => {
   const Scene = (props) => {
     const [pos, setPos] = useState([0, 1, 2]);
     const [showCircle, setShowCircle] = useState(false);
+    const [distance, setDistance] = useState([])
     const getDistance = async () => {
       const currentDeviceLat = userPos[0];
       const currentDeviceLong = userPos[1];
@@ -240,17 +242,18 @@ export default ARCamera = (props) => {
     useEffect(() => {
       // getLocation()
       const subscription = Location.watchPositionAsync({ accuracy: 5, distanceInterval: 1 }, (value) => {
-        const currentDeviceLat = value.coords.latitude;
-        const currentDeviceLong = value.coords.longitude;
-        const pinCoords = stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates;
-        var objPoint = latLongToMerc(pinCoords[1], pinCoords[0]);
-        var devicePoint = latLongToMerc(currentDeviceLat, currentDeviceLong);
-        var objFinalPosY = objPoint.y - devicePoint.y;
-        var objFinalPosX = objPoint.x - devicePoint.x;
+        const latMobile = value.coords.latitude;
+        const longMobile = value.coords.longitude;
+        const [longObj, latObj] = stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates;
+        const longDiff = longMobile - longObj;
+        const latDiff = latMobile - latObj;
+        const x = (longDiff / 0.00001) * 1.11;
+        const z = (latDiff / 0.00001) * 1.11;
         // console.log(objFinalPosX, objFinalPosY)
         // transformGpsToAR()
         // console.log(objFinalPosX, objFinalPosY)
-        if (Math.abs(objFinalPosX) <= 5 && Math.abs(objFinalPosY) <= 5) {
+        setDistance([x, z])
+        if (Math.abs(x) <= 5 && Math.abs(z) <= 5) {
           setShowCircle(true);
           setShowButton(true);
         } else {
@@ -287,6 +290,16 @@ export default ARCamera = (props) => {
     }
     return (
       <ViroARScene ref={navigatorRef} onTrackingUpdated={onInitialized}>
+        <ViroFlexView     
+            position={pos}  >
+        <ViroText
+            fontSize={24}            
+            transformBehaviors={!showCircle ? ['billboard'] : null}
+            outerStroke={{type:"Outline", width:8, color:'#FF0000'}}          
+            text={`${Math.sqrt((distance[0] ^ 2) * (distance[1] ^ 2))}`}
+        />
+
+        </ViroFlexView>
         <ViroImage
           source={!showCircle ? require('./red-pin-big.png') : require('./blue-circle-big.png')}
           scale={[1, 1, 1]}
