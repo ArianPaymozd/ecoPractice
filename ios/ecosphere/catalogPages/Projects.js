@@ -638,6 +638,7 @@ const Projects = () => {
           onPress={() => {
             setIsModalVisible(!isModalVisible);
             setModalProjectID(projectID);
+            setShowMainNav(false);
           }}
         >
           <EcoMore />
