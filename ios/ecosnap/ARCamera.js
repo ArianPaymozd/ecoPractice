@@ -321,9 +321,16 @@ export default ARCamera = (props) => {
         </View>
       : null}
       {positionGathered ?
-        <View style={{ position: 'absolute', top: 50, right: 50 }}>
-          <Button onPress={() => props.setCameraState('pam')} title='Map' />
-        </View>
+        <>
+          <View style={{ position: 'absolute', top: 50, right: 50 }}>
+            <Button onPress={() => props.setCameraState('pam')} title='Map' />
+          </View>
+          <View style={{ position: 'absolute', bottom: 50, right: 50, height: deviceHeight * .3, width: deviceWidth * .8 }}>
+            <Text>
+              Welcome to AR Mode! Begin by walking towards a photo station designated by a pin.
+            </Text>
+          </View>
+        </>
       : null}
     </>
   );

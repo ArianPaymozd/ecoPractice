@@ -7,6 +7,7 @@ import { Button, Image, ScrollView, Text, TouchableOpacity, View, StyleSheet, Pr
 import GreyPin from './pin-grey.svg';
 import RedPin from './pin-red.svg';
 import { gridArea } from './layoutHelpers';
+import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 REACT_APP_ECOSNAP_PROXY = 'https://ecoanalytics.org/ecosnap/api';
 
 import EcoLeave from './assets/icons/EcoLeave.svg';
@@ -72,6 +73,10 @@ const MapComponent = (props) => {
       },
     });
   };
+
+  const handleAddress = () => {
+    
+  }
 
   const selectMarker = (station) => {
     getStations(false, station.stationID);
@@ -278,6 +283,67 @@ const MapComponent = (props) => {
             title={stationData[0].stationName}
           /> */}
       </MapView>
+      <View style={{ position: "absolute", width: deviceWidth * .9, top: 150, left: (deviceWidth / 2) - (deviceWidth * .45), overflow: "visible"}}>
+        <GooglePlacesAutocomplete
+          placeholder='Enter Location'
+          minLength={2}
+          autoFocus={false}
+          returnKeyType={'default'}
+          fetchDetails={true}
+          onPress={(data, details = null) => {
+            const coords = details.geometry.location
+            if (selectedStation !== null) {
+              setNewLocation([coords.lat, coords.lng])
+              setMoved(true);
+              setStationData(
+                stationData.map((movedStation) => {
+                  if (movedStation.stationID === selectedStation.stationID)
+                    movedStation.coordinates = [
+                      coords.lng,
+                      coords.lat,
+                    ];
+                  return movedStation;
+                })
+              );
+            }
+            mapRef.current.fitToCoordinates([{latitude: coords.lat, longitude: coords.lng}], {
+              animated: true,
+              edgePadding: {
+                top: 240,
+                right: 40,
+                bottom: 140,
+                left: 40,
+              },
+            });
+          }}
+          onFail={error => console.log(error)}
+          onNotFound={() => console.log('no results')}
+          query={{key: "AIzaSyB9lzomKWxCr-zWY5HSXVkDd7RN6srZaWY"}}
+          styles={{
+            textInputContainer: {
+              backgroundColor: 'black',
+            },
+            row: {
+              backgroundColor: 'black',
+            },
+            description: {
+              color: "white",
+            },
+            poweredContainer: {
+              opacity: 0,
+            },
+            textInput: {
+              height: 38,
+              backgroundColor: 'black',
+              color: 'white',
+              fontSize: 16,
+            },
+            predefinedPlacesDescription: {
+              color: '#1faadb',
+            },
+          }}
+        />
+      </View>
       <View style={{ ...gridArea(844, 9, [0, 0, 120, 9]), backgroundColor: '#222222' }}>
         {!selectedStation ?
           <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, marginTop: 68 }}>
@@ -341,6 +407,16 @@ const MapComponent = (props) => {
         <View style={{ ...gridArea(844, 9, [614, 7, 844, 8]), alignItems: 'center' }}>
           <TouchableOpacity
             onPress={() => {
+
+              mapRef.current.fitToCoordinates([{latitude: oldLocation[1], longitude: oldLocation[0]}], {
+                animated: true,
+                edgePadding: {
+                  top: 240,
+                  right: 40,
+                  bottom: 140,
+                  left: 40,
+                },
+              });
               setStationData(
                 stationData.map((movedStation) => {
                   if (movedStation.stationID === selectedStation.stationID) movedStation.coordinates = oldLocation;

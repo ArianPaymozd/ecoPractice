@@ -24,6 +24,7 @@ export function ContextProvider({ children }) {
   const [profilePicture, setProfilePicture] = useState('');
   const [logo, setLogo] = useState('');
   const [projectName, setProjectName] = useState("")
+  const [locationQueue, setLocationQueue] = useState([])
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -35,6 +36,19 @@ export function ContextProvider({ children }) {
       deviceHeight = Dimensions.get('window').height;
       deviceWidth = Dimensions.get('window').width;
     });
+    // const maxObservations = 30
+    // const subscription = Location.watchPositionAsync({ accuracy: 6, distanceInterval: .1 }, (pos) => {
+    //   const coords = pos.coords;
+    //   const latLngQueue = locationQueue
+    //   if (coords.accuracy <= 20) {
+    //     latLngQueue.push({ latitude: coords.latitude, longitude: coords.longitude });
+    //   }
+    //   if (latLngQueue.length > maxObservations) {
+    //     latLngQueue.shift();
+    //   }
+    //   setLocationQueue(latLngQueue)
+    // });
+    return () => subscription.clear()
   }, []);
 
   return (
@@ -57,6 +71,8 @@ export function ContextProvider({ children }) {
         profilePicture,
         logo,
         projectName,
+        locationQueue,
+        setLocationQueue,
         setProjectName,
         setLogo,
         setProfilePicture,
