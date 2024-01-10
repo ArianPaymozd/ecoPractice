@@ -241,7 +241,7 @@ const Modal = ({ app = 'ecosphere' }) => {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={{ ...styles.modalStyle, ...gridArea(844, 9, [0, 0, 844, 9]) }}
+      style={{ ...styles.modalStyle, top: 0, left: 0, width: deviceWidth, height: deviceHeight}}
     >
       <Pressable
         onPress={() => handleCloseModal()}
@@ -395,7 +395,7 @@ const Modal = ({ app = 'ecosphere' }) => {
         : null}
       </View>
       {deleting ?
-        <View style={{ ...styles.popup, zIndex: 2 , justifyContent: 'center'}}>
+        <View style={{ ...gridArea(844, 9, [299, 1, 546, 8]), ...styles.popup, zIndex: 999999999999999 , justifyContent: 'center', }}>
           <Text style={{...styles.headerText}}>Delete {names[app]}</Text>
           <Text style={{fontSize: 14, fontFamily: 'Poppins-Regular', color: '#cccccc', marginTop: 16}}>
             Are you sure you want to delete{" "}
@@ -419,7 +419,8 @@ const Modal = ({ app = 'ecosphere' }) => {
           }}
         />
         <Button title='Cancel' onPress={() => setDeleting(false)} /> */}
-      </View> : null}
+      </View> 
+      : null}
     </KeyboardAvoidingView>
   );
 };
