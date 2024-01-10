@@ -82,7 +82,7 @@ const Modal = ({ app = 'ecosphere' }) => {
         setSelected(projectStations.filter((station) => station.stationID === modalProjectID)[0]);
         break;
     }
-  }, [modalProjectID]);
+  }, [modalProjectID, JSON.stringify(projects)]);
 
   if (!isModalVisible) return null;
 
