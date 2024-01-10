@@ -64,6 +64,7 @@ const Modal = ({ app = 'ecosphere' }) => {
   const [editing, setEditing] = useState(false);
   const [moving, setMoving] = useState(false);
   const [newName, setNewName] = useState('');
+  const [folderOpen, setFolderOpen] = useState(false);
   const [selectedFolder, setSelectedFolder] = useState('');
   useEffect(() => {
     getOrgFolders(orgCode);
@@ -270,7 +271,8 @@ const Modal = ({ app = 'ecosphere' }) => {
                     </View>
                     <Pressable style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }} onPress={() => handleFavoriteProject()}>
                       <View style={{ width: 40 }}>
-                        <EcoStarOpen stroke={"blue"} fill={projects.filter((project) => project.projectID === modalProjectID)[0].favorite === true ? '#fdcc0d' : null}/>
+                        <EcoStarOpen stroke={"blue"} fill={projects.filter((project) => project.projectID === modalProjectID)[0].favorite === true ? '#fdcc0d' : "#1e1e1e"} 
+                        stroke={projects.filter((project) => project.projectID === modalProjectID)[0].favorite === true ? '#fdcc0d' : "#c4c4c4"}/>
                       </View>
                       <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Favorite</Text>
                     </Pressable>
@@ -328,7 +330,15 @@ const Modal = ({ app = 'ecosphere' }) => {
                         setSelectedFolder('');
                       }}
                     />
-                    <ScrollView>
+                    <Picker name='folder' 
+                      toggler={setFolderOpen} 
+                      items={folders.map((folder) => {
+                          return (
+                            {label: folder, value: folder}
+                          );
+                        })}
+                      set={setSelectedFolder}/>
+                    {/* <ScrollView>
                       {folders.map((folder, idx) => {
                         return (
                           <Button
@@ -347,7 +357,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                           />
                         );
                       })}
-                    </ScrollView>
+                    </ScrollView> */}
                     <View style={{flexDirection: 'row', justifyContent: 'space-between', marginBottom: 36, marginTop: 56}}>
                       <TouchableOpacity onPress={() => {setMoving(false); setSelectedFolder('');}} style={{...styles.modalButton, width: deviceWidth / 2 - 24, alignItems: 'center', justifyContent: 'center'}}>
                         <Text style={{...styles.buttonText}}>Cancel</Text>
