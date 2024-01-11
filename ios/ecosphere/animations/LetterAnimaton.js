@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import React from 'react';
+import { withDelay, withSpring } from 'react-native-reanimated';
 import { Path } from 'react-native-svg';
 import { Svg, SvgCss, Path } from 'react-native-svg';
 
 function useAnimatedPath({ toggle, delay }) {
   const [length, setLength] = useState(null);
   const animatedStyle = {
-    strokeDashoffset: length,
-    strokeDasharray: length,
-    delay,
+    strokeDashoffset: withDelay(delay, withSpring(toggle ? 0 : length, { mass: 5, damping: 1000, stifness: 300 })),
+    strokeDasharray: withDelay(delay, withSpring(length, { mass: 5, damping: 1000, stifness: 300 })),
   };
 
   return {
@@ -23,17 +23,17 @@ function useAnimatedPath({ toggle, delay }) {
 }
 
 function Letter({ color, background, d, toggle, delay, fillDelay }) {
+  const AnimatedPath = Animated.createAnimatedComponent(Path);
   const animatedStyle = useAnimatedPath({ toggle, delay });
-  // const animationFillStyle = useSpring({
-  //   fill: color,
-  //   fillOpacity: toggle ? 1 : 0,
-  //   delay: fillDelay,
-  // });
+  const animationFillStyle = {
+    fill: withDelay(fillDelay, withSpring(color)),
+    fillOpacity: withDelay(fillDelay, withSpring(toggle ? 1 : 0)),
+  };
   return (
-    <Path
+    <AnimatedPath
       {...animatedStyle}
-      style={{
-        // ...animationFillStyle,
+      animatedProps={{
+        ...animationFillStyle,
         ...animatedStyle.style,
       }}
       stroke={color}
