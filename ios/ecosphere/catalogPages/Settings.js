@@ -746,6 +746,7 @@ const Settings = () => {
           <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
               <ScrollView>
+                <Pressable>
                 <View style={{ height: 20000, marginTop: 56 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
                     <View style={{ width: 29 }}>
@@ -1260,6 +1261,7 @@ const Settings = () => {
                     with the intent to sign such record. Last Updated January 26, 2023
                   </Text>
                 </View>
+                </Pressable>
               </ScrollView>
             </View>
           </View>
@@ -1270,6 +1272,7 @@ const Settings = () => {
           <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
               <ScrollView>
+                <Pressable>
                 <View style={{ height: 5050, marginTop: 56 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
                     <View style={{ width: 29 }}>
@@ -1409,6 +1412,7 @@ const Settings = () => {
                     If you have any questions regarding this Privacy Policy, please contact us at info@ecoanalytics.com.
                   </Text>
                 </View>
+                </Pressable>
               </ScrollView>
             </View>
           </View>

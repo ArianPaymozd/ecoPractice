@@ -30,7 +30,7 @@ import EcoDownArrow from './assets/icons/EcoDownArrow.svg';
 import Pdf from 'react-native-pdf';
 
 const Export = () => {
-  const { images, stationData, setShowMainNav } = useGlobalState();
+  const { images, stationData, setShowMainNav, setLeaving } = useGlobalState();
   const { deviceHeight, deviceWidth, stationID, projectName } = useUniversalState();
   const [exports, setExports] = useState([]);
   const [pdfUri, setPdfUri] = useState('');
@@ -46,7 +46,7 @@ const Export = () => {
   const [curMapCoord, setCurMapCoord] = useState(null);
   const mapRef = useRef(null);
 
-  const handleCheck = (date, dir, idx) => {
+  const handleCheck = async (date, dir, idx) => {
     if (exports.length >= 500) return;
     let newExports = exports;
     if (
@@ -70,6 +70,15 @@ const Export = () => {
     }
     setExports(newExports);
   };
+
+  const handleCheckAll = () => {
+    stationData.forEach((station, idx) => {
+      filteredImages.forEach(async (image, imgIDX) => {if (image.stationID === station.stationID) await handleCheck(image.date, image.dir, idx)})
+    })
+    console.log(exports)
+  }
+
+
   const getDataURL = async (link) => {
     const canvas = canvasRef.current;
     let imgElement = new CanvasImage(canvas, 300, 400);
@@ -767,7 +776,7 @@ const Export = () => {
                   <Text style={{ ...styles.headerText }}>Export</Text>
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <TouchableOpacity onPress={() => print(true)} style={{ marginRight: 20 }}>
+                  <TouchableOpacity onPress={() => {print(true); setShowMainNav(false)}} style={{ marginRight: 20 }}>
                     <EcoPreview />
                   </TouchableOpacity>
                   <TouchableOpacity onPress={() => print()}>
@@ -789,7 +798,7 @@ const Export = () => {
               <View
                 style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}
               >
-                <TouchableOpacity>
+                <TouchableOpacity onPress={() => handleCheckAll()}>
                   <Text style={{ ...styles.semiBold, color: '#93ddff' }}>Select All</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
@@ -920,7 +929,7 @@ const Export = () => {
                   style={{ flexDirection: 'row', alignItems: 'center', marginTop: 68, justifyContent: 'space-between' }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: 32 }}>
+                    <TouchableOpacity onPress={() => {setPdfUri(""); setShowMainNav(true)}} style={{ width: 32 }}>
                       <EcoBackArrow />
                     </TouchableOpacity>
                     <Text style={{ ...styles.headerText }}>Preview</Text>
