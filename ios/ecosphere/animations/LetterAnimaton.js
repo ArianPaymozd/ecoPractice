@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import React from 'react';
-import { withDelay, withSpring } from 'react-native-reanimated';
-import { Path } from 'react-native-svg';
+import Animated, { withDelay, withSpring } from 'react-native-reanimated';
 import { Svg, SvgCss, Path } from 'react-native-svg';
 
 function useAnimatedPath({ toggle, delay }) {
