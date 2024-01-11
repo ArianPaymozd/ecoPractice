@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import React from 'react';
 import { Path } from 'react-native-svg';
+import { Svg, SvgCss, Path } from 'react-native-svg';
 
 function useAnimatedPath({ toggle, delay }) {
   const [length, setLength] = useState(null);
@@ -23,21 +24,20 @@ function useAnimatedPath({ toggle, delay }) {
 
 function Letter({ color, background, d, toggle, delay, fillDelay }) {
   const animatedStyle = useAnimatedPath({ toggle, delay });
-  const animationFillStyle = {
-    fill: color,
-    fillOpacity: 1,
-    delay: fillDelay,
-  };
-
+  // const animationFillStyle = useSpring({
+  //   fill: color,
+  //   fillOpacity: toggle ? 1 : 0,
+  //   delay: fillDelay,
+  // });
   return (
-    <path
+    <Path
       {...animatedStyle}
       style={{
-        ...animationFillStyle,
+        // ...animationFillStyle,
         ...animatedStyle.style,
       }}
       stroke={color}
-      strokeWidth='15'
+      strokeWidth="15"
       d={d}
     />
   );
