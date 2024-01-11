@@ -289,8 +289,8 @@ const MapComponent = (props) => {
           ? {
             ...gridArea(844, 9, [0, 0, 844, 9]),
             zIndex: 100,
-            backgroundColor: "black"
-          } 
+            backgroundColor: "#1e1e1e",
+          }
           : {
             position: 'absolute',
             width: deviceWidth * 0.9,
@@ -299,6 +299,8 @@ const MapComponent = (props) => {
             overflow: 'visible',
           }}
         >
+                  
+        <View style={keyboardVisible ? {...gridArea(844, 9, [0,  0, 844, 9]), marginTop: 60} : null}>
           <GooglePlacesAutocomplete
             placeholder='Search Location'
             minLength={2}
@@ -306,7 +308,6 @@ const MapComponent = (props) => {
             textInputProps={{
               InputComp: Input,
               placeholderTextColor: '#f1f1f1',
-              leftIcon: { type: 'font-awesome', name: 'chevron-left' },
               errorStyle: { color: 'red' },
             }}
             returnKeyType={'default'}
@@ -351,8 +352,8 @@ const MapComponent = (props) => {
                 backgroundColor: '#2a2a2a',
                 color: 'white',
                 fontSize: 14,
-                borderColor: 'rgba(204,204,204,0.55)',
-                borderWidth: 1.5,
+                borderColor: keyboardVisible ? '#3886c7' : 'rgba(204,204,204,0.55)',
+                borderWidth: keyboardVisible ? 1.25 : 1.5,
                 borderRadius: 6,
                 flex: 1,
                 paddingVertical: 13,
@@ -362,8 +363,8 @@ const MapComponent = (props) => {
               predefinedPlacesDescription: {
                 color: '#1faadb',
               },
-            }}
-          />
+            }} 
+          /></View>
         </View>
       : null}
       <View style={{ ...gridArea(844, 9, [0, 0, 120, 9]), backgroundColor: '#222222' }}>
