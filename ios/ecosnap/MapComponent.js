@@ -16,6 +16,7 @@ import EcoCenterMap from './assets/icons/EcoCenterMap.svg';
 import EcoUndo from './assets/icons/EcoUndo.svg';
 import EcoSnapEmptyPic from './assets/icons/EcoSnapEmptyPic.svg';
 import { Input } from '@rneui/base';
+import * as Location from 'expo-location';
 
 const MapComponent = (props) => {
   const {
@@ -43,7 +44,13 @@ const MapComponent = (props) => {
   const [showSelectionPopUp, setShowSelectionPopUp] = useState(false);
   const mapRef = useRef(null);
 
+  const getLocation = async () => {
+    await Location.requestForegroundPermissionsAsync();
+  };
+
+
   useEffect(() => {
+    getLocation()
     const placed = [];
     const unplaced = [];
     for (const station of stationData) {

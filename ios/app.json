@@ -17,6 +17,7 @@
       "bundleIdentifier": "com.ecoanalytics.ecoanalytics",
       "infoPlist": {
         "NSMotionUsageDescription": "Allow ecoAnalytics to access your device motion."
+        
       }
     },
     "android": {

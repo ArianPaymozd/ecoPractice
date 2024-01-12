@@ -91,7 +91,10 @@ const LoadingScreen = (props) => {
     //     }, 1100);
     //   }, 3000);
     // }
-    handleLoad();
+    setTimeout(() => {
+      handleLoad();
+    }, 500)
+    
     // return () => {
     //   setTimeout(() => {
     //     // animate.start({ opacity: 0 });
