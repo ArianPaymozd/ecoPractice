@@ -602,7 +602,8 @@ const Settings = () => {
                   <Text style={{ ...styles.buttonText }}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  style={{ ...styles.blueButton, alignItems: 'center' }}
+                  disabled={!password.length || !newPassword.length || !confirmPassword.length}
+                  style={!password.length || !newPassword.length || !confirmPassword.length ? { ...styles.grayButton, alignItems: 'center', color: "#727272" } : { ...styles.blueButton, alignItems: 'center' }}
                   onPress={() => handleUpdatePassword()}
                 >
                   <Text style={{ ...styles.buttonText }}>Save</Text>
@@ -1456,7 +1457,7 @@ const Settings = () => {
 
   return (
     <>
-      {!selectedSetting.length ?
+      
         <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
           <ScrollView style={{ backgroundColor: '#1e1e1e', zIndex: selectedSetting.length ? 3 : 2 }}>
             <View style={{ height: 1150 }}>
@@ -1642,7 +1643,7 @@ const Settings = () => {
             </View>
           </ScrollView>
         </View>
-      : <>
+      {selectedSetting.length ? <>
           <View
             style={{
               height: deviceHeight,
@@ -1656,8 +1657,8 @@ const Settings = () => {
             }}
           ></View>
           {renderSetting()}
-        </>
-      }
+        </> : null}
+      
       {showOrgPicker ?
         <Picker
           name='Switch Organization'

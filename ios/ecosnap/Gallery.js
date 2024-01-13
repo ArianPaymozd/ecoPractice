@@ -569,13 +569,14 @@ const Gallery = () => {
         </View>
       </KeyboardAvoidingView>
       {dropdown1 ?
-        <Picker set={setDate1} items={dateDropdown} toggler={setDropdown1} name='Change Date' />
+        <Picker selected={date1} set={setDate1} items={dateDropdown} toggler={setDropdown1} name='Change Date' />
       : null}
       {dropdown2 ?
-        <Picker set={setDate2} items={dateDropdown} toggler={setDropdown2} name='Change Date' />
+        <Picker selected={date2} set={setDate2} items={dateDropdown} toggler={setDropdown2} name='Change Date' />
       : null}
       {photoStationDropdown ?
         <Picker
+          selected={stationID}
           set={setStationID}
           items={stationData.map((station) => {
             return { label: station.stationName, value: station.stationID };
@@ -585,7 +586,7 @@ const Gallery = () => {
         />
       : null}
       {directionDropdown ?
-        <Picker set={setDir} items={dirMap} toggler={setDirectionDropdown} name='Change Cardinal Direction' />
+        <Picker selected={dir} set={setDir} items={dirMap} toggler={setDirectionDropdown} name='Change Cardinal Direction' />
       : null}
     </>
   );

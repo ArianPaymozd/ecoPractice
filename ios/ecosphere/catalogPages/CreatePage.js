@@ -243,17 +243,19 @@ const CreatePage = () => {
 
   const renderProjects = async (sortedProjects, sortState) => {
     let result = [];
+    let expantions = {};
     for (const idx in sortedProjects) {
       const sortMap = {
         number: 'projectNumber',
         client: 'projectClient',
         name: 'projectName',
         folder: 'folder',
+        favorite: 'favorite',
       };
       const group = sortedProjects[idx];
       const expandable = [];
-      const projectHeight = listView ? 116 : 154;
-      const projectWidth = listView ? deviceWidth - 32 : deviceWidth / 2 - 28;
+      const projectHeight = listView ? 120 : 154;
+      const projectWidth = listView ? deviceWidth * .92 : deviceWidth / 2 - 28;
       const projectVerticalMargin = listView ? 8 : 10;
       const projectTotalVerticalMargin = projectVerticalMargin * 2;
 
@@ -261,33 +263,31 @@ const CreatePage = () => {
         expandable.push(
           <View
             key={project.projectID}
-            style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth }}
+            style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth, marginHorizontal: 5 }}
           >
-            <TouchableOpacity onPress={() => handleSelectedProject(project.projectID)}>
-              <View style={{ pointerEvents: 'none' }}>
-                <Project
-                  favorite={project.favorite}
-                  projObj={project}
-                  key={idx}
-                  projectName={project.projectName}
-                  projectID={project.projectID}
-                />
-              </View>
-            </TouchableOpacity>
+            <Project
+              favorite={project.favorite}
+              projObj={project}
+              key={idx}
+              projectName={project.projectName}
+              projectID={project.projectID}
+            />
           </View>
         );
       });
-      const label = group[0][sortMap[sortState]];
+      const label =
+        sortState === 'favorite' ?
+          group[0][sortMap[sortState]] === true ?
+            'Favorites'
+          : 'Non-Favorites'
+        : group[0][sortMap[sortState]];
       result.push(
-        <View
-          key={sortState === 'name' ? label.toUpperCase() : label}
-          style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12 }}
-        >
+        <View key={`${idx}label`} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <Text style={{ fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1' }}>
-            {sortState === 'name' ? label.toUpperCase() : label}
+            {sortState === 'name' ? label.toUpperCase()[0] : label}
           </Text>
-          {expandable.length > 3 ?
-            <Button
+          {expandable.length > 10 ?
+            <TouchableOpacity
               onPress={() => {
                 setExpantionMap((prev) => ({
                   ...prev,
@@ -297,12 +297,12 @@ const CreatePage = () => {
                   expantionMap[label] ? projects : filtered.filter((project) => project[sortMap[sortState]] === label)
                 );
               }}
-              title={expantionMap[label] === true ? 'View Less' : 'View All'}
-            />
+            >
+              <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14}}>{expantionMap[label] === true ? 'View Less' : 'View All'}</Text>
+            </TouchableOpacity>
           : null}
         </View>
       );
-      console.log(expandable.length);
       const expandedHeight =
         listView ?
           (projectHeight + projectTotalVerticalMargin) * expandable.length
@@ -311,13 +311,14 @@ const CreatePage = () => {
         listView ? (projectHeight + projectTotalVerticalMargin) * 10 : (projectHeight + projectTotalVerticalMargin) * 5;
       result.push(
         <View
+          key={result.length}
           style={{
             overflow: 'hidden',
             marginBottom: 28,
             height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight,
             flexWrap: 'wrap',
             flexDirection: 'row',
-            justifyContent: 'space-evenly',
+            justifyContent: expandable.length % 2 === 0 ? 'space-evenly' : listView ? 'space-evenly' : 'flex-start',
           }}
         >
           {expandable}
@@ -606,7 +607,7 @@ const CreatePage = () => {
 
             <ScrollView style={{ height: deviceHeight - 450, marginTop: 120 }}>{renderedProjects}</ScrollView>
 
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 36 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'center', marginBottom: 36, marginTop: 36 }}>
               <TouchableOpacity
                 style={{ ...styles.closeButton }}
                 onPress={() => {
