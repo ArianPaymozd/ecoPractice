@@ -63,9 +63,13 @@ const TransferRequest = () => {
         <View style={{ ...modalStyle, ...gridArea(40, 9, [12, 1, 28, 8]) }}>
           <Text>URGENT: PENDING TRANSFER REQUEST</Text>
           <Text>
-            <Text>{Object.keys(org).length ? org.transferRequests[0].user : null} is requesting ownership of ecoAnalytics.</Text>
-            <Text>You currently have 1 week to respond. Failing to do so will result in ownership being transferred to
-            {Object.keys(org).length ? org.transferRequests[0].user : null}.</Text>
+            <Text>
+              {Object.keys(org).length ? org.transferRequests[0].user : null} is requesting ownership of ecoAnalytics.
+            </Text>
+            <Text>
+              You currently have 1 week to respond. Failing to do so will result in ownership being transferred to
+              {Object.keys(org).length ? org.transferRequests[0].user : null}.
+            </Text>
             <Text>Please select your response below.</Text>
           </Text>
           <Button title='Accept Request' onPress={() => setTransfering(true)} />

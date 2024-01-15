@@ -367,9 +367,9 @@ const Projects = () => {
   };
 
   const handleToggleDropdown = (status) => {
-    setOpenDropdown(status)
-    setShowMainNav(!status)
-  }
+    setOpenDropdown(status);
+    setShowMainNav(!status);
+  };
 
   const renderProjects = async (sortedProjects, sortState) => {
     let result = [];
@@ -385,7 +385,7 @@ const Projects = () => {
       const group = sortedProjects[idx];
       const expandable = [];
       const projectHeight = listView ? 120 : 154;
-      const projectWidth = listView ? deviceWidth * .92 : deviceWidth / 2 - 28;
+      const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
       const projectVerticalMargin = listView ? 8 : 10;
       const projectTotalVerticalMargin = projectVerticalMargin * 2;
 
@@ -393,7 +393,12 @@ const Projects = () => {
         expandable.push(
           <View
             key={project.projectID}
-            style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth, marginHorizontal: 5 }}
+            style={{
+              marginVertical: projectVerticalMargin,
+              height: projectHeight,
+              width: projectWidth,
+              marginHorizontal: 5,
+            }}
           >
             <Project
               favorite={project.favorite}
@@ -412,7 +417,17 @@ const Projects = () => {
           : 'Non-Favorites'
         : group[0][sortMap[sortState]];
       result.push(
-        <View key={`${idx}label`} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <View
+          key={`${idx}label`}
+          style={{
+            paddingHorizontal: 16,
+            marginTop: 32,
+            marginBottom: 12,
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
           <Text style={{ fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1' }}>
             {sortState === 'name' ? label.toUpperCase()[0] : label}
           </Text>
@@ -428,7 +443,9 @@ const Projects = () => {
                 );
               }}
             >
-              <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14}}>{expantionMap[label] === true ? 'View Less' : 'View All'}</Text>
+              <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>
+                {expantionMap[label] === true ? 'View Less' : 'View All'}
+              </Text>
             </TouchableOpacity>
           : null}
         </View>
@@ -448,7 +465,10 @@ const Projects = () => {
             height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight,
             flexWrap: 'wrap',
             flexDirection: 'row',
-            justifyContent: expandable.length % 2 === 0 ? 'space-evenly' : listView ? 'space-evenly' : 'flex-start',
+            justifyContent:
+              expandable.length % 2 === 0 ? 'space-evenly'
+              : listView ? 'space-evenly'
+              : 'flex-start',
           }}
         >
           {expandable}
@@ -583,7 +603,12 @@ const Projects = () => {
       : null}
       {searching ?
         <View
-          style={{ ...gridArea(844, 9, [127, 7, 138, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 10 }}
+          style={{
+            ...gridArea(844, 9, [127, 7, 138, 8]),
+            flexDirection: 'row',
+            justifyContent: 'flex-end',
+            zIndex: 10,
+          }}
         >
           <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
             {!listView ?
@@ -596,25 +621,35 @@ const Projects = () => {
       <TextInput placeholder="Search Station" style={{borderWidth: 1}} value={stationSearch} onChangeText={handleStationSearch} /> */}
       {!searching ?
         <View style={{ ...gridArea(844, 9, [154, 1, 200, 8]), zIndex: 100 }}>
-        <TouchableOpacity
-          style={{ padding: 10, borderRadius: 6, borderWidth: 1, borderColor: "#696969", justifyContent: "space-between", width: "100%", height: "100%", flexDirection: 'row', alignItems: 'center' }}
-          onPress={() => handleToggleDropdown(true)}
-        >
-          <Text style={{ ...styles.subheaderText }}>
-            {
-              [
-                { label: 'Project Name', value: 'name' },
-                { label: 'Project Client', value: 'client' },
-                { label: 'Project Number', value: 'number' },
-                { label: 'Folder', value: 'folder' },
-                { label: 'Favorite', value: 'favorite' },
-              ].filter(item => item.value === sortState)[0].label
-            }
-          </Text>
-          <View style={{ marginLeft: 22 }}>
-            <EcoSnapDropDownArrow />
-          </View>
-        </TouchableOpacity>
+          <TouchableOpacity
+            style={{
+              padding: 10,
+              borderRadius: 6,
+              borderWidth: 1,
+              borderColor: '#696969',
+              justifyContent: 'space-between',
+              width: '100%',
+              height: '100%',
+              flexDirection: 'row',
+              alignItems: 'center',
+            }}
+            onPress={() => handleToggleDropdown(true)}
+          >
+            <Text style={{ ...styles.subheaderText }}>
+              {
+                [
+                  { label: 'Project Name', value: 'name' },
+                  { label: 'Project Client', value: 'client' },
+                  { label: 'Project Number', value: 'number' },
+                  { label: 'Folder', value: 'folder' },
+                  { label: 'Favorite', value: 'favorite' },
+                ].filter((item) => item.value === sortState)[0].label
+              }
+            </Text>
+            <View style={{ marginLeft: 22 }}>
+              <EcoSnapDropDownArrow />
+            </View>
+          </TouchableOpacity>
         </View>
       : null}
 
@@ -818,19 +853,21 @@ const Projects = () => {
         {renderProjectPage()}
       </View>
 
-      {openDropdown ? <Picker 
-        toggler={handleToggleDropdown} 
-        set={handleSort}
-        selected={sortState}
-        name="Sorting - Projects"
-        items={[
-          { label: 'Project Name', value: 'name' },
-          { label: 'Project Client', value: 'client' },
-          { label: 'Project Number', value: 'number' },
-          { label: 'Folder', value: 'folder' },
-          { label: 'Favorite', value: 'favorite' },
-        ]} 
-      /> : null}
+      {openDropdown ?
+        <Picker
+          toggler={handleToggleDropdown}
+          set={handleSort}
+          selected={sortState}
+          name='Sorting - Projects'
+          items={[
+            { label: 'Project Name', value: 'name' },
+            { label: 'Project Client', value: 'client' },
+            { label: 'Project Number', value: 'number' },
+            { label: 'Folder', value: 'folder' },
+            { label: 'Favorite', value: 'favorite' },
+          ]}
+        />
+      : null}
     </>
   );
 };

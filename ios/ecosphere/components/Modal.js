@@ -243,9 +243,9 @@ const Modal = ({ app = 'ecosphere' }) => {
     const rowHeight = deviceHeight / 844;
     return Math.ceil(height / rowHeight);
   };
-  const ecosphereHeight = deviceHeight * .4
-  const assetsHeight = deviceHeight * .32
-  const renameHeight = deviceHeight * .3
+  const ecosphereHeight = deviceHeight * 0.4;
+  const assetsHeight = deviceHeight * 0.32;
+  const renameHeight = deviceHeight * 0.3;
 
   const names = {
     ecosphere: 'Project',
@@ -264,7 +264,17 @@ const Modal = ({ app = 'ecosphere' }) => {
       ></Pressable>
       <View
         style={{
-          ...gridArea(844, 9, [844 - getRows(editing ? renameHeight : app === "ecosphere" ? ecosphereHeight : assetsHeight), 0, 844, 9]),
+          ...gridArea(844, 9, [
+            844 -
+              getRows(
+                editing ? renameHeight
+                : app === 'ecosphere' ? ecosphereHeight
+                : assetsHeight
+              ),
+            0,
+            844,
+            9,
+          ]),
           backgroundColor: '#1E1E1E',
           borderTopLeftRadius: 24,
           borderTopRightRadius: 24,
@@ -276,88 +286,80 @@ const Modal = ({ app = 'ecosphere' }) => {
           <>
             {!editing ?
               <>
-                  <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-                    <View
-                      style={{
-                        marginTop: 28,
-                        borderBottomWidth: 1,
-                        borderBottomColor: 'rgba(204,204,204,0.6)',
-                        paddingBottom: 16,
-                      }}
-                    >
-                      <Text style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1' }}>
-                        {selected ? getProjectName() : null}
-                      </Text>
-                      <Text style={{ fontSize: 13, fontFamily: 'Poppins-Medium', color: '#cccccc', marginTop: 8 }}>
-                        {selected ? getSubtitle() : null}
-                      </Text>
+                <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+                  <View
+                    style={{
+                      marginTop: 28,
+                      borderBottomWidth: 1,
+                      borderBottomColor: 'rgba(204,204,204,0.6)',
+                      paddingBottom: 16,
+                    }}
+                  >
+                    <Text style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1' }}>
+                      {selected ? getProjectName() : null}
+                    </Text>
+                    <Text style={{ fontSize: 13, fontFamily: 'Poppins-Medium', color: '#cccccc', marginTop: 8 }}>
+                      {selected ? getSubtitle() : null}
+                    </Text>
+                  </View>
+                  <Pressable
+                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                    onPress={() => handleFavoriteProject()}
+                  >
+                    <View style={{ width: 40 }}>
+                      <EcoStarOpen
+                        fill={selected && selected.favorite === true ? '#fdcc0d' : '#1e1e1e'}
+                        stroke={selected && selected.favorite === true ? '#fdcc0d' : '#c4c4c4'}
+                      />
                     </View>
-                    <Pressable
-                      style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
-                      onPress={() => handleFavoriteProject()}
-                    >
-                      <View style={{ width: 40 }}>
-                        <EcoStarOpen
-                          fill={
-                            selected && selected.favorite === true ?
-                              '#fdcc0d'
-                            : '#1e1e1e'
-                          }
-                          stroke={
-                            selected && selected.favorite === true ?
-                              '#fdcc0d'
-                            : '#c4c4c4'
-                          }
-                        />
-                      </View>
-                      <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Favorite</Text>
-                    </Pressable>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Favorite</Text>
+                  </Pressable>
+                  <Pressable
+                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                    onPress={() => {
+                      setEditing(true);
+                      setNewName(getProjectName());
+                    }}
+                  >
+                    <View style={{ width: 40 }}>
+                      <EcoUserProfileEdit />
+                    </View>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Rename</Text>
+                  </Pressable>
+                  {app === 'ecosphere' ?
                     <Pressable
                       style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                       onPress={() => {
-                        setEditing(true);
-                        setNewName(getProjectName());
+                        setMoving(true);
                       }}
                     >
                       <View style={{ width: 40 }}>
-                        <EcoUserProfileEdit />
+                        <EcoMove />
                       </View>
-                      <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Rename</Text>
+                      <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Move</Text>
                     </Pressable>
-                    {app === 'ecosphere' ?
-                      <Pressable
-                        style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
-                        onPress={() => {
-                          setMoving(true);
-                        }}
-                      >
-                        <View style={{ width: 40 }}>
-                          <EcoMove />
-                        </View>
-                        <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Move</Text>
-                      </Pressable>
-                    : null}
-                    <Pressable
-                      style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
-                      onPress={() => {
-                        setDeleting(true);
-                      }}
-                    >
-                      <View style={{ width: 40 }}>
-                        <EcoTrashcan />
-                      </View>
-                      <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Delete</Text>
-                    </Pressable>
+                  : null}
+                  <Pressable
+                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                    onPress={() => {
+                      setDeleting(true);
+                    }}
+                  >
+                    <View style={{ width: 40 }}>
+                      <EcoTrashcan />
+                    </View>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Delete</Text>
+                  </Pressable>
 
-                    {/* <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} /> */}
-                    {/* <Button title={`Rename ${names[app]}`} onPress={() => {setEditing(true); setNewName(projects.filter(proj => proj.projectID === modalProjectID)[0].projectName)}} /> */}
-                    {/* <View className='options-modal-item'>
+                  {/* <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} /> */}
+                  {/* <Button title={`Rename ${names[app]}`} onPress={() => {setEditing(true); setNewName(projects.filter(proj => proj.projectID === modalProjectID)[0].projectName)}} /> */}
+                  {/* <View className='options-modal-item'>
                     <View>Delete Project</View>
                     <View><FaTrashAlt size={20} onClick={() => handleDeleteProject(projectID, projectAAs, projectStations, setProjects, setFiltered, orgCode, handleSelectedProject)}/></View>
                   </View> */}
-                    {/* {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
+                  {/* {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
                   <Button title={`Delete ${names[app]}`} onPress={() => {setDeleting(true)}} /> */}
-                  </View>
+                </View>
               </>
             : <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
                 <Text style={{ ...styles.headerText, marginTop: 28, marginBottom: 32 }}>Rename Project</Text>
@@ -454,15 +456,17 @@ const Modal = ({ app = 'ecosphere' }) => {
         </View>
       : null}
 
-     {moving ? <Picker
-        name='folder'
-        toggler={setMoving}
-        items={folders.map((folder) => {
-          return { label: folder, value: folder };
-        })}
-        selected={selected && selected.folder}
-        set={handleMove}
-      /> : null}
+      {moving ?
+        <Picker
+          name='folder'
+          toggler={setMoving}
+          items={folders.map((folder) => {
+            return { label: folder, value: folder };
+          })}
+          selected={selected && selected.folder}
+          set={handleMove}
+        />
+      : null}
     </KeyboardAvoidingView>
   );
 };

@@ -25,7 +25,7 @@ export function ContextProvider({ children }) {
   const [logo, setLogo] = useState('');
   const [projectName, setProjectName] = useState('');
   const [locationQueue, setLocationQueue] = useState([]);
-  const [keyboardVisible, setKeyboardVisible] = useState(false)
+  const [keyboardVisible, setKeyboardVisible] = useState(false);
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -38,18 +38,12 @@ export function ContextProvider({ children }) {
       deviceWidth = Dimensions.get('window').width;
     });
 
-    const keyboardShowListener = Keyboard.addListener( 
-      'keyboardDidShow', 
-      () => { 
-          setKeyboardVisible(true)
-      } 
-    ); 
-    const keyboardHideListener = Keyboard.addListener( 
-        'keyboardDidHide', 
-        () => { 
-            setKeyboardVisible(false)
-        } 
-    ); 
+    const keyboardShowListener = Keyboard.addListener('keyboardDidShow', () => {
+      setKeyboardVisible(true);
+    });
+    const keyboardHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardVisible(false);
+    });
     // const maxObservations = 30
     // const subscription = Location.watchPositionAsync({ accuracy: 6, distanceInterval: .1 }, (pos) => {
     //   const coords = pos.coords;

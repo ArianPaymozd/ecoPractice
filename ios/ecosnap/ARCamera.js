@@ -23,7 +23,7 @@ import center from '@turf/center';
 
 export default ARCamera = (props) => {
   const { uploadProjectID, stationData } = useGlobalState();
-  const [moved, setMoved] = useState(false)
+  const [moved, setMoved] = useState(false);
   const { deviceHeight, deviceWidth } = useUniversalState();
   const [text, setText] = useState('Initializing AR...');
   const [rotation, setRotation] = useState([0, 0, 0]);
@@ -121,7 +121,7 @@ export default ARCamera = (props) => {
   const Scene = (props) => {
     const [pos, setPos] = useState([0, 1, 2]);
     const [showCircle, setShowCircle] = useState(false);
-    const [distance, setDistance] = useState([])
+    const [distance, setDistance] = useState([]);
     const getDistance = async () => {
       const currentDeviceLat = userPos[0];
       const currentDeviceLong = userPos[1];
@@ -254,8 +254,8 @@ export default ARCamera = (props) => {
         // console.log(objFinalPosX, objFinalPosY)
         // transformGpsToAR()
         // console.log(objFinalPosX, objFinalPosY)
-        if (pos[1] === 0 && (x !== pos[0] || z !== pos[2])) setMoved(true)
-        setDistance([x, z])
+        if (pos[1] === 0 && (x !== pos[0] || z !== pos[2])) setMoved(true);
+        setDistance([x, z]);
         if (Math.abs(x) <= 5 && Math.abs(z) <= 5) {
           setShowCircle(true);
           setShowButton(true);
@@ -293,16 +293,16 @@ export default ARCamera = (props) => {
     }
     return (
       <ViroARScene ref={navigatorRef} onTrackingUpdated={onInitialized}>
-        <ViroFlexView     
-          position={[pos[0], 1, pos[2]]} 
+        <ViroFlexView
+          position={[pos[0], 1, pos[2]]}
           backgroundColor='black'
-          transformBehaviors={["billboard"]}
+          transformBehaviors={['billboard']}
           width={1}
-          height={.5}
+          height={0.5}
         >
           <ViroText
-            fontSize={24}            
-            transformBehaviors={!showCircle ? ['billboard'] : null}        
+            fontSize={24}
+            transformBehaviors={!showCircle ? ['billboard'] : null}
             text={`${Math.sqrt((distance[0] ^ 2) * (distance[1] ^ 2)).toFixed(3)}`}
           />
         </ViroFlexView>
@@ -350,15 +350,19 @@ export default ARCamera = (props) => {
               position: 'absolute',
               bottom: 50,
               right: 50,
-              backgroundColor: "black",
+              backgroundColor: 'black',
               borderRadius: 25,
               height: deviceHeight * 0.2,
               width: deviceWidth * 0.8,
-              justifyContent: "center",
-              alignItems: "center"
+              justifyContent: 'center',
+              alignItems: 'center',
             }}
           >
-            <Text style={{color: "white", textAlign: "center"}}>{moved ? "Approaching 1... Step into the polygon to enter Assisted Photo Station System and begin taking photos." : "Welcome to AR Mode! Begin by walking towards a photo station designated by a pin."}</Text>
+            <Text style={{ color: 'white', textAlign: 'center' }}>
+              {moved ?
+                'Approaching 1... Step into the polygon to enter Assisted Photo Station System and begin taking photos.'
+              : 'Welcome to AR Mode! Begin by walking towards a photo station designated by a pin.'}
+            </Text>
           </View>
         </>
       : null}

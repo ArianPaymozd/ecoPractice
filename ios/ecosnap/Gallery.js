@@ -586,7 +586,13 @@ const Gallery = () => {
         />
       : null}
       {directionDropdown ?
-        <Picker selected={dir} set={setDir} items={dirMap} toggler={setDirectionDropdown} name='Change Cardinal Direction' />
+        <Picker
+          selected={dir}
+          set={setDir}
+          items={dirMap}
+          toggler={setDirectionDropdown}
+          name='Change Cardinal Direction'
+        />
       : null}
     </>
   );

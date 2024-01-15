@@ -42,16 +42,22 @@ const PasswordReset = ({ visible, setVisible }) => {
   return (
     <>
       {!sent ?
-        <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}}>
-          <View style={{...gridArea(844, 9, [503, 0, 844, 9]), ...styles.modal}}>
+        <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}>
+          <View style={{ ...gridArea(844, 9, [503, 0, 844, 9]), ...styles.modal }}>
             <Text style={styles.headerText}>Forgot password?</Text>
-            <Text style={styles.bodyText}>Please enter the email associated with your account below to begine the recovery process</Text>
-            <TextInput placeholder='Enter email address' placeholderTextColor={'#CCCCCC'} style={styles.inputBox} value={email} onChangeText={setEmail} />
+            <Text style={styles.bodyText}>
+              Please enter the email associated with your account below to begine the recovery process
+            </Text>
+            <TextInput
+              placeholder='Enter email address'
+              placeholderTextColor={'#CCCCCC'}
+              style={styles.inputBox}
+              value={email}
+              onChangeText={setEmail}
+            />
             {/* <Button title='Cancel' onPress={() => setVisible(false)} />
             <Button title='Send' onPress={() => handleSendEmail()} /> */}
-            <View
-              style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 56 }}
-            >
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 56 }}>
               <TouchableOpacity
                 onPress={() => setVisible(false)}
                 style={{
@@ -76,13 +82,17 @@ const PasswordReset = ({ visible, setVisible }) => {
             </View>
           </View>
         </View>
-      : <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}}>
-          <View style={{ ...gridArea(844, 9, [304, 1, 540, 8]), ...styles.popup}}>
+      : <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}>
+          <View style={{ ...gridArea(844, 9, [304, 1, 540, 8]), ...styles.popup }}>
             <Text style={styles.popupHeaderText}>Reset Link Sent</Text>
-            <Text style={styles.popupBodyText}>We've sent an email to {email} with instructions on how to reset your password</Text>
+            <Text style={styles.popupBodyText}>
+              We've sent an email to {email} with instructions on how to reset your password
+            </Text>
             {/* <Button title='Return' onPress={() => setVisible(false)} /> */}
-            <View style={{flexDirection: 'row', justifyContent: 'center'}}>
-              <TouchableOpacity style={{...styles.modalButton, marginTop: 56, backgroundColor: '#76b1cc', width: 171}}>
+            <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
+              <TouchableOpacity
+                style={{ ...styles.modalButton, marginTop: 56, backgroundColor: '#76b1cc', width: 171 }}
+              >
                 <Text style={{ ...styles.buttonText }}>Return</Text>
               </TouchableOpacity>
             </View>
@@ -104,7 +114,7 @@ const styles = StyleSheet.create({
   },
   popup: {
     padding: 16,
-    backgroundColor: '#1E1E1E', 
+    backgroundColor: '#1E1E1E',
     zIndex: 2,
     borderRadius: 7,
   },
@@ -112,25 +122,25 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontFamily: 'Poppins-SemiBold',
     color: '#f1f1f1',
-    marginTop: 12
+    marginTop: 12,
   },
   popupHeaderText: {
     fontSize: 16,
     fontFamily: 'Poppins-SemiBold',
     color: '#f1f1f1',
-    marginTop: 8
+    marginTop: 8,
   },
   bodyText: {
     fontSize: 13,
     fontFamily: 'Poppins-Regular',
     color: '#CCCCCC',
-    marginTop: 16
+    marginTop: 16,
   },
   popupBodyText: {
     fontSize: 13,
     fontFamily: 'Poppins-Regular',
     color: '#CCCCCC',
-    marginTop: 16
+    marginTop: 16,
   },
   inputBox: {
     marginTop: 32,

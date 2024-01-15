@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     height: 56,
     flexDirection: 'row',
     paddingTop: 16,
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
 });
 

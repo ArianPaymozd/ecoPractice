@@ -100,7 +100,10 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
               <Button title='Submit' onPress={handleSubmit} />
             : null}
 
-            <TouchableOpacity onPress={handleButtonClick} style={{ ...styles.projectMoreBtn, justifyContent:"center" }}>
+            <TouchableOpacity
+              onPress={handleButtonClick}
+              style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
+            >
               <EcoMore />
             </TouchableOpacity>
           </View>

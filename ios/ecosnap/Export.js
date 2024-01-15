@@ -73,11 +73,12 @@ const Export = () => {
 
   const handleCheckAll = () => {
     stationData.forEach((station, idx) => {
-      filteredImages.forEach(async (image, imgIDX) => {if (image.stationID === station.stationID) await handleCheck(image.date, image.dir, idx)})
-    })
-    console.log(exports)
-  }
-
+      filteredImages.forEach(async (image, imgIDX) => {
+        if (image.stationID === station.stationID) await handleCheck(image.date, image.dir, idx);
+      });
+    });
+    console.log(exports);
+  };
 
   const getDataURL = async (link) => {
     const canvas = canvasRef.current;
@@ -776,7 +777,13 @@ const Export = () => {
                   <Text style={{ ...styles.headerText }}>Export</Text>
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <TouchableOpacity onPress={() => {print(true); setShowMainNav(false)}} style={{ marginRight: 20 }}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      print(true);
+                      setShowMainNav(false);
+                    }}
+                    style={{ marginRight: 20 }}
+                  >
                     <EcoPreview />
                   </TouchableOpacity>
                   <TouchableOpacity onPress={() => print()}>
@@ -929,7 +936,13 @@ const Export = () => {
                   style={{ flexDirection: 'row', alignItems: 'center', marginTop: 68, justifyContent: 'space-between' }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <TouchableOpacity onPress={() => {setPdfUri(""); setShowMainNav(true)}} style={{ width: 32 }}>
+                    <TouchableOpacity
+                      onPress={() => {
+                        setPdfUri('');
+                        setShowMainNav(true);
+                      }}
+                      style={{ width: 32 }}
+                    >
                       <EcoBackArrow />
                     </TouchableOpacity>
                     <Text style={{ ...styles.headerText }}>Preview</Text>

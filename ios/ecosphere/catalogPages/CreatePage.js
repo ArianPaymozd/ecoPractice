@@ -255,7 +255,7 @@ const CreatePage = () => {
       const group = sortedProjects[idx];
       const expandable = [];
       const projectHeight = listView ? 120 : 154;
-      const projectWidth = listView ? deviceWidth * .92 : deviceWidth / 2 - 28;
+      const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
       const projectVerticalMargin = listView ? 8 : 10;
       const projectTotalVerticalMargin = projectVerticalMargin * 2;
 
@@ -263,7 +263,12 @@ const CreatePage = () => {
         expandable.push(
           <View
             key={project.projectID}
-            style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth, marginHorizontal: 5 }}
+            style={{
+              marginVertical: projectVerticalMargin,
+              height: projectHeight,
+              width: projectWidth,
+              marginHorizontal: 5,
+            }}
           >
             <Project
               favorite={project.favorite}
@@ -282,7 +287,17 @@ const CreatePage = () => {
           : 'Non-Favorites'
         : group[0][sortMap[sortState]];
       result.push(
-        <View key={`${idx}label`} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <View
+          key={`${idx}label`}
+          style={{
+            paddingHorizontal: 16,
+            marginTop: 32,
+            marginBottom: 12,
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
           <Text style={{ fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1' }}>
             {sortState === 'name' ? label.toUpperCase()[0] : label}
           </Text>
@@ -298,7 +313,9 @@ const CreatePage = () => {
                 );
               }}
             >
-              <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14}}>{expantionMap[label] === true ? 'View Less' : 'View All'}</Text>
+              <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>
+                {expantionMap[label] === true ? 'View Less' : 'View All'}
+              </Text>
             </TouchableOpacity>
           : null}
         </View>
@@ -318,7 +335,10 @@ const CreatePage = () => {
             height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight,
             flexWrap: 'wrap',
             flexDirection: 'row',
-            justifyContent: expandable.length % 2 === 0 ? 'space-evenly' : listView ? 'space-evenly' : 'flex-start',
+            justifyContent:
+              expandable.length % 2 === 0 ? 'space-evenly'
+              : listView ? 'space-evenly'
+              : 'flex-start',
           }}
         >
           {expandable}
