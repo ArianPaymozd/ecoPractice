@@ -31,6 +31,7 @@ import EcoUserProfileEdit from '../assets/icons/EcoUserProfileEdit.svg';
 import EcoMove from '../assets/icons/EcoMove.svg';
 import EcoTrashcan from '../assets/icons/EcoTrashcan.svg';
 import EcoFilledStar from '../assets/icons/EcoFilledStar.svg';
+import Picker from '../../Picker';
 
 const Modal = ({ app = 'ecosphere' }) => {
   const {
@@ -91,6 +92,11 @@ const Modal = ({ app = 'ecosphere' }) => {
     setIsModalVisible(false);
     setModalProjectID('');
     setShowMainNav(true);
+    setSelected(null);
+    setDeleting(false);
+    setEditing(false);
+    setMoving(false);
+    setNewName('');
   };
 
   const handleSelectedProject = async (modalProjectID) => {
@@ -101,8 +107,8 @@ const Modal = ({ app = 'ecosphere' }) => {
     handleCloseModal();
   };
 
-  const handleMove = async () => {
-    await moveProject(modalProjectID, selectedFolder);
+  const handleMove = async (folder) => {
+    await moveProject(modalProjectID, folder);
     await fillProjects(
       setLogo,
       setProjects,
@@ -233,6 +239,14 @@ const Modal = ({ app = 'ecosphere' }) => {
     }
   };
 
+  const getRows = (height) => {
+    const rowHeight = deviceHeight / 844;
+    return Math.ceil(height / rowHeight);
+  };
+  const ecosphereHeight = deviceHeight * .4
+  const assetsHeight = deviceHeight * .32
+  const renameHeight = deviceHeight * .3
+
   const names = {
     ecosphere: 'Project',
     ecoscan: 'AA',
@@ -250,8 +264,7 @@ const Modal = ({ app = 'ecosphere' }) => {
       ></Pressable>
       <View
         style={{
-          ...gridArea(844, 9, [0, 0, 844, 9]),
-          marginTop: 496,
+          ...gridArea(844, 9, [844 - getRows(editing ? renameHeight : app === "ecosphere" ? ecosphereHeight : assetsHeight), 0, 844, 9]),
           backgroundColor: '#1E1E1E',
           borderTopLeftRadius: 24,
           borderTopRightRadius: 24,
@@ -263,7 +276,6 @@ const Modal = ({ app = 'ecosphere' }) => {
           <>
             {!editing ?
               <>
-                {!moving ?
                   <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
                     <View
                       style={{
@@ -287,12 +299,12 @@ const Modal = ({ app = 'ecosphere' }) => {
                       <View style={{ width: 40 }}>
                         <EcoStarOpen
                           fill={
-                            projects.filter((project) => project.projectID === modalProjectID)[0].favorite === true ?
+                            selected && selected.favorite === true ?
                               '#fdcc0d'
                             : '#1e1e1e'
                           }
                           stroke={
-                            projects.filter((project) => project.projectID === modalProjectID)[0].favorite === true ?
+                            selected && selected.favorite === true ?
                               '#fdcc0d'
                             : '#c4c4c4'
                           }
@@ -346,90 +358,6 @@ const Modal = ({ app = 'ecosphere' }) => {
                     {/* {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
                   <Button title={`Delete ${names[app]}`} onPress={() => {setDeleting(true)}} /> */}
                   </View>
-                : <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-                    <Button
-                      title='Back'
-                      onPress={() => {
-                        setMoving(false);
-                        setSelectedFolder('');
-                      }}
-                    />
-                    <Picker
-                      name='folder'
-                      toggler={setFolderOpen}
-                      items={folders.map((folder) => {
-                        return { label: folder, value: folder };
-                      })}
-                      set={setSelectedFolder}
-                    />
-                    {/* <ScrollView>
-                      {folders.map((folder, idx) => {
-                        return (
-                          <Button
-                            title={
-                              (
-                                selectedFolder === folder ||
-                                (projects.filter((project) => project.projectID === modalProjectID)[0].folder ===
-                                  folder) &
-                                  !selectedFolder.length
-                              ) ?
-                                `${folder} (selected)`
-                              : folder
-                            }
-                            onPress={() => setSelectedFolder(folder)}
-                            key={idx}
-                          />
-                        );
-                      })}
-                    </ScrollView> */}
-                    <View
-                      style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 36, marginTop: 56 }}
-                    >
-                      <TouchableOpacity
-                        onPress={() => {
-                          setMoving(false);
-                          setSelectedFolder('');
-                        }}
-                        style={{
-                          ...styles.modalButton,
-                          width: deviceWidth / 2 - 24,
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                        }}
-                      >
-                        <Text style={{ ...styles.buttonText }}>Cancel</Text>
-                      </TouchableOpacity>
-                      <TouchableOpacity
-                        onPress={() => {
-                          handleMove();
-                        }}
-                        style={{
-                          ...styles.modalButton,
-                          backgroundColor: '#76b1cc',
-                          flexDirection: 'row',
-                          width: deviceWidth / 2 - 24,
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                        }}
-                      >
-                        <Text style={{ ...styles.buttonText }}>Move</Text>
-                      </TouchableOpacity>
-                    </View>
-                    {/* <Button
-                      title='Cancel'
-                      onPress={() => {
-                        setMoving(false);
-                        setSelectedFolder('');
-                      }}
-                    />
-                    <Button
-                      title='Move'
-                      onPress={() => {
-                        handleMove();
-                      }}
-                    /> */}
-                  </View>
-                }
               </>
             : <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
                 <Text style={{ ...styles.headerText, marginTop: 28, marginBottom: 32 }}>Rename Project</Text>
@@ -493,7 +421,7 @@ const Modal = ({ app = 'ecosphere' }) => {
               onPress={() => setDeleting(false)}
               style={{
                 ...styles.modalButton,
-                width: deviceWidth / 2 - 24,
+                width: deviceWidth / 2 - 42,
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
@@ -508,7 +436,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                 ...styles.modalButton,
                 backgroundColor: '#cf6679',
                 flexDirection: 'row',
-                width: deviceWidth / 2 - 24,
+                width: deviceWidth / 2 - 42,
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
@@ -525,6 +453,16 @@ const Modal = ({ app = 'ecosphere' }) => {
         <Button title='Cancel' onPress={() => setDeleting(false)} /> */}
         </View>
       : null}
+
+     {moving ? <Picker
+        name='folder'
+        toggler={setMoving}
+        items={folders.map((folder) => {
+          return { label: folder, value: folder };
+        })}
+        selected={selected && selected.folder}
+        set={handleMove}
+      /> : null}
     </KeyboardAvoidingView>
   );
 };

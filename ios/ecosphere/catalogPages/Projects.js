@@ -16,6 +16,9 @@ import EcoSearch from '../assets/icons/EcoSearch.svg';
 import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
 import EcoMore from '../assets/icons/EcoMore.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
+import Picker from '../../Picker';
+import EcoSnapDropDownPin from '../../ecosnap/assets/icons/EcoSnapDropDownPin.svg';
+import EcoSnapDropDownArrow from '../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 
 const Projects = () => {
   const {
@@ -363,6 +366,11 @@ const Projects = () => {
     }
   };
 
+  const handleToggleDropdown = (status) => {
+    setOpenDropdown(status)
+    setShowMainNav(!status)
+  }
+
   const renderProjects = async (sortedProjects, sortState) => {
     let result = [];
     let expantions = {};
@@ -377,7 +385,7 @@ const Projects = () => {
       const group = sortedProjects[idx];
       const expandable = [];
       const projectHeight = listView ? 120 : 154;
-      const projectWidth = listView ? '100%' : deviceWidth / 2 - 28;
+      const projectWidth = listView ? deviceWidth * .92 : deviceWidth / 2 - 28;
       const projectVerticalMargin = listView ? 8 : 10;
       const projectTotalVerticalMargin = projectVerticalMargin * 2;
 
@@ -385,7 +393,7 @@ const Projects = () => {
         expandable.push(
           <View
             key={project.projectID}
-            style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth }}
+            style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth, marginHorizontal: 5 }}
           >
             <Project
               favorite={project.favorite}
@@ -404,12 +412,12 @@ const Projects = () => {
           : 'Non-Favorites'
         : group[0][sortMap[sortState]];
       result.push(
-        <View key={`${idx}label`} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12 }}>
+        <View key={`${idx}label`} style={{ paddingHorizontal: 16, marginTop: 32, marginBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <Text style={{ fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1' }}>
             {sortState === 'name' ? label.toUpperCase()[0] : label}
           </Text>
           {expandable.length > 10 ?
-            <Button
+            <TouchableOpacity
               onPress={() => {
                 setExpantionMap((prev) => ({
                   ...prev,
@@ -419,8 +427,9 @@ const Projects = () => {
                   expantionMap[label] ? projects : filtered.filter((project) => project[sortMap[sortState]] === label)
                 );
               }}
-              title={expantionMap[label] === true ? 'View Less' : 'View All'}
-            />
+            >
+              <Text style={{fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14}}>{expantionMap[label] === true ? 'View Less' : 'View All'}</Text>
+            </TouchableOpacity>
           : null}
         </View>
       );
@@ -439,8 +448,7 @@ const Projects = () => {
             height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight,
             flexWrap: 'wrap',
             flexDirection: 'row',
-            justifyContent: expandable.length > 1 ? 'space-evenly' : 'flex-start',
-            paddingLeft: expandable.length > 1 ? 0 : 5,
+            justifyContent: expandable.length % 2 === 0 ? 'space-evenly' : listView ? 'space-evenly' : 'flex-start',
           }}
         >
           {expandable}
@@ -573,34 +581,46 @@ const Projects = () => {
           />
         </View>
       : null}
+      {searching ?
+        <View
+          style={{ ...gridArea(844, 9, [127, 7, 138, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 10 }}
+        >
+          <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+            {!listView ?
+              <EcoRow />
+            : <EcoGrid />}
+          </TouchableOpacity>
+        </View>
+      : null}
       {/* <TextInput placeholder="Search AA" style={{borderWidth: 1}} value={aaSearch} onChangeText={handleAASearch} />
       <TextInput placeholder="Search Station" style={{borderWidth: 1}} value={stationSearch} onChangeText={handleStationSearch} /> */}
       {!searching ?
         <View style={{ ...gridArea(844, 9, [154, 1, 200, 8]), zIndex: 100 }}>
-          <DropDownPicker
-            style={{ ...styles.sortingDropdown }}
-            textStyle={{ ...styles.dropdownFont }}
-            open={openDropdown}
-            value={sortState}
-            items={[
-              { label: 'Project Name', value: 'name', containerStyle: { ...styles.dropdownExpanded } },
-              { label: 'Project Client', value: 'client', containerStyle: { ...styles.dropdownExpanded } },
-              { label: 'Project Number', value: 'number', containerStyle: { ...styles.dropdownExpanded } },
-              { label: 'Folder', value: 'folder', containerStyle: { ...styles.dropdownExpandedEnd } },
-              { label: 'Favorite', value: 'favorite', containerStyle: { ...styles.dropdownExpandedEnd } },
-            ]}
-            setOpen={setOpenDropdown}
-            // setValue={setSortState}
-            onSelectItem={(item) => handleSort(item.value)}
-            zIndex={999999}
-            theme='DARK'
-          />
+        <TouchableOpacity
+          style={{ padding: 10, borderRadius: 6, borderWidth: 1, borderColor: "#696969", justifyContent: "space-between", width: "100%", height: "100%", flexDirection: 'row', alignItems: 'center' }}
+          onPress={() => handleToggleDropdown(true)}
+        >
+          <Text style={{ ...styles.subheaderText }}>
+            {
+              [
+                { label: 'Project Name', value: 'name' },
+                { label: 'Project Client', value: 'client' },
+                { label: 'Project Number', value: 'number' },
+                { label: 'Folder', value: 'folder' },
+                { label: 'Favorite', value: 'favorite' },
+              ].filter(item => item.value === sortState)[0].label
+            }
+          </Text>
+          <View style={{ marginLeft: 22 }}>
+            <EcoSnapDropDownArrow />
+          </View>
+        </TouchableOpacity>
         </View>
       : null}
 
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
-      <View style={{ ...gridArea(844, 9, [50, 1, 844, 8]) }}>
-        <ScrollView style={{ height: deviceHeight - 300, position: 'absolute', top: !searching ? 140 : 54 }}>
+      <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, 844, 8]) }}>
+        <ScrollView style={{ height: '100%', position: 'absolute', top: !searching ? 140 : 54 }}>
           {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
           {renderedProjects}
@@ -788,14 +808,30 @@ const Projects = () => {
   };
 
   return (
-    <View style={{ ...styles.page, height: deviceHeight, width: deviceWidth, position: 'relative' }}>
-      <Modal app={selectedApp.length ? selectedApp : 'ecosphere'} />
-      {/* <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
-      <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity> */}
-      {/* {showCreatePage ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : null} */}
+    <>
+      <View style={{ ...styles.page, height: deviceHeight, width: deviceWidth, position: 'relative' }}>
+        <Modal app={selectedApp.length ? selectedApp : 'ecosphere'} />
+        {/* <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity> */}
+        {/* {showCreatePage ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : null} */}
 
-      {renderProjectPage()}
-    </View>
+        {renderProjectPage()}
+      </View>
+
+      {openDropdown ? <Picker 
+        toggler={handleToggleDropdown} 
+        set={handleSort}
+        selected={sortState}
+        name="Sorting - Projects"
+        items={[
+          { label: 'Project Name', value: 'name' },
+          { label: 'Project Client', value: 'client' },
+          { label: 'Project Number', value: 'number' },
+          { label: 'Folder', value: 'folder' },
+          { label: 'Favorite', value: 'favorite' },
+        ]} 
+      /> : null}
+    </>
   );
 };
 
@@ -811,6 +847,11 @@ const styles = StyleSheet.create({
     color: '#F1F1F1',
     fontSize: 28,
     fontFamily: 'Poppins-SemiBold',
+  },
+  subheaderText: {
+    color: '#cccccc',
+    fontFamily: 'Poppins-Medium',
+    fontSize: 13,
   },
   header2: {
     color: '#F1F1F1',

@@ -8,9 +8,11 @@ import EcoFolder from '../assets/icons/EcoFolder.svg';
 import EcoOrgGroup from '../assets/icons/EcoOrgGroup.svg';
 import EcoDataGraph from '../assets/icons/EcoDataGraph.svg';
 import EcoProfile from '../assets/icons/EcoProfile.svg';
+import { useUniversalState } from '../../Context';
 
 const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
-  const { setShowCreatePage } = useGlobalState();
+  const {setProjectID} = useUniversalState()
+  const { setShowCreatePage, setSelectedApp } = useGlobalState();
   return (
     <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
       <View style={{ ...gridArea(109, 9, [-30, 3, 30, 6]), flexDirection: 'row', justifyContent: 'center' }}>
@@ -23,7 +25,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
           title="Projects" 
           onPress={() => setOmnibarSelectionState("projects")} 
         /> */}
-        <TouchableOpacity onPress={() => setOmnibarSelectionState('projects')} style={{ alignItems: 'center' }}>
+        <TouchableOpacity onPress={() => {setOmnibarSelectionState('projects'); setProjectID(""), setSelectedApp("")}} style={{ alignItems: 'center' }}>
           <EcoFolder width={22} style={{ marginBottom: 8 }} fill={omnibarSelectionState !== 'projects' ? '#5A5A5A' : '#F1F1F1' } />
           <Text style={omnibarSelectionState !== 'projects' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
             Projects
