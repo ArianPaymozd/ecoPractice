@@ -128,7 +128,7 @@ const SubProject = (props) => {
   };
   return (
     <TouchableOpacity onPress={() => handleRedirect()}>
-      <View style={{ ...styles.project, paddingHorizontal: 16 }}>
+      <View style={{ ...styles.project, paddingLeft: 16 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           {editing ?
             <TextInput style={{ borderWidth: 1 }} value={newName} onChangeText={setNewName} />
@@ -200,10 +200,11 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   moreButtonPadding: {
-    paddingLeft: 28,
+    width: 38,
     height: 56,
     flexDirection: 'row',
-    alignItems: 'center',
+    paddingTop: 16,
+    justifyContent: 'center'
   },
 });
 

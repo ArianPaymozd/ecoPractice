@@ -90,12 +90,8 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
   };
   return (
     <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
-      <View style={{ ...styles.project, paddingHorizontal: 16 }}>
+      <View style={{ ...styles.project, paddingLeft: 16 }}>
         <View>
-          <TouchableOpacity onPress={() => handleFavoriteProject()}>
-            <View style={{ width: 10, height: 10, backgroundColor: favorite ? 'yellow' : 'white', borderWidth: 1 }} />
-          </TouchableOpacity>
-
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16 }}>
             {editing ?
               <TextInput style={{ borderWidth: 1 }} value={newName} onChangeText={setNewName} />
@@ -104,7 +100,7 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
               <Button title='Submit' onPress={handleSubmit} />
             : null}
 
-            <TouchableOpacity onPress={handleButtonClick} style={{ ...styles.projectMoreBtn }}>
+            <TouchableOpacity onPress={handleButtonClick} style={{ ...styles.projectMoreBtn, justifyContent:"center" }}>
               <EcoMore />
             </TouchableOpacity>
           </View>
