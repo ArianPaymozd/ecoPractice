@@ -24,7 +24,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
           onPress={() => setOmnibarSelectionState("projects")} 
         /> */}
         <TouchableOpacity onPress={() => setOmnibarSelectionState('projects')} style={{ alignItems: 'center' }}>
-          <EcoFolder width={22} style={{ marginBottom: 8 }} />
+          <EcoFolder width={22} style={{ marginBottom: 8 }} fill={omnibarSelectionState !== 'projects' ? '#5A5A5A' : '#F1F1F1' } />
           <Text style={omnibarSelectionState !== 'projects' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
             Projects
           </Text>
@@ -33,7 +33,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
       <View style={{ ...gridArea(844, 9, [0, 3, 844, 4]), justifyContent: 'center' }}>
         {/* <Button title="Org" onPress={() => setOmnibarSelectionState("org")} /> */}
         <TouchableOpacity onPress={() => setOmnibarSelectionState('org')} style={{ alignItems: 'center' }}>
-          <EcoOrgGroup width={27} style={{ marginBottom: 8 }} />
+          <EcoOrgGroup width={27} style={{ marginBottom: 8 }} fill={omnibarSelectionState !== 'org' ? '#5A5A5A' : '#F1F1F1' } />
           <Text style={omnibarSelectionState !== 'org' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
             Organization
           </Text>
@@ -42,7 +42,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
       <View style={{ ...gridArea(844, 9, [0, 5, 844, 6]), justifyContent: 'center' }}>
         {/* <Button title="Alerts" onPress={() => setOmnibarSelectionState("alerts")} /> */}
         <TouchableOpacity onPress={() => setOmnibarSelectionState('alerts')} style={{ alignItems: 'center' }}>
-          <EcoDataGraph width={25} style={{ marginBottom: 8 }} />
+          <EcoDataGraph width={25} style={{ marginBottom: 8 }} fill={omnibarSelectionState !== 'alerts' ? '#5A5A5A' : '#F1F1F1' } />
           <Text style={omnibarSelectionState !== 'alerts' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
             Data
           </Text>
@@ -51,7 +51,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
       <View style={{ ...gridArea(844, 9, [0, 7, 844, 8]), justifyContent: 'center' }}>
         {/* <Button title="Settings" onPress={() => setOmnibarSelectionState("settings")} /> */}
         <TouchableOpacity onPress={() => setOmnibarSelectionState('settings')} style={{ alignItems: 'center' }}>
-          <EcoProfile width={22} style={{ marginBottom: 8 }} />
+          <EcoProfile width={22} style={{ marginBottom: 8 }} fill={omnibarSelectionState !== 'settings' ? '#5A5A5A' : '#F1F1F1' } />
           <Text style={omnibarSelectionState !== 'settings' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
             Profile
           </Text>

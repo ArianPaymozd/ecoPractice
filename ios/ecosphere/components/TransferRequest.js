@@ -1,6 +1,6 @@
+import { useEffect, useState } from 'react';
 import { Button, Text, TextInput, View } from 'react-native';
 import { useGlobalState } from '../Context';
-import { useEffect, useState } from 'react';
 import { gridArea } from '../../layoutHelpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -54,17 +54,19 @@ const TransferRequest = () => {
     setHasRequest(false);
     setPageState(2);
   };
+
   if (!hasRequest) return;
 
   return (
     <>
       {!transfering ?
         <View style={{ ...modalStyle, ...gridArea(40, 9, [12, 1, 28, 8]) }}>
-          <Text>Urgent: Pending Transfer Request</Text>
+          <Text>URGENT: PENDING TRANSFER REQUEST</Text>
           <Text>
-            {Object.keys(org).length ? org.transferRequests[0].user : null} is requesting ownership of ecoAnalytics. You
-            currently have 1 week to respond. Failing to do so will result in ownership being transferred to{' '}
-            {Object.keys(org).length ? org.transferRequests[0].user : null}. Please select your response below.{' '}
+            <Text>{Object.keys(org).length ? org.transferRequests[0].user : null} is requesting ownership of ecoAnalytics.</Text>
+            <Text>You currently have 1 week to respond. Failing to do so will result in ownership being transferred to
+            {Object.keys(org).length ? org.transferRequests[0].user : null}.</Text>
+            <Text>Please select your response below.</Text>
           </Text>
           <Button title='Accept Request' onPress={() => setTransfering(true)} />
           <Button title='Deny Request' onPress={() => handleDenyRequest()} />
