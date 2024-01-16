@@ -49,6 +49,7 @@ const Settings = () => {
     setFiltered,
     setShowMainNav,
   } = useGlobalState();
+
   const {
     userEmail,
     firstName,
@@ -62,7 +63,10 @@ const Settings = () => {
     setAuthState,
     setProjectID,
     profilePicture,
+    setPopupMsgState,
+    setClearPopupState
   } = useUniversalState();
+
   const [selectedSetting, setSelectedSetting] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -87,25 +91,6 @@ const Settings = () => {
     setNewFirstName(firstName);
     setNewLastName(lastName);
   }, [firstName, lastName]);
-
-  useEffect(() => {
-    let timer1 = setTimeout(() => {
-      setProfileSuccess('');
-    }, 2000);
-    return () => {
-      clearTimeout(timer1);
-    };
-  }, [profileSuccess]);
-
-  useEffect(() => {
-    let timer1 = setTimeout(() => {
-      setPasswordMessage('');
-      setPasswordError(false);
-    }, 2000);
-    return () => {
-      clearTimeout(timer1);
-    };
-  }, [passwordMessage]);
 
   useEffect(() => {
     if (selectedSetting.length) {
@@ -171,16 +156,16 @@ const Settings = () => {
       });
       if (!newPass.ok) {
         const error = await newPass.json();
-        setPasswordError(true);
-        setPasswordMessage('An error has occured, please try again');
+        setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+        setClearPopupState(true);
       } else {
-        setPasswordError(false);
-        setPasswordMessage('Your password has been successfuly updated!');
+        setPopupMsgState({ message: 'Your password has been successfully updated!', success: true });
+        setClearPopupState(true);
       }
       setSelectedSetting('');
     } catch (err) {
-      setPasswordError(true);
-      setPasswordMessage('An error has occured, please try again');
+      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      setClearPopupState(true);
       setSelectedSetting('');
     }
   };
@@ -200,33 +185,44 @@ const Settings = () => {
   };
 
   const handleUpdateUser = async () => {
-    console.log('ASDASD');
-
     if (!newFirstName.length || !newLastName.length) {
       setChangeNameError(true);
       setchangeNameErrorMessage('Please enter a valid name.');
       return;
     }
 
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        userEmail: userEmail,
-        firstName: newFirstName,
-        lastName: newLastName,
-      }),
-    });
+    try {
+      const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          userEmail: userEmail,
+          firstName: newFirstName,
+          lastName: newLastName,
+        }),
+      });
+
+      if (!data.ok) {
+        setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+        setClearPopupState(true);
+        throw new Error('Network response was not ok');
+      }
+    } catch (error) {
+      console.log('Network response was not ok')
+    }
+    
     if (newProfilePicture) {
       const link = await editProfilePicture(userEmail, newProfilePicture);
       console.log(link);
       setProfilePicture(link);
     }
+
     const token = await getToken();
     const matchToken = await checkToken(token);
+
     setFirstName(matchToken.user.firstName);
     setLastName(matchToken.user.lastName);
     setNewProfilePicture(null);
@@ -415,7 +411,7 @@ const Settings = () => {
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={{ ...styles.blueButton, alignItems: 'center' }}
-                  onPress={() => handleUpdateUser()}
+                  onPress={() => {handleUpdateUser(); setPopupMsgState({ message: 'Your changes have been saved!', success: true }); setClearPopupState(true);}}
                 >
                   <Text style={{ ...styles.buttonText }}>Save</Text>
                 </TouchableOpacity>
@@ -608,7 +604,7 @@ const Settings = () => {
                       { ...styles.grayButton, alignItems: 'center', color: '#727272' }
                     : { ...styles.blueButton, alignItems: 'center' }
                   }
-                  onPress={() => handleUpdatePassword()}
+                  onPress={() => {handleUpdatePassword(); setPopupMsgState({ message: 'Your password has been successfully updated!', success: true }); setClearPopupState(true);}}
                 >
                   <Text style={{ ...styles.buttonText }}>Save</Text>
                 </TouchableOpacity>

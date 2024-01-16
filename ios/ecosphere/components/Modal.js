@@ -59,6 +59,7 @@ const Modal = ({ app = 'ecosphere' }) => {
     folders,
     setShowMainNav,
   } = useGlobalState();
+
   const { setProjectID, setLogo, projectID, userEmail } = useUniversalState();
   const [selected, setSelected] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -67,9 +68,11 @@ const Modal = ({ app = 'ecosphere' }) => {
   const [newName, setNewName] = useState('');
   const [folderOpen, setFolderOpen] = useState(false);
   const [selectedFolder, setSelectedFolder] = useState('');
+
   useEffect(() => {
     getOrgFolders(orgCode);
   }, []);
+
   useEffect(() => {
     switch (app) {
       case 'ecosphere':
@@ -362,7 +365,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                 </View>
               </>
             : <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-                <Text style={{ ...styles.headerText, marginTop: 28, marginBottom: 32 }}>Rename Project</Text>
+                <Text style={{ ...styles.headerText, marginTop: 28, marginBottom: 32 }}>Rename {app == 'ecosphere' ? 'Project' : 'Asset'}</Text>
                 <TextInput value={newName} style={{ ...styles.inputBox, color: '#f1f1f1' }} onChangeText={setNewName} />
                 {/* <Button title='Cancel' onPress={() => setEditing(false)} />
                 <Button title='Submit' onPress={async () => await handleSubmit()} /> */}
