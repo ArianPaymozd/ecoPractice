@@ -940,10 +940,10 @@ const Upload = () => {
     setManualDate(currentDate);
   };
   const autoPage = (
-    <View>
+    <View style={{ ...gridArea(844, 9, [180, 0, 844, 9]) }}>
       {files.length !== 8 ?
         <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-          <TouchableOpacity onPress={() => handleAutoSelect()} style={{ marginTop: 255 }}>
+          <TouchableOpacity onPress={() => handleAutoSelect()} style={{ marginTop: 100 }}>
             <View
               style={{
                 backgroundColor: 'rgba(90,90,90,0.4)',
@@ -994,7 +994,7 @@ const Upload = () => {
             </View>
           </TouchableOpacity>
         </View>
-      : <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 200, height: deviceHeight * 0.77 }}>
+      : <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 20, height: deviceHeight * 0.77 }}>
           <Text style={{ ...styles.uploadChoiceUnselect, marginBottom: 12, paddingHorizontal: 0 }}>
             {Object.keys(stationObjectRef.current)[0]}
           </Text>
@@ -1024,7 +1024,7 @@ const Upload = () => {
         start={[0, 0]}
         end={[0, 1]}
         colors={['transparent', '#222222']}
-        style={{ ...gridArea(844, 9, [736, 0, 844, 9]), borderWidth: 1, borderColor: 'white' }}
+        style={{ ...gridArea(844, 9, [736, 0, 844, 9]) }}
         >
           <View style={{...gridArea(844, 9, [0, 1, 844, 8]),  flexDirection: 'row', paddingTop: 40, paddingBottom: 20,justifyContent: 'space-between'}}>
             <TouchableOpacity
@@ -1251,83 +1251,74 @@ const Upload = () => {
           {uploadProjectID.length ?
             <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
               <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    marginTop: 75,
-                    paddingBottom: 20,
-                    borderColor: '#rgba(204,204,204,0.6)',
-                    borderBottomWidth: 1,
-                    alignItems: 'center',
-                  }}
-                >
-                  <TouchableOpacity
-                    style={{ width: 30 }}
-                    onPress={() => {
-                      setUploadState('');
-                      clearPhotos();
-                      setUploadProjectID('');
-                      setShowMainNav(true);
+                <View>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      marginTop: 75,
+                      paddingBottom: 20,
+                      borderColor: '#rgba(204,204,204,0.6)',
+                      borderBottomWidth: 1,
+                      alignItems: 'center',
                     }}
                   >
-                    <EcoBackArrow />
-                  </TouchableOpacity>
-                  <Text style={{ fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>
-                    {stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
-                  </Text>
+                    <TouchableOpacity
+                      style={{ width: 30 }}
+                      onPress={() => {
+                        setUploadState('');
+                        clearPhotos();
+                        setUploadProjectID('');
+                        setShowMainNav(true);
+                      }}
+                    >
+                      <EcoBackArrow />
+                    </TouchableOpacity>
+                    <Text style={{ fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>
+                      {stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
+                    </Text>
+                  </View>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24 }}>
+                    <TouchableOpacity
+                      onPress={() => {
+                        setUploadState('camera');
+                        if (uploadState !== 'camera') clearPhotos();
+                        stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ?
+                          setCameraState('ar')
+                        : setCameraState('pam');
+                      }}
+                    >
+                      <View style={uploadState === 'camera' ? styles.uploadChoiceLine : null}>
+                        <Text style={uploadState === 'camera' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
+                          Camera
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => {
+                        setUploadState('auto');
+                        if (uploadState !== 'auto') clearPhotos();
+                      }}
+                    >
+                      <View style={uploadState === 'auto' ? styles.uploadChoiceLine : null}>
+                        <Text style={uploadState === 'auto' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
+                          Auto
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => {
+                        setUploadState('manual');
+                        if (uploadState !== 'manual') clearPhotos();
+                      }}
+                    >
+                      <View style={uploadState === 'manual' ? styles.uploadChoiceLine : null}>
+                        <Text style={uploadState === 'manual' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
+                          Manual
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                  </View>
                 </View>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24 }}>
-                  <TouchableOpacity
-                    onPress={() => {
-                      setUploadState('camera');
-                      if (uploadState !== 'camera') clearPhotos();
-                      stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ?
-                        setCameraState('ar')
-                      : setCameraState('pam');
-                    }}
-                  >
-                    <View style={uploadState === 'camera' ? styles.uploadChoiceLine : null}>
-                      <Text style={uploadState === 'camera' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
-                        Camera
-                      </Text>
-                    </View>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    onPress={() => {
-                      setUploadState('auto');
-                      if (uploadState !== 'auto') clearPhotos();
-                    }}
-                  >
-                    <View style={uploadState === 'auto' ? styles.uploadChoiceLine : null}>
-                      <Text style={uploadState === 'auto' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
-                        Auto
-                      </Text>
-                    </View>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    onPress={() => {
-                      setUploadState('manual');
-                      if (uploadState !== 'manual') clearPhotos();
-                    }}
-                  >
-                    <View style={uploadState === 'manual' ? styles.uploadChoiceLine : null}>
-                      <Text style={uploadState === 'manual' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
-                        Manual
-                      </Text>
-                    </View>
-                  </TouchableOpacity>
-                </View>
-                {/* {!uploadState.length ? <View style={{flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24}}>
-            <Pressable onPress={() => setUploadState("camera")}>
-              <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Camera</Text>
-            </Pressable>
-            <Pressable onPress={() => setUploadState("auto")}>
-              <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Auto</Text>
-            </Pressable>
-            <Pressable onPress={() => setUploadState("manual")}>
-              <Text style={{color: '#CCCCCC', fontFamily: 'Poppins', fontSize: 16}}>Manual</Text>
-            </Pressable>
-          </View> : null} */}
                 {clearing ?
                   <View style={{ ...gridArea(844, 9, [400, 1, 444, 8]), zIndex: 100 }}>
                     <Text>
