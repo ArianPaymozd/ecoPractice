@@ -18,6 +18,7 @@ import { gridArea } from './layoutHelpers';
 import { useUniversalState } from '../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as ImagePicker from 'expo-image-picker';
+import { LinearGradient } from 'expo-linear-gradient';
 
 import EcoLeave from './assets/icons/EcoLeave.svg';
 import EcoSnapDropDownPin from './assets/icons/EcoSnapDropDownPin.svg';
@@ -27,6 +28,7 @@ import EcoEmptyCloud from './assets/icons/EcoEmptyCloud.svg';
 import EcoSnapDropDownArrow from './assets/icons/EcoSnapDropDownArrow.svg';
 
 import Picker from '../Picker';
+
 
 const Gallery = () => {
   const [dir, setDir] = useState('N');
@@ -537,8 +539,16 @@ const Gallery = () => {
               </Pressable>
             </ScrollView>
           }
-          {editing ?
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 40 }}>
+        </View>
+      </KeyboardAvoidingView>
+      {editing ?
+          <LinearGradient
+            start={[0, 0]}
+            end={[0, 1]}
+            colors={['transparent', '#222222']}
+            style={{ ...gridArea(844, 9, [736, 0, 844, 9]) }}
+            >
+            <View style={{flexDirection: 'row', justifyContent: 'space-between', ...gridArea(844, 9, [0, 1, 844, 8]), paddingTop: 20, paddingBottom: 40}}>
               <TouchableOpacity
                 style={{
                   ...styles.grayButton,
@@ -562,12 +572,11 @@ const Gallery = () => {
               >
                 <Text style={{ ...styles.buttonText, color: madeEdits() ? '#f1f1f1' : '#818181' }}>Save</Text>
               </TouchableOpacity>
-              {/* // <Button title="Save" onPress={() => handleSave()} />
-                        // <Button title='Cancel' onPress={() => stopEditing()} /> */}
             </View>
+            {/* // <Button title="Save" onPress={() => handleSave()} />
+                      // <Button title='Cancel' onPress={() => stopEditing()} /> */}
+          </LinearGradient>
           : null}
-        </View>
-      </KeyboardAvoidingView>
       {dropdown1 ?
         <Picker selected={date1} set={setDate1} items={dateDropdown} toggler={setDropdown1} name='Change Date' />
       : null}
