@@ -623,20 +623,20 @@ const Projects = () => {
         <View style={{ ...gridArea(844, 9, [154, 1, 200, 8]), zIndex: 100 }}>
           <TouchableOpacity
             style={{
-              padding: 10,
+              paddingHorizontal: 16,
+              paddingVertical: 10,
               borderRadius: 6,
               borderWidth: 1,
               borderColor: '#696969',
               backgroundColor: "black",
               justifyContent: 'space-between',
-              width: '100%',
-              height: '100%',
               flexDirection: 'row',
               alignItems: 'center',
+              backgroundColor:'#0d0d0d'
             }}
             onPress={() => handleToggleDropdown(true)}
           >
-            <Text style={{ ...styles.subheaderText }}>
+            <Text style={{ color: '#f1f1f1', fontSize: 13, fontFamily: 'Poppins-Regular' }}>
               {
                 [
                   { label: 'Project Name', value: 'name' },
