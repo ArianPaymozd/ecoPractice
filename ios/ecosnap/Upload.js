@@ -26,6 +26,7 @@ import * as Location from 'expo-location';
 import { gridArea } from '../layoutHelpers';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import ARCamera from './ARCamera';
+import { LinearGradient } from 'expo-linear-gradient';
 
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoManualDateEdit from './assets/icons/EcoManualDateEdit.svg';
@@ -1016,43 +1017,42 @@ const Upload = () => {
           </ScrollView>
           {/* {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
           {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null} */}
-          {files.length === 8 ?
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                backgroundColor: '#222222',
-                zIndex: 40,
-                marginBottom: 40,
-              }}
-            >
-              <TouchableOpacity
-                style={{
-                  ...styles.grayButton,
-                  width: deviceWidth / 2 - 24,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-                onPress={() => setClearing(true)}
-              >
-                <Text style={{ ...styles.buttonText }}>Clear All</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={{
-                  ...styles.grayButton,
-                  backgroundColor: '#76b1cc',
-                  width: deviceWidth / 2 - 24,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-                onPress={() => handleImages()}
-              >
-                <Text style={{ ...styles.buttonText, color: '#f1f1f1' }}>Upload</Text>
-              </TouchableOpacity>
-            </View>
-          : null}
         </View>
       }
+      {files.length === 8 ?
+        <LinearGradient
+        start={[0, 0]}
+        end={[0, 1]}
+        colors={['transparent', '#222222']}
+        style={{ ...gridArea(844, 9, [736, 0, 844, 9]), borderWidth: 1, borderColor: 'white' }}
+        >
+          <View style={{...gridArea(844, 9, [0, 1, 844, 8]),  flexDirection: 'row', paddingTop: 40, paddingBottom: 20,justifyContent: 'space-between'}}>
+            <TouchableOpacity
+              style={{
+                ...styles.grayButton,
+                width: deviceWidth / 2 - 24,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+              onPress={() => setClearing(true)}
+            >
+              <Text style={{ ...styles.buttonText }}>Clear All</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                ...styles.grayButton,
+                backgroundColor: '#76b1cc',
+                width: deviceWidth / 2 - 24,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+              onPress={() => handleImages()}
+            >
+              <Text style={{ ...styles.buttonText, color: '#f1f1f1' }}>Upload</Text>
+            </TouchableOpacity>
+            </View>
+        </LinearGradient>
+      : null}
     </View>
   );
 
