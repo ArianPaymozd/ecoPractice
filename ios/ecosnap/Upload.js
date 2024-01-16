@@ -939,6 +939,7 @@ const Upload = () => {
     const currentDate = selectedDate;
     setManualDate(currentDate);
   };
+
   const autoPage = (
     <View style={{ ...gridArea(844, 9, [180, 0, 844, 9]) }}>
       {files.length !== 8 ?
@@ -1021,12 +1022,12 @@ const Upload = () => {
       }
       {files.length === 8 ?
         <LinearGradient
-        start={[0, 0]}
-        end={[0, 1]}
-        colors={['transparent', '#222222']}
-        style={{ ...gridArea(844, 9, [736, 0, 844, 9])}}
+          start={[0, 0]}
+          end={[0, 1]}
+          colors={['transparent', '#222222']}
+          style={{ ...gridArea(844, 9, [736, 0, 844, 9]) }}
         >
-          <View style={{...gridArea(844, 9, [0, 1, 844, 8]),  flexDirection: 'row', justifyContent: 'space-between'}}>
+          <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), flexDirection: 'row', justifyContent: 'space-between' }}>
             <TouchableOpacity
               style={{
                 ...styles.grayButton,
@@ -1050,15 +1051,15 @@ const Upload = () => {
             >
               <Text style={{ ...styles.buttonText, color: '#f1f1f1' }}>Upload</Text>
             </TouchableOpacity>
-            </View>
+          </View>
         </LinearGradient>
       : null}
     </View>
   );
 
   const manualPage = (
-    <View>
-      <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 207, height: deviceHeight * 0.74 }}>
+    <View style={{ ...gridArea(844, 9, [180, 0, 844, 9]) }}>
+      <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 50, height: deviceHeight * 0.74 }}>
         <TouchableOpacity
           style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 20, alignSelf: 'flex-start' }}
           onPress={() => setShowDatePicker(true)}
@@ -1118,40 +1119,49 @@ const Upload = () => {
         </ScrollView>
       </View>
 
-      {files.length == true ?
-         <LinearGradient
-         start={[0, 0]}
-         end={[0, 1]}
-         colors={['transparent', '#222222']}
-         style={{ ...gridArea(844, 9, [736, 0, 844, 9])}}
-         >
-           <View style={{...gridArea(844, 9, [0, 1, 844, 8]),  flexDirection: 'row', justifyContent: 'space-between', marginTop: 20}}>
-            <TouchableOpacity
+      <>
+        {files.length == true ?
+          <LinearGradient
+            start={[0, 0]}
+            end={[0, 1]}
+            colors={['transparent', '#222222']}
+            style={{ ...gridArea(844, 9, [736, 0, 844, 9])}}
+          >
+            <View
               style={{
-                ...styles.grayButton,
-                width: deviceWidth / 2 - 24,
-                alignItems: 'center',
-                justifyContent: 'center',
+                ...gridArea(844, 9, [0, 1, 844, 8]),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginTop: 20,
               }}
-              onPress={() => setClearing(true)}
             >
-              <Text style={{ ...styles.buttonText }}>Clear All</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={{
-                ...styles.grayButton,
-                backgroundColor: '#98c93c',
-                width: deviceWidth / 2 - 24,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              onPress={() => handleManualUpload()}
-            >
-              <Text style={{ ...styles.buttonText, color: '#f1f1f1' }}>Upload</Text>
-            </TouchableOpacity>
-          </View>
+              <TouchableOpacity
+                style={{
+                  ...styles.grayButton,
+                  width: deviceWidth / 2 - 24,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+                onPress={() => setClearing(true)}
+              >
+                <Text style={{ ...styles.buttonText }}>Clear All</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={{
+                  ...styles.grayButton,
+                  backgroundColor: '#98c93c',
+                  width: deviceWidth / 2 - 24,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+                onPress={() => handleManualUpload()}
+              >
+                <Text style={{ ...styles.buttonText, color: '#f1f1f1' }}>Upload</Text>
+              </TouchableOpacity>
+            </View>
           </LinearGradient>
         : null}
+      </>
 
       {showDatePicker ?
         <View style={{ marginTop: 400, zIndex: 1000, ...styles.datePicker, height: deviceHeight }}>
@@ -1288,7 +1298,9 @@ const Upload = () => {
                       }}
                     >
                       <View style={uploadState === 'camera' ? styles.uploadChoiceLine : null}>
-                        <Text style={uploadState === 'camera' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
+                        <Text
+                          style={uploadState === 'camera' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}
+                        >
                           Camera
                         </Text>
                       </View>
@@ -1312,7 +1324,9 @@ const Upload = () => {
                       }}
                     >
                       <View style={uploadState === 'manual' ? styles.uploadChoiceLine : null}>
-                        <Text style={uploadState === 'manual' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
+                        <Text
+                          style={uploadState === 'manual' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}
+                        >
                           Manual
                         </Text>
                       </View>
