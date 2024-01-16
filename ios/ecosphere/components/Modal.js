@@ -298,10 +298,22 @@ const Modal = ({ app = 'ecosphere' }) => {
                       paddingBottom: 16,
                     }}
                   >
-                    <Text numberOfLines={1} style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: 358 }}>
+                    <Text
+                      numberOfLines={1}
+                      style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: 358 }}
+                    >
                       {selected ? getProjectName() : null}
                     </Text>
-                    <Text numberOfLines={1} style={{ fontSize: 13, fontFamily: 'Poppins-Medium', color: '#cccccc', marginTop: 8, maxWidth: 358 }}>
+                    <Text
+                      numberOfLines={1}
+                      style={{
+                        fontSize: 13,
+                        fontFamily: 'Poppins-Medium',
+                        color: '#cccccc',
+                        marginTop: 8,
+                        maxWidth: 358,
+                      }}
+                    >
                       {selected ? getSubtitle() : null}
                     </Text>
                   </View>
@@ -365,7 +377,9 @@ const Modal = ({ app = 'ecosphere' }) => {
                 </View>
               </>
             : <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-                <Text style={{ ...styles.headerText, marginTop: 28, marginBottom: 32 }}>Rename {app == 'ecosphere' ? 'Project' : 'Asset'}</Text>
+                <Text style={{ ...styles.headerText, marginTop: 28, marginBottom: 32 }}>
+                  Rename {app == 'ecosphere' ? 'Project' : 'Asset'}
+                </Text>
                 <TextInput value={newName} style={{ ...styles.inputBox, color: '#f1f1f1' }} onChangeText={setNewName} />
                 {/* <Button title='Cancel' onPress={() => setEditing(false)} />
                 <Button title='Submit' onPress={async () => await handleSubmit()} /> */}

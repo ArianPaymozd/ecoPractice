@@ -84,7 +84,7 @@ export function ContextProvider({ children }) {
         locationQueue,
         keyboardVisible,
         popupMsgState,
-        clearPopupState, 
+        clearPopupState,
         setClearPopupState,
         setPopupMsgState,
         setKeyboardVisible,

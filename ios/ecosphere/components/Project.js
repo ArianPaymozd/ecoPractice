@@ -95,7 +95,10 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16 }}>
             {editing ?
               <TextInput style={{ borderWidth: 1 }} value={newName} onChangeText={setNewName} />
-            : <Text numberOfLines={2} style={{ ...styles.projectNameText }}>{projectName}</Text>}
+            : <Text numberOfLines={2} style={{ ...styles.projectNameText }}>
+                {projectName}
+              </Text>
+            }
             {editing ?
               <Button title='Submit' onPress={handleSubmit} />
             : null}
@@ -141,7 +144,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-SemiBold',
     fontSize: 14,
     color: '#f1f1f1',
-    width: "90%"
+    width: '90%',
   },
   projectClientText: {
     fontFamily: 'Poppins-Medium',

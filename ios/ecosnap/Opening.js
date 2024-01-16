@@ -76,14 +76,15 @@ const Opening = (props) => {
           }}
           style={{ alignItems: 'center' }}
         >
-          <LinearGradient 
-            colors={['#3886c7', '#88b934']} 
-            start={[0.25, 0]} 
+          <LinearGradient
+            colors={['#3886c7', '#88b934']}
+            start={[0.25, 0]}
             end={[1, 0]}
-            style={{...styles.cameraButton, alignItems: 'center', justifyContent: 'center' }}>
-              <View>
-                  <EcoCamUpload />
-              </View>
+            style={{ ...styles.cameraButton, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <View>
+              <EcoCamUpload />
+            </View>
           </LinearGradient>
           <Text style={{ ...styles.buttonText }}>Camera</Text>
         </TouchableOpacity>

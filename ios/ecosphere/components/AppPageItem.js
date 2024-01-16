@@ -6,54 +6,59 @@ import EcoAddAsset from '../assets/icons/EcoAddAsset.svg';
 import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 import LockedApp from './LockedApp';
 
-const AppPageItem = ({app, sort, appColor, appName, assetObj, showPlus = true, locked = false}) => {
+const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, locked = false }) => {
   const { filteredAAs, setShowCreatePage, setShowAddAssetState, setSelectedApp, deviceWidth, setPopulateCreatePage } =
     useGlobalState();
 
   return (
-    <>{!locked ? <View>
-      <TouchableOpacity
-        onPress={() => {
-          setSelectedApp(app);
-          if (sort) sort('date');
-        }}
-      >
-        <View
-          style={{
-            backgroundColor: appColor,
-            borderRadius: 8,
-            height: 118,
-            width: deviceWidth / 2 - 28,
-            padding: 16,
-          }}
-        >
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Text style={{ ...styles.appName }}>{appName}</Text>
-            <TouchableOpacity
-              onPress={() => {
-                setPopulateCreatePage(true);
-                setShowCreatePage(true);
-                setShowAddAssetState(app);
+    <>
+      {!locked ?
+        <View>
+          <TouchableOpacity
+            onPress={() => {
+              setSelectedApp(app);
+              if (sort) sort('date');
+            }}
+          >
+            <View
+              style={{
+                backgroundColor: appColor,
+                borderRadius: 8,
+                height: 118,
+                width: deviceWidth / 2 - 28,
+                padding: 16,
               }}
-              style={{ zIndex: 5 }}
             >
-              {showPlus 
-              ? <View style={{ ...styles.addAssetButton }}>
-                <EcoAddAsset />
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Text style={{ ...styles.appName }}>{appName}</Text>
+                <TouchableOpacity
+                  onPress={() => {
+                    setPopulateCreatePage(true);
+                    setShowCreatePage(true);
+                    setShowAddAssetState(app);
+                  }}
+                  style={{ zIndex: 5 }}
+                >
+                  {showPlus ?
+                    <View style={{ ...styles.addAssetButton }}>
+                      <EcoAddAsset />
+                    </View>
+                  : null}
+                </TouchableOpacity>
               </View>
-              : null}
-            </TouchableOpacity>
-          </View>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 38 }}>
-            <Text>
-              Assets: <Text style={{ fontFamily: 'Poppins-Bold' }}>{assetObj.length}</Text>
-            </Text>
-            <EcoAppPageArrow />
-          </View>
+              <View
+                style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 38 }}
+              >
+                <Text>
+                  Assets: <Text style={{ fontFamily: 'Poppins-Bold' }}>{assetObj.length}</Text>
+                </Text>
+                <EcoAppPageArrow />
+              </View>
+            </View>
+          </TouchableOpacity>
         </View>
-      </TouchableOpacity>
-    </View> 
-    : <LockedApp app={appName} color={appColor} />}</>
+      : <LockedApp app={appName} color={appColor} />}
+    </>
   );
 };
 

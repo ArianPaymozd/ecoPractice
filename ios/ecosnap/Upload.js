@@ -1021,12 +1021,20 @@ const Upload = () => {
       }
       {files.length === 8 ?
         <LinearGradient
-        start={[0, 0]}
-        end={[0, 1]}
-        colors={['transparent', '#222222']}
-        style={{ ...gridArea(844, 9, [700, 0, 844, 9]), borderWidth: 1, borderColor: 'white'}}
+          start={[0, 0]}
+          end={[0, 1]}
+          colors={['transparent', '#222222']}
+          style={{ ...gridArea(844, 9, [700, 0, 844, 9]), borderWidth: 1, borderColor: 'white' }}
         >
-          <View style={{...gridArea(844, 9, [0, 1, 844, 8]),  flexDirection: 'row', borderWidth: 1, borderColor: 'white', justifyContent: 'space-between'}}>
+          <View
+            style={{
+              ...gridArea(844, 9, [0, 1, 844, 8]),
+              flexDirection: 'row',
+              borderWidth: 1,
+              borderColor: 'white',
+              justifyContent: 'space-between',
+            }}
+          >
             <TouchableOpacity
               style={{
                 ...styles.grayButton,
@@ -1050,7 +1058,7 @@ const Upload = () => {
             >
               <Text style={{ ...styles.buttonText, color: '#f1f1f1' }}>Upload</Text>
             </TouchableOpacity>
-            </View>
+          </View>
         </LinearGradient>
       : null}
     </View>
@@ -1288,7 +1296,9 @@ const Upload = () => {
                       }}
                     >
                       <View style={uploadState === 'camera' ? styles.uploadChoiceLine : null}>
-                        <Text style={uploadState === 'camera' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
+                        <Text
+                          style={uploadState === 'camera' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}
+                        >
                           Camera
                         </Text>
                       </View>
@@ -1312,7 +1322,9 @@ const Upload = () => {
                       }}
                     >
                       <View style={uploadState === 'manual' ? styles.uploadChoiceLine : null}>
-                        <Text style={uploadState === 'manual' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
+                        <Text
+                          style={uploadState === 'manual' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}
+                        >
                           Manual
                         </Text>
                       </View>

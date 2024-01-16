@@ -129,7 +129,9 @@ const OrgSettings = () => {
             <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Text style={{ color: '#cccccc', fontSize: 14, fontFamily: 'Poppins-SemiBold' }}></Text>
               <View style={{ marginLeft: 10, flexDirection: 'row', alignItems: 'center' }}>
-                <Text style={{...styles.subText, marginRight: 5, maxWidth: 166}} numberOfLines={1}>{org.orgName}</Text>
+                <Text style={{ ...styles.subText, marginRight: 5, maxWidth: 166 }} numberOfLines={1}>
+                  {org.orgName}
+                </Text>
                 <EcoDropDownArrow />
               </View>
             </TouchableOpacity>

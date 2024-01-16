@@ -53,7 +53,7 @@ const CreatePage = () => {
     setPopulateCreatePage,
     folders,
     filteredAAs,
-    filteredStations
+    filteredStations,
   } = useGlobalState();
   const { projectID, setProjectID, setBuffering } = useUniversalState();
   const [newName, setNewName] = useState('');
@@ -266,7 +266,10 @@ const CreatePage = () => {
       group.forEach((project, idx) => {
         expandable.push(
           <TouchableOpacity
-            onPress={() => {setSelectedProjectID(project.projectID); console.log("SADASDADAD")}}
+            onPress={() => {
+              setSelectedProjectID(project.projectID);
+              console.log('SADASDADAD');
+            }}
             key={project.projectID}
             style={{
               marginVertical: projectVerticalMargin,
@@ -275,14 +278,15 @@ const CreatePage = () => {
               marginHorizontal: 5,
             }}
           >
-            <View style={{position: "relative", zIndex: -1, pointerEvents: "none"}}>
-            <Project
-              favorite={project.favorite}
-              projObj={project}
-              key={idx}
-              projectName={project.projectName}
-              projectID={project.projectID}
-            /></View>
+            <View style={{ position: 'relative', zIndex: -1, pointerEvents: 'none' }}>
+              <Project
+                favorite={project.favorite}
+                projObj={project}
+                key={idx}
+                projectName={project.projectName}
+                projectID={project.projectID}
+              />
+            </View>
           </TouchableOpacity>
         );
       });
@@ -304,7 +308,15 @@ const CreatePage = () => {
             alignItems: 'center',
           }}
         >
-          <Text numberOfLines={1} style={{ fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1', maxWidth: expandable.length > 10 ? 265 : 358 }}>
+          <Text
+            numberOfLines={1}
+            style={{
+              fontFamily: 'Poppins-Semibold',
+              fontSize: 16,
+              color: '#f1f1f1',
+              maxWidth: expandable.length > 10 ? 265 : 358,
+            }}
+          >
             {sortState === 'name' ? label.toUpperCase()[0] : label}
           </Text>
           {expandable.length > 10 ?
@@ -649,11 +661,11 @@ const CreatePage = () => {
 
       {selectedProjectID && selectingAsset && !showAddAssetState.length ?
         <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 32, marginLeft: "4%" }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 32, marginLeft: '4%' }}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <TouchableOpacity
                 onPress={() => {
-                  setSelectedProjectID("")
+                  setSelectedProjectID('');
                 }}
               >
                 <EcoBack />
@@ -663,24 +675,32 @@ const CreatePage = () => {
             </View>
           </View>
 
-        <Text style={{ ...styles.subtitle, marginTop: 8, marginLeft: 33 + deviceWidth * .04 }}>
-          Select an app to add an asset to.
-        </Text>
-        <View style={{ ...gridArea(844, 9, [130, 1, 240, 8]), flexDirection: 'row', justifyContent: 'space-between' }}>
-          <AppPageItem showPlus={false} app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
-          <AppPageItem showPlus={false} app='ecosnap' appName='ecoSnap' assetObj={filteredStations} appColor='#BFACE4' />
+          <Text style={{ ...styles.subtitle, marginTop: 8, marginLeft: 33 + deviceWidth * 0.04 }}>
+            Select an app to add an asset to.
+          </Text>
+          <View
+            style={{ ...gridArea(844, 9, [130, 1, 240, 8]), flexDirection: 'row', justifyContent: 'space-between' }}
+          >
+            <AppPageItem showPlus={false} app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
+            <AppPageItem
+              showPlus={false}
+              app='ecosnap'
+              appName='ecoSnap'
+              assetObj={filteredStations}
+              appColor='#BFACE4'
+            />
+          </View>
+          <View
+            style={{
+              ...gridArea(844, 9, [250, 1, 473, 8]),
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              marginTop: 24,
+            }}
+          >
+            <AppPageItem showPlus={false} app='ecodocs' appName='ecoDocs' assetObj={filteredAAs} appColor='#DCC38C' />
+          </View>
         </View>
-        <View
-          style={{
-            ...gridArea(844, 9, [250, 1, 473, 8]),
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            marginTop: 24,
-          }}
-        >
-          <AppPageItem showPlus={false} app='ecodocs' appName='ecoDocs' assetObj={filteredAAs} appColor='#DCC38C' />
-        </View>
-      </View>
       : null}
       {selectedProjectID.length && showAddAssetState.length ?
         <>

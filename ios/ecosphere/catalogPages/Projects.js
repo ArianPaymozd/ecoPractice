@@ -428,7 +428,15 @@ const Projects = () => {
             alignItems: 'center',
           }}
         >
-          <Text numberOfLines={1} style={{ fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1', maxWidth: expandable.length > 10 ? 265 : 358 }}>
+          <Text
+            numberOfLines={1}
+            style={{
+              fontFamily: 'Poppins-Semibold',
+              fontSize: 16,
+              color: '#f1f1f1',
+              maxWidth: expandable.length > 10 ? 265 : 358,
+            }}
+          >
             {sortState === 'name' ? label.toUpperCase()[0] : label}
           </Text>
           {expandable.length > 10 ?
@@ -628,11 +636,11 @@ const Projects = () => {
               borderRadius: 6,
               borderWidth: 1,
               borderColor: '#696969',
-              backgroundColor: "black",
+              backgroundColor: 'black',
               justifyContent: 'space-between',
               flexDirection: 'row',
               alignItems: 'center',
-              backgroundColor:'#0d0d0d'
+              backgroundColor: '#0d0d0d',
             }}
             onPress={() => handleToggleDropdown(true)}
           >

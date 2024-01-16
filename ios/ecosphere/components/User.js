@@ -80,7 +80,9 @@ const User = () => {
         <Text numberOfLines={1} style={{ ...styles.nameStyle, maxWidth: 152 }}>
           {firstName} {lastName}
         </Text>
-        <Text numberOfLines={1} style={{ ...styles.emailStyle, marginTop: 21, maxWidth: 152 }}>{userEmail}</Text>
+        <Text numberOfLines={1} style={{ ...styles.emailStyle, marginTop: 21, maxWidth: 152 }}>
+          {userEmail}
+        </Text>
         <Text numberOfLines={1} style={{ ...styles.organizationStyle, marginTop: 4, maxWidth: 152 }}>
           {orgs.filter((org) => org.orgCode === orgCode)[0].orgName}
         </Text>

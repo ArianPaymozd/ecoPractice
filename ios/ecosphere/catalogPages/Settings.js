@@ -64,7 +64,7 @@ const Settings = () => {
     setProjectID,
     profilePicture,
     setPopupMsgState,
-    setClearPopupState
+    setClearPopupState,
   } = useUniversalState();
 
   const [selectedSetting, setSelectedSetting] = useState('');
@@ -211,9 +211,9 @@ const Settings = () => {
         throw new Error('Network response was not ok');
       }
     } catch (error) {
-      console.log('Network response was not ok')
+      console.log('Network response was not ok');
     }
-    
+
     if (newProfilePicture) {
       const link = await editProfilePicture(userEmail, newProfilePicture);
       console.log(link);
@@ -411,7 +411,11 @@ const Settings = () => {
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={{ ...styles.blueButton, alignItems: 'center' }}
-                  onPress={() => {handleUpdateUser(); setPopupMsgState({ message: 'Your changes have been saved!', success: true }); setClearPopupState(true);}}
+                  onPress={() => {
+                    handleUpdateUser();
+                    setPopupMsgState({ message: 'Your changes have been saved!', success: true });
+                    setClearPopupState(true);
+                  }}
                 >
                   <Text style={{ ...styles.buttonText }}>Save</Text>
                 </TouchableOpacity>
@@ -604,7 +608,11 @@ const Settings = () => {
                       { ...styles.grayButton, alignItems: 'center', color: '#727272' }
                     : { ...styles.blueButton, alignItems: 'center' }
                   }
-                  onPress={() => {handleUpdatePassword(); setPopupMsgState({ message: 'Your password has been successfully updated!', success: true }); setClearPopupState(true);}}
+                  onPress={() => {
+                    handleUpdatePassword();
+                    setPopupMsgState({ message: 'Your password has been successfully updated!', success: true });
+                    setClearPopupState(true);
+                  }}
                 >
                   <Text style={{ ...styles.buttonText }}>Save</Text>
                 </TouchableOpacity>
