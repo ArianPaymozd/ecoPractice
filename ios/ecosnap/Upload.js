@@ -1024,9 +1024,9 @@ const Upload = () => {
         start={[0, 0]}
         end={[0, 1]}
         colors={['transparent', '#222222']}
-        style={{ ...gridArea(844, 9, [736, 0, 844, 9]) }}
+        style={{ ...gridArea(844, 9, [700, 0, 844, 9]), borderWidth: 1, borderColor: 'white'}}
         >
-          <View style={{...gridArea(844, 9, [0, 1, 844, 8]),  flexDirection: 'row', paddingTop: 40, paddingBottom: 20,justifyContent: 'space-between'}}>
+          <View style={{...gridArea(844, 9, [0, 1, 844, 8]),  flexDirection: 'row', borderWidth: 1, borderColor: 'white', justifyContent: 'space-between'}}>
             <TouchableOpacity
               style={{
                 ...styles.grayButton,
