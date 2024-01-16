@@ -295,10 +295,10 @@ const Modal = ({ app = 'ecosphere' }) => {
                       paddingBottom: 16,
                     }}
                   >
-                    <Text style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1' }}>
+                    <Text numberOfLines={1} style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: 358 }}>
                       {selected ? getProjectName() : null}
                     </Text>
-                    <Text style={{ fontSize: 13, fontFamily: 'Poppins-Medium', color: '#cccccc', marginTop: 8 }}>
+                    <Text numberOfLines={1} style={{ fontSize: 13, fontFamily: 'Poppins-Medium', color: '#cccccc', marginTop: 8, maxWidth: 358 }}>
                       {selected ? getSubtitle() : null}
                     </Text>
                   </View>

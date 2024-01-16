@@ -77,11 +77,11 @@ const User = () => {
       }}
     >
       <View>
-        <Text style={{ ...styles.nameStyle }}>
+        <Text numberOfLines={1} style={{ ...styles.nameStyle, maxWidth: 152 }}>
           {firstName} {lastName}
         </Text>
-        <Text style={{ ...styles.emailStyle, marginTop: 21 }}>{userEmail}</Text>
-        <Text style={{ ...styles.organizationStyle, marginTop: 4 }}>
+        <Text numberOfLines={1} style={{ ...styles.emailStyle, marginTop: 21, maxWidth: 152 }}>{userEmail}</Text>
+        <Text numberOfLines={1} style={{ ...styles.organizationStyle, marginTop: 4, maxWidth: 152 }}>
           {orgs.filter((org) => org.orgCode === orgCode)[0].orgName}
         </Text>
       </View>

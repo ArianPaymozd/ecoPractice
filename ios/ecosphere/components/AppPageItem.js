@@ -4,22 +4,23 @@ import { useGlobalState } from '../Context';
 
 import EcoAddAsset from '../assets/icons/EcoAddAsset.svg';
 import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
+import LockedApp from './LockedApp';
 
-const AppPageItem = (props) => {
+const AppPageItem = ({app, sort, appColor, appName, assetObj, showPlus = true, locked = false}) => {
   const { filteredAAs, setShowCreatePage, setShowAddAssetState, setSelectedApp, deviceWidth, setPopulateCreatePage } =
     useGlobalState();
 
   return (
-    <View>
+    <>{!locked ? <View>
       <TouchableOpacity
         onPress={() => {
-          setSelectedApp(props.app);
-          if (props.sort) props.sort('date');
+          setSelectedApp(app);
+          if (sort) sort('date');
         }}
       >
         <View
           style={{
-            backgroundColor: props.appColor,
+            backgroundColor: appColor,
             borderRadius: 8,
             height: 118,
             width: deviceWidth / 2 - 28,
@@ -27,29 +28,32 @@ const AppPageItem = (props) => {
           }}
         >
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Text style={{ ...styles.appName }}>{props.appName}</Text>
+            <Text style={{ ...styles.appName }}>{appName}</Text>
             <TouchableOpacity
               onPress={() => {
                 setPopulateCreatePage(true);
                 setShowCreatePage(true);
-                setShowAddAssetState(props.app);
+                setShowAddAssetState(app);
               }}
               style={{ zIndex: 5 }}
             >
-              <View style={{ ...styles.addAssetButton }}>
+              {showPlus 
+              ? <View style={{ ...styles.addAssetButton }}>
                 <EcoAddAsset />
               </View>
+              : null}
             </TouchableOpacity>
           </View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 38 }}>
             <Text>
-              Assets: <Text style={{ fontFamily: 'Poppins-Bold' }}>{props.assetObj.length}</Text>
+              Assets: <Text style={{ fontFamily: 'Poppins-Bold' }}>{assetObj.length}</Text>
             </Text>
             <EcoAppPageArrow />
           </View>
         </View>
       </TouchableOpacity>
-    </View>
+    </View> 
+    : <LockedApp app={appName} color={appColor} />}</>
   );
 };
 

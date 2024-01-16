@@ -80,7 +80,9 @@ const Picker = ({ items, set, toggler, name, selected }) => {
                     }}
                   >
                     <Text
+                      numberOfLines={1}
                       style={{
+                        width: "90%",
                         color: JSON.stringify(item.value) === JSON.stringify(selectedOption) ? '#FFFFFF' : '#cccccc',
                         fontSize: 15,
                         fontFamily:
@@ -104,6 +106,7 @@ const Picker = ({ items, set, toggler, name, selected }) => {
                   <TouchableOpacity onPress={() => setSelectedOption(item.value)} style={{ marginTop: 20 }}>
                     <View
                       style={{
+                        width: "90%",
                         height: itemHeight,
                         width: deviceWidth * 0.92,
                         flexDirection: 'row',
@@ -112,6 +115,7 @@ const Picker = ({ items, set, toggler, name, selected }) => {
                       }}
                     >
                       <Text
+                        numberOfLines={1}
                         style={{
                           color: JSON.stringify(item.value) === JSON.stringify(selectedOption) ? '#FFFFFF' : '#cccccc',
                           fontSize: 15,

@@ -384,7 +384,7 @@ const Projects = () => {
       };
       const group = sortedProjects[idx];
       const expandable = [];
-      const projectHeight = listView ? 120 : 154;
+      const projectHeight = listView ? 125 : 154;
       const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
       const projectVerticalMargin = listView ? 8 : 10;
       const projectTotalVerticalMargin = projectVerticalMargin * 2;
@@ -428,7 +428,7 @@ const Projects = () => {
             alignItems: 'center',
           }}
         >
-          <Text style={{ fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1' }}>
+          <Text numberOfLines={1} style={{ fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1', maxWidth: expandable.length > 10 ? 265 : 358 }}>
             {sortState === 'name' ? label.toUpperCase()[0] : label}
           </Text>
           {expandable.length > 10 ?
@@ -480,7 +480,7 @@ const Projects = () => {
 
   const renderAAs = () => {
     return sortedAAs.map((aa, idx) => {
-      const projectHeight = listView ? 116 : 154;
+      const projectHeight = listView ? 125 : 154;
       const projectWidth = listView ? deviceWidth - 32 : deviceWidth / 2 - 28;
       const projectVerticalMargin = listView ? 8 : 10;
       return (
@@ -514,7 +514,7 @@ const Projects = () => {
           }
         }
       }
-      const projectHeight = listView ? 116 : 154;
+      const projectHeight = listView ? 125 : 154;
       const projectWidth = listView ? deviceWidth - 32 : deviceWidth / 2 - 24;
       const projectVerticalMargin = listView ? 8 : 10;
       return (
@@ -627,6 +627,7 @@ const Projects = () => {
               borderRadius: 6,
               borderWidth: 1,
               borderColor: '#696969',
+              backgroundColor: "black",
               justifyContent: 'space-between',
               width: '100%',
               height: '100%',
@@ -654,7 +655,7 @@ const Projects = () => {
       : null}
 
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
-      <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, 844, 8]) }}>
+      <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, 610, 8]) }}>
         <ScrollView style={{ height: '100%', position: 'absolute', top: !searching ? 140 : 54 }}>
           {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
@@ -701,7 +702,7 @@ const Projects = () => {
       </View>
       <View style={{ ...gridArea(844, 9, [140, 1, 173, 8]) }}>
         {projectID.length && filtered.length ?
-          <Text style={{ ...styles.header2 }}>
+          <Text numberOfLines={1} style={{ ...styles.header2, width: 358 }}>
             {filtered.filter((project) => project.projectID === projectID)[0].projectName}
           </Text>
         : null}
@@ -756,8 +757,8 @@ const Projects = () => {
                 theme='DARK'
               />
             </View>
-            <View>
-              <ScrollView style={{ height: deviceHeight - 300, position: 'absolute', top: !searching ? 190 : 54 }}>
+            <View style={{ ...gridArea(844, 9, [286, 1, 740, 8]) }}>
+              <ScrollView>
                 <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-evenly' }}>
                   {renderAAs()}
                 </View>
@@ -791,7 +792,7 @@ const Projects = () => {
                 <Text style={{ ...styles.header2 }}>Photo Stations</Text>
               </View>
               <View style={{ marginTop: 8 }}>
-                <Text style={{ ...styles.appNameText }}>
+                <Text numberOfLines={1} style={{ ...styles.appNameText, width: 358 }}>
                   {selectedApp} - {filtered.filter((project) => project.projectID === projectID)[0].projectName}
                 </Text>
               </View>
@@ -806,7 +807,7 @@ const Projects = () => {
                 </TouchableOpacity>
               </View>
             </View>
-            <View style={{ ...gridArea(844, 9, [286, 1, 844, 8]) }}>
+            <View style={{ ...gridArea(844, 9, [286, 1, 740, 8]) }}>
               <ScrollView>
                 <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>
                   {renderStations()}
@@ -922,7 +923,7 @@ const styles = StyleSheet.create({
   },
   page: {
     overflow: 'auto',
-    flex: 0.9,
+    flex: 1,
   },
   addAssetButton: {
     padding: 9,

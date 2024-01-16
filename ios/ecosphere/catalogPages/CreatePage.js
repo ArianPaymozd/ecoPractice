@@ -10,6 +10,7 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
 } from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
 
@@ -31,6 +32,7 @@ import EcoBack from '../assets/icons/EcoBack.svg';
 import EcoGrid from '../assets/icons/EcoGrid.svg';
 import EcoSearch from '../assets/icons/EcoSearch.svg';
 import EcoRow from '../assets/icons/EcoRow.svg';
+import AppPageItem from '../components/AppPageItem';
 
 const CreatePage = () => {
   const {
@@ -50,6 +52,8 @@ const CreatePage = () => {
     populateCreatePage,
     setPopulateCreatePage,
     folders,
+    filteredAAs,
+    filteredStations
   } = useGlobalState();
   const { projectID, setProjectID, setBuffering } = useUniversalState();
   const [newName, setNewName] = useState('');
@@ -254,14 +258,15 @@ const CreatePage = () => {
       };
       const group = sortedProjects[idx];
       const expandable = [];
-      const projectHeight = listView ? 120 : 154;
+      const projectHeight = listView ? 125 : 154;
       const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
       const projectVerticalMargin = listView ? 8 : 10;
       const projectTotalVerticalMargin = projectVerticalMargin * 2;
 
       group.forEach((project, idx) => {
         expandable.push(
-          <View
+          <TouchableOpacity
+            onPress={() => {setSelectedProjectID(project.projectID); console.log("SADASDADAD")}}
             key={project.projectID}
             style={{
               marginVertical: projectVerticalMargin,
@@ -270,14 +275,15 @@ const CreatePage = () => {
               marginHorizontal: 5,
             }}
           >
+            <View style={{position: "relative", zIndex: -1, pointerEvents: "none"}}>
             <Project
               favorite={project.favorite}
               projObj={project}
               key={idx}
               projectName={project.projectName}
               projectID={project.projectID}
-            />
-          </View>
+            /></View>
+          </TouchableOpacity>
         );
       });
       const label =
@@ -298,7 +304,7 @@ const CreatePage = () => {
             alignItems: 'center',
           }}
         >
-          <Text style={{ fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1' }}>
+          <Text numberOfLines={1} style={{ fontFamily: 'Poppins-Semibold', fontSize: 16, color: '#f1f1f1', maxWidth: expandable.length > 10 ? 265 : 358 }}>
             {sortState === 'name' ? label.toUpperCase()[0] : label}
           </Text>
           {expandable.length > 10 ?
@@ -643,31 +649,38 @@ const CreatePage = () => {
 
       {selectedProjectID && selectingAsset && !showAddAssetState.length ?
         <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2 }}>
-          <Button
-            title='Back'
-            onPress={() => {
-              setSelectedProjectID('');
-            }}
-          />
-          <TouchableOpacity
-            onPress={() => setShowAddAssetState('ecoscan')}
-            style={{ ...gridArea(40, 9, [5, 1, 10, 4]), backgroundColor: '#A9C7E1' }}
-          >
-            <Text>ecoScan</Text>
-            <Text>Assets {AAs.length}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => setShowAddAssetState('ecosnap')}
-            style={{ ...gridArea(40, 9, [5, 5, 10, 8]), backgroundColor: '#BFACE4' }}
-          >
-            <Text>ecoSnap</Text>
-            <Text>Assets {stations.length}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={{ ...gridArea(40, 9, [11, 1, 16, 4]), backgroundColor: '#DCC38C' }}>
-            <Text>ecoDocs</Text>
-            <Text>Assets {stations.length}</Text>
-          </TouchableOpacity>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 32, marginLeft: "4%" }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <TouchableOpacity
+                onPress={() => {
+                  setSelectedProjectID("")
+                }}
+              >
+                <EcoBack />
+              </TouchableOpacity>
+
+              <Text style={{ ...styles.header, marginLeft: 20 }}>Select an app</Text>
+            </View>
+          </View>
+
+        <Text style={{ ...styles.subtitle, marginTop: 8, marginLeft: 33 + deviceWidth * .04 }}>
+          Select an app to add an asset to.
+        </Text>
+        <View style={{ ...gridArea(844, 9, [130, 1, 240, 8]), flexDirection: 'row', justifyContent: 'space-between' }}>
+          <AppPageItem showPlus={false} app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
+          <AppPageItem showPlus={false} app='ecosnap' appName='ecoSnap' assetObj={filteredStations} appColor='#BFACE4' />
         </View>
+        <View
+          style={{
+            ...gridArea(844, 9, [250, 1, 473, 8]),
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            marginTop: 24,
+          }}
+        >
+          <AppPageItem showPlus={false} app='ecodocs' appName='ecoDocs' assetObj={filteredAAs} appColor='#DCC38C' />
+        </View>
+      </View>
       : null}
       {selectedProjectID.length && showAddAssetState.length ?
         <>
