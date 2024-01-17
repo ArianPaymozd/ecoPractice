@@ -1064,8 +1064,8 @@ const Upload = () => {
   );
 
   const manualPage = (
-    <View style={{ ...gridArea(844, 9, [170, 0, 844, 9]) }}>
-      <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 42, height: deviceHeight * 0.74 }}>
+    <View style={showDatePicker ? { ...gridArea(844, 9, [0, 0, 844, 9]) } : { ...gridArea(844, 9, [170, 0, 844, 9]) }}>
+      <View style={{ ...(showDatePicker ? gridArea(844, 9, [212, 1, 844, 8]) : gridArea(844, 9, [42, 1, 844, 8])), height: deviceHeight * 0.74 }}>
         <TouchableOpacity
           style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 20, alignSelf: 'flex-start' }}
           onPress={() => setShowDatePicker(true)}
@@ -1172,20 +1172,24 @@ const Upload = () => {
         <Animated.View
           entering={FadeIn}
           exiting={FadeOut}
-          style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)', zIndex: 99999999999 }}
+          style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)'}}
         >
-          <Pressable onPress={() => {setManualDate(''); setShowDatePicker(false);}}></Pressable>
+          <Pressable style={{ width: '100%', height: '100%' }} onPress={() => {
+                setManualDate('');
+                setShowDatePicker(false);
+              }}></Pressable>
+
           <Animated.View
             entering={SlideInDown}
             exiting={SlideOutDown} 
-            style={{ ...gridArea(844, 9, [300, 0, 844, 9]), 
+            style={{ ...gridArea(844, 9, [350, 0, 844, 9]), 
             zIndex: 1000, 
             ...styles.datePicker, 
             height: deviceHeight }}>
           <CalendarPicker
             onDateChange={setDate}
             textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
-            selectedDayStyle={{ backgroundColor: '#76b1cc' }}
+            selectedDayStyle={{ backgroundColor: '#98c93c' }}
             selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}
             monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
             yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
@@ -1277,9 +1281,9 @@ const Upload = () => {
       {uploadState !== 'camera' ?
         <>
           {uploadProjectID.length ?
-            <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
-              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-                <View>
+            <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
+              <View style={{...gridArea(844, 9, [0, 1, 844, 8]) }}>
+                {/* <View> */}
                   <View
                     style={{
                       flexDirection: 'row',
@@ -1350,7 +1354,7 @@ const Upload = () => {
                       </View>
                     </TouchableOpacity>
                   </View>
-                </View>
+                {/* </View> */}
                 {clearing ?
                   <View style={{ ...gridArea(844, 9, [400, 1, 444, 8]), zIndex: 100 }}>
                     <Text>
