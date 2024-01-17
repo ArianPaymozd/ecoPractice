@@ -42,7 +42,7 @@ const PasswordReset = ({ visible, setVisible }) => {
   return (
     <>
       {!sent ?
-        <KeyboardAvoidingView 
+        <KeyboardAvoidingView
           style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
@@ -60,7 +60,7 @@ const PasswordReset = ({ visible, setVisible }) => {
             />
             {/* <Button title='Cancel' onPress={() => setVisible(false)} />
             <Button title='Send' onPress={() => handleSendEmail()} /> */}
-            <KeyboardAvoidingView 
+            <KeyboardAvoidingView
               style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 56 }}
               behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             >

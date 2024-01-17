@@ -10,22 +10,20 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
   const { filteredAAs, setShowCreatePage, setShowAddAssetState, setSelectedApp, deviceWidth, setPopulateCreatePage } =
     useGlobalState();
 
-    function timeConverter(UNIX_timestamp){
-      const a = new Date(UNIX_timestamp * 1000);
-      const year = a.getFullYear();
-      const month = a.getMonth() + 1;
-      const date = a.getDate();
-      const time = `${month}/${date}/${year}`;
-      return time;
-    }
+  function timeConverter(UNIX_timestamp) {
+    const a = new Date(UNIX_timestamp * 1000);
+    const year = a.getFullYear();
+    const month = a.getMonth() + 1;
+    const date = a.getDate();
+    const time = `${month}/${date}/${year}`;
+    return time;
+  }
 
   return (
     <>
       {!locked ?
         <View>
-          <TouchableOpacity
-            onPress={() => onPress()}
-          >
+          <TouchableOpacity onPress={() => onPress()}>
             <View
               style={{
                 backgroundColor: appColor,
@@ -35,7 +33,7 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
                 padding: 16,
               }}
             >
-              <View style={{  justifyContent: 'space-between', alignItems: 'flex-start', height: 41 }}>
+              <View style={{ justifyContent: 'space-between', alignItems: 'flex-start', height: 41 }}>
                 <Text style={{ ...styles.appName }}>{appName}</Text>
                 <Text style={{ ...styles.nextPayment }}>Next Payment: {timeConverter(nextPayment)}</Text>
               </View>

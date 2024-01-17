@@ -347,7 +347,6 @@ export const editStation = async (stationID, stationName, setPopupMsgState, setC
   } catch (error) {
     console.log('Network response was not ok');
   }
-  
 };
 
 // CHECKS
@@ -511,7 +510,6 @@ export const createFolder = async (orgCode, folder, setPopupMsgState, setClearPo
   } catch (error) {
     console.log('Network response was not ok');
   }
-  
 };
 
 export const getFolders = async (orgCode) => {

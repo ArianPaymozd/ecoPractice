@@ -706,7 +706,7 @@ const CreatePage = () => {
         </View>
       : null}
       {selectedProjectID.length && showAddAssetState.length ?
-        <View style={{...gridArea(844, 9, [0, 0, 844, 9]) }}>
+        <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
           {showAddAssetState === 'ecosnap' ?
             <AddProjAssets app='ecosnap' toggleHandler={closePage} projectID={selectedProjectID} />
           : null}

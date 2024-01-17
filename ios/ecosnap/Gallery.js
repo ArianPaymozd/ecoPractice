@@ -111,10 +111,10 @@ const Gallery = () => {
 
   useEffect(() => {
     runOnUI(() => {
-      setStationInputWidth(measure(stationInputRef).width)
-      console.log(measure.width)
-    })
-  }, [])
+      setStationInputWidth(measure(stationInputRef).width);
+      console.log(measure.width);
+    });
+  }, []);
 
   const startEditing = () => {
     setEditing(true);
@@ -151,9 +151,9 @@ const Gallery = () => {
 
   const handleStationNameChange = (name) => {
     runOnUI(() => {
-      translateX.value = withSpring((stationInputWidth - measure(stationInputRef).width))
-  })
-    setNewStationName(name)
+      translateX.value = withSpring(stationInputWidth - measure(stationInputRef).width);
+    });
+    setNewStationName(name);
   };
 
   const fetchImageFromUri = async (uri) => {
@@ -300,14 +300,26 @@ const Gallery = () => {
                 </TouchableOpacity>
                 <Text style={styles.headerText}>Gallery</Text>
               </>
-            : <Animated.View ref={stationInputRef} style={{ alignItems: 'center', flexDirection: 'row'}}>
+            : <Animated.View ref={stationInputRef} style={{ alignItems: 'center', flexDirection: 'row' }}>
                 <TextInput
                   placeholder={curStation.stationName}
                   value={newStationName}
                   onChangeText={handleStationNameChange}
                   style={{ ...styles.headerText, paddingRight: 43 }}
                 />
-                <Animated.View style={{ width: 43, position: 'absolute', height: '100%', right: 0, top: 0, justifyContent: 'center', alignItems: 'center', zIndex: -1, transform: [{translateX}] }}>
+                <Animated.View
+                  style={{
+                    width: 43,
+                    position: 'absolute',
+                    height: '100%',
+                    right: 0,
+                    top: 0,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    zIndex: -1,
+                    transform: [{ translateX }],
+                  }}
+                >
                   <EcoSnapBluePencil />
                 </Animated.View>
               </Animated.View>
@@ -606,10 +618,22 @@ const Gallery = () => {
         </LinearGradient>
       : null}
       {dropdown1 ?
-        <Picker selected={date1} set={setDate1} items={dateDropdown} toggler={setDropdown1} name= {date1.length ? 'Change Date' : 'Select a Date'} />
+        <Picker
+          selected={date1}
+          set={setDate1}
+          items={dateDropdown}
+          toggler={setDropdown1}
+          name={date1.length ? 'Change Date' : 'Select a Date'}
+        />
       : null}
       {dropdown2 ?
-        <Picker selected={date2} set={setDate2} items={dateDropdown} toggler={setDropdown2} name= {date2.length ? 'Change Date' : 'Select Date'} />
+        <Picker
+          selected={date2}
+          set={setDate2}
+          items={dateDropdown}
+          toggler={setDropdown2}
+          name={date2.length ? 'Change Date' : 'Select Date'}
+        />
       : null}
       {photoStationDropdown ?
         <Picker

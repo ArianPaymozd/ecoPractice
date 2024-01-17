@@ -40,7 +40,7 @@ const Stripe = () => {
 
   const initializePaymentSheet = async () => {
     const { paymentIntent, ephemeralKey, customer } = await fetchPaymentSheetParams();
-    console.log( paymentIntent, ephemeralKey, customer )
+    console.log(paymentIntent, ephemeralKey, customer);
 
     const { error } = await initPaymentSheet({
       merchantDisplayName: 'Example, Inc.',
@@ -55,7 +55,7 @@ const Stripe = () => {
       },
     });
     if (error) {
-      console.log(error)
+      console.log(error);
     }
     if (!error) {
       setLoading(true);

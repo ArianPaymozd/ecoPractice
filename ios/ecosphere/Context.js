@@ -25,7 +25,7 @@ export function ContextProvider({ children }) {
   const [orgs, setOrgs] = useState([]);
   const [projects, setProjects] = useState([]);
   const [filtered, setFiltered] = useState([]);
-  const [assigned, setAssigned] = useState([])
+  const [assigned, setAssigned] = useState([]);
   const [showCreatePage, setShowCreatePage] = useState(false);
   const [projectAAs, setProjectAAs] = useState([]);
   const [filteredAAs, setFilteredAAs] = useState([]);
@@ -97,10 +97,10 @@ export function ContextProvider({ children }) {
 
   useEffect(() => {
     if (orgs.length && orgCode.length) {
-      const org = orgs.filter(org => org.orgCode === orgCode)[0]
-      setAssigned(org.assigned)
+      const org = orgs.filter((org) => org.orgCode === orgCode)[0];
+      setAssigned(org.assigned);
     }
-  }, [orgCode, JSON.stringify(orgs)])
+  }, [orgCode, JSON.stringify(orgs)]);
 
   return (
     <GlobalContext.Provider

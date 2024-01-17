@@ -154,12 +154,49 @@ const OrgSettings = () => {
             {/* <Button title="Buy Licenses" style={{width: "50%"}} onPress={() => setShowStripe(true)} />
                         <Button title="Update Payment" style={{width: "50%"}} /> */}
           </View>
-          <View style={{ ...gridArea(844, 9, [200, 0, 351, 9]), flexDirection: "row", justifyContent: "space-between"}}>           
-            <OrgAppItem locked={org.licenses.total.ecoScan === 0} onPress={() => { setSelectedApp('ecoScan'); setShowLicensePage(true);}} app='ecoscan' appName="ecoScan" nextPayment={org.licenses.nextPayment.ecoScan} quantity={org.licenses.total.ecoScan} appColor='#A9C7E1' />
-            <OrgAppItem locked={org.licenses.total.ecoSnap === 0} onPress={() => { setSelectedApp('ecoSnap'); setShowLicensePage(true);}} app='ecosnap' appName='ecoSnap' nextPayment={org.licenses.nextPayment.ecoSnap} quantity={org.licenses.total.ecoSnap} appColor='#BFACE4' />
+          <View
+            style={{ ...gridArea(844, 9, [200, 0, 351, 9]), flexDirection: 'row', justifyContent: 'space-between' }}
+          >
+            <OrgAppItem
+              locked={org.licenses.total.ecoScan === 0}
+              onPress={() => {
+                setSelectedApp('ecoScan');
+                setShowLicensePage(true);
+              }}
+              app='ecoscan'
+              appName='ecoScan'
+              nextPayment={org.licenses.nextPayment.ecoScan}
+              quantity={org.licenses.total.ecoScan}
+              appColor='#A9C7E1'
+            />
+            <OrgAppItem
+              locked={org.licenses.total.ecoSnap === 0}
+              onPress={() => {
+                setSelectedApp('ecoSnap');
+                setShowLicensePage(true);
+              }}
+              app='ecosnap'
+              appName='ecoSnap'
+              nextPayment={org.licenses.nextPayment.ecoSnap}
+              quantity={org.licenses.total.ecoSnap}
+              appColor='#BFACE4'
+            />
           </View>
-          <View style={{ ...gridArea(844, 9, [381, 0, 521, 9]), flexDirection: "row", justifyContent: "space-between" }}>
-            <OrgAppItem locked={org.licenses.total.ecoDocs === 0} onPress={() => { setSelectedApp('ecoDocs'); setShowLicensePage(true);}} app='ecodocs' appName='ecoDocs' nextPayment={org.licenses.nextPayment.ecoDocs} quantity={org.licenses.total.ecoDocs} appColor='#DCC38C' />
+          <View
+            style={{ ...gridArea(844, 9, [381, 0, 521, 9]), flexDirection: 'row', justifyContent: 'space-between' }}
+          >
+            <OrgAppItem
+              locked={org.licenses.total.ecoDocs === 0}
+              onPress={() => {
+                setSelectedApp('ecoDocs');
+                setShowLicensePage(true);
+              }}
+              app='ecodocs'
+              appName='ecoDocs'
+              nextPayment={org.licenses.nextPayment.ecoDocs}
+              quantity={org.licenses.total.ecoDocs}
+              appColor='#DCC38C'
+            />
           </View>
           {showInvite || showLeave || showLeave ?
             <View
@@ -264,7 +301,13 @@ const OrgSettings = () => {
               }}
             >
               <Text>{user}</Text>
-              <Button title={org.assignedUsers[selectedApp] && org.assignedUsers[selectedApp][user] ? JSON.stringify(org.assignedUsers[selectedApp]) : 'unassigned'} />
+              <Button
+                title={
+                  org.assignedUsers[selectedApp] && org.assignedUsers[selectedApp][user] ?
+                    JSON.stringify(org.assignedUsers[selectedApp])
+                  : 'unassigned'
+                }
+              />
             </View>
           );
         })}

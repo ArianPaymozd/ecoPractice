@@ -20,7 +20,6 @@ import EcoEyeOpen from '../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../assets/icons/EcoEyeClosed.svg';
 import EcoWarning from '../assets/icons/EcoWarning.svg';
 
-
 const LoginPage = (props) => {
   const [password, setPassword] = useState('');
   const [showError, setShowError] = useState(false);
@@ -104,7 +103,14 @@ const LoginPage = (props) => {
       <View style={{ ...gridArea(844, 9, [209, 1, 239, 8]) }}>
         <Text style={{ ...styles.welcomeText }}>Welcome back!</Text>
       </View>
-      <View style={{ ...gridArea(844, 9, [293, 1, 326, 8]), ...styles.inputBorder, borderBottomWidth: showError ? 2 : 1.5, borderBottomColor: showError ? '#CF6679' : '#717171', }}>
+      <View
+        style={{
+          ...gridArea(844, 9, [293, 1, 326, 8]),
+          ...styles.inputBorder,
+          borderBottomWidth: showError ? 2 : 1.5,
+          borderBottomColor: showError ? '#CF6679' : '#717171',
+        }}
+      >
         <TextInput
           onChangeText={lowercaseEmail}
           placeholder='Email Address'
@@ -114,7 +120,15 @@ const LoginPage = (props) => {
           placeholderStyle={styles.placeInputText.fontFamily}
         />
       </View>
-      <View style={{ ...gridArea(844, 9, [366, 1, 399, 8]), ...styles.inputBorder, borderBottomWidth: showError ? 2 : 1.5, borderBottomColor: showError ? '#CF6679' : '#717171', justifyContent: 'space-between' }}>
+      <View
+        style={{
+          ...gridArea(844, 9, [366, 1, 399, 8]),
+          ...styles.inputBorder,
+          borderBottomWidth: showError ? 2 : 1.5,
+          borderBottomColor: showError ? '#CF6679' : '#717171',
+          justifyContent: 'space-between',
+        }}
+      >
         <TextInput
           onChangeText={setPassword}
           placeholder='Password'
@@ -132,9 +146,9 @@ const LoginPage = (props) => {
       </View>
       <View style={{ ...gridArea(844, 9, [411, 1, 429, 8]) }}>
         {showError ?
-          <View style={{flexDirection: 'row',}}>
+          <View style={{ flexDirection: 'row' }}>
             <EcoWarning />
-            <Text style={{...styles.errorText}}>{errorMessage}</Text>
+            <Text style={{ ...styles.errorText }}>{errorMessage}</Text>
           </View>
         : null}
       </View>
@@ -216,7 +230,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-SemiBold',
     fontSize: 12,
     marginLeft: 8,
-  }
+  },
 });
 
 export default LoginPage;

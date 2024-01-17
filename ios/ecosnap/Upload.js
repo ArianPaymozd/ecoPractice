@@ -27,12 +27,7 @@ import { gridArea } from '../layoutHelpers';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import ARCamera from './ARCamera';
 import { LinearGradient } from 'expo-linear-gradient';
-import Animated, {
-  FadeIn,
-  FadeOut,
-  SlideInDown,
-  SlideOutDown,
-} from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoManualDateEdit from './assets/icons/EcoManualDateEdit.svg';
@@ -967,7 +962,7 @@ const Upload = () => {
                 <Button onPress={() => handleImages()} title='Upload' />
               : null}
               <View style={{ marginBottom: 36 }}>
-                <EcoCloudUpload width={63} height={45} stroke={'#f1f1f1'}/>
+                <EcoCloudUpload width={63} height={45} stroke={'#f1f1f1'} />
               </View>
               {files.length === 8 ?
                 <Button onPress={() => setClearing(true)} title='Clear' />
@@ -1065,7 +1060,12 @@ const Upload = () => {
 
   const manualPage = (
     <View style={showDatePicker ? { ...gridArea(844, 9, [0, 0, 844, 9]) } : { ...gridArea(844, 9, [170, 0, 844, 9]) }}>
-      <View style={{ ...(showDatePicker ? gridArea(844, 9, [212, 1, 844, 8]) : gridArea(844, 9, [42, 1, 844, 8])), height: deviceHeight * 0.74 }}>
+      <View
+        style={{
+          ...(showDatePicker ? gridArea(844, 9, [212, 1, 844, 8]) : gridArea(844, 9, [42, 1, 844, 8])),
+          height: deviceHeight * 0.74,
+        }}
+      >
         <TouchableOpacity
           style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 20, alignSelf: 'flex-start' }}
           onPress={() => setShowDatePicker(true)}
@@ -1131,7 +1131,7 @@ const Upload = () => {
             start={[0, 0]}
             end={[0, 1]}
             colors={['transparent', '#222222']}
-            style={{ ...gridArea(844, 9, [736, 0, 844, 9])}}
+            style={{ ...gridArea(844, 9, [736, 0, 844, 9]) }}
           >
             <View
               style={{
@@ -1167,73 +1167,74 @@ const Upload = () => {
           </LinearGradient>
         : null}
       </>
-      
+
       {showDatePicker ?
         <Animated.View
           entering={FadeIn}
           exiting={FadeOut}
-          style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)'}}
+          style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)' }}
         >
-          <Pressable style={{ width: '100%', height: '100%' }} onPress={() => {
-                setManualDate('');
-                setShowDatePicker(false);
-              }}></Pressable>
+          <Pressable
+            style={{ width: '100%', height: '100%' }}
+            onPress={() => {
+              setManualDate('');
+              setShowDatePicker(false);
+            }}
+          ></Pressable>
 
           <Animated.View
             entering={SlideInDown}
-            exiting={SlideOutDown} 
-            style={{ ...gridArea(844, 9, [350, 0, 844, 9]), 
-            zIndex: 1000, 
-            ...styles.datePicker, 
-            height: deviceHeight }}>
-          <CalendarPicker
-            onDateChange={setDate}
-            textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
-            selectedDayStyle={{ backgroundColor: '#98c93c' }}
-            selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}
-            monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
-            yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
-            todayBackgroundColor='#1e1e1e'
-            todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
-          />
-          {/* <Button title="Cancel"  onPress={() => {setManualDate(""); setShowDatePicker(false)}}/>
-            <Button title="Confirm" onPress={() => confirmManulaDate()} /> */}
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              paddingHorizontal: 16,
-              zIndex: 40,
-              marginTop: 28,
-            }}
+            exiting={SlideOutDown}
+            style={{ ...gridArea(844, 9, [350, 0, 844, 9]), zIndex: 1000, ...styles.datePicker, height: deviceHeight }}
           >
-            <TouchableOpacity
+            <CalendarPicker
+              onDateChange={setDate}
+              textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
+              selectedDayStyle={{ backgroundColor: '#98c93c' }}
+              selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}
+              monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
+              yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
+              todayBackgroundColor='#1e1e1e'
+              todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
+            />
+            {/* <Button title="Cancel"  onPress={() => {setManualDate(""); setShowDatePicker(false)}}/>
+            <Button title="Confirm" onPress={() => confirmManulaDate()} /> */}
+            <View
               style={{
-                ...styles.grayButton,
-                width: deviceWidth / 2 - 24,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              onPress={() => {
-                setManualDate('');
-                setShowDatePicker(false);
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                paddingHorizontal: 16,
+                zIndex: 40,
+                marginTop: 28,
               }}
             >
-              <Text style={{ ...styles.buttonText }}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={{
-                ...styles.grayButton,
-                backgroundColor: '#98c93c',
-                width: deviceWidth / 2 - 24,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              onPress={() => confirmManulaDate()}
-            >
-              <Text style={{ ...styles.buttonText, color: '#f1f1f1' }}>Confirm</Text>
-            </TouchableOpacity>
-          </View>
+              <TouchableOpacity
+                style={{
+                  ...styles.grayButton,
+                  width: deviceWidth / 2 - 24,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+                onPress={() => {
+                  setManualDate('');
+                  setShowDatePicker(false);
+                }}
+              >
+                <Text style={{ ...styles.buttonText }}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={{
+                  ...styles.grayButton,
+                  backgroundColor: '#98c93c',
+                  width: deviceWidth / 2 - 24,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+                onPress={() => confirmManulaDate()}
+              >
+                <Text style={{ ...styles.buttonText, color: '#f1f1f1' }}>Confirm</Text>
+              </TouchableOpacity>
+            </View>
           </Animated.View>
         </Animated.View>
       : null}
@@ -1281,79 +1282,75 @@ const Upload = () => {
       {uploadState !== 'camera' ?
         <>
           {uploadProjectID.length ?
-            <View style={{...gridArea(844, 9, [0, 0, 844, 9])}}>
-              <View style={{...gridArea(844, 9, [0, 1, 844, 8]) }}>
+            <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
+              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
                 {/* <View> */}
-                  <View
-                    style={{
-                      flexDirection: 'row',
-                      marginTop: 75,
-                      paddingBottom: 20,
-                      borderColor: '#rgba(204,204,204,0.6)',
-                      borderBottomWidth: 1,
-                      alignItems: 'center',
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    marginTop: 75,
+                    paddingBottom: 20,
+                    borderColor: '#rgba(204,204,204,0.6)',
+                    borderBottomWidth: 1,
+                    alignItems: 'center',
+                  }}
+                >
+                  <TouchableOpacity
+                    style={{ width: 30 }}
+                    onPress={() => {
+                      setUploadState('');
+                      clearPhotos();
+                      setUploadProjectID('');
+                      setShowMainNav(true);
                     }}
                   >
-                    <TouchableOpacity
-                      style={{ width: 30 }}
-                      onPress={() => {
-                        setUploadState('');
-                        clearPhotos();
-                        setUploadProjectID('');
-                        setShowMainNav(true);
-                      }}
-                    >
-                      <EcoBackArrow />
-                    </TouchableOpacity>
-                    <Text style={{ fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>
-                      {stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
-                    </Text>
-                  </View>
-                  <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24 }}>
-                    <TouchableOpacity
-                      onPress={() => {
-                        setUploadState('camera');
-                        if (uploadState !== 'camera') clearPhotos();
-                        stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ?
-                          setCameraState('ar')
-                        : setCameraState('pam');
-                      }}
-                    >
-                      <View style={uploadState === 'camera' ? styles.uploadChoiceLine : null}>
-                        <Text
-                          style={uploadState === 'camera' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}
-                        >
-                          Camera
-                        </Text>
-                      </View>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      onPress={() => {
-                        setUploadState('auto');
-                        if (uploadState !== 'auto') clearPhotos();
-                      }}
-                    >
-                      <View style={uploadState === 'auto' ? styles.uploadChoiceLine : null}>
-                        <Text style={uploadState === 'auto' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
-                          Auto
-                        </Text>
-                      </View>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      onPress={() => {
-                        setUploadState('manual');
-                        if (uploadState !== 'manual') clearPhotos();
-                      }}
-                    >
-                      <View style={uploadState === 'manual' ? styles.uploadChoiceLine : null}>
-                        <Text
-                          style={uploadState === 'manual' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}
-                        >
-                          Manual
-                        </Text>
-                      </View>
-                    </TouchableOpacity>
-                  </View>
+                    <EcoBackArrow />
+                  </TouchableOpacity>
+                  <Text style={{ fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>
+                    {stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
+                  </Text>
+                </View>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24 }}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setUploadState('camera');
+                      if (uploadState !== 'camera') clearPhotos();
+                      stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ?
+                        setCameraState('ar')
+                      : setCameraState('pam');
+                    }}
+                  >
+                    <View style={uploadState === 'camera' ? styles.uploadChoiceLine : null}>
+                      <Text style={uploadState === 'camera' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
+                        Camera
+                      </Text>
+                    </View>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setUploadState('auto');
+                      if (uploadState !== 'auto') clearPhotos();
+                    }}
+                  >
+                    <View style={uploadState === 'auto' ? styles.uploadChoiceLine : null}>
+                      <Text style={uploadState === 'auto' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
+                        Auto
+                      </Text>
+                    </View>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setUploadState('manual');
+                      if (uploadState !== 'manual') clearPhotos();
+                    }}
+                  >
+                    <View style={uploadState === 'manual' ? styles.uploadChoiceLine : null}>
+                      <Text style={uploadState === 'manual' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
+                        Manual
+                      </Text>
+                    </View>
+                  </TouchableOpacity>
+                </View>
                 {/* </View> */}
                 {clearing ?
                   <View style={{ ...gridArea(844, 9, [400, 1, 444, 8]), zIndex: 100 }}>

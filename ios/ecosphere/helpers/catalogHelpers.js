@@ -54,7 +54,7 @@ export const handleCreateProject = async (
   newClient,
   newNumber,
   folder,
-  setPopupMsgState, 
+  setPopupMsgState,
   setClearPopupState
 ) => {
   falsyObject.projectName = newProjectName;
@@ -72,7 +72,7 @@ export const handleCreateProject = async (
     // setShowCreatePage(false);
     setProjects(projects[0].projObj);
     setFiltered(projects[0].projObj);
-    
+
     if (projects[0].projObj.length <= 1) {
       setProjectID(projects[0].projObj[0].projectID);
     }
@@ -82,7 +82,7 @@ export const handleCreateProject = async (
   } catch (error) {
     setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
     setClearPopupState(true);
-    console.log('An error occurred in one of the async/await calls.')
+    console.log('An error occurred in one of the async/await calls.');
   }
 };
 

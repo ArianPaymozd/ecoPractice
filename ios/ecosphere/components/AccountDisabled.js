@@ -7,7 +7,6 @@ import { useUniversalState } from '../../Context';
 
 import EcoBack from '../assets/icons/EcoBack.svg';
 
-
 const AccountDisabled = ({ visible, setVisible, handleLogin, password }) => {
   if (!visible) return;
   const REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
@@ -32,21 +31,33 @@ const AccountDisabled = ({ visible, setVisible, handleLogin, password }) => {
   };
 
   return (
-    <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}>
-      <View style={{...gridArea(844, 9, [494, 0, 844, 9]), backgroundColor: '#1E1E1E', borderRadius: 24 }}>
-      <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
-        <View style={{ flexDirection: 'row', marginTop: 32}}>
-          <EcoBack />
-          <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 20, marginLeft: 16}}>Account Disabled</Text>
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}>
+      <View style={{ ...gridArea(844, 9, [494, 0, 844, 9]), backgroundColor: '#1E1E1E', borderRadius: 24 }}>
+        <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+          <View style={{ flexDirection: 'row', marginTop: 32 }}>
+            <EcoBack />
+            <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 20, marginLeft: 16 }}>
+              Account Disabled
+            </Text>
+          </View>
+          <Text
+            style={{ color: '#CCCCCC', fontFamily: 'Poppins-Regular', marginLeft: 30, marginTop: 8, marginBottom: 28 }}
+          >
+            Reactivate account by following the prompt below
+          </Text>
+          <TouchableOpacity
+            style={{ ...styles.modalBtn, backgroundColor: '#76B1CC' }}
+            onPress={() => setVisible(false)}
+          >
+            <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 14 }}>Return to Login</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={{ ...styles.modalBtn, backgroundColor: '#3F3F3F' }}
+            onPress={() => handleReactivate()}
+          >
+            <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 14 }}>Reactivate Account</Text>
+          </TouchableOpacity>
         </View>
-        <Text style={{color: '#CCCCCC', fontFamily: 'Poppins-Regular', marginLeft: 30, marginTop: 8, marginBottom: 28}}>Reactivate account by following the prompt below</Text>
-        <TouchableOpacity style={{...styles.modalBtn, backgroundColor: '#76B1CC'}} onPress={() => setVisible(false)}>
-          <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 14}}>Return to Login</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={{...styles.modalBtn, backgroundColor: '#3F3F3F'}} onPress={() => handleReactivate()}>
-          <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 14}}>Reactivate Account</Text>
-        </TouchableOpacity>
-      </View>
       </View>
     </View>
   );
@@ -59,7 +70,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     height: 50,
     borderRadius: 50,
-    marginTop: 24
+    marginTop: 24,
   },
 });
 

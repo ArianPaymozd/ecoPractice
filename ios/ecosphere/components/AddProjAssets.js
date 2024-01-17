@@ -23,7 +23,8 @@ const AddProjAssets = (props) => {
     setShowCreatePage,
   } = useGlobalState();
 
-  const { setProjectID, setBuffering, userEmail, firstName, lastName, setPopupMsgState, setClearPopupState } = useUniversalState();
+  const { setProjectID, setBuffering, userEmail, firstName, lastName, setPopupMsgState, setClearPopupState } =
+    useUniversalState();
 
   const handleCreate = async () => {
     switch (app) {
@@ -46,7 +47,7 @@ const AddProjAssets = (props) => {
           setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
           setClearPopupState(true);
         }
-        
+
         break;
       case 'ecosnap':
         setSelectedApp('ecosnap');
@@ -82,7 +83,7 @@ const AddProjAssets = (props) => {
     toggleHandler();
   };
   return (
-    <View style={{ ...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp}}>
+    <View style={{ ...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp }}>
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
           <TouchableOpacity onPress={() => setShowAddAssetState('')}>
