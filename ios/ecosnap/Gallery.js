@@ -13,6 +13,8 @@ import {
   Platform,
   Pressable,
 } from 'react-native';
+
+import Animated, { measure, runOnUI, useAnimatedRef, useSharedValue, withSpring } from 'react-native-reanimated';
 import DropDownPicker from 'react-native-dropdown-picker';
 import { gridArea } from './layoutHelpers';
 import { useUniversalState } from '../Context';
@@ -44,6 +46,7 @@ const Gallery = () => {
   const [newImage2, setNewImage2] = useState(null);
   const [newCaption1, setNewCaption1] = useState(null);
   const [newCaption2, setNewCaption2] = useState(null);
+  const [stationInputWidth, setStationInputWidth] = useState(null);
   const {
     projectName,
     setSelectingCoord,
@@ -61,6 +64,9 @@ const Gallery = () => {
     setLeaving,
   } = useGlobalState();
   const { stationID, setStationID, projectID, deviceWidth, deviceHeight } = useUniversalState();
+
+  const translateX = useSharedValue(0);
+  const stationInputRef = useAnimatedRef();
 
   const dirMap = [
     { label: 'North', value: 'N' },
@@ -103,6 +109,13 @@ const Gallery = () => {
     console.log('test');
   }, [stationID]);
 
+  useEffect(() => {
+    runOnUI(() => {
+      setStationInputWidth(measure(stationInputRef).width)
+      console.log(measure.width)
+    })
+  }, [])
+
   const startEditing = () => {
     setEditing(true);
     setNewStationName(curStation.stationName);
@@ -134,6 +147,13 @@ const Gallery = () => {
   const stopEditing = () => {
     setEditing(false);
     setShowMainNav(true);
+  };
+
+  const handleStationNameChange = (name) => {
+    runOnUI(() => {
+      translateX.value = withSpring((stationInputWidth - measure(stationInputRef).width))
+  })
+    setNewStationName(name)
   };
 
   const fetchImageFromUri = async (uri) => {
@@ -280,17 +300,17 @@ const Gallery = () => {
                 </TouchableOpacity>
                 <Text style={styles.headerText}>Gallery</Text>
               </>
-            : <>
+            : <Animated.View ref={stationInputRef} style={{ alignItems: 'center', flexDirection: 'row'}}>
                 <TextInput
                   placeholder={curStation.stationName}
                   value={newStationName}
-                  onChangeText={setNewStationName}
-                  style={{ ...styles.headerText }}
+                  onChangeText={handleStationNameChange}
+                  style={{ ...styles.headerText, paddingRight: 43 }}
                 />
-                <View style={{ marginLeft: 12 }}>
+                <Animated.View style={{ width: 43, position: 'absolute', height: '100%', right: 0, top: 0, justifyContent: 'center', alignItems: 'center', zIndex: -1, transform: [{translateX}] }}>
                   <EcoSnapBluePencil />
-                </View>
-              </>
+                </Animated.View>
+              </Animated.View>
             }
           </View>
         </View>
@@ -586,10 +606,10 @@ const Gallery = () => {
         </LinearGradient>
       : null}
       {dropdown1 ?
-        <Picker selected={date1} set={setDate1} items={dateDropdown} toggler={setDropdown1} name='Change Date' />
+        <Picker selected={date1} set={setDate1} items={dateDropdown} toggler={setDropdown1} name= {date1.length ? 'Change Date' : 'Select a Date'} />
       : null}
       {dropdown2 ?
-        <Picker selected={date2} set={setDate2} items={dateDropdown} toggler={setDropdown2} name='Change Date' />
+        <Picker selected={date2} set={setDate2} items={dateDropdown} toggler={setDropdown2} name= {date2.length ? 'Change Date' : 'Select Date'} />
       : null}
       {photoStationDropdown ?
         <Picker

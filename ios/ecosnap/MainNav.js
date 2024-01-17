@@ -56,7 +56,11 @@ const MainNav = () => {
               setOmnibarSelectionState('upload');
             }}
           >
-            <EcoCloudUpload width={22} style={{ marginBottom: 8 }} />
+            <EcoCloudUpload 
+            width={22} 
+            style={{ marginBottom: 8 }}
+            stroke={omnibarSelectionState !== 'upload' ? '#818181' : '#F1F1F1'}
+             />
             <Text style={{ color: omnibarSelectionState === 'upload' ? '#F1F1F1' : '#818181' }}>Upload</Text>
           </TouchableOpacity>
         </View>
@@ -70,7 +74,8 @@ const MainNav = () => {
           >
             <EcoGallery
               width={22}
-              style={{ color: omnibarSelectionState === 'gallery' ? '#F1F1F1' : '#818181', marginBottom: 8 }}
+              style={{  marginBottom: 8 }}
+              stroke= {omnibarSelectionState === 'gallery' ? '#F1F1F1' : '#818181'}
             />
             <Text style={{ color: omnibarSelectionState === 'gallery' ? '#F1F1F1' : '#818181' }}>Gallery</Text>
           </TouchableOpacity>
@@ -83,7 +88,10 @@ const MainNav = () => {
               setOmnibarSelectionState('map');
             }}
           >
-            <EcoMap width={22} style={{ marginBottom: 8 }} />
+            <EcoMap 
+            width={22} 
+            style={{ marginBottom: 8 }}
+            stroke= {omnibarSelectionState === 'map' ? '#F1F1F1' : '#818181'}/>
             <Text style={{ color: omnibarSelectionState === 'map' ? '#F1F1F1' : '#818181' }}>Map</Text>
           </TouchableOpacity>
         </View>
@@ -95,7 +103,10 @@ const MainNav = () => {
               setOmnibarSelectionState('export');
             }}
           >
-            <EcoExport width={22} style={{ marginBottom: 8 }} />
+            <EcoExport 
+            idth={22} 
+            style={{ marginBottom: 8 }}
+            stroke={omnibarSelectionState === 'export' ? '#F1F1F1' : '#818181'} />
             <Text style={{ color: omnibarSelectionState === 'export' ? '#F1F1F1' : '#818181' }}>Export</Text>
           </TouchableOpacity>
         </View>

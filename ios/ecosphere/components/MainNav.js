@@ -35,7 +35,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
           <EcoFolder
             width={22}
             style={{ marginBottom: 8 }}
-            fill={omnibarSelectionState !== 'projects' ? '#5A5A5A' : '#F1F1F1'}
+            stroke={omnibarSelectionState !== 'projects' ? '#5A5A5A' : '#F1F1F1'}
           />
           <Text style={omnibarSelectionState !== 'projects' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
             Projects
