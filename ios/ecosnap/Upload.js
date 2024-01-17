@@ -27,6 +27,12 @@ import { gridArea } from '../layoutHelpers';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import ARCamera from './ARCamera';
 import { LinearGradient } from 'expo-linear-gradient';
+import Animated, {
+  FadeIn,
+  FadeOut,
+  SlideInDown,
+  SlideOutDown,
+} from 'react-native-reanimated';
 
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoManualDateEdit from './assets/icons/EcoManualDateEdit.svg';
@@ -961,7 +967,7 @@ const Upload = () => {
                 <Button onPress={() => handleImages()} title='Upload' />
               : null}
               <View style={{ marginBottom: 36 }}>
-                <EcoCloudUpload width={63} height={45} />
+                <EcoCloudUpload width={63} height={45} stroke={'#f1f1f1'}/>
               </View>
               {files.length === 8 ?
                 <Button onPress={() => setClearing(true)} title='Clear' />
@@ -1058,8 +1064,8 @@ const Upload = () => {
   );
 
   const manualPage = (
-    <View style={{ ...gridArea(844, 9, [180, 0, 844, 9]) }}>
-      <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 50, height: deviceHeight * 0.74 }}>
+    <View style={{ ...gridArea(844, 9, [170, 0, 844, 9]) }}>
+      <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 42, height: deviceHeight * 0.74 }}>
         <TouchableOpacity
           style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 20, alignSelf: 'flex-start' }}
           onPress={() => setShowDatePicker(true)}
@@ -1132,7 +1138,6 @@ const Upload = () => {
                 ...gridArea(844, 9, [0, 1, 844, 8]),
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                marginTop: 20,
               }}
             >
               <TouchableOpacity
@@ -1162,9 +1167,21 @@ const Upload = () => {
           </LinearGradient>
         : null}
       </>
-
+      
       {showDatePicker ?
-        <View style={{ marginTop: 400, zIndex: 1000, ...styles.datePicker, height: deviceHeight }}>
+        <Animated.View
+          entering={FadeIn}
+          exiting={FadeOut}
+          style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)', zIndex: 99999999999 }}
+        >
+          <Pressable onPress={() => {setManualDate(''); setShowDatePicker(false);}}></Pressable>
+          <Animated.View
+            entering={SlideInDown}
+            exiting={SlideOutDown} 
+            style={{ ...gridArea(844, 9, [300, 0, 844, 9]), 
+            zIndex: 1000, 
+            ...styles.datePicker, 
+            height: deviceHeight }}>
           <CalendarPicker
             onDateChange={setDate}
             textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
@@ -1213,7 +1230,8 @@ const Upload = () => {
               <Text style={{ ...styles.buttonText, color: '#f1f1f1' }}>Confirm</Text>
             </TouchableOpacity>
           </View>
-        </View>
+          </Animated.View>
+        </Animated.View>
       : null}
     </View>
   );

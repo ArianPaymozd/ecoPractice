@@ -585,10 +585,10 @@ const Gallery = () => {
         </LinearGradient>
       : null}
       {dropdown1 ?
-        <Picker selected={date1} set={setDate1} items={dateDropdown} toggler={setDropdown1} name='Change Date' />
+        <Picker selected={date1} set={setDate1} items={dateDropdown} toggler={setDropdown1} name= {date1.length ? 'Change Date' : 'Select a Date'} />
       : null}
       {dropdown2 ?
-        <Picker selected={date2} set={setDate2} items={dateDropdown} toggler={setDropdown2} name='Change Date' />
+        <Picker selected={date2} set={setDate2} items={dateDropdown} toggler={setDropdown2} name= {date2.length ? 'Change Date' : 'Select Date'} />
       : null}
       {photoStationDropdown ?
         <Picker
