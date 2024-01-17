@@ -22,7 +22,6 @@ export const fillProjects = async (
   userEmail,
   setOrgCode,
   setOrgs,
-  setLicense,
   orgs,
   select = false
 ) => {
@@ -30,7 +29,6 @@ export const fillProjects = async (
   const projectsArr = await getProjects(orgCode);
   setProjects(projectsArr[0].projObj);
   setFiltered(projectsArr[0].projObj);
-  setLicense(orgs.filter((org) => org.orgCode === orgCode)[0].assigned);
   select && projectsArr[0].projObj.length && setProjectID(projectsArr[0].projObj[0].projectID);
   if (select) {
     handleSelectedProject(projectsArr[0].projObj.length ? projectsArr[0].projObj[0].projectID : 'sd', 0);

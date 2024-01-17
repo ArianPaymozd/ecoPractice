@@ -7,6 +7,7 @@ import Ecosnap from './ecosnap';
 import { ContextProvider, useUniversalState } from './Context';
 import RenderApp from './RenderApp';
 import BufferScreen from './BufferScreen';
+import PopupMessage from './PopupMessage';
 
 export default function App() {
   const [fontLoaded, setFontLoaded] = useState(false);
@@ -37,6 +38,7 @@ export default function App() {
         <View style={styles.container}>
           <RenderApp />
           <BufferScreen />
+          <PopupMessage />
         </View>
       </TouchableWithoutFeedback>
     </ContextProvider>

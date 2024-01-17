@@ -22,12 +22,13 @@ export function ContextProvider({ children }) {
   const [orgCode, setOrgCode] = useState('');
   const [orgName, setOrgName] = useState('');
   const [orgTier, setOrgTier] = useState(0);
+  const [orgs, setOrgs] = useState([]);
   const [projects, setProjects] = useState([]);
   const [filtered, setFiltered] = useState([]);
+  const [assigned, setAssigned] = useState([])
   const [showCreatePage, setShowCreatePage] = useState(false);
   const [projectAAs, setProjectAAs] = useState([]);
   const [filteredAAs, setFilteredAAs] = useState([]);
-  const [orgs, setOrgs] = useState([]);
   const [folders, setFolders] = useState([]);
   const [projectStations, setProjectStations] = useState([]);
   const [filteredStations, setFilteredStations] = useState([]);
@@ -36,7 +37,6 @@ export function ContextProvider({ children }) {
   const [selectedApp, setSelectedApp] = useState('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
-  const [license, setLicense] = useState(false);
   const [showAddAssetState, setShowAddAssetState] = useState('');
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [modalProjectID, setModalProjectID] = useState('');
@@ -95,6 +95,13 @@ export function ContextProvider({ children }) {
     setProjectName(projectName);
   }, [projectID]);
 
+  useEffect(() => {
+    if (orgs.length && orgCode.length) {
+      const org = orgs.filter(org => org.orgCode === orgCode)[0]
+      setAssigned(org.assigned)
+    }
+  }, [orgCode, JSON.stringify(orgs)])
+
   return (
     <GlobalContext.Provider
       value={{
@@ -116,7 +123,6 @@ export function ContextProvider({ children }) {
         orgs,
         firstName,
         lastName,
-        license,
         filteredAAs,
         filteredStations,
         filteredDocs,
@@ -132,6 +138,8 @@ export function ContextProvider({ children }) {
         populateCreatePage,
         showMainNav,
         listView,
+        assigned,
+        setAssigned,
         setListView,
         setShowMainNav,
         setPopulateCreatePage,
@@ -146,7 +154,6 @@ export function ContextProvider({ children }) {
         setFilteredDocs,
         setFilteredAAs,
         setFilteredStations,
-        setLicense,
         setFirstName,
         setLastName,
         setOrgs,

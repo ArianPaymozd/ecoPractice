@@ -3,6 +3,7 @@ import { gridArea } from './layoutHelpers';
 import { Button, Image, View, StyleSheet, Text, TouchableOpacity } from 'react-native';
 import EAAnimation from '../ecosphere/animations/EAAnimation';
 import { useUniversalState } from '../Context';
+import { LinearGradient } from 'expo-linear-gradient';
 
 import EcoLeave from './assets/icons/EcoLeave.svg';
 import EcoAMUpload from './assets/icons/EcoAMUpload.svg';
@@ -75,9 +76,16 @@ const Opening = (props) => {
           }}
           style={{ alignItems: 'center' }}
         >
-          <View style={{ ...styles.cameraButton, alignItems: 'center', justifyContent: 'center' }}>
-            <EcoCamUpload />
-          </View>
+          <LinearGradient
+            colors={['#3886c7', '#88b934']}
+            start={[0.25, 0]}
+            end={[1, 0]}
+            style={{ ...styles.cameraButton, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <View>
+              <EcoCamUpload />
+            </View>
+          </LinearGradient>
           <Text style={{ ...styles.buttonText }}>Camera</Text>
         </TouchableOpacity>
         {/* <Button onPress={() => {setPage("camera")}} title="camera" /> */}
@@ -105,9 +113,8 @@ const styles = StyleSheet.create({
   cameraButton: {
     width: 86,
     height: 86,
-    borderRadius: 99999,
-    backgroundColor: '#3886c7',
     marginBottom: 8,
+    borderRadius: 99999,
   },
 });
 

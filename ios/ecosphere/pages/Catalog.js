@@ -25,7 +25,6 @@ const Catalog = (props) => {
     showMainNav,
     setOrgCode,
     setOrgs,
-    setLicense,
     setFilteredAAs,
     showCreatePage,
     getOrgFolders,
@@ -78,7 +77,6 @@ const Catalog = (props) => {
     const projectsArr = await getProjects(orgCode);
     setProjects(projectsArr[0].projObj);
     setFiltered(projectsArr[0].projObj);
-    setLicense(orgs.filter((org) => org.orgCode === orgCode)[0].assigned);
     // projectsArr[0].projObj.length && setProjectID(projectsArr[0].projObj[0].projectID)
     // handleSelectedProject(projectsArr[0].projObj.length ? projectsArr[0].projObj[0].projectID : "sd", 0)
   };

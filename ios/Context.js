@@ -26,6 +26,8 @@ export function ContextProvider({ children }) {
   const [projectName, setProjectName] = useState('');
   const [locationQueue, setLocationQueue] = useState([]);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
+  const [popupMsgState, setPopupMsgState] = useState({ message: '', success: null });
+  const [clearPopupState, setClearPopupState] = useState(false);
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -81,6 +83,10 @@ export function ContextProvider({ children }) {
         projectName,
         locationQueue,
         keyboardVisible,
+        popupMsgState,
+        clearPopupState,
+        setClearPopupState,
+        setPopupMsgState,
         setKeyboardVisible,
         setLocationQueue,
         setProjectName,

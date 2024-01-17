@@ -132,7 +132,10 @@ const SubProject = (props) => {
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           {editing ?
             <TextInput style={{ borderWidth: 1 }} value={newName} onChangeText={setNewName} />
-          : <Text style={{ ...styles.assetNameText }}>{subProjectName}</Text>}
+          : <Text numberOfLines={2} style={{ ...styles.assetNameText }}>
+              {subProjectName}
+            </Text>
+          }
           {editing ?
             <Button title='Submit' onPress={handleSubmit} />
           : null}
@@ -184,6 +187,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-SemiBold',
     fontSize: 14,
     color: '#f1f1f1',
+    width: '90%',
   },
   assetCreatorText: {
     fontFamily: 'Poppins-Medium',

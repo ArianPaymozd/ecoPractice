@@ -30,6 +30,7 @@ import EcoEmptyCloud from './assets/icons/EcoEmptyCloud.svg';
 import EcoSnapDropDownArrow from './assets/icons/EcoSnapDropDownArrow.svg';
 
 import Picker from '../Picker';
+// import { LinearGradient } from 'react-native-svg';
 
 const Gallery = () => {
   const [dir, setDir] = useState('N');
