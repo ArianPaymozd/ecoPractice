@@ -22,44 +22,67 @@ const AddProjAssets = (props) => {
     setShowAddAssetState,
     setShowCreatePage,
   } = useGlobalState();
-  const { setProjectID, setBuffering, userEmail, firstName, lastName } = useUniversalState();
+
+  const { setProjectID, setBuffering, userEmail, firstName, lastName, setPopupMsgState, setClearPopupState } = useUniversalState();
 
   const handleCreate = async () => {
     switch (app) {
       case 'ecoscan':
         setSelectedApp('ecoscan');
-        await handleCreateAA(
-          name,
-          projectID,
-          props.toggleHandler,
-          getProjectAAs,
-          setSelectedApp,
-          userEmail,
-          firstName,
-          lastName
-        );
+        try {
+          await handleCreateAA(
+            name,
+            projectID,
+            props.toggleHandler,
+            getProjectAAs,
+            setSelectedApp,
+            userEmail,
+            firstName,
+            lastName
+          );
+          setPopupMsgState({ message: `${name} has been created.`, success: true });
+          setClearPopupState(true);
+        } catch (error) {
+          setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+          setClearPopupState(true);
+        }
+        
         break;
       case 'ecosnap':
         setSelectedApp('ecosnap');
-        await handleCreateStation(
-          name,
-          projectID,
-          props.toggleHandler,
-          getProjectStations,
-          setSelectedApp,
-          projects.filter((project) => project.projectID === projectID)[0].projectName
-        );
+        try {
+          await handleCreateStation(
+            name,
+            projectID,
+            props.toggleHandler,
+            getProjectStations,
+            setSelectedApp,
+            projects.filter((project) => project.projectID === projectID)[0].projectName
+          );
+          setPopupMsgState({ message: `${name} has been created.`, success: true });
+          setClearPopupState(true);
+        } catch (error) {
+          setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+          setClearPopupState(true);
+        }
         break;
       case 'ecodocs':
         setSelectedApp('ecodocs');
-        await handleCreateDoc(name, projectID, props.toggleHandler, getProjectDocs, setSelectedApp);
+        try {
+          await handleCreateDoc(name, projectID, props.toggleHandler, getProjectDocs, setSelectedApp);
+          setPopupMsgState({ message: `${name} has been created.`, success: true });
+          setClearPopupState(true);
+        } catch (error) {
+          setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+          setClearPopupState(true);
+        }
         break;
     }
     setProjectID(projectID);
     toggleHandler();
   };
   return (
-    <View style={{ ...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp }}>
+    <View style={{ ...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp}}>
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
           <TouchableOpacity onPress={() => setShowAddAssetState('')}>

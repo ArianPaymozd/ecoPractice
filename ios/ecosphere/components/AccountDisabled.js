@@ -1,7 +1,12 @@
-import { Button, Text, View } from 'react-native';
+import { Button, Text, TouchableOpacity, View, StyleSheet } from 'react-native';
 import { useGlobalState } from '../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { gridArea } from '../../layoutHelpers';
+
 import { useUniversalState } from '../../Context';
+
+import EcoBack from '../assets/icons/EcoBack.svg';
+
 
 const AccountDisabled = ({ visible, setVisible, handleLogin, password }) => {
   if (!visible) return;
@@ -27,23 +32,35 @@ const AccountDisabled = ({ visible, setVisible, handleLogin, password }) => {
   };
 
   return (
-    <View
-      style={{
-        width: deviceWidth,
-        height: deviceHeight * 0.8,
-        position: 'absolute',
-        bottom: 0,
-        left: 0,
-        backgroundColor: '#37393d',
-        zIndex: 2,
-      }}
-    >
-      <Text>Account Disabled</Text>
-      <Text>Reactivate account by following the prompt below</Text>
-      <Button title='Return to login' onPress={() => setVisible(false)} />
-      <Button title='Reactivate account' onPress={() => handleReactivate()} />
+    <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}>
+      <View style={{...gridArea(844, 9, [494, 0, 844, 9]), backgroundColor: '#1E1E1E', borderRadius: 24 }}>
+      <View style={{...gridArea(844, 9, [0, 1, 844, 8])}}>
+        <View style={{ flexDirection: 'row', marginTop: 32}}>
+          <EcoBack />
+          <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 20, marginLeft: 16}}>Account Disabled</Text>
+        </View>
+        <Text style={{color: '#CCCCCC', fontFamily: 'Poppins-Regular', marginLeft: 30, marginTop: 8, marginBottom: 28}}>Reactivate account by following the prompt below</Text>
+        <TouchableOpacity style={{...styles.modalBtn, backgroundColor: '#76B1CC'}} onPress={() => setVisible(false)}>
+          <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 14}}>Return to Login</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={{...styles.modalBtn, backgroundColor: '#3F3F3F'}} onPress={() => handleReactivate()}>
+          <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 14}}>Reactivate Account</Text>
+        </TouchableOpacity>
+      </View>
+      </View>
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  modalBtn: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 50,
+    borderRadius: 50,
+    marginTop: 24
+  },
+});
 
 export default AccountDisabled;

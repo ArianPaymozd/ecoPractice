@@ -1,4 +1,4 @@
-import { Button, Text, TextInput, View, StyleSheet, TouchableOpacity } from 'react-native';
+import { Button, Text, TextInput, View, StyleSheet, TouchableOpacity, KeyboardAvoidingView } from 'react-native';
 import { useGlobalState } from '../Context';
 import { useState } from 'react';
 import { gridArea } from '../../layoutHelpers';
@@ -42,7 +42,10 @@ const PasswordReset = ({ visible, setVisible }) => {
   return (
     <>
       {!sent ?
-        <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}>
+        <KeyboardAvoidingView 
+          style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        >
           <View style={{ ...gridArea(844, 9, [503, 0, 844, 9]), ...styles.modal }}>
             <Text style={styles.headerText}>Forgot password?</Text>
             <Text style={styles.bodyText}>
@@ -57,7 +60,10 @@ const PasswordReset = ({ visible, setVisible }) => {
             />
             {/* <Button title='Cancel' onPress={() => setVisible(false)} />
             <Button title='Send' onPress={() => handleSendEmail()} /> */}
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 56 }}>
+            <KeyboardAvoidingView 
+              style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 56 }}
+              behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            >
               <TouchableOpacity
                 onPress={() => setVisible(false)}
                 style={{
@@ -77,11 +83,11 @@ const PasswordReset = ({ visible, setVisible }) => {
                   width: deviceWidth / 2 - 24,
                 }}
               >
-                <Text style={{ ...styles.buttonText }}>Move</Text>
+                <Text style={{ ...styles.buttonText }}>Send</Text>
               </TouchableOpacity>
-            </View>
+            </KeyboardAvoidingView>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       : <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}>
           <View style={{ ...gridArea(844, 9, [304, 1, 540, 8]), ...styles.popup }}>
             <Text style={styles.popupHeaderText}>Reset Link Sent</Text>
