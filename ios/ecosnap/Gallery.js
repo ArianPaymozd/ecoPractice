@@ -150,9 +150,9 @@ const Gallery = () => {
 
   const handleStationNameChange = (name) => {
     runOnUI(() => {
-      translateX.value = withSpring((stationInputWidth - measure(stationInputRef).width) / 2)
-    setNewStationName(name)
+      translateX.value = withSpring((stationInputWidth - measure(stationInputRef).width))
   })
+    setNewStationName(name)
   };
 
   const fetchImageFromUri = async (uri) => {
@@ -299,14 +299,14 @@ const Gallery = () => {
                 </TouchableOpacity>
                 <Text style={styles.headerText}>Gallery</Text>
               </>
-            : <Animated.View ref={stationInputRef} style={{ alignItems: 'center', flexDirection: 'row', backgroundColor: 'pink'}}>
+            : <Animated.View ref={stationInputRef} style={{ alignItems: 'center', flexDirection: 'row'}}>
                 <TextInput
                   placeholder={curStation.stationName}
                   value={newStationName}
                   onChangeText={handleStationNameChange}
-                  style={{ ...styles.headerText }}
+                  style={{ ...styles.headerText, paddingRight: 43 }}
                 />
-                <Animated.View style={{ marginRight: 12, transform: [{translateX}] }}>
+                <Animated.View style={{ width: 43, position: 'absolute', height: '100%', right: 0, top: 0, justifyContent: 'center', alignItems: 'center', zIndex: -1, transform: [{translateX}] }}>
                   <EcoSnapBluePencil />
                 </Animated.View>
               </Animated.View>
