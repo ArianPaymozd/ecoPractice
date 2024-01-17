@@ -18,6 +18,8 @@ import LogoAnimation from '../animations/LogoAnimation';
 
 import EcoEyeOpen from '../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../assets/icons/EcoEyeClosed.svg';
+import EcoWarning from '../assets/icons/EcoWarning.svg';
+
 
 const LoginPage = (props) => {
   const [password, setPassword] = useState('');
@@ -54,7 +56,7 @@ const LoginPage = (props) => {
       setPassword('');
       setBuffering(false);
       setShowError(true);
-      setErrorMessage('Incorrect password');
+      setErrorMessage('Login failed. Please try again.');
       return;
     }
     if (authData.user.disabled) {
@@ -102,7 +104,7 @@ const LoginPage = (props) => {
       <View style={{ ...gridArea(844, 9, [209, 1, 239, 8]) }}>
         <Text style={{ ...styles.welcomeText }}>Welcome back!</Text>
       </View>
-      <View style={{ ...gridArea(844, 9, [293, 1, 326, 8]), ...styles.inputBorder }}>
+      <View style={{ ...gridArea(844, 9, [293, 1, 326, 8]), ...styles.inputBorder, borderBottomWidth: showError ? 2 : 1.5, borderBottomColor: showError ? '#CF6679' : '#717171', }}>
         <TextInput
           onChangeText={lowercaseEmail}
           placeholder='Email Address'
@@ -112,7 +114,7 @@ const LoginPage = (props) => {
           placeholderStyle={styles.placeInputText.fontFamily}
         />
       </View>
-      <View style={{ ...gridArea(844, 9, [366, 1, 399, 8]), ...styles.inputBorder, justifyContent: 'space-between' }}>
+      <View style={{ ...gridArea(844, 9, [366, 1, 399, 8]), ...styles.inputBorder, borderBottomWidth: showError ? 2 : 1.5, borderBottomColor: showError ? '#CF6679' : '#717171', justifyContent: 'space-between' }}>
         <TextInput
           onChangeText={setPassword}
           placeholder='Password'
@@ -130,7 +132,10 @@ const LoginPage = (props) => {
       </View>
       <View style={{ ...gridArea(844, 9, [411, 1, 429, 8]) }}>
         {showError ?
-          <Text>{errorMessage}</Text>
+          <View style={{flexDirection: 'row',}}>
+            <EcoWarning />
+            <Text style={{...styles.errorText}}>{errorMessage}</Text>
+          </View>
         : null}
       </View>
       <View style={{ ...gridArea(844, 9, [608, 1, 666, 8]) }}>
@@ -180,8 +185,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Regular',
   },
   inputBorder: {
-    borderBottomWidth: 1.5,
-    borderBottomColor: '#717171',
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -208,6 +211,12 @@ const styles = StyleSheet.create({
     fontSize: 13.5,
     fontFamily: 'Poppins-SemiBold',
   },
+  errorText: {
+    color: '#CF6679',
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 12,
+    marginLeft: 8,
+  }
 });
 
 export default LoginPage;

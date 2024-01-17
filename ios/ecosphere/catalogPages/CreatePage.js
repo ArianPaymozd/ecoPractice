@@ -674,7 +674,6 @@ const CreatePage = () => {
               >
                 <EcoBack />
               </TouchableOpacity>
-
               <Text style={{ ...styles.header, marginLeft: 20 }}>Select an app</Text>
             </View>
           </View>
@@ -707,7 +706,7 @@ const CreatePage = () => {
         </View>
       : null}
       {selectedProjectID.length && showAddAssetState.length ?
-        <>
+        <View style={{...gridArea(844, 9, [0, 0, 844, 9]) }}>
           {showAddAssetState === 'ecosnap' ?
             <AddProjAssets app='ecosnap' toggleHandler={closePage} projectID={selectedProjectID} />
           : null}
@@ -715,7 +714,7 @@ const CreatePage = () => {
           {showAddAssetState === 'ecoscan' ?
             <AddProjAssets app='ecoscan' toggleHandler={closePage} projectID={selectedProjectID} />
           : null}
-        </>
+        </View>
       : null}
     </KeyboardAvoidingView>
   );
