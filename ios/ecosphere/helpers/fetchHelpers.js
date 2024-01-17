@@ -279,18 +279,31 @@ export const getDocs = async (projectID) => {
 
 // UPDATE
 
-export const editProject = async (projectID, projObj) => {
-  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/projects`, {
-    method: 'PUT',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      projectID: projectID,
-      projObj: projObj,
-    }),
-  });
+export const editProject = async (projectID, projObj, setPopupMsgState, setClearPopupState) => {
+  try {
+    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/projects`, {
+      method: 'PUT',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        projectID: projectID,
+        projObj: projObj,
+      }),
+    });
+
+    if (!data.ok) {
+      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      setClearPopupState(true);
+      throw new Error('Network response was not ok');
+    } else {
+      setPopupMsgState({ message: 'Your project has been updated.', success: true });
+      setClearPopupState(true);
+    }
+  } catch (error) {
+    console.log('Network response was not ok');
+  }
 };
 
 export const editAA = async (aaID, aaName) => {
@@ -308,19 +321,33 @@ export const editAA = async (aaID, aaName) => {
   });
 };
 
-export const editStation = async (stationID, stationName) => {
-  await fetch(`${REACT_APP_ECOSCAN_SERVER}//api/project/rename`, {
-    method: 'POST',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      stationID: stationID,
-      newName,
-      stationName,
-    }),
-  });
+export const editStation = async (stationID, stationName, setPopupMsgState, setClearPopupState) => {
+  try {
+    const data = await fetch(`${REACT_APP_ECOSCAN_SERVER}//api/project/rename`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        stationID: stationID,
+        newName,
+        stationName,
+      }),
+    });
+
+    if (!data.ok) {
+      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      setClearPopupState(true);
+      throw new Error('Network response was not ok');
+    } else {
+      setPopupMsgState({ message: 'Your asset has been updated.', success: true });
+      setClearPopupState(true);
+    }
+  } catch (error) {
+    console.log('Network response was not ok');
+  }
+  
 };
 
 // CHECKS
@@ -459,18 +486,32 @@ export const moveProject = async (projectID, folder) => {
   });
 };
 
-export const createFolder = async (orgCode, folder) => {
-  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/folder`, {
-    method: 'PUT',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      orgCode: orgCode,
-      folder: folder,
-    }),
-  });
+export const createFolder = async (orgCode, folder, setPopupMsgState, setClearPopupState) => {
+  try {
+    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/folder`, {
+      method: 'PUT',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        folder: folder,
+      }),
+    });
+
+    if (!data.ok) {
+      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      setClearPopupState(true);
+      throw new Error('Network response was not ok');
+    } else {
+      setPopupMsgState({ message: `${folder} has been created.`, success: true });
+      setClearPopupState(true);
+    }
+  } catch (error) {
+    console.log('Network response was not ok');
+  }
+  
 };
 
 export const getFolders = async (orgCode) => {

@@ -60,7 +60,7 @@ const Modal = ({ app = 'ecosphere' }) => {
     setShowMainNav,
   } = useGlobalState();
 
-  const { setProjectID, setLogo, projectID, userEmail } = useUniversalState();
+  const { setProjectID, setLogo, projectID, userEmail, setPopupMsgState, setClearPopupState } = useUniversalState();
   const [selected, setSelected] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -164,7 +164,7 @@ const Modal = ({ app = 'ecosphere' }) => {
       case 'ecosphere':
         newProj = projects.filter((proj) => proj.projectID === modalProjectID)[0];
         newProj.projectName = newName;
-        await editProject(modalProjectID, newProj);
+        await editProject(modalProjectID, newProj, setPopupMsgState, setClearPopupState);
         await fillProjects(
           setLogo,
           setProjects,
@@ -185,7 +185,7 @@ const Modal = ({ app = 'ecosphere' }) => {
         await getProjectAAs(modalProjectID);
         break;
       case 'ecosnap':
-        await editStation(modalProjectID, newName);
+        await editStation(modalProjectID, newName, setPopupMsgState, setClearPopupState);
         await getProjectStations(modalProjectID);
         break;
     }

@@ -55,7 +55,9 @@ const CreatePage = () => {
     filteredAAs,
     filteredStations,
   } = useGlobalState();
-  const { projectID, setProjectID, setBuffering } = useUniversalState();
+
+  const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState } = useUniversalState();
+
   const [newName, setNewName] = useState('');
   const [newFolder, setNewFolder] = useState('');
   const [openDropdown, setOpenDropdown] = useState(false);
@@ -72,10 +74,10 @@ const CreatePage = () => {
   const [AAs, setAAs] = useState([]);
   const [openFolderDropdown, setOpenFolderDropdown] = useState(false);
   const [selectedFolder, setSelectedFolder] = useState('');
-
   const [sortedProjects, setSortedProjects] = useState([]);
   const [renderedProjects, setRenderedProjects] = useState([]);
   const [expantionMap, setExpantionMap] = useState({});
+
   useEffect(() => {
     if (projectID.length && populateCreatePage) {
       handleSelectedProject(projectID);
@@ -124,7 +126,7 @@ const CreatePage = () => {
       setFolderError('Please enter a folder name');
       return;
     }
-    await createFolder(orgCode, newFolder);
+    await createFolder(orgCode, newFolder, setPopupMsgState, setClearPopupState);
     await getOrgFolders(orgCode);
     setFolderError('');
     setCreatingFolder(false);
@@ -290,12 +292,14 @@ const CreatePage = () => {
           </TouchableOpacity>
         );
       });
+
       const label =
         sortState === 'favorite' ?
           group[0][sortMap[sortState]] === true ?
             'Favorites'
           : 'Non-Favorites'
         : group[0][sortMap[sortState]];
+
       result.push(
         <View
           key={`${idx}label`}

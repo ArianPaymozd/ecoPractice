@@ -22,6 +22,7 @@ const AddProjAssets = (props) => {
     setShowAddAssetState,
     setShowCreatePage,
   } = useGlobalState();
+  
   const { setProjectID, setBuffering, userEmail, firstName, lastName } = useUniversalState();
 
   const handleCreate = async () => {

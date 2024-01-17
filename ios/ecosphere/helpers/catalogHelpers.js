@@ -55,7 +55,9 @@ export const handleCreateProject = async (
   orgCode,
   newClient,
   newNumber,
-  folder
+  folder,
+  setPopupMsgState, 
+  setClearPopupState
 ) => {
   falsyObject.projectName = newProjectName;
   falsyObject.folder = folder;
@@ -63,15 +65,26 @@ export const handleCreateProject = async (
   falsyObject.orgCode = orgCode;
   falsyObject.projectClient = newClient;
   falsyObject.projectNumber = newNumber;
-  await createProject(falsyObject, orgCode);
-  await createAAObject(falsyObject.projectID);
-  await createStationObject(falsyObject.projectID);
-  const projects = await getProjects(orgCode);
-  // setShowCreatePage(false);
-  setProjects(projects[0].projObj);
-  setFiltered(projects[0].projObj);
-  if (projects[0].projObj.length <= 1) {
-    setProjectID(projects[0].projObj[0].projectID);
+
+  try {
+    await createProject(falsyObject, orgCode);
+    await createAAObject(falsyObject.projectID);
+    await createStationObject(falsyObject.projectID);
+    const projects = await getProjects(orgCode);
+    // setShowCreatePage(false);
+    setProjects(projects[0].projObj);
+    setFiltered(projects[0].projObj);
+    
+    if (projects[0].projObj.length <= 1) {
+      setProjectID(projects[0].projObj[0].projectID);
+    }
+
+    setPopupMsgState({ message: `${newProjectName} has been created.`, success: true });
+    setClearPopupState(true);
+  } catch (error) {
+    setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+    setClearPopupState(true);
+    console.log('An error occurred in one of the async/await calls.')
   }
 };
 
