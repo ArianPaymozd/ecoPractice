@@ -14,7 +14,6 @@ const DistributeLicenses = ({ ecosphere }) => {
     setFiltered,
     setOrgCode,
     setOrgs,
-    setLicense,
     orgs,
     getProjectAAs,
     getProjectStations,
@@ -87,7 +86,6 @@ const DistributeLicenses = ({ ecosphere }) => {
       userEmail,
       setOrgCode,
       setOrgs,
-      setLicense,
       orgs
     );
   };

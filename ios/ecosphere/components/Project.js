@@ -30,7 +30,6 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
     orgCode,
     setOrgCode,
     setOrgs,
-    setLicense,
     orgs,
     getProjectAAs,
     getProjectStations,
@@ -83,7 +82,6 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
       userEmail,
       setOrgCode,
       setOrgs,
-      setLicense,
       orgs,
       false
     );

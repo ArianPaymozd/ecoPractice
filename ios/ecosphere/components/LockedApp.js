@@ -2,7 +2,7 @@ import { Text, View } from 'react-native';
 import EcoLock from '../assets/icons/EcoLock.svg';
 import { useUniversalState } from '../../Context';
 
-const LockedApp = ({ app, color }) => {
+const LockedApp = ({ app, color, height = 118 }) => {
   const { deviceWidth } = useUniversalState();
   return (
     <View>
@@ -11,7 +11,7 @@ const LockedApp = ({ app, color }) => {
           borderColor: color,
           borderWidth: 1,
           borderRadius: 8,
-          height: 118,
+          height: height,
           width: deviceWidth / 2 - 28,
           padding: 16,
           justifyContent: 'center',

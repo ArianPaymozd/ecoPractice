@@ -47,7 +47,6 @@ const Modal = ({ app = 'ecosphere' }) => {
     getProjectStations,
     setOrgCode,
     setOrgs,
-    setLicense,
     orgs,
     deviceHeight,
     deviceWidth,
@@ -122,7 +121,6 @@ const Modal = ({ app = 'ecosphere' }) => {
       userEmail,
       setOrgCode,
       setOrgs,
-      setLicense,
       orgs,
       false
     );
@@ -143,7 +141,6 @@ const Modal = ({ app = 'ecosphere' }) => {
           userEmail,
           setOrgCode,
           setOrgs,
-          setLicense,
           orgs,
           false
         );
@@ -175,7 +172,6 @@ const Modal = ({ app = 'ecosphere' }) => {
           userEmail,
           setOrgCode,
           setOrgs,
-          setLicense,
           orgs,
           false
         );
