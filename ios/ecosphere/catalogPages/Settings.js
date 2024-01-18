@@ -34,6 +34,8 @@ import EcoBack from '../assets/icons/EcoBack.svg';
 import EcoEyeOpen from '../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../assets/icons/EcoEyeClosed.svg';
 import EcoError from '../assets/icons/EcoError.svg';
+import EcoWarning from '../assets/icons/EcoWarning.svg';
+
 import Picker from '../../Picker';
 
 const Settings = () => {
@@ -86,6 +88,7 @@ const Settings = () => {
   const [showOrgPicker, setShowOrgPicker] = useState(false);
   const [changeNameError, setChangeNameError] = useState(false);
   const [changeNameErrorMessage, setchangeNameErrorMessage] = useState('');
+  const [disablePassErrMsgState, setDisablePassErrMsgState] = useState('');
 
   useEffect(() => {
     setNewFirstName(firstName);
@@ -139,7 +142,7 @@ const Settings = () => {
     try {
       if (newPassword !== confirmPassword) {
         setPasswordError(true);
-        setPasswordMessage('Passwords do not match');
+        setPasswordMessage('Passwords do not match.');
         return;
       }
       const newPass = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/password`, {
@@ -248,6 +251,7 @@ const Settings = () => {
       setPassword('');
       await handleLogout();
     } else {
+      setDisablePassErrMsgState('Your password is incorrect. Please try again.');
       const res = await data.json();
       console.log(res, password);
     }
@@ -410,14 +414,15 @@ const Settings = () => {
                   <Text style={{ ...styles.buttonText }}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  style={{ ...styles.blueButton, alignItems: 'center' }}
+                  disabled={firstName == newFirstName || lastName == newLastName}
+                  style={{ ...styles.blueButton, alignItems: 'center', backgroundColor: firstName !== newFirstName || lastName !== newLastName ? '#76B1CC' : '#3F3F3F'}}
                   onPress={() => {
                     handleUpdateUser();
                     setPopupMsgState({ message: 'Your changes have been saved!', success: true });
                     setClearPopupState(true);
                   }}
                 >
-                  <Text style={{ ...styles.buttonText }}>Save</Text>
+                  <Text style={{ ...styles.buttonText, color: firstName !== newFirstName || lastName !== newLastName ? '#F1F1F1' : '#727272' }}>Save</Text>
                 </TouchableOpacity>
                 {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}} />
                             <Button title="Save" onPress={() => handleUpdateUser()} /> */}
@@ -523,6 +528,9 @@ const Settings = () => {
                 <View style={{ width: 29 }}>
                   <TouchableOpacity
                     onPress={() => {
+                      setPassword('');
+                      setNewPassword('');
+                      setConfirmPassword('');
                       setSelectedSetting('');
                     }}
                   >
@@ -569,6 +577,11 @@ const Settings = () => {
                   : <EcoEyeOpen />}
                 </TouchableOpacity>
               </View>
+              <View>
+                {passwordMessage.length ? 
+                  <Text>{passwordMessage}</Text>
+                : null}
+              </View>
               <View style={{ marginTop: 56 }}>
                 <Text style={{ ...styles.inputQuestion }}>Confirm New Password *</Text>
               </View>
@@ -588,6 +601,11 @@ const Settings = () => {
                   : <EcoEyeOpen />}
                 </TouchableOpacity>
               </View>
+              <View>
+                {passwordMessage.length ? 
+                  <Text>{passwordMessage}</Text>
+                : null}
+              </View>
 
               {/* <Button title="Save" onPress={() => handleUpdatePassword()} /> */}
             </View>
@@ -596,25 +614,27 @@ const Settings = () => {
                 <TouchableOpacity
                   style={{ ...styles.grayButton, alignItems: 'center' }}
                   onPress={() => {
+                    setPassword('');
+                    setNewPassword('');
+                    setConfirmPassword('');
+                    setPasswordMessage('');
                     setSelectedSetting('');
                   }}
                 >
                   <Text style={{ ...styles.buttonText }}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  disabled={!password.length || !newPassword.length || !confirmPassword.length}
+                  disabled={!password.length && !newPassword.length && !confirmPassword.length}
                   style={
-                    !password.length || !newPassword.length || !confirmPassword.length ?
+                    !password.length && !newPassword.length && !confirmPassword.length ?
                       { ...styles.grayButton, alignItems: 'center', color: '#727272' }
                     : { ...styles.blueButton, alignItems: 'center' }
                   }
                   onPress={() => {
                     handleUpdatePassword();
-                    setPopupMsgState({ message: 'Your password has been successfully updated!', success: true });
-                    setClearPopupState(true);
                   }}
                 >
-                  <Text style={{ ...styles.buttonText }}>Save</Text>
+                  <Text style={{ ...styles.buttonText, color: !password.length && !newPassword.length && !confirmPassword.length ? '#727272' : '#F1F1F1' }}>Save</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -634,7 +654,7 @@ const Settings = () => {
                 administrator(s).{'\n\n'}You can reactivate your account anytime by logging back in.
               </Text>
               <Text style={{ ...styles.inputQuestion, marginTop: 60 }}>Password *</Text>
-              <View style={{ marginTop: 20, ...styles.inputLine }}>
+              <View style={{ marginTop: 20, ...styles.inputLine, borderBottomColor: disablePassErrMsgState.length ? '#CF6679' : '#717171' }}>
                 <TextInput
                   placeholder='Enter Password'
                   value={password}
@@ -650,27 +670,34 @@ const Settings = () => {
                   : <EcoEyeOpen />}
                 </TouchableOpacity>
               </View>
-
+              {disablePassErrMsgState.length ? 
+                <View style={{ flexDirection: 'row', marginTop: 8 }}>
+                  <EcoWarning />
+                  <Text style={{ ...styles.errorText, marginLeft: 8 }}>{disablePassErrMsgState}</Text>
+                </View> 
+              : null}
               <View style={{ marginTop: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
                 <TouchableOpacity
                   style={{ ...styles.popupCancel, alignItems: 'center' }}
                   onPress={() => {
                     setSelectedSetting('');
                     setPassword('');
+                    setDisablePassErrMsgState('');
                   }}
                 >
                   <Text style={{ ...styles.popupButtonText }}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
+                  disabled={!password.length}
                   style={{
                     ...styles.popupButton,
-                    backgroundColor: '#3f3f3f',
+                    backgroundColor: password.length ? '#CF6679' : '#3f3f3f',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                   onPress={() => handleDisableUser()}
                 >
-                  <Text style={{ ...styles.popupButtonText, color: '#727272' }}>Disable</Text>
+                  <Text style={{ ...styles.popupButtonText, color: password.length ? '#F1F1F1' : '#727272' }}>Disable</Text>
                 </TouchableOpacity>
                 {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setPassword("")}} />
                                 <Button title="Disable" onPress={() => handleDisableUser()} /> */}
@@ -1659,11 +1686,11 @@ const Settings = () => {
                 <Text style={{ ...styles.redText }}>Logout</Text>
               </TouchableOpacity>
             </View>
-            {passwordMessage.length ?
+            {/* {passwordMessage.length ?
               <View style={{ backgroundColor: passwordError ? 'red' : 'green' }}>
                 <Text style={{ color: 'white' }}>{passwordMessage}</Text>
               </View>
-            : null}
+            : null} */}
           </View>
         </ScrollView>
       </View>
