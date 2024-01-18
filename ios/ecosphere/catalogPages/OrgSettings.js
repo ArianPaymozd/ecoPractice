@@ -1,4 +1,4 @@
-import { Button, Text, TextInput, View, StyleSheet, TouchableOpacity } from 'react-native';
+import { Button, Text, TextInput, View, StyleSheet, TouchableOpacity, Pressable, ScrollView } from 'react-native';
 import { useGlobalState } from '../Context';
 import { gridArea } from '../../layoutHelpers';
 import DropDownPicker from 'react-native-dropdown-picker';
@@ -13,7 +13,11 @@ import EcoLeaveOrg from '../assets/icons/EcoLeaveOrg.svg';
 import EcoBuyLicense from '../assets/icons/EcoBuyLicense.svg';
 import EcoUpdatePay from '../assets/icons/EcoUpdatePay.svg';
 import EcoDropDownArrow from '../assets/icons/EcoDropDownArrow.svg';
+import EcoSearch from '../assets/icons/EcoSearch.svg';
+import EcoBack from '../assets/icons/EcoBack.svg';
+import EcoBlueCheck from '../../assets/EcoBlueCheck.svg';
 import OrgAppItem from '../components/OrgAppItem';
+import Fuse from 'fuse.js';
 
 const OrgSettings = () => {
   const { deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, setPageState, setHasRequest, getOrgFolders } =
@@ -31,7 +35,41 @@ const OrgSettings = () => {
   const [showStripe, setShowStripe] = useState(false);
   const [inviteRecipient, setInviteRecipient] = useState('');
   const [org, setOrg] = useState(orgs.filter((org) => org.orgCode === orgCode)[0]);
+  const [filteredUsers, setFilteredUsers] = useState([]);
+  const [userList, setUserList] = useState(null)
+  const [assignedUsers, setAssignedUsers] = useState(null)
+  const [searchFocusState, setSearchFocusState] = useState(true);
+  const [userSearch, setUserSearch] = useState("")
   const REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
+  const fuseOptions = {
+    // isCaseSensitive: false,
+    // includeScore: false,
+    // shouldSort: true,
+    // includeMatches: false,
+    // findAllMatches: false,
+    // minMatchCharLength: 1,
+    // location: 0,
+    // threshold: 0.6,
+    // distance: 100,
+    // useExtendedSearch: false,
+    // ignoreLocation: false,
+    // ignoreFieldNorm: false,
+    // fieldNormWeight: 1,
+    keys: ["user"],
+  };
+
+
+  const fuseProject = new Fuse(org.userList.map(userEmail => {return {user: userEmail}}), fuseOptions);
+
+  const handleUserSearch = (name) => {
+    const result = fuseProject.search(name);
+    const newFiltered = [];
+    for (const item of result) {
+      newFiltered.push(item.item);
+    }
+    setFilteredUsers(newFiltered)
+    setUserSearch(name)
+  };
   useEffect(() => {
     const items = orgs.map((org) => {
       return { label: org.orgName, value: org.orgCode };
@@ -39,15 +77,41 @@ const OrgSettings = () => {
     setDropdownItems(items);
   }, []);
 
-  useEffect(() => {
+  const setOrgInfo = async () => {
     const org = orgs.filter((org) => org.orgCode === orgCode)[0];
+    const userListData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/get-names`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        userList: org.userList,
+      }),
+    });
+    const newUserList = await userListData.json()
+    console.log("LIST", newUserList)
+    setUserList(newUserList)
     setOrg(org);
     getOrgFolders(orgCode);
     if (org.transferRequests.length) {
       setHasRequest(true);
       setPageState(1);
     }
+
+  }
+
+  useEffect(() => {
+    setOrgInfo()
   }, [orgCode]);
+
+  useEffect(() => {
+    if (selectedApp.length) {
+      setAssignedUsers(org.assignedUsers[selectedApp])
+    } else {
+      setAssignedUsers(null)
+    }
+  }, [selectedApp])
 
   const handleTransfer = async () => {
     await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/request-transfer`, {
@@ -93,6 +157,30 @@ const OrgSettings = () => {
     });
     setShowLeave(false);
   };
+
+  const handleCheckUser = (user) => {
+    if (assignedUsers[user] === true) {
+      // const newAssigned = assignedUsers
+      // delete newAssigned[user]
+      // console.log(newAssigned)
+      setAssignedUsers(prev => {
+        const newAssigned = prev
+        delete newAssigned[user]
+        console.log(newAssigned)
+        return ({...newAssigned})
+      })
+    } else {
+      setAssignedUsers(prev => ({
+        ...prev,
+        [user]: true
+      }))
+    }
+  }
+
+  const getPixelsFromRow = (rows) => {
+    const oneRow = deviceHeight / 844
+    return Math.round(oneRow * rows)
+  }
 
   const mainPage = (
     <>
@@ -282,35 +370,102 @@ const OrgSettings = () => {
   );
 
   const licensePage = (
-    <>
-      <Button title='back' onPress={() => setShowLicensePage(false)} />
-      <Text>{selectedApp}</Text>
-      {org.userList &&
-        org.userList.map((user, idx) => {
-          const rowStart = 5 + idx * 3 + 3 + idx;
-          const colStart = 1;
-          const rowEnd = rowStart + 3;
-          const colEnd = 8;
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>  
+      <View 
+        style={{
+          ...gridArea(844, 9, [76, 1, 118, 8]),
+          flexDirection: "row",
+          justifyContent: "flex-start",
+          alignItems: "center"
+        }}
+      >
+        <Pressable onPress={() => setShowLicensePage(false)}>
+          <EcoBack />
+        </Pressable>
+        <Text style={{ ...styles.header, marginLeft: 17 }}>{selectedApp}</Text>
+      </View>    
+      <View
+        style={{
+          ...gridArea(844, 9, [146, 1, 186, 8]),
+          ...styles.searchBarView,
+          borderColor: searchFocusState ? '#3886C7' : '#696969',
+          flexDirection: 'row',
+          alignItems: 'center',
+        }}
+      >
+        <Pressable
+          onPress={() => {
+            setFiltered(projects);
+            setProjectSearch('');
+            setSearching(false);
+            setShowMainNav(true);
+          }}
+          style={{ ...styles.searchButtonPadding }}
+        >
+          <EcoSearch />
+        </Pressable>
+        <TextInput
+          autoFocus={true}
+          onBlur={() => setSearchFocusState(false)}
+          onFocus={() => setSearchFocusState(true)}
+          placeholder='Search'
+          placeholderTextColor={styles.searchBarPlaceholderText.color}
+          placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
+          style={{ ...styles.searchBar, ...styles.searchBarInputText }}
+          value={userSearch}
+          onChangeText={handleUserSearch}
+        />
+      </View>
+      <View 
+        style={{
+          ...gridArea(844, 9, [218, 1, 241, 8]),
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center"
+        }}
+      >
+        <View style={{flexDirection: "row"}}>
+          <Text style={{...styles.quantityText}}>Quantity:{" "}</Text>
+          <Text style={{...styles.quantityNumberText}}>{org.licenses.total[selectedApp]}</Text>
+        </View>
+        <View style={{flexDirection: "row"}}>
+          <Text style={{...styles.quantityText}}>Remaining:{" "}</Text>
+          {assignedUsers && <Text style={{...styles.quantityNumberText}}>{org.licenses.available[selectedApp] - Object.keys(assignedUsers).length}</Text>}
+        </View>
+      </View>
+      <ScrollView style={{position: "absolute", height: getPixelsFromRow(380), top: getPixelsFromRow(257), width: deviceWidth * .92, left: deviceWidth * .04}}>
+
+      {userList &&
+        userList.map((user, idx) => {
           return (
-            <View
-              key={idx}
-              style={{
-                ...gridArea(40, 9, [rowStart, colStart, rowEnd, colEnd]),
-                display: 'flex',
-                flexDirection: 'row',
-              }}
-            >
-              <Text>{user}</Text>
-              <Button
-                title={
-                  org.assignedUsers[selectedApp] && org.assignedUsers[selectedApp][user] ?
-                    JSON.stringify(org.assignedUsers[selectedApp])
-                  : 'unassigned'
-                }
-              />
-            </View>
+            <Pressable onPress={() => handleCheckUser(user.userEmail)}>
+              <View
+                key={idx}
+                style={{
+                  borderWidth: 1,
+                  borderColor: "rgba(204, 204, 204, 0.55)",
+                  backgroundColor: "#2A2A2A",
+                  borderRadius: 9,
+                  display: 'flex',
+                  flexDirection: 'row',
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  height: getPixelsFromRow(51),
+                  paddingHorizontal: 16,
+                }}
+              >
+                <Text style={{...styles.userNameText}}>{user.name}</Text>
+                {assignedUsers && selectedApp.length && assignedUsers[user.userEmail]
+                ? <View style={{borderWidth: 1.75, borderColor: "#93DDFF", height: 23, width: 23, borderRadius: 50, justifyContent: "center", alignItems: "center"}}>
+                    <EcoBlueCheck width={14} />
+                  </View>
+                : <View style={{borderWidth: 1.75, borderColor: "rgba(204, 204, 204, 0.55)", height: 23, width: 23, borderRadius: 50}} />}
+              </View>
+            </Pressable>
           );
         })}
+
+      </ScrollView>
       {canceledSub || cancelingSub ?
         <View
           style={{
@@ -350,10 +505,12 @@ const OrgSettings = () => {
           <Button title='Return' onPress={() => setCanceledSub(false)} />
         </View>
       : null}
-      <View style={{ ...gridArea(40, 9, [35, 1, 37, 8]) }}>
-        <Button title='Cancel Subscription' onPress={() => setCancelingSub(true)} />
+      <View style={{ ...gridArea(844, 9, [679, 1, 700, 8]), justifyContent: "center", alignItems: "center" }}>
+        <Pressable onPress={() => setCancelingSub(true)}>
+          <Text style={{color: "#CF6679",  fontFamily: "Poppins-Bold", fontSize: 18}}>Cancel Subscription</Text>
+        </Pressable>
       </View>
-    </>
+    </View>
   );
 
   return (
@@ -378,7 +535,48 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-SemiBold',
     fontSize: 28,
   },
+  searchBar: {
+    backgroundColor: '#0D0D0D',
+    flex: 1,
+  },
+  searchBarView: {
+    borderRadius: 5,
+    borderWidth: 1.35,
+    paddingRight: 16,
+    backgroundColor: '#0D0D0D',
+  },
+  searchButtonPadding: {
+    paddingHorizontal: 16,
+    height: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
 
+  searchBarPlaceholderText: {
+    fontSize: 14,
+    fontFamily: 'Lato-Regular',
+    color: '#7c7c7c',
+  },
+  searchBarInputText: {
+    fontSize: 14,
+    fontFamily: 'Lato-Regular',
+    color: '#f1f1f1',
+  },
+  quantityText: {
+    fontFamily: 'Poppins-Regular',
+    fontSize: 15,
+    color: '#CCCCCC',
+  },
+  quantityNumberText: {
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 15,
+    color: '#F1F1F1',
+  },
+  userNameText: {
+    fontFamily: 'Poppins-Regular',
+    fontSize: 15,
+    color: '#F1F1F1',
+  },
   subText: {
     color: '#cccccc',
     fontFamily: 'Poppins-SemiBold',
