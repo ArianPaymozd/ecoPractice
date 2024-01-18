@@ -1306,7 +1306,7 @@ const Upload = () => {
                   >
                     <EcoBackArrow />
                   </TouchableOpacity>
-                  <Text style={{ fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>
+                  <Text numberOfLines={1} style={{ fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', maxWidth: 331}}>
                     {stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
                   </Text>
                 </View>
@@ -1427,7 +1427,8 @@ const Upload = () => {
                           >
                             {/* <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} /> */}
                             <Text
-                              style={{ fontFamily: 'Poppins-SemiBold', color: '#F1F1F1', fontSize: 15, marginLeft: 16 }}
+                              numberOfLines={1}
+                              style={{ fontFamily: 'Poppins-SemiBold', color: '#F1F1F1', fontSize: 15, marginLeft: 16, maxWidth: 261 }}
                             >
                               {station.stationName}
                             </Text>
