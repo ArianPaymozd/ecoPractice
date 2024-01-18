@@ -860,7 +860,7 @@ const Export = () => {
                               >
                                 <View>
                                   <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
-                                    {dirMap.filter((i) => i.value === image.dir.label)}
+                                    {dirMap.find((i) => i.value === image.dir)?.label}
                                   </Text>
                                   <Text numberOfLines={1} style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: 281}}>
                                     {station.stationName}
