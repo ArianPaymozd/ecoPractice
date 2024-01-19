@@ -140,11 +140,6 @@ const Settings = () => {
 
   const handleUpdatePassword = async () => {
     try {
-      if (newPassword !== confirmPassword) {
-        setPasswordError(true);
-        setPasswordMessage('Passwords do not match.');
-        return;
-      }
       const newPass = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/password`, {
         method: 'POST',
         headers: {
@@ -157,15 +152,28 @@ const Settings = () => {
           newPassword: newPassword,
         }),
       });
-      if (!newPass.ok) {
-        const error = await newPass.json();
-        setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
-        setClearPopupState(true);
-      } else {
-        setPopupMsgState({ message: 'Your password has been successfully updated!', success: true });
-        setClearPopupState(true);
+
+      const newPassRes = await newPass.json();
+      console.log(password, newPassRes);
+      if (newPassRes.auth === false) {
+        setPasswordError(true);
+        return;
       }
-      setSelectedSetting('');
+
+      if (newPassword !== confirmPassword) {
+        setPasswordMessage('Passwords do not match.');
+        return;
+      }
+
+      // if (!newPass.ok) {
+      //   setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      //   setClearPopupState(true);
+      // } else {
+      //   setPopupMsgState({ message: 'Your password has been successfully updated!', success: true });
+      //   setClearPopupState(true);
+      // }
+
+      // setSelectedSetting('');
     } catch (err) {
       setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
       setClearPopupState(true);
@@ -530,6 +538,8 @@ const Settings = () => {
                     onPress={() => {
                       setPassword('');
                       setNewPassword('');
+                      setPasswordMessage('');
+                      setPasswordError(false);
                       setConfirmPassword('');
                       setSelectedSetting('');
                     }}
@@ -542,7 +552,7 @@ const Settings = () => {
               <View style={{ marginTop: 52 }}>
                 <Text style={{ ...styles.inputQuestion }}>Old Password *</Text>
               </View>
-              <View style={{ marginTop: 20, ...styles.inputLine }}>
+              <View style={{ marginTop: 20, ...styles.inputLine, borderBottomColor: passwordError ? '#CF6679' : '#717171' }}>
                 <TextInput
                   placeholder='Enter old password'
                   secureTextEntry={hideOldPass}
@@ -558,10 +568,18 @@ const Settings = () => {
                   : <EcoEyeOpen />}
                 </TouchableOpacity>
               </View>
+              <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+                {passwordError ? 
+                  <>
+                    <EcoWarning />
+                    <Text style={{...styles.errorText, marginLeft: 8}}>Your password is incorrect. Please try again.</Text>
+                  </>
+                : null}
+              </View>
               <View style={{ marginTop: 56 }}>
                 <Text style={{ ...styles.inputQuestion }}>New Password *</Text>
               </View>
-              <View style={{ marginTop: 20, ...styles.inputLine }}>
+              <View style={{ marginTop: 20, ...styles.inputLine, borderBottomColor: passwordMessage.length ? '#CF6679' : '#717171' }}>
                 <TextInput
                   placeholder='Enter new password'
                   secureTextEntry={hideNewPass}
@@ -577,15 +595,18 @@ const Settings = () => {
                   : <EcoEyeOpen />}
                 </TouchableOpacity>
               </View>
-              <View>
+              <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
                 {passwordMessage.length ? 
-                  <Text>{passwordMessage}</Text>
+                  <>
+                    <EcoWarning />
+                    <Text style={{...styles.errorText, marginLeft: 8}}>{passwordMessage}</Text>
+                  </>
                 : null}
               </View>
               <View style={{ marginTop: 56 }}>
                 <Text style={{ ...styles.inputQuestion }}>Confirm New Password *</Text>
               </View>
-              <View style={{ marginTop: 20, ...styles.inputLine }}>
+              <View style={{ marginTop: 20, ...styles.inputLine, borderBottomColor: passwordMessage.length ? '#CF6679' : '#717171' }}>
                 <TextInput
                   placeholder='Re-enter new password'
                   secureTextEntry={hideConfirmPass}
@@ -601,12 +622,14 @@ const Settings = () => {
                   : <EcoEyeOpen />}
                 </TouchableOpacity>
               </View>
-              <View>
+              <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
                 {passwordMessage.length ? 
-                  <Text>{passwordMessage}</Text>
+                  <>
+                    <EcoWarning />
+                    <Text style={{...styles.errorText, marginLeft: 8}}>{passwordMessage}</Text>
+                  </>
                 : null}
               </View>
-
               {/* <Button title="Save" onPress={() => handleUpdatePassword()} /> */}
             </View>
             <View style={{ ...gridArea(844, 9, [700, 1, 844, 8]) }}>
@@ -616,6 +639,7 @@ const Settings = () => {
                   onPress={() => {
                     setPassword('');
                     setNewPassword('');
+                    setPasswordError(false);
                     setConfirmPassword('');
                     setPasswordMessage('');
                     setSelectedSetting('');
@@ -736,7 +760,7 @@ const Settings = () => {
                   style={{ ...styles.inputText, flex: 1 }}
                   placeholderTextColor={styles.placeInputText.color}
                   placeholderStyle={{ ...styles.placeInputText.fontFamily }}
-                  onChange={setPassword}
+                  onChangeText={setPassword}
                 />
                 <TouchableOpacity onPress={() => setHideConfirmPass((prev) => !prev)}>
                   {hideConfirmPass ?
@@ -744,11 +768,14 @@ const Settings = () => {
                   : <EcoEyeOpen />}
                 </TouchableOpacity>
               </View>
-              {deleteError ?
-                <View>
-                  <Text>{deleteErrorMessage}</Text>
-                </View>
-              : null}
+              <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+                {deleteError ? 
+                  <>
+                    <EcoWarning />
+                    <Text style={{...styles.errorText, marginLeft: 8}}>{deleteErrorMessage}</Text>
+                  </>
+                : null}
+              </View>
               {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setPassword("")}} />
                             <Button title="Delete" onPress={() => handleDeleteUser()} /> */}
               <View style={{ marginTop: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -762,16 +789,16 @@ const Settings = () => {
                   <Text style={{ ...styles.popupButtonText }}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  disabled={password.length}
+                  disabled={!password.length}
                   style={{
                     ...styles.popupButton,
-                    backgroundColor: password.length ? 'red' : '#3f3f3f',
+                    backgroundColor: password.length ? '#CF6679' : '#3f3f3f',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                   onPress={() => handleDeleteUser()}
                 >
-                  <Text style={{ ...styles.popupButtonText, color: '#727272' }}>Delete</Text>
+                  <Text style={{ ...styles.popupButtonText, color: password.length ? '#F1F1F1' : '#727272' }}>Delete Account</Text>
                 </TouchableOpacity>
               </View>
             </View>
