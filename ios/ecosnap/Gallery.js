@@ -305,7 +305,8 @@ const Gallery = () => {
                   placeholder={curStation.stationName}
                   value={newStationName}
                   onChangeText={handleStationNameChange}
-                  style={{ ...styles.headerText, paddingRight: 43 }}
+                  numberOfLines={1}
+                  style={{ ...styles.headerText, paddingRight: 43, maxWidth: 318 }}
                 />
                 <Animated.View
                   style={{
@@ -351,7 +352,7 @@ const Gallery = () => {
                 <View style={{ marginRight: 8 }}>
                   <EcoSnapDropDownPin />
                 </View>
-                <Text style={{ ...styles.subheaderText }}>
+                <Text numberOfLines={1} style={{ ...styles.subheaderText, maxWidth: 175}}>
                   {stationData.filter((station) => station.stationID === stationID)[0].stationName}
                 </Text>
                 <View style={{ marginLeft: 22 }}>

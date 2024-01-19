@@ -288,6 +288,17 @@ const Export = () => {
     preview ? setPdfUri(uri) : await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
   };
 
+  const dirMap = [
+    { label: 'North', value: 'N' },
+    { label: 'Northeast', value: 'NE' },
+    { label: 'East', value: 'E' },
+    { label: 'Southeast', value: 'SE' },
+    { label: 'South', value: 'S' },
+    { label: 'Southwest', value: 'SW' },
+    { label: 'West', value: 'W' },
+    { label: 'Northwest', value: 'NW' },
+  ];
+
   const filterPage = () => {
     //replace 400 with your initial start row in the variable below
     const defaultFilterArea = [414, 1, 844, 8];
@@ -848,8 +859,10 @@ const Export = () => {
                                 style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
                               >
                                 <View>
-                                  <Text style={{ ...styles.semiBold, marginBottom: 16 }}>{image.dir}</Text>
-                                  <Text style={{ ...styles.italicText, fontSize: 11, marginBottom: 4 }}>
+                                  <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
+                                    {dirMap.find((i) => i.value === image.dir)?.label}
+                                  </Text>
+                                  <Text numberOfLines={1} style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: 281}}>
                                     {station.stationName}
                                   </Text>
                                   <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{image.date}</Text>
@@ -893,7 +906,10 @@ const Export = () => {
                                 style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
                               >
                                 <View>
-                                  <Text style={{ ...styles.semiBold, marginBottom: 16 }}>{image.dir}</Text>
+                                  <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
+                                     ({dirMap.filter((i) => i.value === image.dir.label)})
+                                  </Text>
+                                  {dirMap.filter((i) => i.value === image.dir.label)}
                                   <Text style={{ ...styles.italicText, fontSize: 11, marginBottom: 4 }}>
                                     {station.stationName}
                                   </Text>
@@ -931,9 +947,9 @@ const Export = () => {
       : <>
           {
             <>
-              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+              <View style={{ ...gridArea(844, 9, [68, 1, 844, 8])}}>
                 <View
-                  style={{ flexDirection: 'row', alignItems: 'center', marginTop: 68, justifyContent: 'space-between' }}
+                  style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'pink' }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <TouchableOpacity
@@ -971,7 +987,7 @@ const Export = () => {
                 // onPressLink={(uri) => {
                 //     console.log(`Link pressed: ${uri}`);
                 // }}
-                style={{ ...gridArea(844, 9, [80, 0, 780, 9]) }}
+                style={{ ...gridArea(844, 9, [130, 0, 844, 9])}}
               />
             </>
           }

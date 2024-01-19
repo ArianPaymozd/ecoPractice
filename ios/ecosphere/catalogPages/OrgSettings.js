@@ -228,13 +228,13 @@ const OrgSettings = () => {
           </View>
           <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
             <TouchableOpacity onPress={() => setShowStripe(true)}>
-              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: (deviceWidth /2) - 24 }}>
                 <EcoBuyLicense />
                 <Text style={{ ...styles.subText, marginLeft: 12 }}>Buy Licenses</Text>
               </View>
             </TouchableOpacity>
             <TouchableOpacity>
-              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: (deviceWidth /2) - 24 }}>
                 <EcoUpdatePay />
                 <Text style={{ ...styles.subText, marginLeft: 12 }}>Update Payment</Text>
               </View>
@@ -604,7 +604,6 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     borderColor: 'rgba(204, 204, 204, 0.7)',
     borderWidth: 1.25,
-    width: 171,
     paddingVertical: 12,
   },
 });
