@@ -859,8 +859,15 @@ const Projects = () => {
         <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity> */}
         {/* {showCreatePage ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : null} */}
 
-        {renderProjectPage()}
+        {renderProjects()}
       </View>
+
+
+      {selectedApp.length ? 
+          <>
+            {renderProjectPage()}
+          </> 
+      : null}   
 
       {openDropdown ?
         <Picker

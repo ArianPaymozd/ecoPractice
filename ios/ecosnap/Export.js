@@ -949,14 +949,13 @@ const Export = () => {
         </>
       : <>
           {
-            <>
-              <View style={{ ...gridArea(844, 9, [68, 1, 844, 8]) }}>
+            <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
+              <View style={{ ...gridArea(844, 9, [68, 1, 844, 8])}}>
                 <View
                   style={{
                     flexDirection: 'row',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    backgroundColor: 'pink',
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -980,24 +979,26 @@ const Export = () => {
                   </View>
                 </View>
               </View>
-
-              <Pdf
-                source={{ uri: pdfUri }}
-                // onLoadComplete={(numberOfPages,filePath) => {
-                //     console.log(`Number of pages: ${numberOfPages}`);
-                // }}
-                // onPageChanged={(page,numberOfPages) => {
-                //     console.log(`Current page: ${page}`);
-                // }}
-                // onError={(error) => {
-                //     console.log(error);
-                // }}
-                // onPressLink={(uri) => {
-                //     console.log(`Link pressed: ${uri}`);
-                // }}
-                style={{ ...gridArea(844, 9, [130, 0, 844, 9]) }}
-              />
-            </>
+              
+              <View style={{ ...gridArea(844, 9, [130, 0, 844, 9])}}>
+                <Pdf
+                  source={{ uri: pdfUri }}
+                  // onLoadComplete={(numberOfPages,filePath) => {
+                  //     console.log(`Number of pages: ${numberOfPages}`);
+                  // }}
+                  // onPageChanged={(page,numberOfPages) => {
+                  //     console.log(`Current page: ${page}`);
+                  // }}
+                  // onError={(error) => {
+                  //     console.log(error);
+                  // }}
+                  // onPressLink={(uri) => {
+                  //     console.log(`Link pressed: ${uri}`);
+                  // }}
+                  style={{height: '100%'}}
+                />
+              </View>
+            </View>
           }
         </>
       }
