@@ -682,7 +682,7 @@ const Projects = () => {
   );
 
   const appPage = (
-    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: styles.backgroundC }}>
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 500, ...styles.backgroundC }}>
       <View
         style={{
           ...gridArea(844, 9, [87, 1, 108, 8]),
@@ -744,7 +744,7 @@ const Projects = () => {
               top: 0,
               left: 0,
               backgroundColor: 'gray',
-              zIndex: 50,
+              zIndex: 500,
             }}
           >
             <View style={{ ...gridArea(844, 9, [104, 1, 140, 8]), zIndex: 100 }}>
@@ -777,7 +777,7 @@ const Projects = () => {
         );
       case 'ecosnap':
         return (
-          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: '#1e1e1e' }}>
+          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 500, backgroundColor: '#1e1e1e' }}>
             <View style={{ ...gridArea(844, 9, [87, 1, 844, 8]) }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                 <TouchableOpacity onPress={() => setSelectedApp('')}>
@@ -842,9 +842,7 @@ const Projects = () => {
   };
 
   const renderProjectPage = () => {
-    if (!projectID.length) {
-      return projectPage;
-    } else if (projectID.length && !selectedApp.length) {
+    if (projectID.length && !selectedApp.length) {
       return appPage;
     } else if (projectID.length && selectedApp.length) {
       return assetPage();
@@ -858,16 +856,9 @@ const Projects = () => {
         {/* <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity> */}
         {/* {showCreatePage ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : null} */}
-
-        {renderProjects()}
+        {projectPage}
+        {projectID.length ? renderProjectPage() : null}
       </View>
-
-
-      {selectedApp.length ? 
-          <>
-            {renderProjectPage()}
-          </> 
-      : null}   
 
       {openDropdown ?
         <Picker
