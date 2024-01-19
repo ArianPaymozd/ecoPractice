@@ -108,7 +108,7 @@ const AddProjAssets = (props) => {
           </View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
             <TouchableOpacity
-              style={{ ...styles.backButton, width: (deviceWidth /2) - 24 }}
+              style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
               onPress={() => {
                 toggleHandler();
               }}
@@ -119,7 +119,7 @@ const AddProjAssets = (props) => {
               onPress={() => {
                 handleCreate();
               }}
-              style={{ ...styles.createButton, width: (deviceWidth /2) - 24 }}
+              style={{ ...styles.createButton, width: deviceWidth / 2 - 24 }}
             >
               <Text style={{ ...styles.buttonText }}>Create</Text>
             </TouchableOpacity>

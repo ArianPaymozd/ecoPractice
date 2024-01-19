@@ -38,15 +38,9 @@ const AccountDisabled = ({ visible, setVisible, handleLogin, password }) => {
             <TouchableOpacity onPress={() => setVisible(false)}>
               <EcoBack />
             </TouchableOpacity>
-            <Text style={{ ...styles.headerText }}>
-              Account Disabled
-            </Text>
+            <Text style={{ ...styles.headerText }}>Account Disabled</Text>
           </View>
-          <Text
-            style={{ ...styles.bodyText }}
-          >
-            Reactivate account by following the prompt below
-          </Text>
+          <Text style={{ ...styles.bodyText }}>Reactivate account by following the prompt below</Text>
           <TouchableOpacity
             style={{ ...styles.modalBtn, backgroundColor: '#76B1CC' }}
             onPress={() => setVisible(false)}
@@ -67,17 +61,17 @@ const AccountDisabled = ({ visible, setVisible, handleLogin, password }) => {
 
 const styles = StyleSheet.create({
   headerText: {
-    color: '#F1F1F1', 
-    fontFamily: 'Poppins-SemiBold', 
-    fontSize: 20, 
-    marginLeft: 16
+    color: '#F1F1F1',
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 20,
+    marginLeft: 16,
   },
   bodyText: {
-    color: '#CCCCCC', 
-    fontFamily: 'Poppins-Regular', 
-    marginLeft: 30, 
-    marginTop: 8, 
-    marginBottom: 28
+    color: '#CCCCCC',
+    fontFamily: 'Poppins-Regular',
+    marginLeft: 30,
+    marginTop: 8,
+    marginBottom: 28,
   },
   modalBtn: {
     flexDirection: 'row',
@@ -88,10 +82,10 @@ const styles = StyleSheet.create({
     marginTop: 24,
   },
   btnText: {
-    color: '#F1F1F1', 
-    fontFamily: 'Poppins-SemiBold', 
-    fontSize: 14
-  }
+    color: '#F1F1F1',
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 14,
+  },
 });
 
 export default AccountDisabled;

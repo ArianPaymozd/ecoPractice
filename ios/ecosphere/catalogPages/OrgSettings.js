@@ -20,8 +20,17 @@ import OrgAppItem from '../components/OrgAppItem';
 import Fuse from 'fuse.js';
 
 const OrgSettings = () => {
-  const { deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, setPageState, setHasRequest, getOrgFolders, setShowMainNav } =
-    useGlobalState();
+  const {
+    deviceHeight,
+    deviceWidth,
+    orgs,
+    orgCode,
+    setOrgCode,
+    setPageState,
+    setHasRequest,
+    getOrgFolders,
+    setShowMainNav,
+  } = useGlobalState();
   const { userEmail } = useUniversalState();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [showLicensePage, setShowLicensePage] = useState(false);
@@ -36,10 +45,10 @@ const OrgSettings = () => {
   const [inviteRecipient, setInviteRecipient] = useState('');
   const [org, setOrg] = useState(orgs.filter((org) => org.orgCode === orgCode)[0]);
   const [filteredUsers, setFilteredUsers] = useState([]);
-  const [userList, setUserList] = useState(null)
-  const [assignedUsers, setAssignedUsers] = useState(null)
+  const [userList, setUserList] = useState(null);
+  const [assignedUsers, setAssignedUsers] = useState(null);
   const [searchFocusState, setSearchFocusState] = useState(true);
-  const [userSearch, setUserSearch] = useState("")
+  const [userSearch, setUserSearch] = useState('');
   const REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
   const fuseOptions = {
     // isCaseSensitive: false,
@@ -55,11 +64,15 @@ const OrgSettings = () => {
     // ignoreLocation: false,
     // ignoreFieldNorm: false,
     // fieldNormWeight: 1,
-    keys: ["user"],
+    keys: ['user'],
   };
 
-
-  const fuseProject = new Fuse(org.userList.map(userEmail => {return {user: userEmail}}), fuseOptions);
+  const fuseProject = new Fuse(
+    org.userList.map((userEmail) => {
+      return { user: userEmail };
+    }),
+    fuseOptions
+  );
 
   const handleUserSearch = (name) => {
     const result = fuseProject.search(name);
@@ -67,8 +80,8 @@ const OrgSettings = () => {
     for (const item of result) {
       newFiltered.push(item.item);
     }
-    setFilteredUsers(newFiltered)
-    setUserSearch(name)
+    setFilteredUsers(newFiltered);
+    setUserSearch(name);
   };
   useEffect(() => {
     const items = orgs.map((org) => {
@@ -89,29 +102,28 @@ const OrgSettings = () => {
         userList: org.userList,
       }),
     });
-    const newUserList = await userListData.json()
-    console.log("LIST", newUserList)
-    setUserList(newUserList)
+    const newUserList = await userListData.json();
+    console.log('LIST', newUserList);
+    setUserList(newUserList);
     setOrg(org);
     getOrgFolders(orgCode);
     if (org.transferRequests.length) {
       setHasRequest(true);
       setPageState(1);
     }
-
-  }
+  };
 
   useEffect(() => {
-    setOrgInfo()
+    setOrgInfo();
   }, [orgCode]);
 
   useEffect(() => {
     if (selectedApp.length) {
-      setAssignedUsers(org.assignedUsers[selectedApp])
+      setAssignedUsers(org.assignedUsers[selectedApp]);
     } else {
-      setAssignedUsers(null)
+      setAssignedUsers(null);
     }
-  }, [selectedApp])
+  }, [selectedApp]);
 
   const handleTransfer = async () => {
     await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/request-transfer`, {
@@ -141,7 +153,7 @@ const OrgSettings = () => {
       }),
     });
     setShowInvite(false);
-    setShowMainNav(true)
+    setShowMainNav(true);
   };
 
   const handleLeave = async () => {
@@ -164,24 +176,24 @@ const OrgSettings = () => {
       // const newAssigned = assignedUsers
       // delete newAssigned[user]
       // console.log(newAssigned)
-      setAssignedUsers(prev => {
-        const newAssigned = prev
-        delete newAssigned[user]
-        console.log(newAssigned)
-        return ({...newAssigned})
-      })
+      setAssignedUsers((prev) => {
+        const newAssigned = prev;
+        delete newAssigned[user];
+        console.log(newAssigned);
+        return { ...newAssigned };
+      });
     } else {
-      setAssignedUsers(prev => ({
+      setAssignedUsers((prev) => ({
         ...prev,
-        [user]: true
-      }))
+        [user]: true,
+      }));
     }
-  }
+  };
 
   const getPixelsFromRow = (rows) => {
-    const oneRow = deviceHeight / 844
-    return Math.round(oneRow * rows)
-  }
+    const oneRow = deviceHeight / 844;
+    return Math.round(oneRow * rows);
+  };
 
   const mainPage = (
     <>
@@ -190,13 +202,30 @@ const OrgSettings = () => {
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ ...styles.header }}>Organization</Text>
             <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center' }}>
-              <TouchableOpacity onPress={() => {setShowInvite(true); setShowMainNav(false)}}>
+              <TouchableOpacity
+                onPress={() => {
+                  setShowInvite(true);
+                  setShowMainNav(false);
+                }}
+              >
                 <EcoInvite />
               </TouchableOpacity>
-              <TouchableOpacity style={{ marginLeft: 16 }} onPress={() => {setShowTransfer(true); setShowMainNav(false)}}>
+              <TouchableOpacity
+                style={{ marginLeft: 16 }}
+                onPress={() => {
+                  setShowTransfer(true);
+                  setShowMainNav(false);
+                }}
+              >
                 <EcoTransfer />
               </TouchableOpacity>
-              <TouchableOpacity style={{ marginLeft: 16 }} onPress={() => {setShowLeave(true); setShowMainNav(false)}}>
+              <TouchableOpacity
+                style={{ marginLeft: 16 }}
+                onPress={() => {
+                  setShowLeave(true);
+                  setShowMainNav(false);
+                }}
+              >
                 <EcoLeaveOrg />
               </TouchableOpacity>
               {/* <Button title="invite" onPress={() => setShowInvite(true)} />
@@ -228,13 +257,29 @@ const OrgSettings = () => {
           </View>
           <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
             <TouchableOpacity onPress={() => setShowStripe(true)}>
-              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: (deviceWidth /2) - 24 }}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  ...styles.grayTab,
+                  width: deviceWidth / 2 - 24,
+                }}
+              >
                 <EcoBuyLicense />
                 <Text style={{ ...styles.subText, marginLeft: 12 }}>Buy Licenses</Text>
               </View>
             </TouchableOpacity>
             <TouchableOpacity>
-              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: (deviceWidth /2) - 24 }}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  ...styles.grayTab,
+                  width: deviceWidth / 2 - 24,
+                }}
+              >
                 <EcoUpdatePay />
                 <Text style={{ ...styles.subText, marginLeft: 12 }}>Update Payment</Text>
               </View>
@@ -293,20 +338,20 @@ const OrgSettings = () => {
   );
 
   const licensePage = (
-    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>  
-      <View 
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
+      <View
         style={{
           ...gridArea(844, 9, [76, 1, 118, 8]),
-          flexDirection: "row",
-          justifyContent: "flex-start",
-          alignItems: "center"
+          flexDirection: 'row',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
         }}
       >
         <Pressable onPress={() => setShowLicensePage(false)}>
           <EcoBack />
         </Pressable>
         <Text style={{ ...styles.header, marginLeft: 17 }}>{selectedApp}</Text>
-      </View>    
+      </View>
       <View
         style={{
           ...gridArea(844, 9, [146, 1, 186, 8]),
@@ -339,55 +384,84 @@ const OrgSettings = () => {
           onChangeText={handleUserSearch}
         />
       </View>
-      <View 
+      <View
         style={{
           ...gridArea(844, 9, [218, 1, 241, 8]),
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center"
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
         }}
       >
-        <View style={{flexDirection: "row"}}>
-          <Text style={{...styles.quantityText}}>Quantity:{" "}</Text>
-          <Text style={{...styles.quantityNumberText}}>{org.licenses.total[selectedApp]}</Text>
+        <View style={{ flexDirection: 'row' }}>
+          <Text style={{ ...styles.quantityText }}>Quantity: </Text>
+          <Text style={{ ...styles.quantityNumberText }}>{org.licenses.total[selectedApp]}</Text>
         </View>
-        <View style={{flexDirection: "row"}}>
-          <Text style={{...styles.quantityText}}>Remaining:{" "}</Text>
-          {assignedUsers && <Text style={{...styles.quantityNumberText}}>{org.licenses.available[selectedApp] - Object.keys(assignedUsers).length}</Text>}
+        <View style={{ flexDirection: 'row' }}>
+          <Text style={{ ...styles.quantityText }}>Remaining: </Text>
+          {assignedUsers && (
+            <Text style={{ ...styles.quantityNumberText }}>
+              {org.licenses.available[selectedApp] - Object.keys(assignedUsers).length}
+            </Text>
+          )}
         </View>
       </View>
-      <ScrollView style={{position: "absolute", height: getPixelsFromRow(380), top: getPixelsFromRow(257), width: deviceWidth * .92, left: deviceWidth * .04}}>
-
-      {userList &&
-        userList.map((user, idx) => {
-          return (
-            <Pressable onPress={() => handleCheckUser(user.userEmail)}>
-              <View
-                key={idx}
-                style={{
-                  borderWidth: 1,
-                  borderColor: "rgba(204, 204, 204, 0.55)",
-                  backgroundColor: "#2A2A2A",
-                  borderRadius: 9,
-                  display: 'flex',
-                  flexDirection: 'row',
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  height: getPixelsFromRow(51),
-                  paddingHorizontal: 16,
-                }}
-              >
-                <Text style={{...styles.userNameText}}>{user.name}</Text>
-                {assignedUsers && selectedApp.length && assignedUsers[user.userEmail]
-                ? <View style={{borderWidth: 1.75, borderColor: "#93DDFF", height: 23, width: 23, borderRadius: 50, justifyContent: "center", alignItems: "center"}}>
-                    <EcoBlueCheck width={14} />
-                  </View>
-                : <View style={{borderWidth: 1.75, borderColor: "rgba(204, 204, 204, 0.55)", height: 23, width: 23, borderRadius: 50}} />}
-              </View>
-            </Pressable>
-          );
-        })}
-
+      <ScrollView
+        style={{
+          position: 'absolute',
+          height: getPixelsFromRow(380),
+          top: getPixelsFromRow(257),
+          width: deviceWidth * 0.92,
+          left: deviceWidth * 0.04,
+        }}
+      >
+        {userList &&
+          userList.map((user, idx) => {
+            return (
+              <Pressable onPress={() => handleCheckUser(user.userEmail)}>
+                <View
+                  key={idx}
+                  style={{
+                    borderWidth: 1,
+                    borderColor: 'rgba(204, 204, 204, 0.55)',
+                    backgroundColor: '#2A2A2A',
+                    borderRadius: 9,
+                    display: 'flex',
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    height: getPixelsFromRow(51),
+                    paddingHorizontal: 16,
+                  }}
+                >
+                  <Text style={{ ...styles.userNameText }}>{user.name}</Text>
+                  {assignedUsers && selectedApp.length && assignedUsers[user.userEmail] ?
+                    <View
+                      style={{
+                        borderWidth: 1.75,
+                        borderColor: '#93DDFF',
+                        height: 23,
+                        width: 23,
+                        borderRadius: 50,
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <EcoBlueCheck width={14} />
+                    </View>
+                  : <View
+                      style={{
+                        borderWidth: 1.75,
+                        borderColor: 'rgba(204, 204, 204, 0.55)',
+                        height: 23,
+                        width: 23,
+                        borderRadius: 50,
+                      }}
+                    />
+                  }
+                </View>
+              </Pressable>
+            );
+          })}
       </ScrollView>
       {canceledSub || cancelingSub ?
         <View
@@ -428,9 +502,9 @@ const OrgSettings = () => {
           <Button title='Return' onPress={() => setCanceledSub(false)} />
         </View>
       : null}
-      <View style={{ ...gridArea(844, 9, [679, 1, 700, 8]), justifyContent: "center", alignItems: "center" }}>
+      <View style={{ ...gridArea(844, 9, [679, 1, 700, 8]), justifyContent: 'center', alignItems: 'center' }}>
         <Pressable onPress={() => setCancelingSub(true)}>
-          <Text style={{color: "#CF6679",  fontFamily: "Poppins-Bold", fontSize: 18}}>Cancel Subscription</Text>
+          <Text style={{ color: '#CF6679', fontFamily: 'Poppins-Bold', fontSize: 18 }}>Cancel Subscription</Text>
         </Pressable>
       </View>
     </View>
@@ -456,32 +530,32 @@ const OrgSettings = () => {
         ></View>
       : null}
       {showInvite ?
-        <View 
-          style={{ 
-            backgroundColor: '#1E1E1E', 
-            ...gridArea(844, 9, [565, 0, 844, 9]), 
-            borderTopLeftRadius: 24 , 
-            borderTopRightRadius: 24, 
+        <View
+          style={{
+            backgroundColor: '#1E1E1E',
+            ...gridArea(844, 9, [565, 0, 844, 9]),
+            borderTopLeftRadius: 24,
+            borderTopRightRadius: 24,
             justifyContent: 'space-between',
-            paddingHorizontal: "4%",
-            paddingVertical: "10%",
+            paddingHorizontal: '4%',
+            paddingVertical: '10%',
           }}
         >
           <View
             style={{
-              height: "50%",
-              justifyContent: "space-between"
+              height: '50%',
+              justifyContent: 'space-between',
             }}
           >
             <Text style={{ color: 'white' }}>Organization Invite</Text>
             <TextInput
-              style={{ 
-                color: 'white', 
-                borderWidth: 1, 
+              style={{
+                color: 'white',
+                borderWidth: 1,
                 borderColor: 'rgba(204, 204, 204, 0.6)',
                 borderRadius: 9,
-                padding: "5%",
-                height: 51
+                padding: '5%',
+                height: 51,
               }}
               value={inviteRecipient}
               onChangeText={setInviteRecipient}
@@ -490,7 +564,13 @@ const OrgSettings = () => {
             />
           </View>
           <View style={{ display: 'flex', flexDirection: 'row' }}>
-            <Button title='Cancel' onPress={() => {setShowInvite(false); setShowMainNav(true)}} />
+            <Button
+              title='Cancel'
+              onPress={() => {
+                setShowInvite(false);
+                setShowMainNav(true);
+              }}
+            />
             <Button title='Invite' onPress={() => handleInvite()} />
           </View>
         </View>

@@ -418,16 +418,36 @@ const MapComponent = (props) => {
               <EcoBackArrow />
               <Text style={{ color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: 13, marginLeft: 12 }}>Map</Text>
             </TouchableOpacity>
-            {selectedStation && unplaced.some(station => {return station.stationID === selectedStation.stationID})  ?
-              <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                <Text numberOfLines={1} style={{ ...styles.headerText, fontSize: 19, justifyContent: 'center', maxWidth: 141, marginRight: 8 }}>{selectedStation.stationName}</Text>
+            {(
+              selectedStation &&
+              unplaced.some((station) => {
+                return station.stationID === selectedStation.stationID;
+              })
+            ) ?
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Text
+                  numberOfLines={1}
+                  style={{
+                    ...styles.headerText,
+                    fontSize: 19,
+                    justifyContent: 'center',
+                    maxWidth: 141,
+                    marginRight: 8,
+                  }}
+                >
+                  {selectedStation.stationName}
+                </Text>
                 <EcoWarn />
-              </View> 
-            :
-              <View>
-                <Text numberOfLines={1} style={{ ...styles.headerText, fontSize: 19, justifyContent: 'center', maxWidth: 171 }}>{selectedStation.stationName}</Text>
               </View>
-              }
+            : <View>
+                <Text
+                  numberOfLines={1}
+                  style={{ ...styles.headerText, fontSize: 19, justifyContent: 'center', maxWidth: 171 }}
+                >
+                  {selectedStation.stationName}
+                </Text>
+              </View>
+            }
 
             {moved ?
               <TouchableOpacity onPress={() => relocateStation(selectedStation.stationID)}>
@@ -542,13 +562,13 @@ const MapComponent = (props) => {
                       <View style={{ flexDirection: 'row' }}>
                         {Object.keys(station.stationData).length ?
                           <Image
-                            style={{ height: 84, width: (deviceWidth /2) - 24, borderRadius: 7 }}
+                            style={{ height: 84, width: deviceWidth / 2 - 24, borderRadius: 7 }}
                             source={{ uri: station.stationData[Object.keys(station.stationData)[0]]['N'].fileData }}
                           />
                         : <View
                             style={{
                               height: 84,
-                              width: (deviceWidth /2) - 24,
+                              width: deviceWidth / 2 - 24,
                               borderRadius: 7,
                               backgroundColor: 'rgba(90, 90, 90, 0.4)',
                               alignItems: 'center',

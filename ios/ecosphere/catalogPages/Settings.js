@@ -413,7 +413,7 @@ const Settings = () => {
             <View style={{ ...gridArea(844, 9, [700, 1, 844, 8]) }}>
               <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
                 <TouchableOpacity
-                  style={{ ...styles.grayButton, alignItems: 'center', width: (deviceWidth/2) - 24 }}
+                  style={{ ...styles.grayButton, alignItems: 'center', width: deviceWidth / 2 - 24 }}
                   onPress={() => {
                     setSelectedSetting('');
                     setNewProfilePicture(null);
@@ -423,14 +423,26 @@ const Settings = () => {
                 </TouchableOpacity>
                 <TouchableOpacity
                   disabled={firstName == newFirstName || lastName == newLastName}
-                  style={{ ...styles.blueButton, alignItems: 'center', backgroundColor: firstName !== newFirstName || lastName !== newLastName ? '#76B1CC' : '#3F3F3F'}}
+                  style={{
+                    ...styles.blueButton,
+                    alignItems: 'center',
+                    width: deviceWidth / 2 - 24,
+                    backgroundColor: firstName !== newFirstName || lastName !== newLastName ? '#76B1CC' : '#3F3F3F',
+                  }}
                   onPress={() => {
                     handleUpdateUser();
                     setPopupMsgState({ message: 'Your changes have been saved!', success: true });
                     setClearPopupState(true);
                   }}
                 >
-                  <Text style={{ ...styles.buttonText, color: firstName !== newFirstName || lastName !== newLastName ? '#F1F1F1' : '#727272' }}>Save</Text>
+                  <Text
+                    style={{
+                      ...styles.buttonText,
+                      color: firstName !== newFirstName || lastName !== newLastName ? '#F1F1F1' : '#727272',
+                    }}
+                  >
+                    Save
+                  </Text>
                 </TouchableOpacity>
                 {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}} />
                             <Button title="Save" onPress={() => handleUpdateUser()} /> */}
@@ -552,7 +564,9 @@ const Settings = () => {
               <View style={{ marginTop: 52 }}>
                 <Text style={{ ...styles.inputQuestion }}>Old Password *</Text>
               </View>
-              <View style={{ marginTop: 20, ...styles.inputLine, borderBottomColor: passwordError ? '#CF6679' : '#717171' }}>
+              <View
+                style={{ marginTop: 20, ...styles.inputLine, borderBottomColor: passwordError ? '#CF6679' : '#717171' }}
+              >
                 <TextInput
                   placeholder='Enter old password'
                   secureTextEntry={hideOldPass}
@@ -569,17 +583,25 @@ const Settings = () => {
                 </TouchableOpacity>
               </View>
               <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
-                {passwordError ? 
+                {passwordError ?
                   <>
                     <EcoWarning />
-                    <Text style={{...styles.errorText, marginLeft: 8}}>Your password is incorrect. Please try again.</Text>
+                    <Text style={{ ...styles.errorText, marginLeft: 8 }}>
+                      Your password is incorrect. Please try again.
+                    </Text>
                   </>
                 : null}
               </View>
               <View style={{ marginTop: 56 }}>
                 <Text style={{ ...styles.inputQuestion }}>New Password *</Text>
               </View>
-              <View style={{ marginTop: 20, ...styles.inputLine, borderBottomColor: passwordMessage.length ? '#CF6679' : '#717171' }}>
+              <View
+                style={{
+                  marginTop: 20,
+                  ...styles.inputLine,
+                  borderBottomColor: passwordMessage.length ? '#CF6679' : '#717171',
+                }}
+              >
                 <TextInput
                   placeholder='Enter new password'
                   secureTextEntry={hideNewPass}
@@ -596,17 +618,23 @@ const Settings = () => {
                 </TouchableOpacity>
               </View>
               <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
-                {passwordMessage.length ? 
+                {passwordMessage.length ?
                   <>
                     <EcoWarning />
-                    <Text style={{...styles.errorText, marginLeft: 8}}>{passwordMessage}</Text>
+                    <Text style={{ ...styles.errorText, marginLeft: 8 }}>{passwordMessage}</Text>
                   </>
                 : null}
               </View>
               <View style={{ marginTop: 56 }}>
                 <Text style={{ ...styles.inputQuestion }}>Confirm New Password *</Text>
               </View>
-              <View style={{ marginTop: 20, ...styles.inputLine, borderBottomColor: passwordMessage.length ? '#CF6679' : '#717171' }}>
+              <View
+                style={{
+                  marginTop: 20,
+                  ...styles.inputLine,
+                  borderBottomColor: passwordMessage.length ? '#CF6679' : '#717171',
+                }}
+              >
                 <TextInput
                   placeholder='Re-enter new password'
                   secureTextEntry={hideConfirmPass}
@@ -623,10 +651,10 @@ const Settings = () => {
                 </TouchableOpacity>
               </View>
               <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
-                {passwordMessage.length ? 
+                {passwordMessage.length ?
                   <>
                     <EcoWarning />
-                    <Text style={{...styles.errorText, marginLeft: 8}}>{passwordMessage}</Text>
+                    <Text style={{ ...styles.errorText, marginLeft: 8 }}>{passwordMessage}</Text>
                   </>
                 : null}
               </View>
@@ -635,7 +663,7 @@ const Settings = () => {
             <View style={{ ...gridArea(844, 9, [700, 1, 844, 8]) }}>
               <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
                 <TouchableOpacity
-                  style={{ ...styles.grayButton, alignItems: 'center', width: (deviceWidth/2) - 24 }}
+                  style={{ ...styles.grayButton, alignItems: 'center', width: deviceWidth / 2 - 24 }}
                   onPress={() => {
                     setPassword('');
                     setNewPassword('');
@@ -651,14 +679,21 @@ const Settings = () => {
                   disabled={!password.length && !newPassword.length && !confirmPassword.length}
                   style={
                     !password.length && !newPassword.length && !confirmPassword.length ?
-                      { ...styles.grayButton, alignItems: 'center', color: '#727272' }
-                    : { ...styles.blueButton, alignItems: 'center' }
+                      { ...styles.grayButton, alignItems: 'center', width: deviceWidth / 2 - 24, color: '#727272' }
+                    : { ...styles.blueButton, alignItems: 'center', width: deviceWidth / 2 - 24 }
                   }
                   onPress={() => {
                     handleUpdatePassword();
                   }}
                 >
-                  <Text style={{ ...styles.buttonText, color: !password.length && !newPassword.length && !confirmPassword.length ? '#727272' : '#F1F1F1' }}>Save</Text>
+                  <Text
+                    style={{
+                      ...styles.buttonText,
+                      color: !password.length && !newPassword.length && !confirmPassword.length ? '#727272' : '#F1F1F1',
+                    }}
+                  >
+                    Save
+                  </Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -678,7 +713,13 @@ const Settings = () => {
                 administrator(s).{'\n\n'}You can reactivate your account anytime by logging back in.
               </Text>
               <Text style={{ ...styles.inputQuestion, marginTop: 60 }}>Password *</Text>
-              <View style={{ marginTop: 20, ...styles.inputLine, borderBottomColor: disablePassErrMsgState.length ? '#CF6679' : '#717171' }}>
+              <View
+                style={{
+                  marginTop: 20,
+                  ...styles.inputLine,
+                  borderBottomColor: disablePassErrMsgState.length ? '#CF6679' : '#717171',
+                }}
+              >
                 <TextInput
                   placeholder='Enter Password'
                   value={password}
@@ -694,15 +735,15 @@ const Settings = () => {
                   : <EcoEyeOpen />}
                 </TouchableOpacity>
               </View>
-              {disablePassErrMsgState.length ? 
+              {disablePassErrMsgState.length ?
                 <View style={{ flexDirection: 'row', marginTop: 8 }}>
                   <EcoWarning />
                   <Text style={{ ...styles.errorText, marginLeft: 8 }}>{disablePassErrMsgState}</Text>
-                </View> 
+                </View>
               : null}
               <View style={{ marginTop: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
                 <TouchableOpacity
-                  style={{ ...styles.popupCancel, alignItems: 'center', width: (deviceWidth /2) - 40 }}
+                  style={{ ...styles.popupCancel, alignItems: 'center', width: deviceWidth / 2 - 40 }}
                   onPress={() => {
                     setSelectedSetting('');
                     setPassword('');
@@ -715,13 +756,16 @@ const Settings = () => {
                   disabled={!password.length}
                   style={{
                     ...styles.popupButton,
+                    width: deviceWidth / 2 - 24,
                     backgroundColor: password.length ? '#CF6679' : '#3f3f3f',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                   onPress={() => handleDisableUser()}
                 >
-                  <Text style={{ ...styles.popupButtonText, color: password.length ? '#F1F1F1' : '#727272' }}>Disable</Text>
+                  <Text style={{ ...styles.popupButtonText, color: password.length ? '#F1F1F1' : '#727272' }}>
+                    Disable
+                  </Text>
                 </TouchableOpacity>
                 {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setPassword("")}} />
                                 <Button title="Disable" onPress={() => handleDisableUser()} /> */}
@@ -769,10 +813,10 @@ const Settings = () => {
                 </TouchableOpacity>
               </View>
               <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
-                {deleteError ? 
+                {deleteError ?
                   <>
                     <EcoWarning />
-                    <Text style={{...styles.errorText, marginLeft: 8}}>{deleteErrorMessage}</Text>
+                    <Text style={{ ...styles.errorText, marginLeft: 8 }}>{deleteErrorMessage}</Text>
                   </>
                 : null}
               </View>
@@ -780,7 +824,7 @@ const Settings = () => {
                             <Button title="Delete" onPress={() => handleDeleteUser()} /> */}
               <View style={{ marginTop: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
                 <TouchableOpacity
-                  style={{ ...styles.popupCancel, alignItems: 'center', width: (deviceWidth /2) - 40 }}
+                  style={{ ...styles.popupCancel, alignItems: 'center', width: deviceWidth / 2 - 40 }}
                   onPress={() => {
                     setSelectedSetting('');
                     setPassword('');
@@ -792,13 +836,16 @@ const Settings = () => {
                   disabled={!password.length}
                   style={{
                     ...styles.popupButton,
+                    width: deviceWidth / 2 - 24,
                     backgroundColor: password.length ? '#CF6679' : '#3f3f3f',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                   onPress={() => handleDeleteUser()}
                 >
-                  <Text style={{ ...styles.popupButtonText, color: password.length ? '#F1F1F1' : '#727272' }}>Delete Account</Text>
+                  <Text style={{ ...styles.popupButtonText, color: password.length ? '#F1F1F1' : '#727272' }}>
+                    Delete Account
+                  </Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -1508,7 +1555,7 @@ const Settings = () => {
               <Text style={{ marginTop: 20, ...styles.normalText }}>Are you sure you want to log out?</Text>
               <View style={{ marginTop: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
                 <TouchableOpacity
-                  style={{ ...styles.popupCancel, alignItems: 'center', width: (deviceWidth /2) - 40, }}
+                  style={{ ...styles.popupCancel, alignItems: 'center', width: deviceWidth / 2 - 40 }}
                   onPress={() => {
                     setSelectedSetting('');
                     setPassword('');
@@ -1522,7 +1569,7 @@ const Settings = () => {
                     backgroundColor: '#cf6679',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    width: (deviceWidth /2) - 40,
+                    width: deviceWidth / 2 - 40,
                   }}
                   onPress={() => handleLogout()}
                 >

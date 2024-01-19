@@ -7,8 +7,15 @@ import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 import LockedApp from './LockedApp';
 
 const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, locked = false, showArrow = true }) => {
-  const { filteredAAs, filteredStations, setShowCreatePage, setShowAddAssetState, setSelectedApp, deviceWidth, setPopulateCreatePage } =
-    useGlobalState();
+  const {
+    filteredAAs,
+    filteredStations,
+    setShowCreatePage,
+    setShowAddAssetState,
+    setSelectedApp,
+    deviceWidth,
+    setPopulateCreatePage,
+  } = useGlobalState();
 
   return (
     <>
@@ -54,7 +61,8 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                   Assets: <Text style={{ fontFamily: 'Poppins-Bold' }}>{assetObj.length}</Text>
                 </Text>
                 {showArrow ?
-                  <EcoAppPageArrow /> : null}
+                  <EcoAppPageArrow />
+                : null}
               </View>
             </View>
           </TouchableOpacity>

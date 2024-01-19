@@ -53,7 +53,7 @@ export const handleCreateProject = async (
   orgCode,
   newClient,
   newNumber,
-  folder,
+  folder
 ) => {
   falsyObject.projectName = newProjectName;
   falsyObject.folder = folder;
@@ -74,7 +74,6 @@ export const handleCreateProject = async (
     if (projects[0].projObj.length <= 1) {
       setProjectID(projects[0].projObj[0].projectID);
     }
-
   } catch (error) {
     console.log('An error occurred in one of the async/await calls.');
   }

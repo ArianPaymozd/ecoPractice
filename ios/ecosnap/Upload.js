@@ -1306,7 +1306,10 @@ const Upload = () => {
                   >
                     <EcoBackArrow />
                   </TouchableOpacity>
-                  <Text numberOfLines={1} style={{ fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', maxWidth: 331}}>
+                  <Text
+                    numberOfLines={1}
+                    style={{ fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', maxWidth: 331 }}
+                  >
                     {stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
                   </Text>
                 </View>
@@ -1353,51 +1356,64 @@ const Upload = () => {
                 </View>
                 {/* </View> */}
               </View>
-                {clearing ?
-                  <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)' }}>
-                    <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center'}}>
-                    <View style={{
-                      zIndex: 100,
-                      borderRadius: 7, 
-                      backgroundColor: '#1e1e1e', 
-                      paddingHorizontal: 16, 
-                      paddingVertical: 24, 
-                      justifyContent: 'center'}} >
-                      <Text style={{fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1'}}>Clear All</Text>
-                      <Text style={{fontSize: 13, fontFamily: 'Poppins-Regular', color: '#ededed', marginTop: 16}}>
+              {clearing ?
+                <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)' }}>
+                  <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center' }}>
+                    <View
+                      style={{
+                        zIndex: 100,
+                        borderRadius: 7,
+                        backgroundColor: '#1e1e1e',
+                        paddingHorizontal: 16,
+                        paddingVertical: 24,
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Clear All</Text>
+                      <Text style={{ fontSize: 13, fontFamily: 'Poppins-Regular', color: '#ededed', marginTop: 16 }}>
                         Are you sure you want to clear all your photos? This action is irreversible and will permanently
                         clear all of your currently uploaded photos.
                       </Text>
-                      <View style={{justifyContent: 'space-between', alignItems: 'center', marginTop: 52, flexDirection: 'row'}}>
-                        <TouchableOpacity onPress={() => {
-                          setClearing(false);
-                          setClearing(false);
-                        }}
-                        style= {{
-                          width: (deviceWidth /2) - 40,
-                          borderColor: '#5d5d5d', 
-                          borderWidth: 1.5,
-                          justifyContent: 'center',
+                      <View
+                        style={{
+                          justifyContent: 'space-between',
                           alignItems: 'center',
-                          borderRadius: 999999,
-                          paddingVertical: 13,
-                        }}>
-                          <Text style={{fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1'}}>Cancel</Text>
+                          marginTop: 52,
+                          flexDirection: 'row',
+                        }}
+                      >
+                        <TouchableOpacity
+                          onPress={() => {
+                            setClearing(false);
+                            setClearing(false);
+                          }}
+                          style={{
+                            width: deviceWidth / 2 - 40,
+                            borderColor: '#5d5d5d',
+                            borderWidth: 1.5,
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            borderRadius: 999999,
+                            paddingVertical: 13,
+                          }}
+                        >
+                          <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Cancel</Text>
                         </TouchableOpacity>
-                        <TouchableOpacity onPress={() => {
-                          clearPhotos();
-                          setClearing(false);
-                        }}
-                        style= {{
-                          width: (deviceWidth /2) - 40,
-                          backgroundColor: '#cf6679',
-                          justifyContent: 'center',
-                          alignItems: 'center',
-                          borderRadius: 999999,
-                          paddingVertical: 13,
-
-                        }}>
-                          <Text style={{fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1'}}>Clear All</Text>
+                        <TouchableOpacity
+                          onPress={() => {
+                            clearPhotos();
+                            setClearing(false);
+                          }}
+                          style={{
+                            width: deviceWidth / 2 - 40,
+                            backgroundColor: '#cf6679',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            borderRadius: 999999,
+                            paddingVertical: 13,
+                          }}
+                        >
+                          <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Clear All</Text>
                         </TouchableOpacity>
                       </View>
                       {/* <Button
@@ -1414,10 +1430,10 @@ const Upload = () => {
                           setClearing(false);
                         }}
                       /> */}
-                      </View>
                     </View>
                   </View>
-                : renderPage()}
+                </View>
+              : renderPage()}
               {/* {renderPage()} */}
             </View>
           : <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
@@ -1471,7 +1487,13 @@ const Upload = () => {
                             {/* <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} /> */}
                             <Text
                               numberOfLines={1}
-                              style={{ fontFamily: 'Poppins-SemiBold', color: '#F1F1F1', fontSize: 15, marginLeft: 16, maxWidth: 261 }}
+                              style={{
+                                fontFamily: 'Poppins-SemiBold',
+                                color: '#F1F1F1',
+                                fontSize: 15,
+                                marginLeft: 16,
+                                maxWidth: 261,
+                              }}
                             >
                               {station.stationName}
                             </Text>

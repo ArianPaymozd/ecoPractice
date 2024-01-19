@@ -36,7 +36,6 @@ import EcoRow from '../assets/icons/EcoRow.svg';
 import AppPageItem from '../components/AppPageItem';
 import EcoWarning from '../assets/icons/EcoWarning.svg';
 
-
 const CreatePage = () => {
   const {
     setProjects,
@@ -132,7 +131,7 @@ const CreatePage = () => {
       setNewProjNameError('Please enter a valid project name.');
       return;
     }
-    if (projects.some(project => project.projectName === newName)) {
+    if (projects.some((project) => project.projectName === newName)) {
       setNewProjNameError('A project with this name already exists. Please enter another project name.');
       return;
     }
@@ -144,7 +143,7 @@ const CreatePage = () => {
       setNewProjNumError('Please enter a valid project number.');
       return;
     }
-    if (projects.some(project => project.projectNumber === newNumber)) {
+    if (projects.some((project) => project.projectNumber === newNumber)) {
       setNewProjNumError('A project with this number already exists. Please enter another project number.');
       return;
     }
@@ -159,7 +158,7 @@ const CreatePage = () => {
         orgCode,
         newClient,
         newNumber,
-        selectedFolder,
+        selectedFolder
       );
 
       setPopupMsgState({ message: `${newName} has been created.`, success: true });
@@ -510,7 +509,11 @@ const CreatePage = () => {
               <View style={{ marginTop: 12 }}>
                 <TextInput
                   placeholder='Folder Name'
-                  style={{ ...styles.inputBox, ...styles.inputText, borderColor: folderError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)' }}
+                  style={{
+                    ...styles.inputBox,
+                    ...styles.inputText,
+                    borderColor: folderError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                  }}
                   value={newFolder}
                   onChangeText={setNewFolder}
                   placeholderTextColor={styles.placeholderInputText.color}
@@ -518,20 +521,29 @@ const CreatePage = () => {
                 />
               </View>
               <View style={{ flexDirection: 'row', marginTop: 8, height: 16, flexWrap: 'wrap' }}>
-                {folderError.length ? 
+                {folderError.length ?
                   <>
                     <EcoWarning />
-                    <Text style={{...styles.errorText, marginLeft: 8, width: '93%'}}>{folderError}</Text>
+                    <Text style={{ ...styles.errorText, marginLeft: 8, width: '93%' }}>{folderError}</Text>
                   </>
                 : null}
               </View>
             </View>
 
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 44 }}>
-              <TouchableOpacity style={{ ...styles.backButton }} onPress={() => {setCreatingFolder(false); setFolderError('')}}>
+              <TouchableOpacity
+                style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
+                onPress={() => {
+                  setCreatingFolder(false);
+                  setFolderError('');
+                }}
+              >
                 <Text style={{ ...styles.buttonText }}>Back</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={{ ...styles.createButton, width: (deviceWidth /2) - 24 }} onPress={() => handleCreateFolder()}>
+              <TouchableOpacity
+                style={{ ...styles.createButton, width: deviceWidth / 2 - 24 }}
+                onPress={() => handleCreateFolder()}
+              >
                 <Text style={{ ...styles.buttonText }}>Create Folder</Text>
               </TouchableOpacity>
             </View>
@@ -614,13 +626,13 @@ const CreatePage = () => {
               </View>
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
-              <TouchableOpacity style={{ ...styles.backButton, width: (deviceWidth /2) - 24 }} onPress={() => setShowAddAssetState('')}>
+              <TouchableOpacity
+                style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
+                onPress={() => setShowAddAssetState('')}
+              >
                 <Text style={{ ...styles.buttonText }}>Back</Text>
               </TouchableOpacity>
-              <TouchableOpacity
-                style={{ ...styles.createButton }}
-                onPress={() => handleProjectCreation()}
-              >
+              <TouchableOpacity style={{ ...styles.createButton }} onPress={() => handleProjectCreation()}>
                 <Text style={{ ...styles.buttonText }}>Create Project</Text>
               </TouchableOpacity>
             </View>
@@ -672,7 +684,6 @@ const CreatePage = () => {
 
             {!searching ?
               <View style={{ ...gridArea(844, 9, [130, 0, 176, 9]), zIndex: 100 }}>
-                
                 {/* <DropDownPicker
                   style={{ ...styles.sortingDropdown }}
                   textStyle={{ ...styles.dropdownFont }}
@@ -695,30 +706,34 @@ const CreatePage = () => {
             <ScrollView style={{ height: deviceHeight - 450, marginTop: 120 }}>{renderedProjects}</ScrollView>
           </View>
           <LinearGradient
-              start={[0, 0]}
-              end={[0, 1]}
-              colors={['transparent', '#222222']}
-              style={{ ...gridArea(844, 9, [732, 0, 844, 9]) }}
-            >
-              <View style={{ 
-                flexDirection: 'row', 
+            start={[0, 0]}
+            end={[0, 1]}
+            colors={['transparent', '#222222']}
+            style={{ ...gridArea(844, 9, [732, 0, 844, 9]) }}
+          >
+            <View
+              style={{
+                flexDirection: 'row',
                 ...gridArea(844, 9, [0, 1, 844, 8]),
                 paddingTop: 24,
-                paddingBottom: 36}}>
-                <TouchableOpacity
-                  style={{ ...styles.closeButton,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: deviceWidth - 32,
-                  }}
-                  onPress={() => {
-                    closePage();
-                  }}
-                >
-                  <Text style={{ ...styles.buttonText }}>Cancel</Text>
-                </TouchableOpacity>
-              </View>
-            </LinearGradient>
+                paddingBottom: 36,
+              }}
+            >
+              <TouchableOpacity
+                style={{
+                  ...styles.closeButton,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: deviceWidth - 32,
+                }}
+                onPress={() => {
+                  closePage();
+                }}
+              >
+                <Text style={{ ...styles.buttonText }}>Cancel</Text>
+              </TouchableOpacity>
+            </View>
+          </LinearGradient>
         </View>
       : null}
 
@@ -743,7 +758,14 @@ const CreatePage = () => {
           <View
             style={{ ...gridArea(844, 9, [130, 1, 240, 8]), flexDirection: 'row', justifyContent: 'space-between' }}
           >
-            <AppPageItem  showArrow={false} showPlus={false} app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
+            <AppPageItem
+              showArrow={false}
+              showPlus={false}
+              app='ecoscan'
+              appName='ecoScan'
+              assetObj={filteredAAs}
+              appColor='#A9C7E1'
+            />
             <AppPageItem
               showArrow={false}
               showPlus={false}
@@ -761,7 +783,14 @@ const CreatePage = () => {
               marginTop: 24,
             }}
           >
-            <AppPageItem showArrow={false} showPlus={false} app='ecodocs' appName='ecoDocs' assetObj={filteredAAs} appColor='#DCC38C' />
+            <AppPageItem
+              showArrow={false}
+              showPlus={false}
+              app='ecodocs'
+              appName='ecoDocs'
+              assetObj={filteredAAs}
+              appColor='#DCC38C'
+            />
           </View>
 
           <LinearGradient
@@ -770,24 +799,28 @@ const CreatePage = () => {
             colors={['transparent', '#222222']}
             style={{ ...gridArea(844, 9, [732, 0, 844, 9]) }}
           >
-          <View style={{ 
-                flexDirection: 'row', 
+            <View
+              style={{
+                flexDirection: 'row',
                 ...gridArea(844, 9, [0, 1, 844, 8]),
                 paddingTop: 24,
-                paddingBottom: 36}}>
-                <TouchableOpacity
-                  style={{ ...styles.closeButton,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: deviceWidth - 32,
-                  }}
-                  onPress={() => {
-                    closePage();
-                  }}
-                >
-                  <Text style={{ ...styles.buttonText }}>Cancel</Text>
-                </TouchableOpacity>
-              </View>
+                paddingBottom: 36,
+              }}
+            >
+              <TouchableOpacity
+                style={{
+                  ...styles.closeButton,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: deviceWidth - 32,
+                }}
+                onPress={() => {
+                  closePage();
+                }}
+              >
+                <Text style={{ ...styles.buttonText }}>Cancel</Text>
+              </TouchableOpacity>
+            </View>
           </LinearGradient>
         </View>
       : null}
@@ -802,7 +835,6 @@ const CreatePage = () => {
           : null}
         </View>
       : null}
-
     </KeyboardAvoidingView>
   );
 };
@@ -870,12 +902,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 
-  
   closeButton: {
     backgroundColor: '#3f3f3f',
     borderRadius: 9999,
     paddingVertical: 14,
-    height: 52
+    height: 52,
   },
 
   createButton: {

@@ -352,7 +352,7 @@ const Gallery = () => {
                 <View style={{ marginRight: 8 }}>
                   <EcoSnapDropDownPin />
                 </View>
-                <Text numberOfLines={1} style={{ ...styles.subheaderText, maxWidth: 175}}>
+                <Text numberOfLines={1} style={{ ...styles.subheaderText, maxWidth: 175 }}>
                   {stationData.filter((station) => station.stationID === stationID)[0].stationName}
                 </Text>
                 <View style={{ marginLeft: 22 }}>
