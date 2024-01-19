@@ -61,11 +61,14 @@ const CreatePage = () => {
   const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState } = useUniversalState();
 
   const [newName, setNewName] = useState('');
+  const [newProjNameError, setNewProjNameError] = useState('');
   const [newFolder, setNewFolder] = useState('');
   const [openDropdown, setOpenDropdown] = useState(false);
   const [newClient, setNewClient] = useState('');
+  const [newClientError, setNewClientError] = useState('');
   const [sortState, setSortState] = useState('number');
   const [newNumber, setNewNumber] = useState('');
+  const [newProjNumError, setNewProjNumError] = useState('');
   const [listView, setListView] = useState(true);
   const [selectingAsset, setSelectingAsset] = useState(false);
   const [selectedProjectID, setSelectedProjectID] = useState('');
@@ -123,13 +126,55 @@ const CreatePage = () => {
     // await getProjectDocs(projectID)
   };
 
+  const handleProjectCreation = async () => {
+    if (!newName.length || newName[0] === ' ') {
+      setNewProjNameError('Please enter a valid project name.');
+      return;
+    }
+    if (projects.some(project => project.projectName === newName)) {
+      setNewProjNameError('A project with this name already exists. Please enter another project name.');
+      return;
+    }
+    if (!newClient.length || newClient[0] === ' ') {
+      setNewClientError('Please enter a valid client name.');
+      return;
+    }
+    if (!newNumber.length || newNumber[0] === ' ') {
+      setNewProjNumError('Please enter a valid project number.');
+      return;
+    }
+    if (projects.some(project => project.projectNumber === newNumber)) {
+      setNewProjNumError('A project with this number already exists. Please enter another project number.');
+      return;
+    }
+
+    try {
+      await handleCreateProject(
+        newName,
+        setShowCreatePage,
+        setProjects,
+        setFiltered,
+        setProjectID,
+        orgCode,
+        newClient,
+        newNumber,
+        selectedFolder,
+      );
+
+      setPopupMsgState({ message: `${newName} has been created.`, success: true });
+      setClearPopupState(true);
+    } catch (err) {
+      console.log('An error occurred in one of the async/await calls.');
+    }
+  };
+
   const handleCreateFolder = async () => {
     if (!newFolder.length || newFolder[0] === ' ') {
       setFolderError('Please enter a valid folder name.');
       return;
     }
     if (folders.includes(newFolder)) {
-      setFolderError('A folder of this name already exists. Please enter another folder name.');
+      setFolderError('A folder with this name already exists. Please enter another folder name.');
       return;
     }
     await createFolder(orgCode, newFolder, setPopupMsgState, setClearPopupState);
@@ -522,10 +567,10 @@ const CreatePage = () => {
               </View>
             </View>
             <View style={{ marginTop: 44 }}>
-              <Text style={{ ...styles.inputText }}>Project Client *</Text>
+              <Text style={{ ...styles.inputText }}>Client Name *</Text>
               <View style={{ marginTop: 12 }}>
                 <TextInput
-                  placeholder='Project Client'
+                  placeholder='Client Name'
                   style={{ ...styles.inputBox, ...styles.inputText }}
                   value={newClient}
                   onChangeText={setNewClient}
@@ -573,20 +618,7 @@ const CreatePage = () => {
               </TouchableOpacity>
               <TouchableOpacity
                 style={{ ...styles.createButton }}
-                onPress={() => {
-                  handleCreateProject(
-                    newName,
-                    setShowCreatePage,
-                    setProjects,
-                    setFiltered,
-                    setProjectID,
-                    orgCode,
-                    newClient,
-                    newNumber,
-                    selectedFolder
-                  );
-                  closePage();
-                }}
+                onPress={() => handleProjectCreation()}
               >
                 <Text style={{ ...styles.buttonText }}>Create Project</Text>
               </TouchableOpacity>
