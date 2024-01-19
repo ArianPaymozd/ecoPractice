@@ -20,7 +20,7 @@ import OrgAppItem from '../components/OrgAppItem';
 import Fuse from 'fuse.js';
 
 const OrgSettings = () => {
-  const { deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, setPageState, setHasRequest, getOrgFolders } =
+  const { deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, setPageState, setHasRequest, getOrgFolders, setShowMainNav } =
     useGlobalState();
   const { userEmail } = useUniversalState();
   const [openDropdown, setOpenDropdown] = useState(false);
@@ -141,6 +141,7 @@ const OrgSettings = () => {
       }),
     });
     setShowInvite(false);
+    setShowMainNav(true)
   };
 
   const handleLeave = async () => {
@@ -189,13 +190,13 @@ const OrgSettings = () => {
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ ...styles.header }}>Organization</Text>
             <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center' }}>
-              <TouchableOpacity onPress={() => setShowInvite(true)}>
+              <TouchableOpacity onPress={() => {setShowInvite(true); setShowMainNav(false)}}>
                 <EcoInvite />
               </TouchableOpacity>
-              <TouchableOpacity style={{ marginLeft: 16 }} onPress={() => setShowTransfer(true)}>
+              <TouchableOpacity style={{ marginLeft: 16 }} onPress={() => {setShowTransfer(true); setShowMainNav(false)}}>
                 <EcoTransfer />
               </TouchableOpacity>
-              <TouchableOpacity style={{ marginLeft: 16 }} onPress={() => setShowLeave(true)}>
+              <TouchableOpacity style={{ marginLeft: 16 }} onPress={() => {setShowLeave(true); setShowMainNav(false)}}>
                 <EcoLeaveOrg />
               </TouchableOpacity>
               {/* <Button title="invite" onPress={() => setShowInvite(true)} />
@@ -286,84 +287,6 @@ const OrgSettings = () => {
               appColor='#DCC38C'
             />
           </View>
-          {showInvite || showLeave || showLeave ?
-            <View
-              style={{
-                height: deviceHeight,
-                width: deviceWidth,
-                backgroundColor: 'black',
-                paddingTop: 50,
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                opacity: 0.5,
-              }}
-            ></View>
-          : null}
-          {showInvite ?
-            <View style={{ backgroundColor: 'black', ...gridArea(40, 9, [27, 0, 40, 9]) }}>
-              <Text style={{ color: 'white' }}>Organization Invite</Text>
-              <Text style={{ color: 'white' }}>Email Address</Text>
-              <TextInput
-                style={{ color: 'white', borderWidth: 1, borderColor: 'white' }}
-                value={inviteRecipient}
-                onChangeText={setInviteRecipient}
-                placeholderTextColor='white'
-                placeholder='Enter email address'
-              />
-              <View style={{ display: 'flex', flexDirection: 'row' }}>
-                <Button title='Cancel' onPress={() => setShowInvite(false)} />
-                <Button title='Invite' onPress={() => handleInvite()} />
-              </View>
-            </View>
-          : null}
-          {showLeave ?
-            <View style={{ backgroundColor: 'black', ...gridArea(40, 9, [15, 1, 25, 8]) }}>
-              <Text style={{ color: 'white' }}>Leave Organization</Text>
-              <Text style={{ color: 'white' }}>
-                Are you sure you want to leave your organization? You will need to be invited to regain access to your
-                organization’s contents.
-              </Text>
-              <View style={{ display: 'flex', flexDirection: 'row' }}>
-                <Button title='Cancel' onPress={() => setShowLeave(false)} />
-                <Button title='Leave' onPress={() => handleLeave()} />
-              </View>
-            </View>
-          : null}
-          {showTransfer ?
-            <View style={{ backgroundColor: 'black', ...gridArea(40, 9, [15, 1, 25, 8]) }}>
-              <Text style={{ color: 'white' }}>Transfer Request</Text>
-              <Text style={{ color: 'white' }}>
-                Requesting a transfer will notify the current organization owner of your request to take ownership of
-                ecoAnalytics.
-              </Text>
-              <Text style={{ color: 'white' }}>
-                Organization owners will have 1 week to respond to your request before it is automatically accepted.
-              </Text>
-              <Text style={{ color: 'white' }}>
-                While a request is active, no other administrators can send a transfer request for ecoAnalytics.
-              </Text>
-              <View style={{ display: 'flex', flexDirection: 'row' }}>
-                <Button title='Cancel' onPress={() => setShowTransfer(false)} />
-                <Button title='Send Request' onPress={() => handleTransfer()} />
-              </View>
-            </View>
-          : null}
-          {showStripe ?
-            <View
-              style={{
-                height: deviceHeight,
-                width: deviceWidth,
-                position: 'aboslute',
-                top: 0,
-                left: 0,
-                zIndex: 10,
-                backgroundColor: 'black',
-              }}
-            >
-              <Stripe />
-            </View>
-          : null}
         </View>
       </View>
     </>
@@ -516,15 +439,109 @@ const OrgSettings = () => {
   return (
     <View
       style={{
-        height: deviceHeight,
-        width: deviceWidth,
-        backgroundColor: 'gray',
-        paddingTop: 50,
+        ...gridArea(844, 9, [0, 0, 844, 9]),
         position: 'relative',
         zIndex: 2,
       }}
     >
       {showLicensePage ? licensePage : mainPage}
+      {showInvite || showLeave || showLeave ?
+        <View
+          style={{
+            ...gridArea(844, 9, [0, 0, 844, 9]),
+            backgroundColor: 'black',
+            position: 'absolute',
+            opacity: 0.5,
+          }}
+        ></View>
+      : null}
+      {showInvite ?
+        <View 
+          style={{ 
+            backgroundColor: '#1E1E1E', 
+            ...gridArea(844, 9, [565, 0, 844, 9]), 
+            borderTopLeftRadius: 24 , 
+            borderTopRightRadius: 24, 
+            justifyContent: 'space-between',
+            paddingHorizontal: "4%",
+            paddingVertical: "10%",
+          }}
+        >
+          <View
+            style={{
+              height: "50%",
+              justifyContent: "space-between"
+            }}
+          >
+            <Text style={{ color: 'white' }}>Organization Invite</Text>
+            <TextInput
+              style={{ 
+                color: 'white', 
+                borderWidth: 1, 
+                borderColor: 'rgba(204, 204, 204, 0.6)',
+                borderRadius: 9,
+                padding: "5%",
+                height: 51
+              }}
+              value={inviteRecipient}
+              onChangeText={setInviteRecipient}
+              placeholderTextColor='white'
+              placeholder='Enter email address'
+            />
+          </View>
+          <View style={{ display: 'flex', flexDirection: 'row' }}>
+            <Button title='Cancel' onPress={() => {setShowInvite(false); setShowMainNav(true)}} />
+            <Button title='Invite' onPress={() => handleInvite()} />
+          </View>
+        </View>
+      : null}
+      {showLeave ?
+        <View style={{ backgroundColor: 'black', ...gridArea(40, 9, [15, 1, 25, 8]) }}>
+          <Text style={{ color: 'white' }}>Leave Organization</Text>
+          <Text style={{ color: 'white' }}>
+            Are you sure you want to leave your organization? You will need to be invited to regain access to your
+            organization’s contents.
+          </Text>
+          <View style={{ display: 'flex', flexDirection: 'row' }}>
+            <Button title='Cancel' onPress={() => setShowLeave(false)} />
+            <Button title='Leave' onPress={() => handleLeave()} />
+          </View>
+        </View>
+      : null}
+      {showTransfer ?
+        <View style={{ backgroundColor: 'black', ...gridArea(40, 9, [15, 1, 25, 8]) }}>
+          <Text style={{ color: 'white' }}>Transfer Request</Text>
+          <Text style={{ color: 'white' }}>
+            Requesting a transfer will notify the current organization owner of your request to take ownership of
+            ecoAnalytics.
+          </Text>
+          <Text style={{ color: 'white' }}>
+            Organization owners will have 1 week to respond to your request before it is automatically accepted.
+          </Text>
+          <Text style={{ color: 'white' }}>
+            While a request is active, no other administrators can send a transfer request for ecoAnalytics.
+          </Text>
+          <View style={{ display: 'flex', flexDirection: 'row' }}>
+            <Button title='Cancel' onPress={() => setShowTransfer(false)} />
+            <Button title='Send Request' onPress={() => handleTransfer()} />
+          </View>
+        </View>
+      : null}
+      {showStripe ?
+        <View
+          style={{
+            height: deviceHeight,
+            width: deviceWidth,
+            position: 'aboslute',
+            top: 0,
+            left: 0,
+            zIndex: 10,
+            backgroundColor: 'black',
+          }}
+        >
+          <Stripe />
+        </View>
+      : null}
     </View>
   );
 };
