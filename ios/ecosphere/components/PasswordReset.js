@@ -97,7 +97,7 @@ const PasswordReset = ({ visible, setVisible }) => {
             {/* <Button title='Return' onPress={() => setVisible(false)} /> */}
             <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
               <TouchableOpacity
-                style={{ ...styles.modalButton, marginTop: 56, backgroundColor: '#76b1cc', width: 171 }}
+                style={{ ...styles.modalButton, marginTop: 56, backgroundColor: '#76b1cc', width: (deviceWidth /2) - 40 }}
               >
                 <Text style={{ ...styles.buttonText }}>Return</Text>
               </TouchableOpacity>

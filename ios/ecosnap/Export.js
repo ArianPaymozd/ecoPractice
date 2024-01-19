@@ -947,9 +947,9 @@ const Export = () => {
       : <>
           {
             <>
-              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+              <View style={{ ...gridArea(844, 9, [68, 1, 844, 8])}}>
                 <View
-                  style={{ flexDirection: 'row', alignItems: 'center', marginTop: 68, justifyContent: 'space-between' }}
+                  style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'pink' }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <TouchableOpacity
@@ -987,7 +987,7 @@ const Export = () => {
                 // onPressLink={(uri) => {
                 //     console.log(`Link pressed: ${uri}`);
                 // }}
-                style={{ ...gridArea(844, 9, [80, 0, 780, 9]) }}
+                style={{ ...gridArea(844, 9, [130, 0, 844, 9])}}
               />
             </>
           }

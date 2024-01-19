@@ -21,6 +21,7 @@ const AddProjAssets = (props) => {
     projects,
     setShowAddAssetState,
     setShowCreatePage,
+    deviceWidth,
   } = useGlobalState();
 
   const { setProjectID, setBuffering, userEmail, firstName, lastName, setPopupMsgState, setClearPopupState } =
@@ -107,7 +108,7 @@ const AddProjAssets = (props) => {
           </View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
             <TouchableOpacity
-              style={{ ...styles.backButton }}
+              style={{ ...styles.backButton, width: (deviceWidth /2) - 24 }}
               onPress={() => {
                 toggleHandler();
               }}
@@ -118,7 +119,7 @@ const AddProjAssets = (props) => {
               onPress={() => {
                 handleCreate();
               }}
-              style={{ ...styles.createButton }}
+              style={{ ...styles.createButton, width: (deviceWidth /2) - 24 }}
             >
               <Text style={{ ...styles.buttonText }}>Create</Text>
             </TouchableOpacity>
@@ -139,7 +140,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#3f3f3f',
     borderRadius: 9999,
     paddingVertical: 12,
-    width: 171,
     flexDirection: 'row',
     justifyContent: 'center',
   },
@@ -147,7 +147,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#76b1cc',
     borderRadius: 9999,
     paddingVertical: 12,
-    width: 171,
     flexDirection: 'row',
     justifyContent: 'center',
   },
