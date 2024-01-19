@@ -16,6 +16,7 @@ import DropDownPicker from 'react-native-dropdown-picker';
 
 import AddProjAssets from '../components/AddProjAssets';
 import Project from '../components/Project';
+import Picker from '../../Picker';
 
 import { handleCreateProject } from '../helpers/catalogHelpers';
 import { gridArea } from '../../layoutHelpers';
@@ -35,6 +36,8 @@ import EcoSearch from '../assets/icons/EcoSearch.svg';
 import EcoRow from '../assets/icons/EcoRow.svg';
 import AppPageItem from '../components/AppPageItem';
 import EcoWarning from '../assets/icons/EcoWarning.svg';
+import EcoDropDownArrow from '../assets/icons/EcoDropDownArrow.svg';
+
 
 const CreatePage = () => {
   const {
@@ -82,6 +85,7 @@ const CreatePage = () => {
   const [sortedProjects, setSortedProjects] = useState([]);
   const [renderedProjects, setRenderedProjects] = useState([]);
   const [expantionMap, setExpantionMap] = useState({});
+  const [chooseFolderDropdown, setChooseFolderDropdown] = useState(false);
 
   useEffect(() => {
     if (projectID.length && populateCreatePage) {
@@ -644,7 +648,14 @@ const CreatePage = () => {
             <View style={{ marginTop: 24 }}>
               <Text style={{ ...styles.inputText }}>Folder Location (Optional)</Text>
               <View style={{ marginTop: 12 }}>
-                <DropDownPicker
+                <TouchableOpacity 
+                  style={{ ...styles.inputBox, ...styles.inputText, height: 54, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
+                  onPress={() => setChooseFolderDropdown(true)}
+                >
+                  <Text style={{ ...styles.inputText }}>{ selectedFolder.length ? selectedFolder : 'Choose folder' }</Text>
+                  <EcoDropDownArrow style={{marginRight: 16}} />
+                </TouchableOpacity>
+                {/* <DropDownPicker
                   style={{ ...styles.inputBox, ...styles.inputText }}
                   placeholder='Select a folder'
                   textStyle={{ ...styles.dropdownFont }}
@@ -657,13 +668,13 @@ const CreatePage = () => {
                   // setValue={setSortState}
                   onSelectItem={(item) => setSelectedFolder(item.value)}
                   theme='DARK'
-                />
+                /> */}
               </View>
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
               <TouchableOpacity
                 style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
-                onPress={() => setShowAddAssetState('')}
+                onPress={() => {setShowAddAssetState(''); setSelectedFolder('')}}
               >
                 <Text style={{ ...styles.buttonText }}>Back</Text>
               </TouchableOpacity>
@@ -672,6 +683,20 @@ const CreatePage = () => {
               </TouchableOpacity>
             </View>
           </View>
+        </View>
+      : null}
+
+      {chooseFolderDropdown ?
+        <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), ...styles.slideUp }}>
+          <Picker
+            selected={selectedFolder}
+            set={setSelectedFolder}
+            items={folders.map((folder) => {
+              return { label: folder, value: folder };
+            })}
+            toggler={setChooseFolderDropdown}
+            name='Change Photo Station'
+          />
         </View>
       : null}
 
