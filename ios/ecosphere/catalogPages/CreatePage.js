@@ -34,6 +34,8 @@ import EcoGrid from '../assets/icons/EcoGrid.svg';
 import EcoSearch from '../assets/icons/EcoSearch.svg';
 import EcoRow from '../assets/icons/EcoRow.svg';
 import AppPageItem from '../components/AppPageItem';
+import EcoWarning from '../assets/icons/EcoWarning.svg';
+
 
 const CreatePage = () => {
   const {
@@ -124,7 +126,11 @@ const CreatePage = () => {
 
   const handleCreateFolder = async () => {
     if (!newFolder.length || newFolder[0] === ' ') {
-      setFolderError('Please enter a folder name');
+      setFolderError('Please enter a valid folder name.');
+      return;
+    }
+    if (folders.includes(newFolder)) {
+      setFolderError('A folder of this name already exists. Please enter another folder name.');
       return;
     }
     await createFolder(orgCode, newFolder, setPopupMsgState, setClearPopupState);
@@ -459,20 +465,25 @@ const CreatePage = () => {
               <View style={{ marginTop: 12 }}>
                 <TextInput
                   placeholder='Folder Name'
-                  style={{ ...styles.inputBox, ...styles.inputText }}
+                  style={{ ...styles.inputBox, ...styles.inputText, borderColor: folderError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)' }}
                   value={newFolder}
                   onChangeText={setNewFolder}
                   placeholderTextColor={styles.placeholderInputText.color}
                   placeholderStyle={styles.placeholderInputText.fontFamily}
                 />
-                {folderError.length ?
-                  <Text>{folderError}</Text>
+              </View>
+              <View style={{ flexDirection: 'row', marginTop: 8, height: 16, flexWrap: 'wrap' }}>
+                {folderError.length ? 
+                  <>
+                    <EcoWarning />
+                    <Text style={{...styles.errorText, marginLeft: 8, width: '93%'}}>{folderError}</Text>
+                  </>
                 : null}
               </View>
             </View>
 
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
-              <TouchableOpacity style={{ ...styles.backButton, width: (deviceWidth /2) - 24 }} onPress={() => setCreatingFolder(false)}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 44 }}>
+              <TouchableOpacity style={{ ...styles.backButton }} onPress={() => {setCreatingFolder(false); setFolderError('')}}>
                 <Text style={{ ...styles.buttonText }}>Back</Text>
               </TouchableOpacity>
               <TouchableOpacity style={{ ...styles.createButton, width: (deviceWidth /2) - 24 }} onPress={() => handleCreateFolder()}>
@@ -888,7 +899,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     color: '#727272',
   },
-
+  darkGradient: {},
+  errorText: {
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 12,
+    color: '#cf6679',
+  },
 });
 
 export default CreatePage;

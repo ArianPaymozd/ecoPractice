@@ -34,14 +34,16 @@ const AccountDisabled = ({ visible, setVisible, handleLogin, password }) => {
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}>
       <View style={{ ...gridArea(844, 9, [494, 0, 844, 9]), backgroundColor: '#1E1E1E', borderRadius: 24 }}>
         <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-          <View style={{ flexDirection: 'row', marginTop: 32 }}>
-            <EcoBack />
-            <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 20, marginLeft: 16 }}>
+          <View style={{ flexDirection: 'row', marginTop: 32, alignItems: 'center' }}>
+            <TouchableOpacity onPress={() => setVisible(false)}>
+              <EcoBack />
+            </TouchableOpacity>
+            <Text style={{ ...styles.headerText }}>
               Account Disabled
             </Text>
           </View>
           <Text
-            style={{ color: '#CCCCCC', fontFamily: 'Poppins-Regular', marginLeft: 30, marginTop: 8, marginBottom: 28 }}
+            style={{ ...styles.bodyText }}
           >
             Reactivate account by following the prompt below
           </Text>
@@ -49,13 +51,13 @@ const AccountDisabled = ({ visible, setVisible, handleLogin, password }) => {
             style={{ ...styles.modalBtn, backgroundColor: '#76B1CC' }}
             onPress={() => setVisible(false)}
           >
-            <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 14 }}>Return to Login</Text>
+            <Text style={{ ...styles.btnText }}>Return to Login</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={{ ...styles.modalBtn, backgroundColor: '#3F3F3F' }}
             onPress={() => handleReactivate()}
           >
-            <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 14 }}>Reactivate Account</Text>
+            <Text style={{ ...styles.btnText }}>Reactivate Account</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -64,6 +66,19 @@ const AccountDisabled = ({ visible, setVisible, handleLogin, password }) => {
 };
 
 const styles = StyleSheet.create({
+  headerText: {
+    color: '#F1F1F1', 
+    fontFamily: 'Poppins-SemiBold', 
+    fontSize: 20, 
+    marginLeft: 16
+  },
+  bodyText: {
+    color: '#CCCCCC', 
+    fontFamily: 'Poppins-Regular', 
+    marginLeft: 30, 
+    marginTop: 8, 
+    marginBottom: 28
+  },
   modalBtn: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -72,6 +87,11 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     marginTop: 24,
   },
+  btnText: {
+    color: '#F1F1F1', 
+    fontFamily: 'Poppins-SemiBold', 
+    fontSize: 14
+  }
 });
 
 export default AccountDisabled;
