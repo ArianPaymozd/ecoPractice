@@ -173,7 +173,7 @@ const Settings = () => {
       //   setClearPopupState(true);
       // }
 
-      // setSelectedSetting('');
+      setSelectedSetting('');
     } catch (err) {
       setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
       setClearPopupState(true);
@@ -242,28 +242,36 @@ const Settings = () => {
   };
 
   const handleDisableUser = async () => {
-    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/disable`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        userEmail: userEmail,
-        password: password,
-        status: true,
-      }),
-    });
-    if (data.ok) {
-      setSelectedSetting('');
-      setPassword('');
-      await handleLogout();
-    } else {
-      setDisablePassErrMsgState('Your password is incorrect. Please try again.');
-      const res = await data.json();
-      console.log(res, password);
+    try {
+      const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/disable`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          userEmail: userEmail,
+          password: password,
+          status: true,
+        }),
+      });
+      if (data.ok) {
+        setSelectedSetting('');
+        setPassword('');
+        setPopupMsgState({ message: 'Success: Your account has been disabled.', success: true });
+        setClearPopupState(true);
+        await handleLogout();
+      } else {
+        setPopupMsgState({ message: 'Error: Your password is incorrect. Please try again.', success: false });
+        setClearPopupState(true);
+        const res = await data.json();
+        console.log(res, password);
+      }
+    } catch (error) {
+      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      setClearPopupState(true);
     }
-  };
+  }; 
 
   const handleDeleteUser = async () => {
     const deleteAccount = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/delete`, {

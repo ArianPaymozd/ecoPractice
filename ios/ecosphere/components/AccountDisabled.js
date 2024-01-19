@@ -11,23 +11,30 @@ const AccountDisabled = ({ visible, setVisible, handleLogin, password }) => {
   if (!visible) return;
   const REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
   const { deviceHeight, deviceWidth } = useGlobalState();
-  const { userEmail } = useUniversalState();
+  const { userEmail, setPopupMsgState, setClearPopupState } = useUniversalState();
 
   const handleReactivate = async () => {
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/disable`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        userEmail: userEmail.toLowerCase(),
-        password: password,
-        status: false,
-      }),
-    });
-    await handleLogin();
-    setVisible(false);
+    try {
+      await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/disable`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          userEmail: userEmail.toLowerCase(),
+          password: password,
+          status: false,
+        }),
+      });
+      setPopupMsgState({ message: 'Success: Your account has been reactivated.', success: true });
+      setClearPopupState(true);
+      await handleLogin();
+      setVisible(false);
+    } catch (error) {
+      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      setClearPopupState(true);
+    }
   };
 
   return (

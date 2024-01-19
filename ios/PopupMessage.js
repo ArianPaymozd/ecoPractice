@@ -40,7 +40,7 @@ const PopupMessage = () => {
 
 const styles = StyleSheet.create({
   popupContainer: {
-    zIndex: 4000,
+    zIndex: 999999999999999,
     borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
