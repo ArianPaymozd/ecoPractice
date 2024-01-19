@@ -571,7 +571,11 @@ const CreatePage = () => {
               <View style={{ marginTop: 12 }}>
                 <TextInput
                   placeholder='Project Name'
-                  style={{ ...styles.inputBox, ...styles.inputText }}
+                  style={{ 
+                    ...styles.inputBox, 
+                    ...styles.inputText,
+                    borderColor: newProjNameError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                  }}
                   value={newName}
                   onChangeText={setNewName}
                   placeholderTextColor={styles.placeholderInputText.color}
@@ -579,12 +583,24 @@ const CreatePage = () => {
                 />
               </View>
             </View>
-            <View style={{ marginTop: 44 }}>
+            <View style={{ flexDirection: 'row', marginTop: 8, height: 16, flexWrap: 'wrap'  }}>
+              {newProjNameError.length ?
+                <>
+                  <EcoWarning />
+                  <Text style={{ ...styles.errorText, marginLeft: 8, width: '93%' }}>{newProjNameError}</Text>
+                </>
+              : null}
+            </View>
+            <View style={{ marginTop: 24 }}>
               <Text style={{ ...styles.inputText }}>Client Name *</Text>
               <View style={{ marginTop: 12 }}>
                 <TextInput
                   placeholder='Client Name'
-                  style={{ ...styles.inputBox, ...styles.inputText }}
+                  style={{ 
+                    ...styles.inputBox, 
+                    ...styles.inputText, 
+                    borderColor: newClientError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                  }}
                   value={newClient}
                   onChangeText={setNewClient}
                   placeholderTextColor={styles.placeholderInputText.color}
@@ -592,12 +608,24 @@ const CreatePage = () => {
                 />
               </View>
             </View>
-            <View style={{ marginTop: 44 }}>
+            <View style={{ flexDirection: 'row', marginTop: 8, height: 16, flexWrap: 'wrap'  }}>
+              {newClientError.length ?
+                <>
+                  <EcoWarning />
+                  <Text style={{ ...styles.errorText, marginLeft: 8, width: '93%' }}>{newClientError}</Text>
+                </>
+              : null}
+            </View>
+            <View style={{ marginTop: 24 }}>
               <Text style={{ ...styles.inputText }}>Project Number *</Text>
               <View style={{ marginTop: 12 }}>
                 <TextInput
                   placeholder='Project Number'
-                  style={{ ...styles.inputBox, ...styles.inputText }}
+                  style={{ 
+                    ...styles.inputBox, 
+                    ...styles.inputText, 
+                    borderColor: newProjNumError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                  }}
                   value={newNumber}
                   onChangeText={setNewNumber}
                   placeholderTextColor={styles.placeholderInputText.color}
@@ -605,8 +633,15 @@ const CreatePage = () => {
                 />
               </View>
             </View>
-
-            <View style={{ marginTop: 44 }}>
+            <View style={{ flexDirection: 'row', marginTop: 8, height: 16, flexWrap: 'wrap'  }}>
+              {newProjNumError.length ?
+                <>
+                  <EcoWarning />
+                  <Text style={{ ...styles.errorText, marginLeft: 8, width: '93%' }}>{newProjNumError}</Text>
+                </>
+              : null}
+            </View>
+            <View style={{ marginTop: 24 }}>
               <Text style={{ ...styles.inputText }}>Folder Location (Optional)</Text>
               <View style={{ marginTop: 12 }}>
                 <DropDownPicker
@@ -632,7 +667,7 @@ const CreatePage = () => {
               >
                 <Text style={{ ...styles.buttonText }}>Back</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={{ ...styles.createButton }} onPress={() => handleProjectCreation()}>
+              <TouchableOpacity style={{ ...styles.createButton, width: deviceWidth / 2 - 24  }} onPress={() => handleProjectCreation()}>
                 <Text style={{ ...styles.buttonText }}>Create Project</Text>
               </TouchableOpacity>
             </View>
