@@ -384,7 +384,7 @@ const Projects = () => {
       };
       const group = sortedProjects[idx];
       const expandable = [];
-      const projectHeight = listView ? 125 : 154;
+      const projectHeight = listView ? 121 : 154;
       const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
       const projectVerticalMargin = listView ? 8 : 10;
       const projectTotalVerticalMargin = projectVerticalMargin * 2;

@@ -77,13 +77,13 @@ const User = () => {
       }}
     >
       <View>
-        <Text numberOfLines={1} style={{ ...styles.nameStyle, maxWidth: 152 }}>
+        <Text numberOfLines={1} style={{ ...styles.nameStyle, maxWidth: 170 }}>
           {firstName} {lastName}
         </Text>
-        <Text numberOfLines={1} style={{ ...styles.emailStyle, marginTop: 21, maxWidth: 152 }}>
+        <Text numberOfLines={1} style={{ ...styles.emailStyle, marginTop: 21, maxWidth: 170 }}>
           {userEmail}
         </Text>
-        <Text numberOfLines={1} style={{ ...styles.organizationStyle, marginTop: 4, maxWidth: 152 }}>
+        <Text numberOfLines={1} style={{ ...styles.organizationStyle, marginTop: 4, maxWidth: 170 }}>
           {orgs.filter((org) => org.orgCode === orgCode)[0].orgName}
         </Text>
       </View>
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
 
   nameStyle: {
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 24,
+    fontSize: 22,
     color: '#f1f1f1',
   },
 
