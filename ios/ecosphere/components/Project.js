@@ -88,27 +88,19 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
   };
   return (
     <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
-      <View style={{ ...styles.project, paddingLeft: 16 }}>
+      <View style={{ ...styles.project, paddingLeft: 16, }}>
         <View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16 }}>
-            {editing ?
-              <TextInput style={{ borderWidth: 1 }} value={newName} onChangeText={setNewName} />
-            : <Text numberOfLines={2} style={{ ...styles.projectNameText }}>
-                {projectName}
-              </Text>
-            }
-            {editing ?
-              <Button title='Submit' onPress={handleSubmit} />
-            : null}
-
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16, }}>
+            <Text numberOfLines={2} style={{ ...styles.projectNameText, }}>
+              {projectName}
+            </Text>
             <TouchableOpacity
               onPress={handleButtonClick}
-              style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
+              style={{ ...styles.projectMoreBtn, justifyContent: 'center', }}
             >
               <EcoMore />
             </TouchableOpacity>
           </View>
-
           <View style={{ marginTop: 24 }}>
             <Text style={{ ...styles.projectClientText }}>{projObj.projectClient}</Text>
           </View>
@@ -116,8 +108,7 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
             <Text style={{ ...styles.projectNumberText }}>{projObj.projectNumber}</Text>
           </View>
         </View>
-
-        <View style={styles.assetButtonContainer}></View>
+        {/* <View style={styles.assetButtonContainer}></View> */}
       </View>
     </TouchableOpacity>
   );
@@ -142,7 +133,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-SemiBold',
     fontSize: 14,
     color: '#f1f1f1',
-    width: '90%',
+    width: '79%',
   },
   projectClientText: {
     fontFamily: 'Poppins-Medium',
