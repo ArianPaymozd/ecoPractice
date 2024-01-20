@@ -5,6 +5,8 @@ import { Camera } from 'expo-camera';
 import Compass from './Compass';
 import { useUniversalState } from '../Context';
 
+import EcoCameraModeAlbum from './assets/icons/EcoCameraModeAlbum.svg';
+
 let camera = Camera;
 export default function GuidedCamera({
   orientation,
@@ -150,11 +152,10 @@ export default function GuidedCamera({
                 right: 0,
                 flexDirection: 'row',
                 flex: 1,
-                width: deviceWidth * 0.09,
+                width: deviceWidth * 0.1,
                 height: deviceHeight,
-                backgroundColor: 'black',
-                padding: 20,
-                justifyContent: 'space-between',
+                backgroundColor: 'rgba(30,30,30,0.9)',
+                justifyContent: 'center',
                 zIndex: 10,
                 opacity: 0.9,
               }}
@@ -168,7 +169,8 @@ export default function GuidedCamera({
                   alignItems: 'center',
                 }}
               >
-                <Text style={{ color: '#93ddff', fontSize: 16, fontFamily: 'Poppins-Bold' }}>{capturedImage.length}/8</Text>
+                <EcoCameraModeAlbum />
+                <Text style={{ color: '#93ddff', fontSize: 16, fontFamily: 'Poppins-Bold', marginTop: 10 }}>{capturedImage.length}/8</Text>
               </View>
               <TouchableOpacity
                 onPress={__takePicture}
