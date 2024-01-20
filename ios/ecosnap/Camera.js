@@ -164,9 +164,11 @@ export default function GuidedCamera({
                   position: 'absolute',
                   left: 35,
                   top: deviceHeight / 3.5,
+                  flexDirection: 'column',
+                  alignItems: 'center',
                 }}
               >
-                <Text style={{ color: 'white' }}>{capturedImage.length}/8</Text>
+                <Text style={{ color: '#93ddff', fontSize: 16, fontFamily: 'Poppins-Bold' }}>{capturedImage.length}/8</Text>
               </View>
               <TouchableOpacity
                 onPress={__takePicture}
@@ -217,7 +219,7 @@ export default function GuidedCamera({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: 'pink',
     alignItems: 'center',
     justifyContent: 'center',
   },
