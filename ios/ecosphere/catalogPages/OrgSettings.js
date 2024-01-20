@@ -18,13 +18,13 @@ import EcoBack from '../assets/icons/EcoBack.svg';
 import EcoBlueCheck from '../../assets/EcoBlueCheck.svg';
 import OrgAppItem from '../components/OrgAppItem';
 import Fuse from 'fuse.js';
+import { checkOrg } from '../helpers/fetchHelpers';
 
 const OrgSettings = () => {
-  const { deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, setPageState, setHasRequest, getOrgFolders, setShowMainNav } =
+  const { deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, setPageState, setHasRequest, getOrgFolders, setShowMainNav, showLicensePage, setShowLicensePage, showStripe, setShowStripe, setLogo, setOrgs } =
     useGlobalState();
-  const { userEmail } = useUniversalState();
+  const { userEmail, setPopupMsgState, setClearPopupState } = useUniversalState();
   const [openDropdown, setOpenDropdown] = useState(false);
-  const [showLicensePage, setShowLicensePage] = useState(false);
   const [dropdownItems, setDropdownItems] = useState([]);
   const [selectedApp, setSelectedApp] = useState('');
   const [cancelingSub, setCancelingSub] = useState(false);
@@ -32,7 +32,6 @@ const OrgSettings = () => {
   const [showInvite, setShowInvite] = useState(false);
   const [showLeave, setShowLeave] = useState(false);
   const [showTransfer, setShowTransfer] = useState(false);
-  const [showStripe, setShowStripe] = useState(false);
   const [inviteRecipient, setInviteRecipient] = useState('');
   const [org, setOrg] = useState(orgs.filter((org) => org.orgCode === orgCode)[0]);
   const [filteredUsers, setFilteredUsers] = useState([]);
@@ -159,22 +158,81 @@ const OrgSettings = () => {
     setShowLeave(false);
   };
 
-  const handleCheckUser = (user) => {
-    if (assignedUsers[user] === true) {
+  const handleCheckUser = async (user) => {
+    if (assignedUsers[user.userEmail] === true) {
       // const newAssigned = assignedUsers
       // delete newAssigned[user]
       // console.log(newAssigned)
-      setAssignedUsers(prev => {
-        const newAssigned = prev
-        delete newAssigned[user]
-        console.log(newAssigned)
-        return ({...newAssigned})
-      })
+      const newAssigned = assignedUsers
+      delete newAssigned[user.userEmail]
+      const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
+      const distributeData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          customerID: customerID,
+          assignedUsers: {...newAssigned},
+          app: selectedApp
+        }),
+      });
+      const distribute = await distributeData.json()
+      if (distribute.ok) {
+        // setAssignedUsers(prev => {
+        //   const newAssigned = prev
+        //   delete newAssigned[user.userEmail]
+        //   return ({...newAssigned})
+        // })
+        await checkOrg(
+          setLogo,
+          user.userEmail,
+          setOrgCode,
+          setOrgs,
+          setHasRequest
+        )
+        setPopupMsgState({ message: `Success: Removed license from ${user.name}`, success: true });
+        setClearPopupState(true);
+      } else {
+        setPopupMsgState({ message: `An error occured, Please try again`, success: false });
+        setClearPopupState(true);
+      }
     } else {
-      setAssignedUsers(prev => ({
-        ...prev,
-        [user]: true
-      }))
+      const newAssigned = assignedUsers
+      newAssigned[user.userEmail] = true
+      const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
+      const distributeData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          customerID: customerID,
+          assignedUsers: newAssigned,
+          app: selectedApp
+        }),
+      });
+      const distribute = await distributeData.json()
+      if (distribute.ok) {
+        // setAssignedUsers(prev => ({
+        //   ...prev,
+        //   [user.userEmail]: true
+        // }))
+        await checkOrg(
+          setLogo,
+          user.userEmail,
+          setOrgCode,
+          setOrgs,
+          setHasRequest
+        )
+        setPopupMsgState({ message: `Success: Assigned license to ${user.name}`, success: true });
+        setClearPopupState(true);
+      } else {
+        setPopupMsgState({ message: `An error occured, Please try again`, success: false });
+        setClearPopupState(true);
+      }
     }
   }
 
@@ -370,7 +428,7 @@ const OrgSettings = () => {
       {userList &&
         userList.map((user, idx) => {
           return (
-            <Pressable onPress={() => handleCheckUser(user.userEmail)}>
+            <Pressable onPress={() => handleCheckUser(user)}>
               <View
                 key={idx}
                 style={{
