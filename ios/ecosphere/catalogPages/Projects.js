@@ -421,7 +421,6 @@ const Projects = () => {
           key={`${idx}label`}
           style={{
             paddingHorizontal: 16,
-            marginTop: 32,
             marginBottom: 12,
             flexDirection: 'row',
             justifyContent: 'space-between',
@@ -664,7 +663,7 @@ const Projects = () => {
 
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
       <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, 610, 8]) }}>
-        <ScrollView style={{ height: '100%', position: 'absolute', top: !searching ? 140 : 54 }}>
+        <ScrollView style={{ height: '100%', position: 'absolute', marginTop: 40, top: !searching ? 140 : 54 }}>
           {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
           {renderedProjects}

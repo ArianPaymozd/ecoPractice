@@ -408,7 +408,6 @@ const CreatePage = () => {
           key={result.length}
           style={{
             overflow: 'hidden',
-            marginBottom: 28,
             height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight,
             flexWrap: 'wrap',
             flexDirection: 'row',
@@ -436,10 +435,10 @@ const CreatePage = () => {
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, backgroundColor: 'rgba(0, 0, 0, 0.83)' }}
-    >
+    >     
       <View style={{ ...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'center' }}>
         <View>
-          {(showAddAssetState === '') & !creatingFolder ?
+          {!creatingFolder ?
             <>
               {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
               <TouchableOpacity onPress={() => setSelectingAsset(true)}>
@@ -744,7 +743,7 @@ const CreatePage = () => {
 
             {!searching ?
               <View style={{ ...gridArea(844, 9, [130, 0, 176, 9]), zIndex: 100 }}>
-                {/* <DropDownPicker
+                <DropDownPicker
                   style={{ ...styles.sortingDropdown }}
                   textStyle={{ ...styles.dropdownFont }}
                   open={openDropdown}
@@ -759,11 +758,11 @@ const CreatePage = () => {
                   // setValue={setSortState}
                   onSelectItem={(item) => handleSort(item.value)}
                   theme='DARK'
-                /> */}
+                />
               </View>
             : null}
 
-            <ScrollView style={{ height: deviceHeight - 450, marginTop: 120 }}>{renderedProjects}</ScrollView>
+            <ScrollView style={{ height: deviceHeight - 450, marginTop: 80 }}>{renderedProjects}</ScrollView>
           </View>
           <LinearGradient
             start={[0, 0]}
