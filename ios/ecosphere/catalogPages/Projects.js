@@ -680,6 +680,7 @@ const Projects = () => {
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
       <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, 610, 8]) }}>
         <ScrollView style={{ height: '100%', position: 'absolute', marginTop: 40, top: !searching ? 140 : 54 }}>
+          <Pressable>
           {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
           {renderedProjects}
@@ -691,6 +692,7 @@ const Projects = () => {
         <View style={{display: "flex", flexDirection: "column"}}>
           {renderStations()}
         </View> */}
+        </Pressable>
         </ScrollView>
       </View>
     </>
@@ -732,7 +734,7 @@ const Projects = () => {
       </View>
       <View style={{ ...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between' }}>
         <AppPageItem locked={true} app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
-        <AppPageItem locked={orgs.filter(org => org.orgCode === orgCode)[0].assigned.ecoSnap !== true} app='ecosnap' appName='ecoSnap' assetObj={filteredStations} appColor='#BFACE4' />
+        <AppPageItem locked={orgs.filter(org => org.orgCode === orgCode)[0].assigned.ecoSnap === true} app='ecosnap' appName='ecoSnap' assetObj={filteredStations} appColor='#BFACE4' />
       </View>
       <View
         style={{
@@ -794,7 +796,7 @@ const Projects = () => {
         );
       case 'ecosnap':
         return (
-          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: '#1e1e1e' }}>
+          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 500, backgroundColor: '#1e1e1e' }}>
             {!searching ? <View style={{ ...gridArea(844, 9, [87, 1, 844, 8]) }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                 <TouchableOpacity onPress={() => setSelectedApp('')}>
