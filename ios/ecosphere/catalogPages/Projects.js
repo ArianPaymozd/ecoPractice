@@ -30,6 +30,8 @@ const Projects = () => {
     deviceWidth,
     filteredAAs,
     filteredStations,
+    setFilteredStations,
+    projectStations,
     setShowCreatePage,
     setShowAddAssetState,
     showCreatePage,
@@ -44,6 +46,8 @@ const Projects = () => {
     setShowMainNav,
     listView,
     setListView,
+    orgs,
+    orgCode
   } = useGlobalState();
   const { projectID, setProjectID, setBuffering } = useUniversalState();
 
@@ -54,6 +58,7 @@ const Projects = () => {
   const [sortedProjects, setSortedProjects] = useState([]);
   const [renderedProjects, setRenderedProjects] = useState([]);
   const [projectSearch, setProjectSearch] = useState('');
+  const [stationSearch, setStationSearch] = useState('');
   const [expantionMap, setExpantionMap] = useState({});
   const [searchFocusState, setSearchFocusState] = useState(true);
   const fuseOptions = {
@@ -74,6 +79,7 @@ const Projects = () => {
   };
 
   const fuseProject = new Fuse(projects, fuseOptions);
+  const fuseStation = new Fuse(projectStations, fuseOptions);
 
   const handleProjectSearch = (name) => {
     const result = fuseProject.search(name);
@@ -83,6 +89,16 @@ const Projects = () => {
     }
     setFiltered(newFiltered);
     setProjectSearch(name);
+  };
+
+  const handleStationSearch = (name) => {
+    const result = fuseStation.search(name);
+    const newFiltered = [];
+    for (const item of result) {
+      newFiltered.push(item.item);
+    }
+    setFilteredStations(newFiltered);
+    setStationSearch(name);
   };
 
   useEffect(() => {
@@ -681,7 +697,7 @@ const Projects = () => {
   );
 
   const appPage = (
-    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: styles.backgroundC }}>
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 500, ...styles.backgroundC }}>
       <View
         style={{
           ...gridArea(844, 9, [87, 1, 108, 8]),
@@ -715,8 +731,8 @@ const Projects = () => {
         : null}
       </View>
       <View style={{ ...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between' }}>
-        <AppPageItem app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
-        <AppPageItem app='ecosnap' appName='ecoSnap' assetObj={filteredStations} appColor='#BFACE4' />
+        <AppPageItem locked={true} app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
+        <AppPageItem locked={orgs.filter(org => org.orgCode === orgCode)[0].assigned.ecoSnap !== true} app='ecosnap' appName='ecoSnap' assetObj={filteredStations} appColor='#BFACE4' />
       </View>
       <View
         style={{
@@ -726,7 +742,7 @@ const Projects = () => {
           marginTop: 24,
         }}
       >
-        <AppPageItem app='ecodocs' appName='ecoDocs' assetObj={filteredAAs} appColor='#DCC38C' />
+        <AppPageItem locked={orgs.filter(org => org.orgCode === orgCode)[0].assigned.ecoDocs !== true} app='ecodocs' appName='ecoDocs' assetObj={filteredAAs} appColor='#DCC38C' />
       </View>
     </View>
   );
@@ -743,7 +759,7 @@ const Projects = () => {
               top: 0,
               left: 0,
               backgroundColor: 'gray',
-              zIndex: 50,
+              zIndex: 500,
             }}
           >
             <View style={{ ...gridArea(844, 9, [104, 1, 140, 8]), zIndex: 100 }}>
@@ -766,9 +782,11 @@ const Projects = () => {
             </View>
             <View style={{ ...gridArea(844, 9, [286, 1, 740, 8]) }}>
               <ScrollView>
-                <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-evenly' }}>
-                  {renderAAs()}
-                </View>
+                <Pressable>
+                  <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-evenly' }}>
+                    {renderAAs()}
+                  </View>
+                </Pressable>
               </ScrollView>
             </View>
             <Button title='Back' onPress={() => setSelectedApp('')} />
@@ -777,7 +795,7 @@ const Projects = () => {
       case 'ecosnap':
         return (
           <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 50, backgroundColor: '#1e1e1e' }}>
-            <View style={{ ...gridArea(844, 9, [87, 1, 844, 8]) }}>
+            {!searching ? <View style={{ ...gridArea(844, 9, [87, 1, 844, 8]) }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                 <TouchableOpacity onPress={() => setSelectedApp('')}>
                   <EcoBack />
@@ -790,7 +808,7 @@ const Projects = () => {
                       : <EcoGrid />}
                     </TouchableOpacity>
                   : null}
-                  <TouchableOpacity style={{ marginLeft: 20 }} onPress={() => {}}>
+                  <TouchableOpacity style={{ marginLeft: 20 }} onPress={() => {setSearching(true), setShowMainNav(false)}}>
                     <EcoSearch />
                   </TouchableOpacity>
                 </View>
@@ -813,14 +831,66 @@ const Projects = () => {
                   <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>New Asset +</Text>
                 </TouchableOpacity>
               </View>
-            </View>
-            <View style={{ ...gridArea(844, 9, [286, 1, 740, 8]) }}>
+            </View> : null}
+            <View style={{ ...gridArea(844, 9, [!searching ? 286 : 158, 1, 740, 8]) }}>
               <ScrollView>
-                <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>
-                  {renderStations()}
-                </View>
+                <Pressable>
+                  <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>
+                    {renderStations()}
+                  </View>
+                </Pressable>
               </ScrollView>
             </View>
+      {searching ?
+        <View
+          style={{
+            ...gridArea(844, 9, [68, 1, 112, 8]),
+            ...styles.searchBarView,
+            borderColor: searchFocusState ? '#3886C7' : '#696969',
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}
+        >
+          <Pressable
+            onPress={() => {
+              setFilteredStations(projectStations);
+              setStationSearch('');
+              setSearching(false);
+              setShowMainNav(true);
+            }}
+            style={{ ...styles.searchButtonPadding }}
+          >
+            <EcoSearchBackArrow />
+          </Pressable>
+          <TextInput
+            autoFocus={true}
+            onBlur={() => setSearchFocusState(false)}
+            onFocus={() => setSearchFocusState(true)}
+            placeholder='Search Station'
+            placeholderTextColor={styles.searchBarPlaceholderText.color}
+            placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
+            style={{ ...styles.searchBar, ...styles.searchBarInputText }}
+            value={stationSearch}
+            onChangeText={handleStationSearch}
+          />
+        </View>
+      : null}
+      {searching ?
+        <View
+          style={{
+            ...gridArea(844, 9, [127, 7, 138, 8]),
+            flexDirection: 'row',
+            justifyContent: 'flex-end',
+            zIndex: 10,
+          }}
+        >
+          <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+            {!listView ?
+              <EcoRow />
+            : <EcoGrid />}
+          </TouchableOpacity>
+        </View>
+      : null}
           </View>
         );
       default:
@@ -841,9 +911,7 @@ const Projects = () => {
   };
 
   const renderProjectPage = () => {
-    if (!projectID.length) {
-      return projectPage;
-    } else if (projectID.length && !selectedApp.length) {
+    if (projectID.length && !selectedApp.length) {
       return appPage;
     } else if (projectID.length && selectedApp.length) {
       return assetPage();
@@ -857,8 +925,8 @@ const Projects = () => {
         {/* <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity> */}
         {/* {showCreatePage ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : null} */}
-
-        {renderProjectPage()}
+        {projectPage}
+        {projectID.length ? renderProjectPage() : null}
       </View>
 
       {openDropdown ?

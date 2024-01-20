@@ -834,114 +834,116 @@ const Export = () => {
               {/* <Button title="Export" onPress={() => print()} />
               <Button title="Filter" onPress={() => {setShowFilter(true); setShowMainNav(false)}} /> */}
               <ScrollView>
-                {stationData.map((station, idx) => {
-                  return filteredImages.map((image, imgIDX) => {
-                    if (image.stationID === station.stationID) {
-                      return (
-                        <View
-                          key={idx + imgIDX}
-                          style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20 }}
-                        >
-                          {(
-                            !exports.some(
-                              (item) =>
-                                (item.dir === image.dir) &
-                                (item.date === image.date) &
-                                (item.stationID === image.stationID)
-                            )
-                          ) ?
-                            <Pressable onPress={() => handleCheck(image.date, image.dir, idx)}>
-                              <Image
-                                style={{ height: 159, width: deviceWidth - 32, borderRadius: 7, marginBottom: 12 }}
-                                source={{ uri: image.image }}
-                              />
-                              <View
-                                style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
-                              >
-                                <View>
-                                  <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
-                                    {dirMap.find((i) => i.value === image.dir)?.label}
-                                  </Text>
-                                  <Text
-                                    numberOfLines={1}
-                                    style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: 281 }}
-                                  >
-                                    {station.stationName}
-                                  </Text>
-                                  <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{image.date}</Text>
-                                </View>
+                <Pressable>
+                  {stationData.map((station, idx) => {
+                    return filteredImages.map((image, imgIDX) => {
+                      if (image.stationID === station.stationID) {
+                        return (
+                          <View
+                            key={idx + imgIDX}
+                            style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20 }}
+                          >
+                            {(
+                              !exports.some(
+                                (item) =>
+                                  (item.dir === image.dir) &
+                                  (item.date === image.date) &
+                                  (item.stationID === image.stationID)
+                              )
+                            ) ?
+                              <Pressable onPress={() => handleCheck(image.date, image.dir, idx)}>
+                                <Image
+                                  style={{ height: 159, width: deviceWidth - 32, borderRadius: 7, marginBottom: 12 }}
+                                  source={{ uri: image.image }}
+                                />
                                 <View
-                                  style={{
-                                    width: 28,
-                                    height: 28,
-                                    borderRadius: 9999,
-                                    borderColor: 'rgba(204,204,204,0.8)',
-                                    borderWidth: 1.75,
-                                    backgroundColor:
-                                      (
-                                        exports.some(
-                                          (item) =>
-                                            (item.dir === image.dir) &
-                                            (item.date === image.date) &
-                                            (item.stationID === image.stationID)
-                                        )
-                                      ) ?
-                                        'green'
-                                      : null,
-                                  }}
-                                ></View>
-                                {/* <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text> */}
-                              </View>
-                            </Pressable>
-                          : <Pressable onPress={() => handleCheck(image.date, image.dir, idx)}>
-                              <Image
-                                style={{
-                                  height: 159,
-                                  width: deviceWidth - 32,
-                                  borderRadius: 7,
-                                  marginBottom: 12,
-                                  borderColor: '#76B1CC',
-                                  borderWidth: 2.75,
-                                }}
-                                source={{ uri: image.image }}
-                              />
-                              <View
-                                style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
-                              >
-                                <View>
-                                  <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
-                                    ({dirMap.filter((i) => i.value === image.dir.label)})
-                                  </Text>
-                                  {dirMap.filter((i) => i.value === image.dir.label)}
-                                  <Text style={{ ...styles.italicText, fontSize: 11, marginBottom: 4 }}>
-                                    {station.stationName}
-                                  </Text>
-                                  <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{image.date}</Text>
-                                </View>
-                                <View
-                                  style={{
-                                    width: 28,
-                                    height: 28,
-                                    borderRadius: 9999,
-                                    borderColor: '#76B1CC',
-                                    borderWidth: 2,
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                  }}
+                                  style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
                                 >
+                                  <View>
+                                    <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
+                                      {dirMap.find((i) => i.value === image.dir)?.label}
+                                    </Text>
+                                    <Text
+                                      numberOfLines={1}
+                                      style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: 281 }}
+                                    >
+                                      {station.stationName}
+                                    </Text>
+                                    <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{image.date}</Text>
+                                  </View>
                                   <View
-                                    style={{ backgroundColor: '#76B1CC', borderRadius: 9999, width: 18, height: 18 }}
+                                    style={{
+                                      width: 28,
+                                      height: 28,
+                                      borderRadius: 9999,
+                                      borderColor: 'rgba(204,204,204,0.8)',
+                                      borderWidth: 1.75,
+                                      backgroundColor:
+                                        (
+                                          exports.some(
+                                            (item) =>
+                                              (item.dir === image.dir) &
+                                              (item.date === image.date) &
+                                              (item.stationID === image.stationID)
+                                          )
+                                        ) ?
+                                          'green'
+                                        : null,
+                                    }}
                                   ></View>
+                                  {/* <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text> */}
                                 </View>
-                                {/* <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text> */}
-                              </View>
-                            </Pressable>
-                          }
-                        </View>
-                      );
-                    }
-                  });
-                })}
+                              </Pressable>
+                            : <Pressable onPress={() => handleCheck(image.date, image.dir, idx)}>
+                                <Image
+                                  style={{
+                                    height: 159,
+                                    width: deviceWidth - 32,
+                                    borderRadius: 7,
+                                    marginBottom: 12,
+                                    borderColor: '#76B1CC',
+                                    borderWidth: 2.75,
+                                  }}
+                                  source={{ uri: image.image }}
+                                />
+                                <View
+                                  style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
+                                >
+                                  <View>
+                                    <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
+                                      ({dirMap.filter((i) => i.value === image.dir.label)})
+                                    </Text>
+                                    {dirMap.filter((i) => i.value === image.dir.label)}
+                                    <Text style={{ ...styles.italicText, fontSize: 11, marginBottom: 4 }}>
+                                      {station.stationName}
+                                    </Text>
+                                    <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{image.date}</Text>
+                                  </View>
+                                  <View
+                                    style={{
+                                      width: 28,
+                                      height: 28,
+                                      borderRadius: 9999,
+                                      borderColor: '#76B1CC',
+                                      borderWidth: 2,
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                    }}
+                                  >
+                                    <View
+                                      style={{ backgroundColor: '#76B1CC', borderRadius: 9999, width: 18, height: 18 }}
+                                    ></View>
+                                  </View>
+                                  {/* <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text> */}
+                                </View>
+                              </Pressable>
+                            }
+                          </View>
+                        );
+                      }
+                    });
+                  })}
+                </Pressable>
               </ScrollView>
               <Canvas ref={canvasRef} />
             </View>
@@ -949,14 +951,13 @@ const Export = () => {
         </>
       : <>
           {
-            <>
-              <View style={{ ...gridArea(844, 9, [68, 1, 844, 8]) }}>
+            <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
+              <View style={{ ...gridArea(844, 9, [68, 1, 844, 8])}}>
                 <View
                   style={{
                     flexDirection: 'row',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    backgroundColor: 'pink',
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -980,24 +981,26 @@ const Export = () => {
                   </View>
                 </View>
               </View>
-
-              <Pdf
-                source={{ uri: pdfUri }}
-                // onLoadComplete={(numberOfPages,filePath) => {
-                //     console.log(`Number of pages: ${numberOfPages}`);
-                // }}
-                // onPageChanged={(page,numberOfPages) => {
-                //     console.log(`Current page: ${page}`);
-                // }}
-                // onError={(error) => {
-                //     console.log(error);
-                // }}
-                // onPressLink={(uri) => {
-                //     console.log(`Link pressed: ${uri}`);
-                // }}
-                style={{ ...gridArea(844, 9, [130, 0, 844, 9]) }}
-              />
-            </>
+              
+              <View style={{ ...gridArea(844, 9, [130, 0, 844, 9])}}>
+                <Pdf
+                  source={{ uri: pdfUri }}
+                  // onLoadComplete={(numberOfPages,filePath) => {
+                  //     console.log(`Number of pages: ${numberOfPages}`);
+                  // }}
+                  // onPageChanged={(page,numberOfPages) => {
+                  //     console.log(`Current page: ${page}`);
+                  // }}
+                  // onError={(error) => {
+                  //     console.log(error);
+                  // }}
+                  // onPressLink={(uri) => {
+                  //     console.log(`Link pressed: ${uri}`);
+                  // }}
+                  style={{height: '100%'}}
+                />
+              </View>
+            </View>
           }
         </>
       }

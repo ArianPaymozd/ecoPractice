@@ -12,7 +12,7 @@ import { useUniversalState } from '../../Context';
 
 const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
   const { setProjectID } = useUniversalState();
-  const { setShowCreatePage, setSelectedApp } = useGlobalState();
+  const { setShowCreatePage, setSelectedApp, setShowLicensePage, setShowStripe } = useGlobalState();
   return (
     <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
       <View style={{ ...gridArea(109, 9, [-30, 3, 30, 6]), flexDirection: 'row', justifyContent: 'center' }}>
@@ -44,7 +44,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
       </View>
       <View style={{ ...gridArea(844, 9, [0, 3, 844, 4]), justifyContent: 'center' }}>
         {/* <Button title="Org" onPress={() => setOmnibarSelectionState("org")} /> */}
-        <TouchableOpacity onPress={() => setOmnibarSelectionState('org')} style={{ alignItems: 'center' }}>
+        <TouchableOpacity onPress={() => {setOmnibarSelectionState('org'); setShowLicensePage(false); setShowStripe(false)}} style={{ alignItems: 'center' }}>
           <EcoOrgGroup
             width={27}
             style={{ marginBottom: 8 }}

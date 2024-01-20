@@ -45,6 +45,8 @@ export function ContextProvider({ children }) {
   const [searching, setSearching] = useState(false);
   const [populateCreatePage, setPopulateCreatePage] = useState(false);
   const [showMainNav, setShowMainNav] = useState(true);
+  const [showLicensePage, setShowLicensePage] = useState(false);
+  const [showStripe, setShowStripe] = useState(false);
 
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
@@ -139,6 +141,10 @@ export function ContextProvider({ children }) {
         showMainNav,
         listView,
         assigned,
+        showLicensePage,
+        showStripe, 
+        setShowStripe,
+        setShowLicensePage,
         setAssigned,
         setListView,
         setShowMainNav,
