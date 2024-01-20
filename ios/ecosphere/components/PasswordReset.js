@@ -32,13 +32,15 @@ const PasswordReset = ({ visible, setVisible }) => {
         'content-type': 'application/json',
       },
       body: JSON.stringify({
-        userEmail: email,
+        userEmail: email.toLowerCase(),
       }),
     });
     if (sentData.ok) {
       setSent(true);
     }
   };
+
+
   return (
     <>
       {!sent ?
@@ -49,12 +51,12 @@ const PasswordReset = ({ visible, setVisible }) => {
           <View style={{ ...gridArea(844, 9, [503, 0, 844, 9]), ...styles.modal }}>
             <Text style={styles.headerText}>Forgot password?</Text>
             <Text style={styles.bodyText}>
-              Please enter the email associated with your account below to begine the recovery process
+              Please enter the email associated with your account below to begin the recovery process.
             </Text>
             <TextInput
               placeholder='Enter email address'
               placeholderTextColor={'#CCCCCC'}
-              style={styles.inputBox}
+              style={{...styles.inputBox, color:'#f1f1f1'}}
               value={email}
               onChangeText={setEmail}
             />
@@ -92,7 +94,7 @@ const PasswordReset = ({ visible, setVisible }) => {
           <View style={{ ...gridArea(844, 9, [304, 1, 540, 8]), ...styles.popup }}>
             <Text style={styles.popupHeaderText}>Reset Link Sent</Text>
             <Text style={styles.popupBodyText}>
-              We've sent an email to {email} with instructions on how to reset your password
+              We've sent an email to <Text style={{fontSize: 13, color: '#f1f1f1', fontFamily: 'Poppins-SemiBold'}}>{email}</Text> with instructions on how to reset your password.
             </Text>
             {/* <Button title='Return' onPress={() => setVisible(false)} /> */}
             <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
@@ -102,6 +104,10 @@ const PasswordReset = ({ visible, setVisible }) => {
                   marginTop: 56,
                   backgroundColor: '#76b1cc',
                   width: deviceWidth / 2 - 40,
+                }}
+                
+                onPress={() => {
+                  setVisible(false);
                 }}
               >
                 <Text style={{ ...styles.buttonText }}>Return</Text>

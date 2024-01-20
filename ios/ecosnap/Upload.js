@@ -125,6 +125,7 @@ const Upload = () => {
       setCameraState(
         stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ? 'ar' : 'pam'
       );
+      setShowMainNav(false);
     }
   }, []);
 
@@ -1242,8 +1243,14 @@ const Upload = () => {
   );
 
   const turnPage = (
-    <View>
-      <Text>Please turn your phone to landscape mode</Text>
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.7)' }}> 
+      <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center' }}>
+        <View style={{backgroundColor: '#1e1e1e', borderRadius: 7, paddingVertical: 16, paddingHorizontal: 24}}>
+          <Text style={{fontSize: 13, color: '#f1f1f1', fontFamily: 'Poppins-Medium'}}>
+            Please turn your phone to landscape mode.
+          </Text>
+        </View>
+      </View>
     </View>
   );
 

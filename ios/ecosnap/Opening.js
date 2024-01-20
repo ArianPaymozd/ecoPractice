@@ -10,7 +10,7 @@ import EcoAMUpload from './assets/icons/EcoAMUpload.svg';
 import EcoCamUpload from './assets/icons/EcoCamUpload.svg';
 
 const Opening = (props) => {
-  const { setLeaving, setOmnibarSelectionState, setUploadState, setSelectUploadStation, setUploadProjectID } =
+  const { setLeaving, setOmnibarSelectionState, setUploadState, setSelectUploadStation, setUploadProjectID, setShowMainNav } =
     useGlobalState();
   const { stationID } = useUniversalState();
 
@@ -73,6 +73,7 @@ const Opening = (props) => {
         <TouchableOpacity
           onPress={() => {
             setPage('camera');
+            setShowMainNav(false);
           }}
           style={{ alignItems: 'center' }}
         >
