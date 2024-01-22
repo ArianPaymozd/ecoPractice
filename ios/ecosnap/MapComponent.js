@@ -13,6 +13,7 @@ import {
   StyleSheet,
   Pressable,
   TextInput,
+  Keyboard,
 } from 'react-native';
 import GreyPin from './pin-grey.svg';
 import RedPin from './pin-red.svg';
@@ -53,6 +54,7 @@ const MapComponent = (props) => {
   const [unplaced, setUnplaced] = useState([]);
   const [placed, setPlaced] = useState([]);
   const [showSelectionPopUp, setShowSelectionPopUp] = useState(false);
+  const [searchValue, setSearchValue] = useState("")
   const mapRef = useRef(null);
 
   const getLocation = async () => {
@@ -329,7 +331,26 @@ const MapComponent = (props) => {
                 placeholderTextColor: '#f1f1f1',
                 errorStyle: { color: 'red' },
                 inputContainerStyle: {
-                  borderBottomWidth: 0
+                  borderBottomWidth: 0,
+                },
+                value: searchValue,
+                onChange: setSearchValue,
+                inputStyle: {
+                  paddingLeft: 25,
+                  paddingRight: 20
+                },
+                rightIcon: <Pressable style={{backgroundColor: "#2a2a2a", width: 20}} onPress={() => setSearchValue("")}><EcoBackArrow /></Pressable>,
+                rightIconContainerStyle: {
+                  position: "absolute",
+                  right: 0,
+                  top: 0
+                },
+                leftIcon: <Pressable style={{backgroundColor: "#2a2a2a", width: 20}} onPress={() => Keyboard.dismiss()}><EcoBackArrow /></Pressable>,
+                leftIconContainerStyle: {
+                  position: "absolute",
+                  left: 4,
+                  top: 0,
+                  zIndex: 1000
                 }
               }}
               returnKeyType={'default'}
