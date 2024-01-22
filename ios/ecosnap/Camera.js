@@ -6,6 +6,7 @@ import Compass from './Compass';
 import { useUniversalState } from '../Context';
 
 import EcoCameraModeAlbum from './assets/icons/EcoCameraModeAlbum.svg';
+import EcoCameraButton from './assets/icons/EcoCameraButton.svg';
 
 let camera = Camera;
 export default function GuidedCamera({
@@ -147,9 +148,7 @@ export default function GuidedCamera({
             </View>
             <View
               style={{
-                position: 'absolute',
-                bottom: 0,
-                right: 0,
+                paddingHorizontal: 12,
                 flexDirection: 'row',
                 flex: 1,
                 width: deviceWidth * 0.1,
@@ -169,8 +168,8 @@ export default function GuidedCamera({
                   alignItems: 'center',
                 }}
               >
+                <Text style={{ color: '#93ddff', fontSize: 16, fontFamily: 'Poppins-Bold', marginBottom: 8 }}>{capturedImage.length}/8</Text>
                 <EcoCameraModeAlbum />
-                <Text style={{ color: '#93ddff', fontSize: 16, fontFamily: 'Poppins-Bold', marginTop: 10 }}>{capturedImage.length}/8</Text>
               </View>
               <TouchableOpacity
                 onPress={__takePicture}
