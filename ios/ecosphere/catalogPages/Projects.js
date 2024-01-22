@@ -436,7 +436,6 @@ const Projects = () => {
         <View
           key={`${idx}label`}
           style={{
-            paddingHorizontal: 16,
             marginBottom: 12,
             flexDirection: 'row',
             justifyContent: 'space-between',

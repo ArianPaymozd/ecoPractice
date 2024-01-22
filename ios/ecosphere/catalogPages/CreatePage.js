@@ -359,7 +359,6 @@ const CreatePage = () => {
         <View
           key={`${idx}label`}
           style={{
-            paddingHorizontal: 16,
             marginTop: 32,
             marginBottom: 12,
             flexDirection: 'row',
