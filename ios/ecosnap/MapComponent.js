@@ -328,6 +328,9 @@ const MapComponent = (props) => {
                 InputComp: Input,
                 placeholderTextColor: '#f1f1f1',
                 errorStyle: { color: 'red' },
+                inputContainerStyle: {
+                  borderBottomWidth: 0
+                }
               }}
               returnKeyType={'default'}
               fetchDetails={true}
