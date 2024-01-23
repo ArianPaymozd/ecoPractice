@@ -22,6 +22,7 @@ import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplet
 REACT_APP_ECOSNAP_PROXY = 'https://ecoanalytics.org/ecosnap/api';
 
 import EcoLeave from './assets/icons/EcoLeave.svg';
+import EcoClearAll from './assets/icons/EcoClearAll.svg';
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoCenterMap from './assets/icons/EcoCenterMap.svg';
 import EcoWarn from './assets/icons/EcoWarn.svg';
@@ -336,22 +337,22 @@ const MapComponent = (props) => {
                 value: searchValue,
                 onChange: setSearchValue,
                 inputStyle: {
-                  paddingLeft: 25,
-                  paddingRight: 20
+                  paddingLeft: keyboardVisible ? 36 : 20,
+                  paddingRight: 20, 
                 },
-                rightIcon: <Pressable style={{backgroundColor: "#2a2a2a", width: 20}} onPress={() => setSearchValue("")}><EcoBackArrow /></Pressable>,
-                rightIconContainerStyle: {
+                rightIcon: keyboardVisible ? <Pressable style={{backgroundColor: "#2a2a2a", width: 20}} onPress={() => setSearchValue("")}><EcoClearAll /></Pressable> : null,
+                rightIconContainerStyle: keyboardVisible ? {
                   position: "absolute",
-                  right: 0,
-                  top: 0
-                },
-                leftIcon: <Pressable style={{backgroundColor: "#2a2a2a", width: 20}} onPress={() => Keyboard.dismiss()}><EcoBackArrow /></Pressable>,
-                leftIconContainerStyle: {
+                  right: 10,
+                  top: 0,
+                } : null,
+                leftIcon: keyboardVisible ? <Pressable style={{backgroundColor: "#2a2a2a", width: 20}} onPress={() => Keyboard.dismiss()}><EcoBackArrow /></Pressable> : null,
+                leftIconContainerStyle: keyboardVisible ? {
                   position: "absolute",
-                  left: 4,
+                  left: 14,
                   top: 0,
                   zIndex: 1000
-                }
+                } : null
               }}
               returnKeyType={'default'}
               fetchDetails={true}
@@ -383,7 +384,8 @@ const MapComponent = (props) => {
               query={{ key: 'AIzaSyB9lzomKWxCr-zWY5HSXVkDd7RN6srZaWY' }}
               styles={{
                 row: {
-                  backgroundColor: 'black',
+                  backgroundColor: '#1e1e1e',
+                  paddingBottom: 12
                 },
                 description: {
                   color: 'white',
@@ -406,6 +408,22 @@ const MapComponent = (props) => {
                 predefinedPlacesDescription: {
                   color: '#1faadb',
                 },
+              }}
+                renderRow={(rowData) => {
+                  const title = rowData.structured_formatting.main_text;
+                  const address = rowData.structured_formatting.secondary_text;
+                  return (
+                    <View
+                      style={{
+                        backgroundColor: '#1e1e1e',
+                        flex: 1,
+                        height: '100%',
+                        paddingVertical: 4
+                      }}>
+                      <Text style={{fontSize: 14, fontFamily: 'Poppins-Medium', color: '#f1f1f1', marginBottom: 8}}>{title}</Text>
+                      <Text style={{fontSize: 12, fontFamily: 'Poppins-Medium', color: '#cccccc'}}>{address}</Text>
+                    </View>
+                );
               }}
             />
           </View>
