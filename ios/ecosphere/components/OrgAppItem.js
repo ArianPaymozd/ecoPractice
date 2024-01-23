@@ -27,10 +27,11 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
             <View
               style={{
                 backgroundColor: appColor,
-                borderRadius: 8,
+                borderRadius: 10,
                 height: 141,
                 width: deviceWidth / 2 - 28,
-                padding: 16,
+                paddingHorizontal: 16,
+                paddingVertical: 20,
               }}
             >
               <View style={{ justifyContent: 'space-between', alignItems: 'flex-start', height: 41 }}>
@@ -38,9 +39,9 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
                 <Text style={{ ...styles.nextPayment }}>Next Payment: {timeConverter(nextPayment)}</Text>
               </View>
               <View
-                style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 38 }}
+                style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 36 }}
               >
-                <Text>
+                <Text style={{fontSize: 13, fontFamily: 'Poppins-Regular', color: '#1e1e1e'}}>
                   Quantity: <Text style={{ fontFamily: 'Poppins-Bold' }}>{quantity}</Text>
                 </Text>
                 <EcoAppPageArrow />

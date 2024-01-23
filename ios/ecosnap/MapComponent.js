@@ -344,13 +344,13 @@ const MapComponent = (props) => {
                 rightIconContainerStyle: keyboardVisible ? {
                   position: "absolute",
                   right: 10,
-                  top: 0,
+                  bottom: 3,
                 } : null,
                 leftIcon: keyboardVisible ? <Pressable style={{backgroundColor: "#2a2a2a", width: 20}} onPress={() => Keyboard.dismiss()}><EcoBackArrow /></Pressable> : null,
                 leftIconContainerStyle: keyboardVisible ? {
                   position: "absolute",
                   left: 14,
-                  top: 0,
+                  bottom: 3, 
                   zIndex: 1000
                 } : null
               }}
@@ -398,7 +398,7 @@ const MapComponent = (props) => {
                   color: 'white',
                   fontSize: 14,
                   borderColor: keyboardVisible ? '#3886c7' : 'rgba(204,204,204,0.55)',
-                  borderWidth: keyboardVisible ? 1.25 : 1.5,
+                  borderWidth: keyboardVisible ? 1.25 : 1.75,
                   borderRadius: 6,
                   flex: 1,
                   paddingVertical: 13,

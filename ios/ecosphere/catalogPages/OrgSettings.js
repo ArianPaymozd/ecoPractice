@@ -286,9 +286,8 @@ const OrgSettings = () => {
               />
             : null} */}
             <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Text style={{ color: '#cccccc', fontSize: 14, fontFamily: 'Poppins-SemiBold' }}></Text>
-              <View style={{ marginLeft: 10, flexDirection: 'row', alignItems: 'center' }}>
-                <Text style={{ ...styles.subText, marginRight: 5, maxWidth: 166 }} numberOfLines={1}>
+              <View style={{flexDirection: 'row', alignItems: 'center' }}>
+                <Text style={{ ...styles.subText, marginRight: 10, maxWidth: 166 }} numberOfLines={1}>
                   {org.orgName}
                 </Text>
                 <EcoDropDownArrow />
@@ -320,6 +319,7 @@ const OrgSettings = () => {
               onPress={() => {
                 setSelectedApp('ecoScan');
                 setShowLicensePage(true);
+                setShowMainNav(false);
               }}
               app='ecoscan'
               appName='ecoScan'
@@ -332,6 +332,7 @@ const OrgSettings = () => {
               onPress={() => {
                 setSelectedApp('ecoSnap');
                 setShowLicensePage(true);
+                setShowMainNav(false);
               }}
               app='ecosnap'
               appName='ecoSnap'
@@ -348,6 +349,7 @@ const OrgSettings = () => {
               onPress={() => {
                 setSelectedApp('ecoDocs');
                 setShowLicensePage(true);
+                setShowMainNav(false);
               }}
               app='ecodocs'
               appName='ecoDocs'
@@ -368,7 +370,7 @@ const OrgSettings = () => {
           ...gridArea(844, 9, [76, 1, 118, 8]),
           flexDirection: "row",
           justifyContent: "flex-start",
-          alignItems: "center"
+          alignItems: "center",
         }}
       >
         <Pressable onPress={() => setShowLicensePage(false)}>
@@ -410,7 +412,7 @@ const OrgSettings = () => {
       </View>
       <View 
         style={{
-          ...gridArea(844, 9, [218, 1, 241, 8]),
+          ...gridArea(844, 9, [224, 1, 247, 8]),
           flexDirection: "row",
           justifyContent: "space-between",
           alignItems: "center"
@@ -425,36 +427,37 @@ const OrgSettings = () => {
           {assignedUsers && <Text style={{...styles.quantityNumberText}}>{org.licenses.total[selectedApp] - Object.keys(assignedUsers).length}</Text>}
         </View>
       </View>
-      <ScrollView style={{position: "absolute", height: getPixelsFromRow(380), top: getPixelsFromRow(257), width: deviceWidth * .92, left: deviceWidth * .04}}>
+      <ScrollView style={{position: "absolute", height: getPixelsFromRow(380), top: getPixelsFromRow(263), width: deviceWidth * .92, left: deviceWidth * .04}}>
 
-      {userList &&
-        userList.map((user, idx) => {
-          return (
-            <Pressable onPress={() => handleCheckUser(user)}>
-              <View
-                key={idx}
-                style={{
-                  borderWidth: 1,
-                  borderColor: "rgba(204, 204, 204, 0.55)",
-                  backgroundColor: "#2A2A2A",
-                  borderRadius: 9,
-                  display: 'flex',
-                  flexDirection: 'row',
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  height: getPixelsFromRow(51),
-                  paddingHorizontal: 16,
-                }}
-              >
-                <Text style={{...styles.userNameText}}>{user.name}</Text>
-                {assignedUsers && selectedApp.length && assignedUsers[user.email]
-                ? <View style={{borderWidth: 1.75, borderColor: "#93DDFF", height: 23, width: 23, borderRadius: 50, justifyContent: "center", alignItems: "center"}}>
-                    <EcoBlueCheck width={14} />
-                  </View>
-                : <View style={{borderWidth: 1.75, borderColor: "rgba(204, 204, 204, 0.55)", height: 23, width: 23, borderRadius: 50}} />}
-              </View>
-            </Pressable>
-          );
+        {userList &&
+          userList.map((user, idx) => {
+            return (
+              <Pressable onPress={() => handleCheckUser(user)}>
+                <View
+                  key={idx}
+                  style={{
+                    borderWidth: 1,
+                    borderColor: "rgba(204, 204, 204, 0.55)",
+                    backgroundColor: "#2A2A2A",
+                    borderRadius: 9,
+                    display: 'flex',
+                    flexDirection: 'row',
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    // height: getPixelsFromRow(51),
+                    paddingVertical: 15, 
+                    paddingHorizontal: 18,
+                  }}
+                >
+                  <Text style={{...styles.userNameText}}>{user.name}</Text>
+                  {assignedUsers && selectedApp.length && assignedUsers[user.email]
+                  ? <View style={{borderWidth: 1.75, borderColor: "#93DDFF", height: 23, width: 23, borderRadius: 50, justifyContent: "center", alignItems: "center"}}>
+                      <EcoBlueCheck width={14} />
+                    </View>
+                  : <View style={{borderWidth: 1.75, borderColor: "rgba(204, 204, 204, 0.55)", height: 23, width: 23, borderRadius: 50}} />}
+                </View>
+              </Pressable>
+            );
         })}
 
       </ScrollView>
@@ -573,9 +576,9 @@ const OrgSettings = () => {
           </View>
         </View>
       : null}
-      <View style={{ ...gridArea(844, 9, [679, 1, 700, 8]), justifyContent: "center", alignItems: "center" }}>
+      <View style={{ ...gridArea(844, 9, [763, 1, 784, 8]), justifyContent: "center", alignItems: "center" }}>
         <TouchableOpacity onPress={() => {setCancelingSub(true); setShowMainNav(false)}}>
-          <Text style={{color: "#CF6679",  fontFamily: "Poppins-Bold", fontSize: 18}}>Cancel Subscription</Text>
+          <Text style={{color: "#CF6679",  fontFamily: "Poppins-Bold", fontSize: 16}}>Cancel Subscription</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -820,7 +823,7 @@ const styles = StyleSheet.create({
   header: {
     color: '#f1f1f1',
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 28,
+    fontSize: 26,
   },
   searchBar: {
     backgroundColor: '#0D0D0D',
@@ -860,13 +863,13 @@ const styles = StyleSheet.create({
     color: '#F1F1F1',
   },
   userNameText: {
-    fontFamily: 'Poppins-Regular',
-    fontSize: 15,
+    fontFamily: 'Poppins-Medium',
+    fontSize: 14,
     color: '#F1F1F1',
   },
   subText: {
     color: '#cccccc',
-    fontFamily: 'Poppins-SemiBold',
+    fontFamily: 'Poppins-Medium',
     fontSize: 14,
   },
   popupHeaderText: {
