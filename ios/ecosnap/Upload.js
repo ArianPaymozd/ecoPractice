@@ -111,6 +111,8 @@ const Upload = () => {
   const [manualDate, setManualDate] = useState('');
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [cameraState, setCameraState] = useState(null);
+  const [creatingStation, setCreatingStation] = useState(false);
+  const [newStationName, setNewStationName] = useState('');
   deviceBearingRef.current = deviceBearing;
   const [location, setLocation] = useState({
     longitude: 0,
@@ -134,6 +136,10 @@ const Upload = () => {
       setShowMainNav(true);
     };
   }, []);
+
+  useEffect(() => {
+    setClearing(false);
+  }, [uploadState, uploadProjectID]);
 
   const dirs = [
     { label: 'North', value: 'N' },
@@ -263,7 +269,6 @@ const Upload = () => {
   const [files, setFiles] = useState([]);
   const [create, setCreate] = useState(0);
   const [parse, setParse] = useState(true);
-  const [newStationName, setNewStationName] = useState('');
   const [manualStationObj, setManualStationObj] = useState({});
   const [manualImageObj, setManualImageObj] = useState({
     type: 'Feature',
@@ -942,6 +947,24 @@ const Upload = () => {
     setManualDate(currentDate);
   };
 
+  const handleCreateStation = async () => {
+    const id = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
+    const stationIDData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project`, {
+      method: 'PUT',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        projObj: { stationName: newStationName, stationID: id, images: [], projectName: projectName, stationData: {} },
+        projectID: projectID,
+      }),
+    });
+    await getStations()
+    setCreatingStation(false)
+    setNewStationName("")
+  }
+
   const autoPage = (
     <View style={{ ...gridArea(844, 9, [180, 0, 844, 9]) }}>
       {files.length !== 8 ?
@@ -1461,7 +1484,7 @@ const Upload = () => {
                   <View style={{ ...styles.line }}></View>
                 </View>
                 <View style={{ marginBottom: 28 }}>
-                  <TouchableOpacity>
+                  <TouchableOpacity onPress={() => setCreatingStation(true)}>
                     <Text style={{ color: '#93DDFF', fontWeight: 'bold', fontSize: 15 }}>New Photo Station +</Text>
                   </TouchableOpacity>
                 </View>
@@ -1518,6 +1541,56 @@ const Upload = () => {
           }
         </>
       : <>{renderPage()}</>}
+      {creatingStation ? 
+      <>
+        <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.9)' }}></View>
+        <View style={{ ...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp }}>
+          <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
+              <TouchableOpacity onPress={() => setCreatingStation(false)}>
+                <EcoBackArrow />
+              </TouchableOpacity>
+              <View style={{ marginLeft: 20 }}>
+                <Text style={{ ...styles.header }}>New Photo Station</Text>
+              </View>
+            </View>
+            <View style={{}}>
+              <View style={{ marginTop: 36 }}>
+                {/* <span className='col-item-aaName'>AA1</span> */}
+                <Text style={{...styles.directionText}}>
+                  Photo Station Name*
+                </Text>
+                <TextInput
+                  placeholder={`Photo Station Name`}
+                  value={newStationName}
+                  onChangeText={setNewStationName}
+                  style={{ ...styles.inputBox, ...styles.inputText }}
+                  placeholderTextColor={styles.placeholderInputText.color}
+                  placeholderStyle={styles.placeholderInputText.fontFamily}
+                />
+              </View>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
+                <TouchableOpacity
+                  style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
+                  onPress={() => {
+                    setCreatingStation(false);
+                  }}
+                >
+                  <Text style={{ ...styles.buttonText }}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => {
+                    handleCreateStation();
+                  }}
+                  style={{ ...styles.createButton, width: deviceWidth / 2 - 24 }}
+                >
+                  <Text style={{ ...styles.buttonText }}>Create</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </View>
+      </> : null}
     </>
   );
 };
@@ -1615,6 +1688,53 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Medium',
     fontSize: 14,
     color: '#ededed',
+  },
+
+
+
+  header: {
+    color: '#f1f1f1',
+    fontSize: 20,
+    fontFamily: 'Poppins-SemiBold',
+  },
+  backButton: {
+    backgroundColor: '#3f3f3f',
+    borderRadius: 9999,
+    paddingVertical: 12,
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  createButton: {
+    backgroundColor: '#76b1cc',
+    borderRadius: 9999,
+    paddingVertical: 12,
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  slideUp: {
+    backgroundColor: '#1e1e1e',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    zIndex: 100,
+  },
+  inputBox: {
+    borderColor: 'rgba(204, 204, 204, 0.6)',
+    borderRadius: 9,
+    backgroundColor: '#2a2a2a',
+    paddingBottom: 15,
+    paddingTop: 15,
+    paddingLeft: 24,
+    borderWidth: 1,
+  },
+  placeholderInputText: {
+    color: '#cccccc',
+    fontFamily: 'Poppins-Regular',
+    fontSize: 14,
+  },
+  inputText: {
+    color: '#f1f1f1',
+    fontFamily: 'Poppins-Medium',
+    fontSize: 14,
   },
 });
 

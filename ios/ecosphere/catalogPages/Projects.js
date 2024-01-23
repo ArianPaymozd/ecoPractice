@@ -732,8 +732,8 @@ const Projects = () => {
         : null}
       </View>
       <View style={{ ...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between' }}>
-        <AppPageItem locked={true} app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
-        <AppPageItem locked={orgs.filter(org => org.orgCode === orgCode)[0].assigned.ecoSnap === true} app='ecosnap' appName='ecoSnap' assetObj={filteredStations} appColor='#BFACE4' />
+        <AppPageItem locked={orgs.filter(org => org.orgCode === orgCode)[0].assigned.ecoScan !== true} app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
+        <AppPageItem locked={orgs.filter(org => org.orgCode === orgCode)[0].assigned.ecoSnap !== true} app='ecosnap' appName='ecoSnap' assetObj={filteredStations} appColor='#BFACE4' />
       </View>
       <View
         style={{

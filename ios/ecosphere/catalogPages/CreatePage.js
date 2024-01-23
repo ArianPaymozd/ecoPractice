@@ -17,6 +17,7 @@ import DropDownPicker from 'react-native-dropdown-picker';
 import AddProjAssets from '../components/AddProjAssets';
 import Project from '../components/Project';
 import Picker from '../../Picker';
+import Fuse from 'fuse.js';
 
 import { handleCreateProject } from '../helpers/catalogHelpers';
 import { gridArea } from '../../layoutHelpers';
@@ -37,17 +38,16 @@ import EcoRow from '../assets/icons/EcoRow.svg';
 import AppPageItem from '../components/AppPageItem';
 import EcoWarning from '../assets/icons/EcoWarning.svg';
 import EcoDropDownArrow from '../assets/icons/EcoDropDownArrow.svg';
+import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
 
 
 const CreatePage = () => {
   const {
     setProjects,
     setFiltered,
-    searching,
     showCreatePage,
     setShowCreatePage,
     orgCode,
-    setSearching,
     setShowAddAssetState,
     showAddAssetState,
     selectedApp,
@@ -86,6 +86,36 @@ const CreatePage = () => {
   const [renderedProjects, setRenderedProjects] = useState([]);
   const [expantionMap, setExpantionMap] = useState({});
   const [chooseFolderDropdown, setChooseFolderDropdown] = useState(false);
+  const [searchFocusState, setSearchFocusState] = useState(true);
+  const [searching, setSearching] = useState(false);
+  const fuseOptions = {
+    // isCaseSensitive: false,
+    // includeScore: false,
+    // shouldSort: true,
+    // includeMatches: false,
+    // findAllMatches: false,
+    // minMatchCharLength: 1,
+    // location: 0,
+    // threshold: 0.6,
+    // distance: 100,
+    // useExtendedSearch: false,
+    // ignoreLocation: false,
+    // ignoreFieldNorm: false,
+    // fieldNormWeight: 1,
+    keys: ['projectName', 'aaName', 'stationName'],
+  };
+
+  const fuseProject = new Fuse(projects, fuseOptions);
+
+  const handleProjectSearch = (name) => {
+    const result = fuseProject.search(name);
+    const newFiltered = [];
+    for (const item of result) {
+      newFiltered.push(item.item);
+    }
+    setFiltered(newFiltered);
+    setProjectSearch(name);
+  };
 
   useEffect(() => {
     if (projectID.length && populateCreatePage) {
@@ -430,7 +460,13 @@ const CreatePage = () => {
     renderProjects(sortedProjects, sortState);
   }, [listView, JSON.stringify(expantionMap), JSON.stringify(sortedProjects)]);
 
+  const getPixelsFromRow = (rows) => {
+    const oneRow = deviceHeight / 844
+    return Math.round(oneRow * rows)
+  }
+
   return (
+    <>
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, backgroundColor: 'rgba(0, 0, 0, 0.83)' }}
@@ -698,102 +734,7 @@ const CreatePage = () => {
         </View>
       : null}
 
-      {!selectedProjectID.length && selectingAsset ?
-        <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2 }}>
-          <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 32 }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <TouchableOpacity
-                  onPress={() => {
-                    setSelectingAsset(false);
-                  }}
-                >
-                  <EcoBack />
-                </TouchableOpacity>
-
-                <Text style={{ ...styles.header, marginLeft: 20 }}>New Asset</Text>
-              </View>
-
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                {true ?
-                  <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
-                    {!listView ?
-                      <EcoRow />
-                    : <EcoGrid />}
-                  </TouchableOpacity>
-                : null}
-
-                <TouchableOpacity
-                  style={{ marginLeft: 20 }}
-                  onPress={() => {
-                    setFiltered([]);
-                    setProjectSearch('');
-                    setSearching(true);
-                  }}
-                >
-                  <EcoSearch />
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <Text style={{ ...styles.subtitle, marginTop: 8, marginLeft: 33 }}>
-              Select a project to add an asset to.
-            </Text>
-
-            {!searching ?
-              <View style={{ ...gridArea(844, 9, [130, 0, 176, 9]), zIndex: 100 }}>
-                <DropDownPicker
-                  style={{ ...styles.sortingDropdown }}
-                  textStyle={{ ...styles.dropdownFont }}
-                  open={openDropdown}
-                  value={sortState}
-                  items={[
-                    { label: 'Project Name', value: 'name', containerStyle: { ...styles.dropdownExpanded } },
-                    { label: 'Project Client', value: 'client', containerStyle: { ...styles.dropdownExpanded } },
-                    { label: 'Project Number', value: 'number', containerStyle: { ...styles.dropdownExpanded } },
-                    { label: 'Folder', value: 'folder', containerStyle: { ...styles.dropdownExpandedEnd } },
-                  ]}
-                  setOpen={setOpenDropdown}
-                  // setValue={setSortState}
-                  onSelectItem={(item) => handleSort(item.value)}
-                  theme='DARK'
-                />
-              </View>
-            : null}
-
-            <ScrollView style={{ height: deviceHeight - 450, marginTop: 80 }}>{renderedProjects}</ScrollView>
-          </View>
-          <LinearGradient
-            start={[0, 0]}
-            end={[0, 1]}
-            colors={['transparent', '#222222']}
-            style={{ ...gridArea(844, 9, [732, 0, 844, 9]) }}
-          >
-            <View
-              style={{
-                flexDirection: 'row',
-                ...gridArea(844, 9, [0, 1, 844, 8]),
-                paddingTop: 24,
-                paddingBottom: 36,
-              }}
-            >
-              <TouchableOpacity
-                style={{
-                  ...styles.closeButton,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: deviceWidth - 32,
-                }}
-                onPress={() => {
-                  closePage();
-                }}
-              >
-                <Text style={{ ...styles.buttonText }}>Cancel</Text>
-              </TouchableOpacity>
-            </View>
-          </LinearGradient>
-        </View>
-      : null}
+      
 
       {selectedProjectID && selectingAsset && !showAddAssetState.length ?
         <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2 }}>
@@ -894,6 +835,156 @@ const CreatePage = () => {
         </View>
       : null}
     </KeyboardAvoidingView>
+    {!selectedProjectID.length && selectingAsset ?
+        <View style={[searching ? {...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e', zIndex: 200} : { ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 200 }]}>
+          <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+          {!searching ? <><View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 32 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <TouchableOpacity
+                  onPress={() => {
+                    setSelectingAsset(false);
+                  }}
+                >
+                  <EcoBack />
+                </TouchableOpacity>
+
+                <Text style={{ ...styles.header, marginLeft: 20 }}>New Asset</Text>
+              </View>
+
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                {true ?
+                  <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+                    {!listView ?
+                      <EcoRow />
+                    : <EcoGrid />}
+                  </TouchableOpacity>
+                : null}
+
+                <TouchableOpacity
+                  style={{ marginLeft: 20 }}
+                  onPress={() => {
+                    setFiltered([]);
+                    setProjectSearch('');
+                    setSearching(true);
+                  }}
+                >
+                  <EcoSearch />
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            <Text style={{ ...styles.subtitle, marginTop: 8, marginLeft: 33 }}>
+              Select a project to add an asset to.
+            </Text>
+
+            
+              <View style={{ ...gridArea(844, 9, [130, 0, 176, 9]), zIndex: 100 }}>
+                <DropDownPicker
+                  style={{ ...styles.sortingDropdown }}
+                  textStyle={{ ...styles.dropdownFont }}
+                  open={openDropdown}
+                  value={sortState}
+                  items={[
+                    { label: 'Project Name', value: 'name', containerStyle: { ...styles.dropdownExpanded } },
+                    { label: 'Project Client', value: 'client', containerStyle: { ...styles.dropdownExpanded } },
+                    { label: 'Project Number', value: 'number', containerStyle: { ...styles.dropdownExpanded } },
+                    { label: 'Folder', value: 'folder', containerStyle: { ...styles.dropdownExpandedEnd } },
+                  ]}
+                  setOpen={setOpenDropdown}
+                  // setValue={setSortState}
+                  onSelectItem={(item) => handleSort(item.value)}
+                  theme='DARK'
+                />
+              </View></>
+            : null}
+
+            <ScrollView style={{ height: 10, marginTop: searching ? getPixelsFromRow(140) : 80 }}>
+              {renderedProjects}
+              <View style={{height: getPixelsFromRow(112)}}></View>
+            </ScrollView>
+          </View>
+            {searching ?
+              <View
+                style={{
+                  ...gridArea(844, 9, [68, 1, 112, 8]),
+                  ...styles.searchBarView,
+                  borderColor: searchFocusState ? '#3886C7' : '#696969',
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  zIndex: 10,
+                }}
+              >
+                <Pressable
+                  onPress={() => {
+                    setFiltered(projects);
+                    setProjectSearch('');
+                    setSearching(false);
+                  }}
+                  style={{ ...styles.searchButtonPadding }}
+                >
+                  <EcoSearchBackArrow />
+                </Pressable>
+                <TextInput
+                  autoFocus={true}
+                  onBlur={() => setSearchFocusState(false)}
+                  onFocus={() => setSearchFocusState(true)}
+                  placeholder='Search Project'
+                  placeholderTextColor={styles.searchBarPlaceholderText.color}
+                  placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
+                  style={{ ...styles.searchBar, ...styles.searchBarInputText }}
+                  value={projectSearch}
+                  onChangeText={handleProjectSearch}
+                />
+              </View>
+            : null}
+            {searching ?
+              <View
+                style={{
+                  ...gridArea(844, 9, [127, 7, 138, 8]),
+                  flexDirection: 'row',
+                  justifyContent: 'flex-end',
+                  zIndex: 10,
+                }}
+              >
+                <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+                  {!listView ?
+                    <EcoRow />
+                  : <EcoGrid />}
+                </TouchableOpacity>
+              </View>
+            : null}
+          <LinearGradient
+            start={[0, 0]}
+            end={[0, 1]}
+            colors={['transparent', '#222222']}
+            style={{ ...gridArea(844, 9, [732, 0, 844, 9]) }}
+          >
+            <View
+              style={{
+                flexDirection: 'row',
+                ...gridArea(844, 9, [0, 1, 844, 8]),
+                paddingTop: 24,
+                paddingBottom: 36,
+              }}
+            >
+              <TouchableOpacity
+                style={{
+                  ...styles.closeButton,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: deviceWidth - 32,
+                }}
+                onPress={() => {
+                  closePage();
+                }}
+              >
+                <Text style={{ ...styles.buttonText }}>Cancel</Text>
+              </TouchableOpacity>
+            </View>
+          </LinearGradient>
+        </View>
+      : null}
+      </>
   );
 };
 
@@ -1025,6 +1116,32 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-SemiBold',
     fontSize: 12,
     color: '#cf6679',
+  },
+  searchBarPlaceholderText: {
+    fontSize: 14,
+    fontFamily: 'Lato-Regular',
+    color: '#7c7c7c',
+  },
+  searchBarInputText: {
+    fontSize: 14,
+    fontFamily: 'Lato-Regular',
+    color: '#f1f1f1',
+  },
+  searchBar: {
+    backgroundColor: '#0D0D0D',
+    flex: 1,
+  },
+  searchBarView: {
+    borderRadius: 5,
+    borderWidth: 1.35,
+    paddingRight: 16,
+    backgroundColor: '#0D0D0D',
+  },
+  searchButtonPadding: {
+    paddingHorizontal: 16,
+    height: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 });
 

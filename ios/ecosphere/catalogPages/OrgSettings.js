@@ -21,9 +21,9 @@ import Fuse from 'fuse.js';
 import { checkOrg } from '../helpers/fetchHelpers';
 
 const OrgSettings = () => {
-  const { deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, setPageState, setHasRequest, getOrgFolders, setShowMainNav, showLicensePage, setShowLicensePage, showStripe, setShowStripe, setLogo, setOrgs } =
+  const { deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, setPageState, setHasRequest, getOrgFolders, setShowMainNav, showLicensePage, setShowLicensePage, showStripe, setShowStripe, setOrgs } =
     useGlobalState();
-  const { userEmail, setPopupMsgState, setClearPopupState } = useUniversalState();
+  const { userEmail, setPopupMsgState, setClearPopupState, setLogo } = useUniversalState();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [dropdownItems, setDropdownItems] = useState([]);
   const [selectedApp, setSelectedApp] = useState('');
@@ -159,12 +159,12 @@ const OrgSettings = () => {
   };
 
   const handleCheckUser = async (user) => {
-    if (assignedUsers[user.userEmail] === true) {
+    if (assignedUsers[user.email] === true) {
       // const newAssigned = assignedUsers
       // delete newAssigned[user]
       // console.log(newAssigned)
       const newAssigned = assignedUsers
-      delete newAssigned[user.userEmail]
+      delete newAssigned[user.email]
       const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
       const distributeData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
         method: 'POST',
@@ -178,16 +178,17 @@ const OrgSettings = () => {
           app: selectedApp
         }),
       });
-      const distribute = await distributeData.json()
-      if (distribute.ok) {
+      // const distribute = await distributeData.json()
+      if (distributeData.ok) {
         // setAssignedUsers(prev => {
         //   const newAssigned = prev
         //   delete newAssigned[user.userEmail]
         //   return ({...newAssigned})
         // })
+        console.log(user.userEmail)
         await checkOrg(
           setLogo,
-          user.userEmail,
+          user.email,
           setOrgCode,
           setOrgs,
           setHasRequest
@@ -200,7 +201,7 @@ const OrgSettings = () => {
       }
     } else {
       const newAssigned = assignedUsers
-      newAssigned[user.userEmail] = true
+      newAssigned[user.email] = true
       const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
       const distributeData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
         method: 'POST',
@@ -214,15 +215,16 @@ const OrgSettings = () => {
           app: selectedApp
         }),
       });
-      const distribute = await distributeData.json()
-      if (distribute.ok) {
+      // const distribute = await distributeData.json()
+      if (distributeData.ok) {
         // setAssignedUsers(prev => ({
         //   ...prev,
         //   [user.userEmail]: true
         // }))
+        console.log(user)
         await checkOrg(
           setLogo,
-          user.userEmail,
+          user.email,
           setOrgCode,
           setOrgs,
           setHasRequest
@@ -420,7 +422,7 @@ const OrgSettings = () => {
         </View>
         <View style={{flexDirection: "row"}}>
           <Text style={{...styles.quantityText}}>Remaining:{" "}</Text>
-          {assignedUsers && <Text style={{...styles.quantityNumberText}}>{org.licenses.available[selectedApp] - Object.keys(assignedUsers).length}</Text>}
+          {assignedUsers && <Text style={{...styles.quantityNumberText}}>{org.licenses.total[selectedApp] - Object.keys(assignedUsers).length}</Text>}
         </View>
       </View>
       <ScrollView style={{position: "absolute", height: getPixelsFromRow(380), top: getPixelsFromRow(257), width: deviceWidth * .92, left: deviceWidth * .04}}>
@@ -445,7 +447,7 @@ const OrgSettings = () => {
                 }}
               >
                 <Text style={{...styles.userNameText}}>{user.name}</Text>
-                {assignedUsers && selectedApp.length && assignedUsers[user.userEmail]
+                {assignedUsers && selectedApp.length && assignedUsers[user.email]
                 ? <View style={{borderWidth: 1.75, borderColor: "#93DDFF", height: 23, width: 23, borderRadius: 50, justifyContent: "center", alignItems: "center"}}>
                     <EcoBlueCheck width={14} />
                   </View>
