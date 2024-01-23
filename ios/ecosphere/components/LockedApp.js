@@ -9,7 +9,7 @@ const LockedApp = ({ app, color, height = 118 }) => {
       <View
         style={{
           borderColor: color,
-          borderWidth: 1,
+          borderWidth: 1.5,
           borderRadius: 8,
           height: height,
           width: deviceWidth / 2 - 28,
@@ -18,10 +18,10 @@ const LockedApp = ({ app, color, height = 118 }) => {
           alignItems: 'center',
         }}
       >
-        <View style={{ margin: 8 }}>
+        <View style={{ marginBottom: 16 }}>
           <EcoLock stroke={color} />
         </View>
-        <Text style={{ color: color, margin: 8 }}>{app}</Text>
+        <Text style={{ color: color, fontSize: 14, fontFamily: 'Poppins-SemiBold'}}>{app}</Text>
       </View>
     </View>
   );
