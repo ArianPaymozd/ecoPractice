@@ -7,8 +7,13 @@ import NumericInput from 'react-native-numeric-input';
 import { useGlobalState } from '../Context';
 
 import EcoBack from '../assets/icons/EcoBack.svg';
+import EcoSubLicense from '../assets/icons/EcoSubLicense.svg';
+import EcoAddLicense from '../assets/icons/EcoAddLicense.svg';
+import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 
 const Stripe = () => {
+  const { deviceHeight, deviceWidth } = useGlobalState();
+
   const publishableKey =
     'pk_test_51OAGUgJ9bfDVQdY8MpQNxtSFZnDGwwWD714ArMb40UoOicr67x2bcoEafRs8722DX7WPbjwXnePmbkgjpCgwi5an00wyUlpSBd';
   const { orgCode, orgs } = useGlobalState();
@@ -121,50 +126,117 @@ const Stripe = () => {
       urlScheme='https://ecoanalytics.org' // required for 3D Secure and bank redirects
     >
       <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
-        <View style={{ ...gridArea(844, 9, [0, 1, 844, 8])}}>
-          <View style={{
-            flexDirection: "row",
-            justifyContent: "flex-start",
-            alignItems: "center",
-            ...gridArea(844, 9, [76, 1, 118, 8]),
-          }}>
-            <TouchableOpacity style={{width: 27}}>
-              <EcoBack />
-            </TouchableOpacity>
-            <Text style={{ fontSize: 26, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1'}}>Storefront</Text>
-          </View>
-          <View style={{...gridArea(844, 9, [124, 1, 144, 8]), flexDirection: "row",}}>
-            <View style={{width: 27}}></View>
-            <Text style={{fontSize: 13, fontFamily: 'Poppins-Medium', color: '#ededed'}}>Purchase licenses for your organization.</Text>
-          </View>
-          <Button title='ecoScan' onPress={() => setApp(0)} />
-          <Button title='ecoSnap' onPress={() => setApp(1)} />
-          <Button title='ecoDocs' onPress={() => setApp(2)} />
-          {/* <NumericInput
-            value={quantity}
-            onChange={(value) => setQuantity(value)}
-            onLimitReached={(isMax, msg) => console.log(isMax, msg)}
-            totalWidth={50}
-            totalHeight={30}
-            iconSize={25}
-            step={1}
-            valueType='real'
-            rounded
-            textColor='#B0228C'
-            iconStyle={{ color: 'white' }}
-            rightButtonBackgroundColor='#EA3788'
-            leftButtonBackgroundColor='#E56B70'
-          /> */}
-          {renderPrice()}
-          {/* <Button
-            // disabled={!loading}
-            title='Checkout'
-            onPress={openPaymentSheet}
-          /> */}
+        <View style={{
+          flexDirection: "row",
+          justifyContent: "flex-start",
+          alignItems: "center",
+          ...gridArea(844, 9, [76, 1, 118, 8]),
+        }}>
+          <TouchableOpacity style={{width: 27}}>
+            <EcoBack />
+          </TouchableOpacity>
+          <Text style={{ fontSize: 26, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1'}}>Storefront</Text>
         </View>
+        <View style={{...gridArea(844, 9, [124, 1, 144, 8]), flexDirection: "row",}}>
+          <View style={{width: 27}}></View>
+          <Text style={{fontSize: 13, fontFamily: 'Poppins-Medium', color: '#ededed'}}>Purchase licenses for your organization.</Text>
+        </View>
+        <TouchableOpacity style={{...gridArea(844, 9, [180, 1, 244, 8]), ...styles.appBox, backgroundColor: '#a9c7e1', alignItems: 'center', justifyContent: 'space-between', flexDirection: 'row'}}>
+          <Text style={{...styles.appText}}>ecoScan</Text>
+          <View style={{alignItems: 'center', flexDirection: 'row'}}>
+            <View style={{marginRight: 12}}>
+              {renderPrice()}
+            </View>
+            <EcoAppPageArrow/>
+          </View>
+        </TouchableOpacity>
+        <TouchableOpacity style={{...gridArea(844, 9, [260, 1, 324, 8]), ...styles.appBox, backgroundColor: '#bface4', alignItems: 'center', justifyContent: 'space-between', flexDirection: 'row'}}>
+          <Text style={{...styles.appText}}>ecoSnap</Text>
+          <View style={{alignItems: 'center', flexDirection: 'row'}}>
+            <View style={{marginRight: 12}}>
+              {renderPrice()}
+            </View>
+            <EcoAppPageArrow/>
+          </View>
+        </TouchableOpacity>
+        <TouchableOpacity style={{...gridArea(844, 9, [340, 1, 404, 8]), ...styles.appBox, backgroundColor: '#dcc38c', alignItems: 'center', justifyContent: 'space-between', flexDirection: 'row'}}>
+          <Text style={{...styles.appText}}>ecoDocs</Text>
+          <View style={{alignItems: 'center', flexDirection: 'row'}}>
+            <View style={{marginRight: 12}}>
+              {renderPrice()}
+            </View>
+            <EcoAppPageArrow/>
+          </View>
+        </TouchableOpacity>
+        <View style={{...styles.popup, borderColor: '#bface4'}}>
+          <View style={{justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center'}}>
+            <View>
+              <Text style={{fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 10}}>ecoSnap License</Text>
+              <Text style={{color: '#ededed', fontFamily: 'Poppins-Italic', fontSize: 13}}>Charged monthly</Text>
+            </View>
+            <View style={{borderRadius: 99999, backgroundColor: '#f1f1f1', justifyContent: 'space-between', paddingHorizontal: 12, height: 32, width: 100, alignItems: 'center', flexDirection: 'row'}}>
+              <EcoSubLicense />
+              <Text>1</Text>
+              <EcoAddLicense />
+            </View>
+          </View>
+          <View style={{marginTop: 52, justifyContent: 'space-between', borderBottomWidth: 0.5, borderColor: '#cccccc', paddingBottom: 8}}>
+            <Text style={{color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 16}}>Total</Text>
+            {renderPrice()}
+          </View>
+          <View style={{marginTop: 32, borderRadius: 9999, color: '#bface4', paddingVertical: 13, width: deviceWidth - 36}}>
+            <Text style={{}}>Checkout</Text>
+          </View>
+        </View>
+        {/* <Button title='ecoScan' onPress={() => setApp(0)} />
+        <Button title='ecoSnap' onPress={() => setApp(1)} />
+        <Button title='ecoDocs' onPress={() => setApp(2)} /> */}
+        {/* <NumericInput
+          value={quantity}
+          onChange={(value) => setQuantity(value)}
+          onLimitReached={(isMax, msg) => console.log(isMax, msg)}
+          totalWidth={50}
+          totalHeight={30}
+          iconSize={25}
+          step={1}
+          valueType='real'
+          rounded
+          textColor='#B0228C'
+          iconStyle={{ color: 'white' }}
+          rightButtonBackgroundColor='#EA3788'
+          leftButtonBackgroundColor='#E56B70'
+        /> */}
+        {/* {renderPrice()} */}
+        {/* <Button
+          // disabled={!loading}
+          title='Checkout'
+          onPress={openPaymentSheet}
+        /> */}
       </View>
     </StripeProvider>
   );
 };
+
+const styles = StyleSheet.create({
+  appBox: {
+    borderRadius: 11, 
+    padding: 20,
+  },
+  
+  appText: {
+    fontSize: 16, 
+    fontFamily: 'Poppins-SemiBold',
+    color: '#1e1e1e',
+  },
+
+  popup: {
+    borderRadius: 7,
+    borderWidth: 2, 
+    backgroundColor: '#1e1e1e',
+    paddingVertical: 32, 
+    paddingHorizontal: 20,
+  },
+
+});
 
 export default Stripe;

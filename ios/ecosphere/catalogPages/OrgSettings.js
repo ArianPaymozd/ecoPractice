@@ -15,9 +15,6 @@ import EcoUpdatePay from '../assets/icons/EcoUpdatePay.svg';
 import EcoDropDownArrow from '../assets/icons/EcoDropDownArrow.svg';
 import EcoSearch from '../assets/icons/EcoSearch.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
-import EcoSubLicense from '../assets/icons/EcoSubLicense.svg';
-import EcoAddLicense from '../assets/icons/EcoAddLicense.svg';
-import EcoCheckout from '../assets/icons/EcoCheckout.svg';
 import EcoBlueCheck from '../../assets/EcoBlueCheck.svg';
 import OrgAppItem from '../components/OrgAppItem';
 import Fuse from 'fuse.js';
@@ -298,7 +295,10 @@ const OrgSettings = () => {
             </TouchableOpacity>
           </View>
           <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
-            <TouchableOpacity onPress={() => setShowStripe(true)}>
+            <TouchableOpacity onPress={() => {
+              setShowStripe(true); 
+              setShowMainNav(false)
+            }}>
               <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab }}>
                 <EcoBuyLicense />
                 <Text style={{ ...styles.subText, marginLeft: 12 }}>Buy Licenses</Text>
