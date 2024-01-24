@@ -74,11 +74,29 @@ const Export = () => {
   };
 
   const handleCheckAll = () => {
-    stationData.forEach((station, idx) => {
-      filteredImages.forEach(async (image, imgIDX) => {
-        if (image.stationID === station.stationID) await handleCheck(image.date, image.dir, idx);
-      });
-    });
+    let newExports = [];
+    for (const image of filteredImages) {
+      const idx = stationData.findIndex((station) => station.stationID === image.stationID);
+      
+    if (
+      exports.length === filteredImages.length
+    ) {
+      newExports = []
+    } else {
+      newExports = [
+        ...newExports,
+        {
+          stationID: stationData[idx].stationID,
+          stationName: stationData[idx].stationName,
+          dir: image.dir,
+          date: image.date,
+          coords: stationData[idx].coordinates,
+          data: stationData[idx].stationData,
+        },
+      ];
+    }
+    }
+    setExports(newExports);
     console.log(exports);
   };
 
@@ -920,9 +938,8 @@ const Export = () => {
                                 >
                                   <View>
                                     <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
-                                      ({dirMap.filter((i) => i.value === image.dir.label)})
+                                      {dirMap.find((i) => i.value === image.dir)?.label}
                                     </Text>
-                                    {dirMap.filter((i) => i.value === image.dir.label)}
                                     <Text style={{ ...styles.italicText, fontSize: 11, marginBottom: 4 }}>
                                       {station.stationName}
                                     </Text>

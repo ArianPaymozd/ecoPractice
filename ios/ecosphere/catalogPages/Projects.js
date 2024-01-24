@@ -17,6 +17,7 @@ import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
 import EcoMore from '../assets/icons/EcoMore.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
 import Picker from '../../Picker';
+import EcoClearAll from '../../assets/EcoClearAll.svg';
 import EcoSnapDropDownPin from '../../ecosnap/assets/icons/EcoSnapDropDownPin.svg';
 import EcoSnapDropDownArrow from '../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 
@@ -589,7 +590,7 @@ const Projects = () => {
           </TouchableOpacity>
         </View>
       : null}
-      {searching ?
+      {searching && !projectID.length ?
         <View
           style={{
             ...gridArea(844, 9, [68, 1, 112, 8]),
@@ -621,6 +622,14 @@ const Projects = () => {
             value={projectSearch}
             onChangeText={handleProjectSearch}
           />
+          <Pressable
+            onPress={() => {
+              handleProjectSearch('');
+            }}
+            style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0}}
+          >
+            <EcoClearAll />
+          </Pressable>
         </View>
       : null}
       {searching ?
@@ -732,7 +741,7 @@ const Projects = () => {
         : null}
       </View>
       <View style={{ ...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between' }}>
-        <AppPageItem locked={orgs.filter(org => org.orgCode === orgCode)[0].assigned.ecoScan !== true} app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
+        <AppPageItem locked={true} app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
         <AppPageItem locked={orgs.filter(org => org.orgCode === orgCode)[0].assigned.ecoSnap !== true} app='ecosnap' appName='ecoSnap' assetObj={filteredStations} appColor='#BFACE4' />
       </View>
       <View
@@ -874,6 +883,14 @@ const Projects = () => {
             value={stationSearch}
             onChangeText={handleStationSearch}
           />
+          <Pressable
+            onPress={() => {
+              handleStationSearch('');
+            }}
+            style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0}}
+          >
+            <EcoClearAll />
+          </Pressable>
         </View>
       : null}
       {searching ?

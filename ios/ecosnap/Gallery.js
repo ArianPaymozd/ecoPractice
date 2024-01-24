@@ -47,6 +47,7 @@ const Gallery = () => {
   const [newCaption1, setNewCaption1] = useState(null);
   const [newCaption2, setNewCaption2] = useState(null);
   const [stationInputWidth, setStationInputWidth] = useState(null);
+  const [canceling, setCanceling] = useState(false);
   const {
     projectName,
     setSelectingCoord,
@@ -63,7 +64,7 @@ const Gallery = () => {
     curStation,
     setLeaving,
   } = useGlobalState();
-  const { stationID, setStationID, projectID, deviceWidth, deviceHeight } = useUniversalState();
+  const { stationID, setStationID, projectID, deviceWidth, deviceHeight, setPopupMsgState, setClearPopupState } = useUniversalState();
 
   const translateX = useSharedValue(0);
   const stationInputRef = useAnimatedRef();
@@ -256,34 +257,67 @@ const Gallery = () => {
   };
 
   const handleSave = async () => {
-    if (newImage1 !== curStation.stationData[date1][dir].fileData) {
-      await handleSaveImage(date1, newImage1);
+    try{
+      if (newImage1 !== curStation.stationData[date1][dir].fileData) {
+        await handleSaveImage(date1, newImage1);
+      }
+      if (date2 && newImage2 !== curStation.stationData[date2][dir].fileData) {
+        await handleSaveImage(date2, newImage2);
+      }
+      if (newCaption1 !== curStation.stationData[date1][dir].caption) {
+        await handleSaveCaption(newCaption1, date1);
+      }
+      if (date2 && newCaption2 !== curStation.stationData[date2][dir].caption) {
+        await handleSaveCaption(newCaption2);
+      }
+      if (newStationName !== curStation.stationName) {
+        await handleSaveName();
+      }
+      await getStations();
+      setEditing(false)
+      setPopupMsgState({ message: `Success: Station updated`, success: true });
+      setClearPopupState(true);
+    } catch(err) {
+      setPopupMsgState({ message: `Success: Pleast try again`, success: false });
+      setClearPopupState(true);
     }
-    if (newImage2 !== curStation.stationData[date2][dir].fileData) {
-      await handleSaveImage(date2, newImage2);
-    }
-    if (newCaption1 !== curStation.stationData[date1][dir].caption) {
-      await handleSaveCaption(newCaption1, date1);
-    }
-    if (newCaption2 !== curStation.stationData[date2][dir].caption) {
-      await handleSaveCaption(newCaption2);
-    }
-    if (newStationName !== curStation.stationName) {
-      await handleSaveName();
+  };
+
+  const handleCancelEdit = async () => {
+    if (Object.keys(curStation.stationData).length && date1 && date1.length && curStation.stationData[date1][dir]) {
+      setNewImage1(curStation.stationData[date1][dir].fileData);
+
+      if (curStation.stationData[date1][dir].caption !== undefined) {
+        setNewCaption1(curStation.stationData[date1][dir].caption);
+      }
     }
 
-    await getStations();
-  };
+    if (Object.keys(curStation.stationData).length && date2 && date2.length && curStation.stationData[date2][dir]) {
+      setNewImage2(curStation.stationData[date2][dir].fileData);
+
+      if (curStation.stationData[date2][dir].caption !== undefined) {
+        setNewCaption2(curStation.stationData[date2][dir].caption);
+      }
+    }
+    stopEditing()
+    setCanceling(false)
+  }
 
   const madeEdits = () => {
     let res = false;
     if (newStationName !== curStation.stationName) res = true;
     if (newImage1 && newImage1 !== curStation.stationData[date1][dir].fileData) res = true;
-    if (newImage2 && newImage2 !== curStation.stationData[date2][dir].fileData) res = true;
+    if (date2 && newImage2 && newImage2 !== curStation.stationData[date2][dir].fileData) res = true;
     if (newCaption1 && newCaption1 !== curStation.stationData[date1][dir].caption) res = true;
-    if (newCaption2 && newCaption2 !== curStation.stationData[date2][dir].caption) res = true;
+    if (date2 && newCaption2 && newCaption2 !== curStation.stationData[date2][dir].caption) res = true;
     return res;
   };
+
+
+  const getPixelsFromRow = (rows) => {
+    const oneRow = deviceHeight / 844
+    return Math.round(oneRow * rows)
+  }
 
   return (
     <>
@@ -468,7 +502,7 @@ const Gallery = () => {
               </Pressable>
             </ScrollView>
           : <ScrollView>
-              <Pressable style={{ height: 700 }}>
+              <Pressable>
                 <TouchableOpacity
                   style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12, alignSelf: 'flex-start' }}
                   onPress={() => setDropdown1(true)}
@@ -508,6 +542,7 @@ const Gallery = () => {
                   <Text style={{ ...styles.captionHeader, marginBottom: 8 }}>CAPTION</Text>
                   <TextInput
                     placeholder='Add caption (optional)'
+                    multiline={true}
                     value={newCaption1}
                     editable={date1}
                     onChangeText={setNewCaption1}
@@ -561,6 +596,7 @@ const Gallery = () => {
                   <Text style={{ ...styles.captionHeader, marginBottom: 8 }}>CAPTION</Text>
                   <TextInput
                     placeholder='Add caption (optional)'
+                    multiline={true}
                     value={newCaption2}
                     editable={date2}
                     onChangeText={setNewCaption2}
@@ -569,11 +605,87 @@ const Gallery = () => {
                     placeholderStyle={styles.captionPlaceHolderText.fontFamily}
                   />
                 </View>
+                <View style={{height: getPixelsFromRow(108)}}></View>
               </Pressable>
             </ScrollView>
           }
         </View>
       </KeyboardAvoidingView>
+      {canceling &&
+        <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)' }}>
+          <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center' }}>
+            <View
+              style={{
+                zIndex: 100,
+                borderRadius: 7,
+                backgroundColor: '#1e1e1e',
+                paddingHorizontal: 16,
+                paddingVertical: 24,
+                justifyContent: 'center',
+              }}
+            >
+              <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Stop Editing</Text>
+              <Text style={{ fontSize: 13, fontFamily: 'Poppins-Regular', color: '#ededed', marginTop: 16 }}>
+                You have unsaved progress. Leaving edit mode will result in the loss of your progress and return you to the gallery. 
+              </Text>
+              <View
+                style={{
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginTop: 52,
+                  flexDirection: 'row',
+                }}
+              >
+                <TouchableOpacity
+                  onPress={() => {
+                    setCanceling(false);
+                  }}
+                  style={{
+                    width: deviceWidth / 2 - 40,
+                    borderColor: '#5d5d5d',
+                    borderWidth: 1.5,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    borderRadius: 999999,
+                    paddingVertical: 13,
+                  }}
+                >
+                  <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => {
+                    handleCancelEdit()
+                  }}
+                  style={{
+                    width: deviceWidth / 2 - 40,
+                    backgroundColor: '#cf6679',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    borderRadius: 999999,
+                    paddingVertical: 13,
+                  }}
+                >
+                  <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Stop</Text>
+                </TouchableOpacity>
+              </View>
+              {/* <Button
+                title='Cancel'
+                onPress={() => {
+                  setClearing(false);
+                  setClearing(false);
+                }}
+              />
+              <Button
+                title='Delete'
+                onPress={() => {
+                  clearPhotos();
+                  setClearing(false);
+                }}
+              /> */}
+            </View>
+          </View>
+        </View>
+      }
       {editing ?
         <LinearGradient
           start={[0, 0]}
@@ -597,7 +709,7 @@ const Gallery = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
-              onPress={() => stopEditing()}
+              onPress={() => madeEdits() ? setCanceling(true) : stopEditing()}
             >
               <Text style={{ ...styles.buttonText }}>Cancel</Text>
             </TouchableOpacity>

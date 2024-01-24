@@ -113,6 +113,8 @@ const Upload = () => {
   const [cameraState, setCameraState] = useState(null);
   const [creatingStation, setCreatingStation] = useState(false);
   const [newStationName, setNewStationName] = useState('');
+  const [changing, setChanging] = useState(false);
+  const [nextUploadState, setNextUploadState] = useState(false);
   deviceBearingRef.current = deviceBearing;
   const [location, setLocation] = useState({
     longitude: 0,
@@ -139,6 +141,7 @@ const Upload = () => {
 
   useEffect(() => {
     setClearing(false);
+    setChanging(false)
   }, [uploadState, uploadProjectID]);
 
   const dirs = [
@@ -1346,8 +1349,9 @@ const Upload = () => {
                 <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24 }}>
                   <TouchableOpacity
                     onPress={() => {
-                      setUploadState('camera');
-                      if (uploadState !== 'camera') clearPhotos();
+                      setNextUploadState('camera');
+                      if (uploadState !== 'camera' && files.length) {setChanging(true)}
+                      else if (!files.length && uploadState !== 'camera') {setUploadState('camera')};
                       stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ?
                         setCameraState('ar')
                       : setCameraState('pam');
@@ -1361,8 +1365,9 @@ const Upload = () => {
                   </TouchableOpacity>
                   <TouchableOpacity
                     onPress={() => {
-                      setUploadState('auto');
-                      if (uploadState !== 'auto') clearPhotos();
+                      setNextUploadState('auto');
+                      if (uploadState !== 'auto' && files.length) {setChanging(true)}
+                      else if (!files.length && uploadState !== 'auto') {setUploadState('auto')};
                     }}
                   >
                     <View style={uploadState === 'auto' ? styles.uploadChoiceLine : null}>
@@ -1373,8 +1378,9 @@ const Upload = () => {
                   </TouchableOpacity>
                   <TouchableOpacity
                     onPress={() => {
-                      setUploadState('manual');
-                      if (uploadState !== 'manual') clearPhotos();
+                      setNextUploadState('manual');
+                      if (uploadState !== 'manual' && files.length) {setChanging(true)}
+                      else if (!files.length && uploadState !== 'manual') {setUploadState('manual')};
                     }}
                   >
                     <View style={uploadState === 'manual' ? styles.uploadChoiceLine : null}>
@@ -1386,6 +1392,84 @@ const Upload = () => {
                 </View>
                 {/* </View> */}
               </View>
+              {changing &&
+                <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)' }}>
+                  <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center' }}>
+                    <View
+                      style={{
+                        zIndex: 100,
+                        borderRadius: 7,
+                        backgroundColor: '#1e1e1e',
+                        paddingHorizontal: 16,
+                        paddingVertical: 24,
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Restart</Text>
+                      <Text style={{ fontSize: 13, fontFamily: 'Poppins-Regular', color: '#ededed', marginTop: 16 }}>
+                      Are you sure you want to restart? This action is irreversible and will clear all of your currently uploaded photos and restart your progress.
+                      </Text>
+                      <View
+                        style={{
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          marginTop: 52,
+                          flexDirection: 'row',
+                        }}
+                      >
+                        <TouchableOpacity
+                          onPress={() => {
+                            setChanging(false);
+                            setNextUploadState("")
+                          }}
+                          style={{
+                            width: deviceWidth / 2 - 40,
+                            borderColor: '#5d5d5d',
+                            borderWidth: 1.5,
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            borderRadius: 999999,
+                            paddingVertical: 13,
+                          }}
+                        >
+                          <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Cancel</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                          onPress={() => {
+                            clearPhotos();
+                            setUploadState(nextUploadState);
+                            setChanging(false);
+                          }}
+                          style={{
+                            width: deviceWidth / 2 - 40,
+                            backgroundColor: '#cf6679',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            borderRadius: 999999,
+                            paddingVertical: 13,
+                          }}
+                        >
+                          <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Restart</Text>
+                        </TouchableOpacity>
+                      </View>
+                      {/* <Button
+                        title='Cancel'
+                        onPress={() => {
+                          setClearing(false);
+                          setClearing(false);
+                        }}
+                      />
+                      <Button
+                        title='Delete'
+                        onPress={() => {
+                          clearPhotos();
+                          setClearing(false);
+                        }}
+                      /> */}
+                    </View>
+                  </View>
+                </View>
+              }
               {clearing ?
                 <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)' }}>
                   <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center' }}>
@@ -1414,7 +1498,6 @@ const Upload = () => {
                       >
                         <TouchableOpacity
                           onPress={() => {
-                            setClearing(false);
                             setClearing(false);
                           }}
                           style={{
@@ -1463,7 +1546,8 @@ const Upload = () => {
                     </View>
                   </View>
                 </View>
-              : renderPage()}
+              : <>{changing ? null : renderPage()}</>}
+
               {/* {renderPage()} */}
             </View>
           : <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
