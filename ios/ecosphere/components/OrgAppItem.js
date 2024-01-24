@@ -29,15 +29,13 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
                 backgroundColor: appColor,
                 borderRadius: 10,
                 height: 141,
-                width: deviceWidth / 2 - 28,
+                width: deviceWidth / 2 - 24,
                 paddingHorizontal: 16,
                 paddingVertical: 20,
               }}
             >
-              <View style={{ justifyContent: 'space-between', alignItems: 'flex-start', height: 41 }}>
-                <Text style={{ ...styles.appName }}>{appName}</Text>
-                <Text style={{ ...styles.nextPayment }}>Next Payment: {timeConverter(nextPayment)}</Text>
-              </View>
+              <Text style={{ ...styles.appName }}>{appName}</Text>
+              <Text style={{ ...styles.nextPayment, marginTop: 4 }}>Next Payment: {timeConverter(nextPayment)}</Text>
               <View
                 style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 36 }}
               >

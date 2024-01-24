@@ -1,9 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { gridArea } from '../../layoutHelpers';
 import { CardForm, StripeProvider, useStripe } from '@stripe/stripe-react-native';
 import { useEffect, useState } from 'react';
-import { Button, View, Text } from 'react-native';
+import { Button, View, Text, StyleSheet, Pressable, TouchableOpacity, } from 'react-native';
 import NumericInput from 'react-native-numeric-input';
 import { useGlobalState } from '../Context';
+
+import EcoBack from '../assets/icons/EcoBack.svg';
 
 const Stripe = () => {
   const publishableKey =
@@ -104,7 +107,8 @@ const Stripe = () => {
         }
         break;
     }
-    return <Text style={{ color: 'white' }}>${price.toFixed(2)} per month</Text>;
+    // return <Text style={{ color: 'white' }}>${price.toFixed(2)} per month</Text>;
+    return <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-Italic', fontSize: 13 }}>Starting at <Text style={{fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#1e1e1e'}}>${price.toFixed(2)}</Text></Text>;
   };
 
   useEffect(() => {
@@ -116,31 +120,48 @@ const Stripe = () => {
       publishableKey={publishableKey}
       urlScheme='https://ecoanalytics.org' // required for 3D Secure and bank redirects
     >
-      <View>
-        <Button title='ecoScan' onPress={() => setApp(0)} />
-        <Button title='ecoSnap' onPress={() => setApp(1)} />
-        <Button title='ecoDocs' onPress={() => setApp(2)} />
-        <NumericInput
-          value={quantity}
-          onChange={(value) => setQuantity(value)}
-          onLimitReached={(isMax, msg) => console.log(isMax, msg)}
-          totalWidth={50}
-          totalHeight={30}
-          iconSize={25}
-          step={1}
-          valueType='real'
-          rounded
-          textColor='#B0228C'
-          iconStyle={{ color: 'white' }}
-          rightButtonBackgroundColor='#EA3788'
-          leftButtonBackgroundColor='#E56B70'
-        />
-        {renderPrice()}
-        <Button
-          // disabled={!loading}
-          title='Checkout'
-          onPress={openPaymentSheet}
-        />
+      <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
+        <View style={{ ...gridArea(844, 9, [0, 1, 844, 8])}}>
+          <View style={{
+            flexDirection: "row",
+            justifyContent: "flex-start",
+            alignItems: "center",
+            ...gridArea(844, 9, [76, 1, 118, 8]),
+          }}>
+            <TouchableOpacity style={{width: 27}}>
+              <EcoBack />
+            </TouchableOpacity>
+            <Text style={{ fontSize: 26, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1'}}>Storefront</Text>
+          </View>
+          <View style={{...gridArea(844, 9, [124, 1, 144, 8]), flexDirection: "row",}}>
+            <View style={{width: 27}}></View>
+            <Text style={{fontSize: 13, fontFamily: 'Poppins-Medium', color: '#ededed'}}>Purchase licenses for your organization.</Text>
+          </View>
+          <Button title='ecoScan' onPress={() => setApp(0)} />
+          <Button title='ecoSnap' onPress={() => setApp(1)} />
+          <Button title='ecoDocs' onPress={() => setApp(2)} />
+          {/* <NumericInput
+            value={quantity}
+            onChange={(value) => setQuantity(value)}
+            onLimitReached={(isMax, msg) => console.log(isMax, msg)}
+            totalWidth={50}
+            totalHeight={30}
+            iconSize={25}
+            step={1}
+            valueType='real'
+            rounded
+            textColor='#B0228C'
+            iconStyle={{ color: 'white' }}
+            rightButtonBackgroundColor='#EA3788'
+            leftButtonBackgroundColor='#E56B70'
+          /> */}
+          {renderPrice()}
+          {/* <Button
+            // disabled={!loading}
+            title='Checkout'
+            onPress={openPaymentSheet}
+          /> */}
+        </View>
       </View>
     </StripeProvider>
   );
