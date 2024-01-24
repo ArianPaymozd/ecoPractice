@@ -834,7 +834,7 @@ const OrgSettings = () => {
             backgroundColor: 'black',
           }}
         >
-          <Stripe />
+          <Stripe toggler={setShowStripe} />
         </View>
       : null}
     </View>
