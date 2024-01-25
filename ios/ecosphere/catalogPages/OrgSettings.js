@@ -314,7 +314,10 @@ const OrgSettings = () => {
             </TouchableOpacity>
           </View>
           <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
-            <TouchableOpacity onPress={() => setShowStripe(true)}>
+            <TouchableOpacity onPress={() => {
+              setShowStripe(true); 
+              setShowMainNav(false)
+            }}>
               <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab }}>
                 <EcoBuyLicense />
                 <Text style={{ ...styles.subText, marginLeft: 12 }}>Buy Licenses</Text>
@@ -492,14 +495,20 @@ const OrgSettings = () => {
       {cancelingSub ?
         <View 
           style={{ 
-            backgroundColor: '#1E1E1E', 
-            ...gridArea(844, 9, [289, 1, 556, 8]), 
-            borderRadius: 7,
-            paddingVertical: (24 / 844) * deviceHeight,
-            paddingHorizontal: (16 / 390) * deviceWidth,
-            zIndex: 11
+            ...gridArea(844, 9, [0, 1, 844, 8]),
+            // paddingVertical: (24 / 844) * deviceHeight,
+            // paddingHorizontal: (16 / 390) * deviceWidth,
+            zIndex: 11,
+            justifyContent: 'center',
           }}
         >
+        <View style={{
+          backgroundColor: '#1E1E1E', 
+          borderRadius: 7,
+          zIndex: 11, 
+          paddingVertical: 24, 
+          paddingHorizontal: 16,
+        }}>
           <Text style={{ ...styles.popupHeaderText }}>Cancel Subscription for {selectedApp}</Text>
           <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
             Are you sure you want to cancel your subscription for <Text style={{color: "#F1F1F1", fontFamily: "Poppins-SemiBold"}}>{selectedApp}</Text>? You will lose access to <Text style={{color: "#F1F1F1", fontFamily: "Poppins-SemiBold"}}>{selectedApp}'s</Text> features.
@@ -510,9 +519,9 @@ const OrgSettings = () => {
           </Text>
           <View style={{ width: "100%", flexDirection: "row", justifyContent: "space-between", marginTop: (52 / 844) * deviceHeight }}>
             <TouchableOpacity 
-              onPress={() => {setCancelingSub(false); setShowMainNav(true)}}
+              onPress={() => {setCancelingSub(false); setShowMainNav(false)}}
               style={{
-                height: 52,
+                height: 47,
                 width: (132 / 390) * deviceWidth,
                 borderRadius: 29,
                 backgroundColor: "#3F3F3F",
@@ -522,7 +531,7 @@ const OrgSettings = () => {
             >
               <Text
                 style={{
-                  ...styles.popupHeaderText
+                  ...styles.buttonText
                 }}
               >
                 Keep Plan
@@ -534,7 +543,7 @@ const OrgSettings = () => {
               setCanceledSub(true);
             }}
               style={{
-                height: 52,
+                height: 47,
                 width: (178 / 390) * deviceWidth,
                 borderRadius: 29,
                 backgroundColor: "#CF6679",
@@ -544,12 +553,13 @@ const OrgSettings = () => {
             >
               <Text
                 style={{
-                  ...styles.popupHeaderText
+                  ...styles.buttonText
                 }}
               >
                 Cancel Subscription
               </Text>
             </TouchableOpacity>
+            </View>
           </View>
         </View>
       : null}
@@ -699,122 +709,134 @@ const OrgSettings = () => {
       {showLeave ?
         <View 
           style={{ 
-            backgroundColor: '#1E1E1E', 
-            ...gridArea(844, 9, [304, 1, 541, 8]), 
-            borderRadius: 7,
-            paddingVertical: (24 / 844) * deviceHeight,
-            paddingHorizontal: (16 / 390) * deviceWidth,
+            ...gridArea(844, 9, [0, 1, 844, 8]), 
+            // paddingVertical: (24 / 844) * deviceHeight,
+            // paddingHorizontal: (16 / 390) * deviceWidth,
+            justifyContent: 'center',
           }}
         >
-          <View>
-            <Text style={{ ...styles.popupHeaderText }}>Leave Organization</Text>
-            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-              Are you sure you want to leave your organization? You will need to be invited to regain access to your
-              organization’s contents.
-            </Text>
-          </View>
-          <View style={{ width: "100%", flexDirection: "row", justifyContent: "space-between", marginTop: (52 / 844) * deviceHeight }}>
-            <TouchableOpacity 
-              onPress={() => {setShowLeave(false); setShowMainNav(true)}}
-              style={{
-                height: 52,
-                width: (deviceWidth * .92 - 48) / 2,
-                borderRadius: 29,
-                backgroundColor: "#3F3F3F",
-                justifyContent: "center",
-                alignItems: "center"
-              }}
-            >
-              <Text
+          <View style={{
+            backgroundColor: '#1e1e1e',
+            borderRadius: 7,
+            paddingHorizontal: 16, 
+            paddingVertical: 24,
+          }}>
+            <View>
+              <Text style={{ ...styles.popupHeaderText }}>Leave Organization</Text>
+              <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+                Are you sure you want to leave your organization? You will need to be invited to regain access to your
+                organization’s contents.
+              </Text>
+            </View>
+            <View style={{ width: "100%", flexDirection: "row", justifyContent: "space-between", marginTop: (52 / 844) * deviceHeight }}>
+              <TouchableOpacity 
+                onPress={() => {setShowLeave(false); setShowMainNav(true)}}
                 style={{
-                  ...styles.popupHeaderText
+                  height: 47,
+                  width: (deviceWidth * .92 - 48) / 2,
+                  borderRadius: 29,
+                  backgroundColor: "#3F3F3F",
+                  justifyContent: "center",
+                  alignItems: "center"
                 }}
               >
-                Cancel
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => {handleLeave(); setShowMainNav(true)}}
-              style={{
-                height: 52,
-                width: (deviceWidth * .92 - 48) / 2,
-                borderRadius: 29,
-                backgroundColor: "#CF6679",
-                justifyContent: "center",
-                alignItems: "center"
-              }}
-            >
-              <Text
+                <Text
+                  style={{
+                    ...styles.buttonText
+                  }}
+                >
+                  Cancel
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {handleLeave(); setShowMainNav(true)}}
                 style={{
-                  ...styles.popupHeaderText
+                  height: 47,
+                  width: (deviceWidth * .92 - 48) / 2,
+                  borderRadius: 29,
+                  backgroundColor: "#CF6679",
+                  justifyContent: "center",
+                  alignItems: "center"
                 }}
               >
-                Leave
-              </Text>
-            </TouchableOpacity>
+                <Text
+                  style={{
+                    ...styles.buttonText
+                  }}
+                >
+                  Leave
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       : null}
       {showTransfer ?
         <View 
           style={{ 
-            backgroundColor: '#1E1E1E', 
-            ...gridArea(844, 9, [249, 1, 581, 8]), 
-            borderRadius: 7,
-            paddingVertical: (24 / 844) * deviceHeight,
-            paddingHorizontal: (16 / 390) * deviceWidth,
+            ...gridArea(844, 9, [0, 1, 844, 8]), 
+            // paddingVertical: (24 / 844) * deviceHeight,
+            // paddingHorizontal: (16 / 390) * deviceWidth,
+            justifyContent: 'center',
           }}
         >
-          <Text style={{ ...styles.popupHeaderText }}>Transfer Request</Text>
-          <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-            Requesting a transfer will notify the current organization owner of your request to take ownership of
-            ecoAnalytics.
-          </Text>
-          <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-            Organization owners will have 1 week to respond to your request before it is automatically accepted.
-          </Text>
-          <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-            While a request is active, no other administrators can send a transfer request for ecoAnalytics.
-          </Text>
-          <View style={{ width: "100%", flexDirection: "row", justifyContent: "space-between", marginTop: (52 / 844) * deviceHeight }}>
-            <TouchableOpacity 
-              onPress={() => {setShowTransfer(false); setShowMainNav(true)}}
-              style={{
-                height: 52,
-                width: (deviceWidth * .92 - 48) / 2,
-                borderRadius: 29,
-                backgroundColor: "#3F3F3F",
-                justifyContent: "center",
-                alignItems: "center"
-              }}
-            >
-              <Text
+          <View style={{
+              backgroundColor: '#1E1E1E', 
+              borderRadius: 7,
+              paddingVertical: 24, 
+              paddingHorizontal: 16,
+          }}>
+            <Text style={{ ...styles.popupHeaderText }}>Transfer Request</Text>
+            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+              Requesting a transfer will notify the current organization owner of your request to take ownership of
+              ecoAnalytics.
+            </Text>
+            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+              Organization owners will have 1 week to respond to your request before it is automatically accepted.
+            </Text>
+            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+              While a request is active, no other administrators can send a transfer request for ecoAnalytics.
+            </Text>
+            <View style={{ width: "100%", flexDirection: "row", justifyContent: "space-between", marginTop: (52 / 844) * deviceHeight }}>
+              <TouchableOpacity 
+                onPress={() => {setShowTransfer(false); setShowMainNav(true)}}
                 style={{
-                  ...styles.popupHeaderText
+                  height: 47,
+                  width: (deviceWidth * .92 - 48) / 2,
+                  borderRadius: 29,
+                  backgroundColor: "#3F3F3F",
+                  justifyContent: "center",
+                  alignItems: "center"
                 }}
               >
-                Cancel
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => {handleTransfer(); setShowMainNav(true)}}
-              style={{
-                height: 52,
-                width: (deviceWidth * .92 - 48) / 2,
-                borderRadius: 29,
-                backgroundColor: "#76B1CC",
-                justifyContent: "center",
-                alignItems: "center"
-              }}
-            >
-              <Text
+                <Text
+                  style={{
+                    ...styles.buttonText
+                  }}
+                >
+                  Cancel
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {handleTransfer(); setShowMainNav(true)}}
                 style={{
-                  ...styles.popupHeaderText
+                  height: 47,
+                  width: (deviceWidth * .92 - 48) / 2,
+                  borderRadius: 29,
+                  backgroundColor: "#76B1CC",
+                  justifyContent: "center",
+                  alignItems: "center"
                 }}
               >
-                Send Request
-              </Text>
-            </TouchableOpacity>
+                <Text
+                  style={{
+                    ...styles.buttonText
+                  }}
+                >
+                  Send Request
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       : null}
@@ -830,7 +852,7 @@ const OrgSettings = () => {
             backgroundColor: 'black',
           }}
         >
-          <Stripe />
+          <Stripe toggler={setShowStripe} />
         </View>
       : null}
       {openDropdown && <Picker set={handleOrgSwitch} title="Switch Organization" items={dropdownItems} selected={orgCode} toggler={setOpenDropdown}/>}
@@ -896,15 +918,20 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-SemiBold',
     fontSize: 16,
   },
+  buttonText: {
+    fontSize: 14, 
+    fontFamily: 'Poppins-Bold',
+    color: '#f1f1f1',
+  },
   popupDescriptionText: {
-    color: '#CCCCCC',
+    color: '#ededed',
     fontFamily: 'Poppins-Regular',
     fontSize: 13,
   },
   grayTab: {
     borderRadius: 7,
     borderColor: 'rgba(204, 204, 204, 0.7)',
-    borderWidth: 1.25,
+    borderWidth: 1.45,
     width: 171,
     paddingVertical: 12,
   },
