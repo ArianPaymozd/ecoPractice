@@ -22,7 +22,7 @@ import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplet
 REACT_APP_ECOSNAP_PROXY = 'https://ecoanalytics.org/ecosnap/api';
 
 import EcoLeave from './assets/icons/EcoLeave.svg';
-import EcoClearAll from './assets/icons/EcoClearAll.svg';
+import EcoClearAll from '../assets/EcoClearAll.svg';
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoCenterMap from './assets/icons/EcoCenterMap.svg';
 import EcoWarn from './assets/icons/EcoWarn.svg';
@@ -107,6 +107,15 @@ const MapComponent = (props) => {
     setRelocating(false);
     setShowSelectionPopUp(false);
     setShowMainNav(false);
+    mapRef.current.fitToCoordinates([{ latitude: station.coordinates[1], longitude: station.coordinates[0] }], {
+      animated: true,
+      edgePadding: {
+        top: 240,
+        right: 40,
+        bottom: 140,
+        left: 40,
+      },
+    });
   };
 
   const deselectMarker = (station) => {
@@ -118,6 +127,7 @@ const MapComponent = (props) => {
     setShowSelectionPopUp(false);
     setMoved(false);
     setShowMainNav(true);
+    zoomToStations()
   };
 
   const goToGallery = async () => {

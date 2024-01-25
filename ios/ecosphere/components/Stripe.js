@@ -1,14 +1,18 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { CardForm, StripeProvider, useStripe } from '@stripe/stripe-react-native';
+import { CardForm, StripeProvider, confirmPaymentSheetPayment, useStripe } from '@stripe/stripe-react-native';
 import { useEffect, useState } from 'react';
 import { Button, View, Text } from 'react-native';
 import NumericInput from 'react-native-numeric-input';
 import { useGlobalState } from '../Context';
+import { Alert } from 'react-native';
+import { checkOrg } from '../helpers/fetchHelpers';
+import { useUniversalState } from '../../Context';
 
 const Stripe = () => {
   const publishableKey =
     'pk_test_51OAGUgJ9bfDVQdY8MpQNxtSFZnDGwwWD714ArMb40UoOicr67x2bcoEafRs8722DX7WPbjwXnePmbkgjpCgwi5an00wyUlpSBd';
-  const { orgCode, orgs } = useGlobalState();
+  const { orgCode, orgs, setHasRequest, setOrgCode, setOrgs } = useGlobalState();
+  const { userEmail, setLogo } = useUniversalState();
   const { initPaymentSheet, presentPaymentSheet } = useStripe();
   const [loading, setLoading] = useState(false);
   const [app, setApp] = useState(0);
@@ -65,6 +69,14 @@ const Stripe = () => {
   const openPaymentSheet = async () => {
     await initializePaymentSheet();
     await presentPaymentSheet();
+    const { error } = await confirmPaymentSheetPayment();
+    await checkOrg(
+      setLogo,
+      userEmail,
+      setOrgCode,
+      setOrgs,
+      setHasRequest
+    )
   };
 
   const renderPrice = () => {
