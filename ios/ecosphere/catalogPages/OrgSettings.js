@@ -19,6 +19,7 @@ import EcoBlueCheck from '../../assets/EcoBlueCheck.svg';
 import OrgAppItem from '../components/OrgAppItem';
 import Fuse from 'fuse.js';
 import { checkOrg } from '../helpers/fetchHelpers';
+import Picker from '../../Picker';
 
 const OrgSettings = () => {
   const { deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, setPageState, setHasRequest, getOrgFolders, setShowMainNav, showLicensePage, setShowLicensePage, showStripe, setShowStripe, setOrgs } =
@@ -76,6 +77,14 @@ const OrgSettings = () => {
     setDropdownItems(items);
   }, []);
 
+  useEffect(() => {
+    if (openDropdown) {
+      setShowMainNav(false);
+    } else {
+      setShowMainNav(true);
+    }
+  }, [openDropdown])
+
   const setOrgInfo = async () => {
     const org = orgs.filter((org) => org.orgCode === orgCode)[0];
     const userListData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/get-names`, {
@@ -98,6 +107,16 @@ const OrgSettings = () => {
       setPageState(1);
     }
 
+  }
+
+  const handleOrgSwitch = async (orgCode) => {
+    await checkOrg(
+      setLogo,
+      userEmail,
+      orgCode,
+      setOrgs,
+      setHasRequest
+    )
   }
 
   useEffect(() => {
@@ -262,9 +281,9 @@ const OrgSettings = () => {
               <TouchableOpacity onPress={() => {setShowInvite(true); setShowMainNav(false)}}>
                 <EcoInvite />
               </TouchableOpacity>
-              <TouchableOpacity style={{ marginLeft: 16 }} onPress={() => {setShowTransfer(true); setShowMainNav(false)}}>
+              {org.userList.length > 1 && <TouchableOpacity style={{ marginLeft: 16 }} onPress={() => {setShowTransfer(true); setShowMainNav(false)}}>
                 <EcoTransfer />
-              </TouchableOpacity>
+              </TouchableOpacity>}
               <TouchableOpacity style={{ marginLeft: 16 }} onPress={() => {setShowLeave(true); setShowMainNav(false)}}>
                 <EcoLeaveOrg />
               </TouchableOpacity>
@@ -285,7 +304,7 @@ const OrgSettings = () => {
                 theme='DARK'
               />
             : null} */}
-            <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <TouchableOpacity onPress={() => setOpenDropdown(true)} style={{ flexDirection: 'row', alignItems: 'center' }}>
               <View style={{flexDirection: 'row', alignItems: 'center' }}>
                 <Text style={{ ...styles.subText, marginRight: 10, maxWidth: 166 }} numberOfLines={1}>
                   {org.orgName}
@@ -402,7 +421,6 @@ const OrgSettings = () => {
           <EcoSearch />
         </Pressable>
         <TextInput
-          autoFocus={true}
           onBlur={() => setSearchFocusState(false)}
           onFocus={() => setSearchFocusState(true)}
           placeholder='Search'
@@ -837,6 +855,7 @@ const OrgSettings = () => {
           <Stripe toggler={setShowStripe} />
         </View>
       : null}
+      {openDropdown && <Picker set={handleOrgSwitch} title="Switch Organization" items={dropdownItems} selected={orgCode} toggler={setOpenDropdown}/>}
     </View>
   );
 };

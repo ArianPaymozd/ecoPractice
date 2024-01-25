@@ -39,6 +39,7 @@ import AppPageItem from '../components/AppPageItem';
 import EcoWarning from '../assets/icons/EcoWarning.svg';
 import EcoDropDownArrow from '../assets/icons/EcoDropDownArrow.svg';
 import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
+import EcoClearAll from '../../assets/EcoClearAll.svg';
 
 
 const CreatePage = () => {
@@ -935,6 +936,14 @@ const CreatePage = () => {
                   value={projectSearch}
                   onChangeText={handleProjectSearch}
                 />
+                <Pressable
+                  onPress={() => {
+                    handleProjectSearch('');
+                  }}
+                  style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0}}
+                >
+                  <EcoClearAll />
+                </Pressable>
               </View>
             : null}
             {searching ?
