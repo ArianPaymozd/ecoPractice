@@ -912,7 +912,7 @@ const styles = StyleSheet.create({
   grayTab: {
     borderRadius: 7,
     borderColor: 'rgba(204, 204, 204, 0.7)',
-    borderWidth: 1.25,
+    borderWidth: 1.45,
     width: 171,
     paddingVertical: 12,
   },

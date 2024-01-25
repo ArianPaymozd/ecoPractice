@@ -25,6 +25,8 @@ const Stripe = ({toggler}) => {
   const [showPopup, setShowPopup] = useState(false);
   const REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
 
+  const appColors = ['#a9c7e1', '#bface4', '#dcc38c'];
+
   const fetchPaymentSheetParams = async () => {
     const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
     const response = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/stripe/payment-sheet`, {
@@ -130,7 +132,8 @@ const Stripe = ({toggler}) => {
       urlScheme='https://ecoanalytics.org' // required for 3D Secure and bank redirects
     >
     {showPopup && <Pressable style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.76)', zIndex: 99}} onPress={() => setShowPopup(false)}></Pressable>}
-    {showPopup && <View style={{...gridArea(844, 9, [250, 1, 550, 8]), ...styles.popup, borderColor: '#bface4', zIndex: 999}}>
+    {showPopup && 
+    <View style={{...gridArea(844, 9, [282, 1, 561, 8]), zIndex: 999, ...styles.popup, borderColor: appColors[app]}}>
       <View style={{justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center'}}>
         <View>
           <Text style={{fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 10}}>{appName} License</Text>
@@ -138,7 +141,7 @@ const Stripe = ({toggler}) => {
         </View>
         <View style={{borderRadius: 99999, backgroundColor: '#f1f1f1', justifyContent: 'space-between', paddingHorizontal: 12, height: 32, width: 100, alignItems: 'center', flexDirection: 'row'}}>
           <TouchableOpacity onPress={() => setQuantity(prev => prev - 1)}><EcoSubLicense /></TouchableOpacity>
-          <Text>{quantity}</Text>
+          <Text style={{color: '#1e1e1e', fontFamily: 'Poppins-SemiBold', fontSize: 16}}>{quantity}</Text>
           <TouchableOpacity onPress={() => setQuantity(prev => prev + 1)}><EcoAddLicense /></TouchableOpacity>
         </View>
       </View>
@@ -146,11 +149,11 @@ const Stripe = ({toggler}) => {
         <Text style={{color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 16}}>Total</Text>
         <Text style={{fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1'}}>${renderPrice()}</Text>
       </View>
-      <View style={{marginTop: 32, borderRadius: 9999, color: '#bface4', paddingVertical: 13, width: deviceWidth - 36}}>
-        <TouchableOpacity onPress={() => openPaymentSheet()}>
-          <Text style={{}}>Checkout</Text>
+        <TouchableOpacity 
+          onPress={() => openPaymentSheet()}
+          style={{marginTop: 32, borderRadius: 9999, backgroundColor: appColors[app], paddingVertical: 13, width: deviceWidth - 72, alignItems: 'center'}}>
+          <Text style={{fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1'}}>Checkout</Text>
         </TouchableOpacity>
-      </View>
     </View>}
       <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
         <View style={{
@@ -172,7 +175,7 @@ const Stripe = ({toggler}) => {
           <Text style={{...styles.appText}}>ecoScan</Text>
           <View style={{alignItems: 'center', flexDirection: 'row'}}>
             <View style={{marginRight: 12}}>
-            <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-Italic', fontSize: 13 }}>Starting at <Text style={{fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#1e1e1e'}}>${renderPrice()}</Text></Text>
+            <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-Italic', fontSize: 13 }}>Starting at <Text style={{fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#1e1e1e'}}>$59.95</Text></Text>
             </View>
             <EcoAppPageArrow/>
           </View>
@@ -181,7 +184,7 @@ const Stripe = ({toggler}) => {
           <Text style={{...styles.appText}}>ecoSnap</Text>
           <View style={{alignItems: 'center', flexDirection: 'row'}}>
             <View style={{marginRight: 12}}>
-            <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-Italic', fontSize: 13 }}>Starting at <Text style={{fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#1e1e1e'}}>${renderPrice()}</Text></Text>
+            <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-Italic', fontSize: 13 }}>Starting at <Text style={{fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#1e1e1e'}}>$10.50</Text></Text>
             </View>
             <EcoAppPageArrow/>
           </View>
@@ -190,7 +193,7 @@ const Stripe = ({toggler}) => {
           <Text style={{...styles.appText}}>ecoDocs</Text>
           <View style={{alignItems: 'center', flexDirection: 'row'}}>
             <View style={{marginRight: 12}}>
-            <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-Italic', fontSize: 13 }}>Starting at <Text style={{fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#1e1e1e'}}>${renderPrice()}</Text></Text>
+            <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-Italic', fontSize: 13 }}>Starting at <Text style={{fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#1e1e1e'}}>$20.00</Text></Text>
             </View>
             <EcoAppPageArrow/>
           </View>
