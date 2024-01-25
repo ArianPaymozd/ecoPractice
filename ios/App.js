@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { Keyboard, Pressable, StyleSheet, Text, TouchableWithoutFeedback, View } from 'react-native';
+import * as ScreenOrientation from 'expo-screen-orientation';
 import Ecosphere from './ecosphere/Ecosphere';
 import * as Font from 'expo-font';
 import Ecosnap from './ecosnap';
@@ -11,6 +12,14 @@ import PopupMessage from './PopupMessage';
 
 export default function App() {
   const [fontLoaded, setFontLoaded] = useState(false);
+
+  useEffect(() => {
+    async function changeScreenOrientation() {
+      await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP);
+    }
+  
+    changeScreenOrientation();
+  }, []);
 
   useEffect(() => {
     async function loadFonts() {

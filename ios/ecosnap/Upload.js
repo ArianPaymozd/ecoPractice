@@ -22,6 +22,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import GuidedCamera from './Camera';
 import { Dimensions } from 'react-native';
 import { Accelerometer, DeviceMotion, Magnetometer, MagnetometerMeasurement } from 'expo-sensors';
+import * as ScreenOrientation from 'expo-screen-orientation';
 import * as Location from 'expo-location';
 import { gridArea } from '../layoutHelpers';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -88,6 +89,7 @@ const Upload = () => {
     setLeaving,
     setShowMainNav,
   } = useGlobalState();
+
   const {
     projectName,
     projectID,
@@ -100,6 +102,7 @@ const Upload = () => {
     setBuffering,
     setBufferProgress,
   } = useUniversalState();
+
   const [deviceOrientation, setDeviceOrientation] = useState(null);
   const deviceOrientationRef = useRef(null);
   deviceOrientationRef.current = deviceOrientation;
@@ -125,7 +128,17 @@ const Upload = () => {
     altitude: 0,
   });
 
+  useEffect(() => {
+    async function changeScreenOrientation() {
+      await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_RIGHT);
+    }
+  
+    changeScreenOrientation();
 
+    return () => {
+      ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP);
+    };
+  }, []);
 
   const sliderX = useSharedValue(0);
   const sliderWidth = useSharedValue(0)
@@ -146,8 +159,6 @@ const Upload = () => {
       sliderX.value = x
     }
   }
-
-
 
   useEffect(() => {
     if (initialSlideTouch !== null && slideTouch !== null) {
@@ -199,9 +210,6 @@ const Upload = () => {
     setInitialSlideTouch(null);
     setSlideTouch(null);
   }
-
-
-
 
   useEffect(() => {
     if (!uploadState.length) {
