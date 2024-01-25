@@ -169,33 +169,35 @@ const Upload = () => {
         closest = option
       }
     }
-    switch (closest) {
-      case "auto":
-        setNextUploadState('auto');
-        if (uploadState !== 'auto' && files.length) {setChanging(true)}
-        else if (!files.length && uploadState !== 'auto') {setUploadState('auto')};
-        break;
-      case "manual":
-        sliderWidth.value = sliderOptions.manual.width;
-        sliderX.value = sliderOptions.manual.x;
-        if (uploadState !== 'manual' && files.length) {setChanging(true)}
-        else if (!files.length && uploadState !== 'manual') {setUploadState('manual')};
-        break;
-      case "camera":
-        sliderWidth.value = sliderOptions.camera.width;
-        sliderX.value = sliderOptions.camera.x;
-        setNextUploadState('camera');
-        if (uploadState !== 'camera' && files.length) {setChanging(true)}
-        else if (!files.length && uploadState !== 'camera') {setUploadState('camera')};
-        stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ?
-          setCameraState('ar')
-        : setCameraState('pam');
-        break;
-    }
-    setInitialSlideTouch(null);
-    setSlideTouch(null);
     sliderWidth.value = sliderOptions[closest].width;
     sliderX.value = sliderOptions[closest].x;
+    setTimeout(() => {
+      switch (closest) {
+        case "auto":
+          setNextUploadState('auto');
+          if (uploadState !== 'auto' && files.length) {setChanging(true)}
+          else if (!files.length && uploadState !== 'auto') {setUploadState('auto')};
+          break;
+        case "manual":
+          sliderWidth.value = sliderOptions.manual.width;
+          sliderX.value = sliderOptions.manual.x;
+          if (uploadState !== 'manual' && files.length) {setChanging(true)}
+          else if (!files.length && uploadState !== 'manual') {setUploadState('manual')};
+          break;
+        case "camera":
+          sliderWidth.value = sliderOptions.camera.width;
+          sliderX.value = sliderOptions.camera.x;
+          setNextUploadState('camera');
+          if (uploadState !== 'camera' && files.length) {setChanging(true)}
+          else if (!files.length && uploadState !== 'camera') {setUploadState('camera')};
+          stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ?
+            setCameraState('ar')
+          : setCameraState('pam');
+          break;
+      }
+    }, 1000)
+    setInitialSlideTouch(null);
+    setSlideTouch(null);
   }
 
 
