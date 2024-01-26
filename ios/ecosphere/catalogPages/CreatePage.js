@@ -391,8 +391,7 @@ const CreatePage = () => {
         <View
           key={`${idx}label`}
           style={{
-            marginTop: 32,
-            marginBottom: 12,
+            marginBottom: 8,
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -439,6 +438,7 @@ const CreatePage = () => {
           key={result.length}
           style={{
             overflow: 'hidden',
+            marginBottom: listView ? 48 : 44,
             height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight,
             flexWrap: 'wrap',
             flexDirection: 'row',
