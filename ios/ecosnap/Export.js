@@ -15,7 +15,7 @@ import { shareAsync } from 'expo-sharing';
 import { WebView } from 'react-native-webview';
 import { useGlobalState } from './Context';
 import { gridArea } from '../layoutHelpers';
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import Canvas, { Image as CanvasImage, Path2D, ImageData } from 'react-native-canvas';
 import CalendarPicker from 'react-native-calendar-picker';
 import MapView, { Marker } from 'react-native-maps';
@@ -46,7 +46,26 @@ const Export = () => {
   const [curMapCoord, setCurMapCoord] = useState(null);
   const [exportState, setExportState] = useState(false);
   const [showExportPopup, setShowExportPopup] = useState(false);
+  const [filterTotalState, setFilterTotalState] = useState(0);
   const mapRef = useRef(null);
+
+  useEffect(() => {
+    let filterTotal = 0;
+
+    if (Array.isArray(selectedDirs)) {
+      filterTotal += selectedDirs.length;
+    }
+
+    if (Array.isArray(selectedStations)) {
+      filterTotal += selectedStations.length;
+    }
+
+    if (selectedDate !== null && selectedDate !== undefined && selectedDate !== '') {
+      filterTotal += 1;
+    }
+
+    setFilterTotalState(filterTotal);
+  }, [selectedDate, selectedDirs, selectedStations]);
 
   const handleCheck = async (date, dir, idx) => {
     if (exports.length >= 500) return;
@@ -1066,8 +1085,11 @@ const Export = () => {
         <>
           {!showFilter ?
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+              <View style={{backgroundColor: '#F1F1F1', marginTop: 68, marginRight: -8, borderRadius: 999, alignSelf: 'flex-end', alignItems: 'flex-start'}}>
+                <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: 10}}>  {exports.length}  </Text>
+              </View>
               <View
-                style={{ flexDirection: 'row', alignItems: 'center', marginTop: 68, justifyContent: 'space-between' }}
+                style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
               >
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: 39 }}>
@@ -1121,7 +1143,7 @@ const Export = () => {
                     setShowMainNav(false);
                   }}
                 >
-                  <Text style={{ ...styles.semiBold, color: '#93ddff', marginRight: 8 }}>Filter</Text>
+                  <Text style={{ ...styles.semiBold, color: '#93ddff', marginRight: 8 }}>Filter ({filterTotalState})</Text>
                   <EcoFilter />
                 </TouchableOpacity>
               </View>
