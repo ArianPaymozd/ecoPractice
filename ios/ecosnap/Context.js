@@ -52,6 +52,33 @@ export function ContextProvider({ children }) {
   REACT_APP_ECOSPHERE_FRONT = 'https://ecoanalytics.org/dashboard';
   REACT_APP_ECOSNAP_PROXY = 'https://ecoanalytics.org/ecosnap/api';
 
+
+  const removeDuplicates = async (arr) => {
+    const used = {};
+    const uniqueArray = [];
+    for (const item of arr) {
+      if (
+        used[item.stationID] &&
+        used[item.stationID][item.date] &&
+        used[item.stationID][item.date][item.dir] === true
+      )
+        continue;
+      console.log(item.date, item.dir, item.stationID);
+      used[item.stationID] = {
+        ...used[item.stationID],
+        [item.date]: used[stationID] ? {
+          ...used[item.stationID][item.date],
+          [item.dir]: true,
+        } : {
+          [item.dir]: true,
+        },
+      };
+      uniqueArray.push(item);
+    }
+    console.log(used);
+    return uniqueArray;
+  }
+
   const getStations = async (renew = false, passedStationID = stationID) => {
     let data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
       method: 'POST',
@@ -115,7 +142,7 @@ export function ContextProvider({ children }) {
     }
     setFeatureCollection(features);
     setStationData(projObj);
-    setImages(images);
+    setImages(await removeDuplicates(images));
     if (passedStationID.length > 0) {
       const cur = projObj.filter((station) => station.stationID === passedStationID)[0];
       console.log(cur);

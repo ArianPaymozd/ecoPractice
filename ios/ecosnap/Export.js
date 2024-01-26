@@ -42,7 +42,7 @@ const Export = () => {
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedDirs, setSelectedDirs] = useState([]);
   const [selectedStations, setSelectedStations] = useState([]);
-  const [filteredImages, setFilteredImages] = useState(images);
+  const [filteredImages, setFilteredImages] = useState((images));
   const [renderMap, setRenderMap] = useState(false);
   const [curMapCoord, setCurMapCoord] = useState(null);
   const [exportState, setExportState] = useState(false);
@@ -139,30 +139,9 @@ const Export = () => {
     return res;
   };
 
+
   const print = async (preview = false) => {
     setRenderMap(true);
-    function removeDuplicates(arr) {
-      const used = {};
-      const uniqueArray = [];
-      for (const item of arr) {
-        if (
-          used[item.stationID] &&
-          used[item.stationID][item.date] &&
-          used[item.stationID][item.date][item.dir] === true
-        )
-          continue;
-        console.log(item.date, item.dir, item.stationID);
-        used[item.stationID] = {
-          ...used[item.stationID],
-          [item.date]: {
-            [item.dir]: true,
-          },
-        };
-        uniqueArray.push(item);
-      }
-      console.log(used);
-      return uniqueArray;
-    }
     const projectNameFontSize = '2.8vh';
     const stationNumberFontSize = '1.8vh';
     const directionFontSize = '2.1vh';
@@ -560,14 +539,12 @@ const Export = () => {
         item.map = maps[item.stationID];
       }
       let lastDate = 0;
-      let curImages = removeDuplicates(
-        images.filter(
+      let curImages = images.filter(
           (image) =>
             image.stationID === item.stationID &&
             image.dir === item.dir &&
             exports.some((i) => i.stationID === image.stationID && i.dir === image.dir && i.date === image.date)
         )
-      );
       for (const image of curImages) {
         const maxYear = parseInt(image.date.replace(/-/g, '').substr(0, 4));
         if (maxYear > lastDate) lastDate = maxYear;
@@ -1142,10 +1119,10 @@ const Export = () => {
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <TouchableOpacity
-                    onPress={() => {
-                      setShowExportPopup(true);
-                      setShowMainNav(false);
+                    onPress={async () => {
                       setExportState(true);
+                      await print(true);
+                      setShowMainNav(false);
                     }}
                     style={{ marginRight: 20 }}
                   >

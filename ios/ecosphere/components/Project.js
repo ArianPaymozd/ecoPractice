@@ -22,7 +22,7 @@ import { useUniversalState } from '../../Context';
 
 import EcoMore from '../assets/icons/EcoMore.svg';
 
-const Project = ({ projectName, projectID, showProjectName = true, projObj, favorite }) => {
+const Project = ({ projectName, projectID, showProjectName = true, projObj, favorite, showMore = false }) => {
   const {
     projects,
     setProjects,
@@ -106,12 +106,12 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
               >
                 {projectName}
               </Text>
-              <TouchableOpacity
+              {showMore && <TouchableOpacity
                 onPress={handleButtonClick}
                 style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
               >
                 <EcoMore />
-              </TouchableOpacity>
+              </TouchableOpacity>}
             </View>
             <View style={{ marginTop: lines === 2 ? 12 : 24 }}>
               <Text style={{ ...styles.projectClientText }}>{projObj.projectClient}</Text>

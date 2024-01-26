@@ -147,11 +147,11 @@ const Modal = ({ app = 'ecosphere' }) => {
         break;
       case 'ecoscan':
         await favoriteAA(modalProjectID, status);
-        await getProjectAAs(modalProjectID);
+        await getProjectAAs(projectID);
         break;
       case 'ecosnap':
         await favoriteStation(modalProjectID, status);
-        // await getProjectStations(modalProjectID)
+        await getProjectStations(projectID)
         break;
     }
   };
@@ -178,11 +178,11 @@ const Modal = ({ app = 'ecosphere' }) => {
         break;
       case 'ecoscan':
         await editAA(modalProjectID, newName);
-        await getProjectAAs(modalProjectID);
+        await getProjectAAs(projectID);
         break;
       case 'ecosnap':
         await editStation(modalProjectID, newName, setPopupMsgState, setClearPopupState);
-        await getProjectStations(modalProjectID);
+        await getProjectStations(projectID);
         break;
     }
   };
@@ -207,14 +207,14 @@ const Modal = ({ app = 'ecosphere' }) => {
         filteredAAs.forEach((proj, i) => {
           if (proj.aaID === modalProjectID) index = i;
         });
-        await handleDeleteAA(index, false, projectAAs, modalProjectID, getProjectAAs);
+        await handleDeleteAA(index, false, projectAAs, projectID, getProjectAAs);
         break;
       case 'ecosnap':
         let idx = 0;
         filteredStations.forEach((proj, i) => {
           if (proj.stationID === modalProjectID) idx = i;
         });
-        await handleDeleteStation(idx, false, projectStations, modalProjectID, getProjectStations);
+        await handleDeleteStation(idx, false, projectStations, projectID, getProjectStations);
         break;
     }
   };

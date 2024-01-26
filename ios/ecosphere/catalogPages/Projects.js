@@ -423,6 +423,7 @@ const Projects = () => {
               key={idx}
               projectName={project.projectName}
               projectID={project.projectID}
+              showMore={true}
             />
           </View>
         );
@@ -503,12 +504,14 @@ const Projects = () => {
 
   const renderAAs = () => {
     return sortedAAs.map((aa, idx) => {
-      const projectHeight = listView ? 125 : 154;
-      const projectWidth = listView ? deviceWidth - 32 : deviceWidth / 2 - 28;
+      const projectHeight = listView ? 121 : 154;
+      const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
       const projectVerticalMargin = listView ? 8 : 10;
+      const projectTotalVerticalMargin = projectVerticalMargin * 2;
       return (
         <View key={idx} style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth }}>
           <SubProject
+            showMore={true}
             key={idx}
             subProjectID={aa.aaID}
             idx={idx}
@@ -537,12 +540,13 @@ const Projects = () => {
           }
         }
       }
-      const projectHeight = listView ? 125 : 154;
-      const projectWidth = listView ? deviceWidth - 32 : deviceWidth / 2 - 24;
+      const projectHeight = listView ? 121 : 154;
+      const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
       const projectVerticalMargin = listView ? 8 : 10;
       return (
         <View key={idx} style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth }}>
           <SubProject
+            showMore={true}
             key={idx}
             subProjectID={station.stationID}
             idx={idx}
@@ -686,7 +690,7 @@ const Projects = () => {
       : null}
 
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
-      <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, 844, 8]) }}>
+      <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, !searching ? 618: 844, 8]) }}>
         <ScrollView style={{ height: '100%', position: 'absolute', marginTop: 40, top: !searching ? 140 : 20 }}>
           <Pressable>
             {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
