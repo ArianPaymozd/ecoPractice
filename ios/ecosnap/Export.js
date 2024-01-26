@@ -31,7 +31,7 @@ import Pdf from 'react-native-pdf';
 
 const Export = () => {
   const { images, stationData, setShowMainNav, setLeaving } = useGlobalState();
-  const { deviceHeight, deviceWidth, stationID, projectName, logo } = useUniversalState();
+  const { deviceHeight, deviceWidth, stationID, projectName, logo, projectClient, getPixelsFromRow} = useUniversalState();
   const [exports, setExports] = useState([]);
   const [pdfUri, setPdfUri] = useState('');
   const canvasRef = useRef(null);
@@ -124,32 +124,52 @@ const Export = () => {
   const print = async (preview = false) => {
     setRenderMap(true);
     function removeDuplicates(arr) {
-      const jsonObject = arr.map((item) => JSON.stringify(item));
-      const uniqueSet = new Set(jsonObject);
-      console.log(uniqueSet);
-      const uniqueArray = Array.from(uniqueSet).map(JSON.parse);
-
+      const used = {}
+      const uniqueArray = []
+      for (const item of arr) {
+        if (used[item.stationID] && used[item.stationID][item.date] && used[item.stationID][item.date][item.dir] === true) continue;
+        console.log(item.date, item.dir, item.stationID)
+        used[item.stationID] = {
+          ...used[item.stationID],
+          [item.date]: {
+            [item.dir]: true
+          }
+        };
+        uniqueArray.push(item)
+      }
+      console.log(used)
       return uniqueArray;
     }
-    const createTable = (item, images, lastDate, idx) => {
+    const projectNameFontSize = '2.8vh'
+    const stationNumberFontSize = '1.8vh'
+    const directionFontSize = '2.1vh'
+    const stationNameFontSize = '2.5vh'
+    const photoNameFontSize = '1.8vh'
+    const clientNameFontSize = '2.1vh'
+    const coordinateFontSize = '1.63vh'
+    const captionFontSize = '1.26vh'
+    const createTable = (item, images, lastDate, idx, continuationNum, continuationMax) => {
       return `
       <html>
         <head>
+          <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
           <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
           <style>
             .page {
-              width: 100%;
-              height: 100%;
+              width: 87%;
+              height: 93.9%;
               display: flex;
               flex-direction: row;
               flex-wrap: wrap;
-              justify-content: space-evenly;
-              margin: 0
+              justify-content: space-between;
+              margin: auto;
+              padding: 3.5vh 6.5vw 2.6vh 6.5vw;
             }
 
             .projectInfo {
               width: ${(5/6) * 93}%;
-              height: 10vh;
+              width: 84.5%;
+              height: 7.2%;
               margin: 0;
               display: flex;
               flex-direction: column;
@@ -161,64 +181,125 @@ const Export = () => {
               width: 100%;
               height: 50%;
               margin: 0;
+              font-family: 'Poppins';
+              font-size: ${projectNameFontSize};
+              font-weight: 600;
+              display: flex;
+              align-items: flex-end;
             }
 
             .stationNumber {
               width: 100%;
               height: 50%;
               margin: 0;
+              font-family: 'Poppins';
+              font-size: ${stationNumberFontSize};
+              font-weight: 500;
+              display: flex;
+              align-items: flex-end;
             }
 
             .direction {
               width: ${(1/6) * 93}%;
-              height: 10vh;
+              width: 15.4%;
+              height: 7.2%;
               margin: 0;
               display: flex;
               justify-content: flex-start;
-              align-items: flex-end;
+              align-items: flex-end;,
+              font-family: 'Poppins';
+              font-size: ${directionFontSize};
             }
 
-            .stationName {
-              width: 95%;
-              height: 5vh;
+            .directionValue {
+              font-weight: 600;
+            }
+
+            .pageBreak {
+              width: 100%;
+              height: 1px;
+              background-color: #BBBBBB;
+              margin-top: 9px;
+              margin-bottom: 16px;
             }
 
             .photoName {
-              width: ${(1/3) * 90}%;
-              height: 3vh;
+              width: 30.3%;
+              height: 4.4%;
               margin: 0;
+              display: flex;
+              align-items: center;
+              font-family: 'Poppins';
+              font-size: ${photoNameFontSize};
+              font-weight: 600;
+            }
+
+            .stationName {
+              font-family: 'Poppins';
+              font-size: ${stationNameFontSize};
+              font-weight: 600;
             }
 
             img {
-              width: ${(1/3) * 90}%;
-              height: 33vh;
+              width: 30.3%;
+              height: 22%;
               margin: 0;
+              margin-bottom: 1.5vh;
             }
 
             .photoText {
-              width: ${(1/3) * 90}%;
-              height: 35vh;
+              width: 30.3%;
+              height: 22%;
               display: flex;
               justify-content: center;
               align-items: center;
-              margin: 0
+              margin: 0;
+              margin-bottom: 1.5vh;
             }
 
             .photoCaption {
-              width: ${(1/3) * 90}%;
-              height: 11vh;
-              margin: 0
+              width: 30.3%;
+              height: 8%;
+              margin: 0;
+              font-family: 'Poppins';
+              font-size: ${captionFontSize};
+              font-weight: 400;
+              margin-bottom: 4.97%;
             }
 
+            .map-description {
+              font-family: 'Poppins';
+              font-size: ${coordinateFontSize};
+              font-weight: 500;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+            }
+
+            .project-client {
+              font-family: 'Poppins';
+              font-size: ${clientNameFontSize};
+              font-weight: 400;
+            }
+
+            .client-name {
+              font-weight: 600;
+            }
+
+            .photo-date {
+              font-weight: 700;
+            }
+
+
             .orgLogo {
-              width: ${(1/3) * 90}%;
-              height: 7vh;
+              width: 30.3%;
+              height: 5.6%;
               margin: 0
             }
 
             .pageNumber {
-              width: ${(1/3) * 90}%;
-              height: 7vh;
+              width: 30.3%;
+              height: 5.6%;
               margin: 0;
               display: flex;
               justify-content: center;
@@ -226,8 +307,8 @@ const Export = () => {
             }
 
             .ecoLogo {
-              width: ${(1/3) * 90}%;
-              height: 7vh;
+              width: 30.3%;
+              height: 5.6%;
               margin: 0
             }
 
@@ -238,92 +319,128 @@ const Export = () => {
           <div class='page'>
             <div class='projectInfo'>
               <p class='projectName'>${projectName}</p>
-              <p class='stationNumber'>${idx}</p>
+              <p class='stationNumber'>Station No. ${stationData.filter(station => station.stationID === item.stationID)[0].stationNumber}</p>
             </div>
             <div class='direction'>
-              ${item.dir}
+              Direction: <b class="directionValue">${item.dir}</b> (${continuationNum} of ${continuationMax})
             </div>
-            <div class='stationName'>
+
+            <div class='pageBreak'></div>
+
+            <div class='photoName stationName'>
               ${item.stationName}
             </div>
             <div class='photoName'>
-              (${item.coords[1].toFixed(6)}, ${item.coords[0].toFixed(6)})
+              Photo ${1 + (continuationNum - 1) * 5}
             </div>
             <div class='photoName'>
-              Photo 1
-            </div>
-            <div class='photoName'>
-              Photo 2
+              Photo ${2 + (continuationNum - 1) * 5}
             </div>
             <img src="${item.map}" />
             <img src="${images[0].image}"/>
             ${images.length > 1
               ? `<img src="${images[1].image}"/>` 
-              : `<div class='photoText'>${lastDate + 1} PHOTO TO BE ADDED</div>`
+              : `<div class='photoText'>
+                <svg width="100%" height="100%" viewBox="0 0 216 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="100%" height="100%" fill="#CCCCCC" fill-opacity="0.3"/>
+                  <path d="M123.535 48H92.4145C91.6333 48 91 48.6333 91 49.4145V74.8764C91 75.6577 91.6333 76.291 92.4145 76.291H123.535C124.316 76.291 124.949 75.6577 124.949 74.8764V49.4145C124.949 48.6333 124.316 48 123.535 48Z" stroke="#C7C7C7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M112.926 59.3164C114.097 59.3164 115.047 58.3664 115.047 57.1946C115.047 56.0227 114.097 55.0728 112.926 55.0728C111.754 55.0728 110.804 56.0227 110.804 57.1946C110.804 58.3664 111.754 59.3164 112.926 59.3164Z" fill="#C4C4C4"/>
+                  <path d="M111.39 68.511L115.932 63.9738C116.197 63.7087 116.557 63.5598 116.932 63.5598C117.307 63.5598 117.667 63.7087 117.932 63.9738L124.95 70.997" stroke="#C7C7C7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M91 69.3404L100.608 59.7303C100.74 59.5988 100.896 59.4944 101.067 59.4233C101.239 59.3521 101.423 59.3154 101.609 59.3154C101.795 59.3154 101.979 59.3521 102.151 59.4233C102.323 59.4944 102.479 59.5988 102.61 59.7303L119.169 76.2911" stroke="#C7C7C7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>`
             }
-            <div class='photoCaption'>
+            <div class='photoCaption map-description'>
+              <div class='project-client'>
+                Client: <b class="client-name">${projectClient}</b>
+              </div>
+              (${item.coords[1].toFixed(6)}, ${item.coords[0].toFixed(6)})
             </div>
             <div class='photoCaption'>
-              ${images[0].date}: ${
+              <b class='photo-date'>${images[0].date}:</b> ${
                 images[0].caption ? images[0].caption : ''
               }
             </div>
             <div class='photoCaption'>${
               images.length > 1 ?
-                `${images[1].date}: ${images[1].caption ? images[1].caption : ''}`
-                : `Placeholder for ${lastDate + 1} photo`
+                `<b class='photo-date'>${images[1].date}:</b> ${images[1].caption ? images[1].caption : ''}`
+                : `<b class='photo-date'>[DATE]</b> - Description`
               }
             </div>
             <div class='photoName'>
-              Photo 3
+              Photo ${3 + (continuationNum - 1) * 5}
             </div>
             <div class='photoName'>
-              Photo 4
+              Photo ${4 + (continuationNum - 1) * 5}
             </div>
             <div class='photoName'>
-              Photo 5
+              Photo ${5 + (continuationNum - 1) * 5}
             </div>
             ${
               images.length >= 3 ?
                 ` <img src="${images[2].image}"/>`
-              : `<div class='photoText'>${lastDate + (Math.abs(images.length % 3) + Math.abs(images.length - 3))} PHOTO TO BE ADDED</div>`
+              : `<div class='photoText'>
+                  <svg width="100%" height="100%" viewBox="0 0 216 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100%" height="100%" fill="#CCCCCC" fill-opacity="0.3"/>
+                    <path d="M123.535 48H92.4145C91.6333 48 91 48.6333 91 49.4145V74.8764C91 75.6577 91.6333 76.291 92.4145 76.291H123.535C124.316 76.291 124.949 75.6577 124.949 74.8764V49.4145C124.949 48.6333 124.316 48 123.535 48Z" stroke="#C7C7C7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M112.926 59.3164C114.097 59.3164 115.047 58.3664 115.047 57.1946C115.047 56.0227 114.097 55.0728 112.926 55.0728C111.754 55.0728 110.804 56.0227 110.804 57.1946C110.804 58.3664 111.754 59.3164 112.926 59.3164Z" fill="#C4C4C4"/>
+                    <path d="M111.39 68.511L115.932 63.9738C116.197 63.7087 116.557 63.5598 116.932 63.5598C117.307 63.5598 117.667 63.7087 117.932 63.9738L124.95 70.997" stroke="#C7C7C7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M91 69.3404L100.608 59.7303C100.74 59.5988 100.896 59.4944 101.067 59.4233C101.239 59.3521 101.423 59.3154 101.609 59.3154C101.795 59.3154 101.979 59.3521 102.151 59.4233C102.323 59.4944 102.479 59.5988 102.61 59.7303L119.169 76.2911" stroke="#C7C7C7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>`
             }
             ${
               images.length >= 4 ?
                 ` <img src="${images[3].image}"/>`
-              : `<div class='photoText'>${lastDate + (Math.abs(images.length % 3) + Math.abs(images.length - 4))} PHOTO TO BE ADDED</div>`
+              : `<div class='photoText'>
+                  <svg width="100%" height="100%" viewBox="0 0 216 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100%" height="100%" fill="#CCCCCC" fill-opacity="0.3"/>
+                    <path d="M123.535 48H92.4145C91.6333 48 91 48.6333 91 49.4145V74.8764C91 75.6577 91.6333 76.291 92.4145 76.291H123.535C124.316 76.291 124.949 75.6577 124.949 74.8764V49.4145C124.949 48.6333 124.316 48 123.535 48Z" stroke="#C7C7C7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M112.926 59.3164C114.097 59.3164 115.047 58.3664 115.047 57.1946C115.047 56.0227 114.097 55.0728 112.926 55.0728C111.754 55.0728 110.804 56.0227 110.804 57.1946C110.804 58.3664 111.754 59.3164 112.926 59.3164Z" fill="#C4C4C4"/>
+                    <path d="M111.39 68.511L115.932 63.9738C116.197 63.7087 116.557 63.5598 116.932 63.5598C117.307 63.5598 117.667 63.7087 117.932 63.9738L124.95 70.997" stroke="#C7C7C7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M91 69.3404L100.608 59.7303C100.74 59.5988 100.896 59.4944 101.067 59.4233C101.239 59.3521 101.423 59.3154 101.609 59.3154C101.795 59.3154 101.979 59.3521 102.151 59.4233C102.323 59.4944 102.479 59.5988 102.61 59.7303L119.169 76.2911" stroke="#C7C7C7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>`
             }
             ${
               images.length >= 5 ?
                 ` <img src="${images[4].image}"/>`
-              : `<div class='photoText'>${lastDate + (Math.abs(images.length % 3) + Math.abs(images.length - 5))} PHOTO TO BE ADDED</div>`
+              : `<div class='photoText'>
+                  <svg width="100%" height="100%" viewBox="0 0 216 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100%" height="100%" fill="#CCCCCC" fill-opacity="0.3"/>
+                    <path d="M123.535 48H92.4145C91.6333 48 91 48.6333 91 49.4145V74.8764C91 75.6577 91.6333 76.291 92.4145 76.291H123.535C124.316 76.291 124.949 75.6577 124.949 74.8764V49.4145C124.949 48.6333 124.316 48 123.535 48Z" stroke="#C7C7C7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M112.926 59.3164C114.097 59.3164 115.047 58.3664 115.047 57.1946C115.047 56.0227 114.097 55.0728 112.926 55.0728C111.754 55.0728 110.804 56.0227 110.804 57.1946C110.804 58.3664 111.754 59.3164 112.926 59.3164Z" fill="#C4C4C4"/>
+                    <path d="M111.39 68.511L115.932 63.9738C116.197 63.7087 116.557 63.5598 116.932 63.5598C117.307 63.5598 117.667 63.7087 117.932 63.9738L124.95 70.997" stroke="#C7C7C7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M91 69.3404L100.608 59.7303C100.74 59.5988 100.896 59.4944 101.067 59.4233C101.239 59.3521 101.423 59.3154 101.609 59.3154C101.795 59.3154 101.979 59.3521 102.151 59.4233C102.323 59.4944 102.479 59.5988 102.61 59.7303L119.169 76.2911" stroke="#C7C7C7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>`
             }
             <div class='photoCaption'>
               ${
                 images.length >= 3 ?
-                  `${images[2].date}: ${images[2].caption ? images[2].caption : ''}`
-                : `Placeholder for ${lastDate + (Math.abs(images.length % 3) + Math.abs(images.length - 3))} photo`
+                  `<b class='photo-date'>${images[2].date}:</b> ${images[2].caption ? images[2].caption : ''}`
+                  : `<b class='photo-date'>[DATE]</b> - Description`
               }
             </div>
             <div class='photoCaption'>
               ${
                 images.length >= 4 ?
-                  `${images[3].date}: ${images[3].caption ? images[3].caption : ''}`
-                : `Placeholder for ${lastDate + (Math.abs(images.length % 3) + Math.abs(images.length - 4))} photo`
+                  `<b class='photo-date'>${images[3].date}:</b> ${images[3].caption ? images[3].caption : ''}`
+                  : `<b class='photo-date'>[DATE]</b> - Description`
               }
             </div>
             <div class='photoCaption'>
               ${
                 images.length >= 5 ?
-                  `${images[4].date}: ${images[4].caption ? images[4].caption : ''}`
-                : `Placeholder for ${lastDate + (Math.abs(images.length % 3) + Math.abs(images.length - 5))} photo`
+                  `<b class='photo-date'>${images[4].date}:</b> ${images[4].caption ? images[4].caption : ''}`
+                  : `<b class='photo-date'>[DATE]</b> - Description`
               }
             </div>
             ${logo.length ? `<img class='orgLogo' src="${logo}">` : `
             <div class='orgLogo'>
             </div>`}
             <div class='pageNumber'>
-              ${idx} of ${exports.length}
+              Page No. ${idx}
             </div>
             <div class='ecoLogo'>
               <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4983.91 716.88">
@@ -416,7 +533,7 @@ const Export = () => {
       }
       let lastDate = 0;
       let curImages = removeDuplicates(
-        images.filter((image) => image.stationID === item.stationID && image.dir === item.dir)
+        images.filter((image) => image.stationID === item.stationID && image.dir === item.dir && exports.some((i) => i.stationID === image.stationID && i.dir === image.dir && i.date === image.date))
       );
       for (const image of curImages) {
         const maxYear = parseInt(image.date.replace(/-/g, '').substr(0, 4));
@@ -425,7 +542,19 @@ const Export = () => {
         //   image.image = newImage
       }
       const stationNumber = stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber;
-      tables.push(createTable(item, curImages, lastDate, stationNumber === undefined ? 0 : stationNumber, maps));
+      const continuationMax = Math.ceil(curImages.length / 5)
+      tables.push(createTable(item, curImages, lastDate, tables.length + 1, 1, continuationMax, item.stationID));
+      if (curImages.length > 5) { {
+        let index = 10; 
+        while (index < curImages.length) {
+          tables.push(createTable(item, curImages.slice(index - 5, index), lastDate, tables.length + 1, index / 5, continuationMax, item.stationID));
+          index += 5;
+        }
+        if (curImages.length % 5 !== 0) {
+          tables.push(createTable(item, curImages.slice(index - 5, curImages.length), lastDate, tables.length + 1, continuationMax, continuationMax, item.stationID));
+        }
+      }
+      }
     }
     const html = tables.join('');
     const { uri } = await Print.printToFileAsync({ 
@@ -438,7 +567,13 @@ const Export = () => {
         right: 0,
         bottom: 0,
       }, });
-    preview ? setPdfUri(uri) : await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
+
+    const handlePreview =  () => {
+      setPdfUri(uri) 
+      setShowMainNav(false)
+      console.log("ASDASDSAD")
+    }
+    preview ? handlePreview() : await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
   };
 
   const dirMap = [
@@ -1141,7 +1276,8 @@ const Export = () => {
                 </View>
               </View>
               
-              <View style={{ ...gridArea(844, 9, [130, 0, 844, 9])}}>
+              <ScrollView style={{ position: 'absolute', top: getPixelsFromRow(130), left: 0, height: getPixelsFromRow(714), width: deviceWidth}}>
+                <Pressable>
                 <Pdf
                   source={{ uri: pdfUri }}
                   // onLoadComplete={(numberOfPages,filePath) => {
@@ -1156,9 +1292,10 @@ const Export = () => {
                   // onPressLink={(uri) => {
                   //     console.log(`Link pressed: ${uri}`);
                   // }}
-                  style={{height: '100%'}}
+                  style={{height: deviceHeight,}}
                 />
-              </View>
+                </Pressable>
+              </ScrollView>
             </View>
           }
         </>
@@ -1227,7 +1364,6 @@ const Export = () => {
                 onPress={async () => {
                   await print(exportState);
                   setShowExportPopup(false);
-                  setShowMainNav(true);
                 }}
                 style={{
                   ...styles.grayButton,

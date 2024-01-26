@@ -395,7 +395,7 @@ const OrgSettings = () => {
           alignItems: "center",
         }}
       >
-        <TouchableOpacity onPress={() => {setShowLicensePage(false); setShowMainNav(true)}} style={{width: 37}}>
+        <TouchableOpacity onPress={() => {setShowLicensePage(false); setSearchFocusState(false); setShowMainNav(true)}} style={{width: 37}}>
           <EcoBack />
         </TouchableOpacity>
         <Text style={{ ...styles.header}}>{selectedApp}</Text>
@@ -686,11 +686,12 @@ const OrgSettings = () => {
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => handleInvite()}
+              disabled={!inviteRecipient.length}
               style={{
                 height: 52,
                 width: (deviceWidth - 48) / 2,
                 borderRadius: 29,
-                backgroundColor: "#76B1CC",
+                backgroundColor: inviteRecipient.length ? "#76B1CC" : "#3F3F3F",
                 justifyContent: "center",
                 alignItems: "center"
               }}

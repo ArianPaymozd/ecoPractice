@@ -101,6 +101,7 @@ const Upload = () => {
     stationID,
     setBuffering,
     setBufferProgress,
+    getPixelsFromRow,
   } = useUniversalState();
 
   const [deviceOrientation, setDeviceOrientation] = useState(null);
@@ -1239,12 +1240,13 @@ const Upload = () => {
                 </View>
               );
             })}
+            {files.length ? <View style={{height: getPixelsFromRow(108)}}></View> : null}
           </Pressable>
         </ScrollView>
       </View>
 
       <>
-        {files.length == true ?
+        {files.length ?
           <LinearGradient
             start={[0, 0]}
             end={[0, 1]}
