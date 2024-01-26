@@ -14,6 +14,7 @@ export function ContextProvider({ children }) {
   userEmailRef.current = userEmail;
   const [authState, setAuthState] = useState('');
   const [projectID, setProjectID] = useState('');
+  const [projectClient, setProjectClient] = useState('');
   const [stationID, setStationID] = useState('');
   const [aaID, setAAID] = useState('');
   const [firstName, setFirstName] = useState('');
@@ -61,6 +62,12 @@ export function ContextProvider({ children }) {
     return () => subscription.clear();
   }, []);
 
+
+  const getPixelsFromRow = (rows) => {
+    const oneRow = deviceHeight / 844
+    return Math.round(oneRow * rows)
+  }
+
   return (
     <GlobalContext.Provider
       value={{
@@ -85,6 +92,8 @@ export function ContextProvider({ children }) {
         keyboardVisible,
         popupMsgState,
         clearPopupState,
+        projectClient,
+        setProjectClient,
         setClearPopupState,
         setPopupMsgState,
         setKeyboardVisible,
@@ -102,6 +111,7 @@ export function ContextProvider({ children }) {
         setProjectID,
         setAuthState,
         setUserEmail,
+        getPixelsFromRow,
       }}
     >
       {children}
