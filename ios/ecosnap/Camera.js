@@ -2,11 +2,14 @@ import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Alert, ImageBackground, Image } from 'react-native';
 import { Camera } from 'expo-camera';
+import * as ScreenOrientation from 'expo-screen-orientation';
 import Compass from './Compass';
 import { useUniversalState } from '../Context';
 
 import EcoCameraModeAlbum from './assets/icons/EcoCameraModeAlbum.svg';
 import EcoCameraButton from './assets/icons/EcoCameraButton.svg';
+import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
+
 
 let camera = Camera;
 export default function GuidedCamera({
@@ -45,6 +48,18 @@ export default function GuidedCamera({
       info.name
     }`;
   };
+
+  useEffect(() => {
+    async function changeScreenOrientation() {
+      await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_RIGHT);
+    }
+    changeScreenOrientation();
+
+    return () => {
+      ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP);
+    };
+  }, []);
+
   useEffect(() => {
     __startCamera();
   }, []);
@@ -129,7 +144,8 @@ export default function GuidedCamera({
               }}
               onPress={() => setUploadState('')}
             >
-              <Text style={{ textAlign: 'center', color: 'white' }}>Back</Text>
+              {/* <Text style={{ textAlign: 'center', color: 'white' }}>Back</Text> */}
+              <EcoBackArrow />
             </TouchableOpacity>
             <View
               style={{
@@ -148,56 +164,64 @@ export default function GuidedCamera({
             </View>
             <View
               style={{
-                paddingHorizontal: 12,
-                flexDirection: 'row',
-                flex: 1,
-                width: deviceWidth * 0.1,
-                height: deviceHeight,
+                left: 726,
+                width: deviceWidth * 0.14,
                 backgroundColor: 'rgba(30,30,30,0.9)',
-                justifyContent: 'center',
-                zIndex: 10,
-                opacity: 0.9,
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'space-between',
               }}
             >
               <View
                 style={{
-                  position: 'absolute',
-                  left: 35,
-                  top: deviceHeight / 3.5,
                   flexDirection: 'column',
                   alignItems: 'center',
+                  marginTop: 60,
                 }}
               >
                 <Text style={{ color: '#93ddff', fontSize: 16, fontFamily: 'Poppins-Bold', marginBottom: 8 }}>{capturedImage.length}/8</Text>
                 <EcoCameraModeAlbum />
               </View>
+              <View 
+                style={{
+                  width: 75,
+                  height: 75,
+                  top: deviceHeight - 399.5,
+                  borderRadius: 40, // Half of width and height
+                  borderWidth: 4, // Thickness of the border
+                  borderColor: '#F1F1F1', // Color of the border
+                  backgroundColor: 'transparent', // Make the inside of the circle transparent
+                  zIndex: 11,
+                }}
+              />
               <TouchableOpacity
                 onPress={__takePicture}
                 disabled={!(capturedImage.length < 8 && alignmentMap[capturedImage.length].value === dir)}
                 style={{
-                  width: 70,
-                  height: 70,
+                  width: 60,
+                  height: 60,
                   position: 'absolute',
-                  left: 10,
-                  top: deviceHeight / 2 - 35,
+                  top: deviceHeight / 2 - 32.5,
                   borderRadius: 50,
+                  zIndex: 10,
                   backgroundColor:
-                    capturedImage.length < 8 && alignmentMap[capturedImage.length].value === dir ? '#fff' : 'gray',
+                    capturedImage.length < 8 && alignmentMap[capturedImage.length].value === dir ? '#F1F1F1' : 'gray',
                 }}
               />
-              {capturedImage.length === 8 ?
+              
+              {capturedImage.length === 0 ?
                 <TouchableOpacity
                   onPress={() => upload()}
                   style={{
-                    position: 'absolute',
-                    left: 10,
-                    top: deviceHeight / 1.2,
+
                   }}
                 >
                   <Text
                     style={{
-                      fontSize: 20,
-                      color: 'green',
+                      fontSize: 14,
+                      fontFamily: 'Poppins-Bold',
+                      color: '#99CA3C',
+                      marginBottom: 80,
                     }}
                   >
                     Upload
