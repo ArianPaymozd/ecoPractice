@@ -471,7 +471,7 @@ const Modal = ({ app = 'ecosphere' }) => {
 
       {moving ?
         <Picker
-          name='folder'
+          name='Move Project'
           toggler={setMoving}
           items={folders.map((folder) => {
             return { label: folder, value: folder };

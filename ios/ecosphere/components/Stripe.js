@@ -152,9 +152,9 @@ const Stripe = ({toggler}) => {
           <Text style={{color: '#ededed', fontFamily: 'Poppins-Italic', fontSize: 13}}>Charged monthly</Text>
         </View>
         <View style={{borderRadius: 99999, backgroundColor: '#f1f1f1', justifyContent: 'space-between', paddingHorizontal: 12, height: 32, width: 100, alignItems: 'center', flexDirection: 'row'}}>
-          <TouchableOpacity onPress={() => setQuantity(prev => prev - 1)}><EcoSubLicense /></TouchableOpacity>
+          <TouchableOpacity onPress={() => setQuantity(prev => prev - 1)} style={{height: 24, width: 24, justifyContent: 'center'}}><EcoSubLicense /></TouchableOpacity>
           <Text style={{color: '#1e1e1e', fontFamily: 'Poppins-SemiBold', fontSize: 16}}>{quantity}</Text>
-          <TouchableOpacity onPress={() => setQuantity(prev => prev + 1)}><EcoAddLicense /></TouchableOpacity>
+          <TouchableOpacity onPress={() => setQuantity(prev => prev + 1)} style={{height: 24, width: 24, justifyContent: 'center', alignItems: 'flex-end'}}><EcoAddLicense/></TouchableOpacity>
         </View>
       </View>
       <View style={{flexDirection: 'row', marginTop: 52, justifyContent: 'space-between', borderBottomWidth: 0.5, borderColor: '#cccccc', paddingBottom: 8}}>

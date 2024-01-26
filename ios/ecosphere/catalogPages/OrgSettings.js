@@ -212,8 +212,8 @@ const OrgSettings = () => {
           setOrgs,
           setHasRequest
         )
-        setPopupMsgState({ message: `Success: Removed license from ${user.name}`, success: true });
-        setClearPopupState(true);
+        // setPopupMsgState({ message: `Success: Removed license from ${user.name}`, success: true });
+        // setClearPopupState(true);
       } else {
         setPopupMsgState({ message: `An error occured, Please try again`, success: false });
         setClearPopupState(true);
@@ -248,8 +248,8 @@ const OrgSettings = () => {
           setOrgs,
           setHasRequest
         )
-        setPopupMsgState({ message: `Success: Assigned license to ${user.name}`, success: true });
-        setClearPopupState(true);
+        // setPopupMsgState({ message: `Success: Assigned license to ${user.name}`, success: true });
+        // setClearPopupState(true);
       } else {
         setPopupMsgState({ message: `An error occured, Please try again`, success: false });
         setClearPopupState(true);
@@ -395,10 +395,10 @@ const OrgSettings = () => {
           alignItems: "center",
         }}
       >
-        <Pressable onPress={() => {setShowLicensePage(false); setSearchFocusState(false); setShowMainNav(true)}}>
+        <TouchableOpacity onPress={() => {setShowLicensePage(false); setSearchFocusState(false); setShowMainNav(true)}} style={{width: 37}}>
           <EcoBack />
-        </Pressable>
-        <Text style={{ ...styles.header, marginLeft: 17 }}>{selectedApp}</Text>
+        </TouchableOpacity>
+        <Text style={{ ...styles.header}}>{selectedApp}</Text>
       </View>    
       <View
         style={{
@@ -856,7 +856,7 @@ const OrgSettings = () => {
           <Stripe toggler={setShowStripe} />
         </View>
       : null}
-      {openDropdown && <Picker set={handleOrgSwitch} title="Switch Organization" items={dropdownItems} selected={orgCode} toggler={setOpenDropdown}/>}
+      {openDropdown && <Picker set={handleOrgSwitch} name="Switch Organization" items={dropdownItems} selected={orgCode} toggler={setOpenDropdown}/>}
     </View>
   );
 };

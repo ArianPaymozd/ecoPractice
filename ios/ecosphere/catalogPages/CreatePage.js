@@ -13,6 +13,7 @@ import {
   Pressable,
 } from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
+import EcoSnapDropDownArrow from '../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 
 import AddProjAssets from '../components/AddProjAssets';
 import Project from '../components/Project';
@@ -60,6 +61,9 @@ const CreatePage = () => {
     folders,
     filteredAAs,
     filteredStations,
+    listView, 
+    setListView,
+    setShowMainNav
   } = useGlobalState();
 
   const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState } = useUniversalState();
@@ -73,7 +77,6 @@ const CreatePage = () => {
   const [sortState, setSortState] = useState('number');
   const [newNumber, setNewNumber] = useState('');
   const [newProjNumError, setNewProjNumError] = useState('');
-  const [listView, setListView] = useState(true);
   const [selectingAsset, setSelectingAsset] = useState(false);
   const [selectedProjectID, setSelectedProjectID] = useState('');
   const [stations, setStations] = useState([]);
@@ -107,6 +110,11 @@ const CreatePage = () => {
   };
 
   const fuseProject = new Fuse(projects, fuseOptions);
+
+  const handleToggleDropdown = (status) => {
+    setOpenDropdown(status);
+    setShowMainNav(!status);
+  };
 
   const handleProjectSearch = (name) => {
     const result = fuseProject.search(name);
@@ -346,7 +354,7 @@ const CreatePage = () => {
       };
       const group = sortedProjects[idx];
       const expandable = [];
-      const projectHeight = listView ? 125 : 154;
+      const projectHeight = listView ? 121 : 154;
       const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
       const projectVerticalMargin = listView ? 8 : 10;
       const projectTotalVerticalMargin = projectVerticalMargin * 2;
@@ -390,8 +398,8 @@ const CreatePage = () => {
         <View
           key={`${idx}label`}
           style={{
-            marginTop: 32,
-            marginBottom: 12,
+            marginTop: searching ? 0 : 32,
+            marginBottom: 8,
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -400,7 +408,7 @@ const CreatePage = () => {
           <Text
             numberOfLines={1}
             style={{
-              fontFamily: 'Poppins-Semibold',
+              fontFamily: 'Poppins-SemiBold',
               fontSize: 16,
               color: '#f1f1f1',
               maxWidth: expandable.length > 10 ? 265 : 358,
@@ -438,6 +446,7 @@ const CreatePage = () => {
           key={result.length}
           style={{
             overflow: 'hidden',
+            marginBottom: listView ? 48 : 44,
             height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight,
             flexWrap: 'wrap',
             flexDirection: 'row',
@@ -880,27 +889,44 @@ const CreatePage = () => {
             </Text>
 
             
-              <View style={{ ...gridArea(844, 9, [130, 0, 176, 9]), zIndex: 100 }}>
-                <DropDownPicker
-                  style={{ ...styles.sortingDropdown }}
-                  textStyle={{ ...styles.dropdownFont }}
-                  open={openDropdown}
-                  value={sortState}
-                  items={[
-                    { label: 'Project Name', value: 'name', containerStyle: { ...styles.dropdownExpanded } },
-                    { label: 'Project Client', value: 'client', containerStyle: { ...styles.dropdownExpanded } },
-                    { label: 'Project Number', value: 'number', containerStyle: { ...styles.dropdownExpanded } },
-                    { label: 'Folder', value: 'folder', containerStyle: { ...styles.dropdownExpandedEnd } },
-                  ]}
-                  setOpen={setOpenDropdown}
-                  // setValue={setSortState}
-                  onSelectItem={(item) => handleSort(item.value)}
-                  theme='DARK'
-                />
-              </View></>
+              
+      
+                <View style={{ ...gridArea(844, 9, [130, 0, 176, 9]), zIndex: 100 }}>
+                  <TouchableOpacity
+                    style={{
+                      paddingHorizontal: 16,
+                      paddingVertical: 10,
+                      borderRadius: 6,
+                      borderWidth: 1,
+                      borderColor: '#696969',
+                      backgroundColor: 'black',
+                      justifyContent: 'space-between',
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      backgroundColor: '#0d0d0d',
+                    }}
+                    onPress={() => handleToggleDropdown(true)}
+                  >
+                    <Text style={{ color: '#f1f1f1', fontSize: 13, fontFamily: 'Poppins-Regular' }}>
+                      {
+                        [
+                          { label: 'Project Name', value: 'name' },
+                          { label: 'Project Client', value: 'client' },
+                          { label: 'Project Number (Numeric Order)', value: 'number' },
+                          { label: 'Folder', value: 'folder' },
+                          { label: 'Favorite', value: 'favorite' },
+                        ].filter((item) => item.value === sortState)[0].label
+                      }
+                    </Text>
+                    <View style={{ marginLeft: 22 }}>
+                      <EcoSnapDropDownArrow />
+                    </View>
+                  </TouchableOpacity>
+                </View>
+              </>
             : null}
 
-            <ScrollView style={{ height: 10, marginTop: searching ? getPixelsFromRow(140) : 80 }}>
+            <ScrollView style={{ height: 10, marginTop: searching ? getPixelsFromRow(165) : 80 }}>
               {renderedProjects}
               <View style={{height: getPixelsFromRow(112)}}></View>
             </ScrollView>
@@ -950,7 +976,7 @@ const CreatePage = () => {
             {searching ?
               <View
                 style={{
-                  ...gridArea(844, 9, [127, 7, 138, 8]),
+                  ...gridArea(844, 9, [138, 7, 155, 8]),
                   flexDirection: 'row',
                   justifyContent: 'flex-end',
                   zIndex: 10,
@@ -993,6 +1019,22 @@ const CreatePage = () => {
             </View>
           </LinearGradient>
         </View>
+      : null}
+
+      {openDropdown ?
+        <Picker
+          toggler={handleToggleDropdown}
+          set={handleSort}
+          selected={sortState}
+          name='Sorting - Projects'
+          items={[
+            { label: 'Project Name', value: 'name' },
+            { label: 'Project Client', value: 'client' },
+            { label: 'Project Number (Numeric Order)', value: 'number' },
+            { label: 'Folder', value: 'folder' },
+            { label: 'Favorite', value: 'favorite' },
+          ]}
+        />
       : null}
       </>
   );
