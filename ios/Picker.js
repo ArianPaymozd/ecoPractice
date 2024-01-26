@@ -136,7 +136,7 @@ const Picker = ({ items, set, toggler, name, selected }) => {
               })}
             </ScrollView>
           }
-          <View style={{ height: 30, flexDirection: 'row', justifyContent: 'center', marginVertical: 40 }}>
+          <View style={{ height: 30, flexDirection: 'row', justifyContent: 'center', marginVertical: 48 }}>
             <TouchableOpacity
               style={{
                 ...styles.grayButton,

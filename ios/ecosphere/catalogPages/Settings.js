@@ -832,7 +832,7 @@ const Settings = () => {
                             <Button title="Delete" onPress={() => handleDeleteUser()} /> */}
               <View style={{ marginTop: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
                 <TouchableOpacity
-                  style={{ ...styles.popupCancel, alignItems: 'center', width: deviceWidth / 2 - 40 }}
+                  style={{ ...styles.popupCancel, alignItems: 'center', width: deviceWidth / 2 - 48 }}
                   onPress={() => {
                     setSelectedSetting('');
                     setPassword('');
@@ -844,7 +844,7 @@ const Settings = () => {
                   disabled={!password.length}
                   style={{
                     ...styles.popupButton,
-                    width: deviceWidth / 2 - 24,
+                    width: deviceWidth / 2 - 36,
                     backgroundColor: password.length ? '#CF6679' : '#3f3f3f',
                     alignItems: 'center',
                     justifyContent: 'center',

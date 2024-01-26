@@ -437,7 +437,7 @@ const Projects = () => {
         <View
           key={`${idx}label`}
           style={{
-            marginBottom: 12,
+            marginBottom: 8,
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -446,7 +446,7 @@ const Projects = () => {
           <Text
             numberOfLines={1}
             style={{
-              fontFamily: 'Poppins-Semibold',
+              fontFamily: 'Poppins-Medium',
               fontSize: 16,
               color: '#f1f1f1',
               maxWidth: expandable.length > 10 ? 265 : 358,
@@ -484,7 +484,7 @@ const Projects = () => {
           key={result.length}
           style={{
             overflow: 'hidden',
-            marginBottom: 28,
+            marginBottom: listView ? 48 : 44,
             height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight,
             flexWrap: 'wrap',
             flexDirection: 'row',
@@ -635,7 +635,7 @@ const Projects = () => {
       {searching ?
         <View
           style={{
-            ...gridArea(844, 9, [127, 7, 138, 8]),
+            ...gridArea(844, 9, [138, 7, 155, 8]),
             flexDirection: 'row',
             justifyContent: 'flex-end',
             zIndex: 10,
@@ -672,7 +672,7 @@ const Projects = () => {
                 [
                   { label: 'Project Name', value: 'name' },
                   { label: 'Project Client', value: 'client' },
-                  { label: 'Project Number', value: 'number' },
+                  { label: 'Project Number (Numeric Order)', value: 'number' },
                   { label: 'Folder', value: 'folder' },
                   { label: 'Favorite', value: 'favorite' },
                 ].filter((item) => item.value === sortState)[0].label
@@ -686,8 +686,8 @@ const Projects = () => {
       : null}
 
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
-      <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, 610, 8]) }}>
-        <ScrollView style={{ height: '100%', position: 'absolute', marginTop: 40, top: !searching ? 140 : 54 }}>
+      <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, 844, 8]) }}>
+        <ScrollView style={{ height: '100%', position: 'absolute', marginTop: 40, top: !searching ? 140 : 20 }}>
           <Pressable>
           {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
@@ -720,6 +720,7 @@ const Projects = () => {
           onPress={() => {
             setProjectID('');
           }}
+          style={{width: 40, height: 40, justifyContent: 'center', alignItems: 'flex-start'}}
         >
           <EcoBack />
         </TouchableOpacity>
@@ -729,6 +730,7 @@ const Projects = () => {
             setModalProjectID(projectID);
             setShowMainNav(false);
           }}
+          style={{width: 50, height: 50, justifyContent: 'center', alignItems: 'flex-end'}}
         >
           <EcoMore />
         </TouchableOpacity>
@@ -828,7 +830,7 @@ const Projects = () => {
               </View>
               <View style={{ marginTop: 8 }}>
                 <Text numberOfLines={1} style={{ ...styles.appNameText, width: 358 }}>
-                  {selectedApp} - {filtered.filter((project) => project.projectID === projectID)[0].projectName}
+                  {selectedApp.length >= 4 ? selectedApp.slice(0, 3) + selectedApp.charAt(3).toUpperCase() + selectedApp.slice(4) : selectedApp} - {filtered.filter((project) => project.projectID === projectID)[0].projectName}
                 </Text>
               </View>
               <View style={{ marginTop: 36 }}>
@@ -956,7 +958,7 @@ const Projects = () => {
           items={[
             { label: 'Project Name', value: 'name' },
             { label: 'Project Client', value: 'client' },
-            { label: 'Project Number', value: 'number' },
+            { label: 'Project Number (Numeric Order)', value: 'number' },
             { label: 'Folder', value: 'folder' },
             { label: 'Favorite', value: 'favorite' },
           ]}

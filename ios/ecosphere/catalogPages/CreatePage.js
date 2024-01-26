@@ -400,7 +400,7 @@ const CreatePage = () => {
           <Text
             numberOfLines={1}
             style={{
-              fontFamily: 'Poppins-Semibold',
+              fontFamily: 'Poppins-SemiBold',
               fontSize: 16,
               color: '#f1f1f1',
               maxWidth: expandable.length > 10 ? 265 : 358,
