@@ -26,6 +26,7 @@ import EcoDownload from './assets/icons/EcoDownload.svg';
 import EcoPreview from './assets/icons/EcoPreview.svg';
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoDownArrow from './assets/icons/EcoDownArrow.svg';
+import EcoExportDelete from './assets/icons/EcoExportDelete.svg';
 
 import Pdf from 'react-native-pdf';
 
@@ -1129,9 +1130,11 @@ const Export = () => {
                   borderRadius: 999,
                   alignSelf: 'flex-end',
                   alignItems: 'flex-start',
+                  justifyContent: 'center',
+                  paddingHorizontal: 4,
                 }}
               >
-                <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 10 }}> {exports.length} </Text>
+                <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 11 }}> {exports.length} </Text>
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -1186,9 +1189,14 @@ const Export = () => {
                     setShowMainNav(false);
                   }}
                 >
-                  <Text style={{ ...styles.semiBold, color: '#93ddff', marginRight: 8 }}>
-                    Filter ({filterTotalState})
-                  </Text>
+                  {filterTotalState.length > 1 ?     
+                    <Text style={{ ...styles.semiBold, color: '#93ddff', marginRight: 8 }}>
+                      Filter ({filterTotalState})
+                    </Text> :
+                    <Text style={{ ...styles.semiBold, color: '#93ddff', marginRight: 8 }}>
+                      Filter
+                    </Text>
+                  }
                   <EcoFilter />
                 </TouchableOpacity>
               </View>
@@ -1394,7 +1402,7 @@ const Export = () => {
           ></Pressable>
           <View
             style={{
-              ...gridArea(844, 9, [497, 0, 844, 9]),
+              ...gridArea(844, 9, [240, 0, 844, 9]),
               borderTopLeftRadius: 24,
               borderTopRightRadius: 24,
               backgroundColor: '#1e1e1e',
@@ -1402,12 +1410,25 @@ const Export = () => {
               paddingHorizontal: '4%',
             }}
           >
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', width: '30%' }}>
-              <TouchableOpacity onPress={() => setShowExportPopup(false)} style={{ width: 20 }}>
+            <View style={{ 
+              flexDirection: 'row', 
+              alignItems: 'center', 
+              justifyContent: 'center', 
+              width: '30%',
+              marginTop: 28,
+                }}>
+              <TouchableOpacity onPress={() => setShowExportPopup(false)} style={{ width: 27 }}>
                 <EcoBackArrow />
               </TouchableOpacity>
               <Text style={{ ...styles.headerText, fontSize: 18 }}>Export ({exports.length})</Text>
             </View>
+
+            <View style={{
+              marginTop: 20, 
+              borderBottomWidth: 1, 
+              borderBottomColor: 'rgba(204,204,204,0.6)', 
+              marginBottom: 20
+              }}></View>
 
             <ScrollView>
               <Pressable>
@@ -1420,18 +1441,27 @@ const Export = () => {
                           style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20 }}
                         >
                           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                            <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
-                              {dirMap.find((i) => i.value === item.dir)?.label}
-                            </Text>
-                            <Text style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: 281 }}>
-                              {stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber}
-                            </Text>
-                            <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{item.date}</Text>
+                            <Image
+                              style={{ height: 84, width: (deviceWidth/2) - 24, borderRadius: 7, marginBottom: 44, borderColor: 'pink', borderWidth: 1}}
+                              source={{ uri: image.image }}
+                            />
+                            <View style={{flexDirection: 'column', justifyContent: 'space-between', alignItems: 'flex-start'}}>
+                              <Text style={{ ...styles.semiBold }}>
+                                {dirMap.find((i) => i.value === item.dir)?.label}
+                              </Text>
+                              <View>
+                                <Text 
+                                  numberOfLines={1} 
+                                  style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: '40%' }}>
+                                    {stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber}
+                                </Text>
+                              </View>
+                              <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{item.date}</Text>
+                            </View>
+                              <TouchableOpacity>
+                                <EcoExportDelete />
+                              </TouchableOpacity>
                           </View>
-                          <Image
-                            style={{ height: 159, width: deviceWidth - 32, borderRadius: 7, marginBottom: 12 }}
-                            source={{ uri: image.image }}
-                          />
                         </View>
                       );
                   });
@@ -1485,7 +1515,7 @@ const Export = () => {
 const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
-    fontSize: 28,
+    fontSize: 26,
     fontFamily: 'Poppins-SemiBold',
   },
 
