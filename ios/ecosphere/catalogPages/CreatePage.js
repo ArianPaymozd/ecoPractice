@@ -195,7 +195,7 @@ const CreatePage = () => {
         newNumber,
         selectedFolder
       );
-
+        closePage();
       setPopupMsgState({ message: `${newName} has been created.`, success: true });
       setClearPopupState(true);
     } catch (err) {
@@ -474,7 +474,7 @@ const CreatePage = () => {
     >     
       <View style={{ ...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'center' }}>
         <View>
-          {!creatingFolder ?
+          {!creatingFolder && !selectedApp && !selectedProjectID.length ?
             <>
               {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
               <TouchableOpacity onPress={() => setSelectingAsset(true)}>
@@ -660,6 +660,7 @@ const CreatePage = () => {
               <View style={{ marginTop: 12 }}>
                 <TextInput
                   placeholder='Project Number'
+                  keyboardType = 'number-pad'
                   style={{ 
                     ...styles.inputBox, 
                     ...styles.inputText, 
