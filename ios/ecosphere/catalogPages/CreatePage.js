@@ -60,6 +60,8 @@ const CreatePage = () => {
     folders,
     filteredAAs,
     filteredStations,
+    listView, 
+    setListView
   } = useGlobalState();
 
   const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState } = useUniversalState();
@@ -73,7 +75,6 @@ const CreatePage = () => {
   const [sortState, setSortState] = useState('number');
   const [newNumber, setNewNumber] = useState('');
   const [newProjNumError, setNewProjNumError] = useState('');
-  const [listView, setListView] = useState(true);
   const [selectingAsset, setSelectingAsset] = useState(false);
   const [selectedProjectID, setSelectedProjectID] = useState('');
   const [stations, setStations] = useState([]);
@@ -346,7 +347,7 @@ const CreatePage = () => {
       };
       const group = sortedProjects[idx];
       const expandable = [];
-      const projectHeight = listView ? 125 : 154;
+      const projectHeight = listView ? 121 : 154;
       const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
       const projectVerticalMargin = listView ? 8 : 10;
       const projectTotalVerticalMargin = projectVerticalMargin * 2;
@@ -899,7 +900,7 @@ const CreatePage = () => {
               </View></>
             : null}
 
-            <ScrollView style={{ height: 10, marginTop: searching ? getPixelsFromRow(140) : 80 }}>
+            <ScrollView style={{ height: 10, marginTop: searching ? getPixelsFromRow(165) : 80 }}>
               {renderedProjects}
               <View style={{height: getPixelsFromRow(112)}}></View>
             </ScrollView>
@@ -949,7 +950,7 @@ const CreatePage = () => {
             {searching ?
               <View
                 style={{
-                  ...gridArea(844, 9, [127, 7, 138, 8]),
+                  ...gridArea(844, 9, [138, 7, 155, 8]),
                   flexDirection: 'row',
                   justifyContent: 'flex-end',
                   zIndex: 10,
