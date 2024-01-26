@@ -17,7 +17,7 @@ export default function App() {
     async function changeScreenOrientation() {
       await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP);
     }
-  
+
     changeScreenOrientation();
   }, []);
 

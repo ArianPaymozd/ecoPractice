@@ -21,7 +21,7 @@ const LockedApp = ({ app, color, height = 118 }) => {
         <View style={{ marginBottom: 16 }}>
           <EcoLock stroke={color} />
         </View>
-        <Text style={{ color: color, fontSize: 14, fontFamily: 'Poppins-SemiBold'}}>{app}</Text>
+        <Text style={{ color: color, fontSize: 14, fontFamily: 'Poppins-SemiBold' }}>{app}</Text>
       </View>
     </View>
   );

@@ -27,7 +27,15 @@ import { gridArea } from '../layoutHelpers';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import ARCamera from './ARCamera';
 import { LinearGradient } from 'expo-linear-gradient';
-import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import Animated, {
+  FadeIn,
+  FadeOut,
+  SlideInDown,
+  SlideOutDown,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
 
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoManualDateEdit from './assets/icons/EcoManualDateEdit.svg';
@@ -129,75 +137,84 @@ const Upload = () => {
   });
 
   const sliderX = useSharedValue(0);
-  const sliderWidth = useSharedValue(0)
+  const sliderWidth = useSharedValue(0);
   const animatedSliderStyles = useAnimatedStyle(() => ({
     left: withSpring(sliderX.value),
-    width: withSpring(sliderWidth.value)
+    width: withSpring(sliderWidth.value),
   }));
 
   const findSliderOptionLayout = (layout, option) => {
-    const {x, y, width, height} = layout;
-    console.log({x, y, width, height})
+    const { x, y, width, height } = layout;
+    console.log({ x, y, width, height });
     setSliderOptions((prev) => ({
       ...prev,
-      [option]: {x, y, width, height, middle: x + (width / 2)},
-    }))
+      [option]: { x, y, width, height, middle: x + width / 2 },
+    }));
     if (option === 'auto' && (Object.keys(sliderOptions).length !== 3 || uploadState === 'auto')) {
-      sliderWidth.value = width
-      sliderX.value = x
+      sliderWidth.value = width;
+      sliderX.value = x;
     }
-  }
+  };
 
   useEffect(() => {
     if (initialSlideTouch !== null && slideTouch !== null) {
       if (Math.abs(initialSlideTouch - slideTouch) > 0) {
-        sliderX.value = slideTouch - (sliderWidth.value / 2);
+        sliderX.value = slideTouch - sliderWidth.value / 2;
       }
     } else {
-      console.log("ELSE")
+      console.log('ELSE');
     }
   }, [slideTouch]);
 
   const handleSlideEnd = (e) => {
     const x = e.nativeEvent.locationX;
-    let closest = ""
+    let closest = '';
     for (const option of Object.keys(sliderOptions)) {
-      if (closest === "") {
-        closest = option
+      if (closest === '') {
+        closest = option;
       } else if (Math.abs(x - sliderOptions[option].middle) < Math.abs(x - sliderOptions[closest].middle)) {
-        closest = option
+        closest = option;
       }
     }
     sliderWidth.value = sliderOptions[closest].width;
     sliderX.value = sliderOptions[closest].x;
     setTimeout(() => {
       switch (closest) {
-        case "auto":
+        case 'auto':
           setNextUploadState('auto');
-          if (uploadState !== 'auto' && files.length) {setChanging(true)}
-          else if (!files.length && uploadState !== 'auto') {setUploadState('auto')};
+          if (uploadState !== 'auto' && files.length) {
+            setChanging(true);
+          } else if (!files.length && uploadState !== 'auto') {
+            setUploadState('auto');
+          }
           break;
-        case "manual":
+        case 'manual':
           sliderWidth.value = sliderOptions.manual.width;
           sliderX.value = sliderOptions.manual.x;
-          if (uploadState !== 'manual' && files.length) {setChanging(true)}
-          else if (!files.length && uploadState !== 'manual') {setUploadState('manual')};
+          if (uploadState !== 'manual' && files.length) {
+            setChanging(true);
+          } else if (!files.length && uploadState !== 'manual') {
+            setUploadState('manual');
+          }
           break;
-        case "camera":
+        case 'camera':
           sliderWidth.value = sliderOptions.camera.width;
           sliderX.value = sliderOptions.camera.x;
           setNextUploadState('camera');
-          if (uploadState !== 'camera' && files.length) {setChanging(true)}
-          else if (!files.length && uploadState !== 'camera') {setUploadState('camera')};
+          if (uploadState !== 'camera' && files.length) {
+            setChanging(true);
+          } else if (!files.length && uploadState !== 'camera') {
+            setUploadState('camera');
+          }
           stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ?
             setCameraState('ar')
           : setCameraState('pam');
           break;
       }
-    }, 1000)
+    }, 1000);
     setInitialSlideTouch(null);
     setSlideTouch(null);
-  }
+  };
 
   useEffect(() => {
     if (!uploadState.length) {
@@ -219,9 +236,8 @@ const Upload = () => {
 
   useEffect(() => {
     setClearing(false);
-    setChanging(false)
+    setChanging(false);
   }, [uploadState, uploadProjectID]);
-
 
   const dirs = [
     { label: 'North', value: 'N' },
@@ -1042,10 +1058,10 @@ const Upload = () => {
         projectID: projectID,
       }),
     });
-    await getStations()
-    setCreatingStation(false)
-    setNewStationName("")
-  }
+    await getStations();
+    setCreatingStation(false);
+    setNewStationName('');
+  };
 
   const autoPage = (
     <View style={{ ...gridArea(844, 9, [180, 0, 844, 9]) }}>
@@ -1227,7 +1243,9 @@ const Upload = () => {
                 </View>
               );
             })}
-            {files.length ? <View style={{height: getPixelsFromRow(108)}}></View> : null}
+            {files.length ?
+              <View style={{ height: getPixelsFromRow(108) }}></View>
+            : null}
           </Pressable>
         </ScrollView>
       </View>
@@ -1349,10 +1367,10 @@ const Upload = () => {
   );
 
   const turnPage = (
-    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.7)' }}> 
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.7)' }}>
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center' }}>
-        <View style={{backgroundColor: '#1e1e1e', borderRadius: 7, paddingVertical: 16, paddingHorizontal: 24}}>
-          <Text style={{fontSize: 13, color: '#f1f1f1', fontFamily: 'Poppins-Medium'}}>
+        <View style={{ backgroundColor: '#1e1e1e', borderRadius: 7, paddingVertical: 16, paddingHorizontal: 24 }}>
+          <Text style={{ fontSize: 13, color: '#f1f1f1', fontFamily: 'Poppins-Medium' }}>
             Please turn your phone to landscape mode.
           </Text>
         </View>
@@ -1374,17 +1392,17 @@ const Upload = () => {
               : null;
           case 'pam':
             return (
-                <GuidedCamera
-                  setUploadState={setUploadState}
-                  setCameraState={setCameraState}
-                  upload={handleManualUpload}
-                  capturedImage={files}
-                  setCapturedImage={setFiles}
-                  parse={parseManualPic}
-                  location={location}
-                  dir={getDeviceDirection()}
-                  orientation={getDeviceDirection(true)}
-                />
+              <GuidedCamera
+                setUploadState={setUploadState}
+                setCameraState={setCameraState}
+                upload={handleManualUpload}
+                capturedImage={files}
+                setCapturedImage={setFiles}
+                parse={parseManualPic}
+                location={location}
+                dir={getDeviceDirection()}
+                orientation={getDeviceDirection(true)}
+              />
             );
         }
     }
@@ -1427,39 +1445,68 @@ const Upload = () => {
                   </Text>
                 </View>
                 <View
-                  onTouchStart={(e) => setInitialSlideTouch(e.nativeEvent.locationX)} 
-                  onTouchMove={(e) => setSlideTouch(e.nativeEvent.locationX)} 
-                  onTouchEnd={(e) => {handleSlideEnd(e)}} 
-                  style={{ height: 100, width: deviceWidth * .92, position: 'absolute', zIndex: 100000, top: 110, left: 0 }}
-                >
-                </View>
-                <View 
+                  onTouchStart={(e) => setInitialSlideTouch(e.nativeEvent.locationX)}
+                  onTouchMove={(e) => setSlideTouch(e.nativeEvent.locationX)}
+                  onTouchEnd={(e) => {
+                    handleSlideEnd(e);
+                  }}
+                  style={{
+                    height: 100,
+                    width: deviceWidth * 0.92,
+                    position: 'absolute',
+                    zIndex: 100000,
+                    top: 110,
+                    left: 0,
+                  }}
+                ></View>
+                <View
                   style={{ flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24, position: 'relative' }}
                 >
-                  <Animated.View style={[sliderOptions.auto && {height: sliderOptions.auto.height, width: 100, position: 'absolute', top: 0, backgroundColor: "red"}, animatedSliderStyles]}></Animated.View>
+                  <Animated.View
+                    style={[
+                      sliderOptions.auto && {
+                        height: sliderOptions.auto.height,
+                        width: 100,
+                        position: 'absolute',
+                        top: 0,
+                        backgroundColor: 'red',
+                      },
+                      animatedSliderStyles,
+                    ]}
+                  ></Animated.View>
                   <TouchableOpacity
-                    onLayout={(e) => {findSliderOptionLayout(e.nativeEvent.layout, 'camera')}}
+                    onLayout={(e) => {
+                      findSliderOptionLayout(e.nativeEvent.layout, 'camera');
+                    }}
                     onPress={() => {
                       setNextUploadState('camera');
-                      if (uploadState !== 'camera' && files.length) {setChanging(true)}
-                      else if (!files.length && uploadState !== 'camera') {setUploadState('camera')};
+                      if (uploadState !== 'camera' && files.length) {
+                        setChanging(true);
+                      } else if (!files.length && uploadState !== 'camera') {
+                        setUploadState('camera');
+                      }
                       stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ?
                         setCameraState('ar')
                       : setCameraState('pam');
                     }}
                   >
-                    <View  style={uploadState === 'camera' ? styles.uploadChoiceLine : null}>
+                    <View style={uploadState === 'camera' ? styles.uploadChoiceLine : null}>
                       <Text style={uploadState === 'camera' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
                         Camera
                       </Text>
                     </View>
                   </TouchableOpacity>
                   <TouchableOpacity
-                    onLayout={(e) => {findSliderOptionLayout(e.nativeEvent.layout, 'auto')}}  
+                    onLayout={(e) => {
+                      findSliderOptionLayout(e.nativeEvent.layout, 'auto');
+                    }}
                     onPress={() => {
                       setNextUploadState('auto');
-                      if (uploadState !== 'auto' && files.length) {setChanging(true)}
-                      else if (!files.length && uploadState !== 'auto') {setUploadState('auto')};
+                      if (uploadState !== 'auto' && files.length) {
+                        setChanging(true);
+                      } else if (!files.length && uploadState !== 'auto') {
+                        setUploadState('auto');
+                      }
                     }}
                   >
                     <View style={uploadState === 'auto' ? styles.uploadChoiceLine : null}>
@@ -1469,11 +1516,16 @@ const Upload = () => {
                     </View>
                   </TouchableOpacity>
                   <TouchableOpacity
-                    onLayout={(e) => {findSliderOptionLayout(e.nativeEvent.layout, 'manual')}}
+                    onLayout={(e) => {
+                      findSliderOptionLayout(e.nativeEvent.layout, 'manual');
+                    }}
                     onPress={() => {
                       setNextUploadState('manual');
-                      if (uploadState !== 'manual' && files.length) {setChanging(true)}
-                      else if (!files.length && uploadState !== 'manual') {setUploadState('manual')};
+                      if (uploadState !== 'manual' && files.length) {
+                        setChanging(true);
+                      } else if (!files.length && uploadState !== 'manual') {
+                        setUploadState('manual');
+                      }
                     }}
                   >
                     <View style={uploadState === 'manual' ? styles.uploadChoiceLine : null}>
@@ -1484,7 +1536,7 @@ const Upload = () => {
                   </TouchableOpacity>
                 </View>
               </View>
-              {changing &&
+              {changing && (
                 <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)' }}>
                   <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center' }}>
                     <View
@@ -1499,7 +1551,8 @@ const Upload = () => {
                     >
                       <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Restart</Text>
                       <Text style={{ fontSize: 13, fontFamily: 'Poppins-Regular', color: '#ededed', marginTop: 16 }}>
-                      Are you sure you want to restart? This action is irreversible and will clear all of your currently uploaded photos and restart your progress.
+                        Are you sure you want to restart? This action is irreversible and will clear all of your
+                        currently uploaded photos and restart your progress.
                       </Text>
                       <View
                         style={{
@@ -1512,7 +1565,7 @@ const Upload = () => {
                         <TouchableOpacity
                           onPress={() => {
                             setChanging(false);
-                            setNextUploadState("")
+                            setNextUploadState('');
                           }}
                           style={{
                             width: deviceWidth / 2 - 40,
@@ -1561,7 +1614,7 @@ const Upload = () => {
                     </View>
                   </View>
                 </View>
-              }
+              )}
               {clearing ?
                 <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)' }}>
                   <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center' }}>
@@ -1717,56 +1770,55 @@ const Upload = () => {
           }
         </>
       : <>{renderPage()}</>}
-      {creatingStation ? 
-      <>
-        <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.9)' }}></View>
-        <View style={{ ...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp }}>
-          <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
-              <TouchableOpacity onPress={() => setCreatingStation(false)}>
-                <EcoBackArrow />
-              </TouchableOpacity>
-              <View style={{ marginLeft: 20 }}>
-                <Text style={{ ...styles.header }}>New Photo Station</Text>
-              </View>
-            </View>
-            <View style={{}}>
-              <View style={{ marginTop: 36 }}>
-                {/* <span className='col-item-aaName'>AA1</span> */}
-                <Text style={{...styles.directionText}}>
-                  Photo Station Name*
-                </Text>
-                <TextInput
-                  placeholder={`Photo Station Name`}
-                  value={newStationName}
-                  onChangeText={setNewStationName}
-                  style={{ ...styles.inputBox, ...styles.inputText }}
-                  placeholderTextColor={styles.placeholderInputText.color}
-                  placeholderStyle={styles.placeholderInputText.fontFamily}
-                />
-              </View>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
-                <TouchableOpacity
-                  style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
-                  onPress={() => {
-                    setCreatingStation(false);
-                  }}
-                >
-                  <Text style={{ ...styles.buttonText }}>Cancel</Text>
+      {creatingStation ?
+        <>
+          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.9)' }}></View>
+          <View style={{ ...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp }}>
+            <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
+                <TouchableOpacity onPress={() => setCreatingStation(false)}>
+                  <EcoBackArrow />
                 </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => {
-                    handleCreateStation();
-                  }}
-                  style={{ ...styles.createButton, width: deviceWidth / 2 - 24 }}
-                >
-                  <Text style={{ ...styles.buttonText }}>Create</Text>
-                </TouchableOpacity>
+                <View style={{ marginLeft: 20 }}>
+                  <Text style={{ ...styles.header }}>New Photo Station</Text>
+                </View>
+              </View>
+              <View style={{}}>
+                <View style={{ marginTop: 36 }}>
+                  {/* <span className='col-item-aaName'>AA1</span> */}
+                  <Text style={{ ...styles.directionText }}>Photo Station Name*</Text>
+                  <TextInput
+                    placeholder={`Photo Station Name`}
+                    value={newStationName}
+                    onChangeText={setNewStationName}
+                    style={{ ...styles.inputBox, ...styles.inputText }}
+                    placeholderTextColor={styles.placeholderInputText.color}
+                    placeholderStyle={styles.placeholderInputText.fontFamily}
+                  />
+                </View>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
+                  <TouchableOpacity
+                    style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
+                    onPress={() => {
+                      setCreatingStation(false);
+                    }}
+                  >
+                    <Text style={{ ...styles.buttonText }}>Cancel</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => {
+                      handleCreateStation();
+                    }}
+                    style={{ ...styles.createButton, width: deviceWidth / 2 - 24 }}
+                  >
+                    <Text style={{ ...styles.buttonText }}>Create</Text>
+                  </TouchableOpacity>
+                </View>
               </View>
             </View>
           </View>
-        </View>
-      </> : null}
+        </>
+      : null}
     </>
   );
 };
@@ -1865,8 +1917,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#ededed',
   },
-
-
 
   header: {
     color: '#f1f1f1',

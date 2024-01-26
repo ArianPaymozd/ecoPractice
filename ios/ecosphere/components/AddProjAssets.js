@@ -91,7 +91,9 @@ const AddProjAssets = (props) => {
             <EcoBack />
           </TouchableOpacity>
           <View style={{ marginLeft: 20 }}>
-            <Text style={{ ...styles.header }}>New Asset - {app.length >= 4 ? app.slice(0, 3) + app.charAt(3).toUpperCase() + app.slice(4) : app}</Text>
+            <Text style={{ ...styles.header }}>
+              New Asset - {app.length >= 4 ? app.slice(0, 3) + app.charAt(3).toUpperCase() + app.slice(4) : app}
+            </Text>
           </View>
         </View>
         <View style={{}}>

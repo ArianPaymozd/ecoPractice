@@ -42,7 +42,6 @@ import EcoDropDownArrow from '../assets/icons/EcoDropDownArrow.svg';
 import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
 import EcoClearAll from '../../assets/EcoClearAll.svg';
 
-
 const CreatePage = () => {
   const {
     setProjects,
@@ -61,9 +60,9 @@ const CreatePage = () => {
     folders,
     filteredAAs,
     filteredStations,
-    listView, 
+    listView,
     setListView,
-    setShowMainNav
+    setShowMainNav,
   } = useGlobalState();
 
   const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState } = useUniversalState();
@@ -203,7 +202,7 @@ const CreatePage = () => {
         newNumber,
         selectedFolder
       );
-        closePage();
+      closePage();
       setPopupMsgState({ message: `${newName} has been created.`, success: true });
       setClearPopupState(true);
     } catch (err) {
@@ -471,236 +470,245 @@ const CreatePage = () => {
   }, [listView, JSON.stringify(expantionMap), JSON.stringify(sortedProjects)]);
 
   const getPixelsFromRow = (rows) => {
-    const oneRow = deviceHeight / 844
-    return Math.round(oneRow * rows)
-  }
+    const oneRow = deviceHeight / 844;
+    return Math.round(oneRow * rows);
+  };
 
   return (
     <>
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, backgroundColor: 'rgba(0, 0, 0, 0.83)' }}
-    >     
-      <View style={{ ...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'center' }}>
-        <View>
-          {!creatingFolder && !selectedApp && !selectedProjectID.length ?
-            <>
-              {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
-              <TouchableOpacity onPress={() => setSelectingAsset(true)}>
-                <View style={{ height: 37, flexDirection: 'row', marginBottom: 19 }}>
-                  <View style={{ width: 52, alignItems: 'center' }}>
-                    <View style={{ width: 37, height: '100%', ...styles.closeCreatePageBtn }}>
-                      <EcoNewAsset height={20} />
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, backgroundColor: 'rgba(0, 0, 0, 0.83)' }}
+      >
+        <View style={{ ...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'center' }}>
+          <View>
+            {!creatingFolder && !selectedApp && !selectedProjectID.length ?
+              <>
+                {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
+                <TouchableOpacity onPress={() => setSelectingAsset(true)}>
+                  <View style={{ height: 37, flexDirection: 'row', marginBottom: 19 }}>
+                    <View style={{ width: 52, alignItems: 'center' }}>
+                      <View style={{ width: 37, height: '100%', ...styles.closeCreatePageBtn }}>
+                        <EcoNewAsset height={20} />
+                      </View>
+                    </View>
+                    <View style={styles.createPageOption}>
+                      <Text style={{ ...styles.caption }}>New Asset</Text>
                     </View>
                   </View>
-                  <View style={styles.createPageOption}>
-                    <Text style={{ ...styles.caption }}>New Asset</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-              {/* <Button title="New Folder" onPress={() => setCreatingFolder(true)} /> */}
-              <TouchableOpacity onPress={() => setCreatingFolder(true)}>
-                <View style={{ height: 37, flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
-                  <View style={{ width: 52, alignItems: 'center' }}>
-                    <View style={{ width: 37, height: '100%', ...styles.closeCreatePageBtn }}>
-                      <EcoNewFolder />
+                </TouchableOpacity>
+                {/* <Button title="New Folder" onPress={() => setCreatingFolder(true)} /> */}
+                <TouchableOpacity onPress={() => setCreatingFolder(true)}>
+                  <View style={{ height: 37, flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+                    <View style={{ width: 52, alignItems: 'center' }}>
+                      <View style={{ width: 37, height: '100%', ...styles.closeCreatePageBtn }}>
+                        <EcoNewFolder />
+                      </View>
+                    </View>
+                    <View style={styles.createPageOption}>
+                      <Text style={{ ...styles.caption }}>New Folder</Text>
                     </View>
                   </View>
-                  <View style={styles.createPageOption}>
-                    <Text style={{ ...styles.caption }}>New Folder</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-              {/* <Button title="New Project" onPress={() => setShowAddAssetState("ecosphere")} /> */}
-              <TouchableOpacity onPress={() => setShowAddAssetState('ecosphere')}>
-                <View style={{ height: 52, flexDirection: 'row', alignItems: 'center', marginBottom: 19 }}>
-                  <View style={{}}>
-                    <View style={{ width: 52, height: '100%', ...styles.closeCreatePageBtn }}>
-                      <EcoNewProject />
+                </TouchableOpacity>
+                {/* <Button title="New Project" onPress={() => setShowAddAssetState("ecosphere")} /> */}
+                <TouchableOpacity onPress={() => setShowAddAssetState('ecosphere')}>
+                  <View style={{ height: 52, flexDirection: 'row', alignItems: 'center', marginBottom: 19 }}>
+                    <View style={{}}>
+                      <View style={{ width: 52, height: '100%', ...styles.closeCreatePageBtn }}>
+                        <EcoNewProject />
+                      </View>
+                    </View>
+                    <View style={styles.createPageOption}>
+                      <Text style={{ ...styles.caption }}>New Project</Text>
                     </View>
                   </View>
-                  <View style={styles.createPageOption}>
-                    <Text style={{ ...styles.caption }}>New Project</Text>
+                </TouchableOpacity>
+                {/* <Button title="Close" onPress={() => setShowCreatePage(false)} /> */}
+                <TouchableOpacity onPress={() => closePage()}>
+                  {/* <Text style={{color: "white", fontSize: 20, height: 54}}>x</Text> */}
+                  <View style={{ height: 58, flexDirection: 'row', justifyContent: 'center' }}>
+                    <View style={{ width: 58, height: '100%', ...styles.closeCreatePageBtn }}>
+                      <EcoCloseX />
+                    </View>
                   </View>
-                </View>
-              </TouchableOpacity>
-              {/* <Button title="Close" onPress={() => setShowCreatePage(false)} /> */}
-              <TouchableOpacity onPress={() => closePage()}>
-                {/* <Text style={{color: "white", fontSize: 20, height: 54}}>x</Text> */}
-                <View style={{ height: 58, flexDirection: 'row', justifyContent: 'center' }}>
-                  <View style={{ width: 58, height: '100%', ...styles.closeCreatePageBtn }}>
-                    <EcoCloseX />
-                  </View>
-                </View>
-              </TouchableOpacity>
-            </>
-          : null}
+                </TouchableOpacity>
+              </>
+            : null}
+          </View>
         </View>
-      </View>
-      {(showAddAssetState === '') & creatingFolder ?
-        <View style={{ ...gridArea(844, 9, [521, 0, 844, 9]), ...styles.slideUp }}>
-          <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
-              <TouchableOpacity
-                onPress={() => {
-                  closePage();
-                }}
-              >
-                <EcoCloseX />
-              </TouchableOpacity>
-              <View style={{ marginLeft: 20 }}>
-                <Text style={{ ...styles.header }}>New Folder</Text>
+        {(showAddAssetState === '') & creatingFolder ?
+          <View style={{ ...gridArea(844, 9, [521, 0, 844, 9]), ...styles.slideUp }}>
+            <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
+                <TouchableOpacity
+                  onPress={() => {
+                    closePage();
+                  }}
+                >
+                  <EcoCloseX />
+                </TouchableOpacity>
+                <View style={{ marginLeft: 20 }}>
+                  <Text style={{ ...styles.header }}>New Folder</Text>
+                </View>
+              </View>
+              <View style={{ marginTop: 36 }}>
+                <Text style={{ ...styles.inputText }}>Folder Name *</Text>
+                <View style={{ marginTop: 12 }}>
+                  <TextInput
+                    placeholder='Folder Name'
+                    style={{
+                      ...styles.inputBox,
+                      ...styles.inputText,
+                      borderColor: folderError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                    }}
+                    value={newFolder}
+                    onChangeText={setNewFolder}
+                    placeholderTextColor={styles.placeholderInputText.color}
+                    placeholderStyle={styles.placeholderInputText.fontFamily}
+                  />
+                </View>
+                <View style={{ flexDirection: 'row', marginTop: 8, height: 16, flexWrap: 'wrap' }}>
+                  {folderError.length ?
+                    <>
+                      <EcoWarning />
+                      <Text style={{ ...styles.errorText, marginLeft: 8, width: '93%' }}>{folderError}</Text>
+                    </>
+                  : null}
+                </View>
+              </View>
+
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 44 }}>
+                <TouchableOpacity
+                  style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
+                  onPress={() => {
+                    setCreatingFolder(false);
+                    setFolderError('');
+                  }}
+                >
+                  <Text style={{ ...styles.buttonText }}>Back</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={{ ...styles.createButton, width: deviceWidth / 2 - 24 }}
+                  onPress={() => handleCreateFolder()}
+                >
+                  <Text style={{ ...styles.buttonText }}>Create Folder</Text>
+                </TouchableOpacity>
               </View>
             </View>
-            <View style={{ marginTop: 36 }}>
-              <Text style={{ ...styles.inputText }}>Folder Name *</Text>
-              <View style={{ marginTop: 12 }}>
-                <TextInput
-                  placeholder='Folder Name'
-                  style={{
-                    ...styles.inputBox,
-                    ...styles.inputText,
-                    borderColor: folderError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+          </View>
+        : null}
+
+        {showAddAssetState === 'ecosphere' ?
+          <View style={{ ...gridArea(844, 9, [125, 0, 844, 9]), ...styles.slideUp }}>
+            <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
+                <TouchableOpacity
+                  onPress={() => {
+                    closePage();
                   }}
-                  value={newFolder}
-                  onChangeText={setNewFolder}
-                  placeholderTextColor={styles.placeholderInputText.color}
-                  placeholderStyle={styles.placeholderInputText.fontFamily}
-                />
+                >
+                  <EcoCloseX />
+                </TouchableOpacity>
+                <View style={{ marginLeft: 20 }}>
+                  <Text style={{ ...styles.header }}>New Project</Text>
+                </View>
+              </View>
+              <View style={{ marginTop: 36 }}>
+                <Text style={{ ...styles.inputText }}>Project Name *</Text>
+                <View style={{ marginTop: 12 }}>
+                  <TextInput
+                    placeholder='Project Name'
+                    style={{
+                      ...styles.inputBox,
+                      ...styles.inputText,
+                      borderColor: newProjNameError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                    }}
+                    value={newName}
+                    onChangeText={setNewName}
+                    placeholderTextColor={styles.placeholderInputText.color}
+                    placeholderStyle={styles.placeholderInputText.fontFamily}
+                  />
+                </View>
               </View>
               <View style={{ flexDirection: 'row', marginTop: 8, height: 16, flexWrap: 'wrap' }}>
-                {folderError.length ?
+                {newProjNameError.length ?
                   <>
                     <EcoWarning />
-                    <Text style={{ ...styles.errorText, marginLeft: 8, width: '93%' }}>{folderError}</Text>
+                    <Text style={{ ...styles.errorText, marginLeft: 8, width: '93%' }}>{newProjNameError}</Text>
                   </>
                 : null}
               </View>
-            </View>
-
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 44 }}>
-              <TouchableOpacity
-                style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
-                onPress={() => {
-                  setCreatingFolder(false);
-                  setFolderError('');
-                }}
-              >
-                <Text style={{ ...styles.buttonText }}>Back</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={{ ...styles.createButton, width: deviceWidth / 2 - 24 }}
-                onPress={() => handleCreateFolder()}
-              >
-                <Text style={{ ...styles.buttonText }}>Create Folder</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
-      : null}
-
-      {showAddAssetState === 'ecosphere' ?
-        <View style={{ ...gridArea(844, 9, [125, 0, 844, 9]), ...styles.slideUp }}>
-          <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
-              <TouchableOpacity
-                onPress={() => {
-                  closePage();
-                }}
-              >
-                <EcoCloseX />
-              </TouchableOpacity>
-              <View style={{ marginLeft: 20 }}>
-                <Text style={{ ...styles.header }}>New Project</Text>
+              <View style={{ marginTop: 24 }}>
+                <Text style={{ ...styles.inputText }}>Client Name *</Text>
+                <View style={{ marginTop: 12 }}>
+                  <TextInput
+                    placeholder='Client Name'
+                    style={{
+                      ...styles.inputBox,
+                      ...styles.inputText,
+                      borderColor: newClientError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                    }}
+                    value={newClient}
+                    onChangeText={setNewClient}
+                    placeholderTextColor={styles.placeholderInputText.color}
+                    placeholderStyle={styles.placeholderInputText.fontFamily}
+                  />
+                </View>
               </View>
-            </View>
-            <View style={{ marginTop: 36 }}>
-              <Text style={{ ...styles.inputText }}>Project Name *</Text>
-              <View style={{ marginTop: 12 }}>
-                <TextInput
-                  placeholder='Project Name'
-                  style={{ 
-                    ...styles.inputBox, 
-                    ...styles.inputText,
-                    borderColor: newProjNameError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
-                  }}
-                  value={newName}
-                  onChangeText={setNewName}
-                  placeholderTextColor={styles.placeholderInputText.color}
-                  placeholderStyle={styles.placeholderInputText.fontFamily}
-                />
+              <View style={{ flexDirection: 'row', marginTop: 8, height: 16, flexWrap: 'wrap' }}>
+                {newClientError.length ?
+                  <>
+                    <EcoWarning />
+                    <Text style={{ ...styles.errorText, marginLeft: 8, width: '93%' }}>{newClientError}</Text>
+                  </>
+                : null}
               </View>
-            </View>
-            <View style={{ flexDirection: 'row', marginTop: 8, height: 16, flexWrap: 'wrap'  }}>
-              {newProjNameError.length ?
-                <>
-                  <EcoWarning />
-                  <Text style={{ ...styles.errorText, marginLeft: 8, width: '93%' }}>{newProjNameError}</Text>
-                </>
-              : null}
-            </View>
-            <View style={{ marginTop: 24 }}>
-              <Text style={{ ...styles.inputText }}>Client Name *</Text>
-              <View style={{ marginTop: 12 }}>
-                <TextInput
-                  placeholder='Client Name'
-                  style={{ 
-                    ...styles.inputBox, 
-                    ...styles.inputText, 
-                    borderColor: newClientError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
-                  }}
-                  value={newClient}
-                  onChangeText={setNewClient}
-                  placeholderTextColor={styles.placeholderInputText.color}
-                  placeholderStyle={styles.placeholderInputText.fontFamily}
-                />
+              <View style={{ marginTop: 24 }}>
+                <Text style={{ ...styles.inputText }}>Project Number *</Text>
+                <View style={{ marginTop: 12 }}>
+                  <TextInput
+                    placeholder='Project Number'
+                    keyboardType='number-pad'
+                    style={{
+                      ...styles.inputBox,
+                      ...styles.inputText,
+                      borderColor: newProjNumError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                    }}
+                    value={newNumber}
+                    onChangeText={setNewNumber}
+                    placeholderTextColor={styles.placeholderInputText.color}
+                    placeholderStyle={styles.placeholderInputText.fontFamily}
+                  />
+                </View>
               </View>
-            </View>
-            <View style={{ flexDirection: 'row', marginTop: 8, height: 16, flexWrap: 'wrap'  }}>
-              {newClientError.length ?
-                <>
-                  <EcoWarning />
-                  <Text style={{ ...styles.errorText, marginLeft: 8, width: '93%' }}>{newClientError}</Text>
-                </>
-              : null}
-            </View>
-            <View style={{ marginTop: 24 }}>
-              <Text style={{ ...styles.inputText }}>Project Number *</Text>
-              <View style={{ marginTop: 12 }}>
-                <TextInput
-                  placeholder='Project Number'
-                  keyboardType = 'number-pad'
-                  style={{ 
-                    ...styles.inputBox, 
-                    ...styles.inputText, 
-                    borderColor: newProjNumError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
-                  }}
-                  value={newNumber}
-                  onChangeText={setNewNumber}
-                  placeholderTextColor={styles.placeholderInputText.color}
-                  placeholderStyle={styles.placeholderInputText.fontFamily}
-                />
+              <View style={{ flexDirection: 'row', marginTop: 8, height: 16, flexWrap: 'wrap' }}>
+                {newProjNumError.length ?
+                  <>
+                    <EcoWarning />
+                    <Text style={{ ...styles.errorText, marginLeft: 8, width: '93%' }}>{newProjNumError}</Text>
+                  </>
+                : null}
               </View>
-            </View>
-            <View style={{ flexDirection: 'row', marginTop: 8, height: 16, flexWrap: 'wrap'  }}>
-              {newProjNumError.length ?
-                <>
-                  <EcoWarning />
-                  <Text style={{ ...styles.errorText, marginLeft: 8, width: '93%' }}>{newProjNumError}</Text>
-                </>
-              : null}
-            </View>
-            <View style={{ marginTop: 24 }}>
-              <Text style={{ ...styles.inputText }}>Folder Location (Optional)</Text>
-              <View style={{ marginTop: 12 }}>
-                <TouchableOpacity 
-                  style={{ ...styles.inputBox, ...styles.inputText, height: 54, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
-                  onPress={() => setChooseFolderDropdown(true)}
-                >
-                  <Text style={{ ...styles.inputText }}>{ selectedFolder.length ? selectedFolder : 'Choose folder' }</Text>
-                  <EcoDropDownArrow style={{marginRight: 16}} />
-                </TouchableOpacity>
-                {/* <DropDownPicker
+              <View style={{ marginTop: 24 }}>
+                <Text style={{ ...styles.inputText }}>Folder Location (Optional)</Text>
+                <View style={{ marginTop: 12 }}>
+                  <TouchableOpacity
+                    style={{
+                      ...styles.inputBox,
+                      ...styles.inputText,
+                      height: 54,
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                    }}
+                    onPress={() => setChooseFolderDropdown(true)}
+                  >
+                    <Text style={{ ...styles.inputText }}>
+                      {selectedFolder.length ? selectedFolder : 'Choose folder'}
+                    </Text>
+                    <EcoDropDownArrow style={{ marginRight: 16 }} />
+                  </TouchableOpacity>
+                  {/* <DropDownPicker
                   style={{ ...styles.inputBox, ...styles.inputText }}
                   placeholder='Select a folder'
                   textStyle={{ ...styles.dropdownFont }}
@@ -714,183 +722,192 @@ const CreatePage = () => {
                   onSelectItem={(item) => setSelectedFolder(item.value)}
                   theme='DARK'
                 /> */}
+                </View>
+              </View>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
+                <TouchableOpacity
+                  style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
+                  onPress={() => {
+                    setShowAddAssetState('');
+                    setSelectedFolder('');
+                  }}
+                >
+                  <Text style={{ ...styles.buttonText }}>Back</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={{ ...styles.createButton, width: deviceWidth / 2 - 24 }}
+                  onPress={() => handleProjectCreation()}
+                >
+                  <Text style={{ ...styles.buttonText }}>Create Project</Text>
+                </TouchableOpacity>
               </View>
             </View>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
-              <TouchableOpacity
-                style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
-                onPress={() => {setShowAddAssetState(''); setSelectedFolder('')}}
-              >
-                <Text style={{ ...styles.buttonText }}>Back</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={{ ...styles.createButton, width: deviceWidth / 2 - 24  }} onPress={() => handleProjectCreation()}>
-                <Text style={{ ...styles.buttonText }}>Create Project</Text>
-              </TouchableOpacity>
-            </View>
           </View>
-        </View>
-      : null}
+        : null}
 
-      {chooseFolderDropdown ?
-        <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), ...styles.slideUp }}>
-          <Picker
-            selected={selectedFolder}
-            set={setSelectedFolder}
-            items={folders.map((folder) => {
-              return { label: folder, value: folder };
-            })}
-            toggler={setChooseFolderDropdown}
-            name='Change Photo Station'
-          />
-        </View>
-      : null}
-
-      
-
-      {selectedProjectID && selectingAsset && !showAddAssetState.length ?
-        <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 32, marginLeft: '4%' }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <TouchableOpacity
-                onPress={() => {
-                  setSelectedProjectID('');
-                }}
-              >
-                <EcoBack />
-              </TouchableOpacity>
-              <Text style={{ ...styles.header, marginLeft: 20 }}>Select an app</Text>
-            </View>
-          </View>
-
-          <Text style={{ ...styles.subtitle, marginTop: 8, marginLeft: 33 + deviceWidth * 0.04 }}>
-            Select an app to add an asset to.
-          </Text>
-          <View
-            style={{ ...gridArea(844, 9, [130, 1, 240, 8]), flexDirection: 'row', justifyContent: 'space-between' }}
-          >
-            <AppPageItem
-              showArrow={false}
-              showPlus={false}
-              app='ecoscan'
-              appName='ecoScan'
-              assetObj={filteredAAs}
-              appColor='#A9C7E1'
-            />
-            <AppPageItem
-              showArrow={false}
-              showPlus={false}
-              app='ecosnap'
-              appName='ecoSnap'
-              assetObj={filteredStations}
-              appColor='#BFACE4'
+        {chooseFolderDropdown ?
+          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), ...styles.slideUp }}>
+            <Picker
+              selected={selectedFolder}
+              set={setSelectedFolder}
+              items={folders.map((folder) => {
+                return { label: folder, value: folder };
+              })}
+              toggler={setChooseFolderDropdown}
+              name='Change Photo Station'
             />
           </View>
-          <View
-            style={{
-              ...gridArea(844, 9, [250, 1, 473, 8]),
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginTop: 24,
-            }}
-          >
-            <AppPageItem
-              showArrow={false}
-              showPlus={false}
-              app='ecodocs'
-              appName='ecoDocs'
-              assetObj={filteredAAs}
-              appColor='#DCC38C'
-            />
-          </View>
+        : null}
 
-          <LinearGradient
-            start={[0, 0]}
-            end={[0, 1]}
-            colors={['transparent', '#222222']}
-            style={{ ...gridArea(844, 9, [732, 0, 844, 9]) }}
-          >
-            <View
-              style={{
-                flexDirection: 'row',
-                ...gridArea(844, 9, [0, 1, 844, 8]),
-                paddingTop: 24,
-                paddingBottom: 36,
-              }}
-            >
-              <TouchableOpacity
-                style={{
-                  ...styles.closeButton,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: deviceWidth - 32,
-                }}
-                onPress={() => {
-                  closePage();
-                }}
-              >
-                <Text style={{ ...styles.buttonText }}>Cancel</Text>
-              </TouchableOpacity>
-            </View>
-          </LinearGradient>
-        </View>
-      : null}
-      {selectedProjectID.length && showAddAssetState.length ?
-        <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
-          {showAddAssetState === 'ecosnap' ?
-            <AddProjAssets app='ecosnap' toggleHandler={closePage} projectID={selectedProjectID} />
-          : null}
-
-          {showAddAssetState === 'ecoscan' ?
-            <AddProjAssets app='ecoscan' toggleHandler={closePage} projectID={selectedProjectID} />
-          : null}
-        </View>
-      : null}
-    </KeyboardAvoidingView>
-    {!selectedProjectID.length && selectingAsset ?
-        <View style={[searching ? {...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e', zIndex: 200} : { ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 200 }]}>
-          <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-          {!searching ? <><View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 32 }}>
+        {selectedProjectID && selectingAsset && !showAddAssetState.length ?
+          <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 32, marginLeft: '4%' }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <TouchableOpacity
                   onPress={() => {
-                    setSelectingAsset(false);
+                    setSelectedProjectID('');
                   }}
                 >
                   <EcoBack />
                 </TouchableOpacity>
-
-                <Text style={{ ...styles.header, marginLeft: 20 }}>New Asset</Text>
-              </View>
-
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                {true ?
-                  <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
-                    {!listView ?
-                      <EcoRow />
-                    : <EcoGrid />}
-                  </TouchableOpacity>
-                : null}
-
-                <TouchableOpacity
-                  style={{ marginLeft: 20 }}
-                  onPress={() => {
-                    setFiltered([]);
-                    setProjectSearch('');
-                    setSearching(true);
-                  }}
-                >
-                  <EcoSearch />
-                </TouchableOpacity>
+                <Text style={{ ...styles.header, marginLeft: 20 }}>Select an app</Text>
               </View>
             </View>
 
-            <Text style={{ ...styles.subtitle, marginTop: 8, marginLeft: 33 }}>
-              Select a project to add an asset to.
+            <Text style={{ ...styles.subtitle, marginTop: 8, marginLeft: 33 + deviceWidth * 0.04 }}>
+              Select an app to add an asset to.
             </Text>
+            <View
+              style={{ ...gridArea(844, 9, [130, 1, 240, 8]), flexDirection: 'row', justifyContent: 'space-between' }}
+            >
+              <AppPageItem
+                showArrow={false}
+                showPlus={false}
+                app='ecoscan'
+                appName='ecoScan'
+                assetObj={filteredAAs}
+                appColor='#A9C7E1'
+              />
+              <AppPageItem
+                showArrow={false}
+                showPlus={false}
+                app='ecosnap'
+                appName='ecoSnap'
+                assetObj={filteredStations}
+                appColor='#BFACE4'
+              />
+            </View>
+            <View
+              style={{
+                ...gridArea(844, 9, [250, 1, 473, 8]),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginTop: 24,
+              }}
+            >
+              <AppPageItem
+                showArrow={false}
+                showPlus={false}
+                app='ecodocs'
+                appName='ecoDocs'
+                assetObj={filteredAAs}
+                appColor='#DCC38C'
+              />
+            </View>
 
-            
-              
-      
+            <LinearGradient
+              start={[0, 0]}
+              end={[0, 1]}
+              colors={['transparent', '#222222']}
+              style={{ ...gridArea(844, 9, [732, 0, 844, 9]) }}
+            >
+              <View
+                style={{
+                  flexDirection: 'row',
+                  ...gridArea(844, 9, [0, 1, 844, 8]),
+                  paddingTop: 24,
+                  paddingBottom: 36,
+                }}
+              >
+                <TouchableOpacity
+                  style={{
+                    ...styles.closeButton,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: deviceWidth - 32,
+                  }}
+                  onPress={() => {
+                    closePage();
+                  }}
+                >
+                  <Text style={{ ...styles.buttonText }}>Cancel</Text>
+                </TouchableOpacity>
+              </View>
+            </LinearGradient>
+          </View>
+        : null}
+        {selectedProjectID.length && showAddAssetState.length ?
+          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
+            {showAddAssetState === 'ecosnap' ?
+              <AddProjAssets app='ecosnap' toggleHandler={closePage} projectID={selectedProjectID} />
+            : null}
+
+            {showAddAssetState === 'ecoscan' ?
+              <AddProjAssets app='ecoscan' toggleHandler={closePage} projectID={selectedProjectID} />
+            : null}
+          </View>
+        : null}
+      </KeyboardAvoidingView>
+      {!selectedProjectID.length && selectingAsset ?
+        <View
+          style={[
+            searching ?
+              { ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e', zIndex: 200 }
+            : { ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 200 },
+          ]}
+        >
+          <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+            {!searching ?
+              <>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 32 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <TouchableOpacity
+                      onPress={() => {
+                        setSelectingAsset(false);
+                      }}
+                    >
+                      <EcoBack />
+                    </TouchableOpacity>
+
+                    <Text style={{ ...styles.header, marginLeft: 20 }}>New Asset</Text>
+                  </View>
+
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    {true ?
+                      <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+                        {!listView ?
+                          <EcoRow />
+                        : <EcoGrid />}
+                      </TouchableOpacity>
+                    : null}
+
+                    <TouchableOpacity
+                      style={{ marginLeft: 20 }}
+                      onPress={() => {
+                        setFiltered([]);
+                        setProjectSearch('');
+                        setSearching(true);
+                      }}
+                    >
+                      <EcoSearch />
+                    </TouchableOpacity>
+                  </View>
+                </View>
+
+                <Text style={{ ...styles.subtitle, marginTop: 8, marginLeft: 33 }}>
+                  Select a project to add an asset to.
+                </Text>
+
                 <View style={{ ...gridArea(844, 9, [130, 0, 176, 9]), zIndex: 100 }}>
                   <TouchableOpacity
                     style={{
@@ -928,67 +945,67 @@ const CreatePage = () => {
 
             <ScrollView style={{ height: 10, marginTop: searching ? getPixelsFromRow(165) : 80 }}>
               {renderedProjects}
-              <View style={{height: getPixelsFromRow(112)}}></View>
+              <View style={{ height: getPixelsFromRow(112) }}></View>
             </ScrollView>
           </View>
-            {searching ?
-              <View
-                style={{
-                  ...gridArea(844, 9, [68, 1, 112, 8]),
-                  ...styles.searchBarView,
-                  borderColor: searchFocusState ? '#3886C7' : '#696969',
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  zIndex: 10,
+          {searching ?
+            <View
+              style={{
+                ...gridArea(844, 9, [68, 1, 112, 8]),
+                ...styles.searchBarView,
+                borderColor: searchFocusState ? '#3886C7' : '#696969',
+                flexDirection: 'row',
+                alignItems: 'center',
+                zIndex: 10,
+              }}
+            >
+              <Pressable
+                onPress={() => {
+                  setFiltered(projects);
+                  setProjectSearch('');
+                  setSearching(false);
                 }}
+                style={{ ...styles.searchButtonPadding }}
               >
-                <Pressable
-                  onPress={() => {
-                    setFiltered(projects);
-                    setProjectSearch('');
-                    setSearching(false);
-                  }}
-                  style={{ ...styles.searchButtonPadding }}
-                >
-                  <EcoSearchBackArrow />
-                </Pressable>
-                <TextInput
-                  autoFocus={true}
-                  onBlur={() => setSearchFocusState(false)}
-                  onFocus={() => setSearchFocusState(true)}
-                  placeholder='Search Project'
-                  placeholderTextColor={styles.searchBarPlaceholderText.color}
-                  placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
-                  style={{ ...styles.searchBar, ...styles.searchBarInputText }}
-                  value={projectSearch}
-                  onChangeText={handleProjectSearch}
-                />
-                <Pressable
-                  onPress={() => {
-                    handleProjectSearch('');
-                  }}
-                  style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0}}
-                >
-                  <EcoClearAll />
-                </Pressable>
-              </View>
-            : null}
-            {searching ?
-              <View
-                style={{
-                  ...gridArea(844, 9, [138, 7, 155, 8]),
-                  flexDirection: 'row',
-                  justifyContent: 'flex-end',
-                  zIndex: 10,
+                <EcoSearchBackArrow />
+              </Pressable>
+              <TextInput
+                autoFocus={true}
+                onBlur={() => setSearchFocusState(false)}
+                onFocus={() => setSearchFocusState(true)}
+                placeholder='Search Project'
+                placeholderTextColor={styles.searchBarPlaceholderText.color}
+                placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
+                style={{ ...styles.searchBar, ...styles.searchBarInputText }}
+                value={projectSearch}
+                onChangeText={handleProjectSearch}
+              />
+              <Pressable
+                onPress={() => {
+                  handleProjectSearch('');
                 }}
+                style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
               >
-                <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
-                  {!listView ?
-                    <EcoRow />
-                  : <EcoGrid />}
-                </TouchableOpacity>
-              </View>
-            : null}
+                <EcoClearAll />
+              </Pressable>
+            </View>
+          : null}
+          {searching ?
+            <View
+              style={{
+                ...gridArea(844, 9, [138, 7, 155, 8]),
+                flexDirection: 'row',
+                justifyContent: 'flex-end',
+                zIndex: 10,
+              }}
+            >
+              <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+                {!listView ?
+                  <EcoRow />
+                : <EcoGrid />}
+              </TouchableOpacity>
+            </View>
+          : null}
           <LinearGradient
             start={[0, 0]}
             end={[0, 1]}
@@ -1036,7 +1053,7 @@ const CreatePage = () => {
           ]}
         />
       : null}
-      </>
+    </>
   );
 };
 

@@ -40,7 +40,6 @@ const PasswordReset = ({ visible, setVisible }) => {
     }
   };
 
-
   return (
     <>
       {!sent ?
@@ -56,7 +55,7 @@ const PasswordReset = ({ visible, setVisible }) => {
             <TextInput
               placeholder='Enter email address'
               placeholderTextColor={'#CCCCCC'}
-              style={{...styles.inputBox, color:'#f1f1f1'}}
+              style={{ ...styles.inputBox, color: '#f1f1f1' }}
               value={email}
               onChangeText={setEmail}
             />
@@ -94,7 +93,9 @@ const PasswordReset = ({ visible, setVisible }) => {
           <View style={{ ...gridArea(844, 9, [304, 1, 540, 8]), ...styles.popup }}>
             <Text style={styles.popupHeaderText}>Reset Link Sent</Text>
             <Text style={styles.popupBodyText}>
-              We've sent an email to <Text style={{fontSize: 13, color: '#f1f1f1', fontFamily: 'Poppins-SemiBold'}}>{email}</Text> with instructions on how to reset your password.
+              We've sent an email to{' '}
+              <Text style={{ fontSize: 13, color: '#f1f1f1', fontFamily: 'Poppins-SemiBold' }}>{email}</Text> with
+              instructions on how to reset your password.
             </Text>
             {/* <Button title='Return' onPress={() => setVisible(false)} /> */}
             <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
@@ -105,7 +106,6 @@ const PasswordReset = ({ visible, setVisible }) => {
                   backgroundColor: '#76b1cc',
                   width: deviceWidth / 2 - 40,
                 }}
-                
                 onPress={() => {
                   setVisible(false);
                 }}

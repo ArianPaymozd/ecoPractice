@@ -31,7 +31,8 @@ import Pdf from 'react-native-pdf';
 
 const Export = () => {
   const { images, stationData, setShowMainNav, setLeaving } = useGlobalState();
-  const { deviceHeight, deviceWidth, stationID, projectName, logo, projectClient, getPixelsFromRow} = useUniversalState();
+  const { deviceHeight, deviceWidth, stationID, projectName, logo, projectClient, getPixelsFromRow } =
+    useUniversalState();
   const [exports, setExports] = useState([]);
   const [pdfUri, setPdfUri] = useState('');
   const canvasRef = useRef(null);
@@ -96,24 +97,22 @@ const Export = () => {
     let newExports = [];
     for (const image of filteredImages) {
       const idx = stationData.findIndex((station) => station.stationID === image.stationID);
-      
-    if (
-      exports.length === filteredImages.length
-    ) {
-      newExports = []
-    } else {
-      newExports = [
-        ...newExports,
-        {
-          stationID: stationData[idx].stationID,
-          stationName: stationData[idx].stationName,
-          dir: image.dir,
-          date: image.date,
-          coords: stationData[idx].coordinates,
-          data: stationData[idx].stationData,
-        },
-      ];
-    }
+
+      if (exports.length === filteredImages.length) {
+        newExports = [];
+      } else {
+        newExports = [
+          ...newExports,
+          {
+            stationID: stationData[idx].stationID,
+            stationName: stationData[idx].stationName,
+            dir: image.dir,
+            date: image.date,
+            coords: stationData[idx].coordinates,
+            data: stationData[idx].stationData,
+          },
+        ];
+      }
     }
     setExports(newExports);
     console.log(exports);
@@ -143,30 +142,35 @@ const Export = () => {
   const print = async (preview = false) => {
     setRenderMap(true);
     function removeDuplicates(arr) {
-      const used = {}
-      const uniqueArray = []
+      const used = {};
+      const uniqueArray = [];
       for (const item of arr) {
-        if (used[item.stationID] && used[item.stationID][item.date] && used[item.stationID][item.date][item.dir] === true) continue;
-        console.log(item.date, item.dir, item.stationID)
+        if (
+          used[item.stationID] &&
+          used[item.stationID][item.date] &&
+          used[item.stationID][item.date][item.dir] === true
+        )
+          continue;
+        console.log(item.date, item.dir, item.stationID);
         used[item.stationID] = {
           ...used[item.stationID],
           [item.date]: {
-            [item.dir]: true
-          }
+            [item.dir]: true,
+          },
         };
-        uniqueArray.push(item)
+        uniqueArray.push(item);
       }
-      console.log(used)
+      console.log(used);
       return uniqueArray;
     }
-    const projectNameFontSize = '2.8vh'
-    const stationNumberFontSize = '1.8vh'
-    const directionFontSize = '2.1vh'
-    const stationNameFontSize = '2.5vh'
-    const photoNameFontSize = '1.8vh'
-    const clientNameFontSize = '2.1vh'
-    const coordinateFontSize = '1.63vh'
-    const captionFontSize = '1.26vh'
+    const projectNameFontSize = '2.8vh';
+    const stationNumberFontSize = '1.8vh';
+    const directionFontSize = '2.1vh';
+    const stationNameFontSize = '2.5vh';
+    const photoNameFontSize = '1.8vh';
+    const clientNameFontSize = '2.1vh';
+    const coordinateFontSize = '1.63vh';
+    const captionFontSize = '1.26vh';
     const createTable = (item, images, lastDate, idx, continuationNum, continuationMax) => {
       return `
       <html>
@@ -186,7 +190,7 @@ const Export = () => {
             }
 
             .projectInfo {
-              width: ${(5/6) * 93}%;
+              width: ${(5 / 6) * 93}%;
               width: 84.5%;
               height: 7.2%;
               margin: 0;
@@ -219,7 +223,7 @@ const Export = () => {
             }
 
             .direction {
-              width: ${(1/6) * 93}%;
+              width: ${(1 / 6) * 93}%;
               width: 15.4%;
               height: 7.2%;
               margin: 0;
@@ -338,7 +342,9 @@ const Export = () => {
           <div class='page'>
             <div class='projectInfo'>
               <p class='projectName'>${projectName}</p>
-              <p class='stationNumber'>Station No. ${stationData.filter(station => station.stationID === item.stationID)[0].stationNumber}</p>
+              <p class='stationNumber'>Station No. ${
+                stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber
+              }</p>
             </div>
             <div class='direction'>
               Direction: <b class="directionValue">${item.dir}</b> (${continuationNum} of ${continuationMax})
@@ -357,8 +363,9 @@ const Export = () => {
             </div>
             <img src="${item.map}" />
             <img src="${images[0].image}"/>
-            ${images.length > 1
-              ? `<img src="${images[1].image}"/>` 
+            ${
+              images.length > 1 ?
+                `<img src="${images[1].image}"/>`
               : `<div class='photoText'>
                 <svg width="100%" height="100%" viewBox="0 0 216 124" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="100%" height="100%" fill="#CCCCCC" fill-opacity="0.3"/>
@@ -376,15 +383,13 @@ const Export = () => {
               (${item.coords[1].toFixed(6)}, ${item.coords[0].toFixed(6)})
             </div>
             <div class='photoCaption'>
-              <b class='photo-date'>${images[0].date}:</b> ${
-                images[0].caption ? images[0].caption : ''
-              }
+              <b class='photo-date'>${images[0].date}:</b> ${images[0].caption ? images[0].caption : ''}
             </div>
             <div class='photoCaption'>${
               images.length > 1 ?
                 `<b class='photo-date'>${images[1].date}:</b> ${images[1].caption ? images[1].caption : ''}`
-                : `<b class='photo-date'>[DATE]</b> - Description`
-              }
+              : `<b class='photo-date'>[DATE]</b> - Description`
+            }
             </div>
             <div class='photoName'>
               Photo ${3 + (continuationNum - 1) * 5}
@@ -438,26 +443,30 @@ const Export = () => {
               ${
                 images.length >= 3 ?
                   `<b class='photo-date'>${images[2].date}:</b> ${images[2].caption ? images[2].caption : ''}`
-                  : `<b class='photo-date'>[DATE]</b> - Description`
+                : `<b class='photo-date'>[DATE]</b> - Description`
               }
             </div>
             <div class='photoCaption'>
               ${
                 images.length >= 4 ?
                   `<b class='photo-date'>${images[3].date}:</b> ${images[3].caption ? images[3].caption : ''}`
-                  : `<b class='photo-date'>[DATE]</b> - Description`
+                : `<b class='photo-date'>[DATE]</b> - Description`
               }
             </div>
             <div class='photoCaption'>
               ${
                 images.length >= 5 ?
                   `<b class='photo-date'>${images[4].date}:</b> ${images[4].caption ? images[4].caption : ''}`
-                  : `<b class='photo-date'>[DATE]</b> - Description`
+                : `<b class='photo-date'>[DATE]</b> - Description`
               }
             </div>
-            ${logo.length ? `<img class='orgLogo' src="${logo}">` : `
+            ${
+              logo.length ?
+                `<img class='orgLogo' src="${logo}">`
+              : `
             <div class='orgLogo'>
-            </div>`}
+            </div>`
+            }
             <div class='pageNumber'>
               Page No. ${idx}
             </div>
@@ -552,7 +561,12 @@ const Export = () => {
       }
       let lastDate = 0;
       let curImages = removeDuplicates(
-        images.filter((image) => image.stationID === item.stationID && image.dir === item.dir && exports.some((i) => i.stationID === image.stationID && i.dir === image.dir && i.date === image.date))
+        images.filter(
+          (image) =>
+            image.stationID === item.stationID &&
+            image.dir === item.dir &&
+            exports.some((i) => i.stationID === image.stationID && i.dir === image.dir && i.date === image.date)
+        )
       );
       for (const image of curImages) {
         const maxYear = parseInt(image.date.replace(/-/g, '').substr(0, 4));
@@ -561,37 +575,59 @@ const Export = () => {
         //   image.image = newImage
       }
       const stationNumber = stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber;
-      const continuationMax = Math.ceil(curImages.length / 5)
+      const continuationMax = Math.ceil(curImages.length / 5);
       tables.push(createTable(item, curImages, lastDate, tables.length + 1, 1, continuationMax, item.stationID));
-      if (curImages.length > 5) { {
-        let index = 10; 
-        while (index < curImages.length) {
-          tables.push(createTable(item, curImages.slice(index - 5, index), lastDate, tables.length + 1, index / 5, continuationMax, item.stationID));
-          index += 5;
+      if (curImages.length > 5) {
+        {
+          let index = 10;
+          while (index < curImages.length) {
+            tables.push(
+              createTable(
+                item,
+                curImages.slice(index - 5, index),
+                lastDate,
+                tables.length + 1,
+                index / 5,
+                continuationMax,
+                item.stationID
+              )
+            );
+            index += 5;
+          }
+          if (curImages.length % 5 !== 0) {
+            tables.push(
+              createTable(
+                item,
+                curImages.slice(index - 5, curImages.length),
+                lastDate,
+                tables.length + 1,
+                continuationMax,
+                continuationMax,
+                item.stationID
+              )
+            );
+          }
         }
-        if (curImages.length % 5 !== 0) {
-          tables.push(createTable(item, curImages.slice(index - 5, curImages.length), lastDate, tables.length + 1, continuationMax, continuationMax, item.stationID));
-        }
-      }
       }
     }
     const html = tables.join('');
-    const { uri } = await Print.printToFileAsync({ 
-      html, 
-      width: 842, 
-      height: 595, 
+    const { uri } = await Print.printToFileAsync({
+      html,
+      width: 842,
+      height: 595,
       margins: {
         left: 0,
         top: 0,
         right: 0,
         bottom: 0,
-      }, });
+      },
+    });
 
-    const handlePreview =  () => {
-      setPdfUri(uri) 
-      setShowMainNav(false)
-      console.log("ASDASDSAD")
-    }
+    const handlePreview = () => {
+      setPdfUri(uri);
+      setShowMainNav(false);
+      console.log('ASDASDSAD');
+    };
     preview ? handlePreview() : await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
   };
 
@@ -1085,12 +1121,19 @@ const Export = () => {
         <>
           {!showFilter ?
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-              <View style={{backgroundColor: '#F1F1F1', marginTop: 68, marginRight: -8, borderRadius: 999, alignSelf: 'flex-end', alignItems: 'flex-start'}}>
-                <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: 10}}>  {exports.length}  </Text>
-              </View>
               <View
-                style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
+                style={{
+                  backgroundColor: '#F1F1F1',
+                  marginTop: 68,
+                  marginRight: -8,
+                  borderRadius: 999,
+                  alignSelf: 'flex-end',
+                  alignItems: 'flex-start',
+                }}
               >
+                <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 10 }}> {exports.length} </Text>
+              </View>
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: 39 }}>
                     <EcoLeave />
@@ -1108,12 +1151,12 @@ const Export = () => {
                   >
                     <EcoPreview />
                   </TouchableOpacity>
-                  <TouchableOpacity 
+                  <TouchableOpacity
                     onPress={() => {
                       setShowExportPopup(true);
                       setShowMainNav(false);
                       setExportState(false);
-                    }}  
+                    }}
                   >
                     <EcoDownload />
                   </TouchableOpacity>
@@ -1143,7 +1186,9 @@ const Export = () => {
                     setShowMainNav(false);
                   }}
                 >
-                  <Text style={{ ...styles.semiBold, color: '#93ddff', marginRight: 8 }}>Filter ({filterTotalState})</Text>
+                  <Text style={{ ...styles.semiBold, color: '#93ddff', marginRight: 8 }}>
+                    Filter ({filterTotalState})
+                  </Text>
                   <EcoFilter />
                 </TouchableOpacity>
               </View>
@@ -1174,7 +1219,11 @@ const Export = () => {
                                   source={{ uri: image.image }}
                                 />
                                 <View
-                                  style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
+                                  style={{
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                  }}
                                 >
                                   <View>
                                     <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
@@ -1224,7 +1273,11 @@ const Export = () => {
                                   source={{ uri: image.image }}
                                 />
                                 <View
-                                  style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
+                                  style={{
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                  }}
                                 >
                                   <View>
                                     <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
@@ -1268,7 +1321,7 @@ const Export = () => {
       : <>
           {
             <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
-              <View style={{ ...gridArea(844, 9, [68, 1, 844, 8])}}>
+              <View style={{ ...gridArea(844, 9, [68, 1, 844, 8]) }}>
                 <View
                   style={{
                     flexDirection: 'row',
@@ -1297,80 +1350,99 @@ const Export = () => {
                   </View>
                 </View>
               </View>
-              
-              <ScrollView style={{ position: 'absolute', top: getPixelsFromRow(130), left: 0, height: getPixelsFromRow(714), width: deviceWidth}}>
+
+              <ScrollView
+                style={{
+                  position: 'absolute',
+                  top: getPixelsFromRow(130),
+                  left: 0,
+                  height: getPixelsFromRow(714),
+                  width: deviceWidth,
+                }}
+              >
                 <Pressable>
-                <Pdf
-                  source={{ uri: pdfUri }}
-                  // onLoadComplete={(numberOfPages,filePath) => {
-                  //     console.log(`Number of pages: ${numberOfPages}`);
-                  // }}
-                  // onPageChanged={(page,numberOfPages) => {
-                  //     console.log(`Current page: ${page}`);
-                  // }}
-                  // onError={(error) => {
-                  //     console.log(error);
-                  // }}
-                  // onPressLink={(uri) => {
-                  //     console.log(`Link pressed: ${uri}`);
-                  // }}
-                  style={{height: deviceHeight,}}
-                />
+                  <Pdf
+                    source={{ uri: pdfUri }}
+                    // onLoadComplete={(numberOfPages,filePath) => {
+                    //     console.log(`Number of pages: ${numberOfPages}`);
+                    // }}
+                    // onPageChanged={(page,numberOfPages) => {
+                    //     console.log(`Current page: ${page}`);
+                    // }}
+                    // onError={(error) => {
+                    //     console.log(error);
+                    // }}
+                    // onPressLink={(uri) => {
+                    //     console.log(`Link pressed: ${uri}`);
+                    // }}
+                    style={{ height: deviceHeight }}
+                  />
                 </Pressable>
               </ScrollView>
             </View>
           }
         </>
       }
-      {showExportPopup && 
+      {showExportPopup && (
         <>
-          <Pressable onPress={() => {setShowExportPopup(false); setShowMainNav(true)}} style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.9)', zIndex: 8 }}></Pressable>
-          <View 
-            style={{ 
-              ...gridArea(844, 9, [497, 0, 844, 9]), 
+          <Pressable
+            onPress={() => {
+              setShowExportPopup(false);
+              setShowMainNav(true);
+            }}
+            style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.9)', zIndex: 8 }}
+          ></Pressable>
+          <View
+            style={{
+              ...gridArea(844, 9, [497, 0, 844, 9]),
               borderTopLeftRadius: 24,
               borderTopRightRadius: 24,
               backgroundColor: '#1e1e1e',
               zIndex: 10,
-              paddingHorizontal: "4%",
-            }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', width: "30%" }}>
+              paddingHorizontal: '4%',
+            }}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', width: '30%' }}>
               <TouchableOpacity onPress={() => setShowExportPopup(false)} style={{ width: 20 }}>
                 <EcoBackArrow />
               </TouchableOpacity>
               <Text style={{ ...styles.headerText, fontSize: 18 }}>Export ({exports.length})</Text>
             </View>
-            
+
             <ScrollView>
               <Pressable>
-              {exports.map((item, idx) => {
-                return filteredImages.map((image, imgIDX) => {
-                  if (item.stationID === image.stationID && item.dir === image.dir && item.date === image.date) return (
-                    <View key={idx} style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20 }}>
-                      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
-                          {dirMap.find((i) => i.value === item.dir)?.label}
-                        </Text>
-                        <Text style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: 281 }}>
-                          {stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber}
-                        </Text>
-                        <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{item.date}</Text>
-                      </View>
-                      <Image
-                        style={{ height: 159, width: deviceWidth - 32, borderRadius: 7, marginBottom: 12 }}
-                        source={{ uri: image.image }}
-                      />
-                    </View>
-                  );
-                });
-              })}
+                {exports.map((item, idx) => {
+                  return filteredImages.map((image, imgIDX) => {
+                    if (item.stationID === image.stationID && item.dir === image.dir && item.date === image.date)
+                      return (
+                        <View
+                          key={idx}
+                          style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20 }}
+                        >
+                          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                            <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
+                              {dirMap.find((i) => i.value === item.dir)?.label}
+                            </Text>
+                            <Text style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: 281 }}>
+                              {stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber}
+                            </Text>
+                            <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{item.date}</Text>
+                          </View>
+                          <Image
+                            style={{ height: 159, width: deviceWidth - 32, borderRadius: 7, marginBottom: 12 }}
+                            source={{ uri: image.image }}
+                          />
+                        </View>
+                      );
+                  });
+                })}
               </Pressable>
             </ScrollView>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 44 }}>
               <TouchableOpacity
                 onPress={() => {
                   setShowExportPopup(false);
-                  setExports([])
+                  setExports([]);
                   setShowMainNav(true);
                 }}
                 style={{
@@ -1389,7 +1461,7 @@ const Export = () => {
                 }}
                 style={{
                   ...styles.grayButton,
-                  backgroundColor: "#76B1CC",
+                  backgroundColor: '#76B1CC',
                   width: deviceWidth / 2 - 24,
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1400,7 +1472,7 @@ const Export = () => {
             </View>
           </View>
         </>
-      }
+      )}
       <View style={{ opacity: 0 }}>
         <MapView ref={(ref) => (mapRef.current = ref)}>
           <Marker coordinate={curMapCoord ? { latitude: curMapCoord[0], longitude: curMapCoord[1] } : null} />
@@ -1408,7 +1480,6 @@ const Export = () => {
       </View>
     </View>
   );
-
 };
 
 const styles = StyleSheet.create({

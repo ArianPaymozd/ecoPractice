@@ -62,11 +62,10 @@ export function ContextProvider({ children }) {
     return () => subscription.clear();
   }, []);
 
-
   const getPixelsFromRow = (rows) => {
-    const oneRow = deviceHeight / 844
-    return Math.round(oneRow * rows)
-  }
+    const oneRow = deviceHeight / 844;
+    return Math.round(oneRow * rows);
+  };
 
   return (
     <GlobalContext.Provider

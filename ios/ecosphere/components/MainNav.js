@@ -44,7 +44,14 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
       </View>
       <View style={{ ...gridArea(844, 9, [0, 3, 844, 4]), justifyContent: 'center' }}>
         {/* <Button title="Org" onPress={() => setOmnibarSelectionState("org")} /> */}
-        <TouchableOpacity onPress={() => {setOmnibarSelectionState('org'); setShowLicensePage(false); setShowStripe(false)}} style={{ alignItems: 'center' }}>
+        <TouchableOpacity
+          onPress={() => {
+            setOmnibarSelectionState('org');
+            setShowLicensePage(false);
+            setShowStripe(false);
+          }}
+          style={{ alignItems: 'center' }}
+        >
           <EcoOrgGroup
             width={27}
             style={{ marginBottom: 8 }}

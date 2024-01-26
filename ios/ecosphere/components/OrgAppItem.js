@@ -39,7 +39,7 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
               <View
                 style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 36 }}
               >
-                <Text style={{fontSize: 13, fontFamily: 'Poppins-Regular', color: '#1e1e1e'}}>
+                <Text style={{ fontSize: 13, fontFamily: 'Poppins-Regular', color: '#1e1e1e' }}>
                   Quantity: <Text style={{ fontFamily: 'Poppins-Bold' }}>{quantity}</Text>
                 </Text>
                 <EcoAppPageArrow />

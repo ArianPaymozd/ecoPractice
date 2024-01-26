@@ -102,9 +102,9 @@ const Modal = ({ app = 'ecosphere' }) => {
   };
 
   const handleSelectedProject = async (modalProjectID) => {
-    setProjectID(modalProjectID)
-    await getProjectAAs(modalProjectID)
-    await getProjectStations(modalProjectID)
+    setProjectID(modalProjectID);
+    await getProjectAAs(modalProjectID);
+    await getProjectStations(modalProjectID);
     // await getProjectDocs(projectID)
     handleCloseModal();
   };
@@ -424,10 +424,8 @@ const Modal = ({ app = 'ecosphere' }) => {
           <Text style={{ ...styles.headerText }}>Delete {names[app]}</Text>
           <Text style={{ fontSize: 14, fontFamily: 'Poppins-Regular', color: '#cccccc', marginTop: 16 }}>
             Are you sure you want to delete{' '}
-            <Text style={{ fontSize: 14, fontFamily: 'Poppins-Medium', color: '#f1f1f1' }}>
-              {getProjectName()}
-            </Text>
-            ? This action is irreversible and will permanently delete its contents.
+            <Text style={{ fontSize: 14, fontFamily: 'Poppins-Medium', color: '#f1f1f1' }}>{getProjectName()}</Text>?
+            This action is irreversible and will permanently delete its contents.
             {/* {projects.filter((proj) => proj.projectID === modalProjectID)[0].projectName} */}
           </Text>
 

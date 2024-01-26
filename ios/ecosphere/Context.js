@@ -142,7 +142,7 @@ export function ContextProvider({ children }) {
         listView,
         assigned,
         showLicensePage,
-        showStripe, 
+        showStripe,
         setShowStripe,
         setShowLicensePage,
         setAssigned,

@@ -64,7 +64,8 @@ const Gallery = () => {
     curStation,
     setLeaving,
   } = useGlobalState();
-  const { stationID, setStationID, projectID, deviceWidth, deviceHeight, setPopupMsgState, setClearPopupState } = useUniversalState();
+  const { stationID, setStationID, projectID, deviceWidth, deviceHeight, setPopupMsgState, setClearPopupState } =
+    useUniversalState();
 
   const translateX = useSharedValue(0);
   const stationInputRef = useAnimatedRef();
@@ -257,7 +258,7 @@ const Gallery = () => {
   };
 
   const handleSave = async () => {
-    try{
+    try {
       if (newImage1 !== curStation.stationData[date1][dir].fileData) {
         await handleSaveImage(date1, newImage1);
       }
@@ -274,10 +275,10 @@ const Gallery = () => {
         await handleSaveName();
       }
       await getStations();
-      setEditing(false)
+      setEditing(false);
       setPopupMsgState({ message: `Success: Station updated`, success: true });
       setClearPopupState(true);
-    } catch(err) {
+    } catch (err) {
       setPopupMsgState({ message: `Success: Pleast try again`, success: false });
       setClearPopupState(true);
     }
@@ -299,9 +300,9 @@ const Gallery = () => {
         setNewCaption2(curStation.stationData[date2][dir].caption);
       }
     }
-    stopEditing()
-    setCanceling(false)
-  }
+    stopEditing();
+    setCanceling(false);
+  };
 
   const madeEdits = () => {
     let res = false;
@@ -313,11 +314,10 @@ const Gallery = () => {
     return res;
   };
 
-
   const getPixelsFromRow = (rows) => {
-    const oneRow = deviceHeight / 844
-    return Math.round(oneRow * rows)
-  }
+    const oneRow = deviceHeight / 844;
+    return Math.round(oneRow * rows);
+  };
 
   return (
     <>
@@ -605,13 +605,13 @@ const Gallery = () => {
                     placeholderStyle={styles.captionPlaceHolderText.fontFamily}
                   />
                 </View>
-                <View style={{height: getPixelsFromRow(108)}}></View>
+                <View style={{ height: getPixelsFromRow(108) }}></View>
               </Pressable>
             </ScrollView>
           }
         </View>
       </KeyboardAvoidingView>
-      {canceling &&
+      {canceling && (
         <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)' }}>
           <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center' }}>
             <View
@@ -626,7 +626,8 @@ const Gallery = () => {
             >
               <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Stop Editing</Text>
               <Text style={{ fontSize: 13, fontFamily: 'Poppins-Regular', color: '#ededed', marginTop: 16 }}>
-                You have unsaved progress. Leaving edit mode will result in the loss of your progress and return you to the gallery. 
+                You have unsaved progress. Leaving edit mode will result in the loss of your progress and return you to
+                the gallery.
               </Text>
               <View
                 style={{
@@ -654,7 +655,7 @@ const Gallery = () => {
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() => {
-                    handleCancelEdit()
+                    handleCancelEdit();
                   }}
                   style={{
                     width: deviceWidth / 2 - 40,
@@ -685,7 +686,7 @@ const Gallery = () => {
             </View>
           </View>
         </View>
-      }
+      )}
       {editing ?
         <LinearGradient
           start={[0, 0]}
@@ -709,7 +710,7 @@ const Gallery = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
-              onPress={() => madeEdits() ? setCanceling(true) : stopEditing()}
+              onPress={() => (madeEdits() ? setCanceling(true) : stopEditing())}
             >
               <Text style={{ ...styles.buttonText }}>Cancel</Text>
             </TouchableOpacity>

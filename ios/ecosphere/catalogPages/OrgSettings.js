@@ -22,8 +22,22 @@ import { checkOrg } from '../helpers/fetchHelpers';
 import Picker from '../../Picker';
 
 const OrgSettings = () => {
-  const { deviceHeight, deviceWidth, orgs, orgCode, setOrgCode, setPageState, setHasRequest, getOrgFolders, setShowMainNav, showLicensePage, setShowLicensePage, showStripe, setShowStripe, setOrgs } =
-    useGlobalState();
+  const {
+    deviceHeight,
+    deviceWidth,
+    orgs,
+    orgCode,
+    setOrgCode,
+    setPageState,
+    setHasRequest,
+    getOrgFolders,
+    setShowMainNav,
+    showLicensePage,
+    setShowLicensePage,
+    showStripe,
+    setShowStripe,
+    setOrgs,
+  } = useGlobalState();
   const { userEmail, setPopupMsgState, setClearPopupState, setLogo } = useUniversalState();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [dropdownItems, setDropdownItems] = useState([]);
@@ -36,10 +50,10 @@ const OrgSettings = () => {
   const [inviteRecipient, setInviteRecipient] = useState('');
   const [org, setOrg] = useState(orgs.filter((org) => org.orgCode === orgCode)[0]);
   const [filteredUsers, setFilteredUsers] = useState([]);
-  const [userList, setUserList] = useState(null)
-  const [assignedUsers, setAssignedUsers] = useState(null)
+  const [userList, setUserList] = useState(null);
+  const [assignedUsers, setAssignedUsers] = useState(null);
   const [searchFocusState, setSearchFocusState] = useState(true);
-  const [userSearch, setUserSearch] = useState("")
+  const [userSearch, setUserSearch] = useState('');
   const REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
   const fuseOptions = {
     // isCaseSensitive: false,
@@ -55,11 +69,15 @@ const OrgSettings = () => {
     // ignoreLocation: false,
     // ignoreFieldNorm: false,
     // fieldNormWeight: 1,
-    keys: ["user"],
+    keys: ['user'],
   };
 
-
-  const fuseProject = new Fuse(org.userList.map(userEmail => {return {user: userEmail}}), fuseOptions);
+  const fuseProject = new Fuse(
+    org.userList.map((userEmail) => {
+      return { user: userEmail };
+    }),
+    fuseOptions
+  );
 
   const handleUserSearch = (name) => {
     const result = fuseProject.search(name);
@@ -67,8 +85,8 @@ const OrgSettings = () => {
     for (const item of result) {
       newFiltered.push(item.item);
     }
-    setFilteredUsers(newFiltered)
-    setUserSearch(name)
+    setFilteredUsers(newFiltered);
+    setUserSearch(name);
   };
   useEffect(() => {
     const items = orgs.map((org) => {
@@ -83,7 +101,7 @@ const OrgSettings = () => {
     } else {
       setShowMainNav(true);
     }
-  }, [openDropdown])
+  }, [openDropdown]);
 
   const setOrgInfo = async () => {
     const org = orgs.filter((org) => org.orgCode === orgCode)[0];
@@ -97,39 +115,32 @@ const OrgSettings = () => {
         userList: org.userList,
       }),
     });
-    const newUserList = await userListData.json()
-    console.log("LIST", newUserList)
-    setUserList(newUserList)
+    const newUserList = await userListData.json();
+    console.log('LIST', newUserList);
+    setUserList(newUserList);
     setOrg(org);
     getOrgFolders(orgCode);
     if (org.transferRequests.length) {
       setHasRequest(true);
       setPageState(1);
     }
-
-  }
+  };
 
   const handleOrgSwitch = async (orgCode) => {
-    await checkOrg(
-      setLogo,
-      userEmail,
-      orgCode,
-      setOrgs,
-      setHasRequest
-    )
-  }
+    await checkOrg(setLogo, userEmail, orgCode, setOrgs, setHasRequest);
+  };
 
   useEffect(() => {
-    setOrgInfo()
+    setOrgInfo();
   }, [orgCode]);
 
   useEffect(() => {
     if (selectedApp.length) {
-      setAssignedUsers(org.assignedUsers[selectedApp])
+      setAssignedUsers(org.assignedUsers[selectedApp]);
     } else {
-      setAssignedUsers(null)
+      setAssignedUsers(null);
     }
-  }, [selectedApp])
+  }, [selectedApp]);
 
   const handleTransfer = async () => {
     await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/request-transfer`, {
@@ -159,7 +170,7 @@ const OrgSettings = () => {
       }),
     });
     setShowInvite(false);
-    setShowMainNav(true)
+    setShowMainNav(true);
   };
 
   const handleLeave = async () => {
@@ -182,8 +193,8 @@ const OrgSettings = () => {
       // const newAssigned = assignedUsers
       // delete newAssigned[user]
       // console.log(newAssigned)
-      const newAssigned = assignedUsers
-      delete newAssigned[user.email]
+      const newAssigned = assignedUsers;
+      delete newAssigned[user.email];
       const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
       const distributeData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
         method: 'POST',
@@ -193,8 +204,8 @@ const OrgSettings = () => {
         },
         body: JSON.stringify({
           customerID: customerID,
-          assignedUsers: {...newAssigned},
-          app: selectedApp
+          assignedUsers: { ...newAssigned },
+          app: selectedApp,
         }),
       });
       // const distribute = await distributeData.json()
@@ -204,14 +215,8 @@ const OrgSettings = () => {
         //   delete newAssigned[user.userEmail]
         //   return ({...newAssigned})
         // })
-        console.log(user.userEmail)
-        await checkOrg(
-          setLogo,
-          user.email,
-          setOrgCode,
-          setOrgs,
-          setHasRequest
-        )
+        console.log(user.userEmail);
+        await checkOrg(setLogo, user.email, setOrgCode, setOrgs, setHasRequest);
         // setPopupMsgState({ message: `Success: Removed license from ${user.name}`, success: true });
         // setClearPopupState(true);
       } else {
@@ -219,8 +224,8 @@ const OrgSettings = () => {
         setClearPopupState(true);
       }
     } else {
-      const newAssigned = assignedUsers
-      newAssigned[user.email] = true
+      const newAssigned = assignedUsers;
+      newAssigned[user.email] = true;
       const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
       const distributeData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
         method: 'POST',
@@ -231,7 +236,7 @@ const OrgSettings = () => {
         body: JSON.stringify({
           customerID: customerID,
           assignedUsers: newAssigned,
-          app: selectedApp
+          app: selectedApp,
         }),
       });
       // const distribute = await distributeData.json()
@@ -240,14 +245,8 @@ const OrgSettings = () => {
         //   ...prev,
         //   [user.userEmail]: true
         // }))
-        console.log(user)
-        await checkOrg(
-          setLogo,
-          user.email,
-          setOrgCode,
-          setOrgs,
-          setHasRequest
-        )
+        console.log(user);
+        await checkOrg(setLogo, user.email, setOrgCode, setOrgs, setHasRequest);
         // setPopupMsgState({ message: `Success: Assigned license to ${user.name}`, success: true });
         // setClearPopupState(true);
       } else {
@@ -255,12 +254,12 @@ const OrgSettings = () => {
         setClearPopupState(true);
       }
     }
-  }
+  };
 
   const getPixelsFromRow = (rows) => {
-    const oneRow = deviceHeight / 844
-    return Math.round(oneRow * rows)
-  }
+    const oneRow = deviceHeight / 844;
+    return Math.round(oneRow * rows);
+  };
 
   function timeConverter(UNIX_timestamp) {
     const a = new Date(UNIX_timestamp * 1000);
@@ -278,13 +277,32 @@ const OrgSettings = () => {
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ ...styles.header }}>Organization</Text>
             <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center' }}>
-              <TouchableOpacity onPress={() => {setShowInvite(true); setShowMainNav(false)}}>
+              <TouchableOpacity
+                onPress={() => {
+                  setShowInvite(true);
+                  setShowMainNav(false);
+                }}
+              >
                 <EcoInvite />
               </TouchableOpacity>
-              {org.userList.length > 1 && <TouchableOpacity style={{ marginLeft: 16 }} onPress={() => {setShowTransfer(true); setShowMainNav(false)}}>
-                <EcoTransfer />
-              </TouchableOpacity>}
-              <TouchableOpacity style={{ marginLeft: 16 }} onPress={() => {setShowLeave(true); setShowMainNav(false)}}>
+              {org.userList.length > 1 && (
+                <TouchableOpacity
+                  style={{ marginLeft: 16 }}
+                  onPress={() => {
+                    setShowTransfer(true);
+                    setShowMainNav(false);
+                  }}
+                >
+                  <EcoTransfer />
+                </TouchableOpacity>
+              )}
+              <TouchableOpacity
+                style={{ marginLeft: 16 }}
+                onPress={() => {
+                  setShowLeave(true);
+                  setShowMainNav(false);
+                }}
+              >
                 <EcoLeaveOrg />
               </TouchableOpacity>
               {/* <Button title="invite" onPress={() => setShowInvite(true)} />
@@ -304,8 +322,11 @@ const OrgSettings = () => {
                 theme='DARK'
               />
             : null} */}
-            <TouchableOpacity onPress={() => setOpenDropdown(true)} style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <View style={{flexDirection: 'row', alignItems: 'center' }}>
+            <TouchableOpacity
+              onPress={() => setOpenDropdown(true)}
+              style={{ flexDirection: 'row', alignItems: 'center' }}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <Text style={{ ...styles.subText, marginRight: 10, maxWidth: 166 }} numberOfLines={1}>
                   {org.orgName}
                 </Text>
@@ -314,10 +335,12 @@ const OrgSettings = () => {
             </TouchableOpacity>
           </View>
           <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
-            <TouchableOpacity onPress={() => {
-              setShowStripe(true); 
-              setShowMainNav(false)
-            }}>
+            <TouchableOpacity
+              onPress={() => {
+                setShowStripe(true);
+                setShowMainNav(false);
+              }}
+            >
               <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab }}>
                 <EcoBuyLicense />
                 <Text style={{ ...styles.subText, marginLeft: 12 }}>Buy Licenses</Text>
@@ -386,20 +409,27 @@ const OrgSettings = () => {
   );
 
   const licensePage = (
-    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>  
-      <View 
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
+      <View
         style={{
           ...gridArea(844, 9, [76, 1, 118, 8]),
-          flexDirection: "row",
-          justifyContent: "flex-start",
-          alignItems: "center",
+          flexDirection: 'row',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
         }}
       >
-        <TouchableOpacity onPress={() => {setShowLicensePage(false); setSearchFocusState(false); setShowMainNav(true)}} style={{width: 37}}>
+        <TouchableOpacity
+          onPress={() => {
+            setShowLicensePage(false);
+            setSearchFocusState(false);
+            setShowMainNav(true);
+          }}
+          style={{ width: 37 }}
+        >
           <EcoBack />
         </TouchableOpacity>
-        <Text style={{ ...styles.header}}>{selectedApp}</Text>
-      </View>    
+        <Text style={{ ...styles.header }}>{selectedApp}</Text>
+      </View>
       <View
         style={{
           ...gridArea(844, 9, [146, 1, 186, 8]),
@@ -431,25 +461,36 @@ const OrgSettings = () => {
           onChangeText={handleUserSearch}
         />
       </View>
-      <View 
+      <View
         style={{
           ...gridArea(844, 9, [224, 1, 247, 8]),
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center"
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
         }}
       >
-        <View style={{flexDirection: "row"}}>
-          <Text style={{...styles.quantityText}}>Quantity:{" "}</Text>
-          <Text style={{...styles.quantityNumberText}}>{org.licenses.total[selectedApp]}</Text>
+        <View style={{ flexDirection: 'row' }}>
+          <Text style={{ ...styles.quantityText }}>Quantity: </Text>
+          <Text style={{ ...styles.quantityNumberText }}>{org.licenses.total[selectedApp]}</Text>
         </View>
-        <View style={{flexDirection: "row"}}>
-          <Text style={{...styles.quantityText}}>Remaining:{" "}</Text>
-          {assignedUsers && <Text style={{...styles.quantityNumberText}}>{org.licenses.total[selectedApp] - Object.keys(assignedUsers).length}</Text>}
+        <View style={{ flexDirection: 'row' }}>
+          <Text style={{ ...styles.quantityText }}>Remaining: </Text>
+          {assignedUsers && (
+            <Text style={{ ...styles.quantityNumberText }}>
+              {org.licenses.total[selectedApp] - Object.keys(assignedUsers).length}
+            </Text>
+          )}
         </View>
       </View>
-      <ScrollView style={{position: "absolute", height: getPixelsFromRow(380), top: getPixelsFromRow(263), width: deviceWidth * .92, left: deviceWidth * .04}}>
-
+      <ScrollView
+        style={{
+          position: 'absolute',
+          height: getPixelsFromRow(380),
+          top: getPixelsFromRow(263),
+          width: deviceWidth * 0.92,
+          left: deviceWidth * 0.04,
+        }}
+      >
         {userList &&
           userList.map((user, idx) => {
             return (
@@ -458,29 +499,47 @@ const OrgSettings = () => {
                   key={idx}
                   style={{
                     borderWidth: 1,
-                    borderColor: "rgba(204, 204, 204, 0.55)",
-                    backgroundColor: "#2A2A2A",
+                    borderColor: 'rgba(204, 204, 204, 0.55)',
+                    backgroundColor: '#2A2A2A',
                     borderRadius: 9,
                     display: 'flex',
                     flexDirection: 'row',
-                    justifyContent: "space-between",
-                    alignItems: "center",
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
                     // height: getPixelsFromRow(51),
-                    paddingVertical: 15, 
+                    paddingVertical: 15,
                     paddingHorizontal: 18,
                   }}
                 >
-                  <Text style={{...styles.userNameText}}>{user.name}</Text>
-                  {assignedUsers && selectedApp.length && assignedUsers[user.email]
-                  ? <View style={{borderWidth: 1.75, borderColor: "#93DDFF", height: 23, width: 23, borderRadius: 50, justifyContent: "center", alignItems: "center"}}>
+                  <Text style={{ ...styles.userNameText }}>{user.name}</Text>
+                  {assignedUsers && selectedApp.length && assignedUsers[user.email] ?
+                    <View
+                      style={{
+                        borderWidth: 1.75,
+                        borderColor: '#93DDFF',
+                        height: 23,
+                        width: 23,
+                        borderRadius: 50,
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                      }}
+                    >
                       <EcoBlueCheck width={14} />
                     </View>
-                  : <View style={{borderWidth: 1.75, borderColor: "rgba(204, 204, 204, 0.55)", height: 23, width: 23, borderRadius: 50}} />}
+                  : <View
+                      style={{
+                        borderWidth: 1.75,
+                        borderColor: 'rgba(204, 204, 204, 0.55)',
+                        height: 23,
+                        width: 23,
+                        borderRadius: 50,
+                      }}
+                    />
+                  }
                 </View>
               </Pressable>
             );
-        })}
-
+          })}
       </ScrollView>
       {canceledSub || cancelingSub ?
         <View
@@ -488,13 +547,13 @@ const OrgSettings = () => {
             ...gridArea(844, 9, [0, 0, 844, 9]),
             backgroundColor: 'rgba(0, 0, 0, 0.83)',
             position: 'absolute',
-            zIndex: 10
+            zIndex: 10,
           }}
         ></View>
       : null}
       {cancelingSub ?
-        <View 
-          style={{ 
+        <View
+          style={{
             ...gridArea(844, 9, [0, 1, 844, 8]),
             // paddingVertical: (24 / 844) * deviceHeight,
             // paddingHorizontal: (16 / 390) * deviceWidth,
@@ -502,100 +561,137 @@ const OrgSettings = () => {
             justifyContent: 'center',
           }}
         >
-        <View style={{
-          backgroundColor: '#1E1E1E', 
-          borderRadius: 7,
-          zIndex: 11, 
-          paddingVertical: 24, 
-          paddingHorizontal: 16,
-        }}>
-          <Text style={{ ...styles.popupHeaderText }}>Cancel Subscription for {selectedApp}</Text>
-          <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-            Are you sure you want to cancel your subscription for <Text style={{color: "#F1F1F1", fontFamily: "Poppins-SemiBold"}}>{selectedApp}</Text>? You will lose access to <Text style={{color: "#F1F1F1", fontFamily: "Poppins-SemiBold"}}>{selectedApp}'s</Text> features.
-
-          </Text>
-          <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-            If you cancel your subcription now, you will continue to have access to <Text style={{color: "#F1F1F1", fontFamily: "Poppins-SemiBold"}}>{selectedApp}</Text> until <Text style={{color: "#F1F1F1", fontFamily: "Poppins-SemiBold"}}>{timeConverter(org.licenses.nextPayment[selectedApp])}</Text>.
-          </Text>
-          <View style={{ width: "100%", flexDirection: "row", justifyContent: "space-between", marginTop: (52 / 844) * deviceHeight }}>
-            <TouchableOpacity 
-              onPress={() => {setCancelingSub(false); setShowMainNav(false)}}
-              style={{
-                height: 47,
-                width: (132 / 390) * deviceWidth,
-                borderRadius: 29,
-                backgroundColor: "#3F3F3F",
-                justifyContent: "center",
-                alignItems: "center"
-              }}
-            >
-              <Text
-                style={{
-                  ...styles.buttonText
-                }}
-              >
-                Keep Plan
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-            onPress={() => {
-              setCancelingSub(false);
-              setCanceledSub(true);
+          <View
+            style={{
+              backgroundColor: '#1E1E1E',
+              borderRadius: 7,
+              zIndex: 11,
+              paddingVertical: 24,
+              paddingHorizontal: 16,
             }}
+          >
+            <Text style={{ ...styles.popupHeaderText }}>Cancel Subscription for {selectedApp}</Text>
+            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+              Are you sure you want to cancel your subscription for{' '}
+              <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>{selectedApp}</Text>? You will lose
+              access to <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>{selectedApp}'s</Text>{' '}
+              features.
+            </Text>
+            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+              If you cancel your subcription now, you will continue to have access to{' '}
+              <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>{selectedApp}</Text> until{' '}
+              <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>
+                {timeConverter(org.licenses.nextPayment[selectedApp])}
+              </Text>
+              .
+            </Text>
+            <View
               style={{
-                height: 47,
-                width: (178 / 390) * deviceWidth,
-                borderRadius: 29,
-                backgroundColor: "#CF6679",
-                justifyContent: "center",
-                alignItems: "center"
+                width: '100%',
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginTop: (52 / 844) * deviceHeight,
               }}
             >
-              <Text
+              <TouchableOpacity
+                onPress={() => {
+                  setCancelingSub(false);
+                  setShowMainNav(false);
+                }}
                 style={{
-                  ...styles.buttonText
+                  height: 47,
+                  width: (132 / 390) * deviceWidth,
+                  borderRadius: 29,
+                  backgroundColor: '#3F3F3F',
+                  justifyContent: 'center',
+                  alignItems: 'center',
                 }}
               >
-                Cancel Subscription
-              </Text>
-            </TouchableOpacity>
+                <Text
+                  style={{
+                    ...styles.buttonText,
+                  }}
+                >
+                  Keep Plan
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  setCancelingSub(false);
+                  setCanceledSub(true);
+                }}
+                style={{
+                  height: 47,
+                  width: (178 / 390) * deviceWidth,
+                  borderRadius: 29,
+                  backgroundColor: '#CF6679',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}
+              >
+                <Text
+                  style={{
+                    ...styles.buttonText,
+                  }}
+                >
+                  Cancel Subscription
+                </Text>
+              </TouchableOpacity>
             </View>
           </View>
         </View>
       : null}
       {canceledSub ?
-        <View 
-          style={{ 
-            backgroundColor: '#1E1E1E', 
-            ...gridArea(844, 9, [289, 1, 556, 8]), 
+        <View
+          style={{
+            backgroundColor: '#1E1E1E',
+            ...gridArea(844, 9, [289, 1, 556, 8]),
             borderRadius: 7,
             paddingVertical: (24 / 844) * deviceHeight,
             paddingHorizontal: (16 / 390) * deviceWidth,
-            zIndex: 11
+            zIndex: 11,
           }}
         >
           <Text style={{ ...styles.popupHeaderText }}>Subscription Canceled</Text>
           <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-            Your subscription for <Text style={{color: "#F1F1F1", fontFamily: "Poppins-SemiBold"}}>{selectedApp}</Text> has been cancelled and you will no longer be billed.
+            Your subscription for{' '}
+            <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>{selectedApp}</Text> has been cancelled
+            and you will no longer be billed.
           </Text>
           <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-            You will continue to have access to <Text style={{color: "#F1F1F1", fontFamily: "Poppins-SemiBold"}}>{selectedApp}</Text> until the end of your current billing cycle on: <Text style={{color: "#F1F1F1", fontFamily: "Poppins-SemiBold"}}>{timeConverter(org.licenses.nextPayment[selectedApp])}</Text>.
+            You will continue to have access to{' '}
+            <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>{selectedApp}</Text> until the end of
+            your current billing cycle on:{' '}
+            <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>
+              {timeConverter(org.licenses.nextPayment[selectedApp])}
+            </Text>
+            .
           </Text>
-          <View style={{ width: "100%", flexDirection: "row", justifyContent: "center", marginTop: (52 / 844) * deviceHeight }}>
+          <View
+            style={{
+              width: '100%',
+              flexDirection: 'row',
+              justifyContent: 'center',
+              marginTop: (52 / 844) * deviceHeight,
+            }}
+          >
             <TouchableOpacity
-              onPress={() => {setCanceledSub(false); setShowMainNav(true)}}
+              onPress={() => {
+                setCanceledSub(false);
+                setShowMainNav(true);
+              }}
               style={{
                 height: 52,
-                width: (deviceWidth * .92 - 48) / 2,
+                width: (deviceWidth * 0.92 - 48) / 2,
                 borderRadius: 29,
-                backgroundColor: "#76B1CC",
-                justifyContent: "center",
-                alignItems: "center"
+                backgroundColor: '#76B1CC',
+                justifyContent: 'center',
+                alignItems: 'center',
               }}
             >
               <Text
                 style={{
-                  ...styles.popupHeaderText
+                  ...styles.popupHeaderText,
                 }}
               >
                 Return
@@ -604,9 +700,14 @@ const OrgSettings = () => {
           </View>
         </View>
       : null}
-      <View style={{ ...gridArea(844, 9, [763, 1, 784, 8]), justifyContent: "center", alignItems: "center" }}>
-        <TouchableOpacity onPress={() => {setCancelingSub(true); setShowMainNav(false)}}>
-          <Text style={{color: "#CF6679",  fontFamily: "Poppins-Bold", fontSize: 16}}>Cancel Subscription</Text>
+      <View style={{ ...gridArea(844, 9, [763, 1, 784, 8]), justifyContent: 'center', alignItems: 'center' }}>
+        <TouchableOpacity
+          onPress={() => {
+            setCancelingSub(true);
+            setShowMainNav(false);
+          }}
+        >
+          <Text style={{ color: '#CF6679', fontFamily: 'Poppins-Bold', fontSize: 16 }}>Cancel Subscription</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -631,32 +732,32 @@ const OrgSettings = () => {
         ></View>
       : null}
       {showInvite ?
-        <View 
-          style={{ 
-            backgroundColor: '#1E1E1E', 
-            ...gridArea(844, 9, [565, 0, 844, 9]), 
-            borderTopLeftRadius: 24 , 
-            borderTopRightRadius: 24, 
+        <View
+          style={{
+            backgroundColor: '#1E1E1E',
+            ...gridArea(844, 9, [565, 0, 844, 9]),
+            borderTopLeftRadius: 24,
+            borderTopRightRadius: 24,
             justifyContent: 'space-between',
-            paddingHorizontal: "4%",
+            paddingHorizontal: '4%',
           }}
         >
           <View
             style={{
-              height: "35%",
-              justifyContent: "space-between",
-              marginTop: 30
+              height: '35%',
+              justifyContent: 'space-between',
+              marginTop: 30,
             }}
           >
             <Text style={{ ...styles.popupHeaderText }}>Organization Invite</Text>
             <TextInput
-              style={{ 
-                color: 'white', 
-                borderWidth: 1, 
+              style={{
+                color: 'white',
+                borderWidth: 1,
                 borderColor: 'rgba(204, 204, 204, 0.6)',
                 borderRadius: 9,
-                padding: "5%",
-                height: 51
+                padding: '5%',
+                height: 51,
               }}
               value={inviteRecipient}
               onChangeText={setInviteRecipient}
@@ -664,21 +765,24 @@ const OrgSettings = () => {
               placeholder='Enter email address'
             />
           </View>
-          <View style={{ width: "100%", flexDirection: "row", justifyContent: "space-between", marginBottom: 40 }}>
-            <TouchableOpacity 
-              onPress={() => {setShowInvite(false); setShowMainNav(true)}}
+          <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between', marginBottom: 40 }}>
+            <TouchableOpacity
+              onPress={() => {
+                setShowInvite(false);
+                setShowMainNav(true);
+              }}
               style={{
                 height: 52,
                 width: (deviceWidth - 48) / 2,
                 borderRadius: 29,
-                backgroundColor: "#3F3F3F",
-                justifyContent: "center",
-                alignItems: "center"
+                backgroundColor: '#3F3F3F',
+                justifyContent: 'center',
+                alignItems: 'center',
               }}
             >
               <Text
                 style={{
-                  ...styles.popupHeaderText
+                  ...styles.popupHeaderText,
                 }}
               >
                 Cancel
@@ -691,14 +795,14 @@ const OrgSettings = () => {
                 height: 52,
                 width: (deviceWidth - 48) / 2,
                 borderRadius: 29,
-                backgroundColor: inviteRecipient.length ? "#76B1CC" : "#3F3F3F",
-                justifyContent: "center",
-                alignItems: "center"
+                backgroundColor: inviteRecipient.length ? '#76B1CC' : '#3F3F3F',
+                justifyContent: 'center',
+                alignItems: 'center',
               }}
             >
               <Text
                 style={{
-                  ...styles.popupHeaderText
+                  ...styles.popupHeaderText,
                 }}
               >
                 Invite
@@ -708,20 +812,22 @@ const OrgSettings = () => {
         </View>
       : null}
       {showLeave ?
-        <View 
-          style={{ 
-            ...gridArea(844, 9, [0, 1, 844, 8]), 
+        <View
+          style={{
+            ...gridArea(844, 9, [0, 1, 844, 8]),
             // paddingVertical: (24 / 844) * deviceHeight,
             // paddingHorizontal: (16 / 390) * deviceWidth,
             justifyContent: 'center',
           }}
         >
-          <View style={{
-            backgroundColor: '#1e1e1e',
-            borderRadius: 7,
-            paddingHorizontal: 16, 
-            paddingVertical: 24,
-          }}>
+          <View
+            style={{
+              backgroundColor: '#1e1e1e',
+              borderRadius: 7,
+              paddingHorizontal: 16,
+              paddingVertical: 24,
+            }}
+          >
             <View>
               <Text style={{ ...styles.popupHeaderText }}>Leave Organization</Text>
               <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
@@ -729,40 +835,53 @@ const OrgSettings = () => {
                 organization’s contents.
               </Text>
             </View>
-            <View style={{ width: "100%", flexDirection: "row", justifyContent: "space-between", marginTop: (52 / 844) * deviceHeight }}>
-              <TouchableOpacity 
-                onPress={() => {setShowLeave(false); setShowMainNav(true)}}
+            <View
+              style={{
+                width: '100%',
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginTop: (52 / 844) * deviceHeight,
+              }}
+            >
+              <TouchableOpacity
+                onPress={() => {
+                  setShowLeave(false);
+                  setShowMainNav(true);
+                }}
                 style={{
                   height: 47,
-                  width: (deviceWidth * .92 - 48) / 2,
+                  width: (deviceWidth * 0.92 - 48) / 2,
                   borderRadius: 29,
-                  backgroundColor: "#3F3F3F",
-                  justifyContent: "center",
-                  alignItems: "center"
+                  backgroundColor: '#3F3F3F',
+                  justifyContent: 'center',
+                  alignItems: 'center',
                 }}
               >
                 <Text
                   style={{
-                    ...styles.buttonText
+                    ...styles.buttonText,
                   }}
                 >
                   Cancel
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
-                onPress={() => {handleLeave(); setShowMainNav(true)}}
+                onPress={() => {
+                  handleLeave();
+                  setShowMainNav(true);
+                }}
                 style={{
                   height: 47,
-                  width: (deviceWidth * .92 - 48) / 2,
+                  width: (deviceWidth * 0.92 - 48) / 2,
                   borderRadius: 29,
-                  backgroundColor: "#CF6679",
-                  justifyContent: "center",
-                  alignItems: "center"
+                  backgroundColor: '#CF6679',
+                  justifyContent: 'center',
+                  alignItems: 'center',
                 }}
               >
                 <Text
                   style={{
-                    ...styles.buttonText
+                    ...styles.buttonText,
                   }}
                 >
                   Leave
@@ -773,20 +892,22 @@ const OrgSettings = () => {
         </View>
       : null}
       {showTransfer ?
-        <View 
-          style={{ 
-            ...gridArea(844, 9, [0, 1, 844, 8]), 
+        <View
+          style={{
+            ...gridArea(844, 9, [0, 1, 844, 8]),
             // paddingVertical: (24 / 844) * deviceHeight,
             // paddingHorizontal: (16 / 390) * deviceWidth,
             justifyContent: 'center',
           }}
         >
-          <View style={{
-              backgroundColor: '#1E1E1E', 
+          <View
+            style={{
+              backgroundColor: '#1E1E1E',
               borderRadius: 7,
-              paddingVertical: 24, 
+              paddingVertical: 24,
               paddingHorizontal: 16,
-          }}>
+            }}
+          >
             <Text style={{ ...styles.popupHeaderText }}>Transfer Request</Text>
             <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
               Requesting a transfer will notify the current organization owner of your request to take ownership of
@@ -798,40 +919,53 @@ const OrgSettings = () => {
             <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
               While a request is active, no other administrators can send a transfer request for ecoAnalytics.
             </Text>
-            <View style={{ width: "100%", flexDirection: "row", justifyContent: "space-between", marginTop: (52 / 844) * deviceHeight }}>
-              <TouchableOpacity 
-                onPress={() => {setShowTransfer(false); setShowMainNav(true)}}
+            <View
+              style={{
+                width: '100%',
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginTop: (52 / 844) * deviceHeight,
+              }}
+            >
+              <TouchableOpacity
+                onPress={() => {
+                  setShowTransfer(false);
+                  setShowMainNav(true);
+                }}
                 style={{
                   height: 47,
-                  width: (deviceWidth * .92 - 48) / 2,
+                  width: (deviceWidth * 0.92 - 48) / 2,
                   borderRadius: 29,
-                  backgroundColor: "#3F3F3F",
-                  justifyContent: "center",
-                  alignItems: "center"
+                  backgroundColor: '#3F3F3F',
+                  justifyContent: 'center',
+                  alignItems: 'center',
                 }}
               >
                 <Text
                   style={{
-                    ...styles.buttonText
+                    ...styles.buttonText,
                   }}
                 >
                   Cancel
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
-                onPress={() => {handleTransfer(); setShowMainNav(true)}}
+                onPress={() => {
+                  handleTransfer();
+                  setShowMainNav(true);
+                }}
                 style={{
                   height: 47,
-                  width: (deviceWidth * .92 - 48) / 2,
+                  width: (deviceWidth * 0.92 - 48) / 2,
                   borderRadius: 29,
-                  backgroundColor: "#76B1CC",
-                  justifyContent: "center",
-                  alignItems: "center"
+                  backgroundColor: '#76B1CC',
+                  justifyContent: 'center',
+                  alignItems: 'center',
                 }}
               >
                 <Text
                   style={{
-                    ...styles.buttonText
+                    ...styles.buttonText,
                   }}
                 >
                   Send Request
@@ -856,7 +990,15 @@ const OrgSettings = () => {
           <Stripe toggler={setShowStripe} />
         </View>
       : null}
-      {openDropdown && <Picker set={handleOrgSwitch} name="Switch Organization" items={dropdownItems} selected={orgCode} toggler={setOpenDropdown}/>}
+      {openDropdown && (
+        <Picker
+          set={handleOrgSwitch}
+          name='Switch Organization'
+          items={dropdownItems}
+          selected={orgCode}
+          toggler={setOpenDropdown}
+        />
+      )}
     </View>
   );
 };
@@ -920,7 +1062,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   buttonText: {
-    fontSize: 14, 
+    fontSize: 14,
     fontFamily: 'Poppins-Bold',
     color: '#f1f1f1',
   },

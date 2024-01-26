@@ -90,22 +90,25 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
       false
     );
   };
-  return (
-    listView ? (
+  return listView ?
       <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
-        <View style={{ ...styles.project, paddingLeft: 16, }}>
+        <View style={{ ...styles.project, paddingLeft: 16 }}>
           <View>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16, }}>
-              <Text numberOfLines={2} 
-              style={{ ...styles.projectNameText, width: '85%'}}
-              onTextLayout={({ nativeEvent: { lines } }) => {
-                setLines(lines.length);
-              }}>
+            <View
+              style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16 }}
+            >
+              <Text
+                numberOfLines={2}
+                style={{ ...styles.projectNameText, width: '85%' }}
+                onTextLayout={({ nativeEvent: { lines } }) => {
+                  setLines(lines.length);
+                }}
+              >
                 {projectName}
               </Text>
               <TouchableOpacity
                 onPress={handleButtonClick}
-                style={{ ...styles.projectMoreBtn, justifyContent: 'center', }}
+                style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
               >
                 <EcoMore />
               </TouchableOpacity>
@@ -119,27 +122,37 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
           </View>
           {/* <View style={styles.assetButtonContainer}></View> */}
         </View>
-      </TouchableOpacity>) : 
-      (
-        <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
-        <View style={{ ...styles.project, paddingLeft: 16, }}>
+      </TouchableOpacity>
+    : <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
+        <View style={{ ...styles.project, paddingLeft: 16 }}>
           <View>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16, }}>
-              <Text numberOfLines={3} 
-              style={{ ...styles.projectNameText, width: '75%'}}
-              onTextLayout={({ nativeEvent: { lines } }) => {
-                setLines(lines.length);
-              }}>
+            <View
+              style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16 }}
+            >
+              <Text
+                numberOfLines={3}
+                style={{ ...styles.projectNameText, width: '75%' }}
+                onTextLayout={({ nativeEvent: { lines } }) => {
+                  setLines(lines.length);
+                }}
+              >
                 {projectName}
               </Text>
               <TouchableOpacity
                 onPress={handleButtonClick}
-                style={{ ...styles.projectMoreBtn, justifyContent: 'center'}}
+                style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
               >
                 <EcoMore />
               </TouchableOpacity>
             </View>
-            <View style={{ marginTop: lines === 1 ? 56 : lines === 2 ? 44 : 24 }}>
+            <View
+              style={{
+                marginTop:
+                  lines === 1 ? 56
+                  : lines === 2 ? 44
+                  : 24,
+              }}
+            >
               <Text style={{ ...styles.projectClientText }}>{projObj.projectClient}</Text>
             </View>
             <View style={{ marginTop: 4 }}>
@@ -148,9 +161,7 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
           </View>
           {/* <View style={styles.assetButtonContainer}></View> */}
         </View>
-      </TouchableOpacity>
-    )
-  );
+      </TouchableOpacity>;
 };
 
 const styles = StyleSheet.create({

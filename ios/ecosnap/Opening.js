@@ -10,8 +10,14 @@ import EcoAMUpload from './assets/icons/EcoAMUpload.svg';
 import EcoCamUpload from './assets/icons/EcoCamUpload.svg';
 
 const Opening = (props) => {
-  const { setLeaving, setOmnibarSelectionState, setUploadState, setSelectUploadStation, setUploadProjectID, setShowMainNav } =
-    useGlobalState();
+  const {
+    setLeaving,
+    setOmnibarSelectionState,
+    setUploadState,
+    setSelectUploadStation,
+    setUploadProjectID,
+    setShowMainNav,
+  } = useGlobalState();
   const { stationID } = useUniversalState();
 
   const setPage = (uploadState) => {

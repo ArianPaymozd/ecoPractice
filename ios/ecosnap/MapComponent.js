@@ -55,7 +55,7 @@ const MapComponent = (props) => {
   const [unplaced, setUnplaced] = useState([]);
   const [placed, setPlaced] = useState([]);
   const [showSelectionPopUp, setShowSelectionPopUp] = useState(false);
-  const [searchValue, setSearchValue] = useState("")
+  const [searchValue, setSearchValue] = useState('');
   const mapRef = useRef(null);
 
   const getLocation = async () => {
@@ -127,7 +127,7 @@ const MapComponent = (props) => {
     setShowSelectionPopUp(false);
     setMoved(false);
     setShowMainNav(true);
-    zoomToStations()
+    zoomToStations();
   };
 
   const goToGallery = async () => {
@@ -348,21 +348,37 @@ const MapComponent = (props) => {
                 onChange: setSearchValue,
                 inputStyle: {
                   paddingLeft: keyboardVisible ? 36 : 20,
-                  paddingRight: 20, 
+                  paddingRight: 20,
                 },
-                rightIcon: keyboardVisible ? <Pressable style={{backgroundColor: "#2a2a2a", width: 20}} onPress={() => setSearchValue("")}><EcoClearAll /></Pressable> : null,
-                rightIconContainerStyle: keyboardVisible ? {
-                  position: "absolute",
-                  right: 10,
-                  bottom: 3,
-                } : null,
-                leftIcon: keyboardVisible ? <Pressable style={{backgroundColor: "#2a2a2a", width: 20}} onPress={() => Keyboard.dismiss()}><EcoBackArrow /></Pressable> : null,
-                leftIconContainerStyle: keyboardVisible ? {
-                  position: "absolute",
-                  left: 14,
-                  bottom: 3, 
-                  zIndex: 1000
-                } : null
+                rightIcon:
+                  keyboardVisible ?
+                    <Pressable style={{ backgroundColor: '#2a2a2a', width: 20 }} onPress={() => setSearchValue('')}>
+                      <EcoClearAll />
+                    </Pressable>
+                  : null,
+                rightIconContainerStyle:
+                  keyboardVisible ?
+                    {
+                      position: 'absolute',
+                      right: 10,
+                      bottom: 3,
+                    }
+                  : null,
+                leftIcon:
+                  keyboardVisible ?
+                    <Pressable style={{ backgroundColor: '#2a2a2a', width: 20 }} onPress={() => Keyboard.dismiss()}>
+                      <EcoBackArrow />
+                    </Pressable>
+                  : null,
+                leftIconContainerStyle:
+                  keyboardVisible ?
+                    {
+                      position: 'absolute',
+                      left: 14,
+                      bottom: 3,
+                      zIndex: 1000,
+                    }
+                  : null,
               }}
               returnKeyType={'default'}
               fetchDetails={true}
@@ -395,7 +411,7 @@ const MapComponent = (props) => {
               styles={{
                 row: {
                   backgroundColor: '#1e1e1e',
-                  paddingBottom: 12
+                  paddingBottom: 12,
                 },
                 description: {
                   color: 'white',
@@ -419,20 +435,23 @@ const MapComponent = (props) => {
                   color: '#1faadb',
                 },
               }}
-                renderRow={(rowData) => {
-                  const title = rowData.structured_formatting.main_text;
-                  const address = rowData.structured_formatting.secondary_text;
-                  return (
-                    <View
-                      style={{
-                        backgroundColor: '#1e1e1e',
-                        flex: 1,
-                        height: '100%',
-                        paddingVertical: 4
-                      }}>
-                      <Text style={{fontSize: 14, fontFamily: 'Poppins-Medium', color: '#f1f1f1', marginBottom: 8}}>{title}</Text>
-                      <Text style={{fontSize: 12, fontFamily: 'Poppins-Medium', color: '#cccccc'}}>{address}</Text>
-                    </View>
+              renderRow={(rowData) => {
+                const title = rowData.structured_formatting.main_text;
+                const address = rowData.structured_formatting.secondary_text;
+                return (
+                  <View
+                    style={{
+                      backgroundColor: '#1e1e1e',
+                      flex: 1,
+                      height: '100%',
+                      paddingVertical: 4,
+                    }}
+                  >
+                    <Text style={{ fontSize: 14, fontFamily: 'Poppins-Medium', color: '#f1f1f1', marginBottom: 8 }}>
+                      {title}
+                    </Text>
+                    <Text style={{ fontSize: 12, fontFamily: 'Poppins-Medium', color: '#cccccc' }}>{address}</Text>
+                  </View>
                 );
               }}
             />

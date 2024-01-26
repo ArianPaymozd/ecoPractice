@@ -10,7 +10,6 @@ import EcoCameraModeAlbum from './assets/icons/EcoCameraModeAlbum.svg';
 import EcoCameraButton from './assets/icons/EcoCameraButton.svg';
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 
-
 let camera = Camera;
 export default function GuidedCamera({
   orientation,
@@ -179,10 +178,12 @@ export default function GuidedCamera({
                   marginTop: 60,
                 }}
               >
-                <Text style={{ color: '#93ddff', fontSize: 16, fontFamily: 'Poppins-Bold', marginBottom: 8 }}>{capturedImage.length}/8</Text>
+                <Text style={{ color: '#93ddff', fontSize: 16, fontFamily: 'Poppins-Bold', marginBottom: 8 }}>
+                  {capturedImage.length}/8
+                </Text>
                 <EcoCameraModeAlbum />
               </View>
-              <View 
+              <View
                 style={{
                   width: 75,
                   height: 75,
@@ -208,14 +209,9 @@ export default function GuidedCamera({
                     capturedImage.length < 8 && alignmentMap[capturedImage.length].value === dir ? '#F1F1F1' : 'gray',
                 }}
               />
-              
-              {capturedImage.length === 0 ?
-                <TouchableOpacity
-                  onPress={() => upload()}
-                  style={{
 
-                  }}
-                >
+              {capturedImage.length === 0 ?
+                <TouchableOpacity onPress={() => upload()} style={{}}>
                   <Text
                     style={{
                       fontSize: 14,

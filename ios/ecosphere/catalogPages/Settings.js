@@ -271,7 +271,7 @@ const Settings = () => {
       setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
       setClearPopupState(true);
     }
-  }; 
+  };
 
   const handleDeleteUser = async () => {
     const deleteAccount = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/delete`, {
