@@ -13,6 +13,7 @@ import {
   Pressable,
 } from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
+import EcoSnapDropDownArrow from '../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 
 import AddProjAssets from '../components/AddProjAssets';
 import Project from '../components/Project';
@@ -61,7 +62,8 @@ const CreatePage = () => {
     filteredAAs,
     filteredStations,
     listView, 
-    setListView
+    setListView,
+    setShowMainNav
   } = useGlobalState();
 
   const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState } = useUniversalState();
@@ -108,6 +110,11 @@ const CreatePage = () => {
   };
 
   const fuseProject = new Fuse(projects, fuseOptions);
+
+  const handleToggleDropdown = (status) => {
+    setOpenDropdown(status);
+    setShowMainNav(!status);
+  };
 
   const handleProjectSearch = (name) => {
     const result = fuseProject.search(name);
@@ -391,6 +398,7 @@ const CreatePage = () => {
         <View
           key={`${idx}label`}
           style={{
+            marginTop: searching ? 0 : 32,
             marginBottom: 8,
             flexDirection: 'row',
             justifyContent: 'space-between',
@@ -880,24 +888,41 @@ const CreatePage = () => {
             </Text>
 
             
-              <View style={{ ...gridArea(844, 9, [130, 0, 176, 9]), zIndex: 100 }}>
-                <DropDownPicker
-                  style={{ ...styles.sortingDropdown }}
-                  textStyle={{ ...styles.dropdownFont }}
-                  open={openDropdown}
-                  value={sortState}
-                  items={[
-                    { label: 'Project Name', value: 'name', containerStyle: { ...styles.dropdownExpanded } },
-                    { label: 'Project Client', value: 'client', containerStyle: { ...styles.dropdownExpanded } },
-                    { label: 'Project Number', value: 'number', containerStyle: { ...styles.dropdownExpanded } },
-                    { label: 'Folder', value: 'folder', containerStyle: { ...styles.dropdownExpandedEnd } },
-                  ]}
-                  setOpen={setOpenDropdown}
-                  // setValue={setSortState}
-                  onSelectItem={(item) => handleSort(item.value)}
-                  theme='DARK'
-                />
-              </View></>
+              
+      
+                <View style={{ ...gridArea(844, 9, [130, 0, 176, 9]), zIndex: 100 }}>
+                  <TouchableOpacity
+                    style={{
+                      paddingHorizontal: 16,
+                      paddingVertical: 10,
+                      borderRadius: 6,
+                      borderWidth: 1,
+                      borderColor: '#696969',
+                      backgroundColor: 'black',
+                      justifyContent: 'space-between',
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      backgroundColor: '#0d0d0d',
+                    }}
+                    onPress={() => handleToggleDropdown(true)}
+                  >
+                    <Text style={{ color: '#f1f1f1', fontSize: 13, fontFamily: 'Poppins-Regular' }}>
+                      {
+                        [
+                          { label: 'Project Name', value: 'name' },
+                          { label: 'Project Client', value: 'client' },
+                          { label: 'Project Number (Numeric Order)', value: 'number' },
+                          { label: 'Folder', value: 'folder' },
+                          { label: 'Favorite', value: 'favorite' },
+                        ].filter((item) => item.value === sortState)[0].label
+                      }
+                    </Text>
+                    <View style={{ marginLeft: 22 }}>
+                      <EcoSnapDropDownArrow />
+                    </View>
+                  </TouchableOpacity>
+                </View>
+              </>
             : null}
 
             <ScrollView style={{ height: 10, marginTop: searching ? getPixelsFromRow(165) : 80 }}>
@@ -993,6 +1018,22 @@ const CreatePage = () => {
             </View>
           </LinearGradient>
         </View>
+      : null}
+
+      {openDropdown ?
+        <Picker
+          toggler={handleToggleDropdown}
+          set={handleSort}
+          selected={sortState}
+          name='Sorting - Projects'
+          items={[
+            { label: 'Project Name', value: 'name' },
+            { label: 'Project Client', value: 'client' },
+            { label: 'Project Number (Numeric Order)', value: 'number' },
+            { label: 'Folder', value: 'folder' },
+            { label: 'Favorite', value: 'favorite' },
+          ]}
+        />
       : null}
       </>
   );
