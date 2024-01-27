@@ -1403,7 +1403,7 @@ const Export = () => {
           ></Pressable>
           <View
             style={{
-              ...gridArea(844, 9, [240, 0, 844, 9]),
+              ...gridArea(844, 9, [497, 0, 844, 9]),
               borderTopLeftRadius: 24,
               borderTopRightRadius: 24,
               backgroundColor: '#1e1e1e',
@@ -1456,7 +1456,7 @@ const Export = () => {
                             </View>
                           </View>
                           <View style={{justifyContent: 'center', alignItems: 'center'}}>
-                            <TouchableOpacity onPress={() => setExports(exports.filter(i => i.stationID === image.stationID && i.dir === image.dir && i.date === image.date))} style={{justifyContent: 'center', alignItems: 'center', height: deviceWidth * .08}}>
+                            <TouchableOpacity onPress={() => setExports(exports.filter(i => i.stationID !== image.stationID || i.dir !== image.dir || i.date !== image.date))} style={{justifyContent: 'center', alignItems: 'center', height: deviceWidth * .08}}>
                               <EcoExportDelete height={deviceWidth * .05} />
                             </TouchableOpacity>
                           </View>
