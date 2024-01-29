@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Button, Platform, StyleSheet, Text, View } from 'react-native';
+import { Button, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import {
   ViroARScene,
   ViroText,
@@ -19,18 +19,22 @@ import { point } from '@turf/helpers';
 import { toMercator } from '@turf/projection';
 import { useUniversalState } from '../Context';
 import bearing from '@turf/bearing';
+import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
+import EcoCamera from './assets/icons/EcoCamera.svg';
+import EcoARMap from './assets/icons/EcoARMap.svg';
 import center from '@turf/center';
 
 export default ARCamera = (props) => {
   const { uploadProjectID, stationData } = useGlobalState();
   const [moved, setMoved] = useState(false);
-  const { deviceHeight, deviceWidth } = useUniversalState();
+  const { deviceHeight, deviceWidth, getPixelsFromRow } = useUniversalState();
   const [text, setText] = useState('Initializing AR...');
   const [rotation, setRotation] = useState([0, 0, 0]);
   const [userPos, setUserPos] = useState(null);
   const [positionGathered, setPositionGathered] = useState(false);
   const navigatorRef = useRef(null);
   const [showButton, setShowButton] = useState(false);
+  const [showMap, setShowMap] = useState(false);
 
   const transformPointToAR = (lat, long) => {
     var objPoint = latLongToMerc(lat, long);
@@ -299,11 +303,13 @@ export default ARCamera = (props) => {
           transformBehaviors={['billboard']}
           width={1}
           height={0.5}
+          style={{ justifyContent: 'center', alignItems: 'center'}}
         >
           <ViroText
             fontSize={24}
+            width={.25}
             transformBehaviors={!showCircle ? ['billboard'] : null}
-            text={`${Math.sqrt((distance[0] ^ 2) * (distance[1] ^ 2)).toFixed(3)}`}
+            text={`${parseInt(String(Math.round(Math.sqrt((distance[0] ^ 2) * (distance[1] ^ 2)))).padStart(4,'0'))}`}
           />
         </ViroFlexView>
         <ViroImage
@@ -332,19 +338,25 @@ export default ARCamera = (props) => {
           <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 30, color: '#F1F1F1' }}>Loading</Text>
         </View>
       }
-      <View style={{ position: 'absolute', top: 50, left: 50 }}>
-        <Button onPress={() => props.setUploadState('auto')} title='auto' />
-      </View>
+      <TouchableOpacity onPress={() => props.setUploadState('auto')} style={{ position: 'absolute', top: getPixelsFromRow(76), left: getPixelsFromRow(32), height: deviceHeight * .05, width: deviceHeight * .05, borderRadius: 50, justifyContent: 'center', alignItems: 'center', padding: 0, backgroundColor: "rgba(30, 30, 30, 0.85)" }}>
+        <EcoBackArrow width={getPixelsFromRow(7)} height={getPixelsFromRow(14)} />
+      </TouchableOpacity>
       {showButton ?
-        <View style={{ position: 'absolute', top: deviceHeight / 2, left: deviceWidth / 2 }}>
-          <Button onPress={() => props.setCameraState('pam')} title='go to pam' />
-        </View>
+      <TouchableOpacity onPress={() => props.setCameraState('pam')} style={{ position: 'absolute', top: getPixelsFromRow(76), left: getPixelsFromRow(32), height: deviceHeight * .05, width: deviceHeight * .05, borderRadius: 50, justifyContent: 'center', alignItems: 'center', padding: 0, backgroundColor: "rgba(30, 30, 30, 0.85)" }}>
+        <EcoBackArrow width={getPixelsFromRow(7)} height={getPixelsFromRow(14)} />
+      </TouchableOpacity>
       : null}
       {positionGathered ?
         <>
-          <View style={{ position: 'absolute', top: 50, right: 50 }}>
-            <Button onPress={() => props.setCameraState('pam')} title='Map' />
-          </View>
+          <TouchableOpacity onPress={() => setShowMap(prev => !prev)} style={[{ padding: 6, position: 'absolute', top: getPixelsFromRow(76), left: getPixelsFromRow(339), height: deviceHeight * .08, width: deviceHeight * .04, borderRadius: 50, alignItems: 'center', justifyContent: showMap ? 'flex-end' : 'flex-start', backgroundColor: "rgba(30, 30, 30, 0.85)" }]}>
+            {showMap ?
+            <View style={{justifyContent: 'center', alignItems: 'center', height: deviceHeight * .03, width: deviceHeight * .03, borderRadius: 50, backgroundColor: "#98C93C"}}>
+              <EcoARMap />
+            </View>
+            : <View style={{justifyContent: 'center', alignItems: 'center', height: deviceHeight * .03, width: deviceHeight * .03, borderRadius: 50, backgroundColor: "#93DDFF"}}>
+              <EcoCamera />
+            </View>}
+          </TouchableOpacity>
           <View
             style={{
               position: 'absolute',

@@ -106,7 +106,7 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
               >
                 {projectName}
               </Text>
-              <TouchableOpacity
+              {showMore && <TouchableOpacity
                 onPress={handleButtonClick}
                 style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
               >

@@ -722,6 +722,7 @@ const Gallery = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
+              disabled={!madeEdits()}
               onPress={() => {handleSave(); setShowMainNav(true)}}
             >
               <Text style={{ ...styles.buttonText, color: madeEdits() ? '#f1f1f1' : '#818181' }}>Save</Text>

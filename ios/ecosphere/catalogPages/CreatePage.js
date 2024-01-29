@@ -131,6 +131,7 @@ const CreatePage = () => {
     }
     if (selectedApp.length && populateCreatePage) {
       setShowAddAssetState(selectedApp);
+      console.log("asdadasdadadasdas")
     }
   }, [projectID]);
 
@@ -362,7 +363,7 @@ const CreatePage = () => {
         expandable.push(
           <TouchableOpacity
             onPress={() => {
-              setSelectedProjectID(project.projectID);
+              handleSelectedProject(project.projectID);
               console.log('SADASDADAD');
             }}
             key={project.projectID}
@@ -482,7 +483,7 @@ const CreatePage = () => {
       >
         <View style={{ ...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'center' }}>
           <View>
-            {!creatingFolder && !selectedApp && !selectedProjectID.length ?
+            {!creatingFolder && !showAddAssetState.length && !selectedProjectID.length ?
               <>
                 {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
                 <TouchableOpacity onPress={() => setSelectingAsset(true)}>
@@ -794,7 +795,7 @@ const CreatePage = () => {
                 showPlus={false}
                 app='ecosnap'
                 appName='ecoSnap'
-                assetObj={filteredStations}
+                assetObj={stations}
                 appColor='#BFACE4'
               />
             </View>
@@ -946,8 +947,10 @@ const CreatePage = () => {
             : null}
 
             <ScrollView style={{ height: 10, marginTop: searching ? getPixelsFromRow(165) : 80 }}>
-              {renderedProjects}
-              <View style={{ height: getPixelsFromRow(112) }}></View>
+              <Pressable>
+                {renderedProjects}
+                <View style={{ height: getPixelsFromRow(112) }}></View>
+              </Pressable>
             </ScrollView>
           </View>
           {searching ?
