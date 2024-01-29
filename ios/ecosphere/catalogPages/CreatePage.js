@@ -768,10 +768,11 @@ const CreatePage = () => {
                   onPress={() => {
                     setSelectedProjectID('');
                   }}
+                  style={{width: 29}}
                 >
                   <EcoBack />
                 </TouchableOpacity>
-                <Text style={{ ...styles.header, marginLeft: 20 }}>Select an app</Text>
+                <Text style={{ ...styles.header }}>Select an app</Text>
               </View>
             </View>
 
@@ -876,11 +877,12 @@ const CreatePage = () => {
                       onPress={() => {
                         setSelectingAsset(false);
                       }}
+                      style={{width: 29}}
                     >
                       <EcoBack />
                     </TouchableOpacity>
 
-                    <Text style={{ ...styles.header, marginLeft: 20 }}>New Asset</Text>
+                    <Text style={{ ...styles.header }}>New Asset</Text>
                   </View>
 
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
