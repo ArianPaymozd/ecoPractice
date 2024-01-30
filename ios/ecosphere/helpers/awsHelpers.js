@@ -14,22 +14,11 @@ AWS.config.update({
   secretAccessKey: REACT_APP_SECRET_ACCESS_KEY,
 });
 
-function blobToDataURL(blob)  {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = _e => resolve(reader.result);
-    reader.onerror = _e => reject(reader.error);
-    reader.onabort = _e => reject(new Error("Read aborted"));
-    reader.readAsDataURL(blob);
-  });
-}
 
 const fetchImageFromUri = async (uri) => {
   const response = await fetch(uri);
   const blob = await response.blob();
-  const buffer = await blobToDataURL(blob)
-  console.log(buffer)
-  return buffer;
+  return blob;
 };
 
 export const deleteFromAWS = async (bucket, region, projectID, subProjectID) => {
