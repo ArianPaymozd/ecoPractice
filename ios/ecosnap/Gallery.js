@@ -723,7 +723,7 @@ const Gallery = () => {
                 justifyContent: 'center',
               }}
               disabled={!madeEdits()}
-              onPress={() => {handleSave(); setShowMainNav(true)}}
+              onPress={() => handleSave()}
             >
               <Text style={{ ...styles.buttonText, color: madeEdits() ? '#f1f1f1' : '#818181' }}>Save</Text>
             </TouchableOpacity>
@@ -777,7 +777,7 @@ const Gallery = () => {
 const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
-    fontSize: 26,
+    fontSize: 28,
     fontFamily: 'Poppins-SemiBold',
   },
 
