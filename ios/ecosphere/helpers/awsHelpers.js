@@ -14,10 +14,22 @@ AWS.config.update({
   secretAccessKey: REACT_APP_SECRET_ACCESS_KEY,
 });
 
+function blobToDataURL(blob)  {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = _e => resolve(reader.result);
+    reader.onerror = _e => reject(reader.error);
+    reader.onabort = _e => reject(new Error("Read aborted"));
+    reader.readAsDataURL(blob);
+  });
+}
+
 const fetchImageFromUri = async (uri) => {
   const response = await fetch(uri);
   const blob = await response.blob();
-  return blob;
+  const buffer = await blobToDataURL(blob)
+  console.log(buffer)
+  return buffer;
 };
 
 export const deleteFromAWS = async (bucket, region, projectID, subProjectID) => {
@@ -63,24 +75,7 @@ export const editProfilePicture = async (userEmail, file) => {
     region: REACT_APP_ECOSPHERE_REGION,
   });
   const image = await fetchImageFromUri(file.uri);
-  AWS.config.update({ region: REACT_APP_ECOSPHERE_REGION });
-  const params = {
-    Body: image,
-    Bucket: REACT_APP_ECOSPHERE_BUCKET,
-    Key: `${userEmail}/profile/${file.name}`,
-  };
-  const upload = new AWS.S3({ apiVersion: '2006-03-01' })
-    .putObject(params)
-    .on('httpUploadProgress', (evt) => {
-      console.log(Math.round((evt.loaded / evt.total) * 100));
-    })
-    .promise();
-  await upload;
-
-  const signedParams = { Bucket: params.Bucket, Key: params.Key, Expires: 2628002 };
-  const url = myBucket.getSignedUrl('getObject', signedParams);
-  const imageLink = url;
-  await updateProfilePicture(userEmail, imageLink);
+  await updateProfilePicture(userEmail, image, file.name);
   return imageLink;
 };
 

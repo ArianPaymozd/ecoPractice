@@ -430,12 +430,12 @@ const Settings = () => {
                   <Text style={{ ...styles.buttonText }}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  disabled={firstName == newFirstName || lastName == newLastName}
+                  disabled={newProfilePicture === null && firstName == newFirstName && lastName == newLastName}
                   style={{
                     ...styles.blueButton,
                     alignItems: 'center',
                     width: deviceWidth / 2 - 24,
-                    backgroundColor: firstName !== newFirstName || lastName !== newLastName ? '#76B1CC' : '#3F3F3F',
+                    backgroundColor: newProfilePicture !== null || firstName !== newFirstName || lastName !== newLastName ? '#76B1CC' : '#3F3F3F',
                   }}
                   onPress={() => {
                     handleUpdateUser();
@@ -446,7 +446,7 @@ const Settings = () => {
                   <Text
                     style={{
                       ...styles.buttonText,
-                      color: firstName !== newFirstName || lastName !== newLastName ? '#F1F1F1' : '#727272',
+                      color: newProfilePicture !== null || firstName !== newFirstName || lastName !== newLastName ? '#F1F1F1' : '#727272',
                     }}
                   >
                     Save

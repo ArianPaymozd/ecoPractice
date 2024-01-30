@@ -110,9 +110,8 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
                 onPress={handleButtonClick}
                 style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
               >
-              {showMore ?
-                <EcoMore /> : null}
-              </TouchableOpacity>
+                <EcoMore />
+              </TouchableOpacity>}
             </View>
             <View style={{ marginTop: lines === 2 ? 12 : 24 }}>
               <Text style={{ ...styles.projectClientText }}>{projObj.projectClient}</Text>
