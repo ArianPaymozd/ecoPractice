@@ -63,8 +63,7 @@ export const editProfilePicture = async (userEmail, file) => {
     params: { Bucket: REACT_APP_ECOSPHERE_BUCKET },
     region: REACT_APP_ECOSPHERE_REGION,
   });
-  const image = await fetchImageFromUri(file.uri);
-  await updateProfilePicture(userEmail, image, file.name);
+  await updateProfilePicture(userEmail, file, file.name);
   return imageLink;
 };
 

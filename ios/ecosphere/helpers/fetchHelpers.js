@@ -528,8 +528,16 @@ export const getFolders = async (orgCode) => {
 };
 
 export const updateProfilePicture = async (userEmail, image, fileName) => {
-  const formData = new FormData()
-  formData.append('image', image, { filename: fileName, contentType: 'image/jpeg' });
+  let localUri = image.uri;
+  let filename = localUri.split('/').pop();
+
+  // Infer the type of the image
+  let match = /\.(\w+)$/.exec(filename);
+  let type = match ? `image/${match[1]}` : image;
+
+  // Prepare the formData
+  let formData = new FormData();
+  formData.append('image', { uri: localUri, name: filename, type });
   formData.append('data', JSON.stringify({
     userEmail: userEmail,
     fileName: fileName

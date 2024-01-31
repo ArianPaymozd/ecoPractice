@@ -124,6 +124,7 @@ const Settings = () => {
       allowsEditing: true,
       aspect: [4, 4],
       quality: 1,
+      base64: true
     });
     setNewProfilePicture(result.assets[0]);
   };
