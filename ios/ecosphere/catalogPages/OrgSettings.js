@@ -804,6 +804,7 @@ const OrgSettings = () => {
               <Text
                 style={{
                   ...styles.popupHeaderText,
+                  color: inviteRecipient.length ? 'f1f1f1' : '#818181',
                 }}
               >
                 Invite
