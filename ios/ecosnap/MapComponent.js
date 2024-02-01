@@ -688,7 +688,7 @@ const MapComponent = (props) => {
 const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
-    fontSize: 28,
+    fontSize: 26,
     fontFamily: 'Poppins-SemiBold',
   },
 

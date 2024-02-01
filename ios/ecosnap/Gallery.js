@@ -416,7 +416,7 @@ const Gallery = () => {
                       source={{ uri: curStation.stationData[date1][dir].fileData }}
                     />
                     {curStation.stationData[date1][dir].caption ?
-                      <Text style={{ ...styles.captionText }}>{curStation.stationData[date1][dir].caption}</Text>
+                      <Text style={{ ...styles.captionText, marginTop: 12 }}>{curStation.stationData[date1][dir].caption}</Text>
                     : null}
                   </View>
                 : <View
@@ -451,7 +451,7 @@ const Gallery = () => {
                       source={{ uri: curStation.stationData[date2][dir].fileData }}
                     />
                     {curStation.stationData[date2][dir].caption ?
-                      <Text style={{ ...styles.captionText }}>{curStation.stationData[date2][dir].caption}</Text>
+                      <Text style={{ ...styles.captionText, marginTop: 12 }}>{curStation.stationData[date2][dir].caption}</Text>
                     : null}
                   </View>
                 : <View
@@ -465,6 +465,7 @@ const Gallery = () => {
                     <EcoSnapEmptyPic />
                   </View>
                 }
+                <View style={{ height: getPixelsFromRow(120) }}></View>
               </Pressable>
             </ScrollView>
           : <ScrollView>
@@ -512,9 +513,13 @@ const Gallery = () => {
                     value={newCaption1}
                     editable={date1}
                     onChangeText={setNewCaption1}
-                    style={{ ...styles.captionBox, color: '#f1f1f1' }}
-                    placeholderTextColor='#cccccc'
-                    placeholderStyle={{ ...styles.captionPlaceHolderText }}
+                    // style={{ ...styles.captionBox, color: '#f1f1f1' }}
+                    // placeholderTextColor='#cccccc'
+                    // placeholderStyle={{ ...styles.captionPlaceHolderText }}
+                    style={{ ...styles.captionBox, ...styles.inputText }}
+                    placeholderTextColor={styles.captionPlaceHolderText.color}
+                    placeholderStyle={styles.captionPlaceHolderText.fontFamily }
+
                   />
                 </View>
                 <View style={{ paddingVertical: 32 }}>
@@ -566,12 +571,16 @@ const Gallery = () => {
                     value={newCaption2}
                     editable={date2}
                     onChangeText={setNewCaption2}
-                    style={{ ...styles.captionBox, color: '#f1f1f1' }}
-                    placeholderTextColor='#cccccc'
-                    placeholderStyle={styles.captionPlaceHolderText.fontFamily}
+                    // style={{ ...styles.captionBox, color: '#f1f1f1' }}
+                    // placeholderTextColor='#cccccc'
+                    // placeholderStyle={styles.captionPlaceHolderText.fontFamily}
+                    style={{ ...styles.captionBox, ...styles.inputText }}
+                    placeholderTextColor={styles.captionPlaceHolderText.color}
+                    placeholderStyle={styles.captionPlaceHolderText.fontFamily }
+
                   />
                 </View>
-                <View style={{ height: getPixelsFromRow(108) }}></View>
+                <View style={{ height: getPixelsFromRow(120) }}></View>
               </Pressable>
             </ScrollView>
           }
@@ -743,7 +752,7 @@ const Gallery = () => {
 const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
-    fontSize: 28,
+    fontSize: 26,
     fontFamily: 'Poppins-SemiBold',
   },
 
@@ -797,7 +806,7 @@ const styles = StyleSheet.create({
   captionPlaceHolderText: {
     color: '#cccccc',
     fontFamily: 'Poppins-Italic',
-    fontSize: 12,
+    fontSize: 13,
   },
 
   captionHeader: {
@@ -830,9 +839,17 @@ const styles = StyleSheet.create({
     backgroundColor: '#2a2a2a',
     borderRadius: 9,
     width: '99%',
-    paddingVertical: 15,
+    paddingBottom: 15,
+    paddingTop: 15,
     paddingHorizontal: 16,
   },
+
+  inputText: {
+    color: '#f1f1f1',
+    fontFamily: 'Poppins-Medium',
+    fontSize: 13,
+  },
+
 });
 
 export default Gallery;

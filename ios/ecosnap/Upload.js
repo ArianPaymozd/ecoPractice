@@ -1341,7 +1341,7 @@ const Upload = () => {
                         width: 100,
                         position: 'absolute',
                         top: 0,
-                        backgroundColor: 'red',
+                        // backgroundColor: 'red',
                       },
                       animatedSliderStyles,
                     ]}
@@ -1645,7 +1645,7 @@ const Upload = () => {
       {creatingStation ?
         <>
           <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.9)' }}></View>
-          <View style={{ ...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp }}>
+          <View style={{ ...gridArea(844, 9, [509, 0, 844, 9]), ...styles.slideUp }}>
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
                 <TouchableOpacity onPress={() => setCreatingStation(false)}>
@@ -1658,9 +1658,10 @@ const Upload = () => {
               <View style={{}}>
                 <View style={{ marginTop: 36 }}>
                   {/* <span className='col-item-aaName'>AA1</span> */}
-                  <Text style={{ ...styles.directionText }}>Photo Station Name*</Text>
+                  <Text style={{ ...styles.directionText, marginBottom: 12 }}>Photo Station Name*</Text>
                   <TextInput
                     placeholder={`Photo Station Name`}
+                    multiline={true}
                     value={newStationName}
                     onChangeText={setNewStationName}
                     style={{ ...styles.inputBox, ...styles.inputText }}
@@ -1698,7 +1699,7 @@ const Upload = () => {
 const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
-    fontSize: 28,
+    fontSize: 26,
     fontFamily: 'Poppins-SemiBold',
   },
 
