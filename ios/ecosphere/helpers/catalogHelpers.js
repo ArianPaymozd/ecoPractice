@@ -1,4 +1,4 @@
-import { createPredefinedPathsOnAWs } from './awsHelpers';
+
 import { falsyAAObject, falsyObject } from './falsyObjects';
 import {
   checkOrg,
@@ -102,7 +102,6 @@ export const handleCreateAA = async (
   falsyAAObject.biologists = [{ userEmail: bilogistEmail, name: `${biologistFirstName} ${bilogistLastName}` }];
   falsyAAObject.leadBiologist = { userEmail: bilogistEmail, name: `${biologistFirstName} ${bilogistLastName}` };
   await createAA(falsyAAObject, projectID);
-  // createPredefinedPathsOnAWs(projectID, aaID);
   setShowCreatePage('');
   getProjectAAs(projectID);
   setSelectedApp('ecosphere');

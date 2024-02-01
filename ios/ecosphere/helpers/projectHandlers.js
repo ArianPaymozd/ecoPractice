@@ -57,8 +57,8 @@ export const handleUpdateProject = async (idx, name, filtered) => {
 export const handleDeleteAA = async (idx, group, projectAAs, cardProjectID, getProjectAAs) => {
   await deleteAA(projectAAs[idx].aaID);
   await deleteFromAWS(
-    process.env.REACT_APP_ECOSCAN_BUCKET,
-    process.env.REACT_APP_ECOSCAN_REGION,
+    process.env.EXPO_PUBLIC_ECOSCAN_BUCKET,
+    process.env.EXPO_PUBLIC_ECOSCAN_REGION,
     cardProjectID,
     projectAAs[idx].aaID
   );
@@ -69,8 +69,8 @@ export const handleDeleteStation = async (idx, group, projectStations, cardProje
   await deleteStation(projectStations[idx].stationID);
   try {
     await deleteFromAWS(
-      process.env.REACT_APP_ECOSNAP_BUCKET,
-      process.env.REACT_APP_ECOSNAP_REGION,
+      process.env.EXPO_PUBLIC_ECOSNAP_BUCKET,
+      process.env.EXPO_PUBLIC_ECOSNAP_REGION,
       cardProjectID,
       projectStations[idx].stationID
     );

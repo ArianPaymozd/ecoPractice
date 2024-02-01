@@ -3,12 +3,13 @@ import { Button, Text, TextInput, View } from 'react-native';
 import { useGlobalState } from '../Context';
 import { gridArea } from '../../layoutHelpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Config from '../../Config';
 
 const TransferRequest = () => {
   const { deviceHeight, deviceWidth, orgCode, orgs, setHasRequest, hasRequest, setPageState } = useGlobalState();
   const [org, setOrg] = useState({});
   const [transfering, setTransfering] = useState(false);
-  const REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
+  const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
   useEffect(() => {
     const curOrg = orgs.filter((org) => org.orgCode === orgCode)[0];

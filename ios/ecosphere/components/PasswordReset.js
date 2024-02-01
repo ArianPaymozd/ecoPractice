@@ -2,13 +2,14 @@ import { Button, Text, TextInput, View, StyleSheet, TouchableOpacity, KeyboardAv
 import { useGlobalState } from '../Context';
 import { useState } from 'react';
 import { gridArea } from '../../layoutHelpers';
+import Config from '../../Config';
 
 const PasswordReset = ({ visible, setVisible }) => {
   const { deviceHeight, deviceWidth } = useGlobalState();
   if (!visible) return;
   const [sent, setSent] = useState(false);
   const [email, setEmail] = useState('');
-  const REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
+  const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
   const modalStyle = {
     display: 'flex',

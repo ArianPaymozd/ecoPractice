@@ -15,7 +15,6 @@ import { useGlobalState } from './Context';
 import { point } from '@turf/helpers';
 import bearing from '@turf/bearing';
 import distance from '@turf/distance';
-import AWS from 'aws-sdk';
 import * as ImagePicker from 'expo-image-picker';
 import { useUniversalState } from '../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -46,24 +45,10 @@ import EcoCloudUpload from './assets/icons/EcoCloudUpload.svg';
 import EcoCirclePlus from './assets/icons/EcoCirclePlus.svg';
 import CalendarPicker from 'react-native-calendar-picker';
 import { Camera } from 'expo-camera';
+import Config from '../Config';
 
-REACT_APP_BUCKET = 'photostationapp';
-REACT_APP_REGION = 'us-west-1';
-REACT_APP_ACCESS_KEY_ID = 'AKIAR7SMBABK7YSCLHUX';
-REACT_APP_SECRET_ACCESS_KEY = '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';
-REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
-REACT_APP_ECOSPHERE_FRONT = 'https://ecoanalytics.org/dashboard';
-REACT_APP_ECOSNAP_PROXY = 'https://ecoanalytics.org/ecosnap/api';
+const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
-AWS.config.update({
-  accessKeyId: REACT_APP_ACCESS_KEY_ID,
-  secretAccessKey: REACT_APP_SECRET_ACCESS_KEY,
-});
-
-const myBucket = new AWS.S3({
-  params: { Bucket: REACT_APP_BUCKET },
-  region: REACT_APP_REGION,
-});
 
 const Upload = () => {
   const {
@@ -551,59 +536,6 @@ const Upload = () => {
     }
   };
 
-  const createPredefinedPathsOnAWs = async (stationID, date) => {
-    const bucketName = REACT_APP_BUCKET;
-    createPaths(bucketName, stationID, date, 'N/');
-    createPaths(bucketName, stationID, date, 'S/');
-    createPaths(bucketName, stationID, date, 'E/');
-    createPaths(bucketName, stationID, date, 'W/');
-    createPaths(bucketName, stationID, date, 'NE/');
-    createPaths(bucketName, stationID, date, 'NW/');
-    createPaths(bucketName, stationID, date, 'SE/');
-    createPaths(bucketName, stationID, date, 'SW/');
-  };
-
-  const createPaths = (bucketName, stationID, date, pathString) => {
-    AWS.config.update({ region: REACT_APP_REGION });
-    const path = `${projectID}/${stationID}/${date}/${pathString}`;
-    const objectParams = { Bucket: bucketName, Key: path };
-    const uploadPromise = new AWS.S3({ apiVersion: '2006-03-01' })
-      .putObject(objectParams)
-      .on('httpUploadProgress', function (progresss) {})
-      .promise();
-
-    uploadPromise.then(function (data) {
-      console.log('Successfully created path ' + path);
-    });
-  };
-
-  const fetchFromAWS = (prefix) => {
-    AWS.config.update({ region: REACT_APP_REGION });
-    const s3 = new AWS.S3({ apiVersion: '2006-03-01' });
-    let link;
-    let bucketParams = {
-      Bucket: REACT_APP_BUCKET,
-      Prefix: prefix,
-    };
-
-    let p = new Promise(function (resolve, reject) {
-      s3.listObjects(bucketParams, function (err, data) {
-        if (err) {
-          console.log('Error', err);
-          return reject(err);
-        } else {
-          const bucket = REACT_APP_BUCKET;
-          const region = REACT_APP_REGION;
-          const key = data.Contents[0]?.Key.replaceAll(' ', '+');
-
-          link = `https://${bucket}.s3.${region}.amazonaws.com/${key}`;
-
-          resolve(link);
-        }
-      });
-    });
-    return p;
-  };
 
   const handleAutoSelect = async (files) => {
     let result = await ImagePicker.launchImageLibraryAsync({
@@ -636,7 +568,6 @@ const Upload = () => {
   const handleImages = async (e) => {
     if (files.length <= 0 || files === undefined) return;
     const imageArray = [];
-    const bucketName = REACT_APP_BUCKET;
     const newStationID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
     const imageObject = imageObjectRef.current;
     const stationObject = stationObjectRef.current;
@@ -653,33 +584,16 @@ const Upload = () => {
         projectName: projectName,
         stationNumber: stationNum + 1,
       };
-      // await createPredefinedPathsOnAWs(newProjectID.stationID, Object.keys(stationObject)[0])
       // console.log(stationObject)
       for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
-        const image = await fetchImageFromUri(progress[dir].image);
-        const params = {
-          Body: image,
-          Bucket: bucketName,
-          Key: `${newProjectID.projectID}/${newProjectID.stationID}/${Object.keys(stationObject)[0]}/${dir}/${
-            stationObject[Object.keys(stationObject)[0]][dir].fileData.name
-          }`,
-        };
-        const upload = new AWS.S3({ apiVersion: '2006-03-01' })
-          .putObject(params)
-          .on('httpUploadProgress', (evt) => {
-            setProgress((prev) => ({
-              ...prev,
-              [dir]: {
-                ...prev[dir],
-                progress: Math.round((evt.loaded / evt.total) * 100),
-              },
-            }));
-          })
-          .promise();
-        await upload;
-        const signedParams = { Bucket: params.Bucket, Key: params.Key, Expires: 2628002 };
-        const url = myBucket.getSignedUrl('getObject', signedParams);
-        const imageLink = url;
+        const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: formData
+        });
+        const imageLink = await imageLinkData.json();
         stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
         imageArray.push({
           stationID: newStationID,
@@ -726,30 +640,30 @@ const Upload = () => {
         },
       };
       for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
-        const image = await fetchImageFromUri(progress[dir].image);
-        const params = {
-          Body: image,
-          Bucket: bucketName,
-          Key: `${projectID}/${stationID}/${Object.keys(stationObject)[0]}/${dir}/${
-            stationObject[Object.keys(stationObject)[0]][dir].fileData.fileName
-          }`,
-        };
-        const upload = myBucket
-          .putObject(params)
-          .on('httpUploadProgress', (evt) => {
-            setProgress((prev) => ({
-              ...prev,
-              [dir]: {
-                ...prev[dir],
-                progress: Math.round((evt.loaded / evt.total) * 100),
-              },
-            }));
-          })
-          .promise();
-        await upload;
-        const signedParams = { Bucket: params.Bucket, Key: params.Key, Expires: 2628002 };
-        const url = myBucket.getSignedUrl('getObject', signedParams);
-        const imageLink = url;
+        let localUri = progress[dir].image;
+        let filename = localUri.split('/').pop();
+      
+        // Infer the type of the image
+        let match = /\.(\w+)$/.exec(filename);
+        let type = match ? `image/${match[1]}` : 'image';
+        
+        // Prepare the formData
+        let formData = new FormData();
+        formData.append('image', { uri: localUri, name: filename, type });
+        formData.append('data', JSON.stringify({
+          stationID: stationID,
+          projectID: projectID,
+          stationObject: stationObject,
+          dir: dir
+        }));
+        const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: formData
+        });
+        const imageLink = await imageLinkData.json();
         stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
         imageArray.push({
           stationID: stationID,
@@ -773,21 +687,21 @@ const Upload = () => {
       });
       const dataJson = await data.json();
       setStationData(newStationData);
+      await getStations(false, uploadProjectID);
+      setNewStationName('');
+      setCreate(0);
+      await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({
+          coordinates: imageObject.geometry.coordinates,
+          stationID: uploadProjectID,
+        }),
+      });
     }
-    await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        coordinates: imageObject.geometry.coordinates,
-        stationID: uploadProjectID,
-      }),
-    });
-    await getStations();
-    setNewStationName('');
-    setCreate(0);
     setOmnibarSelectionState('gallery');
   };
 
@@ -863,7 +777,6 @@ const Upload = () => {
   const handleManualUpload = async () => {
     setUploadState('');
     setBuffering(true);
-    const bucketName = REACT_APP_BUCKET;
     const imageArray = [];
     const newStationID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
     const stationObject = manualStationObj;
@@ -875,37 +788,16 @@ const Upload = () => {
         coordinates: imageObject.geometry.coordinates,
         stationID: newStationID,
       };
-      await createPredefinedPathsOnAWs(newProjectID.stationID, Object.keys(stationObject)[0]);
       let bufferProgress = 0;
       for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
-        const image = await fetchImageFromUri(progress[dir].image);
-        const params = {
-          Body: image,
-          Bucket: bucketName,
-          Key: `${newProjectID.projectID}/${newStationID}/${Object.keys(stationObject)[0]}/${dir}/${
-            stationObject[Object.keys(stationObject)[0]][dir].fileData.name
-          }`,
-        };
-        const upload = new AWS.S3({ apiVersion: '2006-03-01' })
-          .putObject(params)
-          .on('httpUploadProgress', (evt) => {
-            console.log(Math.round((evt.loaded / evt.total) * 100));
-            // setProgress(prev => ({
-            //   ...prev,
-            //   [dir]: {
-            //     ...prev[dir],
-            //     progress: Math.round((evt.loaded / evt.total) * 100)
-            //   }
-            // }))
-            // console.log(bufferProgress, ((evt.loaded / evt.total) / 8))
-            bufferProgress += evt.loaded / evt.total / 8;
-            setBufferProgress(bufferProgress);
-          })
-          .promise();
-        await upload;
-        const signedParams = { Bucket: params.Bucket, Key: params.Key, Expires: 2628002 };
-        const url = myBucket.getSignedUrl('getObject', signedParams);
-        const imageLink = url;
+        const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: formData
+        });
+        const imageLink = await imageLinkData.json();
         stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
         imageArray.push({
           stationID: stationID,
@@ -947,34 +839,14 @@ const Upload = () => {
       // }))
       let bufferProgress = 0;
       for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
-        const image = await fetchImageFromUri(progress[dir].image);
-        const params = {
-          Body: image,
-          Bucket: bucketName,
-          Key: `${projectID}/${stationID}/${Object.keys(stationObject)[0]}/${dir}/${
-            stationObject[Object.keys(stationObject)[0]][dir].fileData.fileName
-          }`,
-        };
-        const upload = new AWS.S3({ apiVersion: '2006-03-01' })
-          .upload(params)
-          .on('httpUploadProgress', (evt) => {
-            console.log(Math.round((evt.loaded / evt.total) * 100));
-            // setProgress(prev => ({
-            //   ...prev,
-            //   [dir]: {
-            //     ...prev[dir],
-            //     progress: Math.round((evt.loaded / evt.total) * 100)
-            //   }
-            // }))
-            // console.log(evt, bufferProgress, ((evt.loaded / evt.total) / 8))
-            bufferProgress += evt.loaded / evt.total / 8;
-            setBufferProgress(bufferProgress);
-          })
-          .promise();
-        await upload;
-        const signedParams = { Bucket: params.Bucket, Key: params.Key, Expires: 2628002 };
-        const url = myBucket.getSignedUrl('getObject', signedParams);
-        const imageLink = url;
+        const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: formData
+        });
+        const imageLink = await imageLinkData.json();
         stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
         imageArray.push({
           stationID: stationID,

@@ -37,9 +37,10 @@ import EcoError from '../assets/icons/EcoError.svg';
 import EcoWarning from '../assets/icons/EcoWarning.svg';
 
 import Picker from '../../Picker';
+import Config from '../../Config';
 
 const Settings = () => {
-  const REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
+  const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
   const {
     deviceHeight,
     deviceWidth,

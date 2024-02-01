@@ -30,6 +30,7 @@ import EcoEmptyCloud from './assets/icons/EcoEmptyCloud.svg';
 import EcoSnapDropDownArrow from './assets/icons/EcoSnapDropDownArrow.svg';
 
 import Picker from '../Picker';
+import Config from '../Config';
 // import { LinearGradient } from 'react-native-svg';
 
 const Gallery = () => {
@@ -81,18 +82,7 @@ const Gallery = () => {
     { label: 'Northwest', value: 'NW' },
   ];
 
-  REACT_APP_BUCKET = 'photostationapp';
-  REACT_APP_REGION = 'us-west-1';
-  REACT_APP_ACCESS_KEY_ID = 'AKIAR7SMBABK7YSCLHUX';
-  REACT_APP_SECRET_ACCESS_KEY = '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';
-  REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
-  REACT_APP_ECOSPHERE_FRONT = 'https://ecoanalytics.org/dashboard';
-  REACT_APP_ECOSNAP_PROXY = 'https://ecoanalytics.org/ecosnap/api';
-
-  const myBucket = new AWS.S3({
-    params: { Bucket: REACT_APP_BUCKET },
-    region: REACT_APP_REGION,
-  });
+  const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
   useEffect(() => {
     getStations();
@@ -164,54 +154,30 @@ const Gallery = () => {
     return blob;
   };
 
-  const handleSaveImage = async (date, file) => {
-    AWS.config.update({ region: REACT_APP_REGION });
-    const s3 = new AWS.S3({ apiVersion: '2006-03-01' });
-    let bucketParams = {
-      Bucket: REACT_APP_BUCKET,
-      Prefix: `${projectID}/${stationID}/${date}/${dir}/`,
-    };
-    const deleteParams = {
-      Bucket: REACT_APP_BUCKET,
-      Delete: { Objects: [] },
-    };
-    s3.listObjects(bucketParams, function (err, listedObjects) {
-      listedObjects.Contents.forEach(({ Key }) => {
-        deleteParams.Delete.Objects.push({ Key });
-      });
+  const handleSaveImage = async (date, image) => {
+    let localUri = image.uri;
+    let filename = localUri.split('/').pop();
 
-      s3.deleteObjects(deleteParams, function (err, data) {
-        if (err) console.log(err, err.stack); // an error occurred
-      });
-    });
-    const image = await fetchImageFromUri(file);
-    const params = {
-      Body: image,
-      Bucket: REACT_APP_BUCKET,
-      Key: `${projectID}/${stationID}/${date}/${dir}/${file.name}`,
-    };
-    const upload = new AWS.S3({ apiVersion: '2006-03-01' })
-      .putObject(params)
-      .on('httpUploadProgress', (evt) => {
-        console.log(Math.round((evt.loaded / evt.total) * 100));
-      })
-      .promise();
-    await upload;
-    const signedParams = { Bucket: params.Bucket, Key: params.Key, Expires: 2628002 };
-    const url = myBucket.getSignedUrl('getObject', signedParams);
-    const imageLink = url;
+    // Infer the type of the image
+    let match = /\.(\w+)$/.exec(filename);
+    let type = match ? `image/${match[1]}` : image;
+    
+    // Prepare the formData
+    let formData = new FormData();
+    formData.append('image', { uri: localUri, name: filename, type });
+    formData.append('data', JSON.stringify({
+      projectID: projectID,
+      stationID: stationID,
+      date: date,
+      dir: dir,
+      fileName: filename
+    }));
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/update-image`, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`
       },
-      body: JSON.stringify({
-        stationID: stationID,
-        date: date,
-        dir: dir,
-        image: imageLink,
-      }),
+      body: formData
     });
   };
 
@@ -251,9 +217,9 @@ const Gallery = () => {
       allowsMultipleSelection: false,
     });
     if (image === 1) {
-      setNewImage1(result.assets[0].uri);
+      setNewImage1(result.assets[0]);
     } else {
-      setNewImage2(result.assets[0].uri);
+      setNewImage2(result.assets[0]);
     }
   };
 
@@ -518,7 +484,7 @@ const Gallery = () => {
                   {newImage1 && newImage1 !== undefined ?
                     <Image
                       style={{ height: 159, width: deviceWidth - 32, borderRadius: 7 }}
-                      source={{ uri: newImage1 }}
+                      source={{ uri: newImage1.uri }}
                     />
                   : <View
                       style={{
@@ -569,7 +535,7 @@ const Gallery = () => {
                   {newImage2 && newImage2 !== undefined ?
                     <Image
                       style={{ height: 159, width: deviceWidth - 32, borderRadius: 7 }}
-                      source={{ uri: newImage2 }}
+                      source={{ uri: newImage2.uri }}
                     />
                   : <View
                       style={{

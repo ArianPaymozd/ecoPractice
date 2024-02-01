@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Dimensions } from 'react-native';
 import { useUniversalState } from '../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Config from '../Config';
 
 const GlobalContext = React.createContext();
 
@@ -44,38 +45,31 @@ export function ContextProvider({ children }) {
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
 
-  REACT_APP_BUCKET = 'photostationapp';
-  REACT_APP_REGION = 'us-west-1';
-  REACT_APP_ACCESS_KEY_ID = 'AKIAR7SMBABK7YSCLHUX';
-  REACT_APP_SECRET_ACCESS_KEY = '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';
-  REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
-  REACT_APP_ECOSPHERE_FRONT = 'https://ecoanalytics.org/dashboard';
-  REACT_APP_ECOSNAP_PROXY = 'https://ecoanalytics.org/ecosnap/api';
+  const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
+
 
 
   const removeDuplicates = async (arr) => {
     const used = {};
     const uniqueArray = [];
     for (const item of arr) {
-      if (
-        used[item.stationID] &&
-        used[item.stationID][item.date] &&
-        used[item.stationID][item.date][item.dir] === true
-      )
-        continue;
-      console.log(item.date, item.dir, item.stationID);
-      used[item.stationID] = {
-        ...used[item.stationID],
-        [item.date]: used[stationID] ? {
-          ...used[item.stationID][item.date],
-          [item.dir]: true,
-        } : {
-          [item.dir]: true,
-        },
-      };
+      // if (
+      //   used[item.stationID] &&
+      //   used[item.stationID][item.date] &&
+      //   used[item.stationID][item.date][item.dir] === true
+      // )
+      //   continue;
+      // used[item.stationID] = {
+      //   ...used[item.stationID],
+      //   [item.date]: used[stationID] ? {
+      //     ...used[item.stationID][item.date],
+      //     [item.dir]: true,
+      //   } : {
+      //     [item.dir]: true,
+      //   },
+      // };
       uniqueArray.push(item);
     }
-    console.log(used);
     return uniqueArray;
   }
 
@@ -145,7 +139,7 @@ export function ContextProvider({ children }) {
     setImages(await removeDuplicates(images));
     if (passedStationID.length > 0) {
       const cur = projObj.filter((station) => station.stationID === passedStationID)[0];
-      console.log(cur);
+      console.log("STATION LOG", cur.stationData["2023-12-06"].N);
       setCurStation(cur);
       setDate1(Object.keys(cur.stationData)[0]);
     }
