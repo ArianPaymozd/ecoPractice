@@ -117,14 +117,14 @@ const SubProject = (props) => {
   const handleRedirect = async () => {
     switch (app) {
       case 'ecoscan':
-        await redirect(`${process.env.REACT_APP_ECOSCAN_FRONT}`, projectID, projectAAs[idx].aaID, projectName);
+        // await redirect(`${process.env.REACT_APP_ECOSCAN_FRONT}`, projectID, projectAAs[idx].aaID, projectName);
         break;
       case 'ecosnap':
         setStationID(subProjectID);
         setAppState(1);
         break;
       case 'ecodocs':
-        await redirect(`${process.env.REACT_APP_ECODOCS_FRONT}`, projectID, projectDocs[idx].docID, projectName);
+        // await redirect(`${process.env.REACT_APP_ECODOCS_FRONT}`, projectID, projectDocs[idx].docID, projectName);
         break;
     }
   };

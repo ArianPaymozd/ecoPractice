@@ -6,10 +6,11 @@ import { gridArea } from '../../layoutHelpers';
 import { useUniversalState } from '../../Context';
 
 import EcoBack from '../assets/icons/EcoBack.svg';
+import Config from '../../Config';
 
 const AccountDisabled = ({ visible, setVisible, handleLogin, password }) => {
   if (!visible) return;
-  const REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
+  const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
   const { deviceHeight, deviceWidth } = useGlobalState();
   const { userEmail, setPopupMsgState, setClearPopupState } = useUniversalState();
 

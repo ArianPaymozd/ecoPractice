@@ -1,31 +1,26 @@
 import React, { useEffect } from 'react';
 import LoadingScreen from 'loading-page';
 import { useGlobalState } from './Context';
-import AWS from 'aws-sdk';
 import { useUniversalState } from '../Context';
 
-AWS.config.update({
-  accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
-  secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
-});
 
 const LoadingPage = (props) => {
   const { getStations, setPage, setProjectName, setOmnibarSelectionState, setCurStation, setDate1, setDate2 } =
     useGlobalState();
   const { stationID, projectID } = useUniversalState();
 
-  const cleanData = async () => {
-    await fetch(`${process.env.REACT_APP_ECOSNAP_PROXY}/project/clean-data`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(localStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        projectID: projectID,
-      }),
-    });
-  };
+  // const cleanData = async () => {
+  //   await fetch(`${process.env.REACT_APP_ECOSNAP_PROXY}/project/clean-data`, {
+  //     method: 'POST',
+  //     headers: {
+  //       'Content-Type': 'application/json',
+  //       Authorization: `JWT ${JSON.parse(localStorage.getItem('token'))}`,
+  //     },
+  //     body: JSON.stringify({
+  //       projectID: projectID,
+  //     }),
+  //   });
+  // };
   const onMount = async () => {
     // await cleanData()
     let projects;

@@ -1,18 +1,11 @@
 // CREATE
 
-// import { ChainableTemporaryCredentials } from "aws-sdk"REACT_APP_ECOSCAN_BUCKET="ecoscantests"
 import AsyncStorage from '@react-native-async-storage/async-storage';
-const REACT_APP_ECOSCAN_REGION = 'us-east-1';
-const REACT_APP_ECOSNAP_BUCKET = 'photostationapp';
-const REACT_APP_ECOSNAP_REGION = 'us-west-1';
-const REACT_APP_ACCESS_KEY_ID = 'AKIAR7SMBABKXYI76AEN';
-const REACT_APP_SECRET_ACCESS_KEY = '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';
-const REACT_APP_ECOSCAN_SERVER = 'https://ecoanalytics.org/ecoscan';
-const REACT_APP_ECOSCAN_FRONT = 'https://ecoanalytics.org/ecoscan';
-const REACT_APP_ECOSNAP_SERVER = 'https://ecoanalytics.org/ecosnap';
-const REACT_APP_ECODOCS_SERVER = 'https://ecoanalytics.org/ecodocs';
-const REACT_APP_ECOSNAP_FRONT = 'https://ecoanalytics.org/ecosnap';
-const REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
+import Config from '../../Config';
+const REACT_APP_ECOSCAN_SERVER = Config.ECOSCAN_SERVER;
+const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
+const REACT_APP_ECODOCS_SERVER = Config.ECODOCS_SERVER;
+const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 export const createOrg = async (orgCode, tier, name) => {
   const createdOrgData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/create`, {
@@ -527,30 +520,50 @@ export const getFolders = async (orgCode) => {
   return folders;
 };
 
-export const updateProfilePicture = async (userEmail, link) => {
+export const updateProfilePicture = async (userEmail, image, fileName) => {
+  let localUri = image.uri;
+  let filename = localUri.split('/').pop();
+
+  // Infer the type of the image
+  let match = /\.(\w+)$/.exec(filename);
+  let type = match ? `image/${match[1]}` : image;
+
+  // Prepare the formData
+  let formData = new FormData();
+  formData.append('image', { uri: localUri, name: filename, type });
+  formData.append('data', JSON.stringify({
+    userEmail: userEmail,
+    fileName: filename
+  }));
   await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/profile-picture`, {
     method: 'POST',
     headers: {
       Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
     },
-    body: JSON.stringify({
-      userEmail: userEmail,
-      link: link,
-    }),
+    body: formData
   });
 };
 
-export const updateLogo = async (orgCode, link) => {
+export const updateLogo = async (orgCode, image) => {
+  let localUri = image.uri;
+  let filename = localUri.split('/').pop();
+
+  // Infer the type of the image
+  let match = /\.(\w+)$/.exec(filename);
+  let type = match ? `image/${match[1]}` : image;
+
+  // Prepare the formData
+  let formData = new FormData();
+  formData.append('image', { uri: localUri, name: filename, type });
+  formData.append('data', JSON.stringify({
+    orgCode: orgCode,
+    fileName: filename
+  }));
   await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/logo`, {
     method: 'POST',
     headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
+      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`
     },
-    body: JSON.stringify({
-      orgCode: orgCode,
-      link: link,
-    }),
+    body: formData
   });
 };

@@ -20,6 +20,7 @@ import OrgAppItem from '../components/OrgAppItem';
 import Fuse from 'fuse.js';
 import { checkOrg } from '../helpers/fetchHelpers';
 import Picker from '../../Picker';
+import Config from '../../Config';
 
 const OrgSettings = () => {
   const {
@@ -54,7 +55,7 @@ const OrgSettings = () => {
   const [assignedUsers, setAssignedUsers] = useState(null);
   const [searchFocusState, setSearchFocusState] = useState(true);
   const [userSearch, setUserSearch] = useState('');
-  const REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
+  const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
   const fuseOptions = {
     // isCaseSensitive: false,
     // includeScore: false,

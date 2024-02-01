@@ -13,6 +13,7 @@ import EcoBack from '../assets/icons/EcoBack.svg';
 import EcoSubLicense from '../assets/icons/EcoSubLicense.svg';
 import EcoAddLicense from '../assets/icons/EcoAddLicense.svg';
 import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
+import Config from '../../Config';
 
 const Stripe = ({ toggler }) => {
   const { deviceHeight, deviceWidth } = useGlobalState();
@@ -27,7 +28,7 @@ const Stripe = ({ toggler }) => {
   const [appName, setAppName] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [showPopup, setShowPopup] = useState(false);
-  const REACT_APP_ECOSPHERE_SERVER = 'https://ecoanalytics.org';
+  const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
   const appColors = ['#a9c7e1', '#bface4', '#dcc38c'];
 

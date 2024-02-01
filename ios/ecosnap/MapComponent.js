@@ -19,7 +19,6 @@ import GreyPin from './pin-grey.svg';
 import RedPin from './pin-red.svg';
 import { gridArea } from './layoutHelpers';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
-REACT_APP_ECOSNAP_PROXY = 'https://ecoanalytics.org/ecosnap/api';
 
 import EcoLeave from './assets/icons/EcoLeave.svg';
 import EcoClearAll from '../assets/EcoClearAll.svg';
@@ -30,6 +29,9 @@ import EcoUndo from './assets/icons/EcoUndo.svg';
 import EcoSnapEmptyPic from './assets/icons/EcoSnapEmptyPic.svg';
 import { Input } from '@rneui/base';
 import * as Location from 'expo-location';
+import Config from '../Config';
+
+const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
 const MapComponent = (props) => {
   const {
