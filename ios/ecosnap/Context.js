@@ -53,21 +53,21 @@ export function ContextProvider({ children }) {
     const used = {};
     const uniqueArray = [];
     for (const item of arr) {
-      // if (
-      //   used[item.stationID] &&
-      //   used[item.stationID][item.date] &&
-      //   used[item.stationID][item.date][item.dir] === true
-      // )
-      //   continue;
-      // used[item.stationID] = {
-      //   ...used[item.stationID],
-      //   [item.date]: used[stationID] ? {
-      //     ...used[item.stationID][item.date],
-      //     [item.dir]: true,
-      //   } : {
-      //     [item.dir]: true,
-      //   },
-      // };
+      if (
+        used[item.stationID] &&
+        used[item.stationID][item.date] &&
+        used[item.stationID][item.date][item.dir] === true
+      )
+        continue;
+      used[item.stationID] = {
+        ...used[item.stationID],
+        [item.date]: used[item.stationID] ? {
+          ...used[item.stationID][item.date],
+          [item.dir]: true,
+        } : {
+          [item.dir]: true,
+        },
+      };
       uniqueArray.push(item);
     }
     return uniqueArray;
@@ -139,7 +139,7 @@ export function ContextProvider({ children }) {
     setImages(await removeDuplicates(images));
     if (passedStationID.length > 0) {
       const cur = projObj.filter((station) => station.stationID === passedStationID)[0];
-      console.log("STATION LOG", cur.stationData["2023-12-06"].N);
+      // console.log("STATION LOG", cur.stationData["2023-12-06"].N);
       setCurStation(cur);
       setDate1(Object.keys(cur.stationData)[0]);
     }

@@ -519,6 +519,7 @@ const Projects = () => {
             projectName={projects.filter((project) => project.projectID === projectID)[0].projectName}
             info={aa.confinedState ? 'Confined' : 'Non-Confined'}
             date={aa.date}
+            createor={aa.name}
             app='ecoscan'
           />
         </View>
@@ -556,6 +557,7 @@ const Projects = () => {
               station.coordinates.length ? station.coordinates[1] : ''
             })`}
             date={displayDate}
+            creator={station.name}
             app='ecosnap'
           />
         </View>

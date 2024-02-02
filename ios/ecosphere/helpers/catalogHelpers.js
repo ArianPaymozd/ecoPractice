@@ -113,10 +113,11 @@ export const handleCreateStation = async (
   setShowCreatePage,
   getProjectStations,
   setSelectedApp,
-  projectName
+  projectName,
+  creator
 ) => {
   const ID = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
-  await createStation(projectID, ID, stationName, projectName);
+  await createStation(projectID, ID, stationName, projectName, creator);
   //setShowCreatePage("");
   getProjectStations(projectID);
   setSelectedApp('ecosnap');

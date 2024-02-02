@@ -67,7 +67,7 @@ const Modal = ({ visible, position, onClose, app, idx, setEditing }) => {
 };
 
 const SubProject = (props) => {
-  const { subProjectName = '', info, date, app, idx, projectName, subProjectID, showMore = false } = props;
+  const { subProjectName = '', info, date, app, idx, projectName, subProjectID, showMore = false, creator = "" } = props;
   const {
     projectAAs,
     projectDocs,
@@ -128,45 +128,11 @@ const SubProject = (props) => {
         break;
     }
   };
+  
+  useEffect(() => {
+    console.log("CREATOR", creator)
+  }, [])
 
-
-  <TouchableOpacity onPress={() => handleRedirect()}>
-  <View style={{ ...styles.project, paddingLeft: 16 }}>
-    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-      {editing ?
-        <TextInput style={{ borderWidth: 1 }} value={newName} onChangeText={setNewName} />
-      : <Text numberOfLines={2} style={{ ...styles.assetNameText }}>
-          {subProjectName}
-        </Text>
-      }
-      {editing ?
-        <Button title='Submit' onPress={handleSubmit} />
-      : null}
-      <TouchableOpacity style={{ ...styles.moreButtonPadding }} onPress={handleButtonClick}>
-        <EcoMore />
-      </TouchableOpacity>
-    </View>
-    <View style={{ marginTop: 10 }}>
-      <Text style={{ ...styles.assetCreatorText }}>Name</Text>
-    </View>
-    <View style={{ marginTop: 8 }}>
-      <Text style={{ ...styles.assetDateText }}>{date}</Text>
-      {/* <Text>Riverine</Text>
-            <Text>{info}...</Text> */}
-    </View>
-
-    {/* {app === 'ecoscan' && <View>
-              <View>
-                  <Text>+ Add Assignees</Text>
-              </View>
-            </View>} */}
-    {/* <View>
-          <TouchableOpacity  onPress={() => handleRedirect()}><Text>Open {subProjectName} in {app}</Text>
-          </TouchableOpacity>
-          <Text>{">"}</Text>
-        </View> */}
-  </View>
-</TouchableOpacity>
   return listView ?
       <TouchableOpacity onPress={() => handleRedirect()}>
         <View style={{ ...styles.project, paddingLeft: 16 }}>
@@ -191,7 +157,7 @@ const SubProject = (props) => {
               </TouchableOpacity>}
             </View>
             <View style={{ marginTop: lines === 2 ? 12 : 24 }}>
-              <Text style={{ ...styles.projectClientText }}>Name</Text>
+              <Text style={{ ...styles.projectClientText }}>{creator.length ? creator : "Name"}</Text>
             </View>
             <View style={{ marginTop: 4 }}>
               <Text style={{ ...styles.projectNumberText }}>{date}</Text>

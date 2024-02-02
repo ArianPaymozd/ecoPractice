@@ -9,6 +9,8 @@ import { useUniversalState } from '../Context';
 import EcoCameraModeAlbum from './assets/icons/EcoCameraModeAlbum.svg';
 import EcoCameraButton from './assets/icons/EcoCameraButton.svg';
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
+import { LinearGradient } from 'expo-linear-gradient';
+import { gridArea } from '../layoutHelpers';
 
 let camera = Camera;
 export default function GuidedCamera({
@@ -41,9 +43,10 @@ export default function GuidedCamera({
   const displayText = () => {
     if (capturedImage.length >= 8) return 'All Done';
     const info = alignmentMap[capturedImage.length];
-    const turnDirection = info.bearing - orientation > 0 ? 'right' : 'left';
+    const turnDirection = Math.abs(Math.round(info.bearing - orientation)) > 180 ? 'right' : 'left';
+    const degrees =turnDirection === 'left' ? Math.abs(Math.round(info.bearing - orientation)) : 360 - Math.abs(Math.round(info.bearing - orientation));
     if (dir === info.value) return 'Take a picture';
-    return `Please turn ${Math.abs(Math.round(info.bearing - orientation))} degrees ${turnDirection} to face ${
+    return `Please turn ${degrees} degrees ${turnDirection} to face ${
       info.name
     }`;
   };
@@ -163,7 +166,10 @@ export default function GuidedCamera({
             </View>
             <View
               style={{
-                left: 726,
+                position: 'absolute',
+                zIndex: 2,
+                right: 0,
+                height: deviceHeight,
                 width: deviceWidth * 0.14,
                 backgroundColor: 'rgba(30,30,30,0.9)',
                 flexDirection: 'column',
@@ -173,9 +179,10 @@ export default function GuidedCamera({
             >
               <View
                 style={{
+                  position: 'absolute',
+                  top: deviceHeight * 0.215,
                   flexDirection: 'column',
                   alignItems: 'center',
-                  marginTop: 60,
                 }}
               >
                 <Text style={{ color: '#93ddff', fontSize: 16, fontFamily: 'Poppins-Bold', marginBottom: 8 }}>
@@ -183,7 +190,7 @@ export default function GuidedCamera({
                 </Text>
                 <EcoCameraModeAlbum />
               </View>
-              <View
+              {/* <View
                 style={{
                   width: 75,
                   height: 75,
@@ -194,13 +201,15 @@ export default function GuidedCamera({
                   backgroundColor: 'transparent', // Make the inside of the circle transparent
                   zIndex: 11,
                 }}
-              />
+              /> */}
               <TouchableOpacity
                 onPress={__takePicture}
                 disabled={!(capturedImage.length < 8 && alignmentMap[capturedImage.length].value === dir)}
                 style={{
-                  width: 60,
-                  height: 60,
+                  borderWidth: 4,
+                  borderColor: '#F1F1F1', // Color of the border
+                  width: 75,
+                  height: 75,
                   position: 'absolute',
                   top: deviceHeight / 2 - 32.5,
                   borderRadius: 50,
@@ -211,7 +220,15 @@ export default function GuidedCamera({
               />
 
               {capturedImage.length === 0 ?
-                <TouchableOpacity onPress={() => upload()} style={{}}>
+                <TouchableOpacity
+                  style={{
+                    position: 'absolute',
+                    top: deviceHeight * 0.79,
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                  }} 
+                  onPress={() => upload()} 
+                  >
                   <Text
                     style={{
                       fontSize: 14,
@@ -225,6 +242,12 @@ export default function GuidedCamera({
                 </TouchableOpacity>
               : null}
             </View>
+            <LinearGradient
+              start={[0, 0]}
+              end={[0, 1]}
+              colors={['rgba(34, 34, 34, 0)', 'rgba(30, 30, 30, 1)']}
+              style={{ position: "absolute", height: deviceHeight * .17, width: deviceWidth, bottom: 0 }}
+            />
             <View style={{ position: 'absolute', bottom: 40, left: 0 }}>
               <Compass bearing={-Math.round(orientation) * 13 + deviceWidth / 2} />
             </View>
