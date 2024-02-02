@@ -24,6 +24,7 @@ import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoCamera from './assets/icons/EcoCamera.svg';
 import EcoARMap from './assets/icons/EcoARMap.svg';
 import center from '@turf/center';
+import MapView, { Marker } from 'react-native-maps';
 
 export default ARCamera = (props) => {
   const { uploadProjectID, stationData } = useGlobalState();
@@ -36,6 +37,8 @@ export default ARCamera = (props) => {
   const navigatorRef = useRef(null);
   const [showButton, setShowButton] = useState(false);
   const [showMap, setShowMap] = useState(false);
+
+  const mapRef = useRef(null);
 
   const transformPointToAR = (lat, long) => {
     var objPoint = latLongToMerc(lat, long);
@@ -296,6 +299,9 @@ export default ARCamera = (props) => {
       //   // Handle loss of tracking
       // }
     }
+
+
+
     return (
       <ViroARScene ref={navigatorRef} onTrackingUpdated={onInitialized}>
         <ViroFlexView
@@ -324,17 +330,63 @@ export default ARCamera = (props) => {
       </ViroARScene>
     );
   };
+
+
+  const zoomToStations = () => {
+    const coords = stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates
+    mapRef.current.fitToCoordinates([{ latitude: coords[1], longitude: coords[0] }, { latitude: userPos[0], longitude: userPos[1] }], {
+      animated: true,
+      edgePadding: {
+        top: 240,
+        right: 40,
+        bottom: 140,
+        left: 40,
+      },
+    });
+  };
   return (
     <>
       {positionGathered ?
-        <ViroARSceneNavigator
-          autofocus={true}
-          worldAlignment={'GravityAndHeading'}
-          initialScene={{
-            scene: Scene,
-          }}
-          style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0 }}
-        />
+        <>
+          {showMap ? 
+            <View style={{height: deviceHeight, width: deviceHeight, position: 'absolute', top: 0, left: 0,}}>
+              <MapView
+                style={{ height: deviceHeight, width: deviceWidth }}
+                showsUserLocation={true}
+                ref={(ref) => (mapRef.current = ref)}
+                onMapReady={(map) => {
+                  zoomToStations();
+                }}
+                // initialRegion={{
+                // latitude: initialLocation[1],
+                // longitude: initialLocation[0],
+                // latitudeDelta: 0.0922,
+                // longitudeDelta: 0.0421,
+                // }}
+              >
+                <Marker
+                  coordinate={{ latitude: stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates[1], longitude: stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates[0] }}
+                  title={null}
+                  draggable={false}
+                >
+                    <View style={{ alignItems: 'center' }}>
+                      <Text style={{ marginBottom: 8, fontSize: 18, color: 'black', fontFamily: 'Poppins-SemiBold' }}>
+                        {stationData.filter((station) => uploadProjectID === station.stationID)[0].stationName}
+                      </Text>
+                      <RedPin width={28} height={51} />
+                    </View>
+                </Marker>
+              </MapView>
+            </View> :
+            <ViroARSceneNavigator
+            autofocus={true}
+            worldAlignment={'GravityAndHeading'}
+            initialScene={{
+              scene: Scene,
+            }}
+            style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0 }}
+          />}
+        </>
       : <View style={{ height: deviceHeight, width: deviceWidth, justifyContent: 'center', alignItems: 'center' }}>
           <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 30, color: '#F1F1F1' }}>Loading</Text>
         </View>

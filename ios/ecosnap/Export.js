@@ -624,7 +624,7 @@ const Export = () => {
 
   const filterPage = () => {
     //replace 400 with your initial start row in the variable below
-    const defaultFilterArea = [414, 1, 844, 8];
+    const defaultFilterArea = [414, 0, 844, 9];
     const defaultFilterHeight = Math.round(((844 - 400) / 844) * deviceHeight);
     const backButtonHeight = defaultFilterHeight * 0.15;
     const dateButtonHeight = defaultFilterHeight * 0.2;
@@ -656,7 +656,7 @@ const Export = () => {
         setFilterSize(defaultFilterArea);
       } else {
         setFilterState('date');
-        setFilterSize([74, 1, 844, 8]);
+        setFilterSize([74, 0, 844, 9]);
       }
     };
     const openDir = () => {
@@ -665,7 +665,7 @@ const Export = () => {
         setFilterSize(defaultFilterArea);
       } else {
         setFilterState('dir');
-        setFilterSize([218, 1, 844, 8]);
+        setFilterSize([218, 0, 844, 9]);
       }
     };
     const openStation = () => {
@@ -674,7 +674,7 @@ const Export = () => {
         setFilterSize(defaultFilterArea);
       } else {
         setFilterState('station');
-        setFilterSize([stationRowStart, 1, 844, 8]);
+        setFilterSize([stationRowStart, 0, 844, 9]);
       }
     };
 
@@ -727,7 +727,7 @@ const Export = () => {
       setShowMainNav(true);
     };
     return (
-      <View style={{ ...gridArea(844, 9, filterSize), backgroundColor: 'rgba(0,0,0,0.83)', ...styles.popup }}>
+      <View style={{ ...gridArea(844, 9, filterSize), backgroundColor: 'rgba(0,0,0,0.83)', ...styles.popup, paddingHorizontal: "4%" }}>
         <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: 28 }}>
           <TouchableOpacity
             onPress={() => {
