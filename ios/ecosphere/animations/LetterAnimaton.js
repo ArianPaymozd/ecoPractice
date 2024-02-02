@@ -40,11 +40,12 @@ function Letter({ color, background, d, toggle, delay, fillDelay, loader, progre
   const lengthVal = useSharedValue(length);
   const fillProgress = useSharedValue(0);
   const AnimatedPath = Animated.createAnimatedComponent(Path);
-  const animatedStyle = useAnimatedPath({ toggle, delay, length });
   useEffect(() => {
     if (loader) {
       if (progress === 1) {
-        fillProgress.value = withSpring(1, { mass: 5, damping: 1000, stifness: 300 });
+        setTimeout(() => {
+          fillProgress.value = withSpring(1, { mass: 5, damping: 1000, stifness: 300 });
+        }, 500);
       }
     } else {
       setTimeout(() => {
@@ -87,7 +88,7 @@ function Letter({ color, background, d, toggle, delay, fillDelay, loader, progre
       // fill={color}
       fillOpacity={1}
       stroke={color}
-      strokeWidth='15'
+      strokeWidth='1'
       d={d}
     />
   );

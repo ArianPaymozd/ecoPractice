@@ -20,7 +20,8 @@ export function ContextProvider({ children }) {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [orientation, setOrientation] = useState('portrait');
-  const [buffering, setBuffering] = useState(false);
+  const [buffering, setBuffering] = useState(true);
+  const [showBufferProgress, setShowBufferProgress] = useState(false);
   const [bufferProgress, setBufferProgress] = useState(0);
   const [profilePicture, setProfilePicture] = useState('');
   const [logo, setLogo] = useState('');
@@ -67,6 +68,12 @@ export function ContextProvider({ children }) {
     return Math.round(oneRow * rows);
   };
 
+
+  const getRowFromPixels = (pixels) => {
+    const oneRow = deviceHeight / 844;
+    return Math.round(pixels * oneRow);
+  };
+
   return (
     <GlobalContext.Provider
       value={{
@@ -92,6 +99,8 @@ export function ContextProvider({ children }) {
         popupMsgState,
         clearPopupState,
         projectClient,
+        showBufferProgress,
+        setShowBufferProgress,
         setProjectClient,
         setClearPopupState,
         setPopupMsgState,
@@ -111,6 +120,7 @@ export function ContextProvider({ children }) {
         setAuthState,
         setUserEmail,
         getPixelsFromRow,
+        getRowFromPixels,
       }}
     >
       {children}

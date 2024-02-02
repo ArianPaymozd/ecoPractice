@@ -146,7 +146,7 @@ export const createAA = async (falsyAAObject, projectID) => {
   return aaID;
 };
 
-export const createStation = async (projectID, id, name, projectName) => {
+export const createStation = async (projectID, id, name, projectName, creator) => {
   const stationIDData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project`, {
     method: 'PUT',
     headers: {
@@ -154,7 +154,7 @@ export const createStation = async (projectID, id, name, projectName) => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      projObj: { stationName: name, stationID: id, images: [], projectName: projectName, stationData: {} },
+      projObj: { stationName: name, stationID: id, images: [], projectName: projectName, name: creator, stationData: {} },
       projectID: projectID,
     }),
   });
@@ -535,13 +535,15 @@ export const updateProfilePicture = async (userEmail, image, fileName) => {
     userEmail: userEmail,
     fileName: filename
   }));
-  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/profile-picture`, {
+  const imageLinkData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/profile-picture`, {
     method: 'POST',
     headers: {
       Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
     },
     body: formData
   });
+  const imageLink = await imageLinkData.json()
+  return imageLink
 };
 
 export const updateLogo = async (orgCode, image) => {
@@ -559,11 +561,13 @@ export const updateLogo = async (orgCode, image) => {
     orgCode: orgCode,
     fileName: filename
   }));
-  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/logo`, {
+  const imageLinkData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/logo`, {
     method: 'POST',
     headers: {
       Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`
     },
     body: formData
   });
+  const imageLink = await imageLinkData.json()
+  return imageLink
 };
