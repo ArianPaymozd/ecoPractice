@@ -59,7 +59,8 @@ const AddProjAssets = (props) => {
             props.toggleHandler,
             getProjectStations,
             setSelectedApp,
-            projects.filter((project) => project.projectID === projectID)[0].projectName
+            projects.filter((project) => project.projectID === projectID)[0].projectName,
+            `${firstName} ${lastName}`
           );
           setPopupMsgState({ message: `${name} has been created.`, success: true });
           setClearPopupState(true);

@@ -29,12 +29,12 @@ export const deleteFromAWS = async (bucket, region, projectID, subProjectID) => 
 
 
 export const editProfilePicture = async (userEmail, file) => {
-  await updateProfilePicture(userEmail, file, file.name);
+  const imageLink = await updateProfilePicture(userEmail, file, file.name);
   return imageLink;
 };
 
 export const editLogo = async (orgCode, file) => {
-  await updateLogo(orgCode, file);
+  const imageLink = await updateLogo(orgCode, file);
   return imageLink;
 };
 

@@ -94,6 +94,9 @@ const Upload = () => {
     setBuffering,
     setBufferProgress,
     getPixelsFromRow,
+    firstName,
+    lastName,
+    setShowBufferProgress
   } = useUniversalState();
 
   const [deviceOrientation, setDeviceOrientation] = useState(null);
@@ -135,7 +138,7 @@ const Upload = () => {
       ...prev,
       [option]: { x, y, width, height, middle: x + width / 2 },
     }));
-    if (option === 'auto' && (Object.keys(sliderOptions).length !== 3 || uploadState === 'auto')) {
+    if (option === uploadState) {
       sliderWidth.value = width;
       sliderX.value = x;
     }
@@ -483,7 +486,10 @@ const Upload = () => {
         bearingAngle: getBearing,
         distance: getDistance,
         bearingDirection: dir,
-        coordinates: coordinates,
+        coordinates: [
+          coordinates.GPSLongitude * longRef,
+          coordinates.GPSLatitude * latRef
+        ],
         caption: '',
       };
       if (!stationObject[date]) {
@@ -566,6 +572,9 @@ const Upload = () => {
   };
 
   const handleImages = async (e) => {
+    setUploadState('');
+    setShowBufferProgress(true);
+    setBuffering(true);
     if (files.length <= 0 || files === undefined) return;
     const imageArray = [];
     const newStationID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
@@ -601,6 +610,7 @@ const Upload = () => {
           dir: dir,
           image: imageLink,
         });
+        setBufferProgress((prev) => prev + .125);
       }
       newProjectID.stationData = stationObject;
       newProjectID.images = imageArray;
@@ -671,6 +681,7 @@ const Upload = () => {
           dir: dir,
           image: imageLink,
         });
+        setBufferProgress((prev) => prev + .125);
       }
       const data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
         method: 'PUT',
@@ -686,8 +697,8 @@ const Upload = () => {
         }),
       });
       const dataJson = await data.json();
-      setStationData(newStationData);
     }
+    console.log("COORDS", imageObject.geometry.coordinates);
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
       method: 'POST',
       headers: {
@@ -699,9 +710,13 @@ const Upload = () => {
         stationID: uploadProjectID,
       }),
     });
-    await getStations();
+    await getStations(false, uploadProjectID);
     setNewStationName('');
     setCreate(0);
+    setBuffering(false);
+    setShowBufferProgress(false);
+    setBufferProgress(0);
+    setShowMainNav(true)
     setOmnibarSelectionState('gallery');
   };
 
@@ -776,6 +791,7 @@ const Upload = () => {
 
   const handleManualUpload = async () => {
     setUploadState('');
+    setShowBufferProgress(true)
     setBuffering(true);
     const imageArray = [];
     const newStationID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
@@ -813,8 +829,7 @@ const Upload = () => {
           dir: dir,
           image: imageLink,
         });
-        bufferProgress += 1;
-        setBufferProgress(bufferProgress / 8);
+        setBufferProgress((prev) => prev + .125);
       }
       newProjectID.stationData = stationObject;
       await fetch(`${REACT_APP_ECOSNAP_PROXY}/project`, {
@@ -870,8 +885,7 @@ const Upload = () => {
           dir: dir,
           image: imageLink,
         });
-        bufferProgress += 1;
-        setBufferProgress(bufferProgress / 8);
+        setBufferProgress((prev) => prev + .125);
       }
       const newStationData = [
         ...stationData,
@@ -894,6 +908,7 @@ const Upload = () => {
         }),
       });
       if (uploadState === 'camera') {
+        console.log("COORDS", imageObject.geometry.coordinates);
         await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
           method: 'POST',
           headers: {
@@ -908,7 +923,10 @@ const Upload = () => {
       }
       await getStations(false, uploadProjectID);
     }
+    setShowMainNav(true)
     setBuffering(false);
+    setShowBufferProgress(true)
+    setBufferProgress(0)
     setOmnibarSelectionState('gallery');
   };
 
@@ -942,7 +960,7 @@ const Upload = () => {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        projObj: { stationName: newStationName, stationID: id, images: [], projectName: projectName, stationData: {} },
+        projObj: { stationName: newStationName, stationID: id, images: [], projectName: projectName, name: `${firstName} ${lastName}`, stationData: {} },
         projectID: projectID,
       }),
     });
@@ -1329,7 +1347,7 @@ const Upload = () => {
                     numberOfLines={1}
                     style={{ fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', maxWidth: 331 }}
                   >
-                    {stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
+                    {stationData.length && stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
                   </Text>
                 </View>
                 <View
@@ -1690,6 +1708,7 @@ const Upload = () => {
                     style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
                     onPress={() => {
                       setCreatingStation(false);
+                      setNewStationName('');
                     }}
                   >
                     <Text style={{ ...styles.buttonText }}>Cancel</Text>
