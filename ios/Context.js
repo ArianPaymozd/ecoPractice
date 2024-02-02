@@ -20,7 +20,7 @@ export function ContextProvider({ children }) {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [orientation, setOrientation] = useState('portrait');
-  const [buffering, setBuffering] = useState(true);
+  const [buffering, setBuffering] = useState(false);
   const [showBufferProgress, setShowBufferProgress] = useState(false);
   const [bufferProgress, setBufferProgress] = useState(0);
   const [profilePicture, setProfilePicture] = useState('');
