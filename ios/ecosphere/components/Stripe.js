@@ -16,7 +16,7 @@ import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 import Config from '../../Config';
 
 const Stripe = ({ toggler }) => {
-  const { deviceHeight, deviceWidth } = useGlobalState();
+  const { deviceHeight, deviceWidth, setShowMainNav, } = useGlobalState();
 
   const publishableKey =
     'pk_test_51OAGUgJ9bfDVQdY8MpQNxtSFZnDGwwWD714ArMb40UoOicr67x2bcoEafRs8722DX7WPbjwXnePmbkgjpCgwi5an00wyUlpSBd';
@@ -219,7 +219,7 @@ const Stripe = ({ toggler }) => {
             ...gridArea(844, 9, [76, 1, 118, 8]),
           }}
         >
-          <TouchableOpacity onPress={() => toggler(false)} style={{ width: 27 }}>
+          <TouchableOpacity onPress={() => {toggler(false); setShowMainNav(true)}} style={{ width: 27 }}>
             <EcoBack />
           </TouchableOpacity>
           <Text style={{ fontSize: 26, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Storefront</Text>

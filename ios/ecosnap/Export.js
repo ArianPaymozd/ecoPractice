@@ -727,7 +727,7 @@ const Export = () => {
       setShowMainNav(true);
     };
     return (
-      <View style={{ ...gridArea(844, 9, filterSize), backgroundColor: 'black', ...styles.popup }}>
+      <View style={{ ...gridArea(844, 9, filterSize), backgroundColor: 'rgba(0,0,0,0.83)', ...styles.popup }}>
         <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: 28 }}>
           <TouchableOpacity
             onPress={() => {
@@ -1158,7 +1158,7 @@ const Export = () => {
                 style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}
               >
                 <TouchableOpacity onPress={() => handleCheckAll()}>
-                  <Text style={{ ...styles.semiBold, color: '#93ddff' }}>Select All</Text>
+                  <Text style={{ ...styles.semiBold, color: '#93ddff' }}>Select All {exports.length > 1 ? `(${exports.length})` : null}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={{ flexDirection: 'row', alignItems: 'center' }}
@@ -1168,7 +1168,8 @@ const Export = () => {
                   }}
                 >
                   <Text style={{ ...styles.semiBold, color: '#93ddff', marginRight: 8 }}>
-                    Filter ({filterTotalState})
+                    {/* Filter {filterTotalState} */}
+                    Filter{filterTotalState ? ` (${filterTotalState})` : null}
                   </Text>
                   <EcoFilter />
                 </TouchableOpacity>
@@ -1393,7 +1394,7 @@ const Export = () => {
               <TouchableOpacity onPress={() => setShowExportPopup(false)} style={{ width: 27 }}>
                 <EcoBackArrow />
               </TouchableOpacity>
-              <Text style={{ ...styles.headerText, fontSize: 18 }}>Export ({exports.length})</Text>
+              <Text style={{ ...styles.headerText, fontSize: 18, }}>Export ({exports.length})</Text>
             </View>
 
             <View style={{
@@ -1433,6 +1434,7 @@ const Export = () => {
                             </TouchableOpacity>
                           </View>
                         </View>
+
                       );
                   });
                 })}
@@ -1495,7 +1497,7 @@ const Export = () => {
 const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
-    fontSize: 28,
+    fontSize: 26,
     fontFamily: 'Poppins-SemiBold',
   },
 

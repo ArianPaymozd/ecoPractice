@@ -872,7 +872,7 @@ const Projects = () => {
                 </View>
               </View>
             : null}
-            <View style={{ ...gridArea(844, 9, [!searching ? 286 : 158, 1, 740, 8]) }}>
+            <View style={{ ...gridArea(844, 9, [!searching ? 286 : 170, 1, 844, 8]) }}>
               <ScrollView>
                 <Pressable>
                   <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -926,7 +926,7 @@ const Projects = () => {
             {searching ?
               <View
                 style={{
-                  ...gridArea(844, 9, [127, 7, 138, 8]),
+                  ...gridArea(844, 9, [138, 7, 155, 8]),
                   flexDirection: 'row',
                   justifyContent: 'flex-end',
                   zIndex: 10,
