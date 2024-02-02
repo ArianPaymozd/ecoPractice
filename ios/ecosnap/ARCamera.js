@@ -18,6 +18,7 @@ import distance from '@turf/distance';
 import { point } from '@turf/helpers';
 import { toMercator } from '@turf/projection';
 import { useUniversalState } from '../Context';
+import { gridArea } from './layoutHelpers';
 import bearing from '@turf/bearing';
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoCamera from './assets/icons/EcoCamera.svg';
@@ -338,12 +339,25 @@ export default ARCamera = (props) => {
           <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 30, color: '#F1F1F1' }}>Loading</Text>
         </View>
       }
-      <TouchableOpacity onPress={() => props.setUploadState('auto')} style={{ position: 'absolute', top: getPixelsFromRow(76), left: getPixelsFromRow(32), height: deviceHeight * .05, width: deviceHeight * .05, borderRadius: 50, justifyContent: 'center', alignItems: 'center', padding: 0, backgroundColor: "rgba(30, 30, 30, 0.85)" }}>
+      <TouchableOpacity onPress={() => props.setUploadState('auto')} style={{ position: 'absolute', top: getPixelsFromRow(76), left: getPixelsFromRow(16), height: deviceHeight * .05, width: deviceHeight * .05, borderRadius: 50, justifyContent: 'center', alignItems: 'center', padding: 0, backgroundColor: "rgba(30, 30, 30, 0.85)" }}>
         <EcoBackArrow width={getPixelsFromRow(7)} height={getPixelsFromRow(14)} />
       </TouchableOpacity>
       {showButton ?
-      <TouchableOpacity onPress={() => props.setCameraState('pam')} style={{ position: 'absolute', top: getPixelsFromRow(76), left: getPixelsFromRow(32), height: deviceHeight * .05, width: deviceHeight * .05, borderRadius: 50, justifyContent: 'center', alignItems: 'center', padding: 0, backgroundColor: "rgba(30, 30, 30, 0.85)" }}>
-        <EcoBackArrow width={getPixelsFromRow(7)} height={getPixelsFromRow(14)} />
+      <TouchableOpacity onPress={() => props.setCameraState('pam')} 
+        style={{ 
+          position: 'absolute', 
+          top: getPixelsFromRow(676), 
+          left: getPixelsFromRow(16), 
+          height: 24, 
+          width: deviceWidth - 32, 
+          borderRadius: 50, 
+          justifyContent: 'center', 
+          alignItems: 'center', 
+          padding: 0, 
+          backgroundColor: "#689bb3" }}>
+        {/* <EcoBackArrow width={getPixelsFromRow(7)} height={getPixelsFromRow(14)} /> */}
+        <Text style={{fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1'}}>Confirm Photo Station</Text>
+
       </TouchableOpacity>
       : null}
       {positionGathered ?
@@ -359,22 +373,64 @@ export default ARCamera = (props) => {
           </TouchableOpacity>
           <View
             style={{
-              position: 'absolute',
-              bottom: 50,
-              right: 50,
-              backgroundColor: 'black',
-              borderRadius: 25,
-              height: deviceHeight * 0.2,
-              width: deviceWidth * 0.8,
-              justifyContent: 'center',
-              alignItems: 'center',
+              // position: 'absolute',
+              // bottom: 50,
+              // right: 50,
+              ...gridArea(844, 9, [moved ? 599 : 620, 1, 844, 8]),
             }}
           >
-            <Text style={{ color: 'white', textAlign: 'center' }}>
-              {moved ?
-                'Approaching 1... Step into the polygon to enter Assisted Photo Station System and begin taking photos.'
-              : 'Welcome to AR Mode! Begin by walking towards a photo station designated by a pin.'}
-            </Text>
+            <View style={{
+              backgroundColor: 'rgba(30,30,30,0.85)',
+              borderRadius: 12,
+              // height: deviceHeight * 0.2,
+              // width: deviceWidth * 0.8,
+              justifyContent: 'center',
+              alignItems: 'center',
+              paddingVertical: 16, 
+              paddingHorizontal: 20,
+            }}>
+              <Text style={{ 
+                color: '#f1f1f1', 
+                textAlign: 'center', 
+                fontFamily: 'Poppins-Medium',
+                fontSize: 14 }}>
+                {moved ?
+                <Text>
+                  Approaching 
+                  <Text style={{ 
+                    color: '#f1f1f1', 
+                    textAlign: 'center', 
+                    fontFamily: 'Poppins-Italic',
+                    fontSize: 14 }}>
+                    {' '}1...
+                    {'\n'}{'\n'}
+                  </Text>
+                  Step into the polygon to enter
+                  <Text style={{ 
+                    color: '#f1f1f1', 
+                    textAlign: 'center', 
+                    fontFamily: 'Poppins-Bold',
+                    fontSize: 14 }}>
+                    {' '}Assisted Photo Station System{' '}
+                  </Text>
+                    and begin taking photos.
+                </Text>
+                : 
+                <Text>
+                  Welcome to 
+                  <Text style={{ 
+                    color: '#f1f1f1', 
+                    textAlign: 'center', 
+                    fontFamily: 'Poppins-SemiBold',
+                    fontSize: 14 }}>
+                    AR Mode!
+                    {'\n'}
+                  </Text> 
+                  Begin by walking towards a photo station designated by a pin.
+                </Text>
+                }
+              </Text>
+            </View>
           </View>
         </>
       : null}

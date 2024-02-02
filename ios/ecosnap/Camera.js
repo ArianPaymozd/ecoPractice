@@ -136,7 +136,7 @@ export default function GuidedCamera({
                 position: 'absolute',
                 top: 20,
                 left: 30,
-                backgroundColor: 'black',
+                backgroundColor: 'rgba(30,30,30,0.75)',
                 borderRadius: 50,
                 justifyContent: 'center',
                 alignItems: 'center',
@@ -144,7 +144,7 @@ export default function GuidedCamera({
               onPress={() => setUploadState('')}
             >
               {/* <Text style={{ textAlign: 'center', color: 'white' }}>Back</Text> */}
-              <EcoBackArrow />
+              <EcoBackArrow width={7} height={14}/>
             </TouchableOpacity>
             <View
               style={{
@@ -153,13 +153,13 @@ export default function GuidedCamera({
                 position: 'absolute',
                 top: 20,
                 left: deviceWidth / 2 - 150,
-                paddingHorizontal: 30,
-                paddingVertical: 5,
-                backgroundColor: 'black',
+                paddingHorizontal: 24,
+                paddingVertical: 8,
+                backgroundColor: 'rgba(30,30,30,0.75)',
                 borderRadius: 50,
               }}
             >
-              <Text style={{ textAlign: 'center', color: 'white' }}>{displayText()}</Text>
+              <Text style={{ textAlign: 'center', color: 'white', fontSize: 13, fontFamily: 'Poppins-Medium' }}>{displayText()}</Text>
             </View>
             <View
               style={{

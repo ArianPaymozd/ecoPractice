@@ -1295,7 +1295,12 @@ const Export = () => {
               </ScrollView>
               <Canvas ref={canvasRef} />
             </View>
-          : filterPage()}
+          : 
+          <>
+            <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)'}}>
+              </View>
+              {filterPage()}
+            </>}
         </>
       : <>
           {
@@ -1373,7 +1378,7 @@ const Export = () => {
           ></Pressable>
           <View
             style={{
-              ...gridArea(844, 9, [200, 0, 844, 9]),
+              ...gridArea(844, 9, [(exports.length > 4 ? deviceHeight * .1 : (deviceHeight * (exports.length * .1))), 0, 844, 9]),
               borderTopLeftRadius: 24,
               borderTopRightRadius: 24,
               backgroundColor: '#1e1e1e',
@@ -1428,8 +1433,8 @@ const Export = () => {
                               {dirMap.find((i) => i.value === item.dir)?.label}
                             </Text>
                             <View>
-                              <Text style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: 281 }}>
-                                {stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber}
+                              <Text numberOfLines={1} style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: 129 }}>
+                                {stationData.filter((station) => station.stationID === item.stationID)[0].stationName}
                               </Text>
                               <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{item.date}</Text>
                             </View>
