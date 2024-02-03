@@ -124,6 +124,9 @@ const Modal = ({ app = 'ecosphere' }) => {
       orgs,
       false
     );
+    handleCloseModal();
+    setPopupMsgState({ message: `Success: Moved to ${folder}`, success: true });
+    setClearPopupState(true);
   };
 
   const handleFavoriteProject = async () => {
@@ -217,6 +220,9 @@ const Modal = ({ app = 'ecosphere' }) => {
         await handleDeleteStation(idx, false, projectStations, projectID, getProjectStations);
         break;
     }
+    handleCloseModal();
+    setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
+    setClearPopupState(true);
   };
 
   const getProjectName = () => {
@@ -234,7 +240,7 @@ const Modal = ({ app = 'ecosphere' }) => {
     if (app === 'ecosphere') {
       return selected.projectNumber;
     } else {
-      return projects.filter((proj) => proj.projectID === projectID)[0].projectName;
+      return selected.name ? selected.name : projects.filter((proj) => proj.projectID === projectID)[0].projectName;
     }
   };
 

@@ -3,10 +3,12 @@ import { useGlobalState } from '../Context';
 import { useState } from 'react';
 import { gridArea } from '../../layoutHelpers';
 import Config from '../../Config';
+import { useUniversalState } from '../../Context';
 
 const PasswordReset = ({ visible, setVisible }) => {
-  const { deviceHeight, deviceWidth } = useGlobalState();
   if (!visible) return;
+  const { deviceHeight, deviceWidth } = useGlobalState();
+  const { setPopupMsgState, setClearPopupState } = useUniversalState();
   const [sent, setSent] = useState(false);
   const [email, setEmail] = useState('');
   const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
@@ -38,6 +40,10 @@ const PasswordReset = ({ visible, setVisible }) => {
     });
     if (sentData.ok) {
       setSent(true);
+    } else {
+      console.log('FAILED');
+      setPopupMsgState({ message: `Error: Invalid Email`, success: false });
+      setClearPopupState(true);
     }
   };
 
