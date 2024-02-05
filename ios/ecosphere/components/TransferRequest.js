@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Text, TextInput, View } from 'react-native';
+import { Button, Text, TextInput, TouchableOpacity, View, StyleSheet } from 'react-native';
 import { useGlobalState } from '../Context';
 import { gridArea } from '../../layoutHelpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -60,31 +60,116 @@ const TransferRequest = () => {
 
   return (
     <>
-      {!transfering ?
-        <View style={{ ...modalStyle, ...gridArea(40, 9, [12, 1, 28, 8]) }}>
-          <Text>URGENT: PENDING TRANSFER REQUEST</Text>
-          <Text>
-            <Text>
-              {Object.keys(org).length ? org.transferRequests[0].user : null} is requesting ownership of ecoAnalytics.
-            </Text>
-            <Text>
-              You currently have 1 week to respond. Failing to do so will result in ownership being transferred to
-              {Object.keys(org).length ? org.transferRequests[0].user : null}.
-            </Text>
-            <Text>Please select your response below.</Text>
-          </Text>
-          <Button title='Accept Request' onPress={() => setTransfering(true)} />
-          <Button title='Deny Request' onPress={() => handleDenyRequest()} />
-        </View>
-      : <View style={{ ...gridArea(40, 9, [15, 1, 25, 8]), backgroundColor: '#37393d', zIndex: 2 }}>
-          <Text>ARE YOU SURE?</Text>
-          <Text>Are you sure you want to transfer ownership of ecoAnalytics?</Text>
-          <Button title='Return' onPress={() => setTransfering(false)} />
-          <Button title='Accept Request' onPress={() => handleAcceptRequest()} />
-        </View>
-      }
+      <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}}>
+        <View style={{ ...styles.modalStyle, ...gridArea(844, 9, [222, 1, !transfering ? 622 : 522, 8]) }}>
+          { !transfering 
+            ? <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold', fontSize: 16, marginTop: 24, marginLeft: 16}}>URGENT: PENDING TRANSFER REQUEST</Text>
+            : <Text>ARE YOU SURE?</Text>
+          }
+          <View style={{backgroundColor: '#CF6679', marginHorizontal: 16, borderRadius: 5, marginTop: 20, padding: 16}}>
+            { !transfering
+              ? <>
+                  <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Regular'}}>Hi
+                    <Text>
+                      {/* {Object.keys(org).length ? org.transferRequests[0].user : null}*/}
+                    </Text>
+                    <Text> is requesting ownership of </Text>
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold',}}>ecoAnalytics</Text>
+                  </Text>
+                  <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Regular', marginTop: 16}}>
+                    You currently have
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold',}}> 1 week </Text>
+                    to respond. Failing to do so will result in ownership being transferred to
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold',}}>
+                      {/* {Object.keys(org).length ? org.transferRequests[0].user : null}. */}
+                    </Text>
+                  </Text>
+                  <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Regular', marginTop: 16}}>Please select your response below.</Text>
+              </>
+              : <>
+                <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold',}}>Are you sure you want to transfer ownership of ecoAnalytics?</Text>
+              </>
+            }
+          </View>
+          <View style={{marginHorizontal: 16, marginTop: 76}}>
+            { !transfering ? 
+              <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+                <TouchableOpacity 
+                  style={{
+                    width: deviceWidth / 2 - 40,
+                    borderColor: '#5d5d5d',
+                    borderWidth: 1.5,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    borderRadius: 999999,
+                    paddingVertical: 16,
+                  }} 
+                  onPress={() => setTransfering(true)}
+                >
+                  <Text style={{fontFamily: 'Poppins-Bold', fontSize: 14, color: '#F1F1F1'}}>Accept Request</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={{
+                    width: deviceWidth / 2 - 40,
+                    backgroundColor: '#cf6679',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    borderRadius: 999999,
+                    paddingVertical: 16,
+                  }}
+                  onPress={() => handleDenyRequest()}
+                >
+                  <Text style={{fontFamily: 'Poppins-Bold', fontSize: 14, color: '#F1F1F1'}}>Deny Request</Text>
+                </TouchableOpacity>
+              </View>
+            : <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+                <TouchableOpacity 
+                  style={{
+                    width: deviceWidth / 2 - 40,
+                    borderColor: '#5d5d5d',
+                    borderWidth: 1.5,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    borderRadius: 999999,
+                    paddingVertical: 16,
+                  }} 
+                  onPress={() => {setTransfering(false); handleAcceptRequest()}}
+                >
+                  <Text style={{fontFamily: 'Poppins-Bold', fontSize: 14, color: '#F1F1F1'}}>Transfer Ownership</Text>
+                </TouchableOpacity>
+                <TouchableOpacity 
+                  style={{
+                    width: deviceWidth / 2 - 40,
+                    backgroundColor: '#cf6679',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    borderRadius: 999999,
+                    paddingVertical: 16,
+                  }}
+                  onPress={() => handleDenyRequest()}
+                >
+                  <Text style={{fontFamily: 'Poppins-Bold', fontSize: 14, color: '#F1F1F1'}}>Deny Request</Text>
+                </TouchableOpacity>
+              </View>
+            }        
+          </View>
+        </View>        
+      </View>
     </>
   );
 };
+
+const styles = StyleSheet.create({
+  modalStyle: {
+    backgroundColor: '#1E1E1E',
+    borderRadius: 7,
+  },
+  leftBtn: {
+
+  },
+  rightBtn: {
+
+  },
+});
 
 export default TransferRequest;
