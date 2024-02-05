@@ -7,6 +7,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Stripe from '../components/Stripe';
 import { useUniversalState } from '../../Context';
 
+import EcoSubLicense from '../assets/icons/EcoSubLicense.svg';
+import EcoAddLicense from '../assets/icons/EcoAddLicense.svg';
 import EcoInvite from '../assets/icons/EcoInvite.svg';
 import EcoTransfer from '../assets/icons/EcoTransfer.svg';
 import EcoLeaveOrg from '../assets/icons/EcoLeaveOrg.svg';
@@ -21,6 +23,7 @@ import Fuse from 'fuse.js';
 import { checkOrg } from '../helpers/fetchHelpers';
 import Picker from '../../Picker';
 import Config from '../../Config';
+import EcoClearAll from '../../assets/EcoClearAll.svg';
 
 const OrgSettings = () => {
   const {
@@ -53,8 +56,9 @@ const OrgSettings = () => {
   const [filteredUsers, setFilteredUsers] = useState([]);
   const [userList, setUserList] = useState(null);
   const [assignedUsers, setAssignedUsers] = useState(null);
-  const [searchFocusState, setSearchFocusState] = useState(true);
+  const [searchFocusState, setSearchFocusState] = useState(false);
   const [userSearch, setUserSearch] = useState('');
+  const [quantity, setQuantity] = useState(0);
   const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
   const fuseOptions = {
     // isCaseSensitive: false,
@@ -159,7 +163,7 @@ const OrgSettings = () => {
   };
 
   const handleInvite = async () => {
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/invite`, {
+    const res = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/invite`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -170,8 +174,15 @@ const OrgSettings = () => {
         userEmail: inviteRecipient,
       }),
     });
-    setShowInvite(false);
-    setShowMainNav(true);
+    if (res.ok) {
+      setShowInvite(false);
+      setShowMainNav(true);
+      setPopupMsgState({ message: `Success: Invite Sent to ${inviteRecipient}`, success: true });
+      setClearPopupState(true);
+    } else {
+      setPopupMsgState({ message: `Invalid Recipient Email`, success: false });
+      setClearPopupState(true);
+    }
   };
 
   const handleLeave = async () => {
@@ -256,6 +267,32 @@ const OrgSettings = () => {
       }
     }
   };
+
+  const handleRemoveSub = async () => {
+    const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
+    const response = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/stripe/update-quantity`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        customerID: customerID,
+        quantity: parseInt(orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[selectedApp]) - parseInt(quantity),
+        app: selectedApp,
+      }),
+    });
+    if (response.ok) {
+      // setCanceledSub(true);
+      setPopupMsgState({ message: `Success: Removed ${quantity} Licenses`, success: true });
+      setClearPopupState(true);
+      setCancelingSub(false);
+      setQuantity(0);
+    } else {
+      setPopupMsgState({ message: `An error occured, Please try again`, success: false });
+      setClearPopupState(true);
+    }
+  }
 
   const getPixelsFromRow = (rows) => {
     const oneRow = deviceHeight / 844;
@@ -409,6 +446,8 @@ const OrgSettings = () => {
     </>
   );
 
+  const appColors = {ecoScan: '#a9c7e1', ecoSnap: '#bface4', ecoDocs: '#dcc38c'};
+
   const licensePage = (
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
       <View
@@ -461,6 +500,14 @@ const OrgSettings = () => {
           value={userSearch}
           onChangeText={handleUserSearch}
         />
+        <Pressable
+          onPress={() => {
+            handleUserSearch('');
+          }}
+          style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
+        >
+          <EcoClearAll />
+        </Pressable>
       </View>
       <View
         style={{
@@ -554,92 +601,85 @@ const OrgSettings = () => {
       : null}
       {cancelingSub ?
         <View
-          style={{
-            ...gridArea(844, 9, [0, 1, 844, 8]),
-            // paddingVertical: (24 / 844) * deviceHeight,
-            // paddingHorizontal: (16 / 390) * deviceWidth,
-            zIndex: 11,
-            justifyContent: 'center',
-          }}
+          style={{ ...gridArea(844, 9, quantity > 0 ? [243, 1, 601, 8] : [292, 1, 551, 8]), zIndex: 999, ...styles.popup, borderColor: appColors[selectedApp] }}
         >
+          <View style={{ justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center' }}>
+            <View>
+              <View style={{flexDirection: "row"}}>
+                <TouchableOpacity style={{marginRight: 20}} onPress={() => setCancelingSub(false)}>
+                  <EcoBack width={27} />
+                </TouchableOpacity>
+                <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 10 }}>
+                  Manage {selectedApp} License
+                </Text>
+              </View>
+              <Text style={{ marginLeft: 47, color: '#ededed', fontFamily: 'Poppins-Italic', fontSize: 13 }}>
+                Please select how many licenses to remove.
+              </Text>
+            </View>
+          </View>
           <View
             style={{
-              backgroundColor: '#1E1E1E',
-              borderRadius: 7,
-              zIndex: 11,
-              paddingVertical: 24,
-              paddingHorizontal: 16,
+              flexDirection: 'row',
+              marginTop: 44,
+              justifyContent: 'center',
+              borderBottomWidth: 0.5,
+              borderColor: '#cccccc',
+              paddingBottom: 28,
             }}
           >
-            <Text style={{ ...styles.popupHeaderText }}>Cancel Subscription for {selectedApp}</Text>
-            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-              Are you sure you want to cancel your subscription for{' '}
-              <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>{selectedApp}</Text>? You will lose
-              access to <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>{selectedApp}'s</Text>{' '}
-              features.
-            </Text>
-            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-              If you cancel your subcription now, you will continue to have access to{' '}
-              <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>{selectedApp}</Text> until{' '}
-              <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>
-                {timeConverter(org.licenses.nextPayment[selectedApp])}
-              </Text>
-              .
-            </Text>
             <View
               style={{
-                width: '100%',
-                flexDirection: 'row',
+                borderRadius: 99999,
+                backgroundColor: '#f1f1f1',
                 justifyContent: 'space-between',
-                marginTop: (52 / 844) * deviceHeight,
+                paddingHorizontal: 12,
+                height: 32,
+                width: 100,
+                alignItems: 'center',
+                flexDirection: 'row',
               }}
             >
               <TouchableOpacity
-                onPress={() => {
-                  setCancelingSub(false);
-                  setShowMainNav(false);
-                }}
-                style={{
-                  height: 47,
-                  width: (132 / 390) * deviceWidth,
-                  borderRadius: 29,
-                  backgroundColor: '#3F3F3F',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
+                onPress={() => {if (quantity > 0) setQuantity((prev) => prev - 1)}}
+                style={{ height: 24, width: 24, justifyContent: 'center' }}
               >
-                <Text
-                  style={{
-                    ...styles.buttonText,
-                  }}
-                >
-                  Keep Plan
-                </Text>
+                <EcoSubLicense />
               </TouchableOpacity>
+              <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}>{quantity}</Text>
               <TouchableOpacity
-                onPress={() => {
-                  setCancelingSub(false);
-                  setCanceledSub(true);
-                }}
-                style={{
-                  height: 47,
-                  width: (178 / 390) * deviceWidth,
-                  borderRadius: 29,
-                  backgroundColor: '#CF6679',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
+                onPress={() => {if (quantity < orgs.filter((org) => org.orgCode === orgCode)[0].licenses.available[selectedApp]) setQuantity((prev) => prev + 1)}}
+                style={{ height: 24, width: 24, justifyContent: 'center', alignItems: 'flex-end' }}
               >
-                <Text
-                  style={{
-                    ...styles.buttonText,
-                  }}
-                >
-                  Cancel Subscription
-                </Text>
+                <EcoAddLicense />
               </TouchableOpacity>
             </View>
           </View>
+
+          <View
+            style={{
+              flexDirection: 'row',
+              marginTop: 20,
+              justifyContent: 'center',
+            }}
+          >
+            <TouchableOpacity onPress={() => setQuantity(orgs.filter((org) => org.orgCode === orgCode)[0].licenses.available[selectedApp])}>
+              <Text style={{...styles.selectAllText}}>Select All Licenses</Text>
+            </TouchableOpacity>
+          </View>
+          {quantity > 0 && <TouchableOpacity
+            onPress={() => handleRemoveSub()}
+            style={{
+              marginTop: 52,
+              borderRadius: 9999,
+              backgroundColor: appColors[selectedApp],
+              paddingVertical: 13,
+              width: deviceWidth - 72,
+              alignItems: 'center',
+            }}
+          >
+            <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Remove Licenses</Text>
+          </TouchableOpacity>}
         </View>
       : null}
       {canceledSub ?
@@ -804,7 +844,7 @@ const OrgSettings = () => {
               <Text
                 style={{
                   ...styles.popupHeaderText,
-                  color: inviteRecipient.length ? 'f1f1f1' : '#818181',
+                  color: inviteRecipient.length ? '#f1f1f1' : '#818181',
                 }}
               >
                 Invite
@@ -1006,6 +1046,24 @@ const OrgSettings = () => {
 };
 
 const styles = StyleSheet.create({
+  appBox: {
+    borderRadius: 11,
+    padding: 20,
+  },
+
+  appText: {
+    fontSize: 16,
+    fontFamily: 'Poppins-SemiBold',
+    color: '#1e1e1e',
+  },
+
+  popup: {
+    borderRadius: 7,
+    borderWidth: 2,
+    backgroundColor: '#1e1e1e',
+    paddingVertical: 32,
+    paddingHorizontal: 20,
+  },
   header: {
     color: '#f1f1f1',
     fontFamily: 'Poppins-SemiBold',
@@ -1080,6 +1138,11 @@ const styles = StyleSheet.create({
     width: 171,
     paddingVertical: 12,
   },
+  selectAllText: {
+    fontWeight: 700,
+    fontSize: 14,
+    color: "#76B1CC"
+  }
 });
 
 export default OrgSettings;

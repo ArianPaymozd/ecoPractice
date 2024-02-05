@@ -63,6 +63,7 @@ const CreatePage = () => {
     listView,
     setListView,
     setShowMainNav,
+    orgs
   } = useGlobalState();
 
   const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState } = useUniversalState();
@@ -479,8 +480,11 @@ const CreatePage = () => {
     <>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, backgroundColor: 'rgba(0, 0, 0, 0.83)' }}
+        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, }}
       >
+        <Pressable
+        onPress={() => closePage()}
+        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}></Pressable>
         <View style={{ ...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'center' }}>
           <View>
             {!creatingFolder && !showAddAssetState.length && !selectedProjectID.length ?
@@ -788,10 +792,12 @@ const CreatePage = () => {
                 appName='ecoScan'
                 assetObj={filteredAAs}
                 appColor='#A9C7E1'
+                locked={true}
               />
               <AppPageItem
                 showArrow={false}
                 showPlus={false}
+                locked={orgs.filter((org) => org.orgCode === orgCode)[0].assigned.ecoSnap !== true}
                 app='ecosnap'
                 appName='ecoSnap'
                 assetObj={stations}
@@ -813,6 +819,7 @@ const CreatePage = () => {
                 appName='ecoDocs'
                 assetObj={filteredAAs}
                 appColor='#DCC38C'
+                locked={true}
               />
             </View>
 

@@ -26,7 +26,7 @@ const Stripe = ({ toggler }) => {
   const [loading, setLoading] = useState(false);
   const [app, setApp] = useState(0);
   const [appName, setAppName] = useState('');
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(0);
   const [showPopup, setShowPopup] = useState(false);
   const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
@@ -42,7 +42,7 @@ const Stripe = ({ toggler }) => {
       },
       body: JSON.stringify({
         customerID: customerID,
-        quantity: quantity,
+        quantity: parseInt(orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[names[app]]) + parseInt(quantity),
         app: app,
       }),
     });
@@ -86,14 +86,16 @@ const Stripe = ({ toggler }) => {
     await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest);
   };
 
+  const names = ['ecoScan', 'ecoSnap', 'ecoDocs'];
   const renderPrice = () => {
     let price = 0;
+    const total = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[names[app]] + quantity
     switch (app) {
       case 0:
-        for (let i = 1; i <= quantity; i++) {
-          if (quantity === 1) {
+        for (let i = 1; i <= total; i++) {
+          if (total === 1) {
             price += 59.95;
-          } else if ((quantity >= 2) & (quantity <= 5)) {
+          } else if ((total >= 2) & (total <= 5)) {
             price += 69.95;
           } else {
             price += 109.95;
@@ -101,10 +103,10 @@ const Stripe = ({ toggler }) => {
         }
         break;
       case 1:
-        for (let i = 1; i <= quantity; i++) {
-          if (quantity === 1) {
+        for (let i = 1; i <= total; i++) {
+          if (total === 1) {
             price += 10.5;
-          } else if ((quantity >= 2) & (quantity <= 5)) {
+          } else if ((total >= 2) & (total <= 5)) {
             price += 20.93;
           } else {
             price += 50.2;
@@ -112,10 +114,10 @@ const Stripe = ({ toggler }) => {
         }
         break;
       case 2:
-        for (let i = 1; i <= quantity; i++) {
-          if (quantity === 1) {
+        for (let i = 1; i <= total; i++) {
+          if (total === 1) {
             price += 20;
-          } else if ((quantity >= 2) & (quantity <= 5)) {
+          } else if ((total >= 2) & (total <= 5)) {
             price += 30;
           } else {
             price += 90;
@@ -128,8 +130,6 @@ const Stripe = ({ toggler }) => {
   };
 
   useEffect(() => {
-    const names = ['ecoScan', 'ecoSnap', 'ecoDocs'];
-    setQuantity(orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[names[app]]);
     setAppName(names[app]);
   }, [app]);
 
@@ -168,7 +168,7 @@ const Stripe = ({ toggler }) => {
               }}
             >
               <TouchableOpacity
-                onPress={() => setQuantity((prev) => prev - 1)}
+                onPress={() => {if (quantity > 0) setQuantity((prev) => prev - 1)}}
                 style={{ height: 24, width: 24, justifyContent: 'center' }}
               >
                 <EcoSubLicense />
