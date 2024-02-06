@@ -482,7 +482,7 @@ const OrgSettings = () => {
           <Text style={{
             fontSize: 14, 
             fontFamily: 'Poppins-Bold',
-            color: '#76b1cc',
+            color: '#93ddff',
           }}>Manage</Text>
         </TouchableOpacity>
       </View>
@@ -625,7 +625,7 @@ const OrgSettings = () => {
                 <TouchableOpacity style={{marginRight: 10}} onPress={() => setCancelingSub(false)}>
                   <EcoBack/>
                 </TouchableOpacity>
-                <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 10, borderWidth: 1, borderColor: 'white' }}>
+                <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 10}}>
                   Manage {selectedApp} License
                 </Text>
               </View>

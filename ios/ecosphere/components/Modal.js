@@ -382,7 +382,13 @@ const Modal = ({ app = 'ecosphere' }) => {
                 <Text style={{ ...styles.headerText, marginTop: 28, marginBottom: 32 }}>
                   Rename {app == 'ecosphere' ? 'Project' : 'Asset'}
                 </Text>
-                <TextInput value={newName} style={{ ...styles.inputBox, color: '#f1f1f1' }} onChangeText={setNewName} />
+                <TextInput 
+                  value={newName} 
+                  style={{ ...styles.inputBox, ...styles.inputText, }} 
+                  onChangeText={setNewName}
+                  placeholderTextColor={styles.placeholderInputText.color}
+                  placeholderStyle={styles.placeholderInputText.fontFamily}
+                />
                 {/* <Button title='Cancel' onPress={() => setEditing(false)} />
                 <Button title='Submit' onPress={async () => await handleSubmit()} /> */}
                 <View
@@ -513,6 +519,18 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: 'Poppins-SemiBold',
     color: '#f1f1f1',
+  },
+
+  placeholderInputText: {
+    color: '#cccccc',
+    fontFamily: 'Poppins-Regular',
+    fontSize: 14,
+  },
+
+  inputText: {
+    color: '#f1f1f1',
+    fontFamily: 'Poppins-Medium',
+    fontSize: 14,
   },
 
   modalButton: {
