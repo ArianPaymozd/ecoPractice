@@ -454,21 +454,37 @@ const OrgSettings = () => {
         style={{
           ...gridArea(844, 9, [76, 1, 118, 8]),
           flexDirection: 'row',
-          justifyContent: 'flex-start',
+          justifyContent: 'space-between',
           alignItems: 'center',
         }}
       >
+        <View style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          }}>
+          <TouchableOpacity
+            onPress={() => {
+              setShowLicensePage(false);
+              setSearchFocusState(false);
+              setShowMainNav(true);
+            }}
+            style={{ width: 37 }}
+          >
+            <EcoBack />
+          </TouchableOpacity>
+          <Text style={{ ...styles.header }}>{selectedApp}</Text>
+        </View>
         <TouchableOpacity
           onPress={() => {
-            setShowLicensePage(false);
-            setSearchFocusState(false);
-            setShowMainNav(true);
-          }}
-          style={{ width: 37 }}
-        >
-          <EcoBack />
+            setCancelingSub(true);
+            setShowMainNav(false);
+          }}>
+          <Text style={{
+            fontSize: 14, 
+            fontFamily: 'Poppins-Bold',
+            color: '#76b1cc',
+          }}>Manage</Text>
         </TouchableOpacity>
-        <Text style={{ ...styles.header }}>{selectedApp}</Text>
       </View>
       <View
         style={{
@@ -606,14 +622,14 @@ const OrgSettings = () => {
           <View style={{ justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center' }}>
             <View>
               <View style={{flexDirection: "row"}}>
-                <TouchableOpacity style={{marginRight: 20}} onPress={() => setCancelingSub(false)}>
-                  <EcoBack width={27} />
+                <TouchableOpacity style={{marginRight: 10}} onPress={() => setCancelingSub(false)}>
+                  <EcoBack/>
                 </TouchableOpacity>
-                <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 10 }}>
+                <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 10, borderWidth: 1, borderColor: 'white' }}>
                   Manage {selectedApp} License
                 </Text>
               </View>
-              <Text style={{ marginLeft: 47, color: '#ededed', fontFamily: 'Poppins-Italic', fontSize: 13 }}>
+              <Text style={{ marginLeft: 24, color: '#ededed', fontFamily: 'Poppins-Italic', fontSize: 13 }}>
                 Please select how many licenses to remove.
               </Text>
             </View>
@@ -741,7 +757,7 @@ const OrgSettings = () => {
           </View>
         </View>
       : null}
-      <View style={{ ...gridArea(844, 9, [763, 1, 784, 8]), justifyContent: 'center', alignItems: 'center' }}>
+      {/* <View style={{ ...gridArea(844, 9, [763, 1, 784, 8]), justifyContent: 'center', alignItems: 'center' }}>
         <TouchableOpacity
           onPress={() => {
             setCancelingSub(true);
@@ -750,7 +766,7 @@ const OrgSettings = () => {
         >
           <Text style={{ color: '#CF6679', fontFamily: 'Poppins-Bold', fontSize: 16 }}>Cancel Subscription</Text>
         </TouchableOpacity>
-      </View>
+      </View> */}
     </View>
   );
 

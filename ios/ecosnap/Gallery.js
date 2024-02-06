@@ -300,13 +300,13 @@ const Gallery = () => {
                 </TouchableOpacity>
                 <Text style={styles.headerText}>Gallery</Text>
               </>
-            : <Animated.View ref={stationInputRef} style={{ alignItems: 'center', flexDirection: 'row' }}>
+            : <Animated.View ref={stationInputRef} style={{ alignItems: 'center', flexDirection: 'row', }}>
                 <TextInput
                   placeholder={curStation.stationName}
                   value={newStationName}
                   onChangeText={handleStationNameChange}
                   numberOfLines={1}
-                  style={{ ...styles.headerText, paddingRight: 43, maxWidth: 318 }}
+                  style={{ ...styles.headerText, paddingRight: 40, maxWidth: deviceWidth * 0.95 }}
                 />
                 <Animated.View
                   style={{
@@ -641,7 +641,7 @@ const Gallery = () => {
                     paddingVertical: 13,
                   }}
                 >
-                  <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Stop</Text>
+                  <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Leave</Text>
                 </TouchableOpacity>
               </View>
               {/* <Button
@@ -698,7 +698,7 @@ const Gallery = () => {
                 justifyContent: 'center',
               }}
               disabled={!madeEdits()}
-              onPress={() => handleSave()}
+              onPress={() => {handleSave(); setShowMainNav(true);}}
             >
               <Text style={{ ...styles.buttonText, color: madeEdits() ? '#f1f1f1' : '#818181' }}>Save</Text>
             </TouchableOpacity>
