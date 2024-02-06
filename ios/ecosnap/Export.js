@@ -40,7 +40,7 @@ const Export = () => {
   const [pdfUri, setPdfUri] = useState('');
   const canvasRef = useRef(null);
   const [showFilter, setShowFilter] = useState(false);
-  const [filterSize, setFilterSize] = useState([400, 1, 844, 8]);
+  const [filterSize, setFilterSize] = useState([400, 0, 844, 9]);
   const [filterState, setFilterState] = useState('');
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedDirs, setSelectedDirs] = useState([]);

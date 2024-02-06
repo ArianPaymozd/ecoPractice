@@ -11,13 +11,15 @@ import { useUniversalState } from '../Context';
 
 function App() {
   const { stationID } = useUniversalState();
-  const { omnibarSelectionState, deviceHeight, deviceWidth, getStations, setOmnibarSelectionState, showMainNav } =
+  const { omnibarSelectionState, deviceHeight, deviceWidth, getStations, setOmnibarSelectionState, showMainNav, setOpeningShowed, setShowMainNav } =
     useGlobalState();
   const hasPictures = async () => {
     const stations = await getStations(false, stationID);
     const station = stations.filter((station) => station.stationID === stationID)[0];
     if (!Object.keys(station.stationData).length) {
       setOmnibarSelectionState('open');
+      setShowMainNav(false);
+      setOpeningShowed(true);
     } else {
       setOmnibarSelectionState('gallery');
     }

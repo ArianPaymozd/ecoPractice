@@ -379,13 +379,13 @@ const OrgSettings = () => {
                 setShowMainNav(false);
               }}
             >
-              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: deviceWidth * .44, height: deviceHeight * .05 }}>
                 <EcoBuyLicense />
                 <Text style={{ ...styles.subText, marginLeft: 12 }}>Buy Licenses</Text>
               </View>
             </TouchableOpacity>
             <TouchableOpacity>
-              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: deviceWidth * .44, height: deviceHeight * .05 }}>
                 <EcoUpdatePay />
                 <Text style={{ ...styles.subText, marginLeft: 12 }}>Update Payment</Text>
               </View>
@@ -1151,8 +1151,6 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     borderColor: 'rgba(204, 204, 204, 0.7)',
     borderWidth: 1.45,
-    width: 171,
-    paddingVertical: 12,
   },
   selectAllText: {
     fontWeight: 700,

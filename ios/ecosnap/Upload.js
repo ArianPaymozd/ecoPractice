@@ -80,6 +80,8 @@ const Upload = () => {
     setUploadProjectID,
     setLeaving,
     setShowMainNav,
+    openingShowed,
+    setOpeningShowed
   } = useGlobalState();
 
   const {
@@ -205,6 +207,10 @@ const Upload = () => {
   };
 
   useEffect(() => {
+    if (openingShowed && uploadState === 'auto') {
+      handleAutoSelect()
+      setOpeningShowed(false);
+    }
     if (!uploadState.length) {
       setUploadState('auto');
     }
@@ -1299,6 +1305,11 @@ const Upload = () => {
           case 'pam':
             return (
               <GuidedCamera
+                nextUploadState={nextUploadState}
+                clearPhotos={clearPhotos}
+                changing={changing}
+                setChanging={setChanging}
+                setNextUploadState={setNextUploadState}
                 setUploadState={setUploadState}
                 setCameraState={setCameraState}
                 upload={handleManualUpload}
@@ -1443,7 +1454,7 @@ const Upload = () => {
                 </View>
               </View>
               {changing && (
-                <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)' }}>
+                <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)', zIndex: 99999999 }}>
                   <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center' }}>
                     <View
                       style={{

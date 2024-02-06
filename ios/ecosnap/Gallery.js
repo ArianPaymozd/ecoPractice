@@ -662,7 +662,7 @@ const Gallery = () => {
           </View>
         </View>
       )}
-      {editing ?
+      {editing && !canceling ?
         <LinearGradient
           start={[0, 0]}
           end={[0, 1]}

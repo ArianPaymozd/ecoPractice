@@ -21,6 +21,7 @@ const AddProjAssets = (props) => {
     projects,
     setShowAddAssetState,
     setShowCreatePage,
+    populateCreatePage,
     deviceWidth,
   } = useGlobalState();
 
@@ -88,7 +89,7 @@ const AddProjAssets = (props) => {
     <View style={{ ...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp }}>
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
-          <TouchableOpacity onPress={() => setShowAddAssetState('')}>
+          <TouchableOpacity onPress={() => (populateCreatePage ? toggleHandler() : setShowAddAssetState(''))}>
             <EcoBack />
           </TouchableOpacity>
           <View style={{ marginLeft: 20 }}>
