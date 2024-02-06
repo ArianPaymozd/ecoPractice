@@ -45,7 +45,7 @@ export const handleDeleteProject = async (
   const projects = await getProjects(orgCode);
   setProjects(projects[0].projObj);
   setFiltered(projects[0].projObj);
-  handleSelectedProject(projects[0].projObj.length ? projects[0].projObj[0].projectID : '');
+  // handleSelectedProject(projects[0].projObj.length ? projects[0].projObj[0].projectID : '');
 };
 
 export const handleUpdateProject = async (idx, name, filtered) => {

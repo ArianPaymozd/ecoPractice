@@ -60,7 +60,7 @@ const Projects = () => {
   const [renderedProjects, setRenderedProjects] = useState([]);
   const [projectSearch, setProjectSearch] = useState('');
   const [stationSearch, setStationSearch] = useState('');
-  const [expantionMap, setExpantionMap] = useState({});
+  const [expantionMap, setExpantionMap] = useState("");
   const [searchFocusState, setSearchFocusState] = useState(true);
   const fuseOptions = {
     // isCaseSensitive: false,
@@ -435,7 +435,7 @@ const Projects = () => {
           : 'Non-Favorites'
         : group[0][sortMap[sortState]];
       result.push(
-        <View
+        <>{!expantionMap.length ? <View
           key={`${idx}label`}
           style={{
             marginBottom: 8,
@@ -458,21 +458,18 @@ const Projects = () => {
           {expandable.length > 10 ?
             <TouchableOpacity
               onPress={() => {
-                setExpantionMap((prev) => ({
-                  ...prev,
-                  [label]: prev[label] === true ? false : true,
-                }));
+                setExpantionMap(expantionMap === label ? "" : label);
                 setFiltered(
-                  expantionMap[label] ? projects : filtered.filter((project) => project[sortMap[sortState]] === label)
+                  expantionMap === label ? projects : filtered.filter((project) => project[sortMap[sortState]] === label)
                 );
               }}
             >
               <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>
-                {expantionMap[label] === true ? 'View Less' : 'View All'}
+                {expantionMap === label ? 'View Less' : 'View All'}
               </Text>
             </TouchableOpacity>
           : null}
-        </View>
+        </View> : null}</>
       );
       const expandedHeight =
         listView ?
@@ -486,7 +483,7 @@ const Projects = () => {
           style={{
             overflow: 'hidden',
             marginBottom: listView ? 48 : 44,
-            height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight,
+            height: expantionMap === label || expandable.length < 10 ? expandedHeight : collapsedHeight,
             flexWrap: 'wrap',
             flexDirection: 'row',
             justifyContent:
@@ -693,7 +690,40 @@ const Projects = () => {
 
       {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
       <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, !searching ? 618: 844, 8]) }}>
-        <ScrollView style={{ height: '100%', position: 'absolute', marginTop: 40, top: !searching ? 140 : 20 }}>
+        <ScrollView stickyHeaderIndices={expantionMap.length ? [0] : null} style={{ height: '100%', position: 'absolute', marginTop: 40, top: !searching ? 140 : 20 }}>
+          {expantionMap.length ? <View><View
+            style={{
+              backgroundColor: '#1e1e1e',
+              marginBottom: 8,
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
+            <Text
+              numberOfLines={1}
+              style={{
+                fontFamily: 'Poppins-Medium',
+                fontSize: 16,
+                color: '#f1f1f1',
+                maxWidth: 358,
+              }}
+            >
+              {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}
+            </Text>
+            <TouchableOpacity
+                onPress={() => {
+                  setExpantionMap("");
+                  setFiltered(
+                    projects
+                  );
+                }}
+            >
+              <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>
+                View Less
+              </Text>
+            </TouchableOpacity>
+          </View></View> : null}
           <Pressable>
             {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
         {renderFavorites()} */}
