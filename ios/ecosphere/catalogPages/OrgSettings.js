@@ -500,14 +500,14 @@ const OrgSettings = () => {
           value={userSearch}
           onChangeText={handleUserSearch}
         />
-        <Pressable
+        {userSearch.length ? <Pressable
           onPress={() => {
             handleUserSearch('');
           }}
           style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
         >
           <EcoClearAll />
-        </Pressable>
+        </Pressable> : null}
       </View>
       <View
         style={{
