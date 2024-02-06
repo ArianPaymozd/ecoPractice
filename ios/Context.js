@@ -34,6 +34,18 @@ export function ContextProvider({ children }) {
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
 
+
+  const getResponsiveHeight = (height) => {
+    const percent = height / 844;
+    return deviceHeight * percent;
+  }
+
+  const getResponsiveWidth = (width) => {
+    const percent = width / 390;
+    return deviceWidth * percent;
+  }
+  
+
   useEffect(() => {
     Dimensions.addEventListener('change', () => {
       const dim = Dimensions.get('screen');
@@ -121,6 +133,8 @@ export function ContextProvider({ children }) {
         setUserEmail,
         getPixelsFromRow,
         getRowFromPixels,
+        getResponsiveHeight,
+        getResponsiveWidth
       }}
     >
       {children}

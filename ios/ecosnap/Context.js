@@ -33,6 +33,7 @@ export function ContextProvider({ children }) {
   const [selectUploadStation, setSelectUploadStation] = useState(true);
   const [uploadState, setUploadState] = useState('auto');
   const [showMainNav, setShowMainNav] = useState(true);
+  const [openingShowed, setOpeningShowed] = useState(false);
   const [omnibarSelectionState, setOmnibarSelectionState] = useState('');
   const [featureCollection, setFeatureCollection] = useState({
     type: 'FeatureCollection',
@@ -176,6 +177,8 @@ export function ContextProvider({ children }) {
         selectUploadStation,
         uploadProjectID,
         showMainNav,
+        openingShowed,
+        setOpeningShowed,
         setShowMainNav,
         setUploadProjectID,
         setSelectUploadStation,

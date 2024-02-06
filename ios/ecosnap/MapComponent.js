@@ -45,7 +45,7 @@ const MapComponent = (props) => {
     setUploadProjectID,
     setShowMainNav,
   } = useGlobalState();
-  const { deviceHeight, deviceWidth, setStationID, keyboardVisible } = useUniversalState();
+  const { deviceHeight, deviceWidth, setStationID, keyboardVisible, getResponsiveWidth } = useUniversalState();
   const [initialLocation, setInitialLocation] = useState([]);
   const [showFavorites, setShowFavorites] = useState(false);
   const [newLocation, setNewLocation] = useState([]);
@@ -226,13 +226,13 @@ const MapComponent = (props) => {
 
                 {selectedStation && selectedStation.stationID === station.stationID ?
                   <View style={{ alignItems: 'center' }}>
-                    <Text style={{ marginBottom: 8, fontSize: 18, color: 'black', fontFamily: 'Poppins-SemiBold' }}>
+                    <Text numberOfLines={1} style={{ maxWidth: getResponsiveWidth(75), marginBottom: 8, fontSize: 18, color: 'black', fontFamily: 'Poppins-SemiBold' }}>
                       {station.stationName}
                     </Text>
                     <RedPin width={28} height={51} />
                   </View>
                 : <View style={{ alignItems: 'center' }}>
-                    <Text style={{ marginBottom: 4, fontSize: 12, color: 'black', fontFamily: 'Poppins-Medium' }}>
+                    <Text numberOfLines={1} style={{ maxWidth: getResponsiveWidth(75), marginBottom: 4, fontSize: 12, color: 'black', fontFamily: 'Poppins-Medium' }}>
                       {station.stationName}
                     </Text>
                     <RedPin width={16} height={30} />
@@ -293,13 +293,13 @@ const MapComponent = (props) => {
             >
               {(selectedStation && selectedStation.stationID === station.stationID) || showSelectionPopUp ?
                 <View style={{ alignItems: 'center' }}>
-                  <Text style={{ marginBottom: 8, fontSize: 18, color: 'black', fontFamily: 'Poppins-SemiBold' }}>
+                  <Text numberOfLines={1} style={{ maxWidth: getResponsiveWidth(75), marginBottom: 8, fontSize: 18, color: 'black', fontFamily: 'Poppins-SemiBold' }}>
                     {unplaced.length}
                   </Text>
                   <GreyPin width={28} height={51} />
                 </View>
               : <View style={{ alignItems: 'center' }}>
-                  <Text style={{ marginBottom: 4, fontSize: 12, color: 'black', fontFamily: 'Poppins-Medium' }}>
+                  <Text numberOfLines={1} style={{ maxWidth: getResponsiveWidth(75), marginBottom: 4, fontSize: 12, color: 'black', fontFamily: 'Poppins-Medium' }}>
                     {station.stationName}
                   </Text>
                   <GreyPin width={16} height={30} />

@@ -48,6 +48,7 @@ const Settings = () => {
     setOrgCode,
     setPageState,
     orgCode,
+    setOrgs,
     setProjects,
     setFiltered,
     setShowMainNav,
@@ -68,7 +69,213 @@ const Settings = () => {
     profilePicture,
     setPopupMsgState,
     setClearPopupState,
+    getResponsiveHeight,
+    getResponsiveWidth,
   } = useUniversalState();
+
+  const styles = StyleSheet.create({
+    header: {
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(20),
+      color: '#f1f1f1',
+    },
+  
+    subtitle: {
+      fontFamily: 'Poppins-Regular',
+      color: '#cccccc',
+      fontSize: getResponsiveHeight(13),
+    },
+  
+    blueIcon: {
+      backgroundColor: '#76b1cc',
+      padding: 8,
+      borderRadius: 9999,
+      height: getResponsiveHeight(32),
+      width: getResponsiveHeight(32),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+  
+    sectionHeader: {
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(12),
+      color: '#cccccc',
+    },
+  
+    sectionText: {
+      color: '#cccccc',
+      fontSize: getResponsiveHeight(14),
+      fontFamily: 'Poppins-Medium',
+    },
+  
+    topBox: {
+      borderTopLeftRadius: 8,
+      borderTopRightRadius: 8,
+      backgroundColor: 'rgba(0,0,0,0.3)',
+      paddingVertical: getResponsiveHeight(20),
+      paddingHorizontal: getResponsiveWidth(24),
+      borderBottomWidth: 1,
+      borderColor: '#3f3f3f',
+    },
+  
+    middleBox: {
+      backgroundColor: 'rgba(0,0,0,0.3)',
+      paddingVertical: getResponsiveHeight(20),
+      paddingHorizontal: getResponsiveWidth(24),
+      borderBottomWidth: 1,
+      borderColor: '#3f3f3f',
+    },
+  
+    bottomBox: {
+      borderBottomLeftRadius: 8,
+      borderBottomRightRadius: 8,
+      backgroundColor: 'rgba(0,0,0,0.3)',
+      paddingVertical: getResponsiveHeight(20),
+      paddingHorizontal: getResponsiveWidth(24),
+    },
+  
+    popupHeader: {
+      color: '#f1f1f1',
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(16),
+    },
+  
+    redText: {
+      color: '#cf6679',
+      fontFamily: 'Poppins-Bold',
+      fontSize: getResponsiveHeight(14),
+    },
+  
+    slideUp: {
+      borderTopLeftRadius: 24,
+      borderTopRightRadius: 24,
+      backgroundColor: '#1e1e1e',
+    },
+  
+    popup: {
+      borderRadius: 7,
+      backgroundColor: '#1e1e1e',
+    },
+  
+    redPopup: {
+      borderRadius: 5,
+      backgroundColor: '#cf6679',
+      padding: getResponsiveHeight(16),
+    },
+  
+    popupCancel: {
+      borderColor: '#5d5d5d',
+      borderWidth: 1.5,
+      paddingVertical: getResponsiveHeight(13),
+      borderRadius: 9999,
+    },
+  
+    errorText: {
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(12),
+      color: '#cf6679',
+    },
+  
+    errorLine: {
+      borderBottomWidth: 2,
+      borderBottomColor: '#cf6679',
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+  
+    popupButton: {
+      paddingVertical: getResponsiveHeight(13),
+      borderRadius: 9999,
+    },
+  
+    popupButtonText: {
+      fontFamily: 'Poppins-Bold',
+      fontSize: getResponsiveHeight(14),
+      color: '#f1f1f1',
+    },
+  
+    inputText: {
+      color: '#F1F1F1',
+      height: getResponsiveHeight(33),
+      fontSize: getResponsiveHeight(14),
+      fontFamily: 'Poppins-Medium',
+    },
+  
+    placeInputText: {
+      color: '#cccccc',
+      fontFamily: 'Poppins-Regular',
+    },
+  
+    inputLine: {
+      borderBottomWidth: 1.5,
+      borderBottomColor: '#717171',
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+  
+    inputQuestion: {
+      fontFamily: 'Poppins-Medium',
+      fontSize: getResponsiveHeight(13),
+      color: '#cccccc',
+    },
+  
+    buttonText: {
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(16),
+      color: '#f1f1f1',
+    },
+  
+    grayButton: {
+      backgroundColor: '#3f3f3f',
+      borderRadius: 999,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+  
+    blueButton: {
+      backgroundColor: '#76b1cc',
+      borderRadius: 999,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+  
+    longBlueButton: {
+      backgroundColor: '#76b1cc',
+      borderRadius: 999,
+      paddingVertical: getResponsiveHeight(14),
+    },
+  
+    longButtonText: {
+      color: '#f1f1f1',
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(16),
+    },
+  
+    saveText: {
+      color: '#93ddff',
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(17),
+    },
+  
+    dashedBorder: {
+      borderColor: '#717171',
+      borderWidth: 2,
+      borderStyle: 'dashed',
+      borderRadius: 10,
+    },
+  
+    normalText: {
+      fontFamily: 'Poppins-Regular',
+      fontSize: getResponsiveHeight(14),
+      color: '#cccccc',
+    },
+  
+    successBox: {
+      backgroundColor: '#7da632',
+      borderRadius: 8,
+      paddingVertical: getResponsiveHeight(14),
+    },
+  });
 
   const [selectedSetting, setSelectedSetting] = useState('');
   const [password, setPassword] = useState('');
@@ -104,6 +311,16 @@ const Settings = () => {
     }
   }, [selectedSetting]);
 
+  const fullPageButtonDimentions = {
+    width: getResponsiveWidth(171),
+    height: getResponsiveHeight(52),
+  }
+
+  const popupButtonDimentions = {
+    width: getResponsiveWidth(155),
+    height: getResponsiveHeight(47),
+  }
+
   const handleLogout = async () => {
     await AsyncStorage.clear();
     setFiltered([]);
@@ -117,6 +334,8 @@ const Settings = () => {
     setLogo('');
     setShowMainNav(true);
     setPageState(0);
+    setOrgs([]);
+    setOrgCode('');
   };
 
   const handleDocumentSelection = async () => {
@@ -423,7 +642,7 @@ const Settings = () => {
             <View style={{ ...gridArea(844, 9, [700, 1, 844, 8]) }}>
               <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
                 <TouchableOpacity
-                  style={{ ...styles.grayButton, alignItems: 'center', width: deviceWidth / 2 - 24 }}
+                  style={{ ...styles.grayButton, alignItems: 'center', ...fullPageButtonDimentions }}
                   onPress={() => {
                     setSelectedSetting('');
                     setNewProfilePicture(null);
@@ -436,7 +655,7 @@ const Settings = () => {
                   style={{
                     ...styles.blueButton,
                     alignItems: 'center',
-                    width: deviceWidth / 2 - 24,
+                     ...fullPageButtonDimentions,
                     backgroundColor: newProfilePicture !== null || firstName !== newFirstName || lastName !== newLastName ? '#76B1CC' : '#3F3F3F',
                   }}
                   onPress={() => {
@@ -673,7 +892,7 @@ const Settings = () => {
             <View style={{ ...gridArea(844, 9, [700, 1, 844, 8]) }}>
               <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
                 <TouchableOpacity
-                  style={{ ...styles.grayButton, alignItems: 'center', width: deviceWidth / 2 - 24 }}
+                  style={{ ...styles.grayButton, alignItems: 'center', ...fullPageButtonDimentions }}
                   onPress={() => {
                     setPassword('');
                     setNewPassword('');
@@ -689,8 +908,8 @@ const Settings = () => {
                   disabled={!password.length && !newPassword.length && !confirmPassword.length}
                   style={
                     !password.length && !newPassword.length && !confirmPassword.length ?
-                      { ...styles.grayButton, alignItems: 'center', width: deviceWidth / 2 - 24, color: '#727272' }
-                    : { ...styles.blueButton, alignItems: 'center', width: deviceWidth / 2 - 24 }
+                      { ...styles.grayButton, alignItems: 'center', ...fullPageButtonDimentions, color: '#727272' }
+                    : { ...styles.blueButton, alignItems: 'center', ...fullPageButtonDimentions }
                   }
                   onPress={() => {
                     handleUpdatePassword();
@@ -1597,7 +1816,7 @@ const Settings = () => {
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
         <ScrollView style={{ backgroundColor: '#1e1e1e', zIndex: selectedSetting.length ? 3 : 2 }}>
           <Pressable>
-            <View style={{ height: 1150 }}>
+            <View style={{ height: getResponsiveHeight(1075) }}>
               <View style={{ top: 76 }}>
                 <Text style={{ ...styles.header }}>Profile</Text>
               </View>
@@ -1812,207 +2031,5 @@ const Settings = () => {
     </>
   );
 };
-
-const styles = StyleSheet.create({
-  header: {
-    fontFamily: 'Poppins-SemiBold',
-    fontSize: 20,
-    color: '#f1f1f1',
-  },
-
-  subtitle: {
-    fontFamily: 'Poppins-Regular',
-    color: '#cccccc',
-    fontSize: 13,
-  },
-
-  blueIcon: {
-    backgroundColor: '#76b1cc',
-    padding: 8,
-    borderRadius: 9999,
-    height: 32,
-    width: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  sectionHeader: {
-    fontFamily: 'Poppins-SemiBold',
-    fontSize: 12,
-    color: '#cccccc',
-  },
-
-  sectionText: {
-    color: '#cccccc',
-    fontSize: 14,
-    fontFamily: 'Poppins-Medium',
-  },
-
-  topBox: {
-    borderTopLeftRadius: 8,
-    borderTopRightRadius: 8,
-    backgroundColor: 'rgba(0,0,0,0.3)',
-    paddingVertical: 20,
-    paddingHorizontal: 24,
-    borderBottomWidth: 1,
-    borderColor: '#3f3f3f',
-  },
-
-  middleBox: {
-    backgroundColor: 'rgba(0,0,0,0.3)',
-    paddingVertical: 20,
-    paddingHorizontal: 24,
-    borderBottomWidth: 1,
-    borderColor: '#3f3f3f',
-  },
-
-  bottomBox: {
-    borderBottomLeftRadius: 8,
-    borderBottomRightRadius: 8,
-    backgroundColor: 'rgba(0,0,0,0.3)',
-    paddingVertical: 20,
-    paddingHorizontal: 24,
-  },
-
-  popupHeader: {
-    color: '#f1f1f1',
-    fontFamily: 'Poppins-SemiBold',
-    fontSize: 16,
-  },
-
-  redText: {
-    color: '#cf6679',
-    fontFamily: 'Poppins-Bold',
-    fontSize: 14,
-  },
-
-  slideUp: {
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    backgroundColor: '#1e1e1e',
-  },
-
-  popup: {
-    borderRadius: 7,
-    backgroundColor: '#1e1e1e',
-  },
-
-  redPopup: {
-    borderRadius: 5,
-    backgroundColor: '#cf6679',
-    padding: 16,
-  },
-
-  popupCancel: {
-    borderColor: '#5d5d5d',
-    borderWidth: 1.5,
-    paddingVertical: 13,
-    borderRadius: 9999,
-  },
-
-  errorText: {
-    fontFamily: 'Poppins-SemiBold',
-    fontSize: 12,
-    color: '#cf6679',
-  },
-
-  errorLine: {
-    borderBottomWidth: 2,
-    borderBottomColor: '#cf6679',
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-
-  popupButton: {
-    paddingVertical: 13,
-    borderRadius: 9999,
-  },
-
-  popupButtonText: {
-    fontFamily: 'Poppins-Bold',
-    fontSize: 14,
-    color: '#f1f1f1',
-  },
-
-  inputText: {
-    color: '#F1F1F1',
-    height: 33,
-    fontSize: 14,
-    fontFamily: 'Poppins-Medium',
-  },
-
-  placeInputText: {
-    color: '#cccccc',
-    fontFamily: 'Poppins-Regular',
-  },
-
-  inputLine: {
-    borderBottomWidth: 1.5,
-    borderBottomColor: '#717171',
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-
-  inputQuestion: {
-    fontFamily: 'Poppins-Medium',
-    fontSize: 13,
-    color: '#cccccc',
-  },
-
-  buttonText: {
-    fontFamily: 'Poppins-SemiBold',
-    fontSize: 16,
-    color: '#f1f1f1',
-  },
-
-  grayButton: {
-    backgroundColor: '#3f3f3f',
-    borderRadius: 999,
-    paddingVertical: 12,
-  },
-
-  blueButton: {
-    backgroundColor: '#76b1cc',
-    borderRadius: 999,
-    paddingVertical: 12,
-  },
-
-  longBlueButton: {
-    backgroundColor: '#76b1cc',
-    borderRadius: 999,
-    paddingVertical: 14,
-  },
-
-  longButtonText: {
-    color: '#f1f1f1',
-    fontFamily: 'Poppins-SemiBold',
-    fontSize: 16,
-  },
-
-  saveText: {
-    color: '#93ddff',
-    fontFamily: 'Poppins-SemiBold',
-    fontSize: 17,
-  },
-
-  dashedBorder: {
-    borderColor: '#717171',
-    borderWidth: 2,
-    borderStyle: 'dashed',
-    borderRadius: 10,
-  },
-
-  normalText: {
-    fontFamily: 'Poppins-Regular',
-    fontSize: 14,
-    color: '#cccccc',
-  },
-
-  successBox: {
-    backgroundColor: '#7da632',
-    borderRadius: 8,
-    paddingVertical: 14,
-  },
-});
 
 export default Settings;
