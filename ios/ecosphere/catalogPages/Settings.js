@@ -765,7 +765,7 @@ const Settings = () => {
                 <TouchableOpacity
                   disabled={!password.length}
                   style={{
-                    ...styles.popupCancel,
+                    borderRadius: 9999,
                     width: deviceWidth / 2 - 40,
                     backgroundColor: password.length ? '#CF6679' : '#3f3f3f',
                     alignItems: 'center',

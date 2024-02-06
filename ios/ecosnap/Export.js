@@ -918,7 +918,7 @@ const Export = () => {
             <ScrollView
               style={{
                 width: deviceWidth,
-                height: stationData.length > 15 ? Math.ceil(15 / 3) * 56 : Math.ceil(stationData.length / 3) * 56,
+                height: stationData.length > 15 ? Math.ceil(15 / 3) * 52 : Math.ceil(stationData.length / 3) * 56,
               }}
             >
               {selectedStations.length === 0 ? null : (
@@ -958,9 +958,15 @@ const Export = () => {
                     style={{
                       ...stationButtonStyle,
                       backgroundColor: selectedStations.length === stationData.length ? '#76b1cc' : '#3f3f3f',
+                      alignItems: 'center', 
+                      justifyContent: 'center',
                     }}
                   >
-                    <Text style={{ color: 'white' }}>
+                    <Text style={{ 
+                      color: selectedStations.length === stationData.length ? '#f1f1f1' : '#cccccc',
+                      fontSize: 14, 
+                      fontFamily: 'Poppins-SemiBold',
+                    }}>
                       {selectedStations.length === stationData.length ? 'Deselect' : 'All'}
                     </Text>
                   </View>
@@ -977,9 +983,17 @@ const Export = () => {
                         style={{
                           ...stationButtonStyle,
                           backgroundColor: selectedStations.includes(station.stationID) ? '#76b1cc' : '#3f3f3f',
+                          alignItems: 'center', 
+                          justifyContent: 'center',
                         }}
                       >
-                        <Text style={{ color: 'white' }}>{station.stationName}</Text>
+                        <Text style={{
+                          color: selectedStations.length === stationData.length ? '#f1f1f1' : '#cccccc',
+                          fontSize: 14, 
+                          fontFamily: 'Poppins-SemiBold',
+                         }}
+                         numberOfLines={1}>
+                          {station.stationName}</Text>
                       </View>
                     </TouchableOpacity>
                   );
@@ -1396,7 +1410,7 @@ const Export = () => {
               width: '30%',
               marginTop: 28,
                 }}>
-              <TouchableOpacity onPress={() => setShowExportPopup(false)} style={{ width: 27 }}>
+              <TouchableOpacity onPress={() => {setShowExportPopup(false); setShowMainNav(true)}} style={{ width: 27 }}>
                 <EcoBackArrow />
               </TouchableOpacity>
               <Text style={{ ...styles.headerText, fontSize: 18, }}>Export ({exports.length})</Text>

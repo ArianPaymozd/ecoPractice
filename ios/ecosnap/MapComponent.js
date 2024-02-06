@@ -635,7 +635,7 @@ const MapComponent = (props) => {
                       <View style={{ flexDirection: 'row' }}>
                         {Object.keys(station.stationData).length ?
                           <Image
-                            style={{ height: 84, width: deviceWidth / 2 - 24, borderRadius: 7 }}
+                            style={{ height: 84, width: (deviceWidth / 2) - (0.08 * deviceWidth), borderRadius: 7,}}
                             source={{ uri: station.stationData[Object.keys(station.stationData)[0]]['N'].fileData }}
                           />
                         : <View

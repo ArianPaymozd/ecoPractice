@@ -475,7 +475,7 @@ export default ARCamera = (props) => {
                     textAlign: 'center', 
                     fontFamily: 'Poppins-SemiBold',
                     fontSize: 14 }}>
-                    AR Mode!
+                    {' '}AR Mode!
                     {'\n'}
                   </Text> 
                   Begin by walking towards a photo station designated by a pin.

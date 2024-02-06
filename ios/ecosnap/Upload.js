@@ -1657,7 +1657,7 @@ const Upload = () => {
                                 color: '#F1F1F1',
                                 fontSize: 15,
                                 marginLeft: 16,
-                                maxWidth: 261,
+                                maxWidth: '80%',
                               }}
                             >
                               {station.stationName}
