@@ -28,6 +28,7 @@ const Catalog = (props) => {
     setFilteredAAs,
     showCreatePage,
     getOrgFolders,
+    setHasRequest,
     searching,
   } = useGlobalState();
   const { userEmail, setProjectID, setLogo } = useUniversalState();
@@ -73,7 +74,7 @@ const Catalog = (props) => {
   };
 
   const fillProjects = async () => {
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs);
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest);
     const projectsArr = await getProjects(orgCode);
     setProjects(projectsArr[0].projObj);
     setFiltered(projectsArr[0].projObj);
