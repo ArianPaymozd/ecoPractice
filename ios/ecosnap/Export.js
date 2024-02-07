@@ -1094,14 +1094,18 @@ const Export = () => {
           <TouchableOpacity
             onPress={() => applyFilters()}
             disabled={selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0}
-            style={{
-              ...styles.grayButton,
-              width: deviceWidth / 2 - 24,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
+            style={[
+              selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0 ? styles.grayButton : styles.blueButton,
+              {
+                width: deviceWidth / 2 - 24,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }
+            ]}
           >
-            <Text style={{ ...styles.buttonText }}>Apply</Text>
+            <Text style={[
+              selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0 ? styles.disabledText : styles.buttonText 
+            ]}>Apply</Text>
           </TouchableOpacity>
           {/* <Button title='Clear' onPress={() => clearFilters()} />
           <Button title='Apply' onPress={() => applyFilters()} /> */}
@@ -1395,7 +1399,13 @@ const Export = () => {
           ></Pressable>
           <View
             style={{
-              ...gridArea(844, 9, [exports.length > 4 ? 844 - (((getRowFromPixels((deviceHeight * .1) + 20)) * 4) + getRowFromPixels(deviceHeight * .1 + 60)) : 844 - (((getRowFromPixels((deviceHeight * .1) + 20)) * exports.length) + getRowFromPixels(deviceHeight * .1 + 60)) , 0, 844, 9]),
+              position: 'absolute',
+              left: 0,
+              width: deviceWidth,
+              bottom: 0,
+              height: exports.length > 4 
+              ? ((((deviceHeight * .1) + 20) * 4) + deviceHeight * .1 + 60) + getPixelsFromRow(108)
+              : ((((deviceHeight * .1) + 20) * exports.length) + deviceHeight * .1 + 60) + getPixelsFromRow(108),
               borderTopLeftRadius: 24,
               borderTopRightRadius: 24,
               backgroundColor: '#1e1e1e',
@@ -1415,6 +1425,7 @@ const Export = () => {
               </TouchableOpacity>
               <Text style={{ ...styles.headerText, fontSize: 18, }}>Export ({exports.length})</Text>
             </View>
+          
 
             <View style={{
               marginTop: 20, 
@@ -1422,6 +1433,15 @@ const Export = () => {
               borderBottomColor: 'rgba(204,204,204,0.6)', 
               marginBottom: 20
               }}></View>
+
+            {!exports.length ?
+              <View style={{
+                alignItems: 'center',
+                marginTop: 16,
+              }}>
+                <Text style={{fontSize: 14, fontFamily: 'Poppins-Italic', color: '#cccccc'}}>No photos selected for export</Text>
+              </View> : null}
+
             <ScrollView>
               <Pressable>
                 {exports.map((item, idx) => {
@@ -1492,15 +1512,20 @@ const Export = () => {
               await print(exportState);
               setShowExportPopup(false);
             }}
-            style={{
-              ...styles.grayButton,
-              backgroundColor: '#76B1CC',
+            disabled={!exports.length}
+            style={[
+              !exports.length ? styles.grayButton : styles.blueButton,
+              {
               width: deviceWidth / 2 - 24,
               alignItems: 'center',
               justifyContent: 'center',
-            }}
+            }
+          ]
+          }
           >
-            <Text style={{ ...styles.buttonText }}>Export</Text>
+            <Text style={[ 
+              !exports.length ? styles.disabledText : styles.buttonText,
+            ]}>Export</Text>
           </TouchableOpacity>
         </LinearGradient>}
 
@@ -1555,10 +1580,22 @@ const styles = StyleSheet.create({
     height: 48,
   },
 
+  blueButton: {
+    backgroundColor: '#76b1cc',
+    borderRadius: 99,
+    height: 48,
+  },
+
   buttonText: {
     fontFamily: 'Poppins-SemiBold',
     fontSize: 16,
     color: '#f1f1f1',
+  },
+
+  disabledText: {
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 16,
+    color: '#b1b1b1',
   },
 });
 
