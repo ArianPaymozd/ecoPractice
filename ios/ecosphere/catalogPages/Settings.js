@@ -972,7 +972,7 @@ const Settings = () => {
               : null}
               <View style={{ marginTop: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
                 <TouchableOpacity
-                  style={{ ...styles.popupCancel, alignItems: 'center', width: deviceWidth / 2 - 40 }}
+                  style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions }}
                   onPress={() => {
                     setSelectedSetting('');
                     setPassword('');
@@ -985,7 +985,7 @@ const Settings = () => {
                   disabled={!password.length}
                   style={{
                     borderRadius: 9999,
-                    width: deviceWidth / 2 - 40,
+                    ...popupButtonDimentions,
                     backgroundColor: password.length ? '#CF6679' : '#3f3f3f',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -1053,7 +1053,7 @@ const Settings = () => {
                             <Button title="Delete" onPress={() => handleDeleteUser()} /> */}
               <View style={{ marginTop: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
                 <TouchableOpacity
-                  style={{ ...styles.popupCancel, alignItems: 'center', width: deviceWidth / 2 - 48 }}
+                  style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions }}
                   onPress={() => {
                     setSelectedSetting('');
                     setPassword('');
@@ -1065,7 +1065,7 @@ const Settings = () => {
                   disabled={!password.length}
                   style={{
                     ...styles.popupButton,
-                    width: deviceWidth / 2 - 36,
+                    ...popupButtonDimentions,
                     backgroundColor: password.length ? '#CF6679' : '#3f3f3f',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -1784,7 +1784,7 @@ const Settings = () => {
               <Text style={{ marginTop: 20, ...styles.normalText }}>Are you sure you want to log out?</Text>
               <View style={{ marginTop: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
                 <TouchableOpacity
-                  style={{ ...styles.popupCancel, alignItems: 'center', width: deviceWidth / 2 - 40 }}
+                  style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions }}
                   onPress={() => {
                     setSelectedSetting('');
                     setPassword('');
@@ -1798,7 +1798,7 @@ const Settings = () => {
                     backgroundColor: '#cf6679',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    width: deviceWidth / 2 - 40,
+                    ...popupButtonDimentions,
                   }}
                   onPress={() => handleLogout()}
                 >
@@ -1816,7 +1816,7 @@ const Settings = () => {
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
         <ScrollView style={{ backgroundColor: '#1e1e1e', zIndex: selectedSetting.length ? 3 : 2 }}>
           <Pressable>
-            <View style={{ height: getResponsiveHeight(1075) }}>
+            <View style={{ height: getResponsiveHeight(1275) }}>
               <View style={{ top: 76 }}>
                 <Text style={{ ...styles.header }}>Profile</Text>
               </View>
