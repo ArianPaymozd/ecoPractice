@@ -56,18 +56,18 @@ const TransferRequest = () => {
     setPageState(2);
   };
 
-  if (!hasRequest) return;
+  // if (!hasRequest) return;
 
   return (
     <>
       <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}}>
-        <View style={{ ...styles.modalStyle, ...gridArea(844, 9, [222, 1, !transfering ? 622 : 522, 8]) }}>
-          { !transfering 
+        <View style={{ ...styles.modalStyle, ...gridArea(844, 9, [222, 1, true ? 604 : 500, 8]) }}>
+          { true 
             ? <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold', fontSize: 16, marginTop: 24, marginLeft: 16}}>URGENT: PENDING TRANSFER REQUEST</Text>
-            : <Text>ARE YOU SURE?</Text>
+            : <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold', fontSize: 16, marginTop: 24, marginLeft: 16}}>ARE YOU SURE?</Text>
           }
           <View style={{backgroundColor: '#CF6679', marginHorizontal: 16, borderRadius: 5, marginTop: 20, padding: 16}}>
-            { !transfering
+            { true
               ? <>
                   <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Regular'}}>Hi
                     <Text>
@@ -91,8 +91,8 @@ const TransferRequest = () => {
               </>
             }
           </View>
-          <View style={{marginHorizontal: 16, marginTop: 76}}>
-            { !transfering ? 
+          <View style={{marginHorizontal: 16, marginTop: 60}}>
+            { true ? 
               <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
                 <TouchableOpacity 
                   style={{
@@ -125,7 +125,7 @@ const TransferRequest = () => {
             : <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
                 <TouchableOpacity 
                   style={{
-                    width: deviceWidth / 2 - 40,
+                    width: deviceWidth / 2 - 20,
                     borderColor: '#5d5d5d',
                     borderWidth: 1.5,
                     justifyContent: 'center',
@@ -139,7 +139,7 @@ const TransferRequest = () => {
                 </TouchableOpacity>
                 <TouchableOpacity 
                   style={{
-                    width: deviceWidth / 2 - 40,
+                    width: deviceWidth / 2 - 60,
                     backgroundColor: '#cf6679',
                     justifyContent: 'center',
                     alignItems: 'center',
