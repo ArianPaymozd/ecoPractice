@@ -16,16 +16,6 @@ const TransferRequest = () => {
     setOrg(curOrg);
   }, []);
 
-  const modalStyle = {
-    display: 'flex',
-    flexDirection: 'column',
-    position: 'absolute',
-    backgroundColor: '#37393d',
-    borderRadius: 6,
-    boxShadow: '0px 7px 15px rgba(0, 0, 0, 0.3)',
-    zIndex: 2,
-  };
-
   const handleAcceptRequest = async () => {
     await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/accept`, {
       method: 'POST',
@@ -74,7 +64,7 @@ const TransferRequest = () => {
                       {/* {Object.keys(org).length ? org.transferRequests[0].user : null}*/}
                     </Text>
                     <Text> is requesting ownership of </Text>
-                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold',}}>ecoAnalytics</Text>
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold',}}>{org.orgName}</Text>
                   </Text>
                   <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Regular', marginTop: 16}}>
                     You currently have
@@ -87,7 +77,7 @@ const TransferRequest = () => {
                   <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Regular', marginTop: 16}}>Please select your response below.</Text>
               </>
               : <>
-                <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold',}}>Are you sure you want to transfer ownership of ecoAnalytics?</Text>
+                <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold',}}>Are you sure you want to transfer ownership of {org.orgName}?</Text>
               </>
             }
           </View>
