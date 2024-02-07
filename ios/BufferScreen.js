@@ -29,7 +29,7 @@ const BufferScreen = ({ visible }) => {
         position: 'absolute',
         top: 0,
         left: 0,
-        zIndex: 1000,
+        zIndex: 1000000,
         backgroundColor: '#1e1e1e',
         justifyContent: 'center',
         alignItems: 'center',

@@ -26,10 +26,11 @@ import EcoARMap from './assets/icons/EcoARMap.svg';
 import center from '@turf/center';
 import MapView, { Marker } from 'react-native-maps';
 
+
 export default ARCamera = (props) => {
   const { uploadProjectID, stationData } = useGlobalState();
   const [moved, setMoved] = useState(false);
-  const { deviceHeight, deviceWidth, getPixelsFromRow } = useUniversalState();
+  const { deviceHeight, deviceWidth, getPixelsFromRow, setBuffering, setShowBufferProgress, setBufferProgress } = useUniversalState();
   const [text, setText] = useState('Initializing AR...');
   const [rotation, setRotation] = useState([0, 0, 0]);
   const [userPos, setUserPos] = useState(null);
@@ -57,6 +58,11 @@ export default ARCamera = (props) => {
   };
 
   const getUserPosition = async () => {
+    setShowBufferProgress(true);
+    setBuffering(true);
+    const bufferInterval = setInterval(() => {
+      setBufferProgress(prev => prev + 0.1);
+    }, 1000);
     await getLocation();
     let latLngQueue = [];
     const maxObservations = 50;
@@ -98,7 +104,12 @@ export default ARCamera = (props) => {
       setUserPos([avgLat, avgLng]);
       setPositionGathered(true);
       console.log([avgLat, avgLng]);
-    }, 1000);
+      clearInterval(bufferInterval);
+      setShowBufferProgress(false);
+      setBuffering(false);
+      setBufferProgress(0);
+    }, 10000);
+    
   };
 
   // const getUserPosition = async () => {
@@ -387,9 +398,10 @@ export default ARCamera = (props) => {
             style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0 }}
           />}
         </>
-      : <View style={{ height: deviceHeight, width: deviceWidth, justifyContent: 'center', alignItems: 'center' }}>
-          <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 30, color: '#F1F1F1' }}>Loading</Text>
-        </View>
+      : null
+      // <View style={{ height: deviceHeight, width: deviceWidth, justifyContent: 'center', alignItems: 'center' }}>
+      //     <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 30, color: '#F1F1F1' }}>Loading</Text>
+      //   </View>
       }
       <TouchableOpacity onPress={() => props.setUploadState('auto')} style={{ position: 'absolute', top: getPixelsFromRow(76), left: getPixelsFromRow(16), height: deviceHeight * .05, width: deviceHeight * .05, borderRadius: 50, justifyContent: 'center', alignItems: 'center', padding: 0, backgroundColor: "rgba(30, 30, 30, 0.85)" }}>
         <EcoBackArrow width={getPixelsFromRow(7)} height={getPixelsFromRow(14)} />
