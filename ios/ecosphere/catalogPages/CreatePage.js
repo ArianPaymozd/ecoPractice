@@ -171,24 +171,30 @@ const CreatePage = () => {
   };
 
   const handleProjectCreation = async () => {
+    let errorFound = false;
+
     if (!newName.length || newName[0] === ' ') {
       setNewProjNameError('Please enter a valid project name.');
-      return;
+      errorFound = true;
     }
     if (projects.some((project) => project.projectName === newName)) {
       setNewProjNameError('A project with this name already exists. Please enter another project name.');
-      return;
+      errorFound = true;
     }
     if (!newClient.length || newClient[0] === ' ') {
       setNewClientError('Please enter a valid client name.');
-      return;
+      errorFound = true;
     }
     if (!newNumber.length || newNumber[0] === ' ') {
       setNewProjNumError('Please enter a valid project number.');
-      return;
+      errorFound = true;
     }
     if (projects.some((project) => project.projectNumber === newNumber)) {
       setNewProjNumError('A project with this number already exists. Please enter another project number.');
+      errorFound = true;
+    }
+
+    if (errorFound) {
       return;
     }
 

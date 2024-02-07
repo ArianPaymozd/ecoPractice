@@ -297,6 +297,7 @@ const Settings = () => {
   const [changeNameError, setChangeNameError] = useState(false);
   const [changeNameErrorMessage, setchangeNameErrorMessage] = useState('');
   const [disablePassErrMsgState, setDisablePassErrMsgState] = useState('');
+  const [oldPassword, setOldPassword] = useState('');
 
   useEffect(() => {
     setNewFirstName(firstName);
@@ -361,6 +362,10 @@ const Settings = () => {
 
   const handleUpdatePassword = async () => {
     try {
+      if (newPassword !== confirmPassword) {
+        setPasswordMessage('Passwords do not match.');
+        return;
+      }
       const newPass = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/password`, {
         method: 'POST',
         headers: {
@@ -381,18 +386,17 @@ const Settings = () => {
         return;
       }
 
-      if (newPassword !== confirmPassword) {
-        setPasswordMessage('Passwords do not match.');
-        return;
+      if (!newPass.ok) {
+        setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+        setClearPopupState(true);
+      } else {
+        setPopupMsgState({ message: 'Your password has been successfully updated!', success: true });
+        setClearPopupState(true);
+        setSelectedSetting('');
+        setPassword('');
+        setNewPassword('');
+        setConfirmPassword('');
       }
-
-      // if (!newPass.ok) {
-      //   setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
-      //   setClearPopupState(true);
-      // } else {
-      //   setPopupMsgState({ message: 'Your password has been successfully updated!', success: true });
-      //   setClearPopupState(true);
-      // }
 
       setSelectedSetting('');
     } catch (err) {
@@ -483,8 +487,7 @@ const Settings = () => {
         setClearPopupState(true);
         await handleLogout();
       } else {
-        setPopupMsgState({ message: 'Error: Your password is incorrect. Please try again.', success: false });
-        setClearPopupState(true);
+        setDisablePassErrMsgState('Your password is incorrect. Please try again.');
         const res = await data.json();
         console.log(res, password);
       }
@@ -632,12 +635,15 @@ const Settings = () => {
                   placeholderTextColor={styles.placeInputText.color}
                   placeholderStyle={{ ...styles.placeInputText.fontFamily }}
                 />
-                {!newLastName.length && changeNameError ?
-                  <View>
-                    <Text>{changeNameErrorMessage}</Text>
+              </View>
+
+              {!newLastName.length && changeNameError ?
+                  <View style={{alignItems: 'center', flexDirection: 'row'}}>
+                    <EcoError />
+                    <Text style={{fontSize: 12, fontFamily: 'Poppins-SemiBold', color: '#cf6679'}}>{changeNameErrorMessage}</Text>
                   </View>
                 : null}
-              </View>
+
             </View>
             <View style={{ ...gridArea(844, 9, [700, 1, 844, 8]) }}>
               <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
