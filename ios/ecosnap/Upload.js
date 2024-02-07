@@ -1163,7 +1163,7 @@ const Upload = () => {
       </View>
 
       <>
-        {files.length ?
+        {files.length == 8 && manualDate.length ?
           <LinearGradient
             start={[0, 0]}
             end={[0, 1]}
