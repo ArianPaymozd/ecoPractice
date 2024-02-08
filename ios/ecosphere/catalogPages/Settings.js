@@ -52,6 +52,7 @@ const Settings = () => {
     setProjects,
     setFiltered,
     setShowMainNav,
+    setHasRequest
   } = useGlobalState();
 
   const {
@@ -527,8 +528,9 @@ const Settings = () => {
     await handleLogout();
   };
 
-  const handleOrgSwitch = (org) => {
-    setOrgCode(org.orgCode);
+  const handleOrgSwitch = async (org) => {
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, org.orgCode);
+    // setOrgCode(org.orgCode);
     if (org.logo) setLogo(org.logo);
   };
 

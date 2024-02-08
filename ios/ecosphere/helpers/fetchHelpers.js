@@ -371,7 +371,7 @@ export const checkTrial = async (key) => {
   return tokenRes;
 };
 
-export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, returnHasRequest = false) => {
+export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, returnHasRequest = false, orgCode = null) => {
   const orgData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/org`, {
     method: 'POST',
     headers: {
@@ -389,8 +389,8 @@ export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRe
   if (obj.length === 0) {
     return returnHasRequest ? { hasOrg: false, hasRequest: false } : false;
   } else {
-    setOrgCode(obj[0].orgCode);
-    if (obj[0].logo) setLogo(obj[0].logo);
+    setOrgCode(orgCode ? orgCode : obj[0].orgCode);
+    setLogo(obj[0].logo);
     if (obj[0].customerID) await AsyncStorage.setItem('customerID', JSON.stringify(obj[0].customerID));
     if (obj[0].transferRequests.length > 0) {
       setHasRequest(true);
