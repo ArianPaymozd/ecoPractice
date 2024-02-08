@@ -32,6 +32,9 @@ import {
   import EcoTrashcan from '../assets/icons/EcoTrashcan.svg';
   import EcoFilledStar from '../assets/icons/EcoFilledStar.svg';
   import Picker from '../../Picker';
+  import EcoInvite from '../assets/icons/EcoInvite.svg';
+  import EcoTransfer from '../assets/icons/EcoTransfer.svg';
+  import EcoLeaveOrg from '../assets/icons/EcoLeaveOrg.svg';
   
   const OrgModal = ({ toggler, app = "ecosphere" }) => {
     const {
@@ -648,10 +651,7 @@ const styles = StyleSheet.create({
                     onPress={() => setInviting(true)}
                   >
                     <View style={{ width: 40 }}>
-                      <EcoStarOpen
-                        fill={selected && selected.favorite === true ? '#fdcc0d' : '#1e1e1e'}
-                        stroke={selected && selected.favorite === true ? '#fdcc0d' : '#c4c4c4'}
-                      />
+                      <EcoInvite />
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Invite</Text>
                   </Pressable>
@@ -662,7 +662,7 @@ const styles = StyleSheet.create({
                     }}
                   >
                     <View style={{ width: 40 }}>
-                      <EcoUserProfileEdit />
+                      <EcoTransfer />
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Request Transfer</Text>
                   </Pressable>
@@ -674,7 +674,7 @@ const styles = StyleSheet.create({
                       }}
                     >
                       <View style={{ width: 40 }}>
-                        <EcoMove />
+                        <EcoLeaveOrg />
                       </View>
                       <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Leave Organization</Text>
                     </Pressable>
@@ -686,9 +686,9 @@ const styles = StyleSheet.create({
                     }}
                   >
                     <View style={{ width: 40 }}>
-                      <EcoTrashcan />
+                      <EcoTrashcan stroke={'#CF6679'}/>
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Delete Organization</Text>
+                    <Text style={{ color: '#CF6679', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Delete Organization</Text>
                   </Pressable>
 
                   {/* <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} /> */}
