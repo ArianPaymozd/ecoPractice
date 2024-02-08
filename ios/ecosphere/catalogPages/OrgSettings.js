@@ -580,7 +580,7 @@ const styles = StyleSheet.create({
           }}>
           <Text style={{
             fontSize: 14, 
-            fontFamily: 'Poppins-Bold',
+            fontFamily: 'Poppins-SemiBold',
             color: '#93ddff',
           }}>Manage</Text>
         </TouchableOpacity>
@@ -716,20 +716,23 @@ const styles = StyleSheet.create({
       : null}
       {cancelingSub ?
         <View
-          style={{ ...gridArea(844, 9, quantity > 0 ? [243, 1, 601, 8] : [292, 1, 551, 8]), zIndex: 999, ...styles.popup, borderColor: appColors[selectedApp] }}
+          style={{ ...gridArea(844, 9, quantity > 0 ? [243, 1, 644, 8] : [292, 1, 592, 8]), zIndex: 999, ...styles.popup, borderColor: appColors[selectedApp] }}
         >
           <View style={{ justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center' }}>
             <View>
               <View style={{flexDirection: "row"}}>
-                <TouchableOpacity style={{marginRight: 10}} onPress={() => setCancelingSub(false)}>
+                <TouchableOpacity style={{marginRight: 10}} onPress={() => {setCancelingSub(false), setShowMainNav(true)}}>
                   <EcoBack/>
                 </TouchableOpacity>
-                <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 10}}>
+                <Text style={{ fontSize: 17, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 10}}>
                   Manage {selectedApp} License
                 </Text>
               </View>
-              <Text style={{ marginLeft: 24, color: '#ededed', fontFamily: 'Poppins-Italic', fontSize: 13 }}>
-                Please select how many licenses to remove.
+              <Text style={{ marginLeft: 24, color: '#ededed', fontFamily: 'Poppins-Italic', fontSize: 13, marginTop: 4 }}>
+                Select how many licenses to remove.
+              </Text>
+              <Text style={{ marginLeft: 24, color: '#cccccc', fontFamily: 'Poppins-Italic', fontSize: 11.75, marginTop: 6 }}>
+                (Please note that you can only remove licenses that are not currently in use.)
               </Text>
             </View>
           </View>
@@ -779,7 +782,7 @@ const styles = StyleSheet.create({
             }}
           >
             <TouchableOpacity onPress={() => setQuantity(orgs.filter((org) => org.orgCode === orgCode)[0].licenses.available[selectedApp])}>
-              <Text style={{...styles.selectAllText}}>Select All Licenses</Text>
+              <Text style={{...styles.selectAllText, color: '#93ddff'}}>Select All Licenses</Text>
             </TouchableOpacity>
           </View>
           {quantity > 0 && <TouchableOpacity
@@ -914,10 +917,12 @@ const styles = StyleSheet.create({
                 borderRadius: 9,
                 padding: '5%',
                 height: 51,
+                ...styles.inputText,
               }}
               value={inviteRecipient}
               onChangeText={setInviteRecipient}
-              placeholderTextColor='#CCCCCC'
+              placeholderTextColor={styles.placeholderInputText.color}
+              placeholderStyle={styles.placeholderInputText.fontFamily}
               placeholder='Enter email address'
             />
           </View>
@@ -1161,5 +1166,115 @@ const styles = StyleSheet.create({
   );
 };
 
+const styles = StyleSheet.create({
+  appBox: {
+    borderRadius: 11,
+    padding: 20,
+  },
+
+  appText: {
+    fontSize: 16,
+    fontFamily: 'Poppins-SemiBold',
+    color: '#1e1e1e',
+  },
+
+  popup: {
+    borderRadius: 7,
+    borderWidth: 2,
+    backgroundColor: '#1e1e1e',
+    paddingVertical: 32,
+    paddingHorizontal: 20,
+  },
+  header: {
+    color: '#f1f1f1',
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 26,
+  },
+  searchBar: {
+    backgroundColor: '#0D0D0D',
+    flex: 1,
+  },
+  searchBarView: {
+    borderRadius: 5,
+    borderWidth: 1.35,
+    paddingRight: 16,
+    backgroundColor: '#0D0D0D',
+  },
+  searchButtonPadding: {
+    paddingHorizontal: 16,
+    height: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  searchBarPlaceholderText: {
+    fontSize: 14,
+    fontFamily: 'Lato-Regular',
+    color: '#7c7c7c',
+  },
+  searchBarInputText: {
+    fontSize: 14,
+    fontFamily: 'Lato-Regular',
+    color: '#f1f1f1',
+  },
+  quantityText: {
+    fontFamily: 'Poppins-Regular',
+    fontSize: 15,
+    color: '#CCCCCC',
+  },
+  quantityNumberText: {
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 15,
+    color: '#F1F1F1',
+  },
+  userNameText: {
+    fontFamily: 'Poppins-Medium',
+    fontSize: 14,
+    color: '#F1F1F1',
+  },
+  subText: {
+    color: '#cccccc',
+    fontFamily: 'Poppins-Medium',
+    fontSize: 14,
+  },
+  popupHeaderText: {
+    color: '#F1F1F1',
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 16,
+  },
+
+  placeholderInputText: {
+    color: '#cccccc',
+    fontFamily: 'Poppins-Regular',
+    fontSize: 14,
+  },
+
+  inputText: {
+    color: '#f1f1f1',
+    fontFamily: 'Poppins-Medium',
+    fontSize: 14,
+  },
+
+  buttonText: {
+    fontSize: 14,
+    fontFamily: 'Poppins-Bold',
+    color: '#f1f1f1',
+  },
+  popupDescriptionText: {
+    color: '#ededed',
+    fontFamily: 'Poppins-Regular',
+    fontSize: 13,
+  },
+  grayTab: {
+    borderRadius: 7,
+    borderColor: 'rgba(204, 204, 204, 0.7)',
+    borderWidth: 1.45,
+  },
+  selectAllText: {
+    fontWeight: 700,
+    fontSize: 14,
+    color: "#76B1CC"
+  }
+});
 
 export default OrgSettings;
