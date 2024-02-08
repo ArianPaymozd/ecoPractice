@@ -382,9 +382,9 @@ export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRe
   });
   const obj = await orgData.json();
   setOrgs(obj);
-  if (obj[0].transferRequests.length > 0) {
-    setHasRequest(true);
-  }
+  // if (obj[0].transferRequests.length >= 0) {
+  //   setHasRequest(true);
+  // }
   // await AsyncStorage.setItem("role", obj[0].role)
   if (obj.length === 0) {
     return returnHasRequest ? { hasOrg: false, hasRequest: false } : false;
@@ -392,6 +392,19 @@ export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRe
     setOrgCode(obj[0].orgCode);
     if (obj[0].logo) setLogo(obj[0].logo);
     if (obj[0].customerID) await AsyncStorage.setItem('customerID', JSON.stringify(obj[0].customerID));
+    if (obj[0].transferRequests.length > 0) {
+      setHasRequest(true);
+    }
+
+    // UNCOMMENT FOR TESTING  
+
+    // if (obj[0].transferRequests.length >= 0) {
+    //   setHasRequest(true);
+    // }
+    // return returnHasRequest ? { hasOrg: true, hasRequest: true } : true;
+
+
+
     return returnHasRequest ? { hasOrg: true, hasRequest: obj[0].transferRequests.length > 0 } : true;
   }
 };
