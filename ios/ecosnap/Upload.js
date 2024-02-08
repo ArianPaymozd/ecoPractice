@@ -1507,8 +1507,9 @@ const Upload = () => {
                         <TouchableOpacity
                           onPress={() => {
                             clearPhotos();
-                            nextUploadState === "projects" ? setUploadProjectID("") : setUploadState(nextUploadState);
+                            nextUploadState === "projects" ? setUploadProjectID("") : setUploadState(nextUploadState)
                             setChanging(false);
+                            setShowMainNav(true);
                           }}
                           style={{
                             width: deviceWidth / 2 - 40,

@@ -921,8 +921,8 @@ const styles = StyleSheet.create({
               }}
               value={inviteRecipient}
               onChangeText={setInviteRecipient}
-              placeholderTextColor={styles.placeholderInputText.color}
-              placeholderStyle={styles.placeholderInputText.fontFamily}
+              placeholderTextColor={passedStyles.placeholderInputText.color}
+              placeholderStyle={passedStyles.placeholderInputText.fontFamily}
               placeholder='Enter email address'
             />
           </View>
@@ -1166,7 +1166,7 @@ const styles = StyleSheet.create({
   );
 };
 
-const styles = StyleSheet.create({
+const passedStyles = StyleSheet.create({
   appBox: {
     borderRadius: 11,
     padding: 20,

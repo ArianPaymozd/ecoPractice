@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, Alert, ImageBackground, Image } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Alert, ImageBackground, Image, ScrollView, Pressable, } from 'react-native';
 import { Camera } from 'expo-camera';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import Compass from './Compass';
@@ -30,6 +30,7 @@ export default function GuidedCamera({
 }) {
   const { deviceWidth, deviceHeight, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
   const [startCamera, setStartCamera] = useState(true);
+  const [showAlbum, setShowAlbum] = useState(false);
   const [previewVisible, setPreviewVisible] = useState(false);
   const [cameraType, setCameraType] = useState(Camera.Constants.Type.back);
   const [flashMode, setFlashMode] = useState('off');
@@ -189,19 +190,22 @@ export default function GuidedCamera({
                 justifyContent: 'space-between',
               }}
             >
-              <View
+              <TouchableOpacity
                 style={{
                   position: 'absolute',
                   top: deviceHeight * 0.215,
                   flexDirection: 'column',
                   alignItems: 'center',
                 }}
+                onPress={() => {
+                  setShowAlbum(true);
+                }}
               >
                 <Text style={{ color: '#93ddff', fontSize: 16, fontFamily: 'Poppins-Bold', marginBottom: 8 }}>
                   {capturedImage.length}/8
                 </Text>
                 <EcoCameraModeAlbum />
-              </View>
+              </TouchableOpacity>
               {/* <View
                 style={{
                   width: 75,
@@ -230,6 +234,13 @@ export default function GuidedCamera({
                     capturedImage.length < 8 && alignmentMap[capturedImage.length].value === dir ? '#F1F1F1' : 'gray',
                 }}
               />
+
+              {showAlbum(true) && (
+                <View>
+                  
+                </View>
+
+              )}
 
               {capturedImage.length === 8 ?
                 <TouchableOpacity
