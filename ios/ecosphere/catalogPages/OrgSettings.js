@@ -282,7 +282,7 @@ const styles = StyleSheet.create({
   };
 
   const handleOrgSwitch = async (orgCode) => {
-    await checkOrg(setLogo, userEmail, orgCode, setOrgs, setHasRequest);
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
   };
 
   useEffect(() => {
@@ -410,18 +410,16 @@ const styles = StyleSheet.create({
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        orgName: newOrgName,
-        userEmail: userEmail,
-      }),
+      body: JSON.stringify(newOrgObj),
     });
     if (response.ok) {
       setPopupMsgState({ message: `Success: ${newOrgName} has been created`, success: true });
       setClearPopupState(true);
       setShowNewOrg(false);
       setNewOrgName('');
+      setShowMainNav(true);
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest);
       setOrgCode(newOrgObj.orgCode);
-      await checkOrg(setLogo, userEmail, orgCode, setOrgs, setHasRequest);
     } else {
       setPopupMsgState({ message: `An error occured, Please try again`, success: false });
       setClearPopupState(true);

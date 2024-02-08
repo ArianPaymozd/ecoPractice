@@ -518,7 +518,7 @@ const styles = StyleSheet.create({
         <View
           style={{
             ...gridArea(844, 9, [
-            !leaving && !deleting && !transfering ? 844 - getRows(ecosphereHeight) : 844,
+            !leaving && !deleting && !transfering ? 547 : 844,
               0,
               844,
               9,
@@ -679,7 +679,7 @@ const styles = StyleSheet.create({
                       <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Leave Organization</Text>
                     </Pressable>
                   : null}
-                  <Pressable
+                  {/* <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => {
                       setDeleting(true);
@@ -689,7 +689,7 @@ const styles = StyleSheet.create({
                       <EcoTrashcan stroke={'#CF6679'}/>
                     </View>
                     <Text style={{ color: '#CF6679', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Delete Organization</Text>
-                  </Pressable>
+                  </Pressable> */}
 
                   {/* <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} /> */}
                   {/* <Button title={`Rename ${names[app]}`} onPress={() => {setEditing(true); setNewName(projects.filter(proj => proj.projectID === modalProjectID)[0].projectName)}} /> */}

@@ -74,7 +74,7 @@ const Catalog = (props) => {
   };
 
   const fillProjects = async () => {
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest);
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
     const projectsArr = await getProjects(orgCode);
     setProjects(projectsArr[0].projObj);
     setFiltered(projectsArr[0].projObj);
@@ -138,7 +138,7 @@ const Catalog = (props) => {
   useEffect(() => {
     fillProjects();
     getOrgFolders(orgCode);
-  }, []);
+  }, [orgCode]);
 
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
