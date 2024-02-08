@@ -1308,6 +1308,7 @@ const Upload = () => {
           case 'pam':
             return (
               <GuidedCamera
+                progress={progress}
                 nextUploadState={nextUploadState}
                 clearPhotos={clearPhotos}
                 changing={changing}

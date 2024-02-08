@@ -26,7 +26,8 @@ export default function GuidedCamera({
   setChanging,
   changing,
   clearPhotos,
-  nextUploadState
+  nextUploadState,
+  progress
 }) {
   const { deviceWidth, deviceHeight, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
   const [startCamera, setStartCamera] = useState(true);
@@ -190,7 +191,7 @@ export default function GuidedCamera({
                 justifyContent: 'space-between',
               }}
             >
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 style={{
                   position: 'absolute',
                   top: deviceHeight * 0.215,
@@ -205,7 +206,7 @@ export default function GuidedCamera({
                   {capturedImage.length}/8
                 </Text>
                 <EcoCameraModeAlbum />
-              </TouchableOpacity>
+              </TouchableOpacity> */}
               {/* <View
                 style={{
                   width: 75,
@@ -234,13 +235,6 @@ export default function GuidedCamera({
                     capturedImage.length < 8 && alignmentMap[capturedImage.length].value === dir ? '#F1F1F1' : 'gray',
                 }}
               />
-
-              {showAlbum(true) && (
-                <View>
-                  
-                </View>
-
-              )}
 
               {capturedImage.length === 8 ?
                 <TouchableOpacity
@@ -275,6 +269,18 @@ export default function GuidedCamera({
               <Compass bearing={-Math.round(orientation) * 13 + deviceWidth / 2} />
             </View>
           </View>
+        {/* {showAlbum && (
+          <View style={{...gridArea(844, 9, [300, 1, 600, 8]), backgroundColor: "blue"}}>
+            {Object.keys(alignmentMap).map(i => {
+              return (
+                <View>
+                  {progress[alignmentMap[i].value].image.length ? <Image source={{ uri: progress[alignmentMap[i].value].image }} style={{ width: 50, height: 50 }} /> : <View><Text>PLACEHOLDER</Text></View>}
+                  <Text>{alignmentMap[i].name}</Text>
+                </View>
+              )
+            })}
+          </View>
+        )} */}
           {changing && (
             <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)', zIndex: 99999999 }}>
               <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center' }}>
