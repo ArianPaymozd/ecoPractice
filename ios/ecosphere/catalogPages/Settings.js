@@ -448,6 +448,9 @@ const Settings = () => {
         setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
         setClearPopupState(true);
         throw new Error('Network response was not ok');
+      } else {
+        setPopupMsgState({ message: 'Your name has been updated!', success: true });
+        setClearPopupState(true);
       }
     } catch (error) {
       console.log('Network response was not ok');
@@ -662,25 +665,19 @@ const Settings = () => {
                   <Text style={{ ...styles.buttonText }}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  disabled={newProfilePicture === null && firstName == newFirstName && lastName == newLastName}
+                  disabled={newProfilePicture == null && firstName == newFirstName && lastName == newLastName}
                   style={{
                     ...styles.blueButton,
                     alignItems: 'center',
                      ...fullPageButtonDimentions,
-                    backgroundColor: newProfilePicture !== null || firstName !== newFirstName || lastName !== newLastName ? '#76B1CC' : '#3F3F3F',
+                    backgroundColor: newProfilePicture == null && firstName == newFirstName && lastName == newLastName ?  '#3F3F3F' : '#76B1CC',
                   }}
-                  onPress={() => {
-                    if (newFirstName.length && newLastName.length && !changeNameError) {
-                      handleUpdateUser();
-                      setPopupMsgState({ message: 'Your changes have been saved!', success: true });
-                      setClearPopupState(true);
-                    }
-                  }}
+                  onPress={() => handleUpdateUser()}
                 >
                   <Text
                     style={{
                       ...styles.buttonText,
-                      color: newProfilePicture !== null || firstName !== newFirstName || lastName !== newLastName ? '#F1F1F1' : '#727272',
+                      color: newProfilePicture == null && firstName == newFirstName && lastName == newLastName ? '#727272' : '#F1F1F1',
                     }}
                   >
                     Save
