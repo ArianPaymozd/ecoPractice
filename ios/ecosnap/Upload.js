@@ -814,6 +814,13 @@ const Upload = () => {
       let bufferProgress = 0;
       for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
         let formData = new FormData();
+        let localUri = progress[dir].image;
+        let filename = localUri.split('/').pop();
+      
+        // Infer the type of the image
+        let match = /\.(\w+)$/.exec(filename);
+        let type = match ? `image/${match[1]}` : 'image';
+        
         formData.append('image', { uri: localUri, name: filename, type });
         formData.append('data', JSON.stringify({
           stationID: uploadProjectID,
@@ -870,6 +877,13 @@ const Upload = () => {
       let bufferProgress = 0;
       for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
         let formData = new FormData();
+        let localUri = progress[dir].image;
+        let filename = localUri.split('/').pop();
+      
+        // Infer the type of the image
+        let match = /\.(\w+)$/.exec(filename);
+        let type = match ? `image/${match[1]}` : 'image';
+        
         formData.append('image', { uri: localUri, name: filename, type });
         formData.append('data', JSON.stringify({
           stationID: uploadProjectID,
