@@ -59,13 +59,13 @@ const TransferRequest = () => {
   return (
     <>
       <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}}>
-        <View style={{ ...styles.modalStyle, ...gridArea(844, 9, [222, 1, true ? 604 : 500, 8]) }}>
-          { true 
+        <View style={{ ...styles.modalStyle, ...gridArea(844, 9, [222, 1, !transfering ? 604 : 500, 8]) }}>
+          { !transfering 
             ? <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold', fontSize: 16, marginTop: 24, marginLeft: 16}}>URGENT: PENDING TRANSFER REQUEST</Text>
             : <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold', fontSize: 16, marginTop: 24, marginLeft: 16}}>ARE YOU SURE?</Text>
           }
           <View style={{backgroundColor: '#CF6679', marginHorizontal: 16, borderRadius: 5, marginTop: 20, padding: 16}}>
-            { true
+            { !transfering
               ? <>
                   <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Regular'}}>{org && org.transferRequests && org.transferRequests[0].user}
                     <Text>
@@ -90,7 +90,7 @@ const TransferRequest = () => {
             }
           </View>
           <View style={{marginHorizontal: 16, marginTop: 60}}>
-            { true ? 
+            { !transfering ? 
               <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
                 <TouchableOpacity 
                   style={{
