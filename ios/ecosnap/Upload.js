@@ -9,6 +9,7 @@ import {
   Pressable,
   TouchableOpacity,
   View,
+  KeyboardAvoidingView,
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { useGlobalState } from './Context';
@@ -946,6 +947,7 @@ const Upload = () => {
       [manualDate]: manualStationObj[curDate],
     };
     for (const dir of dirs) {
+      if (!progress[dir.value].image.length) continue
       newStationObj[manualDate][dir.value].createdAt = manualDate;
     }
     setManualStationObj(newStationObj);
@@ -1191,7 +1193,7 @@ const Upload = () => {
               <TouchableOpacity
                 style={{
                   ...styles.grayButton,
-                  backgroundColor: files.length !== 8 || !manualDate.length ? '#3f3f3f' : '#98c93c',
+                  backgroundColor: files.length === 8 && manualDate.length ? '#98c93c' : '#5e5e5e',
                   width: deviceWidth / 2 - 24,
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1199,7 +1201,7 @@ const Upload = () => {
                 disabled={files.length !== 8}
                 onPress={() => handleManualUpload()}
               >
-                <Text style={{ ...styles.buttonText, color: files.length !== 8 || !manualDate.length ? '#818181' : '#f1f1f1' }}>Upload</Text>
+                <Text style={{ ...styles.buttonText, color: files.length === 8 && manualDate.length ? '#f1f1f1' : '#ABABAB' }}>Upload</Text>
               </TouchableOpacity>
             </View>
           </LinearGradient>
@@ -1696,6 +1698,11 @@ const Upload = () => {
       : <>{renderPage()}</>}
       {creatingStation ?
         <>
+
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, }}
+      >
           <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.9)' }}></View>
           <View style={{ ...gridArea(844, 9, [509, 0, 844, 9]), ...styles.slideUp }}>
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
@@ -1743,6 +1750,7 @@ const Upload = () => {
               </View>
             </View>
           </View>
+          </KeyboardAvoidingView>
         </>
       : null}
     </>

@@ -333,24 +333,29 @@ const styles = StyleSheet.create({
   };
 
   const handleProjectCreation = async () => {
+    let hasError = false
     if (!newName.length || newName[0] === ' ') {
       setNewProjNameError('Please enter a valid project name.');
-      return;
+      hasError = true;
     }
     if (projects.some((project) => project.projectName === newName)) {
       setNewProjNameError('A project with this name already exists. Please enter another project name.');
-      return;
+      hasError = true;
     }
     if (!newClient.length || newClient[0] === ' ') {
       setNewClientError('Please enter a valid client name.');
-      return;
+      hasError = true;
     }
     if (!newNumber.length || newNumber[0] === ' ') {
       setNewProjNumError('Please enter a valid project number.');
-      return;
+      hasError = true;
     }
     if (projects.some((project) => project.projectNumber === newNumber)) {
       setNewProjNumError('A project with this number already exists. Please enter another project number.');
+      hasError = true;
+    }
+
+    if (hasError) {
       return;
     }
 

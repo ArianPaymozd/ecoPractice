@@ -42,7 +42,7 @@ const OrgSettings = () => {
     setShowStripe,
     setOrgs,
   } = useGlobalState();
-  const { userEmail, setPopupMsgState, setClearPopupState, setLogo, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
+  const { userEmail, setPopupMsgState, setClearPopupState, setLogo, getResponsiveHeight, getResponsiveWidth, firstName } = useUniversalState();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [dropdownItems, setDropdownItems] = useState([]);
   const [selectedApp, setSelectedApp] = useState('');
@@ -414,15 +414,15 @@ const styles = StyleSheet.create({
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ ...styles.header }}>Organization</Text>
             <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center' }}>
-              <TouchableOpacity
+            {org.userList.length > 1 && <TouchableOpacity
                 onPress={() => {
                   setShowInvite(true);
                   setShowMainNav(false);
                 }}
               >
                 <EcoInvite />
-              </TouchableOpacity>
-              {org.userList.length > 1 && (
+              </TouchableOpacity>}
+              {org.userList.length > 1 && 
                 <TouchableOpacity
                   style={{ marginLeft: 16 }}
                   onPress={() => {
@@ -432,8 +432,8 @@ const styles = StyleSheet.create({
                 >
                   <EcoTransfer />
                 </TouchableOpacity>
-              )}
-              <TouchableOpacity
+              }
+              {org.orgCode !== orgs[0].orgCode ? <TouchableOpacity
                 style={{ marginLeft: 16 }}
                 onPress={() => {
                   setShowLeave(true);
@@ -441,7 +441,7 @@ const styles = StyleSheet.create({
                 }}
               >
                 <EcoLeaveOrg />
-              </TouchableOpacity>
+              </TouchableOpacity> : null}
               {/* <Button title="invite" onPress={() => setShowInvite(true)} />
                             <Button title="transfer" onPress={() => setShowTransfer(true)} />
                             <Button title="leave" onPress={() => setShowLeave(true)} /> */}

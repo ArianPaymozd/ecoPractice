@@ -406,7 +406,7 @@ export default ARCamera = (props) => {
       <TouchableOpacity onPress={() => props.setUploadState('auto')} style={{ position: 'absolute', top: getPixelsFromRow(76), left: getPixelsFromRow(16), height: deviceHeight * .05, width: deviceHeight * .05, borderRadius: 50, justifyContent: 'center', alignItems: 'center', padding: 0, backgroundColor: "rgba(30, 30, 30, 0.85)" }}>
         <EcoBackArrow width={getPixelsFromRow(7)} height={getPixelsFromRow(14)} />
       </TouchableOpacity>
-      {showButton ?
+      {!showButton ?
       <TouchableOpacity onPress={() => props.setCameraState('pam')} 
         style={{ 
           position: 'absolute', 
