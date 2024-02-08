@@ -659,6 +659,8 @@ const Settings = () => {
                   style={{ ...styles.grayButton, alignItems: 'center', ...fullPageButtonDimentions }}
                   onPress={() => {
                     setSelectedSetting('');
+                    setNewFirstName(firstName);
+                    setNewLastName(lastName);
                     setNewProfilePicture(null);
                   }}
                 >

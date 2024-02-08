@@ -10,7 +10,7 @@ import { useUniversalState } from '../../Context';
 import EcoSubLicense from '../assets/icons/EcoSubLicense.svg';
 import EcoAddLicense from '../assets/icons/EcoAddLicense.svg';
 import EcoInvite from '../assets/icons/EcoInvite.svg';
-import EcoTransfer from '../assets/icons/EcoTransfer.svg';
+import EcoRequestTransfer from '../assets/icons/EcoRequestTransfer.svg';
 import EcoLeaveOrg from '../assets/icons/EcoLeaveOrg.svg';
 import EcoBuyLicense from '../assets/icons/EcoBuyLicense.svg';
 import EcoUpdatePay from '../assets/icons/EcoUpdatePay.svg';

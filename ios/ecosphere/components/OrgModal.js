@@ -33,7 +33,8 @@ import {
   import EcoFilledStar from '../assets/icons/EcoFilledStar.svg';
   import Picker from '../../Picker';
   import EcoInvite from '../assets/icons/EcoInvite.svg';
-  import EcoTransfer from '../assets/icons/EcoTransfer.svg';
+  import EcoRequestTransfer from '../assets/icons/EcoRequestTransfer.svg';
+  import EcoTransferOwnership from '../assets/icons/EcoTransferOwnership.svg';
   import EcoLeaveOrg from '../assets/icons/EcoLeaveOrg.svg';
   
   const OrgModal = ({ toggler, app = "ecosphere" }) => {
@@ -662,9 +663,12 @@ const styles = StyleSheet.create({
                     }}
                   >
                     <View style={{ width: 40 }}>
-                      <EcoTransfer />
+                      
+                      {userEmail === getOrgAtribute('owner') ? <EcoTransferOwnership /> : <EcoRequestTransfer />}
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Request Transfer</Text>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>
+                      {userEmail === getOrgAtribute('owner') ? 'Transfer Ownership' : 'Request Transfer'}
+                    </Text>
                   </Pressable>
                   {app === 'ecosphere' ?
                     <Pressable
