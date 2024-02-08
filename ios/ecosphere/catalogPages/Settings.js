@@ -502,7 +502,7 @@ const Settings = () => {
 
   const handleDeleteUser = async () => {
     const deleteAccount = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/delete`, {
-      method: 'POST',
+      method: 'DELETE',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         'Content-Type': 'application/json',
