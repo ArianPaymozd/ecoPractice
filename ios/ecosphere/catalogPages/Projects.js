@@ -50,7 +50,7 @@ const Projects = () => {
     orgs,
     orgCode,
   } = useGlobalState();
-  const { projectID, setProjectID, setBuffering } = useUniversalState();
+  const { projectID, setProjectID, setBuffering, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
 
   const [openDropdown, setOpenDropdown] = useState(false);
   const [sortState, setSortState] = useState('number');
@@ -450,7 +450,7 @@ const Projects = () => {
               fontFamily: 'Poppins-Medium',
               fontSize: 16,
               color: '#f1f1f1',
-              maxWidth: expandable.length > 10 ? 265 : 358,
+              maxWidth: expandable.length > 10 ? getResponsiveWidth(285) : getResponsiveWidth(358),
             }}
           >
             {sortState === 'name' ? label.toUpperCase()[0] : label}
@@ -706,7 +706,7 @@ const Projects = () => {
                 fontFamily: 'Poppins-Medium',
                 fontSize: 16,
                 color: '#f1f1f1',
-                maxWidth: 358,
+                maxWidth: getResponsiveWidth(285),
               }}
             >
               {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}

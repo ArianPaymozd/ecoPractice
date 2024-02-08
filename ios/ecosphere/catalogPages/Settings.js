@@ -362,6 +362,10 @@ const Settings = () => {
 
   const handleUpdatePassword = async () => {
     try {
+      if (!newPassword.length) {
+        setPasswordMessage('Please enter a valid password.');
+        return;
+      }
       if (newPassword !== confirmPassword) {
         setPasswordMessage('Passwords do not match.');
         return;
@@ -402,7 +406,6 @@ const Settings = () => {
     } catch (err) {
       setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
       setClearPopupState(true);
-      setSelectedSetting('');
     }
   };
 
@@ -1819,14 +1822,13 @@ const Settings = () => {
 
   return (
     <>
-      <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+      <View style={{ ...gridArea(844, 9, [0, 1, 740, 8]) }}>
         <ScrollView style={{ backgroundColor: '#1e1e1e', zIndex: selectedSetting.length ? 3 : 2 }}>
           <Pressable>
-            <View style={{ height: getResponsiveHeight(1275) }}>
-              <View style={{ top: 76 }}>
+              <View style={{ marginTop: getResponsiveHeight(76) }}>
                 <Text style={{ ...styles.header }}>Profile</Text>
               </View>
-              <View style={{ top: 108 }}>
+              <View style={{ marginTop: getResponsiveHeight(36) }}>
                 <User />
                 <TouchableOpacity
                   onPress={() => setSelectedSetting('profile')}
@@ -1835,7 +1837,7 @@ const Settings = () => {
                   <EcoUserProfileEdit />
                 </TouchableOpacity>
               </View>
-              <View style={{ top: 148 }}>
+              <View style={{ marginTop: getResponsiveHeight(48) }}>
                 <Text style={{ ...styles.sectionHeader }}>ACCOUNT</Text>
                 <TouchableOpacity onPress={() => setShowOrgPicker(true)}>
                   <View
@@ -1880,7 +1882,7 @@ const Settings = () => {
                   </View>
                 </TouchableOpacity>
               </View>
-              <View style={{ top: 196 }}>
+              <View style={{ marginTop: getResponsiveHeight(48) }}>
                 <Text style={{ ...styles.sectionHeader }}>ACCOUNT MANAGEMENT</Text>
                 <TouchableOpacity onPress={() => setSelectedSetting('password')}>
                   <View
@@ -1946,7 +1948,7 @@ const Settings = () => {
                   </View>
                 </TouchableOpacity>
               </View>
-              <View style={{ top: 244 }}>
+              <View style={{ marginTop: getResponsiveHeight(48) }}>
                 <Text style={{ ...styles.sectionHeader }}>LEGAL</Text>
                 <TouchableOpacity onPress={() => setSelectedSetting('tos')}>
                   <View
@@ -1991,7 +1993,7 @@ const Settings = () => {
                   </View>
                 </TouchableOpacity>
               </View>
-              <View style={{ top: 284, flexDirection: 'row', justifyContent: 'center' }}>
+              <View style={{ marginTop: getResponsiveHeight(36), flexDirection: 'row', justifyContent: 'center' }}>
                 <TouchableOpacity onPress={() => setSelectedSetting('logout')}>
                   {/* <TouchableOpacity onPress={() => handleLogout()}> */}
                   <Text style={{ ...styles.redText }}>Logout</Text>
@@ -2002,7 +2004,7 @@ const Settings = () => {
                   <Text style={{ color: 'white' }}>{passwordMessage}</Text>
                 </View>
               : null} */}
-            </View>
+              <View style={{height: getResponsiveHeight(50)}}></View>
           </Pressable>
         </ScrollView>
       </View>

@@ -275,8 +275,8 @@ const Gallery = () => {
     if (newStationName !== curStation.stationName) res = true;
     if (newImage1 && newImage1 !== curStation.stationData[date1][dir].fileData) res = true;
     if (date2 && newImage2 && newImage2 !== curStation.stationData[date2][dir].fileData) res = true;
-    if (newCaption1 && newCaption1 !== curStation.stationData[date1][dir].caption) res = true;
-    if (date2 && newCaption2 && newCaption2 !== curStation.stationData[date2][dir].caption) res = true;
+    if ((curStation.stationData[date1][dir].caption || newCaption1) && newCaption1 !== curStation.stationData[date1][dir].caption) res = true;
+    if (date2 && (curStation.stationData[date2][dir].caption || newCaption2) && newCaption2 !== curStation.stationData[date2][dir].caption) res = true;
     return res;
   };
 

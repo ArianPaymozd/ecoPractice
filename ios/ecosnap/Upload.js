@@ -1163,7 +1163,7 @@ const Upload = () => {
       </View>
 
       <>
-        {files.length == 8 && manualDate.length ?
+        {files.length > 0 ?
           <LinearGradient
             start={[0, 0]}
             end={[0, 1]}
@@ -1191,14 +1191,15 @@ const Upload = () => {
               <TouchableOpacity
                 style={{
                   ...styles.grayButton,
-                  backgroundColor: '#98c93c',
+                  backgroundColor: files.length !== 8 && manualDate.length ? '#5e5e5e' : '#98c93c',
                   width: deviceWidth / 2 - 24,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
+                disabled={files.length !== 8}
                 onPress={() => handleManualUpload()}
               >
-                <Text style={{ ...styles.buttonText, color: '#f1f1f1' }}>Upload</Text>
+                <Text style={{ ...styles.buttonText, color: files.length !== 8 && manualDate.length ? '#ABABAB' : '#f1f1f1' }}>Upload</Text>
               </TouchableOpacity>
             </View>
           </LinearGradient>
@@ -1346,10 +1347,15 @@ const Upload = () => {
                   <TouchableOpacity
                     style={{ width: 30 }}
                     onPress={() => {
-                      setUploadState('');
-                      clearPhotos();
-                      setUploadProjectID('');
-                      setShowMainNav(true);
+                      if (files.length) {
+                        setChanging(true);
+                        setNextUploadState("projects")
+                      } else {
+                        setUploadState('');
+                        clearPhotos();
+                        setUploadProjectID('');
+                        setShowMainNav(true);
+                      }
                     }}
                   >
                     <EcoBackArrow />
@@ -1499,7 +1505,7 @@ const Upload = () => {
                         <TouchableOpacity
                           onPress={() => {
                             clearPhotos();
-                            setUploadState(nextUploadState);
+                            nextUploadState === "projects" ? setUploadProjectID("") : setUploadState(nextUploadState);
                             setChanging(false);
                           }}
                           style={{

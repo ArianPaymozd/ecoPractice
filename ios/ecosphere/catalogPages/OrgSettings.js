@@ -42,7 +42,7 @@ const OrgSettings = () => {
     setShowStripe,
     setOrgs,
   } = useGlobalState();
-  const { userEmail, setPopupMsgState, setClearPopupState, setLogo } = useUniversalState();
+  const { userEmail, setPopupMsgState, setClearPopupState, setLogo, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [dropdownItems, setDropdownItems] = useState([]);
   const [selectedApp, setSelectedApp] = useState('');
@@ -60,6 +60,104 @@ const OrgSettings = () => {
   const [userSearch, setUserSearch] = useState('');
   const [quantity, setQuantity] = useState(0);
   const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
+
+const styles = StyleSheet.create({
+  appBox: {
+    borderRadius: 11,
+    padding: getResponsiveHeight(20),
+  },
+
+  appText: {
+    fontSize: getResponsiveHeight(16),
+    fontFamily: 'Poppins-SemiBold',
+    color: '#1e1e1e',
+  },
+
+  popup: {
+    borderRadius: 7,
+    borderWidth: 2,
+    backgroundColor: '#1e1e1e',
+    paddingVertical: getResponsiveHeight(32),
+    paddingHorizontal: getResponsiveWidth(20),
+  },
+  header: {
+    color: '#f1f1f1',
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: getResponsiveHeight(26),
+  },
+  searchBar: {
+    backgroundColor: '#0D0D0D',
+    flex: 1,
+  },
+  searchBarView: {
+    borderRadius: 5,
+    borderWidth: 1.35,
+    paddingRight: getResponsiveWidth(16),
+    backgroundColor: '#0D0D0D',
+  },
+  searchButtonPadding: {
+    paddingHorizontal: getResponsiveWidth(16),
+    height: getResponsiveHeight(40),
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  searchBarPlaceholderText: {
+    fontSize: getResponsiveHeight(14),
+    fontFamily: 'Lato-Regular',
+    color: '#7c7c7c',
+  },
+  searchBarInputText: {
+    fontSize: getResponsiveHeight(14),
+    fontFamily: 'Lato-Regular',
+    color: '#f1f1f1',
+  },
+  quantityText: {
+    fontFamily: 'Poppins-Regular',
+    fontSize: getResponsiveHeight(15),
+    color: '#CCCCCC',
+  },
+  quantityNumberText: {
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: getResponsiveHeight(15),
+    color: '#F1F1F1',
+  },
+  userNameText: {
+    fontFamily: 'Poppins-Medium',
+    fontSize: getResponsiveHeight(14),
+    color: '#F1F1F1',
+  },
+  subText: {
+    color: '#cccccc',
+    fontFamily: 'Poppins-Medium',
+    fontSize: getResponsiveHeight(14),
+  },
+  popupHeaderText: {
+    color: '#F1F1F1',
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: getResponsiveHeight(16),
+  },
+  buttonText: {
+    fontSize: getResponsiveHeight(14),
+    fontFamily: 'Poppins-Bold',
+    color: '#f1f1f1',
+  },
+  popupDescriptionText: {
+    color: '#ededed',
+    fontFamily: 'Poppins-Regular',
+    fontSize: getResponsiveHeight(13),
+  },
+  grayTab: {
+    borderRadius: 7,
+    borderColor: 'rgba(204, 204, 204, 0.7)',
+    borderWidth: 1.45,
+  },
+  selectAllText: {
+    fontWeight: 700,
+    fontSize: getResponsiveHeight(14),
+    color: "#76B1CC"
+  }
+});
   const fuseOptions = {
     // isCaseSensitive: false,
     // includeScore: false,
@@ -177,6 +275,7 @@ const OrgSettings = () => {
     if (res.ok) {
       setShowInvite(false);
       setShowMainNav(true);
+      setInviteRecipient('');
       setPopupMsgState({ message: `Success: Invite Sent to ${inviteRecipient}`, success: true });
       setClearPopupState(true);
     } else {
@@ -831,6 +930,7 @@ const OrgSettings = () => {
             <TouchableOpacity
               onPress={() => {
                 setShowInvite(false);
+                setInviteRecipient('');
                 setShowMainNav(true);
               }}
               style={{

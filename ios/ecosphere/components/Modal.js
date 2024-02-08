@@ -204,6 +204,8 @@ const Modal = ({ app = 'ecosphere' }) => {
           orgCode,
           handleSelectedProject
         );
+        setPopupMsgState({ message: `Success: Project Deleted`, success: true });
+        setClearPopupState(true);
         break;
       case 'ecoscan':
         let index = 0;
@@ -211,6 +213,8 @@ const Modal = ({ app = 'ecosphere' }) => {
           if (proj.aaID === modalProjectID) index = i;
         });
         await handleDeleteAA(index, false, projectAAs, projectID, getProjectAAs);
+        setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
+        setClearPopupState(true);
         break;
       case 'ecosnap':
         let idx = 0;
@@ -218,11 +222,11 @@ const Modal = ({ app = 'ecosphere' }) => {
           if (proj.stationID === modalProjectID) idx = i;
         });
         await handleDeleteStation(idx, false, projectStations, projectID, getProjectStations);
+        setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
+        setClearPopupState(true);
         break;
     }
     handleCloseModal();
-    setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
-    setClearPopupState(true);
   };
 
   const getProjectName = () => {

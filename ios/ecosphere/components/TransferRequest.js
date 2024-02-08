@@ -13,18 +13,16 @@ const TransferRequest = () => {
 
   useEffect(() => {
     const curOrg = orgs.filter((org) => org.orgCode === orgCode)[0];
+    // UNCOMMENT FOR TESTING
+    // if (curOrg) curOrg.transferRequests = [{user: "arian", time: Date.now()}]
     setOrg(curOrg);
-  }, []);
+  }, [orgCode]);
 
-  const modalStyle = {
-    display: 'flex',
-    flexDirection: 'column',
-    position: 'absolute',
-    backgroundColor: '#37393d',
-    borderRadius: 6,
-    boxShadow: '0px 7px 15px rgba(0, 0, 0, 0.3)',
-    zIndex: 2,
-  };
+  const timeRemaining = () => {
+    const remainingSeconds = Date.now() - org.transferRequests[0].time;
+    const d = Math.floor(remainingSeconds / (3600*24));
+    return d === 7 ? '1 week' : `${d} days`
+  }
 
   const handleAcceptRequest = async () => {
     await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/accept`, {
@@ -61,24 +59,24 @@ const TransferRequest = () => {
   return (
     <>
       <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}}>
-        <View style={{ ...styles.modalStyle, ...gridArea(844, 9, [222, 1, !transfering ? 622 : 522, 8]) }}>
+        <View style={{ ...styles.modalStyle, ...gridArea(844, 9, [222, 1, !transfering ? 604 : 500, 8]) }}>
           { !transfering 
             ? <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold', fontSize: 16, marginTop: 24, marginLeft: 16}}>URGENT: PENDING TRANSFER REQUEST</Text>
-            : <Text>ARE YOU SURE?</Text>
+            : <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold', fontSize: 16, marginTop: 24, marginLeft: 16}}>ARE YOU SURE?</Text>
           }
           <View style={{backgroundColor: '#CF6679', marginHorizontal: 16, borderRadius: 5, marginTop: 20, padding: 16}}>
             { !transfering
               ? <>
-                  <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Regular'}}>Hi
+                  <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Regular'}}>{org && org.transferRequests && org.transferRequests[0].user}
                     <Text>
                       {/* {Object.keys(org).length ? org.transferRequests[0].user : null}*/}
                     </Text>
                     <Text> is requesting ownership of </Text>
-                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold',}}>ecoAnalytics</Text>
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold',}}>{org && org.orgName}</Text>
                   </Text>
                   <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Regular', marginTop: 16}}>
                     You currently have
-                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold',}}> 1 week </Text>
+                    <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold',}}> {org && org.transferRequests && timeRemaining()} </Text>
                     to respond. Failing to do so will result in ownership being transferred to
                     <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold',}}>
                       {/* {Object.keys(org).length ? org.transferRequests[0].user : null}. */}
@@ -87,11 +85,11 @@ const TransferRequest = () => {
                   <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Regular', marginTop: 16}}>Please select your response below.</Text>
               </>
               : <>
-                <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold',}}>Are you sure you want to transfer ownership of ecoAnalytics?</Text>
+                <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-SemiBold',}}>Are you sure you want to transfer ownership of {org.orgName}?</Text>
               </>
             }
           </View>
-          <View style={{marginHorizontal: 16, marginTop: 76}}>
+          <View style={{marginHorizontal: 16, marginTop: 60}}>
             { !transfering ? 
               <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
                 <TouchableOpacity 
@@ -125,7 +123,7 @@ const TransferRequest = () => {
             : <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
                 <TouchableOpacity 
                   style={{
-                    width: deviceWidth / 2 - 40,
+                    width: deviceWidth / 2 - 20,
                     borderColor: '#5d5d5d',
                     borderWidth: 1.5,
                     justifyContent: 'center',
@@ -139,7 +137,7 @@ const TransferRequest = () => {
                 </TouchableOpacity>
                 <TouchableOpacity 
                   style={{
-                    width: deviceWidth / 2 - 40,
+                    width: deviceWidth / 2 - 60,
                     backgroundColor: '#cf6679',
                     justifyContent: 'center',
                     alignItems: 'center',
