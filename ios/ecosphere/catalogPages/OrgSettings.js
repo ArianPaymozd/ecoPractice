@@ -24,6 +24,8 @@ import { checkOrg } from '../helpers/fetchHelpers';
 import Picker from '../../Picker';
 import Config from '../../Config';
 import EcoClearAll from '../../assets/EcoClearAll.svg';
+import OrgModal from '../components/OrgModal';
+import EcoMore from '../assets/icons/EcoMore.svg';
 
 const OrgSettings = () => {
   const {
@@ -59,6 +61,7 @@ const OrgSettings = () => {
   const [searchFocusState, setSearchFocusState] = useState(false);
   const [userSearch, setUserSearch] = useState('');
   const [quantity, setQuantity] = useState(0);
+  const [showModal, setShowModal] = useState(false);
   const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const styles = StyleSheet.create({
@@ -245,59 +248,8 @@ const styles = StyleSheet.create({
     }
   }, [selectedApp]);
 
-  const handleTransfer = async () => {
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/request-transfer`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        userEmail: userEmail,
-      }),
-    });
-    setShowTransfer(false);
-  };
 
-  const handleInvite = async () => {
-    const res = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/invite`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        userEmail: inviteRecipient,
-      }),
-    });
-    if (res.ok) {
-      setShowInvite(false);
-      setShowMainNav(true);
-      setInviteRecipient('');
-      setPopupMsgState({ message: `Success: Invite Sent to ${inviteRecipient}`, success: true });
-      setClearPopupState(true);
-    } else {
-      setPopupMsgState({ message: `Invalid Recipient Email`, success: false });
-      setClearPopupState(true);
-    }
-  };
 
-  const handleLeave = async () => {
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/leave`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        userEmail: userEmail,
-      }),
-    });
-    setShowLeave(false);
-  };
 
   const handleCheckUser = async (user) => {
     if (assignedUsers[user.email] === true) {
@@ -414,34 +366,14 @@ const styles = StyleSheet.create({
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ ...styles.header }}>Organization</Text>
             <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center' }}>
-            {org.userList.length > 1 && <TouchableOpacity
+            {org.userList.length >= 1 && <TouchableOpacity
                 onPress={() => {
-                  setShowInvite(true);
+                  setShowModal(true);
                   setShowMainNav(false);
                 }}
               >
-                <EcoInvite />
+                <EcoMore />
               </TouchableOpacity>}
-              {org.userList.length > 1 && 
-                <TouchableOpacity
-                  style={{ marginLeft: 16 }}
-                  onPress={() => {
-                    setShowTransfer(true);
-                    setShowMainNav(false);
-                  }}
-                >
-                  <EcoTransfer />
-                </TouchableOpacity>
-              }
-              {org.orgCode !== orgs[0].orgCode ? <TouchableOpacity
-                style={{ marginLeft: 16 }}
-                onPress={() => {
-                  setShowLeave(true);
-                  setShowMainNav(false);
-                }}
-              >
-                <EcoLeaveOrg />
-              </TouchableOpacity> : null}
               {/* <Button title="invite" onPress={() => setShowInvite(true)} />
                             <Button title="transfer" onPress={() => setShowTransfer(true)} />
                             <Button title="leave" onPress={() => setShowLeave(true)} /> */}
@@ -881,263 +813,17 @@ const styles = StyleSheet.create({
       }}
     >
       {showLicensePage ? licensePage : mainPage}
-      {showInvite || showLeave || showLeave || showTransfer ?
-        <View
+      {showModal ?
+        <Pressable
+          onPress={() => setShowModal(false)}
           style={{
             ...gridArea(844, 9, [0, 0, 844, 9]),
             backgroundColor: 'rgba(0, 0, 0, 0.83)',
             position: 'absolute',
           }}
-        ></View>
+        ></Pressable>
       : null}
-      {showInvite ?
-        <View
-          style={{
-            backgroundColor: '#1E1E1E',
-            ...gridArea(844, 9, [565, 0, 844, 9]),
-            borderTopLeftRadius: 24,
-            borderTopRightRadius: 24,
-            justifyContent: 'space-between',
-            paddingHorizontal: '4%',
-          }}
-        >
-          <View
-            style={{
-              height: '35%',
-              justifyContent: 'space-between',
-              marginTop: 30,
-            }}
-          >
-            <Text style={{ ...styles.popupHeaderText }}>Organization Invite</Text>
-            <TextInput
-              style={{
-                color: 'white',
-                borderWidth: 1,
-                borderColor: 'rgba(204, 204, 204, 0.6)',
-                borderRadius: 9,
-                padding: '5%',
-                height: 51,
-                ...styles.inputText,
-              }}
-              value={inviteRecipient}
-              onChangeText={setInviteRecipient}
-              placeholderTextColor={passedStyles.placeholderInputText.color}
-              placeholderStyle={passedStyles.placeholderInputText.fontFamily}
-              placeholder='Enter email address'
-            />
-          </View>
-          <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between', marginBottom: 40 }}>
-            <TouchableOpacity
-              onPress={() => {
-                setShowInvite(false);
-                setInviteRecipient('');
-                setShowMainNav(true);
-              }}
-              style={{
-                height: 52,
-                width: (deviceWidth - 48) / 2,
-                borderRadius: 29,
-                backgroundColor: '#3F3F3F',
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
-            >
-              <Text
-                style={{
-                  ...styles.popupHeaderText,
-                }}
-              >
-                Cancel
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => handleInvite()}
-              disabled={!inviteRecipient.length}
-              style={{
-                height: 52,
-                width: (deviceWidth - 48) / 2,
-                borderRadius: 29,
-                backgroundColor: inviteRecipient.length ? '#76B1CC' : '#3F3F3F',
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
-            >
-              <Text
-                style={{
-                  ...styles.popupHeaderText,
-                  color: inviteRecipient.length ? '#f1f1f1' : '#818181',
-                }}
-              >
-                Invite
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      : null}
-      {showLeave ?
-        <View
-          style={{
-            ...gridArea(844, 9, [0, 1, 844, 8]),
-            // paddingVertical: (24 / 844) * deviceHeight,
-            // paddingHorizontal: (16 / 390) * deviceWidth,
-            justifyContent: 'center',
-          }}
-        >
-          <View
-            style={{
-              backgroundColor: '#1e1e1e',
-              borderRadius: 7,
-              paddingHorizontal: 16,
-              paddingVertical: 24,
-            }}
-          >
-            <View>
-              <Text style={{ ...styles.popupHeaderText }}>Leave Organization</Text>
-              <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-                Are you sure you want to leave your organization? You will need to be invited to regain access to your
-                organization’s contents.
-              </Text>
-            </View>
-            <View
-              style={{
-                width: '100%',
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                marginTop: (52 / 844) * deviceHeight,
-              }}
-            >
-              <TouchableOpacity
-                onPress={() => {
-                  setShowLeave(false);
-                  setShowMainNav(true);
-                }}
-                style={{
-                  height: 47,
-                  width: (deviceWidth * 0.92 - 48) / 2,
-                  borderRadius: 29,
-                  backgroundColor: '#3F3F3F',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
-              >
-                <Text
-                  style={{
-                    ...styles.buttonText,
-                  }}
-                >
-                  Cancel
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => {
-                  handleLeave();
-                  setShowMainNav(true);
-                }}
-                style={{
-                  height: 47,
-                  width: (deviceWidth * 0.92 - 48) / 2,
-                  borderRadius: 29,
-                  backgroundColor: '#CF6679',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
-              >
-                <Text
-                  style={{
-                    ...styles.buttonText,
-                  }}
-                >
-                  Leave
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
-      : null}
-      {showTransfer ?
-        <View
-          style={{
-            ...gridArea(844, 9, [0, 1, 844, 8]),
-            // paddingVertical: (24 / 844) * deviceHeight,
-            // paddingHorizontal: (16 / 390) * deviceWidth,
-            justifyContent: 'center',
-          }}
-        >
-          <View
-            style={{
-              backgroundColor: '#1E1E1E',
-              borderRadius: 7,
-              paddingVertical: 24,
-              paddingHorizontal: 16,
-            }}
-          >
-            <Text style={{ ...styles.popupHeaderText }}>Transfer Request</Text>
-            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-              Requesting a transfer will notify the current organization owner of your request to take ownership of
-              ecoAnalytics.
-            </Text>
-            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-              Organization owners will have 1 week to respond to your request before it is automatically accepted.
-            </Text>
-            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
-              While a request is active, no other administrators can send a transfer request for ecoAnalytics.
-            </Text>
-            <View
-              style={{
-                width: '100%',
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                marginTop: (52 / 844) * deviceHeight,
-              }}
-            >
-              <TouchableOpacity
-                onPress={() => {
-                  setShowTransfer(false);
-                  setShowMainNav(true);
-                }}
-                style={{
-                  height: 47,
-                  width: (deviceWidth * 0.92 - 48) / 2,
-                  borderRadius: 29,
-                  backgroundColor: '#3F3F3F',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
-              >
-                <Text
-                  style={{
-                    ...styles.buttonText,
-                  }}
-                >
-                  Cancel
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => {
-                  handleTransfer();
-                  setShowMainNav(true);
-                }}
-                style={{
-                  height: 47,
-                  width: (deviceWidth * 0.92 - 48) / 2,
-                  borderRadius: 29,
-                  backgroundColor: '#76B1CC',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
-              >
-                <Text
-                  style={{
-                    ...styles.buttonText,
-                  }}
-                >
-                  Send Request
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
-      : null}
+      {showModal ? <OrgModal /> : null}
       {showStripe ?
         <View
           style={{
