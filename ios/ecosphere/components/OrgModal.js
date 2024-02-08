@@ -33,7 +33,7 @@ import {
   import EcoFilledStar from '../assets/icons/EcoFilledStar.svg';
   import Picker from '../../Picker';
   
-  const OrgModal = ({ app = 'ecosphere' }) => {
+  const OrgModal = ({ toggler, app = "ecosphere" }) => {
     const {
       getOrgFolders,
       filteredAAs,
@@ -511,6 +511,7 @@ const styles = StyleSheet.create({
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ ...styles.modalStyle, top: 0, left: 0, width: deviceWidth, height: deviceHeight }}
       >
+        <Pressable onPress={() => {toggler(false); setShowMainNav(true)}} style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }} />
         <View
           style={{
             ...gridArea(844, 9, [
