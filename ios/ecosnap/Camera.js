@@ -154,7 +154,7 @@ export default function GuidedCamera({
                 setNextUploadState('auto');
                 if (capturedImage.length) {
                   setChanging(true);
-                } else if (!files.length) {
+                } else if (!capturedImage.length) {
                   setUploadState('auto');
                 }}}
             >
