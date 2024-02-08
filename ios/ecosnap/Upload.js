@@ -1346,10 +1346,15 @@ const Upload = () => {
                   <TouchableOpacity
                     style={{ width: 30 }}
                     onPress={() => {
-                      setUploadState('');
-                      clearPhotos();
-                      setUploadProjectID('');
-                      setShowMainNav(true);
+                      if (files.length) {
+                        setChanging(true);
+                        setNextUploadState("projects")
+                      } else {
+                        setUploadState('');
+                        clearPhotos();
+                        setUploadProjectID('');
+                        setShowMainNav(true);
+                      }
                     }}
                   >
                     <EcoBackArrow />
@@ -1499,7 +1504,7 @@ const Upload = () => {
                         <TouchableOpacity
                           onPress={() => {
                             clearPhotos();
-                            setUploadState(nextUploadState);
+                            nextUploadState === "projects" ? setUploadProjectID("") : setUploadState(nextUploadState);
                             setChanging(false);
                           }}
                           style={{

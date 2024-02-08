@@ -46,6 +46,7 @@ const Export = () => {
   const [selectedDirs, setSelectedDirs] = useState([]);
   const [selectedStations, setSelectedStations] = useState([]);
   const [filteredImages, setFilteredImages] = useState((images));
+  const [originaFilters, setOriginalFilters] = useState(null);
   const [renderMap, setRenderMap] = useState(false);
   const [curMapCoord, setCurMapCoord] = useState(null);
   const [exportState, setExportState] = useState(false);
@@ -245,6 +246,12 @@ const Export = () => {
               font-weight: 600;
             }
 
+            .stationNameText {
+              width: 100%;
+              text-overflow: ellipsis;
+              overflow: hidden;
+            }
+
             img {
               width: 30.3%;
               height: 22%;
@@ -335,7 +342,7 @@ const Export = () => {
             <div class='pageBreak'></div>
 
             <div class='photoName stationName'>
-              ${item.stationName}
+            <span class='stationNameText'>${item.stationName}</span>
             </div>
             <div class='photoName'>
               Photo ${1 + (continuationNum - 1) * 5}
@@ -624,6 +631,7 @@ const Export = () => {
 
   const filterPage = () => {
     //replace 400 with your initial start row in the variable below
+    let restoredFilters = originaFilters
     const defaultFilterArea = [414, 0, 844, 9];
     const defaultFilterHeight = Math.round(((844 - 400) / 844) * deviceHeight);
     const backButtonHeight = defaultFilterHeight * 0.15;
@@ -703,7 +711,19 @@ const Export = () => {
       setSelectedDirs([]);
       setSelectedStations([]);
       setFilteredImages(images);
+      setOriginalFilters(null)
     };
+
+
+    const restoreFilters = () => {
+      console.log(restoredFilters)
+      if (restoredFilters) {
+        setSelectedDate(restoredFilters.date);
+        setSelectedDirs(restoredFilters.dirs);
+        setSelectedStations(restoredFilters.stations);
+      }
+    };
+    
     const applyFilters = () => {
       let newImages = images;
       if (selectedDate) {
@@ -722,6 +742,7 @@ const Export = () => {
           return selectedDirs.includes(img.dir);
         });
       }
+      setOriginalFilters({ date: selectedDate, dirs: selectedDirs, stations: selectedStations });
       setFilteredImages(newImages);
       setShowFilter(false);
       setShowMainNav(true);
@@ -731,6 +752,7 @@ const Export = () => {
         <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: 28 }}>
           <TouchableOpacity
             onPress={() => {
+              restoreFilters();
               setShowFilter(false);
               setShowMainNav(true);
             }}
@@ -751,9 +773,16 @@ const Export = () => {
               <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Date</Text>
               <EcoDownArrow style={{ transform: [{ rotate: '180deg' }] }} />
             </TouchableOpacity>
+            {!selectedDate ? null : (
+              <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 16 }}>
+                Selected: {selectedDate}
+              </Text>
+            )}
 
             <View style={{ marginTop: 28 }}>
               <CalendarPicker
+                initialDate={selectedDate ? selectedDate : new Date()}
+                selectedStartDate={selectedDate ? selectedDate : new Date()}
                 onDateChange={setDate}
                 textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
                 selectedDayStyle={{ backgroundColor: '#76b1cc' }}
@@ -774,6 +803,11 @@ const Export = () => {
                 <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Date</Text>
                 <EcoDownArrow />
               </View>
+            {!selectedDate ? null : (
+              <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 16, }}>
+                Selected: {selectedDate}
+              </Text>
+            )}
               {/* {selectedDate.length === 0 ? null : <Text style={{...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 12}}>Selected: {selectedDate}</Text>} */}
             </TouchableOpacity>
           </View>
