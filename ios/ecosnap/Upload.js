@@ -1191,7 +1191,7 @@ const Upload = () => {
               <TouchableOpacity
                 style={{
                   ...styles.grayButton,
-                  backgroundColor: files.length !== 8 && manualDate.length ? '#5e5e5e' : '#98c93c',
+                  backgroundColor: files.length !== 8 || !manualDate.length ? '#3f3f3f' : '#98c93c',
                   width: deviceWidth / 2 - 24,
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1199,7 +1199,7 @@ const Upload = () => {
                 disabled={files.length !== 8}
                 onPress={() => handleManualUpload()}
               >
-                <Text style={{ ...styles.buttonText, color: files.length !== 8 && manualDate.length ? '#ABABAB' : '#f1f1f1' }}>Upload</Text>
+                <Text style={{ ...styles.buttonText, color: files.length !== 8 || !manualDate.length ? '#818181' : '#f1f1f1' }}>Upload</Text>
               </TouchableOpacity>
             </View>
           </LinearGradient>
@@ -1505,8 +1505,9 @@ const Upload = () => {
                         <TouchableOpacity
                           onPress={() => {
                             clearPhotos();
-                            nextUploadState === "projects" ? setUploadProjectID("") : setUploadState(nextUploadState);
+                            nextUploadState === "projects" ? setUploadProjectID("") : setUploadState(nextUploadState)
                             setChanging(false);
+                            setShowMainNav(true);
                           }}
                           style={{
                             width: deviceWidth / 2 - 40,

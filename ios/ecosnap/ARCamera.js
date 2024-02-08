@@ -410,15 +410,16 @@ export default ARCamera = (props) => {
       <TouchableOpacity onPress={() => props.setCameraState('pam')} 
         style={{ 
           position: 'absolute', 
-          top: getPixelsFromRow(676), 
+          top: getPixelsFromRow(728), 
           left: getPixelsFromRow(16), 
-          height: 24, 
+          height: 48, 
           width: deviceWidth - 32, 
           borderRadius: 50, 
           justifyContent: 'center', 
           alignItems: 'center', 
           padding: 0, 
-          backgroundColor: "#689bb3" }}>
+          zIndex: 100,
+          backgroundColor: showMap ? '#7da632' : "#689bb3" }}>
         {/* <EcoBackArrow width={getPixelsFromRow(7)} height={getPixelsFromRow(14)} /> */}
         <Text style={{fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1'}}>Confirm Photo Station</Text>
 
@@ -466,7 +467,7 @@ export default ARCamera = (props) => {
                     textAlign: 'center', 
                     fontFamily: 'Poppins-Italic',
                     fontSize: 14 }}>
-                    {' '}1...
+                    {' '}{stationData.filter(station => station.stationID === uploadProjectID)[0].stationName}
                     {'\n'}{'\n'}
                   </Text>
                   Step into the polygon to enter
