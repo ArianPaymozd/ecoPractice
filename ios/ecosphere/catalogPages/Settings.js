@@ -615,12 +615,14 @@ const Settings = () => {
                   placeholderTextColor={styles.placeInputText.color}
                   placeholderStyle={{ ...styles.placeInputText.fontFamily }}
                 />
-                {!newFirstName.length && changeNameError ?
-                  <View>
-                    <Text>{changeNameErrorMessage}</Text>
+                
+              </View>
+              {!newFirstName.length && changeNameError ?
+                  <View style={{alignItems: 'center', flexDirection: 'row', marginTop: 8}}>
+                    <EcoError />
+                    <Text style={{fontSize: 12, fontFamily: 'Poppins-SemiBold', color: '#cf6679', marginLeft: 8}}>{changeNameErrorMessage}</Text>
                   </View>
                 : null}
-              </View>
               <View style={{ marginTop: 48 }}>
                 <Text style={{ ...styles.inputQuestion }}>Last Name *</Text>
               </View>
@@ -641,9 +643,9 @@ const Settings = () => {
               </View>
 
               {!newLastName.length && changeNameError ?
-                  <View style={{alignItems: 'center', flexDirection: 'row'}}>
+                  <View style={{alignItems: 'center', flexDirection: 'row', marginTop: 8}}>
                     <EcoError />
-                    <Text style={{fontSize: 12, fontFamily: 'Poppins-SemiBold', color: '#cf6679'}}>{changeNameErrorMessage}</Text>
+                    <Text style={{fontSize: 12, fontFamily: 'Poppins-SemiBold', color: '#cf6679', marginLeft: 8}}>{changeNameErrorMessage}</Text>
                   </View>
                 : null}
 
@@ -668,9 +670,11 @@ const Settings = () => {
                     backgroundColor: newProfilePicture !== null || firstName !== newFirstName || lastName !== newLastName ? '#76B1CC' : '#3F3F3F',
                   }}
                   onPress={() => {
-                    handleUpdateUser();
-                    setPopupMsgState({ message: 'Your changes have been saved!', success: true });
-                    setClearPopupState(true);
+                    if (newFirstName.length && newLastName.length && !changeNameError) {
+                      handleUpdateUser();
+                      setPopupMsgState({ message: 'Your changes have been saved!', success: true });
+                      setClearPopupState(true);
+                    }
                   }}
                 >
                   <Text
