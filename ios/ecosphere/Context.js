@@ -100,7 +100,7 @@ export function ContextProvider({ children }) {
   useEffect(() => {
     if (orgs.length && orgCode.length) {
       const org = orgs.filter((org) => org.orgCode === orgCode)[0];
-      setAssigned(org.assigned);
+      org && org.assigned && setAssigned(org.assigned);
     }
   }, [orgCode, JSON.stringify(orgs)]);
 

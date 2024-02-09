@@ -7,7 +7,7 @@ import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 import LockedApp from './LockedApp';
 
 const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, onPress, nextPayment }) => {
-  const { filteredAAs, setShowCreatePage, setShowAddAssetState, setSelectedApp, deviceWidth, setPopulateCreatePage } =
+  const { filteredAAs, setShowCreatePage, setShowAddAssetState, setSelectedApp, deviceWidth, orgs, orgCode, setPopulateCreatePage } =
     useGlobalState();
 
   function timeConverter(UNIX_timestamp) {
@@ -19,6 +19,48 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
     return time;
   }
 
+  const renderPrice = () => {
+    let price = 0;
+    const total = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[appName]
+    switch (appName) {
+      case "ecoScan":
+        for (let i = 1; i <= total; i++) {
+          if (total === 1) {
+            price += 58.99;
+          } else if ((total >= 2) & (total <= 5)) {
+            price += 68.99;
+          } else {
+            price += 88.99;
+          }
+        }
+        break;
+      case "ecoSnap":
+        for (let i = 1; i <= total; i++) {
+          if (total === 1) {
+            price += 12.99;
+          } else if ((total >= 2) & (total <= 5)) {
+            price += 24.99;
+          } else {
+            price += 49.99;
+          }
+        }
+        break;
+      case "ecoDocs":
+        for (let i = 1; i <= total; i++) {
+          if (total === 1) {
+            price += 19.99;
+          } else if ((total >= 2) & (total <= 5)) {
+            price += 39.99;
+          } else {
+            price += 79.99;
+          }
+        }
+        break;
+    }
+    // return <Text style={{ color: 'white' }}>${price.toFixed(2)} per month</Text>;
+    return price.toFixed(2);
+  };
+
   return (
     <>
       {!locked ?
@@ -28,13 +70,14 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
               style={{
                 backgroundColor: appColor,
                 borderRadius: 10,
-                height: 141,
+                height: 171,
                 width: deviceWidth / 2 - 24,
                 paddingHorizontal: 16,
                 paddingVertical: 20,
               }}
             >
               <Text style={{ ...styles.appName }}>{appName}</Text>
+              <Text style={{ ...styles.nextPayment, fontSize: 14, fontFamily: 'Poppins-Italic', marginTop: 10 }}><Text style={{fontWeight: 600}}>${renderPrice()}</Text>/mo</Text>
               <Text style={{ ...styles.nextPayment, marginTop: 4 }}>Next Payment: {timeConverter(nextPayment)}</Text>
               <View
                 style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 36 }}
@@ -47,7 +90,7 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
             </View>
           </TouchableOpacity>
         </View>
-      : <LockedApp height={141} app={appName} color={appColor} />}
+      : <LockedApp height={171} app={appName} color={appColor} />}
     </>
   );
 };

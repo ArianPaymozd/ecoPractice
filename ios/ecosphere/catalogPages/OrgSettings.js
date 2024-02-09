@@ -418,7 +418,7 @@ const styles = StyleSheet.create({
       setShowNewOrg(false);
       setNewOrgName('');
       setShowMainNav(true);
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest);
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, newOrgObj.orgCode);
       setOrgCode(newOrgObj.orgCode);
     } else {
       setPopupMsgState({ message: `An error occured, Please try again`, success: false });
@@ -456,7 +456,7 @@ const styles = StyleSheet.create({
               >
                 <EcoBluePlus width={getResponsiveHeight(21)} height={getResponsiveHeight(21)} />
               </TouchableOpacity>
-              {org.userList.length >= 1 && <TouchableOpacity
+              {orgs[0].orgCode !== orgCode && <TouchableOpacity
                 onPress={() => {
                   setShowModal(true);
                   setShowMainNav(false);
@@ -516,7 +516,7 @@ const styles = StyleSheet.create({
                         <Button title="Update Payment" style={{width: "50%"}} /> */}
           </View>
           <View
-            style={{ ...gridArea(844, 9, [200, 0, 351, 9]), flexDirection: 'row', justifyContent: 'space-between' }}
+            style={{ ...gridArea(844, 9, [200, 0, 371, 9]), flexDirection: 'row', justifyContent: 'space-between' }}
           >
             <OrgAppItem
               locked={org.licenses.total.ecoScan === 0}
@@ -546,7 +546,7 @@ const styles = StyleSheet.create({
             />
           </View>
           <View
-            style={{ ...gridArea(844, 9, [381, 0, 521, 9]), flexDirection: 'row', justifyContent: 'space-between' }}
+            style={{ ...gridArea(844, 9, [395, 0, 566, 9]), flexDirection: 'row', justifyContent: 'space-between' }}
           >
             <OrgAppItem
               locked={org.licenses.total.ecoDocs === 0}
