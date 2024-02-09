@@ -540,7 +540,7 @@ const styles = StyleSheet.create({
         <View
           style={{
             ...gridArea(844, 9, [
-            !leaving && !deleting && !transfering ? 547 : 844,
+            !leaving && !deleting && !transfering ? (userEmail === getOrgAtribute('owner') ? 598 : 547) : 844,
               0,
               844,
               9,
@@ -666,7 +666,7 @@ const styles = StyleSheet.create({
                         maxWidth: 358,
                       }}
                     >
-                      {getOrgAtribute("owner")}
+                      Owner email: {getOrgAtribute("owner")}
                     </Text>
                   </View>
                   <Pressable
@@ -678,7 +678,7 @@ const styles = StyleSheet.create({
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Invite</Text>
                   </Pressable>
-                  <Pressable
+                  {userEmail !== getOrgAtribute('owner') && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => {
                       setTransfering(true);
@@ -686,12 +686,12 @@ const styles = StyleSheet.create({
                   >
                     <View style={{ width: 40 }}>
                       
-                      {userEmail === getOrgAtribute('owner') ? <EcoTransferOwnership /> : <EcoRequestTransfer />}
+                      <EcoRequestTransfer />
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>
-                      {userEmail === getOrgAtribute('owner') ? 'Transfer Ownership' : 'Request Transfer'}
+                      Request Transfer
                     </Text>
-                  </Pressable>
+                  </Pressable>}
                   {app === 'ecosphere' ?
                     <Pressable
                       style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
