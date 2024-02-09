@@ -1819,7 +1819,7 @@ const styles = StyleSheet.create({
   },
 
   grayButton: {
-    backgroundColor: '#3f3f3f',
+    backgroundColor: '#5e5e5e',
     borderRadius: 99,
     height: 48,
   },

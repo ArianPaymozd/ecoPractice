@@ -738,7 +738,7 @@ const styles = StyleSheet.create({
       : null}
       {cancelingSub ?
         <View
-          style={{ ...gridArea(844, 9, quantity > 0 ? [243, 1, 644, 8] : [292, 1, 592, 8]), zIndex: 999, ...styles.popup, borderColor: appColors[selectedApp] }}
+          style={{ ...gridArea(844, 9, quantity > 0 ? [243, 1, 668, 8] : [292, 1, 616, 8]), zIndex: 999, ...styles.popup, borderColor: appColors[selectedApp] }}
         >
           <View style={{ justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center' }}>
             <View>
@@ -750,11 +750,11 @@ const styles = StyleSheet.create({
                   Manage {selectedApp} License
                 </Text>
               </View>
-              <Text style={{ marginLeft: 24, color: '#ededed', fontFamily: 'Poppins-Italic', fontSize: 13, marginTop: 4 }}>
+              <Text style={{ marginLeft: 24, color: '#f1f1f1', fontFamily: 'Poppins-Italic', fontSize: 13, marginTop: 8 }}>
                 Select how many licenses to remove.
               </Text>
               <Text style={{ marginLeft: 24, color: '#cccccc', fontFamily: 'Poppins-Italic', fontSize: 11.75, marginTop: 6 }}>
-                (Please note that you can only remove licenses that are not currently in use.)
+                (Please note that you can only remove licenses that are currently not in use. License quantity will update the following payment period.)
               </Text>
             </View>
           </View>
