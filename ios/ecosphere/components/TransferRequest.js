@@ -4,9 +4,11 @@ import { useGlobalState } from '../Context';
 import { gridArea } from '../../layoutHelpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from '../../Config';
+import { useUniversalState } from '../../Context';
 
 const TransferRequest = () => {
-  const { deviceHeight, deviceWidth, orgCode, orgs, setHasRequest, hasRequest, setPageState } = useGlobalState();
+  const { deviceHeight, deviceWidth, orgCode, orgs, setHasRequest, hasRequest, setPageState, pageState, omnibarSelectionState, setOmnibarSelectionState } = useGlobalState();
+  const {setPopupMsgState, setClearPopupState} = useUniversalState();
   const [org, setOrg] = useState({});
   const [transfering, setTransfering] = useState(false);
   const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
@@ -36,7 +38,9 @@ const TransferRequest = () => {
       }),
     });
     setHasRequest(false);
-    setPageState(2);
+    pageState !==3 &&  setPageState(3);
+    setPopupMsgState({ message: `Success: Ownership Transfered`, success: true });
+    setClearPopupState(true);
   };
 
   const handleDenyRequest = async () => {
@@ -51,7 +55,9 @@ const TransferRequest = () => {
       }),
     });
     setHasRequest(false);
-    setPageState(2);
+    pageState !== 3 && setPageState(3);
+    setPopupMsgState({ message: `Success: Request Denied`, success: true });
+    setClearPopupState(true);
   };
 
   if (!hasRequest) return;
