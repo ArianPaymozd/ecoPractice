@@ -14,6 +14,7 @@ import {
   import { useGlobalState } from '../Context';
   import { fillProjects } from '../helpers/catalogHelpers';
   import {
+      checkOrg,
     editAA,
     editProject,
     favoriteAA,
@@ -36,6 +37,8 @@ import {
   import EcoRequestTransfer from '../assets/icons/EcoRequestTransfer.svg';
   import EcoTransferOwnership from '../assets/icons/EcoTransferOwnership.svg';
   import EcoLeaveOrg from '../assets/icons/EcoLeaveOrg.svg';
+import Config from '../../Config';
+import AsyncStorage from '@react-native-async-storage/async-storage';
   
   const OrgModal = ({ toggler, app = "ecosphere" }) => {
     const {
@@ -61,6 +64,7 @@ import {
       setIsModalVisible,
       folders,
       setShowMainNav,
+      setHasRequest
     } = useGlobalState();
   
     const { setProjectID, setLogo, projectID, userEmail, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
@@ -71,6 +75,7 @@ import {
     const [deleting, setDeleting] = useState(false);
     const [newName, setNewName] = useState('');
     const [inviteRecipient, setInviteRecipient] = useState('');
+    const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
 const styles = StyleSheet.create({
@@ -336,6 +341,9 @@ const styles = StyleSheet.create({
         userEmail: userEmail,
       }),
     });
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest);
+    toggler(false)
+    setShowMainNav(true)
     setLeaving(false);
   };
 

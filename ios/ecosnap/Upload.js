@@ -99,7 +99,9 @@ const Upload = () => {
     getPixelsFromRow,
     firstName,
     lastName,
-    setShowBufferProgress
+    setShowBufferProgress,
+    setPopupMsgState,
+    setClearPopupState
   } = useUniversalState();
 
   const [deviceOrientation, setDeviceOrientation] = useState(null);
@@ -725,6 +727,8 @@ const Upload = () => {
     setBufferProgress(0);
     setShowMainNav(true)
     setOmnibarSelectionState('gallery');
+    setPopupMsgState({ message: `Success: Photos uploaded`, success: true });
+    setClearPopupState(true);
   };
 
   const parseManualPic = async (direction, assisted = false, photo = null) => {
@@ -949,6 +953,8 @@ const Upload = () => {
     setShowBufferProgress(true)
     setBufferProgress(0)
     setOmnibarSelectionState('gallery');
+    setPopupMsgState({ message: `Success: Photos uploaded`, success: true });
+    setClearPopupState(true);
   };
 
   const setDate = (date) => {
@@ -1757,9 +1763,10 @@ const Upload = () => {
                     onPress={() => {
                       handleCreateStation();
                     }}
-                    style={{ ...styles.createButton, width: deviceWidth / 2 - 24 }}
+                    disabled={!newStationName.length}
+                    style={{ ...styles.createButton, width: deviceWidth / 2 - 24, backgroundColor: !newStationName.length ? '#3f3f3f' : '#76b1cc' }}
                   >
-                    <Text style={{ ...styles.buttonText }}>Create</Text>
+                    <Text style={{ ...styles.buttonText, color: !newStationName.length ? '#727272' : '#F1F1F1' }}>Create</Text>
                   </TouchableOpacity>
                 </View>
               </View>

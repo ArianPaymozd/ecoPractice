@@ -454,22 +454,30 @@ export default ARCamera = (props) => {
               paddingVertical: 16, 
               paddingHorizontal: 20,
             }}>
-              <Text style={{ 
-                color: '#f1f1f1', 
-                textAlign: 'center', 
-                fontFamily: 'Poppins-Medium',
-                fontSize: 14 }}>
                 {moved ?
-                <Text>
-                  Approaching 
-                  <Text style={{ 
-                    color: '#f1f1f1', 
-                    textAlign: 'center', 
-                    fontFamily: 'Poppins-Italic',
-                    fontSize: 14 }}>
-                    {' '}{stationData.filter(station => station.stationID === uploadProjectID)[0].stationName}
-                    {'\n'}{'\n'}
-                  </Text>
+                <>
+                <Text style={{ 
+                  color: '#f1f1f1', 
+                  textAlign: 'center', 
+                  fontFamily: 'Poppins-Medium',
+                  fontSize: 14,
+                marginBottom: 15 }}
+                  numberOfLines={1}>
+                    Approaching 
+                    <Text style={{ 
+                      color: '#f1f1f1', 
+                      textAlign: 'center', 
+                      fontFamily: 'Poppins-Italic',
+                      fontSize: 14 }}>
+                      {' '}{stationData.filter(station => station.stationID === uploadProjectID)[0].stationName}
+                    </Text>
+                </Text>
+                <Text style={{ 
+                  color: '#f1f1f1', 
+                  textAlign: 'center', 
+                  fontFamily: 'Poppins-Medium',
+                  fontSize: 14 }}
+                >
                   Step into the polygon to enter
                   <Text style={{ 
                     color: '#f1f1f1', 
@@ -480,8 +488,14 @@ export default ARCamera = (props) => {
                   </Text>
                     and begin taking photos.
                 </Text>
+                </>
                 : 
-                <Text>
+                <Text style={{ 
+                  color: '#f1f1f1', 
+                  textAlign: 'center', 
+                  fontFamily: 'Poppins-Medium',
+                  fontSize: 14 }}
+                >
                   Welcome to 
                   <Text style={{ 
                     color: '#f1f1f1', 
@@ -494,7 +508,6 @@ export default ARCamera = (props) => {
                   Begin by walking towards a photo station designated by a pin.
                 </Text>
                 }
-              </Text>
             </View>
           </View>
         </>
