@@ -36,6 +36,7 @@ import {
   import EcoRequestTransfer from '../assets/icons/EcoRequestTransfer.svg';
   import EcoTransferOwnership from '../assets/icons/EcoTransferOwnership.svg';
   import EcoLeaveOrg from '../assets/icons/EcoLeaveOrg.svg';
+  import EcoError from '../assets/icons/EcoError.svg';
   
   const OrgModal = ({ toggler, app = "ecosphere" }) => {
     const {
@@ -71,6 +72,7 @@ import {
     const [deleting, setDeleting] = useState(false);
     const [newName, setNewName] = useState('');
     const [inviteRecipient, setInviteRecipient] = useState('');
+    const [orgInviteErrMsg, setOrgInviteErrMsg] = useState('');
 
 
 const styles = StyleSheet.create({
@@ -301,6 +303,11 @@ const styles = StyleSheet.create({
 
 
   const handleInvite = async () => {
+    if (!emailRegex.test(inviteRecipient)) {
+      setOrgInviteErrMsg('Please enter a valid email address.');
+      return;
+    }
+
     const res = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/invite`, {
       method: 'POST',
       headers: {
@@ -509,6 +516,8 @@ const styles = StyleSheet.create({
       ecoscan: 'AA',
       ecosnap: 'Station',
     };
+
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   
     return (
       <KeyboardAvoidingView
@@ -541,17 +550,10 @@ const styles = StyleSheet.create({
                     borderTopLeftRadius: 24,
                     borderTopRightRadius: 24,
                     height: '100%',
-                    justifyContent: 'space-between',
                     paddingHorizontal: '4%',
                   }}
                 >
-                  <View
-                    style={{
-                      height: '35%',
-                      justifyContent: 'space-between',
-                      marginTop: 30,
-                    }}
-                  >
+                  <View style={{ marginTop: 30 }}>
                     <Text style={{ ...styles.popupHeaderText }}>Organization Invite</Text>
                     <TextInput
                       style={{
@@ -560,6 +562,7 @@ const styles = StyleSheet.create({
                         borderColor: 'rgba(204, 204, 204, 0.6)',
                         borderRadius: 9,
                         padding: '5%',
+                        marginTop: 32,
                         height: 51,
                         ...styles.inputText,
                       }}
@@ -570,11 +573,18 @@ const styles = StyleSheet.create({
                       placeholder='Enter email address'
                     />
                   </View>
-                  <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between', marginBottom: 40 }}>
+                  {orgInviteErrMsg.length ?
+                    <View style={{alignItems: 'center', flexDirection: 'row', marginTop: 8}}>
+                      <EcoError />
+                      <Text style={{fontSize: 12, fontFamily: 'Poppins-SemiBold', color: '#cf6679', marginLeft: 8}}>{orgInviteErrMsg}</Text>
+                    </View>
+                  : null}
+                  <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between', marginTop: 48 }}>
                     <TouchableOpacity
                       onPress={() => {
                         setInviting(false);
                         setInviteRecipient('');
+                        setOrgInviteErrMsg('');
                       }}
                       style={{
                         height: 52,
