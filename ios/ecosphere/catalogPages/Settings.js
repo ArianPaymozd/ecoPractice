@@ -413,6 +413,13 @@ const Settings = () => {
   const handleUpdateLogo = async () => {
     const link = await editLogo(orgCode, newLogo);
     console.log(link);
+    if (link) {
+      setPopupMsgState({ message: `Success: Organization logo uploaded`, success: true });
+      setClearPopupState(true);
+    } else {
+      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      setClearPopupState(true);
+    }
     setLogo(link);
     setNewLogo(null);
     setSelectedSetting('');
@@ -565,6 +572,9 @@ const Settings = () => {
                     marginTop: 40,
                   }}
                 >
+                  <TouchableOpacity
+                    onPress={() => handleDocumentSelection()}
+                  >
                   {newProfilePicture ?
                     <Image
                       source={{ uri: newProfilePicture.uri }}
@@ -587,7 +597,7 @@ const Settings = () => {
                         {lastName[0]}
                       </Text>
                     </View>
-                  }
+                  }</TouchableOpacity>
                   {/* {newProfilePicture ? <Image source={{ uri: newProfilePicture.uri }} style={{ width: 140, height: 140, borderRadius: 9999 }} /> 
                                 : 
                                     <View style={{backgroundColor: '#3f3f3f', borderRadius: 9999, width: 140, height: 140, alignItems: 'center', justifyContent: 'center'}}>

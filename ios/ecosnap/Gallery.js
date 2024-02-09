@@ -136,6 +136,12 @@ const Gallery = () => {
     // setNewImage2(curStation.stationData[date2][dir].fileData)
   };
 
+  useEffect(() => {
+    if (editing) {
+      startEditing();
+    }
+  }, [dir, date1, date2])
+
   const stopEditing = () => {
     setEditing(false);
     setShowMainNav(true);
@@ -245,7 +251,7 @@ const Gallery = () => {
       setPopupMsgState({ message: `Success: Station updated`, success: true });
       setClearPopupState(true);
     } catch (err) {
-      setPopupMsgState({ message: `Success: Pleast try again`, success: false });
+      setPopupMsgState({ message: `Success: Please try again`, success: false });
       setClearPopupState(true);
     }
   };

@@ -161,8 +161,8 @@ const MapComponent = (props) => {
         showsUserLocation={true}
         ref={(ref) => (mapRef.current = ref)}
         onLongPress={() => {
-          setDeselecting(true);
-          setMoved(false);
+          moved ? setDeselecting(true) : deselectMarker();
+          moved && setMoved(false);
         }}
         style={{ height: deviceHeight, width: deviceWidth }}
         onRegionChangeComplete={(region) => {
@@ -485,7 +485,8 @@ const MapComponent = (props) => {
           >
             <TouchableOpacity
               onPress={() => {
-                setDeselecting(true);
+                moved ? setDeselecting(true) : deselectMarker();
+                moved && setMoved(false);
               }}
               style={{ flexDirection: 'row', alignItems: 'center' }}
             >
