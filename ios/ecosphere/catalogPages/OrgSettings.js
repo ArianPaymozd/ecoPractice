@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
   },
   grayTab: {
     borderRadius: 7,
-    borderColor: 'rgba(204, 204, 204, 0.7)',
+    borderColor: 'rgba(204, 204, 204, 0.75)',
     borderWidth: 1.45,
   },
   selectAllText: {
@@ -500,17 +500,17 @@ const styles = StyleSheet.create({
                 setShowMainNav(false);
               }}
             >
-              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: deviceWidth * .44, height: deviceHeight * .05 }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: deviceWidth * .92, height: deviceHeight * .05 }}>
                 <EcoBuyLicense />
-                <Text style={{ ...styles.subText, marginLeft: 12 }}>Buy Licenses</Text>
+                <Text style={{ ...styles.subText, marginLeft: 16 }}>Buy Licenses</Text>
               </View>
             </TouchableOpacity>
-            <TouchableOpacity>
+            {/* <TouchableOpacity>
               <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: deviceWidth * .44, height: deviceHeight * .05 }}>
                 <EcoUpdatePay />
                 <Text style={{ ...styles.subText, marginLeft: 12 }}>Update Payment</Text>
               </View>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
             {/* <Button title="Buy Licenses" style={{width: "50%"}} onPress={() => setShowStripe(true)} />
                         <Button title="Update Payment" style={{width: "50%"}} /> */}
