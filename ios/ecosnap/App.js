@@ -47,9 +47,7 @@ function App() {
       {/* <div id="export"></div> */}
       <View style={{ width: deviceWidth, height: deviceHeight }}>
         {render()}
-        {showMainNav ?
-          <MainNav />
-        : null}
+        <MainNav />
       </View>
     </>
   );

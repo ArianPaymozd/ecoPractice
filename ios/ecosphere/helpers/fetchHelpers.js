@@ -316,7 +316,7 @@ export const editAA = async (aaID, aaName) => {
 
 export const editStation = async (stationID, stationName, setPopupMsgState, setClearPopupState) => {
   try {
-    const data = await fetch(`${REACT_APP_ECOSCAN_SERVER}//api/project/rename`, {
+    const data = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/rename`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -324,8 +324,7 @@ export const editStation = async (stationID, stationName, setPopupMsgState, setC
       },
       body: JSON.stringify({
         stationID: stationID,
-        newName,
-        stationName,
+        newName: stationName
       }),
     });
 
@@ -389,10 +388,11 @@ export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRe
   if (obj.length === 0) {
     return returnHasRequest ? { hasOrg: false, hasRequest: false } : false;
   } else {
-    setOrgCode(orgCode ? orgCode : obj[0].orgCode);
-    setLogo(obj[0].logo);
-    if (obj[0].customerID) await AsyncStorage.setItem('customerID', JSON.stringify(obj[0].customerID));
-    if (obj[0].transferRequests.length > 0) {
+    const curOrg = orgCode ? obj.filter((org) => org.orgCode === orgCode)[0] : obj[0];
+    setOrgCode(curOrg.orgCode);
+    setLogo(curOrg.logo);
+    if (curOrg.customerID) await AsyncStorage.setItem('customerID', JSON.stringify(curOrg.customerID));
+    if (curOrg.transferRequests.length > 0) {
       setHasRequest(true);
     }
 

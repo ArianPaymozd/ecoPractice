@@ -10,7 +10,7 @@ import EcoGallery from './assets/icons/EcoGallery.svg';
 import EcoMap from './assets/icons/EcoMap.svg';
 
 const MainNav = () => {
-  const { setOmnibarSelectionState, omnibarSelectionState, leaving, setLeaving, setUploadProjectID } = useGlobalState();
+  const { setOmnibarSelectionState, omnibarSelectionState, leaving, setLeaving, setUploadProjectID, showMainNav } = useGlobalState();
   const { setAppState, setProjectID } = useUniversalState();
   //   const {
   //     setShowCreatePage,
@@ -47,7 +47,7 @@ const MainNav = () => {
           </View>
         </View>
       : null}
-      <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
+      {showMainNav && <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
         <View style={{ ...gridArea(844, 9, [0, 1, 844, 2]), justifyContent: 'center' }}>
           <TouchableOpacity
             style={{ alignItems: 'center' }}
@@ -112,7 +112,7 @@ const MainNav = () => {
             <Text style={{ color: omnibarSelectionState === 'export' ? '#F1F1F1' : '#818181' }}>Export</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </View>}
     </>
   );
 };

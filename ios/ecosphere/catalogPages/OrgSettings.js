@@ -287,7 +287,7 @@ const styles = StyleSheet.create({
 
   useEffect(() => {
     setOrgInfo();
-  }, [orgCode]);
+  }, [orgCode, JSON.stringify(orgs)]);
 
   useEffect(() => {
     if (selectedApp.length) {

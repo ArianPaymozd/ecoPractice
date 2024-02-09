@@ -20,7 +20,7 @@ const Stripe = ({ toggler }) => {
 
   const publishableKey = Config.STRIPE_KEY;
   const { orgCode, orgs, setHasRequest, setOrgCode, setOrgs } = useGlobalState();
-  const { userEmail, setLogo } = useUniversalState();
+  const { userEmail, setLogo, setBuffering, setBufferProgress, setShowBufferProgress, setPopupMsgState, setClearPopupState } = useUniversalState();
   const { initPaymentSheet, presentPaymentSheet } = useStripe();
   const [loading, setLoading] = useState(false);
   const [app, setApp] = useState(0);
@@ -82,50 +82,100 @@ const Stripe = ({ toggler }) => {
     await initializePaymentSheet();
     await presentPaymentSheet();
     const { error } = await confirmPaymentSheetPayment();
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest);
+    setShowBufferProgress(true)
+    setBuffering(true);
+    const interval = setInterval(() => {
+      setBufferProgress((prev) => prev + .2);
+    }, 1000)
+    setTimeout(async () => {
+      clearInterval(interval);
+      setBufferProgress(0);
+      setBuffering(false);
+      setShowBufferProgress(false);
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+      setPopupMsgState({ message: `Success: Added ${quantity} licenses`, success: true });
+      setClearPopupState(true);
+      setShowMainNav(true);
+      toggler(false);
+    }, 5000)
   };
 
   const names = ['ecoScan', 'ecoSnap', 'ecoDocs'];
   const renderPrice = () => {
-    let price = 0;
-    const total = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[names[app]] + quantity
+    let newPrice = 0;
+    let oldPrice = 0
+    const total =  orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[names[app]]
+    const newTotal =  orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[names[app]] + quantity
     switch (app) {
       case 0:
+        for (let i = 1; i <= newTotal; i++) {
+          if (newTotal === 1) {
+            newPrice += 58.99;
+          } else if ((newTotal >= 2) & (newTotal <= 5)) {
+            newPrice += 68.99;
+          } else {
+            newPrice += 88.99;
+          }
+        }
         for (let i = 1; i <= total; i++) {
           if (total === 1) {
-            price += 58.99;
+            oldPrice += 58.99;
           } else if ((total >= 2) & (total <= 5)) {
-            price += 68.99;
+            oldPrice += 68.99;
           } else {
-            price += 88.99;
+            oldPrice += 88.99;
           }
         }
         break;
       case 1:
+        for (let i = 1; i <= newTotal; i++) {
+          if (newTotal === 1) {
+            newPrice += 12.99;
+          } else if ((newTotal >= 2) & (newTotal <= 5)) {
+            newPrice += 24.99;
+          } else {
+            newPrice += 49.99;
+          }
+        }
         for (let i = 1; i <= total; i++) {
           if (total === 1) {
-            price += 12.99;
+            oldPrice += 12.99;
           } else if ((total >= 2) & (total <= 5)) {
-            price += 24.99;
+            oldPrice += 24.99;
           } else {
-            price += 49.99;
+            oldPrice += 49.99;
           }
         }
         break;
       case 2:
+        for (let i = 1; i <= newTotal; i++) {
+          if (newTotal === 1) {
+            newPrice += 19.99;
+          } else if ((newTotal >= 2) & (newTotal <= 5)) {
+            newPrice += 39.99;
+          } else {
+            newPrice += 79.99;
+          }
+        }
         for (let i = 1; i <= total; i++) {
           if (total === 1) {
-            price += 19.99;
+            oldPrice += 19.99;
           } else if ((total >= 2) & (total <= 5)) {
-            price += 39.99;
+            oldPrice += 39.99;
           } else {
-            price += 79.99;
+            oldPrice += 79.99;
           }
         }
         break;
     }
+    const time = Date.now() / 1000
+    const totalTime = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.nextPayment[names[app]] - orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment[names[app]]
+    const timeRemaining = (orgs.filter((org) => org.orgCode === orgCode)[0].licenses.nextPayment[names[app]] - time) / totalTime
+    const timeElapsed = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment ? (time - orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment[names[app]]) / totalTime : 0
+    const proratedPrice = (oldPrice * timeRemaining * -1) + (newPrice * timeRemaining)
+    console.log( (oldPrice * timeRemaining * -1), (newPrice * timeRemaining))
     // return <Text style={{ color: 'white' }}>${price.toFixed(2)} per month</Text>;
-    return price.toFixed(2);
+    return total === 0 ? newPrice.toFixed(2) : proratedPrice.toFixed(2);
   };
 
   useEffect(() => {
@@ -229,7 +279,7 @@ const Stripe = ({ toggler }) => {
             Purchase licenses for your organization.
           </Text>
         </View>
-        <TouchableOpacity
+        {/* <TouchableOpacity
           onPress={() => {
             setApp(0);
             setShowPopup(true);
@@ -253,14 +303,14 @@ const Stripe = ({ toggler }) => {
             </View>
             <EcoAppPageArrow />
           </View>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <TouchableOpacity
           onPress={() => {
             setApp(1);
             setShowPopup(true);
           }}
           style={{
-            ...gridArea(844, 9, [260, 1, 324, 8]),
+            ...gridArea(844, 9, [180, 1, 244, 8]),
             ...styles.appBox,
             backgroundColor: '#bface4',
             alignItems: 'center',
@@ -279,7 +329,7 @@ const Stripe = ({ toggler }) => {
             <EcoAppPageArrow />
           </View>
         </TouchableOpacity>
-        <TouchableOpacity
+        {/* <TouchableOpacity
           onPress={() => {
             setApp(2);
             setShowPopup(true);
@@ -303,7 +353,7 @@ const Stripe = ({ toggler }) => {
             </View>
             <EcoAppPageArrow />
           </View>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         {/* <Button title='ecoScan' onPress={() => setApp(0)} />
         <Button title='ecoSnap' onPress={() => setApp(1)} />
         <Button title='ecoDocs' onPress={() => setApp(2)} /> */}
