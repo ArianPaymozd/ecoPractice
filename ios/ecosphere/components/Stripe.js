@@ -18,8 +18,7 @@ import Config from '../../Config';
 const Stripe = ({ toggler }) => {
   const { deviceHeight, deviceWidth, setShowMainNav, } = useGlobalState();
 
-  const publishableKey =
-    'pk_test_51OAGUgJ9bfDVQdY8MpQNxtSFZnDGwwWD714ArMb40UoOicr67x2bcoEafRs8722DX7WPbjwXnePmbkgjpCgwi5an00wyUlpSBd';
+  const publishableKey = Config.STRIPE_KEY;
   const { orgCode, orgs, setHasRequest, setOrgCode, setOrgs } = useGlobalState();
   const { userEmail, setLogo } = useUniversalState();
   const { initPaymentSheet, presentPaymentSheet } = useStripe();
