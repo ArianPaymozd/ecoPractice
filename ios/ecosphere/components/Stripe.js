@@ -94,33 +94,33 @@ const Stripe = ({ toggler }) => {
       case 0:
         for (let i = 1; i <= total; i++) {
           if (total === 1) {
-            price += 59.95;
+            price += 58.99;
           } else if ((total >= 2) & (total <= 5)) {
-            price += 69.95;
+            price += 68.99;
           } else {
-            price += 109.95;
+            price += 88.99;
           }
         }
         break;
       case 1:
         for (let i = 1; i <= total; i++) {
           if (total === 1) {
-            price += 10.5;
+            price += 12.99;
           } else if ((total >= 2) & (total <= 5)) {
-            price += 20.93;
+            price += 24.99;
           } else {
-            price += 50.2;
+            price += 49.99;
           }
         }
         break;
       case 2:
         for (let i = 1; i <= total; i++) {
           if (total === 1) {
-            price += 20;
+            price += 19.99;
           } else if ((total >= 2) & (total <= 5)) {
-            price += 30;
+            price += 39.99;
           } else {
-            price += 90;
+            price += 79.99;
           }
         }
         break;

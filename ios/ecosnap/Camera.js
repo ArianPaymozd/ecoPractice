@@ -191,22 +191,19 @@ export default function GuidedCamera({
                 justifyContent: 'space-between',
               }}
             >
-              {/* <TouchableOpacity
+              <View
                 style={{
                   position: 'absolute',
-                  top: deviceHeight * 0.215,
+                  top: deviceHeight * 0.24,
                   flexDirection: 'column',
                   alignItems: 'center',
                 }}
-                onPress={() => {
-                  setShowAlbum(true);
-                }}
               >
-                <Text style={{ color: '#93ddff', fontSize: 16, fontFamily: 'Poppins-Bold', marginBottom: 8 }}>
+                <Text style={{ color: '#F1F1F1', fontSize: 15, fontFamily: 'Poppins-Medium', marginBottom: 8 }}>
                   {capturedImage.length}/8
                 </Text>
                 <EcoCameraModeAlbum />
-              </TouchableOpacity> */}
+              </View>
               {/* <View
                 style={{
                   width: 75,
