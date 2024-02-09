@@ -337,7 +337,7 @@ const styles = StyleSheet.create({
 
 
   const handleLeave = async () => {
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/leave`, {
+    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/leave`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -348,6 +348,10 @@ const styles = StyleSheet.create({
         userEmail: userEmail,
       }),
     });
+    if (data.ok) {
+      setPopupMsgState({ message: `Success: Organization left`, success: true });
+      setClearPopupState(true);
+    }
     await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest);
     toggler(false)
     setShowMainNav(true)

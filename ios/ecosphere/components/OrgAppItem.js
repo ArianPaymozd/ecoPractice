@@ -5,10 +5,12 @@ import { useGlobalState } from '../Context';
 import EcoAddAsset from '../assets/icons/EcoAddAsset.svg';
 import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 import LockedApp from './LockedApp';
+import { useUniversalState } from '../../Context';
 
 const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, onPress, nextPayment }) => {
   const { filteredAAs, setShowCreatePage, setShowAddAssetState, setSelectedApp, deviceWidth, orgs, orgCode, setPopulateCreatePage } =
     useGlobalState();
+  const {getResponsiveHeight, getResponsieWidth} = useUniversalState()
 
   function timeConverter(UNIX_timestamp) {
     const a = new Date(UNIX_timestamp * 1000);
@@ -70,7 +72,7 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
               style={{
                 backgroundColor: appColor,
                 borderRadius: 10,
-                height: 171,
+                height: getResponsiveHeight(151),
                 width: deviceWidth / 2 - 24,
                 paddingHorizontal: 16,
                 paddingVertical: 20,
@@ -90,7 +92,7 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
             </View>
           </TouchableOpacity>
         </View>
-      : <LockedApp height={171} app={appName} color={appColor} />}
+      : <LockedApp height={getResponsiveHeight(151)} app={appName} color={appColor} />}
     </>
   );
 };

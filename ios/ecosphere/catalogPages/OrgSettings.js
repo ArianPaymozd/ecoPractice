@@ -452,7 +452,7 @@ const styles = StyleSheet.create({
                   setShowNewOrg(true);
                   setShowMainNav(false);
                 }}
-                style={{ marginRight: getResponsiveWidth(24) }}
+                style={{ marginRight: orgs[0].orgCode !== orgCode ? getResponsiveWidth(24) : 0 }}
               >
                 <EcoBluePlus width={getResponsiveHeight(21)} height={getResponsiveHeight(21)} />
               </TouchableOpacity>

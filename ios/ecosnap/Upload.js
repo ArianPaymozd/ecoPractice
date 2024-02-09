@@ -992,6 +992,10 @@ const Upload = () => {
         projectID: projectID,
       }),
     });
+    if (stationIDData.ok) {
+      setPopupMsgState({ message: `Success: ${newStationName} created`, success: true });
+      setClearPopupState(true);
+    }
     await getStations();
     setCreatingStation(false);
     setNewStationName('');
