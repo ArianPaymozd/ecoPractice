@@ -248,7 +248,7 @@ const styles = StyleSheet.create({
       return { label: org.orgName, value: org.orgCode };
     });
     setDropdownItems(items);
-  }, []);
+  }, [JSON.stringify(orgs)]);
 
   useEffect(() => {
     if (openDropdown) {
@@ -546,7 +546,7 @@ const styles = StyleSheet.create({
             />
           </View>
           <View
-            style={{ ...gridArea(844, 9, [395, 0, 566, 9]), flexDirection: 'row', justifyContent: 'space-between' }}
+            style={{ ...gridArea(844, 9, [415, 0, 566, 9]), flexDirection: 'row', justifyContent: 'space-between' }}
           >
             <OrgAppItem
               locked={org.licenses.total.ecoDocs === 0}

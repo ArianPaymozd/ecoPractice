@@ -12,6 +12,24 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
     useGlobalState();
   const {getResponsiveHeight, getResponsieWidth} = useUniversalState()
 
+  const styles = StyleSheet.create({
+    appName: {
+      color: '#1e1e1e',
+      fontSize: getResponsiveHeight(16),
+      fontFamily: 'Poppins-SemiBold',
+    },
+    nextPayment: {
+      color: '#1e1e1e',
+      fontSize: getResponsiveHeight(11),
+      fontFamily: 'Poppins-Italic',
+    },
+    addAssetButton: {
+      padding: getResponsiveHeight(9),
+      backgroundColor: '#f6f6f6',
+      borderRadius: 7,
+    },
+  });
+
   function timeConverter(UNIX_timestamp) {
     const a = new Date(UNIX_timestamp * 1000);
     const year = a.getFullYear();
@@ -72,19 +90,19 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
               style={{
                 backgroundColor: appColor,
                 borderRadius: 10,
-                height: getResponsiveHeight(151),
+                height: getResponsiveHeight(171),
                 width: deviceWidth / 2 - 24,
                 paddingHorizontal: 16,
-                paddingVertical: 20,
+                paddingVertical: getResponsiveHeight(20),
               }}
             >
               <Text style={{ ...styles.appName }}>{appName}</Text>
-              <Text style={{ ...styles.nextPayment, fontSize: 14, fontFamily: 'Poppins-Italic', marginTop: 10 }}><Text style={{fontWeight: 600}}>${renderPrice()}</Text>/mo</Text>
-              <Text style={{ ...styles.nextPayment, marginTop: 4 }}>Next Payment: {timeConverter(nextPayment)}</Text>
+              <Text style={{ ...styles.nextPayment, fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Italic', marginTop: getResponsiveHeight(10) }}><Text style={{fontWeight: 600}}>${renderPrice()}</Text>/mo</Text>
+              <Text style={{ ...styles.nextPayment, marginTop: getResponsiveHeight(4) }}>Next Payment: {timeConverter(nextPayment)}</Text>
               <View
-                style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 36 }}
+                style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: getResponsiveHeight(36) }}
               >
-                <Text style={{ fontSize: 13, fontFamily: 'Poppins-Regular', color: '#1e1e1e' }}>
+                <Text style={{ fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Regular', color: '#1e1e1e' }}>
                   Quantity: <Text style={{ fontFamily: 'Poppins-Bold' }}>{quantity}</Text>
                 </Text>
                 <EcoAppPageArrow />
@@ -92,27 +110,10 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
             </View>
           </TouchableOpacity>
         </View>
-      : <LockedApp height={getResponsiveHeight(151)} app={appName} color={appColor} />}
+      : <LockedApp height={getResponsiveHeight(171)} app={appName} color={appColor} />}
     </>
   );
 };
 
-const styles = StyleSheet.create({
-  appName: {
-    color: '#1e1e1e',
-    fontSize: 16,
-    fontFamily: 'Poppins-SemiBold',
-  },
-  nextPayment: {
-    color: '#1e1e1e',
-    fontSize: 11,
-    fontFamily: 'Poppins-Italic',
-  },
-  addAssetButton: {
-    padding: 9,
-    backgroundColor: '#f6f6f6',
-    borderRadius: 7,
-  },
-});
 
 export default OrgAppItem;
