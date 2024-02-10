@@ -1265,7 +1265,7 @@ const Export = () => {
                                     </Text>
                                     <Text
                                       numberOfLines={1}
-                                      style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: 281 }}
+                                      style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: deviceWidth * 0.80 }}
                                     >
                                       {station.stationName}
                                     </Text>
@@ -1317,7 +1317,9 @@ const Export = () => {
                                     <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
                                       {dirMap.find((i) => i.value === image.dir)?.label}
                                     </Text>
-                                    <Text style={{ ...styles.italicText, fontSize: 11, marginBottom: 4 }}>
+                                    <Text numberOfLines={1} 
+                                    style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: deviceWidth * 0.80 }}>
+
                                       {station.stationName}
                                     </Text>
                                     <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{image.date}</Text>
