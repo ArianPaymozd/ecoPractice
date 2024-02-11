@@ -27,12 +27,14 @@
       }
     },
     "preview": {
+      "channel": "preview",
       "distribution": "internal",
       "ios": {
         "image": "latest"
       }
     },
     "production": {
+      "channel": "production",
       "ios": {
         "image": "latest"
       }
