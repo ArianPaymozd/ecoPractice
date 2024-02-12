@@ -169,9 +169,9 @@ const Stripe = ({ toggler }) => {
         break;
     }
     const time = Date.now() / 1000
-    const totalTime = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.nextPayment[names[app]] - orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment[names[app]]
+    const totalTime = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment ? orgs.filter((org) => org.orgCode === orgCode)[0].licenses.nextPayment[names[app]] - orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment[names[app]] : 0
     const timeRemaining = (orgs.filter((org) => org.orgCode === orgCode)[0].licenses.nextPayment[names[app]] - time) / totalTime
-    const timeElapsed = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment ? (time - orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment[names[app]]) / totalTime : 0
+    // const timeElapsed = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment ? (time - orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment[names[app]]) / totalTime : 0
     const proratedPrice = (oldPrice * timeRemaining * -1) + (newPrice * timeRemaining)
     console.log( (oldPrice * timeRemaining * -1), (newPrice * timeRemaining))
     // return <Text style={{ color: 'white' }}>${price.toFixed(2)} per month</Text>;
