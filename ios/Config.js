@@ -2,7 +2,7 @@ import * as Updates from 'expo-updates';
 
 let Config = {};
 
-if (Updates.channel === 'production' || Updates.channel === 'preview') {
+if (Updates.channel === 'production') {
   Config.ECOSCAN_SERVER = "https://ecoanalytics.com/ecoscan",
   Config.ECOSNAP_SERVER = "https://ecoanalytics.com/ecosnap",
   Config.ECODOCS_SERVER = "https://ecoanalytics.com/ecodocs",
