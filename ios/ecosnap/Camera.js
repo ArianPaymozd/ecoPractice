@@ -58,7 +58,7 @@ export default function GuidedCamera({
     if (capturedImage.length >= 8) return 'All Done';
       const info = alignmentMap[capturedImage.length];
       const turnDirection = Math.abs(correctOrientation(Math.round(info.bearing - orientation))) > 180 ? 'right' : 'left';
-      console.log(correctOrientation(Math.round(info.bearing - orientation)))
+      // console.log(correctOrientation(Math.round(info.bearing - orientation)))
       const degrees = turnDirection === 'left' ? Math.abs(Math.round(info.bearing - orientation)) : 360 - Math.abs(correctOrientation(Math.round(info.bearing - orientation)));
       if (dir === info.value) return 'Take a picture';
       return `Please turn ${degrees} degrees ${turnDirection} to face ${
