@@ -47,6 +47,7 @@ import EcoCirclePlus from './assets/icons/EcoCirclePlus.svg';
 import CalendarPicker from 'react-native-calendar-picker';
 import { Camera } from 'expo-camera';
 import Config from '../Config';
+import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
@@ -388,6 +389,7 @@ const Upload = () => {
   };
 
   const getDroneDirection = (getBearing) => {
+    console.log(getBearing);
     if (getBearing <= 22.5 && getBearing >= -22.5) {
       return 'N';
     } else if (getBearing <= 112.5 && getBearing >= 67.5) {
@@ -504,6 +506,7 @@ const Upload = () => {
       if (!stationObject[date]) {
         stationObject[date] = {};
       }
+      console.log(dir);
 
       setProgress((prev) => ({
         ...prev,
@@ -544,6 +547,7 @@ const Upload = () => {
       // file.exif.GPSLatitude = file.exif.GPSLatitude * latRef
       imagesObject.geometry.coordinates[0] += (file.exif.GPSLongitude * longRef) / 8;
       imagesObject.geometry.coordinates[1] += (file.exif.GPSLatitude * latRef) / 8;
+      console.log(imagesObject.geometry.coordinates)
     } catch (err) {
       console.log(err);
       setParse(false);
@@ -564,13 +568,14 @@ const Upload = () => {
       const answer = await AsyncAlert();
       isDrone = answer;
     }
+    console.log(result.assets[0].exif)
     setFiles(result.assets);
     console.log(result.assets.length);
     for (const file of result.assets) {
       await parseImage(file, imageObjectRef.current);
     }
     for (const file of result.assets) {
-      await findDirection(file, stationObjectRef.current, imageObjectRef.current, null, null, isDrone);
+      await findDirection(file, stationObjectRef.current, imageObjectRef.current, isDrone);
     }
   };
 
