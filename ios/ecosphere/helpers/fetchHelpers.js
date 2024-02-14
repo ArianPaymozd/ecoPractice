@@ -390,7 +390,7 @@ export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRe
   } else {
     const curOrg = orgCode ? obj.filter((org) => org.orgCode === orgCode)[0] : obj[0];
     setOrgCode(curOrg.orgCode);
-    setLogo(curOrg.logo);
+    if (curOrg.logo) setLogo(curOrg.logo);
     if (curOrg.customerID) await AsyncStorage.setItem('customerID', JSON.stringify(curOrg.customerID));
     if (curOrg.transferRequests.length > 0) {
       setHasRequest(true);

@@ -450,7 +450,7 @@ const Export = () => {
               }
             </div>
             ${
-              logo.length ?
+              logo && logo.length ?
                 `<img class='orgLogo' src="${logo}">`
               : `
             <div class='orgLogo'>

@@ -777,7 +777,7 @@ const Settings = () => {
                 }}
               >
                 <TouchableOpacity onPress={() => handleLogoSelection()}>
-                  {!newLogo && logo.length ?
+                  {!newLogo && logo && logo.length ?
                     <Image source={{ uri: logo }} style={{ width: 350, height: 220, borderRadius: 10 }} />
                   : null}
                   {newLogo ?
