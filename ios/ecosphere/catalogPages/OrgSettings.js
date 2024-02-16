@@ -607,9 +607,24 @@ const styles = StyleSheet.create({
           }}>Manage</Text>
         </TouchableOpacity>
       </View>
+      
       <View
         style={{
-          ...gridArea(844, 9, [146, 1, 186, 8]),
+          ...gridArea(844, 9, [126, 1, 144, 8]),
+          flexDirection: 'row'
+        }}>
+        <View style={{width: 37}}></View>
+        <Text
+          style={{
+            fontSize: getResponsiveHeight(13),
+            fontFamily: 'Poppins-Italic',
+            color: '#cccccc',
+          }}>Assign licenses by selecting names below</Text>
+      </View>
+
+      <View
+        style={{
+          ...gridArea(844, 9, [176, 1, 216, 8]),
           ...styles.searchBarView,
           borderColor: searchFocusState ? '#3886C7' : '#696969',
           flexDirection: 'row',
@@ -648,7 +663,7 @@ const styles = StyleSheet.create({
       </View>
       <View
         style={{
-          ...gridArea(844, 9, [224, 1, 247, 8]),
+          ...gridArea(844, 9, [248, 1, 271, 8]),
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -671,7 +686,7 @@ const styles = StyleSheet.create({
         style={{
           position: 'absolute',
           height: getPixelsFromRow(380),
-          top: getPixelsFromRow(263),
+          top: getPixelsFromRow(287),
           width: deviceWidth * 0.92,
           left: deviceWidth * 0.04,
         }}
