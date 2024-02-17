@@ -173,15 +173,15 @@ export default function GuidedCamera({
             </TouchableOpacity>
             <View
               style={{
-                height: 50,
-                width: 300,
+                height: 42,
+                width: 365,
                 position: 'absolute',
                 top: 20,
                 left: deviceWidth / 2 - 150,
                 paddingHorizontal: 24,
-                paddingVertical: 8,
+                paddingVertical: 12,
                 backgroundColor: 'rgba(30,30,30,0.75)',
-                borderRadius: 50,
+                borderRadius: 999,
               }}
             >
               <Text style={{ textAlign: 'center', color: 'white', fontSize: 13, fontFamily: 'Poppins-Medium' }}>{displayText()}</Text>
