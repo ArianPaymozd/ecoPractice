@@ -19,6 +19,7 @@ import { useRef, useState, useEffect } from 'react';
 import Canvas, { Image as CanvasImage, Path2D, ImageData } from 'react-native-canvas';
 import CalendarPicker from 'react-native-calendar-picker';
 import MapView, { Marker } from 'react-native-maps';
+import { manipulateAsync } from 'expo-image-manipulator';
 
 import EcoLeave from './assets/icons/EcoLeave.svg';
 import EcoFilter from './assets/icons/EcoFilter.svg';
@@ -154,7 +155,8 @@ const Export = () => {
     const clientNameFontSize = '2.1vh';
     const coordinateFontSize = '1.63vh';
     const captionFontSize = '1.26vh';
-    const createTable = (item, images, lastDate, idx, continuationNum, continuationMax) => {
+    const createTable = async (item, images, lastDate, idx, continuationNum, continuationMax) => {
+      const mapImage = await manipulateAsync(item.map, [], { base64: true });
       return `
       <html>
         <head>
@@ -259,6 +261,14 @@ const Export = () => {
               margin-bottom: 1.5vh;
             }
 
+            .map-image {
+              width: 30.3%;
+              height: 22%;
+              margin: 0;
+              margin-bottom: 1.5vh;
+              background: url(data:image/png;base64,${mapImage.base64}) no-repeat left center/100%;
+            }
+
             .photoText {
               width: 30.3%;
               height: 22%;
@@ -350,7 +360,7 @@ const Export = () => {
             <div class='photoName'>
               Photo ${2 + (continuationNum - 1) * 5}
             </div>
-            <img src="${item.map}" />
+            <div class="map-image"></div>
             <img src="${images[0].image}"/>
             ${
               images.length > 1 ?
@@ -520,7 +530,7 @@ const Export = () => {
       if (!maps[item.stationID]) {
         const station = stationData.filter((station) => station.stationID === item.stationID)[0];
         setCurMapCoord([station.coordinates[1], station.coordinates[0]]);
-        mapRef.current.fitToCoordinates([[station.coordinates[1], station.coordinates[0]]], {
+        mapRef.current.fitToCoordinates([{ latitude: station.coordinates[1], longitude: station.coordinates[0] }], {
           // animated: true,
           edgePadding: {
             top: 240,
@@ -540,11 +550,13 @@ const Export = () => {
             longitudeDelta: 0.0421,
           },
           quality: 0.8, // image quality: 0..1 (only relevant for jpg, default: 1)
-          result: 'base64', // result types: 'file', 'base64' (default: 'file')
-        });
+          result: 'file', // result types: 'file', 'base64' (default: 'file')
+        });    
+      
         // console.log(screenshot)
-        maps[item.stationID] = 'data:image/png;base64,' + screenshot;
-        item.map = 'data:image/png;base64,' + screenshot;
+
+        maps[item.stationID] = screenshot;
+        item.map = screenshot;
       } else {
         item.map = maps[item.stationID];
       }
@@ -563,13 +575,13 @@ const Export = () => {
       }
       const stationNumber = stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber;
       const continuationMax = Math.ceil(curImages.length / 5);
-      tables.push(createTable(item, curImages, lastDate, tables.length + 1, 1, continuationMax, item.stationID));
+      tables.push(await createTable(item, curImages, lastDate, tables.length + 1, 1, continuationMax, item.stationID));
       if (curImages.length > 5) {
         {
           let index = 10;
           while (index < curImages.length) {
             tables.push(
-              createTable(
+              await createTable(
                 item,
                 curImages.slice(index - 5, index),
                 lastDate,
@@ -583,7 +595,7 @@ const Export = () => {
           }
           if (curImages.length % 5 !== 0) {
             tables.push(
-              createTable(
+              await createTable(
                 item,
                 curImages.slice(index - 5, curImages.length),
                 lastDate,
