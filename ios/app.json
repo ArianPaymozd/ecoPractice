@@ -2,7 +2,7 @@
   "expo": {
     "name": "EcoAnalytics",
     "scheme": "ecoanalytics",
-    "slug": "ios",
+    "slug": "ecoanalytics",
     "version": "1.0.2",
     "orientation": "default",
     "icon": "./assets/ecoicon.png",
@@ -15,6 +15,20 @@
     "assetBundlePatterns": [
       "**/*"
     ],
+    "ios": {
+      "associatedDomains": ["applinks:ecoanalytics.org"],
+      "supportsTablet": true,
+      "requireFullScreen": true,
+      "buildNumber": "1.0.2",
+      "bundleIdentifier": "com.ecoanalytics.ecoanalytics",
+      "infoPlist": {
+        "NSMotionUsageDescription": "Allow ecoAnalytics to access your device motion.",
+        "NSPhotoLibraryUsageDescription": "Allow $(PRODUCT_NAME) to access your photos",
+        "NSPhotoLibraryAddUsageDescription": "Allow $(PRODUCT_NAME) to save photos",
+        "NSCameraUsageDescription": "Allow $(PRODUCT_NAME) to use your camera",
+        "NSMicrophoneUsageDescription": "Allow $(PRODUCT_NAME) to use your microphone"
+      }
+    },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
@@ -86,14 +100,14 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "9cc4b189-94d8-41de-af00-1cf550dcacc3"
+        "projectId": "749dc4c8-269a-4006-9ef5-713cf608d5ad"
       }
     },
     "runtimeVersion": {
       "policy": "appVersion"
     },
     "updates": {
-      "url": "https://u.expo.dev/9cc4b189-94d8-41de-af00-1cf550dcacc3"
+      "url": "https://u.expo.dev/749dc4c8-269a-4006-9ef5-713cf608d5ad"
     }
   }
 }
