@@ -1,6 +1,7 @@
 import { gridArea } from '../../layoutHelpers';
 // import PropagateLoader from 'react-spinners/PropagateLoader';
 import { useSpring, animated } from '@react-spring/native';
+import * as Linking from 'expo-linking';
 
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -48,6 +49,19 @@ const LoadingScreen = (props) => {
     } else {
       setTimeout(async () => {
         if (matchToken.user.profilePicture) setProfilePicture(matchToken.user.profilePicture);
+
+        async function handleDeepLink(event) {
+          console.log(event)
+          let { path, queryParams } = Linking.parse(event.url);
+          // path: the path of the url
+          // queryParams: an object containing the query parameters
+          console.log(`Linked to app with path: ${path} and data: ${JSON.stringify(queryParams)}`);
+        }
+
+        // Handle deep link if app was closed
+        Linking.getInitialURL().then((url) => {
+          if (url) handleDeepLink({ url });
+        });
         setUserEmail(matchToken.userEmail);
         setFirstName(matchToken.user.firstName);
         setLastName(matchToken.user.lastName);
