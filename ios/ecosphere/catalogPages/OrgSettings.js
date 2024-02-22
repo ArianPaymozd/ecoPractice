@@ -259,7 +259,8 @@ const styles = StyleSheet.create({
   }, [openDropdown]);
 
   const setOrgInfo = async () => {
-    const org = orgs.filter((org) => org.orgCode === orgCode)[0];
+    const org = orgs.filter((org) => org.orgCode === orgCode).length ? orgs.filter((org) => org.orgCode === orgCode)[0] : orgs[0];
+
     const userListData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/get-names`, {
       method: 'POST',
       headers: {

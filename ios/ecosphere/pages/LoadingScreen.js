@@ -35,6 +35,7 @@ const LoadingScreen = (props) => {
       });
     });
     const token = await getToken();
+    console.log(token)
     const matchToken = await checkToken(token);
     console.log(matchToken);
     if (!matchToken.auth) {
@@ -66,7 +67,6 @@ const LoadingScreen = (props) => {
         setFirstName(matchToken.user.firstName);
         setLastName(matchToken.user.lastName);
         // await AsyncStorage.setItem('role', JSON.stringify(matchToken.role))
-        setAuthState(true);
         const { hasOrg, hasRequest } = await checkOrg(
           setLogo,
           matchToken.userEmail.toLowerCase(),
@@ -75,6 +75,7 @@ const LoadingScreen = (props) => {
           setHasRequest,
           true
         );
+        setAuthState(true);
         setTimeout(() => {
           if (!hasOrg) {
             setPageState(2);

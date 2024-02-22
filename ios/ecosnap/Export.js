@@ -215,7 +215,7 @@ const Export = () => {
               display: flex;
               justify-content: flex-start;
               align-items: flex-end;,
-              font-family: 'Poppins';
+              font-family: 'Poppins' !important;
               font-size: ${directionFontSize};
             }
 
@@ -323,6 +323,7 @@ const Export = () => {
               width: 30.3%;
               height: 5.6%;
               margin: 0;
+              font-family: 'Poppins' !important;
               display: flex;
               justify-content: center;
               align-items: center;
@@ -546,10 +547,10 @@ const Export = () => {
           region: {
             latitude: station.coordinates[1],
             longitude: station.coordinates[0],
-            latitudeDelta: 0.0922,
-            longitudeDelta: 0.0421,
+            latitudeDelta: 0.001,
+            longitudeDelta: 0.001,
           },
-          quality: 0.8, // image quality: 0..1 (only relevant for jpg, default: 1)
+          quality: 1, // image quality: 0..1 (only relevant for jpg, default: 1)
           result: 'file', // result types: 'file', 'base64' (default: 'file')
         });    
       
@@ -1578,7 +1579,7 @@ const Export = () => {
         </LinearGradient>}
 
       <View style={{ opacity: 0 }}>
-        <MapView ref={(ref) => (mapRef.current = ref)}>
+        <MapView mapType='satellite' ref={(ref) => (mapRef.current = ref)}>
           <Marker coordinate={curMapCoord ? { latitude: curMapCoord[0], longitude: curMapCoord[1] } : null} />
         </MapView>
       </View>

@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { getAAs, getDocs, getFolders, getStations } from './helpers/fetchHelpers';
+import { checkOrg, getAAs, getDocs, getFolders, getStations } from './helpers/fetchHelpers';
 import { Dimensions } from 'react-native';
 import { useUniversalState } from '../Context';
 
@@ -10,14 +10,11 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
-  const { setProjectName, projectID } = useUniversalState();
+  const { setProjectName, projectID, orgJoined, setOrgJoined, setLogo, userEmail } = useUniversalState();
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [userEmail, setUserEmail] = useState('');
-  const userEmailRef = useRef(null);
   const [listView, setListView] = useState(true);
-  userEmailRef.current = userEmail;
   const [authState, setAuthState] = useState('');
   const [orgCode, setOrgCode] = useState('');
   const [orgName, setOrgName] = useState('');
@@ -103,6 +100,13 @@ export function ContextProvider({ children }) {
       org && org.assigned && setAssigned(org.assigned);
     }
   }, [orgCode, JSON.stringify(orgs)]);
+  
+  useEffect(() => {
+    if (orgJoined) {
+      setOrgJoined(false);
+      checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+    }
+  }, [orgJoined])
 
   return (
     <GlobalContext.Provider
@@ -110,7 +114,6 @@ export function ContextProvider({ children }) {
         authState,
         password,
         confirmPassword,
-        userEmail,
         pageState,
         projects,
         filtered,
@@ -174,7 +177,6 @@ export function ContextProvider({ children }) {
         setFiltered,
         setProjects,
         setAuthState,
-        setUserEmail,
         setConfirmPassword,
         setPassword,
         setPageState,

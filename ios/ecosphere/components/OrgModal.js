@@ -321,6 +321,7 @@ const styles = StyleSheet.create({
       },
       body: JSON.stringify({
         orgCode: orgCode,
+        admin: userEmail,
         userEmail: inviteRecipient,
       }),
     });
@@ -352,7 +353,7 @@ const styles = StyleSheet.create({
       setPopupMsgState({ message: `Success: Organization left`, success: true });
       setClearPopupState(true);
     }
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest);
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
     toggler(false)
     setShowMainNav(true)
     setLeaving(false);
