@@ -361,7 +361,7 @@ const Export = () => {
             <div class='photoName'>
               Photo ${2 + (continuationNum - 1) * 5}
             </div>
-            <div class="map-image"></div>
+            <img src="data:image/png;base64,${mapImage.base64}" />
             <img src="${images[0].image}"/>
             ${
               images.length > 1 ?
