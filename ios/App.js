@@ -5,6 +5,7 @@ import * as ScreenOrientation from 'expo-screen-orientation';
 import Ecosphere from './ecosphere/Ecosphere';
 import * as Font from 'expo-font';
 import Ecosnap from './ecosnap';
+import JoinOrg from './JoinOrg';
 import { ContextProvider, useUniversalState } from './Context';
 import RenderApp from './RenderApp';
 import BufferScreen from './BufferScreen';
@@ -51,6 +52,7 @@ export default function App() {
     <ContextProvider>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.container}>
+          <JoinOrg />
           <RenderApp />
           <BufferScreen />
           <PopupMessage />

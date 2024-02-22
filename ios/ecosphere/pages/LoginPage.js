@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button, StyleSheet, Text, TextInput, View, TouchableOpacity } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Linking from 'expo-linking';
 
 import { useGlobalState } from '../Context';
 import { useUniversalState } from '../../Context';
@@ -63,11 +64,23 @@ const LoginPage = (props) => {
       setBuffering(false);
       return;
     } else {
-      setAuthState(authData.auth);
       if (authData.auth) {
+
         await AsyncStorage.setItem('token', JSON.stringify(authData.token));
         setFirstName(authData.user.firstName);
         setLastName(authData.user.lastName);
+        async function handleDeepLink(event) {
+          console.log(event)
+          let { path, queryParams } = Linking.parse(event.url);
+          // path: the path of the url
+          // queryParams: an object containing the query parameters
+          console.log(`Linked to app with path: ${path} and data: ${JSON.stringify(queryParams)}`);
+        }
+
+        // Handle deep link if app was closed
+        Linking.getInitialURL().then((url) => {
+          if (url) handleDeepLink({ url });
+        });
         const { hasOrg, hasRequest } = await checkOrg(
           setLogo,
           authData.user.userEmail,
@@ -77,6 +90,7 @@ const LoginPage = (props) => {
           true
         );
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
+        setAuthState(authData.auth);
         if (hasRequest) {
           setBuffering(false);
           return;

@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Dimensions, Keyboard } from 'react-native';
+import * as Linking from 'expo-linking';
 
 const GlobalContext = React.createContext();
 
@@ -30,6 +31,10 @@ export function ContextProvider({ children }) {
   const [keyboardVisible, setKeyboardVisible] = useState(false);
   const [popupMsgState, setPopupMsgState] = useState({ message: '', success: null });
   const [clearPopupState, setClearPopupState] = useState(false);
+  const [showJoinOrg, setShowJoinOrg] = useState(false);
+  const [inviteOrgCode, setInviteOrgCode] = useState(null);
+  const [inviteOrgName, setInviteOrgName] = useState("");
+  const [orgJoined, setOrgJoined] = useState(false);
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -72,13 +77,42 @@ export function ContextProvider({ children }) {
     //   }
     //   setLocationQueue(latLngQueue)
     // });
-    return () => subscription.clear();
+    // return () => subscription.clear();
   }, []);
 
   const getPixelsFromRow = (rows) => {
     const oneRow = deviceHeight / 844;
     return Math.round(oneRow * rows);
   };
+
+  useEffect(() => {
+    async function handleDeepLink(event) {
+      if (!authState) return;
+      let { path, queryParams } = Linking.parse(event.url);
+      // path: the path of the url
+      // queryParams: an object containing the query parameters
+      console.log(`Linked to app with path: ${path} and data: ${JSON.stringify(queryParams)}`);
+      const { o, oN, u } = queryParams
+      console.log(o, oN, u, userEmailRef.current)
+      if (u !== userEmailRef.current) return;
+      setInviteOrgName(oN)
+      setInviteOrgCode(o)
+      setShowJoinOrg(true);
+    }
+
+    // Listen for incoming links
+    const unsubscribe = Linking.addEventListener('url', handleDeepLink);
+
+    // Handle deep link if app was closed
+    Linking.getInitialURL().then((url) => {
+      if (url) handleDeepLink({ url });
+    });
+
+    // Cleanup
+    return () => {
+      unsubscribe.remove()
+    };
+  }, [authState]);
 
 
   const getRowFromPixels = (pixels) => {
@@ -112,6 +146,14 @@ export function ContextProvider({ children }) {
         clearPopupState,
         projectClient,
         showBufferProgress,
+        showJoinOrg,
+        inviteOrgCode,
+        inviteOrgName,
+        orgJoined,
+        setOrgJoined,
+        setInviteOrgCode,
+        setInviteOrgName,
+        setShowJoinOrg,
         setShowBufferProgress,
         setProjectClient,
         setClearPopupState,

@@ -1,7 +1,8 @@
 {
   "expo": {
     "name": "EcoAnalytics",
-    "slug": "ios",
+    "scheme": "ecoanalytics",
+    "slug": "ecoanalytics",
     "version": "1.0.2",
     "orientation": "default",
     "icon": "./assets/ecoicon.png",
@@ -15,6 +16,7 @@
       "**/*"
     ],
     "ios": {
+      "associatedDomains": ["applinks:ecoanalytics.org"],
       "supportsTablet": true,
       "requireFullScreen": true,
       "buildNumber": "1.0.2",
@@ -93,18 +95,19 @@
       [
         "@config-plugins/react-native-blob-util",
         "@config-plugins/react-native-pdf"
-      ]
+      ],
+      "expo-router"
     ],
     "extra": {
       "eas": {
-        "projectId": "9cc4b189-94d8-41de-af00-1cf550dcacc3"
+        "projectId": "749dc4c8-269a-4006-9ef5-713cf608d5ad"
       }
     },
     "runtimeVersion": {
       "policy": "appVersion"
     },
     "updates": {
-      "url": "https://u.expo.dev/9cc4b189-94d8-41de-af00-1cf550dcacc3"
+      "url": "https://u.expo.dev/749dc4c8-269a-4006-9ef5-713cf608d5ad"
     }
   }
 }

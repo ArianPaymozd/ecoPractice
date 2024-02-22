@@ -4,6 +4,9 @@
   },
   "build": {
     "development": {
+      "env": {
+        "EXPO_PUBLIC_ASS_DOMS": "applinks:ecoanalytics.org"
+      },
       "developmentClient": true,
       "distribution": "internal",
       "android": {
@@ -27,6 +30,9 @@
       }
     },
     "preview": {
+      "env": {
+        "EXPO_PUBLIC_ASS_DOMS": "applinks:ecoanalytics.org"
+      },
       "channel": "preview",
       "distribution": "internal",
       "ios": {
@@ -34,6 +40,9 @@
       }
     },
     "production": {
+      "env": {
+        "EXPO_PUBLIC_ASS_DOMS": "applinks:ecoanalytics.com"
+      },
       "channel": "production",
       "ios": {
         "image": "latest"

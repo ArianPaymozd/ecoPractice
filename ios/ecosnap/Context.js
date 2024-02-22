@@ -136,6 +136,7 @@ export function ContextProvider({ children }) {
       images = stationsJson.length ? stationsJson[0].images : [];
     }
     setFeatureCollection(features);
+    console.log(projObj[1].stationData)
     setStationData(projObj);
     setImages(await removeDuplicates(images));
     if (passedStationID.length > 0) {
