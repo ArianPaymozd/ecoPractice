@@ -529,6 +529,20 @@ const styles = StyleSheet.create({
       ecoscan: 'AA',
       ecosnap: 'Station',
     };
+    
+    const returnRoleRow = () => {
+      const org = orgs.filter((org) => org.orgCode === orgCode)[0];
+      console.log(org)
+      if (userEmail === getOrgAtribute('owner')) {
+        return 535
+      }
+      if (getOrgAtribute('role') === 1) {
+        return 487
+      }
+      if (getOrgAtribute('role') === 2) {
+        return 598
+      }
+    }
 
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   
@@ -541,7 +555,7 @@ const styles = StyleSheet.create({
         <View
           style={{
             ...gridArea(844, 9, [
-            !leaving && !deleting && !transfering ? (userEmail === getOrgAtribute('owner') ? 598 : 547) : 844,
+            !leaving && !deleting && !transfering ? returnRoleRow() : 844,
               0,
               844,
               9,

@@ -273,6 +273,7 @@ const styles = StyleSheet.create({
     });
     const newUserList = await userListData.json();
     console.log('LIST', newUserList);
+    setAssignedUsers(org.assignedUsers[selectedApp]);
     setUserList(newUserList);
     setOrg(org);
     getOrgFolders(orgCode);
@@ -296,7 +297,7 @@ const styles = StyleSheet.create({
     } else {
       setAssignedUsers(null);
     }
-  }, [selectedApp]);
+  }, [selectedApp, JSON.stringify(org.assignedUsers)]);
 
 
 
@@ -329,7 +330,7 @@ const styles = StyleSheet.create({
         //   return ({...newAssigned})
         // })
         console.log(user.userEmail);
-        await checkOrg(setLogo, user.email, setOrgCode, setOrgs, setHasRequest);
+        await checkOrg(setLogo, user.email, setOrgCode, setOrgs, setHasRequest, false, orgCode);
         // setPopupMsgState({ message: `Success: Removed license from ${user.name}`, success: true });
         // setClearPopupState(true);
       } else {
@@ -359,7 +360,7 @@ const styles = StyleSheet.create({
         //   [user.userEmail]: true
         // }))
         console.log(user);
-        await checkOrg(setLogo, user.email, setOrgCode, setOrgs, setHasRequest);
+        await checkOrg(setLogo, user.email, setOrgCode, setOrgs, setHasRequest, false, orgCode);
         // setPopupMsgState({ message: `Success: Assigned license to ${user.name}`, success: true });
         // setClearPopupState(true);
       } else {
@@ -495,7 +496,7 @@ const styles = StyleSheet.create({
             </TouchableOpacity>
           </View>
           <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
-            <TouchableOpacity
+            {org.owner === userEmail && <TouchableOpacity
               onPress={() => {
                 setShowStripe(true);
                 setShowMainNav(false);
@@ -505,7 +506,7 @@ const styles = StyleSheet.create({
                 <EcoBuyLicense />
                 <Text style={{ ...styles.subText, marginLeft: 16 }}>Buy Licenses</Text>
               </View>
-            </TouchableOpacity>
+            </TouchableOpacity>}
             {/* <TouchableOpacity>
               <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: deviceWidth * .44, height: deviceHeight * .05 }}>
                 <EcoUpdatePay />
@@ -517,7 +518,7 @@ const styles = StyleSheet.create({
                         <Button title="Update Payment" style={{width: "50%"}} /> */}
           </View>
           <View
-            style={{ ...gridArea(844, 9, [200, 0, 371, 9]), flexDirection: 'row', justifyContent: 'space-between' }}
+            style={[{ ...gridArea(844, 9, [200, 0, 371, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.owner !== userEmail || org.role >= 1) && {pointerEvents: 'none',  ...gridArea(844, 9, [100, 0, 271, 9])}]}
           >
             <OrgAppItem
               locked={org.licenses.total.ecoScan === 0}
@@ -547,7 +548,7 @@ const styles = StyleSheet.create({
             />
           </View>
           <View
-            style={{ ...gridArea(844, 9, [415, 0, 566, 9]), flexDirection: 'row', justifyContent: 'space-between' }}
+            style={[{ ...gridArea(844, 9, [415, 0, 566, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.owner !== userEmail || org.role >= 1) && {pointerEvents: 'none', ...gridArea(844, 9, [315, 0, 466, 9])}]}
           >
             <OrgAppItem
               locked={org.licenses.total.ecoDocs === 0}

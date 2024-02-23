@@ -535,10 +535,9 @@ const Settings = () => {
     await handleLogout();
   };
 
-  const handleOrgSwitch = async (org) => {
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, org.orgCode);
+  const handleOrgSwitch = async (orgCode) => {
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
     // setOrgCode(org.orgCode);
-    if (org.logo) setLogo(org.logo);
   };
 
   const renderSetting = () => {
@@ -2047,7 +2046,7 @@ const Settings = () => {
           toggler={setShowOrgPicker}
           set={handleOrgSwitch}
           items={orgs.map((org, idx) => {
-            return { label: org.orgName, value: org };
+            return { label: org.orgName, value: org.orgCode };
           })}
         />
       : null}
