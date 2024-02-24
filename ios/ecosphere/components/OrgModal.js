@@ -37,6 +37,7 @@ import {
   import EcoRequestTransfer from '../assets/icons/EcoRequestTransfer.svg';
   import EcoTransferOwnership from '../assets/icons/EcoTransferOwnership.svg';
   import EcoLeaveOrg from '../assets/icons/EcoLeaveOrg.svg';
+  import EcoMembersList from '../assets/icons/EcoMembersList.svg';
   import EcoError from '../assets/icons/EcoError.svg';
   import Config from '../../Config';
   import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -684,7 +685,7 @@ const styles = StyleSheet.create({
                       Owner email: {getOrgAtribute("owner")}
                     </Text>
                   </View>
-                  <Pressable
+                  {userEmail == getOrgAtribute('owner') && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => setInviting(true)}
                   >
@@ -692,19 +693,27 @@ const styles = StyleSheet.create({
                       <EcoInvite />
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Invite</Text>
+                  </Pressable>}
+                  <Pressable
+                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                    onPress={() => setInviting(true)}
+                  >
+                    <View style={{ width: 40 }}>
+                      <EcoMembersList />
+                    </View>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Members List</Text>
                   </Pressable>
-                  {userEmail !== getOrgAtribute('owner') && <Pressable
+                  {userEmail == getOrgAtribute('owner') && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => {
-                      setTransfering(true);
+                      // setTransfering(true);
                     }}
                   >
                     <View style={{ width: 40 }}>
-                      
                       <EcoRequestTransfer />
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>
-                      Request Transfer
+                      Request Ownership
                     </Text>
                   </Pressable>}
                   {app === 'ecosphere' ?
