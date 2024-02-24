@@ -35,6 +35,10 @@ export function ContextProvider({ children }) {
   const [inviteOrgCode, setInviteOrgCode] = useState(null);
   const [inviteOrgName, setInviteOrgName] = useState("");
   const [orgJoined, setOrgJoined] = useState(false);
+  const [orgCode, setOrgCode] = useState('');
+  const [orgName, setOrgName] = useState('');
+  const [orgTier, setOrgTier] = useState(0);
+  const [orgs, setOrgs] = useState([]);
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -87,7 +91,7 @@ export function ContextProvider({ children }) {
 
   useEffect(() => {
     async function handleDeepLink(event) {
-      if (!authState) return;
+      if (!authState || !orgs.length || orgs.some(org => org.orgCode === orgCode)) return;
       let { path, queryParams } = Linking.parse(event.url);
       // path: the path of the url
       // queryParams: an object containing the query parameters
@@ -112,7 +116,7 @@ export function ContextProvider({ children }) {
     return () => {
       unsubscribe.remove()
     };
-  }, [authState]);
+  }, [authState, JSON.stringify()]);
 
 
   const getRowFromPixels = (pixels) => {
@@ -150,6 +154,14 @@ export function ContextProvider({ children }) {
         inviteOrgCode,
         inviteOrgName,
         orgJoined,
+        orgCode,
+        orgName,
+        orgTier,
+        orgs,
+        setOrgs,
+        setOrgTier,
+        setOrgName,
+        setOrgCode,
         setOrgJoined,
         setInviteOrgCode,
         setInviteOrgName,

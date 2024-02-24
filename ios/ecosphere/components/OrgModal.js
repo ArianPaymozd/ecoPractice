@@ -25,6 +25,7 @@ import {
   import { gridArea } from '../../layoutHelpers';
   import { useEffect, useState } from 'react';
   import { useUniversalState } from '../../Context';
+  import Fuse from 'fuse.js';
   
   import EcoCloseX from '../assets/icons/EcoCloseX.svg';
   import EcoStarOpen from '../assets/icons/EcoStarOpen.svg';
@@ -38,8 +39,12 @@ import {
   import EcoTransferOwnership from '../assets/icons/EcoTransferOwnership.svg';
   import EcoLeaveOrg from '../assets/icons/EcoLeaveOrg.svg';
   import EcoError from '../assets/icons/EcoError.svg';
+  import EcoBack from '../assets/icons/EcoBack.svg';
+  import EcoSearch from '../assets/icons/EcoSearch.svg';
+  import EcoClearAll from '../../assets/EcoClearAll.svg';
   import Config from '../../Config';
   import AsyncStorage from '@react-native-async-storage/async-storage';
+import center from '@turf/center';
   
   const OrgModal = ({ toggler, app = "ecosphere" }) => {
     const {
@@ -73,11 +78,33 @@ import {
     const [leaving, setLeaving] = useState(false);
     const [inviting, setInviting] = useState(false);
     const [transfering, setTransfering] = useState(false);
+    const [showMembers, setShowMembers] = useState(true);
     const [deleting, setDeleting] = useState(false);
     const [newName, setNewName] = useState('');
     const [inviteRecipient, setInviteRecipient] = useState('');
     const [orgInviteErrMsg, setOrgInviteErrMsg] = useState('');
+    const [searchFocusState, setSearchFocusState] = useState(false);
+    const [filteredUsers, setFilteredUsers] = useState([]);
+    const [users, setUsers] = useState([]);
+    const [userSearch, setUserSearch] = useState('');
     const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
+    const fuseOptions = {
+      // isCaseSensitive: false,
+      // includeScore: false,
+      // shouldSort: true,
+      // includeMatches: false,
+      // findAllMatches: false,
+      // minMatchCharLength: 1,
+      // location: 0,
+      // threshold: 0.6,
+      // distance: 100,
+      // useExtendedSearch: false,
+      // ignoreLocation: false,
+      // ignoreFieldNorm: false,
+      // fieldNormWeight: 1,
+      keys: ['email', 'name'],
+    };
+  
 
 
 const styles = StyleSheet.create({
@@ -278,22 +305,54 @@ const styles = StyleSheet.create({
     useEffect(() => {
       getOrgFolders(orgCode);
     }, []);
+
+    const getOrgAtribute = (atribute) => {
+      const org = orgs.filter((org) => org.orgCode === orgCode)[0];
+      return org ? org[atribute] : '';
+    };
+  
+
+    const fuseProject = new Fuse(
+      users,
+      fuseOptions
+    );
+  
+    const handleUserSearch = (name) => {
+      if (name.length === 0) {
+        setFilteredUsers(users);
+        setUserSearch(name);
+        return
+      }
+      const result = fuseProject.search(name);
+      const newFiltered = [];
+      for (const item of result) {
+        newFiltered.push(item.item);
+      }
+      setFilteredUsers(newFiltered);
+      setUserSearch(name);
+    };
+
+    const setMemberNames = async () => {
+      const userListData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/get-names`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          userList: getOrgAtribute("userList"),
+        }),
+      });
+      const userList = await userListData.json();
+      setUsers(userList)
+      fuseProject.setCollection(userList)
+      setFilteredUsers(userList)
+      console.log(userList)
+    }
   
     useEffect(() => {
-      switch (app) {
-        case 'ecosphere':
-          const newSelected = projects.filter((proj) => proj.projectID === modalProjectID)[0];
-          // console.log(newSelected)
-          setSelected(projects.filter((proj) => proj.projectID === modalProjectID)[0]);
-          break;
-        case 'ecoscan':
-          setSelected(projectAAs.filter((aa) => aa.aaID === modalProjectID)[0]);
-          break;
-        case 'ecosnap':
-          setSelected(projectStations.filter((station) => station.stationID === modalProjectID)[0]);
-          break;
-      }
-    }, [modalProjectID, JSON.stringify(projects)]);
+      setMemberNames()
+    }, [orgCode, JSON.stringify(orgs)]);
   
     const handleCloseModal = () => {
       setIsModalVisible(false);
@@ -377,7 +436,7 @@ const styles = StyleSheet.create({
   
     const handleSelectedProject = async (modalProjectID) => {
       setProjectID(modalProjectID);
-      await getProjectAAs(modalProjectID);
+      // await getProjectAAs(modalProjectID);
       await getProjectStations(modalProjectID);
       // await getProjectDocs(projectID)
       handleCloseModal();
@@ -503,11 +562,6 @@ const styles = StyleSheet.create({
       handleCloseModal();
     };
   
-    const getOrgAtribute = (atribute) => {
-      const org = orgs.filter((org) => org.orgCode === orgCode)[0];
-      return org ? org[atribute] : '';
-    };
-  
     const getSubtitle = () => {
       if (app === 'ecosphere') {
         return selected.projectNumber;
@@ -545,6 +599,78 @@ const styles = StyleSheet.create({
     }
 
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    const renderMemberList = () => {
+      const memberList = (
+        <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: "#1e1e1e", zIndex: 99999999999}}>
+          <View style={{flexDirection: 'row', marginTop: getResponsiveHeight(90)}}>
+            <TouchableOpacity onPress={() => setShowMembers(false)} style={{width: getResponsiveWidth(39), marginRight: getResponsiveWidth(4), justifyContent: 'center', alignItems: 'center'}}>
+              <EcoBack height={getResponsiveHeight(14)}/>
+            </TouchableOpacity>
+            <Text style={{fontSize: getResponsiveHeight(22), fontFamily: 'Poppins-SemiBold', color: '#F1F1F1'}}>Member List</Text>
+          </View>
+          <View
+            style={{
+              marginTop: getResponsiveHeight(32),
+              marginLeft: getResponsiveWidth(16),
+              width: deviceWidth * .92,
+              ...styles.searchBarView,
+              borderColor: searchFocusState ? '#3886C7' : '#696969',
+              flexDirection: 'row',
+              alignItems: 'center',
+            }}
+          >
+            <Pressable
+              onPress={() => {
+              }}
+              style={{ ...styles.searchButtonPadding }}
+            >
+              <EcoSearch />
+            </Pressable>
+            <TextInput
+              onBlur={() => setSearchFocusState(false)}
+              onFocus={() => setSearchFocusState(true)}
+              placeholder='Search'
+              placeholderTextColor={styles.searchBarPlaceholderText.color}
+              placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
+              style={{ ...styles.searchBar, ...styles.searchBarInputText }}
+              value={userSearch}
+              onChangeText={handleUserSearch}
+            />
+            {userSearch.length ? <Pressable
+              onPress={() => {
+                handleUserSearch('');
+              }}
+              style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
+            >
+              <EcoClearAll />
+            </Pressable> : null}
+          </View>
+          <View style={{marginTop: getResponsiveHeight(40)}}>
+            <Text style={{fontSize: getResponsiveHeight(12), color: '#CCCCCC', paddingHorizontal: getResponsiveWidth(16)}}>
+              MEMBERS - {getOrgAtribute('userList').length}
+            </Text>
+            <ScrollView style={{marginTop: getResponsiveHeight(12), height: getResponsiveHeight(550)}}>
+              <Pressable>
+                {filteredUsers.map((user, i) => {
+                  return (
+                    <View style={{paddingVertical: getResponsiveHeight(16), borderTopWidth: 1, borderColor: '#CCCCCC', paddingHorizontal: getResponsiveWidth(16)}}>
+                      <Text style={{fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{user.name}</Text>
+                      <Text style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{user.email}</Text>
+                    </View>
+                  )
+                })}
+              </Pressable>
+            </ScrollView>
+          </View>
+        </View>
+      )
+      if (getOrgAtribute('owner') === userEmail) {
+        return memberList
+      } else {
+        return memberList
+      }
+    }
   
     return (
       <KeyboardAvoidingView
@@ -945,6 +1071,7 @@ const styles = StyleSheet.create({
                 </TouchableOpacity>
               </View>
             </View> : null}
+        {showMembers && renderMemberList()}
       </KeyboardAvoidingView>
     );
   };

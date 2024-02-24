@@ -69,7 +69,7 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
     setBuffering(true);
     setProjectID(projectID);
     setProjectClient(projObj.projectClient);
-    await getProjectAAs(projectID);
+    // await getProjectAAs(projectID);
     await getProjectStations(projectID);
     setBuffering(false);
     // await getProjectDocs(projectID)

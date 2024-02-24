@@ -28,11 +28,11 @@ const DistributeLicenses = ({ ecosphere }) => {
     } catch (error) {
       console.log(error);
     }
-    try {
-      await getProjectAAs(projectID);
-    } catch (error) {
-      console.log(error);
-    }
+    // try {
+    //   await getProjectAAs(projectID);
+    // } catch (error) {
+    //   console.log(error);
+    // }
     try {
       await getProjectDocs(projectID);
     } catch (error) {

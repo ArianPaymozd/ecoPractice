@@ -54,7 +54,7 @@ const OrgSettings = () => {
   const [newOrgName, setNewOrgName] = useState('');
   const [org, setOrg] = useState(orgs.filter((org) => org.orgCode === orgCode)[0]);
   const [filteredUsers, setFilteredUsers] = useState([]);
-  const [userList, setUserList] = useState(null);
+  const [userList, setUserList] = useState([]);
   const [assignedUsers, setAssignedUsers] = useState(null);
   const [searchFocusState, setSearchFocusState] = useState(false);
   const [userSearch, setUserSearch] = useState('');
@@ -224,17 +224,21 @@ const styles = StyleSheet.create({
     // ignoreLocation: false,
     // ignoreFieldNorm: false,
     // fieldNormWeight: 1,
-    keys: ['user'],
+    keys: ['email', 'name'],
   };
 
   const fuseProject = new Fuse(
-    org.userList.map((userEmail) => {
-      return { user: userEmail };
-    }),
+    userList,
     fuseOptions
   );
 
+  
   const handleUserSearch = (name) => {
+    if (name.length === 0) {
+      setFilteredUsers(userList);
+      setUserSearch(name);
+      return
+    }
     const result = fuseProject.search(name);
     const newFiltered = [];
     for (const item of result) {
@@ -243,6 +247,7 @@ const styles = StyleSheet.create({
     setFilteredUsers(newFiltered);
     setUserSearch(name);
   };
+
   useEffect(() => {
     const items = orgs.map((org) => {
       return { label: org.orgName, value: org.orgCode };
@@ -275,6 +280,8 @@ const styles = StyleSheet.create({
     console.log('LIST', newUserList);
     setAssignedUsers(org.assignedUsers[selectedApp]);
     setUserList(newUserList);
+    setFilteredUsers(newUserList);
+    fuseProject.setCollection(newUserList);
     setOrg(org);
     getOrgFolders(orgCode);
     if (org.transferRequests.length) {
@@ -572,7 +579,7 @@ const styles = StyleSheet.create({
   const appColors = {ecoScan: '#a9c7e1', ecoSnap: '#bface4', ecoDocs: '#dcc38c'};
 
   const licensePage = (
-    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e', zIndex: 100 }}>
       <View
         style={{
           ...gridArea(844, 9, [76, 1, 118, 8]),
@@ -693,8 +700,9 @@ const styles = StyleSheet.create({
           left: deviceWidth * 0.04,
         }}
       >
-        {userList &&
-          userList.map((user, idx) => {
+        <Pressable>
+        {
+          filteredUsers.map((user, idx) => {
             return (
               <Pressable onPress={() => handleCheckUser(user)}>
                 <View
@@ -711,6 +719,7 @@ const styles = StyleSheet.create({
                     // height: getPixelsFromRow(51),
                     paddingVertical: 15,
                     paddingHorizontal: 18,
+                    marginTop: getResponsiveHeight(16),
                   }}
                 >
                   <Text style={{ ...styles.userNameText }}>{user.name}</Text>
@@ -742,6 +751,7 @@ const styles = StyleSheet.create({
               </Pressable>
             );
           })}
+        </Pressable>
       </ScrollView>
       {canceledSub || cancelingSub ?
         <View
@@ -917,6 +927,7 @@ const styles = StyleSheet.create({
   }
 
   return (
+    <>
     <KeyboardAvoidingView
     behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{
@@ -925,7 +936,7 @@ const styles = StyleSheet.create({
         zIndex: 2,
       }}
     >
-      {showLicensePage ? licensePage : mainPage}
+      {mainPage}
       {showNewOrg ? <Pressable onPress={() => {setShowMainNav(true); setShowNewOrg(false)}} style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)', zIndex: 10 }}></Pressable> : null}
       {showModal ? <OrgModal toggler={setShowModal} /> : null}
       {showStripe ?
@@ -1008,6 +1019,8 @@ const styles = StyleSheet.create({
         />
       )}
     </KeyboardAvoidingView>
+    {showLicensePage ? licensePage : null}
+    </>
   );
 };
 
