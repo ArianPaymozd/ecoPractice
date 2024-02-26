@@ -16,7 +16,7 @@ import * as Device from 'expo-device';
 
 const LoadingScreen = (props) => {
   const { setPageState, setOrgCode, setOrgs, accountDisabled, setHasRequest, setAccountDisabled } = useGlobalState();
-  const { setUserEmail, userEmail, setFirstName, setLastName, setAuthState, setProfilePicture, setLogo } =
+  const { setShowJoinOrg, setInviteOrgCode, setInviteOrgName, setUserEmail, userEmail, setFirstName, setLastName, setAuthState, setProfilePicture, setLogo } =
     useUniversalState();
 
   const getToken = async () => {
@@ -52,17 +52,19 @@ const LoadingScreen = (props) => {
         if (matchToken.user.profilePicture) setProfilePicture(matchToken.user.profilePicture);
 
         async function handleDeepLink(event) {
-          console.log(event)
           let { path, queryParams } = Linking.parse(event.url);
           // path: the path of the url
           // queryParams: an object containing the query parameters
           console.log(`Linked to app with path: ${path} and data: ${JSON.stringify(queryParams)}`);
+          const { o, oN, u } = queryParams
+          console.log(o, oN, u, userEmail)
+          if (u !== userEmail) return;
+          setInviteOrgName(oN)
+          setInviteOrgCode(o)
+          setShowJoinOrg(true);
         }
-
-        // Handle deep link if app was closed
-        Linking.getInitialURL().then((url) => {
-          if (url) handleDeepLink({ url });
-        });
+    
+    
         setUserEmail(matchToken.userEmail);
         setFirstName(matchToken.user.firstName);
         setLastName(matchToken.user.lastName);
@@ -76,6 +78,9 @@ const LoadingScreen = (props) => {
           true
         );
         setAuthState(true);
+        Linking.getInitialURL().then((url) => {
+          if (url) handleDeepLink({ url });
+        });
         setTimeout(() => {
           if (!hasOrg) {
             setPageState(2);

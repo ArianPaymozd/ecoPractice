@@ -104,7 +104,7 @@ const Modal = ({ app = 'ecosphere' }) => {
 
   const handleSelectedProject = async (modalProjectID) => {
     setProjectID(modalProjectID);
-    await getProjectAAs(modalProjectID);
+    // await getProjectAAs(modalProjectID);
     await getProjectStations(modalProjectID);
     // await getProjectDocs(projectID)
     handleCloseModal();

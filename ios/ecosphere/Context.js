@@ -10,16 +10,12 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
-  const { setProjectName, projectID, orgJoined, setOrgJoined, setLogo, userEmail } = useUniversalState();
+  const { setProjectName, projectID, orgJoined, setOrgJoined, setLogo, userEmail, orgCode, orgName, orgTier, orgs, setOrgs, setOrgTier, setOrgName, setOrgCode, } = useUniversalState();
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [listView, setListView] = useState(true);
   const [authState, setAuthState] = useState('');
-  const [orgCode, setOrgCode] = useState('');
-  const [orgName, setOrgName] = useState('');
-  const [orgTier, setOrgTier] = useState(0);
-  const [orgs, setOrgs] = useState([]);
   const [projects, setProjects] = useState([]);
   const [filtered, setFiltered] = useState([]);
   const [assigned, setAssigned] = useState([]);

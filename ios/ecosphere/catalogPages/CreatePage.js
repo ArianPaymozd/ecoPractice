@@ -326,7 +326,7 @@ const styles = StyleSheet.create({
   const handleSelectedProject = async (projectID) => {
     setBuffering(true);
     setSelectedProjectID(projectID);
-    await getProjectAAs(projectID);
+    // await getProjectAAs(projectID);
     await getProjectStations(projectID);
     setBuffering(false);
     // await getProjectDocs(projectID)

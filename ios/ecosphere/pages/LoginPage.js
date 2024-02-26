@@ -29,7 +29,7 @@ const LoginPage = (props) => {
   const [hidePass, setHidePass] = useState(true);
   const { setOrgCode, setOrgs, setPageState, hasRequest, accountDisabled, setHasRequest, setAccountDisabled } =
     useGlobalState();
-  const { userEmail, setUserEmail, setFirstName, setLastName, setAuthState, setBuffering, setProfilePicture, setLogo } =
+  const { setShowJoinOrg, setInviteOrgCode, setInviteOrgName, userEmail, setUserEmail, setFirstName, setLastName, setAuthState, setBuffering, setProfilePicture, setLogo } =
     useUniversalState();
 
   const handleLogin = async () => {
@@ -70,17 +70,20 @@ const LoginPage = (props) => {
         setFirstName(authData.user.firstName);
         setLastName(authData.user.lastName);
         async function handleDeepLink(event) {
-          console.log(event)
           let { path, queryParams } = Linking.parse(event.url);
           // path: the path of the url
           // queryParams: an object containing the query parameters
           console.log(`Linked to app with path: ${path} and data: ${JSON.stringify(queryParams)}`);
+          const { o, oN, u } = queryParams
+          console.log(o, oN, u, userEmail)
+          if (u !== userEmail) return;
+          setInviteOrgName(oN)
+          setInviteOrgCode(o)
+          setShowJoinOrg(true);
         }
-
+    
+    
         // Handle deep link if app was closed
-        Linking.getInitialURL().then((url) => {
-          if (url) handleDeepLink({ url });
-        });
         const { hasOrg, hasRequest } = await checkOrg(
           setLogo,
           authData.user.userEmail,
@@ -91,6 +94,9 @@ const LoginPage = (props) => {
         );
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
         setAuthState(authData.auth);
+        Linking.getInitialURL().then((url) => {
+          if (url) handleDeepLink({ url });
+        });
         if (hasRequest) {
           setBuffering(false);
           return;

@@ -19,7 +19,7 @@ import * as ImagePicker from 'expo-image-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { editLogo, editProfilePicture } from '../helpers/awsHelpers';
 import { useUniversalState } from '../../Context';
-import { checkToken } from '../helpers/fetchHelpers';
+import { checkOrg, checkToken } from '../helpers/fetchHelpers';
 
 import EcoUserProfileEdit from '../assets/icons/EcoUserProfileEdit.svg';
 import EcoUPArrow from '../assets/icons/EcoUPArrow.svg';
@@ -35,6 +35,7 @@ import EcoEyeOpen from '../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../assets/icons/EcoEyeClosed.svg';
 import EcoError from '../assets/icons/EcoError.svg';
 import EcoWarning from '../assets/icons/EcoWarning.svg';
+import EcoSnapDropDownArrow from '../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 
 import Picker from '../../Picker';
 import Config from '../../Config';
@@ -73,6 +74,40 @@ const Settings = () => {
     getResponsiveHeight,
     getResponsiveWidth,
   } = useUniversalState();
+
+
+  const [selectedSetting, setSelectedSetting] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [passwordMessage, setPasswordMessage] = useState('');
+  const [passwordError, setPasswordError] = useState(false);
+  const [deleteError, setDeleteError] = useState(false);
+  const [deleteErrorMessage, setDeleteErrorMessage] = useState('');
+  const [hideOldPass, setHideOldPass] = useState(true);
+  const [hideNewPass, setHideNewPass] = useState(true);
+  const [profileSuccess, setProfileSuccess] = useState('');
+  const [hideConfirmPass, setHideConfirmPass] = useState(true);
+  const [newFirstName, setNewFirstName] = useState('');
+  const [newLastName, setNewLastName] = useState('');
+  const [newProfilePicture, setNewProfilePicture] = useState(null);
+  const [newLogo, setNewLogo] = useState(null);
+  const [showOrgPicker, setShowOrgPicker] = useState(false);
+  const [changeNameError, setChangeNameError] = useState(false);
+  const [issueSelectedApp, setIssueSelectedApp] = useState('');
+  const [issueCategory, setIssueCategory] = useState('');
+  const [issueMessage, setIssueMessage] = useState('');
+  const [issueSubject, setIssueSubject] = useState('');
+  const [supportError, setSupportError] = useState(false);
+  const [appSelectionError, setAppSelectionError] = useState(false);
+  const [categoryError, setCategoryError] = useState(false);
+  const [messageError, setMessageError] = useState(false);
+  const [showAppDropdown, setShowAppDropdown] = useState(false);
+  const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
+  const [changeNameErrorMessage, setchangeNameErrorMessage] = useState('');
+  const [disablePassErrMsgState, setDisablePassErrMsgState] = useState('');
+  const [oldPassword, setOldPassword] = useState('');
+
 
   const styles = StyleSheet.create({
     header: {
@@ -213,6 +248,17 @@ const Settings = () => {
       flexDirection: 'row',
       alignItems: 'center',
     },
+
+
+    supportInputLine: {
+      borderWidth: 1,
+      borderRadius: 9,
+      height: getResponsiveHeight(51),
+      paddingHorizontal: getResponsiveWidth(20),
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between'
+    },
   
     inputQuestion: {
       fontFamily: 'Poppins-Medium',
@@ -277,28 +323,6 @@ const Settings = () => {
       paddingVertical: getResponsiveHeight(14),
     },
   });
-
-  const [selectedSetting, setSelectedSetting] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [passwordMessage, setPasswordMessage] = useState('');
-  const [passwordError, setPasswordError] = useState(false);
-  const [deleteError, setDeleteError] = useState(false);
-  const [deleteErrorMessage, setDeleteErrorMessage] = useState('');
-  const [hideOldPass, setHideOldPass] = useState(true);
-  const [hideNewPass, setHideNewPass] = useState(true);
-  const [profileSuccess, setProfileSuccess] = useState('');
-  const [hideConfirmPass, setHideConfirmPass] = useState(true);
-  const [newFirstName, setNewFirstName] = useState('');
-  const [newLastName, setNewLastName] = useState('');
-  const [newProfilePicture, setNewProfilePicture] = useState(null);
-  const [newLogo, setNewLogo] = useState(null);
-  const [showOrgPicker, setShowOrgPicker] = useState(false);
-  const [changeNameError, setChangeNameError] = useState(false);
-  const [changeNameErrorMessage, setchangeNameErrorMessage] = useState('');
-  const [disablePassErrMsgState, setDisablePassErrMsgState] = useState('');
-  const [oldPassword, setOldPassword] = useState('');
 
   useEffect(() => {
     setNewFirstName(firstName);
@@ -539,6 +563,20 @@ const Settings = () => {
     await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
     // setOrgCode(org.orgCode);
   };
+
+  const issueCategories = () => {
+    if (issueSelectedApp === 'ecoSphere') {
+      return [{ label: 'Bug Issue', value: 'bug' }, { label: 'General Quaestion', value: 'question' }, { label: 'License Issue', value: 'license' }, { label: 'Organization Issue', value: 'org' }, { label: 'Payment Issue', value: 'payment' }, { label: 'Other', value: 'other' }];
+    } else if (issueSelectedApp === 'ecoSnap') {
+      return [{ label: 'Bug Issue', value: 'bug' }, { label: 'General Quaestion', value: 'question' }, { label: 'Export Issue', value: 'export' }, { label: 'Upload Issue', value: 'upload' }, { label: 'Other', value: 'other' }];
+    } else {
+      return []
+    }
+  }
+
+  const getCategoryName = () => {
+    return issueCategories().filter((category) => category.value === issueCategory)[0].label;
+  }
 
   const renderSetting = () => {
     switch (selectedSetting) {
@@ -792,6 +830,157 @@ const Settings = () => {
             </View>
           </View>
         );
+        case 'support':
+          return (
+            <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), ...styles.slideUp, marginTop: 56 }}>
+              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
+                  <View style={{ width: 29 }}>
+                    <TouchableOpacity
+                      onPress={() => {
+                        setSelectedSetting('');
+                        setIssueCategory('');
+                        setIssueMessage('');
+                        setIssueSelectedApp('');
+                        setIssueSubject('');
+                        setSupportError(false);
+                        setAppSelectionError(false);
+                        setCategoryError(false);
+                        setMessageError(false);
+                      }}
+                    >
+                      <EcoBack />
+                    </TouchableOpacity>
+                  </View>
+                  <Text style={{ ...styles.header }}>Support</Text>
+                </View>
+                <View style={{ marginTop: getResponsiveHeight(40) }}>
+                  <Text style={{ ...styles.inputQuestion }}>Subject *</Text>
+                </View>
+                <View
+                  style={{ marginTop: 20, ...styles.supportInputLine, borderColor: supportError ? '#CF6679' : '#CCCCCC', }}
+                >
+                  <TextInput
+                    placeholder='Subject Title'
+                    value={issueSubject}
+                    onChangeText={setIssueSubject}
+                    style={{ ...styles.inputText, flex: 1 }}
+                    placeholderTextColor={'#CCCCCC'}
+                    placeholderStyle={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14)}}
+                  />
+                </View>
+                <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+                  {supportError ?
+                    <>
+                      <Text style={{ ...styles.errorText, marginLeft: 8 }}>
+                        Please enter a subject.
+                      </Text>
+                    </>
+                  : null}
+                </View>
+                <View style={{ marginTop: getResponsiveHeight(25) }}>
+                  <Text style={{ ...styles.inputQuestion }}>Which app did your issue occur in *</Text>
+                </View>
+                <TouchableOpacity
+                  onPress={() => setShowAppDropdown(true)}
+                  style={{
+                    marginTop: 20,
+                    ...styles.supportInputLine,
+                    borderColor: appSelectionError ? '#CF6679' : '#CCCCCC', 
+                  }}
+                >
+                  <Text style={{fontFamily: 'Poppins-Regular', color: '#CCCCCC', fontSize: getResponsiveHeight(14)}}>{issueSelectedApp.length ? issueSelectedApp : 'App Name'}</Text>
+                    <EcoSnapDropDownArrow />
+                </TouchableOpacity>
+                <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+                  {appSelectionError ?
+                    <>
+                      <Text style={{ ...styles.errorText, marginLeft: 8 }}>Please select an app</Text>
+                    </>
+                  : null}
+                </View>
+                {issueSelectedApp.length ? <><View style={{ marginTop: getResponsiveHeight(25) }}>
+                  <Text style={{ ...styles.inputQuestion }}>Category *</Text>
+                </View>
+                <TouchableOpacity
+                  onPress={() => setShowCategoryDropdown(true)}
+                  style={{
+                    marginTop: 20,
+                    ...styles.supportInputLine,
+                    borderColor: categoryError ? '#CF6679' : '#CCCCCC', 
+                  }}
+                >
+                  <Text style={{fontFamily: 'Poppins-Regular', color: '#CCCCCC', fontSize: getResponsiveHeight(14)}}>{issueCategory.length ? getCategoryName() : 'Category Name'}</Text>
+                  <EcoSnapDropDownArrow />
+                </TouchableOpacity>
+                <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+                  {categoryError ?
+                    <>
+                      <EcoWarning />
+                      <Text style={{ ...styles.errorText, marginLeft: 8 }}>Please select a category</Text>
+                    </>
+                  : null}
+                </View></> : null}
+                <View style={{ marginTop: getResponsiveHeight(25) }}>
+                  <Text style={{ ...styles.inputQuestion }}>How can we help you today *</Text>
+                </View>
+                <View
+                  style={{
+                    marginTop: 20,
+                    ...styles.supportInputLine,
+                    borderColor: messageError ? '#CF6679' : '#CCCCCC', 
+                    paddingVertical: getResponsiveHeight(15),
+                    height: getResponsiveHeight(147),
+                  }}
+                >
+                  <TextInput
+                    multiline={true}
+                    numberOfLines={10}
+                    placeholder='Please describe your issue here'
+                    value={issueMessage}
+                    onChangeText={setIssueMessage}
+                    style={{ ...styles.inputText, flex: 1, textAlignVertical: 'top', height: '100%' }}
+                    placeholderTextColor={'#CCCCCC'}
+                    placeholderStyle={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14)}}
+                  />
+                </View>
+                <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+                  {messageError ?
+                    <>
+                      <EcoWarning />
+                      <Text style={{ ...styles.errorText, marginLeft: 8 }}>Please enter a message</Text>
+                    </>
+                  : null}
+                </View>
+                {/* <Button title="Save" onPress={() => handleUpdatePassword()} /> */}
+              </View>
+              
+              <View style={{ ...gridArea(844, 9, [720, 1, 844, 8]) }}>
+                <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+                  <TouchableOpacity
+                    disabled={!issueSelectedApp.length || !issueSubject.length || !issueMessage.length || !issueCategory.length}
+                    style={
+                      !issueSelectedApp.length || !issueSubject.length || !issueMessage.length || !issueCategory.length ?
+                        { ...styles.grayButton, alignItems: 'center', ...fullPageButtonDimentions, color: '#727272', width: getResponsiveWidth(358), borderRadius: 7 }
+                      : { ...styles.blueButton, alignItems: 'center', ...fullPageButtonDimentions, width: getResponsiveWidth(358), borderRadius: 7 }
+                    }
+                    onPress={() => {
+                      handleUpdatePassword();
+                    }}
+                  >
+                    <Text
+                      style={{
+                        ...styles.buttonText,
+                        color: !issueSelectedApp.length || !issueSubject.length || !issueMessage.length || !issueCategory.length ? '#727272' : '#F1F1F1',
+                      }}
+                    >
+                      Save
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
+          );
       case 'password':
         return (
           <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), ...styles.slideUp, marginTop: 56 }}>
@@ -1963,6 +2152,33 @@ const Settings = () => {
                 </TouchableOpacity>
               </View>
               <View style={{ marginTop: getResponsiveHeight(48) }}>
+                <Text style={{ ...styles.sectionHeader }}>SUPPORT</Text>
+                <TouchableOpacity onPress={() => setSelectedSetting('support')}>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      borderRadius: 8,
+                      backgroundColor: 'rgba(0,0,0,0.3)',
+                      paddingVertical: getResponsiveHeight(20),
+                      paddingHorizontal: getResponsiveWidth(24),
+                      top: 8,
+                    }}
+                  >
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                      <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
+                        <EcoUPDocs />
+                      </View>
+                      <Text style={{ ...styles.sectionText, marginLeft: 16 }}>Support/Help Desk</Text>
+                    </View>
+                    <View style={{ justifyContent: 'flex-end' }}>
+                      <EcoUPArrow />
+                    </View>
+                  </View>
+                </TouchableOpacity>
+              </View>
+              <View style={{ marginTop: getResponsiveHeight(48) }}>
                 <Text style={{ ...styles.sectionHeader }}>LEGAL</Text>
                 <TouchableOpacity onPress={() => setSelectedSetting('tos')}>
                   <View
@@ -2045,9 +2261,28 @@ const Settings = () => {
           name='Switch Organization'
           toggler={setShowOrgPicker}
           set={handleOrgSwitch}
+          selected={orgCode}
           items={orgs.map((org, idx) => {
             return { label: org.orgName, value: org.orgCode };
           })}
+        />
+      : null}
+      {showAppDropdown ?
+        <Picker
+          name='Select App'
+          toggler={setShowAppDropdown}
+          set={setIssueSelectedApp}
+          selected={issueSelectedApp}
+          items={[{ label: 'EcoSphere', value: 'ecoSphere' }, { label: 'EcoSnap', value: 'ecoSnap' }]}
+        />
+      : null}
+      {showCategoryDropdown ?
+        <Picker
+          name={`Category - ${issueSelectedApp}`}
+          toggler={setShowCategoryDropdown}
+          set={setIssueCategory}
+          selected={issueCategory}
+          items={issueCategories()}
         />
       : null}
     </>
