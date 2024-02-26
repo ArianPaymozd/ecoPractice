@@ -39,6 +39,11 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
     return time;
   }
 
+  const getOrgAtribute = (atribute) => {
+    const org = orgs.filter((org) => org.orgCode === orgCode)[0];
+    return org ? org[atribute] : '';
+  };
+
   const renderPrice = () => {
     let price = 0;
     const total = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[appName]
@@ -83,7 +88,8 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
 
   return (
     <>
-      {!locked ?
+    {getOrgAtribute('role') !== 2 ?
+      !locked ?
         <View>
           <TouchableOpacity onPress={() => onPress()}>
             <View
@@ -109,8 +115,29 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
               </View>
             </View>
           </TouchableOpacity>
-        </View>
-      : <LockedApp height={getResponsiveHeight(171)} app={appName} color={appColor} />}
+        </View> 
+        : <LockedApp height={getResponsiveHeight(171)} app={appName} color={appColor} />
+        : !locked ?
+              <View>
+              <TouchableOpacity onPress={() => onPress()}>
+                <View 
+                  style={{
+                    backgroundColor: appColor,
+                    borderRadius: 8,
+                    height: getResponsiveHeight(113),
+                    width: deviceWidth / 2 - 24,
+                    paddingHorizontal: 16,
+                    paddingVertical: getResponsiveHeight(16),
+                    justifyContent: 'space-between',
+                    flexDirection: 'column',
+                  }}
+                >
+                  <Text style={{ ...styles.appName }}>{appName}</Text>
+                  <Text style={{ ...styles.nextPayment, marginTop: getResponsiveHeight(4) }}>Valid thru: {timeConverter(nextPayment)}</Text>
+                </View>
+              </TouchableOpacity>
+            </View> 
+          :  <LockedApp height={getResponsiveHeight(113)} app={appName} color={appColor} />}
     </>
   );
 };

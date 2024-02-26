@@ -495,6 +495,9 @@ const styles = StyleSheet.create({
               </View>
             </TouchableOpacity>
           </View>
+
+        {org.role !== 2 ?
+
           <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
             {org.owner === userEmail && <TouchableOpacity
               onPress={() => {
@@ -502,10 +505,11 @@ const styles = StyleSheet.create({
                 setShowMainNav(false);
               }}
             >
-              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: deviceWidth * .92, height: deviceHeight * .05 }}>
-                <EcoBuyLicense />
-                <Text style={{ ...styles.subText, marginLeft: 16 }}>Buy Licenses</Text>
-              </View>
+              
+            <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: deviceWidth * .92, height: deviceHeight * .05 }}>
+              <EcoBuyLicense />
+              <Text style={{ ...styles.subText, marginLeft: 16 }}>Buy Licenses</Text>
+            </View>
             </TouchableOpacity>}
             {/* <TouchableOpacity>
               <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: deviceWidth * .44, height: deviceHeight * .05 }}>
@@ -516,9 +520,12 @@ const styles = StyleSheet.create({
 
             {/* <Button title="Buy Licenses" style={{width: "50%"}} onPress={() => setShowStripe(true)} />
                         <Button title="Update Payment" style={{width: "50%"}} /> */}
-          </View>
+          </View> : null}
+
+
+
           <View
-            style={[{ ...gridArea(844, 9, [200, 0, 371, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.owner !== userEmail || org.role >= 1) && {pointerEvents: 'none',  ...gridArea(844, 9, [100, 0, 271, 9])}]}
+            style={[{ ...gridArea(844, 9, [200, 0, 371, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.owner !== userEmail || org.role > 1) && {pointerEvents: 'none',  ...gridArea(844, 9, [116, 0, 229, 9])}]}
           >
             <OrgAppItem
               locked={org.licenses.total.ecoScan === 0}
@@ -548,7 +555,7 @@ const styles = StyleSheet.create({
             />
           </View>
           <View
-            style={[{ ...gridArea(844, 9, [415, 0, 566, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.owner !== userEmail || org.role >= 1) && {pointerEvents: 'none', ...gridArea(844, 9, [315, 0, 466, 9])}]}
+            style={[{ ...gridArea(844, 9, [415, 0, 566, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.owner !== userEmail || org.role > 1) && {pointerEvents: 'none', ...gridArea(844, 9, [270, 0, 383, 9])}]}
           >
             <OrgAppItem
               locked={org.licenses.total.ecoDocs === 0}
@@ -696,7 +703,7 @@ const styles = StyleSheet.create({
         {userList &&
           userList.map((user, idx) => {
             return (
-              <Pressable onPress={() => handleCheckUser(user)}>
+              <Pressable onPress={() => handleCheckUser(user)} style={{marginBottom: 16}}>
                 <View
                   key={idx}
                   style={{
