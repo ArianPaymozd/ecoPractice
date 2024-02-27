@@ -55,12 +55,12 @@ export default function GuidedCamera({
     }
   }
   const displayText = () => {
-    if (capturedImage.length >= 8) return 'All Done';
+    if (capturedImage.length >= 8) return "You're all set! Select Upload to finish.";
       const info = alignmentMap[capturedImage.length];
       const turnDirection = Math.abs(correctOrientation(Math.round(info.bearing - orientation))) > 180 ? 'right' : 'left';
       // console.log(correctOrientation(Math.round(info.bearing - orientation)))
       const degrees = turnDirection === 'left' ? Math.abs(Math.round(info.bearing - orientation)) : 360 - Math.abs(correctOrientation(Math.round(info.bearing - orientation)));
-      if (dir === info.value) return 'Take a picture';
+      if (dir === info.value) return 'Awesome work! Snap a photo!';
       return `Please turn ${degrees} degrees ${turnDirection} to face ${
         info.name
       }`;
