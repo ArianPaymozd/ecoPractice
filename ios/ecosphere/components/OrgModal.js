@@ -79,7 +79,7 @@ import center from '@turf/center';
     const [leaving, setLeaving] = useState(false);
     const [inviting, setInviting] = useState(false);
     const [transfering, setTransfering] = useState(false);
-    const [showMembers, setShowMembers] = useState(true);
+    const [showMembers, setShowMembers] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [newName, setNewName] = useState('');
     const [inviteRecipient, setInviteRecipient] = useState('');
@@ -808,7 +808,7 @@ const styles = StyleSheet.create({
                         maxWidth: 358,
                       }}
                     >
-                      Owner email: {getOrgAtribute("owner")}
+                      Owner: {users.length ? users.filter((user) => user.email === getOrgAtribute('owner'))[0].name : null}
                     </Text>
                   </View>
                   {userEmail == getOrgAtribute('owner') && <Pressable
@@ -822,7 +822,7 @@ const styles = StyleSheet.create({
                   </Pressable>}
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
-                    onPress={() => setInviting(true)}
+                    onPress={() => setShowMembers(true)}
                   >
                     <View style={{ width: 40 }}>
                       <EcoMembersList />

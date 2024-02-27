@@ -456,6 +456,8 @@ const Upload = () => {
           {
             text: 'No',
             onPress: () => {
+              clearPhotos();
+              setUploadState('manual');
               resolve(false);
             },
           },
