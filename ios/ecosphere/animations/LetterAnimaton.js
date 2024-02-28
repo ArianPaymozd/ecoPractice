@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import React from 'react';
 import Animated, {
   interpolateColor,
@@ -34,7 +34,9 @@ function useAnimatedPath({ toggle, delay, length }) {
   };
 }
 
-function Letter({ color, background, d, toggle, delay, fillDelay, loader, progress }) {
+function Letter({ color, background, d, toggle, delay, fillDelay, loader, progress, loop = false }) {
+  const toggleRef = useRef(null);
+  toggleRef.current = toggle;
   const properties = path.svgPathProperties(d);
   const length = properties.getTotalLength();
   const lengthVal = useSharedValue(length);
@@ -48,11 +50,21 @@ function Letter({ color, background, d, toggle, delay, fillDelay, loader, progre
         }, 500);
       }
     } else {
-      setTimeout(() => {
-        fillProgress.value = withSpring(1, { mass: 5, damping: 1000, stifness: 300 });
-      }, fillDelay);
+      if (loop) {
+        if (toggleRef.current) {
+          setTimeout(() => {
+            fillProgress.value = withSpring(1, { mass: 5, damping: 1000, stifness: 300 });
+          }, fillDelay);
+        } else {
+          fillProgress.value = withSpring(0, { mass: 5, damping: 1000, stifness: 300 });
+        }
+      } else {
+        setTimeout(() => {
+          fillProgress.value = withSpring(1, { mass: 5, damping: 1000, stifness: 300 });
+        }, fillDelay);
+      }
     }
-  }, []);
+  }, [toggle]);
 
   useEffect(() => {
     if (loader) {

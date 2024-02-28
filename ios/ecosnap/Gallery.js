@@ -31,6 +31,7 @@ import EcoSnapDropDownArrow from './assets/icons/EcoSnapDropDownArrow.svg';
 
 import Picker from '../Picker';
 import Config from '../Config';
+import ImageLoader from '../ImageLoader';
 // import { LinearGradient } from 'react-native-svg';
 
 const Gallery = () => {
@@ -95,6 +96,8 @@ const Gallery = () => {
       return { label: date, value: date };
     });
     setDateDropdown(info);
+    setDate1(dates[0]);
+    setDate2('')
   }, [JSON.stringify(curStation)]);
 
   useEffect(() => {
@@ -107,6 +110,12 @@ const Gallery = () => {
       console.log(measure.width);
     });
   }, []);
+
+  const handleStationPickerChange = (item) => {
+    setDate1('');
+    setDate2('');
+    setStationID(item)
+  }
 
   const startEditing = () => {
     setEditing(true);
@@ -241,7 +250,7 @@ const Gallery = () => {
         await handleSaveCaption(newCaption1, date1);
       }
       if (date2 && newCaption2 !== curStation.stationData[date2][dir].caption) {
-        await handleSaveCaption(newCaption2);
+        await handleSaveCaption(newCaption2, date2);
       }
       if (newStationName !== curStation.stationName) {
         await handleSaveName();
@@ -417,9 +426,9 @@ const Gallery = () => {
                 </TouchableOpacity>
                 {curStation !== undefined && Object.keys(curStation.stationData).length && date1 ?
                   <View>
-                    <Image
+                    <ImageLoader
                       style={{ height: 159, width: deviceWidth - 32, borderRadius: 7 }}
-                      source={{ uri: curStation.stationData[date1][dir].fileData }}
+                      img={curStation.stationData[date1][dir].fileData}
                     />
                     {curStation.stationData[date1][dir].caption ?
                       <Text style={{ ...styles.captionText, marginTop: 12 }}>{curStation.stationData[date1][dir].caption}</Text>
@@ -734,7 +743,7 @@ const Gallery = () => {
       {photoStationDropdown ?
         <Picker
           selected={stationID}
-          set={setStationID}
+          set={handleStationPickerChange}
           items={stationData.map((station) => {
             return { label: station.stationName, value: station.stationID };
           })}
