@@ -33,6 +33,7 @@ import EcoExportDelete from './assets/icons/EcoExportDelete.svg';
 
 import Pdf from 'react-native-pdf';
 import { LinearGradient } from 'expo-linear-gradient';
+import ImageLoader from '../ImageLoader';
 
 const Export = () => {
   const { images, stationData, setShowMainNav, setLeaving } = useGlobalState();
@@ -1255,6 +1256,9 @@ const Export = () => {
               {/* <Button title="Export" onPress={() => print()} />
               <Button title="Filter" onPress={() => {setShowFilter(true); setShowMainNav(false)}} /> */}
               <FlatList
+                initialNumToRender={3}
+                maxToRenderPerBatch={2}
+                onEndReachedThreshold={0.1}
                 data={
                   stationData.map((station, idx) => {
                     return filteredImages.map((image, imgIDX) => {
@@ -1284,9 +1288,9 @@ const Export = () => {
                             )        
                           ) ?
                             <Pressable onPress={() => handleCheck(image.date, image.dir, idx)}>
-                              <Image
+                              <ImageLoader
                                 style={{ height: 159, width: deviceWidth - 32, borderRadius: 7, marginBottom: 12 }}
-                                source={{ uri: image.image }}
+                                img={image.image}
                               />
                               <View
                                 style={{

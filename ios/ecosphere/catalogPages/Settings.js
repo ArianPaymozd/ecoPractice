@@ -385,6 +385,22 @@ const Settings = () => {
     setNewLogo(result.assets[0]);
   };
 
+  const handleSendSupportTicket = async () => {
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/support`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        subject: issueSubject,
+        app: issueSelectedApp,
+        category: issueCategory,
+        message: issueMessage,
+      }),
+    });
+  }
+
   const handleUpdatePassword = async () => {
     try {
       if (!newPassword.length) {
@@ -965,7 +981,7 @@ const Settings = () => {
                       : { ...styles.blueButton, alignItems: 'center', ...fullPageButtonDimentions, width: getResponsiveWidth(358), borderRadius: 7 }
                     }
                     onPress={() => {
-                      handleUpdatePassword();
+                      handleSendSupportTicket();
                     }}
                   >
                     <Text
