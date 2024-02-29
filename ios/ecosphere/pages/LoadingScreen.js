@@ -15,7 +15,7 @@ import { useUniversalState } from '../../Context';
 import * as Device from 'expo-device';
 
 const LoadingScreen = (props) => {
-  const { setPageState, setOrgCode, setOrgs, accountDisabled, setHasRequest, setAccountDisabled } = useGlobalState();
+  const { setPageState, setOrgCode, setOrgs, accountDisabled, setHasRequest, setAccountDisabled, orgCode } = useGlobalState();
   const { setShowJoinOrg, setInviteOrgCode, setInviteOrgName, setUserEmail, userEmail, setFirstName, setLastName, setAuthState, setProfilePicture, setLogo } =
     useUniversalState();
 
@@ -75,7 +75,8 @@ const LoadingScreen = (props) => {
           setOrgCode,
           setOrgs,
           setHasRequest,
-          true
+          true,
+          orgCode.length ? orgCode : null
         );
         setAuthState(true);
         Linking.getInitialURL().then((url) => {
