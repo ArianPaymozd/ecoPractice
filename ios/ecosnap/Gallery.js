@@ -122,7 +122,7 @@ const Gallery = () => {
     setNewStationName(curStation.stationName);
 
     if (Object.keys(curStation.stationData).length && date1 && date1.length && curStation.stationData[date1][dir]) {
-      setNewImage1(curStation.stationData[date1][dir].fileData);
+      setNewImage1({uri: curStation.stationData[date1][dir].fileData});
 
       if (curStation.stationData[date1][dir].caption !== undefined) {
         setNewCaption1(curStation.stationData[date1][dir].caption);
@@ -130,7 +130,7 @@ const Gallery = () => {
     }
 
     if (Object.keys(curStation.stationData).length && date2 && date2.length && curStation.stationData[date2][dir]) {
-      setNewImage2(curStation.stationData[date2][dir].fileData);
+      setNewImage2({uri: curStation.stationData[date2][dir].fileData});
 
       if (curStation.stationData[date2][dir].caption !== undefined) {
         setNewCaption2(curStation.stationData[date2][dir].caption);
@@ -267,7 +267,7 @@ const Gallery = () => {
 
   const handleCancelEdit = async () => {
     if (Object.keys(curStation.stationData).length && date1 && date1.length && curStation.stationData[date1][dir]) {
-      setNewImage1(curStation.stationData[date1][dir].fileData);
+      setNewImage1({uri: curStation.stationData[date1][dir].fileData});
 
       if (curStation.stationData[date1][dir].caption !== undefined) {
         setNewCaption1(curStation.stationData[date1][dir].caption);
@@ -275,7 +275,7 @@ const Gallery = () => {
     }
 
     if (Object.keys(curStation.stationData).length && date2 && date2.length && curStation.stationData[date2][dir]) {
-      setNewImage2(curStation.stationData[date2][dir].fileData);
+      setNewImage2({uri: curStation.stationData[date2][dir].fileData});
 
       if (curStation.stationData[date2][dir].caption !== undefined) {
         setNewCaption2(curStation.stationData[date2][dir].caption);
@@ -500,7 +500,7 @@ const Gallery = () => {
                   {newImage1 && newImage1 !== undefined ?
                     <ImageLoader
                       style={{ height: 159, width: deviceWidth - 32, borderRadius: 7 }}
-                      img={newImage1}
+                      img={newImage1.uri}
                     />
                   : <View
                       style={{
@@ -555,7 +555,7 @@ const Gallery = () => {
                   {newImage2 && newImage2 !== undefined ?
                     <ImageLoader
                       style={{ height: 159, width: deviceWidth - 32, borderRadius: 7 }}
-                      img={newImage2}
+                      img={newImage2.uri}
                     />
                   : <View
                       style={{
