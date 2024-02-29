@@ -582,9 +582,9 @@ const Settings = () => {
 
   const issueCategories = () => {
     if (issueSelectedApp === 'ecoSphere') {
-      return [{ label: 'Bug Issue', value: 'bug' }, { label: 'General Quaestion', value: 'question' }, { label: 'License Issue', value: 'license' }, { label: 'Organization Issue', value: 'org' }, { label: 'Payment Issue', value: 'payment' }, { label: 'Other', value: 'other' }];
+      return [{ label: 'Bug Issue', value: 'Bug' }, { label: 'General Quaestion', value: 'Inquiry' }, { label: 'License Issue', value: 'License' }, { label: 'Organization Issue', value: 'Organization' }, { label: 'Payment Issue', value: 'Payment' }];
     } else if (issueSelectedApp === 'ecoSnap') {
-      return [{ label: 'Bug Issue', value: 'bug' }, { label: 'General Quaestion', value: 'question' }, { label: 'Export Issue', value: 'export' }, { label: 'Upload Issue', value: 'upload' }, { label: 'Other', value: 'other' }];
+      return [{ label: 'Bug Issue', value: 'Bug' }, { label: 'General Quaestion', value: 'Inquiry' }, { label: 'Export Issue', value: 'Export' }, { label: 'Upload Issue', value: 'Upload' }];
     } else {
       return []
     }

@@ -69,14 +69,14 @@ const LoginPage = (props) => {
         await AsyncStorage.setItem('token', JSON.stringify(authData.token));
         setFirstName(authData.user.firstName);
         setLastName(authData.user.lastName);
-        async function handleDeepLink(event) {
+        async function handleDeepLink(event, orgs) {
           let { path, queryParams } = Linking.parse(event.url);
           // path: the path of the url
           // queryParams: an object containing the query parameters
           console.log(`Linked to app with path: ${path} and data: ${JSON.stringify(queryParams)}`);
           const { o, oN, u } = queryParams
           console.log(o, oN, u, userEmail)
-          if (u !== userEmail) return;
+          if (u !== userEmail || orgs.some(org => org.orgCode === o)) return;
           setInviteOrgName(oN)
           setInviteOrgCode(o)
           setShowJoinOrg(true);
@@ -84,7 +84,7 @@ const LoginPage = (props) => {
     
     
         // Handle deep link if app was closed
-        const { hasOrg, hasRequest } = await checkOrg(
+        const { hasOrg, hasRequest, orgs } = await checkOrg(
           setLogo,
           authData.user.userEmail,
           setOrgCode,
@@ -95,7 +95,7 @@ const LoginPage = (props) => {
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
         setAuthState(authData.auth);
         Linking.getInitialURL().then((url) => {
-          if (url) handleDeepLink({ url });
+          if (url) handleDeepLink({ url, orgs });
         });
         if (hasRequest) {
           setBuffering(false);

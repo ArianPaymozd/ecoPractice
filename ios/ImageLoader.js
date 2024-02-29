@@ -3,7 +3,7 @@ import { Image, View } from "react-native";
 import { Svg } from "react-native-svg";
 import Letter from "./ecosphere/animations/LetterAnimaton";
 
-const ImageLoader = ({img, style = {}}) => {
+const ImageLoader = ({img, style = {borderWidth: 0}}) => {
     const [loaded, setLoaded] = useState(false);
     const [progress, setProgress] = useState(0);
     const [toggle, setToggle] = useState(false);
@@ -32,8 +32,8 @@ const ImageLoader = ({img, style = {}}) => {
     }, []);
 
     return (
-        <View style={{position: 'relative', ...style}}>
-            <Image style={style} source={{uri: img}} onProgress={(e) => {
+        <View style={{position: 'relative', ...style, overflow: 'hidden'}}>
+            <Image style={{height: style.borderWidth ? style.height - (style.borderWidth * 2) : style.height , width: style.borderWidth ? style.width - (style.borderWidth * 2) : style.width}} source={{uri: img}} onProgress={(e) => {
                 const {loaded, total} = e.nativeEvent;
                 if (loaded === total) {
                     setLoaded(true);

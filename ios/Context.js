@@ -91,14 +91,13 @@ export function ContextProvider({ children }) {
 
   useEffect(() => {
     async function handleDeepLink(event) {
-      if (!authState || !orgs.length || orgs.some(org => org.orgCode === orgCode)) return;
       let { path, queryParams } = Linking.parse(event.url);
       // path: the path of the url
       // queryParams: an object containing the query parameters
-      console.log(`Linked to app with path: ${path} and data: ${JSON.stringify(queryParams)}`);
       const { o, oN, u } = queryParams
-      console.log(o, oN, u, userEmailRef.current)
+      if (!authState || !orgs.length || orgs.some(org => org.orgCode === o)) return;
       if (u !== userEmailRef.current) return;
+      console.log(o, oN, u, userEmailRef.current)
       setInviteOrgName(oN)
       setInviteOrgCode(o)
       setShowJoinOrg(true);

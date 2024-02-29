@@ -15,7 +15,7 @@ import { useUniversalState } from '../../Context';
 import * as Device from 'expo-device';
 
 const LoadingScreen = (props) => {
-  const { setPageState, setOrgCode, setOrgs, accountDisabled, setHasRequest, setAccountDisabled } = useGlobalState();
+  const { setPageState, setOrgCode, setOrgs, accountDisabled, setHasRequest, setAccountDisabled, orgCode } = useGlobalState();
   const { setShowJoinOrg, setInviteOrgCode, setInviteOrgName, setUserEmail, userEmail, setFirstName, setLastName, setAuthState, setProfilePicture, setLogo } =
     useUniversalState();
 
@@ -51,14 +51,14 @@ const LoadingScreen = (props) => {
       setTimeout(async () => {
         if (matchToken.user.profilePicture) setProfilePicture(matchToken.user.profilePicture);
 
-        async function handleDeepLink(event) {
+        async function handleDeepLink(event, orgs) {
           let { path, queryParams } = Linking.parse(event.url);
           // path: the path of the url
           // queryParams: an object containing the query parameters
           console.log(`Linked to app with path: ${path} and data: ${JSON.stringify(queryParams)}`);
           const { o, oN, u } = queryParams
           console.log(o, oN, u, userEmail)
-          if (u !== userEmail) return;
+          if (u !== userEmail || orgs.some(org => org.orgCode === o)) return;
           setInviteOrgName(oN)
           setInviteOrgCode(o)
           setShowJoinOrg(true);
@@ -69,17 +69,18 @@ const LoadingScreen = (props) => {
         setFirstName(matchToken.user.firstName);
         setLastName(matchToken.user.lastName);
         // await AsyncStorage.setItem('role', JSON.stringify(matchToken.role))
-        const { hasOrg, hasRequest } = await checkOrg(
+        const { hasOrg, hasRequest, orgs } = await checkOrg(
           setLogo,
           matchToken.userEmail.toLowerCase(),
           setOrgCode,
           setOrgs,
           setHasRequest,
-          true
+          true,
+          orgCode.length ? orgCode : null
         );
         setAuthState(true);
         Linking.getInitialURL().then((url) => {
-          if (url) handleDeepLink({ url });
+          if (url) handleDeepLink({ url }, orgs);
         });
         setTimeout(() => {
           if (!hasOrg) {
