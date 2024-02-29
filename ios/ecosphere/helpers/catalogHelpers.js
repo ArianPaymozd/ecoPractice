@@ -63,9 +63,9 @@ export const handleCreateProject = async (
   falsyObject.projectNumber = newNumber;
 
   try {
-    await createProject(falsyObject, orgCode);
-    await createAAObject(falsyObject.projectID);
+    // await createAAObject(falsyObject.projectID);
     await createStationObject(falsyObject.projectID);
+    await createProject(falsyObject, orgCode);
     const projects = await getProjects(orgCode);
     // setShowCreatePage(false);
     setProjects(projects[0].projObj);

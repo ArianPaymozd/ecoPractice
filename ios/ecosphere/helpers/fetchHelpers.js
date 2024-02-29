@@ -405,7 +405,7 @@ export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRe
 
 
 
-    return returnHasRequest ? { hasOrg: true, hasRequest: obj[0].transferRequests.length > 0 } : true;
+    return returnHasRequest ? { hasOrg: true, hasRequest: obj[0].transferRequests.length > 0, orgs: obj } : true;
   }
 };
 

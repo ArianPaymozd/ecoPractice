@@ -94,7 +94,7 @@ const Gallery = () => {
     const dates = Object.keys(curStation.stationData);
     const info = dates.map((date) => {
       return { label: date, value: date };
-    });
+    }).filter((date) => date.value !== 'undefined');
     setDateDropdown(info);
     setDate1(dates[0]);
     setDate2('')
@@ -461,9 +461,9 @@ const Gallery = () => {
                 </View>
                 {curStation !== undefined && Object.keys(curStation.stationData).length && date2 ?
                   <View>
-                    <Image
+                    <ImageLoader
                       style={{ height: 159, width: deviceWidth - 32, borderRadius: 7 }}
-                      source={{ uri: curStation.stationData[date2][dir].fileData }}
+                      img={curStation.stationData[date2][dir].fileData }
                     />
                     {curStation.stationData[date2][dir].caption ?
                       <Text style={{ ...styles.captionText, marginTop: 12 }}>{curStation.stationData[date2][dir].caption}</Text>
@@ -498,9 +498,9 @@ const Gallery = () => {
                 </TouchableOpacity>
                 <TouchableOpacity disabled={!date1} onPress={() => handleImageSelect(1)}>
                   {newImage1 && newImage1 !== undefined ?
-                    <Image
+                    <ImageLoader
                       style={{ height: 159, width: deviceWidth - 32, borderRadius: 7 }}
-                      source={{ uri: newImage1.uri }}
+                      img={newImage1}
                     />
                   : <View
                       style={{
@@ -553,9 +553,9 @@ const Gallery = () => {
                 </TouchableOpacity>
                 <TouchableOpacity disabled={!date2} onPress={() => handleImageSelect(2)}>
                   {newImage2 && newImage2 !== undefined ?
-                    <Image
+                    <ImageLoader
                       style={{ height: 159, width: deviceWidth - 32, borderRadius: 7 }}
-                      source={{ uri: newImage2.uri }}
+                      img={newImage2}
                     />
                   : <View
                       style={{
