@@ -55,6 +55,7 @@ const Export = () => {
   const [exportState, setExportState] = useState(false);
   const [showExportPopup, setShowExportPopup] = useState(false);
   const [filterTotalState, setFilterTotalState] = useState(0);
+  const [logoSize, setLogoSize] = useState({ width: 0, height: 0 });
   const mapRef = useRef(null);
 
   useEffect(() => {
@@ -74,6 +75,24 @@ const Export = () => {
 
     setFilterTotalState(filterTotal);
   }, [selectedDate, selectedDirs, selectedStations]);
+
+  function constrainImageDimensions(imageWidth, imageHeight, maxWidth, maxHeight) {
+    let ratio = Math.min(maxWidth / imageWidth, maxHeight / imageHeight);
+
+    return {
+        width: Math.round(imageWidth * ratio),
+        height: Math.round(imageHeight * ratio)
+    };
+  }
+  useEffect(() => {
+    Image.getSize(logo, (width, height) => {
+      const newSize = constrainImageDimensions(width, height, 200, 55);
+
+      console.log("LOGO", newSize, height, width);
+
+      setLogoSize(newSize);
+    })
+  }, [])
 
   const handleCheck = async (date, dir, idx) => {
     if (exports.length >= 500) return;
@@ -182,9 +201,8 @@ const Export = () => {
               height: 7.2%;
               margin: 0;
               display: flex;
-              flex-direction: column;
-              justify-content: center;
-              align-items: flex-sart;
+              justify-content: flex-start;
+              align-items: flex-end;,
             }
 
             .projectName {
@@ -210,19 +228,21 @@ const Export = () => {
             }
 
             .direction {
-              width: ${(1 / 6) * 93}%;
               width: 15.4%;
               height: 7.2%;
               margin: 0;
               display: flex;
               justify-content: flex-start;
-              align-items: flex-end;,
+              align-items: flex-end;
               font-family: 'Poppins' !important;
               font-size: ${directionFontSize};
             }
 
             .directionValue {
               font-weight: 600;
+              font-family: 'Poppins' !important;
+              margin-left: 3px;
+              margin-right: 3px;
             }
 
             .pageBreak {
@@ -326,13 +346,16 @@ const Export = () => {
 
             .orgLogo {
               width: 30.3%;
-              height: 5.6%;
+              height: 60px;
               margin: 0
+              display: flex;
+              justify-content: center;
+              align-items: center;
             }
 
             .pageNumber {
               width: 30.3%;
-              height: 5.6%;
+              height: 60px;
               margin: 0;
               font-family: 'Poppins' !important;
               display: flex;
@@ -342,8 +365,10 @@ const Export = () => {
 
             .ecoLogo {
               width: 30.3%;
-              height: 5.6%;
-              margin: 0
+              height: 60px;
+              padding-top: 10px;
+              margin: 0;
+              opacity: .4
             }
 
 
@@ -353,9 +378,7 @@ const Export = () => {
           <div class='page'>
             <div class='projectInfo'>
               <p class='projectName'>${projectName}</p>
-              <p class='stationNumber'>Station No. ${
-                stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber
-              }</p>
+        
             </div>
             <div class='direction'>
               Direction: <b class="directionValue">${item.dir}</b> (${continuationNum} of ${continuationMax})
@@ -475,7 +498,9 @@ const Export = () => {
             </div>
             ${
               logo && logo.length ?
-                `<img class='orgLogo' src="${logo}">`
+                `<div class='orgLogo'>
+                  <img style="margin-left: ${((842 * .303) - logoSize.width) / 2}px; margin-top: ${(60 - logoSize.height) / 2}px; height: ${logoSize.height}px; width: ${logoSize.width}px" src="${logo}">
+                </div>`
               : `
             <div class='orgLogo'>
             </div>`
