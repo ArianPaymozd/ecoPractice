@@ -370,7 +370,7 @@ export const checkTrial = async (key) => {
   return tokenRes;
 };
 
-export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, returnHasRequest = false, orgCode = null) => {
+export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, returnHasRequest = false) => {
   const orgData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/org`, {
     method: 'POST',
     headers: {
@@ -379,16 +379,16 @@ export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRe
     },
     body: JSON.stringify({ userEmail: userEmail }),
   });
-  const obj = await orgData.json();
-  setOrgs(obj);
+  const {orgs, lastOrg} = await orgData.json();
+  setOrgs(orgs);
   // if (obj[0].transferRequests.length >= 0) {
   //   setHasRequest(true);
   // }
   // await AsyncStorage.setItem("role", obj[0].role)
-  if (obj.length === 0) {
+  if (orgs.length === 0) {
     return returnHasRequest ? { hasOrg: false, hasRequest: false } : false;
   } else {
-    const curOrg = orgCode && obj.filter((org) => org.orgCode === orgCode).length ? obj.filter((org) => org.orgCode === orgCode)[0] : obj[0];
+    const curOrg = lastOrg && orgs.filter((org) => org.orgCode === lastOrg).length ? orgs.filter((org) => org.orgCode === lastOrg)[0] : orgs[0];
     setOrgCode(curOrg.orgCode);
     if (curOrg.logo) setLogo(curOrg.logo);
     if (curOrg.customerID) await AsyncStorage.setItem('customerID', JSON.stringify(curOrg.customerID));
@@ -405,9 +405,24 @@ export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRe
 
 
 
-    return returnHasRequest ? { hasOrg: true, hasRequest: obj[0].transferRequests.length > 0, orgs: obj } : true;
+    return returnHasRequest ? { hasOrg: true, hasRequest: curOrg.transferRequests.length > 0, orgs: orgs } : true;
   }
 };
+
+export const updateLastOrg = async (userEmail, orgCode) => {
+  console.log(userEmail, orgCode)
+  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update-last-org`, {
+    method: 'POST',
+    headers: {
+      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      userEmail: userEmail,
+      orgCode: orgCode
+    }),
+  });
+}
 
 // LOGIN/SIGNUP
 

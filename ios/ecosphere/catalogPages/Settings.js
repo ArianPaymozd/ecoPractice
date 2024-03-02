@@ -19,7 +19,7 @@ import * as ImagePicker from 'expo-image-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { editLogo, editProfilePicture } from '../helpers/awsHelpers';
 import { useUniversalState } from '../../Context';
-import { checkOrg, checkToken } from '../helpers/fetchHelpers';
+import { checkOrg, checkToken, updateLastOrg } from '../helpers/fetchHelpers';
 
 import EcoUserProfileEdit from '../assets/icons/EcoUserProfileEdit.svg';
 import EcoUPArrow from '../assets/icons/EcoUPArrow.svg';
@@ -574,6 +574,7 @@ const Settings = () => {
   };
 
   const handleOrgSwitch = async (orgCode) => {
+    await updateLastOrg(userEmail, orgCode);
     await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
     // setOrgCode(org.orgCode);
   };

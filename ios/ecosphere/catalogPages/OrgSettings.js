@@ -20,7 +20,7 @@ import EcoBack from '../assets/icons/EcoBack.svg';
 import EcoBlueCheck from '../../assets/EcoBlueCheck.svg';
 import OrgAppItem from '../components/OrgAppItem';
 import Fuse from 'fuse.js';
-import { checkOrg } from '../helpers/fetchHelpers';
+import { checkOrg, updateLastOrg } from '../helpers/fetchHelpers';
 import Picker from '../../Picker';
 import Config from '../../Config';
 import EcoClearAll from '../../assets/EcoClearAll.svg';
@@ -291,6 +291,7 @@ const styles = StyleSheet.create({
   };
 
   const handleOrgSwitch = async (orgCode) => {
+    await updateLastOrg(userEmail, orgCode);
     await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
   };
 
