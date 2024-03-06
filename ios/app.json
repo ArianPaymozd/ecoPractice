@@ -3,7 +3,7 @@
     "name": "EcoAnalytics",
     "scheme": "ecoanalytics",
     "slug": "ecoanalytics",
-    "version": "1.0.2",
+    "version": "1.0.4",
     "orientation": "default",
     "icon": "./assets/ecoicon.png",
     "userInterfaceStyle": "light",
@@ -17,9 +17,9 @@
     ],
     "ios": {
       "associatedDomains": ["applinks:ecoanalytics.org"],
-      "supportsTablet": true,
+      "supportsTablet": false,
       "requireFullScreen": true,
-      "buildNumber": "1.0.2",
+      "buildNumber": "1.0.4",
       "bundleIdentifier": "com.ecoanalytics.ecoanalytics",
       "infoPlist": {
         "NSMotionUsageDescription": "Allow ecoAnalytics to access your device motion.",
