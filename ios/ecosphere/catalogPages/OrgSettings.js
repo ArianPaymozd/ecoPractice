@@ -507,18 +507,14 @@ const styles = StyleSheet.create({
         {org.role !== 2 ?
 
           <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
-            {org.owner === userEmail && <TouchableOpacity
-              onPress={() => {
-                setShowStripe(true);
-                setShowMainNav(false);
-              }}
+            {org.owner === userEmail && <View
             >
-              
-            <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: deviceWidth * .92, height: deviceHeight * .05 }}>
-              <EcoBuyLicense />
-              <Text style={{ ...styles.subText, marginLeft: 16 }}>Buy Licenses</Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: getResponsiveWidth(368), height: getResponsiveHeight(64), paddingVertical: getResponsiveHeight(12), paddingHorizontal: getResponsiveWidth(16) }}>
+              <Text style={{textAlign: 'center', fontSize: getResponsiveHeight(13), color: "#F1F1F1"}}>
+                Please visit ecoanalytics.com to manage your subscriptions.
+              </Text>
             </View>
-            </TouchableOpacity>}
+            </View>}
             {/* <TouchableOpacity>
               <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: deviceWidth * .44, height: deviceHeight * .05 }}>
                 <EcoUpdatePay />
@@ -533,7 +529,7 @@ const styles = StyleSheet.create({
 
 
           <View
-            style={[{ ...gridArea(844, 9, [200, 0, 371, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.owner !== userEmail || org.role > 1) && {pointerEvents: 'none',  ...gridArea(844, 9, [116, 0, 229, 9])}]}
+            style={[{ ...gridArea(844, 9, [220, 0, 391, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.owner !== userEmail || org.role > 1) && {pointerEvents: 'none',  ...gridArea(844, 9, [116, 0, 229, 9])}]}
           >
             <OrgAppItem
               locked={org.licenses.total.ecoScan === 0}
@@ -563,7 +559,7 @@ const styles = StyleSheet.create({
             />
           </View>
           <View
-            style={[{ ...gridArea(844, 9, [415, 0, 566, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.owner !== userEmail || org.role > 1) && {pointerEvents: 'none', ...gridArea(844, 9, [270, 0, 383, 9])}]}
+            style={[{ ...gridArea(844, 9, [435, 0, 586, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.owner !== userEmail || org.role > 1) && {pointerEvents: 'none', ...gridArea(844, 9, [270, 0, 383, 9])}]}
           >
             <OrgAppItem
               locked={org.licenses.total.ecoDocs === 0}
