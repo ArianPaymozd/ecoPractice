@@ -27,10 +27,11 @@ export default function GuidedCamera({
   changing,
   clearPhotos,
   nextUploadState,
-  progress
+  progress,
+  startCamera, 
+  setStartCamera
 }) {
   const { deviceWidth, deviceHeight, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
-  const [startCamera, setStartCamera] = useState(true);
   const [showAlbum, setShowAlbum] = useState(false);
   const [previewVisible, setPreviewVisible] = useState(false);
   const [cameraType, setCameraType] = useState(Camera.Constants.Type.back);
@@ -77,19 +78,6 @@ export default function GuidedCamera({
     };
   }, []);
 
-  useEffect(() => {
-    __startCamera();
-  }, []);
-
-  const __startCamera = async () => {
-    const { status } = await Camera.requestCameraPermissionsAsync();
-    console.log(status);
-    if (status === 'granted') {
-      setStartCamera(true);
-    } else {
-      Alert.alert('Access denied');
-    }
-  };
   const __takePicture = async () => {
     const photo = await camera.takePictureAsync({
       exif: true,
@@ -131,7 +119,7 @@ export default function GuidedCamera({
           width: '100%',
         }}
       >
-        <Camera
+        {startCamera && <Camera
           type={cameraType}
           flashMode={flashMode}
           style={{ flex: 1 }}
@@ -365,7 +353,7 @@ export default function GuidedCamera({
               </View>
             </View>
           )}
-        </Camera>
+        </Camera>}
       </View>
 
       <StatusBar style='auto' />
@@ -376,7 +364,7 @@ export default function GuidedCamera({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'pink',
+    backgroundColor: '#1E1E1E',
     alignItems: 'center',
     justifyContent: 'center',
   },

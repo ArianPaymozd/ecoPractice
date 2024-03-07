@@ -123,6 +123,7 @@ const Upload = () => {
   const [initialSlideTouch, setInitialSlideTouch] = useState(null);
   const [slideTouch, setSlideTouch] = useState(null);
   const [sliderOptions, setSliderOptions] = useState({});
+  const [startCamera, setStartCamera] = useState(false);
   deviceBearingRef.current = deviceBearing;
   const [location, setLocation] = useState({
     longitude: 0,
@@ -287,6 +288,20 @@ const Upload = () => {
 
   const getLocation = async () => {
     await Location.requestForegroundPermissionsAsync();
+    Location.watchHeadingAsync((value) => {
+      if (Math.abs(value.magHeading - deviceBearingRef.current) > 1) {
+        setDeviceBearing(value.magHeading);
+        setDir(getDroneDirection(value.magHeading));
+      }
+    });
+    Location.watchPositionAsync({}, (value) => {
+      if (
+        Math.abs(value.coords.latitude - location.latitude) > 1 ||
+        Math.abs(value.coords.longitude - location.longitude) > 1 ||
+        Math.abs(value.coords.altitude - location.altitude) > 1
+      )
+        setLocation(value.coords);
+    });
   };
 
   const getDeviceDirection = (returnBearing = false) => {
@@ -324,23 +339,21 @@ const Upload = () => {
     };
   }, []);
 
+  const __startCamera = async () => {
+    const { status } = await Camera.requestCameraPermissionsAsync();
+    console.log(status);
+    if (status === 'granted') {
+      setStartCamera(true);
+    } else {
+      Alert.alert('Access denied');
+    }
+  };
+
+
   useEffect(() => {
     if (uploadState === 'camera' && cameraState === 'pam') {
       getLocation();
-      Location.watchHeadingAsync((value) => {
-        if (Math.abs(value.magHeading - deviceBearingRef.current) > 1) {
-          setDeviceBearing(value.magHeading);
-          setDir(getDroneDirection(value.magHeading));
-        }
-      });
-      Location.watchPositionAsync({}, (value) => {
-        if (
-          Math.abs(value.coords.latitude - location.latitude) > 1 ||
-          Math.abs(value.coords.longitude - location.longitude) > 1 ||
-          Math.abs(value.coords.altitude - location.altitude) > 1
-        )
-          setLocation(value.coords);
-      });
+      __startCamera();
     }
   }, [uploadState, cameraState]);
 
@@ -1339,6 +1352,8 @@ const Upload = () => {
           case 'pam':
             return (
               <GuidedCamera
+                setStartCamera={setStartCamera}
+                startCamera={startCamera}
                 progress={progress}
                 nextUploadState={nextUploadState}
                 clearPhotos={clearPhotos}
