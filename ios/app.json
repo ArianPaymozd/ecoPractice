@@ -3,7 +3,7 @@
     "name": "EcoAnalytics",
     "scheme": "ecoanalytics",
     "slug": "ecoanalytics",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "orientation": "default",
     "icon": "./assets/ecoicon.png",
     "userInterfaceStyle": "light",
@@ -19,14 +19,14 @@
       "associatedDomains": ["applinks:ecoanalytics.org"],
       "supportsTablet": false,
       "requireFullScreen": true,
-      "buildNumber": "1.0.4",
+      "buildNumber": "1.0.5",
       "bundleIdentifier": "com.ecoanalytics.ecoanalytics",
       "infoPlist": {
-        "NSMotionUsageDescription": "Allow ecoAnalytics to access your device motion.",
-        "NSPhotoLibraryUsageDescription": "Allow $(PRODUCT_NAME) to access your photos",
-        "NSPhotoLibraryAddUsageDescription": "Allow $(PRODUCT_NAME) to save photos",
-        "NSCameraUsageDescription": "Allow $(PRODUCT_NAME) to use your camera",
-        "NSMicrophoneUsageDescription": "Allow $(PRODUCT_NAME) to use your microphone"
+        "NSMotionUsageDescription": "Turning on motion allows us to help you take accurate photos.",
+        "NSPhotoLibraryUsageDescription": "Photo access allows us to add your photos to the gallery and exports.",
+        "NSPhotoLibraryAddUsageDescription": "Photo access allows us to add your photos to the gallery and exports.",
+        "NSCameraUsageDescription": "Turning on the camera allows us to help you take accurate photos.",
+        "NSMicrophoneUsageDescription": "Turning on the microphone allows us to help you take accurate audio samples."
       }
     },
     "android": {
@@ -71,19 +71,19 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "The app accesses your photos to let you share them with your friends."
+          "photosPermission": "The app accesses your photos to let you share them with your organization."
         }
       ],
       [
         "expo-sensors",
         {
-          "motionPermission": "Allow ecoAnalytics to access your device motion."
+          "motionPermission": "Turning on motion allows us to help you take accurate photos."
         }
       ],
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location."
+          "locationAlwaysAndWhenInUsePermission": "Turning on location allows us to help you take position-accurate photos."
         }
       ],
       [
