@@ -26,7 +26,9 @@
         "NSPhotoLibraryUsageDescription": "Photo access allows us to add your photos to the gallery and exports.",
         "NSPhotoLibraryAddUsageDescription": "Photo access allows us to add your photos to the gallery and exports.",
         "NSCameraUsageDescription": "Turning on the camera allows us to help you take accurate photos.",
-        "NSMicrophoneUsageDescription": "Turning on the microphone allows us to help you take accurate audio samples."
+        "NSMicrophoneUsageDescription": "Turning on the microphone allows us to help you take accurate audio samples.",
+        "NSLocationAlwaysUsageDescription": "Turning on location allows us to help you take position-accurate photos.",
+        "NSLocationWhenInUseUsageDescription": "Turning on location allows us to help you take position-accurate photos."
       }
     },
     "android": {
