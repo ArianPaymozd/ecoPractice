@@ -829,7 +829,7 @@ const styles = StyleSheet.create({
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Members List</Text>
                   </Pressable>
-                  {userEmail == getOrgAtribute('owner') && <Pressable
+                  {/* {userEmail == getOrgAtribute('owner') && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => {
                       // setTransfering(true);
@@ -841,7 +841,7 @@ const styles = StyleSheet.create({
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>
                       Request Ownership
                     </Text>
-                  </Pressable>}
+                  </Pressable>} */}
                   {app === 'ecosphere' ?
                     <Pressable
                       style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}

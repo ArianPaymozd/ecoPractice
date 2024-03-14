@@ -324,7 +324,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                       {selected ? getSubtitle() : null}
                     </Text>
                   </View>
-                  <Pressable
+                  {app === "ecosphere" && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => handleFavoriteProject()}
                   >
@@ -335,7 +335,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                       />
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Favorite</Text>
-                  </Pressable>
+                  </Pressable>}
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => {
