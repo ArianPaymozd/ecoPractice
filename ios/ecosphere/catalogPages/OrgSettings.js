@@ -45,7 +45,7 @@ const OrgSettings = () => {
     setShowStripe,
     setOrgs,
   } = useGlobalState();
-  const { userEmail, setPopupMsgState, setClearPopupState, setLogo, getResponsiveHeight, getResponsiveWidth, firstName } = useUniversalState();
+  const { userEmail, setPopupMsgState, setClearPopupState, setLogo, getResponsiveHeight, getResponsiveWidth, firstName, lastName } = useUniversalState();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [dropdownItems, setDropdownItems] = useState([]);
   const [selectedApp, setSelectedApp] = useState('');
@@ -266,22 +266,11 @@ const styles = StyleSheet.create({
   const setOrgInfo = async () => {
     const org = orgs.filter((org) => org.orgCode === orgCode).length ? orgs.filter((org) => org.orgCode === orgCode)[0] : orgs[0];
 
-    const userListData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/get-names`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        userList: org.userList,
-      }),
-    });
-    const newUserList = await userListData.json();
-    console.log('LIST', newUserList);
+    console.log('LIST', org.userList);
     setAssignedUsers(org.assignedUsers[selectedApp]);
-    setUserList(newUserList);
-    setFilteredUsers(newUserList);
-    fuseProject.setCollection(newUserList);
+    setUserList(org.userList);
+    setFilteredUsers(org.userList);
+    fuseProject.setCollection(org.userList);
     setOrg(org);
     getOrgFolders(orgCode);
     if (org.transferRequests.length) {
@@ -409,7 +398,7 @@ const styles = StyleSheet.create({
       orgCode: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
       orgName: newOrgName,
       owner: userEmail,
-      userList: [userEmail],
+      userList: [{email: userEmail, name: `${firstName} ${lastName}`}],
       projectList: [],
       logo: '',
       transferRequests: [],

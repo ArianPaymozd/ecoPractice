@@ -666,7 +666,12 @@ const Export = () => {
       setShowMainNav(false);
       console.log('ASDASDSAD');
     };
-    preview ? handlePreview() : await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
+
+    const handleExport = async () => {
+      await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' })
+      setShowMainNav(true);
+    }
+    preview ? handlePreview() : await handleExport();
   };
 
   const dirMap = [
