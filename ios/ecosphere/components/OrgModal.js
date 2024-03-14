@@ -794,7 +794,7 @@ const styles = StyleSheet.create({
                   >
                     <Text
                       numberOfLines={1}
-                      style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: 358 }}
+                      style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', maxWidth: 358 }}
                     >
                       {getOrgAtribute("orgName")}
                     </Text>
@@ -808,17 +808,17 @@ const styles = StyleSheet.create({
                         maxWidth: 358,
                       }}
                     >
-                      Owner: {users.length ? users.filter((user) => user.email === getOrgAtribute('owner'))[0].name : null}
+                      Owner: <Text style={{color: '#f1f1f1'}}>{users.length ? users.filter((user) => user.email === getOrgAtribute('owner'))[0].name : null}</Text>
                     </Text>
                   </View>
                   {userEmail == getOrgAtribute('owner') && <Pressable
-                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center'}}
                     onPress={() => setInviting(true)}
                   >
                     <View style={{ width: 40 }}>
                       <EcoInvite />
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Invite</Text>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: 15 }}>Invite</Text>
                   </Pressable>}
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
@@ -827,7 +827,7 @@ const styles = StyleSheet.create({
                     <View style={{ width: 40 }}>
                       <EcoMembersList />
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Members List</Text>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: 15 }}>Members List</Text>
                   </Pressable>
                   {userEmail == getOrgAtribute('owner') && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
@@ -838,13 +838,13 @@ const styles = StyleSheet.create({
                     <View style={{ width: 40 }}>
                       <EcoRequestTransfer />
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: 15 }}>
                       Request Ownership
                     </Text>
                   </Pressable>}
                   {app === 'ecosphere' ?
                     <Pressable
-                      style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                      style={{ flexDirection: 'row', alignItems: 'center'}}
                       onPress={() => {
                         setLeaving(true);
                       }}
@@ -852,7 +852,7 @@ const styles = StyleSheet.create({
                       <View style={{ width: 40 }}>
                         <EcoLeaveOrg />
                       </View>
-                      <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Leave Organization</Text>
+                      <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: 15 }}>Leave Organization</Text>
                     </Pressable>
                   : null}
                   {/* <Pressable
