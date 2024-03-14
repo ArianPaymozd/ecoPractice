@@ -43,6 +43,9 @@ import {
   import EcoBack from '../assets/icons/EcoBack.svg';
   import EcoSearch from '../assets/icons/EcoSearch.svg';
   import EcoClearAll from '../../assets/EcoClearAll.svg';
+  import EcoMore from '../assets/icons/EcoMore.svg';
+  import EcoManage from '../assets/icons/EcoManage.svg';
+  import EcoKick from '../assets/icons/EcoKick.svg';
   import Config from '../../Config';
   import AsyncStorage from '@react-native-async-storage/async-storage';
 import center from '@turf/center';
@@ -81,12 +84,14 @@ import center from '@turf/center';
     const [transfering, setTransfering] = useState(false);
     const [showMembers, setShowMembers] = useState(false);
     const [deleting, setDeleting] = useState(false);
+    const [showMemberControl, setShowMemberControl] = useState(false);
     const [newName, setNewName] = useState('');
     const [inviteRecipient, setInviteRecipient] = useState('');
     const [orgInviteErrMsg, setOrgInviteErrMsg] = useState('');
     const [searchFocusState, setSearchFocusState] = useState(false);
     const [filteredUsers, setFilteredUsers] = useState([]);
     const [users, setUsers] = useState([]);
+    const [selectedMember, setSelectedMember] = useState(null);
     const [userSearch, setUserSearch] = useState('');
     const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
     const fuseOptions = {
@@ -334,17 +339,7 @@ const styles = StyleSheet.create({
     };
 
     const setMemberNames = async () => {
-      const userListData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/get-names`, {
-        method: 'POST',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          userList: getOrgAtribute("userList"),
-        }),
-      });
-      const userList = await userListData.json();
+      const userList = getOrgAtribute("userList");
       setUsers(userList)
       fuseProject.setCollection(userList)
       setFilteredUsers(userList)
@@ -647,23 +642,95 @@ const styles = StyleSheet.create({
               <EcoClearAll />
             </Pressable> : null}
           </View>
-          <View style={{marginTop: getResponsiveHeight(40)}}>
-            <Text style={{fontSize: getResponsiveHeight(12), color: '#CCCCCC', paddingHorizontal: getResponsiveWidth(16)}}>
-              MEMBERS - {getOrgAtribute('userList').length}
-            </Text>
-            <ScrollView style={{marginTop: getResponsiveHeight(12), height: getResponsiveHeight(550)}}>
-              <Pressable>
-                {filteredUsers.map((user, i) => {
-                  return (
-                    <View style={{paddingVertical: getResponsiveHeight(16), borderTopWidth: 1, borderColor: '#CCCCCC', paddingHorizontal: getResponsiveWidth(16)}}>
-                      <Text style={{fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{user.name}</Text>
-                      <Text style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{user.email}</Text>
+          <ScrollView style={{marginTop: getResponsiveHeight(40), height: getResponsiveHeight(650)}}>
+            <Pressable>
+              <Text style={{fontSize: getResponsiveHeight(12), color: '#CCCCCC', paddingHorizontal: getResponsiveWidth(16), marginBottom: getResponsiveHeight(12)}}>
+                OWNER
+              </Text>
+              <View style={{paddingVertical: getResponsiveHeight(16), borderTopWidth: 1, borderColor: 'rgba(204, 204, 204, 0.24)', paddingHorizontal: getResponsiveWidth(16)}}>
+                <Text style={{fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{users.find(i => i.role === 0).name}</Text>
+                <Text style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{users.find(i => i.role === 0).email}</Text>
+              </View>
+              {filteredUsers.filter(user => user.role === 1).length ? <><Text style={{fontSize: getResponsiveHeight(12), color: '#CCCCCC', paddingHorizontal: getResponsiveWidth(16), marginBottom: getResponsiveHeight(12), marginTop: getResponsiveHeight(48)}}>
+                ADMINS
+              </Text>
+              {filteredUsers.filter(user => user.role === 1).map((user, i) => {
+                return (
+                  <View style={{paddingVertical: getResponsiveHeight(16), borderTopWidth: 1, borderColor: 'rgba(204, 204, 204, 0.24)', paddingHorizontal: getResponsiveWidth(16), marginTop: getResponsiveHeight(48)}}>
+                    <Text style={{fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{user.name}</Text>
+                    <Text style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{user.email}</Text>
+                  </View>
+                )
+              })}</> : null}
+              <Text style={{fontSize: getResponsiveHeight(12), color: '#CCCCCC', paddingHorizontal: getResponsiveWidth(16), marginBottom: getResponsiveHeight(12), marginTop: getResponsiveHeight(48)}}>
+                MEMBERS - {getOrgAtribute('userList').length}
+              </Text>
+              {filteredUsers.filter(user => user.role === 2).map((user, i) => {
+                return (
+                  <View style={{paddingVertical: getResponsiveHeight(16), borderTopWidth: 1, borderColor: 'rgba(204, 204, 204, 0.24)', paddingHorizontal: getResponsiveWidth(16)}}>
+                    <Text style={{fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{user.name}</Text>
+                    <Text style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{user.email}</Text>
+                    <TouchableOpacity onPress={() => {setShowMemberControl(true); setSelectedMember(user)}} style={{position: 'absolute', right: 0, top: getResponsiveHeight(27), width: getResponsiveWidth(32), justifyContent: 'center', alignItems: 'center'}}>
+                      <EcoMore height={getResponsiveHeight(18)} width={getResponsiveWidth(5)} /> 
+                    </TouchableOpacity>
+                  </View>
+                )
+              })}
+            </Pressable>
+          </ScrollView>
+          {showMemberControl && 
+              <>
+                <Pressable onPress={() => setShowMemberControl(false)} style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}} />
+                <View style={{ ...gridArea(844, 9, [598, 0, 844, 9]), backgroundColor: "#1E1E1E", paddingHorizontal: getResponsiveWidth(16), borderTopRightRadius: 24, borderTopLeftRadius: 24 }}>
+                  <View
+                    style={{
+                      marginTop: 28,
+                      borderBottomWidth: 1,
+                      borderBottomColor: 'rgba(204,204,204,0.6)',
+                      paddingBottom: 16,
+                    }}
+                  >
+                    <Text
+                      numberOfLines={1}
+                      style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: 358 }}
+                    >
+                      {selectedMember.name}
+                    </Text>
+                    <Text
+                      numberOfLines={1}
+                      style={{
+                        fontSize: 13,
+                        fontFamily: 'Poppins-Medium',
+                        color: '#cccccc',
+                        marginTop: 8,
+                        maxWidth: 358,
+                      }}
+                    >
+                      {selectedMember.email}
+                    </Text>
+                  </View>
+                  <Pressable
+                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                    onPress={() => setShowMembers(true)}
+                  >
+                    <View style={{ width: 40 }}>
+                      <EcoManage />
                     </View>
-                  )
-                })}
-              </Pressable>
-            </ScrollView>
-          </View>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Manage Role</Text>
+                  </Pressable>
+                  <Pressable
+                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                    onPress={() => {
+                      setLeaving(true);
+                    }}
+                  >
+                    <View style={{ width: 40 }}>
+                      <EcoKick />
+                    </View>
+                    <Text style={{ color: '#CF6679', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Kick</Text>
+                  </Pressable>
+                </View>
+              </>}
         </View>
       )
       if (getOrgAtribute('owner') === userEmail) {
