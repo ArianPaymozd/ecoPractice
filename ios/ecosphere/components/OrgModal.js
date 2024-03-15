@@ -46,6 +46,7 @@ import {
   import EcoMore from '../assets/icons/EcoMore.svg';
   import EcoManage from '../assets/icons/EcoManage.svg';
   import EcoKick from '../assets/icons/EcoKick.svg';
+  import EcoBlueCheck from '../../assets/EcoBlueCheck.svg';
   import Config from '../../Config';
   import AsyncStorage from '@react-native-async-storage/async-storage';
 import center from '@turf/center';
@@ -83,8 +84,10 @@ import center from '@turf/center';
     const [inviting, setInviting] = useState(false);
     const [transfering, setTransfering] = useState(false);
     const [showMembers, setShowMembers] = useState(false);
+    const [kicking, setKicking] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [showMemberControl, setShowMemberControl] = useState(false);
+    const [showRoleControl, setShowRoleControl] = useState(false);
     const [newName, setNewName] = useState('');
     const [inviteRecipient, setInviteRecipient] = useState('');
     const [orgInviteErrMsg, setOrgInviteErrMsg] = useState('');
@@ -345,9 +348,18 @@ const styles = StyleSheet.create({
       setFilteredUsers(userList)
       console.log(userList)
     }
+
+    const updateSelectedMember = (user) => {
+      if (user !== null && getOrgAtribute("userList").filter(i => i.email === user.email).length) {
+        setSelectedMember(user)
+      } else {
+        setSelectedMember(null)
+      }
+    }
   
     useEffect(() => {
       setMemberNames()
+      updateSelectedMember(selectedMember)
     }, [orgCode, JSON.stringify(orgs)]);
   
     const handleCloseModal = () => {
@@ -415,6 +427,29 @@ const styles = StyleSheet.create({
   };
 
 
+  const handleKick = async () => {
+    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/leave`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        userEmail: selectedMember.email,
+      }),
+    });
+    if (data.ok) {
+      setPopupMsgState({ message: `Success: Kicked ${selectedMember.name}`, success: true });
+      setClearPopupState(true);
+    }
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+    setKicking(false);
+    setShowMemberControl(false);
+    setSelectedMember(null);
+  };
+
+
   const handleTransfer = async () => {
     await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/request-transfer`, {
       method: 'POST',
@@ -428,6 +463,25 @@ const styles = StyleSheet.create({
       }),
     });
     setTransfering(false);
+  };
+
+
+  const handleUpdateRole = async (role) => {
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/update-role`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        admin: userEmail,
+        userEmail: selectedMember.email,
+        role: role,
+      }),
+    });
+    console.log("ASDJKASJDKAJSDKASKD")
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
   };
   
     const handleSelectedProject = async (modalProjectID) => {
@@ -681,7 +735,7 @@ const styles = StyleSheet.create({
           {showMemberControl && 
               <>
                 <Pressable onPress={() => setShowMemberControl(false)} style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}} />
-                <View style={{ ...gridArea(844, 9, [598, 0, 844, 9]), backgroundColor: "#1E1E1E", paddingHorizontal: getResponsiveWidth(16), borderTopRightRadius: 24, borderTopLeftRadius: 24 }}>
+                <View style={{ ...gridArea(844, 9, [showRoleControl ? 532 : kicking ? 844 : 598, 0, 844, 9]), backgroundColor: "#1E1E1E", paddingHorizontal: getResponsiveWidth(16), borderTopRightRadius: 24, borderTopLeftRadius: 24 }}>
                   <View
                     style={{
                       marginTop: 28,
@@ -709,9 +763,36 @@ const styles = StyleSheet.create({
                       {selectedMember.email}
                     </Text>
                   </View>
+                  {showRoleControl ? <><Pressable
+                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center', justifyContent: 'space-between' }}
+                    onPress={() => handleUpdateRole(1)}
+                  >
+                    <View>
+                      <Text style={{ color: '#F1F1F1', fontFamily: selectedMember.role === 1 ? 'Poppins-SemiBold' : 'Poppins-Regular', fontSize: getResponsiveHeight(14) }}>
+                        Administrator
+                      </Text>
+                      <Text style={{ color: '#CCCCCC', fontFamily: 'Poppins-Italic', fontSize: getResponsiveHeight(12), marginTop: getResponsiveHeight(8), width: getResponsiveWidth(310) }}>
+                        Owner privileges excluding the purchasing of licenses and granting administrator privileges
+                      </Text>
+                    </View>
+                    {selectedMember.role === 1 && <EcoBlueCheck height={getResponsiveHeight(12)} width={getResponsiveWidth(17)} />}
+                  </Pressable>
                   <Pressable
+                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center', justifyContent: 'space-between' }}
+                    onPress={() => handleUpdateRole(2)}
+                  >
+                    <View>
+                      <Text style={{ color: '#F1F1F1', fontFamily: selectedMember.role === 2 ? 'Poppins-SemiBold' : 'Poppins-Regular', fontSize: getResponsiveHeight(14) }}>
+                        Regular Member
+                      </Text>
+                      <Text style={{ color: '#CCCCCC', fontFamily: 'Poppins-Italic', fontSize: getResponsiveHeight(12), marginTop: getResponsiveHeight(8), width: getResponsiveWidth(310) }}>
+                        Access projects and assets within the organization
+                      </Text>
+                    </View>
+                    {selectedMember.role === 2 && <EcoBlueCheck height={getResponsiveHeight(12)} width={getResponsiveWidth(17)} />}
+                  </Pressable></> : <><Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
-                    onPress={() => setShowMembers(true)}
+                    onPress={() => setShowRoleControl(true)}
                   >
                     <View style={{ width: 40 }}>
                       <EcoManage />
@@ -721,16 +802,93 @@ const styles = StyleSheet.create({
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => {
-                      setLeaving(true);
+                      setKicking(true);
                     }}
                   >
                     <View style={{ width: 40 }}>
                       <EcoKick />
                     </View>
                     <Text style={{ color: '#CF6679', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Kick</Text>
-                  </Pressable>
+                  </Pressable></>}
                 </View>
-              </>}
+          </>}
+          {kicking && 
+          <View
+            style={{
+              ...gridArea(844, 9, [0, 1, 844, 8]),
+              // paddingVertical: (24 / 844) * deviceHeight,
+              // paddingHorizontal: (16 / 390) * deviceWidth,
+              justifyContent: 'center',
+            }}
+          >
+            <View
+              style={{
+                backgroundColor: '#1e1e1e',
+                borderRadius: 7,
+                paddingHorizontal: 16,
+                paddingVertical: 24,
+              }}
+            >
+              <View>
+                <Text style={{ ...styles.popupHeaderText }}>Kick {selectedMember.name}?</Text>
+                <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+                  Are you sure you want to kick <Text style={{fontFamily: 'Poppins-SemiBold'}}>{selectedMember.name}</Text> from <Text style={{fontFamily: 'Poppins-SemiBold'}}>{getOrgAtribute('orgName')}</Text>? Doing so will remove them 
+                  the organization and deny them access to projects and assets within <Text style={{fontFamily: 'Poppins-SemiBold'}}>{getOrgAtribute('orgName')}</Text>.
+                </Text>
+              </View>
+              <View
+                style={{
+                  width: '100%',
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  marginTop: (52 / 844) * deviceHeight,
+                }}
+              >
+                <TouchableOpacity
+                  onPress={() => {
+                    setKicking(false);
+                  }}
+                  style={{
+                    height: 47,
+                    width: (deviceWidth * 0.92 - 48) / 2,
+                    borderRadius: 29,
+                    backgroundColor: '#3F3F3F',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}
+                >
+                  <Text
+                    style={{
+                      ...styles.buttonText,
+                    }}
+                  >
+                    Cancel
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => {
+                    handleKick();
+                  }}
+                  style={{
+                    height: 47,
+                    width: (deviceWidth * 0.92 - 48) / 2,
+                    borderRadius: 29,
+                    backgroundColor: '#CF6679',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}
+                >
+                  <Text
+                    style={{
+                      ...styles.buttonText,
+                    }}
+                  >
+                    Kick
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>}
         </View>
       )
       if (getOrgAtribute('owner') === userEmail) {
@@ -909,19 +1067,17 @@ const styles = StyleSheet.create({
                       Request Ownership
                     </Text>
                   </Pressable>} */}
-                  {app === 'ecosphere' ?
-                    <Pressable
-                      style={{ flexDirection: 'row', alignItems: 'center'}}
-                      onPress={() => {
-                        setLeaving(true);
-                      }}
-                    >
-                      <View style={{ width: 40 }}>
-                        <EcoLeaveOrg />
-                      </View>
-                      <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: 15 }}>Leave Organization</Text>
-                    </Pressable>
-                  : null}
+                  <Pressable
+                    style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28}}
+                    onPress={() => {
+                      setLeaving(true);
+                    }}
+                  >
+                    <View style={{ width: 40 }}>
+                      <EcoLeaveOrg />
+                    </View>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: 15 }}>Leave Organization</Text>
+                  </Pressable>
                   {/* <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => {
