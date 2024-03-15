@@ -23,6 +23,7 @@ import { checkOrg, checkToken, updateLastOrg } from '../helpers/fetchHelpers';
 
 import EcoUserProfileEdit from '../assets/icons/EcoUserProfileEdit.svg';
 import EcoUPArrow from '../assets/icons/EcoUPArrow.svg';
+import EcoSupport from '../assets/icons/EcoSupport.svg';
 import EcoUPSwitchOrganization from '../assets/icons/EcoUPSwitchOrganization.svg';
 import EcoUPChangePass from '../assets/icons/EcoUPChangePass.svg';
 import EcoUPDelete from '../assets/icons/EcoUPDelete.svg';
@@ -2183,9 +2184,55 @@ const Settings = () => {
                   >
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
-                        <EcoUPDocs />
+                        <EcoSupport />
                       </View>
                       <Text style={{ ...styles.sectionText, marginLeft: 16 }}>Support/Help Desk</Text>
+                    </View>
+                    <View style={{ justifyContent: 'flex-end' }}>
+                      <EcoUPArrow />
+                    </View>
+                  </View>
+                </TouchableOpacity>
+              </View>
+
+              <View style={{ marginTop: getResponsiveHeight(48) }}>
+                <Text style={{ ...styles.sectionHeader }}>GUIDES</Text>
+                <TouchableOpacity>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      ...styles.topBox,
+                      top: 8,
+                    }}
+                  >
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                      <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
+                        <EcoUPDocs />
+                      </View>
+                      <Text style={{ ...styles.sectionText, marginLeft: 16 }}>ecoSphere Guide</Text>
+                    </View>
+                    <View style={{ justifyContent: 'flex-end' }}>
+                      <EcoUPArrow />
+                    </View>
+                  </View>
+                </TouchableOpacity>
+                <TouchableOpacity>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      ...styles.bottomBox,
+                      top: 8,
+                    }}
+                  >
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                      <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
+                        <EcoUPDocs />
+                      </View>
+                      <Text style={{ ...styles.sectionText, marginLeft: 16 }}>ecoSnap Guide</Text>
                     </View>
                     <View style={{ justifyContent: 'flex-end' }}>
                       <EcoUPArrow />
