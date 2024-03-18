@@ -749,24 +749,29 @@ const styles = StyleSheet.create({
                       paddingBottom: 16,
                     }}
                   >
-                    <Text
-                      numberOfLines={1}
-                      style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: 358 }}
-                    >
-                      {selectedMember.name}
-                    </Text>
-                    <Text
-                      numberOfLines={1}
-                      style={{
-                        fontSize: 13,
-                        fontFamily: 'Poppins-Medium',
-                        color: '#cccccc',
-                        marginTop: 8,
-                        maxWidth: 358,
-                      }}
-                    >
-                      {selectedMember.email}
-                    </Text>
+                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                      <EcoBack height={getResponsiveHeight(14)}/>
+                      <Text
+                        numberOfLines={1}
+                        style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: 358, marginLeft: 12 }}
+                      >
+                        {selectedMember.name}
+                      </Text>
+                    </View>
+                    <View style={{marginTop: 8, flexDirection: 'row', alignItems: 'center'}}>
+                      <View style={{width: 25}}></View>
+                      <Text
+                        numberOfLines={1}
+                        style={{
+                          fontSize: 13,
+                          fontFamily: 'Poppins-Medium',
+                          color: '#cccccc',
+                          maxWidth: 358,
+                        }}
+                      >
+                        {selectedMember.email}
+                      </Text>
+                    </View>
                   </View>
                   {showRoleControl ? <><Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center', justifyContent: 'space-between' }}
