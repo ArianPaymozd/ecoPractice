@@ -396,7 +396,7 @@ const styles = StyleSheet.create({
 
   const handleSort = async (sort) => {
     try {
-      const newList = filtered;
+      const newList = filtered.filter((project) => project.archived === undefined || !project.archived);
       setSortState(sort);
       switch (sort) {
         case 'name':

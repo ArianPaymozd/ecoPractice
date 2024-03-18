@@ -79,8 +79,8 @@ const Projects = () => {
     keys: ['projectName', 'aaName', 'stationName'],
   };
 
-  const fuseProject = new Fuse(projects, fuseOptions);
-  const fuseStation = new Fuse(projectStations, fuseOptions);
+  const fuseProject = new Fuse(projects.filter((project) => project.archived === undefined || !project.archived), fuseOptions);
+  const fuseStation = new Fuse(projectStations.filter((project) => project.archived === undefined || !project.archived), fuseOptions);
 
   const handleProjectSearch = (name) => {
     const result = fuseProject.search(name);
@@ -123,7 +123,7 @@ const Projects = () => {
 
   const handleSort = async (sort) => {
     try {
-      const newList = filtered;
+      const newList = filtered.filter((project) => project.archived === undefined || !project.archived);
       setSortState(sort);
       switch (sort) {
         case 'name':
@@ -280,7 +280,7 @@ const Projects = () => {
 
   const handleAASort = async (sort) => {
     try {
-      const newList = filteredAAs;
+      const newList = filteredAAs.filter((project) => project.archived === undefined || !project.archived);
       setAASortState(sort);
       switch (sort) {
         case 'name':
@@ -525,7 +525,7 @@ const Projects = () => {
   };
 
   const renderStations = () => {
-    return filteredStations.map((station, idx) => {
+    return filteredStations.filter((project) => project.archived === undefined || !project.archived).map((station, idx) => {
       let displayDate = '';
       if (station.stationData) {
         const dates = Object.keys(station.stationData);

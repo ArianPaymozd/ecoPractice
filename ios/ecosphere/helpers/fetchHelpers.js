@@ -173,6 +173,7 @@ export const deleteProject = async (projectID) => {
     },
     body: JSON.stringify({
       projectID: projectID,
+      status: true
     }),
   });
 };

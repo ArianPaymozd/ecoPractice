@@ -58,7 +58,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                 style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 38 }}
               >
                 <Text>
-                  Assets: <Text style={{ fontFamily: 'Poppins-Bold' }}>{assetObj.length}</Text>
+                  Assets: <Text style={{ fontFamily: 'Poppins-Bold' }}>{assetObj.filter((project) => project.archived === undefined || !project.archived).length}</Text>
                 </Text>
                 {showArrow ?
                   <EcoAppPageArrow />
