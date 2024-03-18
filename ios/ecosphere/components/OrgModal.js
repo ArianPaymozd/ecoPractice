@@ -482,8 +482,6 @@ const styles = StyleSheet.create({
     });
     console.log("ASDJKASJDKAJSDKASKD")
     await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
-    setShowMemberControl(false)
-    setShowRoleControl(false)
   };
   
     const handleSelectedProject = async (modalProjectID) => {
@@ -739,7 +737,7 @@ const styles = StyleSheet.create({
           </ScrollView>
           {showMemberControl && 
               <>
-                <Pressable onPress={() => setShowMemberControl(false)} style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}} />
+                <Pressable onPress={() => {setShowRoleControl(false); setShowMemberControl(false)}} style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}} />
                 <View style={{ ...gridArea(844, 9, [showRoleControl ? 532 : kicking ? 844 : 598, 0, 844, 9]), backgroundColor: "#1E1E1E", paddingHorizontal: getResponsiveWidth(16), borderTopRightRadius: 24, borderTopLeftRadius: 24 }}>
                   <View
                     style={{
@@ -750,16 +748,16 @@ const styles = StyleSheet.create({
                     }}
                   >
                     <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                      <EcoBack height={getResponsiveHeight(14)}/>
+                      {showRoleControl && <TouchableOpacity onPress={() => setShowRoleControl(false)}><EcoBack height={getResponsiveHeight(14)}/></TouchableOpacity>}
                       <Text
                         numberOfLines={1}
-                        style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: 358, marginLeft: 12 }}
+                        style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: 358, marginLeft: showRoleControl ? 12 : 0 }}
                       >
                         {selectedMember.name}
                       </Text>
                     </View>
                     <View style={{marginTop: 8, flexDirection: 'row', alignItems: 'center'}}>
-                      <View style={{width: 25}}></View>
+                      {showRoleControl && <View style={{width: 25}}></View>}
                       <Text
                         numberOfLines={1}
                         style={{

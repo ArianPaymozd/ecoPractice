@@ -327,7 +327,7 @@ const styles = StyleSheet.create({
         //   return ({...newAssigned})
         // })
         console.log(user.userEmail);
-        await checkOrg(setLogo, user.email, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+        await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
         // setPopupMsgState({ message: `Success: Removed license from ${user.name}`, success: true });
         // setClearPopupState(true);
       } else {
@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
         //   [user.userEmail]: true
         // }))
         console.log(user);
-        await checkOrg(setLogo, user.email, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+        await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
         // setPopupMsgState({ message: `Success: Assigned license to ${user.name}`, success: true });
         // setClearPopupState(true);
       } else {
@@ -456,6 +456,7 @@ const styles = StyleSheet.create({
                 <EcoBluePlus width={getResponsiveHeight(21)} height={getResponsiveHeight(21)} />
               </TouchableOpacity>
               {orgs[0].orgCode !== orgCode && <TouchableOpacity
+                style={{width: getResponsiveWidth(24), justifyContent: 'flex-end', alignItems: 'flex-end'}}
                 onPress={() => {
                   setShowModal(true);
                   setShowMainNav(false);
