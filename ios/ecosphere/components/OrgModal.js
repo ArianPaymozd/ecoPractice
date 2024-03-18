@@ -708,7 +708,7 @@ const styles = StyleSheet.create({
                 <Text style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{users.find(i => i.role === 0).email}</Text>
               </View>
               {filteredUsers.filter(user => user.role === 1).length ? <><Text style={{fontSize: getResponsiveHeight(12), color: '#CCCCCC', paddingHorizontal: getResponsiveWidth(16), marginBottom: getResponsiveHeight(12), marginTop: getResponsiveHeight(48)}}>
-                ADMINS
+                ADMINS - {filteredUsers.filter(user => user.role === 1).length}
               </Text>
               {filteredUsers.filter(user => user.role === 1).map((user, i) => {
                 return (
