@@ -349,8 +349,9 @@ const styles = StyleSheet.create({
       console.log(userList)
     }
 
-    const updateSelectedMember = (user) => {
-      if (user !== null && getOrgAtribute("userList").filter(i => i.email === user.email).length) {
+    const updateSelectedMember = () => {
+      if (selectedMember) {
+        const user = getOrgAtribute('userList').find(user => user.email === selectedMember.email)
         setSelectedMember(user)
       } else {
         setSelectedMember(null)
@@ -359,7 +360,7 @@ const styles = StyleSheet.create({
   
     useEffect(() => {
       setMemberNames()
-      updateSelectedMember(selectedMember)
+      updateSelectedMember()
     }, [orgCode, JSON.stringify(orgs)]);
   
     const handleCloseModal = () => {
@@ -443,10 +444,9 @@ const styles = StyleSheet.create({
       setPopupMsgState({ message: `Success: Kicked ${selectedMember.name}`, success: true });
       setClearPopupState(true);
     }
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
     setKicking(false);
-    setShowMemberControl(false);
-    setSelectedMember(null);
+    setShowMemberControl(false)
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
   };
 
 
@@ -482,6 +482,8 @@ const styles = StyleSheet.create({
     });
     console.log("ASDJKASJDKAJSDKASKD")
     await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+    setShowMemberControl(false)
+    setShowRoleControl(false)
   };
   
     const handleSelectedProject = async (modalProjectID) => {
@@ -713,6 +715,9 @@ const styles = StyleSheet.create({
                   <View style={{paddingVertical: getResponsiveHeight(16), borderTopWidth: 1, borderColor: 'rgba(204, 204, 204, 0.24)', paddingHorizontal: getResponsiveWidth(16)}}>
                     <Text style={{fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{user.name}</Text>
                     <Text style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{user.email}</Text>
+                    {getOrgAtribute('userList').find(i => i.email === userEmail).role < 1 && <TouchableOpacity onPress={() => {setShowMemberControl(true); setSelectedMember(user)}} style={{position: 'absolute', right: 0, top: getResponsiveHeight(27), width: getResponsiveWidth(32), justifyContent: 'center', alignItems: 'center'}}>
+                      <EcoMore height={getResponsiveHeight(18)} width={getResponsiveWidth(5)} /> 
+                    </TouchableOpacity>}
                   </View>
                 )
               })}</> : null}
@@ -724,9 +729,9 @@ const styles = StyleSheet.create({
                   <View style={{paddingVertical: getResponsiveHeight(16), borderTopWidth: 1, borderColor: 'rgba(204, 204, 204, 0.24)', paddingHorizontal: getResponsiveWidth(16)}}>
                     <Text style={{fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{user.name}</Text>
                     <Text style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{user.email}</Text>
-                    <TouchableOpacity onPress={() => {setShowMemberControl(true); setSelectedMember(user)}} style={{position: 'absolute', right: 0, top: getResponsiveHeight(27), width: getResponsiveWidth(32), justifyContent: 'center', alignItems: 'center'}}>
+                    {getOrgAtribute('userList').find(i => i.email === userEmail).role < 2 && <TouchableOpacity onPress={() => {setShowMemberControl(true); setSelectedMember(user)}} style={{position: 'absolute', right: 0, top: getResponsiveHeight(27), width: getResponsiveWidth(32), justifyContent: 'center', alignItems: 'center'}}>
                       <EcoMore height={getResponsiveHeight(18)} width={getResponsiveWidth(5)} /> 
-                    </TouchableOpacity>
+                    </TouchableOpacity>}
                   </View>
                 )
               })}</> : null}
@@ -897,6 +902,10 @@ const styles = StyleSheet.create({
         return memberList
       }
     }
+
+    const handleSetRecipient = (user) => {
+      setInviteRecipient(user.toLowerCase());
+    }
   
     return (
       <KeyboardAvoidingView
@@ -946,7 +955,7 @@ const styles = StyleSheet.create({
                         ...styles.inputText,
                       }}
                       value={inviteRecipient}
-                      onChangeText={setInviteRecipient}
+                      onChangeText={handleSetRecipient}
                       placeholderTextColor={passedStyles.placeholderInputText.color}
                       placeholderStyle={passedStyles.placeholderInputText.fontFamily}
                       placeholder='Enter email address'
