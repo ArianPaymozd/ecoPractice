@@ -493,7 +493,7 @@ const styles = StyleSheet.create({
             </TouchableOpacity>
           </View>
 
-        {org.role !== 2 ?
+        {org.userList.find(i => i.email === userEmail).role === 0 ?
 
           <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
             {org.owner === userEmail && <View
@@ -518,7 +518,7 @@ const styles = StyleSheet.create({
 
 
           <View
-            style={[{ ...gridArea(844, 9, [220, 0, 391, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.owner !== userEmail || org.role > 1) && {pointerEvents: 'none',  ...gridArea(844, 9, [116, 0, 229, 9])}]}
+            style={[{ ...gridArea(844, 9, [org.userList.find(i => i.email === userEmail).role === 0 ? 220 : 100, 0, org.userList.find(i => i.email === userEmail).role === 0 ? 391 : 271, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.userList.find(i => i.email === userEmail).role > 1) && {pointerEvents: 'none',  ...gridArea(844, 9, [116, 0, 229, 9])}]}
           >
             <OrgAppItem
               locked={org.licenses.total.ecoScan === 0}
@@ -548,7 +548,7 @@ const styles = StyleSheet.create({
             />
           </View>
           <View
-            style={[{ ...gridArea(844, 9, [435, 0, 586, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.owner !== userEmail || org.role > 1) && {pointerEvents: 'none', ...gridArea(844, 9, [270, 0, 383, 9])}]}
+            style={[{ ...gridArea(844, 9, [org.userList.find(i => i.email === userEmail).role === 0 ? 435  : 312, 0, org.userList.find(i => i.email === userEmail).role === 0 ? 586 : 483, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.userList.find(i => i.email === userEmail).role > 1) && {pointerEvents: 'none', ...gridArea(844, 9, [270, 0, 383, 9])}]}
           >
             <OrgAppItem
               locked={org.licenses.total.ecoDocs === 0}
