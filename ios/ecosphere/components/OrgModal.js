@@ -638,10 +638,10 @@ const styles = StyleSheet.create({
       const org = orgs.filter((org) => org.orgCode === orgCode)[0];
       console.log(org)
       if (userEmail === getOrgAtribute('owner')) {
-        return 535
+        return 551
       }
       if (getOrgAtribute('role') === 1) {
-        return 487
+        return 551
       }
       if (getOrgAtribute('role') === 2) {
         return 598
@@ -710,14 +710,14 @@ const styles = StyleSheet.create({
               </Text>
               {filteredUsers.filter(user => user.role === 1).map((user, i) => {
                 return (
-                  <View style={{paddingVertical: getResponsiveHeight(16), borderTopWidth: 1, borderColor: 'rgba(204, 204, 204, 0.24)', paddingHorizontal: getResponsiveWidth(16), marginTop: getResponsiveHeight(48)}}>
+                  <View style={{paddingVertical: getResponsiveHeight(16), borderTopWidth: 1, borderColor: 'rgba(204, 204, 204, 0.24)', paddingHorizontal: getResponsiveWidth(16)}}>
                     <Text style={{fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{user.name}</Text>
                     <Text style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{user.email}</Text>
                   </View>
                 )
               })}</> : null}
-              <Text style={{fontSize: getResponsiveHeight(12), color: '#CCCCCC', paddingHorizontal: getResponsiveWidth(16), marginBottom: getResponsiveHeight(12), marginTop: getResponsiveHeight(48)}}>
-                MEMBERS - {getOrgAtribute('userList').length}
+              {filteredUsers.filter(user => user.role === 2).length ? <><Text style={{fontSize: getResponsiveHeight(12), color: '#CCCCCC', paddingHorizontal: getResponsiveWidth(16), marginBottom: getResponsiveHeight(12), marginTop: getResponsiveHeight(48)}}>
+                MEMBERS - {filteredUsers.filter(user => user.role === 2).length}
               </Text>
               {filteredUsers.filter(user => user.role === 2).map((user, i) => {
                 return (
@@ -729,7 +729,7 @@ const styles = StyleSheet.create({
                     </TouchableOpacity>
                   </View>
                 )
-              })}
+              })}</> : null}
             </Pressable>
           </ScrollView>
           {showMemberControl && 
@@ -1036,7 +1036,7 @@ const styles = StyleSheet.create({
                       Owner: <Text style={{color: '#f1f1f1'}}>{users.length ? users.filter((user) => user.email === getOrgAtribute('owner'))[0].name : null}</Text>
                     </Text>
                   </View>
-                  {userEmail == getOrgAtribute('owner') && <Pressable
+                  {getOrgAtribute('userList').find(i => i.email === userEmail).role < 2 && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center'}}
                     onPress={() => setInviting(true)}
                   >

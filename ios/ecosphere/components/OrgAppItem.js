@@ -10,7 +10,7 @@ import { useUniversalState } from '../../Context';
 const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, onPress, nextPayment }) => {
   const { filteredAAs, setShowCreatePage, setShowAddAssetState, setSelectedApp, deviceWidth, orgs, orgCode, setPopulateCreatePage } =
     useGlobalState();
-  const {getResponsiveHeight, getResponsieWidth} = useUniversalState()
+  const {getResponsiveHeight, getResponsieWidth, userEmail} = useUniversalState()
 
   const styles = StyleSheet.create({
     appName: {
@@ -88,7 +88,7 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
 
   return (
     <>
-    {getOrgAtribute('role') !== 2 ?
+    {getOrgAtribute('userList').find(i => i.email === userEmail).role < 2 ?
       !locked ?
         <View>
           <TouchableOpacity onPress={() => onPress()}>
