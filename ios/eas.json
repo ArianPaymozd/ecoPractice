@@ -29,9 +29,19 @@
         "image": "latest"
       }
     },
-    "preview": {
+    "staging": {
       "env": {
         "EXPO_PUBLIC_ASS_DOMS": "applinks:ecoanalytics.org"
+      },
+      "channel": "staging",
+      "distribution": "internal",
+      "ios": {
+        "image": "latest"
+      }
+    },
+    "preview": {
+      "env": {
+        "EXPO_PUBLIC_ASS_DOMS": "applinks:ecoanalytics.com"
       },
       "channel": "preview",
       "distribution": "internal",
