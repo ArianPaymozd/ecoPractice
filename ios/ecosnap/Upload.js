@@ -47,7 +47,6 @@ import EcoCirclePlus from './assets/icons/EcoCirclePlus.svg';
 import CalendarPicker from 'react-native-calendar-picker';
 import { Camera } from 'expo-camera';
 import Config from '../Config';
-import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
@@ -102,7 +101,9 @@ const Upload = () => {
     lastName,
     setShowBufferProgress,
     setPopupMsgState,
-    setClearPopupState
+    setClearPopupState,
+    projects,
+    userEmail
   } = useUniversalState();
 
   const [deviceOrientation, setDeviceOrientation] = useState(null);
@@ -1685,11 +1686,11 @@ const Upload = () => {
                 <View style={{ marginBottom: 28 }}>
                   <View style={{ ...styles.line }}></View>
                 </View>
-                <View style={{ marginBottom: 28 }}>
+                {projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).create && <View style={{ marginBottom: 28 }}>
                   <TouchableOpacity onPress={() => setCreatingStation(true)}>
                     <Text style={{ color: '#93DDFF', fontWeight: 'bold', fontSize: 15 }}>New Photo Station +</Text>
                   </TouchableOpacity>
-                </View>
+                </View>}
                 <View style={{ height: 505 }}>
                   <ScrollView>
                     {stationData.map((station, idx) => {

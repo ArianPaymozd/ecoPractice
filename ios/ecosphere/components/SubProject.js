@@ -79,7 +79,7 @@ const SubProject = (props) => {
     setShowMainNav,
     listView
   } = useGlobalState();
-  const { projectID, setAppState, setStationID, firstName, lastName } = useUniversalState();
+  const { projectID, setAppState, setStationID, firstName, lastName, projects, userEmail } = useUniversalState();
   const [editing, setEditing] = useState(false);
   const [newName, setNewName] = useState(subProjectName);
   const [lines, setLines] = useState(1);
@@ -149,7 +149,7 @@ const SubProject = (props) => {
               >
                 {subProjectName}
               </Text>
-              {showMore && <TouchableOpacity
+              {showMore && projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).edit && <TouchableOpacity
                 onPress={handleButtonClick}
                 style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
               >
@@ -181,12 +181,12 @@ const SubProject = (props) => {
               >
                 {subProjectName}
               </Text>
-              <TouchableOpacity
+              {projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).edit && <TouchableOpacity
                 onPress={handleButtonClick}
                 style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
               >
                 <EcoMore />
-              </TouchableOpacity>
+              </TouchableOpacity>}
             </View>
             <View
               style={{
