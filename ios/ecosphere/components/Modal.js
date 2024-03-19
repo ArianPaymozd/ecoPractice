@@ -333,7 +333,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Favorite</Text>
                   </Pressable>}
-                  {app === "ecosphere" && <Pressable
+                  {app === "ecosphere" && orgs.find(org => org.orgCode === orgCode).owner === userEmail && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => setManagingAccess(true)}
                   >
