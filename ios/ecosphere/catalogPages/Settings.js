@@ -262,9 +262,9 @@ const Settings = () => {
     },
   
     inputQuestion: {
-      fontFamily: 'Poppins-Medium',
-      fontSize: getResponsiveHeight(13),
-      color: '#cccccc',
+      fontFamily: 'Poppins-Regular',
+      fontSize: getResponsiveHeight(14),
+      color: '#ededed',
     },
   
     buttonText: {
@@ -496,7 +496,7 @@ const Settings = () => {
         setClearPopupState(true);
         throw new Error('Network response was not ok');
       } else {
-        setPopupMsgState({ message: 'Your name has been updated!', success: true });
+        setPopupMsgState({ message: 'Your changes have been saved!', success: true });
         setClearPopupState(true);
       }
     } catch (error) {
@@ -874,13 +874,13 @@ const Settings = () => {
                   <Text style={{ ...styles.inputQuestion }}>Subject *</Text>
                 </View>
                 <View
-                  style={{ marginTop: 20, ...styles.supportInputLine, borderColor: supportError ? '#CF6679' : 'rgba(204,204,204,0.5)', backgroundColor: '#2a2a2a',}}
+                  style={{ marginTop: 12, ...styles.supportInputLine, borderColor: supportError ? '#CF6679' : 'rgba(204,204,204,0.5)', backgroundColor: '#2a2a2a',}}
                 >
                   <TextInput
                     placeholder='Subject Title'
                     value={issueSubject}
                     onChangeText={setIssueSubject}
-                    style={{ ...styles.inputText, flex: 1 }}
+                    style={{ ...styles.inputText, fontFamily: 'Poppins-Regular', flex: 1 }}
                     placeholderTextColor={'#CCCCCC'}
                     placeholderStyle={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14)}}
                   />
@@ -894,13 +894,13 @@ const Settings = () => {
                     </>
                   : null}
                 </View>
-                <View style={{ marginTop: getResponsiveHeight(25) }}>
+                <View style={{ marginTop: getResponsiveHeight(24) }}>
                   <Text style={{ ...styles.inputQuestion }}>Which app did your issue occur in *</Text>
                 </View>
                 <TouchableOpacity
                   onPress={() => setShowAppDropdown(true)}
                   style={{
-                    marginTop: 20,
+                    marginTop: 12,
                     ...styles.supportInputLine,
                     backgroundColor: '#2a2a2a',
                     borderColor: appSelectionError ? '#CF6679' : 'rgba(204,204,204,0.5)', 
@@ -916,13 +916,13 @@ const Settings = () => {
                     </>
                   : null}
                 </View>
-                {issueSelectedApp.length ? <><View style={{ marginTop: getResponsiveHeight(25) }}>
+                {issueSelectedApp.length ? <><View style={{ marginTop: getResponsiveHeight(24) }}>
                   <Text style={{ ...styles.inputQuestion }}>Category *</Text>
                 </View>
                 <TouchableOpacity
                   onPress={() => setShowCategoryDropdown(true)}
                   style={{
-                    marginTop: 20,
+                    marginTop: 12,
                     backgroundColor: '#2a2a2a',
                     ...styles.supportInputLine,
                     borderColor: categoryError ? '#CF6679' : 'rgba(204,204,204,0.5)', 
@@ -939,12 +939,12 @@ const Settings = () => {
                     </>
                   : null}
                 </View></> : null}
-                <View style={{ marginTop: getResponsiveHeight(25) }}>
+                <View style={{ marginTop: getResponsiveHeight(24) }}>
                   <Text style={{ ...styles.inputQuestion }}>How can we help you today *</Text>
                 </View>
                 <View
                   style={{
-                    marginTop: 20,
+                    marginTop: 12,
                     ...styles.supportInputLine,
                     borderColor: messageError ? '#CF6679' : 'rgba(204,204,204,0.5)', 
                     backgroundColor: '#2a2a2a',
@@ -958,7 +958,7 @@ const Settings = () => {
                     placeholder='Please describe your issue here'
                     value={issueMessage}
                     onChangeText={setIssueMessage}
-                    style={{ ...styles.inputText, flex: 1, textAlignVertical: 'top', height: '100%' }}
+                    style={{ ...styles.inputText, fontFamily: 'Poppins-Regular', flex: 1, textAlignVertical: 'top', height: '100%' }}
                     placeholderTextColor={'#CCCCCC'}
                     placeholderStyle={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14)}}
                   />
@@ -974,13 +974,13 @@ const Settings = () => {
                 {/* <Button title="Save" onPress={() => handleUpdatePassword()} /> */}
               </View>
               
-              <View style={{ ...gridArea(844, 9, [720, 1, 844, 8]) }}>
+              <View style={{ ...gridArea(844, 9, [700, 1, 844, 8]) }}>
                 <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
                   <TouchableOpacity
                     disabled={!issueSelectedApp.length || !issueSubject.length || !issueMessage.length || !issueCategory.length}
                     style={
                       !issueSelectedApp.length || !issueSubject.length || !issueMessage.length || !issueCategory.length ?
-                        { ...styles.grayButton, alignItems: 'center', ...fullPageButtonDimentions, color: '#727272', width: getResponsiveWidth(358), borderRadius: 7 }
+                        { ...styles.grayButton, alignItems: 'center', ...fullPageButtonDimentions, backgroundColor: '#3f3f3f', width: getResponsiveWidth(358), borderRadius: 7 }
                       : { ...styles.blueButton, alignItems: 'center', ...fullPageButtonDimentions, width: getResponsiveWidth(358), borderRadius: 7 }
                     }
                     onPress={() => {
@@ -993,7 +993,7 @@ const Settings = () => {
                         color: !issueSelectedApp.length || !issueSubject.length || !issueMessage.length || !issueCategory.length ? '#727272' : '#F1F1F1',
                       }}
                     >
-                      Save
+                      Send
                     </Text>
                   </TouchableOpacity>
                 </View>
