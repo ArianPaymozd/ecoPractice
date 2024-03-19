@@ -50,7 +50,7 @@ const Projects = () => {
     orgs,
     orgCode,
   } = useGlobalState();
-  const { projectID, setProjectID, setBuffering, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
+  const { projectID, setProjectID, setBuffering, getResponsiveWidth, getResponsiveHeight, userEmail } = useUniversalState();
 
   const [openDropdown, setOpenDropdown] = useState(false);
   const [sortState, setSortState] = useState('number');
@@ -890,7 +890,7 @@ const Projects = () => {
                     - {filtered.filter((project) => project.projectID === projectID)[0].projectName}
                   </Text>
                 </View>
-                <View style={{ marginTop: 36 }}>
+                {projects.find(i => i.projectID === projectID).users.some(user => user.email === userEmail).create && <View style={{ marginTop: 36 }}>
                   <TouchableOpacity
                     onPress={() => {
                       setBuffering(true);
@@ -899,7 +899,7 @@ const Projects = () => {
                   >
                     <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>New Asset +</Text>
                   </TouchableOpacity>
-                </View>
+                </View>}
               </View>
             : null}
             <View style={{ ...gridArea(844, 9, [!searching ? 286 : 170, 1, !searching ? 735: 844, 8]) }}>

@@ -8,10 +8,11 @@ import EcoCloudUpload from './assets/icons/EcoCloudUpload.svg';
 import EcoExport from './assets/icons/EcoExport.svg';
 import EcoGallery from './assets/icons/EcoGallery.svg';
 import EcoMap from './assets/icons/EcoMap.svg';
+import EcoLocked from '../assets/EcoLocked.svg';
 
 const MainNav = () => {
   const { setOmnibarSelectionState, omnibarSelectionState, leaving, setLeaving, setUploadProjectID, showMainNav } = useGlobalState();
-  const { setAppState, setProjectID } = useUniversalState();
+  const { setAppState, setProjectID, projects, projectID, userEmail } = useUniversalState();
   //   const {
   //     setShowCreatePage,
   //   } = useGlobalState();
@@ -55,7 +56,9 @@ const MainNav = () => {
               setUploadProjectID('');
               setOmnibarSelectionState('upload');
             }}
+            disabled={!projects.find(project => project.projectID === projectID).users.some(user => user.email === userEmail).edit}
           >
+            {!projects.find(project => project.projectID === projectID).users.some(user => user.email === userEmail).edit && <View style={{position: 'absolute', top: -10, right: 20}}><EcoLocked width={11} height={13} stroke={omnibarSelectionState !== 'upload' ? '#818181' : '#F1F1F1'} /></View>}
             <EcoCloudUpload
               width={22}
               style={{ marginBottom: 8 }}

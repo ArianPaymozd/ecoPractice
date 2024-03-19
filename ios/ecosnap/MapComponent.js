@@ -45,7 +45,7 @@ const MapComponent = (props) => {
     setUploadProjectID,
     setShowMainNav,
   } = useGlobalState();
-  const { deviceHeight, deviceWidth, setStationID, keyboardVisible, getResponsiveWidth } = useUniversalState();
+  const { deviceHeight, deviceWidth, setStationID, keyboardVisible, getResponsiveWidth, projects, userEmail, projectID } = useUniversalState();
   const [initialLocation, setInitialLocation] = useState([]);
   const [showFavorites, setShowFavorites] = useState(false);
   const [newLocation, setNewLocation] = useState([]);
@@ -215,7 +215,7 @@ const MapComponent = (props) => {
                 key={idx}
                 coordinate={{ latitude: station.coordinates[1], longitude: station.coordinates[0] }}
                 title={null}
-                draggable={selectedStation !== null}
+                draggable={selectedStation !== null && projects.find(project => project.projectID === projectID).users.some(user => user.email === userEmail).edit}
                 // pinColor={'red'}
                 // onDragEnd={(e) => relocateStation({stationID: station.stationID, ...e.nativeEvent.coordinate})}
               >
@@ -317,7 +317,7 @@ const MapComponent = (props) => {
             title={stationData[0].stationName}
           /> */}
       </MapView>
-      {selectedStation ?
+      {selectedStation && projects.find(project => project.projectID === projectID).users.some(user => user.email === userEmail).edit ?
         <View
           style={
             keyboardVisible ?
@@ -587,9 +587,9 @@ const MapComponent = (props) => {
             alignItems: 'center',
           }}
         >
-          <Text style={{ fontSize: 12, fontFamily: 'Poppins-Italic', color: '#f1f1f1' }}>
+          {projects.find(project => project.projectID === projectID).users.some(user => user.email === userEmail).edit && <Text style={{ fontSize: 12, fontFamily: 'Poppins-Italic', color: '#f1f1f1' }}>
             (Optional: Drag and drop pin)
-          </Text>
+          </Text>}
           <Text style={{ fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>
             {Math.abs(newLocation[1]).toFixed(4)}
             {newLocation[1] >= 0 ? 'N' : 'S'} {Math.abs(newLocation[0]).toFixed(4)}

@@ -5,6 +5,7 @@ import { useGlobalState } from '../Context';
 import EcoAddAsset from '../assets/icons/EcoAddAsset.svg';
 import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 import LockedApp from './LockedApp';
+import { useUniversalState } from '../../Context';
 
 const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, locked = false, showArrow = true }) => {
   const {
@@ -16,6 +17,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
     deviceWidth,
     setPopulateCreatePage,
   } = useGlobalState();
+  const {projects, userEmail, projectID} = useUniversalState();
 
   return (
     <>
@@ -47,7 +49,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                   }}
                   style={{ zIndex: 5 }}
                 >
-                  {showPlus ?
+                  {showPlus && projects.find(i => i.projectID === projectID).users.some(user => user.email === userEmail).create ?
                     <View style={{ ...styles.addAssetButton }}>
                       <EcoAddAsset />
                     </View>
