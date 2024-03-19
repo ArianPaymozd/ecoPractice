@@ -874,7 +874,7 @@ const Settings = () => {
                   <Text style={{ ...styles.inputQuestion }}>Subject *</Text>
                 </View>
                 <View
-                  style={{ marginTop: 20, ...styles.supportInputLine, borderColor: supportError ? '#CF6679' : '#CCCCCC', }}
+                  style={{ marginTop: 20, ...styles.supportInputLine, borderColor: supportError ? '#CF6679' : 'rgba(204,204,204,0.5)', backgroundColor: '#2a2a2a',}}
                 >
                   <TextInput
                     placeholder='Subject Title'
@@ -902,7 +902,8 @@ const Settings = () => {
                   style={{
                     marginTop: 20,
                     ...styles.supportInputLine,
-                    borderColor: appSelectionError ? '#CF6679' : '#CCCCCC', 
+                    backgroundColor: '#2a2a2a',
+                    borderColor: appSelectionError ? '#CF6679' : 'rgba(204,204,204,0.5)', 
                   }}
                 >
                   <Text style={{fontFamily: 'Poppins-Regular', color: '#CCCCCC', fontSize: getResponsiveHeight(14)}}>{issueSelectedApp.length ? issueSelectedApp : 'App Name'}</Text>
@@ -922,8 +923,9 @@ const Settings = () => {
                   onPress={() => setShowCategoryDropdown(true)}
                   style={{
                     marginTop: 20,
+                    backgroundColor: '#2a2a2a',
                     ...styles.supportInputLine,
-                    borderColor: categoryError ? '#CF6679' : '#CCCCCC', 
+                    borderColor: categoryError ? '#CF6679' : 'rgba(204,204,204,0.5)', 
                   }}
                 >
                   <Text style={{fontFamily: 'Poppins-Regular', color: '#CCCCCC', fontSize: getResponsiveHeight(14)}}>{issueCategory.length ? getCategoryName() : 'Category Name'}</Text>
@@ -944,7 +946,8 @@ const Settings = () => {
                   style={{
                     marginTop: 20,
                     ...styles.supportInputLine,
-                    borderColor: messageError ? '#CF6679' : '#CCCCCC', 
+                    borderColor: messageError ? '#CF6679' : 'rgba(204,204,204,0.5)', 
+                    backgroundColor: '#2a2a2a',
                     paddingVertical: getResponsiveHeight(15),
                     height: getResponsiveHeight(147),
                   }}
