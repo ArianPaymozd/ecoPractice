@@ -397,7 +397,7 @@ const styles = StyleSheet.create({
 
   const handleSort = async (sort) => {
     try {
-      const newList = filtered.filter((project) => (project.archived === undefined || !project.archived) && projects.find(i => i.projectID === project.projectID).users.some(user => user.email === userEmail).create);
+      const newList = filtered.filter((project) => (project.archived === undefined || !project.archived) && projects.find(i => i.projectID === project.projectID).users.find(user => user.email === userEmail).create);
       setSortState(sort);
       switch (sort) {
         case 'name':

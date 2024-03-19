@@ -374,7 +374,7 @@ const Gallery = () => {
                   <EcoSnapDropDownArrow />
                 </View>
               </TouchableOpacity>
-              {!editing && projects.find(project => project.projectID === projectID).users.some(user => user.email === userEmail).edit ?
+              {!editing && projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit ?
                 <TouchableOpacity onPress={() => startEditing()}>
                   <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93DDFF', fontSize: 16 }}>Edit</Text>
                 </TouchableOpacity>

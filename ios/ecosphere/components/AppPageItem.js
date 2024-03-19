@@ -49,7 +49,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                   }}
                   style={{ zIndex: 5 }}
                 >
-                  {showPlus && projects.find(i => i.projectID === projectID).users.some(user => user.email === userEmail).create ?
+                  {showPlus && projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).create ?
                     <View style={{ ...styles.addAssetButton }}>
                       <EcoAddAsset />
                     </View>

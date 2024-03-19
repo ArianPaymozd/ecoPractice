@@ -890,7 +890,7 @@ const Projects = () => {
                     - {filtered.filter((project) => project.projectID === projectID)[0].projectName}
                   </Text>
                 </View>
-                {projects.find(i => i.projectID === projectID).users.some(user => user.email === userEmail).create && <View style={{ marginTop: 36 }}>
+                {projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).create && <View style={{ marginTop: 36 }}>
                   <TouchableOpacity
                     onPress={() => {
                       setBuffering(true);

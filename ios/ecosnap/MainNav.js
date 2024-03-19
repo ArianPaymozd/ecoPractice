@@ -56,9 +56,9 @@ const MainNav = () => {
               setUploadProjectID('');
               setOmnibarSelectionState('upload');
             }}
-            disabled={!projects.find(project => project.projectID === projectID).users.some(user => user.email === userEmail).edit}
+            disabled={!projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit}
           >
-            {!projects.find(project => project.projectID === projectID).users.some(user => user.email === userEmail).edit && <View style={{position: 'absolute', top: -10, right: 20}}><EcoLocked width={11} height={13} stroke={omnibarSelectionState !== 'upload' ? '#818181' : '#F1F1F1'} /></View>}
+            {!projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit && <View style={{position: 'absolute', top: -10, right: 20}}><EcoLocked width={11} height={13} stroke={omnibarSelectionState !== 'upload' ? '#818181' : '#F1F1F1'} /></View>}
             <EcoCloudUpload
               width={22}
               style={{ marginBottom: 8 }}

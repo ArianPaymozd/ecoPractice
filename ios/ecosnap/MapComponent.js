@@ -215,7 +215,7 @@ const MapComponent = (props) => {
                 key={idx}
                 coordinate={{ latitude: station.coordinates[1], longitude: station.coordinates[0] }}
                 title={null}
-                draggable={selectedStation !== null && projects.find(project => project.projectID === projectID).users.some(user => user.email === userEmail).edit}
+                draggable={selectedStation !== null && projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit}
                 // pinColor={'red'}
                 // onDragEnd={(e) => relocateStation({stationID: station.stationID, ...e.nativeEvent.coordinate})}
               >
@@ -317,7 +317,7 @@ const MapComponent = (props) => {
             title={stationData[0].stationName}
           /> */}
       </MapView>
-      {selectedStation && projects.find(project => project.projectID === projectID).users.some(user => user.email === userEmail).edit ?
+      {selectedStation && projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit ?
         <View
           style={
             keyboardVisible ?
@@ -587,7 +587,7 @@ const MapComponent = (props) => {
             alignItems: 'center',
           }}
         >
-          {projects.find(project => project.projectID === projectID).users.some(user => user.email === userEmail).edit && <Text style={{ fontSize: 12, fontFamily: 'Poppins-Italic', color: '#f1f1f1' }}>
+          {projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit && <Text style={{ fontSize: 12, fontFamily: 'Poppins-Italic', color: '#f1f1f1' }}>
             (Optional: Drag and drop pin)
           </Text>}
           <Text style={{ fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>
