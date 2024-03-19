@@ -123,7 +123,7 @@ const Projects = () => {
 
   const handleSort = async (sort) => {
     try {
-      const newList = filtered.filter((project) => project.archived === undefined || !project.archived);
+      const newList = filtered.filter((project) => (project.archived === undefined || !project.archived) && project.users.some(user => user.email === userEmail));
       setSortState(sort);
       switch (sort) {
         case 'name':
