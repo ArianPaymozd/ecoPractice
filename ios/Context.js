@@ -39,6 +39,7 @@ export function ContextProvider({ children }) {
   const [orgName, setOrgName] = useState('');
   const [orgTier, setOrgTier] = useState(0);
   const [orgs, setOrgs] = useState([]);
+  const [projects, setProjects] = useState([]);
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -157,6 +158,8 @@ export function ContextProvider({ children }) {
         orgName,
         orgTier,
         orgs,
+        projects,
+        setProjects,
         setOrgs,
         setOrgTier,
         setOrgName,

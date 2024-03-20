@@ -66,7 +66,7 @@ const Gallery = () => {
     curStation,
     setLeaving,
   } = useGlobalState();
-  const { stationID, setStationID, projectID, deviceWidth, deviceHeight, setPopupMsgState, setClearPopupState } =
+  const { stationID, setStationID, projectID, deviceWidth, deviceHeight, setPopupMsgState, setClearPopupState, projects, userEmail } =
     useUniversalState();
 
   const translateX = useSharedValue(0);
@@ -374,7 +374,7 @@ const Gallery = () => {
                   <EcoSnapDropDownArrow />
                 </View>
               </TouchableOpacity>
-              {!editing ?
+              {!editing && projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit ?
                 <TouchableOpacity onPress={() => startEditing()}>
                   <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93DDFF', fontSize: 16 }}>Edit</Text>
                 </TouchableOpacity>

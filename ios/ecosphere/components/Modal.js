@@ -26,13 +26,14 @@ import { gridArea } from '../../layoutHelpers';
 import { useEffect, useState } from 'react';
 import { useUniversalState } from '../../Context';
 
-import EcoCloseX from '../assets/icons/EcoCloseX.svg';
+import EcoManageAccess from '../assets/icons/EcoManageAccess.svg';
 import EcoStarOpen from '../assets/icons/EcoStarOpen.svg';
 import EcoUserProfileEdit from '../assets/icons/EcoUserProfileEdit.svg';
 import EcoMove from '../assets/icons/EcoMove.svg';
 import EcoTrashcan from '../assets/icons/EcoTrashcan.svg';
 import EcoFilledStar from '../assets/icons/EcoFilledStar.svg';
 import Picker from '../../Picker';
+import ManageAccess from './ManageAccess';
 
 const Modal = ({ app = 'ecosphere' }) => {
   const {
@@ -60,12 +61,13 @@ const Modal = ({ app = 'ecosphere' }) => {
     setShowMainNav,
   } = useGlobalState();
 
-  const { setProjectID, setLogo, projectID, userEmail, setPopupMsgState, setClearPopupState } = useUniversalState();
+  const { setProjectID, setLogo, projectID, userEmail, setPopupMsgState, setClearPopupState, getResponsiveHeight } = useUniversalState();
   const [selected, setSelected] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [editing, setEditing] = useState(false);
   const [moving, setMoving] = useState(false);
   const [newName, setNewName] = useState('');
+  const [managingAccess, setManagingAccess] = useState(false);
   const [folderOpen, setFolderOpen] = useState(false);
   const [selectedFolder, setSelectedFolder] = useState('');
 
@@ -253,7 +255,7 @@ const Modal = ({ app = 'ecosphere' }) => {
     const rowHeight = deviceHeight / 844;
     return Math.ceil(height / rowHeight);
   };
-  const ecosphereHeight = deviceHeight * 0.4;
+  const ecosphereHeight = getResponsiveHeight(411);
   const assetsHeight = deviceHeight * 0.32;
   const renameHeight = deviceHeight * 0.3;
 
@@ -275,12 +277,7 @@ const Modal = ({ app = 'ecosphere' }) => {
       <View
         style={{
           ...gridArea(844, 9, [
-            844 -
-              getRows(
-                editing ? renameHeight
-                : app === 'ecosphere' ? ecosphereHeight
-                : assetsHeight
-              ),
+            app === 'ecosphere' ? 433 : 844 - getRows(assetsHeight),
             0,
             844,
             9,
@@ -335,6 +332,16 @@ const Modal = ({ app = 'ecosphere' }) => {
                       />
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Favorite</Text>
+                  </Pressable>}
+                  {app === "ecosphere" && orgs.find(org => org.orgCode === orgCode).owner === userEmail && <Pressable
+                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                    onPress={() => setManagingAccess(true)}
+                  >
+                    <View style={{ width: 40 }}>
+                      <EcoManageAccess
+                    />
+                    </View>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Manage Access</Text>
                   </Pressable>}
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
@@ -499,6 +506,7 @@ const Modal = ({ app = 'ecosphere' }) => {
           set={handleMove}
         />
       : null}
+      {managingAccess && <ManageAccess toggler={setManagingAccess} />}
     </KeyboardAvoidingView>
   );
 };

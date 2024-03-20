@@ -66,7 +66,7 @@ const CreatePage = () => {
     orgs
   } = useGlobalState();
 
-  const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
+  const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth, userEmail } = useUniversalState();
 
 
 const styles = StyleSheet.create({
@@ -308,6 +308,7 @@ const styles = StyleSheet.create({
     setShowAddAssetState('');
     setSelectedProjectID('');
     setShowCreatePage(false);
+    setFiltered(projects);
   };
 
   const deviceHeight = Dimensions.get('window').height;
@@ -396,7 +397,7 @@ const styles = StyleSheet.create({
 
   const handleSort = async (sort) => {
     try {
-      const newList = filtered.filter((project) => project.archived === undefined || !project.archived);
+      const newList = filtered.filter((project) => (project.archived === undefined || !project.archived) && project.users.some(user => user.email === userEmail) && project.users.find(user => user.email === userEmail).create);
       setSortState(sort);
       switch (sort) {
         case 'name':
