@@ -432,47 +432,51 @@ const Modal = ({ app = 'ecosphere' }) => {
       {deleting ?
         <View
           style={{
-            ...gridArea(844, 9, [299, 1, 546, 8]),
-            ...styles.popup,
+            // ...gridArea(844, 9, [299, 1, 546, 8]),
+            ...gridArea(844, 9, [0, 1, 844, 8]),
             zIndex: 999999999999999,
-            justifyContent: 'center',
+            alignItems:'center', 
+            justifyContent: 'center'
           }}
         >
-          <Text style={{ ...styles.headerText }}>Delete {names[app]}</Text>
-          <Text style={{ fontSize: 14, fontFamily: 'Poppins-Regular', color: '#cccccc', marginTop: 16 }}>
-            Are you sure you want to delete{' '}
-            <Text style={{ fontSize: 14, fontFamily: 'Poppins-Medium', color: '#f1f1f1' }}>{getProjectName()}</Text>?
-            This action is irreversible and will permanently delete its contents.
-            {/* {projects.filter((proj) => proj.projectID === modalProjectID)[0].projectName} */}
-          </Text>
+          <View style={{...styles.popup}}>
+            <Text style={{ ...styles.headerText }}>Delete {names[app]}</Text>
+            <Text style={{ fontSize: 14, fontFamily: 'Poppins-Regular', color: '#cccccc', marginTop: 16 }}>
+              Are you sure you want to delete{' '}
+              <Text style={{ fontSize: 14, fontFamily: 'Poppins-Medium', color: '#f1f1f1' }}>{getProjectName()}</Text>?
+              This action is irreversible and will permanently delete its contents.
+              {/* {projects.filter((proj) => proj.projectID === modalProjectID)[0].projectName} */}
+            </Text>
 
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
-            <TouchableOpacity
-              onPress={() => setDeleting(false)}
-              style={{
-                ...styles.modalButton,
-                width: deviceWidth / 2 - 42,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Text style={{ ...styles.buttonText }}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={async () => {
-                await handleDelete();
-              }}
-              style={{
-                ...styles.modalButton,
-                backgroundColor: '#cf6679',
-                flexDirection: 'row',
-                width: deviceWidth / 2 - 42,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Text style={{ ...styles.buttonText }}>Delete</Text>
-            </TouchableOpacity>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
+              <TouchableOpacity
+                onPress={() => setDeleting(false)}
+                style={{
+                  ...styles.modalButton,
+                  width: deviceWidth / 2 - 42,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text style={{ fontFamily: 'Poppins-Bold', fontSize: 14, color: '#f1f1f1' }}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={async () => {
+                  await handleDelete();
+                }}
+                style={{
+                  ...styles.modalButton,
+                  backgroundColor: '#cf6679',
+                  flexDirection: 'row',
+                  width: deviceWidth / 2 - 42,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text style={{ fontFamily: 'Poppins-Bold', fontSize: 14, color: '#f1f1f1' }}>Delete</Text>
+              </TouchableOpacity>
+            
+            </View>
           </View>
           {/* <Button
           title='Delete'

@@ -451,7 +451,7 @@ const styles = StyleSheet.create({
                   setShowNewOrg(true);
                   setShowMainNav(false);
                 }}
-                style={{ marginRight: orgs[0].orgCode !== orgCode ? getResponsiveWidth(24) : 0 }}
+                // style={{ marginRight: orgs[0].orgCode !== orgCode ? getResponsiveWidth(12) : 0 }}
               >
                 <EcoBluePlus width={getResponsiveHeight(21)} height={getResponsiveHeight(21)} />
               </TouchableOpacity>
@@ -500,8 +500,10 @@ const styles = StyleSheet.create({
             {org.owner === userEmail && <View
             >
             <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: getResponsiveWidth(368), height: getResponsiveHeight(64), paddingVertical: getResponsiveHeight(12), paddingHorizontal: getResponsiveWidth(16) }}>
-              <Text style={{textAlign: 'center', fontSize: getResponsiveHeight(13), color: "#F1F1F1"}}>
-                Please visit ecoanalytics.com to manage your subscriptions.
+              <Text style={{textAlign: 'center', fontSize: getResponsiveHeight(12.5), color: "#F1F1F1", fontFamily: 'Poppins-Regular'}}>
+                Please visit{' '}
+                <Text style={{color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>ecoanalytics.com{' '}</Text> 
+                to manage your subscriptions.
               </Text>
             </View>
             </View>}
@@ -666,7 +668,7 @@ const styles = StyleSheet.create({
       </View>
       <View
         style={{
-          ...gridArea(844, 9, [248, 1, 271, 8]),
+          ...gridArea(844, 9, [244, 1, 267, 8]),
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -689,7 +691,7 @@ const styles = StyleSheet.create({
         style={{
           position: 'absolute',
           height: getPixelsFromRow(380),
-          top: getPixelsFromRow(287),
+          top: getPixelsFromRow(283),
           width: deviceWidth * 0.92,
           left: deviceWidth * 0.04,
         }}
@@ -713,7 +715,6 @@ const styles = StyleSheet.create({
                     // height: getPixelsFromRow(51),
                     paddingVertical: 15,
                     paddingHorizontal: 18,
-                    marginTop: getResponsiveHeight(16),
                   }}
                 >
                   <Text style={{ ...styles.userNameText }}>{user.name}</Text>

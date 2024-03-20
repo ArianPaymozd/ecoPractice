@@ -26,7 +26,7 @@ const PopupMessage = () => {
       {popupMsgState.message ?
         <View
           style={{
-            ...gridArea(844, 9, [614, 1, 665, 8]),
+            ...gridArea(844, 9, [642, 1, 690, 8]),
             ...styles.popupContainer,
             backgroundColor: popupMsgState.success ? '#7DA632' : '#CF6679',
           }}
