@@ -59,17 +59,19 @@ const MergeAsset = ({toggler}) => {
     useEffect(() => {handleSort(projectSortState)}, [JSON.stringify(modalFiltered)])
 
     const handleSendRequest = async () => {
-        const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project/add-request`, {
+        const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/add-request`, {
             method: 'POST',
             headers: {
                 Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                newPrrojectID: projectID,
+                newProjectID: projectID,
                 newAssetID: modalAsset.stationID,
                 projectID: mergeProjectID,
                 assetID: selectedAsset.stationID,
+                assetName: selectedAsset.stationName,
+                newAssetName: modalAsset.stationName,
                 destination: 'asset',
                 user: {
                     name: `${firstName} ${lastName}`, 

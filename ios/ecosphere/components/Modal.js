@@ -35,6 +35,7 @@ import EcoFilledStar from '../assets/icons/EcoFilledStar.svg';
 import Picker from '../../Picker';
 import ManageAccess from './ManageAccess';
 import MergeAsset from './MergeAsset';
+import CopyAsset from './CopyAsset';
 
 const Modal = ({ app = 'ecosphere' }) => {
   const {
@@ -348,7 +349,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                   </Pressable>}
                   {app === "ecosnap" && projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).merge && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
-                    onPress={() => setManagingAccess(true)}
+                    onPress={() => setCopying(true)}
                   >
                     <View style={{ width: 40 }}>
                       <EcoManageAccess
@@ -531,6 +532,7 @@ const Modal = ({ app = 'ecosphere' }) => {
       : null}
       {managingAccess && <ManageAccess toggler={setManagingAccess} />}
       {merging && <MergeAsset toggler={setMerging} />}
+      {copying && <CopyAsset toggler={setCopying} />}
     </KeyboardAvoidingView>
   );
 };
