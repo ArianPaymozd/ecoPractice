@@ -34,6 +34,7 @@ import EcoTrashcan from '../assets/icons/EcoTrashcan.svg';
 import EcoFilledStar from '../assets/icons/EcoFilledStar.svg';
 import Picker from '../../Picker';
 import ManageAccess from './ManageAccess';
+import MergeAsset from './MergeAsset';
 
 const Modal = ({ app = 'ecosphere' }) => {
   const {
@@ -70,6 +71,8 @@ const Modal = ({ app = 'ecosphere' }) => {
   const [managingAccess, setManagingAccess] = useState(false);
   const [folderOpen, setFolderOpen] = useState(false);
   const [selectedFolder, setSelectedFolder] = useState('');
+  const [merging, setMerging] = useState(false);
+  const [copying, setCopying] = useState(false);
 
   useEffect(() => {
     getOrgFolders(orgCode);
@@ -333,6 +336,26 @@ const Modal = ({ app = 'ecosphere' }) => {
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Favorite</Text>
                   </Pressable>}
+                  {app === "ecosnap" && projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).merge && <Pressable
+                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                    onPress={() => setMerging(true)}
+                  >
+                    <View style={{ width: 40 }}>
+                      <EcoManageAccess
+                    />
+                    </View>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Merge Asset</Text>
+                  </Pressable>}
+                  {app === "ecosnap" && projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).merge && <Pressable
+                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                    onPress={() => setManagingAccess(true)}
+                  >
+                    <View style={{ width: 40 }}>
+                      <EcoManageAccess
+                    />
+                    </View>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Copy Asset</Text>
+                  </Pressable>}
                   {app === "ecosphere" && orgs.find(org => org.orgCode === orgCode).owner === userEmail && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => setManagingAccess(true)}
@@ -507,6 +530,7 @@ const Modal = ({ app = 'ecosphere' }) => {
         />
       : null}
       {managingAccess && <ManageAccess toggler={setManagingAccess} />}
+      {merging && <MergeAsset toggler={setMerging} />}
     </KeyboardAvoidingView>
   );
 };
