@@ -88,7 +88,7 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
 
   return (
     <>
-    {getOrgAtribute('userList').find(i => i.email === userEmail).role < 2 ?
+    {getOrgAtribute('userList').length && getOrgAtribute('userList').find(i => i.email === userEmail).role < 2 ?
       !locked ?
         <View>
           <TouchableOpacity onPress={() => onPress()}>
