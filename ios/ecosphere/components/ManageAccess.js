@@ -229,8 +229,8 @@ const ManageAccess = ({toggler}) => {
                         Integrate your assets into existing assets within shared projects 
                       </Text>
                     </View>
-                    <TouchableOpacity onPress={() => handleUpdatePermissions(selectedMember.email, 'merge', !selectedMember.merge)} style={{height: getResponsiveHeight(16), width: getResponsiveWidth(28), borderWidth: 2, borderColor: "#F1F1F1", borderRadius: 25, justifyContent: 'center', alignItems: selectedMember.merge ? 'flex-end' : 'flex-start', paddingHorizontal: getResponsiveWidth(2)}}>
-                        <View style={{height: getResponsiveHeight(8), width: getResponsiveWidth(8), borderWidth: 2, borderColor: "#F1F1F1", borderRadius: 25}} />
+                    <TouchableOpacity onPress={() => handleUpdatePermissions(selectedMember.email, 'merge', !selectedMember.merge)} style={{height: getResponsiveHeight(16), width: getResponsiveWidth(28), backgroundColor: selectedMember.merge ? "#7da632" : "#1E1E1E", borderWidth: selectedMember.merge ? 0 : 2, borderColor: "#F1F1F1", borderRadius: 25, justifyContent: 'center', alignItems: selectedMember.merge ? 'flex-end' : 'flex-start', paddingHorizontal: getResponsiveWidth(2)}}>
+                        <View style={{height: getResponsiveHeight(8), width: getResponsiveWidth(8), backgroundColor: selectedMember.merge ? "#F1F1F1" : "#1E1E1E", borderWidth: 2, borderColor: "#F1F1F1", borderRadius: 25}} />
                     </TouchableOpacity>
                   </View>
                   <View
@@ -245,8 +245,8 @@ const ManageAccess = ({toggler}) => {
                         Create brand new assets within shared projects
                       </Text>
                     </View>
-                    <TouchableOpacity onPress={() => handleUpdatePermissions(selectedMember.email, 'create', !selectedMember.create)} style={{height: getResponsiveHeight(16), width: getResponsiveWidth(28), borderWidth: 2, borderColor: "#F1F1F1", borderRadius: 25, justifyContent: 'center', alignItems: selectedMember.create ? 'flex-end' : 'flex-start', paddingHorizontal: getResponsiveWidth(2)}}>
-                        <View style={{height: getResponsiveHeight(8), width: getResponsiveWidth(8), borderWidth: 2, borderColor: "#F1F1F1", borderRadius: 25}} />
+                    <TouchableOpacity onPress={() => handleUpdatePermissions(selectedMember.email, 'create', !selectedMember.create)} style={{height: getResponsiveHeight(16), width: getResponsiveWidth(28), backgroundColor: selectedMember.create ? "#7da632" : "#1E1E1E", borderWidth: selectedMember.create ? 0 : 2, borderColor: "#F1F1F1", borderRadius: 25, justifyContent: 'center', alignItems: selectedMember.create ? 'flex-end' : 'flex-start', paddingHorizontal: getResponsiveWidth(2)}}>
+                        <View style={{height: getResponsiveHeight(8), width: getResponsiveWidth(8), backgroundColor: selectedMember.create ? "#F1F1F1" : "#1E1E1E", borderWidth: 2, borderColor: "#F1F1F1", borderRadius: 25}} />
                     </TouchableOpacity>
                   </View>
                   <View
@@ -261,8 +261,8 @@ const ManageAccess = ({toggler}) => {
                         Edit and manage asset information
                       </Text>
                     </View>
-                    <TouchableOpacity onPress={() => handleUpdatePermissions(selectedMember.email, 'edit', !selectedMember.edit)} style={{height: getResponsiveHeight(16), width: getResponsiveWidth(28), borderWidth: 2, borderColor: "#F1F1F1", borderRadius: 25, justifyContent: 'center', alignItems: selectedMember.edit ? 'flex-end' : 'flex-start', paddingHorizontal: getResponsiveWidth(2)}}>
-                        <View style={{height: getResponsiveHeight(8), width: getResponsiveWidth(8), borderWidth: 2, borderColor: "#F1F1F1", borderRadius: 25}} />
+                    <TouchableOpacity onPress={() => handleUpdatePermissions(selectedMember.email, 'edit', !selectedMember.edit)} style={{height: getResponsiveHeight(16), width: getResponsiveWidth(28), backgroundColor: selectedMember.edit ? "#7da632" : "#1E1E1E", borderWidth: selectedMember.edit ? 0 : 2, borderColor: "#F1F1F1", borderRadius: 25, justifyContent: 'center', alignItems: selectedMember.edit ? 'flex-end' : 'flex-start', paddingHorizontal: getResponsiveWidth(2)}}>
+                        <View style={{height: getResponsiveHeight(8), width: getResponsiveWidth(8), backgroundColor: selectedMember.edit ? "#F1F1F1" : "#1E1E1E", borderWidth: 2, borderColor: "#F1F1F1", borderRadius: 25}} />
                     </TouchableOpacity>
                   </View>
                 </View>
