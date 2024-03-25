@@ -1,4 +1,4 @@
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Pressable, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { gridArea } from '../../layoutHelpers';
 import { useUniversalState } from '../../Context';
 import EcoRightArrow from '../../assets/EcoRightArrow.svg'
@@ -8,6 +8,7 @@ import { useGlobalState } from '../Context';
 import Config from '../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import EcoBack from '../assets/icons/EcoBack.svg';
+import ImageLoader from '../../ImageLoader';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
@@ -18,7 +19,7 @@ const Alerts = () => {
   const [showPreview, setShowPreview] = useState(false)
   const [clearing, setClearinng] = useState(false)
   const {setShowMainNav} = useGlobalState();
-  const {getResponsiveHeight, getResponsiveWidth, orgs, orgCode, projects, userEmail} = useUniversalState();
+  const {getResponsiveHeight, getResponsiveWidth, orgs, orgCode, projects, userEmail, logo} = useUniversalState();
 
   const handleClearAll = async () => {
     for (const org of orgs) {
@@ -146,16 +147,43 @@ const Alerts = () => {
     ]
     return Object.keys(previewAsset.stationData).map((date, idx) => {
       return (
-        <Text
-          style={{
-            color: "#CCCCCC",
-            fontFamily: "Poppins-SemiBold",
-            fontSize: getResponsiveHeight(15),
-            marginBottom: getResponsiveHeight(16)
-          }}
-        >
-          {date}
-        </Text>
+        <>
+          <Text
+            style={{
+              color: "#CCCCCC",
+              fontFamily: "Poppins-SemiBold",
+              fontSize: getResponsiveHeight(15),
+              marginBottom: getResponsiveHeight(16)
+            }}
+          >
+            {date}
+          </Text>
+          {dirs.filter((i) => previewAsset.stationData[date][i.value] && previewAsset.stationData[date][i.value].fileData && previewAsset.stationData[date][i.value].fileData.length).map((dir, dirIDX) => {
+            return (
+              <>
+                <ImageLoader
+                  style={{ 
+                    width: getResponsiveWidth(358),
+                    height: getResponsiveHeight(159), 
+                    borderRadius: 7
+                  }}
+                  img={previewAsset.stationData[date][dir.value].fileData}
+                />
+                <Text
+                  style={{
+                    color: "#CCCCCC",
+                    fontFamily: "Poppins-Regular",
+                    fontSize: getResponsiveHeight(14),
+                    marginTop: getResponsiveWidth(8),
+                    marginBottom: getResponsiveHeight(32)
+                  }}
+                >
+                  {previewAsset.stationData[date][dir.value].fileData}
+                </Text>
+              </>
+            )
+          })}
+        </>
       )
     })
   }
@@ -184,6 +212,9 @@ const Alerts = () => {
             style={{
               width: getResponsiveWidth(30),
             }}
+            onPress={
+              () => {setShowPreview(false); setShowMainNav(true)}
+            }
           >
             <EcoBack
               width={getResponsiveWidth(10)}
@@ -251,6 +282,16 @@ const Alerts = () => {
           marginTop: getResponsiveHeight(10)
         }}
       />
+      <ScrollView
+        style={{
+          paddingHorizontal: getResponsiveWidth(16),
+          marginTop: getResponsiveHeight(24),
+        }}
+      >
+        <Pressable>
+          {previewAsset && renderPreviewImages()}
+        </Pressable>
+      </ScrollView>
     </View>
   )
 
