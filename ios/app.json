@@ -3,7 +3,7 @@
     "name": "EcoAnalytics",
     "scheme": "ecoanalytics",
     "slug": "ecoanalytics",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "orientation": "default",
     "icon": "./assets/ecoicon.png",
     "userInterfaceStyle": "light",
