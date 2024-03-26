@@ -9,6 +9,7 @@ import Config from '../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import EcoBack from '../assets/icons/EcoBack.svg';
 import ImageLoader from '../../ImageLoader';
+import { LinearGradient } from 'expo-linear-gradient';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
@@ -38,7 +39,59 @@ const Alerts = () => {
     }
   }
 
+  const handleAcceptRequest = async () => {
+    if (selectedRequest.destination === "project") {
+      await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/copy`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({ 
+          stationID: selectedRequest.assetID,
+          newStationID: selectedRequest.newAssetID,
+          projectID: selectedRequest.projectID,
+          newProjectID: selectedRequest.newProjectID,
+          creator: selectedRequest.user.name
+        }),
+      });
+    } else {
+      await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/merge`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({ 
+          stationID: selectedRequest.assetID,
+          newStationID: selectedRequest.newAssetID,
+          projectID: selectedRequest.projectID,
+          newProjectID: selectedRequest.newProjectID,
+        }),
+      });
+    }
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
+      method: 'POST',
+      headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(selectedRequest)
+    })
+  }
+
   const handleSelectRequest = async (request) => {
+    const dirs = [
+      {label: "North", value: "N"},
+      {label: "North East", value: "NE"},
+      {label: "East", value: "E"},
+      {label: "South East", value: "SE"},
+      {label: "South", value: "S"},
+      {label: "South West", value: "SW"},
+      {label: "West", value: "W"},
+      {label: "North West", value: "NW"}
+    ]
+
     const stationData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project`, {
       method: 'POST',
       headers: {
@@ -50,10 +103,46 @@ const Alerts = () => {
       })
     })
     const station = await stationData.json()
-    setSelectedRequest(request)
-    setPreviewAsset(station)
-    setShowMainNav(false)
-    setShowPreview(true)
+    let renewed = false
+    for (const date of Object.keys(station.stationData)) {
+      for (const dir of dirs) {
+        const expiration = station.stationData[date][dir.value] && station.stationData[date][dir.value].fileData && station.stationData[date][dir.value].fileData.length ? parseInt(station.stationData[date][dir.value].fileData.split('Expires=')[1].split('&')[0]) : Date.now();
+        if (Date.now() / 1000 > expiration) {
+          await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/renew`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            },
+            body: JSON.stringify({ stationID: station.stationID, date: date, dir: dir.value, image: station.stationData[date][dir.value].fileData, projectID: station.projectID }),
+          });
+          renewed = true
+        }
+      }
+    }
+
+    if (renewed) {
+      const newStationData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project`, {
+        method: 'POST',
+        headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          stationID: request.assetID
+        })
+      })
+      const newStation = await newStationData.json()
+      setSelectedRequest(request)
+      setPreviewAsset(newStation)
+      setShowMainNav(false)
+      setShowPreview(true)
+    } else {
+      setSelectedRequest(request)
+      setPreviewAsset(station)
+      setShowMainNav(false)
+      setShowPreview(true)
+    }
   }
 
   const renderRequests = () => {
@@ -145,6 +234,7 @@ const Alerts = () => {
       {label: "West", value: "W"},
       {label: "North West", value: "NW"}
     ]
+
     return Object.keys(previewAsset.stationData).map((date, idx) => {
       return (
         <>
@@ -178,7 +268,7 @@ const Alerts = () => {
                     marginBottom: getResponsiveHeight(32)
                   }}
                 >
-                  {previewAsset.stationData[date][dir.value].fileData}
+                  {dir.label}
                 </Text>
               </>
             )
@@ -291,7 +381,69 @@ const Alerts = () => {
         <Pressable>
           {previewAsset && renderPreviewImages()}
         </Pressable>
+        <View
+          style={{
+            height: getResponsiveHeight(108)
+          }} 
+        />
       </ScrollView>
+      <LinearGradient
+        start={[0, 0]}
+        end={[0, 1]}
+        colors={['transparent', '#222222']}
+        style={{ 
+          height: getResponsiveHeight(108),
+          paddingHorizontal: getResponsiveWidth(16), 
+          width: '100%', 
+          position: 'absolute', 
+          bottom: 0, 
+          flexDirection: 'row', 
+          alignItems: 'center'
+        }}
+      >
+        <View
+          style={{
+            justifyContent: 'center', 
+            alignItems: 'center',
+            height: getResponsiveHeight(48),
+            width: getResponsiveWidth(171),
+            backgroundColor: "#CF6679",
+            marginRight: getResponsiveWidth(16),
+            borderRadius: 29
+          }}
+        >
+          <Text 
+            style={{ 
+              fontSize: getResponsiveHeight(16),
+              fontFamily: "Poppins-SemiBold",
+              color: "#F1F1F1"
+            }}
+          >
+            Deny
+          </Text>
+        </View>
+        <TouchableOpacity
+          onPress={() => handleAcceptRequest()}
+          style={{
+            justifyContent: 'center', 
+            alignItems: 'center',
+            height: getResponsiveHeight(48),
+            width: getResponsiveWidth(171),
+            backgroundColor: "#76B1CC",
+            borderRadius: 29
+          }}
+        >
+          <Text 
+            style={{ 
+              fontSize: getResponsiveHeight(16),
+              fontFamily: "Poppins-SemiBold",
+              color: "#F1F1F1"
+            }}
+          >
+            Approve
+          </Text>
+        </TouchableOpacity>
+      </LinearGradient>
     </View>
   )
 
