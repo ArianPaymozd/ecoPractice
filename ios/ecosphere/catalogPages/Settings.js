@@ -162,6 +162,12 @@ const Settings = () => {
       borderBottomWidth: 1,
       borderColor: '#3f3f3f',
     },
+
+    guideHeader: {
+      fontFamily: 'Poppins-Medium',
+      fontSize: getResponsiveHeight(16.5),
+      color: '#ededed',
+    },
   
     bottomBox: {
       borderBottomLeftRadius: 8,
@@ -314,7 +320,7 @@ const Settings = () => {
   
     normalText: {
       fontFamily: 'Poppins-Regular',
-      fontSize: getResponsiveHeight(14),
+      fontSize: getResponsiveHeight(15),
       color: '#cccccc',
     },
   
@@ -1311,6 +1317,148 @@ const Settings = () => {
             </View>
           </KeyboardAvoidingView>
         );
+
+        case 'sphereGuide':
+          return (
+            <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
+              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+                <ScrollView>
+                  <Pressable>
+                  <View style={{ height: 5050, marginTop: 56 }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
+                      <View style={{ width: 29 }}>
+                        <TouchableOpacity
+                          onPress={() => {
+                            setSelectedSetting('');
+                          }}
+                        >
+                          <EcoBack />
+                        </TouchableOpacity>
+                      </View>
+                      <Text style={{ ...styles.header }}>ecoSphere Guide</Text>
+                    </View>
+                      <Text style={{ ...styles.normalText, marginTop: 40, marginBottom: 12 }}>
+                        Welcome to ecoSphere, a project management tool for your organization! Let{'’'}s do a rundown of its features:{'\n'}
+                      </Text>
+                      <View style={{borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)'}}></View>
+                      
+                      <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Starting Note: Navigation Bar Feature</Text>
+
+                      <Text style={{ ...styles.normalText, marginTop: 28}}>
+
+                        Present on every main page on ecoSphere is a navigation bar, allowing you to navigate freely through the app. The navigation bar offers 4 main pages to explore:{'\n\n'}
+                        <Text style={{paddingLeft: 40}}>{'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Projects</Text>: Contains projects within your organization.{'\n'}</Text>
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Organization</Text>: Information regarding your organization and licensing information.{'\n'} 
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Data</Text>: An upcoming feature on ecoSphere; currently a work in progress.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Profile</Text>: Your account{'’'}s profile with designated user settings and app information.{'\n'}{'\n\n'} 
+
+                        Alongside the 4 main pages to navigate to, the navigation bar has a blue plus (“+”) button that expands, revealing 3 creation options:{'\n\n'}
+                        {'\u2022'} New Asset{'\n'}
+                        {'\u2022'} *Assets are contents from an Eco app that holds app-specific data in it. Present within projects. App-specific.{'\n'} 
+                        {'\u2022'} New Folder{'\n'}
+                        {'\u2022'} *Folders hold projects within them{'\n'}
+                        {'\u2022'} New Project{'\n'}
+                        {'\u2022'} *Projects are what contain all the contents of your endeavors within it, organized by app. Contains assets.{'\n'}
+
+                        Projects Tab
+                        The Projects tab is your project management tool, holding all of your work. There are many layers to this tab, so let's go through them one by one. 
+
+                        Starting off, the main projects page is dedicated to holding all of your projects. The features are as follows:
+                        Search: Selecting the magnifying glass at the top right allows you to search for projects. 
+                        Grid/Row View: Selecting on the grid/row icon at the top right allows you to change the view on how projects are displayed. 
+                        Filter: A filter bar is present, allowing you to filter through various options to locate your project easier. 
+                        Project component: A project holds all the contents of your work for every Eco app. From an initial glance, a project will display the name of your project, client name, and project number on it. A “…” pressable icon is also present, where clicking it expands to reveal 4 additional options:
+                        Favorite: Favorite any project to reference back to them at any time. Has its own designated filter option on the Projects page. 
+                        Rename: Rename your project. 
+                        Move: Move your project to an existing folder. 
+                        Delete: Permanently delete your project. This action is irreversible. 
+
+                        App Page
+                        Moving forward, clicking on a project will take you to an App page. Since each project holds all the content from every Eco app, that information is then separated/organized into its respective Eco app. Due to this, you{'’'}ll first be prompted to select the Eco app you want to access content (assets) from. 
+
+                        Asset Page
+                        After selecting an Eco app, you{'’'}ll then be able to see the Assets page. So what are “assets”? Within ecoSphere, assets are contents from an Eco app that holds app-specific data in it. For example, ecoSnap, EcoAnalytics{'’'} photo-taking app, will have photo stations as its asset component which will then contain photos as part of said component. 
+
+                        Selecting an asset will allow access to that content and send you into the respective Eco app previously selected. 
+
+                        Aside from its main purpose, the Assets page is also equipped with a search feature and grid/row view toggle at the top right much like the main Projects page. Their functionality remains the same.
+
+                        To create a new asset for your project, simply press on the blue “New Asset” button present near the top of the screen or interact with the blue plus icon on the navigation bar below to do so. 
+
+
+                        Organization Tab
+                        The Organization tab is designated for managing your organizations and licenses for each Eco app. At the top of the Organization page is the option to switch between organizations you{'’'}re a part of by interacting with the dropdown menu under the “Organization” text header. 
+
+                        Organization roles do exist and determine privileges and access rights within the organization. The 3 roles include:
+                        Owner: The highest tier in the organization. This role has access to everything the Organization page has to offer. 
+                        Admin: Mid tier in the organization. The Admin will typically act as a stand-in for the owner and share similar privileges to the owner. 
+                        Member: The lowest organization tier. Privileges include viewing available licenses, viewing organization members list, and leaving organization.  
+
+                        In general (and regardless of role), users will be presented with the ability to create a new organization (denoted by a blue plus icon) and a “…” icon that expands, revealing options based on your role. Both icons are located on the top right of the Organization page. 
+
+                        *Please note that the “…” icon is only present within organizations that are not your personal one. 
+
+                        Expanding the “…” will reveal 3 possible options: 
+                        Invite: This allows you to invite others to your organization by entering their email. 
+                        Feature available to: Owners, Admins
+                        Members list: View who{'’'}s in your organization. 
+                        Feature available to: Owners, Admins, Members
+                        *Owners and Admins: Additional power to kick members from organization on this page. 
+                        Leave organization: Leave your organization. 
+
+                        Managing Licenses
+                        For owners and admins, pressing on an Eco app on the organizations page will allow you to manage the distribution of licenses to organization members. 
+
+                        You{'’'}ll be able to view the total quantity of licenses owned per Eco app and how many are currently assigned at the top. To assign licenses to members, simply click on their name. A confirmed assignment will appear as a blue checkmark next to a member's name. 
+
+                        Pressing the blue “Manage” button on the top right of the same screen will allow you to remove a number of licenses to prevent getting charged for said amount of licenses during the nexty we payment period. Simply choose the quantity you wish to remove during the next payment period and confirm. 
+
+                        *For regular members, this component is not interactable. Instead, regular members can only see what licenses are assigned to them (denoted by an active Eco app look) and the timeline for their license period. 
+
+
+                        Alerts Tab
+                        The Alerts tab is dedicated to holding all notification/alert related material. To start off, we{'’'}ve included the “Requests” section within the Alerts tab, with future section expansions in place. 
+
+                        For owners and admins, the Requests section is dedicated to copy and merge requests made by members within an organization. Requests are made by members to have their personal assets integrated into their organization{'’'}s projects. A copy request means a user is requesting to integrate a copy of their asset into their organization{'’'}s selected project. This copied asset acts as a brand new copy of the original within the selected project, and future changes to the integrated asset will leave the original copy unaffected. 
+
+                        A merge request means a member is asking to merge the contents of their personal asset into the asset of an organization{'’'}s project, much like a fusion of the two. 
+
+                        Owners and administrators are able to approve and deny such requests by expanding each request tab and selecting the appropriate option. 
+
+                        Members are able to send in requests by selecting the asset they wish to send a request to and selecting the appropriate option. Their Request section will appear to display the status of their requests instead. 
+
+                        Profile Tab
+                        The Profile tab contains the details of a personal profile as well as important app-related information. The features are as follows: 
+                        Edit Profile: Interacting with the blue pencil icon on the Profile page will allow you to edit your profile. This includes changing your account{'’'}s profile picture, first name, and last name. 
+                        Switch organization: Switch between organizations you{'’'}re a part of. 
+                        Organization Logo: Upload your organization{'’'}s logo which will appear on export documents on ecoSnap. 
+                        Change password: Update your account{'’'}s password. 
+                        Disable account: Disabling your account will temporarily pause your activities within your organization and return your existing licenses to your organization{'’'}s owner/administrator. You can reactivate your account at any time by logging back in. Requires password confirmation. 
+                        Delete account: Deleting your account is a permanent action. You will no longer be able to access your account or its contents. This action is irreversible. Requires password confirmation. 
+                        Support/Help Desk: The Support/Help Desk allows you to send in a form/requests to our team to assist in any issues you{'’'}re encountering or simply wish to report. 
+                        Privacy Policy: EcoAnalytics{'’'} privacy policy. 
+                        Terms of Service: EcoAnalytics{'’'} Terms of Service. 
+                        Log out: Log out of your ecoSphere account. 
+
+                      </Text>
+                    </View>
+                  </Pressable>
+                </ScrollView>
+              </View>
+            </View>
+          );
+
+        case 'snapGuide':
+          return (
+            <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
+              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+                <ScrollView>
+                  <Pressable></Pressable>
+                </ScrollView>
+              </View>
+            </View>
+          );
+
       case 'tos':
         return (
           <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
@@ -2200,7 +2348,7 @@ const Settings = () => {
 
               <View style={{ marginTop: getResponsiveHeight(48) }}>
                 <Text style={{ ...styles.sectionHeader }}>GUIDES</Text>
-                <TouchableOpacity>
+                <TouchableOpacity onPress={() => setSelectedSetting('sphereGuide')}>
                   <View
                     style={{
                       flexDirection: 'row',
@@ -2221,7 +2369,7 @@ const Settings = () => {
                     </View>
                   </View>
                 </TouchableOpacity>
-                <TouchableOpacity>
+                <TouchableOpacity onPress={() => setSelectedSetting('snapGuide')}>
                   <View
                     style={{
                       flexDirection: 'row',
