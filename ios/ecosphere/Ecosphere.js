@@ -23,27 +23,7 @@ function Ecosphere() {
 
   return (
     <ContextProvider>
-
-      <ScrollView
-        style={{
-          height: deviceHeight,
-          width: deviceWidth,
-        }}
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-        }
-      >
-        <Pressable>
-          <View
-            style={{
-              height: deviceHeight,
-              width: deviceWidth,
-            }}
-          >
-            <RenderPage />
-          </View>
-        </Pressable>
-      </ScrollView>
+      <RenderPage />
     </ContextProvider>
   );
 }
