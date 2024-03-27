@@ -83,6 +83,7 @@ export function ContextProvider({ children }) {
     const folders = await getFolders(orgCode);
     setFolders(folders.length ? folders[0].folders : []);
   };
+  
   useEffect(() => {
     if (!projectID.length) return;
     const projectName = projects.filter((project) => project.projectID === projectID)[0].projectName;

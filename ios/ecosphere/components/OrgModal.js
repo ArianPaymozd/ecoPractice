@@ -49,7 +49,7 @@ import {
   import EcoBlueCheck from '../../assets/EcoBlueCheck.svg';
   import Config from '../../Config';
   import AsyncStorage from '@react-native-async-storage/async-storage';
-import center from '@turf/center';
+  import center from '@turf/center';
   
   const OrgModal = ({ toggler, app = "ecosphere" }) => {
     const {

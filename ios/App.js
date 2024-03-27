@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { Keyboard, Pressable, StyleSheet, Text, TouchableWithoutFeedback, View, TextInput } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, Text, TouchableWithoutFeedback, View, TextInput, RefreshControl, ScrollView } from 'react-native';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import Ecosphere from './ecosphere/Ecosphere';
 import * as Font from 'expo-font';
@@ -44,20 +44,21 @@ export default function App() {
     loadFonts();
   }, []);
 
+
   if (!fontLoaded) {
     return <View />; // Return loading screen or a spinner here maybe?
   }
 
   return (
     <ContextProvider>
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={styles.container}>
-          <JoinOrg />
-          <RenderApp />
-          <BufferScreen />
-          <PopupMessage />
-        </View>
-      </TouchableWithoutFeedback>
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <View style={styles.container}>
+            <JoinOrg />
+            <RenderApp />
+            <BufferScreen />
+            <PopupMessage />
+          </View>
+        </TouchableWithoutFeedback>
     </ContextProvider>
   );
 }
