@@ -14,12 +14,12 @@ import Picker from "../../Picker";
 import SubProject from "./SubProject";
 import Config from '../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getProjects } from "../helpers/fetchHelpers";
+import { checkOrg, getProjects } from "../helpers/fetchHelpers";
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const CopyAsset = ({toggler}) => {
-    const {userEmail, getResponsiveWidth, getResponsiveHeight, orgs, orgCode, projects, projectID, firstName, lastName } = useUniversalState()
-    const {listView, setListView, modalProjectID, filtered, setFiltered, projectStations} = useGlobalState()
+    const {userEmail, getResponsiveWidth, getResponsiveHeight, orgs, orgCode, projects, projectID, firstName, lastName, setLogo, setOrgCode, setOrgs } = useUniversalState()
+    const {listView, setListView, modalProjectID, filtered, setFiltered, projectStations, setHasRequest} = useGlobalState()
     const [projectSortState, setProjectSortState] = useState('number');
     const [sortedProjects, setSortedProjects] = useState([]);
     const [renderedProjects, setRenderedProjects] = useState([]);
@@ -78,7 +78,8 @@ const CopyAsset = ({toggler}) => {
                 }
             })
         });
-
+        await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+        toggler(false)
     }
 
     const handleOrgSwitch = async (orgCode) => {

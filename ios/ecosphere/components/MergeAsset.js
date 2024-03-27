@@ -14,12 +14,12 @@ import Picker from "../../Picker";
 import SubProject from "./SubProject";
 import Config from '../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getProjects } from "../helpers/fetchHelpers";
+import { checkOrg, getProjects } from "../helpers/fetchHelpers";
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const MergeAsset = ({toggler}) => {
     const {userEmail, getResponsiveWidth, getResponsiveHeight, orgs, orgCode, projects, projectID, setBuffering, firstName, lastName, setOrgCode, setOrgs, setLogo } = useUniversalState()
-    const {listView, setListView, modalProjectID, filtered, setFiltered, projectStations, filteredStations, setFilteredStations, getProjectStations, setProjects, setProjectID} = useGlobalState()
+    const {listView, setListView, modalProjectID, filtered, setFiltered, projectStations, filteredStations, setFilteredStations, getProjectStations, setProjects, setProjectID, setHasRequest} = useGlobalState()
     const [projectSortState, setProjectSortState] = useState('number');
     const [stationSortState, setStationSortState] = useState('name up');
     const [sortedProjects, setSortedProjects] = useState([]);
@@ -87,7 +87,9 @@ const MergeAsset = ({toggler}) => {
                 }
             })
         });
-
+        await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+        toggler(false)
+        handleSelectedProject(projectID, false)
     }
 
     const handleOrgSwitch = async (orgCode) => {
