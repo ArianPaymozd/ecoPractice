@@ -103,7 +103,8 @@ const Upload = () => {
     setPopupMsgState,
     setClearPopupState,
     projects,
-    userEmail
+    userEmail,
+    isConnected,
   } = useUniversalState();
 
   const [deviceOrientation, setDeviceOrientation] = useState(null);
@@ -610,100 +611,22 @@ const Upload = () => {
     const newStationID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
     const imageObject = imageObjectRef.current;
     const stationObject = stationObjectRef.current;
-    if (stationID.length === 0) {
-      let stationNum = 0;
-      for (const station of stationData) {
-        if (station.stationNumber && station.stationNumber > stationNum) stationNum = station.stationNumber;
+    if (!isConnected) {
+      setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+      setClearPopupState(true);
+      const action = {
+        action: "auto-upload",
+        progress: progress,
+        imageObject: imageObjectRef.current,
+        stationObject: stationObjectRef.current,
+        uploadProjectID: uploadProjectID,
+        timestamp: Date.now(),
       }
-      const newProjectID = {
-        projectID: projectID,
-        stationName: newStationName,
-        coordinates: imageObject.geometry.coordinates,
-        stationID: newStationID,
-        projectName: projectName,
-        stationNumber: stationNum + 1,
-      };
-      // console.log(stationObject)
+      const actionArray = JSON.parse(await AsyncStorage.getItem('offlineActions')) || [];
+      actionArray.push(action);
+      await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
       for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
-        const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
-          method: 'POST',
-          headers: {
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          },
-          body: formData
-        });
-        const imageLink = await imageLinkData.json();
-        stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
-        imageArray.push({
-          stationID: newStationID,
-          date: Object.keys(stationObject)[0],
-          dir: dir,
-          image: imageLink,
-        });
-        setBufferProgress((prev) => prev + .125);
-      }
-      newProjectID.stationData = stationObject;
-      newProjectID.images = imageArray;
-      await fetch(`${REACT_APP_ECOSNAP_PROXY}/project`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        },
-        body: JSON.stringify({
-          projectID: projectID,
-          projObj: newProjectID,
-        }),
-      });
-      imageObject.properties = {
-        name: newProjectID.stationName,
-        id: newProjectID.stationID,
-      };
-      setFeatureCollection((prev) => ({
-        ...prev,
-        features: [...prev.features, imageObject],
-      }));
-      setStationData((prev) => [...prev, newProjectID]);
-    } else {
-      // setStationData(prev => ({
-      //   ...prev,
-      //   [stationID]: {
-      //     ...prev[stationID],
-      //     [(stationObject)]: stationObject
-      //   }
-      // }))
-      const newStationData = {
-        ...stationData,
-        [uploadProjectID]: {
-          ...stationObject,
-          ...stationData[uploadProjectID],
-        },
-      };
-      for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
-        let localUri = progress[dir].image;
-        let filename = localUri.split('/').pop();
-      
-        // Infer the type of the image
-        let match = /\.(\w+)$/.exec(filename);
-        let type = match ? `image/${match[1]}` : 'image';
-        
-        // Prepare the formData
-        let formData = new FormData();
-        formData.append('image', { uri: localUri, name: filename, type });
-        formData.append('data', JSON.stringify({
-          stationID: uploadProjectID,
-          projectID: projectID,
-          stationObject: stationObject,
-          dir: dir
-        }));
-        const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
-          method: 'POST',
-          headers: {
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          },
-          body: formData
-        });
-        const imageLink = await imageLinkData.json();
+        const imageLink = progress[dir].image;
         stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
         imageArray.push({
           stationID: uploadProjectID,
@@ -713,21 +636,89 @@ const Upload = () => {
         });
         setBufferProgress((prev) => prev + .125);
       }
-      const data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        },
-        body: JSON.stringify({
-          date: Object.keys(stationObject)[0],
-          stationID: uploadProjectID,
-          stationObject: stationObject,
-          images: imageArray,
-        }),
-      });
-      const dataJson = await data.json();
+      const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
+      console.log(curData)
+      const curStations = curData[projectID] || [];
+      const curStation = curStations.find((station) => station.stationID === uploadProjectID);
+      console.log(curStation)
+      curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]]
+      curStation.coordinates = imageObject.geometry.coordinates;
+      const newStations = curStations.filter((station) => station.stationID !== uploadProjectID);
+      newStations.push(curStation);
+      curData[projectID] = newStations;
+      setStationData(newStations)
+      await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+      setNewStationName('');
+      setCreate(0);
+      setBuffering(false);
+      setShowBufferProgress(false);
+      setBufferProgress(0);
+      setShowMainNav(true)
+      setOmnibarSelectionState('gallery');
+      return
     }
+    // setStationData(prev => ({
+    //   ...prev,
+    //   [stationID]: {
+    //     ...prev[stationID],
+    //     [(stationObject)]: stationObject
+    //   }
+    // }))
+    const newStationData = {
+      ...stationData,
+      [uploadProjectID]: {
+        ...stationObject,
+        ...stationData[uploadProjectID],
+      },
+    };
+    for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
+      let localUri = progress[dir].image;
+      let filename = localUri.split('/').pop();
+    
+      // Infer the type of the image
+      let match = /\.(\w+)$/.exec(filename);
+      let type = match ? `image/${match[1]}` : 'image';
+      
+      // Prepare the formData
+      let formData = new FormData();
+      formData.append('image', { uri: localUri, name: filename, type });
+      formData.append('data', JSON.stringify({
+        stationID: uploadProjectID,
+        projectID: projectID,
+        stationObject: stationObject,
+        dir: dir
+      }));
+      const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: formData
+      });
+      const imageLink = await imageLinkData.json();
+      stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
+      imageArray.push({
+        stationID: uploadProjectID,
+        date: Object.keys(stationObject)[0],
+        dir: dir,
+        image: imageLink,
+      });
+      setBufferProgress((prev) => prev + .125);
+    }
+    const data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        date: Object.keys(stationObject)[0],
+        stationID: uploadProjectID,
+        stationObject: stationObject,
+        images: imageArray,
+      }),
+    });
+    const dataJson = await data.json();
     console.log("COORDS", imageObject.geometry.coordinates);
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
       method: 'POST',
@@ -829,38 +820,29 @@ const Upload = () => {
     const newStationID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
     const stationObject = manualStationObj;
     const imageObject = manualImageObj;
-    if (stationID.length === 0) {
-      const newProjectID = {
-        projectID: projectID,
-        stationName: newStationName,
-        coordinates: imageObject.geometry.coordinates,
-        stationID: newStationID,
-      };
-      let bufferProgress = 0;
+    // setStationData(prev => ({
+    //   ...prev,
+    //   [stationID]: {
+    //     ...prev[stationID],
+    //     [(stationObject)]: stationObject
+    //   }
+    // }))
+    if (!isConnected) {
+      setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+      setClearPopupState(true);
+      const action = {
+        action: "manual-upload",
+        progress: progress,
+        imageObject: manualImageObj,
+        stationObject: manualStationObj,
+        uploadProjectID: uploadProjectID,
+        timestamp: Date.now(),
+      }
+      const actionArray = JSON.parse(await AsyncStorage.getItem('offlineActions')) || [];
+      actionArray.push(action);
+      await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
       for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
-        let formData = new FormData();
-        let localUri = progress[dir].image;
-        let filename = localUri.split('/').pop();
-      
-        // Infer the type of the image
-        let match = /\.(\w+)$/.exec(filename);
-        let type = match ? `image/${match[1]}` : 'image';
-        
-        formData.append('image', { uri: localUri, name: filename, type });
-        formData.append('data', JSON.stringify({
-          stationID: uploadProjectID,
-          projectID: projectID,
-          stationObject: stationObject,
-          dir: dir
-        }));
-        const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
-          method: 'POST',
-          headers: {
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          },
-          body: formData
-        });
-        const imageLink = await imageLinkData.json();
+        const imageLink = progress[dir].image;
         stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
         imageArray.push({
           stationID: uploadProjectID,
@@ -870,69 +852,58 @@ const Upload = () => {
         });
         setBufferProgress((prev) => prev + .125);
       }
-      newProjectID.stationData = stationObject;
-      await fetch(`${REACT_APP_ECOSNAP_PROXY}/project`, {
-        method: 'PUT',
+      const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
+      const curStations = curData[uploadProjectID] || [];
+      const curStation = curStations.find((station) => station.stationID === uploadProjectID);
+      curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]]
+      curStation.coordinates = imageObject.geometry.coordinates;
+      const newStations = curStations.filter((station) => station.stationID !== uploadProjectID);
+      newStations.push(curStation);
+      curData[projectID] = newStations;
+      setStationData(newStations)
+      await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+      setNewStationName('');
+      setCreate(0);
+      setBuffering(false);
+      setShowBufferProgress(false);
+      setBufferProgress(0);
+      setShowMainNav(true)
+      setOmnibarSelectionState('gallery');
+      return
+    }
+    let bufferProgress = 0;
+    for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
+      let formData = new FormData();
+      let localUri = progress[dir].image;
+      let filename = localUri.split('/').pop();
+    
+      // Infer the type of the image
+      let match = /\.(\w+)$/.exec(filename);
+      let type = match ? `image/${match[1]}` : 'image';
+      
+      formData.append('image', { uri: localUri, name: filename, type });
+      formData.append('data', JSON.stringify({
+        stationID: uploadProjectID,
+        projectID: projectID,
+        stationObject: stationObject,
+        dir: dir
+      }));
+      const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
+        method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         },
-        body: JSON.stringify({
-          projectID: projectID,
-          projObj: newProjectID,
-        }),
+        body: formData
       });
-      imageObject.properties = {
-        name: newProjectID.stationName,
-        id: newProjectID.stationID,
-      };
-      setFeatureCollection((prev) => ({
-        ...prev,
-        features: [...prev.features, imageObject],
-      }));
-      setStationData((prev) => [...prev, newProjectID]);
-    } else {
-      // setStationData(prev => ({
-      //   ...prev,
-      //   [stationID]: {
-      //     ...prev[stationID],
-      //     [(stationObject)]: stationObject
-      //   }
-      // }))
-      let bufferProgress = 0;
-      for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
-        let formData = new FormData();
-        let localUri = progress[dir].image;
-        let filename = localUri.split('/').pop();
-      
-        // Infer the type of the image
-        let match = /\.(\w+)$/.exec(filename);
-        let type = match ? `image/${match[1]}` : 'image';
-        
-        formData.append('image', { uri: localUri, name: filename, type });
-        formData.append('data', JSON.stringify({
-          stationID: uploadProjectID,
-          projectID: projectID,
-          stationObject: stationObject,
-          dir: dir
-        }));
-        const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
-          method: 'POST',
-          headers: {
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          },
-          body: formData
-        });
-        const imageLink = await imageLinkData.json();
-        stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
-        imageArray.push({
-          stationID: uploadProjectID,
-          date: Object.keys(stationObject)[0],
-          dir: dir,
-          image: imageLink,
-        });
-        setBufferProgress((prev) => prev + .125);
-      }
+      const imageLink = await imageLinkData.json();
+      stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
+      imageArray.push({
+        stationID: uploadProjectID,
+        date: Object.keys(stationObject)[0],
+        dir: dir,
+        image: imageLink,
+      });
+      setBufferProgress((prev) => prev + .125);
       const newStationData = [
         ...stationData,
         {

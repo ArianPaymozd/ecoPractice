@@ -1,6 +1,8 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Dimensions, Keyboard } from 'react-native';
 import * as Linking from 'expo-linking';
+import NetInfo from '@react-native-community/netinfo';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const GlobalContext = React.createContext();
 
@@ -40,6 +42,8 @@ export function ContextProvider({ children }) {
   const [orgTier, setOrgTier] = useState(0);
   const [orgs, setOrgs] = useState([]);
   const [projects, setProjects] = useState([]);
+  const [isConnected, setIsConnected] = useState(false);
+  const [stationData, setStationData] = useState([]);
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -105,6 +109,38 @@ export function ContextProvider({ children }) {
     };
   }, [authState, JSON.stringify()]);
 
+  const handleSyncData = async () => {
+    const offlineData = await AsyncStorage.getItem('offlineData');
+    const offlineAction = await AsyncStorage.getItem('offlineAction');
+    if (offlineAction.length) {
+      for (const action of offlineAction) {
+        const {action, projectID, stationID} = action
+        
+      }
+    }
+  
+  }
+
+  useEffect(() => {
+    const unsubscribe = NetInfo.addEventListener(state => {
+      console.log("CONNECTION", state.isConnected);
+      setIsConnected(false);
+      if (appState === 1) {
+        const data = {
+          [projectID]: stationData
+        }
+        AsyncStorage.setItem('offlineData', JSON.stringify(data));
+        console.log("OFFLINE DATA SAVED", data);
+      } else {
+        AsyncStorage.setItem('offlineData', JSON.stringify({}));
+      }
+      AsyncStorage.setItem('offlineAction', JSON.stringify([]));
+    });
+    return () => {
+      unsubscribe();
+    } 
+  }, [])
+
 
   const getRowFromPixels = (pixels) => {
     const oneRow = deviceHeight / 844;
@@ -146,6 +182,9 @@ export function ContextProvider({ children }) {
         orgTier,
         orgs,
         projects,
+        isConnected,
+        stationData,
+        setStationData,
         setProjects,
         setOrgs,
         setOrgTier,
