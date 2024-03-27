@@ -168,6 +168,12 @@ const Settings = () => {
       fontSize: getResponsiveHeight(16.5),
       color: '#ededed',
     },
+
+    guideSubHeader: {
+      fontFamily: 'Poppins-Regular',
+      fontSize: getResponsiveHeight(15),
+      color: '#ededed',
+    },
   
     bottomBox: {
       borderBottomLeftRadius: 8,
@@ -1324,7 +1330,7 @@ const Settings = () => {
               <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
                 <ScrollView>
                   <Pressable>
-                  <View style={{ height: 5050, marginTop: 56 }}>
+                  <View style={{ height: 5880, marginTop: 56 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
                       <View style={{ width: 29 }}>
                         <TouchableOpacity
@@ -1350,95 +1356,117 @@ const Settings = () => {
                         <Text style={{paddingLeft: 40}}>{'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Projects</Text>: Contains projects within your organization.{'\n'}</Text>
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Organization</Text>: Information regarding your organization and licensing information.{'\n'} 
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Data</Text>: An upcoming feature on ecoSphere; currently a work in progress.{'\n'}
-                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Profile</Text>: Your account{'’'}s profile with designated user settings and app information.{'\n'}{'\n\n'} 
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Profile</Text>: Your account{'’'}s profile with designated user settings and app information.{'\n'}{'\n\n\n'} 
 
                         Alongside the 4 main pages to navigate to, the navigation bar has a blue plus (“+”) button that expands, revealing 3 creation options:{'\n\n'}
-                        {'\u2022'} New Asset{'\n'}
-                        {'\u2022'} *Assets are contents from an Eco app that holds app-specific data in it. Present within projects. App-specific.{'\n'} 
-                        {'\u2022'} New Folder{'\n'}
-                        {'\u2022'} *Folders hold projects within them{'\n'}
-                        {'\u2022'} New Project{'\n'}
-                        {'\u2022'} *Projects are what contain all the contents of your endeavors within it, organized by app. Contains assets.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>New Asset</Text>: Assets are contents from an Eco app that holds app-specific data in it. Present within projects. App-specific.{'\n'} 
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>New Folder</Text>: Folders hold projects within them{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>New Project</Text>: *Projects are what contain all the contents of your endeavors within it, organized by app. Contains assets.{'\n\n'}
+                        </Text>
 
-                        Projects Tab
-                        The Projects tab is your project management tool, holding all of your work. There are many layers to this tab, so let's go through them one by one. 
+                        <View style={{borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)'}}></View>
 
-                        Starting off, the main projects page is dedicated to holding all of your projects. The features are as follows:
-                        Search: Selecting the magnifying glass at the top right allows you to search for projects. 
-                        Grid/Row View: Selecting on the grid/row icon at the top right allows you to change the view on how projects are displayed. 
-                        Filter: A filter bar is present, allowing you to filter through various options to locate your project easier. 
-                        Project component: A project holds all the contents of your work for every Eco app. From an initial glance, a project will display the name of your project, client name, and project number on it. A “…” pressable icon is also present, where clicking it expands to reveal 4 additional options:
-                        Favorite: Favorite any project to reference back to them at any time. Has its own designated filter option on the Projects page. 
-                        Rename: Rename your project. 
-                        Move: Move your project to an existing folder. 
-                        Delete: Permanently delete your project. This action is irreversible. 
+                        <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Projects Tab</Text>
 
-                        App Page
-                        Moving forward, clicking on a project will take you to an App page. Since each project holds all the content from every Eco app, that information is then separated/organized into its respective Eco app. Due to this, you{'’'}ll first be prompted to select the Eco app you want to access content (assets) from. 
+                        <Text style={{ ...styles.normalText, marginTop: 28}}>
+                        The Projects tab is your project management tool, holding all of your work. There are many layers to this tab, so let's go through them one by one.{'\n\n'} 
 
-                        Asset Page
-                        After selecting an Eco app, you{'’'}ll then be able to see the Assets page. So what are “assets”? Within ecoSphere, assets are contents from an Eco app that holds app-specific data in it. For example, ecoSnap, EcoAnalytics{'’'} photo-taking app, will have photo stations as its asset component which will then contain photos as part of said component. 
+                        Starting off, the main projects page is dedicated to holding all of your projects. The features are as follows:{'\n\n'} 
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Search</Text>: Selecting the magnifying glass at the top right allows you to search for projects.{'\n'} 
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Grid/Row View</Text>: Selecting on the grid/row icon at the top right allows you to change the view on how projects are displayed.{'\n'} 
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Filter</Text>: A filter bar is present, allowing you to filter through various options to locate your project easier.{'\n'} 
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Project component</Text>: A project holds all the contents of your work for every Eco app. From an initial glance, a project will display the name of your project, client name, and project number on it. A “…” pressable icon is also present, where clicking it expands to reveal 4 additional options:{'\n'} 
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Favorite</Text>: Favorite any project to reference back to them at any time. Has its own designated filter option on the Projects page.{'\n'} 
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Rename</Text>: Rename your project.{'\n'} 
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Move</Text>: Move your project to an existing folder.{'\n'} 
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Delete</Text>: Permanently delete your project. This action is irreversible.{'\n\n'} 
+                        </Text>
 
-                        Selecting an asset will allow access to that content and send you into the respective Eco app previously selected. 
+                        <Text style={{...styles.guideSubHeader, textDecorationLine: 'underline'}}>App Page</Text>
+                        <Text style={{ ...styles.normalText, marginTop: 8}}>
+                        Moving forward, clicking on a project will take you to an App page. Since each project holds all the content from every Eco app, that information is then separated/organized into its respective Eco app. Due to this, you{'’'}ll first be prompted to select the Eco app you want to access content (assets) from.{'\n\n'} 
 
-                        Aside from its main purpose, the Assets page is also equipped with a search feature and grid/row view toggle at the top right much like the main Projects page. Their functionality remains the same.
+                        <Text style={{...styles.guideSubHeader, textDecorationLine: 'underline'}}>Asset Page</Text>
+                        </Text>
 
-                        To create a new asset for your project, simply press on the blue “New Asset” button present near the top of the screen or interact with the blue plus icon on the navigation bar below to do so. 
+                        <Text style={{ ...styles.normalText, marginTop: 8}}>
+                        After selecting an Eco app, you{'’'}ll then be able to see the Assets page. So what are “assets”? Within ecoSphere, assets are contents from an Eco app that holds app-specific data in it. For example, ecoSnap, EcoAnalytics{'’'} photo-taking app, will have photo stations as its asset component which will then contain photos as part of said component.{'\n\n'} 
 
+                        Selecting an asset will allow access to that content and send you into the respective Eco app previously selected.{'\n\n'}
 
-                        Organization Tab
-                        The Organization tab is designated for managing your organizations and licenses for each Eco app. At the top of the Organization page is the option to switch between organizations you{'’'}re a part of by interacting with the dropdown menu under the “Organization” text header. 
+                        Aside from its main purpose, the Assets page is also equipped with a search feature and grid/row view toggle at the top right much like the main Projects page. Their functionality remains the same.{'\n\n'}
 
-                        Organization roles do exist and determine privileges and access rights within the organization. The 3 roles include:
-                        Owner: The highest tier in the organization. This role has access to everything the Organization page has to offer. 
-                        Admin: Mid tier in the organization. The Admin will typically act as a stand-in for the owner and share similar privileges to the owner. 
-                        Member: The lowest organization tier. Privileges include viewing available licenses, viewing organization members list, and leaving organization.  
+                        To create a new asset for your project, simply press on the blue “New Asset” button present near the top of the screen or interact with the blue plus icon on the navigation bar below to do so.{'\n\n'}
+                        </Text>
 
-                        In general (and regardless of role), users will be presented with the ability to create a new organization (denoted by a blue plus icon) and a “…” icon that expands, revealing options based on your role. Both icons are located on the top right of the Organization page. 
+                        <View style={{borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)'}}></View>
 
-                        *Please note that the “…” icon is only present within organizations that are not your personal one. 
+                        <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Organization Tab</Text>
+                        
+                        <Text style={{ ...styles.normalText, marginTop: 28}}>
+                        The Organization tab is designated for managing your organizations and licenses for each Eco app. At the top of the Organization page is the option to switch between organizations you{'’'}re a part of by interacting with the dropdown menu under the “Organization” text header.{'\n\n'}
 
-                        Expanding the “…” will reveal 3 possible options: 
-                        Invite: This allows you to invite others to your organization by entering their email. 
-                        Feature available to: Owners, Admins
-                        Members list: View who{'’'}s in your organization. 
-                        Feature available to: Owners, Admins, Members
-                        *Owners and Admins: Additional power to kick members from organization on this page. 
-                        Leave organization: Leave your organization. 
+                        Organization roles do exist and determine privileges and access rights within the organization. The 3 roles include:{'\n\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Owner</Text>: The highest tier in the organization. This role has access to everything the Organization page has to offer.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Admin</Text>: Mid tier in the organization. The Admin will typically act as a stand-in for the owner and share similar privileges to the owner.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Member</Text>: The lowest organization tier. Privileges include viewing available licenses, viewing organization members list, and leaving organization.{'\n\n\n'}
 
-                        Managing Licenses
-                        For owners and admins, pressing on an Eco app on the organizations page will allow you to manage the distribution of licenses to organization members. 
+                        In general (and regardless of role), users will be presented with the ability to create a new organization (denoted by a blue plus icon) and a “…” icon that expands, revealing options based on your role. Both icons are located on the top right of the Organization page.{'\n\n'}
 
-                        You{'’'}ll be able to view the total quantity of licenses owned per Eco app and how many are currently assigned at the top. To assign licenses to members, simply click on their name. A confirmed assignment will appear as a blue checkmark next to a member's name. 
+                        *Please note that the “…” icon is only present within organizations that are not your personal one.{'\n\n'}
 
-                        Pressing the blue “Manage” button on the top right of the same screen will allow you to remove a number of licenses to prevent getting charged for said amount of licenses during the nexty we payment period. Simply choose the quantity you wish to remove during the next payment period and confirm. 
+                        Expanding the “…” will reveal 3 possible options:{'\n\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Invite</Text>: This allows you to invite others to your organization by entering their email. (Feature available to: Owners, Admins){'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Members list</Text>: View who{'’'}s in your organization. (Feature available to: Owners, Admins, Members)
+                        *Owners and Admins: Additional power to kick members from organization on this page.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Leave organization</Text>: Leave your organization.{'\n\n'}
+                        </Text>
+                        
+                        <Text style={{...styles.guideSubHeader, textDecorationLine: 'underline'}}>Managing Licenses</Text>
+                        
+                        <Text style={{ ...styles.normalText, marginTop: 8}}>
+                        For owners and admins, pressing on an Eco app on the organizations page will allow you to manage the distribution of licenses to organization members.{'\n\n'}
 
-                        *For regular members, this component is not interactable. Instead, regular members can only see what licenses are assigned to them (denoted by an active Eco app look) and the timeline for their license period. 
+                        You{'’'}ll be able to view the total quantity of licenses owned per Eco app and how many are currently assigned at the top. To assign licenses to members, simply click on their name. A confirmed assignment will appear as a blue checkmark next to a member's name.{'\n\n'}
 
+                        Pressing the blue “Manage” button on the top right of the same screen will allow you to remove a number of licenses to prevent getting charged for said amount of licenses during the nexty we payment period. Simply choose the quantity you wish to remove during the next payment period and confirm.{'\n\n'}
 
-                        Alerts Tab
-                        The Alerts tab is dedicated to holding all notification/alert related material. To start off, we{'’'}ve included the “Requests” section within the Alerts tab, with future section expansions in place. 
+                        *For regular members, this component is not interactable. Instead, regular members can only see what licenses are assigned to them (denoted by an active Eco app look) and the timeline for their license period.{'\n\n'}
+                        </Text>
 
-                        For owners and admins, the Requests section is dedicated to copy and merge requests made by members within an organization. Requests are made by members to have their personal assets integrated into their organization{'’'}s projects. A copy request means a user is requesting to integrate a copy of their asset into their organization{'’'}s selected project. This copied asset acts as a brand new copy of the original within the selected project, and future changes to the integrated asset will leave the original copy unaffected. 
+                        <View style={{borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)'}}></View>
 
-                        A merge request means a member is asking to merge the contents of their personal asset into the asset of an organization{'’'}s project, much like a fusion of the two. 
+                        <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Alerts Tab</Text>
 
-                        Owners and administrators are able to approve and deny such requests by expanding each request tab and selecting the appropriate option. 
+                        <Text style={{ ...styles.normalText, marginTop: 28}}>
 
-                        Members are able to send in requests by selecting the asset they wish to send a request to and selecting the appropriate option. Their Request section will appear to display the status of their requests instead. 
+                        The Alerts tab is dedicated to holding all notification/alert related material. To start off, we{'’'}ve included the “Requests” section within the Alerts tab, with future section expansions in place.{'\n\n'}
 
-                        Profile Tab
-                        The Profile tab contains the details of a personal profile as well as important app-related information. The features are as follows: 
-                        Edit Profile: Interacting with the blue pencil icon on the Profile page will allow you to edit your profile. This includes changing your account{'’'}s profile picture, first name, and last name. 
-                        Switch organization: Switch between organizations you{'’'}re a part of. 
-                        Organization Logo: Upload your organization{'’'}s logo which will appear on export documents on ecoSnap. 
-                        Change password: Update your account{'’'}s password. 
-                        Disable account: Disabling your account will temporarily pause your activities within your organization and return your existing licenses to your organization{'’'}s owner/administrator. You can reactivate your account at any time by logging back in. Requires password confirmation. 
-                        Delete account: Deleting your account is a permanent action. You will no longer be able to access your account or its contents. This action is irreversible. Requires password confirmation. 
-                        Support/Help Desk: The Support/Help Desk allows you to send in a form/requests to our team to assist in any issues you{'’'}re encountering or simply wish to report. 
-                        Privacy Policy: EcoAnalytics{'’'} privacy policy. 
-                        Terms of Service: EcoAnalytics{'’'} Terms of Service. 
-                        Log out: Log out of your ecoSphere account. 
+                        For owners and admins, the Requests section is dedicated to copy and merge requests made by members within an organization. Requests are made by members to have their personal assets integrated into their organization{'’'}s projects. A copy request means a user is requesting to integrate a copy of their asset into their organization{'’'}s selected project. This copied asset acts as a brand new copy of the original within the selected project, and future changes to the integrated asset will leave the original copy unaffected.{'\n\n'}
+
+                        A merge request means a member is asking to merge the contents of their personal asset into the asset of an organization{'’'}s project, much like a fusion of the two.{'\n\n'}
+
+                        Owners and administrators are able to approve and deny such requests by expanding each request tab and selecting the appropriate option.{'\n\n'}
+
+                        Members are able to send in requests by selecting the asset they wish to send a request to and selecting the appropriate option. Their Request section will appear to display the status of their requests instead.{'\n\n'}
+                        </Text>
+
+                        <View style={{borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)'}}></View>
+
+                        <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Profile Tab</Text>
+                        
+                        <Text style={{ ...styles.normalText, marginTop: 28}}>
+                        The Profile tab contains the details of a personal profile as well as important app-related information. The features are as follows:{'\n\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Edit Profile</Text>: Interacting with the blue pencil icon on the Profile page will allow you to edit your profile. This includes changing your account{'’'}s profile picture, first name, and last name.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Switch organization</Text>: Switch between organizations you{'’'}re a part of.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Organization Logo</Text>: Upload your organization{'’'}s logo which will appear on export documents on ecoSnap.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Change password</Text>: Update your account{'’'}s password.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Disable account</Text>: Disabling your account will temporarily pause your activities within your organization and return your existing licenses to your organization{'’'}s owner/administrator. You can reactivate your account at any time by logging back in. Requires password confirmation.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Delete account</Text>: Deleting your account is a permanent action. You will no longer be able to access your account or its contents. This action is irreversible. Requires password confirmation.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Support/Help Desk</Text>: The Support/Help Desk allows you to send in a form/requests to our team to assist in any issues you{'’'}re encountering or simply wish to report.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Privacy Policy</Text>: EcoAnalytics{'’'} privacy policy.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Terms of Service</Text>: EcoAnalytics{'’'} Terms of Service.{'\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Log out</Text>: Log out of your ecoSphere account.{'\n'}
 
                       </Text>
                     </View>
@@ -1453,7 +1481,107 @@ const Settings = () => {
             <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
               <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
                 <ScrollView>
-                  <Pressable></Pressable>
+                  <Pressable>
+                    <View style={{ height: 5880, marginTop: 56 }}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
+                        <View style={{ width: 29 }}>
+                          <TouchableOpacity
+                            onPress={() => {
+                              setSelectedSetting('');
+                            }}
+                          >
+                            <EcoBack />
+                          </TouchableOpacity>
+                        </View>
+                        <Text style={{ ...styles.header }}>ecoSnap Guide</Text>
+                      </View>
+
+                      <Text>
+                        Welcome to EcoSnap™! Now that you{'’'}ve accessed your photo station, let's take you through the ropes of the app. 
+
+                        *Please note that you{'’'}re able to return to EcoSphere™ at any time by clicking the exit door icon on the top left of the screen. 
+
+
+
+                        Upload Tab
+                        You{'’'}re able to upload your own photo set 3 ways: Camera, Auto, and Manual. You can access this feature from the app{'’'}s opening screen (when you open a new photo station asset through EcoSphere™) OR the Upload tab itself upon selecting the appropriate photo station within EcoSnap™:
+
+                        Camera: Camera uploading allows you to take a brand new photo set from your mobile device by following a prompt. 
+                        To begin camera uploading, select or switch to the “Camera” tab/option.
+                        Remember to turn your camera sideways, a prompt should appear at the top of your screen directing you on which direction to face and take a picture of. Repeat this step for all 8 cardinal directions!
+                        Once all 8 cardinal directions have been snapped, press the “Upload” button to complete the process. 
+                        Auto: Auto uploading allows you to select 8 pre taken images (from one photo set) from your mobile device{'’'}s photo album and upload them. EcoSnap™ will sort out the directions from the 8 images selected as well as the date from when they were taken in the process of uploading them and label them appropriately. 
+                        To begin auto uploading, select or switch to the “Auto” tab. 
+                        Your phone{'’'}s photo gallery will open, prompting you to select the 8 images you wish to upload. 
+                        Once loaded, your directions and dates for the selected photos will be sorted for you. 
+                        Press “Upload” to complete the upload process. Give it some time to process and load up. The process will then be completed. 
+                        Manual: Manual upload grants you control over assigning images to the directions and date you desire. 
+                        To begin manual uploading, select or switch to the “Manual” tab. 
+                        Locate a direction you wish to upload to, and select an image to match said direction. Repeat this process for all 8 cardinal directions. 
+                        Select a date for when the photo set was taken. 
+                        Press “Upload” to complete the upload process. Give it some time to process and load up. The process will then be completed.
+
+                        The Upload tab also allows you to create a new photo station by pressing the blue “New Photo Station” button. 
+
+
+
+                        Gallery Tab
+                        The Gallery tab serves as a way for you to view all the photos you{'’'}ve taken and uploaded to EcoSnap™. The Gallery is split into 2 main features: Gallery and Edit. 
+
+                        Gallery Mode
+                        The gallery itself has 2 sections to it, these are intended to display two images side by side for comparison purposes. The available features for this screen are as follows:
+
+                        Change Photo Station: Change the photo station you{'’'}re viewing by selecting the photo station dropdown filter. 
+                        Change cardinal directions: Change the direction of your images by selecting the direction dropdown filter. 
+                        Change date: Change the date of your images by selecting the date dropdown filter. 
+                        Edit: Select the blue “Edit” button to enter edit mode. 
+
+                        Edit Mode
+                        Edit mode allows you to update the information of your images. The available features are as follows:
+
+                        Photo station name change: Change the name of your photo station by selecting its name at the top (next to the blue pencil). 
+                        Change cardinal directions: Change the direction of your images by selecting the direction dropdown filter. 
+                        Change date: Change the date of your images by selecting the date dropdown filter. 
+                        Replace/Update image: Update your image by selecting the blue “Replace” button and locating your new image in your phone{'’'}s photo album. 
+                        Caption: Add or change a caption for an image. 
+                        Cancel/Save: Cancel or save your progress made to your images. 
+
+
+
+                        Map Tab
+                        The Map tab acts as a visual guide for you to locate all your photo stations within your project. Each pin represents a photo station. Let me explain the features:
+
+                        Red pins are photo stations that have a designated location attached to them. Locations are shown in coordinate form. 
+                        Pressing on a red pin allows you to relocate it by dragging and dropping the pin. 
+                        You can also find a general location to bring your pin to by utilizing the search bar. 
+                        Undo: Undo your actions by pressing the rounded back arrow on the bottom right. 
+                        Center: Center yourself to your pin by pressing the pointed arrow button on the bottom right. 
+                        Gray pins are photo stations that have an unspecified location and have yet to be placed. Locations are shown in coordinate form.
+                        Gray pins are pins without a set location. Initially, all gray pins will be stacked on top of one another, with the amount of pins being denoted by a number at the top of the pin. 
+                        Pressing on a gray pin will trigger a popup, allowing you to select a specific pin you want to relocate via dragging and dropping the pin.
+                        You can also find a general location to bring your pin to by utilizing the search bar. 
+                        Undo: Undo your actions by pressing the circular back arrow on the bottom right. 
+                        Center: Center yourself to your pin by pressing the pointed arrow button on the bottom right. 
+
+
+
+
+                        Export Tab
+                        The Export tab is dedicated to allow for the export of imported images on a pre-designed template to best display necessary information. This tab is intended for those who wish to export their work and share when the team. The available features are as follows:
+
+                        Image selection: Each imported photo contains info on their cardinal direction, photo station, and date. Selecting an image you wish to export will highlight it blue. 
+                        Filter: Filter through all photo sets to find the ones you need. The filter offers 3 filtering options:
+                        Date
+                        Cardinal direction
+                        Photo station 
+                        Select All: Select all imported images in one go (regardless of whether filters are applied).
+                        Preview: Preview how your selected images will display on a document by selecting the eye icon on the top right. You can also export your document on this screen. 
+                        Export: Finalize and export your images for sharing via the export icon on the top right. The amount of images selected will be displayed alongside the icon. Selecting the icon will trigger a popup, allowing you to review the images you{'’'}ve selected for export and remove any prior to finalizing. 
+
+                      </Text>
+
+                    </View>
+                  </Pressable>
                 </ScrollView>
               </View>
             </View>
