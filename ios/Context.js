@@ -70,19 +70,6 @@ export function ContextProvider({ children }) {
     const keyboardHideListener = Keyboard.addListener('keyboardDidHide', () => {
       setKeyboardVisible(false);
     });
-    // const maxObservations = 30
-    // const subscription = Location.watchPositionAsync({ accuracy: 6, distanceInterval: .1 }, (pos) => {
-    //   const coords = pos.coords;
-    //   const latLngQueue = locationQueue
-    //   if (coords.accuracy <= 20) {
-    //     latLngQueue.push({ latitude: coords.latitude, longitude: coords.longitude });
-    //   }
-    //   if (latLngQueue.length > maxObservations) {
-    //     latLngQueue.shift();
-    //   }
-    //   setLocationQueue(latLngQueue)
-    // });
-    // return () => subscription.clear();
   }, []);
 
   const getPixelsFromRow = (rows) => {

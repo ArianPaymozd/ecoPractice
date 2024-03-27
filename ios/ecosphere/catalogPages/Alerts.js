@@ -1,11 +1,1016 @@
-import { Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { gridArea } from '../../layoutHelpers';
+import { useUniversalState } from '../../Context';
+import EcoRightArrow from '../../assets/EcoRightArrow.svg'
+import EcoTrashRed from '../assets/icons/EcoTrashRed.svg'
+import EcoSnapDropDownArrow from '../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
+import { useState } from 'react';
+import { useGlobalState } from '../Context';
+import Config from '../../Config';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import EcoBack from '../assets/icons/EcoBack.svg';
+import ImageLoader from '../../ImageLoader';
+import { LinearGradient } from 'expo-linear-gradient';
+import { checkOrg } from '../helpers/fetchHelpers';
+
+const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
+const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
 
 const Alerts = () => {
-  return (
-    <View style={{...gridArea(844, 9, [0, 0, 844, 9]), justifyContent: 'center', alignItems: 'center'}}>
-      <Text style={{fontFamily: 'Poppins-Italic', fontSize: 27, color: "#f1f1f1"}}>Coming Soon...</Text>
+  const [selectedRequest, setSelectedRequest] = useState(null)
+  const [previewAsset, setPreviewAsset] = useState(null)
+  const [showPreview, setShowPreview] = useState(false)
+  const [clearing, setClearinng] = useState(false)
+  const [withdrawing, setWithdrawing] = useState(false)
+  const [denying, setDenying] = useState(false)
+  const [showUserRequests, setShowUserRequests] = useState(true)
+  const {setShowMainNav, setHasRequest} = useGlobalState();
+  const {getResponsiveHeight, getResponsiveWidth, orgs, orgCode, projects, userEmail, logo, setOrgs, setOrgCode, setLogo} = useUniversalState();
+
+  const handleClearAll = async () => {
+    for (const org of orgs) {
+      if (org.mergeRequests && org.mergeRequests.length && org.owner === userEmail) {
+        for (const request of org.mergeRequests) {
+          await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
+            method: 'POST',
+            headers: {
+                Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(request)
+          })
+        }
+      }
+    }
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+    setClearinng(false)
+    setShowMainNav(true)
+  }
+
+  const handleAcceptRequest = async () => {
+    if (selectedRequest.destination === "project") {
+      await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/copy`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({ 
+          stationID: selectedRequest.assetID,
+          newStationID: selectedRequest.newAssetID,
+          projectID: selectedRequest.projectID,
+          newProjectID: selectedRequest.newProjectID,
+          creator: selectedRequest.user.name
+        }),
+      });
+    } else {
+      await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/merge`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({ 
+          stationID: selectedRequest.assetID,
+          newStationID: selectedRequest.newAssetID,
+          projectID: selectedRequest.projectID,
+          newProjectID: selectedRequest.newProjectID,
+        }),
+      });
+    }
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
+      method: 'POST',
+      headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(selectedRequest)
+    })
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+    setShowPreview(false)
+    setShowMainNav(true)
+    setSelectedRequest(null)
+  }
+
+  const handleDenyRequest = async () => {
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
+      method: 'POST',
+      headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(selectedRequest)
+    })
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+    setDenying(false)
+    setShowPreview(false)
+    setShowMainNav(true)
+    setSelectedRequest(null)
+  }
+
+
+  const handleWithdrawRequest = async () => {
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
+      method: 'POST',
+      headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(selectedRequest)
+    })
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+    setWithdrawing(false)
+    setShowMainNav(true)
+    setSelectedRequest(null)
+  }
+
+  const handleSelectRequest = async (request) => {
+    const dirs = [
+      {label: "North", value: "N"},
+      {label: "North East", value: "NE"},
+      {label: "East", value: "E"},
+      {label: "South East", value: "SE"},
+      {label: "South", value: "S"},
+      {label: "South West", value: "SW"},
+      {label: "West", value: "W"},
+      {label: "North West", value: "NW"}
+    ]
+
+    const stationData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project`, {
+      method: 'POST',
+      headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        stationID: request.assetID
+      })
+    })
+    const station = await stationData.json()
+    let renewed = false
+    for (const date of Object.keys(station.stationData)) {
+      for (const dir of dirs) {
+        const expiration = station.stationData[date][dir.value] && station.stationData[date][dir.value].fileData && station.stationData[date][dir.value].fileData.length ? parseInt(station.stationData[date][dir.value].fileData.split('Expires=')[1].split('&')[0]) : Date.now();
+        if (Date.now() / 1000 > expiration) {
+          await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/renew`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            },
+            body: JSON.stringify({ stationID: station.stationID, date: date, dir: dir.value, image: station.stationData[date][dir.value].fileData, projectID: station.projectID }),
+          });
+          renewed = true
+        }
+      }
+    }
+
+    if (renewed) {
+      const newStationData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project`, {
+        method: 'POST',
+        headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          stationID: request.assetID
+        })
+      })
+      const newStation = await newStationData.json()
+      setSelectedRequest(request)
+      setPreviewAsset(newStation)
+      setShowMainNav(false)
+      setShowPreview(true)
+    } else {
+      setSelectedRequest(request)
+      setPreviewAsset(station)
+      setShowMainNav(false)
+      setShowPreview(true)
+    }
+  }
+
+  const renderRequests = () => {
+    let requests = []
+    for (const org of orgs) {
+      if (org.mergeRequests && org.mergeRequests.length && org.owner === userEmail) {
+        requests = [...requests, ...org.mergeRequests]
+      }
+    }
+    return requests.map(request => {
+      return (
+        <TouchableOpacity
+          onPress={() => handleSelectRequest(request)}
+          style={{
+            paddingHorizontal: getResponsiveWidth(16),
+            height: getResponsiveHeight(144),
+            borderTopWidth: 1,
+            borderColor: "rgba(204, 204, 204, 0.24)",
+          }}
+        >
+          <Text
+            style={{
+              color: "#F1F1F1",
+              fontFamily: "Poppins-SemiBold",
+              fontSize: getResponsiveHeight(15),
+              marginTop: getResponsiveHeight(16)
+            }}
+          >
+            {request.user.name}
+          </Text>
+          <Text
+            style={{
+              color: "#EDEDED",
+              fontFamily: "Poppins-Regular",
+              fontSize: getResponsiveHeight(12),
+              marginTop: getResponsiveHeight(4)
+            }}
+          >
+            {request.org.orgName}
+          </Text>
+          <Text
+            style={{
+              color: "#F1F1F1",
+              fontFamily: "Poppins-SemiBold",
+              fontSize: getResponsiveHeight(14),
+              marginTop: getResponsiveHeight(24)
+            }}
+          >
+            {request.assetName}
+          </Text>
+          <Text
+            style={{
+              color: "#F1F1F1",
+              fontFamily: "Poppins-SemiBold",
+              fontSize: getResponsiveHeight(12),
+              marginTop: getResponsiveHeight(4)
+            }}
+          >
+            Incoming {request.destination === "project" ? "copy" : "merge"} request
+          </Text>
+          <View
+            style={{
+              height: getResponsiveHeight(144),
+              position: 'absolute',
+              top: 0,
+              right: getResponsiveWidth(16),
+              justifyContent: 'center',
+              alignItems: 'center'
+            }}
+          >
+            <EcoRightArrow
+              width={getResponsiveWidth(10)}
+              height={getResponsiveHeight(17)}
+            />
+          </View>
+        </TouchableOpacity>
+      )
+    })
+  }
+
+
+
+  const renderUserRequests = () => {
+    let requests = []
+    for (const org of orgs) {
+      if (org.mergeRequests && org.mergeRequests.length) {
+        for  ( const request of org.mergeRequests) {
+          if (request.user.email === userEmail) {
+            requests.push(request)
+          }
+        }
+      }
+    }
+    return requests.map(request => {
+      return (
+        <View
+          style={{
+            paddingHorizontal: getResponsiveWidth(16),
+            height: getResponsiveHeight(121),
+            borderTopWidth: 1,
+            borderColor: "rgba(204, 204, 204, 0.24)",
+          }}
+        >
+          <Text
+            style={{
+              color: "#F1F1F1",
+              fontFamily: "Poppins-SemiBold",
+              fontSize: getResponsiveHeight(15),
+              marginTop: getResponsiveHeight(16)
+            }}
+          >
+            {request.destination === "project" ? "Copy" : "Merge"} Request
+          </Text>
+          <Text
+            style={{
+              color: "#EDEDED",
+              fontFamily: "Poppins-Regular",
+              fontSize: getResponsiveHeight(12),
+              marginTop: getResponsiveHeight(4)
+            }}
+          >
+            {request.org.orgName}
+          </Text>
+        {request.destination === "project" 
+          ? <Text 
+            style={{ 
+              fontSize: getResponsiveHeight(13),
+              fontFamily: "Poppins-SemiBold",
+              color: "#F1F1F1",
+              marginTop: getResponsiveHeight(24)
+            }}
+          >
+            Request: <Text style={{fontFamily: "Poppins-Regular"}}>Copying</Text> {request.assetName} <Text style={{fontFamily: "Poppins-Regular"}}>into</Text> {request.projectName}
+          </Text> 
+          : <Text 
+            style={{ 
+              fontSize: getResponsiveHeight(13),
+              fontFamily: "Poppins-SemiBold",
+              color: "#F1F1F1",
+              marginTop: getResponsiveHeight(24)
+            }}
+          >
+            Request: <Text style={{fontFamily: "Poppins-Regular"}}>Merging</Text> {request.assetName} <Text style={{fontFamily: "Poppins-Regular"}}>into</Text> {request.newAssetName}
+          </Text>
+        }
+          <View
+            style={{
+              height: getResponsiveHeight(144),
+              position: 'absolute',
+              top: 0,
+              right: getResponsiveWidth(16),
+              justifyContent: 'center',
+              alignItems: 'center'
+            }}
+          >
+            <TouchableOpacity
+              onPress={() => {setSelectedRequest(request); setShowMainNav(false); setWithdrawing(true)}}
+            >
+              <EcoTrashRed
+                width={getResponsiveWidth(19)}
+                height={getResponsiveHeight(25)}
+              />
+            </TouchableOpacity>
+          </View>
+        </View>
+      )
+    })
+  }
+
+  const renderPreviewImages = () => {
+    const dirs = [
+      {label: "North", value: "N"},
+      {label: "North East", value: "NE"},
+      {label: "East", value: "E"},
+      {label: "South East", value: "SE"},
+      {label: "South", value: "S"},
+      {label: "South West", value: "SW"},
+      {label: "West", value: "W"},
+      {label: "North West", value: "NW"}
+    ]
+
+    return Object.keys(previewAsset.stationData).map((date, idx) => {
+      return (
+        <>
+          <Text
+            style={{
+              color: "#CCCCCC",
+              fontFamily: "Poppins-SemiBold",
+              fontSize: getResponsiveHeight(15),
+              marginBottom: getResponsiveHeight(16)
+            }}
+          >
+            {date}
+          </Text>
+          {dirs.filter((i) => previewAsset.stationData[date][i.value] && previewAsset.stationData[date][i.value].fileData && previewAsset.stationData[date][i.value].fileData.length).map((dir, dirIDX) => {
+            return (
+              <>
+                <ImageLoader
+                  style={{ 
+                    width: getResponsiveWidth(358),
+                    height: getResponsiveHeight(159), 
+                    borderRadius: 7
+                  }}
+                  img={previewAsset.stationData[date][dir.value].fileData}
+                />
+                <Text
+                  style={{
+                    color: "#CCCCCC",
+                    fontFamily: "Poppins-Regular",
+                    fontSize: getResponsiveHeight(14),
+                    marginTop: getResponsiveWidth(8),
+                    marginBottom: getResponsiveHeight(32)
+                  }}
+                >
+                  {dir.label}
+                </Text>
+              </>
+            )
+          })}
+        </>
+      )
+    })
+  }
+
+  const preview = (
+    <View
+      style={{
+        ...gridArea(844, 9, [0, 0, 844, 9]),
+        backgroundColor: '#1E1E1E',
+        zIndex: 99999999
+      }}
+    >
+      <View
+        style={{
+          paddingHorizontal: getResponsiveWidth(16),
+        }}
+      >
+        <View
+          style={{
+            flexDirection: 'row',
+            marginTop: getResponsiveHeight(82),
+            alignItems: 'center',
+          }}
+        >
+          <TouchableOpacity
+            style={{
+              width: getResponsiveWidth(30),
+            }}
+            onPress={
+              () => {setShowPreview(false); setShowMainNav(true)}
+            }
+          >
+            <EcoBack
+              width={getResponsiveWidth(10)}
+              height={getResponsiveHeight(17)}
+            />
+          </TouchableOpacity>
+          <Text
+            style={{
+              color: "#F1F1F1",
+              fontFamily: "Poppins-SemiBold",
+              fontSize: getResponsiveHeight(22),
+            }}
+          >
+            {selectedRequest && selectedRequest.destination === "project" ? "Copy" : "Merge"} Request
+          </Text>
+        </View>
+        <Text 
+          style={{ 
+            fontSize: getResponsiveHeight(13),
+            fontFamily: "Poppins-SemiBold",
+            color: "#F1F1F1",
+            marginTop: getResponsiveHeight(37)
+          }}
+        >
+          {selectedRequest && selectedRequest.user.name}
+        </Text>
+        <Text 
+          style={{ 
+            fontSize: getResponsiveHeight(12),
+            fontFamily: "Poppins-Regular",
+            color: "#EDEDED",
+            marginTop: getResponsiveHeight(4)
+          }}
+        >
+          {selectedRequest && selectedRequest.org.orgName}
+        </Text>
+        {selectedRequest && selectedRequest.destination === "project" 
+          ? <Text 
+            style={{ 
+              fontSize: getResponsiveHeight(13),
+              fontFamily: "Poppins-SemiBold",
+              color: "#F1F1F1",
+              marginTop: getResponsiveHeight(20)
+            }}
+          >
+            Request: <Text style={{fontFamily: "Poppins-Regular"}}>Copying</Text> {selectedRequest.assetName} <Text style={{fontFamily: "Poppins-Regular"}}>into</Text> {selectedRequest.projectName}
+          </Text> 
+          : <Text 
+            style={{ 
+              fontSize: getResponsiveHeight(13),
+              fontFamily: "Poppins-SemiBold",
+              color: "#F1F1F1",
+              marginTop: getResponsiveHeight(20)
+            }}
+          >
+            Request: <Text style={{fontFamily: "Poppins-Regular"}}>Merging</Text> {selectedRequest && selectedRequest.assetName} <Text style={{fontFamily: "Poppins-Regular"}}>into</Text> {selectedRequest && selectedRequest.newAssetName}
+          </Text>
+        }
+      </View>
+      <View 
+        style={{
+          height: 1,
+          backgroundColor: "#CCCCCC",
+          opacity: 0.24,
+          marginTop: getResponsiveHeight(10)
+        }}
+      />
+      <ScrollView
+        style={{
+          paddingHorizontal: getResponsiveWidth(16),
+          marginTop: getResponsiveHeight(24),
+        }}
+      >
+        <Pressable>
+          {previewAsset && renderPreviewImages()}
+        </Pressable>
+        <View
+          style={{
+            height: getResponsiveHeight(108)
+          }} 
+        />
+      </ScrollView>
+      <LinearGradient
+        start={[0, 0]}
+        end={[0, 1]}
+        colors={['transparent', '#222222']}
+        style={{ 
+          height: getResponsiveHeight(108),
+          paddingHorizontal: getResponsiveWidth(16), 
+          width: '100%', 
+          position: 'absolute', 
+          bottom: 0, 
+          flexDirection: 'row', 
+          alignItems: 'center'
+        }}
+      >
+        <TouchableOpacity
+          onPress={() => {setShowMainNav(false); setDenying(true)}}
+          style={{
+            justifyContent: 'center', 
+            alignItems: 'center',
+            height: getResponsiveHeight(48),
+            width: getResponsiveWidth(171),
+            backgroundColor: "#CF6679",
+            marginRight: getResponsiveWidth(16),
+            borderRadius: 29
+          }}
+        >
+          <Text 
+            style={{ 
+              fontSize: getResponsiveHeight(16),
+              fontFamily: "Poppins-SemiBold",
+              color: "#F1F1F1"
+            }}
+          >
+            Deny
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => handleAcceptRequest()}
+          style={{
+            justifyContent: 'center', 
+            alignItems: 'center',
+            height: getResponsiveHeight(48),
+            width: getResponsiveWidth(171),
+            backgroundColor: "#76B1CC",
+            borderRadius: 29
+          }}
+        >
+          <Text 
+            style={{ 
+              fontSize: getResponsiveHeight(16),
+              fontFamily: "Poppins-SemiBold",
+              color: "#F1F1F1"
+            }}
+          >
+            Approve
+          </Text>
+        </TouchableOpacity>
+      </LinearGradient>
+      {denying && <>
+        <View 
+          style={{
+            ...gridArea(844, 9, [0, 0, 844, 9]), 
+            backgroundColor: 'rgba(0, 0, 0, 0.83)'
+          }} 
+        />
+        <View 
+          style={{
+            ...gridArea(844, 9, [298, 1, 525, 8]), 
+            backgroundColor: "#1E1E1E", 
+            borderRadius: 7, 
+            paddingHorizontal: getResponsiveWidth(16), 
+            paddingVertical: getResponsiveHeight(24)
+          }}
+        >
+          <Text 
+            style={{
+              fontFamily: "Poppins-SemiBold", 
+              fontSize: getResponsiveHeight(16), 
+              color: "#F1F1F1"
+            }}
+          >
+            Deny Requests
+          </Text>
+          <Text 
+            style={{
+              marginTop: getResponsiveHeight(16), 
+              fontSize: getResponsiveHeight(13), 
+              color: "#CCCCCC"
+            }}
+          >
+            Are you sure you want to deny <Text style={{fontFamily: "Poppins-SemiBold", color: "#F1F1F1"}}>{selectedRequest.user.name}’s</Text> request? Doing so will require a new request submittal for future merge attempts.
+          </Text>
+          <View
+              style={{
+              width: '100%',
+              position: 'absolute',
+              bottom: getResponsiveHeight(24),
+              left: getResponsiveWidth(16),
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              marginTop: getResponsiveHeight(52)
+              }}
+          >
+              <TouchableOpacity
+                  onPress={() => {
+                      setDenying(false);
+                  }}
+                  style={{
+                      height: getResponsiveHeight(47),
+                      width: getResponsiveWidth(155),
+                      borderRadius: 29,
+                      borderWidth: 1,
+                      borderColor: "#5D5D5D",
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                  }}
+              >
+              <Text
+                  style={{
+                      color: "#F1F1F1",
+                      fontSize: getResponsiveHeight(14),
+                      fontFamily: "Poppins-Bold"
+                  }}
+              >
+                  Cancel
+              </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                  onPress={() => {
+                      handleDenyRequest();
+                  }}
+                  style={{
+                      height: getResponsiveHeight(47),
+                      width: getResponsiveWidth(155),
+                      borderRadius: 29,
+                      backgroundColor: '#CF6679',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                  }}
+              >
+              <Text
+                  style={{
+                      color: "#F1F1F1",
+                      fontSize: getResponsiveHeight(14),
+                      fontFamily: "Poppins-Bold"
+                  }}
+              >
+                  Deny
+              </Text>
+              </TouchableOpacity>
+          </View>
+        </View> 
+      </>}
     </View>
+  )
+
+  const ownerAlertPage = (
+
+    <View 
+      style={{
+        ...gridArea(844, 9, [0, 0, 844, 9])
+      }}
+    >
+      <View
+        style={{
+          paddingHorizontal: getResponsiveWidth(16)
+        }}
+      >
+        <Text 
+          style={{ 
+            fontSize: getResponsiveHeight(28),
+            fontFamily: "Poppins-SemiBold",
+            color: "#F1F1F1",
+            marginTop: getResponsiveHeight(76)
+          }}
+        >
+          Alerts
+        </Text>
+        <Text 
+          style={{ 
+            fontSize: getResponsiveHeight(16),
+            fontFamily: "Poppins-SemiBold",
+            color: "#EDEDED",
+            marginTop: getResponsiveHeight(8)
+          }}
+        >
+          Requests
+        </Text>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginTop: getResponsiveHeight(33)
+          }}
+        >
+          <View/>
+          <TouchableOpacity
+            onPress={() => {setShowMainNav(false); setClearinng(true)}}
+          >
+            <Text
+              style={{
+                color: "#CF6679", 
+                fontFamily: "Poppins-SemiBold", 
+                fontSize: getResponsiveHeight(15)
+              }}
+            >
+              Clear All
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+      <ScrollView
+        style={{
+          marginTop: getResponsiveHeight(13),
+          height: getResponsiveHeight(518),
+        }}
+      >
+        {renderRequests()}
+      </ScrollView>
+      {clearing && <>
+        <View 
+          style={{
+            ...gridArea(844, 9, [0, 0, 844, 9]), 
+            backgroundColor: 'rgba(0, 0, 0, 0.83)'
+          }} 
+        />
+        <View 
+          style={{
+            ...gridArea(844, 9, [298, 1, 525, 8]), 
+            backgroundColor: "#1E1E1E", 
+            borderRadius: 7, 
+            paddingHorizontal: getResponsiveWidth(16), 
+            paddingVertical: getResponsiveHeight(24)
+          }}
+        >
+          <Text 
+            style={{
+              fontFamily: "Poppins-SemiBold", 
+              fontSize: getResponsiveHeight(16), 
+              color: "#F1F1F1"
+            }}
+          >
+            Clear All Requests
+          </Text>
+          <Text 
+            style={{
+              marginTop: getResponsiveHeight(16), 
+              fontSize: getResponsiveHeight(13), 
+              color: "#CCCCCC"
+            }}
+          >
+            Are you sure you want to clear all current merge requests? Doing so will require new requests for future merge attempts.
+          </Text>
+          <View
+              style={{
+              width: '100%',
+              position: 'absolute',
+              bottom: getResponsiveHeight(24),
+              left: getResponsiveWidth(16),
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              marginTop: getResponsiveHeight(52)
+              }}
+          >
+              <TouchableOpacity
+                  onPress={() => {
+                      setClearinng(false);
+                      setShowMainNav(true);
+                  }}
+                  style={{
+                      height: getResponsiveHeight(47),
+                      width: getResponsiveWidth(155),
+                      borderRadius: 29,
+                      borderWidth: 1,
+                      borderColor: "#5D5D5D",
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                  }}
+              >
+              <Text
+                  style={{
+                      color: "#F1F1F1",
+                      fontSize: getResponsiveHeight(14),
+                      fontFamily: "Poppins-Bold"
+                  }}
+              >
+                  Cancel
+              </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                  onPress={() => {
+                      handleClearAll();
+                  }}
+                  style={{
+                      height: getResponsiveHeight(47),
+                      width: getResponsiveWidth(155),
+                      borderRadius: 29,
+                      backgroundColor: '#CF6679',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                  }}
+              >
+              <Text
+                  style={{
+                      color: "#F1F1F1",
+                      fontSize: getResponsiveHeight(14),
+                      fontFamily: "Poppins-Bold"
+                  }}
+              >
+                  Clear All
+              </Text>
+              </TouchableOpacity>
+          </View>
+      </View> 
+      </>}
+    </View>
+  )
+
+
+
+  const memberAlertPage = (
+
+    <View 
+      style={{
+        ...gridArea(844, 9, [0, 0, 844, 9])
+      }}
+    >
+      <View
+        style={{
+          paddingHorizontal: getResponsiveWidth(16)
+        }}
+      >
+        <Text 
+          style={{ 
+            fontSize: getResponsiveHeight(28),
+            fontFamily: "Poppins-SemiBold",
+            color: "#F1F1F1",
+            marginTop: getResponsiveHeight(76)
+          }}
+        >
+          Alerts
+        </Text>
+        <Text 
+          style={{ 
+            fontSize: getResponsiveHeight(16),
+            fontFamily: "Poppins-SemiBold",
+            color: "#EDEDED",
+            marginTop: getResponsiveHeight(8)
+          }}
+        >
+          Pending Requests
+        </Text>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginTop: getResponsiveHeight(33)
+          }}
+        >
+          <View/>
+          <TouchableOpacity
+            // onPress={() => {setShowMainNav(false); setClearinng(true)}}
+          >
+            <Text
+              style={{
+                color: "#CF6679", 
+                fontFamily: "Poppins-SemiBold", 
+                fontSize: getResponsiveHeight(15)
+              }}
+            >
+              {" "}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+      <ScrollView
+        style={{
+          marginTop: getResponsiveHeight(13),
+          height: getResponsiveHeight(518),
+        }}
+      >
+        {renderUserRequests()}
+      </ScrollView>
+      {withdrawing && <>
+        <View 
+          style={{
+            ...gridArea(844, 9, [0, 0, 844, 9]), 
+            backgroundColor: 'rgba(0, 0, 0, 0.83)'
+          }} 
+        />
+        <View 
+          style={{
+            ...gridArea(844, 9, [298, 1, 525, 8]), 
+            backgroundColor: "#1E1E1E", 
+            borderRadius: 7, 
+            paddingHorizontal: getResponsiveWidth(16), 
+            paddingVertical: getResponsiveHeight(24)
+          }}
+        >
+          <Text 
+            style={{
+              fontFamily: "Poppins-SemiBold", 
+              fontSize: getResponsiveHeight(16), 
+              color: "#F1F1F1"
+            }}
+          >
+            Withdraw Request
+          </Text>
+          <Text 
+            style={{
+              marginTop: getResponsiveHeight(16), 
+              fontSize: getResponsiveHeight(13), 
+              color: "#CCCCCC"
+            }}
+          >
+            Are you sure you want to withdraw your request? Doing so will require a new request submittal for future merge attempts.
+          </Text>
+          <View
+              style={{
+              width: '100%',
+              position: 'absolute',
+              bottom: getResponsiveHeight(24),
+              left: getResponsiveWidth(16),
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              marginTop: getResponsiveHeight(52)
+              }}
+          >
+              <TouchableOpacity
+                  onPress={() => {
+                      setWithdrawing(false);
+                      setShowMainNav(true);
+                      setSelectedRequest(null)
+                  }}
+                  style={{
+                      height: getResponsiveHeight(47),
+                      width: getResponsiveWidth(155),
+                      borderRadius: 29,
+                      borderWidth: 1,
+                      borderColor: "#5D5D5D",
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                  }}
+              >
+              <Text
+                  style={{
+                      color: "#F1F1F1",
+                      fontSize: getResponsiveHeight(14),
+                      fontFamily: "Poppins-Bold"
+                  }}
+              >
+                  Cancel
+              </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                  onPress={() => {
+                      handleWithdrawRequest();
+                  }}
+                  style={{
+                      height: getResponsiveHeight(47),
+                      width: getResponsiveWidth(155),
+                      borderRadius: 29,
+                      backgroundColor: '#CF6679',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                  }}
+              >
+              <Text
+                  style={{
+                      color: "#F1F1F1",
+                      fontSize: getResponsiveHeight(14),
+                      fontFamily: "Poppins-Bold"
+                  }}
+              >
+                  Withdraw
+              </Text>
+              </TouchableOpacity>
+          </View>
+      </View> 
+      </>}
+    </View>
+  )
+
+  return (
+    <>
+      {showUserRequests ? memberAlertPage : ownerAlertPage}
+      {showPreview && preview}
+    </>
+    
   );
 };
 
