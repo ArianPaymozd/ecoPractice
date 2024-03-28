@@ -619,7 +619,7 @@ const Upload = () => {
         progress: progress,
         imageObject: imageObjectRef.current,
         stationObject: stationObjectRef.current,
-        uploadProjectID: uploadProjectID,
+        stationID: uploadProjectID,
         timestamp: Date.now(),
       }
       const actionArray = JSON.parse(await AsyncStorage.getItem('offlineActions')) || [];
@@ -638,7 +638,7 @@ const Upload = () => {
       }
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
       console.log(curData)
-      const curStations = curData[projectID] || [];
+      const curStations = curData[projectID] || stationData
       const curStation = curStations.find((station) => station.stationID === uploadProjectID);
       console.log(curStation)
       curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]]
@@ -835,10 +835,11 @@ const Upload = () => {
         progress: progress,
         imageObject: manualImageObj,
         stationObject: manualStationObj,
-        uploadProjectID: uploadProjectID,
+        stationID: uploadProjectID,
         timestamp: Date.now(),
+        uploadState: uploadState,
       }
-      const actionArray = JSON.parse(await AsyncStorage.getItem('offlineActions')) || [];
+      const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
       actionArray.push(action);
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
       for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
@@ -853,7 +854,7 @@ const Upload = () => {
         setBufferProgress((prev) => prev + .125);
       }
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
-      const curStations = curData[uploadProjectID] || [];
+      const curStations = curData[uploadProjectID] || stationData
       const curStation = curStations.find((station) => station.stationID === uploadProjectID);
       curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]]
       curStation.coordinates = imageObject.geometry.coordinates;
