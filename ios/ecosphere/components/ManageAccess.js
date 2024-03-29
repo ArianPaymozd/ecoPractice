@@ -272,7 +272,7 @@ const ManageAccess = ({toggler}) => {
                 <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}} />
                 <View style={{...gridArea(844, 9, [288, 1, 555, 8]), backgroundColor: "#1E1E1E", borderRadius: 7, paddingHorizontal: getResponsiveWidth(16), paddingVertical: getResponsiveHeight(24)}}>
                     <Text style={{fontFamily: "Poppins-SemiBold", fontSize: getResponsiveHeight(16), color: "#F1F1F1"}}>Remove {selectedMember.name}?</Text>
-                    <Text style={{marginTop: getResponsiveHeight(16), fontSize: getResponsiveHeight(13), color: "#CCCCCC"}}>
+                    <Text style={{marginTop: getResponsiveHeight(16), fontSize: getResponsiveHeight(14), color: "#CCCCCC", fontFamily: 'Poppins-Regular'}}>
                         Are you sure you want to revoke access for <Text style={{fontFamily: 'Poppins-SemiBold', color: "#F1F1F1"}}>{projects.find(project => project.projectID === modalProjectID).projectName}</Text> from <Text style={{fontFamily: 'Poppins-SemiBold', color: "#F1F1F1"}}>{selectedMember.name}</Text>? Doing so will deny them access to viewing and accessing <Text style={{fontFamily: 'Poppins-SemiBold', color: "#F1F1F1"}}>{projects.find(project => project.projectID === modalProjectID).projectName}</Text>.
                     </Text>
                     <View
