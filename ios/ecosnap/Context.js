@@ -11,13 +11,13 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
+  const {stationData, setStationData} = useUniversalState()
   const [leaving, setLeaving] = useState(false);
   const [curStation, setCurStation] = useState({});
   const [page, setPage] = useState(0);
   const [relocating, setRelocating] = useState(false);
   const relocatingRef = useRef(null);
   relocatingRef.current = relocating;
-  const [stationData, setStationData] = useState({});
   const stationDataRef = useRef(null);
   stationDataRef.current = stationData;
   const [date1, setDate1] = useState('');

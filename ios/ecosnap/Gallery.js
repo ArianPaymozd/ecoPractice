@@ -65,8 +65,9 @@ const Gallery = () => {
     setDate2,
     curStation,
     setLeaving,
+    setCurStation
   } = useGlobalState();
-  const { stationID, setStationID, projectID, deviceWidth, deviceHeight, setPopupMsgState, setClearPopupState, projects, userEmail } =
+  const { stationID, setStationID, projectID, deviceWidth, deviceHeight, setPopupMsgState, setClearPopupState, projects, userEmail, isConnected } =
     useUniversalState();
 
   const translateX = useSharedValue(0);
@@ -178,6 +179,34 @@ const Gallery = () => {
     let type = match ? `image/${match[1]}` : image;
     
     // Prepare the formData
+    if (!isConnected) {
+
+      const action = {
+        action: "update-image",
+        projectID: projectID,
+        stationID: stationID,
+        date: date,
+        dir: dir,
+        fileName: filename,
+        image: { uri: localUri, name: filename, type },
+        timestamp: Date.now(),
+      }
+      const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+      actionArray.push(action);
+      await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+      const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
+      const curStations = curData[projectID] || stationData
+      const currStation = curStations.find((station) => station.stationID === stationID);
+      console.log("CURRSTATION", currStation)
+      currStation.stationData[date][dir].fileData = localUri;
+      const newStations = curStations.filter((station) => station.stationID !== stationID);
+      newStations.push(currStation);
+      curData[projectID] = newStations;
+      await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+      setStationData(newStations);
+      setCurStation(currStation);
+      return
+    }
     let formData = new FormData();
     formData.append('image', { uri: localUri, name: filename, type });
     formData.append('data', JSON.stringify({
@@ -197,6 +226,32 @@ const Gallery = () => {
   };
 
   const handleSaveCaption = async (caption, date) => {
+    if (!isConnected) {
+
+      const action = {
+        action: "update-caption",
+        stationID: stationID,
+        date: date,
+        dir: dir,
+        caption: caption,
+        timestamp: Date.now(),
+      }
+      const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+      actionArray.push(action);
+      await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+      const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
+      const curStations = curData[projectID] || stationData
+      const currStation = curStations.find((station) => station.stationID === stationID);
+      console.log("CURRSTATION", currStation)
+      currStation.stationData[date][dir].caption = caption;
+      const newStations = curStations.filter((station) => station.stationID !== stationID);
+      newStations.push(currStation);
+      curData[projectID] = newStations;
+      await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+      setStationData(newStations);
+      setCurStation(currStation);
+      return
+    }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/update-caption`, {
       method: 'POST',
       headers: {
@@ -213,6 +268,29 @@ const Gallery = () => {
   };
 
   const handleSaveName = async () => {
+    if (!isConnected) {
+      const action = {
+        action: "rename",
+        stationID: stationID,
+        newName: newStationName,
+        timestamp: Date.now(),
+      }
+      const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+      actionArray.push(action);
+      await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+      const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+      const curStations = curData[projectID] || stationData;
+      const currStation = curStations.find((station) => station.stationID === stationID);
+      console.log("CURRSTATION", currStation, curStations, curData, JSON.parse(await AsyncStorage.getItem('offlineData')))
+      currStation.stationName = newStationName;
+      const newStations = curStations.filter((station) => station.stationID !== stationID);
+      newStations.push(currStation);
+      curData[projectID] = newStations;
+      await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+      setStationData(newStations);
+      setCurStation(currStation);
+      return
+    }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/rename`, {
       method: 'POST',
       headers: {
@@ -240,10 +318,10 @@ const Gallery = () => {
 
   const handleSave = async () => {
     try {
-      if (newImage1 !== curStation.stationData[date1][dir].fileData) {
+      if (newImage1.uri !== curStation.stationData[date1][dir].fileData) {
         await handleSaveImage(date1, newImage1);
       }
-      if (date2 && newImage2 !== curStation.stationData[date2][dir].fileData) {
+      if (date2 && newImage2.uri !== curStation.stationData[date2][dir].fileData) {
         await handleSaveImage(date2, newImage2);
       }
       if (newCaption1 !== curStation.stationData[date1][dir].caption) {
@@ -255,11 +333,14 @@ const Gallery = () => {
       if (newStationName !== curStation.stationName) {
         await handleSaveName();
       }
-      await getStations();
+      if (isConnected) {
+        await getStations();
+      }
       setEditing(false);
       setPopupMsgState({ message: `Success: Station updated`, success: true });
       setClearPopupState(true);
     } catch (err) {
+      console.log(err)
       setPopupMsgState({ message: `Success: Please try again`, success: false });
       setClearPopupState(true);
     }

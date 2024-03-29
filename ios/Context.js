@@ -1,6 +1,9 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Dimensions, Keyboard } from 'react-native';
 import * as Linking from 'expo-linking';
+import NetInfo from '@react-native-community/netinfo';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import Config from './Config';
 
 const GlobalContext = React.createContext();
 
@@ -40,6 +43,8 @@ export function ContextProvider({ children }) {
   const [orgTier, setOrgTier] = useState(0);
   const [orgs, setOrgs] = useState([]);
   const [projects, setProjects] = useState([]);
+  const [isConnected, setIsConnected] = useState(true);
+  const [stationData, setStationData] = useState([]);
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -105,6 +110,357 @@ export function ContextProvider({ children }) {
     };
   }, [authState, JSON.stringify()]);
 
+  const getTimestamps = async (id, time) => {
+    const timestampData = await fetch(`${Config.ECOSPHERE_SERVER}/api/get-asset-timestamps`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        idType: "assetID",
+        id: id,
+        time: time
+      })
+    });
+    const timestamps = await timestampData.json();
+    return timestamps
+  }
+
+  const syncManualUpload = async (action, timestamps) => {
+    const newChanges = timestamps.filter(i => i.action === "update" && i.key === `stationData.${action.date}`)
+    if (!newChanges.length) {
+      const imageArray = [];
+      const stationObject = action.stationObject;
+      const imageObject = action.imageObject;
+      const progress = action.progress;
+      const uploadProjectID = action.stationID;
+      const projectID = action.projectID;
+      const uploadState = action.uploadState;
+      // setStationData(prev => ({
+      //   ...prev,
+      //   [stationID]: {
+      //     ...prev[stationID],
+      //     [(stationObject)]: stationObject
+      //   }
+      // }))
+      for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
+        let formData = new FormData();
+        let localUri = progress[dir].image;
+        let filename = localUri.split('/').pop();
+      
+        // Infer the type of the image
+        let match = /\.(\w+)$/.exec(filename);
+        let type = match ? `image/${match[1]}` : 'image';
+        
+        formData.append('image', { uri: localUri, name: filename, type });
+        formData.append('data', JSON.stringify({
+          stationID: uploadProjectID,
+          projectID: projectID,
+          stationObject: stationObject,
+          dir: dir
+        }));
+        const imageLinkData = await fetch(`${Config.ECOSNAP_SERVER}/project/initial`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: formData
+        });
+        const imageLink = await imageLinkData.json();
+        stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
+        imageArray.push({
+          stationID: uploadProjectID,
+          date: Object.keys(stationObject)[0],
+          dir: dir,
+          image: imageLink,
+        });
+        await fetch(`${Config.ECOSNAP_SERVER}/projects`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: JSON.stringify({
+            date: Object.keys(stationObject)[0],
+            stationID: uploadProjectID,
+            stationObject: stationObject,
+            images: imageArray,
+          }),
+        });
+        if (uploadState === 'camera') {
+          await fetch(`${Config.ECOSNAP_SERVER}/project/relocate`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            },
+            body: JSON.stringify({
+              coordinates: imageObject.geometry.coordinates,
+              stationID: uploadProjectID,
+            }),
+          });
+        }
+        await getStations(false, uploadProjectID);
+      }
+    }
+  }
+
+  const syncAutoUpload = async (action, timestamps) => {
+    const newChanges = timestamps.filter(i => i.action === "update" && i.key === `stationData.${action.date}`)
+    if (!newChanges.length) {
+      const imageArray = [];
+      const stationObject = action.stationObject;
+      const imageObject = action.imageObject;
+      const progress = action.progress;
+      const uploadProjectID = action.stationID;
+      const projectID = action.projectID;
+      for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
+        let localUri = progress[dir].image;
+        let filename = localUri.split('/').pop();
+      
+        // Infer the type of the image
+        let match = /\.(\w+)$/.exec(filename);
+        let type = match ? `image/${match[1]}` : 'image';
+        
+        // Prepare the formData
+        let formData = new FormData();
+        formData.append('image', { uri: localUri, name: filename, type });
+        formData.append('data', JSON.stringify({
+          stationID: uploadProjectID,
+          projectID: projectID,
+          stationObject: stationObject,
+          dir: dir
+        }));
+        const imageLinkData = await fetch(`${Config.ECOSNAP_SERVER}/api/project/initial`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: formData
+        });
+        const imageLink = await imageLinkData.json();
+        stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
+        imageArray.push({
+          stationID: uploadProjectID,
+          date: Object.keys(stationObject)[0],
+          dir: dir,
+          image: imageLink,
+        });
+      }
+      const data = await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({
+          date: Object.keys(stationObject)[0],
+          stationID: uploadProjectID,
+          stationObject: stationObject,
+          images: imageArray,
+        }),
+      });
+      await fetch(`${Config.ECOSNAP_SERVER}/api/project/relocate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({
+          coordinates: imageObject.geometry.coordinates,
+          stationID: uploadProjectID,
+        }),
+      });
+    }
+  }
+
+  const syncRename = async (action, timestamps) => {
+    const newChanges = timestamps.filter(i => i.action === "rename" && i.key === `stationName`)
+    if (!newChanges.length) {
+      const {newName, stationID} = action;
+      await fetch(`${Config.ECOSNAP_SERVER}/api/project/rename`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({
+          stationID: stationID,
+          newName: newName,
+        }),
+      });
+    }
+  }
+
+  const syncImageUpdate = async (action, timestamps) => {
+    const newChanges = timestamps.filter(i => i.action === "update-image" && i.key === `stationData.${action.date}.${action.dir}.fileData`)
+    const {image, projectID, stationID, date, dir} = action;
+    if (!newChanges.length) {
+      let localUri = image.uri;
+      let filename = localUri.split('/').pop();
+  
+      // Infer the type of the image
+      let match = /\.(\w+)$/.exec(filename);
+      let type = match ? `image/${match[1]}` : image;
+      
+      // Prepare the formData
+      let formData = new FormData();
+      formData.append('image', { uri: localUri, name: filename, type });
+      formData.append('data', JSON.stringify({
+        projectID: projectID,
+        stationID: stationID,
+        date: date,
+        dir: dir,
+        fileName: filename
+      }));
+      await fetch(`${Config.ECOSNAP_SERVER}/api/project/update-image`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`
+        },
+        body: formData
+      });
+    }
+  }
+
+  const syncCaptionUpdate = async (action, timestamps) => {
+    const newChanges = timestamps.filter(i => i.action === "update-caption" && i.key === `stationData.${action.date}.${action.dir}.caption`)
+    if (!newChanges.length) {
+      const {caption, stationID, date, dir} = action;
+      await fetch(`${Config.ECOSNAP_SERVER}/api/project/update-caption`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({
+          stationID: stationID,
+          date: date,
+          dir: dir,
+          caption: caption,
+        }),
+      });
+    }
+  }
+
+
+  const getStations = async () => {
+      data = await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({
+          projectID: projectID,
+        }),
+      });
+      const stationsJson = await data.json();
+      const projObj = stationsJson.length ? stationsJson[0].projObj : [];
+      setStationData(projObj);
+  };
+
+  const handleSyncData = async () => {
+    const offlineAction = JSON.parse(await AsyncStorage.getItem('offlineAction'));
+    if (!offlineAction || !offlineAction.length) return;
+    setBuffering(true);
+    const parsed = {}
+    let compressedActions = []
+    if (offlineAction.length) {
+      for (let i = offlineAction.length - 1; i >= 0; i--) {
+        const curAction = offlineAction[i];
+          const {action, stationID} = curAction
+          if (action !== "manual-upload" || action !== "auto-upload" || action !== "rename") {
+            if (!parsed[action] || !parsed[action][stationID] || !parsed[action][stationID][curAction.date] || !parsed[action][stationID][curAction.date][curAction.dir]) {
+              //do shit
+              compressedActions = [curAction, ...compressedActions]
+              //add to parsed
+              if (!parsed[action]) parsed[action] = {}
+              if (!parsed[action][stationID]) parsed[action][stationID] = {}
+              if (!parsed[action][stationID][curAction.date]) parsed[action][stationID][curAction.date] = {}
+              if (!parsed[action][stationID][curAction.date][curAction.dir]) parsed[action][stationID][curAction.date][curAction.dir] = true
+            }
+          } else if (action === "rename") {
+            if (!parsed[action] || !parsed[action][stationID]) {
+              //do shit
+              compressedActions = [curAction, ...compressedActions]
+              //add to parsed
+              if (!parsed[action]) parsed[action] = {}
+              if (!parsed[action][stationID]) parsed[action][stationID] = true
+            }
+          } else if (action === "manual-upload" || action === "auto-upload") {
+            if (!parsed[action] || !parsed[action][stationID] || !parsed[action][stationID][curAction.date]) {
+              //do shit
+              compressedActions = [curAction, ...compressedActions]
+              //add to parsed
+              if (!parsed[action]) parsed[action] = {}
+              if (!parsed[action][stationID]) parsed[action][stationID] = {}
+              if (!parsed[action][stationID][curAction.date]) parsed[action][stationID][curAction.date] = true
+            }
+          }
+      }
+      console.log(compressedActions, compressedActions.length)
+      for (const curAction of compressedActions) {
+        console.log("CUR ACTION", curAction)
+        const {action} = curAction
+        const timestamps = await getTimestamps(curAction.stationID, curAction.timestamp)
+        console.log("TIMESTAMPS", timestamps)
+        switch (action) {
+          case "manual-upload":
+            await syncManualUpload(curAction, timestamps)
+            break;
+          case "auto-upload":
+            await syncAutoUpload(curAction, timestamps)
+            break;
+          case "rename":
+            await syncRename(curAction, timestamps)
+            break;
+          case "update-image":
+            await syncImageUpdate(curAction, timestamps)
+            break;
+          case "update-caption":
+            await syncCaptionUpdate(curAction, timestamps)
+            break;
+        }
+      }
+    }
+    await AsyncStorage.removeItem('offlineAction');
+    await AsyncStorage.removeItem('offlineData');
+    await getStations()
+    setBuffering(false);
+  }
+
+  const handleOffline = async (state) => {
+    console.log("CONNECTION", state.isConnected);
+    setIsConnected(state.isConnected);
+    if (!state.isConnected) {
+      if (appState === 1) {
+        const data = {
+          [projectID]: stationData
+        }
+        await AsyncStorage.getItem('offlineData') === null && await AsyncStorage.setItem('offlineData', JSON.stringify(data));
+        console.log("OFFLINE DATA SAVED", data);
+      } else {
+        await AsyncStorage.getItem('offlineData') === null && await AsyncStorage.setItem('offlineData', JSON.stringify({}));
+      }
+      await AsyncStorage.getItem('offlineAction') === null && await AsyncStorage.setItem('offlineAction', JSON.stringify([]));
+      console.log(await AsyncStorage.getItem('offlineAction'))
+    } else {
+      handleSyncData();
+    }
+    console.log("APPSTATE", appState)
+  }
+
+  useEffect(() => {
+    const unsubscribe = NetInfo.addEventListener(state => {
+      handleOffline(state)
+    });
+    return () => {
+      unsubscribe();
+    } 
+  }, [appState])
+
 
   const getRowFromPixels = (pixels) => {
     const oneRow = deviceHeight / 844;
@@ -146,6 +502,9 @@ export function ContextProvider({ children }) {
         orgTier,
         orgs,
         projects,
+        isConnected,
+        stationData,
+        setStationData,
         setProjects,
         setOrgs,
         setOrgTier,

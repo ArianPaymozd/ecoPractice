@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useGlobalState } from '../Context';
-import { Dimensions, View } from 'react-native';
+import { Dimensions, Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { checkOrg, getProjects } from '../helpers/fetchHelpers';
 import Fuse from 'fuse.js';
 import Projects from '../catalogPages/Projects';
@@ -31,6 +31,17 @@ const Catalog = (props) => {
     setHasRequest,
     searching,
   } = useGlobalState();
+  const [refreshing, setRefreshing] = useState(false);
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+    setRefreshing(false);
+  }
+
+  const onRefresh = useCallback(async () => {
+    handleRefresh()
+  }, [userEmail]);
   const { userEmail, setProjectID, setLogo } = useUniversalState();
   const [showText, setShowText] = useState(false);
   const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
@@ -143,15 +154,27 @@ const Catalog = (props) => {
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
   return (
-    <View style={{ height: deviceHeight, width: deviceWidth }}>
-      {renderPage()}
-      {showCreatePage ?
-        <CreatePage />
-      : null}
-      {showMainNav ?
-        <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} />
-      : null}
-    </View>
+    <ScrollView
+      style={{
+        height: deviceHeight,
+        width: deviceWidth,
+      }}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }
+    >
+      <Pressable>
+        <View style={{ height: deviceHeight, width: deviceWidth }}>
+          {renderPage()}
+          {showCreatePage ?
+            <CreatePage />
+          : null}
+          {showMainNav ?
+            <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} />
+          : null}
+        </View>
+      </Pressable>
+    </ScrollView>
   );
 };
 

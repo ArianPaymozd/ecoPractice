@@ -887,7 +887,7 @@ const Projects = () => {
                     {selectedApp.length >= 4 ?
                       selectedApp.slice(0, 3) + selectedApp.charAt(3).toUpperCase() + selectedApp.slice(4)
                     : selectedApp}{' '}
-                    - {filtered.filter((project) => project.projectID === projectID)[0].projectName}
+                    - {filtered.find((project) => project.projectID === projectID) && filtered.filter((project) => project.projectID === projectID)[0].projectName}
                   </Text>
                 </View>
                 {projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).create && <View style={{ marginTop: 36 }}>
