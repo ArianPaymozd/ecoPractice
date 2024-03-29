@@ -202,8 +202,9 @@ export default ARCamera = (props) => {
       const longMobile = userPos[1];
       const longDiff = longMobile - longObj;
       const latDiff = latMobile - latObj;
-      const x = (longDiff / 0.00001) * 1.11;
-      const z = (latDiff / 0.00001) * 1.11;
+      const x = (longDiff / 0.00000001) * 0.001;
+      const z = (latDiff / 0.00000001) * 0.001;
+      console.log("COORDS", x, z)
       // const pointA = point([latMobile, longMobile]);
       // const pointB = point([latObj, longObj]);
       // const pointC = point([latMobile, longObj]);
@@ -233,7 +234,7 @@ export default ARCamera = (props) => {
       // }
       console.log([x, 0, z]);
 
-      setPos([-x, 0, z]);
+      setPos([-x, -2, z]);
     };
 
     // const getEquatorDistance = async () => {
@@ -260,16 +261,15 @@ export default ARCamera = (props) => {
 
     // }
 
-    useEffect(() => {
-      // getLocation()
-      const subscription = Location.watchPositionAsync({ accuracy: 5, distanceInterval: 1 }, (value) => {
+    const getUserPos = async () => {
+      const subscription = await Location.watchPositionAsync({ accuracy: 6, distanceInterval: 1 }, (value) => {
         const latMobile = value.coords.latitude;
         const longMobile = value.coords.longitude;
         const [longObj, latObj] = stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates;
         const longDiff = longMobile - longObj;
         const latDiff = latMobile - latObj;
-        const x = (longDiff / 0.00001) * 1.11;
-        const z = (latDiff / 0.00001) * 1.11;
+        const x = (longDiff / 0.00000001) * 0.001;
+        const z = (latDiff / 0.00000001) * 0.001;
         // console.log(objFinalPosX, objFinalPosY)
         // transformGpsToAR()
         // console.log(objFinalPosX, objFinalPosY)
@@ -283,7 +283,14 @@ export default ARCamera = (props) => {
           setShowButton(false);
         }
       });
-      // return () => subscription.clear();
+      console.log("SUB", subscription)
+      return subscription
+    }
+
+    useEffect(() => {
+      // getLocation()
+      const subscription = getUserPos();
+      return async () =>  (await subscription).remove()
     }, [JSON.stringify(pos)]);
 
     async function onInitialized(state, reason) {
