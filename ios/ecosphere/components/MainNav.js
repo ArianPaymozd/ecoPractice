@@ -8,6 +8,7 @@ import EcoFolder from '../assets/icons/EcoFolder.svg';
 import EcoOrgGroup from '../assets/icons/EcoOrgGroup.svg';
 import EcoDataGraph from '../assets/icons/EcoDataGraph.svg';
 import EcoProfile from '../assets/icons/EcoProfile.svg';
+import EcoAlert from '../assets/icons/EcoAlert.svg';
 import { useUniversalState } from '../../Context';
 
 const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
@@ -65,13 +66,13 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
       <View style={{ ...gridArea(844, 9, [0, 5, 844, 6]), justifyContent: 'center' }}>
         {/* <Button title="Alerts" onPress={() => setOmnibarSelectionState("alerts")} /> */}
         <TouchableOpacity onPress={() => setOmnibarSelectionState('alerts')} style={{ alignItems: 'center' }}>
-          <EcoDataGraph
+          <EcoAlert
             width={25}
-            style={{ marginBottom: 8 }}
-            fill={omnibarSelectionState !== 'alerts' ? '#5A5A5A' : '#F1F1F1'}
+            style={{ marginBottom: 4}}
+            stroke={omnibarSelectionState !== 'alerts' ? '#5A5A5A' : '#F1F1F1'}
           />
           <Text style={omnibarSelectionState !== 'alerts' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
-            Data
+            Alerts
           </Text>
         </TouchableOpacity>
       </View>

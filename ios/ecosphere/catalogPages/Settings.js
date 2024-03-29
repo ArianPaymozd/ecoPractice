@@ -356,7 +356,7 @@ const Settings = () => {
   }
 
   const popupButtonDimentions = {
-    width: getResponsiveWidth(155),
+    width: getResponsiveWidth(150),
     height: getResponsiveHeight(47),
   }
 
@@ -893,7 +893,7 @@ const Settings = () => {
                     value={issueSubject}
                     onChangeText={setIssueSubject}
                     style={{ ...styles.inputText, fontFamily: 'Poppins-Regular', flex: 1 }}
-                    placeholderTextColor={'#CCCCCC'}
+                    placeholderTextColor={'rgba(204,204,204,0.8)'}
                     placeholderStyle={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14)}}
                   />
                 </View>
@@ -971,7 +971,7 @@ const Settings = () => {
                     value={issueMessage}
                     onChangeText={setIssueMessage}
                     style={{ ...styles.inputText, fontFamily: 'Poppins-Regular', flex: 1, textAlignVertical: 'top', height: '100%' }}
-                    placeholderTextColor={'#CCCCCC'}
+                    placeholderTextColor={'rgba(204,204,204,0.8)'}
                     placeholderStyle={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14)}}
                   />
                 </View>
