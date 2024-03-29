@@ -4,6 +4,7 @@ import * as Linking from 'expo-linking';
 import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from './Config';
+import { lengthToRadians } from '@turf/helpers';
 
 const GlobalContext = React.createContext();
 
@@ -45,6 +46,8 @@ export function ContextProvider({ children }) {
   const [projects, setProjects] = useState([]);
   const [isConnected, setIsConnected] = useState(true);
   const [stationData, setStationData] = useState([]);
+  const [images, setImages] = useState([]);
+  const [syncFinished, setSyncFinished] = useState(false);
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -201,7 +204,6 @@ export function ContextProvider({ children }) {
             }),
           });
         }
-        await getStations(false, uploadProjectID);
       }
     }
   }
@@ -345,7 +347,36 @@ export function ContextProvider({ children }) {
   }
 
 
-  const getStations = async () => {
+  const removeDuplicates = async (arr) => {
+    const used = {};
+    const uniqueArray = [];
+    for (const item of arr) {
+      if (
+        used[item.stationID] &&
+        used[item.stationID][item.date] &&
+        used[item.stationID][item.date][item.dir] === true
+      )
+        continue;
+      used[item.stationID] = {
+        ...used[item.stationID],
+        [item.date]: used[item.stationID] ? {
+          ...used[item.stationID][item.date],
+          [item.dir]: true,
+        } : {
+          [item.dir]: true,
+        },
+      };
+      uniqueArray.push(item);
+    }
+    return uniqueArray;
+  }
+
+  const updateStations = async (passedProjectID = projectID, renew = false) => {
+    let data 
+    let stationsJson
+    let projObj = [];
+    let images = []
+    if (isConnected) {
       data = await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
         method: 'POST',
         headers: {
@@ -353,17 +384,54 @@ export function ContextProvider({ children }) {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         },
         body: JSON.stringify({
-          projectID: projectID,
+          projectID: passedProjectID,
         }),
-      });
-      const stationsJson = await data.json();
-      const projObj = stationsJson.length ? stationsJson[0].projObj : [];
-      setStationData(projObj);
+      })
+      stationsJson = await data.json();
+      projObj = stationsJson.length ? stationsJson[0].projObj : [];
+      images = stationsJson.length ? await removeDuplicates(stationsJson[0].images.reverse()) : [];
+      if (renew) {
+        for (const image of images) {
+          const expiration = parseInt(image.image.split('Expires=')[1].split('&')[0]);
+          if (Date.now() / 1000 > expiration) {
+            await fetch(`${Config.ECOSNAP_SERVER}/api/project/renew`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+              },
+              body: JSON.stringify({ ...image, projectID: await AsyncStorage.getItem('projectID') }),
+            });
+          }
+        }
+        data = await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: JSON.stringify({
+            projectID: await AsyncStorage.getItem('projectID'),
+          }),
+        });
+        stationsJson = await data.json();
+        projObj = stationsJson.length ? stationsJson[0].projObj : [];
+        images = stationsJson.length ? stationsJson[0].images : [];
+      }
+    } else {
+      data = JSON.parse(await AsyncStorage.getItem('offlineData')).stations[passedProjectID]
+      projObj = data ? data.projObj : [];
+      images = data ? await removeDuplicates(data.images.reverse()) : [];
+    }
+    setStationData(projObj);
+    setImages(images)
+    console.log("PROJOBJ", projObj)
+    return projObj;
   };
+
 
   const handleSyncData = async () => {
     const offlineAction = JSON.parse(await AsyncStorage.getItem('offlineAction'));
-    if (!offlineAction || !offlineAction.length) return;
     setBuffering(true);
     const parsed = {}
     let compressedActions = []
@@ -427,27 +495,53 @@ export function ContextProvider({ children }) {
     }
     await AsyncStorage.removeItem('offlineAction');
     await AsyncStorage.removeItem('offlineData');
-    await getStations()
+    await updateStations();
     setBuffering(false);
   }
 
+  
+
   const handleOffline = async (state) => {
-    console.log("CONNECTION", state.isConnected);
-    setIsConnected(state.isConnected);
-    if (!state.isConnected) {
+    setIsConnected(!state.isConnected);
+    if (state.isConnected) {
+      const offlineData = await AsyncStorage.getItem('offlineData')
       if (appState === 1) {
         const data = {
-          [projectID]: stationData
+          projects: [
+            projects.find(project => project.projectID === projectID),
+          ],
+          stations: {
+            [projectID]: {
+              projObj: stationData,
+              images: images
+            }
+          }
         }
-        await AsyncStorage.getItem('offlineData') === null && await AsyncStorage.setItem('offlineData', JSON.stringify(data));
+        offlineData === null || offlineData !== JSON.stringify(data) && await AsyncStorage.setItem('offlineData', JSON.stringify(data));
         console.log("OFFLINE DATA SAVED", data);
       } else {
-        await AsyncStorage.getItem('offlineData') === null && await AsyncStorage.setItem('offlineData', JSON.stringify({}));
+        const data = projectID && projectID.length ? {
+          projects: offlineData !== null ? JSON.parse(offlineData).projects : [
+            projects.find(project => project.projectID === projectID),
+          ],
+          stations: offlineData !== null ? JSON.parse(offlineData).stations : {}
+        } : {
+          projects: offlineData !== null ? JSON.parse(offlineData).stations : [
+          ],
+          stations: offlineData !== null ? JSON.parse(offlineData).stations : {
+          }
+        }
+        offlineData === null || offlineData === JSON.stringify(data) && await AsyncStorage.setItem('offlineData', JSON.stringify(data));
+        console.log("DATA", data)
       }
       await AsyncStorage.getItem('offlineAction') === null && await AsyncStorage.setItem('offlineAction', JSON.stringify([]));
       console.log(await AsyncStorage.getItem('offlineAction'))
     } else {
-      handleSyncData();
+      const offlineAction = JSON.parse(await AsyncStorage.getItem('offlineAction'));
+      if (offlineAction && offlineAction.length) {
+        await handleSyncData();
+      }
+      
     }
     console.log("APPSTATE", appState)
   }
@@ -504,6 +598,9 @@ export function ContextProvider({ children }) {
         projects,
         isConnected,
         stationData,
+        images,
+        updateStations,
+        setImages,
         setStationData,
         setProjects,
         setOrgs,
