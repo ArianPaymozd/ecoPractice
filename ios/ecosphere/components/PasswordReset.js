@@ -62,7 +62,7 @@ const PasswordReset = ({ visible, setVisible }) => {
             <TextInput
               placeholder='Enter email address'
               placeholderTextColor={'#CCCCCC'}
-              style={{ ...styles.inputBox, color: '#f1f1f1' }}
+              style={{ ...styles.inputBox, ...styles.inputText }}
               value={email}
               onChangeText={setEmail}
             />
@@ -97,28 +97,30 @@ const PasswordReset = ({ visible, setVisible }) => {
           </View>
         </KeyboardAvoidingView>
       : <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}>
-          <View style={{ ...gridArea(844, 9, [304, 1, 540, 8]), ...styles.popup }}>
-            <Text style={styles.popupHeaderText}>Reset Link Sent</Text>
-            <Text style={styles.popupBodyText}>
-              We've sent an email to{' '}
-              <Text style={{ fontSize: 13, color: '#f1f1f1', fontFamily: 'Poppins-SemiBold' }}>{email}</Text> with
-              instructions on how to reset your password.
-            </Text>
-            {/* <Button title='Return' onPress={() => setVisible(false)} /> */}
-            <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
-              <TouchableOpacity
-                style={{
-                  ...styles.modalButton,
-                  marginTop: 56,
-                  backgroundColor: '#76b1cc',
-                  width: deviceWidth / 2 - 40,
-                }}
-                onPress={() => {
-                  setVisible(false);
-                }}
-              >
-                <Text style={{ ...styles.buttonText }}>Return</Text>
-              </TouchableOpacity>
+          <View style={{...gridArea(844, 9, [304, 1, 594, 8])}}>
+            <View style={{ ...styles.popup }}>
+              <Text style={styles.popupHeaderText}>Reset Link Sent</Text>
+              <Text style={styles.popupBodyText}>
+                We've sent an email to{' '}
+                <Text style={{ fontSize: 13, color: '#f1f1f1', fontFamily: 'Poppins-SemiBold' }}>{email}</Text> with
+                instructions on how to reset your password.
+              </Text>
+              {/* <Button title='Return' onPress={() => setVisible(false)} /> */}
+              <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
+                <TouchableOpacity
+                  style={{
+                    ...styles.modalButton,
+                    marginTop: 56,
+                    backgroundColor: '#76b1cc',
+                    width: deviceWidth / 2 - 40,
+                  }}
+                  onPress={() => {
+                    setVisible(false);
+                  }}
+                >
+                  <Text style={{ ...styles.buttonText }}>Return</Text>
+                </TouchableOpacity>
+              </View>
             </View>
           </View>
         </View>
@@ -137,7 +139,8 @@ const styles = StyleSheet.create({
     zIndex: 2,
   },
   popup: {
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 24,
     backgroundColor: '#1E1E1E',
     zIndex: 2,
     borderRadius: 7,
@@ -181,8 +184,14 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-SemiBold',
     color: '#f1f1f1',
   },
+  inputText: {
+    color: '#f1f1f1',
+    fontSize: 14,
+    fontFamily: 'Poppins-Regular',
+  },
+
   modalButton: {
-    height: 48,
+    height: 46,
     backgroundColor: '#3f3f3f',
     borderRadius: 99999,
     flexDirection: 'row',
