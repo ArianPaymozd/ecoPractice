@@ -36,6 +36,7 @@ import Picker from '../../Picker';
 import ManageAccess from './ManageAccess';
 import MergeAsset from './MergeAsset';
 import CopyAsset from './CopyAsset';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Modal = ({ app = 'ecosphere' }) => {
   const {
@@ -63,7 +64,7 @@ const Modal = ({ app = 'ecosphere' }) => {
     setShowMainNav,
   } = useGlobalState();
 
-  const { setProjectID, setLogo, projectID, userEmail, setPopupMsgState, setClearPopupState, getResponsiveHeight } = useUniversalState();
+  const { setProjectID, setLogo, projectID, userEmail, setPopupMsgState, setClearPopupState, getResponsiveHeight, isConnected } = useUniversalState();
   const [selected, setSelected] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -119,6 +120,7 @@ const Modal = ({ app = 'ecosphere' }) => {
   const handleMove = async (folder) => {
     await moveProject(modalProjectID, folder);
     await fillProjects(
+      isConnected,
       setLogo,
       setProjects,
       setFiltered,
@@ -142,6 +144,7 @@ const Modal = ({ app = 'ecosphere' }) => {
       case 'ecosphere':
         await favoriteProject(modalProjectID, status);
         await fillProjects(
+          isConnected,
           setLogo,
           setProjects,
           setFiltered,
@@ -173,6 +176,7 @@ const Modal = ({ app = 'ecosphere' }) => {
         newProj.projectName = newName;
         await editProject(modalProjectID, newProj, setPopupMsgState, setClearPopupState);
         await fillProjects(
+          isConnected,
           setLogo,
           setProjects,
           setFiltered,
@@ -191,6 +195,29 @@ const Modal = ({ app = 'ecosphere' }) => {
         await getProjectAAs(projectID);
         break;
       case 'ecosnap':
+        if (!isConnected) {
+          setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+          setClearPopupState(true);
+          const action = {
+            action: "rename",
+            stationID: modalProjectID,
+            newName: newName,
+            timestamp: Date.now(),
+          }
+          const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction'));
+          actionArray.push(action);
+          await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+          const curStations = curData.stations[projectID].projObj;
+          const currStation = curStations.find((station) => station.stationID === modalProjectID);
+          currStation.stationName = newName;
+          const newStations = curStations.filter((station) => station.stationID !== modalProjectID);
+          newStations.push(currStation);
+          curData.stations[projectID].projObj = newStations;
+          await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+          await getProjectStations(projectID);
+          return
+        }
         await editStation(modalProjectID, newName, setPopupMsgState, setClearPopupState);
         await getProjectStations(projectID);
         break;
@@ -198,21 +225,43 @@ const Modal = ({ app = 'ecosphere' }) => {
   };
 
   const handleDelete = async () => {
-    let idx = 0;
     setDeleting(false);
     switch (app) {
       case 'ecosphere':
-        await handleDeleteProject(
-          modalProjectID,
-          projectAAs,
-          projectStations,
-          setProjects,
-          setFiltered,
-          orgCode,
-          handleSelectedProject
-        );
-        setPopupMsgState({ message: `Success: Project Deleted`, success: true });
-        setClearPopupState(true);
+        if (!isConnected) {
+          setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+          setClearPopupState(true);
+          const action = {
+            action: "archive-project",
+            deleteID: modalProjectID
+          }
+          const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+          actionArray.push(action);
+          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
+          const curProjects = curData.projects.map(proj => {
+            if (proj.projectID === modalProjectID) {
+              proj.archived = true;
+            }
+            return proj;
+          })
+          curData.projects = curProjects;
+          await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+          await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+          setProjects(curProjects);
+          setFiltered(curProjects)
+        } else {
+          await handleDeleteProject(
+            modalProjectID,
+            projectAAs,
+            projectStations,
+            setProjects,
+            setFiltered,
+            orgCode,
+            handleSelectedProject
+          );
+          setPopupMsgState({ message: `Success: Project Deleted`, success: true });
+          setClearPopupState(true);
+        }
         break;
       case 'ecoscan':
         let index = 0;
@@ -224,13 +273,38 @@ const Modal = ({ app = 'ecosphere' }) => {
         setClearPopupState(true);
         break;
       case 'ecosnap':
-        let idx = 0;
-        filteredStations.forEach((proj, i) => {
-          if (proj.stationID === modalProjectID) idx = i;
-        });
-        await handleDeleteStation(idx, false, projectStations, projectID, getProjectStations);
-        setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
-        setClearPopupState(true);
+        if (!isConnected) {
+          setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+          setClearPopupState(true);
+          const action = {
+            action: "archive-station",
+            deleteID: modalProjectID
+          }
+          const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+          actionArray.push(action);
+          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
+          const curStations = curData.stations[projectID].projObj.map(proj => {
+            if (proj.stationID === modalProjectID) {
+              proj.archived = true;
+            }
+            return proj;
+          })
+          const curImages = curData.stations[projectID].images.map(proj => {
+            if (proj.stationID === modalProjectID) {
+              proj.archived = true;
+            }
+            return proj;
+          })
+          curData.stations[projectID].projObj = curStations;
+          curData.stations[projectID].images = curImages;
+          await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+          await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+          await getProjectStations(projectID);
+        } else {
+          await handleDeleteStation(modalProjectID, false, projectStations, projectID, getProjectStations);
+          setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
+          setClearPopupState(true);
+        }
         break;
     }
     handleCloseModal();

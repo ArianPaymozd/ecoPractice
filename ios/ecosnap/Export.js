@@ -1292,7 +1292,7 @@ const Export = () => {
                 onEndReachedThreshold={0.1}
                 data={
                   stationData.map((station, idx) => {
-                    return filteredImages.filter(image => image.stationID === station.stationID).map((image, imgIDX) => {
+                    return filteredImages.filter(image => image.stationID === station.stationID && (image.archived === undefined || !image.archived)).map((image, imgIDX) => {
                       if (image.stationID === station.stationID) {
                         return {station: station, image: image, idx: idx, imgIDX: imgIDX}
                       }
@@ -1486,7 +1486,7 @@ const Export = () => {
             <ScrollView>
               <Pressable>
                 {exports.map((item, idx) => {
-                  return filteredImages.map((image, imgIDX) => {
+                  return filteredImages.filter(i => i.archived === undefined || !i.archived).map((image, imgIDX) => {
                     if (item.stationID === image.stationID && item.dir === image.dir && item.date === image.date)
                       return (
                         <View

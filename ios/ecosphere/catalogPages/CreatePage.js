@@ -41,6 +41,7 @@ import EcoWarning from '../assets/icons/EcoWarning.svg';
 import EcoDropDownArrow from '../assets/icons/EcoDropDownArrow.svg';
 import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
 import EcoClearAll from '../../assets/EcoClearAll.svg';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const CreatePage = () => {
   const {
@@ -66,7 +67,7 @@ const CreatePage = () => {
     orgs
   } = useGlobalState();
 
-  const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth, userEmail } = useUniversalState();
+  const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth, userEmail, isConnected } = useUniversalState();
 
 
 const styles = StyleSheet.create({
@@ -308,7 +309,6 @@ const styles = StyleSheet.create({
     setShowAddAssetState('');
     setSelectedProjectID('');
     setShowCreatePage(false);
-    setFiltered(projects);
   };
 
   const deviceHeight = Dimensions.get('window').height;
@@ -361,20 +361,53 @@ const styles = StyleSheet.create({
     }
 
     try {
-      await handleCreateProject(
-        newName,
-        setShowCreatePage,
-        setProjects,
-        setFiltered,
-        setProjectID,
-        orgCode,
-        newClient,
-        newNumber,
-        selectedFolder
-      );
-      closePage();
-      setPopupMsgState({ message: `${newName} has been created.`, success: true });
-      setClearPopupState(true);
+      if (!isConnected) {
+        setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+        setClearPopupState(true);
+        const newProject = {
+          date: Date.now(),
+          favorite: false,
+          projectName: newName,
+          folder: selectedFolder,
+          projectID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+          orgCode: orgCode,
+          projectClient: newClient,
+          projectNumber: newNumber,
+          users: orgs.find(org => org.orgCode === orgCode).userList.map(user => ({ email: user.email, create: true, edit: true, merge: false }))
+        }
+        const action = {
+          action: "create-project",
+          project: newProject
+        }
+        console.log("PROJECT", newProject)
+        const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+        actionArray.push(action);
+        const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
+        const curProjects = curData.projects
+        curProjects.push(newProject);
+        curData.projects = curProjects;
+        curData.stations[newProject.projectID] = { projObj: [], images: []};
+        await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+        await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+        setProjects(curProjects);
+        setFiltered(curProjects);
+        closePage();
+      } else {
+        await handleCreateProject(
+          newName,
+          setShowCreatePage,
+          setProjects,
+          setFiltered,
+          setProjectID,
+          orgCode,
+          newClient,
+          newNumber,
+          selectedFolder
+        );
+        closePage();
+        setPopupMsgState({ message: `${newName} has been created.`, success: true });
+        setClearPopupState(true);
+      }
     } catch (err) {
       console.log('An error occurred in one of the async/await calls.');
     }
@@ -503,7 +536,6 @@ const styles = StyleSheet.create({
         curValue = [];
       }
       setSortedProjects(newSorted);
-      setFiltered(newList);
       await renderProjects(newSorted, sort);
     } catch (err) {
       console.error(err);
@@ -635,6 +667,7 @@ const styles = StyleSheet.create({
   useEffect(() => {
     handleSort(sortState);
   }, [JSON.stringify(filtered)]);
+
   useEffect(() => {
     renderProjects(sortedProjects, sortState);
   }, [listView, JSON.stringify(expantionMap), JSON.stringify(sortedProjects)]);

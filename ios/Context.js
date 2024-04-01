@@ -5,6 +5,7 @@ import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from './Config';
 import { lengthToRadians } from '@turf/helpers';
+import { createProject, createStation, createStationObject, deleteProject, deleteStation } from './ecosphere/helpers/fetchHelpers';
 
 const GlobalContext = React.createContext();
 
@@ -347,6 +348,31 @@ export function ContextProvider({ children }) {
   }
 
 
+  const syncProjectCreate = async (action) => {
+    const {project} = action;
+    delete project.users
+    await createStationObject(project.projectID);
+    await createProject(project, orgCode);
+  }
+
+  const syncStationCreate = async (action) => {
+    const {station, uploadProjectID} = action;
+    await createStation(uploadProjectID, station.stationID, station.stationName, station.projectName, station.creator);
+  }
+
+
+  const syncProjectArchive = async (action) => {
+    const {deleteID} = action;
+    await deleteProject(deleteID)
+  }
+
+  const syncStationArchive = async (action) => {
+    const {deleteID} = action;
+    await deleteStation(deleteID);
+  }
+
+
+
   const removeDuplicates = async (arr) => {
     const used = {};
     const uniqueArray = [];
@@ -371,12 +397,12 @@ export function ContextProvider({ children }) {
     return uniqueArray;
   }
 
-  const updateStations = async (passedProjectID = projectID, renew = false) => {
+  const updateStations = async (passedProjectID = projectID, renew = false, connected = isConnected) => {
     let data 
     let stationsJson
     let projObj = [];
     let images = []
-    if (isConnected) {
+    if (connected) {
       data = await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
         method: 'POST',
         headers: {
@@ -419,13 +445,15 @@ export function ContextProvider({ children }) {
         images = stationsJson.length ? stationsJson[0].images : [];
       }
     } else {
-      data = JSON.parse(await AsyncStorage.getItem('offlineData')).stations[passedProjectID]
+      const offlineData = await AsyncStorage.getItem('offlineData')
+
+      console.log("PROJOBJ", (offlineData))
+      data = JSON.parse(offlineData).stations[passedProjectID]
       projObj = data ? data.projObj : [];
       images = data ? await removeDuplicates(data.images.reverse()) : [];
     }
     setStationData(projObj);
     setImages(images)
-    console.log("PROJOBJ", projObj)
     return projObj;
   };
 
@@ -466,13 +494,16 @@ export function ContextProvider({ children }) {
               if (!parsed[action][stationID]) parsed[action][stationID] = {}
               if (!parsed[action][stationID][curAction.date]) parsed[action][stationID][curAction.date] = true
             }
+          } else if (action === "create-project" || action === "create-station") {
+              compressedActions = [curAction, ...compressedActions]
           }
       }
-      console.log(compressedActions, compressedActions.length)
+      console.log("ACTIONS C", compressedActions, compressedActions.length)
+      const noTimestampActions = ['create-project', "create-station", "archive-project", "archive-station"]
       for (const curAction of compressedActions) {
         console.log("CUR ACTION", curAction)
         const {action} = curAction
-        const timestamps = await getTimestamps(curAction.stationID, curAction.timestamp)
+        const timestamps = noTimestampActions.includes(action) ? [] : await getTimestamps(curAction.stationID, curAction.timestamp)
         console.log("TIMESTAMPS", timestamps)
         switch (action) {
           case "manual-upload":
@@ -490,52 +521,87 @@ export function ContextProvider({ children }) {
           case "update-caption":
             await syncCaptionUpdate(curAction, timestamps)
             break;
+          case "create-project":
+            await syncProjectCreate(curAction)
+            break;
+          case "create-station":
+            await syncStationCreate(curAction)
+            break;
+          case "archive-project":
+            await syncProjectArchive(curAction)
+            break;
+          case "archive-station":
+            await syncStationArchive(curAction)
+            break;
         }
       }
     }
     await AsyncStorage.removeItem('offlineAction');
     await AsyncStorage.removeItem('offlineData');
-    await updateStations();
+    projectID && projectID.length && await updateStations(projectID, false, true);
     setBuffering(false);
   }
 
   
 
   const handleOffline = async (state) => {
-    setIsConnected(!state.isConnected);
-    if (state.isConnected) {
+    setIsConnected(state.isConnected);
+    if (!state.isConnected) {
+      setPopupMsgState({ message: 'No internet connection, you are now in offline mode', success: false });
+      setClearPopupState(true);
       const offlineData = await AsyncStorage.getItem('offlineData')
+      let data = {
+        projects: [],
+        stations: {},
+      }
       if (appState === 1) {
-        const data = {
-          projects: [
-            projects.find(project => project.projectID === projectID),
-          ],
-          stations: {
-            [projectID]: {
+        if (offlineData) {
+          data.projects = JSON.parse(offlineData).projects
+          data.stations = JSON.parse(offlineData).stations
+          if (!data.stations[projectID]) {
+            data.stations[projectID] = {
+              projObj: stationData,
+              images: images
+            }
+          }
+          if (!data.projects.some(i => i.projectID === projectID)) {
+            data.projects.push(projects.find(i => i.projectID === projectID))
+          }
+        } else {
+          data.projects = [projects.find(i => i.projectID === projectID)]
+          data.stations[projectID] = {
+            projObj: stationData,
+            images: images
+          }
+        }
+      } else {
+        if (offlineData) {
+          data.projects = JSON.parse(offlineData).projects
+          data.stations = JSON.parse(offlineData).stations
+          if (projectID && projectID.length) {
+            if (!data.stations[projectID]) {
+              data.stations[projectID] = {
+                projObj: stationData,
+                images: images
+              }
+            }
+            if (!data.projects.some(i => i.projectID === projectID)) {
+              data.projects.push(projects.find(i => i.projectID === projectID))
+            }
+          }
+        } else {
+          if (projectID && projectID.length) {
+            data.projects = [projects.find(i => i.projectID === projectID)]
+            data.stations[projectID] = {
               projObj: stationData,
               images: images
             }
           }
         }
-        offlineData === null || offlineData !== JSON.stringify(data) && await AsyncStorage.setItem('offlineData', JSON.stringify(data));
-        console.log("OFFLINE DATA SAVED", data);
-      } else {
-        const data = projectID && projectID.length ? {
-          projects: offlineData !== null ? JSON.parse(offlineData).projects : [
-            projects.find(project => project.projectID === projectID),
-          ],
-          stations: offlineData !== null ? JSON.parse(offlineData).stations : {}
-        } : {
-          projects: offlineData !== null ? JSON.parse(offlineData).stations : [
-          ],
-          stations: offlineData !== null ? JSON.parse(offlineData).stations : {
-          }
-        }
-        offlineData === null || offlineData === JSON.stringify(data) && await AsyncStorage.setItem('offlineData', JSON.stringify(data));
-        console.log("DATA", data)
       }
+      console.log("OFFLINE DATA", data)
+      await AsyncStorage.setItem('offlineData', JSON.stringify(data));
       await AsyncStorage.getItem('offlineAction') === null && await AsyncStorage.setItem('offlineAction', JSON.stringify([]));
-      console.log(await AsyncStorage.getItem('offlineAction'))
     } else {
       const offlineAction = JSON.parse(await AsyncStorage.getItem('offlineAction'));
       if (offlineAction && offlineAction.length) {

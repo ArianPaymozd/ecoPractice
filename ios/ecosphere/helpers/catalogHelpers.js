@@ -1,4 +1,5 @@
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { falsyAAObject, falsyObject } from './falsyObjects';
 import {
   checkOrg,
@@ -13,6 +14,7 @@ import {
 } from './fetchHelpers';
 
 export const fillProjects = async (
+  isConnected,
   setLogo,
   setProjects,
   setFiltered,
@@ -25,13 +27,23 @@ export const fillProjects = async (
   orgs,
   select = false
 ) => {
-  await checkOrg(setLogo, userEmail, setOrgCode, setOrgs);
-  const projectsArr = await getProjects(orgCode);
-  setProjects(projectsArr[0].projObj);
-  setFiltered(projectsArr[0].projObj);
-  select && projectsArr[0].projObj.length && setProjectID(projectsArr[0].projObj[0].projectID);
-  if (select) {
-    handleSelectedProject(projectsArr[0].projObj.length ? projectsArr[0].projObj[0].projectID : 'sd', 0);
+  if (isConnected) {
+    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs);
+    const projectsArr = await getProjects(orgCode);
+    setProjects(projectsArr[0].projObj);
+    setFiltered(projectsArr[0].projObj);
+    select && projectsArr[0].projObj.length && setProjectID(projectsArr[0].projObj[0].projectID);
+    if (select) {
+      handleSelectedProject(projectsArr[0].projObj.length ? projectsArr[0].projObj[0].projectID : 'sd', 0);
+    }
+  } else {
+    const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects
+    setProjects(projectsArr);
+    setFiltered(projectsArr);
+    select && projectsArr.length && setProjectID(projectsArr[0].projectID);
+    if (select) {
+      handleSelectedProject(projectsArr.length ? projectsArr[0].projectID : 'sd', 0);
+    }
   }
 };
 
