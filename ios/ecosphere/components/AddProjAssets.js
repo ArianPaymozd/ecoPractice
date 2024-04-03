@@ -9,6 +9,7 @@ import { useUniversalState } from '../../Context';
 import { gridArea } from '../../layoutHelpers';
 
 import EcoBack from '../assets/icons/EcoBack.svg';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const AddProjAssets = (props) => {
   const [name, setName] = useState('');
@@ -25,7 +26,7 @@ const AddProjAssets = (props) => {
     deviceWidth,
   } = useGlobalState();
 
-  const { setProjectID, setBuffering, userEmail, firstName, lastName, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth } =
+  const { setProjectID, setBuffering, userEmail, firstName, lastName, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth, isConnected } =
     useUniversalState();
 
     const styles = StyleSheet.create({
@@ -106,18 +107,55 @@ const AddProjAssets = (props) => {
       case 'ecosnap':
         setSelectedApp('ecosnap');
         try {
-          await handleCreateStation(
-            name,
-            projectID,
-            props.toggleHandler,
-            getProjectStations,
-            setSelectedApp,
-            projects.filter((project) => project.projectID === projectID)[0].projectName,
-            `${firstName} ${lastName}`
-          );
-          setPopupMsgState({ message: `${name} has been created.`, success: true });
-          setClearPopupState(true);
+          if (!isConnected) {
+            setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+            setClearPopupState(true);
+            const newStation = {
+              stationName: name,
+              stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+              images: [],
+              projectName: projects.filter((project) => project.projectID === projectID)[0].projectName,
+              name: `${firstName} ${lastName}`, 
+              stationData: {},
+              coordinates: []
+            }
+            const action = {
+              action: "create-station",
+              uploadProjectID: projectID,
+              station: newStation
+            }
+            console.log("STATION", newStation)
+            const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+            actionArray.push(action);
+            const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
+            curData.stations[projectID] = { 
+              projObj: [
+                ...curData.stations[projectID].projObj,
+                newStation
+              ],
+              images: [
+                ...curData.stations[projectID].images
+              ]
+            };
+            await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+            await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+            await getProjectStations(projectID);
+          } else {
+            await handleCreateStation(
+              name,
+              projectID,
+              props.toggleHandler,
+              getProjectStations,
+              setSelectedApp,
+              projects.filter((project) => project.projectID === projectID)[0].projectName,
+              `${firstName} ${lastName}`
+            );
+            setPopupMsgState({ message: `${name} has been created.`, success: true });
+            setClearPopupState(true);
+            
+          }
         } catch (error) {
+          console.log(error)
           setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
           setClearPopupState(true);
         }

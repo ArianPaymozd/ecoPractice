@@ -41,6 +41,8 @@ import EcoWarning from '../assets/icons/EcoWarning.svg';
 import EcoDropDownArrow from '../assets/icons/EcoDropDownArrow.svg';
 import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
 import EcoClearAll from '../../assets/EcoClearAll.svg';
+import EcoLocked from '../../assets/EcoLocked.svg';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const CreatePage = () => {
   const {
@@ -66,7 +68,7 @@ const CreatePage = () => {
     orgs
   } = useGlobalState();
 
-  const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth, userEmail } = useUniversalState();
+  const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth, userEmail, isConnected } = useUniversalState();
 
 
 const styles = StyleSheet.create({
@@ -294,7 +296,6 @@ const styles = StyleSheet.create({
     }
     if (selectedApp.length && populateCreatePage) {
       setShowAddAssetState(selectedApp);
-      console.log("asdadasdadadasdas")
     }
   }, [projectID]);
 
@@ -308,7 +309,6 @@ const styles = StyleSheet.create({
     setShowAddAssetState('');
     setSelectedProjectID('');
     setShowCreatePage(false);
-    setFiltered(projects);
   };
 
   const deviceHeight = Dimensions.get('window').height;
@@ -320,8 +320,14 @@ const styles = StyleSheet.create({
   };
 
   const getProjectStations = async (projectID) => {
-    const stations = await getStations(projectID);
-    setStations(stations.length ? stations[0].projObj : []);
+    if (isConnected) {
+      const stations = await getStations(projectID);
+      setStations(stations.length ? stations[0].projObj : []);
+    } else {
+      const data = JSON.parse(await AsyncStorage.getItem('offlineData'))
+      const stations = data.stations[projectID].projObj
+      setStations(stations)
+    }
   };
 
   const handleSelectedProject = async (projectID) => {
@@ -361,20 +367,53 @@ const styles = StyleSheet.create({
     }
 
     try {
-      await handleCreateProject(
-        newName,
-        setShowCreatePage,
-        setProjects,
-        setFiltered,
-        setProjectID,
-        orgCode,
-        newClient,
-        newNumber,
-        selectedFolder
-      );
-      closePage();
-      setPopupMsgState({ message: `${newName} has been created.`, success: true });
-      setClearPopupState(true);
+      if (!isConnected) {
+        setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+        setClearPopupState(true);
+        const newProject = {
+          date: Date.now(),
+          favorite: false,
+          projectName: newName,
+          folder: selectedFolder,
+          projectID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+          orgCode: orgCode,
+          projectClient: newClient,
+          projectNumber: newNumber,
+          users: orgs.find(org => org.orgCode === orgCode).userList.map(user => ({ email: user.email, create: true, edit: true, merge: false }))
+        }
+        const action = {
+          action: "create-project",
+          project: newProject
+        }
+        console.log("PROJECT", newProject)
+        const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+        actionArray.push(action);
+        const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
+        const curProjects = curData.projects
+        curProjects.push(newProject);
+        curData.projects = curProjects;
+        curData.stations[newProject.projectID] = { projObj: [], images: []};
+        await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+        await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+        setProjects(curProjects);
+        setFiltered(curProjects);
+        closePage();
+      } else {
+        await handleCreateProject(
+          newName,
+          setShowCreatePage,
+          setProjects,
+          setFiltered,
+          setProjectID,
+          orgCode,
+          newClient,
+          newNumber,
+          selectedFolder
+        );
+        closePage();
+        setPopupMsgState({ message: `${newName} has been created.`, success: true });
+        setClearPopupState(true);
+      }
     } catch (err) {
       console.log('An error occurred in one of the async/await calls.');
     }
@@ -503,7 +542,6 @@ const styles = StyleSheet.create({
         curValue = [];
       }
       setSortedProjects(newSorted);
-      setFiltered(newList);
       await renderProjects(newSorted, sort);
     } catch (err) {
       console.error(err);
@@ -635,6 +673,7 @@ const styles = StyleSheet.create({
   useEffect(() => {
     handleSort(sortState);
   }, [JSON.stringify(filtered)]);
+
   useEffect(() => {
     renderProjects(sortedProjects, sortState);
   }, [listView, JSON.stringify(expantionMap), JSON.stringify(sortedProjects)]);
@@ -671,15 +710,17 @@ const styles = StyleSheet.create({
                   </View>
                 </TouchableOpacity>
                 {/* <Button title="New Folder" onPress={() => setCreatingFolder(true)} /> */}
-                <TouchableOpacity onPress={() => setCreatingFolder(true)}>
+                <TouchableOpacity disabled={!isConnected} onPress={() => setCreatingFolder(true)}>
                   <View style={{ height: getResponsiveHeight(37), flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(12) }}>
                     <View style={{ width: getResponsiveWidth(52), alignItems: 'center' }}>
                       <View style={{ width: getResponsiveWidth(37), height: '100%', ...styles.closeCreatePageBtn }}>
-                        <EcoNewFolder />
+                        <EcoNewFolder stroke={isConnected ? "#93DDFF" : "#A7A7A7"} />
                       </View>
                     </View>
-                    <View style={styles.createPageOption}>
-                      <Text style={{ ...styles.caption }}>New Folder</Text>
+                    <View style={{...styles.createPageOption, flexDirection: 'row', alignItems: 'center'}}>
+                      <Text style={[{ ...styles.caption }, !isConnected && {color: "#A7A7A7"}]}>New Folder</Text>
+                      
+                      {!isConnected && <View style={{marginLeft: 8}}><EcoLocked width={getResponsiveWidth(14)} height={getResponsiveHeight(16)} stroke={'#818181'} /></View>}
                     </View>
                   </View>
                 </TouchableOpacity>

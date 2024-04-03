@@ -12,7 +12,7 @@ import EcoLocked from '../assets/EcoLocked.svg';
 
 const MainNav = () => {
   const { setOmnibarSelectionState, omnibarSelectionState, leaving, setLeaving, setUploadProjectID, showMainNav } = useGlobalState();
-  const { setAppState, setProjectID, projects, projectID, userEmail } = useUniversalState();
+  const { setAppState, setProjectID, projects, projectID, userEmail, isConnected } = useUniversalState();
   //   const {
   //     setShowCreatePage,
   //   } = useGlobalState();
@@ -90,7 +90,9 @@ const MainNav = () => {
               setUploadProjectID('');
               setOmnibarSelectionState('map');
             }}
+            disabled={!isConnected}
           >
+          {!isConnected && <View style={{position: 'absolute', top: -10, left: 20}}><EcoLocked width={11} height={13} stroke={'#818181'} /></View>}
             <EcoMap
               width={22}
               style={{ marginBottom: 8 }}
@@ -106,7 +108,9 @@ const MainNav = () => {
               setUploadProjectID('');
               setOmnibarSelectionState('export');
             }}
+            disabled={!isConnected}
           >
+            {!isConnected && <View style={{position: 'absolute', top: -10, left: 20}}><EcoLocked width={11} height={13} stroke={'#818181'} /></View>}
             <EcoExport
               idth={22}
               style={{ marginBottom: 8 }}

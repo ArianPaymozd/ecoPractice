@@ -10,13 +10,12 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
-  const { setProjectName, projectID, orgJoined, setOrgJoined, setLogo, userEmail, orgCode, orgName, orgTier, orgs, setOrgs, setOrgTier, setOrgName, setOrgCode, projects, setProjects } = useUniversalState();
+  const { setProjectName, projectID, orgJoined, setOrgJoined, setLogo, userEmail, orgCode, orgName, orgTier, orgs, setOrgs, setOrgTier, setOrgName, setOrgCode, projects, setProjects, updateStations, filtered, setFiltered } = useUniversalState();
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [listView, setListView] = useState(true);
   const [authState, setAuthState] = useState('');
-  const [filtered, setFiltered] = useState([]);
   const [assigned, setAssigned] = useState([]);
   const [showCreatePage, setShowCreatePage] = useState(false);
   const [projectAAs, setProjectAAs] = useState([]);
@@ -50,8 +49,8 @@ export function ContextProvider({ children }) {
   };
 
   const getProjectStations = async (projectID) => {
-    const stations = await getStations(projectID);
-    const newList = stations[0].projObj;
+    const stations = await updateStations(projectID);
+    const newList = stations;
     await newList.sort((a, b) => {
       if (!a.stationName) a.stationName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
       if (!b.stationName) b.stationName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';

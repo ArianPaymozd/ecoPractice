@@ -56,14 +56,9 @@ const Upload = () => {
     omnibarSelectionState,
     setOmnibarSelectionState,
     images,
-    setRelocating,
     map,
     setMap,
-    selectedCoord,
-    setSelectingCoord,
-    setSelectedCoord,
-    selectingCoord,
-    setFeatureCollection,
+    set,
     setStationData,
     stationData,
     curStation,
@@ -82,7 +77,7 @@ const Upload = () => {
     setLeaving,
     setShowMainNav,
     openingShowed,
-    setOpeningShowed
+    setOpeningShowed,
   } = useGlobalState();
 
   const {
@@ -105,6 +100,7 @@ const Upload = () => {
     projects,
     userEmail,
     isConnected,
+    setImages,
   } = useUniversalState();
 
   const [deviceOrientation, setDeviceOrientation] = useState(null);
@@ -568,7 +564,6 @@ const Upload = () => {
     } catch (err) {
       console.log(err);
       setParse(false);
-      setSelectingCoord(true);
     }
   };
 
@@ -622,7 +617,7 @@ const Upload = () => {
         stationID: uploadProjectID,
         timestamp: Date.now(),
       }
-      const actionArray = JSON.parse(await AsyncStorage.getItem('offlineActions')) || [];
+      const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
       actionArray.push(action);
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
       for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
@@ -638,16 +633,22 @@ const Upload = () => {
       }
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
       console.log(curData)
-      const curStations = curData[projectID] || stationData
+      let curImages = curData.stations[projectID].images || images
+      const curStations = curData.stations[projectID].projObj || stationData
       const curStation = curStations.find((station) => station.stationID === uploadProjectID);
       console.log(curStation)
+      curImages = [...curImages, ...imageArray]
+      !curStation.stationData && (curStation.stationData = {});
       curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]]
       curStation.coordinates = imageObject.geometry.coordinates;
       const newStations = curStations.filter((station) => station.stationID !== uploadProjectID);
       newStations.push(curStation);
-      curData[projectID] = newStations;
+      curData.stations[projectID].projObj = newStations;
+      curData.stations[projectID].images = curImages;
       setStationData(newStations)
+      setImages(curImages)
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+      console.log(JSON.parse(await AsyncStorage.getItem('offlineData')))
       setNewStationName('');
       setCreate(0);
       setBuffering(false);
@@ -761,16 +762,13 @@ const Upload = () => {
     setFiles([...newFiles, { dir: direction, file: file }]);
     const imageObject = manualImageObj;
     const stationObject = manualStationObj;
-    if (parse && selectedCoord.length === 0) {
-      try {
-        await parseImage(file, imageObject);
-      } catch (error) {
-        console.log(error);
-        return;
-      }
-    } else {
-      imageObject.geometry.coordinates = selectedCoord;
+    try {
+      await parseImage(file, imageObject);
+    } catch (error) {
+      console.log(error);
+      return;
     }
+    
     setProgress((prev) => ({
       ...prev,
       [direction]: {
@@ -854,14 +852,19 @@ const Upload = () => {
         setBufferProgress((prev) => prev + .125);
       }
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
-      const curStations = curData[uploadProjectID] || stationData
+      console.log(curData)
+      let curImages = curData.stations[projectID].images || images
+      const curStations = curData.stations[projectID].projObj || stationData
       const curStation = curStations.find((station) => station.stationID === uploadProjectID);
+      !curStation.stationData && (curStation.stationData = {});
       curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]]
-      curStation.coordinates = imageObject.geometry.coordinates;
+      uploadState === "camera" && (curStation.coordinates = imageObject.geometry.coordinates);
       const newStations = curStations.filter((station) => station.stationID !== uploadProjectID);
       newStations.push(curStation);
-      curData[projectID] = newStations;
+      curData.stations[projectID].projObj = newStations;
+      curData.stations[projectID].images = curImages;
       setStationData(newStations)
+      setImages(curImages)
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
       setNewStationName('');
       setCreate(0);
@@ -973,23 +976,59 @@ const Upload = () => {
   };
 
   const handleCreateStation = async () => {
-    const id = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
-    const stationIDData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project`, {
-      method: 'PUT',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        projObj: { stationName: newStationName, stationID: id, images: [], projectName: projectName, name: `${firstName} ${lastName}`, stationData: {} },
-        projectID: projectID,
-      }),
-    });
-    if (stationIDData.ok) {
-      setPopupMsgState({ message: `Success: ${newStationName} created`, success: true });
+    if (!isConnected) {
+      setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
       setClearPopupState(true);
+      const newStation = {
+        stationName: name,
+        stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+        images: [],
+        projectName: projects.filter((project) => project.projectID === projectID)[0].projectName,
+        name: `${firstName} ${lastName}`, 
+        stationData: {},
+        coordinates: []
+      }
+      const action = {
+        action: "create-station",
+        uploadProjectID: projectID,
+        station: newStation
+      }
+      console.log("STATION", newStation)
+      const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+      actionArray.push(action);
+      const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
+      curData.stations[projectID] = { 
+        projObj: [
+          ...curData.stations[projectID].projObj,
+          newStation
+        ],
+        images: [
+          ...curData.stations[projectID].images
+        ]
+      };
+      await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+      await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+      await getStations();
+    } else {
+      const id = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
+      const stationIDData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project`, {
+        method: 'PUT',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          projObj: { stationName: newStationName, stationID: id, images: [], projectName: projectName, name: `${firstName} ${lastName}`, stationData: {} },
+          projectID: projectID,
+        }),
+      });
+      if (stationIDData.ok) {
+        setPopupMsgState({ message: `Success: ${newStationName} created`, success: true });
+        setClearPopupState(true);
+      }
+      await getStations();
+
     }
-    await getStations();
     setCreatingStation(false);
     setNewStationName('');
   };

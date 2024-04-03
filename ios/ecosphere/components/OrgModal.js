@@ -78,7 +78,7 @@ import {
       setHasRequest
     } = useGlobalState();
   
-    const { setProjectID, setLogo, projectID, userEmail, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
+    const { setProjectID, setLogo, projectID, userEmail, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth, isConnected } = useUniversalState();
     const [selected, setSelected] = useState(null);
     const [leaving, setLeaving] = useState(false);
     const [inviting, setInviting] = useState(false);
@@ -495,6 +495,7 @@ const styles = StyleSheet.create({
     const handleMove = async (folder) => {
       await moveProject(modalProjectID, folder);
       await fillProjects(
+        isConnected,
         setLogo,
         setProjects,
         setFiltered,
@@ -518,6 +519,7 @@ const styles = StyleSheet.create({
         case 'ecosphere':
           await favoriteProject(modalProjectID, status);
           await fillProjects(
+            isConnected,
             setLogo,
             setProjects,
             setFiltered,
@@ -549,6 +551,7 @@ const styles = StyleSheet.create({
           newProj.projectName = newName;
           await editProject(modalProjectID, newProj, setPopupMsgState, setClearPopupState);
           await fillProjects(
+            isConnected,
             setLogo,
             setProjects,
             setFiltered,

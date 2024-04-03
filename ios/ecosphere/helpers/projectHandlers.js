@@ -36,9 +36,9 @@ export const handleDeleteProject = async (
   handleSelectedProject
 ) => {
   await deleteProject(cardProjectID);
-  for (const i in projectAAs[cardProjectID]) {
-    await handleDeleteAA(i, true, projectAAs, cardProjectID);
-  }
+  // for (const i in projectAAs[cardProjectID]) {
+  //   await handleDeleteAA(i, true, projectAAs, cardProjectID);
+  // }
   for (const i in projectStations[cardProjectID]) {
     await handleDeleteStation(i, true, projectStations, cardProjectID);
   }
@@ -65,14 +65,14 @@ export const handleDeleteAA = async (idx, group, projectAAs, cardProjectID, getP
   group !== true && getProjectAAs(cardProjectID);
 };
 
-export const handleDeleteStation = async (idx, group, projectStations, cardProjectID, getProjectStations) => {
-  await deleteStation(projectStations[idx].stationID);
+export const handleDeleteStation = async (stationID, group, projectStations, cardProjectID, getProjectStations) => {
+  await deleteStation(stationID);
   try {
     await deleteFromAWS(
       process.env.EXPO_PUBLIC_ECOSNAP_BUCKET,
       process.env.EXPO_PUBLIC_ECOSNAP_REGION,
       cardProjectID,
-      projectStations[idx].stationID
+      stationID
     );
   } catch (err) {
     console.log(err);
