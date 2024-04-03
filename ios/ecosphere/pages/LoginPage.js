@@ -117,7 +117,7 @@ const LoginPage = (props) => {
 
   return (
     <View style={{ flex: 1 }}>
-      <View style={{ ...gridArea(844, 9, [60, 2, 89, 7]) }}>
+      <View style={{ ...gridArea(844, 9, [64, 2, 93, 7]) }}>
         <LogoAnimation />
       </View>
       <View style={{ ...gridArea(844, 9, [209, 1, 239, 8]) }}>

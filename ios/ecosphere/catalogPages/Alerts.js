@@ -1,4 +1,4 @@
-import { Image, Pressable, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Pressable, ScrollView, Text, Touchable, TouchableOpacity, View } from 'react-native';
 import { gridArea } from '../../layoutHelpers';
 import { useUniversalState } from '../../Context';
 import EcoRightArrow from '../../assets/EcoRightArrow.svg'
@@ -690,7 +690,7 @@ const Alerts = () => {
       >
         <Text 
           style={{ 
-            fontSize: getResponsiveHeight(28),
+            fontSize: getResponsiveHeight(24),
             fontFamily: "Poppins-SemiBold",
             color: "#F1F1F1",
             marginTop: getResponsiveHeight(76)
@@ -853,26 +853,61 @@ const Alerts = () => {
           paddingHorizontal: getResponsiveWidth(16)
         }}
       >
-        <Text 
-          style={{ 
-            fontSize: getResponsiveHeight(28),
-            fontFamily: "Poppins-SemiBold",
-            color: "#F1F1F1",
-            marginTop: getResponsiveHeight(76)
-          }}
+        <View 
+          style={{flexDirection: 'row', 
+          alignItems: 'center', 
+          justifyContent: 'space-between', 
+          marginTop: getResponsiveHeight(76)}}
         >
-          Alerts
-        </Text>
-        <Text 
-          style={{ 
-            fontSize: getResponsiveHeight(16),
-            fontFamily: "Poppins-SemiBold",
-            color: "#EDEDED",
-            marginTop: getResponsiveHeight(8)
-          }}
-        >
-          Pending Requests
-        </Text>
+          <Text 
+            style={{ 
+              fontSize: getResponsiveHeight(26),
+              fontFamily: "Poppins-SemiBold",
+              color: "#F1F1F1",
+            }}
+          >
+            Alerts
+          </Text>
+
+          <TouchableOpacity>
+            <Text style={{fontSize: getResponsiveHeight(15), color: "#CF6679", fontFamily: "Poppins-SemiBold"}}>
+              Clear All
+            </Text>
+          </TouchableOpacity>
+
+        </View>
+
+        <View style={{
+          flexDirection: 'row', 
+          alignItems: 'center', 
+          justifyContent: 'space-around',
+          marginTop: getResponsiveHeight(44),
+        }}>
+
+          <TouchableOpacity>
+            <Text 
+              style={{
+                fontSize: getResponsiveHeight(15),
+                color: '#cccccc',
+                fontFamily: 'Poppins-Regular'
+              }}>
+              Pending Requests
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity>
+            <Text 
+              style={{
+                fontSize: getResponsiveHeight(15),
+                color: '#cccccc',
+                fontFamily: 'Poppins-Regular'
+              }}>
+              Incoming Requests
+            </Text>
+          </TouchableOpacity>
+
+        </View>
+        
         <View
           style={{
             flexDirection: 'row',

@@ -567,7 +567,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                 onPress={() => setDeleting(false)}
                 style={{
                   ...styles.modalButton,
-                  width: deviceWidth / 2 - 52,
+                  width: deviceWidth / 2 - 42,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
@@ -582,7 +582,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                   ...styles.modalButton,
                   backgroundColor: '#cf6679',
                   flexDirection: 'row',
-                  width: deviceWidth / 2 - 52,
+                  width: deviceWidth / 2 - 42,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}

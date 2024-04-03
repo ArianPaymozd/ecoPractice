@@ -8,6 +8,7 @@ import EcoFolder from '../assets/icons/EcoFolder.svg';
 import EcoOrgGroup from '../assets/icons/EcoOrgGroup.svg';
 import EcoDataGraph from '../assets/icons/EcoDataGraph.svg';
 import EcoProfile from '../assets/icons/EcoProfile.svg';
+import EcoAlert from '../assets/icons/EcoAlert.svg';
 import EcoLocked from '../../assets/EcoLocked.svg';
 import { useUniversalState } from '../../Context';
 
@@ -71,11 +72,11 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
           {!isConnected && <View style={{position: 'absolute', top: -10, left: 20}}><EcoLocked width={11} height={13} stroke={'#818181'} /></View>}
           <EcoDataGraph
             width={25}
-            style={{ marginBottom: 8 }}
-            fill={omnibarSelectionState !== 'alerts' ? '#5A5A5A' : '#F1F1F1'}
+            style={{ marginBottom: 4}}
+            stroke={omnibarSelectionState !== 'alerts' ? '#5A5A5A' : '#F1F1F1'}
           />
           <Text style={omnibarSelectionState !== 'alerts' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
-            Data
+            Alerts
           </Text>
         </TouchableOpacity>
       </View>
