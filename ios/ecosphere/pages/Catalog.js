@@ -11,6 +11,7 @@ import Settings from '../catalogPages/Settings';
 import MainNav from '../components/MainNav';
 import { gridArea } from '../../layoutHelpers';
 import { useUniversalState } from '../../Context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Catalog = (props) => {
   const {
@@ -42,7 +43,7 @@ const Catalog = (props) => {
   const onRefresh = useCallback(async () => {
     handleRefresh()
   }, [userEmail]);
-  const { userEmail, setProjectID, setLogo } = useUniversalState();
+  const { userEmail, setProjectID, setLogo, isConnected } = useUniversalState();
   const [showText, setShowText] = useState(false);
   const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
   const fuseOptions = {
@@ -85,12 +86,16 @@ const Catalog = (props) => {
   };
 
   const fillProjects = async () => {
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
-    const projectsArr = await getProjects(orgCode);
-    setProjects(projectsArr[0].projObj);
-    setFiltered(projectsArr[0].projObj);
-    // projectsArr[0].projObj.length && setProjectID(projectsArr[0].projObj[0].projectID)
-    // handleSelectedProject(projectsArr[0].projObj.length ? projectsArr[0].projObj[0].projectID : "sd", 0)
+    if (isConnected) {
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+      const projectsArr = await getProjects(orgCode);
+      setProjects(projectsArr[0].projObj);
+      setFiltered(projectsArr[0].projObj);
+    } else {
+      const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects
+      setProjects(projectsArr);
+      setFiltered(projectsArr);
+    }
   };
 
   const handleAASearch = (name) => {

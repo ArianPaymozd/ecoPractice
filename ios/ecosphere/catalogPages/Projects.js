@@ -269,7 +269,7 @@ const Projects = () => {
         newSorted.push(curValue);
         curValue = [];
       }
-      console.log(newSorted);
+      console.log("SORTED", newSorted);
       setSortedProjects(newSorted);
       setFiltered(newList);
       await renderProjects(newSorted, sort);

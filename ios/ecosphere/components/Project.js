@@ -40,7 +40,7 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
     listView,
     setListView,
   } = useGlobalState();
-  const { setProjectID, setBuffering, setLogo, setProjectClient } = useUniversalState();
+  const { setProjectID, setBuffering, setLogo, setProjectClient, isConnected } = useUniversalState();
   const { userEmail } = useUniversalState();
   const [editing, setEditing] = useState(false);
   const [newName, setNewName] = useState(projectName);
@@ -77,6 +77,7 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
   const handleFavoriteProject = async () => {
     await favoriteProject(projectID, !favorite);
     await fillProjects(
+      isConnected,
       setLogo,
       setProjects,
       setFiltered,

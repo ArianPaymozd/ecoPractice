@@ -14,7 +14,7 @@ function App() {
   const { omnibarSelectionState, deviceHeight, deviceWidth, getStations, setOmnibarSelectionState, showMainNav, setOpeningShowed, setShowMainNav } =
     useGlobalState();
   const hasPictures = async () => {
-    const stations = await getStations(false, stationID);
+    const stations = await getStations(stationID);
     const station = stations.filter((station) => station.stationID === stationID)[0];
     if (!Object.keys(station.stationData).length) {
       setOmnibarSelectionState('open');
