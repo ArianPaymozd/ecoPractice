@@ -41,6 +41,7 @@ import EcoWarning from '../assets/icons/EcoWarning.svg';
 import EcoDropDownArrow from '../assets/icons/EcoDropDownArrow.svg';
 import EcoSearchBackArrow from '../assets/icons/EcoSearchBackArrow.svg';
 import EcoClearAll from '../../assets/EcoClearAll.svg';
+import EcoLocked from '../../assets/EcoLocked.svg';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const CreatePage = () => {
@@ -295,7 +296,6 @@ const styles = StyleSheet.create({
     }
     if (selectedApp.length && populateCreatePage) {
       setShowAddAssetState(selectedApp);
-      console.log("asdadasdadadasdas")
     }
   }, [projectID]);
 
@@ -320,8 +320,14 @@ const styles = StyleSheet.create({
   };
 
   const getProjectStations = async (projectID) => {
-    const stations = await getStations(projectID);
-    setStations(stations.length ? stations[0].projObj : []);
+    if (isConnected) {
+      const stations = await getStations(projectID);
+      setStations(stations.length ? stations[0].projObj : []);
+    } else {
+      const data = JSON.parse(await AsyncStorage.getItem('offlineData'))
+      const stations = data.stations[projectID].projObj
+      setStations(stations)
+    }
   };
 
   const handleSelectedProject = async (projectID) => {
@@ -704,15 +710,17 @@ const styles = StyleSheet.create({
                   </View>
                 </TouchableOpacity>
                 {/* <Button title="New Folder" onPress={() => setCreatingFolder(true)} /> */}
-                <TouchableOpacity onPress={() => setCreatingFolder(true)}>
+                <TouchableOpacity disabled={!isConnected} onPress={() => setCreatingFolder(true)}>
                   <View style={{ height: getResponsiveHeight(37), flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(12) }}>
                     <View style={{ width: getResponsiveWidth(52), alignItems: 'center' }}>
                       <View style={{ width: getResponsiveWidth(37), height: '100%', ...styles.closeCreatePageBtn }}>
-                        <EcoNewFolder />
+                        <EcoNewFolder stroke={isConnected ? "#93DDFF" : "#A7A7A7"} />
                       </View>
                     </View>
-                    <View style={styles.createPageOption}>
-                      <Text style={{ ...styles.caption }}>New Folder</Text>
+                    <View style={{...styles.createPageOption, flexDirection: 'row', alignItems: 'center'}}>
+                      <Text style={[{ ...styles.caption }, !isConnected && {color: "#A7A7A7"}]}>New Folder</Text>
+                      
+                      {!isConnected && <View style={{marginLeft: 8}}><EcoLocked width={getResponsiveWidth(14)} height={getResponsiveHeight(16)} stroke={'#818181'} /></View>}
                     </View>
                   </View>
                 </TouchableOpacity>

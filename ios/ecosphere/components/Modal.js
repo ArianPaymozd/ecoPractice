@@ -31,7 +31,8 @@ import EcoStarOpen from '../assets/icons/EcoStarOpen.svg';
 import EcoUserProfileEdit from '../assets/icons/EcoUserProfileEdit.svg';
 import EcoMove from '../assets/icons/EcoMove.svg';
 import EcoTrashcan from '../assets/icons/EcoTrashcan.svg';
-import EcoFilledStar from '../assets/icons/EcoFilledStar.svg';
+import EcoLocked from '../../assets/EcoLocked.svg';
+
 import Picker from '../../Picker';
 import ManageAccess from './ManageAccess';
 import MergeAsset from './MergeAsset';
@@ -64,7 +65,7 @@ const Modal = ({ app = 'ecosphere' }) => {
     setShowMainNav,
   } = useGlobalState();
 
-  const { setProjectID, setLogo, projectID, userEmail, setPopupMsgState, setClearPopupState, getResponsiveHeight, isConnected } = useUniversalState();
+  const { setProjectID, setLogo, projectID, userEmail, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth, isConnected } = useUniversalState();
   const [selected, setSelected] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -402,44 +403,48 @@ const Modal = ({ app = 'ecosphere' }) => {
                   {app === "ecosphere" && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => handleFavoriteProject()}
+                    disabled={!isConnected}
                   >
-                    <View style={{ width: 40 }}>
-                      <EcoStarOpen
+                    <View style={{ width: 40, justifyContent: 'center' }}>
+                      {isConnected ? <EcoStarOpen
                         fill={selected && selected.favorite === true ? '#fdcc0d' : '#1e1e1e'}
                         stroke={selected && selected.favorite === true ? '#fdcc0d' : '#c4c4c4'}
-                      />
+                      /> : <EcoLocked width={getResponsiveWidth(17)} height={getResponsiveHeight(19)} stroke={'#818181'} />}
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Favorite</Text>
+                    <Text style={{ color: isConnected ? '#F1F1F1' : "#A7A7A7", fontFamily: isConnected ? 'Poppins-SemiBold' : "Poppins-Medium", fontSize: 15 }}>Favorite</Text>
                   </Pressable>}
                   {app === "ecosnap" && projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).merge && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => setMerging(true)}
+                    disabled={!isConnected}
                   >
-                    <View style={{ width: 40 }}>
-                      <EcoManageAccess
-                    />
+                    <View style={{ width: 40, justifyContent: 'center' }}>
+                      {isConnected ? <EcoManageAccess
+                    /> : <EcoLocked width={getResponsiveWidth(17)} height={getResponsiveHeight(19)} stroke={'#818181'} />}
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Merge Asset</Text>
+                    <Text style={{ color: isConnected ? '#F1F1F1' : "#A7A7A7", fontFamily: isConnected ? 'Poppins-SemiBold' : "Poppins-Medium", fontSize: 15 }}>Merge Asset</Text>
                   </Pressable>}
                   {app === "ecosnap" && projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).merge && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => setCopying(true)}
+                    disabled={!isConnected}
                   >
-                    <View style={{ width: 40 }}>
-                      <EcoManageAccess
-                    />
+                    <View style={{ width: 40, justifyContent: 'center' }}>
+                      {isConnected ? <EcoManageAccess
+                    /> : <EcoLocked width={getResponsiveWidth(17)} height={getResponsiveHeight(19)} stroke={'#818181'} />}
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Copy Asset</Text>
+                    <Text style={{ color: isConnected ? '#F1F1F1' : "#A7A7A7", fontFamily: isConnected ? 'Poppins-SemiBold' : "Poppins-Medium", fontSize: 15 }}>Copy Asset</Text>
                   </Pressable>}
                   {app === "ecosphere" && orgs.find(org => org.orgCode === orgCode).owner === userEmail && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => setManagingAccess(true)}
+                    disabled={!isConnected}
                   >
-                    <View style={{ width: 40 }}>
-                      <EcoManageAccess
-                    />
+                    <View style={{ width: 40, justifyContent: 'center' }}>
+                      {isConnected ? <EcoManageAccess
+                    /> : <EcoLocked width={getResponsiveWidth(17)} height={getResponsiveHeight(19)} stroke={'#818181'} />}
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Manage Access</Text>
+                    <Text style={{ color: isConnected ? '#F1F1F1' : "#A7A7A7", fontFamily: isConnected ? 'Poppins-SemiBold' : "Poppins-Medium", fontSize: 15 }}>Manage Access</Text>
                   </Pressable>}
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
@@ -447,11 +452,13 @@ const Modal = ({ app = 'ecosphere' }) => {
                       setEditing(true);
                       setNewName(getProjectName());
                     }}
+                    disabled={!isConnected}
                   >
-                    <View style={{ width: 40 }}>
-                      <EcoUserProfileEdit />
+                    <View style={{ width: 40, justifyContent: 'center' }}>
+                      {isConnected ? <EcoUserProfileEdit
+                    /> : <EcoLocked width={getResponsiveWidth(17)} height={getResponsiveHeight(19)} stroke={'#818181'} />}
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Rename</Text>
+                    <Text style={{ color: isConnected ? '#F1F1F1' : "#A7A7A7", fontFamily: isConnected ? 'Poppins-SemiBold' : "Poppins-Medium", fontSize: 15 }}>Rename</Text>
                   </Pressable>
                   {app === 'ecosphere' ?
                     <Pressable
@@ -459,11 +466,13 @@ const Modal = ({ app = 'ecosphere' }) => {
                       onPress={() => {
                         setMoving(true);
                       }}
+                      disabled={!isConnected}
                     >
-                      <View style={{ width: 40 }}>
-                        <EcoMove />
+                      <View style={{ width: 40, justifyContent: 'center' }}>
+                        {isConnected ? <EcoMove
+                      /> : <EcoLocked width={getResponsiveWidth(17)} height={getResponsiveHeight(19)} stroke={'#818181'} />}
                       </View>
-                      <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Move</Text>
+                      <Text style={{ color: isConnected ? '#F1F1F1' : "#A7A7A7", fontFamily: isConnected ? 'Poppins-SemiBold' : "Poppins-Medium", fontSize: 15 }}>Move</Text>
                     </Pressable>
                   : null}
                   <Pressable
@@ -472,7 +481,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                       setDeleting(true);
                     }}
                   >
-                    <View style={{ width: 40 }}>
+                    <View style={{ width: 40, justifyContent: 'center' }}>
                       <EcoTrashcan />
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Delete</Text>
