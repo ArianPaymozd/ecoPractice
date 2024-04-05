@@ -915,35 +915,35 @@ const Upload = () => {
           ...stationData[stationID],
         },
       ];
-      await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
-        method: 'PUT',
+    }
+    await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        date: Object.keys(stationObject)[0],
+        stationID: uploadProjectID,
+        stationObject: stationObject,
+        images: imageArray,
+      }),
+    });
+    if (uploadState === 'camera') {
+      console.log("COORDS", imageObject.geometry.coordinates);
+      await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
+        method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         },
         body: JSON.stringify({
-          date: Object.keys(stationObject)[0],
+          coordinates: imageObject.geometry.coordinates,
           stationID: uploadProjectID,
-          stationObject: stationObject,
-          images: imageArray,
         }),
       });
-      if (uploadState === 'camera') {
-        console.log("COORDS", imageObject.geometry.coordinates);
-        await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          },
-          body: JSON.stringify({
-            coordinates: imageObject.geometry.coordinates,
-            stationID: uploadProjectID,
-          }),
-        });
-      }
-      await getStations(false, uploadProjectID);
     }
+    await getStations(false, uploadProjectID);
     setShowMainNav(true)
     setBuffering(false);
     setShowBufferProgress(true)
@@ -980,7 +980,7 @@ const Upload = () => {
       setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
       setClearPopupState(true);
       const newStation = {
-        stationName: name,
+        stationName: newStationName,
         stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
         images: [],
         projectName: projects.filter((project) => project.projectID === projectID)[0].projectName,

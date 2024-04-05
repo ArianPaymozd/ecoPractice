@@ -40,13 +40,6 @@ const Syncing = () => {
       const uploadProjectID = action.stationID;
       const projectID = action.projectID;
       const uploadState = action.uploadState;
-      // setStationData(prev => ({
-      //   ...prev,
-      //   [stationID]: {
-      //     ...prev[stationID],
-      //     [(stationObject)]: stationObject
-      //   }
-      // }))
       for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
         let formData = new FormData();
         let localUri = progress[dir].image;
@@ -78,32 +71,32 @@ const Syncing = () => {
           dir: dir,
           image: imageLink,
         });
-        await fetch(`${Config.ECOSNAP_SERVER}/projects`, {
-          method: 'PUT',
+      }
+      await fetch(`${Config.ECOSNAP_SERVER}/projects`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({
+          date: Object.keys(stationObject)[0],
+          stationID: uploadProjectID,
+          stationObject: stationObject,
+          images: imageArray,
+        }),
+      });
+      if (uploadState === 'camera') {
+        await fetch(`${Config.ECOSNAP_SERVER}/project/relocate`, {
+          method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
           },
           body: JSON.stringify({
-            date: Object.keys(stationObject)[0],
+            coordinates: imageObject.geometry.coordinates,
             stationID: uploadProjectID,
-            stationObject: stationObject,
-            images: imageArray,
           }),
         });
-        if (uploadState === 'camera') {
-          await fetch(`${Config.ECOSNAP_SERVER}/project/relocate`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-            },
-            body: JSON.stringify({
-              coordinates: imageObject.geometry.coordinates,
-              stationID: uploadProjectID,
-            }),
-          });
-        }
       }
     }
   }
@@ -150,7 +143,7 @@ const Syncing = () => {
           image: imageLink,
         });
       }
-      const data = await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
+      await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

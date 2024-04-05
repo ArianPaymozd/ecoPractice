@@ -62,19 +62,19 @@ const CopyAsset = ({toggler}) => {
                 projectID: projectID,
                 assetID: modalAsset.stationID,
                 assetName: modalAsset.stationName,
-                projectName: selectedProject.projectName,
+                projectName: modalProjects.find(i => i.projectID === selectedProject).projectName,
                 destination: 'project',
                 user: {
                     name: `${firstName} ${lastName}`, 
                     email: userEmail
                 },
                 org: {
-                    orgCode: modalOrgCode,
-                    orgName: orgs.find(org => org.orgCode === modalOrgCode).orgName
-                },
-                newOrg: {
                     orgCode: orgCode,
                     orgName: orgs.find(org => org.orgCode === orgCode).orgName
+                },
+                newOrg: {
+                    orgCode: modalOrgCode,
+                    orgName: orgs.find(org => org.orgCode === modalOrgCode).orgName
                 }
             })
         });

@@ -435,7 +435,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                     </View>
                     <Text style={{ color: isConnected ? '#F1F1F1' : "#A7A7A7", fontFamily: isConnected ? 'Poppins-SemiBold' : "Poppins-Medium", fontSize: 15 }}>Copy Asset</Text>
                   </Pressable>}
-                  {app === "ecosphere" && orgs.find(org => org.orgCode === orgCode).owner === userEmail && <Pressable
+                  {app === "ecosphere" && orgs.find(org => org.orgCode === orgCode).userList.find(i => i.email === userEmail).role < 2 && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
                     onPress={() => setManagingAccess(true)}
                     disabled={!isConnected}
