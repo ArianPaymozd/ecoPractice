@@ -58,7 +58,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
           {!isConnected && <View style={{position: 'absolute', top: -10, left: 20}}><EcoLocked width={11} height={13} stroke={'#818181'} /></View>}
           <EcoOrgGroup
             width={27}
-            style={{ marginBottom: 8 }}
+            style={{ marginBottom: 10 }}
             fill={omnibarSelectionState !== 'org' ? '#5A5A5A' : '#F1F1F1'}
           />
           <Text style={omnibarSelectionState !== 'org' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
@@ -72,8 +72,8 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
           {!isConnected && <View style={{position: 'absolute', top: -10, left: 20}}><EcoLocked width={11} height={13} stroke={'#818181'} /></View>}
           <EcoDataGraph
             width={25}
-            style={{ marginBottom: 4}}
-            stroke={omnibarSelectionState !== 'alerts' ? '#5A5A5A' : '#F1F1F1'}
+            style={{ marginBottom: 10}}
+            fill={omnibarSelectionState !== 'alerts' ? '#5A5A5A' : '#F1F1F1'}
           />
           <Text style={omnibarSelectionState !== 'alerts' ? { color: '#5A5A5A', fontSize: 13 } : styles.selected}>
             Alerts

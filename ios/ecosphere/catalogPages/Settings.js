@@ -164,7 +164,7 @@ const Settings = () => {
     },
 
     guideHeader: {
-      fontFamily: 'Poppins-Medium',
+      fontFamily: 'Poppins-SemiBold',
       fontSize: getResponsiveHeight(16.5),
       color: '#ededed',
     },
@@ -326,7 +326,13 @@ const Settings = () => {
   
     normalText: {
       fontFamily: 'Poppins-Regular',
-      fontSize: getResponsiveHeight(15),
+      fontSize: getResponsiveHeight(13.5),
+      color: '#cccccc',
+    },
+
+    guideText:{
+      fontFamily: 'Poppins-Regular',
+      fontSize: getResponsiveHeight(14.25),
       color: '#cccccc',
     },
   
@@ -594,9 +600,9 @@ const Settings = () => {
 
   const issueCategories = () => {
     if (issueSelectedApp === 'ecoSphere') {
-      return [{ label: 'Bug Issue', value: 'Bug' }, { label: 'General Quaestion', value: 'Inquiry' }, { label: 'License Issue', value: 'License' }, { label: 'Organization Issue', value: 'Organization' }, { label: 'Payment Issue', value: 'Payment' }];
+      return [{ label: 'Bug Issue', value: 'Bug' }, { label: 'General Question', value: 'Inquiry' }, { label: 'License Issue', value: 'License' }, { label: 'Organization Issue', value: 'Organization' }, { label: 'Payment Issue', value: 'Payment' }];
     } else if (issueSelectedApp === 'ecoSnap') {
-      return [{ label: 'Bug Issue', value: 'Bug' }, { label: 'General Quaestion', value: 'Inquiry' }, { label: 'Export Issue', value: 'Export' }, { label: 'Upload Issue', value: 'Upload' }];
+      return [{ label: 'Bug Issue', value: 'Bug' }, { label: 'General Question', value: 'Inquiry' }, { label: 'Export Issue', value: 'Export' }, { label: 'Upload Issue', value: 'Upload' }];
     } else {
       return []
     }
@@ -1327,30 +1333,31 @@ const Settings = () => {
         case 'sphereGuide':
           return (
             <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
-              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+              <View style={{ ...gridArea(844, 9, [0, 0, 126, 9]), backgroundColor: 'rgba(0,0,0,0.4)'}}></View>
+              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8])  }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 76, marginBottom: 26 }}>
+                  <View style={{ width: 29 }}>
+                    <TouchableOpacity
+                      onPress={() => {
+                        setSelectedSetting('');
+                      }}
+                    >
+                      <EcoBack />
+                    </TouchableOpacity>
+                  </View>
+                  <Text style={{ ...styles.header }}>ecoSphere Guide</Text>
+                </View>
                 <ScrollView>
                   <Pressable>
-                  <View style={{ height: 5880, marginTop: 56 }}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
-                      <View style={{ width: 29 }}>
-                        <TouchableOpacity
-                          onPress={() => {
-                            setSelectedSetting('');
-                          }}
-                        >
-                          <EcoBack />
-                        </TouchableOpacity>
-                      </View>
-                      <Text style={{ ...styles.header }}>ecoSphere Guide</Text>
-                    </View>
-                      <Text style={{ ...styles.normalText, marginTop: 40, marginBottom: 12 }}>
+                  <View style={{ height: 5365 }}>
+                      <Text style={{ ...styles.guideText, marginTop: 40, marginBottom: 12 }}>
                         Welcome to ecoSphere, a project management tool for your organization! Let{'’'}s do a rundown of its features:{'\n'}
                       </Text>
                       <View style={{borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)'}}></View>
                       
                       <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Starting Note: Navigation Bar Feature</Text>
 
-                      <Text style={{ ...styles.normalText, marginTop: 28}}>
+                      <Text style={{ ...styles.guideText, marginTop: 28}}>
 
                         Present on every main page on ecoSphere is a navigation bar, allowing you to navigate freely through the app. The navigation bar offers 4 main pages to explore:{'\n\n'}
                         <Text style={{paddingLeft: 40}}>{'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Projects</Text>: Contains projects within your organization.{'\n'}</Text>
@@ -1361,14 +1368,16 @@ const Settings = () => {
                         Alongside the 4 main pages to navigate to, the navigation bar has a blue plus (“+”) button that expands, revealing 3 creation options:{'\n\n'}
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>New Asset</Text>: Assets are contents from an Eco app that holds app-specific data in it. Present within projects. App-specific.{'\n'} 
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>New Folder</Text>: Folders hold projects within them{'\n'}
-                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>New Project</Text>: *Projects are what contain all the contents of your endeavors within it, organized by app. Contains assets.{'\n\n'}
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>New Project</Text>: *Projects are what contain all the contents of your endeavors within it, organized by app. Contains assets.{'\n\n\n'}
+                        
+                        A <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>refresh</Text> feature is also present throughout the app, allowing you to refresh the page at any time to update any incoming changes. Simply pull down on a page until a loading circle appears to initate a refresh.{'\n\n'}
                         </Text>
 
                         <View style={{borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)'}}></View>
 
                         <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Projects Tab</Text>
 
-                        <Text style={{ ...styles.normalText, marginTop: 28}}>
+                        <Text style={{ ...styles.guideText, marginTop: 28}}>
                         The Projects tab is your project management tool, holding all of your work. There are many layers to this tab, so let's go through them one by one.{'\n\n'} 
 
                         Starting off, the main projects page is dedicated to holding all of your projects. The features are as follows:{'\n\n'} 
@@ -1380,16 +1389,17 @@ const Settings = () => {
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Rename</Text>: Rename your project.{'\n'} 
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Move</Text>: Move your project to an existing folder.{'\n'} 
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Delete</Text>: Permanently delete your project. This action is irreversible.{'\n\n'} 
+
                         </Text>
 
                         <Text style={{...styles.guideSubHeader, textDecorationLine: 'underline'}}>App Page</Text>
-                        <Text style={{ ...styles.normalText, marginTop: 8}}>
+                        <Text style={{ ...styles.guideText, marginTop: 8}}>
                         Moving forward, clicking on a project will take you to an App page. Since each project holds all the content from every Eco app, that information is then separated/organized into its respective Eco app. Due to this, you{'’'}ll first be prompted to select the Eco app you want to access content (assets) from.{'\n\n\n'} 
 
                         <Text style={{...styles.guideSubHeader, textDecorationLine: 'underline'}}>Asset Page</Text>
                         </Text>
 
-                        <Text style={{ ...styles.normalText, marginTop: 8}}>
+                        <Text style={{ ...styles.guideText, marginTop: 8}}>
                         After selecting an Eco app, you{'’'}ll then be able to see the Assets page. So what are “assets”? Within ecoSphere, assets are contents from an Eco app that holds app-specific data in it. For example, ecoSnap, EcoAnalytics{'’'} photo-taking app, will have photo stations as its asset component which will then contain photos as part of said component.{'\n\n'} 
 
                         Selecting an asset will allow access to that content and send you into the respective Eco app previously selected.{'\n\n'}
@@ -1403,7 +1413,7 @@ const Settings = () => {
 
                         <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Organization Tab</Text>
                         
-                        <Text style={{ ...styles.normalText, marginTop: 28}}>
+                        <Text style={{ ...styles.guideText, marginTop: 28}}>
                         The Organization tab is designated for managing your organizations and licenses for each Eco app. At the top of the Organization page is the option to switch between organizations you{'’'}re a part of by interacting with the dropdown menu under the “Organization” text header.{'\n\n'}
 
                         Organization roles do exist and determine privileges and access rights within the organization. The 3 roles include:{'\n\n'}
@@ -1424,7 +1434,7 @@ const Settings = () => {
                         
                         <Text style={{...styles.guideSubHeader, textDecorationLine: 'underline'}}>Managing Licenses</Text>
                         
-                        <Text style={{ ...styles.normalText, marginTop: 8}}>
+                        <Text style={{ ...styles.guideText, marginTop: 8}}>
                         For owners and admins, pressing on an Eco app on the organizations page will allow you to manage the distribution of licenses to organization members.{'\n\n'}
 
                         You{'’'}ll be able to view the total quantity of licenses owned per Eco app and how many are currently assigned at the top. To assign licenses to members, simply click on their name. A confirmed assignment will appear as a blue checkmark next to a member's name.{'\n\n'}
@@ -1438,7 +1448,7 @@ const Settings = () => {
 
                         <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Alerts Tab</Text>
 
-                        <Text style={{ ...styles.normalText, marginTop: 28}}>
+                        <Text style={{ ...styles.guideText, marginTop: 28}}>
 
                         The Alerts tab is dedicated to holding all notification/alert related material. To start off, we{'’'}ve included the “Requests” section within the Alerts tab, with future section expansions in place.{'\n\n'}
 
@@ -1455,7 +1465,7 @@ const Settings = () => {
 
                         <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Profile Tab</Text>
                         
-                        <Text style={{ ...styles.normalText, marginTop: 28}}>
+                        <Text style={{ ...styles.guideText, marginTop: 28}}>
                         The Profile tab contains the details of a personal profile as well as important app-related information. The features are as follows:{'\n\n'}
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Edit Profile</Text>: Interacting with the blue pencil icon on the Profile page will allow you to edit your profile. This includes changing your account{'’'}s profile picture, first name, and last name.{'\n'}
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Switch organization</Text>: Switch between organizations you{'’'}re a part of.{'\n'}
@@ -1479,11 +1489,9 @@ const Settings = () => {
         case 'snapGuide':
           return (
             <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
+              <View style={{ ...gridArea(844, 9, [0, 0, 126, 9]), backgroundColor: 'rgba(0,0,0,0.4)'}}></View>
               <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-                <ScrollView>
-                  <Pressable>
-                    <View style={{ height: 4330, marginTop: 56 }}>
-                      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 76, marginBottom: 26}}>
                         <View style={{ width: 29 }}>
                           <TouchableOpacity
                             onPress={() => {
@@ -1495,8 +1503,10 @@ const Settings = () => {
                         </View>
                         <Text style={{ ...styles.header }}>ecoSnap Guide</Text>
                       </View>
-
-                      <Text style={{ ...styles.normalText, marginTop: 40, marginBottom: 12 }}>
+                <ScrollView>
+                  <Pressable>
+                    <View style={{ height: 4330 }}>
+                      <Text style={{ ...styles.guideText, marginTop: 40, marginBottom: 12 }}>
                         Welcome to EcoSnap™! Now that you{'’'}ve accessed your photo station, let's take you through the ropes of the app.{'\n\n'} 
 
                         *Please note that you{'’'}re able to return to EcoSphere™ at any time by clicking the exit door icon on the top left of the screen.{'\n\n'}
@@ -1506,7 +1516,7 @@ const Settings = () => {
 
                         <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Upload Tab</Text>
 
-                        <Text style={{ ...styles.normalText, marginTop: 28}}>
+                        <Text style={{ ...styles.guideText, marginTop: 28}}>
 
                         You{'’'}re able to upload your own photo set 3 ways: Camera, Auto, and Manual. You can access this feature from the app{'’'}s opening screen (when you open a new photo station asset through EcoSphere™) OR the Upload tab itself upon selecting the appropriate photo station within EcoSnap™:{'\n\n'} 
 
@@ -1533,13 +1543,13 @@ const Settings = () => {
 
                         <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Gallery Tab</Text>
 
-                        <Text style={{ ...styles.normalText, marginTop: 28}}>
+                        <Text style={{ ...styles.guideText, marginTop: 28}}>
                         The Gallery tab serves as a way for you to view all the photos you{'’'}ve taken and uploaded to EcoSnap™. The Gallery is split into 2 main features: Gallery and Edit.{'\n\n'}
                         </Text>
 
                         <Text style={{...styles.guideSubHeader, textDecorationLine: 'underline'}}>Gallery</Text>
 
-                        <Text style={{ ...styles.normalText, marginTop: 8}}>
+                        <Text style={{ ...styles.guideText, marginTop: 8}}>
 
                         The gallery itself has 2 sections to it, these are intended to display two images side by side for comparison purposes. The available features for this screen are as follows:{'\n\n'}
 
@@ -1551,7 +1561,7 @@ const Settings = () => {
 
                         <Text style={{...styles.guideSubHeader, textDecorationLine: 'underline'}}>Edit Mode</Text>
 
-                        <Text style={{ ...styles.normalText, marginTop: 8}}>
+                        <Text style={{ ...styles.guideText, marginTop: 8}}>
                         Edit mode allows you to update the information of your images. The available features are as follows:{'\n\n'}
 
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Photo station name change</Text>: Change the name of your photo station by selecting its name at the top (next to the blue pencil).{'\n'}
@@ -1566,7 +1576,7 @@ const Settings = () => {
 
                         <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Map Tab</Text>
 
-                        <Text style={{ ...styles.normalText, marginTop: 28}}>
+                        <Text style={{ ...styles.guideText, marginTop: 28}}>
                         The Map tab acts as a visual guide for you to locate all your photo stations within your project. Each pin represents a photo station. Let me explain the features:{'\n\n'}
 
                         <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Red pins</Text> are photo stations that have a designated location attached to them. Locations are shown in coordinate form:{'\n\n'} 
@@ -1586,7 +1596,7 @@ const Settings = () => {
 
                         <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Export Tab</Text>
 
-                        <Text style={{ ...styles.normalText, marginTop: 28}}>
+                        <Text style={{ ...styles.guideText, marginTop: 28}}>
                         The Export tab is dedicated to allow for the export of imported images on a pre-designed template to best display necessary information. This tab is intended for those who wish to export their work and share when the team. The available features are as follows:{'\n\n'} 
 
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Image selection</Text>: Each imported photo contains info on their cardinal direction, photo station, and date. Selecting an image you wish to export will highlight it blue.{'\n'}
@@ -1607,11 +1617,10 @@ const Settings = () => {
       case 'tos':
         return (
           <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
+            <View style={{ ...gridArea(844, 9, [0, 0, 126, 9]), backgroundColor: 'rgba(0,0,0,0.4)'}}></View>         
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-              <ScrollView>
-                <Pressable>
-                  <View style={{ height: 20000, marginTop: 56 }}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
+
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 76, marginBottom: 26 }}>
                       <View style={{ width: 29 }}>
                         <TouchableOpacity
                           onPress={() => {
@@ -1623,7 +1632,10 @@ const Settings = () => {
                       </View>
                       <Text style={{ ...styles.header }}>Terms of Service</Text>
                     </View>
-                    <Text style={{ ...styles.normalText, marginTop: 40 }}>
+              <ScrollView>
+                <Pressable>
+                <View style={{ height: 20800}}>
+                    <Text style={{ ...styles.guideText, marginTop: 40 }}>
                       This Master Services Agreement (this “Agreement”) applies to your use of the Services. If you have
                       an active, duly executed contract that covers the Services defined below (“Existing Contract”) and
                       disclaims the applicability of this Agreement, the Existing Contract will govern your use of the
@@ -2147,11 +2159,9 @@ const Settings = () => {
       case 'privacy':
         return (
           <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
+             <View style={{ ...gridArea(844, 9, [0, 0, 126, 9]), backgroundColor: 'rgba(0,0,0,0.4)'}}></View>
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-              <ScrollView>
-                <Pressable>
-                  <View style={{ height: 5050, marginTop: 56 }}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 76, marginBottom: 26 }}>
                       <View style={{ width: 29 }}>
                         <TouchableOpacity
                           onPress={() => {
@@ -2163,7 +2173,10 @@ const Settings = () => {
                       </View>
                       <Text style={{ ...styles.header }}>Privacy Policy</Text>
                     </View>
-                    <Text style={{ ...styles.normalText, marginTop: 40 }}>
+              <ScrollView>
+                <Pressable>
+                  <View style={{ height: 5050}}>
+                    <Text style={{ ...styles.guideText, marginTop: 40 }}>
                       Effective as of February 2, 2023. EcoAnalytics Corp. (alternatively, “EcoAnalytics”, “we”, “us”,
                       or “our”) respects your privacy and is committed to protecting it as set forth in this privacy
                       policy (“Privacy Policy”). This Privacy Policy describes what personal information we collect
