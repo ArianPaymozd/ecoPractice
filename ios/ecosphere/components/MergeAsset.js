@@ -18,7 +18,7 @@ import { checkOrg, getProjects } from "../helpers/fetchHelpers";
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const MergeAsset = ({toggler}) => {
-    const {userEmail, getResponsiveWidth, getResponsiveHeight, orgs, orgCode, projects, projectID, setBuffering, firstName, lastName, setOrgCode, setOrgs, setLogo } = useUniversalState()
+    const {userEmail, getResponsiveWidth, getResponsiveHeight, orgs, orgCode, projects, projectID, setBuffering, firstName, lastName, setOrgCode, setOrgs, setLogo, setPopupMsgState, setClearPopupState } = useUniversalState()
     const {listView, setListView, modalProjectID, filtered, setFiltered, projectStations, filteredStations, setFilteredStations, getProjectStations, setProjects, setProjectID, setHasRequest} = useGlobalState()
     const [projectSortState, setProjectSortState] = useState('number');
     const [stationSortState, setStationSortState] = useState('name up');
@@ -87,9 +87,16 @@ const MergeAsset = ({toggler}) => {
                 }
             })
         });
-        await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
-        toggler(false)
-        handleSelectedProject(projectID, false)
+        if (data.ok) {
+            await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+            toggler(false)
+            handleSelectedProject(projectID, false)
+            setPopupMsgState({ message: 'Merge request sent', success: true });
+            setClearPopupState(true);
+        } else {
+            setPopupMsgState({ message: 'Merge request failed to send', success: false });
+            setClearPopupState(true);
+        }
     }
 
     const handleOrgSwitch = async (orgCode) => {

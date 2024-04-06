@@ -26,29 +26,14 @@ const Alerts = () => {
   const [showUserRequests, setShowUserRequests] = useState(true)
   const {setShowMainNav, setHasRequest} = useGlobalState();
   const [requestState, setRequestState] = useState('incoming')
-  const {getResponsiveHeight, getResponsiveWidth, orgs, orgCode, projects, userEmail, logo, setOrgs, setOrgCode, setLogo} = useUniversalState();
+  const {getResponsiveHeight, getResponsiveWidth, orgs, orgCode, projects, userEmail, logo, setOrgs, setOrgCode, setLogo,  setPopupMsgState, setClearPopupState} = useUniversalState();
 
   const handleClearAll = async () => {
-    if (requestState === "incoming") {
-      for (const org of orgs) {
-        if (org.mergeRequests && org.mergeRequests.length && org.userList.find(i => i.email === userEmail).role < 2) {
-          for (const request of org.mergeRequests) {
-            await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
-              method: 'POST',
-              headers: {
-                  Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-                  'Content-Type': 'application/json',
-              },
-              body: JSON.stringify(request)
-            })
-          }
-        }
-      }
-    }else {
-      for (const org of orgs) {
-        if (org.mergeRequests && org.mergeRequests.length) {
-          for  ( const request of org.mergeRequests) {
-            if (request.user.email === userEmail) {
+    try {
+      if (requestState === "incoming") {
+        for (const org of orgs) {
+          if (org.mergeRequests && org.mergeRequests.length && org.userList.find(i => i.email === userEmail).role < 2) {
+            for (const request of org.mergeRequests) {
               await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
                 method: 'POST',
                 headers: {
@@ -60,88 +45,131 @@ const Alerts = () => {
             }
           }
         }
+      }else {
+        for (const org of orgs) {
+          if (org.mergeRequests && org.mergeRequests.length) {
+            for  ( const request of org.mergeRequests) {
+              if (request.user.email === userEmail) {
+                await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
+                  method: 'POST',
+                  headers: {
+                      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+                      'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify(request)
+                })
+              }
+            }
+          }
+        }
       }
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+      setClearinng(false)
+      setShowMainNav(true)
+      setPopupMsgState({ message: `All requests cleared`, success: true });
+      setClearPopupState(true);
+    } catch (error) {
+      setPopupMsgState({ message: `Clearing requests failed`, success: false });
+      setClearPopupState(true);
     }
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
-    setClearinng(false)
-    setShowMainNav(true)
   }
 
   const handleAcceptRequest = async () => {
-    if (selectedRequest.destination === "project") {
-      await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/copy`, {
+    try {
+      if (selectedRequest.destination === "project") {
+        await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/copy`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: JSON.stringify({ 
+            stationID: selectedRequest.assetID,
+            newStationID: selectedRequest.newAssetID,
+            projectID: selectedRequest.projectID,
+            newProjectID: selectedRequest.newProjectID,
+            creator: selectedRequest.user.name
+          }),
+        });
+      } else {
+        await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/merge`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: JSON.stringify({ 
+            stationID: selectedRequest.assetID,
+            newStationID: selectedRequest.newAssetID,
+            projectID: selectedRequest.projectID,
+            newProjectID: selectedRequest.newProjectID,
+          }),
+        });
+      }
+      await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ 
-          stationID: selectedRequest.assetID,
-          newStationID: selectedRequest.newAssetID,
-          projectID: selectedRequest.projectID,
-          newProjectID: selectedRequest.newProjectID,
-          creator: selectedRequest.user.name
-        }),
-      });
-    } else {
-      await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/merge`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        },
-        body: JSON.stringify({ 
-          stationID: selectedRequest.assetID,
-          newStationID: selectedRequest.newAssetID,
-          projectID: selectedRequest.projectID,
-          newProjectID: selectedRequest.newProjectID,
-        }),
-      });
+        body: JSON.stringify(selectedRequest)
+      })
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+      setShowPreview(false)
+      setShowMainNav(true)
+      setSelectedRequest(null)
+      setPopupMsgState({ message: 'Request accepted', success: true });
+      setClearPopupState(true);
+    } catch (error) {
+      setPopupMsgState({ message: 'Request acceptance failed', success: false });
+      setClearPopupState(true);
     }
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
-      method: 'POST',
-      headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(selectedRequest)
-    })
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
-    setShowPreview(false)
-    setShowMainNav(true)
-    setSelectedRequest(null)
   }
 
   const handleDenyRequest = async () => {
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
-      method: 'POST',
-      headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(selectedRequest)
-    })
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
-    setDenying(false)
-    setShowPreview(false)
-    setShowMainNav(true)
-    setSelectedRequest(null)
+    try {
+      await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
+        method: 'POST',
+        headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(selectedRequest)
+      })
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+      setDenying(false)
+      setShowPreview(false)
+      setShowMainNav(true)
+      setSelectedRequest(null)
+      setPopupMsgState({ message: 'Request denied', success: true });
+      setClearPopupState(true);
+    } catch (error) {
+      setPopupMsgState({ message: 'Request denial failed', success: false });
+      setClearPopupState(true);
+    }
   }
 
 
   const handleWithdrawRequest = async () => {
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
-      method: 'POST',
-      headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(selectedRequest)
-    })
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
-    setWithdrawing(false)
-    setShowMainNav(true)
-    setSelectedRequest(null)
+    try {
+      await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
+        method: 'POST',
+        headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(selectedRequest)
+      })
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+      setWithdrawing(false)
+      setShowMainNav(true)
+      setSelectedRequest(null)
+      setPopupMsgState({ message: 'Request withdrawn', success: true });
+      setClearPopupState(true);
+    } catch (error) {
+      setPopupMsgState({ message: 'Request withdrawal failed', success: false });
+      setClearPopupState(true);
+    }
   }
 
   const handleSelectRequest = async (request) => {

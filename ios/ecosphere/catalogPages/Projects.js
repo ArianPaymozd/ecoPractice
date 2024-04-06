@@ -271,7 +271,6 @@ const Projects = () => {
       }
       console.log("SORTED", newSorted);
       setSortedProjects(newSorted);
-      setFiltered(newList);
       await renderProjects(newSorted, sort);
     } catch (err) {
       console.error(err);
