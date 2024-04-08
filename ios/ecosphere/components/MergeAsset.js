@@ -550,7 +550,7 @@ const MergeAsset = ({toggler}) => {
                         <TouchableOpacity onPress={() => {handleBack()}} style={{width: getResponsiveWidth(29), justifyContent: 'center', alignItems: "flex-start"}}>
                             <EcoBack width={getResponsiveWidth(12)} height={getResponsiveHeight(21)} />
                         </TouchableOpacity>
-                        <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(20), color: "#F1F1F1"}}>
+                        <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(19), color: "#F1F1F1"}}>
                             Merge Asset
                         </Text>
                     </View>

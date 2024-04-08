@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
     paddingBottom: getResponsiveHeight(15),
     paddingTop: getResponsiveHeight(15),
     paddingLeft: getResponsiveWidth(24),
-    borderWidth: 1,
+    borderWidth: 1.15,
   },
   slideUp: {
     backgroundColor: '#1e1e1e',
@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   },
   header: {
     color: '#f1f1f1',
-    fontSize: getResponsiveHeight(20),
+    fontSize: getResponsiveHeight(19.5),
     fontFamily: 'Poppins-SemiBold',
   },
   backButton: {
@@ -773,7 +773,7 @@ const styles = StyleSheet.create({
                     style={{
                       ...styles.inputBox,
                       ...styles.inputText,
-                      borderColor: folderError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                      borderColor: folderError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
                     }}
                     value={newFolder}
                     onChangeText={setNewFolder}
@@ -835,7 +835,7 @@ const styles = StyleSheet.create({
                     style={{
                       ...styles.inputBox,
                       ...styles.inputText,
-                      borderColor: newProjNameError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                      borderColor: newProjNameError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
                     }}
                     value={newName}
                     onChangeText={setNewName}
@@ -860,7 +860,7 @@ const styles = StyleSheet.create({
                     style={{
                       ...styles.inputBox,
                       ...styles.inputText,
-                      borderColor: newClientError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                      borderColor: newClientError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
                     }}
                     value={newClient}
                     onChangeText={setNewClient}
@@ -886,7 +886,7 @@ const styles = StyleSheet.create({
                     style={{
                       ...styles.inputBox,
                       ...styles.inputText,
-                      borderColor: newProjNumError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                      borderColor: newProjNumError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
                     }}
                     value={newNumber}
                     onChangeText={setNewNumber}
@@ -914,6 +914,7 @@ const styles = StyleSheet.create({
                       flexDirection: 'row',
                       alignItems: 'center',
                       justifyContent: 'space-between',
+                      borderColor: 'rgba(204, 204, 204, 0.45)',
                     }}
                     onPress={() => setChooseFolderDropdown(true)}
                   >

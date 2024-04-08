@@ -374,7 +374,7 @@ const CopyAsset = ({toggler}) => {
     const projectList = (
         <>
         
-            <Text style={{color: "#CCCCCC", fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(13), marginTop: getResponsiveHeight(40)}}>
+            <Text style={{color: "#CCCCCC", fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14), marginTop: getResponsiveHeight(40)}}>
                 Select a project to copy <Text style={{color: "#F1F1F1", fontFamily: 'Poppins-SemiBold'}}>{modalAsset && modalAsset.stationName}</Text> to. Your original asset will not be affected.
             </Text>
             <TouchableOpacity onPress={() => setProjectDropdown(true)} style={{height: getResponsiveHeight(46), borderRadius: 6, borderWidth: 1, borderColor: "#696969", backgroundColor: "#0D0D0D", flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: getResponsiveWidth(16), marginTop: getResponsiveHeight(20)}}>
@@ -406,7 +406,7 @@ const CopyAsset = ({toggler}) => {
                         <TouchableOpacity onPress={() => {toggler(false)}} style={{width: getResponsiveWidth(29), justifyContent: 'center', alignItems: "flex-start"}}>
                             <EcoBack width={getResponsiveWidth(12)} height={getResponsiveHeight(21)} />
                         </TouchableOpacity>
-                        <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(20), color: "#F1F1F1"}}>
+                        <Text style={{fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(19), color: "#F1F1F1"}}>
                             Copy Asset
                         </Text>
                     </View>
