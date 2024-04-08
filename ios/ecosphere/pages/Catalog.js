@@ -12,6 +12,7 @@ import MainNav from '../components/MainNav';
 import { gridArea } from '../../layoutHelpers';
 import { useUniversalState } from '../../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import RefreshContainer from '../../RefreshContainer';
 
 const Catalog = (props) => {
   const {
@@ -32,20 +33,39 @@ const Catalog = (props) => {
     setHasRequest,
     searching,
   } = useGlobalState();
+  const { userEmail, setProjectID, setLogo, isConnected, updateStations, projectID } = useUniversalState();
+
   const [refreshing, setRefreshing] = useState(false);
+  const [showText, setShowText] = useState(false);
+  const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
+
+
+  const fillProjects = async () => {
+    if (isConnected) {
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+      const projectsArr = await getProjects(orgCode);
+      setProjects(projectsArr[0].projObj);
+      setFiltered(projectsArr[0].projObj);
+    } else {
+      const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects
+      setProjects(projectsArr);
+      setFiltered(projectsArr);
+    }
+  };
 
   const handleRefresh = async () => {
-    setRefreshing(true);
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
-    setRefreshing(false);
+    if (isConnected) {
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+    }
+    await fillProjects();
+    if (projectID && projectID.length) {
+      await updateStations();
+    }
   }
 
   const onRefresh = useCallback(async () => {
     handleRefresh()
   }, [userEmail]);
-  const { userEmail, setProjectID, setLogo, isConnected } = useUniversalState();
-  const [showText, setShowText] = useState(false);
-  const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
   const fuseOptions = {
     // isCaseSensitive: false,
     // includeScore: false,
@@ -85,18 +105,6 @@ const Catalog = (props) => {
     // }
   };
 
-  const fillProjects = async () => {
-    if (isConnected) {
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
-      const projectsArr = await getProjects(orgCode);
-      setProjects(projectsArr[0].projObj);
-      setFiltered(projectsArr[0].projObj);
-    } else {
-      const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects
-      setProjects(projectsArr);
-      setFiltered(projectsArr);
-    }
-  };
 
   const handleAASearch = (name) => {
     const result = fuseAA.search(name);
@@ -159,16 +167,7 @@ const Catalog = (props) => {
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
   return (
-    <ScrollView
-      style={{
-        height: deviceHeight,
-        width: deviceWidth,
-      }}
-      refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-      }
-    >
-      <Pressable>
+    <RefreshContainer onRefresh={handleRefresh}>
         <View style={{ height: deviceHeight, width: deviceWidth }}>
           {renderPage()}
           {showCreatePage ?
@@ -178,8 +177,7 @@ const Catalog = (props) => {
             <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} />
           : null}
         </View>
-      </Pressable>
-    </ScrollView>
+    </RefreshContainer>
   );
 };
 

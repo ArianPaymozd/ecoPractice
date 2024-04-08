@@ -40,13 +40,6 @@ const Syncing = () => {
       const uploadProjectID = action.stationID;
       const projectID = action.projectID;
       const uploadState = action.uploadState;
-      // setStationData(prev => ({
-      //   ...prev,
-      //   [stationID]: {
-      //     ...prev[stationID],
-      //     [(stationObject)]: stationObject
-      //   }
-      // }))
       for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
         let formData = new FormData();
         let localUri = progress[dir].image;
@@ -78,32 +71,32 @@ const Syncing = () => {
           dir: dir,
           image: imageLink,
         });
-        await fetch(`${Config.ECOSNAP_SERVER}/projects`, {
-          method: 'PUT',
+      }
+      await fetch(`${Config.ECOSNAP_SERVER}/projects`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({
+          date: Object.keys(stationObject)[0],
+          stationID: uploadProjectID,
+          stationObject: stationObject,
+          images: imageArray,
+        }),
+      });
+      if (uploadState === 'camera') {
+        await fetch(`${Config.ECOSNAP_SERVER}/project/relocate`, {
+          method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
           },
           body: JSON.stringify({
-            date: Object.keys(stationObject)[0],
+            coordinates: imageObject.geometry.coordinates,
             stationID: uploadProjectID,
-            stationObject: stationObject,
-            images: imageArray,
           }),
         });
-        if (uploadState === 'camera') {
-          await fetch(`${Config.ECOSNAP_SERVER}/project/relocate`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-            },
-            body: JSON.stringify({
-              coordinates: imageObject.geometry.coordinates,
-              stationID: uploadProjectID,
-            }),
-          });
-        }
       }
     }
   }
@@ -150,7 +143,7 @@ const Syncing = () => {
           image: imageLink,
         });
       }
-      const data = await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
+      await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -250,13 +243,32 @@ const Syncing = () => {
   const syncProjectCreate = async (action) => {
     const {project} = action;
     delete project.users
-    await createStationObject(project.projectID);
-    await createProject(project, orgCode);
+    const projects = await getProjects(orgCode);
+    const projectExists = projects[0].projObj.some(i => i.projectID === project.projectID || i.projectName === project.projectName || i.projectNmber === project.projectNumber)
+    if (!projectExists) {
+      await createStationObject(project.projectID);
+      await createProject(project, orgCode);
+    }
   }
 
   const syncStationCreate = async (action) => {
     const {station, uploadProjectID} = action;
-    await createStation(uploadProjectID, station.stationID, station.stationName, station.projectName, station.creator);
+    delete station.coordinates
+    const data = await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        projectID: uploadProjectID,
+      }),
+    })
+    const stations = await data.json();
+    const stationExists = stations[0].projObj.some(i => i.stationID === station.stationID)
+    if (!stationExists) {
+      await createStation(uploadProjectID, station.stationID, station.stationName, station.projectName, station.creator);
+    }
   }
 
 
@@ -279,11 +291,11 @@ const Syncing = () => {
 
   const handleSyncData = async () => {
     try {
-        setSyncStarted(true)
-        const offlineAction = JSON.parse(await AsyncStorage.getItem('offlineAction'));
-        const parsed = {}
-        let compressedActions = []
-        if (offlineAction.length) {
+      setSyncStarted(true)
+      const offlineAction = JSON.parse(await AsyncStorage.getItem('offlineAction'));
+      const parsed = {}
+      let compressedActions = []
+      if (offlineAction.length) {
         for (let i = offlineAction.length - 1; i >= 0; i--) {
             const curAction = offlineAction[i];
             const {action, stationID} = curAction
@@ -364,13 +376,13 @@ const Syncing = () => {
                 break;
             }
         }
-        }
-        await AsyncStorage.removeItem('offlineAction');
-        await AsyncStorage.removeItem('offlineData');
-        await updateProjects();
-        projectID && projectID.length && await updateStations(projectID, false, true);
-        setSyncStarted(false)
-        setSyncing(false)
+      }
+      await AsyncStorage.removeItem('offlineAction');
+      await AsyncStorage.removeItem('offlineData');
+      await updateProjects();
+      projectID && projectID.length && await updateStations(projectID, false, true);
+      setSyncStarted(false)
+      setSyncing(false)
     } catch (error) {
         setSyncError(JSON.stringify(error))
     }

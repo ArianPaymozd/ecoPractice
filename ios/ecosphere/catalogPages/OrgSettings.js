@@ -280,8 +280,17 @@ const styles = StyleSheet.create({
   };
 
   const handleOrgSwitch = async (orgCode) => {
-    await updateLastOrg(userEmail, orgCode);
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+    try {
+      await updateLastOrg(userEmail, orgCode);
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+      setPopupMsgState({ message: `Switch to ${orgs.find(i => i.orgCode === orgCode).orgName}`, success: true });
+      setClearPopupState(true);
+    } catch (error) {
+      console.log(error);
+      setPopupMsgState({ message: 'Switch failed. Please try again', success: false });
+      setClearPopupState(true);
+    }
+
   };
 
   useEffect(() => {

@@ -18,7 +18,7 @@ import { checkOrg, getProjects } from "../helpers/fetchHelpers";
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const CopyAsset = ({toggler}) => {
-    const {userEmail, getResponsiveWidth, getResponsiveHeight, orgs, orgCode, projects, projectID, firstName, lastName, setLogo, setOrgCode, setOrgs } = useUniversalState()
+    const {userEmail, getResponsiveWidth, getResponsiveHeight, orgs, orgCode, projects, projectID, firstName, lastName, setLogo, setOrgCode, setOrgs, setPopupMsgState, setClearPopupState } = useUniversalState()
     const {listView, setListView, modalProjectID, filtered, setFiltered, projectStations, setHasRequest} = useGlobalState()
     const [projectSortState, setProjectSortState] = useState('number');
     const [sortedProjects, setSortedProjects] = useState([]);
@@ -62,24 +62,31 @@ const CopyAsset = ({toggler}) => {
                 projectID: projectID,
                 assetID: modalAsset.stationID,
                 assetName: modalAsset.stationName,
-                projectName: selectedProject.projectName,
+                projectName: modalProjects.find(i => i.projectID === selectedProject).projectName,
                 destination: 'project',
                 user: {
                     name: `${firstName} ${lastName}`, 
                     email: userEmail
                 },
                 org: {
-                    orgCode: modalOrgCode,
-                    orgName: orgs.find(org => org.orgCode === modalOrgCode).orgName
-                },
-                newOrg: {
                     orgCode: orgCode,
                     orgName: orgs.find(org => org.orgCode === orgCode).orgName
+                },
+                newOrg: {
+                    orgCode: modalOrgCode,
+                    orgName: orgs.find(org => org.orgCode === modalOrgCode).orgName
                 }
             })
         });
-        await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
-        toggler(false)
+        if (data.ok) {
+            await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+            toggler(false)
+            setPopupMsgState({ message: 'Copy request sent', success: true });
+            setClearPopupState(true);
+        } else {
+            setPopupMsgState({ message: 'Copy request failed to send', success: false });
+            setClearPopupState(true);
+        }
     }
 
     const handleOrgSwitch = async (orgCode) => {

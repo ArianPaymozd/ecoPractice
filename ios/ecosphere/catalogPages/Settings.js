@@ -403,6 +403,41 @@ const Settings = () => {
   };
 
   const handleSendSupportTicket = async () => {
+    try {
+      const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/support`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          subject: issueSubject,
+          app: issueSelectedApp,
+          category: issueCategory,
+          message: issueMessage,
+        }),
+      });
+      if (data.ok) {
+        setPopupMsgState({ message: 'Your support ticket has been sent', success: true });
+        setClearPopupState(true);
+        setSelectedSetting('');
+        setIssueCategory('');
+        setIssueMessage('');
+        setIssueSelectedApp('');
+        setIssueSubject('');
+        setSupportError(false);
+        setAppSelectionError(false);
+        setCategoryError(false);
+        setMessageError(false);
+      } else {
+        setPopupMsgState({ message: 'Unable to send support ticket. Please try again', success: false });
+        setClearPopupState(true);
+      }
+    } catch (error) {
+      console.log(error);
+      setPopupMsgState({ message: 'Unable to send support ticket. Please try again', success: false });
+      setClearPopupState(true);
+    }
     await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/support`, {
       method: 'POST',
       headers: {
@@ -593,8 +628,16 @@ const Settings = () => {
   };
 
   const handleOrgSwitch = async (orgCode) => {
-    await updateLastOrg(userEmail, orgCode);
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+    try {
+      await updateLastOrg(userEmail, orgCode);
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+      setPopupMsgState({ message: `Switch to ${orgs.find(i => i.orgCode === orgCode).orgName}`, success: true });
+      setClearPopupState(true);
+    } catch (error) {
+      console.log(error);
+      setPopupMsgState({ message: 'Switch failed. Please try again', success: false });
+      setClearPopupState(true);
+    }
     // setOrgCode(org.orgCode);
   };
 

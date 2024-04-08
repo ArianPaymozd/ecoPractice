@@ -5,7 +5,7 @@ import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from './Config';
 import { lengthToRadians } from '@turf/helpers';
-import { createProject, createStation, createStationObject, deleteProject, deleteStation } from './ecosphere/helpers/fetchHelpers';
+import { createProject, createStation, createStationObject, deleteProject, deleteStation, getProjects } from './ecosphere/helpers/fetchHelpers';
 
 const GlobalContext = React.createContext();
 
@@ -210,9 +210,11 @@ export function ContextProvider({ children }) {
   const handleOffline = async (state) => {
     setIsConnected(state.isConnected);
     if (!state.isConnected) {
-      setPopupMsgState({ message: 'No internet connection, you are now in offline mode', success: false });
-      setClearPopupState(true);
       const offlineData = await AsyncStorage.getItem('offlineData')
+      if (!offlineData) {
+        setPopupMsgState({ message: 'No internet connection, you are now in offline mode', success: false });
+        setClearPopupState(true);
+      }
       let data = {
         projects: [],
         stations: {},
@@ -270,6 +272,15 @@ export function ContextProvider({ children }) {
       const offlineAction = JSON.parse(await AsyncStorage.getItem('offlineAction'));
       if (offlineAction && offlineAction.length) {
         setSyncing(true);
+      } else {
+        await AsyncStorage.getItem('offlineAction') !== null && await AsyncStorage.removeItem('offlineAction');
+        await AsyncStorage.getItem('offlineData') !== null && await AsyncStorage.removeItem('offlineData');
+        if (orgCode.length) {
+          const projectsArr = await getProjects(orgCode);
+          setProjects(projectsArr[0].projObj);
+          setFiltered(projectsArr[0].projObj);
+          projectID && projectID.length && await updateStations(projectID, false, true);
+        }
       }
     }
     console.log("APPSTATE", appState)
