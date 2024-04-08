@@ -45,8 +45,8 @@ const MergeAsset = ({toggler}) => {
     ]
 
     const stationSortData = [
-        { label: 'Station Name (asc)', value: 'name up' },
-        { label: 'Station Name (dsc)', value: 'name down' },
+        { label: 'Station Name (Ascending)', value: 'name up' },
+        { label: 'Station Name (Descending)', value: 'name down' },
     ]
 
     useEffect(() => {
@@ -488,8 +488,8 @@ const MergeAsset = ({toggler}) => {
     const projectList = (
         <>
         
-            <Text style={{color: "#CCCCCC", fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(13), marginTop: getResponsiveHeight(40)}}>
-                Locate and merge your asset into <Text style={{color: "#F1F1F1", fontFamily: 'Poppins-SemiBold'}}>{modalAsset && modalAsset.stationName}:</Text>
+            <Text style={{color: "#CCCCCC", fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14), marginTop: getResponsiveHeight(40)}}>
+                Locate the project with the asset you wish to merge into <Text style={{color: "#F1F1F1", fontFamily: 'Poppins-SemiBold'}}>{modalAsset && modalAsset.stationName}:</Text>
             </Text>
             <TouchableOpacity onPress={() => setProjectDropdown(true)} style={{height: getResponsiveHeight(46), borderRadius: 6, borderWidth: 1, borderColor: "#696969", backgroundColor: "#0D0D0D", flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: getResponsiveWidth(16), marginTop: getResponsiveHeight(20)}}>
                 <Text style={{color: "#F1F1F1", fontFamily: "Poppins-Regular", fontSize: getResponsiveHeight(14), marginRight: getResponsiveWidth(10)}}>
@@ -508,11 +508,11 @@ const MergeAsset = ({toggler}) => {
     const stationList = (
         <>
             <View style={{height: 1, backgroundColor: "#CCCCCC", marginTop: getResponsiveHeight(16), opacity: .6}} />
-            <Text style={{fontFamily: "poppins-SemiBold", fontSize: getResponsiveHeight(16), color: "#F1F1F1", marginTop: getResponsiveHeight(24)}}>
+            <Text style={{fontFamily: "Poppins-SemiBold", fontSize: getResponsiveHeight(16), color: "#F1F1F1", marginTop: getResponsiveHeight(24)}}>
                 {mergeProjectID && modalProjects.length && modalProjects.find(project => project.projectID === mergeProjectID).projectName}
             </Text>
-            <Text style={{color: "#CCCCCC", fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(13), marginTop: getResponsiveHeight(32)}}>
-                Locate and merge your asset into <Text style={{color: "#F1F1F1", fontFamily: 'Poppins-SemiBold'}}>{modalAsset && modalAsset.stationName}:</Text>
+            <Text style={{color: "#CCCCCC", fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14), marginTop: getResponsiveHeight(32)}}>
+                Locate and confirm the asset you wish to merge into <Text style={{color: "#F1F1F1", fontFamily: 'Poppins-SemiBold'}}>{modalAsset && modalAsset.stationName}:</Text>
             </Text>
             <TouchableOpacity onPress={() => setStationDropdown(true)} style={{height: getResponsiveHeight(46), borderRadius: 6, borderWidth: 1, borderColor: "#696969", backgroundColor: "#0D0D0D", flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: getResponsiveWidth(16), marginTop: getResponsiveHeight(20)}}>
                 <Text style={{color: "#F1F1F1", fontFamily: "Poppins-Regular", fontSize: getResponsiveHeight(14), marginRight: getResponsiveWidth(10)}}>
