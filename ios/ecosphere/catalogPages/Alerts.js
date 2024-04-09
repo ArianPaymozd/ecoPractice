@@ -839,7 +839,9 @@ const Alerts = () => {
           height: getResponsiveHeight(518),
         }}
       >
-        {requestState === "incoming" ? renderRequests() : renderUserRequests()}
+        <Pressable>
+          {requestState === "incoming" ? renderRequests() : renderUserRequests()}
+        </Pressable>
       </ScrollView>
       {withdrawing && <>
         <View 

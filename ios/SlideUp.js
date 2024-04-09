@@ -3,8 +3,8 @@ import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from "react-nati
 import { useUniversalState } from "./Context"
 
 
-const SlideUp = ({children, toggler, zIndex = 999999999999}) => {
-    const {deviceHeight, deviceWidth} = useUniversalState()
+const SlideUp = ({children, toggler, zIndex = 999999999999, padding = false}) => {
+    const {deviceHeight, deviceWidth, getResponsiveWidth} = useUniversalState()
     return (
         <>
             <View 
@@ -42,6 +42,7 @@ const SlideUp = ({children, toggler, zIndex = 999999999999}) => {
                         backgroundColor: '#1e1e1e',
                         borderTopLeftRadius: 24,
                         borderTopRightRadius: 24,
+                        paddingHorizontal: padding ? getResponsiveWidth(16) : 0,
                     }}
                 >
                     {children}

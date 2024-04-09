@@ -16,6 +16,7 @@ const MainNav = () => {
   //   const {
   //     setShowCreatePage,
   //   } = useGlobalState();
+
   return (
     <>
       {leaving ?
@@ -39,7 +40,6 @@ const MainNav = () => {
                 style={{ ...styles.leavePopupBtn }}
                 onPress={() => {
                   setAppState(0);
-                  setProjectID('');
                 }}
               >
                 <Text style={{ ...styles.leavePopupBtnText }}>Leave</Text>
