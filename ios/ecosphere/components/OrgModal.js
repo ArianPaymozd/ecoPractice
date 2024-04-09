@@ -933,15 +933,6 @@ const styles = StyleSheet.create({
             <>
               {inviting ?
                 <>
-                <View
-                  style={{
-                    backgroundColor: '#1E1E1E',
-                    borderTopLeftRadius: 24,
-                    borderTopRightRadius: 24,
-                    height: '100%',
-                    paddingHorizontal: '4%',
-                  }}
-                >
                   <View style={{ marginTop: getResponsiveHeight(30) }}>
                     <Text style={{ fontFamily: "Poppins-SemiBold", fontSize: getResponsiveHeight(16), color: "#F1F1F1" }}>Organization Invite</Text>
                     <TextInput
