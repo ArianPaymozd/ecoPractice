@@ -95,37 +95,28 @@ const LoadingScreen = (props) => {
     }
   };
 
-  useEffect(() => {
-    // const query = new URLSearchParams(window.location.search);
-    // if (query.get('trial')) {
-    //   setPageState(6)
-    // }else if (!token) {
-    //   setTimeout(() => {
-    //     animate.start({ opacity: 0 });
-    //     //      props.fadeLoadingDiv();
-    //     setTimeout(() => {
-    //     if (query.get('trial')) {
-    //       setPageState(6)
-    //     }
-    //       setPageState(1);
-    //       //      props.setLoadingState(false);
-    //     }, 1100);
-    //   }, 3000);
-    // }
+  const handleOffline = async () => {
+    const offlineData = await AsyncStorage.getItem('offlineData');
+    for (let i = 300; i >= 0; i--) {
+      clearTimeout(i);
+    }
     if (isConnected) {
       setTimeout(() => {
         handleLoad();
       }, 500);
     } else {
-      setPageState(3)
+      setTimeout(() => {
+        if (offlineData !== null) {
+          setPageState(3)
+        } else {
+          setPageState(1)
+        }
+      }, 3100);
     }
+  }
 
-    // return () => {
-    //   setTimeout(() => {
-    //     // animate.start({ opacity: 0 });
-    //     //      props.fadeLoginDiv();
-    //   }, 500);
-    // };
+  useEffect(() => {
+    handleOffline()
   }, [isConnected]);
 
   return (

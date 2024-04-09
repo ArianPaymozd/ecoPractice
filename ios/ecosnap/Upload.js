@@ -457,7 +457,7 @@ const Upload = () => {
     new Promise((resolve) => {
       Alert.alert(
         'Were these pictures taken with a drone?',
-        'if not please use manual upload',
+        'If not, please use manual upload.',
         [
           {
             text: 'Yes',

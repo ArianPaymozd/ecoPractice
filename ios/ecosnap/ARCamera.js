@@ -397,12 +397,12 @@ export default ARCamera = (props) => {
               </MapView>
             </View> :
             <ViroARSceneNavigator
-            autofocus={true}
-            worldAlignment={'GravityAndHeading'}
-            initialScene={{
-              scene: Scene,
-            }}
-            style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0 }}
+              autofocus={true}
+              worldAlignment={'GravityAndHeading'}
+              initialScene={{
+                scene: Scene,
+              }}
+              style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0 }}
           />}
         </>
       : null

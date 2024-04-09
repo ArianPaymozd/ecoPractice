@@ -31,6 +31,7 @@ import { Input } from '@rneui/base';
 import * as Location from 'expo-location';
 import Config from '../Config';
 import SlideUp from '../SlideUp';
+import { VIRO_VERSION } from '@viro-community/react-viro';
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
@@ -588,21 +589,38 @@ const MapComponent = (props) => {
 
       {newLocation.length ?
         <View
-          style={{
-            ...gridArea(844, 9, [189, 2, 244, 7]),
-            ...styles.mapBubble,
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
+          style={[
+            {
+              ...gridArea(844, 9, [189, 2, 244, 7]),
+              ...styles.mapBubble,
+              justifyContent: 'center',
+              alignItems: 'center',
+            }, 
+            !projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit && {
+              ...gridArea(844, 9, [138, 2, 182, 7])
+            }
+        ]}
         >
-          {projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit && <Text style={{ fontSize: 12, fontFamily: 'Poppins-Italic', color: '#f1f1f1' }}>
-            (Optional: Drag and drop pin)
-          </Text>}
-          <Text style={{ fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>
-            {Math.abs(newLocation[1]).toFixed(4)}
-            {newLocation[1] >= 0 ? 'N' : 'S'} {Math.abs(newLocation[0]).toFixed(4)}
-            {newLocation[0] >= 0 ? 'E' : 'W'}
-          </Text>
+          {
+            projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit &&
+            <Text style={{ fontSize: 12, fontFamily: 'Poppins-Italic', color: '#f1f1f1' }}>
+              (Optional: Drag and drop pin)
+            </Text>
+          }
+          <View
+            style={{
+              flexDirection: 'row',
+            }}
+          >
+            <Text style={{ marginHorizontal: getResponsiveWidth(3), fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>
+              {Math.abs(newLocation[1]).toFixed(4)}
+              {newLocation[1] >= 0 ? 'N' : 'S'} 
+            </Text>
+            <Text style={{ marginHorizontal: getResponsiveWidth(3), fontSize: 14, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>
+              {Math.abs(newLocation[0]).toFixed(4)}
+              {newLocation[0] >= 0 ? 'E' : 'W'}
+            </Text>
+          </View>
         </View>
       : null}
 

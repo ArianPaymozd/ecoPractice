@@ -160,7 +160,7 @@ const SubProject = (props) => {
               <Text style={{ ...styles.projectClientText }}>{creator.length ? creator : "Name"}</Text>
             </View>
             <View style={{ marginTop: 4 }}>
-              <Text style={{ ...styles.projectNumberText }}>{date}</Text>
+              <Text style={{ ...styles.projectNumberText, fontFamily: date.length ? "Poppins-SemiBold" : "Poppins-Italic"}}>{date.length ? date : "No Photos Added"}</Text>
             </View>
           </View>
           {/* <View style={styles.assetButtonContainer}></View> */}
@@ -199,7 +199,7 @@ const SubProject = (props) => {
               <Text style={{ ...styles.projectClientText }}>Name</Text>
             </View>
             <View style={{ marginTop: 4 }}>
-              <Text style={{ ...styles.projectNumberText }}>{date}</Text>
+              <Text style={{ ...styles.projectNumberText, fontFamily: date.length ? "Poppins-SemiBold" : "Poppins-Italic"}}>{date.length ? date : "No Photos Added"}</Text>
             </View>
           </View>
           {/* <View style={styles.assetButtonContainer}></View> */}
