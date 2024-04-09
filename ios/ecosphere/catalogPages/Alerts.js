@@ -349,6 +349,7 @@ const Alerts = () => {
             {request.destination === "project" ? "Copy" : "Merge"} Request
           </Text>
           <Text
+            numberOfLines={1}
             style={{
               color: "#EDEDED",
               fontFamily: "Poppins-Regular",
@@ -382,7 +383,7 @@ const Alerts = () => {
         }
           <View
             style={{
-              height: getResponsiveHeight(144),
+              height: getResponsiveHeight(121),
               position: 'absolute',
               top: 0,
               right: getResponsiveWidth(16),
@@ -496,7 +497,7 @@ const Alerts = () => {
             style={{
               color: "#F1F1F1",
               fontFamily: "Poppins-SemiBold",
-              fontSize: getResponsiveHeight(22),
+              fontSize: getResponsiveHeight(20),
             }}
           >
             {selectedRequest && selectedRequest.destination === "project" ? "Copy" : "Merge"} Request
@@ -504,7 +505,7 @@ const Alerts = () => {
         </View>
         <Text 
           style={{ 
-            fontSize: getResponsiveHeight(13),
+            fontSize: getResponsiveHeight(14),
             fontFamily: "Poppins-SemiBold",
             color: "#F1F1F1",
             marginTop: getResponsiveHeight(37)
@@ -514,7 +515,7 @@ const Alerts = () => {
         </Text>
         <Text 
           style={{ 
-            fontSize: getResponsiveHeight(12),
+            fontSize: getResponsiveHeight(13),
             fontFamily: "Poppins-Regular",
             color: "#EDEDED",
             marginTop: getResponsiveHeight(4)
@@ -525,7 +526,7 @@ const Alerts = () => {
         {selectedRequest && selectedRequest.destination === "project" 
           ? <Text 
             style={{ 
-              fontSize: getResponsiveHeight(13),
+              fontSize: getResponsiveHeight(14),
               fontFamily: "Poppins-SemiBold",
               color: "#F1F1F1",
               marginTop: getResponsiveHeight(20)
@@ -635,7 +636,7 @@ const Alerts = () => {
         />
         <View 
           style={{
-            ...gridArea(844, 9, [298, 1, 525, 8]), 
+            ...gridArea(844, 9, [298, 1, 545, 8]), 
             backgroundColor: "#1E1E1E", 
             borderRadius: 7, 
             paddingHorizontal: getResponsiveWidth(16), 
@@ -649,13 +650,14 @@ const Alerts = () => {
               color: "#F1F1F1"
             }}
           >
-            Deny Requests
+            Deny Request
           </Text>
           <Text 
             style={{
               marginTop: getResponsiveHeight(16), 
-              fontSize: getResponsiveHeight(13), 
-              color: "#CCCCCC"
+              fontSize: getResponsiveHeight(13.5), 
+              color: "#CCCCCC",
+              fontFamily: 'Poppins-Regular'
             }}
           >
             Are you sure you want to deny <Text style={{fontFamily: "Poppins-SemiBold", color: "#F1F1F1"}}>{selectedRequest.user.name}’s</Text> request? Doing so will require a new request submittal for future merge attempts.
@@ -679,7 +681,7 @@ const Alerts = () => {
                       height: getResponsiveHeight(47),
                       width: getResponsiveWidth(155),
                       borderRadius: 29,
-                      borderWidth: 1,
+                      borderWidth: 1.5,
                       borderColor: "#5D5D5D",
                       justifyContent: 'center',
                       alignItems: 'center',
@@ -755,7 +757,7 @@ const Alerts = () => {
           </Text>
 
           <TouchableOpacity
-            onPress={() => setClearinng(true)}
+            onPress={() => {setClearinng(true); setShowMainNav(false)}}
           >
             <Text style={{fontSize: getResponsiveHeight(15), color: "#CF6679", fontFamily: "Poppins-SemiBold"}}>
               Clear All
@@ -814,7 +816,7 @@ const Alerts = () => {
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
-            marginTop: getResponsiveHeight(33)
+            marginTop: getResponsiveHeight(4)
           }}
         >
           <View/>
@@ -852,7 +854,7 @@ const Alerts = () => {
         />
         <View 
           style={{
-            ...gridArea(844, 9, [298, 1, 525, 8]), 
+            ...gridArea(844, 9, [298, 1, 545, 8]), 
             backgroundColor: "#1E1E1E", 
             borderRadius: 7, 
             paddingHorizontal: getResponsiveWidth(16), 
@@ -871,11 +873,12 @@ const Alerts = () => {
           <Text 
             style={{
               marginTop: getResponsiveHeight(16), 
-              fontSize: getResponsiveHeight(13), 
-              color: "#CCCCCC"
+              fontSize: getResponsiveHeight(13.5), 
+              color: "#CCCCCC", 
+              fontFamily: 'Poppins-Regular'
             }}
           >
-            Are you sure you want to withdraw your request? Doing so will require a new request submittal for future merge attempts.
+            Are you sure you want to withdraw your request? Doing so will require a new request submittal for future merge or copy attempts.
           </Text>
           <View
               style={{
@@ -898,7 +901,7 @@ const Alerts = () => {
                       height: getResponsiveHeight(47),
                       width: getResponsiveWidth(155),
                       borderRadius: 29,
-                      borderWidth: 1,
+                      borderWidth: 1.5,
                       borderColor: "#5D5D5D",
                       justifyContent: 'center',
                       alignItems: 'center',
@@ -949,7 +952,7 @@ const Alerts = () => {
         />
         <View 
           style={{
-            ...gridArea(844, 9, [298, 1, 525, 8]), 
+            ...gridArea(844, 9, [298, 1, 545, 8]), 
             backgroundColor: "#1E1E1E", 
             borderRadius: 7, 
             paddingHorizontal: getResponsiveWidth(16), 
@@ -968,11 +971,12 @@ const Alerts = () => {
           <Text 
             style={{
               marginTop: getResponsiveHeight(16), 
-              fontSize: getResponsiveHeight(13), 
-              color: "#CCCCCC"
+              fontSize: getResponsiveHeight(13.5), 
+              color: "#CCCCCC",
+              fontFamily: 'Poppins-Regular'
             }}
           >
-            Are you sure you want to clear all current merge requests? Doing so will require new requests for future merge attempts.
+            Are you sure you want to clear all current merge requests? Doing so will require new requests for future merge or copy attempts.
           </Text>
           <View
               style={{

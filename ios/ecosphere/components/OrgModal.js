@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     popupHeaderText: {
       color: '#F1F1F1',
       fontFamily: 'Poppins-SemiBold',
-      fontSize: getResponsiveHeight(16),
+      fontSize: getResponsiveHeight(17),
     },
     buttonText: {
       fontSize: getResponsiveHeight(14),
@@ -744,27 +744,27 @@ const styles = StyleSheet.create({
                 <SlideUp toggler={setShowMemberControl} zIndex={999999999999} padding={true}>
                   <View
                     style={{
-                      marginTop: 28,
+                      marginTop: getResponsiveHeight(28),
                       borderBottomWidth: 1,
                       borderBottomColor: 'rgba(204,204,204,0.6)',
-                      paddingBottom: 16,
+                      paddingBottom: getResponsiveHeight(16),
                     }}
                   >
                     <View style={{flexDirection: 'row', alignItems: 'center'}}>
                       {showRoleControl && <TouchableOpacity onPress={() => setShowRoleControl(false)}><EcoBack height={getResponsiveHeight(14)}/></TouchableOpacity>}
                       <Text
                         numberOfLines={1}
-                        style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: 358, marginLeft: showRoleControl ? 12 : 0 }}
+                        style={{ fontSize: getResponsiveHeight(16), fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: 358, marginLeft: showRoleControl ? getResponsiveHeight(12) : 0 }}
                       >
                         {selectedMember.name}
                       </Text>
                     </View>
-                    <View style={{marginTop: 8, flexDirection: 'row', alignItems: 'center'}}>
-                      {showRoleControl && <View style={{width: 25}}></View>}
+                    <View style={{marginTop: getResponsiveHeight(8), flexDirection: 'row', alignItems: 'center'}}>
+                      {showRoleControl && <View style={{width: getResponsiveWidth(25)}}></View>}
                       <Text
                         numberOfLines={1}
                         style={{
-                          fontSize: 13,
+                          fontSize: getResponsiveHeight(13),
                           fontFamily: 'Poppins-Medium',
                           color: '#cccccc',
                           maxWidth: 358,
@@ -775,7 +775,7 @@ const styles = StyleSheet.create({
                     </View>
                   </View>
                   {showRoleControl ? <><Pressable
-                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center', justifyContent: 'space-between' }}
+                    style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center', justifyContent: 'space-between' }}
                     onPress={() => handleUpdateRole(1)}
                   >
                     <View>
@@ -789,7 +789,7 @@ const styles = StyleSheet.create({
                     {selectedMember.role === 1 && <EcoBlueCheck height={getResponsiveHeight(12)} width={getResponsiveWidth(17)} />}
                   </Pressable>
                   <Pressable
-                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center', justifyContent: 'space-between' }}
+                    style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center', justifyContent: 'space-between' }}
                     onPress={() => handleUpdateRole(2)}
                   >
                     <View>
@@ -802,24 +802,24 @@ const styles = StyleSheet.create({
                     </View>
                     {selectedMember.role === 2 && <EcoBlueCheck height={getResponsiveHeight(12)} width={getResponsiveWidth(17)} />}
                   </Pressable></> : <><Pressable
-                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                    style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                     onPress={() => setShowRoleControl(true)}
                   >
-                    <View style={{ width: 40 }}>
+                    <View style={{ width: getResponsiveWidth(40) }}>
                       <EcoManage />
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Manage Role</Text>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}>Manage Role</Text>
                   </Pressable>
                   <Pressable
-                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                    style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                     onPress={() => {
                       setKicking(true);
                     }}
                   >
-                    <View style={{ width: 40 }}>
+                    <View style={{ width: getResponsiveWidth(40) }}>
                       <EcoKick />
                     </View>
-                    <Text style={{ color: '#CF6679', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Kick</Text>
+                    <Text style={{ color: '#CF6679', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}>Kick</Text>
                   </Pressable></>}
                   <View style={{height: getResponsiveHeight(56)}} />
                 </SlideUp>
@@ -839,13 +839,13 @@ const styles = StyleSheet.create({
               style={{
                 backgroundColor: '#1e1e1e',
                 borderRadius: 7,
-                paddingHorizontal: 16,
-                paddingVertical: 24,
+                paddingHorizontal: getResponsiveWidth(16),
+                paddingVertical: getResponsiveHeight(24),
               }}
             >
               <View>
                 <Text style={{ ...styles.popupHeaderText }}>Kick {selectedMember.name}?</Text>
-                <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+                <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight((16 / 844) * deviceHeight) }}>
                   Are you sure you want to kick <Text style={{fontFamily: 'Poppins-SemiBold'}}>{selectedMember.name}</Text> from <Text style={{fontFamily: 'Poppins-SemiBold'}}>{getOrgAtribute('orgName')}</Text>? Doing so will remove them 
                   the organization and deny them access to projects and assets within <Text style={{fontFamily: 'Poppins-SemiBold'}}>{getOrgAtribute('orgName')}</Text>.
                 </Text>
@@ -855,7 +855,7 @@ const styles = StyleSheet.create({
                   width: '100%',
                   flexDirection: 'row',
                   justifyContent: 'space-between',
-                  marginTop: (52 / 844) * deviceHeight,
+                  marginTop: getResponsiveHeight(52),
                 }}
               >
                 <TouchableOpacity
@@ -863,8 +863,8 @@ const styles = StyleSheet.create({
                     setKicking(false);
                   }}
                   style={{
-                    height: 47,
-                    width: (deviceWidth * 0.92 - 48) / 2,
+                    height: getResponsiveHeight(47),
+                    width: getResponsiveWidth(155),
                     borderRadius: 29,
                     backgroundColor: '#3F3F3F',
                     justifyContent: 'center',
@@ -884,8 +884,8 @@ const styles = StyleSheet.create({
                     handleKick();
                   }}
                   style={{
-                    height: 47,
-                    width: (deviceWidth * 0.92 - 48) / 2,
+                    height: getResponsiveHeight(47),
+                    width: getResponsiveWidth(155),
                     borderRadius: 29,
                     backgroundColor: '#CF6679',
                     justifyContent: 'center',
@@ -933,17 +933,27 @@ const styles = StyleSheet.create({
             <>
               {inviting ?
                 <>
-                  <View style={{ marginTop: 30 }}>
-                    <Text style={{ ...styles.popupHeaderText }}>Organization Invite</Text>
+                <View
+                  style={{
+                    backgroundColor: '#1E1E1E',
+                    borderTopLeftRadius: 24,
+                    borderTopRightRadius: 24,
+                    height: '100%',
+                    paddingHorizontal: '4%',
+                  }}
+                >
+                  <View style={{ marginTop: getResponsiveHeight(30) }}>
+                    <Text style={{ fontFamily: "Poppins-SemiBold", fontSize: getResponsiveHeight(16), color: "#F1F1F1" }}>Organization Invite</Text>
                     <TextInput
                       style={{
-                        color: 'white',
+                        color: '#f1f1f1',
                         borderWidth: 1,
                         borderColor: 'rgba(204, 204, 204, 0.6)',
                         borderRadius: 9,
-                        padding: '5%',
-                        marginTop: 32,
-                        height: 51,
+                        paddingHorizontal: getResponsiveWidth(23),
+                        paddingVertical: getResponsiveHeight(15),
+                        marginTop: getResponsiveHeight(32),
+                        height: getResponsiveHeight(51),
                         ...styles.inputText,
                       }}
                       value={inviteRecipient}
@@ -954,12 +964,12 @@ const styles = StyleSheet.create({
                     />
                   </View>
                   {orgInviteErrMsg.length ?
-                    <View style={{alignItems: 'center', flexDirection: 'row', marginTop: 8}}>
+                    <View style={{alignItems: 'center', flexDirection: 'row', marginTop: getResponsiveHeight(8)}}>
                       <EcoError />
-                      <Text style={{fontSize: 12, fontFamily: 'Poppins-SemiBold', color: '#cf6679', marginLeft: 8}}>{orgInviteErrMsg}</Text>
+                      <Text style={{fontSize: getResponsiveHeight(12), fontFamily: 'Poppins-SemiBold', color: '#cf6679', marginLeft: getResponsiveWidth(8)}}>{orgInviteErrMsg}</Text>
                     </View>
                   : null}
-                  <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between', marginTop: 48, marginBottom: getResponsiveHeight(36) }}>
+                  <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(56) }}>
                     <TouchableOpacity
                       onPress={() => {
                         setInviting(false);
@@ -967,8 +977,8 @@ const styles = StyleSheet.create({
                         setOrgInviteErrMsg('');
                       }}
                       style={{
-                        height: 52,
-                        width: (deviceWidth - 48) / 2,
+                        height: getResponsiveHeight(52),
+                        width: getResponsiveWidth(171),
                         borderRadius: 29,
                         backgroundColor: '#3F3F3F',
                         justifyContent: 'center',
@@ -987,8 +997,8 @@ const styles = StyleSheet.create({
                       onPress={() => handleInvite()}
                       disabled={!inviteRecipient.length}
                       style={{
-                        height: 52,
-                        width: (deviceWidth - 48) / 2,
+                        height: getResponsiveHeight(52),
+                        width: getResponsiveWidth(171),
                         borderRadius: 29,
                         backgroundColor: inviteRecipient.length ? '#76B1CC' : '#3F3F3F',
                         justifyContent: 'center',
@@ -1010,48 +1020,48 @@ const styles = StyleSheet.create({
               <>
                   <View
                     style={{
-                      marginTop: 28,
+                      marginTop: getResponsiveHeight(28),
                       borderBottomWidth: 1,
                       borderBottomColor: 'rgba(204,204,204,0.6)',
-                      paddingBottom: 16,
+                      paddingBottom: getResponsiveHeight(16),
                     }}
                   >
                     <Text
                       numberOfLines={1}
-                      style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', maxWidth: 358 }}
+                      style={{ fontSize: getResponsiveHeight(16), fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', maxWidth: getResponsiveWidth(358) }}
                     >
                       {getOrgAtribute("orgName")}
                     </Text>
                     <Text
                       numberOfLines={1}
                       style={{
-                        fontSize: 13,
+                        fontSize: getResponsiveHeight(13),
                         fontFamily: 'Poppins-Medium',
                         color: '#cccccc',
-                        marginTop: 8,
-                        maxWidth: 358,
+                        marginTop: getResponsiveHeight(8),
+                        maxWidth: getResponsiveWidth(358),
                       }}
                     >
                       Owner: <Text style={{color: '#f1f1f1'}}>{users.length ? users.filter((user) => user.email === getOrgAtribute('owner'))[0].name : null}</Text>
                     </Text>
                   </View>
                   {getOrgAtribute('userList').find(i => i.email === userEmail).role < 2 && <Pressable
-                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center'}}
+                    style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}
                     onPress={() => setInviting(true)}
                   >
-                    <View style={{ width: 40 }}>
+                    <View style={{ width: getResponsiveWidth(40) }}>
                       <EcoInvite />
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: 15 }}>Invite</Text>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}>Invite</Text>
                   </Pressable>}
                   <Pressable
-                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
+                    style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                     onPress={() => setShowMembers(true)}
                   >
-                    <View style={{ width: 40 }}>
+                    <View style={{ width: getResponsiveWidth(40) }}>
                       <EcoMembersList />
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: 15 }}>Members List</Text>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}>Members List</Text>
                   </Pressable>
                   {/* {userEmail == getOrgAtribute('owner') && <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
@@ -1067,15 +1077,15 @@ const styles = StyleSheet.create({
                     </Text>
                   </Pressable>} */}
                   <Pressable
-                    style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28}}
+                    style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28)}}
                     onPress={() => {
                       setLeaving(true);
                     }}
                   >
-                    <View style={{ width: 40 }}>
+                    <View style={{ width: getResponsiveWidth(40) }}>
                       <EcoLeaveOrg />
                     </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: 15 }}>Leave Organization</Text>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}>Leave Organization</Text>
                   </Pressable>
                   {/* <Pressable
                     style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
@@ -1116,13 +1126,13 @@ const styles = StyleSheet.create({
             style={{
               backgroundColor: '#1e1e1e',
               borderRadius: 7,
-              paddingHorizontal: 16,
-              paddingVertical: 24,
+              paddingHorizontal: getResponsiveWidth(16),
+              paddingVertical: getResponsiveHeight(24),
             }}
           >
             <View>
               <Text style={{ ...styles.popupHeaderText }}>Leave Organization</Text>
-              <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+              <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
                 Are you sure you want to leave your organization? You will need to be invited to regain access to your
                 organization’s contents.
               </Text>
@@ -1132,7 +1142,7 @@ const styles = StyleSheet.create({
                 width: '100%',
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                marginTop: (52 / 844) * deviceHeight,
+                marginTop: getResponsiveHeight(52),
               }}
             >
               <TouchableOpacity
@@ -1140,8 +1150,8 @@ const styles = StyleSheet.create({
                   setLeaving(false);
                 }}
                 style={{
-                  height: 47,
-                  width: (deviceWidth * 0.92 - 48) / 2,
+                  height: getResponsiveHeight(47),
+                  width: getResponsiveWidth(155),
                   borderRadius: 29,
                   backgroundColor: '#3F3F3F',
                   justifyContent: 'center',
@@ -1161,8 +1171,8 @@ const styles = StyleSheet.create({
                   handleLeave();
                 }}
                 style={{
-                  height: 47,
-                  width: (deviceWidth * 0.92 - 48) / 2,
+                  height: getResponsiveHeight(47),
+                  width: getResponsiveWidth(155),
                   borderRadius: 29,
                   backgroundColor: '#CF6679',
                   justifyContent: 'center',
@@ -1195,19 +1205,19 @@ const styles = StyleSheet.create({
             style={{
               backgroundColor: '#1E1E1E',
               borderRadius: 7,
-              paddingVertical: 24,
-              paddingHorizontal: 16,
+              paddingVertical: getResponsiveHeight(24),
+              paddingHorizontal: getResponsiveWidth(16),
             }}
           >
             <Text style={{ ...styles.popupHeaderText }}>Transfer Request</Text>
-            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+            <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
               Requesting a transfer will notify the current organization owner of your request to take ownership of
               ecoAnalytics.
             </Text>
-            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+            <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
               Organization owners will have 1 week to respond to your request before it is automatically accepted.
             </Text>
-            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+            <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
               While a request is active, no other administrators can send a transfer request for ecoAnalytics.
             </Text>
             <View
@@ -1215,7 +1225,7 @@ const styles = StyleSheet.create({
                 width: '100%',
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                marginTop: (52 / 844) * deviceHeight,
+                marginTop: getResponsiveHeight(52),
               }}
             >
               <TouchableOpacity
@@ -1223,8 +1233,8 @@ const styles = StyleSheet.create({
                   setTransfering(false);
                 }}
                 style={{
-                  height: 47,
-                  width: (deviceWidth * 0.92 - 48) / 2,
+                  height: getResponsiveHeight(47),
+                  width: getResponsiveWidth(155),
                   borderRadius: 29,
                   backgroundColor: '#3F3F3F',
                   justifyContent: 'center',
@@ -1245,8 +1255,8 @@ const styles = StyleSheet.create({
                   setShowMainNav(true);
                 }}
                 style={{
-                  height: 47,
-                  width: (deviceWidth * 0.92 - 48) / 2,
+                  height: getResponsiveHeight(47),
+                  width: getResponsiveWidth(155),
                   borderRadius: 29,
                   backgroundColor: '#76B1CC',
                   justifyContent: 'center',
@@ -1266,9 +1276,9 @@ const styles = StyleSheet.create({
         </View>
         : null}
         {deleting ? 
-            <View style={{...gridArea(844, 9, [300, 1, 650, 8]), ...styles.popup, paddingHorizontal: 16, paddingVertical: 24 }}>
+            <View style={{...gridArea(844, 9, [300, 1, 650, 8]), ...styles.popup, paddingHorizontal: getResponsiveWidth(16), paddingVertical: getResponsiveHeight(24) }}>
               <Text style={{ ...styles.popupHeader, fontFamily: 'Poppins-Bold' }}>DELETE ACCOUNT?</Text>
-              <View style={{ ...styles.redPopup, marginTop: 20 }}>
+              <View style={{ ...styles.redPopup, marginTop: getResponsiveHeight(20) }}>
                 <Text style={{ ...styles.normalText, fontFamily: 'Poppins-SemiBold' }}>
                   Are you sure you want to delete your account?{'\n\n'}This action is irreversible and will permanently
                   remove your account.{'\n\n'}Once deleted, you will no longer be able to access your account or its
@@ -1277,7 +1287,7 @@ const styles = StyleSheet.create({
               </View>
               {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setPassword("")}} />
                             <Button title="Delete" onPress={() => handleDeleteUser()} /> */}
-              <View style={{ marginTop: 32, flexDirection: 'row', justifyContent: 'space-between' }}>
+              <View style={{ marginTop: getResponsiveHeight(32), flexDirection: 'row', justifyContent: 'space-between' }}>
                 <TouchableOpacity
                   style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions }}
                   onPress={() => {

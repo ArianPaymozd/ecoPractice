@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     paddingBottom: getResponsiveHeight(15),
     paddingTop: getResponsiveHeight(15),
     paddingLeft: getResponsiveWidth(24),
-    borderWidth: 1,
+    borderWidth: 1.15,
   },
   slideUp: {
     backgroundColor: '#1e1e1e',
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   },
   header: {
     color: '#f1f1f1',
-    fontSize: getResponsiveHeight(20),
+    fontSize: getResponsiveHeight(19.5),
     fontFamily: 'Poppins-SemiBold',
   },
   backButton: {
@@ -752,17 +752,62 @@ const styles = StyleSheet.create({
           </View>
         </View>
         {(showAddAssetState === '') & creatingFolder ?
-          <SlideUp toggler={closePage} padding={true}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-              <TouchableOpacity
-                onPress={() => {
-                  closePage();
-                }}
-              >
-                <EcoCloseX />
-              </TouchableOpacity>
-              <View style={{ marginLeft: getResponsiveWidth(20) }}>
-                <Text style={{ ...styles.header }}>New Folder</Text>
+          <View style={{ ...gridArea(844, 9, [521, 0, 844, 9]), ...styles.slideUp }}>
+            <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
+                <TouchableOpacity
+                  onPress={() => {
+                    closePage();
+                  }}
+                >
+                  <EcoCloseX />
+                </TouchableOpacity>
+                <View style={{ marginLeft: getResponsiveWidth(20) }}>
+                  <Text style={{ ...styles.header }}>New Folder</Text>
+                </View>
+              </View>
+              <View style={{ marginTop: getResponsiveHeight(36) }}>
+                <Text style={{ ...styles.inputText }}>Folder Name *</Text>
+                <View style={{ marginTop: getResponsiveHeight(12) }}>
+                  <TextInput
+                    placeholder='Folder Name'
+                    style={{
+                      ...styles.inputBox,
+                      ...styles.inputText,
+                      borderColor: folderError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
+                    }}
+                    value={newFolder}
+                    onChangeText={setNewFolder}
+                    placeholderTextColor={styles.placeholderInputText.color}
+                    placeholderStyle={styles.placeholderInputText.fontFamily}
+                  />
+                </View>
+                <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16), flexWrap: 'wrap' }}>
+                  {folderError.length ?
+                    <>
+                      <EcoWarning />
+                      <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>{folderError}</Text>
+                    </>
+                  : null}
+                </View>
+              </View>
+
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(44) }}>
+                <TouchableOpacity
+                  style={{ ...styles.backButton, ...buttonDimentions }}
+                  onPress={() => {
+                    setCreatingFolder(false);
+                    setFolderError('');
+                  }}
+                >
+                  <Text style={{ ...styles.buttonText }}>Back</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={{ ...styles.createButton, ...buttonDimentions }}
+                  onPress={() => handleCreateFolder()}
+                >
+                  <Text style={{ ...styles.buttonText }}>Create Folder</Text>
+                </TouchableOpacity>
               </View>
             </View>
               <Text style={{ ...styles.inputText, marginTop: getResponsiveHeight(36) }}>Folder Name *</Text>
@@ -832,7 +877,7 @@ const styles = StyleSheet.create({
                     style={{
                       ...styles.inputBox,
                       ...styles.inputText,
-                      borderColor: newProjNameError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                      borderColor: newProjNameError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
                     }}
                     value={newName}
                     onChangeText={setNewName}
@@ -857,7 +902,7 @@ const styles = StyleSheet.create({
                     style={{
                       ...styles.inputBox,
                       ...styles.inputText,
-                      borderColor: newClientError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                      borderColor: newClientError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
                     }}
                     value={newClient}
                     onChangeText={setNewClient}
@@ -883,7 +928,7 @@ const styles = StyleSheet.create({
                     style={{
                       ...styles.inputBox,
                       ...styles.inputText,
-                      borderColor: newProjNumError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                      borderColor: newProjNumError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
                     }}
                     value={newNumber}
                     onChangeText={setNewNumber}
@@ -911,6 +956,7 @@ const styles = StyleSheet.create({
                       flexDirection: 'row',
                       alignItems: 'center',
                       justifyContent: 'space-between',
+                      borderColor: 'rgba(204, 204, 204, 0.45)',
                     }}
                     onPress={() => setChooseFolderDropdown(true)}
                   >

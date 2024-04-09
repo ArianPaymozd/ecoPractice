@@ -32,7 +32,7 @@ const AddProjAssets = (props) => {
     const styles = StyleSheet.create({
       header: {
         color: '#f1f1f1',
-        fontSize: getResponsiveHeight(20),
+        fontSize: getResponsiveHeight(18),
         fontFamily: 'Poppins-SemiBold',
       },
       backButton: {
