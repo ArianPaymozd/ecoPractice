@@ -524,7 +524,7 @@ const Modal = ({ app = 'ecosphere' }) => {
         <View
           style={{
             // ...gridArea(844, 9, [299, 1, 546, 8]),
-            ...gridArea(844, 9, [0, 1, 844, 8]),
+            ...gridArea(844, 9, [0, 0, 844, 9]),
             zIndex: 999999999999999,
             alignItems:'center', 
             justifyContent: 'center'
@@ -544,7 +544,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                 onPress={() => setDeleting(false)}
                 style={{
                   ...styles.modalButton,
-                  width: deviceWidth / 2 - 42,
+                  width: getResponsiveWidth(155),
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
@@ -559,7 +559,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                   ...styles.modalButton,
                   backgroundColor: '#cf6679',
                   flexDirection: 'row',
-                  width: deviceWidth / 2 - 42,
+                  width: getResponsiveWidth(155),
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}

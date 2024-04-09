@@ -30,6 +30,7 @@ import EcoSnapEmptyPic from './assets/icons/EcoSnapEmptyPic.svg';
 import { Input } from '@rneui/base';
 import * as Location from 'expo-location';
 import Config from '../Config';
+import SlideUp from '../SlideUp';
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
@@ -45,7 +46,7 @@ const MapComponent = (props) => {
     setUploadProjectID,
     setShowMainNav,
   } = useGlobalState();
-  const { deviceHeight, deviceWidth, setStationID, keyboardVisible, getResponsiveWidth, projects, userEmail, projectID } = useUniversalState();
+  const { deviceHeight, deviceWidth, setStationID, keyboardVisible, getResponsiveWidth, getResponsiveHeight, projects, userEmail, projectID, setPopupMsgState, setClearPopupState } = useUniversalState();
   const [initialLocation, setInitialLocation] = useState([]);
   const [showFavorites, setShowFavorites] = useState(false);
   const [newLocation, setNewLocation] = useState([]);
@@ -141,7 +142,7 @@ const MapComponent = (props) => {
 
   const relocateStation = async (stationID) => {
     const coords = stationData.filter((station) => stationID === station.stationID)[0].coordinates;
-    await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
+    const data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -152,8 +153,15 @@ const MapComponent = (props) => {
         stationID: stationID,
       }),
     });
-    setMoved(false);
-    await getStations(false, stationID);
+    if (data.ok) {
+      setPopupMsgState({ message: `Success: Station relocated`, success: true });
+      setClearPopupState(true);
+      setMoved(false);
+      await getStations(false, stationID);
+    } else {
+      setPopupMsgState({ message: `Station relocation failed. Please try again`, success: false });
+      setClearPopupState(true);
+    }
   };
   return (
     <>
@@ -599,9 +607,8 @@ const MapComponent = (props) => {
       : null}
 
       {showSelectionPopUp ?
-        <View style={{ ...gridArea(844, 9, [344, 0, 844, 9]), ...styles.popup }}>
-          <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), paddingTop: 28 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <SlideUp toggler={setShowSelectionPopUp} padding={true}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28)}}>
               <TouchableOpacity
                 style={{ width: 27 }}
                 onPress={() => {
@@ -624,7 +631,7 @@ const MapComponent = (props) => {
                 marginTop: 20,
               }}
             ></View>
-            <ScrollView>
+            <ScrollView style={{ height: getResponsiveHeight(128), marginBottom: getResponsiveHeight(24)}}>
               <Pressable>
                 {unplaced.map((station, idx) => {
                   return (
@@ -680,8 +687,7 @@ const MapComponent = (props) => {
                 })}
               </Pressable>
             </ScrollView>
-          </View>
-        </View>
+          </SlideUp>
       : null}
 
     {deselecting && (

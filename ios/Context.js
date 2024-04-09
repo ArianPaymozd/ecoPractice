@@ -172,7 +172,7 @@ export function ContextProvider({ children }) {
                 'Content-Type': 'application/json',
                 Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
               },
-              body: JSON.stringify({ ...image, projectID: await AsyncStorage.getItem('projectID') }),
+              body: JSON.stringify({ ...image, projectID: passedProjectID }),
             });
           }
         }
@@ -183,7 +183,7 @@ export function ContextProvider({ children }) {
             Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
           },
           body: JSON.stringify({
-            projectID: await AsyncStorage.getItem('projectID'),
+            projectID: passedProjectID,
           }),
         });
         stationsJson = await data.json();

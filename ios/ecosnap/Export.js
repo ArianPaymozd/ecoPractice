@@ -34,10 +34,11 @@ import EcoExportDelete from './assets/icons/EcoExportDelete.svg';
 import Pdf from 'react-native-pdf';
 import { LinearGradient } from 'expo-linear-gradient';
 import ImageLoader from '../ImageLoader';
+import SlideUp from '../SlideUp';
 
 const Export = () => {
   const { images, stationData, setShowMainNav, setLeaving } = useGlobalState();
-  const { deviceHeight, deviceWidth, stationID, projectName, logo, projectClient, getPixelsFromRow, getRowFromPixels, getResponsiveWidth } =
+  const { deviceHeight, deviceWidth, stationID, projectName, logo, projectClient, getPixelsFromRow, getRowFromPixels, getResponsiveWidth, getResponsiveHeight, setBuffering } =
     useUniversalState();
   const [exports, setExports] = useState([]);
   const [pdfUri, setPdfUri] = useState('');
@@ -805,8 +806,14 @@ const Export = () => {
       setShowMainNav(true);
     };
     return (
-      <View style={{ ...gridArea(844, 9, filterSize), backgroundColor: 'rgba(0,0,0,0.83)', ...styles.popup, paddingHorizontal: "4%" }}>
-        <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: 28 }}>
+      <SlideUp 
+        toggler={() => {
+          restoreFilters();
+          setShowFilter(false);
+          setShowMainNav(true);
+        }}
+      >
+        <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: getResponsiveHeight(28), paddingHorizontal: getResponsiveWidth(16) }}>
           <TouchableOpacity
             onPress={() => {
               restoreFilters();
@@ -822,7 +829,7 @@ const Export = () => {
         <View style={{ ...styles.line, paddingBottom: 20 }}></View>
 
         {filterState === 'date' ?
-          <View style={{ paddingVertical: 20, borderBottomWidth: 1, borderBottomColor: '#5a5a5a' }}>
+          <View style={{ paddingVertical: 20, borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingHorizontal: getResponsiveWidth(16) }}>
             <TouchableOpacity
               onPress={() => openDate()}
               style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
@@ -854,7 +861,7 @@ const Export = () => {
         : <View>
             <TouchableOpacity
               onPress={() => openDate()}
-              style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20 }}
+              style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20, paddingHorizontal: getResponsiveWidth(16) }}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Date</Text>
@@ -896,7 +903,7 @@ const Export = () => {
         : null} */}
 
         {filterState === 'dir' ?
-          <View style={{ paddingVertical: 20, borderBottomWidth: 1, borderBottomColor: '#5a5a5a' }}>
+          <View style={{ paddingVertical: 20, borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingHorizontal: getResponsiveWidth(16) }}>
             <TouchableOpacity
               onPress={() => openDir()}
               style={{
@@ -950,7 +957,7 @@ const Export = () => {
         : <View>
             <TouchableOpacity
               onPress={() => openDir()}
-              style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20 }}
+              style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20, paddingHorizontal: getResponsiveWidth(16) }}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Direction</Text>
@@ -993,7 +1000,7 @@ const Export = () => {
         : null} */}
 
         {filterState === 'station' ?
-          <View>
+          <View style={{paddingHorizontal: getResponsiveWidth(16)}}>
             <View>
               <TouchableOpacity onPress={() => openStation()} style={{ paddingVertical: 20 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -1093,7 +1100,7 @@ const Export = () => {
             </ScrollView>
           </View>
         : <View>
-            <TouchableOpacity onPress={() => openStation()} style={{ paddingVertical: 20 }}>
+            <TouchableOpacity onPress={() => openStation()} style={{ paddingVertical: 20, paddingHorizontal: getResponsiveWidth(16) }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Photo Station(s)</Text>
                 <EcoDownArrow />
@@ -1170,7 +1177,7 @@ const Export = () => {
             </View>
           </ScrollView>
         : null} */}
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 44 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 44, paddingHorizontal: getResponsiveWidth(16) }}>
           <TouchableOpacity
             onPress={() => clearFilters()}
             style={{
@@ -1201,7 +1208,7 @@ const Export = () => {
           {/* <Button title='Clear' onPress={() => clearFilters()} />
           <Button title='Apply' onPress={() => applyFilters()} /> */}
         </View>
-      </View>
+      </SlideUp>
     );
   };
 
@@ -1233,9 +1240,11 @@ const Export = () => {
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <TouchableOpacity
                     onPress={async () => {
+                      setBuffering(true)
                       setExportState(true);
                       await print(true);
                       setShowMainNav(false);
+                      setBuffering(false)
                     }}
                     style={{ marginRight: 20 }}
                   >
@@ -1431,14 +1440,15 @@ const Export = () => {
       }
       {showExportPopup && (
         <>
-          <Pressable
-            onPress={() => {
-              setShowExportPopup(false);
-              setShowMainNav(true);
-            }}
-            style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.9)', zIndex: 8 }}
-          ></Pressable>
-          <View
+        <SlideUp 
+          toggler={() => {
+            setShowExportPopup(false);
+            setShowMainNav(true);
+          }}
+          padding={true}
+          zIndex={10}
+        >
+          {/* <View
             style={{
               position: 'absolute',
               left: 0,
@@ -1453,7 +1463,7 @@ const Export = () => {
               zIndex: 10,
               paddingHorizontal: '4%',
             }}
-          >
+          > */}
             <View style={{ 
               flexDirection: 'row', 
               alignItems: 'center', 
@@ -1483,7 +1493,9 @@ const Export = () => {
                 <Text style={{fontSize: 14, fontFamily: 'Poppins-Italic', color: '#cccccc'}}>No photos selected for export</Text>
               </View> : null}
 
-            <ScrollView>
+            <ScrollView style={{
+              height: exports.length > 4 ? ((getResponsiveHeight(84) + 40) * 4) + getResponsiveHeight(98) : ((getResponsiveHeight(84) + 40) * exports.length) + getResponsiveHeight(98)
+            }}>
               <Pressable>
                 {exports.map((item, idx) => {
                   return filteredImages.filter(i => i.archived === undefined || !i.archived).map((image, imgIDX) => {
@@ -1494,7 +1506,7 @@ const Export = () => {
                           style={{  paddingVertical: 20, flexDirection: 'row' }}
                         >
                           <Image
-                            style={{ height: deviceHeight * .1, width: deviceWidth * .44, borderRadius: 7, marginRight: deviceWidth * .04}}
+                            style={{ height: getResponsiveHeight(84), width: deviceWidth * .44, borderRadius: 7, marginRight: deviceWidth * .04}}
                             source={{ uri: image.image }}
                           />
                           <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', flexDirection: 'column', width: deviceWidth * .38 }}>
@@ -1518,57 +1530,58 @@ const Export = () => {
                       );
                   });
                 })}
-                <View style={{height: getPixelsFromRow(108)}}>
+                <View style={{height: getResponsiveHeight(98)}}>
 
                 </View>
               </Pressable>
             </ScrollView>
-          </View>
+            <LinearGradient
+              start={[0, 0]}
+              end={[0, 1]}
+              colors={['transparent', '#222222']}
+              style={{ position: "absolute", bottom: 0, left: getResponsiveWidth(16), width: "100%", height: getResponsiveHeight(96), flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}
+            >
+              <TouchableOpacity
+                onPress={() => {
+                  setShowExportPopup(false);
+                  setExports([]);
+                  setShowMainNav(true);
+                }}
+                style={{
+                  ...styles.grayButton,
+                  width: deviceWidth / 2 - 24,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text style={{ ...styles.buttonText }}>Clear All</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={async () => {
+                  setBuffering(true);
+                  await print(exportState);
+                  setShowExportPopup(false);
+                  setBuffering(false);
+                }}
+                disabled={!exports.length}
+                style={[
+                  !exports.length ? styles.grayButton : styles.blueButton,
+                  {
+                  width: deviceWidth / 2 - 24,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }
+              ]
+              }
+              >
+                <Text style={[ 
+                  !exports.length ? styles.disabledText : styles.buttonText,
+                ]}>Export</Text>
+              </TouchableOpacity>
+            </LinearGradient>
+          </SlideUp>
         </>
       )}
-      {showExportPopup && 
-        <LinearGradient
-          start={[0, 0]}
-          end={[0, 1]}
-          colors={['transparent', '#222222']}
-          style={{ ...gridArea(844, 9, [736, 0, 844, 9]), zIndex: 11, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: '4%'}}
-        >
-          <TouchableOpacity
-            onPress={() => {
-              setShowExportPopup(false);
-              setExports([]);
-              setShowMainNav(true);
-            }}
-            style={{
-              ...styles.grayButton,
-              width: deviceWidth / 2 - 24,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <Text style={{ ...styles.buttonText }}>Clear All</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={async () => {
-              await print(exportState);
-              setShowExportPopup(false);
-            }}
-            disabled={!exports.length}
-            style={[
-              !exports.length ? styles.grayButton : styles.blueButton,
-              {
-              width: deviceWidth / 2 - 24,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }
-          ]
-          }
-          >
-            <Text style={[ 
-              !exports.length ? styles.disabledText : styles.buttonText,
-            ]}>Export</Text>
-          </TouchableOpacity>
-        </LinearGradient>}
 
       <View style={{ opacity: 0 }}>
         <MapView mapType='satellite' ref={(ref) => (mapRef.current = ref)}>

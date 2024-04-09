@@ -40,6 +40,7 @@ import EcoSnapDropDownArrow from '../../ecosnap/assets/icons/EcoSnapDropDownArro
 
 import Picker from '../../Picker';
 import Config from '../../Config';
+import SlideUp from '../../SlideUp';
 
 const Settings = () => {
   const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
@@ -659,8 +660,13 @@ const Settings = () => {
     switch (selectedSetting) {
       case 'profile':
         return (
-          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), ...styles.slideUp, marginTop: 56 }}>
-            <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+          <SlideUp 
+            toggler={() => {
+              setSelectedSetting('');
+              setNewLogo(null)}
+            }
+            padding={true}
+          >
               <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
                 <View style={{ width: 29 }}>
                   <TouchableOpacity
@@ -682,7 +688,6 @@ const Settings = () => {
                     justifyContent: 'center',
                     width: 140,
                     height: 140,
-                    postion: 'relative',
                     marginTop: 40,
                   }}
                 >
@@ -778,9 +783,7 @@ const Settings = () => {
                   </View>
                 : null}
 
-            </View>
-            <View style={{ ...gridArea(844, 9, [700, 1, 844, 8]) }}>
-              <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+              <View style={{ justifyContent: 'space-between', flexDirection: 'row', marginTop: getResponsiveHeight(278), marginBottom: getResponsiveHeight(36) }}>
                 <TouchableOpacity
                   style={{ ...styles.grayButton, alignItems: 'center', ...fullPageButtonDimentions }}
                   onPress={() => {
@@ -814,8 +817,7 @@ const Settings = () => {
                 {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}} />
                             <Button title="Save" onPress={() => handleUpdateUser()} /> */}
               </View>
-            </View>
-          </View>
+          </SlideUp>
         );
       case 'switch':
         return (
@@ -850,8 +852,13 @@ const Settings = () => {
         );
       case 'logo':
         return (
-          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), ...styles.slideUp, marginTop: 56 }}>
-            <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+          <SlideUp 
+            toggler={() => {
+              setSelectedSetting('');
+              setNewLogo(null)}
+            }
+            padding={true}
+          >
               <View
                 style={{ marginTop: 32, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}
               >
@@ -887,7 +894,7 @@ const Settings = () => {
                   ...styles.dashedBorder,
                   alignItems: 'center',
                   height: 230,
-                  justifyContent: 'center',
+                  justifyContent: 'center'
                 }}
               >
                 <TouchableOpacity onPress={() => handleLogoSelection()}>
@@ -899,18 +906,29 @@ const Settings = () => {
                   : null}
                 </TouchableOpacity>
               </View>
-              <TouchableOpacity onPress={() => handleLogoSelection()}>
+              <TouchableOpacity style={{marginBottom: getResponsiveHeight(305)}} onPress={() => handleLogoSelection()}>
                 <View style={{ marginTop: 48, alignItems: 'center', ...styles.longBlueButton }}>
                   <Text style={{ ...styles.longButtonText }}>Select Photo</Text>
                 </View>
               </TouchableOpacity>
-            </View>
-          </View>
+          </SlideUp>
         );
         case 'support':
           return (
-            <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), ...styles.slideUp, marginTop: 56 }}>
-              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+          <SlideUp 
+            toggler={() => {
+              setSelectedSetting('');
+              setIssueCategory('');
+              setIssueMessage('');
+              setIssueSelectedApp('');
+              setIssueSubject('');
+              setSupportError(false);
+              setAppSelectionError(false);
+              setCategoryError(false);
+              setMessageError(false);
+            }}
+            padding={true}
+          >
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
                   <View style={{ width: 29 }}>
                     <TouchableOpacity
@@ -1032,10 +1050,8 @@ const Settings = () => {
                     </>
                   : null}
                 </View>
-                {/* <Button title="Save" onPress={() => handleUpdatePassword()} /> */}
-              </View>
               
-              <View style={{ ...gridArea(844, 9, [700, 1, 844, 8]) }}>
+              <View style={{ marginTop: getResponsiveHeight(30), marginBottom: getResponsiveHeight(36) }}>
                 <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
                   <TouchableOpacity
                     disabled={!issueSelectedApp.length || !issueSubject.length || !issueMessage.length || !issueCategory.length}
@@ -1059,12 +1075,21 @@ const Settings = () => {
                   </TouchableOpacity>
                 </View>
               </View>
-            </View>
+            </SlideUp>
           );
       case 'password':
         return (
-          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), ...styles.slideUp, marginTop: 56 }}>
-            <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+          <SlideUp 
+            toggler={() => {
+              setPassword('');
+              setNewPassword('');
+              setPasswordMessage('');
+              setPasswordError(false);
+              setConfirmPassword('');
+              setSelectedSetting('');
+            }}
+            padding={true}
+          >
               <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
                 <View style={{ width: 29 }}>
                   <TouchableOpacity
@@ -1179,9 +1204,7 @@ const Settings = () => {
                   </>
                 : null}
               </View>
-              {/* <Button title="Save" onPress={() => handleUpdatePassword()} /> */}
-            </View>
-            <View style={{ ...gridArea(844, 9, [700, 1, 844, 8]) }}>
+            <View  style={{ marginTop: getResponsiveHeight(218), marginBottom: getResponsiveHeight(36) }}>
               <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
                 <TouchableOpacity
                   style={{ ...styles.grayButton, alignItems: 'center', ...fullPageButtonDimentions }}
@@ -1218,7 +1241,7 @@ const Settings = () => {
                 </TouchableOpacity>
               </View>
             </View>
-          </View>
+          </SlideUp>
         );
       case 'disable':
         return (
@@ -1375,10 +1398,8 @@ const Settings = () => {
 
         case 'sphereGuide':
           return (
-            <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
-              <View style={{ ...gridArea(844, 9, [0, 0, 126, 9]), backgroundColor: 'rgba(0,0,0,0.4)'}}></View>
-              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8])  }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 76, marginBottom: 26 }}>
+              <SlideUp toggler={() => setSelectedSetting('')} padding={true}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(56), marginBottom: 26 }}>
                   <View style={{ width: 29 }}>
                     <TouchableOpacity
                       onPress={() => {
@@ -1390,9 +1411,8 @@ const Settings = () => {
                   </View>
                   <Text style={{ ...styles.header }}>ecoSphere Guide</Text>
                 </View>
-                <ScrollView>
+                <ScrollView style={{height: getResponsiveHeight(700)}}>
                   <Pressable>
-                  <View style={{ height: 5365 }}>
                       <Text style={{ ...styles.guideText, marginTop: 40, marginBottom: 12 }}>
                         Welcome to ecoSphere, a project management tool for your organization! Let{'’'}s do a rundown of its features:{'\n'}
                       </Text>
@@ -1522,19 +1542,15 @@ const Settings = () => {
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Log out</Text>: Log out of your ecoSphere account.{'\n'}
 
                       </Text>
-                    </View>
                   </Pressable>
                 </ScrollView>
-              </View>
-            </View>
+              </SlideUp>
           );
 
         case 'snapGuide':
           return (
-            <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
-              <View style={{ ...gridArea(844, 9, [0, 0, 126, 9]), backgroundColor: 'rgba(0,0,0,0.4)'}}></View>
-              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 76, marginBottom: 26}}>
+            <SlideUp toggler={() => setSelectedSetting('')} padding={true}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(56), marginBottom: 26}}>
                         <View style={{ width: 29 }}>
                           <TouchableOpacity
                             onPress={() => {
@@ -1546,9 +1562,8 @@ const Settings = () => {
                         </View>
                         <Text style={{ ...styles.header }}>ecoSnap Guide</Text>
                       </View>
-                <ScrollView>
+                <ScrollView style={{height: getResponsiveHeight(700)}}>
                   <Pressable>
-                    <View style={{ height: 4330 }}>
                       <Text style={{ ...styles.guideText, marginTop: 40, marginBottom: 12 }}>
                         Welcome to EcoSnap™! Now that you{'’'}ve accessed your photo station, let's take you through the ropes of the app.{'\n\n'} 
 
@@ -1639,7 +1654,7 @@ const Settings = () => {
 
                         <Text style={{...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline'}}>Export Tab</Text>
 
-                        <Text style={{ ...styles.guideText, marginTop: 28}}>
+                        <Text style={{ ...styles.guideText, marginTop: 28, marginBottom: 20}}>
                         The Export tab is dedicated to allow for the export of imported images on a pre-designed template to best display necessary information. This tab is intended for those who wish to export their work and share when the team. The available features are as follows:{'\n\n'} 
 
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Image selection</Text>: Each imported photo contains info on their cardinal direction, photo station, and date. Selecting an image you wish to export will highlight it blue.{'\n'}
@@ -1649,21 +1664,16 @@ const Settings = () => {
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Export</Text>: Finalize and export your images for sharing via the export icon on the top right. The amount of images selected will be displayed alongside the icon. Selecting the icon will trigger a popup, allowing you to review the images you{'’'}ve selected for export and remove any prior to finalizing. 
 
                       </Text>
-
-                    </View>
                   </Pressable>
                 </ScrollView>
-              </View>
-            </View>
+              </SlideUp>
           );
 
       case 'tos':
         return (
-          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
-            <View style={{ ...gridArea(844, 9, [0, 0, 126, 9]), backgroundColor: 'rgba(0,0,0,0.4)'}}></View>         
-            <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+          <SlideUp toggler={() => setSelectedSetting('')} padding={true}>
 
-                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 76, marginBottom: 26 }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(56), marginBottom: 26 }}>
                       <View style={{ width: 29 }}>
                         <TouchableOpacity
                           onPress={() => {
@@ -1675,9 +1685,8 @@ const Settings = () => {
                       </View>
                       <Text style={{ ...styles.header }}>Terms of Service</Text>
                     </View>
-              <ScrollView>
+              <ScrollView style={{height: getResponsiveHeight(700)}}>
                 <Pressable>
-                <View style={{ height: 20800}}>
                     <Text style={{ ...styles.guideText, marginTop: 40 }}>
                       This Master Services Agreement (this “Agreement”) applies to your use of the Services. If you have
                       an active, duly executed contract that covers the Services defined below (“Existing Contract”) and
@@ -2192,19 +2201,16 @@ const Settings = () => {
                       associated with a record and executed and adopted by a party with the intent to sign such record.
                       Last Updated January 26, 2023
                     </Text>
-                  </View>
                 </Pressable>
               </ScrollView>
-            </View>
-          </View>
+            </SlideUp>
         );
 
       case 'privacy':
         return (
-          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
-             <View style={{ ...gridArea(844, 9, [0, 0, 126, 9]), backgroundColor: 'rgba(0,0,0,0.4)'}}></View>
-            <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 76, marginBottom: 26 }}>
+          <SlideUp toggler={() => setSelectedSetting('')} padding={true}>
+
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(56), marginBottom: 26 }}>
                       <View style={{ width: 29 }}>
                         <TouchableOpacity
                           onPress={() => {
@@ -2216,10 +2222,9 @@ const Settings = () => {
                       </View>
                       <Text style={{ ...styles.header }}>Privacy Policy</Text>
                     </View>
-              <ScrollView>
+              <ScrollView style={{height: getResponsiveHeight(700)}}>
                 <Pressable>
-                  <View style={{ height: 5050}}>
-                    <Text style={{ ...styles.guideText, marginTop: 40 }}>
+                    <Text style={{ ...styles.guideText, marginTop: 40, marginBottom: 20 }}>
                       Effective as of February 2, 2023. EcoAnalytics Corp. (alternatively, “EcoAnalytics”, “we”, “us”,
                       or “our”) respects your privacy and is committed to protecting it as set forth in this privacy
                       policy (“Privacy Policy”). This Privacy Policy describes what personal information we collect
@@ -2347,11 +2352,9 @@ const Settings = () => {
                       or follow any Do Not Track browser requests. Whom Can You Contact for More Information? If you
                       have any questions regarding this Privacy Policy, please contact us at info@ecoanalytics.com.
                     </Text>
-                  </View>
                 </Pressable>
               </ScrollView>
-            </View>
-          </View>
+            </SlideUp>
         );
 
       case 'logout':

@@ -47,6 +47,7 @@ import EcoCirclePlus from './assets/icons/EcoCirclePlus.svg';
 import CalendarPicker from 'react-native-calendar-picker';
 import { Camera } from 'expo-camera';
 import Config from '../Config';
+import SlideUp from '../SlideUp';
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
@@ -132,8 +133,8 @@ const Upload = () => {
   const sliderX = useSharedValue(0);
   const sliderWidth = useSharedValue(0);
   const animatedSliderStyles = useAnimatedStyle(() => ({
-    left: withSpring(sliderX.value),
-    width: withSpring(sliderWidth.value),
+    left: withSpring(sliderX.value, { mass: 4, damping: 1000, stiffness: 2000 }),
+    width: withSpring(sliderWidth.value, { mass: 4, damping: 1000, stiffness: 2000 }),
   }));
 
   const findSliderOptionLayout = (layout, option) => {
@@ -204,7 +205,7 @@ const Upload = () => {
           : setCameraState('pam');
           break;
       }
-    }, 1000);
+    }, 250);
     setInitialSlideTouch(null);
     setSlideTouch(null);
   };
@@ -1408,14 +1409,20 @@ const Upload = () => {
                   <TouchableOpacity
                     style={{ width: 30 }}
                     onPress={() => {
-                      if (files.length) {
-                        setChanging(true);
-                        setNextUploadState("projects")
+                      const station = stationData.filter((station) => station.stationID === uploadProjectID)[0];
+                      if (!Object.keys(station.stationData).length) {
+                        setOmnibarSelectionState('open');
+                        setShowMainNav(false);
                       } else {
-                        setUploadState('');
-                        clearPhotos();
-                        setUploadProjectID('');
-                        setShowMainNav(true);
+                        if (files.length) {
+                          setChanging(true);
+                          setNextUploadState("projects")
+                        } else {
+                          setUploadState('');
+                          clearPhotos();
+                          setUploadProjectID('');
+                          setShowMainNav(true);
+                        }
                       }
                     }}
                   >
@@ -1453,7 +1460,9 @@ const Upload = () => {
                         width: 100,
                         position: 'absolute',
                         top: 0,
-                        // backgroundColor: 'red',
+                        borderBottomWidth: 1.75,
+                        borderBottomColor: '#ededed',
+                        paddingBottom: 4,
                       },
                       animatedSliderStyles,
                     ]}
@@ -1474,11 +1483,9 @@ const Upload = () => {
                       : setCameraState('pam');
                     }}
                   >
-                    <View style={uploadState === 'camera' ? styles.uploadChoiceLine : null}>
-                      <Text style={uploadState === 'camera' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
-                        Camera
-                      </Text>
-                    </View>
+                    <Text style={uploadState === 'camera' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
+                      Camera
+                    </Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     onLayout={(e) => {
@@ -1493,11 +1500,9 @@ const Upload = () => {
                       }
                     }}
                   >
-                    <View style={uploadState === 'auto' ? styles.uploadChoiceLine : null}>
-                      <Text style={uploadState === 'auto' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
-                        Auto
-                      </Text>
-                    </View>
+                    <Text style={uploadState === 'auto' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
+                      Auto
+                    </Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     onLayout={(e) => {
@@ -1512,11 +1517,9 @@ const Upload = () => {
                       }
                     }}
                   >
-                    <View style={uploadState === 'manual' ? styles.uploadChoiceLine : null}>
-                      <Text style={uploadState === 'manual' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
-                        Manual
-                      </Text>
-                    </View>
+                    <Text style={uploadState === 'manual' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
+                      Manual
+                    </Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -1757,14 +1760,11 @@ const Upload = () => {
       : <>{renderPage()}</>}
       {creatingStation ?
         <>
-
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, }}
-      >
-          <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.9)' }}></View>
-          <View style={{ ...gridArea(844, 9, [509, 0, 844, 9]), ...styles.slideUp }}>
-            <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, }}
+        >
+          <SlideUp toggler={setCreatingStation} padding={true}>
               <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
                 <TouchableOpacity onPress={() => setCreatingStation(false)}>
                   <EcoBackArrow />
@@ -1787,7 +1787,7 @@ const Upload = () => {
                     placeholderStyle={styles.placeholderInputText.fontFamily}
                   />
                 </View>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52 }}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52, marginBottom: 48 }}>
                   <TouchableOpacity
                     style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
                     onPress={() => {
@@ -1808,8 +1808,7 @@ const Upload = () => {
                   </TouchableOpacity>
                 </View>
               </View>
-            </View>
-          </View>
+            </SlideUp>
           </KeyboardAvoidingView>
         </>
       : null}
