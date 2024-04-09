@@ -44,6 +44,7 @@ const BufferScreen = ({ visible }) => {
           toggle={toggle}
           fillDelay={1600}
           delay={0}
+          loop={!showBufferProgress}
         />
         <Letter
           d='M81.2799 159.668C81.2799 159.668 73.707 132.48 99.5435 100.978C125.38 69.4758 178.74 65.078 178.74 65.078C178.74 65.078 185.396 96.1026 162.62 126.168C139.845 156.233 86.8197 163.614 86.8197 163.614C86.8197 163.614 110.131 147.418 129.676 127.608C141.585 115.514 152.434 102.423 162.105 88.4777C162.105 88.4777 144.126 92.0981 125.309 109.022C106.492 125.945 81.2799 159.668 81.2799 159.668Z'
@@ -53,9 +54,10 @@ const BufferScreen = ({ visible }) => {
           toggle={toggle}
           fillDelay={1600}
           delay={0}
+          loop={!showBufferProgress}
         />
       </Svg>
-      <View
+      {showBufferProgress && <View
         style={{
           backgroundColor: 'black',
           width: width,
@@ -68,7 +70,7 @@ const BufferScreen = ({ visible }) => {
         }}
       >
         <View style={{ backgroundColor: 'white', width: (width - 4) * bufferProgress, height: 16 }} />
-      </View>
+      </View>}
     </View>
   );
 };

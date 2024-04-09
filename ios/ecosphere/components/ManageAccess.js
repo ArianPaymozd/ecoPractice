@@ -12,6 +12,7 @@ import Fuse from 'fuse.js';
 import Config from '../../Config';
 import { getProjects } from "../helpers/fetchHelpers";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import SlideUp from "../../SlideUp";
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const ManageAccess = ({toggler}) => {
@@ -185,8 +186,8 @@ const ManageAccess = ({toggler}) => {
             </ScrollView>
           {showMemberControl && 
               <>
-                <Pressable onPress={() => {setShowMemberControl(false)}} style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}} />
-                <View style={{ ...gridArea(844, 9, [456, 0, 844, 9]), backgroundColor: "#1E1E1E", paddingHorizontal: getResponsiveWidth(16), borderTopRightRadius: 24, borderTopLeftRadius: 24 }}>
+                <SlideUp padding={true} toggler={setShowMemberControl}>
+
                   <View
                     style={{
                       marginTop: 28,
@@ -265,7 +266,8 @@ const ManageAccess = ({toggler}) => {
                         <View style={{height: getResponsiveHeight(8), width: getResponsiveWidth(8), backgroundColor: selectedMember.edit ? "#F1F1F1" : "#1E1E1E", borderWidth: 2, borderColor: "#F1F1F1", borderRadius: 25}} />
                     </TouchableOpacity>
                   </View>
-                </View>
+                  <View style={{height: getResponsiveHeight(56)}} />
+                </SlideUp>
           </>}
         {deleting ? 
             <>

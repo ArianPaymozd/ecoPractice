@@ -11,11 +11,11 @@ import { useUniversalState } from '../Context';
 import RefreshContainer from '../RefreshContainer';
 
 function App() {
-  const { stationID } = useUniversalState();
-  const { omnibarSelectionState, deviceHeight, deviceWidth, getStations, setOmnibarSelectionState, showMainNav, setOpeningShowed, setShowMainNav } = useGlobalState();
-  const [refreshing, setRefreshing] = useState(false);
+  const { stationID, setBuffering, updateStations, projectID } = useUniversalState();
+  const { omnibarSelectionState, deviceHeight, deviceWidth, getStations, setOmnibarSelectionState, setOpeningShowed, setShowMainNav, setCurStation, setDate1 } = useGlobalState();
 
   const hasPictures = async () => {
+    setBuffering(true);
     const stations = await getStations(stationID);
     const station = stations.filter((station) => station.stationID === stationID)[0];
     if (!Object.keys(station.stationData).length) {
@@ -25,6 +25,7 @@ function App() {
     } else {
       setOmnibarSelectionState('gallery');
     }
+    setBuffering(false);
   };
   useEffect(() => {
     hasPictures();
@@ -33,7 +34,13 @@ function App() {
 
 
   const handleRefresh = async () => {
-      await getStations(stationID);
+    const projObj = await updateStations(projectID, true)
+    if (stationID.length > 0) {
+      const cur = projObj.filter((station) => station.stationID === stationID)[0];
+      // console.log("STATION LOG", cur.stationData["2023-12-06"].N);
+      setCurStation(cur);
+      setDate1(Object.keys(cur.stationData)[0]);
+    }
   }
 
   const render = () => {

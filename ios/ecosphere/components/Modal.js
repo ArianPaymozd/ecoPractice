@@ -526,7 +526,7 @@ const Modal = ({ app = 'ecosphere' }) => {
         <View
           style={{
             // ...gridArea(844, 9, [299, 1, 546, 8]),
-            ...gridArea(844, 9, [0, 1, 844, 8]),
+            ...gridArea(844, 9, [0, 0, 844, 9]),
             zIndex: 999999999999999,
             alignItems:'center', 
             justifyContent: 'center'

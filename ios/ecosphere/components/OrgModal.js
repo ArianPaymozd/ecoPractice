@@ -50,6 +50,7 @@ import {
   import Config from '../../Config';
   import AsyncStorage from '@react-native-async-storage/async-storage';
   import center from '@turf/center';
+import SlideUp from '../../SlideUp';
   
   const OrgModal = ({ toggler, app = "ecosphere" }) => {
     const {
@@ -738,10 +739,9 @@ const styles = StyleSheet.create({
               })}</> : null}
             </Pressable>
           </ScrollView>
-          {showMemberControl && 
+          {showMemberControl && !kicking && 
               <>
-                <Pressable onPress={() => {setShowRoleControl(false); setShowMemberControl(false)}} style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)'}} />
-                <View style={{ ...gridArea(844, 9, [showRoleControl ? 532 : kicking ? 844 : 598, 0, 844, 9]), backgroundColor: "#1E1E1E", paddingHorizontal: getResponsiveWidth(16), borderTopRightRadius: 24, borderTopLeftRadius: 24 }}>
+                <SlideUp toggler={setShowMemberControl} zIndex={999999999999} padding={true}>
                   <View
                     style={{
                       marginTop: getResponsiveHeight(28),
@@ -821,15 +821,18 @@ const styles = StyleSheet.create({
                     </View>
                     <Text style={{ color: '#CF6679', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}>Kick</Text>
                   </Pressable></>}
-                </View>
+                  <View style={{height: getResponsiveHeight(56)}} />
+                </SlideUp>
           </>}
           {kicking && 
           <View
             style={{
-              ...gridArea(844, 9, [0, 1, 844, 8]),
+              ...gridArea(844, 9, [0, 0, 844, 9]),
               // paddingVertical: (24 / 844) * deviceHeight,
               // paddingHorizontal: (16 / 390) * deviceWidth,
               justifyContent: 'center',
+              backgroundColor: 'rgba(0,0,0,0.83)', 
+              paddingHorizontal: getResponsiveWidth(16),
             }}
           >
             <View
@@ -918,21 +921,13 @@ const styles = StyleSheet.create({
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ ...styles.modalStyle, top: 0, left: 0, width: deviceWidth, height: deviceHeight }}
       >
-        <Pressable onPress={() => {toggler(false); setShowMainNav(true)}} style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }} />
-        <View
-          style={{
-            ...gridArea(844, 9, [
-            !leaving && !deleting && !transfering ? returnRoleRow() : 844,
-              0,
-              844,
-              9,
-            ]),
-            backgroundColor: '#1E1E1E',
-            borderTopLeftRadius: 24,
-            borderTopRightRadius: 24,
-            zIndex: 99999999999,
-            opacity: deleting ? 0 : 1,
+        <SlideUp
+          toggler={() => {
+            toggler(false);
+            setShowMainNav(true);
           }}
+          zIndex={99999999999}
+          padding={true}
         >
           {!leaving && !deleting && !transfering ?
             <>
@@ -1020,11 +1015,9 @@ const styles = StyleSheet.create({
                       </Text>
                     </TouchableOpacity>
                   </View>
-                </View>
                 </>
               : 
               <>
-                <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
                   <View
                     style={{
                       marginTop: getResponsiveHeight(28),
@@ -1114,12 +1107,12 @@ const styles = StyleSheet.create({
                   </View> */}
                   {/* {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
                   <Button title={`Delete ${names[app]}`} onPress={() => {setDeleting(true)}} /> */}
-                </View>
+                  <View style={{height: getResponsiveHeight(56)}} />
               </>
               }
             </>
           : null}
-        </View>
+        </SlideUp>
         {leaving ?
         <View
           style={{
