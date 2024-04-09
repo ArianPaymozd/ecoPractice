@@ -852,7 +852,7 @@ const styles = StyleSheet.create({
                   width: '100%',
                   flexDirection: 'row',
                   justifyContent: 'space-between',
-                  marginTop: getResponsiveHeight((52 / 844) * deviceHeight),
+                  marginTop: getResponsiveHeight(52),
                 }}
               >
                 <TouchableOpacity
@@ -861,7 +861,7 @@ const styles = StyleSheet.create({
                   }}
                   style={{
                     height: getResponsiveHeight(47),
-                    width: getResponsiveWidth((deviceWidth * 0.92 - 48) / 2),
+                    width: getResponsiveWidth(155),
                     borderRadius: 29,
                     backgroundColor: '#3F3F3F',
                     justifyContent: 'center',
@@ -882,7 +882,7 @@ const styles = StyleSheet.create({
                   }}
                   style={{
                     height: getResponsiveHeight(47),
-                    width: getResponsiveWidth((deviceWidth * 0.92 - 48) / 2),
+                    width: getResponsiveWidth(155),
                     borderRadius: 29,
                     backgroundColor: '#CF6679',
                     justifyContent: 'center',
@@ -948,14 +948,15 @@ const styles = StyleSheet.create({
                   }}
                 >
                   <View style={{ marginTop: getResponsiveHeight(30) }}>
-                    <Text style={{ ...styles.popupHeaderText }}>Organization Invite</Text>
+                    <Text style={{ fontFamily: "Poppins-SemiBold", fontSize: getResponsiveHeight(16), color: "#F1F1F1" }}>Organization Invite</Text>
                     <TextInput
                       style={{
-                        color: 'white',
+                        color: '#f1f1f1',
                         borderWidth: 1,
                         borderColor: 'rgba(204, 204, 204, 0.6)',
                         borderRadius: 9,
-                        padding: '5%',
+                        paddingHorizontal: getResponsiveWidth(23),
+                        paddingVertical: getResponsiveHeight(15),
                         marginTop: getResponsiveHeight(32),
                         height: getResponsiveHeight(51),
                         ...styles.inputText,
@@ -973,7 +974,7 @@ const styles = StyleSheet.create({
                       <Text style={{fontSize: getResponsiveHeight(12), fontFamily: 'Poppins-SemiBold', color: '#cf6679', marginLeft: getResponsiveWidth(8)}}>{orgInviteErrMsg}</Text>
                     </View>
                   : null}
-                  <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(48) }}>
+                  <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(56) }}>
                     <TouchableOpacity
                       onPress={() => {
                         setInviting(false);
@@ -982,7 +983,7 @@ const styles = StyleSheet.create({
                       }}
                       style={{
                         height: getResponsiveHeight(52),
-                        width: (deviceWidth - 48) / 2,
+                        width: getResponsiveWidth(171),
                         borderRadius: 29,
                         backgroundColor: '#3F3F3F',
                         justifyContent: 'center',
@@ -1002,7 +1003,7 @@ const styles = StyleSheet.create({
                       disabled={!inviteRecipient.length}
                       style={{
                         height: getResponsiveHeight(52),
-                        width: (deviceWidth - 48) / 2,
+                        width: getResponsiveWidth(171),
                         borderRadius: 29,
                         backgroundColor: inviteRecipient.length ? '#76B1CC' : '#3F3F3F',
                         justifyContent: 'center',
@@ -1138,7 +1139,7 @@ const styles = StyleSheet.create({
           >
             <View>
               <Text style={{ ...styles.popupHeaderText }}>Leave Organization</Text>
-              <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+              <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
                 Are you sure you want to leave your organization? You will need to be invited to regain access to your
                 organization’s contents.
               </Text>
@@ -1148,7 +1149,7 @@ const styles = StyleSheet.create({
                 width: '100%',
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                marginTop: (52 / 844) * deviceHeight,
+                marginTop: getResponsiveHeight(52),
               }}
             >
               <TouchableOpacity
@@ -1157,7 +1158,7 @@ const styles = StyleSheet.create({
                 }}
                 style={{
                   height: getResponsiveHeight(47),
-                  width: (deviceWidth * 0.92 - 48) / 2,
+                  width: getResponsiveWidth(155),
                   borderRadius: 29,
                   backgroundColor: '#3F3F3F',
                   justifyContent: 'center',
@@ -1178,7 +1179,7 @@ const styles = StyleSheet.create({
                 }}
                 style={{
                   height: getResponsiveHeight(47),
-                  width: (deviceWidth * 0.92 - 48) / 2,
+                  width: getResponsiveWidth(155),
                   borderRadius: 29,
                   backgroundColor: '#CF6679',
                   justifyContent: 'center',
@@ -1216,14 +1217,14 @@ const styles = StyleSheet.create({
             }}
           >
             <Text style={{ ...styles.popupHeaderText }}>Transfer Request</Text>
-            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+            <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
               Requesting a transfer will notify the current organization owner of your request to take ownership of
               ecoAnalytics.
             </Text>
-            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+            <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
               Organization owners will have 1 week to respond to your request before it is automatically accepted.
             </Text>
-            <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+            <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
               While a request is active, no other administrators can send a transfer request for ecoAnalytics.
             </Text>
             <View
@@ -1231,7 +1232,7 @@ const styles = StyleSheet.create({
                 width: '100%',
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                marginTop: (52 / 844) * deviceHeight,
+                marginTop: getResponsiveHeight(52),
               }}
             >
               <TouchableOpacity
@@ -1240,7 +1241,7 @@ const styles = StyleSheet.create({
                 }}
                 style={{
                   height: getResponsiveHeight(47),
-                  width: (deviceWidth * 0.92 - 48) / 2,
+                  width: getResponsiveWidth(155),
                   borderRadius: 29,
                   backgroundColor: '#3F3F3F',
                   justifyContent: 'center',
@@ -1262,7 +1263,7 @@ const styles = StyleSheet.create({
                 }}
                 style={{
                   height: getResponsiveHeight(47),
-                  width: (deviceWidth * 0.92 - 48) / 2,
+                  width: getResponsiveWidth(155),
                   borderRadius: 29,
                   backgroundColor: '#76B1CC',
                   justifyContent: 'center',
