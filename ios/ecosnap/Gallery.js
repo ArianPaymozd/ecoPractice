@@ -332,7 +332,7 @@ const Gallery = () => {
       if (isConnected) {
         await getStations();
       }
-      setEditing(false);
+      stopEditing();
       setPopupMsgState({ message: `Success: Station updated`, success: true });
       setClearPopupState(true);
     } catch (err) {

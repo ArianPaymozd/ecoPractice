@@ -10,6 +10,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  Keyboard,
 } from 'react-native';
 import { useGlobalState } from '../Context';
 import User from '../components/User';
@@ -666,6 +667,7 @@ const Settings = () => {
               setNewLogo(null)}
             }
             padding={true}
+            avoid={false}
           >
               <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
                 <View style={{ width: 29 }}>
@@ -858,6 +860,7 @@ const Settings = () => {
               setNewLogo(null)}
             }
             padding={true}
+            avoid={false}
           >
               <View
                 style={{ marginTop: 32, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}
@@ -928,6 +931,7 @@ const Settings = () => {
               setMessageError(false);
             }}
             padding={true}
+            offset={-200}
           >
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
                   <View style={{ width: 29 }}>
@@ -977,7 +981,7 @@ const Settings = () => {
                   <Text style={{ ...styles.inputQuestion }}>Which app did your issue occur in *</Text>
                 </View>
                 <TouchableOpacity
-                  onPress={() => setShowAppDropdown(true)}
+                  onPress={() => {Keyboard.dismiss(); setShowAppDropdown(true)}}
                   style={{
                     marginTop: 12,
                     ...styles.supportInputLine,
@@ -1089,6 +1093,7 @@ const Settings = () => {
               setSelectedSetting('');
             }}
             padding={true}
+            avoid={false}
           >
               <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
                 <View style={{ width: 29 }}>

@@ -336,8 +336,7 @@ const Modal = ({ app = 'ecosphere' }) => {
   };
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    <View
       style={{ ...styles.modalStyle, top: 0, left: 0, width: deviceWidth, height: deviceHeight }}
     >
       <SlideUp toggler={handleCloseModal} zIndex={99999999999}>
@@ -347,7 +346,9 @@ const Modal = ({ app = 'ecosphere' }) => {
           }}
         >
           {!deleting ?
-            <>
+            <KeyboardAvoidingView
+              behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            >
               {!editing ?
                 <>
                     <View
@@ -518,7 +519,7 @@ const Modal = ({ app = 'ecosphere' }) => {
                   </View>
                 </>
               }
-            </>
+            </KeyboardAvoidingView>
           : null}
         </View>
       </SlideUp>
@@ -597,7 +598,7 @@ const Modal = ({ app = 'ecosphere' }) => {
       {managingAccess && <ManageAccess toggler={setManagingAccess} />}
       {merging && <MergeAsset toggler={setMerging} />}
       {copying && <CopyAsset toggler={setCopying} />}
-    </KeyboardAvoidingView>
+    </View>
   );
 };
 

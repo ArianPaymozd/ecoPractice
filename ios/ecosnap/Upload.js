@@ -211,9 +211,8 @@ const Upload = () => {
   };
 
   useEffect(() => {
-    if (openingShowed && uploadState === 'auto') {
+    if (openingShowed && uploadState === 'auto' && Object.keys(stationData.find((station) => station.stationID === uploadProjectID).stationData).length === 0) {
       handleAutoSelect()
-      setOpeningShowed(false);
     }
     if (!uploadState.length) {
       setUploadState('auto');
@@ -1410,7 +1409,7 @@ const Upload = () => {
                     style={{ width: 30 }}
                     onPress={() => {
                       const station = stationData.filter((station) => station.stationID === uploadProjectID)[0];
-                      if (!Object.keys(station.stationData).length) {
+                      if (!Object.keys(station.stationData).length && openingShowed) {
                         setOmnibarSelectionState('open');
                         setShowMainNav(false);
                       } else {

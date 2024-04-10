@@ -25,6 +25,7 @@ const Opening = (props) => {
     setUploadProjectID(stationID);
     setSelectUploadStation(false);
     setOmnibarSelectionState('upload');
+    setShowMainNav(false);
   };
 
   return (

@@ -4,7 +4,7 @@ import { useUniversalState } from './Context';
 import EcoCloseOffline from './assets/EcoCloseOffline.svg';
 
 const OfflineMessage = () => {
-  const { showOfflineMessage, setShowOfflineMessage, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
+  const { showOfflineMessage, setShowOfflineMessage, getResponsiveHeight, getResponsiveWidth, setOfflinePopupClosed } = useUniversalState();
 
 
   return (
@@ -36,7 +36,7 @@ const OfflineMessage = () => {
             marginTop: getResponsiveHeight(9),
             marginLeft: getResponsiveWidth(16),
           }}
-            onPress={() => setShowOfflineMessage(false)}
+            onPress={() => {setShowOfflineMessage(false); setOfflinePopupClosed(true)}}
           >
             <EcoCloseOffline />
           </TouchableOpacity>

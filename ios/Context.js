@@ -52,6 +52,7 @@ export function ContextProvider({ children }) {
   const [curSyncing, setCurSyncing] = useState(false);
   const [filtered, setFiltered] = useState([]);
   const [showOfflineMessage, setShowOfflineMessage] = useState(false);
+  const [offlinePopupClosed, setOfflinePopupClosed] = useState(false);
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -212,7 +213,7 @@ export function ContextProvider({ children }) {
     setIsConnected(state.isConnected);
     if (!state.isConnected) {
       const offlineData = await AsyncStorage.getItem('offlineData')
-      if (!offlineData) {
+      if (!offlineData && !offlinePopupClosed) {
         setShowOfflineMessage(true);
       }
       let data = {
@@ -270,6 +271,8 @@ export function ContextProvider({ children }) {
       await AsyncStorage.getItem('offlineAction') === null && await AsyncStorage.setItem('offlineAction', JSON.stringify([]));
     } else {
       const offlineAction = JSON.parse(await AsyncStorage.getItem('offlineAction'));
+      setOfflinePopupClosed(false);
+      setShowOfflineMessage(false);
       if (offlineAction && offlineAction.length) {
         setSyncing(true);
       } else {
@@ -293,7 +296,7 @@ export function ContextProvider({ children }) {
     return () => {
       unsubscribe();
     } 
-  }, [appState])
+  }, [appState, orgCode])
 
 
   const getRowFromPixels = (pixels) => {
@@ -343,6 +346,7 @@ export function ContextProvider({ children }) {
         curSyncing,
         filtered,
         showOfflineMessage,
+        setOfflinePopupClosed,
         setShowOfflineMessage,
         setFiltered,
         setCurSyncing,
