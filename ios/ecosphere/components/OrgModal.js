@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     popupHeaderText: {
       color: '#F1F1F1',
       fontFamily: 'Poppins-SemiBold',
-      fontSize: getResponsiveHeight(17),
+      fontSize: getResponsiveHeight(16),
     },
     buttonText: {
       fontSize: getResponsiveHeight(14),
@@ -222,19 +222,19 @@ const styles = StyleSheet.create({
   
     popup: {
       borderRadius: 7,
-      paddingVertical: 24,
-      paddingHorizontal: 16,
+      paddingVertical: getResponsiveHeight(24),
+      paddingHorizontal: getResponsiveWidth(16),
       backgroundColor: '#1e1e1e',
     },
   
     headerText: {
-      fontSize: 16,
+      fontSize: getResponsiveHeight(16),
       fontFamily: 'Poppins-SemiBold',
       color: '#f1f1f1',
     },
   
     buttonText: {
-      fontSize: 16,
+      fontSize: getResponsiveHeight(15),
       fontFamily: 'Poppins-SemiBold',
       color: '#f1f1f1',
     },
@@ -242,17 +242,17 @@ const styles = StyleSheet.create({
     placeholderInputText: {
       color: '#cccccc',
       fontFamily: 'Poppins-Regular',
-      fontSize: 14,
+      fontSize: getResponsiveHeight(14),
     },
   
     inputText: {
       color: '#f1f1f1',
       fontFamily: 'Poppins-Medium',
-      fontSize: 14,
+      fontSize: getResponsiveHeight(14),
     },
   
     modalButton: {
-      height: 48,
+      height: getResponsiveHeight(48),
       backgroundColor: '#3f3f3f',
       borderRadius: 99999,
     },
@@ -263,8 +263,8 @@ const styles = StyleSheet.create({
       backgroundColor: '#2a2a2a',
       borderRadius: 9,
       width: '99%',
-      paddingVertical: 15,
-      paddingHorizontal: 16,
+      paddingVertical: getResponsiveHeight(15),
+      paddingHorizontal: getResponsiveWidth(16),
     }, 
 
     popupButton: {
@@ -667,7 +667,7 @@ const styles = StyleSheet.create({
             style={{
               marginTop: getResponsiveHeight(32),
               marginLeft: getResponsiveWidth(16),
-              width: deviceWidth * .92,
+              width: getResponsiveWidth(358),
               ...styles.searchBarView,
               borderColor: searchFocusState ? '#3886C7' : '#696969',
               flexDirection: 'row',
@@ -706,8 +706,8 @@ const styles = StyleSheet.create({
                 OWNER
               </Text>
               <View style={{paddingVertical: getResponsiveHeight(16), borderTopWidth: 1, borderColor: 'rgba(204, 204, 204, 0.24)', paddingHorizontal: getResponsiveWidth(16)}}>
-                <Text style={{fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{users.find(i => i.role === 0).name}</Text>
-                <Text style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{users.find(i => i.role === 0).email}</Text>
+                <Text numberOfLines={1} style={{maxWidth: getResponsiveWidth(337), fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{users.find(i => i.role === 0).name}</Text>
+                <Text numberOfLines={1} style={{maxWidth: getResponsiveWidth(337), fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{users.find(i => i.role === 0).email}</Text>
               </View>
               {filteredUsers.filter(user => user.role === 1).length ? <><Text style={{fontSize: getResponsiveHeight(12), color: '#CCCCCC', paddingHorizontal: getResponsiveWidth(16), marginBottom: getResponsiveHeight(12), marginTop: getResponsiveHeight(48)}}>
                 ADMINS - {filteredUsers.filter(user => user.role === 1).length}
@@ -715,8 +715,8 @@ const styles = StyleSheet.create({
               {filteredUsers.filter(user => user.role === 1).map((user, i) => {
                 return (
                   <View style={{paddingVertical: getResponsiveHeight(16), borderTopWidth: 1, borderColor: 'rgba(204, 204, 204, 0.24)', paddingHorizontal: getResponsiveWidth(16)}}>
-                    <Text style={{fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{user.name}</Text>
-                    <Text style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{user.email}</Text>
+                    <Text numberOfLines={1} style={{maxWidth: getResponsiveWidth(337), fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{user.name}</Text>
+                    <Text numberOfLines={1} style={{maxWidth: getResponsiveWidth(337), fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{user.email}</Text>
                     {getOrgAtribute('userList').find(i => i.email === userEmail).role < 1 && <TouchableOpacity onPress={() => {setShowMemberControl(true); setSelectedMember(user)}} style={{position: 'absolute', right: 0, top: getResponsiveHeight(27), width: getResponsiveWidth(32), justifyContent: 'center', alignItems: 'center'}}>
                       <EcoMore height={getResponsiveHeight(18)} width={getResponsiveWidth(5)} /> 
                     </TouchableOpacity>}
@@ -729,8 +729,8 @@ const styles = StyleSheet.create({
               {filteredUsers.filter(user => user.role === 2).map((user, i) => {
                 return (
                   <View style={{paddingVertical: getResponsiveHeight(16), borderTopWidth: 1, borderColor: 'rgba(204, 204, 204, 0.24)', paddingHorizontal: getResponsiveWidth(16)}}>
-                    <Text style={{fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{user.name}</Text>
-                    <Text style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{user.email}</Text>
+                    <Text numberOfLines={1} style={{maxWidth: getResponsiveWidth(337), fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{user.name}</Text>
+                    <Text numberOfLines={1} style={{maxWidth: getResponsiveWidth(337), fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{user.email}</Text>
                     {getOrgAtribute('userList').find(i => i.email === userEmail).role < 2 && <TouchableOpacity onPress={() => {setShowMemberControl(true); setSelectedMember(user)}} style={{position: 'absolute', right: 0, top: getResponsiveHeight(27), width: getResponsiveWidth(32), justifyContent: 'center', alignItems: 'center'}}>
                       <EcoMore height={getResponsiveHeight(18)} width={getResponsiveWidth(5)} /> 
                     </TouchableOpacity>}
@@ -754,7 +754,7 @@ const styles = StyleSheet.create({
                       {showRoleControl && <TouchableOpacity onPress={() => setShowRoleControl(false)}><EcoBack height={getResponsiveHeight(14)}/></TouchableOpacity>}
                       <Text
                         numberOfLines={1}
-                        style={{ fontSize: getResponsiveHeight(16), fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: 358, marginLeft: showRoleControl ? getResponsiveHeight(12) : 0 }}
+                        style={{ fontSize: getResponsiveHeight(16), fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: getResponsiveWidth(320), marginLeft: showRoleControl ? getResponsiveHeight(12) : 0 }}
                       >
                         {selectedMember.name}
                       </Text>
@@ -767,7 +767,7 @@ const styles = StyleSheet.create({
                           fontSize: getResponsiveHeight(13),
                           fontFamily: 'Poppins-Medium',
                           color: '#cccccc',
-                          maxWidth: 358,
+                          maxWidth: getResponsiveWidth(320),
                         }}
                       >
                         {selectedMember.email}
@@ -845,7 +845,7 @@ const styles = StyleSheet.create({
             >
               <View>
                 <Text style={{ ...styles.popupHeaderText }}>Kick {selectedMember.name}?</Text>
-                <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight((16 / 844) * deviceHeight) }}>
+                <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
                   Are you sure you want to kick <Text style={{fontFamily: 'Poppins-SemiBold'}}>{selectedMember.name}</Text> from <Text style={{fontFamily: 'Poppins-SemiBold'}}>{getOrgAtribute('orgName')}</Text>? Doing so will remove them 
                   the organization and deny them access to projects and assets within <Text style={{fontFamily: 'Poppins-SemiBold'}}>{getOrgAtribute('orgName')}</Text>.
                 </Text>
@@ -936,6 +936,7 @@ const styles = StyleSheet.create({
                   <View style={{ marginTop: getResponsiveHeight(30) }}>
                     <Text style={{ fontFamily: "Poppins-SemiBold", fontSize: getResponsiveHeight(16), color: "#F1F1F1" }}>Organization Invite</Text>
                     <TextInput
+                      numberOfLines={1}
                       style={{
                         color: '#f1f1f1',
                         borderWidth: 1,
@@ -968,7 +969,7 @@ const styles = StyleSheet.create({
                         setOrgInviteErrMsg('');
                       }}
                       style={{
-                        height: getResponsiveHeight(52),
+                        height: getResponsiveHeight(46),
                         width: getResponsiveWidth(171),
                         borderRadius: 29,
                         backgroundColor: '#3F3F3F',
@@ -979,6 +980,7 @@ const styles = StyleSheet.create({
                       <Text
                         style={{
                           ...styles.popupHeaderText,
+                          fontSize: getResponsiveHeight(16),
                         }}
                       >
                         Cancel
@@ -988,7 +990,7 @@ const styles = StyleSheet.create({
                       onPress={() => handleInvite()}
                       disabled={!inviteRecipient.length}
                       style={{
-                        height: getResponsiveHeight(52),
+                        height: getResponsiveHeight(46),
                         width: getResponsiveWidth(171),
                         borderRadius: 29,
                         backgroundColor: inviteRecipient.length ? '#76B1CC' : '#3F3F3F',
@@ -1000,6 +1002,7 @@ const styles = StyleSheet.create({
                         style={{
                           ...styles.popupHeaderText,
                           color: inviteRecipient.length ? '#f1f1f1' : '#818181',
+                          fontSize: getResponsiveHeight(16),
                         }}
                       >
                         Invite
@@ -1111,6 +1114,7 @@ const styles = StyleSheet.create({
             // paddingVertical: (24 / 844) * deviceHeight,
             // paddingHorizontal: (16 / 390) * deviceWidth,
             justifyContent: 'center',
+            zIndex: 999999999999999999,
           }}
         >
           <View
@@ -1141,7 +1145,7 @@ const styles = StyleSheet.create({
                   setLeaving(false);
                 }}
                 style={{
-                  height: getResponsiveHeight(47),
+                  height: getResponsiveHeight(46),
                   width: getResponsiveWidth(155),
                   borderRadius: 29,
                   backgroundColor: '#3F3F3F',
@@ -1162,7 +1166,7 @@ const styles = StyleSheet.create({
                   handleLeave();
                 }}
                 style={{
-                  height: getResponsiveHeight(47),
+                  height: getResponsiveHeight(46),
                   width: getResponsiveWidth(155),
                   borderRadius: 29,
                   backgroundColor: '#CF6679',
