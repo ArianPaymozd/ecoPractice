@@ -20,6 +20,7 @@ import LogoAnimation from '../animations/LogoAnimation';
 import EcoEyeOpen from '../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../assets/icons/EcoEyeClosed.svg';
 import EcoWarning from '../assets/icons/EcoWarning.svg';
+import Offline from './OfflinePage';
 
 const LoginPage = (props) => {
   const [password, setPassword] = useState('');
@@ -29,7 +30,7 @@ const LoginPage = (props) => {
   const [hidePass, setHidePass] = useState(true);
   const { setOrgCode, setOrgs, setPageState, hasRequest, accountDisabled, setHasRequest, setAccountDisabled } =
     useGlobalState();
-  const { setShowJoinOrg, setInviteOrgCode, setInviteOrgName, userEmail, setUserEmail, setFirstName, setLastName, setAuthState, setBuffering, setProfilePicture, setLogo } =
+  const { setShowJoinOrg, setInviteOrgCode, setInviteOrgName, userEmail, setUserEmail, setFirstName, setLastName, setAuthState, setBuffering, setProfilePicture, setLogo, isConnected } =
     useUniversalState();
 
   const handleLogin = async () => {
@@ -116,7 +117,7 @@ const LoginPage = (props) => {
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <>{isConnected ? <View style={{ flex: 1 }}>
       <View style={{ ...gridArea(844, 9, [64, 2, 93, 7]) }}>
         <LogoAnimation />
       </View>
@@ -198,7 +199,7 @@ const LoginPage = (props) => {
         handleLogin={() => handleLogin()}
       />
       <BufferScreen />
-    </View>
+    </View> : <Offline />}</>
   );
 };
 

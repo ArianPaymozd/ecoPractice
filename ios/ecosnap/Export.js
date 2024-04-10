@@ -49,7 +49,7 @@ const Export = () => {
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedDirs, setSelectedDirs] = useState([]);
   const [selectedStations, setSelectedStations] = useState([]);
-  const [filteredImages, setFilteredImages] = useState((images));
+  const [filteredImages, setFilteredImages] = useState(images);
   const [originaFilters, setOriginalFilters] = useState(null);
   const [renderMap, setRenderMap] = useState(false);
   const [curMapCoord, setCurMapCoord] = useState(null);
@@ -1016,14 +1016,14 @@ const Export = () => {
             <ScrollView
               style={{
                 width: deviceWidth,
-                height: stationData.length > 15 ? Math.ceil(15 / 3) * 52 : Math.ceil(stationData.length / 3) * 56,
+                height: stationData.length > 15 ? Math.ceil(15 / 3) * 52 : Math.ceil(stationData.length / 3) * 52,
               }}
             >
               {selectedStations.length === 0 ? null : (
                 <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: 13 }}>
                   Selected:{' '}
-                  {stationData.map((station, idx) => {
-                    if (selectedStations.includes(station.stationID))
+                  {selectedStations.map((id, idx) => {
+                    const station = stationData.find((i) => i.stationID === id);
                       return selectedStations[selectedStations.length - 1] === station.stationID ?
                           station.stationName
                         : `${station.stationName}, `;
@@ -1295,7 +1295,7 @@ const Export = () => {
 
               {/* <Button title="Export" onPress={() => print()} />
               <Button title="Filter" onPress={() => {setShowFilter(true); setShowMainNav(false)}} /> */}
-              <FlatList
+              {filteredImages.filter(image => (!selectedStations.length || selectedStations.includes(image.stationID)) && (image.archived === undefined || !image.archived)).length ? <FlatList
                 initialNumToRender={3}
                 maxToRenderPerBatch={2}
                 onEndReachedThreshold={0.1}
@@ -1363,7 +1363,9 @@ const Export = () => {
                       )
                   }
                 }
-              />
+              /> : <View style={{ alignItems: 'center', marginTop: 16 }}>
+                <Text style={{ fontSize: getResponsiveHeight(20), fontFamily: 'Poppins-Italic', color: '#F1F1F1' }}>No photos available</Text>
+                </View>}
               <Canvas ref={canvasRef} />
             </View>
           : 

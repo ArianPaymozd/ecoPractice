@@ -51,6 +51,7 @@ export function ContextProvider({ children }) {
   const [syncing, setSyncing] = useState(false);
   const [curSyncing, setCurSyncing] = useState(false);
   const [filtered, setFiltered] = useState([]);
+  const [showOfflineMessage, setShowOfflineMessage] = useState(false);
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -212,8 +213,7 @@ export function ContextProvider({ children }) {
     if (!state.isConnected) {
       const offlineData = await AsyncStorage.getItem('offlineData')
       if (!offlineData) {
-        setPopupMsgState({ message: 'No internet connection, you are now in offline mode', success: false });
-        setClearPopupState(true);
+        setShowOfflineMessage(true);
       }
       let data = {
         projects: [],
@@ -342,6 +342,8 @@ export function ContextProvider({ children }) {
         syncing,
         curSyncing,
         filtered,
+        showOfflineMessage,
+        setShowOfflineMessage,
         setFiltered,
         setCurSyncing,
         setSyncing,

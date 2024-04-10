@@ -11,6 +11,7 @@ import RenderApp from './RenderApp';
 import BufferScreen from './BufferScreen';
 import PopupMessage from './PopupMessage';
 import Syncing from './Syncing';
+import OfflineMessage from './OfflineMessage';
 
 Text.defaultProps = Text.defaultProps || {};
 Text.defaultProps.allowFontScaling = false;
@@ -58,6 +59,7 @@ export default function App() {
             <RenderApp />
             <BufferScreen />
             <PopupMessage />
+            <OfflineMessage />
             <Syncing />
           </View>
         </TouchableWithoutFeedback>

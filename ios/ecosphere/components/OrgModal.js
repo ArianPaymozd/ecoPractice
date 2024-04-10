@@ -960,7 +960,7 @@ const styles = StyleSheet.create({
                       <Text style={{fontSize: getResponsiveHeight(12), fontFamily: 'Poppins-SemiBold', color: '#cf6679', marginLeft: getResponsiveWidth(8)}}>{orgInviteErrMsg}</Text>
                     </View>
                   : null}
-                  <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(56) }}>
+                  <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(56), marginBottom: getResponsiveHeight(36) }}>
                     <TouchableOpacity
                       onPress={() => {
                         setInviting(false);
