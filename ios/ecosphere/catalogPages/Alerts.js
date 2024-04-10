@@ -256,27 +256,33 @@ const Alerts = () => {
           }}
         >
           <Text
+            numberOfLines={1}
             style={{
               color: "#F1F1F1",
               fontFamily: "Poppins-SemiBold",
               fontSize: getResponsiveHeight(15),
-              marginTop: getResponsiveHeight(16)
+              marginTop: getResponsiveHeight(16),
+              maxWidth: getResponsiveWidth(323),
             }}
           >
             {request.user.name}
           </Text>
           <Text
+            numberOfLines={1}
             style={{
               color: "#EDEDED",
               fontFamily: "Poppins-Regular",
               fontSize: getResponsiveHeight(12),
-              marginTop: getResponsiveHeight(4)
+              marginTop: getResponsiveHeight(4),
+              maxWidth: getResponsiveWidth(323),
             }}
           >
             {request.org.orgName}
           </Text>
           <Text
+            numberOfLines={1}
             style={{
+              maxWidth: getResponsiveWidth(323),
               color: "#F1F1F1",
               fontFamily: "Poppins-SemiBold",
               fontSize: getResponsiveHeight(14),
@@ -354,28 +360,33 @@ const Alerts = () => {
               color: "#EDEDED",
               fontFamily: "Poppins-Regular",
               fontSize: getResponsiveHeight(12),
-              marginTop: getResponsiveHeight(4)
+              marginTop: getResponsiveHeight(4),
+              maxWidth: getResponsiveWidth(323),
             }}
           >
             {request.org.orgName}
           </Text>
         {request.destination === "project" 
           ? <Text 
+            numberOfLines={2}
             style={{ 
               fontSize: getResponsiveHeight(13),
               fontFamily: "Poppins-SemiBold",
               color: "#F1F1F1",
-              marginTop: getResponsiveHeight(24)
+              marginTop: getResponsiveHeight(24),
+              maxWidth: getResponsiveWidth(323),
             }}
           >
             Request: <Text style={{fontFamily: "Poppins-Regular"}}>Copying</Text> {request.assetName} <Text style={{fontFamily: "Poppins-Regular"}}>into</Text> {request.projectName}
           </Text> 
           : <Text 
+            numberOfLines={2}
             style={{ 
               fontSize: getResponsiveHeight(13),
               fontFamily: "Poppins-SemiBold",
               color: "#F1F1F1",
-              marginTop: getResponsiveHeight(24)
+              marginTop: getResponsiveHeight(24),
+              maxWidth: getResponsiveWidth(323),
             }}
           >
             Request: <Text style={{fontFamily: "Poppins-Regular"}}>Merging</Text> {request.assetName} <Text style={{fontFamily: "Poppins-Regular"}}>into</Text> {request.newAssetName}
@@ -504,42 +515,50 @@ const Alerts = () => {
           </Text>
         </View>
         <Text 
+          numberOfLines={1}
           style={{ 
             fontSize: getResponsiveHeight(14),
             fontFamily: "Poppins-SemiBold",
             color: "#F1F1F1",
-            marginTop: getResponsiveHeight(37)
+            marginTop: getResponsiveHeight(37),
+            maxWidth: getResponsiveWidth(358),
           }}
         >
           {selectedRequest && selectedRequest.user.name}
         </Text>
         <Text 
+          numberOfLines={1}
           style={{ 
             fontSize: getResponsiveHeight(13),
             fontFamily: "Poppins-Regular",
             color: "#EDEDED",
-            marginTop: getResponsiveHeight(4)
+            marginTop: getResponsiveHeight(4),
+            maxWidth: getResponsiveWidth(358),
           }}
         >
           {selectedRequest && selectedRequest.org.orgName}
         </Text>
         {selectedRequest && selectedRequest.destination === "project" 
           ? <Text 
+            numberOfLines={2}
             style={{ 
               fontSize: getResponsiveHeight(14),
               fontFamily: "Poppins-SemiBold",
               color: "#F1F1F1",
-              marginTop: getResponsiveHeight(20)
+              marginTop: getResponsiveHeight(20),
+              maxWidth: getResponsiveWidth(358)
             }}
           >
             Request: <Text style={{fontFamily: "Poppins-Regular"}}>Copying</Text> {selectedRequest.assetName} <Text style={{fontFamily: "Poppins-Regular"}}>into</Text> {selectedRequest.projectName}
           </Text> 
           : <Text 
+            numberOfLines={2}
             style={{ 
               fontSize: getResponsiveHeight(13),
               fontFamily: "Poppins-SemiBold",
               color: "#F1F1F1",
-              marginTop: getResponsiveHeight(20)
+              marginTop: getResponsiveHeight(20),
+              maxWidth: getResponsiveWidth(358)
             }}
           >
             Request: <Text style={{fontFamily: "Poppins-Regular"}}>Merging</Text> {selectedRequest && selectedRequest.assetName} <Text style={{fontFamily: "Poppins-Regular"}}>into</Text> {selectedRequest && selectedRequest.newAssetName}
