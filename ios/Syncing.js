@@ -11,7 +11,7 @@ import EcoLoading from './assets/EcoLoading.svg';
 const Syncing = () => {
     const { projectID, updateStations, setBuffering, getResponsiveHeight, getResponsiveWidth, setSyncing, syncing, curSyncing, setCurSyncing, orgCode, setProjects, setFiltered} = useUniversalState()
     const [syncStarted, setSyncStarted] = useState(false)
-    const {syncError, setSyncError} = useState("")
+    const [syncError, setSyncError] = useState("")
 
   const getTimestamps = async (id, time) => {
     const timestampData = await fetch(`${Config.ECOSPHERE_SERVER}/api/get-asset-timestamps`, {
@@ -330,6 +330,8 @@ const Syncing = () => {
                 compressedActions = [curAction, ...compressedActions]
             }
         }
+        await AsyncStorage.removeItem('offlineAction');
+        await AsyncStorage.removeItem('offlineData');
         console.log("ACTIONS C", compressedActions, compressedActions.length)
         const noTimestampActions = ['create-project', "create-station", "archive-project", "archive-station"]
         for (const curAction of compressedActions) {
@@ -377,8 +379,6 @@ const Syncing = () => {
             }
         }
       }
-      await AsyncStorage.removeItem('offlineAction');
-      await AsyncStorage.removeItem('offlineData');
       await updateProjects();
       projectID && projectID.length && await updateStations(projectID, false, true);
       setSyncStarted(false)

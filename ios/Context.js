@@ -221,7 +221,7 @@ export function ContextProvider({ children }) {
         stations: {},
       }
       if (appState === 1) {
-        if (offlineData) {
+        if (offlineData !== null) {
           data.projects = JSON.parse(offlineData).projects
           data.stations = JSON.parse(offlineData).stations
           if (!data.stations[projectID]) {
@@ -241,7 +241,7 @@ export function ContextProvider({ children }) {
           }
         }
       } else {
-        if (offlineData) {
+        if (offlineData !== null) {
           data.projects = JSON.parse(offlineData).projects
           data.stations = JSON.parse(offlineData).stations
           if (projectID && projectID.length) {
@@ -262,6 +262,9 @@ export function ContextProvider({ children }) {
               projObj: stationData,
               images: images
             }
+          } else {
+            data.projects = [projects[0]];
+            data.stations = {[projects[0].projectID]: {projObj: [], images: []}};
           }
         }
       }

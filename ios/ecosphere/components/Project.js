@@ -40,7 +40,7 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
     listView,
     setListView,
   } = useGlobalState();
-  const { setProjectID, setBuffering, setLogo, setProjectClient, isConnected } = useUniversalState();
+  const { setProjectID, setBuffering, setLogo, setProjectClient, isConnected, updateStations } = useUniversalState();
   const { userEmail } = useUniversalState();
   const [editing, setEditing] = useState(false);
   const [newName, setNewName] = useState(projectName);
@@ -70,6 +70,7 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
     setProjectID(projectID);
     setProjectClient(projObj.projectClient);
     // await getProjectAAs(projectID);
+    await updateStations(projectID);
     await getProjectStations(projectID);
     setBuffering(false);
     // await getProjectDocs(projectID)

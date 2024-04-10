@@ -1003,7 +1003,7 @@ const Settings = () => {
                   <Text style={{ ...styles.inputQuestion }}>Category *</Text>
                 </View>
                 <TouchableOpacity
-                  onPress={() => setShowCategoryDropdown(true)}
+                  onPress={() => {Keyboard.dismiss(); setShowCategoryDropdown(true)}}
                   style={{
                     marginTop: 12,
                     backgroundColor: '#2a2a2a',

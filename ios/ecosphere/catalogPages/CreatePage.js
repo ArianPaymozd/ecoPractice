@@ -11,6 +11,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  Alert,
 } from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
 import EcoSnapDropDownArrow from '../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
@@ -416,6 +417,7 @@ const styles = StyleSheet.create({
         setClearPopupState(true);
       }
     } catch (err) {
+      setNewName(err.message)
       console.log('An error occurred in one of the async/await calls.');
     }
   };
