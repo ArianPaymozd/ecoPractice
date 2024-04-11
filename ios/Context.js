@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { Dimensions, Keyboard } from 'react-native';
+import { Alert, Dimensions, Keyboard } from 'react-native';
 import * as Linking from 'expo-linking';
 import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -257,17 +257,15 @@ export function ContextProvider({ children }) {
           }
         } else {
           if (projectID && projectID.length) {
-            data.projects = [projects.find(i => i.projectID === projectID)]
+            data.projects.push(projects.find(i => i.projectID === projectID))
             data.stations[projectID] = {
               projObj: stationData,
               images: images
             }
-          } else {
-            data.projects = [projects[0]];
-            data.stations = {[projects[0].projectID]: {projObj: [], images: []}};
-          }
+          } 
         }
       }
+      Alert.alert(`${JSON.stringify(data.projects)}`, `${JSON.stringify(data)} || ${JSON.stringify(projects)}`, [{ text: 'OK' }])
       setProjects(data.projects);
       setFiltered(data.projects);
       await AsyncStorage.setItem('offlineData', JSON.stringify(data));
@@ -279,14 +277,14 @@ export function ContextProvider({ children }) {
       if (offlineAction && offlineAction.length) {
         setSyncing(true);
       } else {
-        await AsyncStorage.getItem('offlineAction') !== null && await AsyncStorage.removeItem('offlineAction');
-        await AsyncStorage.getItem('offlineData') !== null && await AsyncStorage.removeItem('offlineData');
         if (orgCode.length) {
           const projectsArr = await getProjects(orgCode);
           setProjects(projectsArr[0].projObj);
           setFiltered(projectsArr[0].projObj);
           projectID && projectID.length && await updateStations(projectID, false, true);
         }
+        await AsyncStorage.getItem('offlineAction') !== null && await AsyncStorage.removeItem('offlineAction');
+        await AsyncStorage.getItem('offlineData') !== null && await AsyncStorage.removeItem('offlineData');
       }
     }
     console.log("APPSTATE", appState)
