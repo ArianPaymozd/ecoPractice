@@ -6,7 +6,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 import { gridArea } from "./layoutHelpers";
 import { useState } from "react";
 import EcoLoading from './assets/EcoLoading.svg';
-import Animated, { useSharedValue } from "react-native-reanimated";
+import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 
 
 const Syncing = () => {
@@ -388,7 +388,7 @@ const Syncing = () => {
       setSyncStarted(false)
       setSyncing(false)
     } catch (error) {
-        setSyncError(JSON.stringify(error))
+        setSyncError(JSON.stringify(error.message))
     }
 }
 

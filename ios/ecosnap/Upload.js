@@ -160,6 +160,12 @@ const Upload = () => {
     }
   }, [slideTouch]);
 
+  useEffect(() => {
+    if (uploadProjectID === "") {
+      setShowMainNav(true);
+    }
+  }, [uploadProjectID])
+
   const handleSlideEnd = (e) => {
     const x = e.nativeEvent.locationX;
     let closest = '';
@@ -185,6 +191,7 @@ const Upload = () => {
         case 'manual':
           sliderWidth.value = sliderOptions.manual.width;
           sliderX.value = sliderOptions.manual.x;
+          setNextUploadState('manual');
           if (uploadState !== 'manual' && files.length) {
             setChanging(true);
           } else if (!files.length && uploadState !== 'manual') {
@@ -397,6 +404,22 @@ const Upload = () => {
       W: { progress: 0, image: '' },
       NW: { progress: 0, image: '' },
     });
+    stationObjectRef.current = {};
+    imageObjectRef.current = {
+      type: 'Feature',
+      geometry: {
+        type: 'Point',
+        coordinates: [0, 0],
+      },
+    }
+    setManualStationObj({});
+    setManualImageObj({
+      type: 'Feature',
+      geometry: {
+        type: 'Point',
+        coordinates: [0, 0],
+      },
+    })
   };
 
   const getDroneDirection = (getBearing) => {
@@ -1571,7 +1594,6 @@ const Upload = () => {
                             clearPhotos();
                             nextUploadState === "projects" ? setUploadProjectID("") : setUploadState(nextUploadState)
                             setChanging(false);
-                            setShowMainNav(true);
                           }}
                           style={{
                             width: deviceWidth / 2 - 40,

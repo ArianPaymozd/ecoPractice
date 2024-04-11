@@ -35,6 +35,7 @@ import Pdf from 'react-native-pdf';
 import { LinearGradient } from 'expo-linear-gradient';
 import ImageLoader from '../ImageLoader';
 import SlideUp from '../SlideUp';
+import center from '@turf/center';
 
 const Export = () => {
   const { images, stationData, setShowMainNav, setLeaving } = useGlobalState();
@@ -1363,7 +1364,7 @@ const Export = () => {
                       )
                   }
                 }
-              /> : <View style={{ alignItems: 'center', marginTop: 16 }}>
+              /> : <View style={{ height: getResponsiveHeight(520), alignItems: 'center', justifyContent: 'center'}}>
                 <Text style={{ fontSize: getResponsiveHeight(20), fontFamily: 'Poppins-Italic', color: '#F1F1F1' }}>No photos available</Text>
                 </View>}
               <Canvas ref={canvasRef} />

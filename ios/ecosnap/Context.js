@@ -52,10 +52,19 @@ export function ContextProvider({ children }) {
   }, [stationID]);
 
 
-  useEffect(() => {
-    if (!isConnected && (omnibarSelectionState !== 'uplaod' || omnibarSelectionState !== 'gallery')) {
-      setOmnibarSelectionState('gallery');
+  const handleOffline = async () => {
+    if (!isConnected) {
+      if (omnibarSelectionState === 'upload' || omnibarSelectionState === 'gallery') return
+      const projObj = await getStations();
+      const station = projObj.find((station) => station.stationID === stationID)
+      if (station && Object.keys(station.stationData).length !== 0) {
+        setOmnibarSelectionState('gallery');
+      }
     }
+
+  }
+  useEffect(() => {
+    handleOffline();
   }, [isConnected]);
   return (
     <GlobalContext.Provider
