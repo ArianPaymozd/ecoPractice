@@ -1,8 +1,9 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { Dimensions } from 'react-native';
+import { Alert, Dimensions } from 'react-native';
 import { useUniversalState } from '../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from '../Config';
+import NetInfo from '@react-native-community/netinfo';
 
 const GlobalContext = React.createContext();
 
@@ -49,23 +50,34 @@ export function ContextProvider({ children }) {
 
   useEffect(() => {
     getStations();
+    const unsubscribe = NetInfo.addEventListener(state => {
+      handleOffline(state)
+    });
+    return () => {
+      unsubscribe();
+    } 
   }, [stationID]);
 
 
-  const handleOffline = async () => {
-    if (!isConnected) {
+  const handleOffline = async (state) => {
+    if (!state.isConnected) {
       if (omnibarSelectionState === 'upload' || omnibarSelectionState === 'gallery') return
       const projObj = await getStations();
       const station = projObj.find((station) => station.stationID === stationID)
-      if (station && Object.keys(station.stationData).length !== 0) {
+      if (stationID && Object.keys(station.stationData).length !== 0) {
         setOmnibarSelectionState('gallery');
       }
     }
 
   }
   useEffect(() => {
-    handleOffline();
-  }, [isConnected]);
+    const unsubscribe = NetInfo.addEventListener(state => {
+      handleOffline(state)
+    });
+    return () => {
+      unsubscribe();
+    } 
+  }, [stationID, omnibarSelectionState])
   return (
     <GlobalContext.Provider
       value={{
