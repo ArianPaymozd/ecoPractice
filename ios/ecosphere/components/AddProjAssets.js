@@ -108,7 +108,7 @@ const AddProjAssets = (props) => {
         setSelectedApp('ecosnap');
         try {
           if (!isConnected) {
-            setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+            setPopupMsgState({ message: 'Changes saved locally', success: true });
             setClearPopupState(true);
             const newStation = {
               stationName: name,

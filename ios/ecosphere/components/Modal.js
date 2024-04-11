@@ -196,7 +196,7 @@ const Modal = ({ app = 'ecosphere' }) => {
         break;
       case 'ecosnap':
         if (!isConnected) {
-          setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+          setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);
           const action = {
             action: "rename",
@@ -229,7 +229,7 @@ const Modal = ({ app = 'ecosphere' }) => {
     switch (app) {
       case 'ecosphere':
         if (!isConnected) {
-          setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+          setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);
           const action = {
             action: "archive-project",
@@ -274,7 +274,7 @@ const Modal = ({ app = 'ecosphere' }) => {
         break;
       case 'ecosnap':
         if (!isConnected) {
-          setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+          setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);
           const action = {
             action: "archive-station",

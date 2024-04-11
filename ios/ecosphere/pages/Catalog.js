@@ -39,6 +39,11 @@ const Catalog = (props) => {
   const [showText, setShowText] = useState(false);
   const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
 
+  useEffect(() => {
+    if (!isConnected && omnibarSelectionState !== 'projects') {
+      setOmnibarSelectionState('projects');
+    }
+  }, [isConnected]);
 
   const fillProjects = async () => {
     if (isConnected) {

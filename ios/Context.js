@@ -265,15 +265,12 @@ export function ContextProvider({ children }) {
           } 
         }
       }
-      Alert.alert(`${JSON.stringify(data.projects)}`, `${JSON.stringify(data)} || ${JSON.stringify(projects)}`, [{ text: 'OK' }])
       setProjects(data.projects);
       setFiltered(data.projects);
       await AsyncStorage.setItem('offlineData', JSON.stringify(data));
       await AsyncStorage.getItem('offlineAction') === null && await AsyncStorage.setItem('offlineAction', JSON.stringify([]));
     } else {
       const offlineAction = JSON.parse(await AsyncStorage.getItem('offlineAction'));
-      setOfflinePopupClosed(false);
-      setShowOfflineMessage(false);
       if (offlineAction && offlineAction.length) {
         setSyncing(true);
       } else {
@@ -285,6 +282,8 @@ export function ContextProvider({ children }) {
         }
         await AsyncStorage.getItem('offlineAction') !== null && await AsyncStorage.removeItem('offlineAction');
         await AsyncStorage.getItem('offlineData') !== null && await AsyncStorage.removeItem('offlineData');
+        setOfflinePopupClosed(false);
+        setShowOfflineMessage(false);
       }
     }
     console.log("APPSTATE", appState)

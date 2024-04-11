@@ -10,7 +10,7 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
-  const { setProjectName, projectID, orgJoined, setOrgJoined, setLogo, userEmail, orgCode, orgName, orgTier, orgs, setOrgs, setOrgTier, setOrgName, setOrgCode, projects, setProjects, updateStations, filtered, setFiltered } = useUniversalState();
+  const { setProjectName, projectID, orgJoined, setOrgJoined, setLogo, userEmail, orgCode, orgName, orgTier, orgs, setOrgs, setOrgTier, setOrgName, setOrgCode, projects, setProjects, updateStations, filtered, setFiltered, isConnected } = useUniversalState();
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -47,6 +47,7 @@ export function ContextProvider({ children }) {
     setProjectAAs(aas.length ? aas[0].projObj : []);
     setFilteredAAs(aas.length ? aas[0].projObj : []);
   };
+
 
   const getProjectStations = async (projectID) => {
     const stations = await updateStations(projectID);

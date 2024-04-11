@@ -11,7 +11,7 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
-  const {stationData, setStationData, images, setImages, updateStations} = useUniversalState()
+  const {stationData, setStationData, images, setImages, updateStations, isConnected} = useUniversalState()
   const [leaving, setLeaving] = useState(false);
   const [curStation, setCurStation] = useState({});
   const [page, setPage] = useState(0);
@@ -50,6 +50,13 @@ export function ContextProvider({ children }) {
   useEffect(() => {
     getStations();
   }, [stationID]);
+
+
+  useEffect(() => {
+    if (!isConnected && (omnibarSelectionState !== 'uplaod' || omnibarSelectionState !== 'gallery')) {
+      setOmnibarSelectionState('gallery');
+    }
+  }, [isConnected]);
   return (
     <GlobalContext.Provider
       value={{

@@ -370,7 +370,7 @@ const styles = StyleSheet.create({
 
     try {
       if (!isConnected) {
-        setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+        setPopupMsgState({ message: 'Changes saved locally', success: true });
         setClearPopupState(true);
         const newProject = {
           date: Date.now(),
@@ -417,7 +417,6 @@ const styles = StyleSheet.create({
         setClearPopupState(true);
       }
     } catch (err) {
-      setNewName(err.message)
       console.log('An error occurred in one of the async/await calls.');
     }
   };

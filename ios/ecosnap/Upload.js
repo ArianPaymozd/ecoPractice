@@ -579,6 +579,7 @@ const Upload = () => {
     if (!result.assets[0].exif || !result.assets[0].exif.GPSImgDirection) {
       const answer = await AsyncAlert();
       isDrone = answer;
+      if (!isDrone) return
     }
     console.log(result.assets[0].exif)
     setFiles(result.assets);
@@ -607,7 +608,7 @@ const Upload = () => {
     const imageObject = imageObjectRef.current;
     const stationObject = stationObjectRef.current;
     if (!isConnected) {
-      setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+      setPopupMsgState({ message: 'Changes saved locally', success: true });
       setClearPopupState(true);
       const action = {
         action: "auto-upload",
@@ -826,7 +827,7 @@ const Upload = () => {
     //   }
     // }))
     if (!isConnected) {
-      setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+      setPopupMsgState({ message: 'Changes saved locally', success: true });
       setClearPopupState(true);
       const action = {
         action: "manual-upload",
@@ -977,7 +978,7 @@ const Upload = () => {
 
   const handleCreateStation = async () => {
     if (!isConnected) {
-      setPopupMsgState({ message: 'No internet connection, Saving Locally', success: false });
+      setPopupMsgState({ message: 'Changes saved locally', success: true });
       setClearPopupState(true);
       const newStation = {
         stationName: newStationName,
@@ -1254,7 +1255,7 @@ const Upload = () => {
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
-                disabled={files.length !== 8}
+                disabled={files.length !== 8 || !manualDate.length}
                 onPress={() => handleManualUpload()}
               >
                 <Text style={{ ...styles.buttonText, color: files.length === 8 && manualDate.length ? '#f1f1f1' : '#ABABAB' }}>Upload</Text>

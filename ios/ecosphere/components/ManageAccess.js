@@ -224,10 +224,10 @@ const ManageAccess = ({toggler}) => {
                   >
                     <View>
                       <Text style={{ color: '#F1F1F1', fontFamily: selectedMember.role === 1 ? 'Poppins-SemiBold' : 'Poppins-Regular', fontSize: getResponsiveHeight(14) }}>
-                        Can Merge Assets
+                        Can Merge/Copy Assets
                       </Text>
                       <Text style={{ color: '#CCCCCC', fontFamily: 'Poppins-Italic', fontSize: getResponsiveHeight(12), marginTop: getResponsiveHeight(8), width: getResponsiveWidth(310) }}>
-                        Integrate your assets into existing assets within shared projects 
+                        Integrate or make copies of your assets within shared projects
                       </Text>
                     </View>
                     <TouchableOpacity onPress={() => handleUpdatePermissions(selectedMember.email, 'merge', !selectedMember.merge)} style={{height: getResponsiveHeight(16), width: getResponsiveWidth(28), backgroundColor: selectedMember.merge ? "#7da632" : "#1E1E1E", borderWidth: selectedMember.merge ? 0 : 2, borderColor: "#F1F1F1", borderRadius: 25, justifyContent: 'center', alignItems: selectedMember.merge ? 'flex-end' : 'flex-start', paddingHorizontal: getResponsiveWidth(2)}}>
@@ -259,7 +259,7 @@ const ManageAccess = ({toggler}) => {
                         Can Edit Assets
                       </Text>
                       <Text style={{ color: '#CCCCCC', fontFamily: 'Poppins-Italic', fontSize: getResponsiveHeight(12), marginTop: getResponsiveHeight(8), width: getResponsiveWidth(310) }}>
-                        Edit and manage asset information
+                        Edit and manage asset information. Note: this option must be enabled to access enabled merge and copy request privileges
                       </Text>
                     </View>
                     <TouchableOpacity onPress={() => handleUpdatePermissions(selectedMember.email, 'edit', !selectedMember.edit)} style={{height: getResponsiveHeight(16), width: getResponsiveWidth(28), backgroundColor: selectedMember.edit ? "#7da632" : "#1E1E1E", borderWidth: selectedMember.edit ? 0 : 2, borderColor: "#F1F1F1", borderRadius: 25, justifyContent: 'center', alignItems: selectedMember.edit ? 'flex-end' : 'flex-start', paddingHorizontal: getResponsiveWidth(2)}}>

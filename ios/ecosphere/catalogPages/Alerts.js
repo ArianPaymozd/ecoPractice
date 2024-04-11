@@ -1000,7 +1000,7 @@ const Alerts = () => {
               fontFamily: 'Poppins-Regular'
             }}
           >
-            Are you sure you want to clear all current merge requests? Doing so will require new requests for future merge or copy attempts.
+            Are you sure you want to clear all current requests? Doing so will require new requests for future merge or copy attempts.
           </Text>
           <View
               style={{

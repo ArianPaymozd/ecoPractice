@@ -6,12 +6,14 @@ import { Text, TouchableOpacity, View } from "react-native";
 import { gridArea } from "./layoutHelpers";
 import { useState } from "react";
 import EcoLoading from './assets/EcoLoading.svg';
+import Animated, { useSharedValue } from "react-native-reanimated";
 
 
 const Syncing = () => {
     const { projectID, updateStations, setBuffering, getResponsiveHeight, getResponsiveWidth, setSyncing, syncing, curSyncing, setCurSyncing, orgCode, setProjects, setFiltered} = useUniversalState()
     const [syncStarted, setSyncStarted] = useState(false)
     const [syncError, setSyncError] = useState("")
+    const loaderRotation = useSharedValue(0)
 
   const getTimestamps = async (id, time) => {
     const timestampData = await fetch(`${Config.ECOSPHERE_SERVER}/api/get-asset-timestamps`, {
@@ -291,6 +293,7 @@ const Syncing = () => {
 
   const handleSyncData = async () => {
     try {
+      loaderRotation.value = withRepeat(withTiming(360, { duration: 2000 }), -1, false)
       setSyncStarted(true)
       const offlineAction = JSON.parse(await AsyncStorage.getItem('offlineAction'));
       const parsed = {}
@@ -381,12 +384,20 @@ const Syncing = () => {
       }
       await updateProjects();
       projectID && projectID.length && await updateStations(projectID, false, true);
+      cancelAnimation(loaderRotation)
       setSyncStarted(false)
       setSyncing(false)
     } catch (error) {
         setSyncError(JSON.stringify(error))
     }
 }
+
+
+const loaderStyles = useAnimatedStyle(() => ({
+  transform: [
+    { rotate: `${loaderRotation.value}deg` },
+  ],
+}))
 
 
   if (!syncing) return
@@ -409,15 +420,15 @@ const Syncing = () => {
             borderRadius: 7,
         }}
     >
-        {syncStarted && <View
-            style={{
+        {syncStarted && <Animated.View 
+            style={[{
                 justifyContent: 'center',
                 alignItems: 'center',
                 marginTop: getResponsiveHeight(32),
-            }}
+            }, loaderStyles]}
         >
             <EcoLoading />
-        </View>}
+        </Animated.View>}
         <Text
             style={{
                 fontSize: getResponsiveHeight(16),
