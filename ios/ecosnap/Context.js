@@ -31,7 +31,6 @@ export function ContextProvider({ children }) {
   const { projectID, stationID } = useUniversalState();
   const stationIDRef = useRef(null);
   stationIDRef.current = stationID;
-  const {isInternetReachable} = useNetInfo();
 
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
@@ -54,30 +53,6 @@ export function ContextProvider({ children }) {
   }, [stationID]);
 
 
-  // const handleOffline = async (state) => {
-  //   if (!state) {
-  //     Alert.alert(
-  //       `${JSON.stringify(stationID)}`,
-  //       `${JSON.stringify(omnibarSelectionState)}`,
-  //       [
-  //         {
-  //           text: 'OK',
-  //           onPress: () => {},
-  //         },
-  //       ],
-  //       { cancelable: false }
-  //     );
-  //     const projObj = await getStations();
-  //     const station = projObj.find((station) => station.stationID === stationID)
-  //     if (stationID && Object.keys(station.stationData).length !== 0) {
-  //       setOmnibarSelectionState('gallery');
-  //     }
-  //   }
-
-  // }
-  // useEffect(() => {
-  //   handleOffline(isInternetReachable)
-  // }, [isInternetReachable])
   return (
     <GlobalContext.Provider
       value={{

@@ -9,13 +9,32 @@ import EcoExport from './assets/icons/EcoExport.svg';
 import EcoGallery from './assets/icons/EcoGallery.svg';
 import EcoMap from './assets/icons/EcoMap.svg';
 import EcoLocked from '../assets/EcoLocked.svg';
+import { useNetInfo } from '@react-native-community/netinfo';
+import { useEffect } from 'react';
 
 const MainNav = () => {
-  const { setOmnibarSelectionState, omnibarSelectionState, leaving, setLeaving, setUploadProjectID, showMainNav } = useGlobalState();
-  const { setAppState, setProjectID, projects, projectID, userEmail, isConnected } = useUniversalState();
+  const { setOmnibarSelectionState, omnibarSelectionState, leaving, setLeaving, setUploadProjectID, showMainNav, getStations } = useGlobalState();
+  const { setAppState, setProjectID, projects, projectID, userEmail, isConnected, stationID } = useUniversalState();
+
   //   const {
   //     setShowCreatePage,
   //   } = useGlobalState();
+
+  const handleOffline = async (state) => {
+    if (!state) {
+      if (omnibarSelectionState === 'gallery' || omnibarSelectionState === 'upload') {
+        return
+      }
+      const projObj = await getStations();
+      const station = projObj.find((station) => station.stationID === stationID)
+      if (stationID && Object.keys(station.stationData).length !== 0) {
+        setOmnibarSelectionState('gallery');
+      }
+    }
+  }
+  useEffect(() => {
+    handleOffline(isConnected)
+  }, [isConnected])
 
   return (
     <>
