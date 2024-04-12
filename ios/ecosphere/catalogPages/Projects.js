@@ -49,8 +49,9 @@ const Projects = () => {
     setListView,
     orgs,
     orgCode,
+    setProjectStations
   } = useGlobalState();
-  const { projectID, setProjectID, setBuffering, getResponsiveWidth, getResponsiveHeight, userEmail } = useUniversalState();
+  const { projectID, setProjectID, setBuffering, getResponsiveWidth, getResponsiveHeight, userEmail, stationData } = useUniversalState();
 
   const [openDropdown, setOpenDropdown] = useState(false);
   const [sortState, setSortState] = useState('number');
@@ -113,6 +114,11 @@ const Projects = () => {
   useEffect(() => {
     handleAASort(aaSortState);
   }, [JSON.stringify(filteredAAs)]);
+
+  useEffect(() => {
+    setFilteredStations(stationData)
+    setProjectStations(stationData)
+  }, [JSON.stringify(stationData)])
 
   // useEffect(() => {
   //   if (selectedApp === "ecoscan") {

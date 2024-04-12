@@ -64,7 +64,7 @@ const Catalog = (props) => {
     }
     await fillProjects();
     if (projectID && projectID.length) {
-      await updateStations();
+      await getProjectStations(projectID)
     }
   }
 
