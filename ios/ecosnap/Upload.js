@@ -859,7 +859,6 @@ const Upload = () => {
         stationObject: manualStationObj,
         stationID: uploadProjectID,
         timestamp: Date.now(),
-        uploadState: uploadState,
       }
       const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
       actionArray.push(action);
@@ -880,9 +879,11 @@ const Upload = () => {
       let curImages = curData.stations[projectID].images || images
       const curStations = curData.stations[projectID].projObj || stationData
       const curStation = curStations.find((station) => station.stationID === uploadProjectID);
+      console.log(curStation)
+      curImages = [...curImages, ...imageArray]
       !curStation.stationData && (curStation.stationData = {});
       curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]]
-      uploadState === "camera" && (curStation.coordinates = imageObject.geometry.coordinates);
+      curStation.coordinates = imageObject.geometry.coordinates;
       const newStations = curStations.filter((station) => station.stationID !== uploadProjectID);
       newStations.push(curStation);
       curData.stations[projectID].projObj = newStations;
@@ -890,6 +891,7 @@ const Upload = () => {
       setStationData(newStations)
       setImages(curImages)
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+      console.log(JSON.parse(await AsyncStorage.getItem('offlineData')))
       setNewStationName('');
       setCreate(0);
       setBuffering(false);
@@ -1729,7 +1731,7 @@ const Upload = () => {
                 </View>}
                 <View style={{ height: 505 }}>
                   <ScrollView>
-                    {stationData.map((station, idx) => {
+                    {stationData.filter(i => !i.archived || i.archived === undefined).map((station, idx) => {
                       // return <View style={{height: 51, backgroundColor: '#5A5A5A', borderRadius: 9, marginBottom: 16}}>
                       //   <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} />
                       // </View>

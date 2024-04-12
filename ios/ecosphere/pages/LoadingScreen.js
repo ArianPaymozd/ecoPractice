@@ -16,7 +16,7 @@ import * as Device from 'expo-device';
 
 const LoadingScreen = (props) => {
   const { setPageState, setOrgCode, setOrgs, accountDisabled, setHasRequest, setAccountDisabled, orgCode } = useGlobalState();
-  const { setShowJoinOrg, setInviteOrgCode, setInviteOrgName, setUserEmail, userEmail, setFirstName, setLastName, setAuthState, setProfilePicture, setLogo, isConnected } =
+  const { setShowJoinOrg, setInviteOrgCode, setInviteOrgName, setUserEmail, userEmail, setFirstName, setLastName, setAuthState, setProfilePicture, setLogo, isConnected, orgs } =
     useUniversalState();
 
   const getToken = async () => {
@@ -97,7 +97,7 @@ const LoadingScreen = (props) => {
 
   const handleOffline = async () => {
     const offlineData = await AsyncStorage.getItem('offlineData');
-    for (let i = 300; i >= 0; i--) {
+    for (let i = 500; i >= 0; i--) {
       clearTimeout(i);
     }
     if (isConnected) {
@@ -106,7 +106,7 @@ const LoadingScreen = (props) => {
       }, 500);
     } else {
       setTimeout(() => {
-        if (offlineData !== null) {
+        if (offlineData !== null && orgs.length ) {
           setPageState(3)
         } else {
           setPageState(1)

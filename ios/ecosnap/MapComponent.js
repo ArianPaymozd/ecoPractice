@@ -625,7 +625,7 @@ const MapComponent = (props) => {
       : null}
 
       {showSelectionPopUp ?
-        <SlideUp toggler={setShowSelectionPopUp} padding={true}>
+        <SlideUp toggler={() => {setShowSelectionPopUp(false); setShowMainNav(true);}} padding={true}>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28)}}>
               <TouchableOpacity
                 style={{ width: 27 }}

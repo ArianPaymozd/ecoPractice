@@ -162,8 +162,8 @@ export function ContextProvider({ children }) {
         }),
       })
       stationsJson = await data.json();
-      projObj = stationsJson.length ? stationsJson[0].projObj : [];
-      images = stationsJson.length ? await removeDuplicates(stationsJson[0].images.reverse()) : [];
+      projObj = stationsJson.length ? stationsJson[0].projObj.filter(i => !i.archived || i.archived === undefined) : [];
+      images = stationsJson.length ? await removeDuplicates(stationsJson[0].images.reverse().filter(i => !i.archived || i.archived === undefined)) : [];
       if (renew) {
         for (const image of images) {
           const expiration = parseInt(image.image.split('Expires=')[1].split('&')[0]);
@@ -189,16 +189,16 @@ export function ContextProvider({ children }) {
           }),
         });
         stationsJson = await data.json();
-        projObj = stationsJson.length ? stationsJson[0].projObj : [];
-        images = stationsJson.length ? stationsJson[0].images : [];
+        projObj = stationsJson.length ? stationsJson[0].projObj.filter(i => !i.archived || i.archived === undefined) : [];
+        images = stationsJson.length ? await removeDuplicates(stationsJson[0].images.reverse().filter(i => !i.archived || i.archived === undefined)) : [];
       }
     } else {
       const offlineData = await AsyncStorage.getItem('offlineData')
 
       console.log("PROJOBJ", (offlineData))
       data = JSON.parse(offlineData).stations[passedProjectID]
-      projObj = data ? data.projObj : [];
-      images = data ? await removeDuplicates(data.images.reverse()) : [];
+      projObj = data ? data.projObj.filter(i => !i.archived || i.archived === undefined) : [];
+      images = data ? await removeDuplicates(data.images.reverse().filter(i => !i.archived || i.archived === undefined)) : [];
     }
     setStationData(projObj);
     setImages(images)

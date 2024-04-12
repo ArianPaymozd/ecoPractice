@@ -68,9 +68,6 @@ const Catalog = (props) => {
     }
   }
 
-  const onRefresh = useCallback(async () => {
-    handleRefresh()
-  }, [userEmail]);
   const fuseOptions = {
     // isCaseSensitive: false,
     // includeScore: false,

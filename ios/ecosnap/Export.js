@@ -1017,7 +1017,7 @@ const Export = () => {
             <ScrollView
               style={{
                 width: deviceWidth,
-                height: stationData.length > 15 ? Math.ceil(15 / 3) * 52 : Math.ceil(stationData.length / 3) * 52,
+                height: (stationData.length > 15 ? Math.ceil(15 / 3) * 52 : Math.ceil(stationData.length / 3) * 52) + getResponsiveHeight(20),
               }}
             >
               {selectedStations.length === 0 ? null : (
@@ -1034,7 +1034,6 @@ const Export = () => {
               <View
                 style={{
                   width: totalWidth,
-                  height: Math.ceil(stationData.length / 3) * 56,
                   flexWrap: 'wrap',
                   flexDirection: 'row',
                 }}
@@ -1070,7 +1069,7 @@ const Export = () => {
                     </Text>
                   </View>
                 </TouchableOpacity>
-                {stationData.map((station, idx) => {
+                {stationData.filter(i => !i.archived || i.archived === undefined).map((station, idx) => {
                   return (
                     <TouchableOpacity
                       key={idx}

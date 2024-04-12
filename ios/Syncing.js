@@ -58,7 +58,7 @@ const Syncing = () => {
           stationObject: stationObject,
           dir: dir
         }));
-        const imageLinkData = await fetch(`${Config.ECOSNAP_SERVER}/project/initial`, {
+        const imageLinkData = await fetch(`${Config.ECOSNAP_SERVER}/api/project/initial`, {
           method: 'POST',
           headers: {
             Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -74,7 +74,7 @@ const Syncing = () => {
           image: imageLink,
         });
       }
-      await fetch(`${Config.ECOSNAP_SERVER}/projects`, {
+      await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -88,7 +88,7 @@ const Syncing = () => {
         }),
       });
       if (uploadState === 'camera') {
-        await fetch(`${Config.ECOSNAP_SERVER}/project/relocate`, {
+        await fetch(`${Config.ECOSNAP_SERVER}/api/project/relocate`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

@@ -3,7 +3,7 @@ import { Alert, Dimensions } from 'react-native';
 import { useUniversalState } from '../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from '../Config';
-import NetInfo from '@react-native-community/netinfo';
+import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 
 const GlobalContext = React.createContext();
 
@@ -31,6 +31,7 @@ export function ContextProvider({ children }) {
   const { projectID, stationID } = useUniversalState();
   const stationIDRef = useRef(null);
   stationIDRef.current = stationID;
+  const {isInternetReachable} = useNetInfo();
 
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
@@ -50,34 +51,33 @@ export function ContextProvider({ children }) {
 
   useEffect(() => {
     getStations();
-    const unsubscribe = NetInfo.addEventListener(state => {
-      handleOffline(state)
-    });
-    return () => {
-      unsubscribe();
-    } 
   }, [stationID]);
 
 
-  const handleOffline = async (state) => {
-    if (!state.isConnected) {
-      if (omnibarSelectionState === 'upload' || omnibarSelectionState === 'gallery') return
-      const projObj = await getStations();
-      const station = projObj.find((station) => station.stationID === stationID)
-      if (stationID && Object.keys(station.stationData).length !== 0) {
-        setOmnibarSelectionState('gallery');
-      }
-    }
+  // const handleOffline = async (state) => {
+  //   if (!state) {
+  //     Alert.alert(
+  //       `${JSON.stringify(stationID)}`,
+  //       `${JSON.stringify(omnibarSelectionState)}`,
+  //       [
+  //         {
+  //           text: 'OK',
+  //           onPress: () => {},
+  //         },
+  //       ],
+  //       { cancelable: false }
+  //     );
+  //     const projObj = await getStations();
+  //     const station = projObj.find((station) => station.stationID === stationID)
+  //     if (stationID && Object.keys(station.stationData).length !== 0) {
+  //       setOmnibarSelectionState('gallery');
+  //     }
+  //   }
 
-  }
-  useEffect(() => {
-    const unsubscribe = NetInfo.addEventListener(state => {
-      handleOffline(state)
-    });
-    return () => {
-      unsubscribe();
-    } 
-  }, [stationID, omnibarSelectionState])
+  // }
+  // useEffect(() => {
+  //   handleOffline(isInternetReachable)
+  // }, [isInternetReachable])
   return (
     <GlobalContext.Provider
       value={{
