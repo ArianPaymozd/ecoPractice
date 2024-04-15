@@ -533,47 +533,48 @@ const Modal = ({ app = 'ecosphere' }) => {
             justifyContent: 'center'
           }}
         >
-          <View style={{...styles.popup, paddingVertical: getResponsiveHeight(24), paddingHorizontal: getResponsiveWidth(16)}}>
-            <Text style={{ ...styles.headerText, fontSize: getResponsiveHeight(16) }}>Delete {names[app]}</Text>
-            <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Regular', color: '#cccccc', marginTop: getResponsiveHeight(16) }}>
-              Are you sure you want to delete{' '}
-              <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Medium', color: '#f1f1f1' }}>{getProjectName()}</Text>?
-              This action is irreversible and will permanently delete its contents.
-              {/* {projects.filter((proj) => proj.projectID === modalProjectID)[0].projectName} */}
-            </Text>
+          <View style={{...gridArea(844, 9, [299, 1, 546, 8]),}}>
+            <View style={{...styles.popup, paddingVertical: getResponsiveHeight(24), paddingHorizontal: getResponsiveWidth(16)}}>
+              <Text style={{ ...styles.headerText, fontSize: getResponsiveHeight(16) }}>Delete {names[app]}</Text>
+              <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Regular', color: '#cccccc', marginTop: getResponsiveHeight(16) }}>
+                Are you sure you want to delete{' '}
+                <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Medium', color: '#f1f1f1' }}>{getProjectName()}</Text>?
+                This action is irreversible and will permanently delete its contents.
+                {/* {projects.filter((proj) => proj.projectID === modalProjectID)[0].projectName} */}
+              </Text>
 
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}>
-              <TouchableOpacity
-                onPress={() => setDeleting(false)}
-                style={{
-                  ...styles.modalButton,
-                  height: getResponsiveHeight(45),
-                  width: getResponsiveWidth(155),
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#f1f1f1' }}>Cancel</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={async () => {
-                  await handleDelete();
-                }}
-                style={{
-                  ...styles.modalButton,
-                  backgroundColor: '#cf6679',
-                  flexDirection: 'row',
-                  height: getResponsiveHeight(45),
-                  width: getResponsiveWidth(155),
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#f1f1f1' }}>Delete</Text>
-              </TouchableOpacity>
-            
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}>
+                <TouchableOpacity
+                  onPress={() => setDeleting(false)}
+                  style={{
+                    ...styles.modalButton,
+                    height: getResponsiveHeight(45),
+                    width: getResponsiveWidth(155),
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#f1f1f1' }}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={async () => {
+                    await handleDelete();
+                  }}
+                  style={{
+                    ...styles.modalButton,
+                    backgroundColor: '#cf6679',
+                    flexDirection: 'row',
+                    height: getResponsiveHeight(45),
+                    width: getResponsiveWidth(155),
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#f1f1f1' }}>Delete</Text>
+                </TouchableOpacity>
+              
+              </View>
             </View>
-          </View>
           {/* <Button
           title='Delete'
           onPress={async () => {
@@ -581,6 +582,7 @@ const Modal = ({ app = 'ecosphere' }) => {
           }}
         />
         <Button title='Cancel' onPress={() => setDeleting(false)} /> */}
+          </View>
         </View>
       : null}
 
