@@ -3,7 +3,7 @@
     "name": "EcoAnalytics",
     "scheme": "ecoanalytics",
     "slug": "ecoanalytics",
-    "version": "1.1.0",
+    "version": "1.1.2",
     "orientation": "default",
     "icon": "./assets/ecoicon.png",
     "userInterfaceStyle": "light",
@@ -19,7 +19,7 @@
       "associatedDomains": ["applinks:ecoanalytics.org"],
       "supportsTablet": false,
       "requireFullScreen": true,
-      "buildNumber": "1.1.0",
+      "buildNumber": "1.1.2",
       "bundleIdentifier": "com.ecoanalytics.ecoanalytics",
       "infoPlist": {
         "NSMotionUsageDescription": "Turning on motion allows us to help you take accurate photos.",
