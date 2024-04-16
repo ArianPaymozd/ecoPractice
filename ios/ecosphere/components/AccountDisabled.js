@@ -10,11 +10,7 @@ import Config from '../../Config';
 const AccountDisabled = ({ visible, setVisible, handleLogin, password }) => {
   if (!visible) return;
   const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
-  const { 
-    userEmail, 
-    setPopupMsgState, 
-    setClearPopupState 
-  } = useUniversalState();
+  const { userEmail, setPopupMsgState, setClearPopupState } = useUniversalState();
 
   const handleReactivate = async () => {
     try {

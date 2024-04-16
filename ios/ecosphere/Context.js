@@ -10,19 +10,19 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
-  const { 
-    setProjectName, 
-    projectID, 
-    orgJoined, 
-    setOrgJoined, 
-    setLogo, 
-    userEmail, 
-    orgCode, 
-    orgs, 
-    setOrgs, 
-    setOrgCode, 
-    projects, 
-    updateStations, 
+  const {
+    setProjectName,
+    projectID,
+    orgJoined,
+    setOrgJoined,
+    setLogo,
+    userEmail,
+    orgCode,
+    orgs,
+    setOrgs,
+    setOrgCode,
+    projects,
+    updateStations,
   } = useUniversalState();
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
@@ -59,7 +59,6 @@ export function ContextProvider({ children }) {
     setFilteredAAs(aas.length ? aas[0].projObj : []);
   };
 
-
   const getProjectStations = async (projectID) => {
     const stations = await updateStations(projectID);
     const newList = stations;
@@ -94,7 +93,7 @@ export function ContextProvider({ children }) {
     const folders = await getFolders(orgCode);
     setFolders(folders.length ? folders[0].folders : []);
   };
-  
+
   useEffect(() => {
     if (!projectID.length) return;
     const projectName = projects.filter((project) => project.projectID === projectID)[0].projectName;
@@ -107,13 +106,13 @@ export function ContextProvider({ children }) {
       org && org.assigned && setAssigned(org.assigned);
     }
   }, [orgCode, JSON.stringify(orgs)]);
-  
+
   useEffect(() => {
     if (orgJoined) {
       setOrgJoined(false);
       checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
     }
-  }, [orgJoined])
+  }, [orgJoined]);
 
   return (
     <GlobalContext.Provider

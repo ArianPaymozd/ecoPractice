@@ -54,7 +54,7 @@ const Modal = ({ app = 'ecosphere' }) => {
     setShowMainNav,
   } = useGlobalState();
 
-  const { 
+  const {
     setProjects,
     setOrgCode,
     setOrgs,
@@ -64,15 +64,15 @@ const Modal = ({ app = 'ecosphere' }) => {
     projects,
     setFiltered,
     orgCode,
-    setProjectID, 
-    setLogo, 
-    projectID, 
-    userEmail, 
-    setPopupMsgState, 
-    setClearPopupState, 
-    getResponsiveHeight, 
-    getResponsiveWidth, 
-    isConnected 
+    setProjectID,
+    setLogo,
+    projectID,
+    userEmail,
+    setPopupMsgState,
+    setClearPopupState,
+    getResponsiveHeight,
+    getResponsiveWidth,
+    isConnected,
   } = useUniversalState();
   const [selected, setSelected] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -169,7 +169,7 @@ const Modal = ({ app = 'ecosphere' }) => {
         break;
       case 'ecosnap':
         await favoriteStation(modalProjectID, status);
-        await getProjectStations(projectID)
+        await getProjectStations(projectID);
         break;
     }
   };
@@ -204,11 +204,11 @@ const Modal = ({ app = 'ecosphere' }) => {
           setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);
           const action = {
-            action: "rename",
+            action: 'rename',
             stationID: modalProjectID,
             newName: newName,
             timestamp: Date.now(),
-          }
+          };
           const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction'));
           actionArray.push(action);
           await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
@@ -221,7 +221,7 @@ const Modal = ({ app = 'ecosphere' }) => {
           curData.stations[projectID].projObj = newStations;
           await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
           await getProjectStations(projectID);
-          return
+          return;
         }
         await editStation(modalProjectID, newName, setPopupMsgState, setClearPopupState);
         await getProjectStations(projectID);
@@ -237,23 +237,23 @@ const Modal = ({ app = 'ecosphere' }) => {
           setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);
           const action = {
-            action: "archive-project",
-            deleteID: modalProjectID
-          }
+            action: 'archive-project',
+            deleteID: modalProjectID,
+          };
           const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
           actionArray.push(action);
-          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
-          const curProjects = curData.projects.map(proj => {
+          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+          const curProjects = curData.projects.map((proj) => {
             if (proj.projectID === modalProjectID) {
               proj.archived = true;
             }
             return proj;
-          })
+          });
           curData.projects = curProjects;
           await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
           await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
           setProjects(curProjects);
-          setFiltered(curProjects)
+          setFiltered(curProjects);
         } else {
           await handleDeleteProject(
             modalProjectID,
@@ -282,24 +282,24 @@ const Modal = ({ app = 'ecosphere' }) => {
           setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);
           const action = {
-            action: "archive-station",
-            deleteID: modalProjectID
-          }
+            action: 'archive-station',
+            deleteID: modalProjectID,
+          };
           const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
           actionArray.push(action);
-          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
-          const curStations = curData.stations[projectID].projObj.map(proj => {
+          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+          const curStations = curData.stations[projectID].projObj.map((proj) => {
             if (proj.stationID === modalProjectID) {
               proj.archived = true;
             }
             return proj;
-          })
-          const curImages = curData.stations[projectID].images.map(proj => {
+          });
+          const curImages = curData.stations[projectID].images.map((proj) => {
             if (proj.stationID === modalProjectID) {
               proj.archived = true;
             }
             return proj;
-          })
+          });
           curData.stations[projectID].projObj = curStations;
           curData.stations[projectID].images = curImages;
           await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
@@ -341,9 +341,7 @@ const Modal = ({ app = 'ecosphere' }) => {
   };
 
   return (
-    <View
-      style={{ ...styles.modalStyle, top: 0, left: 0, width: deviceWidth, height: deviceHeight }}
-    >
+    <View style={{ ...styles.modalStyle, top: 0, left: 0, width: deviceWidth, height: deviceHeight }}>
       <SlideUp toggler={handleCloseModal} zIndex={99999999999}>
         <View
           style={{
@@ -351,141 +349,261 @@ const Modal = ({ app = 'ecosphere' }) => {
           }}
         >
           {!deleting ?
-            <KeyboardAvoidingView
-              behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-            >
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
               {!editing ?
                 <>
-                    <View
+                  <View
+                    style={{
+                      marginTop: getResponsiveHeight(28),
+                      borderBottomWidth: 1,
+                      borderBottomColor: 'rgba(204,204,204,0.6)',
+                      paddingBottom: getResponsiveHeight(16),
+                    }}
+                  >
+                    <Text
+                      numberOfLines={1}
                       style={{
-                        marginTop: getResponsiveHeight(28),
-                        borderBottomWidth: 1,
-                        borderBottomColor: 'rgba(204,204,204,0.6)',
-                        paddingBottom: getResponsiveHeight(16),
+                        fontSize: getResponsiveHeight(16),
+                        fontFamily: 'Poppins-Medium',
+                        color: '#f1f1f1',
+                        maxWidth: getResponsiveWidth(358),
                       }}
                     >
-                      <Text
-                        numberOfLines={1}
-                        style={{ fontSize: getResponsiveHeight(16), fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: getResponsiveWidth(358) }}
-                      >
-                        {selected ? getProjectName() : null}
-                      </Text>
-                      <Text
-                        numberOfLines={1}
-                        style={{
-                          fontSize: getResponsiveHeight(13),
-                          fontFamily: 'Poppins-Medium',
-                          color: '#cccccc',
-                          marginTop: getResponsiveHeight(8),
-                          maxWidth: getResponsiveWidth(358),
-                        }}
-                      >
-                        {selected ? getSubtitle() : null}
-                      </Text>
-                    </View>
-                    {app === "ecosphere" && <Pressable
+                      {selected ? getProjectName() : null}
+                    </Text>
+                    <Text
+                      numberOfLines={1}
+                      style={{
+                        fontSize: getResponsiveHeight(13),
+                        fontFamily: 'Poppins-Medium',
+                        color: '#cccccc',
+                        marginTop: getResponsiveHeight(8),
+                        maxWidth: getResponsiveWidth(358),
+                      }}
+                    >
+                      {selected ? getSubtitle() : null}
+                    </Text>
+                  </View>
+                  {app === 'ecosphere' && (
+                    <Pressable
                       style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                       onPress={() => handleFavoriteProject()}
                       disabled={!isConnected}
                     >
                       <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
-                        {isConnected ? <EcoStarOpen
-                          fill={selected && selected.favorite === true ? '#fdcc0d' : '#1e1e1e'}
-                          stroke={selected && selected.favorite === true ? '#fdcc0d' : '#c4c4c4'}
-                        /> : <EcoLocked width={getResponsiveWidth(17)} height={getResponsiveHeight(19)} stroke={'#c4c4c4'} />}
+                        {isConnected ?
+                          <EcoStarOpen
+                            fill={selected && selected.favorite === true ? '#fdcc0d' : '#1e1e1e'}
+                            stroke={selected && selected.favorite === true ? '#fdcc0d' : '#c4c4c4'}
+                          />
+                        : <EcoLocked
+                            width={getResponsiveWidth(17)}
+                            height={getResponsiveHeight(19)}
+                            stroke={'#c4c4c4'}
+                          />
+                        }
                       </View>
-                      <Text style={{ color: isConnected ? '#F1F1F1' : "#A7A7A7", fontFamily: isConnected ? 'Poppins-SemiBold' : "Poppins-Medium", fontSize: getResponsiveHeight(15) }}>Favorite</Text>
-                    </Pressable>}
-                    {app === "ecosnap" && projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).merge && <Pressable
-                      style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
-                      onPress={() => setMerging(true)}
-                      disabled={!isConnected}
-                    >
-                      <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
-                        {isConnected ? <EcoManageAccess
-                      /> : <EcoLocked width={getResponsiveWidth(17)} height={getResponsiveHeight(19)} stroke={'#c4c4c4'} />}
-                      </View>
-                      <Text style={{ color: isConnected ? '#F1F1F1' : "#A7A7A7", fontFamily: isConnected ? 'Poppins-SemiBold' : "Poppins-Medium", fontSize: getResponsiveHeight(15) }}>Merge Asset</Text>
-                    </Pressable>}
-                    {app === "ecosnap" && projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).merge && <Pressable
-                      style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
-                      onPress={() => setCopying(true)}
-                      disabled={!isConnected}
-                    >
-                      <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
-                        {isConnected ? <EcoManageAccess
-                      /> : <EcoLocked width={getResponsiveWidth(17)} height={getResponsiveHeight(19)} stroke={'#c4c4c4'} />}
-                      </View>
-                      <Text style={{ color: isConnected ? '#F1F1F1' : "#A7A7A7", fontFamily: isConnected ? 'Poppins-SemiBold' : "Poppins-Medium", fontSize: getResponsiveHeight(15) }}>Copy Asset</Text>
-                    </Pressable>}
-                    {app === "ecosphere" && orgs.find(org => org.orgCode === orgCode).userList.find(i => i.email === userEmail).role < 2 && <Pressable
-                      style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
-                      onPress={() => setManagingAccess(true)}
-                      disabled={!isConnected}
-                    >
-                      <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
-                        {isConnected ? <EcoManageAccess
-                      /> : <EcoLocked width={getResponsiveWidth(17)} height={getResponsiveHeight(19)} stroke={'#c4c4c4'} />}
-                      </View>
-                      <Text style={{ color: isConnected ? '#F1F1F1' : "#A7A7A7", fontFamily: isConnected ? 'Poppins-SemiBold' : "Poppins-Medium", fontSize: getResponsiveHeight(15) }}>Manage Access</Text>
-                    </Pressable>}
-                    <Pressable
-                      style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
-                      onPress={() => {
-                        setEditing(true);
-                        setNewName(getProjectName());
-                      }}
-                      disabled={!isConnected}
-                    >
-                      <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
-                        {isConnected ? <EcoUserProfileEdit
-                      /> : <EcoLocked width={getResponsiveWidth(17)} height={getResponsiveHeight(19)} stroke={'#c4c4c4'} />}
-                      </View>
-                      <Text style={{ color: isConnected ? '#F1F1F1' : "#A7A7A7", fontFamily: isConnected ? 'Poppins-SemiBold' : "Poppins-Medium", fontSize: getResponsiveHeight(15) }}>Rename</Text>
+                      <Text
+                        style={{
+                          color: isConnected ? '#F1F1F1' : '#A7A7A7',
+                          fontFamily: isConnected ? 'Poppins-SemiBold' : 'Poppins-Medium',
+                          fontSize: getResponsiveHeight(15),
+                        }}
+                      >
+                        Favorite
+                      </Text>
                     </Pressable>
-                    {app === 'ecosphere' ?
+                  )}
+                  {app === 'ecosnap' &&
+                    projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail)
+                      .merge && (
                       <Pressable
                         style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
-                        onPress={() => {
-                          setMoving(true);
-                        }}
+                        onPress={() => setMerging(true)}
                         disabled={!isConnected}
                       >
-                        <View style={{ width: getResponsiveHeight(40), justifyContent: 'center' }}>
-                          {isConnected ? <EcoMove
-                        /> : <EcoLocked width={getResponsiveWidth(17)} height={getResponsiveHeight(19)} stroke={'#c4c4c4'} />}
+                        <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
+                          {isConnected ?
+                            <EcoManageAccess />
+                          : <EcoLocked
+                              width={getResponsiveWidth(17)}
+                              height={getResponsiveHeight(19)}
+                              stroke={'#c4c4c4'}
+                            />
+                          }
                         </View>
-                        <Text style={{ color: isConnected ? '#F1F1F1' : "#A7A7A7", fontFamily: isConnected ? 'Poppins-SemiBold' : "Poppins-Medium", fontSize: getResponsiveHeight(15) }}>Move</Text>
+                        <Text
+                          style={{
+                            color: isConnected ? '#F1F1F1' : '#A7A7A7',
+                            fontFamily: isConnected ? 'Poppins-SemiBold' : 'Poppins-Medium',
+                            fontSize: getResponsiveHeight(15),
+                          }}
+                        >
+                          Merge Asset
+                        </Text>
                       </Pressable>
-                    : null}
-                    <Pressable
-                      style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center', marginBottom: getResponsiveHeight(30) }}
-                      onPress={() => {
-                        setDeleting(true);
+                    )}
+                  {app === 'ecosnap' &&
+                    projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail)
+                      .merge && (
+                      <Pressable
+                        style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
+                        onPress={() => setCopying(true)}
+                        disabled={!isConnected}
+                      >
+                        <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
+                          {isConnected ?
+                            <EcoManageAccess />
+                          : <EcoLocked
+                              width={getResponsiveWidth(17)}
+                              height={getResponsiveHeight(19)}
+                              stroke={'#c4c4c4'}
+                            />
+                          }
+                        </View>
+                        <Text
+                          style={{
+                            color: isConnected ? '#F1F1F1' : '#A7A7A7',
+                            fontFamily: isConnected ? 'Poppins-SemiBold' : 'Poppins-Medium',
+                            fontSize: getResponsiveHeight(15),
+                          }}
+                        >
+                          Copy Asset
+                        </Text>
+                      </Pressable>
+                    )}
+                  {app === 'ecosphere' &&
+                    orgs.find((org) => org.orgCode === orgCode).userList.find((i) => i.email === userEmail).role <
+                      2 && (
+                      <Pressable
+                        style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
+                        onPress={() => setManagingAccess(true)}
+                        disabled={!isConnected}
+                      >
+                        <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
+                          {isConnected ?
+                            <EcoManageAccess />
+                          : <EcoLocked
+                              width={getResponsiveWidth(17)}
+                              height={getResponsiveHeight(19)}
+                              stroke={'#c4c4c4'}
+                            />
+                          }
+                        </View>
+                        <Text
+                          style={{
+                            color: isConnected ? '#F1F1F1' : '#A7A7A7',
+                            fontFamily: isConnected ? 'Poppins-SemiBold' : 'Poppins-Medium',
+                            fontSize: getResponsiveHeight(15),
+                          }}
+                        >
+                          Manage Access
+                        </Text>
+                      </Pressable>
+                    )}
+                  <Pressable
+                    style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
+                    onPress={() => {
+                      setEditing(true);
+                      setNewName(getProjectName());
+                    }}
+                    disabled={!isConnected}
+                  >
+                    <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
+                      {isConnected ?
+                        <EcoUserProfileEdit />
+                      : <EcoLocked width={getResponsiveWidth(17)} height={getResponsiveHeight(19)} stroke={'#c4c4c4'} />
+                      }
+                    </View>
+                    <Text
+                      style={{
+                        color: isConnected ? '#F1F1F1' : '#A7A7A7',
+                        fontFamily: isConnected ? 'Poppins-SemiBold' : 'Poppins-Medium',
+                        fontSize: getResponsiveHeight(15),
                       }}
                     >
-                      <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
-                        <EcoTrashcan />
+                      Rename
+                    </Text>
+                  </Pressable>
+                  {app === 'ecosphere' ?
+                    <Pressable
+                      style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
+                      onPress={() => {
+                        setMoving(true);
+                      }}
+                      disabled={!isConnected}
+                    >
+                      <View style={{ width: getResponsiveHeight(40), justifyContent: 'center' }}>
+                        {isConnected ?
+                          <EcoMove />
+                        : <EcoLocked
+                            width={getResponsiveWidth(17)}
+                            height={getResponsiveHeight(19)}
+                            stroke={'#c4c4c4'}
+                          />
+                        }
                       </View>
-                      <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}>Delete</Text>
+                      <Text
+                        style={{
+                          color: isConnected ? '#F1F1F1' : '#A7A7A7',
+                          fontFamily: isConnected ? 'Poppins-SemiBold' : 'Poppins-Medium',
+                          fontSize: getResponsiveHeight(15),
+                        }}
+                      >
+                        Move
+                      </Text>
                     </Pressable>
+                  : null}
+                  <Pressable
+                    style={{
+                      flexDirection: 'row',
+                      marginTop: getResponsiveHeight(28),
+                      alignItems: 'center',
+                      marginBottom: getResponsiveHeight(30),
+                    }}
+                    onPress={() => {
+                      setDeleting(true);
+                    }}
+                  >
+                    <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
+                      <EcoTrashcan />
+                    </View>
+                    <Text
+                      style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}
+                    >
+                      Delete
+                    </Text>
+                  </Pressable>
 
-                    {/* <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} /> */}
-                    {/* <Button title={`Rename ${names[app]}`} onPress={() => {setEditing(true); setNewName(projects.filter(proj => proj.projectID === modalProjectID)[0].projectName)}} /> */}
-                    {/* <View className='options-modal-item'>
+                  {/* <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} /> */}
+                  {/* <Button title={`Rename ${names[app]}`} onPress={() => {setEditing(true); setNewName(projects.filter(proj => proj.projectID === modalProjectID)[0].projectName)}} /> */}
+                  {/* <View className='options-modal-item'>
                       <View>Delete Project</View>
                       <View><FaTrashAlt size={20} onClick={() => handleDeleteProject(projectID, projectAAs, projectStations, setProjects, setFiltered, orgCode, handleSelectedProject)}/></View>
                     </View> */}
-                    {/* {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
+                  {/* {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
                     <Button title={`Delete ${names[app]}`} onPress={() => {setDeleting(true)}} /> */}
                 </>
               : <>
-                  <Text style={{ ...styles.headerText, fontSize: getResponsiveHeight(16), marginTop: getResponsiveHeight(28), marginBottom: getResponsiveHeight(32) }}>
+                  <Text
+                    style={{
+                      ...styles.headerText,
+                      fontSize: getResponsiveHeight(16),
+                      marginTop: getResponsiveHeight(28),
+                      marginBottom: getResponsiveHeight(32),
+                    }}
+                  >
                     Rename {app == 'ecosphere' ? 'Project' : 'Asset'}
                   </Text>
-                  <TextInput 
-                    value={newName} 
-                    style={{ ...styles.inputBox, ...styles.inputText, fontSize: getResponsiveHeight(14), paddingVertical: getResponsiveHeight(15), paddingHorizontal: getResponsiveWidth(16)}} 
+                  <TextInput
+                    value={newName}
+                    style={{
+                      ...styles.inputBox,
+                      ...styles.inputText,
+                      fontSize: getResponsiveHeight(14),
+                      paddingVertical: getResponsiveHeight(15),
+                      paddingHorizontal: getResponsiveWidth(16),
+                    }}
                     onChangeText={setNewName}
                     placeholderTextColor={styles.placeholderInputText.color}
                     placeholderStyle={styles.placeholderInputText.fontFamily}
@@ -493,7 +611,12 @@ const Modal = ({ app = 'ecosphere' }) => {
                   {/* <Button title='Cancel' onPress={() => setEditing(false)} />
                   <Button title='Submit' onPress={async () => await handleSubmit()} /> */}
                   <View
-                    style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: getResponsiveHeight(36), marginTop: getResponsiveHeight(56) }}
+                    style={{
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
+                      marginBottom: getResponsiveHeight(36),
+                      marginTop: getResponsiveHeight(56),
+                    }}
                   >
                     <TouchableOpacity
                       onPress={() => setEditing(false)}
@@ -534,21 +657,38 @@ const Modal = ({ app = 'ecosphere' }) => {
             // ...gridArea(844, 9, [299, 1, 546, 8]),
             ...gridArea(844, 9, [0, 0, 844, 9]),
             zIndex: 999999999999999,
-            alignItems:'center', 
-            justifyContent: 'center'
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
         >
-          <View style={{...gridArea(844, 9, [299, 1, 546, 8]),}}>
-            <View style={{...styles.popup, paddingVertical: getResponsiveHeight(24), paddingHorizontal: getResponsiveWidth(16)}}>
+          <View style={{ ...gridArea(844, 9, [299, 1, 546, 8]) }}>
+            <View
+              style={{
+                ...styles.popup,
+                paddingVertical: getResponsiveHeight(24),
+                paddingHorizontal: getResponsiveWidth(16),
+              }}
+            >
               <Text style={{ ...styles.headerText, fontSize: getResponsiveHeight(16) }}>Delete {names[app]}</Text>
-              <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Regular', color: '#cccccc', marginTop: getResponsiveHeight(16) }}>
+              <Text
+                style={{
+                  fontSize: getResponsiveHeight(14),
+                  fontFamily: 'Poppins-Regular',
+                  color: '#cccccc',
+                  marginTop: getResponsiveHeight(16),
+                }}
+              >
                 Are you sure you want to delete{' '}
-                <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Medium', color: '#f1f1f1' }}>{getProjectName()}</Text>?
-                This action is irreversible and will permanently delete its contents.
+                <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Medium', color: '#f1f1f1' }}>
+                  {getProjectName()}
+                </Text>
+                ? This action is irreversible and will permanently delete its contents.
                 {/* {projects.filter((proj) => proj.projectID === modalProjectID)[0].projectName} */}
               </Text>
 
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}>
+              <View
+                style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}
+              >
                 <TouchableOpacity
                   onPress={() => setDeleting(false)}
                   style={{
@@ -559,7 +699,9 @@ const Modal = ({ app = 'ecosphere' }) => {
                     justifyContent: 'center',
                   }}
                 >
-                  <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#f1f1f1' }}>Cancel</Text>
+                  <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#f1f1f1' }}>
+                    Cancel
+                  </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={async () => {
@@ -575,12 +717,13 @@ const Modal = ({ app = 'ecosphere' }) => {
                     justifyContent: 'center',
                   }}
                 >
-                  <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#f1f1f1' }}>Delete</Text>
+                  <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#f1f1f1' }}>
+                    Delete
+                  </Text>
                 </TouchableOpacity>
-              
               </View>
             </View>
-          {/* <Button
+            {/* <Button
           title='Delete'
           onPress={async () => {
             await handleDelete();

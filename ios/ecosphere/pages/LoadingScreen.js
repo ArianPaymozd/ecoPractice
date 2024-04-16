@@ -11,26 +11,23 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useUniversalState } from '../../Context';
 
 const LoadingScreen = (props) => {
-  const { 
-    setPageState, 
-    setHasRequest, 
-  } = useGlobalState();
-  const { 
+  const { setPageState, setHasRequest } = useGlobalState();
+  const {
     orgCode,
-    setOrgCode, 
+    setOrgCode,
     setOrgs,
-    setShowJoinOrg, 
-    setInviteOrgCode, 
-    setInviteOrgName, 
-    setUserEmail, 
-    userEmail, 
-    setFirstName, 
-    setLastName, 
-    setAuthState, 
-    setProfilePicture, 
-    setLogo, 
-    isConnected, 
-    orgs 
+    setShowJoinOrg,
+    setInviteOrgCode,
+    setInviteOrgName,
+    setUserEmail,
+    userEmail,
+    setFirstName,
+    setLastName,
+    setAuthState,
+    setProfilePicture,
+    setLogo,
+    isConnected,
+    orgs,
   } = useUniversalState();
 
   const getToken = async () => {
@@ -61,14 +58,13 @@ const LoadingScreen = (props) => {
 
         async function handleDeepLink(event, orgs) {
           let { queryParams } = Linking.parse(event.url);
-          const { o, oN, u } = queryParams
-          if (u !== userEmail || orgs.some(org => org.orgCode === o)) return;
-          setInviteOrgName(oN)
-          setInviteOrgCode(o)
+          const { o, oN, u } = queryParams;
+          if (u !== userEmail || orgs.some((org) => org.orgCode === o)) return;
+          setInviteOrgName(oN);
+          setInviteOrgCode(o);
           setShowJoinOrg(true);
         }
-    
-    
+
         setUserEmail(matchToken.userEmail);
         setFirstName(matchToken.user.firstName);
         setLastName(matchToken.user.lastName);
@@ -109,17 +105,17 @@ const LoadingScreen = (props) => {
       }, 500);
     } else {
       setTimeout(() => {
-        if (offlineData !== null && orgs.length ) {
-          setPageState(3)
+        if (offlineData !== null && orgs.length) {
+          setPageState(3);
         } else {
-          setPageState(1)
+          setPageState(1);
         }
       }, 3100);
     }
-  }
+  };
 
   useEffect(() => {
-    handleOffline()
+    handleOffline();
   }, [isConnected]);
 
   return (

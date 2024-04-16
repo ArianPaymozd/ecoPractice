@@ -1,8 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { gridArea } from '../../layoutHelpers';
-import {  StripeProvider, confirmPaymentSheetPayment, useStripe } from '@stripe/stripe-react-native';
+import { StripeProvider, confirmPaymentSheetPayment, useStripe } from '@stripe/stripe-react-native';
 import { useEffect, useState } from 'react';
-import {  View, Text, StyleSheet, Pressable, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, Pressable, TouchableOpacity } from 'react-native';
 import { useGlobalState } from '../Context';
 import { checkOrg } from '../helpers/fetchHelpers';
 import { useUniversalState } from '../../Context';
@@ -14,25 +14,21 @@ import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 import Config from '../../Config';
 
 const Stripe = ({ toggler }) => {
-
   const publishableKey = Config.STRIPE_KEY;
-  const { 
-    setShowMainNav, 
-    setHasRequest, 
-  } = useGlobalState();
-  const { 
-    orgCode, 
-    orgs, 
-    deviceWidth, 
-    setOrgCode, 
+  const { setShowMainNav, setHasRequest } = useGlobalState();
+  const {
+    orgCode,
+    orgs,
+    deviceWidth,
+    setOrgCode,
     setOrgs,
-    userEmail, 
-    setLogo, 
-    setBuffering, 
-    setBufferProgress, 
-    setShowBufferProgress, 
-    setPopupMsgState, 
-    setClearPopupState 
+    userEmail,
+    setLogo,
+    setBuffering,
+    setBufferProgress,
+    setShowBufferProgress,
+    setPopupMsgState,
+    setClearPopupState,
   } = useUniversalState();
   const { initPaymentSheet, presentPaymentSheet } = useStripe();
   const [app, setApp] = useState(0);
@@ -53,7 +49,8 @@ const Stripe = ({ toggler }) => {
       },
       body: JSON.stringify({
         customerID: customerID,
-        quantity: parseInt(orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[names[app]]) + parseInt(quantity),
+        quantity:
+          parseInt(orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[names[app]]) + parseInt(quantity),
         app: app,
       }),
     });
@@ -88,11 +85,11 @@ const Stripe = ({ toggler }) => {
     await initializePaymentSheet();
     await presentPaymentSheet();
     const { error } = await confirmPaymentSheetPayment();
-    setShowBufferProgress(true)
+    setShowBufferProgress(true);
     setBuffering(true);
     const interval = setInterval(() => {
-      setBufferProgress((prev) => prev + .2);
-    }, 1000)
+      setBufferProgress((prev) => prev + 0.2);
+    }, 1000);
     setTimeout(async () => {
       clearInterval(interval);
       setBufferProgress(0);
@@ -103,15 +100,15 @@ const Stripe = ({ toggler }) => {
       setClearPopupState(true);
       setShowMainNav(true);
       toggler(false);
-    }, 5000)
+    }, 5000);
   };
 
   const names = ['ecoScan', 'ecoSnap', 'ecoDocs'];
   const renderPrice = () => {
     let newPrice = 0;
-    let oldPrice = 0
-    const total =  orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[names[app]]
-    const newTotal =  orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[names[app]] + quantity
+    let oldPrice = 0;
+    const total = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[names[app]];
+    const newTotal = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[names[app]] + quantity;
     switch (app) {
       case 0:
         for (let i = 1; i <= newTotal; i++) {
@@ -174,10 +171,15 @@ const Stripe = ({ toggler }) => {
         }
         break;
     }
-    const time = Date.now() / 1000
-    const totalTime = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment ? orgs.filter((org) => org.orgCode === orgCode)[0].licenses.nextPayment[names[app]] - orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment[names[app]] : 0
-    const timeRemaining = (orgs.filter((org) => org.orgCode === orgCode)[0].licenses.nextPayment[names[app]] - time) / totalTime
-    const proratedPrice = (oldPrice * timeRemaining * -1) + (newPrice * timeRemaining)
+    const time = Date.now() / 1000;
+    const totalTime =
+      orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment ?
+        orgs.filter((org) => org.orgCode === orgCode)[0].licenses.nextPayment[names[app]] -
+        orgs.filter((org) => org.orgCode === orgCode)[0].licenses.lastPayment[names[app]]
+      : 0;
+    const timeRemaining =
+      (orgs.filter((org) => org.orgCode === orgCode)[0].licenses.nextPayment[names[app]] - time) / totalTime;
+    const proratedPrice = oldPrice * timeRemaining * -1 + newPrice * timeRemaining;
     return total === 0 ? newPrice.toFixed(2) : proratedPrice.toFixed(2);
   };
 
@@ -186,10 +188,7 @@ const Stripe = ({ toggler }) => {
   }, [app]);
 
   return (
-    <StripeProvider
-      publishableKey={publishableKey}
-      urlScheme='https://ecoanalytics.org' 
-    >
+    <StripeProvider publishableKey={publishableKey} urlScheme='https://ecoanalytics.org'>
       {showPopup && (
         <Pressable
           style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.76)', zIndex: 99 }}
@@ -220,7 +219,9 @@ const Stripe = ({ toggler }) => {
               }}
             >
               <TouchableOpacity
-                onPress={() => {if (quantity > 0) setQuantity((prev) => prev - 1)}}
+                onPress={() => {
+                  if (quantity > 0) setQuantity((prev) => prev - 1);
+                }}
                 style={{ height: 24, width: 24, justifyContent: 'center' }}
               >
                 <EcoSubLicense />
@@ -271,7 +272,13 @@ const Stripe = ({ toggler }) => {
             ...gridArea(844, 9, [76, 1, 118, 8]),
           }}
         >
-          <TouchableOpacity onPress={() => {toggler(false); setShowMainNav(true)}} style={{ width: 27 }}>
+          <TouchableOpacity
+            onPress={() => {
+              toggler(false);
+              setShowMainNav(true);
+            }}
+            style={{ width: 27 }}
+          >
             <EcoBack />
           </TouchableOpacity>
           <Text style={{ fontSize: 26, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Storefront</Text>

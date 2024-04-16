@@ -28,7 +28,6 @@ const AddProject = (props) => {
         </TouchableOpacity>
       </View>
       {newProjectName.length > 0 && (
-
         <Button
           title='Submit'
           customClass='project-naming-submit'

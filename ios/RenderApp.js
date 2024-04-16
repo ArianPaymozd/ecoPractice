@@ -8,30 +8,32 @@ const RenderApp = () => {
   return (
     <>
       <View
-      style={{
-        height: deviceHeight,
-        width: deviceWidth,
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        backgroundColor: "#1E1E1E"
-      }}
-      >
-        <Ecosphere/>
-      </View>
-      {appState === 1 &&  <View
         style={{
           height: deviceHeight,
           width: deviceWidth,
           position: 'absolute',
           top: 0,
           left: 0,
-          zIndex: 1,
-          backgroundColor: "#1E1E1E"
+          backgroundColor: '#1E1E1E',
         }}
       >
-        <Ecosnap/>
-      </View>}
+        <Ecosphere />
+      </View>
+      {appState === 1 && (
+        <View
+          style={{
+            height: deviceHeight,
+            width: deviceWidth,
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            zIndex: 1,
+            backgroundColor: '#1E1E1E',
+          }}
+        >
+          <Ecosnap />
+        </View>
+      )}
     </>
   );
 };

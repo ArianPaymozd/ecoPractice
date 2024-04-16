@@ -1,4 +1,4 @@
-import {  ScrollView, Text, TouchableOpacity, View, StyleSheet, Pressable } from 'react-native';
+import { ScrollView, Text, TouchableOpacity, View, StyleSheet, Pressable } from 'react-native';
 import { useUniversalState } from './Context';
 
 import EcoBackArrow from './assets/EcoBackArrow.svg';
@@ -24,28 +24,67 @@ const Picker = ({ items, set, toggler, name, selected }) => {
   return (
     <>
       <SlideUp toggler={toggler}>
-          <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: 28, paddingHorizontal: getResponsiveWidth(16) }}>
-            <TouchableOpacity
-              onPress={() => toggler(false)}
-              style={{ width: 27, height: 27, justifyContent: 'center' }}
-            >
-              <EcoBackArrow />
-            </TouchableOpacity>
-            <Text style={{ fontSize: 18, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>{name}</Text>
-          </View>
-          <View style={{ ...styles.line, paddingBottom: 20 }}></View>
-          <View style={{ padding: 4 }}></View>
-          <View
-            style={{
-              paddingHorizontal: getResponsiveWidth(16)
-            }}
-          >
-            {fullHeight <= 788 ?
-              items.map((item, idx) => {
+        <View
+          style={{
+            alignItems: 'center',
+            flexDirection: 'row',
+            marginTop: 28,
+            paddingHorizontal: getResponsiveWidth(16),
+          }}
+        >
+          <TouchableOpacity onPress={() => toggler(false)} style={{ width: 27, height: 27, justifyContent: 'center' }}>
+            <EcoBackArrow />
+          </TouchableOpacity>
+          <Text style={{ fontSize: 18, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>{name}</Text>
+        </View>
+        <View style={{ ...styles.line, paddingBottom: 20 }}></View>
+        <View style={{ padding: 4 }}></View>
+        <View
+          style={{
+            paddingHorizontal: getResponsiveWidth(16),
+          }}
+        >
+          {fullHeight <= 788 ?
+            items.map((item, idx) => {
+              return (
+                <TouchableOpacity onPress={() => setSelectedOption(item.value)} style={{ marginTop: 20 }}>
+                  <View
+                    style={{
+                      height: itemHeight,
+                      width: deviceWidth * 0.92,
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <Text
+                      numberOfLines={1}
+                      style={{
+                        width: '90%',
+                        color: JSON.stringify(item.value) === JSON.stringify(selectedOption) ? '#FFFFFF' : '#cccccc',
+                        fontSize: 15,
+                        fontFamily:
+                          JSON.stringify(item.value) === JSON.stringify(selectedOption) ?
+                            'Poppins-SemiBold'
+                          : 'Poppins-Regular',
+                      }}
+                    >
+                      {item.label}
+                    </Text>
+                    {JSON.stringify(item.value) === JSON.stringify(selectedOption) ?
+                      <EcoBlueCheck />
+                    : null}
+                  </View>
+                </TouchableOpacity>
+              );
+            })
+          : <ScrollView style={{ width: deviceWidth, height: maxModalHeight - titleHeight }}>
+              {items.map((item, idx) => {
                 return (
                   <TouchableOpacity onPress={() => setSelectedOption(item.value)} style={{ marginTop: 20 }}>
                     <View
                       style={{
+                        width: '90%',
                         height: itemHeight,
                         width: deviceWidth * 0.92,
                         flexDirection: 'row',
@@ -56,7 +95,6 @@ const Picker = ({ items, set, toggler, name, selected }) => {
                       <Text
                         numberOfLines={1}
                         style={{
-                          width: '90%',
                           color: JSON.stringify(item.value) === JSON.stringify(selectedOption) ? '#FFFFFF' : '#cccccc',
                           fontSize: 15,
                           fontFamily:
@@ -73,69 +111,35 @@ const Picker = ({ items, set, toggler, name, selected }) => {
                     </View>
                   </TouchableOpacity>
                 );
-              })
-            : <ScrollView style={{ width: deviceWidth, height: maxModalHeight - titleHeight }}>
-                {items.map((item, idx) => {
-                  return (
-                    <TouchableOpacity onPress={() => setSelectedOption(item.value)} style={{ marginTop: 20 }}>
-                      <View
-                        style={{
-                          width: '90%',
-                          height: itemHeight,
-                          width: deviceWidth * 0.92,
-                          flexDirection: 'row',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                        }}
-                      >
-                        <Text
-                          numberOfLines={1}
-                          style={{
-                            color: JSON.stringify(item.value) === JSON.stringify(selectedOption) ? '#FFFFFF' : '#cccccc',
-                            fontSize: 15,
-                            fontFamily:
-                              JSON.stringify(item.value) === JSON.stringify(selectedOption) ?
-                                'Poppins-SemiBold'
-                              : 'Poppins-Regular',
-                          }}
-                        >
-                          {item.label}
-                        </Text>
-                        {JSON.stringify(item.value) === JSON.stringify(selectedOption) ?
-                          <EcoBlueCheck />
-                        : null}
-                      </View>
-                    </TouchableOpacity>
-                  );
-                })}
-              </ScrollView>
-            }
-          </View>
-          <View style={{ height: 30, flexDirection: 'row', justifyContent: 'center', marginVertical: 48 }}>
-            <TouchableOpacity
+              })}
+            </ScrollView>
+          }
+        </View>
+        <View style={{ height: 30, flexDirection: 'row', justifyContent: 'center', marginVertical: 48 }}>
+          <TouchableOpacity
+            style={{
+              ...styles.grayButton,
+              backgroundColor: JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#76b1cc' : '#3f3f3f',
+              width: deviceWidth * 0.92 - 24,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            disabled={JSON.stringify(selected) === JSON.stringify(selectedOption)}
+            onPress={() => {
+              set(selectedOption);
+              toggler(false);
+            }}
+          >
+            <Text
               style={{
-                ...styles.grayButton,
-                backgroundColor: JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#76b1cc' : '#3f3f3f',
-                width: deviceWidth * 0.92 - 24,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              disabled={JSON.stringify(selected) === JSON.stringify(selectedOption)}
-              onPress={() => {
-                set(selectedOption);
-                toggler(false);
+                ...styles.buttonText,
+                color: JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#f1f1f1' : '#818181',
               }}
             >
-              <Text
-                style={{
-                  ...styles.buttonText,
-                  color: JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#f1f1f1' : '#818181',
-                }}
-              >
-                Apply
-              </Text>
-            </TouchableOpacity>
-          </View>
+              Apply
+            </Text>
+          </TouchableOpacity>
+        </View>
       </SlideUp>
     </>
   );

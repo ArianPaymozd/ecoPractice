@@ -44,32 +44,23 @@ const Gallery = () => {
   const [newCaption2, setNewCaption2] = useState(null);
   const [stationInputWidth, setStationInputWidth] = useState(null);
   const [canceling, setCanceling] = useState(false);
+  const { setShowMainNav, getStations, date1, setDate1, date2, setDate2, curStation, setLeaving, setCurStation } =
+    useGlobalState();
   const {
-    setShowMainNav,
-    getStations,
-    date1,
-    setDate1,
-    date2,
-    setDate2,
-    curStation,
-    setLeaving,
-    setCurStation
-  } = useGlobalState();
-  const { 
     setStationData,
     stationData,
-    stationID, 
-    setStationID, 
-    projectID, 
-    deviceWidth, 
-    deviceHeight, 
-    setPopupMsgState, 
-    setClearPopupState, 
-    projects, 
-    userEmail, 
-    isConnected, 
-    images, 
-    setImages 
+    stationID,
+    setStationID,
+    projectID,
+    deviceWidth,
+    deviceHeight,
+    setPopupMsgState,
+    setClearPopupState,
+    projects,
+    userEmail,
+    isConnected,
+    images,
+    setImages,
   } = useUniversalState();
 
   const translateX = useSharedValue(0);
@@ -88,16 +79,17 @@ const Gallery = () => {
 
   const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
-
   useEffect(() => {
     if (Object.keys(curStation).length === 0) return;
     const dates = Object.keys(curStation.stationData);
-    const info = dates.map((date) => {
-      return { label: date, value: date };
-    }).filter((date) => date.value !== 'undefined');
+    const info = dates
+      .map((date) => {
+        return { label: date, value: date };
+      })
+      .filter((date) => date.value !== 'undefined');
     setDateDropdown(info);
     setDate1(dates[0]);
-    setDate2('')
+    setDate2('');
   }, [JSON.stringify(curStation)]);
 
   useEffect(() => {
@@ -113,15 +105,15 @@ const Gallery = () => {
   const handleStationPickerChange = (item) => {
     setDate1('');
     setDate2('');
-    setStationID(item)
-  }
+    setStationID(item);
+  };
 
   const startEditing = () => {
     setEditing(true);
     setNewStationName(curStation.stationName);
 
     if (Object.keys(curStation.stationData).length && date1 && date1.length && curStation.stationData[date1][dir]) {
-      setNewImage1({uri: curStation.stationData[date1][dir].fileData});
+      setNewImage1({ uri: curStation.stationData[date1][dir].fileData });
 
       if (curStation.stationData[date1][dir].caption !== undefined) {
         setNewCaption1(curStation.stationData[date1][dir].caption);
@@ -129,7 +121,7 @@ const Gallery = () => {
     }
 
     if (Object.keys(curStation.stationData).length && date2 && date2.length && curStation.stationData[date2][dir]) {
-      setNewImage2({uri: curStation.stationData[date2][dir].fileData});
+      setNewImage2({ uri: curStation.stationData[date2][dir].fileData });
 
       if (curStation.stationData[date2][dir].caption !== undefined) {
         setNewCaption2(curStation.stationData[date2][dir].caption);
@@ -143,7 +135,7 @@ const Gallery = () => {
     if (editing) {
       startEditing();
     }
-  }, [dir, date1, date2])
+  }, [dir, date1, date2]);
 
   const stopEditing = () => {
     setEditing(false);
@@ -157,7 +149,6 @@ const Gallery = () => {
     setNewStationName(name);
   };
 
-
   const handleSaveImage = async (date, image) => {
     let localUri = image.uri;
     let filename = localUri.split('/').pop();
@@ -165,12 +156,11 @@ const Gallery = () => {
     // Infer the type of the image
     let match = /\.(\w+)$/.exec(filename);
     let type = match ? `image/${match[1]}` : image;
-    
+
     // Prepare the formData
     if (!isConnected) {
-
       const action = {
-        action: "update-image",
+        action: 'update-image',
         projectID: projectID,
         stationID: stationID,
         date: date,
@@ -178,15 +168,15 @@ const Gallery = () => {
         fileName: filename,
         image: { uri: localUri, name: filename, type },
         timestamp: Date.now(),
-      }
+      };
       const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
       actionArray.push(action);
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
-      let curImages = curData.stations[projectID].images || images
+      let curImages = curData.stations[projectID].images || images;
       curImages = curImages.filter((img) => img.stationID !== stationID && img.date !== date && img.dir !== dir);
       curImages = [...curImages, { stationID: stationID, date: date, dir: dir, image: localUri }];
-      const curStations = curData.stations[projectID].projObj || stationData
+      const curStations = curData.stations[projectID].projObj || stationData;
       const currStation = curStations.find((station) => station.stationID === stationID);
       currStation.stationData[date][dir].fileData = localUri;
       const newStations = curStations.filter((station) => station.stationID !== stationID);
@@ -195,42 +185,44 @@ const Gallery = () => {
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
       setStationData(newStations);
       setImages(curImages);
-      return
+      return;
     }
     let formData = new FormData();
     formData.append('image', { uri: localUri, name: filename, type });
-    formData.append('data', JSON.stringify({
-      projectID: projectID,
-      stationID: stationID,
-      date: date,
-      dir: dir,
-      fileName: filename
-    }));
+    formData.append(
+      'data',
+      JSON.stringify({
+        projectID: projectID,
+        stationID: stationID,
+        date: date,
+        dir: dir,
+        fileName: filename,
+      })
+    );
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/update-image`, {
       method: 'POST',
       headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       },
-      body: formData
+      body: formData,
     });
   };
 
   const handleSaveCaption = async (caption, date) => {
     if (!isConnected) {
-
       const action = {
-        action: "update-caption",
+        action: 'update-caption',
         stationID: stationID,
         date: date,
         dir: dir,
         caption: caption,
         timestamp: Date.now(),
-      }
+      };
       const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
       actionArray.push(action);
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
-      const curStations = curData.stations[projectID].projObj || stationData
+      const curStations = curData.stations[projectID].projObj || stationData;
       const currStation = curStations.find((station) => station.stationID === stationID);
       currStation.stationData[date][dir].caption = caption;
       const newStations = curStations.filter((station) => station.stationID !== stationID);
@@ -238,7 +230,7 @@ const Gallery = () => {
       curData.stations[projectID].projObj = newStations;
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
       setStationData(newStations);
-      return
+      return;
     }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/update-caption`, {
       method: 'POST',
@@ -258,11 +250,11 @@ const Gallery = () => {
   const handleSaveName = async () => {
     if (!isConnected) {
       const action = {
-        action: "rename",
+        action: 'rename',
         stationID: stationID,
         newName: newStationName,
         timestamp: Date.now(),
-      }
+      };
       const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
       actionArray.push(action);
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
@@ -275,7 +267,7 @@ const Gallery = () => {
       curData.stations[projectID].projObj = newStations;
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
       setStationData(newStations);
-      return
+      return;
     }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/rename`, {
       method: 'POST',
@@ -326,7 +318,7 @@ const Gallery = () => {
       setPopupMsgState({ message: `Success: Station updated`, success: true });
       setClearPopupState(true);
     } catch (err) {
-      console.log(err)
+      console.log(err);
       setPopupMsgState({ message: `Success: Please try again`, success: false });
       setClearPopupState(true);
     }
@@ -334,7 +326,7 @@ const Gallery = () => {
 
   const handleCancelEdit = async () => {
     if (Object.keys(curStation.stationData).length && date1 && date1.length && curStation.stationData[date1][dir]) {
-      setNewImage1({uri: curStation.stationData[date1][dir].fileData});
+      setNewImage1({ uri: curStation.stationData[date1][dir].fileData });
 
       if (curStation.stationData[date1][dir].caption !== undefined) {
         setNewCaption1(curStation.stationData[date1][dir].caption);
@@ -342,7 +334,7 @@ const Gallery = () => {
     }
 
     if (Object.keys(curStation.stationData).length && date2 && date2.length && curStation.stationData[date2][dir]) {
-      setNewImage2({uri: curStation.stationData[date2][dir].fileData});
+      setNewImage2({ uri: curStation.stationData[date2][dir].fileData });
 
       if (curStation.stationData[date2][dir].caption !== undefined) {
         setNewCaption2(curStation.stationData[date2][dir].caption);
@@ -357,8 +349,17 @@ const Gallery = () => {
     if (newStationName !== curStation.stationName) res = true;
     if (newImage1 && newImage1 !== curStation.stationData[date1][dir].fileData) res = true;
     if (date2 && newImage2 && newImage2 !== curStation.stationData[date2][dir].fileData) res = true;
-    if ((curStation.stationData[date1][dir].caption || newCaption1) && newCaption1 !== curStation.stationData[date1][dir].caption) res = true;
-    if (date2 && (curStation.stationData[date2][dir].caption || newCaption2) && newCaption2 !== curStation.stationData[date2][dir].caption) res = true;
+    if (
+      (curStation.stationData[date1][dir].caption || newCaption1) &&
+      newCaption1 !== curStation.stationData[date1][dir].caption
+    )
+      res = true;
+    if (
+      date2 &&
+      (curStation.stationData[date2][dir].caption || newCaption2) &&
+      newCaption2 !== curStation.stationData[date2][dir].caption
+    )
+      res = true;
     return res;
   };
 
@@ -382,7 +383,7 @@ const Gallery = () => {
                 </TouchableOpacity>
                 <Text style={styles.headerText}>Gallery</Text>
               </>
-            : <Animated.View ref={stationInputRef} style={{ alignItems: 'center', flexDirection: 'row', }}>
+            : <Animated.View ref={stationInputRef} style={{ alignItems: 'center', flexDirection: 'row' }}>
                 <TextInput
                   placeholder={curStation.stationName}
                   value={newStationName}
@@ -441,7 +442,12 @@ const Gallery = () => {
                   <EcoSnapDropDownArrow />
                 </View>
               </TouchableOpacity>
-              {!editing && projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit ?
+              {(
+                !editing &&
+                projects
+                  .find((project) => project.projectID === projectID)
+                  .users.find((user) => user.email === userEmail).edit
+              ) ?
                 <TouchableOpacity onPress={() => startEditing()}>
                   <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93DDFF', fontSize: 16 }}>Edit</Text>
                 </TouchableOpacity>
@@ -497,7 +503,9 @@ const Gallery = () => {
                       img={curStation.stationData[date1][dir].fileData}
                     />
                     {curStation.stationData[date1][dir].caption ?
-                      <Text style={{ ...styles.captionText, marginTop: 12 }}>{curStation.stationData[date1][dir].caption}</Text>
+                      <Text style={{ ...styles.captionText, marginTop: 12 }}>
+                        {curStation.stationData[date1][dir].caption}
+                      </Text>
                     : null}
                   </View>
                 : <View
@@ -529,10 +537,12 @@ const Gallery = () => {
                   <View>
                     <ImageLoader
                       style={{ height: 159, width: deviceWidth - 32, borderRadius: 7 }}
-                      img={curStation.stationData[date2][dir].fileData }
+                      img={curStation.stationData[date2][dir].fileData}
                     />
                     {curStation.stationData[date2][dir].caption ?
-                      <Text style={{ ...styles.captionText, marginTop: 12 }}>{curStation.stationData[date2][dir].caption}</Text>
+                      <Text style={{ ...styles.captionText, marginTop: 12 }}>
+                        {curStation.stationData[date2][dir].caption}
+                      </Text>
                     : null}
                   </View>
                 : <View
@@ -596,8 +606,7 @@ const Gallery = () => {
                     onChangeText={setNewCaption1}
                     style={{ ...styles.captionBox, ...styles.inputText }}
                     placeholderTextColor={styles.captionPlaceHolderText.color}
-                    placeholderStyle={styles.captionPlaceHolderText.fontFamily }
-
+                    placeholderStyle={styles.captionPlaceHolderText.fontFamily}
                   />
                 </View>
                 <View style={{ paddingVertical: 32 }}>
@@ -651,8 +660,7 @@ const Gallery = () => {
                     onChangeText={setNewCaption2}
                     style={{ ...styles.captionBox, ...styles.inputText }}
                     placeholderTextColor={styles.captionPlaceHolderText.color}
-                    placeholderStyle={styles.captionPlaceHolderText.fontFamily }
-
+                    placeholderStyle={styles.captionPlaceHolderText.fontFamily}
                   />
                 </View>
                 <View style={{ height: getPixelsFromRow(120) }}></View>
@@ -759,7 +767,10 @@ const Gallery = () => {
                 justifyContent: 'center',
               }}
               disabled={!madeEdits()}
-              onPress={() => {handleSave(); setShowMainNav(true);}}
+              onPress={() => {
+                handleSave();
+                setShowMainNav(true);
+              }}
             >
               <Text style={{ ...styles.buttonText, color: madeEdits() ? '#f1f1f1' : '#818181' }}>Save</Text>
             </TouchableOpacity>
@@ -908,7 +919,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Medium',
     fontSize: 13,
   },
-
 });
 
 export default Gallery;

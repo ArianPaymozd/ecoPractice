@@ -15,7 +15,6 @@ const EAAnimation = (props) => {
     };
   });
 
-
   return (
     <Svg width={props.width} height={props.height} viewBox='0 0 891.93 476.24'>
       <Letter

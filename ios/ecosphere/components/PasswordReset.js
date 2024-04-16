@@ -6,15 +6,10 @@ import { useUniversalState } from '../../Context';
 
 const PasswordReset = ({ visible, setVisible }) => {
   if (!visible) return;
-  const {   
-    deviceWidth,
-    setPopupMsgState, 
-    setClearPopupState 
-  } = useUniversalState();
+  const { deviceWidth, setPopupMsgState, setClearPopupState } = useUniversalState();
   const [sent, setSent] = useState(false);
   const [email, setEmail] = useState('');
   const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
-
 
   const handleSendEmail = async () => {
     const sentData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/reset-link`, {
@@ -82,7 +77,7 @@ const PasswordReset = ({ visible, setVisible }) => {
           </View>
         </KeyboardAvoidingView>
       : <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}>
-          <View style={{...gridArea(844, 9, [304, 1, 594, 8])}}>
+          <View style={{ ...gridArea(844, 9, [304, 1, 594, 8]) }}>
             <View style={{ ...styles.popup }}>
               <Text style={styles.popupHeaderText}>Reset Link Sent</Text>
               <Text style={styles.popupBodyText}>

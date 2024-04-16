@@ -1,13 +1,4 @@
-import {
-  Image,
-  Text,
-  TouchableOpacity,
-  View,
-  ScrollView,
-  StyleSheet,
-  Pressable,
-  FlatList
-} from 'react-native';
+import { Image, Text, TouchableOpacity, View, ScrollView, StyleSheet, Pressable, FlatList } from 'react-native';
 import * as Print from 'expo-print';
 import { useUniversalState } from '../Context';
 import { shareAsync } from 'expo-sharing';
@@ -27,29 +18,25 @@ import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import EcoDownArrow from './assets/icons/EcoDownArrow.svg';
 import EcoExportDelete from './assets/icons/EcoExportDelete.svg';
 
-
 import Pdf from 'react-native-pdf';
 import { LinearGradient } from 'expo-linear-gradient';
 import ImageLoader from '../ImageLoader';
 import SlideUp from '../SlideUp';
 
 const Export = () => {
-  const { 
-    setShowMainNav, 
-    setLeaving 
-  } = useGlobalState();
-  const { 
-    images, 
-    stationData, 
-    deviceHeight, 
-    deviceWidth, 
-    projectName, 
-    logo, 
-    projectClient, 
-    getPixelsFromRow, 
-    getResponsiveWidth, 
-    getResponsiveHeight, 
-    setBuffering 
+  const { setShowMainNav, setLeaving } = useGlobalState();
+  const {
+    images,
+    stationData,
+    deviceHeight,
+    deviceWidth,
+    projectName,
+    logo,
+    projectClient,
+    getPixelsFromRow,
+    getResponsiveWidth,
+    getResponsiveHeight,
+    setBuffering,
   } = useUniversalState();
   const [exports, setExports] = useState([]);
   const [pdfUri, setPdfUri] = useState('');
@@ -90,8 +77,8 @@ const Export = () => {
     let ratio = Math.min(maxWidth / imageWidth, maxHeight / imageHeight);
 
     return {
-        width: Math.round(imageWidth * ratio),
-        height: Math.round(imageHeight * ratio)
+      width: Math.round(imageWidth * ratio),
+      height: Math.round(imageHeight * ratio),
     };
   }
   useEffect(() => {
@@ -99,8 +86,8 @@ const Export = () => {
       const newSize = constrainImageDimensions(width, height, 200, 55);
 
       setLogoSize(newSize);
-    })
-  }, [])
+    });
+  }, []);
 
   const handleCheck = async (date, dir, idx) => {
     if (exports.length >= 500) return;
@@ -150,7 +137,6 @@ const Export = () => {
     }
     setExports(newExports);
   };
-
 
   const print = async (preview = false) => {
     const projectNameFontSize = '2.8vh';
@@ -484,7 +470,9 @@ const Export = () => {
             ${
               logo && logo.length ?
                 `<div class='orgLogo'>
-                  <img style="margin-left: ${((842 * .303) - logoSize.width) / 2}px; margin-top: ${(60 - logoSize.height) / 2}px; height: ${logoSize.height}px; width: ${logoSize.width}px" src="${logo}">
+                  <img style="margin-left: ${(842 * 0.303 - logoSize.width) / 2}px; margin-top: ${
+                    (60 - logoSize.height) / 2
+                  }px; height: ${logoSize.height}px; width: ${logoSize.width}px" src="${logo}">
                 </div>`
               : `
             <div class='orgLogo'>
@@ -575,8 +563,8 @@ const Export = () => {
           },
           quality: 1, // image quality: 0..1 (only relevant for jpg, default: 1)
           result: 'file', // result types: 'file', 'base64' (default: 'file')
-        });    
-      
+        });
+
         // console.log(screenshot)
 
         maps[item.stationID] = screenshot;
@@ -586,11 +574,11 @@ const Export = () => {
       }
       let lastDate = 0;
       let curImages = images.filter(
-          (image) =>
-            image.stationID === item.stationID &&
-            image.dir === item.dir &&
-            exports.some((i) => i.stationID === image.stationID && i.dir === image.dir && i.date === image.date)
-        )
+        (image) =>
+          image.stationID === item.stationID &&
+          image.dir === item.dir &&
+          exports.some((i) => i.stationID === image.stationID && i.dir === image.dir && i.date === image.date)
+      );
       for (const image of curImages) {
         const maxYear = parseInt(image.date.replace(/-/g, '').substr(0, 4));
         if (maxYear > lastDate) lastDate = maxYear;
@@ -650,9 +638,9 @@ const Export = () => {
     };
 
     const handleExport = async () => {
-      await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' })
+      await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
       setShowMainNav(true);
-    }
+    };
     preview ? handlePreview() : await handleExport();
   };
 
@@ -668,7 +656,7 @@ const Export = () => {
   ];
 
   const filterPage = () => {
-    let restoredFilters = originaFilters
+    let restoredFilters = originaFilters;
     const dirButtonStyle = {
       height: 46,
       width: deviceWidth * 0.17,
@@ -731,9 +719,8 @@ const Export = () => {
       setSelectedDirs([]);
       setSelectedStations([]);
       setFilteredImages(images);
-      setOriginalFilters(null)
+      setOriginalFilters(null);
     };
-
 
     const restoreFilters = () => {
       if (restoredFilters) {
@@ -742,7 +729,7 @@ const Export = () => {
         setSelectedStations(restoredFilters.stations);
       }
     };
-    
+
     const applyFilters = () => {
       let newImages = images;
       if (selectedDate) {
@@ -766,14 +753,21 @@ const Export = () => {
       setShowMainNav(true);
     };
     return (
-      <SlideUp 
+      <SlideUp
         toggler={() => {
           restoreFilters();
           setShowFilter(false);
           setShowMainNav(true);
         }}
       >
-        <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: getResponsiveHeight(28), paddingHorizontal: getResponsiveWidth(16) }}>
+        <View
+          style={{
+            alignItems: 'center',
+            flexDirection: 'row',
+            marginTop: getResponsiveHeight(28),
+            paddingHorizontal: getResponsiveWidth(16),
+          }}
+        >
           <TouchableOpacity
             onPress={() => {
               restoreFilters();
@@ -789,7 +783,14 @@ const Export = () => {
         <View style={{ ...styles.line, paddingBottom: 20 }}></View>
 
         {filterState === 'date' ?
-          <View style={{ paddingVertical: 20, borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingHorizontal: getResponsiveWidth(16) }}>
+          <View
+            style={{
+              paddingVertical: 20,
+              borderBottomWidth: 1,
+              borderBottomColor: '#5a5a5a',
+              paddingHorizontal: getResponsiveWidth(16),
+            }}
+          >
             <TouchableOpacity
               onPress={() => openDate()}
               style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
@@ -821,23 +822,35 @@ const Export = () => {
         : <View>
             <TouchableOpacity
               onPress={() => openDate()}
-              style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20, paddingHorizontal: getResponsiveWidth(16) }}
+              style={{
+                borderBottomWidth: 1,
+                borderBottomColor: '#5a5a5a',
+                paddingVertical: 20,
+                paddingHorizontal: getResponsiveWidth(16),
+              }}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Date</Text>
                 <EcoDownArrow />
               </View>
-            {!selectedDate ? null : (
-              <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 16, }}>
-                Selected: {selectedDate}
-              </Text>
-            )}
+              {!selectedDate ? null : (
+                <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 16 }}>
+                  Selected: {selectedDate}
+                </Text>
+              )}
             </TouchableOpacity>
           </View>
         }
 
         {filterState === 'dir' ?
-          <View style={{ paddingVertical: 20, borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingHorizontal: getResponsiveWidth(16) }}>
+          <View
+            style={{
+              paddingVertical: 20,
+              borderBottomWidth: 1,
+              borderBottomColor: '#5a5a5a',
+              paddingHorizontal: getResponsiveWidth(16),
+            }}
+          >
             <TouchableOpacity
               onPress={() => openDir()}
               style={{
@@ -891,7 +904,12 @@ const Export = () => {
         : <View>
             <TouchableOpacity
               onPress={() => openDir()}
-              style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20, paddingHorizontal: getResponsiveWidth(16) }}
+              style={{
+                borderBottomWidth: 1,
+                borderBottomColor: '#5a5a5a',
+                paddingVertical: 20,
+                paddingHorizontal: getResponsiveWidth(16),
+              }}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Direction</Text>
@@ -907,7 +925,7 @@ const Export = () => {
         }
 
         {filterState === 'station' ?
-          <View style={{paddingHorizontal: getResponsiveWidth(16)}}>
+          <View style={{ paddingHorizontal: getResponsiveWidth(16) }}>
             <View>
               <TouchableOpacity onPress={() => openStation()} style={{ paddingVertical: 20 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -919,7 +937,9 @@ const Export = () => {
             <ScrollView
               style={{
                 width: deviceWidth,
-                height: (stationData.length > 15 ? Math.ceil(15 / 3) * 52 : Math.ceil(stationData.length / 3) * 52) + getResponsiveHeight(20),
+                height:
+                  (stationData.length > 15 ? Math.ceil(15 / 3) * 52 : Math.ceil(stationData.length / 3) * 52) +
+                  getResponsiveHeight(20),
               }}
             >
               {selectedStations.length === 0 ? null : (
@@ -927,9 +947,9 @@ const Export = () => {
                   Selected:{' '}
                   {selectedStations.map((id, idx) => {
                     const station = stationData.find((i) => i.stationID === id);
-                      return selectedStations[selectedStations.length - 1] === station.stationID ?
-                          station.stationName
-                        : `${station.stationName}, `;
+                    return selectedStations[selectedStations.length - 1] === station.stationID ?
+                        station.stationName
+                      : `${station.stationName}, `;
                   })}
                 </Text>
               )}
@@ -957,51 +977,61 @@ const Export = () => {
                     style={{
                       ...stationButtonStyle,
                       backgroundColor: selectedStations.length === stationData.length ? '#76b1cc' : '#3f3f3f',
-                      alignItems: 'center', 
+                      alignItems: 'center',
                       justifyContent: 'center',
                     }}
                   >
-                    <Text style={{ 
-                      color: selectedStations.length === stationData.length ? '#f1f1f1' : '#cccccc',
-                      fontSize: 14, 
-                      fontFamily: 'Poppins-SemiBold',
-                    }}>
+                    <Text
+                      style={{
+                        color: selectedStations.length === stationData.length ? '#f1f1f1' : '#cccccc',
+                        fontSize: 14,
+                        fontFamily: 'Poppins-SemiBold',
+                      }}
+                    >
                       {selectedStations.length === stationData.length ? 'Deselect' : 'All'}
                     </Text>
                   </View>
                 </TouchableOpacity>
-                {stationData.filter(i => !i.archived || i.archived === undefined).map((station, idx) => {
-                  return (
-                    <TouchableOpacity
-                      key={idx}
-                      onPress={() => {
-                        setStations(station.stationID);
-                      }}
-                    >
-                      <View
-                        style={{
-                          ...stationButtonStyle,
-                          backgroundColor: selectedStations.includes(station.stationID) ? '#76b1cc' : '#3f3f3f',
-                          alignItems: 'center', 
-                          justifyContent: 'center',
+                {stationData
+                  .filter((i) => !i.archived || i.archived === undefined)
+                  .map((station, idx) => {
+                    return (
+                      <TouchableOpacity
+                        key={idx}
+                        onPress={() => {
+                          setStations(station.stationID);
                         }}
                       >
-                        <Text style={{
-                          color: selectedStations.length === stationData.length ? '#f1f1f1' : '#cccccc',
-                          fontSize: 14, 
-                          fontFamily: 'Poppins-SemiBold',
-                         }}
-                         numberOfLines={1}>
-                          {station.stationName}</Text>
-                      </View>
-                    </TouchableOpacity>
-                  );
-                })}
+                        <View
+                          style={{
+                            ...stationButtonStyle,
+                            backgroundColor: selectedStations.includes(station.stationID) ? '#76b1cc' : '#3f3f3f',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}
+                        >
+                          <Text
+                            style={{
+                              color: selectedStations.length === stationData.length ? '#f1f1f1' : '#cccccc',
+                              fontSize: 14,
+                              fontFamily: 'Poppins-SemiBold',
+                            }}
+                            numberOfLines={1}
+                          >
+                            {station.stationName}
+                          </Text>
+                        </View>
+                      </TouchableOpacity>
+                    );
+                  })}
               </View>
             </ScrollView>
           </View>
         : <View>
-            <TouchableOpacity onPress={() => openStation()} style={{ paddingVertical: 20, paddingHorizontal: getResponsiveWidth(16) }}>
+            <TouchableOpacity
+              onPress={() => openStation()}
+              style={{ paddingVertical: 20, paddingHorizontal: getResponsiveWidth(16) }}
+            >
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Photo Station(s)</Text>
                 <EcoDownArrow />
@@ -1020,7 +1050,14 @@ const Export = () => {
             </TouchableOpacity>
           </View>
         }
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 44, paddingHorizontal: getResponsiveWidth(16) }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            paddingVertical: 44,
+            paddingHorizontal: getResponsiveWidth(16),
+          }}
+        >
           <TouchableOpacity
             onPress={() => clearFilters()}
             style={{
@@ -1036,17 +1073,25 @@ const Export = () => {
             onPress={() => applyFilters()}
             disabled={selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0}
             style={[
-              selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0 ? styles.grayButton : styles.blueButton,
+              selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0 ?
+                styles.grayButton
+              : styles.blueButton,
               {
                 width: deviceWidth / 2 - 24,
                 alignItems: 'center',
                 justifyContent: 'center',
-              }
+              },
             ]}
           >
-            <Text style={[
-              selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0 ? styles.disabledText : styles.buttonText 
-            ]}>Apply</Text>
+            <Text
+              style={[
+                selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0 ?
+                  styles.disabledText
+                : styles.buttonText,
+              ]}
+            >
+              Apply
+            </Text>
           </TouchableOpacity>
           {/* <Button title='Clear' onPress={() => clearFilters()} />
           <Button title='Apply' onPress={() => applyFilters()} /> */}
@@ -1083,11 +1128,11 @@ const Export = () => {
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <TouchableOpacity
                     onPress={async () => {
-                      setBuffering(true)
+                      setBuffering(true);
                       setExportState(true);
                       await print(true);
                       setShowMainNav(false);
-                      setBuffering(false)
+                      setBuffering(false);
                     }}
                     style={{ marginRight: 20 }}
                   >
@@ -1119,7 +1164,9 @@ const Export = () => {
                 style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}
               >
                 <TouchableOpacity onPress={() => handleCheckAll()}>
-                  <Text style={{ ...styles.semiBold, color: '#93ddff' }}>Select All {exports.length > 1 ? `(${exports.length})` : null}</Text>
+                  <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
+                    Select All {exports.length > 1 ? `(${exports.length})` : null}
+                  </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={{ flexDirection: 'row', alignItems: 'center' }}
@@ -1135,84 +1182,148 @@ const Export = () => {
                   <EcoFilter />
                 </TouchableOpacity>
               </View>
-              {filteredImages.filter(image => (!selectedStations.length || selectedStations.includes(image.stationID)) && (image.archived === undefined || !image.archived)).length ? <FlatList
-                initialNumToRender={3}
-                maxToRenderPerBatch={2}
-                onEndReachedThreshold={0.1}
-                data={
-                  stationData.map((station, idx) => {
-                    return filteredImages.filter(image => image.stationID === station.stationID && (image.archived === undefined || !image.archived)).map((image, imgIDX) => {
-                      if (image.stationID === station.stationID) {
-                        return {station: station, image: image, idx: idx, imgIDX: imgIDX}
-                      }
+              {(
+                filteredImages.filter(
+                  (image) =>
+                    (!selectedStations.length || selectedStations.includes(image.stationID)) &&
+                    (image.archived === undefined || !image.archived)
+                ).length
+              ) ?
+                <FlatList
+                  initialNumToRender={3}
+                  maxToRenderPerBatch={2}
+                  onEndReachedThreshold={0.1}
+                  data={stationData
+                    .map((station, idx) => {
+                      return filteredImages
+                        .filter(
+                          (image) =>
+                            image.stationID === station.stationID && (image.archived === undefined || !image.archived)
+                        )
+                        .map((image, imgIDX) => {
+                          if (image.stationID === station.stationID) {
+                            return { station: station, image: image, idx: idx, imgIDX: imgIDX };
+                          }
+                        });
                     })
-                  }).flat(1)
-                }
-                renderItem={
-                  ({item}) => {
-                    if (!item) return null
-                    const {station, image, idx, imgIDX} = item
-                      return (
-                        <View
-                          key={idx + imgIDX}
-                          style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20 }}
-                        >
-                          <Pressable onPress={() => handleCheck(image.date, image.dir, idx)}>
-                            <ImageLoader
-                              style={{ height: 159, width: deviceWidth - getResponsiveWidth(32), borderRadius: 7, marginBottom: 12, borderColor: '#76B1CC', borderWidth: !exports.some( (item) => (item.dir === image.dir) & (item.date === image.date) & (item.stationID === image.stationID) ) ? 0 : 2.75, }}
-                              img={image.image}
-                            />
-                            <View
-                              style={{
-                                flexDirection: 'row',
-                                alignItems: 'center',
-                                justifyContent: 'space-between',
-                              }}
-                            >
-                              <View>
-                                <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
-                                  {dirMap.find((i) => i.value === image.dir)?.label}
-                                </Text>
-                                <Text
-                                  numberOfLines={1}
-                                  style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: deviceWidth * 0.80 }}
-                                >
-                                  {station.stationName}
-                                </Text>
-                                <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{image.date}</Text>
-                              </View>
-                              <View
+                    .flat(1)}
+                  renderItem={({ item }) => {
+                    if (!item) return null;
+                    const { station, image, idx, imgIDX } = item;
+                    return (
+                      <View
+                        key={idx + imgIDX}
+                        style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20 }}
+                      >
+                        <Pressable onPress={() => handleCheck(image.date, image.dir, idx)}>
+                          <ImageLoader
+                            style={{
+                              height: 159,
+                              width: deviceWidth - getResponsiveWidth(32),
+                              borderRadius: 7,
+                              marginBottom: 12,
+                              borderColor: '#76B1CC',
+                              borderWidth:
+                                (
+                                  !exports.some(
+                                    (item) =>
+                                      (item.dir === image.dir) &
+                                      (item.date === image.date) &
+                                      (item.stationID === image.stationID)
+                                  )
+                                ) ?
+                                  0
+                                : 2.75,
+                            }}
+                            img={image.image}
+                          />
+                          <View
+                            style={{
+                              flexDirection: 'row',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                            }}
+                          >
+                            <View>
+                              <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
+                                {dirMap.find((i) => i.value === image.dir)?.label}
+                              </Text>
+                              <Text
+                                numberOfLines={1}
                                 style={{
-                                  width: 28,
-                                  height: 28,
-                                  borderRadius: 9999,
-                                  borderColor: !exports.some( (item) => (item.dir === image.dir) & (item.date === image.date) & (item.stationID === image.stationID) ) ? 'rgba(204,204,204,0.8)' : '#76B1CC',
-                                  borderWidth: !exports.some( (item) => (item.dir === image.dir) & (item.date === image.date) & (item.stationID === image.stationID) ) ? 1.75 : 2,
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
+                                  ...styles.italicText,
+                                  fontSize: 11,
+                                  marginBottom: 4,
+                                  maxWidth: deviceWidth * 0.8,
                                 }}
                               >
-                                {!exports.some( (item) => (item.dir === image.dir) & (item.date === image.date) & (item.stationID === image.stationID) ) ? null : <View
+                                {station.stationName}
+                              </Text>
+                              <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{image.date}</Text>
+                            </View>
+                            <View
+                              style={{
+                                width: 28,
+                                height: 28,
+                                borderRadius: 9999,
+                                borderColor:
+                                  (
+                                    !exports.some(
+                                      (item) =>
+                                        (item.dir === image.dir) &
+                                        (item.date === image.date) &
+                                        (item.stationID === image.stationID)
+                                    )
+                                  ) ?
+                                    'rgba(204,204,204,0.8)'
+                                  : '#76B1CC',
+                                borderWidth:
+                                  (
+                                    !exports.some(
+                                      (item) =>
+                                        (item.dir === image.dir) &
+                                        (item.date === image.date) &
+                                        (item.stationID === image.stationID)
+                                    )
+                                  ) ?
+                                    1.75
+                                  : 2,
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                              }}
+                            >
+                              {(
+                                !exports.some(
+                                  (item) =>
+                                    (item.dir === image.dir) &
+                                    (item.date === image.date) &
+                                    (item.stationID === image.stationID)
+                                )
+                              ) ?
+                                null
+                              : <View
                                   style={{ backgroundColor: '#76B1CC', borderRadius: 9999, width: 18, height: 18 }}
                                 ></View>}
-                              </View>
                             </View>
-                          </Pressable>
-                        </View>
-                      )
-                  }
-                }
-              /> : <View style={{ height: getResponsiveHeight(520), alignItems: 'center', justifyContent: 'center'}}>
-                <Text style={{ fontSize: getResponsiveHeight(20), fontFamily: 'Poppins-Italic', color: '#F1F1F1' }}>No photos available</Text>
-                </View>}
+                          </View>
+                        </Pressable>
+                      </View>
+                    );
+                  }}
+                />
+              : <View style={{ height: getResponsiveHeight(520), alignItems: 'center', justifyContent: 'center' }}>
+                  <Text style={{ fontSize: getResponsiveHeight(20), fontFamily: 'Poppins-Italic', color: '#F1F1F1' }}>
+                    No photos available
+                  </Text>
+                </View>
+              }
               <Canvas ref={canvasRef} />
             </View>
-          : 
-          <>
-            <View style={{...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)'}}>
-              </View>
+          : <>
+              <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)' }}></View>
               {filterPage()}
-            </>}
+            </>
+          }
         </>
       : <>
           {
@@ -1257,10 +1368,7 @@ const Export = () => {
                 }}
               >
                 <Pressable>
-                  <Pdf
-                    source={{ uri: pdfUri }}
-                    style={{ height: deviceHeight }}
-                  />
+                  <Pdf source={{ uri: pdfUri }} style={{ height: deviceHeight }} />
                 </Pressable>
               </ScrollView>
             </View>
@@ -1269,90 +1377,140 @@ const Export = () => {
       }
       {showExportPopup && (
         <>
-        <SlideUp 
-          toggler={() => {
-            setShowExportPopup(false);
-            setShowMainNav(true);
-          }}
-          padding={true}
-          zIndex={10}
-        >
-            <View style={{ 
-              flexDirection: 'row', 
-              alignItems: 'center', 
-              justifyContent: 'center', 
-              width: '30%',
-              marginTop: 28,
-                }}>
-              <TouchableOpacity onPress={() => {setShowExportPopup(false); setShowMainNav(true)}} style={{ width: 27 }}>
+          <SlideUp
+            toggler={() => {
+              setShowExportPopup(false);
+              setShowMainNav(true);
+            }}
+            padding={true}
+            zIndex={10}
+          >
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: '30%',
+                marginTop: 28,
+              }}
+            >
+              <TouchableOpacity
+                onPress={() => {
+                  setShowExportPopup(false);
+                  setShowMainNav(true);
+                }}
+                style={{ width: 27 }}
+              >
                 <EcoBackArrow />
               </TouchableOpacity>
-              <Text style={{ ...styles.headerText, fontSize: 18, }}>Export ({exports.length})</Text>
+              <Text style={{ ...styles.headerText, fontSize: 18 }}>Export ({exports.length})</Text>
             </View>
-          
 
-            <View style={{
-              marginTop: 20, 
-              borderBottomWidth: 1, 
-              borderBottomColor: 'rgba(204,204,204,0.6)', 
-              marginBottom: 20
-              }}></View>
+            <View
+              style={{
+                marginTop: 20,
+                borderBottomWidth: 1,
+                borderBottomColor: 'rgba(204,204,204,0.6)',
+                marginBottom: 20,
+              }}
+            ></View>
 
             {!exports.length ?
-              <View style={{
-                alignItems: 'center',
-                marginTop: 16,
-              }}>
-                <Text style={{fontSize: 14, fontFamily: 'Poppins-Italic', color: '#cccccc'}}>No photos selected for export</Text>
-              </View> : null}
+              <View
+                style={{
+                  alignItems: 'center',
+                  marginTop: 16,
+                }}
+              >
+                <Text style={{ fontSize: 14, fontFamily: 'Poppins-Italic', color: '#cccccc' }}>
+                  No photos selected for export
+                </Text>
+              </View>
+            : null}
 
-            <ScrollView style={{
-              height: exports.length > 4 ? ((getResponsiveHeight(84) + 40) * 4) + getResponsiveHeight(98) : ((getResponsiveHeight(84) + 40) * exports.length) + getResponsiveHeight(98)
-            }}>
+            <ScrollView
+              style={{
+                height:
+                  exports.length > 4 ?
+                    (getResponsiveHeight(84) + 40) * 4 + getResponsiveHeight(98)
+                  : (getResponsiveHeight(84) + 40) * exports.length + getResponsiveHeight(98),
+              }}
+            >
               <Pressable>
                 {exports.map((item, idx) => {
-                  return filteredImages.filter(i => i.archived === undefined || !i.archived).map((image, imgIDX) => {
-                    if (item.stationID === image.stationID && item.dir === image.dir && item.date === image.date)
-                      return (
-                        <View
-                          key={idx}
-                          style={{  paddingVertical: 20, flexDirection: 'row' }}
-                        >
-                          <Image
-                            style={{ height: getResponsiveHeight(84), width: deviceWidth * .44, borderRadius: 7, marginRight: deviceWidth * .04}}
-                            source={{ uri: image.image }}
-                          />
-                          <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', flexDirection: 'column', width: deviceWidth * .38 }}>
-                            <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
-                              {dirMap.find((i) => i.value === item.dir)?.label}
-                            </Text>
-                            <View>
-                              <Text numberOfLines={1} style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: 129 }}>
-                                {stationData.filter((station) => station.stationID === item.stationID)[0].stationName}
+                  return filteredImages
+                    .filter((i) => i.archived === undefined || !i.archived)
+                    .map((image, imgIDX) => {
+                      if (item.stationID === image.stationID && item.dir === image.dir && item.date === image.date)
+                        return (
+                          <View key={idx} style={{ paddingVertical: 20, flexDirection: 'row' }}>
+                            <Image
+                              style={{
+                                height: getResponsiveHeight(84),
+                                width: deviceWidth * 0.44,
+                                borderRadius: 7,
+                                marginRight: deviceWidth * 0.04,
+                              }}
+                              source={{ uri: image.image }}
+                            />
+                            <View
+                              style={{
+                                flexDirection: 'row',
+                                alignItems: 'flex-start',
+                                justifyContent: 'space-between',
+                                flexDirection: 'column',
+                                width: deviceWidth * 0.38,
+                              }}
+                            >
+                              <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
+                                {dirMap.find((i) => i.value === item.dir)?.label}
                               </Text>
-                              <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{item.date}</Text>
+                              <View>
+                                <Text
+                                  numberOfLines={1}
+                                  style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: 129 }}
+                                >
+                                  {stationData.filter((station) => station.stationID === item.stationID)[0].stationName}
+                                </Text>
+                                <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{item.date}</Text>
+                              </View>
+                            </View>
+                            <View style={{ justifyContent: 'center', alignItems: 'center' }}>
+                              <TouchableOpacity
+                                onPress={() =>
+                                  setExports(
+                                    exports.filter(
+                                      (i) =>
+                                        i.stationID !== image.stationID || i.dir !== image.dir || i.date !== image.date
+                                    )
+                                  )
+                                }
+                                style={{ justifyContent: 'center', alignItems: 'center', height: deviceWidth * 0.08 }}
+                              >
+                                <EcoExportDelete height={deviceWidth * 0.05} />
+                              </TouchableOpacity>
                             </View>
                           </View>
-                          <View style={{justifyContent: 'center', alignItems: 'center'}}>
-                            <TouchableOpacity onPress={() => setExports(exports.filter(i => i.stationID !== image.stationID || i.dir !== image.dir || i.date !== image.date))} style={{justifyContent: 'center', alignItems: 'center', height: deviceWidth * .08}}>
-                              <EcoExportDelete height={deviceWidth * .05} />
-                            </TouchableOpacity>
-                          </View>
-                        </View>
-
-                      );
-                  });
+                        );
+                    });
                 })}
-                <View style={{height: getResponsiveHeight(98)}}>
-
-                </View>
+                <View style={{ height: getResponsiveHeight(98) }}></View>
               </Pressable>
             </ScrollView>
             <LinearGradient
               start={[0, 0]}
               end={[0, 1]}
               colors={['transparent', '#222222']}
-              style={{ position: "absolute", bottom: 0, left: getResponsiveWidth(16), width: "100%", height: getResponsiveHeight(96), flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}
+              style={{
+                position: 'absolute',
+                bottom: 0,
+                left: getResponsiveWidth(16),
+                width: '100%',
+                height: getResponsiveHeight(96),
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}
             >
               <TouchableOpacity
                 onPress={() => {
@@ -1380,16 +1538,13 @@ const Export = () => {
                 style={[
                   !exports.length ? styles.grayButton : styles.blueButton,
                   {
-                  width: deviceWidth / 2 - 24,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }
-              ]
-              }
+                    width: deviceWidth / 2 - 24,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  },
+                ]}
               >
-                <Text style={[ 
-                  !exports.length ? styles.disabledText : styles.buttonText,
-                ]}>Export</Text>
+                <Text style={[!exports.length ? styles.disabledText : styles.buttonText]}>Export</Text>
               </TouchableOpacity>
             </LinearGradient>
           </SlideUp>

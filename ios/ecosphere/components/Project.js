@@ -1,25 +1,13 @@
-
 import { useState } from 'react';
 import { useGlobalState } from '../Context';
-import {  StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useUniversalState } from '../../Context';
 
 import EcoMore from '../assets/icons/EcoMore.svg';
 
 const Project = ({ projectName, projectID, projObj, showMore = false }) => {
-  const {
-    getProjectStations,
-    setIsModalVisible,
-    setModalProjectID,
-    setShowMainNav,
-    listView,
-  } = useGlobalState();
-  const { 
-    setProjectID, 
-    setBuffering, 
-    setProjectClient,
-    updateStations
-  } = useUniversalState();
+  const { getProjectStations, setIsModalVisible, setModalProjectID, setShowMainNav, listView } = useGlobalState();
+  const { setProjectID, setBuffering, setProjectClient, updateStations } = useUniversalState();
   const [lines, setLines] = useState(1);
   const handleButtonClick = () => {
     setIsModalVisible(true);
@@ -50,12 +38,14 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
               >
                 {projectName}
               </Text>
-              {showMore && <TouchableOpacity
-                onPress={handleButtonClick}
-                style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
-              >
-                <EcoMore />
-              </TouchableOpacity>}
+              {showMore && (
+                <TouchableOpacity
+                  onPress={handleButtonClick}
+                  style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
+                >
+                  <EcoMore />
+                </TouchableOpacity>
+              )}
             </View>
             <View style={{ marginTop: lines === 2 ? 12 : 24 }}>
               <Text style={{ ...styles.projectClientText }}>{projObj.projectClient}</Text>

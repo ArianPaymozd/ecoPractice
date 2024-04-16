@@ -13,24 +13,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import RefreshContainer from '../../RefreshContainer';
 
 const Catalog = () => {
-  const {
-    getProjectStations,
-    showMainNav,
-    showCreatePage,
-    getOrgFolders,
-    setHasRequest,
-  } = useGlobalState();
-  const {
-    setOrgCode,
-    setOrgs,
-    orgCode,
-    setProjects,
-    setFiltered,
-    userEmail, 
-    setLogo, 
-    isConnected, 
-    projectID 
-  } = useUniversalState();
+  const { getProjectStations, showMainNav, showCreatePage, getOrgFolders, setHasRequest } = useGlobalState();
+  const { setOrgCode, setOrgs, orgCode, setProjects, setFiltered, userEmail, setLogo, isConnected, projectID } =
+    useUniversalState();
 
   const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
 
@@ -47,7 +32,7 @@ const Catalog = () => {
       setProjects(projectsArr[0].projObj);
       setFiltered(projectsArr[0].projObj);
     } else {
-      const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects
+      const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;
       setProjects(projectsArr);
       setFiltered(projectsArr);
     }
@@ -55,18 +40,13 @@ const Catalog = () => {
 
   const handleRefresh = async () => {
     if (isConnected) {
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
     }
     await fillProjects();
     if (projectID && projectID.length) {
-      await getProjectStations(projectID)
+      await getProjectStations(projectID);
     }
-  }
-
-
-
-
-
+  };
 
   const renderPage = () => {
     switch (omnibarSelectionState) {
@@ -90,15 +70,15 @@ const Catalog = () => {
   var deviceWidth = Dimensions.get('window').width;
   return (
     <RefreshContainer onRefresh={handleRefresh}>
-        <View style={{ height: deviceHeight, width: deviceWidth }}>
-          {renderPage()}
-          {showCreatePage ?
-            <CreatePage />
-          : null}
-          {showMainNav ?
-            <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} />
-          : null}
-        </View>
+      <View style={{ height: deviceHeight, width: deviceWidth }}>
+        {renderPage()}
+        {showCreatePage ?
+          <CreatePage />
+        : null}
+        {showMainNav ?
+          <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} />
+        : null}
+      </View>
     </RefreshContainer>
   );
 };

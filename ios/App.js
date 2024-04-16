@@ -1,9 +1,9 @@
-import React, {  useEffect, useState } from 'react';
-import { Keyboard, StyleSheet, Text, TouchableWithoutFeedback, View, TextInput} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Keyboard, StyleSheet, Text, TouchableWithoutFeedback, View, TextInput } from 'react-native';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import * as Font from 'expo-font';
 import JoinOrg from './JoinOrg';
-import { ContextProvider, } from './Context';
+import { ContextProvider } from './Context';
 import RenderApp from './RenderApp';
 import BufferScreen from './BufferScreen';
 import PopupMessage from './PopupMessage';
@@ -43,23 +43,22 @@ export default function App() {
     loadFonts();
   }, []);
 
-
   if (!fontLoaded) {
     return <View />; // Return loading screen or a spinner here maybe?
   }
 
   return (
     <ContextProvider>
-        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-          <View style={styles.container}>
-            <JoinOrg />
-            <RenderApp />
-            <BufferScreen />
-            <PopupMessage />
-            <OfflineMessage />
-            <Syncing />
-          </View>
-        </TouchableWithoutFeedback>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <View style={styles.container}>
+          <JoinOrg />
+          <RenderApp />
+          <BufferScreen />
+          <PopupMessage />
+          <OfflineMessage />
+          <Syncing />
+        </View>
+      </TouchableWithoutFeedback>
     </ContextProvider>
   );
 }

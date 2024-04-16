@@ -4,7 +4,7 @@ import * as Linking from 'expo-linking';
 import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from './Config';
-import {  getProjects } from './ecosphere/helpers/fetchHelpers';
+import { getProjects } from './ecosphere/helpers/fetchHelpers';
 
 const GlobalContext = React.createContext();
 
@@ -37,7 +37,7 @@ export function ContextProvider({ children }) {
   const [clearPopupState, setClearPopupState] = useState(false);
   const [showJoinOrg, setShowJoinOrg] = useState(false);
   const [inviteOrgCode, setInviteOrgCode] = useState(null);
-  const [inviteOrgName, setInviteOrgName] = useState("");
+  const [inviteOrgName, setInviteOrgName] = useState('');
   const [orgJoined, setOrgJoined] = useState(false);
   const [orgCode, setOrgCode] = useState('');
   const [orgName, setOrgName] = useState('');
@@ -56,17 +56,15 @@ export function ContextProvider({ children }) {
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
 
-
   const getResponsiveHeight = (height) => {
     const percent = height / 844;
     return deviceHeight * percent;
-  }
+  };
 
   const getResponsiveWidth = (width) => {
     const percent = width / 390;
     return deviceWidth * percent;
-  }
-  
+  };
 
   useEffect(() => {
     const dim = Dimensions.addEventListener('change', () => {
@@ -86,7 +84,7 @@ export function ContextProvider({ children }) {
       dim.remove();
       keyboardShowListener.remove();
       keyboardHideListener.remove();
-    }
+    };
   }, []);
 
   const getPixelsFromRow = (rows) => {
@@ -99,11 +97,11 @@ export function ContextProvider({ children }) {
       let { path, queryParams } = Linking.parse(event.url);
       // path: the path of the url
       // queryParams: an object containing the query parameters
-      const { o, oN, u } = queryParams
-      if (!authState || !orgs.length || orgs.some(org => org.orgCode === o)) return;
+      const { o, oN, u } = queryParams;
+      if (!authState || !orgs.length || orgs.some((org) => org.orgCode === o)) return;
       if (u !== userEmailRef.current) return;
-      setInviteOrgName(oN)
-      setInviteOrgCode(o)
+      setInviteOrgName(oN);
+      setInviteOrgCode(o);
       setShowJoinOrg(true);
     }
 
@@ -117,42 +115,38 @@ export function ContextProvider({ children }) {
 
     // Cleanup
     return () => {
-      unsubscribe.remove()
+      unsubscribe.remove();
     };
   }, [authState, JSON.stringify()]);
-
-
-
 
   const removeDuplicates = async (arr) => {
     const used = {};
     const uniqueArray = [];
     for (const item of arr) {
-      if (
-        used[item.stationID] &&
-        used[item.stationID][item.date] &&
-        used[item.stationID][item.date][item.dir] === true
-      )
+      if (used[item.stationID] && used[item.stationID][item.date] && used[item.stationID][item.date][item.dir] === true)
         continue;
       used[item.stationID] = {
         ...used[item.stationID],
-        [item.date]: used[item.stationID] ? {
-          ...used[item.stationID][item.date],
-          [item.dir]: true,
-        } : {
-          [item.dir]: true,
-        },
+        [item.date]:
+          used[item.stationID] ?
+            {
+              ...used[item.stationID][item.date],
+              [item.dir]: true,
+            }
+          : {
+              [item.dir]: true,
+            },
       };
       uniqueArray.push(item);
     }
     return uniqueArray;
-  }
+  };
 
   const updateStations = async (passedProjectID = projectID, renew = false, connected = isConnected) => {
-    let data 
-    let stationsJson
+    let data;
+    let stationsJson;
     let projObj = [];
-    let images = []
+    let images = [];
     if (connected) {
       data = await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
         method: 'POST',
@@ -163,10 +157,16 @@ export function ContextProvider({ children }) {
         body: JSON.stringify({
           projectID: passedProjectID,
         }),
-      })
+      });
       stationsJson = await data.json();
-      projObj = stationsJson.length ? stationsJson[0].projObj.filter(i => !i.archived || i.archived === undefined) : [];
-      images = stationsJson.length ? await removeDuplicates(stationsJson[0].images.reverse().filter(i => !i.archived || i.archived === undefined)) : [];
+      projObj =
+        stationsJson.length ? stationsJson[0].projObj.filter((i) => !i.archived || i.archived === undefined) : [];
+      images =
+        stationsJson.length ?
+          await removeDuplicates(
+            stationsJson[0].images.reverse().filter((i) => !i.archived || i.archived === undefined)
+          )
+        : [];
       if (renew) {
         for (const image of images) {
           const expiration = parseInt(image.image.split('Expires=')[1].split('&')[0]);
@@ -192,85 +192,91 @@ export function ContextProvider({ children }) {
           }),
         });
         stationsJson = await data.json();
-        projObj = stationsJson.length ? stationsJson[0].projObj.filter(i => !i.archived || i.archived === undefined) : [];
-        images = stationsJson.length ? await removeDuplicates(stationsJson[0].images.reverse().filter(i => !i.archived || i.archived === undefined)) : [];
+        projObj =
+          stationsJson.length ? stationsJson[0].projObj.filter((i) => !i.archived || i.archived === undefined) : [];
+        images =
+          stationsJson.length ?
+            await removeDuplicates(
+              stationsJson[0].images.reverse().filter((i) => !i.archived || i.archived === undefined)
+            )
+          : [];
       }
     } else {
-      const offlineData = await AsyncStorage.getItem('offlineData')
+      const offlineData = await AsyncStorage.getItem('offlineData');
 
-      data = JSON.parse(offlineData).stations[passedProjectID]
-      projObj = data ? data.projObj.filter(i => !i.archived || i.archived === undefined) : [];
-      images = data ? await removeDuplicates(data.images.reverse().filter(i => !i.archived || i.archived === undefined)) : [];
+      data = JSON.parse(offlineData).stations[passedProjectID];
+      projObj = data ? data.projObj.filter((i) => !i.archived || i.archived === undefined) : [];
+      images =
+        data ?
+          await removeDuplicates(data.images.reverse().filter((i) => !i.archived || i.archived === undefined))
+        : [];
     }
     setStationData(projObj);
-    setImages(images)
+    setImages(images);
     return projObj;
   };
-
-
-
-  
 
   const handleOffline = async (state) => {
     setIsConnected(state.isConnected);
     if (!state.isConnected) {
-      const offlineData = await AsyncStorage.getItem('offlineData')
+      const offlineData = await AsyncStorage.getItem('offlineData');
       if (!offlineData && !offlinePopupClosed) {
         setShowOfflineMessage(true);
       }
       let data = {
         projects: [],
         stations: {},
-      }
+      };
       if (appState === 1) {
         if (offlineData !== null) {
-          data.projects = JSON.parse(offlineData).projects
-          data.stations = JSON.parse(offlineData).stations
+          data.projects = JSON.parse(offlineData).projects;
+          data.stations = JSON.parse(offlineData).stations;
           if (!data.stations[projectID]) {
             data.stations[projectID] = {
               projObj: stationData,
-              images: images
-            }
+              images: images,
+            };
           }
-          if (!data.projects.some(i => i.projectID === projectID)) {
-            data.projects.push(projects.find(i => i.projectID === projectID))
+          if (!data.projects.some((i) => i.projectID === projectID)) {
+            data.projects.push(projects.find((i) => i.projectID === projectID));
           }
         } else {
-          data.projects = [projects.find(i => i.projectID === projectID)]
+          data.projects = [projects.find((i) => i.projectID === projectID)];
           data.stations[projectID] = {
             projObj: stationData,
-            images: images
-          }
+            images: images,
+          };
         }
       } else {
         if (offlineData !== null) {
-          data.projects = JSON.parse(offlineData).projects
-          data.stations = JSON.parse(offlineData).stations
+          data.projects = JSON.parse(offlineData).projects;
+          data.stations = JSON.parse(offlineData).stations;
           if (projectID && projectID.length) {
             if (!data.stations[projectID]) {
               data.stations[projectID] = {
                 projObj: stationData,
-                images: images
-              }
+                images: images,
+              };
             }
-            if (!data.projects.some(i => i.projectID === projectID)) {
-              data.projects.push(projects.find(i => i.projectID === projectID))
+            if (!data.projects.some((i) => i.projectID === projectID)) {
+              data.projects.push(projects.find((i) => i.projectID === projectID));
             }
           }
         } else {
           if (projectID && projectID.length) {
-            data.projects.push(projects.find(i => i.projectID === projectID))
+            data.projects.push(projects.find((i) => i.projectID === projectID));
             data.stations[projectID] = {
               projObj: stationData,
-              images: images
-            }
-          } 
+              images: images,
+            };
+          }
         }
       }
       setProjects(data.projects);
       setFiltered(data.projects);
       await AsyncStorage.setItem('offlineData', JSON.stringify(data));
-      await AsyncStorage.getItem('offlineAction') === null && await AsyncStorage.setItem('offlineAction', JSON.stringify([]));
+      (await AsyncStorage.getItem('offlineAction')) === null &&
+        (await AsyncStorage.setItem('offlineAction', JSON.stringify([])));
     } else {
       const offlineAction = JSON.parse(await AsyncStorage.getItem('offlineAction'));
       if (offlineAction && offlineAction.length) {
@@ -280,25 +286,24 @@ export function ContextProvider({ children }) {
           const projectsArr = await getProjects(orgCode);
           setProjects(projectsArr[0].projObj);
           setFiltered(projectsArr[0].projObj);
-          projectID && projectID.length && await updateStations(projectID, false, true);
+          projectID && projectID.length && (await updateStations(projectID, false, true));
         }
-        await AsyncStorage.getItem('offlineAction') !== null && await AsyncStorage.removeItem('offlineAction');
-        await AsyncStorage.getItem('offlineData') !== null && await AsyncStorage.removeItem('offlineData');
+        (await AsyncStorage.getItem('offlineAction')) !== null && (await AsyncStorage.removeItem('offlineAction'));
+        (await AsyncStorage.getItem('offlineData')) !== null && (await AsyncStorage.removeItem('offlineData'));
         setOfflinePopupClosed(false);
         setShowOfflineMessage(false);
       }
     }
-  }
+  };
 
   useEffect(() => {
-    const unsubscribe = NetInfo.addEventListener(state => {
-      handleOffline(state)
+    const unsubscribe = NetInfo.addEventListener((state) => {
+      handleOffline(state);
     });
     return () => {
       unsubscribe();
-    } 
-  }, [appState, orgCode])
-
+    };
+  }, [appState, orgCode]);
 
   const getRowFromPixels = (pixels) => {
     const oneRow = deviceHeight / 844;
@@ -386,7 +391,7 @@ export function ContextProvider({ children }) {
         getPixelsFromRow,
         getRowFromPixels,
         getResponsiveHeight,
-        getResponsiveWidth
+        getResponsiveWidth,
       }}
     >
       {children}

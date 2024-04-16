@@ -1,12 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import {
-  ViroARScene,
-  ViroText,
-  ViroARSceneNavigator,
-  ViroImage,
-  ViroFlexView,
-} from '@viro-community/react-viro';
+import { ViroARScene, ViroText, ViroARSceneNavigator, ViroImage, ViroFlexView } from '@viro-community/react-viro';
 import RedPin from './/assets/images/pin-red.svg';
 import * as Location from 'expo-location';
 import { useGlobalState } from './Context';
@@ -17,18 +11,17 @@ import EcoCamera from './assets/icons/EcoCamera.svg';
 import EcoARMap from './assets/icons/EcoARMap.svg';
 import MapView, { Marker } from 'react-native-maps';
 
-
 export default ARCamera = (props) => {
   const { uploadProjectID } = useGlobalState();
   const [moved, setMoved] = useState(false);
-  const { 
-    stationData, 
-    deviceHeight, 
-    deviceWidth, 
-    getPixelsFromRow, 
-    setBuffering, 
-    setShowBufferProgress, 
-    setBufferProgress 
+  const {
+    stationData,
+    deviceHeight,
+    deviceWidth,
+    getPixelsFromRow,
+    setBuffering,
+    setShowBufferProgress,
+    setBufferProgress,
   } = useUniversalState();
   const [userPos, setUserPos] = useState(null);
   const [positionGathered, setPositionGathered] = useState(false);
@@ -38,7 +31,6 @@ export default ARCamera = (props) => {
 
   const mapRef = useRef(null);
 
-
   const getLocation = async () => {
     await Location.requestForegroundPermissionsAsync();
   };
@@ -47,7 +39,7 @@ export default ARCamera = (props) => {
     setShowBufferProgress(true);
     setBuffering(true);
     const bufferInterval = setInterval(() => {
-      setBufferProgress(prev => prev + 0.1);
+      setBufferProgress((prev) => prev + 0.1);
     }, 1000);
     await getLocation();
     let latLngQueue = [];
@@ -80,7 +72,6 @@ export default ARCamera = (props) => {
       setBuffering(false);
       setBufferProgress(0);
     }, 10000);
-    
   };
 
   useEffect(() => {
@@ -123,13 +114,13 @@ export default ARCamera = (props) => {
           setShowButton(false);
         }
       });
-      return subscription
-    }
+      return subscription;
+    };
 
     useEffect(() => {
       // getLocation()
       const subscription = getUserPos();
-      return async () =>  (await subscription).remove()
+      return async () => (await subscription).remove();
     }, [JSON.stringify(pos)]);
 
     async function onInitialized(state) {
@@ -137,8 +128,6 @@ export default ARCamera = (props) => {
         transformGpsToAR();
       }
     }
-
-
 
     return (
       <ViroARScene ref={navigatorRef} onTrackingUpdated={onInitialized}>
@@ -148,17 +137,19 @@ export default ARCamera = (props) => {
           transformBehaviors={['billboard']}
           width={1}
           height={0.5}
-          style={{ justifyContent: 'center', alignItems: 'center'}}
+          style={{ justifyContent: 'center', alignItems: 'center' }}
         >
           <ViroText
             fontSize={24}
-            width={.25}
+            width={0.25}
             transformBehaviors={!showCircle ? ['billboard'] : null}
-            text={`${parseInt(String(Math.round(Math.sqrt((distance[0] ^ 2) * (distance[1] ^ 2)))).padStart(4,'0'))}`}
+            text={`${parseInt(String(Math.round(Math.sqrt((distance[0] ^ 2) * (distance[1] ^ 2)))).padStart(4, '0'))}`}
           />
         </ViroFlexView>
         <ViroImage
-          source={!showCircle ? require('./assets/images/red-pin-big.png') : require('./assets/images/blue-circle-big.png')}
+          source={
+            !showCircle ? require('./assets/images/red-pin-big.png') : require('./assets/images/blue-circle-big.png')
+          }
           scale={[1, 1, 1]}
           transformBehaviors={!showCircle ? ['billboard'] : null}
           rotation={!showCircle ? null : [-90, 0, 0]}
@@ -169,25 +160,30 @@ export default ARCamera = (props) => {
     );
   };
 
-
   const zoomToStations = () => {
-    const coords = stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates
-    mapRef.current.fitToCoordinates([{ latitude: coords[1], longitude: coords[0] }, { latitude: userPos[0], longitude: userPos[1] }], {
-      animated: true,
-      edgePadding: {
-        top: 240,
-        right: 40,
-        bottom: 140,
-        left: 40,
-      },
-    });
+    const coords = stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates;
+    mapRef.current.fitToCoordinates(
+      [
+        { latitude: coords[1], longitude: coords[0] },
+        { latitude: userPos[0], longitude: userPos[1] },
+      ],
+      {
+        animated: true,
+        edgePadding: {
+          top: 240,
+          right: 40,
+          bottom: 140,
+          left: 40,
+        },
+      }
+    );
   };
   return (
     <>
       {positionGathered ?
         <>
-          {showMap ? 
-            <View style={{height: deviceHeight, width: deviceHeight, position: 'absolute', top: 0, left: 0,}}>
+          {showMap ?
+            <View style={{ height: deviceHeight, width: deviceHeight, position: 'absolute', top: 0, left: 0 }}>
               <MapView
                 style={{ height: deviceHeight, width: deviceWidth }}
                 showsUserLocation={true}
@@ -197,129 +193,203 @@ export default ARCamera = (props) => {
                 }}
               >
                 <Marker
-                  coordinate={{ latitude: stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates[1], longitude: stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates[0] }}
+                  coordinate={{
+                    latitude: stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates[1],
+                    longitude: stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates[0],
+                  }}
                   title={null}
                   draggable={false}
                 >
-                    <View style={{ alignItems: 'center' }}>
-                      <Text style={{ marginBottom: 8, fontSize: 18, color: 'black', fontFamily: 'Poppins-SemiBold' }}>
-                        {stationData.filter((station) => uploadProjectID === station.stationID)[0].stationName}
-                      </Text>
-                      <RedPin width={28} height={51} />
-                    </View>
+                  <View style={{ alignItems: 'center' }}>
+                    <Text style={{ marginBottom: 8, fontSize: 18, color: 'black', fontFamily: 'Poppins-SemiBold' }}>
+                      {stationData.filter((station) => uploadProjectID === station.stationID)[0].stationName}
+                    </Text>
+                    <RedPin width={28} height={51} />
+                  </View>
                 </Marker>
               </MapView>
-            </View> :
-            <ViroARSceneNavigator
+            </View>
+          : <ViroARSceneNavigator
               autofocus={true}
               worldAlignment={'GravityAndHeading'}
               initialScene={{
                 scene: Scene,
               }}
               style={{ height: deviceHeight, width: deviceWidth, position: 'absolute', top: 0, left: 0 }}
-          />}
+            />
+          }
         </>
-      : null
-      }
-      <TouchableOpacity onPress={() => props.setUploadState('auto')} style={{ position: 'absolute', top: getPixelsFromRow(76), left: getPixelsFromRow(16), height: deviceHeight * .05, width: deviceHeight * .05, borderRadius: 50, justifyContent: 'center', alignItems: 'center', padding: 0, backgroundColor: "rgba(30, 30, 30, 0.85)" }}>
+      : null}
+      <TouchableOpacity
+        onPress={() => props.setUploadState('auto')}
+        style={{
+          position: 'absolute',
+          top: getPixelsFromRow(76),
+          left: getPixelsFromRow(16),
+          height: deviceHeight * 0.05,
+          width: deviceHeight * 0.05,
+          borderRadius: 50,
+          justifyContent: 'center',
+          alignItems: 'center',
+          padding: 0,
+          backgroundColor: 'rgba(30, 30, 30, 0.85)',
+        }}
+      >
         <EcoBackArrow width={getPixelsFromRow(7)} height={getPixelsFromRow(14)} />
       </TouchableOpacity>
       {showButton ?
-      <TouchableOpacity onPress={() => props.setCameraState('pam')} 
-        style={{ 
-          position: 'absolute', 
-          top: getPixelsFromRow(728), 
-          left: getPixelsFromRow(16), 
-          height: 48, 
-          width: deviceWidth - 32, 
-          borderRadius: 50, 
-          justifyContent: 'center', 
-          alignItems: 'center', 
-          padding: 0, 
-          zIndex: 100,
-          backgroundColor: showMap ? '#7da632' : "#689bb3" }}>
-        <Text style={{fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1'}}>Confirm Photo Station</Text>
-
-      </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => props.setCameraState('pam')}
+          style={{
+            position: 'absolute',
+            top: getPixelsFromRow(728),
+            left: getPixelsFromRow(16),
+            height: 48,
+            width: deviceWidth - 32,
+            borderRadius: 50,
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: 0,
+            zIndex: 100,
+            backgroundColor: showMap ? '#7da632' : '#689bb3',
+          }}
+        >
+          <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Confirm Photo Station</Text>
+        </TouchableOpacity>
       : null}
       {positionGathered ?
         <>
-          <TouchableOpacity onPress={() => setShowMap(prev => !prev)} style={[{ padding: 6, position: 'absolute', top: getPixelsFromRow(76), left: getPixelsFromRow(339), height: deviceHeight * .08, width: deviceHeight * .04, borderRadius: 50, alignItems: 'center', justifyContent: showMap ? 'flex-end' : 'flex-start', backgroundColor: "rgba(30, 30, 30, 0.85)" }]}>
+          <TouchableOpacity
+            onPress={() => setShowMap((prev) => !prev)}
+            style={[
+              {
+                padding: 6,
+                position: 'absolute',
+                top: getPixelsFromRow(76),
+                left: getPixelsFromRow(339),
+                height: deviceHeight * 0.08,
+                width: deviceHeight * 0.04,
+                borderRadius: 50,
+                alignItems: 'center',
+                justifyContent: showMap ? 'flex-end' : 'flex-start',
+                backgroundColor: 'rgba(30, 30, 30, 0.85)',
+              },
+            ]}
+          >
             {showMap ?
-            <View style={{justifyContent: 'center', alignItems: 'center', height: deviceHeight * .03, width: deviceHeight * .03, borderRadius: 50, backgroundColor: "#98C93C"}}>
-              <EcoARMap />
-            </View>
-            : <View style={{justifyContent: 'center', alignItems: 'center', height: deviceHeight * .03, width: deviceHeight * .03, borderRadius: 50, backgroundColor: "#93DDFF"}}>
-              <EcoCamera />
-            </View>}
+              <View
+                style={{
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  height: deviceHeight * 0.03,
+                  width: deviceHeight * 0.03,
+                  borderRadius: 50,
+                  backgroundColor: '#98C93C',
+                }}
+              >
+                <EcoARMap />
+              </View>
+            : <View
+                style={{
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  height: deviceHeight * 0.03,
+                  width: deviceHeight * 0.03,
+                  borderRadius: 50,
+                  backgroundColor: '#93DDFF',
+                }}
+              >
+                <EcoCamera />
+              </View>
+            }
           </TouchableOpacity>
           <View
             style={{
               ...gridArea(844, 9, [moved ? 599 : 620, 1, 844, 8]),
             }}
           >
-            <View style={{
-              backgroundColor: 'rgba(30,30,30,0.85)',
-              borderRadius: 12,
-              justifyContent: 'center',
-              alignItems: 'center',
-              paddingVertical: 16, 
-              paddingHorizontal: 20,
-            }}>
-                {moved ?
+            <View
+              style={{
+                backgroundColor: 'rgba(30,30,30,0.85)',
+                borderRadius: 12,
+                justifyContent: 'center',
+                alignItems: 'center',
+                paddingVertical: 16,
+                paddingHorizontal: 20,
+              }}
+            >
+              {moved ?
                 <>
-                <Text style={{ 
-                  color: '#f1f1f1', 
-                  textAlign: 'center', 
-                  fontFamily: 'Poppins-Medium',
-                  fontSize: 14,
-                marginBottom: 15 }}
-                  numberOfLines={1}>
-                    Approaching 
-                    <Text style={{ 
-                      color: '#f1f1f1', 
-                      textAlign: 'center', 
-                      fontFamily: 'Poppins-Italic',
-                      fontSize: 14 }}>
-                      {' '}{stationData.filter(station => station.stationID === uploadProjectID)[0].stationName}
+                  <Text
+                    style={{
+                      color: '#f1f1f1',
+                      textAlign: 'center',
+                      fontFamily: 'Poppins-Medium',
+                      fontSize: 14,
+                      marginBottom: 15,
+                    }}
+                    numberOfLines={1}
+                  >
+                    Approaching
+                    <Text
+                      style={{
+                        color: '#f1f1f1',
+                        textAlign: 'center',
+                        fontFamily: 'Poppins-Italic',
+                        fontSize: 14,
+                      }}
+                    >
+                      {' '}
+                      {stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
                     </Text>
-                </Text>
-                <Text style={{ 
-                  color: '#f1f1f1', 
-                  textAlign: 'center', 
-                  fontFamily: 'Poppins-Medium',
-                  fontSize: 14 }}
-                >
-                  Step into the polygon to enter
-                  <Text style={{ 
-                    color: '#f1f1f1', 
-                    textAlign: 'center', 
-                    fontFamily: 'Poppins-Bold',
-                    fontSize: 14 }}>
-                    {' '}Assisted Photo Station System{' '}
                   </Text>
+                  <Text
+                    style={{
+                      color: '#f1f1f1',
+                      textAlign: 'center',
+                      fontFamily: 'Poppins-Medium',
+                      fontSize: 14,
+                    }}
+                  >
+                    Step into the polygon to enter
+                    <Text
+                      style={{
+                        color: '#f1f1f1',
+                        textAlign: 'center',
+                        fontFamily: 'Poppins-Bold',
+                        fontSize: 14,
+                      }}
+                    >
+                      {' '}
+                      Assisted Photo Station System{' '}
+                    </Text>
                     and begin taking photos.
-                </Text>
+                  </Text>
                 </>
-                : 
-                <Text style={{ 
-                  color: '#f1f1f1', 
-                  textAlign: 'center', 
-                  fontFamily: 'Poppins-Medium',
-                  fontSize: 14 }}
+              : <Text
+                  style={{
+                    color: '#f1f1f1',
+                    textAlign: 'center',
+                    fontFamily: 'Poppins-Medium',
+                    fontSize: 14,
+                  }}
                 >
-                  Welcome to 
-                  <Text style={{ 
-                    color: '#f1f1f1', 
-                    textAlign: 'center', 
-                    fontFamily: 'Poppins-SemiBold',
-                    fontSize: 14 }}>
-                    {' '}AR Mode!
+                  Welcome to
+                  <Text
+                    style={{
+                      color: '#f1f1f1',
+                      textAlign: 'center',
+                      fontFamily: 'Poppins-SemiBold',
+                      fontSize: 14,
+                    }}
+                  >
+                    {' '}
+                    AR Mode!
                     {'\n'}
-                  </Text> 
+                  </Text>
                   Begin by walking towards a photo station designated by a pin.
                 </Text>
-                }
+              }
             </View>
           </View>
         </>

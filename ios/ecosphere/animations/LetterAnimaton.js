@@ -10,7 +10,6 @@ import Animated, {
 import { Path } from 'react-native-svg';
 import * as path from 'svg-path-properties';
 
-
 function Letter({ color, d, toggle, delay, fillDelay, loader, progress, loop = false }) {
   const toggleRef = useRef(null);
   toggleRef.current = toggle;
@@ -65,18 +64,10 @@ function Letter({ color, d, toggle, delay, fillDelay, loader, progress, loop = f
         )
       ),
       strokeDasharray: withDelay(delay, withSpring(lengthVal.value, { mass: 5, damping: 1000, stifness: 300 })),
-      fill: interpolateColor(fillProgress.value, [0, 1], ['transparent', color])
+      fill: interpolateColor(fillProgress.value, [0, 1], ['transparent', color]),
     };
   });
-  return (
-    <AnimatedPath
-      animatedProps={animationFillStyle}
-      fillOpacity={1}
-      stroke={color}
-      strokeWidth='1'
-      d={d}
-    />
-  );
+  return <AnimatedPath animatedProps={animationFillStyle} fillOpacity={1} stroke={color} strokeWidth='1' d={d} />;
 }
 
 export default Letter;

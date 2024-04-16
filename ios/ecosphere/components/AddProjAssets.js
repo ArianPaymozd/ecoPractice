@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useGlobalState } from '../Context';
 import { handleCreateAA, handleCreateDoc, handleCreateStation } from '../helpers/catalogHelpers';
-import {  StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useUniversalState } from '../../Context';
 import { gridArea } from '../../layoutHelpers';
 
@@ -20,70 +20,70 @@ const AddProjAssets = (props) => {
     populateCreatePage,
   } = useGlobalState();
 
-  const { 
+  const {
     projects,
-    setProjectID, 
-    userEmail, 
-    firstName, 
-    lastName, 
-    setPopupMsgState, 
-    setClearPopupState, 
-    getResponsiveHeight, 
-    getResponsiveWidth, 
-    isConnected 
+    setProjectID,
+    userEmail,
+    firstName,
+    lastName,
+    setPopupMsgState,
+    setClearPopupState,
+    getResponsiveHeight,
+    getResponsiveWidth,
+    isConnected,
   } = useUniversalState();
 
-    const styles = StyleSheet.create({
-      header: {
-        color: '#f1f1f1',
-        fontSize: getResponsiveHeight(18),
-        fontFamily: 'Poppins-SemiBold',
-      },
-      backButton: {
-        backgroundColor: '#3f3f3f',
-        borderRadius: 9999,
-        paddingVertical: getResponsiveHeight(12),
-        flexDirection: 'row',
-        justifyContent: 'center',
-      },
-      createButton: {
-        backgroundColor: '#76b1cc',
-        borderRadius: 9999,
-        paddingVertical: getResponsiveHeight(12),
-        flexDirection: 'row',
-        justifyContent: 'center',
-      },
-      buttonText: {
-        color: '#f1f1f1',
-        fontFamily: 'Poppins-SemiBold',
-        fontSize: getResponsiveHeight(16),
-      },
-      slideUp: {
-        backgroundColor: '#1e1e1e',
-        borderTopLeftRadius: 24,
-        borderTopRightRadius: 24,
-        zIndex: 100,
-      },
-      inputBox: {
-        borderColor: 'rgba(204, 204, 204, 0.6)',
-        borderRadius: 9,
-        backgroundColor: '#2a2a2a',
-        paddingBottom: getResponsiveHeight(15),
-        paddingTop: getResponsiveHeight(15),
-        paddingLeft: getResponsiveWidth(24),
-        borderWidth: 1,
-      },
-      placeholderInputText: {
-        color: '#cccccc',
-        fontFamily: 'Poppins-Regular',
-        fontSize: getResponsiveHeight(14),
-      },
-      inputText: {
-        color: '#f1f1f1',
-        fontFamily: 'Poppins-Medium',
-        fontSize: getResponsiveHeight(14),
-      },
-    });
+  const styles = StyleSheet.create({
+    header: {
+      color: '#f1f1f1',
+      fontSize: getResponsiveHeight(18),
+      fontFamily: 'Poppins-SemiBold',
+    },
+    backButton: {
+      backgroundColor: '#3f3f3f',
+      borderRadius: 9999,
+      paddingVertical: getResponsiveHeight(12),
+      flexDirection: 'row',
+      justifyContent: 'center',
+    },
+    createButton: {
+      backgroundColor: '#76b1cc',
+      borderRadius: 9999,
+      paddingVertical: getResponsiveHeight(12),
+      flexDirection: 'row',
+      justifyContent: 'center',
+    },
+    buttonText: {
+      color: '#f1f1f1',
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(16),
+    },
+    slideUp: {
+      backgroundColor: '#1e1e1e',
+      borderTopLeftRadius: 24,
+      borderTopRightRadius: 24,
+      zIndex: 100,
+    },
+    inputBox: {
+      borderColor: 'rgba(204, 204, 204, 0.6)',
+      borderRadius: 9,
+      backgroundColor: '#2a2a2a',
+      paddingBottom: getResponsiveHeight(15),
+      paddingTop: getResponsiveHeight(15),
+      paddingLeft: getResponsiveWidth(24),
+      borderWidth: 1,
+    },
+    placeholderInputText: {
+      color: '#cccccc',
+      fontFamily: 'Poppins-Regular',
+      fontSize: getResponsiveHeight(14),
+    },
+    inputText: {
+      color: '#f1f1f1',
+      fontFamily: 'Poppins-Medium',
+      fontSize: getResponsiveHeight(14),
+    },
+  });
 
   const handleCreate = async () => {
     switch (app) {
@@ -119,26 +119,21 @@ const AddProjAssets = (props) => {
               stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
               images: [],
               projectName: projects.filter((project) => project.projectID === projectID)[0].projectName,
-              name: `${firstName} ${lastName}`, 
+              name: `${firstName} ${lastName}`,
               stationData: {},
-              coordinates: []
-            }
+              coordinates: [],
+            };
             const action = {
-              action: "create-station",
+              action: 'create-station',
               uploadProjectID: projectID,
-              station: newStation
-            }
+              station: newStation,
+            };
             const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
             actionArray.push(action);
-            const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
-            curData.stations[projectID] = { 
-              projObj: [
-                ...curData.stations[projectID].projObj,
-                newStation
-              ],
-              images: [
-                ...curData.stations[projectID].images
-              ]
+            const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+            curData.stations[projectID] = {
+              projObj: [...curData.stations[projectID].projObj, newStation],
+              images: [...curData.stations[projectID].images],
             };
             await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
             await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
@@ -155,10 +150,9 @@ const AddProjAssets = (props) => {
             );
             setPopupMsgState({ message: `${name} has been created.`, success: true });
             setClearPopupState(true);
-            
           }
         } catch (error) {
-          console.log(error)
+          console.log(error);
           setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
           setClearPopupState(true);
         }
@@ -181,8 +175,8 @@ const AddProjAssets = (props) => {
 
   const buttonDimentions = {
     width: getResponsiveWidth(171),
-    height: getResponsiveHeight(48)
-  }
+    height: getResponsiveHeight(48),
+  };
   return (
     <View style={{ ...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp }}>
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>

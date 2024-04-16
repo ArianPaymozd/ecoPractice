@@ -28,27 +28,22 @@ const LoginPage = (props) => {
   const [errorMessage, setErrorMessage] = useState('');
   const [resetingPassword, setResetingPassword] = useState(false);
   const [hidePass, setHidePass] = useState(true);
-  const { 
-    setPageState, 
-    accountDisabled, 
-    setHasRequest, 
-    setAccountDisabled 
-  } = useGlobalState();
-  const { 
-    setOrgCode, 
-    setOrgs, 
-    setShowJoinOrg, 
-    setInviteOrgCode, 
-    setInviteOrgName, 
-    userEmail, 
-    setUserEmail, 
-    setFirstName, 
-    setLastName, 
-    setAuthState, 
-    setBuffering, 
-    setProfilePicture, 
-    setLogo, 
-    isConnected 
+  const { setPageState, accountDisabled, setHasRequest, setAccountDisabled } = useGlobalState();
+  const {
+    setOrgCode,
+    setOrgs,
+    setShowJoinOrg,
+    setInviteOrgCode,
+    setInviteOrgName,
+    userEmail,
+    setUserEmail,
+    setFirstName,
+    setLastName,
+    setAuthState,
+    setBuffering,
+    setProfilePicture,
+    setLogo,
+    isConnected,
   } = useUniversalState();
 
   const handleLogin = async () => {
@@ -79,19 +74,18 @@ const LoginPage = (props) => {
       return;
     } else {
       if (authData.auth) {
-
         await AsyncStorage.setItem('token', JSON.stringify(authData.token));
         setFirstName(authData.user.firstName);
         setLastName(authData.user.lastName);
         async function handleDeepLink(event, orgs) {
           let { queryParams } = Linking.parse(event.url);
-          const { o, oN, u } = queryParams
-          if (u !== userEmail || orgs.some(org => org.orgCode === o)) return;
-          setInviteOrgName(oN)
-          setInviteOrgCode(o)
+          const { o, oN, u } = queryParams;
+          if (u !== userEmail || orgs.some((org) => org.orgCode === o)) return;
+          setInviteOrgName(oN);
+          setInviteOrgCode(o);
           setShowJoinOrg(true);
         }
-    
+
         const { hasOrg, hasRequest, orgs } = await checkOrg(
           setLogo,
           authData.user.userEmail,
@@ -124,85 +118,89 @@ const LoginPage = (props) => {
   };
 
   return (
-    <>{isConnected ? <View style={{ flex: 1 }}>
-      <View style={{ ...gridArea(844, 9, [64, 2, 93, 7]) }}>
-        <LogoAnimation />
-      </View>
-      <View style={{ ...gridArea(844, 9, [209, 1, 239, 8]) }}>
-        <Text style={{ ...styles.welcomeText }}>Welcome back!</Text>
-      </View>
-      <View
-        style={{
-          ...gridArea(844, 9, [293, 1, 326, 8]),
-          ...styles.inputBorder,
-          borderBottomWidth: showError ? 2 : 1.5,
-          borderBottomColor: showError ? '#CF6679' : '#717171',
-        }}
-      >
-        <TextInput
-          onChangeText={lowercaseEmail}
-          placeholder='Email Address'
-          value={userEmail}
-          style={{ ...styles.inputText, flex: 1 }}
-          placeholderTextColor={styles.placeInputText.color}
-          placeholderStyle={styles.placeInputText.fontFamily}
-        />
-      </View>
-      <View
-        style={{
-          ...gridArea(844, 9, [366, 1, 399, 8]),
-          ...styles.inputBorder,
-          borderBottomWidth: showError ? 2 : 1.5,
-          borderBottomColor: showError ? '#CF6679' : '#717171',
-          justifyContent: 'space-between',
-        }}
-      >
-        <TextInput
-          onChangeText={setPassword}
-          placeholder='Password'
-          secureTextEntry={hidePass}
-          value={password}
-          style={{ ...styles.inputText, flex: 1 }}
-          placeholderTextColor={styles.placeInputText.color}
-          placeholderStyle={styles.placeInputText.fontFamily}
-        />
-        <TouchableOpacity onPress={() => setHidePass((prev) => !prev)}>
-          {hidePass ?
-            <EcoEyeClosed />
-          : <EcoEyeOpen />}
-        </TouchableOpacity>
-      </View>
-      <View style={{ ...gridArea(844, 9, [411, 1, 429, 8]) }}>
-        {showError ?
-          <View style={{ flexDirection: 'row' }}>
-            <EcoWarning />
-            <Text style={{ ...styles.errorText }}>{errorMessage}</Text>
+    <>
+      {isConnected ?
+        <View style={{ flex: 1 }}>
+          <View style={{ ...gridArea(844, 9, [64, 2, 93, 7]) }}>
+            <LogoAnimation />
           </View>
-        : null}
-      </View>
-      <View style={{ ...gridArea(844, 9, [608, 1, 666, 8]) }}>
-        <TouchableOpacity onPress={() => handleLogin()} style={styles.logInBtn}>
-          <Text style={styles.logInText}>Log In</Text>
-        </TouchableOpacity>
-      </View>
-      <View style={{ ...gridArea(844, 9, [690, 1, 710, 8]), flexDirection: 'row', justifyContent: 'center' }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
-          <Text style={styles.resetPassPrompt}>Having trouble logging in? </Text>
-          <TouchableOpacity onPress={() => setResetingPassword(true)}>
-            <Text style={styles.resetPassBtn}>Reset Password</Text>
-          </TouchableOpacity>
+          <View style={{ ...gridArea(844, 9, [209, 1, 239, 8]) }}>
+            <Text style={{ ...styles.welcomeText }}>Welcome back!</Text>
+          </View>
+          <View
+            style={{
+              ...gridArea(844, 9, [293, 1, 326, 8]),
+              ...styles.inputBorder,
+              borderBottomWidth: showError ? 2 : 1.5,
+              borderBottomColor: showError ? '#CF6679' : '#717171',
+            }}
+          >
+            <TextInput
+              onChangeText={lowercaseEmail}
+              placeholder='Email Address'
+              value={userEmail}
+              style={{ ...styles.inputText, flex: 1 }}
+              placeholderTextColor={styles.placeInputText.color}
+              placeholderStyle={styles.placeInputText.fontFamily}
+            />
+          </View>
+          <View
+            style={{
+              ...gridArea(844, 9, [366, 1, 399, 8]),
+              ...styles.inputBorder,
+              borderBottomWidth: showError ? 2 : 1.5,
+              borderBottomColor: showError ? '#CF6679' : '#717171',
+              justifyContent: 'space-between',
+            }}
+          >
+            <TextInput
+              onChangeText={setPassword}
+              placeholder='Password'
+              secureTextEntry={hidePass}
+              value={password}
+              style={{ ...styles.inputText, flex: 1 }}
+              placeholderTextColor={styles.placeInputText.color}
+              placeholderStyle={styles.placeInputText.fontFamily}
+            />
+            <TouchableOpacity onPress={() => setHidePass((prev) => !prev)}>
+              {hidePass ?
+                <EcoEyeClosed />
+              : <EcoEyeOpen />}
+            </TouchableOpacity>
+          </View>
+          <View style={{ ...gridArea(844, 9, [411, 1, 429, 8]) }}>
+            {showError ?
+              <View style={{ flexDirection: 'row' }}>
+                <EcoWarning />
+                <Text style={{ ...styles.errorText }}>{errorMessage}</Text>
+              </View>
+            : null}
+          </View>
+          <View style={{ ...gridArea(844, 9, [608, 1, 666, 8]) }}>
+            <TouchableOpacity onPress={() => handleLogin()} style={styles.logInBtn}>
+              <Text style={styles.logInText}>Log In</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={{ ...gridArea(844, 9, [690, 1, 710, 8]), flexDirection: 'row', justifyContent: 'center' }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
+              <Text style={styles.resetPassPrompt}>Having trouble logging in? </Text>
+              <TouchableOpacity onPress={() => setResetingPassword(true)}>
+                <Text style={styles.resetPassBtn}>Reset Password</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+          <PasswordReset visible={resetingPassword} setVisible={setResetingPassword} />
+          <TransferRequest />
+          <AccountDisabled
+            visible={accountDisabled}
+            setVisible={setAccountDisabled}
+            password={password}
+            handleLogin={() => handleLogin()}
+          />
+          <BufferScreen />
         </View>
-      </View>
-      <PasswordReset visible={resetingPassword} setVisible={setResetingPassword} />
-      <TransferRequest />
-      <AccountDisabled
-        visible={accountDisabled}
-        setVisible={setAccountDisabled}
-        password={password}
-        handleLogin={() => handleLogin()}
-      />
-      <BufferScreen />
-    </View> : <Offline />}</>
+      : <Offline />}
+    </>
   );
 };
 

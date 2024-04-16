@@ -1,4 +1,14 @@
-import { Text, TextInput, View, StyleSheet, TouchableOpacity, Pressable, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import {
+  Text,
+  TextInput,
+  View,
+  StyleSheet,
+  TouchableOpacity,
+  Pressable,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import { useGlobalState } from '../Context';
 import { gridArea } from '../../layoutHelpers';
 import { useEffect, useState } from 'react';
@@ -34,21 +44,21 @@ const OrgSettings = () => {
     setShowStripe,
   } = useGlobalState();
   const {
-    setOrgs, 
+    setOrgs,
     orgs,
     orgCode,
     setOrgCode,
     deviceHeight,
     deviceWidth,
-    userEmail, 
-    setPopupMsgState, 
-    setClearPopupState, 
-    setLogo, 
-    getResponsiveHeight, 
-    getResponsiveWidth, 
-    firstName, 
+    userEmail,
+    setPopupMsgState,
+    setClearPopupState,
+    setLogo,
+    getResponsiveHeight,
+    getResponsiveWidth,
+    firstName,
     lastName,
-    projects
+    projects,
   } = useUniversalState();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [dropdownItems, setDropdownItems] = useState([]);
@@ -67,168 +77,164 @@ const OrgSettings = () => {
   const [showNewOrg, setShowNewOrg] = useState(false);
   const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
-const styles = StyleSheet.create({
-  appBox: {
-    borderRadius: 11,
-    padding: getResponsiveHeight(20),
-  },
+  const styles = StyleSheet.create({
+    appBox: {
+      borderRadius: 11,
+      padding: getResponsiveHeight(20),
+    },
 
-  appText: {
-    fontSize: getResponsiveHeight(16),
-    fontFamily: 'Poppins-SemiBold',
-    color: '#1e1e1e',
-  },
+    appText: {
+      fontSize: getResponsiveHeight(16),
+      fontFamily: 'Poppins-SemiBold',
+      color: '#1e1e1e',
+    },
 
-  popup: {
-    borderRadius: 7,
-    borderWidth: 2,
-    backgroundColor: '#1e1e1e',
-    paddingVertical: getResponsiveHeight(32),
-    paddingHorizontal: getResponsiveWidth(20),
-  },
-  header: {
-    color: '#f1f1f1',
-    fontFamily: 'Poppins-SemiBold',
-    fontSize: getResponsiveHeight(22),
-  },
+    popup: {
+      borderRadius: 7,
+      borderWidth: 2,
+      backgroundColor: '#1e1e1e',
+      paddingVertical: getResponsiveHeight(32),
+      paddingHorizontal: getResponsiveWidth(20),
+    },
+    header: {
+      color: '#f1f1f1',
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(22),
+    },
 
-  inviteHeader: {
-    color: '#f1f1f1',
-    fontSize: getResponsiveHeight(18),
-    fontFamily: 'Poppins-SemiBold',
-  },
-  searchBar: {
-    backgroundColor: '#0D0D0D',
-    flex: 1,
-  },
-  searchBarView: {
-    borderRadius: 5,
-    borderWidth: 1.35,
-    paddingRight: getResponsiveWidth(16),
-    backgroundColor: '#0D0D0D',
-  },
-  searchButtonPadding: {
-    paddingHorizontal: getResponsiveWidth(16),
-    height: getResponsiveHeight(40),
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
+    inviteHeader: {
+      color: '#f1f1f1',
+      fontSize: getResponsiveHeight(18),
+      fontFamily: 'Poppins-SemiBold',
+    },
+    searchBar: {
+      backgroundColor: '#0D0D0D',
+      flex: 1,
+    },
+    searchBarView: {
+      borderRadius: 5,
+      borderWidth: 1.35,
+      paddingRight: getResponsiveWidth(16),
+      backgroundColor: '#0D0D0D',
+    },
+    searchButtonPadding: {
+      paddingHorizontal: getResponsiveWidth(16),
+      height: getResponsiveHeight(40),
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
 
-  searchBarPlaceholderText: {
-    fontSize: getResponsiveHeight(14),
-    fontFamily: 'Lato-Regular',
-    color: '#7c7c7c',
-  },
-  searchBarInputText: {
-    fontSize: getResponsiveHeight(14),
-    fontFamily: 'Lato-Regular',
-    color: '#f1f1f1',
-  },
-  quantityText: {
-    fontFamily: 'Poppins-Regular',
-    fontSize: getResponsiveHeight(15),
-    color: '#CCCCCC',
-  },
-  quantityNumberText: {
-    fontFamily: 'Poppins-SemiBold',
-    fontSize: getResponsiveHeight(15),
-    color: '#F1F1F1',
-  },
-  userNameText: {
-    fontFamily: 'Poppins-Medium',
-    fontSize: getResponsiveHeight(14),
-    color: '#F1F1F1',
-  },
-  subText: {
-    color: '#cccccc',
-    fontFamily: 'Poppins-Medium',
-    fontSize: getResponsiveHeight(14),
-  },
-  popupHeaderText: {
-    color: '#F1F1F1',
-    fontFamily: 'Poppins-SemiBold',
-    fontSize: getResponsiveHeight(16),
-  },
-  buttonText: {
-    fontSize: getResponsiveHeight(14),
-    fontFamily: 'Poppins-Bold',
-    color: '#f1f1f1',
-  },
-  popupDescriptionText: {
-    color: '#ededed',
-    fontFamily: 'Poppins-Regular',
-    fontSize: getResponsiveHeight(13),
-  },
-  grayTab: {
-    borderRadius: 7,
-    borderColor: 'rgba(204, 204, 204, 0.75)',
-    borderWidth: 1.45,
-  },
-  selectAllText: {
-    fontWeight: 700,
-    fontSize: getResponsiveHeight(14),
-    color: "#76B1CC"
-  },
-  backButton: {
-    backgroundColor: '#3f3f3f',
-    borderRadius: 9999,
-    paddingVertical: getResponsiveHeight(12),
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
-  createButton: {
-    backgroundColor: '#76b1cc',
-    borderRadius: 9999,
-    paddingVertical: getResponsiveHeight(12),
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
-  buttonText: {
-    color: '#f1f1f1',
-    fontFamily: 'Poppins-SemiBold',
-    fontSize: getResponsiveHeight(16),
-  },
-  slideUp: {
-    backgroundColor: '#1e1e1e',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    zIndex: 100,
-  },
-  inputBox: {
-    borderColor: 'rgba(204, 204, 204, 0.6)',
-    borderRadius: 9,
-    backgroundColor: '#2a2a2a',
-    paddingBottom: getResponsiveHeight(15),
-    paddingTop: getResponsiveHeight(15),
-    paddingLeft: getResponsiveWidth(24),
-    borderWidth: 1,
-  },
-  placeholderInputText: {
-    color: '#cccccc',
-    fontFamily: 'Poppins-Regular',
-    fontSize: getResponsiveHeight(14),
-  },
-  inputText: {
-    color: '#f1f1f1',
-    fontFamily: 'Poppins-Medium',
-    fontSize: getResponsiveHeight(14),
-  },
-});
+    searchBarPlaceholderText: {
+      fontSize: getResponsiveHeight(14),
+      fontFamily: 'Lato-Regular',
+      color: '#7c7c7c',
+    },
+    searchBarInputText: {
+      fontSize: getResponsiveHeight(14),
+      fontFamily: 'Lato-Regular',
+      color: '#f1f1f1',
+    },
+    quantityText: {
+      fontFamily: 'Poppins-Regular',
+      fontSize: getResponsiveHeight(15),
+      color: '#CCCCCC',
+    },
+    quantityNumberText: {
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(15),
+      color: '#F1F1F1',
+    },
+    userNameText: {
+      fontFamily: 'Poppins-Medium',
+      fontSize: getResponsiveHeight(14),
+      color: '#F1F1F1',
+    },
+    subText: {
+      color: '#cccccc',
+      fontFamily: 'Poppins-Medium',
+      fontSize: getResponsiveHeight(14),
+    },
+    popupHeaderText: {
+      color: '#F1F1F1',
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(16),
+    },
+    buttonText: {
+      fontSize: getResponsiveHeight(14),
+      fontFamily: 'Poppins-Bold',
+      color: '#f1f1f1',
+    },
+    popupDescriptionText: {
+      color: '#ededed',
+      fontFamily: 'Poppins-Regular',
+      fontSize: getResponsiveHeight(13),
+    },
+    grayTab: {
+      borderRadius: 7,
+      borderColor: 'rgba(204, 204, 204, 0.75)',
+      borderWidth: 1.45,
+    },
+    selectAllText: {
+      fontWeight: 700,
+      fontSize: getResponsiveHeight(14),
+      color: '#76B1CC',
+    },
+    backButton: {
+      backgroundColor: '#3f3f3f',
+      borderRadius: 9999,
+      paddingVertical: getResponsiveHeight(12),
+      flexDirection: 'row',
+      justifyContent: 'center',
+    },
+    createButton: {
+      backgroundColor: '#76b1cc',
+      borderRadius: 9999,
+      paddingVertical: getResponsiveHeight(12),
+      flexDirection: 'row',
+      justifyContent: 'center',
+    },
+    buttonText: {
+      color: '#f1f1f1',
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(16),
+    },
+    slideUp: {
+      backgroundColor: '#1e1e1e',
+      borderTopLeftRadius: 24,
+      borderTopRightRadius: 24,
+      zIndex: 100,
+    },
+    inputBox: {
+      borderColor: 'rgba(204, 204, 204, 0.6)',
+      borderRadius: 9,
+      backgroundColor: '#2a2a2a',
+      paddingBottom: getResponsiveHeight(15),
+      paddingTop: getResponsiveHeight(15),
+      paddingLeft: getResponsiveWidth(24),
+      borderWidth: 1,
+    },
+    placeholderInputText: {
+      color: '#cccccc',
+      fontFamily: 'Poppins-Regular',
+      fontSize: getResponsiveHeight(14),
+    },
+    inputText: {
+      color: '#f1f1f1',
+      fontFamily: 'Poppins-Medium',
+      fontSize: getResponsiveHeight(14),
+    },
+  });
   const fuseOptions = {
     keys: ['email', 'name'],
   };
 
-  const fuseProject = new Fuse(
-    userList,
-    fuseOptions
-  );
+  const fuseProject = new Fuse(userList, fuseOptions);
 
-  
   const handleUserSearch = (name) => {
     if (name.length === 0) {
       setFilteredUsers(userList);
       setUserSearch(name);
-      return
+      return;
     }
     const result = fuseProject.search(name);
     const newFiltered = [];
@@ -255,7 +261,8 @@ const styles = StyleSheet.create({
   }, [openDropdown]);
 
   const setOrgInfo = async () => {
-    const org = orgs.filter((org) => org.orgCode === orgCode).length ? orgs.filter((org) => org.orgCode === orgCode)[0] : orgs[0];
+    const org =
+      orgs.filter((org) => org.orgCode === orgCode).length ? orgs.filter((org) => org.orgCode === orgCode)[0] : orgs[0];
 
     setAssignedUsers(org.assignedUsers[selectedApp]);
     setUserList(org.userList);
@@ -273,14 +280,13 @@ const styles = StyleSheet.create({
     try {
       await updateLastOrg(userEmail, orgCode);
       await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
-      setPopupMsgState({ message: `Switch to ${orgs.find(i => i.orgCode === orgCode).orgName}`, success: true });
+      setPopupMsgState({ message: `Switch to ${orgs.find((i) => i.orgCode === orgCode).orgName}`, success: true });
       setClearPopupState(true);
     } catch (error) {
       console.log(error);
       setPopupMsgState({ message: 'Switch failed. Please try again', success: false });
       setClearPopupState(true);
     }
-
   };
 
   useEffect(() => {
@@ -294,9 +300,6 @@ const styles = StyleSheet.create({
       setAssignedUsers(null);
     }
   }, [selectedApp, JSON.stringify(org.assignedUsers)]);
-
-
-
 
   const handleCheckUser = async (user) => {
     if (assignedUsers[user.email] === true) {
@@ -356,7 +359,8 @@ const styles = StyleSheet.create({
       },
       body: JSON.stringify({
         customerID: customerID,
-        quantity: parseInt(orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[selectedApp]) - parseInt(quantity),
+        quantity:
+          parseInt(orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[selectedApp]) - parseInt(quantity),
         app: selectedApp,
       }),
     });
@@ -369,18 +373,18 @@ const styles = StyleSheet.create({
       setPopupMsgState({ message: `An error occured, Please try again`, success: false });
       setClearPopupState(true);
     }
-  }
+  };
 
   const handleCreateOrg = async () => {
     const newOrgObj = {
       orgCode: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
       orgName: newOrgName,
       owner: userEmail,
-      userList: [{email: userEmail, name: `${firstName} ${lastName}`}],
+      userList: [{ email: userEmail, name: `${firstName} ${lastName}` }],
       projectList: [],
       logo: '',
       transferRequests: [],
-    }
+    };
     const response = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/create`, {
       method: 'POST',
       headers: {
@@ -401,7 +405,7 @@ const styles = StyleSheet.create({
       setPopupMsgState({ message: `An error occured, Please try again`, success: false });
       setClearPopupState(true);
     }
-  }
+  };
 
   const getPixelsFromRow = (rows) => {
     const oneRow = deviceHeight / 844;
@@ -432,15 +436,17 @@ const styles = StyleSheet.create({
               >
                 <EcoBluePlus width={getResponsiveHeight(21)} height={getResponsiveHeight(21)} />
               </TouchableOpacity>
-              {orgs[0].orgCode !== orgCode && <TouchableOpacity
-                style={{width: getResponsiveWidth(24), justifyContent: 'flex-end', alignItems: 'flex-end'}}
-                onPress={() => {
-                  setShowModal(true);
-                  setShowMainNav(false);
-                }}
-              >
-                <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(21)} />
-              </TouchableOpacity>}
+              {orgs[0].orgCode !== orgCode && (
+                <TouchableOpacity
+                  style={{ width: getResponsiveWidth(24), justifyContent: 'flex-end', alignItems: 'flex-end' }}
+                  onPress={() => {
+                    setShowModal(true);
+                    setShowMainNav(false);
+                  }}
+                >
+                  <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(21)} />
+                </TouchableOpacity>
+              )}
             </View>
           </View>
           <View style={{ marginTop: 8 }}>
@@ -457,25 +463,57 @@ const styles = StyleSheet.create({
             </TouchableOpacity>
           </View>
 
-        {org.userList.find(i => i.email === userEmail).role === 0 ?
-
-          <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
-            {org.owner === userEmail && <View
-            >
-            <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: getResponsiveWidth(368), height: getResponsiveHeight(64), paddingVertical: getResponsiveHeight(12), paddingHorizontal: getResponsiveWidth(16) }}>
-              <Text style={{textAlign: 'center', fontSize: getResponsiveHeight(12.5), color: "#F1F1F1", fontFamily: 'Poppins-Regular'}}>
-                Please visit{' '}
-                <Text style={{color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>ecoanalytics.com{' '}</Text> 
-                to manage your subscriptions.
-              </Text>
+          {org.userList.find((i) => i.email === userEmail).role === 0 ?
+            <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
+              {org.owner === userEmail && (
+                <View>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      ...styles.grayTab,
+                      width: getResponsiveWidth(368),
+                      height: getResponsiveHeight(64),
+                      paddingVertical: getResponsiveHeight(12),
+                      paddingHorizontal: getResponsiveWidth(16),
+                    }}
+                  >
+                    <Text
+                      style={{
+                        textAlign: 'center',
+                        fontSize: getResponsiveHeight(12.5),
+                        color: '#F1F1F1',
+                        fontFamily: 'Poppins-Regular',
+                      }}
+                    >
+                      Please visit{' '}
+                      <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium' }}>ecoanalytics.com </Text>
+                      to manage your subscriptions.
+                    </Text>
+                  </View>
+                </View>
+              )}
             </View>
-            </View>}
-          </View> : null}
-
-
+          : null}
 
           <View
-            style={[{ ...gridArea(844, 9, [org.userList.find(i => i.email === userEmail).role === 0 ? 220 : 100, 0, org.userList.find(i => i.email === userEmail).role === 0 ? 391 : 271, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.userList.find(i => i.email === userEmail).role > 1) && {pointerEvents: 'none',  ...gridArea(844, 9, [116, 0, 229, 9])}]}
+            style={[
+              {
+                ...gridArea(844, 9, [
+                  org.userList.find((i) => i.email === userEmail).role === 0 ? 220 : 100,
+                  0,
+                  org.userList.find((i) => i.email === userEmail).role === 0 ? 391 : 271,
+                  9,
+                ]),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+              },
+              org.userList.find((i) => i.email === userEmail).role > 1 && {
+                pointerEvents: 'none',
+                ...gridArea(844, 9, [116, 0, 229, 9]),
+              },
+            ]}
           >
             <OrgAppItem
               locked={org.licenses.total.ecoScan === 0}
@@ -505,7 +543,22 @@ const styles = StyleSheet.create({
             />
           </View>
           <View
-            style={[{ ...gridArea(844, 9, [org.userList.find(i => i.email === userEmail).role === 0 ? 435  : 312, 0, org.userList.find(i => i.email === userEmail).role === 0 ? 586 : 483, 9]), flexDirection: 'row', justifyContent: 'space-between' }, (org.userList.find(i => i.email === userEmail).role > 1) && {pointerEvents: 'none', ...gridArea(844, 9, [270, 0, 383, 9])}]}
+            style={[
+              {
+                ...gridArea(844, 9, [
+                  org.userList.find((i) => i.email === userEmail).role === 0 ? 435 : 312,
+                  0,
+                  org.userList.find((i) => i.email === userEmail).role === 0 ? 586 : 483,
+                  9,
+                ]),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+              },
+              org.userList.find((i) => i.email === userEmail).role > 1 && {
+                pointerEvents: 'none',
+                ...gridArea(844, 9, [270, 0, 383, 9]),
+              },
+            ]}
           >
             <OrgAppItem
               locked={org.licenses.total.ecoDocs === 0}
@@ -526,7 +579,7 @@ const styles = StyleSheet.create({
     </>
   );
 
-  const appColors = {ecoScan: '#a9c7e1', ecoSnap: '#bface4', ecoDocs: '#dcc38c'};
+  const appColors = { ecoScan: '#a9c7e1', ecoSnap: '#bface4', ecoDocs: '#dcc38c' };
 
   const licensePage = (
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e', zIndex: 100 }}>
@@ -538,10 +591,12 @@ const styles = StyleSheet.create({
           alignItems: 'center',
         }}
       >
-        <View style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}
+        >
           <TouchableOpacity
             onPress={() => {
               setShowLicensePage(false);
@@ -558,27 +613,36 @@ const styles = StyleSheet.create({
           onPress={() => {
             setCancelingSub(true);
             setShowMainNav(false);
-          }}>
-          <Text style={{
-            fontSize: 14, 
-            fontFamily: 'Poppins-SemiBold',
-            color: '#93ddff',
-          }}>Manage</Text>
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 14,
+              fontFamily: 'Poppins-SemiBold',
+              color: '#93ddff',
+            }}
+          >
+            Manage
+          </Text>
         </TouchableOpacity>
       </View>
-      
+
       <View
         style={{
           ...gridArea(844, 9, [126, 1, 144, 8]),
-          flexDirection: 'row'
-        }}>
-        <View style={{width: 37}}></View>
+          flexDirection: 'row',
+        }}
+      >
+        <View style={{ width: 37 }}></View>
         <Text
           style={{
             fontSize: getResponsiveHeight(13),
             fontFamily: 'Poppins-Italic',
             color: '#cccccc',
-          }}>Assign licenses by selecting names below</Text>
+          }}
+        >
+          Assign licenses by selecting names below
+        </Text>
       </View>
 
       <View
@@ -611,14 +675,16 @@ const styles = StyleSheet.create({
           value={userSearch}
           onChangeText={handleUserSearch}
         />
-        {userSearch.length ? <Pressable
-          onPress={() => {
-            handleUserSearch('');
-          }}
-          style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
-        >
-          <EcoClearAll />
-        </Pressable> : null}
+        {userSearch.length ?
+          <Pressable
+            onPress={() => {
+              handleUserSearch('');
+            }}
+            style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
+          >
+            <EcoClearAll />
+          </Pressable>
+        : null}
       </View>
       <View
         style={{
@@ -651,10 +717,9 @@ const styles = StyleSheet.create({
         }}
       >
         <Pressable>
-        {
-          filteredUsers.map((user, idx) => {
+          {filteredUsers.map((user, idx) => {
             return (
-              <Pressable onPress={() => handleCheckUser(user)} style={{marginBottom: 16}}>
+              <Pressable onPress={() => handleCheckUser(user)} style={{ marginBottom: 16 }}>
                 <View
                   key={idx}
                   style={{
@@ -671,7 +736,9 @@ const styles = StyleSheet.create({
                     paddingHorizontal: 18,
                   }}
                 >
-                  <Text numberOfLines={1} style={{ ...styles.userNameText, maxWidth: getResponsiveWidth(279) }}>{user.name}</Text>
+                  <Text numberOfLines={1} style={{ ...styles.userNameText, maxWidth: getResponsiveWidth(279) }}>
+                    {user.name}
+                  </Text>
                   {assignedUsers && selectedApp.length && assignedUsers[user.email] ?
                     <View
                       style={{
@@ -714,23 +781,44 @@ const styles = StyleSheet.create({
       : null}
       {cancelingSub ?
         <View
-          style={{ ...gridArea(844, 9, quantity > 0 ? [243, 1, 668, 8] : [292, 1, 616, 8]), zIndex: 999, ...styles.popup, borderColor: appColors[selectedApp] }}
+          style={{
+            ...gridArea(844, 9, quantity > 0 ? [243, 1, 668, 8] : [292, 1, 616, 8]),
+            zIndex: 999,
+            ...styles.popup,
+            borderColor: appColors[selectedApp],
+          }}
         >
           <View style={{ justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center' }}>
             <View>
-              <View style={{flexDirection: "row"}}>
-                <TouchableOpacity style={{marginRight: 10}} onPress={() => {setCancelingSub(false), setShowMainNav(true)}}>
-                  <EcoBack/>
+              <View style={{ flexDirection: 'row' }}>
+                <TouchableOpacity
+                  style={{ marginRight: 10 }}
+                  onPress={() => {
+                    setCancelingSub(false), setShowMainNav(true);
+                  }}
+                >
+                  <EcoBack />
                 </TouchableOpacity>
-                <Text style={{ fontSize: 17, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 10}}>
+                <Text style={{ fontSize: 17, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 10 }}>
                   Manage {selectedApp} License
                 </Text>
               </View>
-              <Text style={{ marginLeft: 24, color: '#f1f1f1', fontFamily: 'Poppins-Italic', fontSize: 13, marginTop: 8 }}>
+              <Text
+                style={{ marginLeft: 24, color: '#f1f1f1', fontFamily: 'Poppins-Italic', fontSize: 13, marginTop: 8 }}
+              >
                 Select how many licenses to remove.
               </Text>
-              <Text style={{ marginLeft: 24, color: '#cccccc', fontFamily: 'Poppins-Italic', fontSize: 11.75, marginTop: 6 }}>
-                (Please note that you can only remove licenses that are currently not in use. License quantity will update the following payment period.)
+              <Text
+                style={{
+                  marginLeft: 24,
+                  color: '#cccccc',
+                  fontFamily: 'Poppins-Italic',
+                  fontSize: 11.75,
+                  marginTop: 6,
+                }}
+              >
+                (Please note that you can only remove licenses that are currently not in use. License quantity will
+                update the following payment period.)
               </Text>
             </View>
           </View>
@@ -757,14 +845,19 @@ const styles = StyleSheet.create({
               }}
             >
               <TouchableOpacity
-                onPress={() => {if (quantity > 0) setQuantity((prev) => prev - 1)}}
+                onPress={() => {
+                  if (quantity > 0) setQuantity((prev) => prev - 1);
+                }}
                 style={{ height: 24, width: 24, justifyContent: 'center' }}
               >
                 <EcoSubLicense />
               </TouchableOpacity>
               <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}>{quantity}</Text>
               <TouchableOpacity
-                onPress={() => {if (quantity < orgs.filter((org) => org.orgCode === orgCode)[0].licenses.available[selectedApp]) setQuantity((prev) => prev + 1)}}
+                onPress={() => {
+                  if (quantity < orgs.filter((org) => org.orgCode === orgCode)[0].licenses.available[selectedApp])
+                    setQuantity((prev) => prev + 1);
+                }}
                 style={{ height: 24, width: 24, justifyContent: 'center', alignItems: 'flex-end' }}
               >
                 <EcoAddLicense />
@@ -779,23 +872,29 @@ const styles = StyleSheet.create({
               justifyContent: 'center',
             }}
           >
-            <TouchableOpacity onPress={() => setQuantity(orgs.filter((org) => org.orgCode === orgCode)[0].licenses.available[selectedApp])}>
-              <Text style={{...styles.selectAllText, color: '#93ddff'}}>Select All Licenses</Text>
+            <TouchableOpacity
+              onPress={() =>
+                setQuantity(orgs.filter((org) => org.orgCode === orgCode)[0].licenses.available[selectedApp])
+              }
+            >
+              <Text style={{ ...styles.selectAllText, color: '#93ddff' }}>Select All Licenses</Text>
             </TouchableOpacity>
           </View>
-          {quantity > 0 && <TouchableOpacity
-            onPress={() => handleRemoveSub()}
-            style={{
-              marginTop: 52,
-              borderRadius: 9999,
-              backgroundColor: appColors[selectedApp],
-              paddingVertical: 13,
-              width: deviceWidth - 72,
-              alignItems: 'center',
-            }}
-          >
-            <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Remove Licenses</Text>
-          </TouchableOpacity>}
+          {quantity > 0 && (
+            <TouchableOpacity
+              onPress={() => handleRemoveSub()}
+              style={{
+                marginTop: 52,
+                borderRadius: 9999,
+                backgroundColor: appColors[selectedApp],
+                paddingVertical: 13,
+                width: deviceWidth - 72,
+                alignItems: 'center',
+              }}
+            >
+              <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Remove Licenses</Text>
+            </TouchableOpacity>
+          )}
         </View>
       : null}
       {canceledSub ?
@@ -862,102 +961,120 @@ const styles = StyleSheet.create({
 
   const buttonDimentions = {
     width: getResponsiveWidth(171),
-    height: getResponsiveHeight(48)
-  }
+    height: getResponsiveHeight(48),
+  };
 
   return (
     <>
-    <KeyboardAvoidingView
-    behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={{
-        ...gridArea(844, 9, [0, 0, 844, 9]),
-        position: 'relative',
-        zIndex: 2,
-      }}
-    >
-      {mainPage}
-      {showNewOrg ? <Pressable onPress={() => {setShowMainNav(true); setShowNewOrg(false)}} style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)', zIndex: 10 }}></Pressable> : null}
-      {showModal ? <OrgModal toggler={setShowModal} /> : null}
-      {showStripe ?
-        <View
-          style={{
-            height: deviceHeight,
-            width: deviceWidth,
-            position: 'aboslute',
-            top: 0,
-            left: 0,
-            zIndex: 10,
-            backgroundColor: 'black',
-          }}
-        >
-          <Stripe toggler={setShowStripe} />
-        </View>
-      : null}
-      {showNewOrg ?
-        <>
-
-          
-    <View style={{ ...gridArea(844, 9, [517, 0, 844, 9]), ...styles.slideUp }}>
-      <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-          <TouchableOpacity onPress={() => {setShowNewOrg(false); setShowMainNav(true)}}>
-            <EcoBack />
-          </TouchableOpacity>
-          <View style={{ marginLeft: getResponsiveWidth(20) }}>
-            <Text style={{ ...styles.inviteHeader }}>
-              New Organization
-            </Text>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={{
+          ...gridArea(844, 9, [0, 0, 844, 9]),
+          position: 'relative',
+          zIndex: 2,
+        }}
+      >
+        {mainPage}
+        {showNewOrg ?
+          <Pressable
+            onPress={() => {
+              setShowMainNav(true);
+              setShowNewOrg(false);
+            }}
+            style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)', zIndex: 10 }}
+          ></Pressable>
+        : null}
+        {showModal ?
+          <OrgModal toggler={setShowModal} />
+        : null}
+        {showStripe ?
+          <View
+            style={{
+              height: deviceHeight,
+              width: deviceWidth,
+              position: 'aboslute',
+              top: 0,
+              left: 0,
+              zIndex: 10,
+              backgroundColor: 'black',
+            }}
+          >
+            <Stripe toggler={setShowStripe} />
           </View>
-        </View>
-        <View style={{}}>
-          <View style={{ marginTop: getResponsiveHeight(36) }}>
-            <Text style={{ ...styles.popupDescriptionText, marginBottom: getResponsiveHeight(12) }}>
-              Organization Name *
-            </Text>
-            <TextInput
-              placeholder={`Enter Organization Name`}
-              value={newOrgName}
-              onChangeText={setNewOrgName}
-              style={{ ...styles.inputBox, ...styles.inputText }}
-              placeholderTextColor={styles.placeholderInputText.color}
-              placeholderStyle={styles.placeholderInputText.fontFamily}
-            />
-          </View>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52), marginBottom: getResponsiveHeight(48) }}>
-            <TouchableOpacity
-              style={{ ...styles.backButton, ...buttonDimentions }}
-              onPress={() => {
-                setShowMainNav(true);
-                setShowNewOrg(false);
-              }}
-            >
-              <Text style={{ ...styles.buttonText }}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => {
-                handleCreateOrg();
-              }}
-              style={{ ...styles.createButton, ...buttonDimentions }}
-            >
-              <Text style={{ ...styles.buttonText }}>Create</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
-    </View>
-        </>
-      : null}
-      {openDropdown && (
-        <Picker
-          set={handleOrgSwitch}
-          name='Switch Organization'
-          items={dropdownItems}
-          selected={orgCode}
-          toggler={setOpenDropdown}
-        />
-      )}
-    </KeyboardAvoidingView>
-    {showLicensePage ? licensePage : null}
+        : null}
+        {showNewOrg ?
+          <>
+            <View style={{ ...gridArea(844, 9, [517, 0, 844, 9]), ...styles.slideUp }}>
+              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setShowNewOrg(false);
+                      setShowMainNav(true);
+                    }}
+                  >
+                    <EcoBack />
+                  </TouchableOpacity>
+                  <View style={{ marginLeft: getResponsiveWidth(20) }}>
+                    <Text style={{ ...styles.inviteHeader }}>New Organization</Text>
+                  </View>
+                </View>
+                <View style={{}}>
+                  <View style={{ marginTop: getResponsiveHeight(36) }}>
+                    <Text style={{ ...styles.popupDescriptionText, marginBottom: getResponsiveHeight(12) }}>
+                      Organization Name *
+                    </Text>
+                    <TextInput
+                      placeholder={`Enter Organization Name`}
+                      value={newOrgName}
+                      onChangeText={setNewOrgName}
+                      style={{ ...styles.inputBox, ...styles.inputText }}
+                      placeholderTextColor={styles.placeholderInputText.color}
+                      placeholderStyle={styles.placeholderInputText.fontFamily}
+                    />
+                  </View>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
+                      marginTop: getResponsiveHeight(52),
+                      marginBottom: getResponsiveHeight(48),
+                    }}
+                  >
+                    <TouchableOpacity
+                      style={{ ...styles.backButton, ...buttonDimentions }}
+                      onPress={() => {
+                        setShowMainNav(true);
+                        setShowNewOrg(false);
+                      }}
+                    >
+                      <Text style={{ ...styles.buttonText }}>Cancel</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => {
+                        handleCreateOrg();
+                      }}
+                      style={{ ...styles.createButton, ...buttonDimentions }}
+                    >
+                      <Text style={{ ...styles.buttonText }}>Create</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              </View>
+            </View>
+          </>
+        : null}
+        {openDropdown && (
+          <Picker
+            set={handleOrgSwitch}
+            name='Switch Organization'
+            items={dropdownItems}
+            selected={orgCode}
+            toggler={setOpenDropdown}
+          />
+        )}
+      </KeyboardAvoidingView>
+      {showLicensePage ? licensePage : null}
     </>
   );
 };
@@ -1069,8 +1186,8 @@ const passedStyles = StyleSheet.create({
   selectAllText: {
     fontWeight: 700,
     fontSize: 14,
-    color: "#76B1CC"
-  }
+    color: '#76B1CC',
+  },
 });
 
 export default OrgSettings;

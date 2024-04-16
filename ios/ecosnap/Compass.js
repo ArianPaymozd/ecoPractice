@@ -4,8 +4,6 @@ import { useUniversalState } from '../Context';
 const Compass = ({ bearing }) => {
   const { deviceWidth } = useUniversalState();
 
-
-
   return (
     <View style={{ width: deviceWidth, height: 20, display: 'flex', flexDirection: 'row', position: 'relative' }}>
       <View

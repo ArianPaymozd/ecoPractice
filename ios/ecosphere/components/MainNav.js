@@ -13,16 +13,8 @@ import EcoCreateAdd from '../assets/icons/EcoCreateAdd.svg';
 import { useUniversalState } from '../../Context';
 
 const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
-  const { 
-    setProjectID, 
-    isConnected 
-  } = useUniversalState();
-  const { 
-    setShowCreatePage, 
-    setSelectedApp, 
-    setShowLicensePage, 
-    setShowStripe 
-  } = useGlobalState();
+  const { setProjectID, isConnected } = useUniversalState();
+  const { setShowCreatePage, setSelectedApp, setShowLicensePage, setShowStripe } = useGlobalState();
   return (
     <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
       <View style={{ ...gridArea(109, 9, [-30, 3, 30, 6]), flexDirection: 'row', justifyContent: 'center' }}>
@@ -44,7 +36,13 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
             style={{ marginBottom: getResponsiveHeight(8) }}
             stroke={omnibarSelectionState !== 'projects' ? '#5A5A5A' : '#F1F1F1'}
           />
-          <Text style={omnibarSelectionState !== 'projects' ? { color: '#5A5A5A', fontSize: getResponsiveHeight(13) } : {...styles.selected, fontSize: getResponsiveHeight(13)}}>
+          <Text
+            style={
+              omnibarSelectionState !== 'projects' ?
+                { color: '#5A5A5A', fontSize: getResponsiveHeight(13) }
+              : { ...styles.selected, fontSize: getResponsiveHeight(13) }
+            }
+          >
             Projects
           </Text>
         </TouchableOpacity>
@@ -59,39 +57,77 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
           style={{ alignItems: 'center' }}
           disabled={!isConnected}
         >
-          {!isConnected && <View style={{position: 'absolute', top: getResponsiveHeight(-10), left: getResponsiveWidth(20)}}><EcoLocked width={getResponsiveWidth(11)} height={getResponsiveHeight(13)} stroke={'#818181'} /></View>}
+          {!isConnected && (
+            <View style={{ position: 'absolute', top: getResponsiveHeight(-10), left: getResponsiveWidth(20) }}>
+              <EcoLocked width={getResponsiveWidth(11)} height={getResponsiveHeight(13)} stroke={'#818181'} />
+            </View>
+          )}
           <EcoOrgGroup
             width={getResponsiveWidth(27)}
             style={{ marginBottom: getResponsiveHeight(10) }}
             fill={omnibarSelectionState !== 'org' ? '#5A5A5A' : '#F1F1F1'}
           />
-          <Text style={omnibarSelectionState !== 'org' ? { color: '#5A5A5A', fontSize: getResponsiveHeight(13) } : {...styles.selected, fontSize: getResponsiveHeight(13)}}>
+          <Text
+            style={
+              omnibarSelectionState !== 'org' ?
+                { color: '#5A5A5A', fontSize: getResponsiveHeight(13) }
+              : { ...styles.selected, fontSize: getResponsiveHeight(13) }
+            }
+          >
             Organization
           </Text>
         </TouchableOpacity>
       </View>
       <View style={{ ...gridArea(844, 9, [0, 5, 844, 6]), justifyContent: 'center' }}>
-        <TouchableOpacity onPress={() => setOmnibarSelectionState('alerts')} style={{ alignItems: 'center' }} disabled={!isConnected}>
-          {!isConnected && <View style={{position: 'absolute', top: getResponsiveHeight(-10), left: getResponsiveWidth(20)}}><EcoLocked width={getResponsiveWidth(11)} height={getResponsiveHeight(13)} stroke={'#818181'} /></View>}
+        <TouchableOpacity
+          onPress={() => setOmnibarSelectionState('alerts')}
+          style={{ alignItems: 'center' }}
+          disabled={!isConnected}
+        >
+          {!isConnected && (
+            <View style={{ position: 'absolute', top: getResponsiveHeight(-10), left: getResponsiveWidth(20) }}>
+              <EcoLocked width={getResponsiveWidth(11)} height={getResponsiveHeight(13)} stroke={'#818181'} />
+            </View>
+          )}
           <EcoDataGraph
             width={getResponsiveWidth(25)}
-            style={{ marginBottom: getResponsiveHeight(10)}}
+            style={{ marginBottom: getResponsiveHeight(10) }}
             fill={omnibarSelectionState !== 'alerts' ? '#5A5A5A' : '#F1F1F1'}
           />
-          <Text style={omnibarSelectionState !== 'alerts' ? { color: '#5A5A5A', fontSize: getResponsiveHeight(13) } : {...styles.selected, fontSize: getResponsiveHeight(13)}}>
+          <Text
+            style={
+              omnibarSelectionState !== 'alerts' ?
+                { color: '#5A5A5A', fontSize: getResponsiveHeight(13) }
+              : { ...styles.selected, fontSize: getResponsiveHeight(13) }
+            }
+          >
             Alerts
           </Text>
         </TouchableOpacity>
       </View>
       <View style={{ ...gridArea(844, 9, [0, 7, 844, 8]), justifyContent: 'center' }}>
-        <TouchableOpacity onPress={() => setOmnibarSelectionState('settings')} style={{ alignItems: 'center' }} disabled={!isConnected}>
-          {!isConnected && <View style={{position: 'absolute', top: getResponsiveHeight(-10), left: getResponsiveWidth(20)}}><EcoLocked width={getResponsiveWidth(11)} height={getResponsiveHeight(13)} stroke={'#818181'} /></View>}
+        <TouchableOpacity
+          onPress={() => setOmnibarSelectionState('settings')}
+          style={{ alignItems: 'center' }}
+          disabled={!isConnected}
+        >
+          {!isConnected && (
+            <View style={{ position: 'absolute', top: getResponsiveHeight(-10), left: getResponsiveWidth(20) }}>
+              <EcoLocked width={getResponsiveWidth(11)} height={getResponsiveHeight(13)} stroke={'#818181'} />
+            </View>
+          )}
           <EcoProfile
             width={getResponsiveWidth(22)}
             style={{ marginBottom: getResponsiveHeight(8) }}
             fill={omnibarSelectionState !== 'settings' ? '#5A5A5A' : '#F1F1F1'}
           />
-          <Text style={omnibarSelectionState !== 'settings' ? { color: '#5A5A5A', fontSize: getResponsiveHeight(13) } : {...styles.selected, fontSize: getResponsiveHeight(13)}}>
+          <Text
+            style={
+              omnibarSelectionState !== 'settings' ?
+                { color: '#5A5A5A', fontSize: getResponsiveHeight(13) }
+              : { ...styles.selected, fontSize: getResponsiveHeight(13) }
+            }
+          >
             Profile
           </Text>
         </TouchableOpacity>

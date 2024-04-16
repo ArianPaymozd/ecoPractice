@@ -1,18 +1,8 @@
-
-
 import { Image, Text, View, StyleSheet } from 'react-native';
 import { useUniversalState } from '../../Context';
 
-
 const User = () => {
-  const { 
-    orgs, 
-    orgCode,
-    userEmail, 
-    firstName, 
-    lastName, 
-    profilePicture 
-  } = useUniversalState();
+  const { orgs, orgCode, userEmail, firstName, lastName, profilePicture } = useUniversalState();
 
   return (
     <View

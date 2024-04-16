@@ -1,7 +1,6 @@
 import { deleteFromAWS } from './awsHelpers';
 import { deleteAA, deleteProject, deleteStation, getProjects, updateProject } from './fetchHelpers';
 
-
 export const handleOpen = (animateDropdown, animate, cardProjectID, projectID) => {
   if (cardProjectID !== projectID) {
     animateDropdown.start({ transform: 'rotate(0deg)' });

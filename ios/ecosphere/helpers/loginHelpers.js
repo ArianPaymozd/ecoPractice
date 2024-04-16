@@ -12,13 +12,7 @@ export const loginUser = async (credentials, setShowError, setErrorMessage) => {
   }
 };
 
-export const signupUser = async (
-  credentials,
-  password,
-  confirmPassword,
-  setShowError,
-  setErrorMessage,
-) => {
+export const signupUser = async (credentials, password, confirmPassword, setShowError, setErrorMessage) => {
   if (password === confirmPassword) {
     const data = await signUpUserFetch(credentials);
     const res = await data.json();

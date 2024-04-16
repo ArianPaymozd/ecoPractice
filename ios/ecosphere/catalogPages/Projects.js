@@ -38,9 +38,9 @@ const Projects = () => {
     setShowMainNav,
     listView,
     setListView,
-    setProjectStations
+    setProjectStations,
   } = useGlobalState();
-  const { 
+  const {
     orgs,
     orgCode,
     projects,
@@ -48,12 +48,12 @@ const Projects = () => {
     setFiltered,
     deviceWidth,
     deviceHeight,
-    projectID, 
-    setProjectID, 
-    setBuffering, 
-    getResponsiveWidth, 
-    userEmail, 
-    stationData 
+    projectID,
+    setProjectID,
+    setBuffering,
+    getResponsiveWidth,
+    userEmail,
+    stationData,
   } = useUniversalState();
 
   const [openDropdown, setOpenDropdown] = useState(false);
@@ -64,14 +64,20 @@ const Projects = () => {
   const [renderedProjects, setRenderedProjects] = useState([]);
   const [projectSearch, setProjectSearch] = useState('');
   const [stationSearch, setStationSearch] = useState('');
-  const [expantionMap, setExpantionMap] = useState("");
+  const [expantionMap, setExpantionMap] = useState('');
   const [searchFocusState, setSearchFocusState] = useState(true);
   const fuseOptions = {
     keys: ['projectName', 'aaName', 'stationName'],
   };
 
-  const fuseProject = new Fuse(projects.filter((project) => project.archived === undefined || !project.archived), fuseOptions);
-  const fuseStation = new Fuse(projectStations.filter((project) => project.archived === undefined || !project.archived), fuseOptions);
+  const fuseProject = new Fuse(
+    projects.filter((project) => project.archived === undefined || !project.archived),
+    fuseOptions
+  );
+  const fuseStation = new Fuse(
+    projectStations.filter((project) => project.archived === undefined || !project.archived),
+    fuseOptions
+  );
 
   const handleProjectSearch = (name) => {
     const result = fuseProject.search(name);
@@ -106,14 +112,17 @@ const Projects = () => {
   }, [JSON.stringify(filteredAAs)]);
 
   useEffect(() => {
-    setFilteredStations(stationData)
-    setProjectStations(stationData)
-  }, [JSON.stringify(stationData)])
-
+    setFilteredStations(stationData);
+    setProjectStations(stationData);
+  }, [JSON.stringify(stationData)]);
 
   const handleSort = async (sort) => {
     try {
-      const newList = filtered.filter((project) => (project.archived === undefined || !project.archived) && project.users.some(user => user.email === userEmail));
+      const newList = filtered.filter(
+        (project) =>
+          (project.archived === undefined || !project.archived) &&
+          project.users.some((user) => user.email === userEmail)
+      );
       setSortState(sort);
       switch (sort) {
         case 'name':
@@ -386,41 +395,47 @@ const Projects = () => {
           : 'Non-Favorites'
         : group[0][sortMap[sortState]];
       result.push(
-        <>{!expantionMap.length ? <View
-          key={`${idx}label`}
-          style={{
-            marginBottom: 8,
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <Text
-            numberOfLines={1}
-            style={{
-              fontFamily: 'Poppins-Medium',
-              fontSize: 16,
-              color: '#f1f1f1',
-              maxWidth: expandable.length > 10 ? getResponsiveWidth(285) : getResponsiveWidth(358),
-            }}
-          >
-            {sortState === 'name' ? label.toUpperCase()[0] : label}
-          </Text>
-          {expandable.length > 10 ?
-            <TouchableOpacity
-              onPress={() => {
-                setExpantionMap(expantionMap === label ? "" : label);
-                setFiltered(
-                  expantionMap === label ? projects : filtered.filter((project) => project[sortMap[sortState]] === label)
-                );
+        <>
+          {!expantionMap.length ?
+            <View
+              key={`${idx}label`}
+              style={{
+                marginBottom: 8,
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
               }}
             >
-              <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>
-                {expantionMap === label ? 'View Less' : 'View All'}
+              <Text
+                numberOfLines={1}
+                style={{
+                  fontFamily: 'Poppins-Medium',
+                  fontSize: 16,
+                  color: '#f1f1f1',
+                  maxWidth: expandable.length > 10 ? getResponsiveWidth(285) : getResponsiveWidth(358),
+                }}
+              >
+                {sortState === 'name' ? label.toUpperCase()[0] : label}
               </Text>
-            </TouchableOpacity>
+              {expandable.length > 10 ?
+                <TouchableOpacity
+                  onPress={() => {
+                    setExpantionMap(expantionMap === label ? '' : label);
+                    setFiltered(
+                      expantionMap === label ? projects : (
+                        filtered.filter((project) => project[sortMap[sortState]] === label)
+                      )
+                    );
+                  }}
+                >
+                  <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>
+                    {expantionMap === label ? 'View Less' : 'View All'}
+                  </Text>
+                </TouchableOpacity>
+              : null}
+            </View>
           : null}
-        </View> : null}</>
+        </>
       );
       const expandedHeight =
         listView ?
@@ -475,41 +490,43 @@ const Projects = () => {
   };
 
   const renderStations = () => {
-    return filteredStations.filter((project) => project.archived === undefined || !project.archived).map((station, idx) => {
-      let displayDate = '';
-      if (station.stationData) {
-        const dates = Object.keys(station.stationData);
-        let earliest = Infinity;
-        for (const date of dates) {
-          const curDate = parseInt(date.replace(/-/g, ''));
-          if (curDate < earliest) {
-            earliest = curDate;
-            displayDate = date;
+    return filteredStations
+      .filter((project) => project.archived === undefined || !project.archived)
+      .map((station, idx) => {
+        let displayDate = '';
+        if (station.stationData) {
+          const dates = Object.keys(station.stationData);
+          let earliest = Infinity;
+          for (const date of dates) {
+            const curDate = parseInt(date.replace(/-/g, ''));
+            if (curDate < earliest) {
+              earliest = curDate;
+              displayDate = date;
+            }
           }
         }
-      }
-      const projectHeight = listView ? 121 : 154;
-      const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
-      const projectVerticalMargin = listView ? 8 : 10;
-      return (
-        <View key={idx} style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth }}>
-          <SubProject
-            showMore={true}
-            key={idx}
-            subProjectID={station.stationID}
-            idx={idx}
-            subProjectName={station.stationName}
-            projectName={projects.filter((project) => project.projectID === projectID)[0].projectName}
-            info={`(${station.coordinates.length ? station.coordinates[0] : ''}), (${
-              station.coordinates.length ? station.coordinates[1] : ''
-            })`}
-            date={displayDate}
-            creator={station.name}
-            app='ecosnap'
-          />
-        </View>
-      );
-    });
+        const projectHeight = listView ? 121 : 154;
+        const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
+        const projectVerticalMargin = listView ? 8 : 10;
+        return (
+          <View key={idx} style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth }}>
+            <SubProject
+              showMore={true}
+              key={idx}
+              subProjectID={station.stationID}
+              idx={idx}
+              subProjectName={station.stationName}
+              projectName={projects.filter((project) => project.projectID === projectID)[0].projectName}
+              info={`(${station.coordinates.length ? station.coordinates[0] : ''}), (${
+                station.coordinates.length ? station.coordinates[1] : ''
+              })`}
+              date={displayDate}
+              creator={station.name}
+              app='ecosnap'
+            />
+          </View>
+        );
+      });
   };
 
   const projectPage = (
@@ -635,44 +652,45 @@ const Projects = () => {
           </TouchableOpacity>
         </View>
       : null}
-      <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, !searching ? 618: 844, 8]) }}>
-        <ScrollView stickyHeaderIndices={expantionMap.length ? [0] : null} style={{ height: '100%', position: 'absolute', marginTop: 40, top: !searching ? 140 : 20 }}>
-          {expantionMap.length ? <View><View
-            style={{
-              backgroundColor: '#1e1e1e',
-              marginBottom: 8,
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              numberOfLines={1}
-              style={{
-                fontFamily: 'Poppins-Medium',
-                fontSize: 16,
-                color: '#f1f1f1',
-                maxWidth: getResponsiveWidth(285),
-              }}
-            >
-              {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}
-            </Text>
-            <TouchableOpacity
-                onPress={() => {
-                  setExpantionMap("");
-                  setFiltered(
-                    projects
-                  );
+      <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, !searching ? 618 : 844, 8]) }}>
+        <ScrollView
+          stickyHeaderIndices={expantionMap.length ? [0] : null}
+          style={{ height: '100%', position: 'absolute', marginTop: 40, top: !searching ? 140 : 20 }}
+        >
+          {expantionMap.length ?
+            <View>
+              <View
+                style={{
+                  backgroundColor: '#1e1e1e',
+                  marginBottom: 8,
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
                 }}
-            >
-              <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>
-                View Less
-              </Text>
-            </TouchableOpacity>
-          </View></View> : null}
-          <Pressable>
-            {renderedProjects}
-          </Pressable>
+              >
+                <Text
+                  numberOfLines={1}
+                  style={{
+                    fontFamily: 'Poppins-Medium',
+                    fontSize: 16,
+                    color: '#f1f1f1',
+                    maxWidth: getResponsiveWidth(285),
+                  }}
+                >
+                  {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}
+                </Text>
+                <TouchableOpacity
+                  onPress={() => {
+                    setExpantionMap('');
+                    setFiltered(projects);
+                  }}
+                >
+                  <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>View Less</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          : null}
+          <Pressable>{renderedProjects}</Pressable>
         </ScrollView>
       </View>
     </>
@@ -758,8 +776,7 @@ const Projects = () => {
               zIndex: 500,
             }}
           >
-            <View style={{ ...gridArea(844, 9, [104, 1, 140, 8]), zIndex: 100 }}>
-            </View>
+            <View style={{ ...gridArea(844, 9, [104, 1, 140, 8]), zIndex: 100 }}></View>
             <View style={{ ...gridArea(844, 9, [286, 1, 740, 8]) }}>
               <ScrollView>
                 <Pressable>
@@ -807,23 +824,30 @@ const Projects = () => {
                     {selectedApp.length >= 4 ?
                       selectedApp.slice(0, 3) + selectedApp.charAt(3).toUpperCase() + selectedApp.slice(4)
                     : selectedApp}{' '}
-                    - {filtered.find((project) => project.projectID === projectID) && filtered.filter((project) => project.projectID === projectID)[0].projectName}
+                    -{' '}
+                    {filtered.find((project) => project.projectID === projectID) &&
+                      filtered.filter((project) => project.projectID === projectID)[0].projectName}
                   </Text>
                 </View>
-                {projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).create && <View style={{ marginTop: 36 }}>
-                  <TouchableOpacity
-                    onPress={() => {
-                      setBuffering(true);
-                      setPopulateCreatePage(true), setShowCreatePage(true);
-                    }}
-                  >
-                    <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>New Asset +</Text>
-                  </TouchableOpacity>
-                </View>}
+                {projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail)
+                  .create && (
+                  <View style={{ marginTop: 36 }}>
+                    <TouchableOpacity
+                      onPress={() => {
+                        setBuffering(true);
+                        setPopulateCreatePage(true), setShowCreatePage(true);
+                      }}
+                    >
+                      <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>
+                        New Asset +
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                )}
               </View>
             : null}
-            <View style={{ ...gridArea(844, 9, [!searching ? 286 : 170, 1, !searching ? 735: 844, 8]) }}>
-        <ScrollView style={{ height: '100%' }}>
+            <View style={{ ...gridArea(844, 9, [!searching ? 286 : 170, 1, !searching ? 735 : 844, 8]) }}>
+              <ScrollView style={{ height: '100%' }}>
                 <Pressable>
                   <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>
                     {renderStations()}

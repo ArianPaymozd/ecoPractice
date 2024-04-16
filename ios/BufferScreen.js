@@ -12,9 +12,10 @@ const BufferScreen = ({ visible }) => {
       let timeout = setTimeout(() => {
         setToggle(true);
       }, 10);
-    return () => {
-      clearTimeout(timeout);
-    };} else {
+      return () => {
+        clearTimeout(timeout);
+      };
+    } else {
       setToggle(false);
     }
   }, [buffering]);
@@ -57,20 +58,22 @@ const BufferScreen = ({ visible }) => {
           loop={!showBufferProgress}
         />
       </Svg>
-      {showBufferProgress && <View
-        style={{
-          backgroundColor: 'black',
-          width: width,
-          height: 20,
-          left: deviceWidth / 2 - width / 2,
-          bottom: deviceHeight / 2 - 140,
-          position: 'absolute',
-          justifyContent: 'center',
-          alignItems: 'flex-start',
-        }}
-      >
-        <View style={{ backgroundColor: 'white', width: (width - 4) * bufferProgress, height: 16 }} />
-      </View>}
+      {showBufferProgress && (
+        <View
+          style={{
+            backgroundColor: 'black',
+            width: width,
+            height: 20,
+            left: deviceWidth / 2 - width / 2,
+            bottom: deviceHeight / 2 - 140,
+            position: 'absolute',
+            justifyContent: 'center',
+            alignItems: 'flex-start',
+          }}
+        >
+          <View style={{ backgroundColor: 'white', width: (width - 4) * bufferProgress, height: 16 }} />
+        </View>
+      )}
     </View>
   );
 };

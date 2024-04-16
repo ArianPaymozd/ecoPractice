@@ -59,185 +59,184 @@ const CreatePage = () => {
     setShowMainNav,
   } = useGlobalState();
 
-  const { 
+  const {
     orgs,
     projects,
     filtered,
     orgCode,
     setProjects,
     setFiltered,
-    projectID, 
-    setProjectID, 
-    setBuffering, 
-    setPopupMsgState, 
-    setClearPopupState, 
-    getResponsiveHeight, 
-    getResponsiveWidth, 
-    userEmail, 
-    isConnected 
+    projectID,
+    setProjectID,
+    setBuffering,
+    setPopupMsgState,
+    setClearPopupState,
+    getResponsiveHeight,
+    getResponsiveWidth,
+    userEmail,
+    isConnected,
   } = useUniversalState();
 
+  const styles = StyleSheet.create({
+    closeCreatePageBtn: {
+      height: '100%',
+      aspectRatio: 1,
+      backgroundColor: '#3F3F3F',
+      borderRadius: 9999,
+      borderWidth: '1px',
+      justifyContent: 'center',
+      alignItems: 'center',
+      width: getResponsiveWidth(58),
+    },
+    createPageOption: {
+      height: getResponsiveHeight(35),
+      backgroundColor: '#3F3F3F',
+      borderRadius: getResponsiveHeight(6),
+      paddingHorizontal: getResponsiveWidth(20),
+      paddingVertical: getResponsiveHeight(8),
+      marginLeft: getResponsiveWidth(12),
+    },
+    caption: {
+      color: '#f1f1f1',
+      fontFamily: 'Lato',
+      fontSize: getResponsiveHeight(16),
+      fontWeight: 500,
+    },
+    inputBox: {
+      borderColor: 'rgba(204, 204, 204, 0.6)',
+      borderRadius: 9,
+      backgroundColor: '#2a2a2a',
+      paddingBottom: getResponsiveHeight(15),
+      paddingTop: getResponsiveHeight(15),
+      paddingLeft: getResponsiveWidth(24),
+      borderWidth: 1.15,
+    },
+    slideUp: {
+      backgroundColor: '#1e1e1e',
+      borderTopLeftRadius: 24,
+      borderTopRightRadius: 24,
+      zIndex: 100,
+    },
+    placeholderInputText: {
+      color: '#cccccc',
+      fontFamily: 'Poppins-Regular',
+      fontSize: getResponsiveHeight(14),
+    },
+    inputText: {
+      color: '#f1f1f1',
+      fontFamily: 'Poppins-Medium',
+      fontSize: getResponsiveHeight(14),
+    },
+    header: {
+      color: '#f1f1f1',
+      fontSize: getResponsiveHeight(19.5),
+      fontFamily: 'Poppins-SemiBold',
+    },
+    backButton: {
+      backgroundColor: '#3f3f3f',
+      borderRadius: 9999,
+      paddingVertical: getResponsiveHeight(12),
+      flexDirection: 'row',
+      justifyContent: 'center',
+    },
 
-const styles = StyleSheet.create({
-  closeCreatePageBtn: {
-    height: '100%',
-    aspectRatio: 1,
-    backgroundColor: '#3F3F3F',
-    borderRadius: 9999,
-    borderWidth: '1px',
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: getResponsiveWidth(58),
-  },
-  createPageOption: {
-    height: getResponsiveHeight(35),
-    backgroundColor: '#3F3F3F',
-    borderRadius: getResponsiveHeight(6),
-    paddingHorizontal: getResponsiveWidth(20),
-    paddingVertical: getResponsiveHeight(8),
-    marginLeft: getResponsiveWidth(12),
-  },
-  caption: {
-    color: '#f1f1f1',
-    fontFamily: 'Lato',
-    fontSize: getResponsiveHeight(16),
-    fontWeight: 500,
-  },
-  inputBox: {
-    borderColor: 'rgba(204, 204, 204, 0.6)',
-    borderRadius: 9,
-    backgroundColor: '#2a2a2a',
-    paddingBottom: getResponsiveHeight(15),
-    paddingTop: getResponsiveHeight(15),
-    paddingLeft: getResponsiveWidth(24),
-    borderWidth: 1.15,
-  },
-  slideUp: {
-    backgroundColor: '#1e1e1e',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    zIndex: 100,
-  },
-  placeholderInputText: {
-    color: '#cccccc',
-    fontFamily: 'Poppins-Regular',
-    fontSize: getResponsiveHeight(14),
-  },
-  inputText: {
-    color: '#f1f1f1',
-    fontFamily: 'Poppins-Medium',
-    fontSize: getResponsiveHeight(14),
-  },
-  header: {
-    color: '#f1f1f1',
-    fontSize: getResponsiveHeight(19.5),
-    fontFamily: 'Poppins-SemiBold',
-  },
-  backButton: {
-    backgroundColor: '#3f3f3f',
-    borderRadius: 9999,
-    paddingVertical: getResponsiveHeight(12),
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
+    closeButton: {
+      backgroundColor: '#3f3f3f',
+      borderRadius: 9999,
+      paddingVertical: getResponsiveHeight(14),
+      height: getResponsiveHeight(52),
+    },
 
-  closeButton: {
-    backgroundColor: '#3f3f3f',
-    borderRadius: 9999,
-    paddingVertical: getResponsiveHeight(14),
-    height: getResponsiveHeight(52),
-  },
+    createButton: {
+      backgroundColor: '#76b1cc',
+      borderRadius: 9999,
+      paddingVertical: getResponsiveHeight(12),
+      flexDirection: 'row',
+      justifyContent: 'center',
+    },
+    buttonText: {
+      color: '#f1f1f1',
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(16),
+    },
+    subtitle: {
+      color: '#cccccc',
+      fontFamily: 'Poppins-Regular',
+      fontSize: getResponsiveHeight(13),
+    },
+    sortingDropdown: {
+      borderRadius: 6,
+      backgroundColor: '#0d0d0d',
+      borderColor: '#696969',
+      paddingHorizontal: getResponsiveHeight(16),
+      borderWidth: 1,
+    },
+    dropdownFont: {
+      fontSize: getResponsiveHeight(14),
+      fontFamily: 'Poppins-Regular',
+      color: '#f1f1f1',
+    },
+    dropdownExpanded: {
+      backgroundColor: '#0d0d0d',
+      paddingHorizontal: getResponsiveWidth(16),
+      borderLeftColor: '#696969',
+      borderRightColor: '#696969',
+      borderWidth: 1,
+    },
 
-  createButton: {
-    backgroundColor: '#76b1cc',
-    borderRadius: 9999,
-    paddingVertical: getResponsiveHeight(12),
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
-  buttonText: {
-    color: '#f1f1f1',
-    fontFamily: 'Poppins-SemiBold',
-    fontSize: getResponsiveHeight(16),
-  },
-  subtitle: {
-    color: '#cccccc',
-    fontFamily: 'Poppins-Regular',
-    fontSize: getResponsiveHeight(13),
-  },
-  sortingDropdown: {
-    borderRadius: 6,
-    backgroundColor: '#0d0d0d',
-    borderColor: '#696969',
-    paddingHorizontal: getResponsiveHeight(16),
-    borderWidth: 1,
-  },
-  dropdownFont: {
-    fontSize: getResponsiveHeight(14),
-    fontFamily: 'Poppins-Regular',
-    color: '#f1f1f1',
-  },
-  dropdownExpanded: {
-    backgroundColor: '#0d0d0d',
-    paddingHorizontal: getResponsiveWidth(16),
-    borderLeftColor: '#696969',
-    borderRightColor: '#696969',
-    borderWidth: 1,
-  },
-
-  dropdownExpandedEnd: {
-    backgroundColor: '#0d0d0d',
-    paddingHorizontal: getResponsiveWidth(16),
-    borderLeftColor: '#696969',
-    borderRightColor: '#696969',
-    borderBottomColor: '#696969',
-    borderWidth: 1,
-  },
-  disabledButton: {
-    backgroundColor: '#3f3f3f',
-    borderRadius: 9999,
-    paddingVertical: getResponsiveHeight(12),
-    flexDirection: 'row',
-    justifyContent: 'center',
-    color: '#727272',
-  },
-  darkGradient: {},
-  errorText: {
-    fontFamily: 'Poppins-SemiBold',
-    fontSize: getResponsiveHeight(12),
-    color: '#cf6679',
-  },
-  searchBarPlaceholderText: {
-    fontSize: getResponsiveHeight(14),
-    fontFamily: 'Lato-Regular',
-    color: '#7c7c7c',
-  },
-  searchBarInputText: {
-    fontSize: getResponsiveHeight(14),
-    fontFamily: 'Lato-Regular',
-    color: '#f1f1f1',
-  },
-  searchBar: {
-    backgroundColor: '#0D0D0D',
-    flex: 1,
-  },
-  searchBarView: {
-    borderRadius: 5,
-    borderWidth: 1.35,
-    paddingRight: getResponsiveWidth(16),
-    backgroundColor: '#0D0D0D',
-  },
-  searchButtonPadding: {
-    paddingHorizontal: getResponsiveWidth(16),
-    height: getResponsiveHeight(40),
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-});
+    dropdownExpandedEnd: {
+      backgroundColor: '#0d0d0d',
+      paddingHorizontal: getResponsiveWidth(16),
+      borderLeftColor: '#696969',
+      borderRightColor: '#696969',
+      borderBottomColor: '#696969',
+      borderWidth: 1,
+    },
+    disabledButton: {
+      backgroundColor: '#3f3f3f',
+      borderRadius: 9999,
+      paddingVertical: getResponsiveHeight(12),
+      flexDirection: 'row',
+      justifyContent: 'center',
+      color: '#727272',
+    },
+    darkGradient: {},
+    errorText: {
+      fontFamily: 'Poppins-SemiBold',
+      fontSize: getResponsiveHeight(12),
+      color: '#cf6679',
+    },
+    searchBarPlaceholderText: {
+      fontSize: getResponsiveHeight(14),
+      fontFamily: 'Lato-Regular',
+      color: '#7c7c7c',
+    },
+    searchBarInputText: {
+      fontSize: getResponsiveHeight(14),
+      fontFamily: 'Lato-Regular',
+      color: '#f1f1f1',
+    },
+    searchBar: {
+      backgroundColor: '#0D0D0D',
+      flex: 1,
+    },
+    searchBarView: {
+      borderRadius: 5,
+      borderWidth: 1.35,
+      paddingRight: getResponsiveWidth(16),
+      backgroundColor: '#0D0D0D',
+    },
+    searchButtonPadding: {
+      paddingHorizontal: getResponsiveWidth(16),
+      height: getResponsiveHeight(40),
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+  });
   const buttonDimentions = {
     width: getResponsiveWidth(171),
-    height: getResponsiveHeight(48)
-  }
+    height: getResponsiveHeight(48),
+  };
 
   const [newName, setNewName] = useState('');
   const [newProjNameError, setNewProjNameError] = useState('');
@@ -306,15 +305,14 @@ const styles = StyleSheet.create({
   const deviceHeight = Dimensions.get('window').height;
   const deviceWidth = Dimensions.get('window').width;
 
-
   const getProjectStations = async (projectID) => {
     if (isConnected) {
       const stations = await getStations(projectID);
       setStations(stations.length ? stations[0].projObj : []);
     } else {
-      const data = JSON.parse(await AsyncStorage.getItem('offlineData'))
-      const stations = data.stations[projectID].projObj
-      setStations(stations)
+      const data = JSON.parse(await AsyncStorage.getItem('offlineData'));
+      const stations = data.stations[projectID].projObj;
+      setStations(stations);
     }
   };
 
@@ -326,7 +324,7 @@ const styles = StyleSheet.create({
   };
 
   const handleProjectCreation = async () => {
-    let hasError = false
+    let hasError = false;
     if (!newName.length || newName[0] === ' ') {
       setNewProjNameError('Please enter a valid project name.');
       hasError = true;
@@ -365,19 +363,21 @@ const styles = StyleSheet.create({
           orgCode: orgCode,
           projectClient: newClient,
           projectNumber: newNumber,
-          users: orgs.find(org => org.orgCode === orgCode).userList.map(user => ({ email: user.email, create: true, edit: true, merge: false }))
-        }
+          users: orgs
+            .find((org) => org.orgCode === orgCode)
+            .userList.map((user) => ({ email: user.email, create: true, edit: true, merge: false })),
+        };
         const action = {
-          action: "create-project",
-          project: newProject
-        }
+          action: 'create-project',
+          project: newProject,
+        };
         const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
         actionArray.push(action);
-        const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
-        const curProjects = curData.projects
+        const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+        const curProjects = curData.projects;
         curProjects.push(newProject);
         curData.projects = curProjects;
-        curData.stations[newProject.projectID] = { projObj: [], images: []};
+        curData.stations[newProject.projectID] = { projObj: [], images: [] };
         await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
         await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
         setProjects(curProjects);
@@ -421,7 +421,12 @@ const styles = StyleSheet.create({
 
   const handleSort = async (sort) => {
     try {
-      const newList = filtered.filter((project) => (project.archived === undefined || !project.archived) && project.users.some(user => user.email === userEmail) && project.users.find(user => user.email === userEmail).create);
+      const newList = filtered.filter(
+        (project) =>
+          (project.archived === undefined || !project.archived) &&
+          project.users.some((user) => user.email === userEmail) &&
+          project.users.find((user) => user.email === userEmail).create
+      );
       setSortState(sort);
       switch (sort) {
         case 'name':
@@ -671,18 +676,25 @@ const styles = StyleSheet.create({
     <>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, }}
+        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101 }}
       >
         <Pressable
-        onPress={() => closePage()}
-        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}></Pressable>
+          onPress={() => closePage()}
+          style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}
+        ></Pressable>
         <View style={{ ...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'center' }}>
           <View>
             {!creatingFolder && !showAddAssetState.length && !selectedProjectID.length ?
               <>
                 {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
                 <TouchableOpacity onPress={() => setSelectingAsset(true)}>
-                  <View style={{ height: getResponsiveHeight(37), flexDirection: 'row', marginBottom: getResponsiveHeight(19) }}>
+                  <View
+                    style={{
+                      height: getResponsiveHeight(37),
+                      flexDirection: 'row',
+                      marginBottom: getResponsiveHeight(19),
+                    }}
+                  >
                     <View style={{ width: getResponsiveWidth(52), alignItems: 'center' }}>
                       <View style={{ width: getResponsiveWidth(37), height: '100%', ...styles.closeCreatePageBtn }}>
                         <EcoNewAsset height={getResponsiveHeight(20)} />
@@ -694,21 +706,43 @@ const styles = StyleSheet.create({
                   </View>
                 </TouchableOpacity>
                 <TouchableOpacity disabled={!isConnected} onPress={() => setCreatingFolder(true)}>
-                  <View style={{ height: getResponsiveHeight(37), flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(12) }}>
+                  <View
+                    style={{
+                      height: getResponsiveHeight(37),
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      marginBottom: getResponsiveHeight(12),
+                    }}
+                  >
                     <View style={{ width: getResponsiveWidth(52), alignItems: 'center' }}>
                       <View style={{ width: getResponsiveWidth(37), height: '100%', ...styles.closeCreatePageBtn }}>
-                        <EcoNewFolder stroke={isConnected ? "#93DDFF" : "#A7A7A7"} />
+                        <EcoNewFolder stroke={isConnected ? '#93DDFF' : '#A7A7A7'} />
                       </View>
                     </View>
-                    <View style={{...styles.createPageOption, flexDirection: 'row', alignItems: 'center'}}>
-                      <Text style={[{ ...styles.caption }, !isConnected && {color: "#A7A7A7"}]}>New Folder</Text>
-                      
-                      {!isConnected && <View style={{marginLeft: 8}}><EcoLocked width={getResponsiveWidth(14)} height={getResponsiveHeight(16)} stroke={'#818181'} /></View>}
+                    <View style={{ ...styles.createPageOption, flexDirection: 'row', alignItems: 'center' }}>
+                      <Text style={[{ ...styles.caption }, !isConnected && { color: '#A7A7A7' }]}>New Folder</Text>
+
+                      {!isConnected && (
+                        <View style={{ marginLeft: 8 }}>
+                          <EcoLocked
+                            width={getResponsiveWidth(14)}
+                            height={getResponsiveHeight(16)}
+                            stroke={'#818181'}
+                          />
+                        </View>
+                      )}
                     </View>
                   </View>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => setShowAddAssetState('ecosphere')}>
-                  <View style={{ height: getResponsiveHeight(52), flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(19) }}>
+                  <View
+                    style={{
+                      height: getResponsiveHeight(52),
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      marginBottom: getResponsiveHeight(19),
+                    }}
+                  >
                     <View style={{}}>
                       <View style={{ width: getResponsiveWidth(52), height: '100%', ...styles.closeCreatePageBtn }}>
                         <EcoNewProject />
@@ -732,43 +766,59 @@ const styles = StyleSheet.create({
         </View>
         {(showAddAssetState === '') & creatingFolder ?
           <SlideUp toggler={closePage} padding={true}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-                <TouchableOpacity
-                  onPress={() => {
-                    closePage();
-                  }}
-                >
-                  <EcoCloseX />
-                </TouchableOpacity>
-                <View style={{ marginLeft: getResponsiveWidth(20) }}>
-                  <Text style={{ ...styles.header }}>New Folder</Text>
-                </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
+              <TouchableOpacity
+                onPress={() => {
+                  closePage();
+                }}
+              >
+                <EcoCloseX />
+              </TouchableOpacity>
+              <View style={{ marginLeft: getResponsiveWidth(20) }}>
+                <Text style={{ ...styles.header }}>New Folder</Text>
               </View>
-              <Text style={{ ...styles.inputText, marginTop: getResponsiveHeight(36) }}>Folder Name *</Text>
-              <View style={{ marginTop: getResponsiveHeight(12) }}>
-                <TextInput
-                  placeholder='Folder Name'
-                  style={{
-                    ...styles.inputBox,
-                    ...styles.inputText,
-                    borderColor: folderError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
-                  }}
-                  value={newFolder}
-                  onChangeText={setNewFolder}
-                  placeholderTextColor={styles.placeholderInputText.color}
-                  placeholderStyle={styles.placeholderInputText.fontFamily}
-                />
-              </View>
-              <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16), flexWrap: 'wrap' }}>
-                {folderError.length ?
-                  <>
-                    <EcoWarning />
-                    <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>{folderError}</Text>
-                  </>
-                : null}
-              </View>
+            </View>
+            <Text style={{ ...styles.inputText, marginTop: getResponsiveHeight(36) }}>Folder Name *</Text>
+            <View style={{ marginTop: getResponsiveHeight(12) }}>
+              <TextInput
+                placeholder='Folder Name'
+                style={{
+                  ...styles.inputBox,
+                  ...styles.inputText,
+                  borderColor: folderError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                }}
+                value={newFolder}
+                onChangeText={setNewFolder}
+                placeholderTextColor={styles.placeholderInputText.color}
+                placeholderStyle={styles.placeholderInputText.fontFamily}
+              />
+            </View>
+            <View
+              style={{
+                flexDirection: 'row',
+                marginTop: getResponsiveHeight(8),
+                height: getResponsiveHeight(16),
+                flexWrap: 'wrap',
+              }}
+            >
+              {folderError.length ?
+                <>
+                  <EcoWarning />
+                  <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>
+                    {folderError}
+                  </Text>
+                </>
+              : null}
+            </View>
 
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(44), marginBottom: getResponsiveHeight(36) }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginTop: getResponsiveHeight(44),
+                marginBottom: getResponsiveHeight(36),
+              }}
+            >
               <TouchableOpacity
                 style={{ ...styles.backButton, ...buttonDimentions }}
                 onPress={() => {
@@ -820,11 +870,20 @@ const styles = StyleSheet.create({
                   />
                 </View>
               </View>
-              <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16), flexWrap: 'wrap' }}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  marginTop: getResponsiveHeight(8),
+                  height: getResponsiveHeight(16),
+                  flexWrap: 'wrap',
+                }}
+              >
                 {newProjNameError.length ?
                   <>
                     <EcoWarning />
-                    <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>{newProjNameError}</Text>
+                    <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>
+                      {newProjNameError}
+                    </Text>
                   </>
                 : null}
               </View>
@@ -845,11 +904,20 @@ const styles = StyleSheet.create({
                   />
                 </View>
               </View>
-              <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16), flexWrap: 'wrap' }}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  marginTop: getResponsiveHeight(8),
+                  height: getResponsiveHeight(16),
+                  flexWrap: 'wrap',
+                }}
+              >
                 {newClientError.length ?
                   <>
                     <EcoWarning />
-                    <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>{newClientError}</Text>
+                    <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>
+                      {newClientError}
+                    </Text>
                   </>
                 : null}
               </View>
@@ -871,11 +939,20 @@ const styles = StyleSheet.create({
                   />
                 </View>
               </View>
-              <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16), flexWrap: 'wrap' }}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  marginTop: getResponsiveHeight(8),
+                  height: getResponsiveHeight(16),
+                  flexWrap: 'wrap',
+                }}
+              >
                 {newProjNumError.length ?
                   <>
                     <EcoWarning />
-                    <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>{newProjNumError}</Text>
+                    <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>
+                      {newProjNumError}
+                    </Text>
                   </>
                 : null}
               </View>
@@ -901,7 +978,9 @@ const styles = StyleSheet.create({
                   </TouchableOpacity>
                 </View>
               </View>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}>
+              <View
+                style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}
+              >
                 <TouchableOpacity
                   style={{ ...styles.backButton, ...buttonDimentions }}
                   onPress={() => {
@@ -938,7 +1017,14 @@ const styles = StyleSheet.create({
 
         {selectedProjectID && selectingAsset && !showAddAssetState.length ?
           <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 2 }}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(32), marginLeft: '4%' }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginTop: getResponsiveHeight(32),
+                marginLeft: '4%',
+              }}
+            >
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <TouchableOpacity
                   onPress={() => {
@@ -951,7 +1037,13 @@ const styles = StyleSheet.create({
               </View>
             </View>
 
-            <Text style={{ ...styles.subtitle, marginTop: getResponsiveHeight(8), marginLeft: getResponsiveWidth(33) + deviceWidth * 0.04 }}>
+            <Text
+              style={{
+                ...styles.subtitle,
+                marginTop: getResponsiveHeight(8),
+                marginLeft: getResponsiveWidth(33) + deviceWidth * 0.04,
+              }}
+            >
               Select an app to add an asset to.
             </Text>
             <View
@@ -1049,7 +1141,9 @@ const styles = StyleSheet.create({
           <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
             {!searching ?
               <>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(32) }}>
+                <View
+                  style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(32) }}
+                >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <TouchableOpacity
                       onPress={() => {
@@ -1084,7 +1178,9 @@ const styles = StyleSheet.create({
                   </View>
                 </View>
 
-                <Text style={{ ...styles.subtitle, marginTop: getResponsiveHeight(8), marginLeft: getResponsiveWidth(33) }}>
+                <Text
+                  style={{ ...styles.subtitle, marginTop: getResponsiveHeight(8), marginLeft: getResponsiveWidth(33) }}
+                >
                   Select a project to add an asset to.
                 </Text>
 
@@ -1104,7 +1200,9 @@ const styles = StyleSheet.create({
                     }}
                     onPress={() => handleToggleDropdown(true)}
                   >
-                    <Text style={{ color: '#f1f1f1', fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Regular' }}>
+                    <Text
+                      style={{ color: '#f1f1f1', fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Regular' }}
+                    >
                       {
                         [
                           { label: 'Project Name', value: 'name' },

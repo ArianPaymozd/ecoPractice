@@ -6,20 +6,9 @@ import { useUniversalState } from '../../Context';
 import EcoMore from '../assets/icons/EcoMore.svg';
 
 const SubProject = (props) => {
-  const { subProjectName = '', date, app, subProjectID, showMore = false, creator = "" } = props;
-  const {
-    setIsModalVisible,
-    setModalProjectID,
-    setShowMainNav,
-    listView
-  } = useGlobalState();
-  const { 
-    projectID, 
-    setAppState, 
-    setStationID, 
-    projects, 
-    userEmail 
-  } = useUniversalState();
+  const { subProjectName = '', date, app, subProjectID, showMore = false, creator = '' } = props;
+  const { setIsModalVisible, setModalProjectID, setShowMainNav, listView } = useGlobalState();
+  const { projectID, setAppState, setStationID, projects, userEmail } = useUniversalState();
   const [lines, setLines] = useState(1);
   const handleButtonClick = () => {
     setIsModalVisible(true);
@@ -39,7 +28,6 @@ const SubProject = (props) => {
         break;
     }
   };
-  
 
   return listView ?
       <TouchableOpacity onPress={() => handleRedirect()}>
@@ -57,18 +45,25 @@ const SubProject = (props) => {
               >
                 {subProjectName}
               </Text>
-              {showMore && projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).edit && <TouchableOpacity
-                onPress={handleButtonClick}
-                style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
-              >
-                <EcoMore />
-              </TouchableOpacity>}
+              {showMore &&
+                projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail).edit && (
+                  <TouchableOpacity
+                    onPress={handleButtonClick}
+                    style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
+                  >
+                    <EcoMore />
+                  </TouchableOpacity>
+                )}
             </View>
             <View style={{ marginTop: lines === 2 ? 12 : 24 }}>
-              <Text style={{ ...styles.projectClientText }}>{creator.length ? creator : "Name"}</Text>
+              <Text style={{ ...styles.projectClientText }}>{creator.length ? creator : 'Name'}</Text>
             </View>
             <View style={{ marginTop: 4 }}>
-              <Text style={{ ...styles.projectNumberText, fontFamily: date.length ? "Poppins-SemiBold" : "Poppins-Italic"}}>{date.length ? date : "No Photos Added"}</Text>
+              <Text
+                style={{ ...styles.projectNumberText, fontFamily: date.length ? 'Poppins-SemiBold' : 'Poppins-Italic' }}
+              >
+                {date.length ? date : 'No Photos Added'}
+              </Text>
             </View>
           </View>
         </View>
@@ -88,12 +83,14 @@ const SubProject = (props) => {
               >
                 {subProjectName}
               </Text>
-              {projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).edit && <TouchableOpacity
-                onPress={handleButtonClick}
-                style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
-              >
-                <EcoMore />
-              </TouchableOpacity>}
+              {projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail).edit && (
+                <TouchableOpacity
+                  onPress={handleButtonClick}
+                  style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
+                >
+                  <EcoMore />
+                </TouchableOpacity>
+              )}
             </View>
             <View
               style={{
@@ -106,7 +103,11 @@ const SubProject = (props) => {
               <Text style={{ ...styles.projectClientText }}>Name</Text>
             </View>
             <View style={{ marginTop: 4 }}>
-              <Text style={{ ...styles.projectNumberText, fontFamily: date.length ? "Poppins-SemiBold" : "Poppins-Italic"}}>{date.length ? date : "No Photos Added"}</Text>
+              <Text
+                style={{ ...styles.projectNumberText, fontFamily: date.length ? 'Poppins-SemiBold' : 'Poppins-Italic' }}
+              >
+                {date.length ? date : 'No Photos Added'}
+              </Text>
             </View>
           </View>
         </View>

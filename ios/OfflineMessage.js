@@ -4,8 +4,8 @@ import { useUniversalState } from './Context';
 import EcoCloseOffline from './assets/EcoCloseOffline.svg';
 
 const OfflineMessage = () => {
-  const { showOfflineMessage, setShowOfflineMessage, getResponsiveHeight, getResponsiveWidth, setOfflinePopupClosed } = useUniversalState();
-
+  const { showOfflineMessage, setShowOfflineMessage, getResponsiveHeight, getResponsiveWidth, setOfflinePopupClosed } =
+    useUniversalState();
 
   return (
     <>
@@ -14,29 +14,32 @@ const OfflineMessage = () => {
           style={{
             ...gridArea(844, 9, [700, 1, 772, 8]),
             ...styles.popupContainer,
-            backgroundColor: "#434343",
+            backgroundColor: '#434343',
             paddingHorizontal: getResponsiveWidth(16),
             paddingVertical: getResponsiveHeight(16),
             flexDirection: 'row',
           }}
         >
-          <Text 
-          numberOfLines={2}
-            style={{ 
-                ...styles.popupText, 
-                height: getResponsiveHeight(40),
-                width: getResponsiveWidth(288) ,
-                fontSize: getResponsiveHeight(13),
-            }}  
+          <Text
+            numberOfLines={2}
+            style={{
+              ...styles.popupText,
+              height: getResponsiveHeight(40),
+              width: getResponsiveWidth(288),
+              fontSize: getResponsiveHeight(13),
+            }}
           >
-            No internet connection. Entering offline  mode. Your changes will be saved locally.
+            No internet connection. Entering offline mode. Your changes will be saved locally.
           </Text>
           <TouchableOpacity
-          style={{
-            marginTop: getResponsiveHeight(9),
-            marginLeft: getResponsiveWidth(16),
-          }}
-            onPress={() => {setShowOfflineMessage(false); setOfflinePopupClosed(true)}}
+            style={{
+              marginTop: getResponsiveHeight(9),
+              marginLeft: getResponsiveWidth(16),
+            }}
+            onPress={() => {
+              setShowOfflineMessage(false);
+              setOfflinePopupClosed(true);
+            }}
           >
             <EcoCloseOffline />
           </TouchableOpacity>

@@ -154,7 +154,14 @@ export const createStation = async (projectID, id, name, projectName, creator) =
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      projObj: { stationName: name, stationID: id, images: [], projectName: projectName, name: creator, stationData: {} },
+      projObj: {
+        stationName: name,
+        stationID: id,
+        images: [],
+        projectName: projectName,
+        name: creator,
+        stationData: {},
+      },
       projectID: projectID,
     }),
   });
@@ -173,7 +180,7 @@ export const deleteProject = async (projectID) => {
     },
     body: JSON.stringify({
       projectID: projectID,
-      status: true
+      status: true,
     }),
   });
 };
@@ -325,7 +332,7 @@ export const editStation = async (stationID, stationName, setPopupMsgState, setC
       },
       body: JSON.stringify({
         stationID: stationID,
-        newName: stationName
+        newName: stationName,
       }),
     });
 
@@ -380,12 +387,15 @@ export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRe
     },
     body: JSON.stringify({ userEmail: userEmail }),
   });
-  const {orgs, lastOrg} = await orgData.json();
+  const { orgs, lastOrg } = await orgData.json();
   setOrgs(orgs);
   if (orgs.length === 0) {
     return returnHasRequest ? { hasOrg: false, hasRequest: false } : false;
   } else {
-    const curOrg = lastOrg && orgs.filter((org) => org.orgCode === lastOrg).length ? orgs.filter((org) => org.orgCode === lastOrg)[0] : orgs[0];
+    const curOrg =
+      lastOrg && orgs.filter((org) => org.orgCode === lastOrg).length ?
+        orgs.filter((org) => org.orgCode === lastOrg)[0]
+      : orgs[0];
     setOrgCode(curOrg.orgCode);
     if (curOrg.logo) setLogo(curOrg.logo);
     if (curOrg.customerID) await AsyncStorage.setItem('customerID', JSON.stringify(curOrg.customerID));
@@ -393,14 +403,12 @@ export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRe
       setHasRequest(true);
     }
 
-    // UNCOMMENT FOR TESTING  
+    // UNCOMMENT FOR TESTING
 
     // if (obj[0].transferRequests.length >= 0) {
     //   setHasRequest(true);
     // }
     // return returnHasRequest ? { hasOrg: true, hasRequest: true } : true;
-
-
 
     return returnHasRequest ? { hasOrg: true, hasRequest: curOrg.transferRequests.length > 0, orgs: orgs } : true;
   }
@@ -415,10 +423,10 @@ export const updateLastOrg = async (userEmail, orgCode) => {
     },
     body: JSON.stringify({
       userEmail: userEmail,
-      orgCode: orgCode
+      orgCode: orgCode,
     }),
   });
-}
+};
 
 // LOGIN/SIGNUP
 
@@ -554,19 +562,22 @@ export const updateProfilePicture = async (userEmail, image, fileName) => {
   // Prepare the formData
   let formData = new FormData();
   formData.append('image', { uri: localUri, name: filename, type });
-  formData.append('data', JSON.stringify({
-    userEmail: userEmail,
-    fileName: filename
-  }));
+  formData.append(
+    'data',
+    JSON.stringify({
+      userEmail: userEmail,
+      fileName: filename,
+    })
+  );
   const imageLinkData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/profile-picture`, {
     method: 'POST',
     headers: {
       Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
     },
-    body: formData
+    body: formData,
   });
-  const imageLink = await imageLinkData.json()
-  return imageLink
+  const imageLink = await imageLinkData.json();
+  return imageLink;
 };
 
 export const updateLogo = async (orgCode, image) => {
@@ -580,17 +591,20 @@ export const updateLogo = async (orgCode, image) => {
   // Prepare the formData
   let formData = new FormData();
   formData.append('image', { uri: localUri, name: filename, type });
-  formData.append('data', JSON.stringify({
-    orgCode: orgCode,
-    fileName: filename
-  }));
+  formData.append(
+    'data',
+    JSON.stringify({
+      orgCode: orgCode,
+      fileName: filename,
+    })
+  );
   const imageLinkData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/logo`, {
     method: 'POST',
     headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`
+      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
     },
-    body: formData
+    body: formData,
   });
-  const imageLink = await imageLinkData.json()
-  return imageLink
+  const imageLink = await imageLinkData.json();
+  return imageLink;
 };

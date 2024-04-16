@@ -1,4 +1,4 @@
-import React, {  useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import MainNav from './MainNav';
 import { useGlobalState } from './Context';
@@ -12,7 +12,17 @@ import RefreshContainer from '../RefreshContainer';
 
 function App() {
   const { stationID, setBuffering, updateStations, projectID } = useUniversalState();
-  const { omnibarSelectionState, deviceHeight, deviceWidth, getStations, setOmnibarSelectionState, setOpeningShowed, setShowMainNav, setCurStation, setDate1 } = useGlobalState();
+  const {
+    omnibarSelectionState,
+    deviceHeight,
+    deviceWidth,
+    getStations,
+    setOmnibarSelectionState,
+    setOpeningShowed,
+    setShowMainNav,
+    setCurStation,
+    setDate1,
+  } = useGlobalState();
 
   const hasPictures = async () => {
     setBuffering(true);
@@ -31,16 +41,14 @@ function App() {
     hasPictures();
   }, []);
 
-
-
   const handleRefresh = async () => {
-    const projObj = await updateStations(projectID, true)
+    const projObj = await updateStations(projectID, true);
     if (stationID.length > 0) {
       const cur = projObj.filter((station) => station.stationID === stationID)[0];
       setCurStation(cur);
       setDate1(Object.keys(cur.stationData)[0]);
     }
-  }
+  };
 
   const render = () => {
     switch (omnibarSelectionState) {
@@ -58,12 +66,12 @@ function App() {
   };
   return (
     <>
-    <RefreshContainer onRefresh={handleRefresh}>
-      <View style={{ width: deviceWidth, height: deviceHeight }}>
-        {render()}
-        <MainNav />
-      </View>
-    </RefreshContainer>
+      <RefreshContainer onRefresh={handleRefresh}>
+        <View style={{ width: deviceWidth, height: deviceHeight }}>
+          {render()}
+          <MainNav />
+        </View>
+      </RefreshContainer>
     </>
   );
 }

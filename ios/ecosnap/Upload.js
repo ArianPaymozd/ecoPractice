@@ -20,7 +20,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useUniversalState } from '../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import GuidedCamera from './Camera';
-import {DeviceMotion } from 'expo-sensors';
+import { DeviceMotion } from 'expo-sensors';
 import * as Location from 'expo-location';
 import { gridArea } from '../layoutHelpers';
 import ARCamera from './ARCamera';
@@ -48,7 +48,6 @@ import Config from '../Config';
 import SlideUp from '../SlideUp';
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
-
 
 const Upload = () => {
   const {
@@ -140,10 +139,10 @@ const Upload = () => {
   }, [slideTouch]);
 
   useEffect(() => {
-    if (uploadProjectID === "") {
+    if (uploadProjectID === '') {
       setShowMainNav(true);
     }
-  }, [uploadProjectID])
+  }, [uploadProjectID]);
 
   const handleSlideEnd = (e) => {
     const x = e.nativeEvent.locationX;
@@ -197,8 +196,12 @@ const Upload = () => {
   };
 
   useEffect(() => {
-    if (openingShowed && uploadState === 'auto' && Object.keys(stationData.find((station) => station.stationID === uploadProjectID).stationData).length === 0) {
-      handleAutoSelect()
+    if (
+      openingShowed &&
+      uploadState === 'auto' &&
+      Object.keys(stationData.find((station) => station.stationID === uploadProjectID).stationData).length === 0
+    ) {
+      handleAutoSelect();
     }
     if (!uploadState.length) {
       setUploadState('auto');
@@ -232,7 +235,6 @@ const Upload = () => {
     { label: 'West', value: 'W' },
     { label: 'Northwest', value: 'NW' },
   ];
-
 
   const [dir, setDir] = useState('');
   const [subscription, setSubscription] = useState(null);
@@ -329,7 +331,6 @@ const Upload = () => {
     }
   };
 
-
   useEffect(() => {
     if (uploadState === 'camera' && cameraState === 'pam') {
       getLocation();
@@ -384,7 +385,7 @@ const Upload = () => {
         type: 'Point',
         coordinates: [0, 0],
       },
-    }
+    };
     setManualStationObj({});
     setManualImageObj({
       type: 'Feature',
@@ -392,7 +393,7 @@ const Upload = () => {
         type: 'Point',
         coordinates: [0, 0],
       },
-    })
+    });
   };
 
   const getDroneDirection = (getBearing) => {
@@ -494,10 +495,7 @@ const Upload = () => {
         bearingAngle: getBearing,
         distance: getDistance,
         bearingDirection: dir,
-        coordinates: [
-          coordinates.GPSLongitude * longRef,
-          coordinates.GPSLatitude * latRef
-        ],
+        coordinates: [coordinates.GPSLongitude * longRef, coordinates.GPSLatitude * latRef],
         caption: '',
       };
       if (!stationObject[date]) {
@@ -511,7 +509,6 @@ const Upload = () => {
           image: file.uri,
         },
       }));
-
 
       stationObject[date][dir] = tempObject;
     } catch (error) {}
@@ -528,7 +525,6 @@ const Upload = () => {
     }
   };
 
-
   const handleAutoSelect = async (files) => {
     let result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: 'Images',
@@ -540,7 +536,7 @@ const Upload = () => {
     if (!result.assets[0].exif || !result.assets[0].exif.GPSImgDirection) {
       const answer = await AsyncAlert();
       isDrone = answer;
-      if (!isDrone) return
+      if (!isDrone) return;
     }
     setFiles(result.assets);
     for (const file of result.assets) {
@@ -550,7 +546,6 @@ const Upload = () => {
       await findDirection(file, stationObjectRef.current, imageObjectRef.current, isDrone);
     }
   };
-
 
   const handleImages = async (e) => {
     setUploadState('');
@@ -564,13 +559,13 @@ const Upload = () => {
       setPopupMsgState({ message: 'Changes saved locally', success: true });
       setClearPopupState(true);
       const action = {
-        action: "auto-upload",
+        action: 'auto-upload',
         progress: progress,
         imageObject: imageObjectRef.current,
         stationObject: stationObjectRef.current,
         stationID: uploadProjectID,
         timestamp: Date.now(),
-      }
+      };
       const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
       actionArray.push(action);
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
@@ -583,54 +578,57 @@ const Upload = () => {
           dir: dir,
           image: imageLink,
         });
-        setBufferProgress((prev) => prev + .125);
+        setBufferProgress((prev) => prev + 0.125);
       }
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
-      let curImages = curData.stations[projectID].images || images
-      const curStations = curData.stations[projectID].projObj || stationData
+      let curImages = curData.stations[projectID].images || images;
+      const curStations = curData.stations[projectID].projObj || stationData;
       const curStation = curStations.find((station) => station.stationID === uploadProjectID);
-      curImages = [...curImages, ...imageArray]
+      curImages = [...curImages, ...imageArray];
       !curStation.stationData && (curStation.stationData = {});
-      curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]]
+      curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]];
       curStation.coordinates = imageObject.geometry.coordinates;
       const newStations = curStations.filter((station) => station.stationID !== uploadProjectID);
       newStations.push(curStation);
       curData.stations[projectID].projObj = newStations;
       curData.stations[projectID].images = curImages;
-      setStationData(newStations)
-      setImages(curImages)
+      setStationData(newStations);
+      setImages(curImages);
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
       setNewStationName('');
       setBuffering(false);
       setShowBufferProgress(false);
       setBufferProgress(0);
-      setShowMainNav(true)
+      setShowMainNav(true);
       setOmnibarSelectionState('gallery');
-      return
+      return;
     }
     for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
       let localUri = progress[dir].image;
       let filename = localUri.split('/').pop();
-    
+
       // Infer the type of the image
       let match = /\.(\w+)$/.exec(filename);
       let type = match ? `image/${match[1]}` : 'image';
-      
+
       // Prepare the formData
       let formData = new FormData();
       formData.append('image', { uri: localUri, name: filename, type });
-      formData.append('data', JSON.stringify({
-        stationID: uploadProjectID,
-        projectID: projectID,
-        stationObject: stationObject,
-        dir: dir
-      }));
+      formData.append(
+        'data',
+        JSON.stringify({
+          stationID: uploadProjectID,
+          projectID: projectID,
+          stationObject: stationObject,
+          dir: dir,
+        })
+      );
       const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
         method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         },
-        body: formData
+        body: formData,
       });
       const imageLink = await imageLinkData.json();
       stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
@@ -640,7 +638,7 @@ const Upload = () => {
         dir: dir,
         image: imageLink,
       });
-      setBufferProgress((prev) => prev + .125);
+      setBufferProgress((prev) => prev + 0.125);
     }
     const data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
       method: 'PUT',
@@ -671,7 +669,7 @@ const Upload = () => {
     setBuffering(false);
     setShowBufferProgress(false);
     setBufferProgress(0);
-    setShowMainNav(true)
+    setShowMainNav(true);
     setOmnibarSelectionState('gallery');
     setPopupMsgState({ message: `Success: Photos uploaded`, success: true });
     setClearPopupState(true);
@@ -701,7 +699,7 @@ const Upload = () => {
       console.log(error);
       return;
     }
-    
+
     setProgress((prev) => ({
       ...prev,
       [direction]: {
@@ -736,7 +734,7 @@ const Upload = () => {
 
   const handleManualUpload = async () => {
     setUploadState('');
-    setShowBufferProgress(true)
+    setShowBufferProgress(true);
     setBuffering(true);
     const imageArray = [];
     const stationObject = manualStationObj;
@@ -745,13 +743,13 @@ const Upload = () => {
       setPopupMsgState({ message: 'Changes saved locally', success: true });
       setClearPopupState(true);
       const action = {
-        action: "manual-upload",
+        action: 'manual-upload',
         progress: progress,
         imageObject: manualImageObj,
         stationObject: manualStationObj,
         stationID: uploadProjectID,
         timestamp: Date.now(),
-      }
+      };
       const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
       actionArray.push(action);
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
@@ -764,53 +762,56 @@ const Upload = () => {
           dir: dir,
           image: imageLink,
         });
-        setBufferProgress((prev) => prev + .125);
+        setBufferProgress((prev) => prev + 0.125);
       }
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
-      let curImages = curData.stations[projectID].images || images
-      const curStations = curData.stations[projectID].projObj || stationData
+      let curImages = curData.stations[projectID].images || images;
+      const curStations = curData.stations[projectID].projObj || stationData;
       const curStation = curStations.find((station) => station.stationID === uploadProjectID);
-      curImages = [...curImages, ...imageArray]
+      curImages = [...curImages, ...imageArray];
       !curStation.stationData && (curStation.stationData = {});
-      curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]]
+      curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]];
       curStation.coordinates = imageObject.geometry.coordinates;
       const newStations = curStations.filter((station) => station.stationID !== uploadProjectID);
       newStations.push(curStation);
       curData.stations[projectID].projObj = newStations;
       curData.stations[projectID].images = curImages;
-      setStationData(newStations)
-      setImages(curImages)
+      setStationData(newStations);
+      setImages(curImages);
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
       setNewStationName('');
       setBuffering(false);
       setShowBufferProgress(false);
       setBufferProgress(0);
-      setShowMainNav(true)
+      setShowMainNav(true);
       setOmnibarSelectionState('gallery');
-      return
+      return;
     }
     for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
       let formData = new FormData();
       let localUri = progress[dir].image;
       let filename = localUri.split('/').pop();
-    
+
       // Infer the type of the image
       let match = /\.(\w+)$/.exec(filename);
       let type = match ? `image/${match[1]}` : 'image';
-      
+
       formData.append('image', { uri: localUri, name: filename, type });
-      formData.append('data', JSON.stringify({
-        stationID: uploadProjectID,
-        projectID: projectID,
-        stationObject: stationObject,
-        dir: dir
-      }));
+      formData.append(
+        'data',
+        JSON.stringify({
+          stationID: uploadProjectID,
+          projectID: projectID,
+          stationObject: stationObject,
+          dir: dir,
+        })
+      );
       const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
         method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         },
-        body: formData
+        body: formData,
       });
       const imageLink = await imageLinkData.json();
       stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
@@ -820,7 +821,7 @@ const Upload = () => {
         dir: dir,
         image: imageLink,
       });
-      setBufferProgress((prev) => prev + .125);
+      setBufferProgress((prev) => prev + 0.125);
     }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
       method: 'PUT',
@@ -849,10 +850,10 @@ const Upload = () => {
       });
     }
     await getStations(false, uploadProjectID);
-    setShowMainNav(true)
+    setShowMainNav(true);
     setBuffering(false);
-    setShowBufferProgress(true)
-    setBufferProgress(0)
+    setShowBufferProgress(true);
+    setBufferProgress(0);
     setOmnibarSelectionState('gallery');
     setPopupMsgState({ message: `Success: Photos uploaded`, success: true });
     setClearPopupState(true);
@@ -868,13 +869,12 @@ const Upload = () => {
       [manualDate]: manualStationObj[curDate],
     };
     for (const dir of dirs) {
-      if (!progress[dir.value].image.length) continue
+      if (!progress[dir.value].image.length) continue;
       newStationObj[manualDate][dir.value].createdAt = manualDate;
     }
     setManualStationObj(newStationObj);
     setShowDatePicker(false);
   };
-
 
   const handleCreateStation = async () => {
     if (!isConnected) {
@@ -885,26 +885,21 @@ const Upload = () => {
         stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
         images: [],
         projectName: projects.filter((project) => project.projectID === projectID)[0].projectName,
-        name: `${firstName} ${lastName}`, 
+        name: `${firstName} ${lastName}`,
         stationData: {},
-        coordinates: []
-      }
+        coordinates: [],
+      };
       const action = {
-        action: "create-station",
+        action: 'create-station',
         uploadProjectID: projectID,
-        station: newStation
-      }
+        station: newStation,
+      };
       const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
       actionArray.push(action);
-      const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
-      curData.stations[projectID] = { 
-        projObj: [
-          ...curData.stations[projectID].projObj,
-          newStation
-        ],
-        images: [
-          ...curData.stations[projectID].images
-        ]
+      const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+      curData.stations[projectID] = {
+        projObj: [...curData.stations[projectID].projObj, newStation],
+        images: [...curData.stations[projectID].images],
       };
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
@@ -918,7 +913,14 @@ const Upload = () => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          projObj: { stationName: newStationName, stationID: id, images: [], projectName: projectName, name: `${firstName} ${lastName}`, stationData: {} },
+          projObj: {
+            stationName: newStationName,
+            stationID: id,
+            images: [],
+            projectName: projectName,
+            name: `${firstName} ${lastName}`,
+            stationData: {},
+          },
           projectID: projectID,
         }),
       });
@@ -927,7 +929,6 @@ const Upload = () => {
         setClearPopupState(true);
       }
       await getStations();
-
     }
     setCreatingStation(false);
     setNewStationName('');
@@ -1143,7 +1144,14 @@ const Upload = () => {
                 disabled={files.length !== 8 || !manualDate.length}
                 onPress={() => handleManualUpload()}
               >
-                <Text style={{ ...styles.buttonText, color: files.length === 8 && manualDate.length ? '#f1f1f1' : '#ABABAB' }}>Upload</Text>
+                <Text
+                  style={{
+                    ...styles.buttonText,
+                    color: files.length === 8 && manualDate.length ? '#f1f1f1' : '#ABABAB',
+                  }}
+                >
+                  Upload
+                </Text>
               </TouchableOpacity>
             </View>
           </LinearGradient>
@@ -1298,7 +1306,7 @@ const Upload = () => {
                       } else {
                         if (files.length) {
                           setChanging(true);
-                          setNextUploadState("projects")
+                          setNextUploadState('projects');
                         } else {
                           setUploadState('');
                           clearPhotos();
@@ -1314,7 +1322,8 @@ const Upload = () => {
                     numberOfLines={1}
                     style={{ fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', maxWidth: 331 }}
                   >
-                    {stationData.length && stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
+                    {stationData.length &&
+                      stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
                   </Text>
                 </View>
                 <View
@@ -1406,7 +1415,9 @@ const Upload = () => {
                 </View>
               </View>
               {changing && (
-                <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)', zIndex: 99999999 }}>
+                <View
+                  style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)', zIndex: 99999999 }}
+                >
                   <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center' }}>
                     <View
                       style={{
@@ -1451,7 +1462,7 @@ const Upload = () => {
                         <TouchableOpacity
                           onPress={() => {
                             clearPhotos();
-                            nextUploadState === "projects" ? setUploadProjectID("") : setUploadState(nextUploadState)
+                            nextUploadState === 'projects' ? setUploadProjectID('') : setUploadState(nextUploadState);
                             setChanging(false);
                           }}
                           style={{
@@ -1533,7 +1544,6 @@ const Upload = () => {
                   </View>
                 </View>
               : <>{changing ? null : renderPage()}</>}
-
             </View>
           : <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
               <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
@@ -1552,53 +1562,58 @@ const Upload = () => {
                 <View style={{ marginBottom: 28 }}>
                   <View style={{ ...styles.line }}></View>
                 </View>
-                {projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).create && <View style={{ marginBottom: 28 }}>
-                  <TouchableOpacity onPress={() => setCreatingStation(true)}>
-                    <Text style={{ color: '#93DDFF', fontWeight: 'bold', fontSize: 15 }}>New Photo Station +</Text>
-                  </TouchableOpacity>
-                </View>}
+                {projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail)
+                  .create && (
+                  <View style={{ marginBottom: 28 }}>
+                    <TouchableOpacity onPress={() => setCreatingStation(true)}>
+                      <Text style={{ color: '#93DDFF', fontWeight: 'bold', fontSize: 15 }}>New Photo Station +</Text>
+                    </TouchableOpacity>
+                  </View>
+                )}
                 <View style={{ height: 505 }}>
                   <ScrollView>
-                    {stationData.filter(i => !i.archived || i.archived === undefined).map((station, idx) => {
-                      return (
-                        <TouchableOpacity
-                          key={idx}
-                          onPress={() => {
-                            setUploadProjectID(station.stationID);
-                            setUploadState('auto');
-                            setShowMainNav(false);
-                          }}
-                        >
-                          <View
-                            style={{
-                              flexDirection: 'row',
-                              justifyContent: 'space-between',
-                              alignItems: 'center',
-                              height: 51,
-                              backgroundColor: 'rgba(90,90,90,0.4)',
-                              borderRadius: 9,
-                              marginBottom: 16,
+                    {stationData
+                      .filter((i) => !i.archived || i.archived === undefined)
+                      .map((station, idx) => {
+                        return (
+                          <TouchableOpacity
+                            key={idx}
+                            onPress={() => {
+                              setUploadProjectID(station.stationID);
+                              setUploadState('auto');
+                              setShowMainNav(false);
                             }}
                           >
-                            <Text
-                              numberOfLines={1}
+                            <View
                               style={{
-                                fontFamily: 'Poppins-SemiBold',
-                                color: '#F1F1F1',
-                                fontSize: 15,
-                                marginLeft: 16,
-                                maxWidth: '80%',
+                                flexDirection: 'row',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                height: 51,
+                                backgroundColor: 'rgba(90,90,90,0.4)',
+                                borderRadius: 9,
+                                marginBottom: 16,
                               }}
                             >
-                              {station.stationName}
-                            </Text>
-                            <View style={{ marginRight: 18 }}>
-                              <EcoForwardArrow />
+                              <Text
+                                numberOfLines={1}
+                                style={{
+                                  fontFamily: 'Poppins-SemiBold',
+                                  color: '#F1F1F1',
+                                  fontSize: 15,
+                                  marginLeft: 16,
+                                  maxWidth: '80%',
+                                }}
+                              >
+                                {station.stationName}
+                              </Text>
+                              <View style={{ marginRight: 18 }}>
+                                <EcoForwardArrow />
+                              </View>
                             </View>
-                          </View>
-                        </TouchableOpacity>
-                      );
-                    })}
+                          </TouchableOpacity>
+                        );
+                      })}
                   </ScrollView>
                 </View>
               </View>
@@ -1608,11 +1623,11 @@ const Upload = () => {
       : <>{renderPage()}</>}
       {creatingStation ?
         <>
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101, }}
-        >
-          <SlideUp toggler={setCreatingStation} padding={true}>
+          <KeyboardAvoidingView
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101 }}
+          >
+            <SlideUp toggler={setCreatingStation} padding={true}>
               <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
                 <TouchableOpacity onPress={() => setCreatingStation(false)}>
                   <EcoBackArrow />
@@ -1635,7 +1650,9 @@ const Upload = () => {
                     placeholderStyle={styles.placeholderInputText.fontFamily}
                   />
                 </View>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52, marginBottom: 48 }}>
+                <View
+                  style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52, marginBottom: 48 }}
+                >
                   <TouchableOpacity
                     style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
                     onPress={() => {
@@ -1650,9 +1667,15 @@ const Upload = () => {
                       handleCreateStation();
                     }}
                     disabled={!newStationName.length}
-                    style={{ ...styles.createButton, width: deviceWidth / 2 - 24, backgroundColor: !newStationName.length ? '#3f3f3f' : '#76b1cc' }}
+                    style={{
+                      ...styles.createButton,
+                      width: deviceWidth / 2 - 24,
+                      backgroundColor: !newStationName.length ? '#3f3f3f' : '#76b1cc',
+                    }}
                   >
-                    <Text style={{ ...styles.buttonText, color: !newStationName.length ? '#727272' : '#F1F1F1' }}>Create</Text>
+                    <Text style={{ ...styles.buttonText, color: !newStationName.length ? '#727272' : '#F1F1F1' }}>
+                      Create
+                    </Text>
                   </TouchableOpacity>
                 </View>
               </View>

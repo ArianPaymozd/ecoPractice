@@ -1,4 +1,3 @@
-
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { falsyAAObject, falsyObject } from './falsyObjects';
 import {
@@ -35,7 +34,7 @@ export const fillProjects = async (
       handleSelectedProject(projectsArr[0].projObj.length ? projectsArr[0].projObj[0].projectID : 'sd', 0);
     }
   } else {
-    const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects
+    const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;
     setProjects(projectsArr);
     setFiltered(projectsArr);
     select && projectsArr.length && setProjectID(projectsArr[0].projectID);
@@ -86,7 +85,6 @@ export const handleCreateProject = async (
     console.log('An error occurred in one of the async/await calls.');
   }
 };
-
 
 export const handleCreateAA = async (
   aaName,

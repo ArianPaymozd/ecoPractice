@@ -8,18 +8,8 @@ import LockedApp from './LockedApp';
 import { useUniversalState } from '../../Context';
 
 const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, locked = false, showArrow = true }) => {
-  const {
-    setShowCreatePage,
-    setShowAddAssetState,
-    setSelectedApp,
-    setPopulateCreatePage,
-  } = useGlobalState();
-  const {
-    deviceWidth,
-    projects, 
-    userEmail, 
-    projectID
-  } = useUniversalState();
+  const { setShowCreatePage, setShowAddAssetState, setSelectedApp, setPopulateCreatePage } = useGlobalState();
+  const { deviceWidth, projects, userEmail, projectID } = useUniversalState();
 
   return (
     <>
@@ -51,7 +41,11 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                   }}
                   style={{ zIndex: 5 }}
                 >
-                  {showPlus && projects.find(i => i.projectID === projectID).users.find(user => user.email === userEmail).create ?
+                  {(
+                    showPlus &&
+                    projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail)
+                      .create
+                  ) ?
                     <View style={{ ...styles.addAssetButton }}>
                       <EcoAddAsset />
                     </View>
@@ -62,7 +56,10 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                 style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 38 }}
               >
                 <Text>
-                  Assets: <Text style={{ fontFamily: 'Poppins-Bold' }}>{assetObj.filter((project) => project.archived === undefined || !project.archived).length}</Text>
+                  Assets:{' '}
+                  <Text style={{ fontFamily: 'Poppins-Bold' }}>
+                    {assetObj.filter((project) => project.archived === undefined || !project.archived).length}
+                  </Text>
                 </Text>
                 {showArrow ?
                   <EcoAppPageArrow />
