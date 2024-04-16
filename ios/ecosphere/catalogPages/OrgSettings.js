@@ -205,7 +205,7 @@ const OrgSettings = () => {
       zIndex: 100,
     },
     inputBox: {
-      borderColor: 'rgba(204, 204, 204, 0.6)',
+      borderColor: 'rgba(204, 204, 204, 0.4)',
       borderRadius: 9,
       backgroundColor: '#2a2a2a',
       paddingBottom: getResponsiveHeight(15),
@@ -641,7 +641,7 @@ const OrgSettings = () => {
             color: '#cccccc',
           }}
         >
-          Assign licenses by selecting names below
+          Select names below to assign licenses
         </Text>
       </View>
 
@@ -688,7 +688,7 @@ const OrgSettings = () => {
       </View>
       <View
         style={{
-          ...gridArea(844, 9, [244, 1, 267, 8]),
+          ...gridArea(844, 9, [252, 1, 275, 8]),
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -711,7 +711,7 @@ const OrgSettings = () => {
         style={{
           position: 'absolute',
           height: getPixelsFromRow(380),
-          top: getPixelsFromRow(283),
+          top: getPixelsFromRow(291),
           width: deviceWidth * 0.92,
           left: deviceWidth * 0.04,
         }}
@@ -1021,7 +1021,7 @@ const OrgSettings = () => {
                 </View>
                 <View style={{}}>
                   <View style={{ marginTop: getResponsiveHeight(36) }}>
-                    <Text style={{ ...styles.popupDescriptionText, marginBottom: getResponsiveHeight(12) }}>
+                    <Text style={{ ...styles.popupDescriptionText, marginBottom: getResponsiveHeight(12), fontSize: getResponsiveHeight(13) }}>
                       Organization Name *
                     </Text>
                     <TextInput
@@ -1037,8 +1037,8 @@ const OrgSettings = () => {
                     style={{
                       flexDirection: 'row',
                       justifyContent: 'space-between',
-                      marginTop: getResponsiveHeight(52),
-                      marginBottom: getResponsiveHeight(48),
+                      marginTop: getResponsiveHeight(56),
+                      marginBottom: getResponsiveHeight(36),
                     }}
                   >
                     <TouchableOpacity

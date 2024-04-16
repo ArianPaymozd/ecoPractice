@@ -1152,7 +1152,7 @@ const Export = () => {
 
               <View>
                 <Text style={{ ...styles.italicText, marginLeft: 39, marginTop: 12 }}>
-                  Please select photos to export.
+                  Select photos to export.
                 </Text>
               </View>
 

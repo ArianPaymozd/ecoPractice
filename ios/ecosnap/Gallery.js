@@ -438,7 +438,7 @@ const Gallery = () => {
                 <Text numberOfLines={1} style={{ ...styles.subheaderText, maxWidth: 175 }}>
                   {stationData.filter((station) => station.stationID === stationID)[0].stationName}
                 </Text>
-                <View style={{ marginLeft: 22 }}>
+                <View style={{ marginLeft: 16 }}>
                   <EcoSnapDropDownArrow />
                 </View>
               </TouchableOpacity>

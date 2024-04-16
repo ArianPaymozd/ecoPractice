@@ -785,7 +785,7 @@ const CreatePage = () => {
                 style={{
                   ...styles.inputBox,
                   ...styles.inputText,
-                  borderColor: folderError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.6)',
+                  borderColor: folderError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.4)',
                 }}
                 value={newFolder}
                 onChangeText={setNewFolder}
