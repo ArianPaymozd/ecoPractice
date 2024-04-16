@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
   header: {
     color: '#f1f1f1',
     fontFamily: 'Poppins-SemiBold',
-    fontSize: getResponsiveHeight(26),
+    fontSize: getResponsiveHeight(22),
   },
 
   inviteHeader: {
@@ -671,7 +671,7 @@ const styles = StyleSheet.create({
                     paddingHorizontal: 18,
                   }}
                 >
-                  <Text style={{ ...styles.userNameText }}>{user.name}</Text>
+                  <Text numberOfLines={1} style={{ ...styles.userNameText, maxWidth: getResponsiveWidth(279) }}>{user.name}</Text>
                   {assignedUsers && selectedApp.length && assignedUsers[user.email] ?
                     <View
                       style={{

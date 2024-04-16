@@ -802,7 +802,7 @@ const Alerts = () => {
         >
           <Text 
             style={{ 
-              fontSize: getResponsiveHeight(26),
+              fontSize: getResponsiveHeight(24),
               fontFamily: "Poppins-SemiBold",
               color: "#F1F1F1",
             }}

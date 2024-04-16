@@ -49,23 +49,28 @@ const MainNav = () => {
     <>
       {leaving ?
         <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)', zIndex: 999 }}>
-          <View style={{ ...gridArea(844, 9, [308, 1, 535, 8]), ...styles.leavePopup }}>
-            <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 16, color: '#F1F1F1' }}>Leave EcoSnap</Text>
-            <Text style={{ ...styles.leavePopupBodyText }}>
+          <View style={{ ...gridArea(844, 9, [308, 1, 535, 8]), ...styles.leavePopup, paddingHorizontal: getResponsiveWidth(16), paddingVertical: getResponsiveHeight(24), }}>
+            <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16), color: '#F1F1F1' }}>Leave EcoSnap</Text>
+            <Text style={{ ...styles.leavePopupBodyText, marginTop: getResponsiveHeight(20), fontSize: getResponsiveHeight(13) }}>
               Are you sure you want to leave<Text style={{ fontFamily: 'Poppins-SemiBold' }}> EcoSnap</Text>? You will
               return to <Text style={{ fontFamily: 'Poppins-SemiBold' }}>EcoSphere</Text>.
             </Text>
-            <View style={{ marginTop: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
-              <TouchableOpacity style={{ ...styles.leavePopupCancel }} onPress={() => setLeaving(false)}>
-                <Text style={{ ...styles.leavePopupBtnText }}>Cancel</Text>
+            <View style={{ marginTop: getResponsiveHeight(52), flexDirection: 'row', justifyContent: 'space-between' }}>
+              {/* <Button title="Cancel" onPress={() => setLeaving(false)} />
+            <Button title="Leave" onPress={() => {
+              setAppState(0);
+              setProjectID("")
+            }} /> */}
+              <TouchableOpacity style={{ ...styles.leavePopupCancel, width: getResponsiveWidth(155), paddingVertical: getResponsiveHeight(13), }} onPress={() => setLeaving(false)}>
+                <Text style={{ ...styles.leavePopupBtnText, fontSize: getResponsiveHeight(14) }}>Cancel</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                style={{ ...styles.leavePopupBtn }}
+                style={{ ...styles.leavePopupBtn, width: getResponsiveWidth(155), paddingVertical: getResponsiveHeight(13), }}
                 onPress={() => {
                   setAppState(0);
                 }}
               >
-                <Text style={{ ...styles.leavePopupBtnText }}>Leave</Text>
+                <Text style={{ ...styles.leavePopupBtnText, fontSize: getResponsiveHeight(14) }}>Leave</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -81,10 +86,10 @@ const MainNav = () => {
             }}
             disabled={!projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit}
           >
-            {!projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit && <View style={{position: 'absolute', top: -10, right: 20}}><EcoLocked width={11} height={13} stroke={omnibarSelectionState !== 'upload' ? '#818181' : '#F1F1F1'} /></View>}
+            {!projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit && <View style={{position: 'absolute', top: getResponsiveHeight(-10), right: getResponsiveWidth(20)}}><EcoLocked width={getResponsiveWidth(11)} height={getResponsiveHeight(13)} stroke={omnibarSelectionState !== 'upload' ? '#818181' : '#F1F1F1'} /></View>}
             <EcoCloudUpload
-              width={22}
-              style={{ marginBottom: 8 }}
+              width={getResponsiveWidth(22)}
+              style={{ marginBottom: getResponsiveHeight(8)}}
               stroke={omnibarSelectionState !== 'upload' ? '#818181' : '#F1F1F1'}
             />
             <Text style={{ color: omnibarSelectionState === 'upload' ? '#F1F1F1' : '#818181' }}>Upload</Text>
@@ -99,8 +104,8 @@ const MainNav = () => {
             }}
           >
             <EcoGallery
-              width={22}
-              style={{ marginBottom: 8 }}
+              width={getResponsiveWidth(22)}
+              style={{ marginBottom: getResponsiveHeight(8) }}
               stroke={omnibarSelectionState === 'gallery' ? '#F1F1F1' : '#818181'}
             />
             <Text style={{ color: omnibarSelectionState === 'gallery' ? '#F1F1F1' : '#818181' }}>Gallery</Text>
@@ -115,10 +120,10 @@ const MainNav = () => {
             }}
             disabled={!isConnected}
           >
-          {!isConnected && <View style={{position: 'absolute', top: -10, left: 20}}><EcoLocked width={11} height={13} stroke={'#818181'} /></View>}
+          {!isConnected && <View style={{position: 'absolute', top: getResponsiveHeight(-10), left: getResponsiveWidth(20)}}><EcoLocked width={getResponsiveWidth(11)} height={getResponsiveHeight(13)} stroke={'#818181'} /></View>}
             <EcoMap
-              width={22}
-              style={{ marginBottom: 8 }}
+              width={getResponsiveWidth(22)}
+              style={{ marginBottom: getResponsiveHeight(8) }}
               stroke={omnibarSelectionState === 'map' ? '#F1F1F1' : '#818181'}
             />
             <Text style={{ color: omnibarSelectionState === 'map' ? '#F1F1F1' : '#818181' }}>Map</Text>
@@ -133,10 +138,10 @@ const MainNav = () => {
             }}
             disabled={!isConnected}
           >
-            {!isConnected && <View style={{position: 'absolute', top: -10, left: 20}}><EcoLocked width={11} height={13} stroke={'#818181'} /></View>}
+            {!isConnected && <View style={{position: 'absolute', top: getResponsiveHeight(-10), left: getResponsiveWidth(20)}}><EcoLocked width={getResponsiveWidth(11)} height={getResponsiveHeight(13)} stroke={'#818181'} /></View>}
             <EcoExport
-              idth={22}
-              style={{ marginBottom: 8 }}
+              width={getResponsiveWidth(22)}
+              style={{ marginBottom: getResponsiveHeight(8) }}
               stroke={omnibarSelectionState === 'export' ? '#F1F1F1' : '#818181'}
             />
             <Text style={{ color: omnibarSelectionState === 'export' ? '#F1F1F1' : '#818181' }}>Export</Text>
@@ -159,11 +164,7 @@ const styles = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
   },
-  page: {
-    overflow: 'auto',
-    flex: 0.9,
-    paddingTop: 40,
-  },
+
   mainNavBar: {
     borderRadius: 14,
     zIndex: 2,
@@ -176,26 +177,19 @@ const styles = StyleSheet.create({
   leavePopup: {
     borderRadius: 7,
     backgroundColor: '#1E1E1E',
-    paddingHorizontal: 16,
-    paddingVertical: 24,
+
   },
   leavePopupBodyText: {
     fontFamily: 'Poppins-Regular',
-    fontSize: 13,
     color: '#F1F1F1',
-    marginTop: 20,
   },
   leavePopupCancel: {
     borderColor: '#5d5d5d',
     borderWidth: 1.5,
-    width: 155,
-    paddingVertical: 13,
     borderRadius: 9999,
     alignItems: 'center',
   },
   leavePopupBtn: {
-    width: 155,
-    paddingVertical: 13,
     borderRadius: 9999,
     backgroundColor: '#cf6679',
     alignItems: 'center',
@@ -203,7 +197,6 @@ const styles = StyleSheet.create({
   },
   leavePopupBtnText: {
     fontFamily: 'Poppins-Bold',
-    fontSize: 14,
     color: '#f1f1f1',
   },
 });
