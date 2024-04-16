@@ -300,8 +300,6 @@ export default function GuidedCamera({
           </Camera>
         )}
       </View>
-
-      <StatusBar style='auto' />
     </View>
   );
 }

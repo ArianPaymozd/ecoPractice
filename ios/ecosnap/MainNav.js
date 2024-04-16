@@ -20,7 +20,16 @@ const MainNav = () => {
     showMainNav,
     getStations,
   } = useGlobalState();
-  const { setAppState, projects, projectID, userEmail, isConnected, stationID } = useUniversalState();
+  const { 
+    setAppState, 
+    projects, 
+    projectID, 
+    userEmail, 
+    isConnected, 
+    stationID, 
+    getResponsiveWidth, 
+    getResponsiveHeight 
+  } = useUniversalState();
 
   const handleOffline = async (state) => {
     if (!state) {

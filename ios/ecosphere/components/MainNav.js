@@ -13,7 +13,7 @@ import EcoCreateAdd from '../assets/icons/EcoCreateAdd.svg';
 import { useUniversalState } from '../../Context';
 
 const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
-  const { setProjectID, isConnected } = useUniversalState();
+  const { setProjectID, isConnected, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
   const { setShowCreatePage, setSelectedApp, setShowLicensePage, setShowStripe } = useGlobalState();
   return (
     <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
