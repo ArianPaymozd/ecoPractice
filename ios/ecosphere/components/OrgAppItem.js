@@ -1,16 +1,19 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { useGlobalState } from '../Context';
 
-import EcoAddAsset from '../assets/icons/EcoAddAsset.svg';
 import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 import LockedApp from './LockedApp';
 import { useUniversalState } from '../../Context';
 
-const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, onPress, nextPayment }) => {
-  const { filteredAAs, setShowCreatePage, setShowAddAssetState, setSelectedApp, deviceWidth, orgs, orgCode, setPopulateCreatePage } =
-    useGlobalState();
-  const {getResponsiveHeight, getResponsieWidth, userEmail} = useUniversalState()
+const OrgAppItem = ({  appColor, appName, quantity, locked = false, onPress, nextPayment }) => {
+  const {
+    getResponsiveHeight, 
+    getResponsieWidth, 
+    userEmail,
+    deviceWidth, 
+    orgs,
+    orgCode, 
+  } = useUniversalState()
 
   const styles = StyleSheet.create({
     appName: {
@@ -82,7 +85,6 @@ const OrgAppItem = ({ app, sort, appColor, appName, quantity, locked = false, on
         }
         break;
     }
-    // return <Text style={{ color: 'white' }}>${price.toFixed(2)} per month</Text>;
     return price.toFixed(2);
   };
 

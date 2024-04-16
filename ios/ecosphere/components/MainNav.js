@@ -1,4 +1,4 @@
-import { Button, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { useGlobalState } from '../Context';
 
@@ -8,13 +8,20 @@ import EcoFolder from '../assets/icons/EcoFolder.svg';
 import EcoOrgGroup from '../assets/icons/EcoOrgGroup.svg';
 import EcoDataGraph from '../assets/icons/EcoDataGraph.svg';
 import EcoProfile from '../assets/icons/EcoProfile.svg';
-import EcoAlert from '../assets/icons/EcoAlert.svg';
 import EcoLocked from '../../assets/EcoLocked.svg';
 import { useUniversalState } from '../../Context';
 
 const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
-  const { setProjectID, isConnected } = useUniversalState();
-  const { setShowCreatePage, setSelectedApp, setShowLicensePage, setShowStripe } = useGlobalState();
+  const { 
+    setProjectID, 
+    isConnected 
+  } = useUniversalState();
+  const { 
+    setShowCreatePage, 
+    setSelectedApp, 
+    setShowLicensePage, 
+    setShowStripe 
+  } = useGlobalState();
   return (
     <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
       <View style={{ ...gridArea(109, 9, [-30, 3, 30, 6]), flexDirection: 'row', justifyContent: 'center' }}>
@@ -23,10 +30,6 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
         </TouchableOpacity>
       </View>
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 2]), justifyContent: 'center' }}>
-        {/* <Button 
-          title="Projects" 
-          onPress={() => setOmnibarSelectionState("projects")} 
-        /> */}
         <TouchableOpacity
           onPress={() => {
             setOmnibarSelectionState('projects');
@@ -45,7 +48,6 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
         </TouchableOpacity>
       </View>
       <View style={{ ...gridArea(844, 9, [0, 3, 844, 4]), justifyContent: 'center' }}>
-        {/* <Button title="Org" onPress={() => setOmnibarSelectionState("org")} /> */}
         <TouchableOpacity
           onPress={() => {
             setOmnibarSelectionState('org');
@@ -67,7 +69,6 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
         </TouchableOpacity>
       </View>
       <View style={{ ...gridArea(844, 9, [0, 5, 844, 6]), justifyContent: 'center' }}>
-        {/* <Button title="Alerts" onPress={() => setOmnibarSelectionState("alerts")} /> */}
         <TouchableOpacity onPress={() => setOmnibarSelectionState('alerts')} style={{ alignItems: 'center' }} disabled={!isConnected}>
           {!isConnected && <View style={{position: 'absolute', top: -10, left: 20}}><EcoLocked width={11} height={13} stroke={'#818181'} /></View>}
           <EcoDataGraph
@@ -81,7 +82,6 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
         </TouchableOpacity>
       </View>
       <View style={{ ...gridArea(844, 9, [0, 7, 844, 8]), justifyContent: 'center' }}>
-        {/* <Button title="Settings" onPress={() => setOmnibarSelectionState("settings")} /> */}
         <TouchableOpacity onPress={() => setOmnibarSelectionState('settings')} style={{ alignItems: 'center' }} disabled={!isConnected}>
           {!isConnected && <View style={{position: 'absolute', top: -10, left: 20}}><EcoLocked width={11} height={13} stroke={'#818181'} /></View>}
           <EcoProfile

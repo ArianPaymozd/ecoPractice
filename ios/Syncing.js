@@ -10,7 +10,7 @@ import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat
 
 
 const Syncing = () => {
-    const { projectID, updateStations, setBuffering, getResponsiveHeight, getResponsiveWidth, setSyncing, syncing, curSyncing, setCurSyncing, orgCode, setProjects, setFiltered} = useUniversalState()
+    const { projectID, updateStations, getResponsiveHeight, getResponsiveWidth, setSyncing, syncing, curSyncing, setCurSyncing, orgCode, setProjects, setFiltered} = useUniversalState()
     const [syncStarted, setSyncStarted] = useState(false)
     const [syncError, setSyncError] = useState("")
     const loaderRotation = useSharedValue(0)
@@ -335,13 +335,10 @@ const Syncing = () => {
         }
         await AsyncStorage.removeItem('offlineAction');
         await AsyncStorage.removeItem('offlineData');
-        console.log("ACTIONS C", compressedActions, compressedActions.length)
         const noTimestampActions = ['create-project', "create-station", "archive-project", "archive-station"]
         for (const curAction of compressedActions) {
-            console.log("CUR ACTION", curAction)
             const {action} = curAction
             const timestamps = noTimestampActions.includes(action) ? [] : await getTimestamps(curAction.stationID, curAction.timestamp)
-            console.log("TIMESTAMPS", timestamps)
             switch (action) {
             case "manual-upload":
                 setCurSyncing("Uploading manual images...")

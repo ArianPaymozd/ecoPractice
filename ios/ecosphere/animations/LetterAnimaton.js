@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import React from 'react';
 import Animated, {
   interpolateColor,
@@ -7,34 +7,11 @@ import Animated, {
   withDelay,
   withSpring,
 } from 'react-native-reanimated';
-import { Svg, SvgCss, Path } from 'react-native-svg';
+import { Path } from 'react-native-svg';
 import * as path from 'svg-path-properties';
 
-function useAnimatedPath({ toggle, delay, length }) {
-  const lengthVal = useSharedValue(length);
-  const animatedStyle = useAnimatedProps(() => {
-    return {
-      strokeDashoffset: withDelay(
-        delay,
-        withSpring(toggle ? 0 : lengthVal.value, { mass: 5, damping: 1000, stifness: 300 })
-      ),
-      strokeDasharray: withDelay(delay, withSpring(lengthVal.value, { mass: 5, damping: 1000, stifness: 300 })),
-    };
-  });
 
-  return {
-    animatedProps: animatedStyle,
-    // ref: (ref) => {
-    //   // The ref is `null` on component unmount
-    //   if (ref) {
-    //     console.log("LENGTH", ref.getTotalLength())
-    //     length.value += ref.getTotalLength();
-    //   }
-    // },
-  };
-}
-
-function Letter({ color, background, d, toggle, delay, fillDelay, loader, progress, loop = false }) {
+function Letter({ color, d, toggle, delay, fillDelay, loader, progress, loop = false }) {
   const toggleRef = useRef(null);
   toggleRef.current = toggle;
   const properties = path.svgPathProperties(d);
@@ -88,16 +65,12 @@ function Letter({ color, background, d, toggle, delay, fillDelay, loader, progre
         )
       ),
       strokeDasharray: withDelay(delay, withSpring(lengthVal.value, { mass: 5, damping: 1000, stifness: 300 })),
-      fill: interpolateColor(fillProgress.value, [0, 1], ['transparent', color]),
-      // strokeDasharray: animatedStyle.animatedProps.strokeDasharray,
-      // strokeDashoffset: animatedStyle.animatedProps.strokeDashoffset,
+      fill: interpolateColor(fillProgress.value, [0, 1], ['transparent', color])
     };
   });
   return (
     <AnimatedPath
-      // {...animatedStyle}
       animatedProps={animationFillStyle}
-      // fill={color}
       fillOpacity={1}
       stroke={color}
       strokeWidth='1'

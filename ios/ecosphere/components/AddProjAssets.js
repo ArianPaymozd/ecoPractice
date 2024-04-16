@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
-import { FaPlus } from 'react-icons/fa';
-import { BsFillXSquareFill } from 'react-icons/bs';
 import { useGlobalState } from '../Context';
 import { handleCreateAA, handleCreateDoc, handleCreateStation } from '../helpers/catalogHelpers';
-import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { Svg, SvgXml } from 'react-native-svg';
+import {  StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useUniversalState } from '../../Context';
 import { gridArea } from '../../layoutHelpers';
 
@@ -19,15 +16,22 @@ const AddProjAssets = (props) => {
     getProjectDocs,
     getProjectAAs,
     setSelectedApp,
-    projects,
     setShowAddAssetState,
-    setShowCreatePage,
     populateCreatePage,
-    deviceWidth,
   } = useGlobalState();
 
-  const { setProjectID, setBuffering, userEmail, firstName, lastName, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth, isConnected } =
-    useUniversalState();
+  const { 
+    projects,
+    setProjectID, 
+    userEmail, 
+    firstName, 
+    lastName, 
+    setPopupMsgState, 
+    setClearPopupState, 
+    getResponsiveHeight, 
+    getResponsiveWidth, 
+    isConnected 
+  } = useUniversalState();
 
     const styles = StyleSheet.create({
       header: {
@@ -124,7 +128,6 @@ const AddProjAssets = (props) => {
               uploadProjectID: projectID,
               station: newStation
             }
-            console.log("STATION", newStation)
             const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
             actionArray.push(action);
             const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
@@ -195,7 +198,6 @@ const AddProjAssets = (props) => {
         </View>
         <View style={{}}>
           <View style={{ marginTop: getResponsiveHeight(36) }}>
-            {/* <span className='col-item-aaName'>AA1</span> */}
             <TextInput
               placeholder={`New Asset Name`}
               value={name}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Text, TextInput, TouchableOpacity, View, StyleSheet } from 'react-native';
+import {  Text, TouchableOpacity, View, StyleSheet } from 'react-native';
 import { useGlobalState } from '../Context';
 import { gridArea } from '../../layoutHelpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -7,16 +7,26 @@ import Config from '../../Config';
 import { useUniversalState } from '../../Context';
 
 const TransferRequest = () => {
-  const { deviceHeight, deviceWidth, orgCode, orgs, setHasRequest, hasRequest, setPageState, pageState, omnibarSelectionState, setOmnibarSelectionState } = useGlobalState();
-  const {setPopupMsgState, setClearPopupState} = useUniversalState();
+  const { 
+    setHasRequest, 
+    hasRequest, 
+    setPageState, 
+    pageState, 
+  } = useGlobalState();
+  const {
+    deviceHeight, 
+    deviceWidth, 
+    orgCode, 
+    orgs, 
+    setPopupMsgState, 
+    setClearPopupState
+  } = useUniversalState();
   const [org, setOrg] = useState({});
   const [transfering, setTransfering] = useState(false);
   const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
   useEffect(() => {
     const curOrg = orgs.filter((org) => org.orgCode === orgCode)[0];
-    // UNCOMMENT FOR TESTING
-    // if (curOrg) curOrg.transferRequests = [{user: "arian", time: Date.now()}]
     setOrg(curOrg);
   }, [orgCode]);
 
@@ -75,7 +85,6 @@ const TransferRequest = () => {
               ? <>
                   <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Regular'}}>{org && org.transferRequests && org.transferRequests[0].user}
                     <Text>
-                      {/* {Object.keys(org).length ? org.transferRequests[0].user : null}*/}
                     </Text>
                     <Text> is requesting ownership of </Text>
                     <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold',}}>{org && org.orgName}</Text>
@@ -85,7 +94,6 @@ const TransferRequest = () => {
                     <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold',}}> {org && org.transferRequests && timeRemaining()} </Text>
                     to respond. Failing to do so will result in ownership being transferred to
                     <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Bold',}}>
-                      {/* {Object.keys(org).length ? org.transferRequests[0].user : null}. */}
                     </Text>
                   </Text>
                   <Text style={{color: '#F1F1F1', fontFamily: 'Poppins-Regular', marginTop: 16}}>Please select your response below.</Text>

@@ -1,11 +1,10 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { Alert, Dimensions, Keyboard } from 'react-native';
+import { Dimensions, Keyboard } from 'react-native';
 import * as Linking from 'expo-linking';
 import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from './Config';
-import { lengthToRadians } from '@turf/helpers';
-import { createProject, createStation, createStationObject, deleteProject, deleteStation, getProjects } from './ecosphere/helpers/fetchHelpers';
+import {  getProjects } from './ecosphere/helpers/fetchHelpers';
 
 const GlobalContext = React.createContext();
 
@@ -70,7 +69,7 @@ export function ContextProvider({ children }) {
   
 
   useEffect(() => {
-    Dimensions.addEventListener('change', () => {
+    const dim = Dimensions.addEventListener('change', () => {
       const dim = Dimensions.get('screen');
       setOrientation(dim.width >= dim.height ? 'landscape' : 'portrait');
       deviceHeight = Dimensions.get('window').height;
@@ -83,6 +82,11 @@ export function ContextProvider({ children }) {
     const keyboardHideListener = Keyboard.addListener('keyboardDidHide', () => {
       setKeyboardVisible(false);
     });
+    return () => {
+      dim.remove();
+      keyboardShowListener.remove();
+      keyboardHideListener.remove();
+    }
   }, []);
 
   const getPixelsFromRow = (rows) => {
@@ -98,7 +102,6 @@ export function ContextProvider({ children }) {
       const { o, oN, u } = queryParams
       if (!authState || !orgs.length || orgs.some(org => org.orgCode === o)) return;
       if (u !== userEmailRef.current) return;
-      console.log(o, oN, u, userEmailRef.current)
       setInviteOrgName(oN)
       setInviteOrgCode(o)
       setShowJoinOrg(true);
@@ -195,7 +198,6 @@ export function ContextProvider({ children }) {
     } else {
       const offlineData = await AsyncStorage.getItem('offlineData')
 
-      console.log("PROJOBJ", (offlineData))
       data = JSON.parse(offlineData).stations[passedProjectID]
       projObj = data ? data.projObj.filter(i => !i.archived || i.archived === undefined) : [];
       images = data ? await removeDuplicates(data.images.reverse().filter(i => !i.archived || i.archived === undefined)) : [];
@@ -286,7 +288,6 @@ export function ContextProvider({ children }) {
         setShowOfflineMessage(false);
       }
     }
-    console.log("APPSTATE", appState)
   }
 
   useEffect(() => {

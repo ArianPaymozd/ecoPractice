@@ -1,96 +1,38 @@
-import {
-  FaGripVertical,
-  FaBell,
-  FaCog,
-  FaUsers,
-  FaEllipsisV,
-  FaPlusSquare,
-  FaLeaf,
-  FaChevronRight,
-  FaPencilAlt,
-  FaTrashAlt,
-} from 'react-icons/fa';
-import { BsFillXSquareFill } from 'react-icons/bs';
-import { useEffect, useState } from 'react';
+
+import { useState } from 'react';
 import { useGlobalState } from '../Context';
-import { handleDeleteAA, handleDeleteProject, handleDeleteStation, redirect } from '../helpers/projectHandlers';
-import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { editProject, favoriteProject } from '../helpers/fetchHelpers';
-import { fillProjects } from '../helpers/catalogHelpers';
-import Modal from './Modal';
+import {  StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useUniversalState } from '../../Context';
 
 import EcoMore from '../assets/icons/EcoMore.svg';
 
-const Project = ({ projectName, projectID, showProjectName = true, projObj, favorite, showMore = false }) => {
+const Project = ({ projectName, projectID, projObj, showMore = false }) => {
   const {
-    projects,
-    setProjects,
-    setFiltered,
-    orgCode,
-    setOrgCode,
-    setOrgs,
-    orgs,
-    getProjectAAs,
     getProjectStations,
-    isModalVisible,
     setIsModalVisible,
     setModalProjectID,
     setShowMainNav,
     listView,
-    setListView,
   } = useGlobalState();
-  const { setProjectID, setBuffering, setLogo, setProjectClient, isConnected, updateStations } = useUniversalState();
-  const { userEmail } = useUniversalState();
-  const [editing, setEditing] = useState(false);
-  const [newName, setNewName] = useState(projectName);
-  const [buttonPosition, setButtonPosition] = useState({ top: 0, right: 0 });
+  const { 
+    setProjectID, 
+    setBuffering, 
+    setProjectClient,
+    updateStations
+  } = useUniversalState();
   const [lines, setLines] = useState(1);
-  const handleCloseModal = () => {
-    setIsModalVisible(false);
-    setModalProjectID('');
-  };
-  const handleEditing = () => {
-    setEditing((prev) => !prev);
-  };
-  const handleButtonClick = (event) => {
-    // const buttonRect = event.target.getBoundingClientRect();
-    // setButtonPosition({ top: buttonRect.top, right: window.innerWidth - buttonRect.right });
+  const handleButtonClick = () => {
     setIsModalVisible(true);
     setModalProjectID(projectID);
     setShowMainNav(false);
-  };
-  const handleSubmit = async () => {
-    newProj = projObj;
-    newProj.projectName = newName;
-    await editProject(projectID, newProj);
   };
   const handleSelectedProject = async (projectID) => {
     setBuffering(true);
     setProjectID(projectID);
     setProjectClient(projObj.projectClient);
-    // await getProjectAAs(projectID);
     await updateStations(projectID);
     await getProjectStations(projectID);
     setBuffering(false);
-    // await getProjectDocs(projectID)
-  };
-  const handleFavoriteProject = async () => {
-    await favoriteProject(projectID, !favorite);
-    await fillProjects(
-      isConnected,
-      setLogo,
-      setProjects,
-      setFiltered,
-      setProjectID,
-      orgCode,
-      handleSelectedProject,
-      userEmail,
-      setOrgCode,
-      setOrgs,
-      orgs,
-      false
-    );
   };
   return listView ?
       <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
@@ -122,7 +64,6 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
               <Text style={{ ...styles.projectNumberText }}>{projObj.projectNumber}</Text>
             </View>
           </View>
-          {/* <View style={styles.assetButtonContainer}></View> */}
         </View>
       </TouchableOpacity>
     : <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
@@ -161,7 +102,6 @@ const Project = ({ projectName, projectID, showProjectName = true, projObj, favo
               <Text style={{ ...styles.projectNumberText }}>{projObj.projectNumber}</Text>
             </View>
           </View>
-          {/* <View style={styles.assetButtonContainer}></View> */}
         </View>
       </TouchableOpacity>;
 };

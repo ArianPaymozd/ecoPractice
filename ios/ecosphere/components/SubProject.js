@@ -1,137 +1,45 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useGlobalState } from '../Context';
-import { handleDeleteAA, handleDeleteStation, redirect } from '../helpers/projectHandlers';
-import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { editAA, editStation } from '../helpers/fetchHelpers';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useUniversalState } from '../../Context';
 
 import EcoMore from '../assets/icons/EcoMore.svg';
 
-const Modal = ({ visible, position, onClose, app, idx, setEditing }) => {
-  const { getProjectAAs, getProjectStations, getProjectDocs, projectAAs, projectStations } = useGlobalState();
-  const { projectID } = useUniversalState();
-  if (!visible) return null;
-
-  const handleDelete = async () => {
-    switch (app) {
-      case 'ecoscan':
-        await handleDeleteAA(idx, false, projectAAs, projectID, getProjectAAs);
-        break;
-      case 'ecosnap':
-        await handleDeleteStation(idx, false, projectStations, projectID, getProjectStations);
-        break;
-      case 'ecodocs':
-        await handleCreateDoc(projectID, props.toggleHandler, getProjectDocs, setSelectedApp);
-        break;
-    }
-  };
-
-  const text = {
-    ecoscan: 'AA',
-    ecosnap: 'Station',
-    ecodocs: 'Doc',
-  };
-
-  const modalStyle = {
-    display: 'flex',
-    flexDirection: 'column',
-    position: 'absolute',
-    top: position.top,
-    right: position.right + 10,
-    height: '5em',
-    width: '5em',
-    backgroundColor: '#37393d',
-    borderRadius: '6px',
-    padding: '10px',
-    boxShadow: '0px 7px 15px rgba(0, 0, 0, 0.3)',
-    zIndex: 2,
-  };
-
-  return (
-    <View style={modalStyle}>
-      <View>
-        <Text>Options</Text>
-        {/* <TouchableOpacity onPress={onClose}><Text>...</Text></TouchableOpacity> */}
-      </View>
-
-      <Button title='Edit Project' onPress={setEditing} />
-      <Button
-        title='Delete Project'
-        onPress={async () => {
-          handleDelete();
-          onClose();
-        }}
-      />
-    </View>
-  );
-};
-
 const SubProject = (props) => {
-  const { subProjectName = '', info, date, app, idx, projectName, subProjectID, showMore = false, creator = "" } = props;
+  const { subProjectName = '', date, app, subProjectID, showMore = false, creator = "" } = props;
   const {
-    projectAAs,
-    projectDocs,
-    projectStations,
-    getProjectAAs,
-    isModalVisible,
     setIsModalVisible,
     setModalProjectID,
     setShowMainNav,
     listView
   } = useGlobalState();
-  const { projectID, setAppState, setStationID, firstName, lastName, projects, userEmail } = useUniversalState();
-  const [editing, setEditing] = useState(false);
-  const [newName, setNewName] = useState(subProjectName);
+  const { 
+    projectID, 
+    setAppState, 
+    setStationID, 
+    projects, 
+    userEmail 
+  } = useUniversalState();
   const [lines, setLines] = useState(1);
-  const [buttonPosition, setButtonPosition] = useState({ top: 0, right: 0 });
-  const handleCloseModal = () => {
-    setIsModalVisible(false);
-  };
-  const handleEditing = () => {
-    setEditing((prev) => !prev);
-  };
-  const handleButtonClick = (event) => {
-    // const buttonRect = event.target.getBoundingClientRect();
-    // setButtonPosition({ top: buttonRect.top, right: window.innerWidth - buttonRect.right });
+  const handleButtonClick = () => {
     setIsModalVisible(true);
     setModalProjectID(subProjectID);
     setShowMainNav(false);
-  };
-  const handleSubmit = async () => {
-    switch (app) {
-      case 'ecoscan':
-        await editAA(subProjectID, newName);
-        await getProjectAAs(projectID);
-        break;
-      case 'ecosnap':
-        await editStation(subProjectID, newName);
-        break;
-      // case 'ecodocs':
-      //   await handleCreateDoc(projectID, props.toggleHandler, getProjectDocs, setSelectedApp)
-      //   break;
-      default:
-        return null;
-    }
   };
 
   const handleRedirect = async () => {
     switch (app) {
       case 'ecoscan':
-        // await redirect(`${process.env.REACT_APP_ECOSCAN_FRONT}`, projectID, projectAAs[idx].aaID, projectName);
         break;
       case 'ecosnap':
         setStationID(subProjectID);
         setAppState(1);
         break;
       case 'ecodocs':
-        // await redirect(`${process.env.REACT_APP_ECODOCS_FRONT}`, projectID, projectDocs[idx].docID, projectName);
         break;
     }
   };
   
-  useEffect(() => {
-    console.log("CREATOR", creator)
-  }, [])
 
   return listView ?
       <TouchableOpacity onPress={() => handleRedirect()}>
@@ -163,7 +71,6 @@ const SubProject = (props) => {
               <Text style={{ ...styles.projectNumberText, fontFamily: date.length ? "Poppins-SemiBold" : "Poppins-Italic"}}>{date.length ? date : "No Photos Added"}</Text>
             </View>
           </View>
-          {/* <View style={styles.assetButtonContainer}></View> */}
         </View>
       </TouchableOpacity>
     : <TouchableOpacity onPress={() => handleRedirect()}>
@@ -202,7 +109,6 @@ const SubProject = (props) => {
               <Text style={{ ...styles.projectNumberText, fontFamily: date.length ? "Poppins-SemiBold" : "Poppins-Italic"}}>{date.length ? date : "No Photos Added"}</Text>
             </View>
           </View>
-          {/* <View style={styles.assetButtonContainer}></View> */}
         </View>
       </TouchableOpacity>;
 };

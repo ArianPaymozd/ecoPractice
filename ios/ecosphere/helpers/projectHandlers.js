@@ -1,20 +1,6 @@
 import { deleteFromAWS } from './awsHelpers';
 import { deleteAA, deleteProject, deleteStation, getProjects, updateProject } from './fetchHelpers';
 
-export const redirect = async (path, projectID, subProjectID, projectName, firstName, lastName) => {
-  // const cipher = new Cipher()
-  // const dataString = `${userEmail} ${subProjectID}`
-  // const cipherizedString = await cipher.cipherize(dataString, 'ecoscan')
-  // path += cipherizedString
-
-  // window.location = path
-  localStorage.setItem('projectID', projectID);
-  localStorage.setItem('projectName', projectName);
-  localStorage.setItem('subProjectID', subProjectID);
-  localStorage.setItem('firstName', firstName);
-  localStorage.setItem('lastName', lastName);
-  window.location = path;
-};
 
 export const handleOpen = (animateDropdown, animate, cardProjectID, projectID) => {
   if (cardProjectID !== projectID) {
@@ -36,16 +22,12 @@ export const handleDeleteProject = async (
   handleSelectedProject
 ) => {
   await deleteProject(cardProjectID);
-  // for (const i in projectAAs[cardProjectID]) {
-  //   await handleDeleteAA(i, true, projectAAs, cardProjectID);
-  // }
   for (const i in projectStations[cardProjectID]) {
     await handleDeleteStation(i, true, projectStations, cardProjectID);
   }
   const projects = await getProjects(orgCode);
   setProjects(projects[0].projObj);
   setFiltered(projects[0].projObj);
-  // handleSelectedProject(projects[0].projObj.length ? projects[0].projObj[0].projectID : '');
 };
 
 export const handleUpdateProject = async (idx, name, filtered) => {

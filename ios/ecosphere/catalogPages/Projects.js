@@ -1,6 +1,5 @@
 import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from 'react-native';
 import { useGlobalState } from '../Context';
-import DropDownPicker from 'react-native-dropdown-picker';
 import { gridArea } from '../../layoutHelpers';
 import { useEffect, useState } from 'react';
 import Fuse from 'fuse.js';
@@ -18,24 +17,16 @@ import EcoMore from '../assets/icons/EcoMore.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
 import Picker from '../../Picker';
 import EcoClearAll from '../../assets/EcoClearAll.svg';
-import EcoSnapDropDownPin from '../../ecosnap/assets/icons/EcoSnapDropDownPin.svg';
 import EcoSnapDropDownArrow from '../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 
 const Projects = () => {
   const {
-    projects,
-    filtered,
-    setFiltered,
-    deviceHeight,
     setFilteredAAs,
-    deviceWidth,
     filteredAAs,
     filteredStations,
     setFilteredStations,
     projectStations,
     setShowCreatePage,
-    setShowAddAssetState,
-    showCreatePage,
     selectedApp,
     setSelectedApp,
     searching,
@@ -47,11 +38,23 @@ const Projects = () => {
     setShowMainNav,
     listView,
     setListView,
-    orgs,
-    orgCode,
     setProjectStations
   } = useGlobalState();
-  const { projectID, setProjectID, setBuffering, getResponsiveWidth, getResponsiveHeight, userEmail, stationData } = useUniversalState();
+  const { 
+    orgs,
+    orgCode,
+    projects,
+    filtered,
+    setFiltered,
+    deviceWidth,
+    deviceHeight,
+    projectID, 
+    setProjectID, 
+    setBuffering, 
+    getResponsiveWidth, 
+    userEmail, 
+    stationData 
+  } = useUniversalState();
 
   const [openDropdown, setOpenDropdown] = useState(false);
   const [sortState, setSortState] = useState('number');
@@ -64,19 +67,6 @@ const Projects = () => {
   const [expantionMap, setExpantionMap] = useState("");
   const [searchFocusState, setSearchFocusState] = useState(true);
   const fuseOptions = {
-    // isCaseSensitive: false,
-    // includeScore: false,
-    // shouldSort: true,
-    // includeMatches: false,
-    // findAllMatches: false,
-    // minMatchCharLength: 1,
-    // location: 0,
-    // threshold: 0.6,
-    // distance: 100,
-    // useExtendedSearch: false,
-    // ignoreLocation: false,
-    // ignoreFieldNorm: false,
-    // fieldNormWeight: 1,
     keys: ['projectName', 'aaName', 'stationName'],
   };
 
@@ -120,12 +110,6 @@ const Projects = () => {
     setProjectStations(stationData)
   }, [JSON.stringify(stationData)])
 
-  // useEffect(() => {
-  //   if (selectedApp === "ecoscan") {
-  //     setAASortState("date")
-  //     handleAASort("date")
-  //   }
-  // }, [selectedApp])
 
   const handleSort = async (sort) => {
     try {
@@ -275,7 +259,6 @@ const Projects = () => {
         newSorted.push(curValue);
         curValue = [];
       }
-      console.log("SORTED", newSorted);
       setSortedProjects(newSorted);
       await renderProjects(newSorted, sort);
     } catch (err) {
@@ -304,7 +287,6 @@ const Projects = () => {
             }
             if (a.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.aaName = 'No Name';
             if (b.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.aaName = 'No Name';
-            console.log(a.aaName);
             return 0;
           });
           break;
@@ -346,43 +328,8 @@ const Projects = () => {
         default:
           return;
       }
-      let curValue = [];
-      const newSorted = [];
-      // for (const idx in newList) {
-      //   const sortMap = {
-      //     "date": "date",
-      //     "biologist": "leadBiologist",
-      //     "name": "aaName",
-      //   }
-      //   const project = newList[idx]
-      //   if (sort === "name") {
-      //     if (!curValue.length ) {
-      //       curValue.push(project)
-      //     } else if ( newList[idx - 1] &&  project[sortMap[sort]][0] === newList[idx - 1][sortMap[sort]][0]) {
-      //       curValue.push(project)
-      //     } else {
-      //       newSorted.push(curValue)
-      //       curValue = [project]
-      //     }
-      //   } else {
-      //     if (!curValue.length ) {
-      //       curValue.push(project)
-      //     } else if ( newList[idx - 1] &&  project[sortMap[sort]] === newList[idx - 1][sortMap[sort]]) {
-      //       curValue.push(project)
-
-      //     } else {
-      //       newSorted.push(curValue)
-      //       curValue = [project]
-      //     }
-      //   }
-      // }
-      // if (curValue.length) {
-      //   newSorted.push(curValue)
-      //   curValue = []
-      // }
       setSortedAAs(newList);
       setFilteredAAs(newList);
-      // await renderProjects(newSorted, sort)
     } catch (err) {
       console.error(err);
     }
@@ -395,7 +342,6 @@ const Projects = () => {
 
   const renderProjects = async (sortedProjects, sortState) => {
     let result = [];
-    let expantions = {};
     for (const idx in sortedProjects) {
       const sortMap = {
         number: 'projectNumber',
@@ -509,7 +455,6 @@ const Projects = () => {
       const projectHeight = listView ? 121 : 154;
       const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
       const projectVerticalMargin = listView ? 8 : 10;
-      const projectTotalVerticalMargin = projectVerticalMargin * 2;
       return (
         <View key={idx} style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth }}>
           <SubProject
@@ -656,8 +601,6 @@ const Projects = () => {
           </TouchableOpacity>
         </View>
       : null}
-      {/* <TextInput placeholder="Search AA" style={{borderWidth: 1}} value={aaSearch} onChangeText={handleAASearch} />
-      <TextInput placeholder="Search Station" style={{borderWidth: 1}} value={stationSearch} onChangeText={handleStationSearch} /> */}
       {!searching ?
         <View style={{ ...gridArea(844, 9, [154, 1, 200, 8]), zIndex: 100 }}>
           <TouchableOpacity
@@ -692,8 +635,6 @@ const Projects = () => {
           </TouchableOpacity>
         </View>
       : null}
-
-      {/* {showCreatePage ? <Button title="Submit" onPress={() => handleCreateProject(newName, setShowCreatePage, setProjects, setFiltered, setProjectID, orgCode)} /> : null} */}
       <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, !searching ? 618: 844, 8]) }}>
         <ScrollView stickyHeaderIndices={expantionMap.length ? [0] : null} style={{ height: '100%', position: 'absolute', marginTop: 40, top: !searching ? 140 : 20 }}>
           {expantionMap.length ? <View><View
@@ -730,17 +671,7 @@ const Projects = () => {
             </TouchableOpacity>
           </View></View> : null}
           <Pressable>
-            {/* <Text style={{...gridArea(40, 9, [1, 1, 4, 8])}}>FAVORITES</Text>
-        {renderFavorites()} */}
             {renderedProjects}
-            {/* <Text>AAs</Text>
-        <View style={{display: "flex", flexDirection: "column"}}>
-          {renderAAs()}
-        </View>
-        <Text>Stations</Text>
-        <View style={{display: "flex", flexDirection: "column"}}>
-          {renderStations()}
-        </View> */}
           </Pressable>
         </ScrollView>
       </View>
@@ -828,22 +759,6 @@ const Projects = () => {
             }}
           >
             <View style={{ ...gridArea(844, 9, [104, 1, 140, 8]), zIndex: 100 }}>
-              <DropDownPicker
-                style={{ ...styles.sortingDropdown }}
-                textStyle={{ ...styles.dropdownFont }}
-                open={openDropdown}
-                value={aaSortState}
-                items={[
-                  { label: 'AA Name', value: 'name', containerStyle: { ...styles.dropdownExpanded } },
-                  { label: 'Lead Biologist', value: 'biologist', containerStyle: { ...styles.dropdownExpanded } },
-                  { label: 'Date', value: 'dae', containerStyle: { ...styles.dropdownExpanded } },
-                ]}
-                setOpen={setOpenDropdown}
-                // setValue={setSortState}
-                onSelectItem={(item) => handleAASort(item.value)}
-                zIndex={999999}
-                theme='DARK'
-              />
             </View>
             <View style={{ ...gridArea(844, 9, [286, 1, 740, 8]) }}>
               <ScrollView>
@@ -1005,9 +920,6 @@ const Projects = () => {
     <>
       <View style={{ ...styles.page, height: deviceHeight, width: deviceWidth, position: 'relative' }}>
         <Modal app={selectedApp.length ? selectedApp : 'ecosphere'} />
-        {/* <TouchableOpacity onPress={() => setShowAddAssetState('ecosnap')}><Text>Add Station</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => setShowAddAssetState('ecoscan')}><Text>Add AA</Text></TouchableOpacity> */}
-        {/* {showCreatePage ? <TextInput style={{borderWidth: 1}} value={newName} onChangeText={setNewName} /> : null} */}
         {projectPage}
         {projectID.length ? renderProjectPage() : null}
       </View>

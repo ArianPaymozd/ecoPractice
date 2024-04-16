@@ -46,20 +46,20 @@ import SlideUp from '../../SlideUp';
 const Settings = () => {
   const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
   const {
-    deviceHeight,
-    deviceWidth,
-    orgs,
-    setOrgCode,
     setPageState,
-    orgCode,
-    setOrgs,
-    setProjects,
-    setFiltered,
     setShowMainNav,
     setHasRequest
   } = useGlobalState();
 
   const {
+    setProjects,
+    setFiltered,
+    orgCode,
+    setOrgs,
+    deviceHeight,
+    deviceWidth,
+    orgs,
+    setOrgCode,
     userEmail,
     firstName,
     lastName,
@@ -89,7 +89,6 @@ const Settings = () => {
   const [deleteErrorMessage, setDeleteErrorMessage] = useState('');
   const [hideOldPass, setHideOldPass] = useState(true);
   const [hideNewPass, setHideNewPass] = useState(true);
-  const [profileSuccess, setProfileSuccess] = useState('');
   const [hideConfirmPass, setHideConfirmPass] = useState(true);
   const [newFirstName, setNewFirstName] = useState('');
   const [newLastName, setNewLastName] = useState('');
@@ -109,7 +108,6 @@ const Settings = () => {
   const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
   const [changeNameErrorMessage, setchangeNameErrorMessage] = useState('');
   const [disablePassErrMsgState, setDisablePassErrMsgState] = useState('');
-  const [oldPassword, setOldPassword] = useState('');
 
 
   const styles = StyleSheet.create({
@@ -479,7 +477,6 @@ const Settings = () => {
       });
 
       const newPassRes = await newPass.json();
-      console.log(password, newPassRes);
       if (newPassRes.auth === false) {
         setPasswordError(true);
         return;
@@ -506,7 +503,6 @@ const Settings = () => {
 
   const handleUpdateLogo = async () => {
     const link = await editLogo(orgCode, newLogo);
-    console.log(link);
     if (link) {
       setPopupMsgState({ message: `Success: Organization logo uploaded`, success: true });
       setClearPopupState(true);
@@ -560,7 +556,6 @@ const Settings = () => {
 
     if (newProfilePicture) {
       const link = await editProfilePicture(userEmail, newProfilePicture);
-      console.log(link);
       setProfilePicture(link);
     }
 
@@ -571,7 +566,6 @@ const Settings = () => {
     setLastName(matchToken.user.lastName);
     setNewProfilePicture(null);
     setSelectedSetting('');
-    setProfileSuccess('Your name has been updated!');
   };
 
   const handleDisableUser = async () => {
@@ -597,7 +591,6 @@ const Settings = () => {
       } else {
         setDisablePassErrMsgState('Your password is incorrect. Please try again.');
         const res = await data.json();
-        console.log(res, password);
       }
     } catch (error) {
       setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
@@ -640,7 +633,6 @@ const Settings = () => {
       setPopupMsgState({ message: 'Switch failed. Please try again', success: false });
       setClearPopupState(true);
     }
-    // setOrgCode(org.orgCode);
   };
 
   const issueCategories = () => {
@@ -719,13 +711,6 @@ const Settings = () => {
                       </Text>
                     </View>
                   }</TouchableOpacity>
-                  {/* {newProfilePicture ? <Image source={{ uri: newProfilePicture.uri }} style={{ width: 140, height: 140, borderRadius: 9999 }} /> 
-                                : 
-                                    <View style={{backgroundColor: '#3f3f3f', borderRadius: 9999, width: 140, height: 140, alignItems: 'center', justifyContent: 'center'}}>
-                                        <Text style={{color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: 40}}>
-                                            {firstName[0]}{lastName[0]}
-                                        </Text>
-                                    </View>} */}
                   <TouchableOpacity
                     style={{ ...styles.blueIcon, position: 'absolute', right: 0, bottom: 0 }}
                     onPress={() => handleDocumentSelection()}
@@ -816,8 +801,6 @@ const Settings = () => {
                     Save
                   </Text>
                 </TouchableOpacity>
-                {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setNewProfilePicture(null)}} />
-                            <Button title="Save" onPress={() => handleUpdateUser()} /> */}
               </View>
           </SlideUp>
         );
@@ -1338,14 +1321,6 @@ const Settings = () => {
                 </Text>
               </View>
               <Text style={{ ...styles.inputQuestion, marginTop: 60 }}>Password *</Text>
-              {/* <TextInput
-                                placeholder="Enter Password" 
-                                secureTextEntry={hideConfirmPass}
-                            />
-                            <Button
-                                title={hideConfirmPass ? "show pass" : "hide pass"}
-                                onPress={() => setHideConfirmPass(prev => !prev)}
-                            /> */}
               <View style={{ marginTop: 20, ...styles.inputLine }}>
                 <TextInput
                   placeholder='Enter Password'
@@ -1369,8 +1344,6 @@ const Settings = () => {
                   </>
                 : null}
               </View>
-              {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setPassword("")}} />
-                            <Button title="Delete" onPress={() => handleDeleteUser()} /> */}
               <View style={{ marginTop: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
                 <TouchableOpacity
                   style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions }}

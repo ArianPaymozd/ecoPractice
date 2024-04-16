@@ -1,12 +1,9 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { Keyboard, Pressable, StyleSheet, Text, TouchableWithoutFeedback, View, TextInput, RefreshControl, ScrollView } from 'react-native';
+import React, {  useEffect, useState } from 'react';
+import { Keyboard, StyleSheet, Text, TouchableWithoutFeedback, View, TextInput} from 'react-native';
 import * as ScreenOrientation from 'expo-screen-orientation';
-import Ecosphere from './ecosphere/Ecosphere';
 import * as Font from 'expo-font';
-import Ecosnap from './ecosnap';
 import JoinOrg from './JoinOrg';
-import { ContextProvider, useUniversalState } from './Context';
+import { ContextProvider, } from './Context';
 import RenderApp from './RenderApp';
 import BufferScreen from './BufferScreen';
 import PopupMessage from './PopupMessage';

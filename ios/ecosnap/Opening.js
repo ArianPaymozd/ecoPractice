@@ -1,6 +1,6 @@
 import { useGlobalState } from './Context';
-import { gridArea } from './layoutHelpers';
-import { Button, Image, View, StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { gridArea } from '../layoutHelpers';
+import { View, StyleSheet, Text, TouchableOpacity } from 'react-native';
 import EAAnimation from '../ecosphere/animations/EAAnimation';
 import { useUniversalState } from '../Context';
 import { LinearGradient } from 'expo-linear-gradient';

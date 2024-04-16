@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, StyleSheet, Text, TextInput, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, TextInput, View, TouchableOpacity } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Linking from 'expo-linking';
 
@@ -28,10 +28,28 @@ const LoginPage = (props) => {
   const [errorMessage, setErrorMessage] = useState('');
   const [resetingPassword, setResetingPassword] = useState(false);
   const [hidePass, setHidePass] = useState(true);
-  const { setOrgCode, setOrgs, setPageState, hasRequest, accountDisabled, setHasRequest, setAccountDisabled } =
-    useGlobalState();
-  const { setShowJoinOrg, setInviteOrgCode, setInviteOrgName, userEmail, setUserEmail, setFirstName, setLastName, setAuthState, setBuffering, setProfilePicture, setLogo, isConnected } =
-    useUniversalState();
+  const { 
+    setPageState, 
+    accountDisabled, 
+    setHasRequest, 
+    setAccountDisabled 
+  } = useGlobalState();
+  const { 
+    setOrgCode, 
+    setOrgs, 
+    setShowJoinOrg, 
+    setInviteOrgCode, 
+    setInviteOrgName, 
+    userEmail, 
+    setUserEmail, 
+    setFirstName, 
+    setLastName, 
+    setAuthState, 
+    setBuffering, 
+    setProfilePicture, 
+    setLogo, 
+    isConnected 
+  } = useUniversalState();
 
   const handleLogin = async () => {
     try {
@@ -48,11 +66,6 @@ const LoginPage = (props) => {
       setShowError,
       setErrorMessage
     );
-    // if (formState) {
-    //   setShowError(true)
-    //   setErrorMessage('Please Confirm Your Email')
-    // }
-    console.log(authData);
     if (authData === undefined) {
       setPassword('');
       setBuffering(false);
@@ -71,20 +84,14 @@ const LoginPage = (props) => {
         setFirstName(authData.user.firstName);
         setLastName(authData.user.lastName);
         async function handleDeepLink(event, orgs) {
-          let { path, queryParams } = Linking.parse(event.url);
-          // path: the path of the url
-          // queryParams: an object containing the query parameters
-          console.log(`Linked to app with path: ${path} and data: ${JSON.stringify(queryParams)}`);
+          let { queryParams } = Linking.parse(event.url);
           const { o, oN, u } = queryParams
-          console.log(o, oN, u, userEmail)
           if (u !== userEmail || orgs.some(org => org.orgCode === o)) return;
           setInviteOrgName(oN)
           setInviteOrgCode(o)
           setShowJoinOrg(true);
         }
     
-    
-        // Handle deep link if app was closed
         const { hasOrg, hasRequest, orgs } = await checkOrg(
           setLogo,
           authData.user.userEmail,
@@ -177,10 +184,6 @@ const LoginPage = (props) => {
         <TouchableOpacity onPress={() => handleLogin()} style={styles.logInBtn}>
           <Text style={styles.logInText}>Log In</Text>
         </TouchableOpacity>
-        {/* <Button
-          onPress={() => handleLogin()}
-          title="Log In"
-        /> */}
       </View>
       <View style={{ ...gridArea(844, 9, [690, 1, 710, 8]), flexDirection: 'row', justifyContent: 'center' }}>
         <View style={{ flexDirection: 'row', justifyContent: 'center' }}>

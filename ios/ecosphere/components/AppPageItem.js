@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useGlobalState } from '../Context';
 
@@ -9,15 +9,17 @@ import { useUniversalState } from '../../Context';
 
 const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, locked = false, showArrow = true }) => {
   const {
-    filteredAAs,
-    filteredStations,
     setShowCreatePage,
     setShowAddAssetState,
     setSelectedApp,
-    deviceWidth,
     setPopulateCreatePage,
   } = useGlobalState();
-  const {projects, userEmail, projectID} = useUniversalState();
+  const {
+    deviceWidth,
+    projects, 
+    userEmail, 
+    projectID
+  } = useUniversalState();
 
   return (
     <>

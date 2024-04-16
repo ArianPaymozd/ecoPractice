@@ -8,7 +8,6 @@ const PopupMessage = () => {
 
   useEffect(() => {
     if (clearPopupState) {
-      console.log('popuptest');
 
       let timer1 = setTimeout(() => {
         setPopupMsgState({ message: '', success: null });

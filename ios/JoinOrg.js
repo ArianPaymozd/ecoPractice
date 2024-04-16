@@ -1,11 +1,23 @@
 import { View, Text, TouchableOpacity } from "react-native";
 import { useUniversalState } from "./Context";
 import { gridArea } from "./layoutHelpers";
-import { useEffect } from "react";
 import { joinOrg } from "./ecosphere/helpers/fetchHelpers";
 
 const JoinOrg = () => {
-    const {showJoinOrg, setShowJoinOrg, getResponsiveHeight, getResponsiveWidth, userEmail, inviteOrgCode, inviteOrgName, setInviteOrgCode, setInviteOrgName, setPopupMsgState, setClearPopupState, setOrgJoined} = useUniversalState()
+    const {
+        showJoinOrg, 
+        setShowJoinOrg, 
+        getResponsiveHeight, 
+        getResponsiveWidth, 
+        userEmail, 
+        inviteOrgCode, 
+        inviteOrgName, 
+        setInviteOrgCode, 
+        setInviteOrgName, 
+        setPopupMsgState, 
+        setClearPopupState, 
+        setOrgJoined
+    } = useUniversalState()
     if (!showJoinOrg) return
 
     const handleJoinOrg = async () => {

@@ -1,7 +1,6 @@
-import { Button, Text, TextInput, View, StyleSheet, TouchableOpacity, Pressable, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { Text, TextInput, View, StyleSheet, TouchableOpacity, Pressable, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { useGlobalState } from '../Context';
 import { gridArea } from '../../layoutHelpers';
-import DropDownPicker from 'react-native-dropdown-picker';
 import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Stripe from '../components/Stripe';
@@ -9,11 +8,6 @@ import { useUniversalState } from '../../Context';
 
 import EcoSubLicense from '../assets/icons/EcoSubLicense.svg';
 import EcoAddLicense from '../assets/icons/EcoAddLicense.svg';
-import EcoInvite from '../assets/icons/EcoInvite.svg';
-import EcoRequestTransfer from '../assets/icons/EcoRequestTransfer.svg';
-import EcoLeaveOrg from '../assets/icons/EcoLeaveOrg.svg';
-import EcoBuyLicense from '../assets/icons/EcoBuyLicense.svg';
-import EcoUpdatePay from '../assets/icons/EcoUpdatePay.svg';
 import EcoDropDownArrow from '../assets/icons/EcoDropDownArrow.svg';
 import EcoSearch from '../assets/icons/EcoSearch.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
@@ -30,11 +24,6 @@ import EcoBluePlus from '../assets/icons/EcoBluePlus.svg';
 
 const OrgSettings = () => {
   const {
-    deviceHeight,
-    deviceWidth,
-    orgs,
-    orgCode,
-    setOrgCode,
     setPageState,
     setHasRequest,
     getOrgFolders,
@@ -43,9 +32,24 @@ const OrgSettings = () => {
     setShowLicensePage,
     showStripe,
     setShowStripe,
-    setOrgs,
   } = useGlobalState();
-  const { userEmail, setPopupMsgState, setClearPopupState, setLogo, getResponsiveHeight, getResponsiveWidth, firstName, lastName } = useUniversalState();
+  const {
+    setOrgs, 
+    orgs,
+    orgCode,
+    setOrgCode,
+    deviceHeight,
+    deviceWidth,
+    userEmail, 
+    setPopupMsgState, 
+    setClearPopupState, 
+    setLogo, 
+    getResponsiveHeight, 
+    getResponsiveWidth, 
+    firstName, 
+    lastName,
+    projects
+  } = useUniversalState();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [dropdownItems, setDropdownItems] = useState([]);
   const [selectedApp, setSelectedApp] = useState('');
@@ -211,19 +215,6 @@ const styles = StyleSheet.create({
   },
 });
   const fuseOptions = {
-    // isCaseSensitive: false,
-    // includeScore: false,
-    // shouldSort: true,
-    // includeMatches: false,
-    // findAllMatches: false,
-    // minMatchCharLength: 1,
-    // location: 0,
-    // threshold: 0.6,
-    // distance: 100,
-    // useExtendedSearch: false,
-    // ignoreLocation: false,
-    // ignoreFieldNorm: false,
-    // fieldNormWeight: 1,
     keys: ['email', 'name'],
   };
 
@@ -266,7 +257,6 @@ const styles = StyleSheet.create({
   const setOrgInfo = async () => {
     const org = orgs.filter((org) => org.orgCode === orgCode).length ? orgs.filter((org) => org.orgCode === orgCode)[0] : orgs[0];
 
-    console.log('LIST', org.userList);
     setAssignedUsers(org.assignedUsers[selectedApp]);
     setUserList(org.userList);
     setFilteredUsers(org.userList);
@@ -310,9 +300,6 @@ const styles = StyleSheet.create({
 
   const handleCheckUser = async (user) => {
     if (assignedUsers[user.email] === true) {
-      // const newAssigned = assignedUsers
-      // delete newAssigned[user]
-      // console.log(newAssigned)
       const newAssigned = assignedUsers;
       delete newAssigned[user.email];
       const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
@@ -328,17 +315,8 @@ const styles = StyleSheet.create({
           app: selectedApp,
         }),
       });
-      // const distribute = await distributeData.json()
       if (distributeData.ok) {
-        // setAssignedUsers(prev => {
-        //   const newAssigned = prev
-        //   delete newAssigned[user.userEmail]
-        //   return ({...newAssigned})
-        // })
-        console.log(user.userEmail);
         await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
-        // setPopupMsgState({ message: `Success: Removed license from ${user.name}`, success: true });
-        // setClearPopupState(true);
       } else {
         setPopupMsgState({ message: `An error occured, Please try again`, success: false });
         setClearPopupState(true);
@@ -359,16 +337,8 @@ const styles = StyleSheet.create({
           app: selectedApp,
         }),
       });
-      // const distribute = await distributeData.json()
       if (distributeData.ok) {
-        // setAssignedUsers(prev => ({
-        //   ...prev,
-        //   [user.userEmail]: true
-        // }))
-        console.log(user);
         await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
-        // setPopupMsgState({ message: `Success: Assigned license to ${user.name}`, success: true });
-        // setClearPopupState(true);
       } else {
         setPopupMsgState({ message: `An error occured, Please try again`, success: false });
         setClearPopupState(true);
@@ -391,7 +361,6 @@ const styles = StyleSheet.create({
       }),
     });
     if (response.ok) {
-      // setCanceledSub(true);
       setPopupMsgState({ message: `Success: Removed ${quantity} Licenses`, success: true });
       setClearPopupState(true);
       setCancelingSub(false);
@@ -460,7 +429,6 @@ const styles = StyleSheet.create({
                   setShowNewOrg(true);
                   setShowMainNav(false);
                 }}
-                // style={{ marginRight: orgs[0].orgCode !== orgCode ? getResponsiveWidth(12) : 0 }}
               >
                 <EcoBluePlus width={getResponsiveHeight(21)} height={getResponsiveHeight(21)} />
               </TouchableOpacity>
@@ -473,23 +441,9 @@ const styles = StyleSheet.create({
               >
                 <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(21)} />
               </TouchableOpacity>}
-              {/* <Button title="invite" onPress={() => setShowInvite(true)} />
-                            <Button title="transfer" onPress={() => setShowTransfer(true)} />
-                            <Button title="leave" onPress={() => setShowLeave(true)} /> */}
             </View>
           </View>
           <View style={{ marginTop: 8 }}>
-            {/* {dropdownItems.length ?
-              <DropDownPicker
-                open={openDropdown}
-                value={orgs.filter((org) => org.orgCode === orgCode)[0].orgName}
-                items={dropdownItems}
-                setOpen={setOpenDropdown}
-                // setValue={setSortState}
-                onSelectItem={(item) => setOrgCode(item.value)}
-                theme='DARK'
-              />
-            : null} */}
             <TouchableOpacity
               onPress={() => setOpenDropdown(true)}
               style={{ flexDirection: 'row', alignItems: 'center' }}
@@ -516,15 +470,6 @@ const styles = StyleSheet.create({
               </Text>
             </View>
             </View>}
-            {/* <TouchableOpacity>
-              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', ...styles.grayTab, width: deviceWidth * .44, height: deviceHeight * .05 }}>
-                <EcoUpdatePay />
-                <Text style={{ ...styles.subText, marginLeft: 12 }}>Update Payment</Text>
-              </View>
-            </TouchableOpacity> */}
-
-            {/* <Button title="Buy Licenses" style={{width: "50%"}} onPress={() => setShowStripe(true)} />
-                        <Button title="Update Payment" style={{width: "50%"}} /> */}
           </View> : null}
 
 
@@ -912,16 +857,6 @@ const styles = StyleSheet.create({
           </View>
         </View>
       : null}
-      {/* <View style={{ ...gridArea(844, 9, [763, 1, 784, 8]), justifyContent: 'center', alignItems: 'center' }}>
-        <TouchableOpacity
-          onPress={() => {
-            setCancelingSub(true);
-            setShowMainNav(false);
-          }}
-        >
-          <Text style={{ color: '#CF6679', fontFamily: 'Poppins-Bold', fontSize: 16 }}>Cancel Subscription</Text>
-        </TouchableOpacity>
-      </View> */}
     </View>
   );
 
@@ -976,7 +911,6 @@ const styles = StyleSheet.create({
         </View>
         <View style={{}}>
           <View style={{ marginTop: getResponsiveHeight(36) }}>
-            {/* <span className='col-item-aaName'>AA1</span> */}
             <Text style={{ ...styles.popupDescriptionText, marginBottom: getResponsiveHeight(12) }}>
               Organization Name *
             </Text>

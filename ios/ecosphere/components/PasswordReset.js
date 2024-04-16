@@ -1,5 +1,4 @@
-import { Button, Text, TextInput, View, StyleSheet, TouchableOpacity, KeyboardAvoidingView } from 'react-native';
-import { useGlobalState } from '../Context';
+import { Text, TextInput, View, StyleSheet, TouchableOpacity, KeyboardAvoidingView } from 'react-native';
 import { useState } from 'react';
 import { gridArea } from '../../layoutHelpers';
 import Config from '../../Config';
@@ -7,26 +6,15 @@ import { useUniversalState } from '../../Context';
 
 const PasswordReset = ({ visible, setVisible }) => {
   if (!visible) return;
-  const { deviceHeight, deviceWidth } = useGlobalState();
-  const { setPopupMsgState, setClearPopupState } = useUniversalState();
+  const {   
+    deviceWidth,
+    setPopupMsgState, 
+    setClearPopupState 
+  } = useUniversalState();
   const [sent, setSent] = useState(false);
   const [email, setEmail] = useState('');
   const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
-  const modalStyle = {
-    display: 'flex',
-    flexDirection: 'column',
-    position: 'absolute',
-    bottom: 0,
-    right: 0,
-    height: deviceHeight / 4,
-    width: deviceWidth,
-    backgroundColor: '#37393d',
-    borderRadius: 6,
-    padding: 10,
-    boxShadow: '0px 7px 15px rgba(0, 0, 0, 0.3)',
-    zIndex: 2,
-  };
 
   const handleSendEmail = async () => {
     const sentData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/reset-link`, {
@@ -41,7 +29,6 @@ const PasswordReset = ({ visible, setVisible }) => {
     if (sentData.ok) {
       setSent(true);
     } else {
-      console.log('FAILED');
       setPopupMsgState({ message: `Error: Invalid Email`, success: false });
       setClearPopupState(true);
     }
@@ -66,8 +53,6 @@ const PasswordReset = ({ visible, setVisible }) => {
               value={email}
               onChangeText={setEmail}
             />
-            {/* <Button title='Cancel' onPress={() => setVisible(false)} />
-            <Button title='Send' onPress={() => handleSendEmail()} /> */}
             <KeyboardAvoidingView
               style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 56 }}
               behavior={Platform.OS === 'ios' ? 'padding' : 'height'}

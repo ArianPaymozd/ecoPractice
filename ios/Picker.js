@@ -1,18 +1,8 @@
-import { Button, ScrollView, Text, TouchableOpacity, View, StyleSheet, Pressable } from 'react-native';
-import { gridArea } from './layoutHelpers';
+import {  ScrollView, Text, TouchableOpacity, View, StyleSheet, Pressable } from 'react-native';
 import { useUniversalState } from './Context';
 
 import EcoBackArrow from './assets/EcoBackArrow.svg';
 import EcoBlueCheck from './assets/EcoBlueCheck.svg';
-import Animated, {
-  FadeIn,
-  FadeOut,
-  SlideInDown,
-  SlideInUp,
-  SlideOutDown,
-  SlideOutUp,
-  LayoutAnimationConfig,
-} from 'react-native-reanimated';
 import { useEffect, useState } from 'react';
 import SlideUp from './SlideUp';
 
@@ -30,13 +20,10 @@ const Picker = ({ items, set, toggler, name, selected }) => {
     const rowHeight = deviceHeight / 844;
     return Math.ceil(height / rowHeight);
   };
-  const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
   const fullHeight = getRows(items.length * (itemHeight + 20)) + getRows(titleHeight) + getRows(68) + getRows(110);
   return (
     <>
       <SlideUp toggler={toggler}>
-        {/* <View style={{ flexDirection: 'row', height: titleHeight, width: deviceWidth }}> */}
-        {/* <Button title='close' onPress={() => toggler(false)} /> */}
           <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: 28, paddingHorizontal: getResponsiveWidth(16) }}>
             <TouchableOpacity
               onPress={() => toggler(false)}

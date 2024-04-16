@@ -4,7 +4,6 @@ import { useUniversalState } from "../../Context"
 import EcoRow from '../assets/icons/EcoRow.svg';
 import EcoGrid from '../assets/icons/EcoGrid.svg';
 import EcoSearch from '../assets/icons/EcoSearch.svg';
-import EcoMore from '../assets/icons/EcoMore.svg';
 import EcoBack from '../assets/icons/EcoBack.svg';
 import EcoSnapDropDownArrow from '../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useGlobalState } from "../Context";
@@ -18,8 +17,35 @@ import { checkOrg, getProjects } from "../helpers/fetchHelpers";
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const MergeAsset = ({toggler}) => {
-    const {userEmail, getResponsiveWidth, getResponsiveHeight, orgs, orgCode, projects, projectID, setBuffering, firstName, lastName, setOrgCode, setOrgs, setLogo, setPopupMsgState, setClearPopupState } = useUniversalState()
-    const {listView, setListView, modalProjectID, filtered, setFiltered, projectStations, filteredStations, setFilteredStations, getProjectStations, setProjects, setProjectID, setHasRequest} = useGlobalState()
+    const {
+        userEmail, 
+        getResponsiveWidth, 
+        getResponsiveHeight, 
+        orgs, 
+        orgCode, 
+        projects, 
+        projectID, 
+        setBuffering, 
+        firstName, 
+        lastName, 
+        setOrgCode, 
+        setOrgs, 
+        setLogo, 
+        setPopupMsgState, 
+        setClearPopupState,
+        filtered, 
+        setFiltered, 
+     } = useUniversalState()
+    const {
+        listView, 
+        setListView, 
+        modalProjectID, 
+        projectStations, 
+        filteredStations, 
+        setFilteredStations, 
+        getProjectStations, 
+        setHasRequest
+    } = useGlobalState()
     const [projectSortState, setProjectSortState] = useState('number');
     const [stationSortState, setStationSortState] = useState('name up');
     const [sortedProjects, setSortedProjects] = useState([]);
@@ -109,10 +135,8 @@ const MergeAsset = ({toggler}) => {
     const handleSelectedProject = async (projectID, buffer=true) => {
         if (buffer) setBuffering(true);
         setMergeProjectID(projectID);
-        // await getProjectAAs(projectID);
         await getProjectStations(projectID);
         if (buffer) setBuffering(false);
-        // await getProjectDocs(projectID)
     };
 
     const handleBack = () => {
@@ -301,7 +325,6 @@ const MergeAsset = ({toggler}) => {
                 }
                 if (a.stationName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.stationName = 'No Name';
                 if (b.stationName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.stationName = 'No Name';
-                console.log(a.stationName);
                 return 0;
                 });
                 break;
@@ -321,7 +344,6 @@ const MergeAsset = ({toggler}) => {
                 }
                 if (a.stationName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.stationName = 'No Name';
                 if (b.stationName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.stationName = 'No Name';
-                console.log(a.stationName);
                 return 0;
                 });
                 break;
@@ -337,7 +359,6 @@ const MergeAsset = ({toggler}) => {
 
     const renderProjects = async (sortedProjects, sortState, listViewVal=listView) => {
         let result = [];
-        let expantions = {};
         for (const idx in sortedProjects) {
         const sortMap = {
             number: 'projectNumber',

@@ -1,5 +1,4 @@
 import { checkOrg, loginUserFetch, signUpUserFetch } from './fetchHelpers';
-import { handleCreateOrg } from './orgHelpers';
 
 export const loginUser = async (credentials, setShowError, setErrorMessage) => {
   const data = await loginUserFetch(credentials);
@@ -8,15 +7,6 @@ export const loginUser = async (credentials, setShowError, setErrorMessage) => {
     setShowError(true);
     setErrorMessage(res.message);
   } else {
-    // const authData = await fetch('/api/user/token', {
-    //     method: 'POST',
-    //     headers: {
-    //       'Content-Type': 'application/json',
-    //     },
-    //     body: JSON.stringify({userEmail: credentials.userEmail})
-    // })
-    // const authToken = await authData.json()
-    // console.log(authToken)
     setShowError(false);
     return data.json();
   }
@@ -28,8 +18,6 @@ export const signupUser = async (
   confirmPassword,
   setShowError,
   setErrorMessage,
-  setOrgCode,
-  setPageState
 ) => {
   if (password === confirmPassword) {
     const data = await signUpUserFetch(credentials);
@@ -84,10 +72,6 @@ export const handleSubmit = async (
         setOrgCode,
         setPageState
       );
-  // if (formState) {
-  //   setShowError(true)
-  //   setErrorMessage('Please Confirm Your Email')
-  // }
   if (showError) {
     setErrorMessage(authData.message);
   } else {

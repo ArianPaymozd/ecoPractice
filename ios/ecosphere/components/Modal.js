@@ -1,6 +1,4 @@
 import {
-  Button,
-  ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
@@ -44,20 +42,10 @@ const Modal = ({ app = 'ecosphere' }) => {
   const {
     getOrgFolders,
     filteredAAs,
-    filteredStations,
-    setFiltered,
-    orgCode,
     projectAAs,
     projectStations,
-    setProjects,
     getProjectAAs,
     getProjectStations,
-    setOrgCode,
-    setOrgs,
-    orgs,
-    deviceHeight,
-    deviceWidth,
-    projects,
     modalProjectID,
     setModalProjectID,
     isModalVisible,
@@ -66,7 +54,26 @@ const Modal = ({ app = 'ecosphere' }) => {
     setShowMainNav,
   } = useGlobalState();
 
-  const { setProjectID, setLogo, projectID, userEmail, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth, isConnected } = useUniversalState();
+  const { 
+    setProjects,
+    setOrgCode,
+    setOrgs,
+    orgs,
+    deviceHeight,
+    deviceWidth,
+    projects,
+    setFiltered,
+    orgCode,
+    setProjectID, 
+    setLogo, 
+    projectID, 
+    userEmail, 
+    setPopupMsgState, 
+    setClearPopupState, 
+    getResponsiveHeight, 
+    getResponsiveWidth, 
+    isConnected 
+  } = useUniversalState();
   const [selected, setSelected] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -83,8 +90,6 @@ const Modal = ({ app = 'ecosphere' }) => {
   useEffect(() => {
     switch (app) {
       case 'ecosphere':
-        const newSelected = projects.filter((proj) => proj.projectID === modalProjectID)[0];
-        // console.log(newSelected)
         setSelected(projects.filter((proj) => proj.projectID === modalProjectID)[0]);
         break;
       case 'ecoscan':

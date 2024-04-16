@@ -4,7 +4,6 @@ import { falsyAAObject, falsyObject } from './falsyObjects';
 import {
   checkOrg,
   createAA,
-  createAAObject,
   createDoc,
   createOrgInvite,
   createProject,
@@ -24,7 +23,6 @@ export const fillProjects = async (
   userEmail,
   setOrgCode,
   setOrgs,
-  orgs,
   select = false
 ) => {
   if (isConnected) {
@@ -75,11 +73,9 @@ export const handleCreateProject = async (
   falsyObject.projectNumber = newNumber;
 
   try {
-    // await createAAObject(falsyObject.projectID);
     await createStationObject(falsyObject.projectID);
     await createProject(falsyObject, orgCode);
     const projects = await getProjects(orgCode);
-    // setShowCreatePage(false);
     setProjects(projects[0].projObj);
     setFiltered(projects[0].projObj);
 
@@ -91,7 +87,6 @@ export const handleCreateProject = async (
   }
 };
 
-const createDate = async () => {};
 
 export const handleCreateAA = async (
   aaName,
@@ -110,7 +105,6 @@ export const handleCreateAA = async (
   falsyAAObject.date = `${year}-${month + 1 < 10 ? 0 : ''}${month + 1}-${day < 10 ? 0 : ''}${day}`;
   falsyAAObject.aaID = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
   falsyAAObject.aaName = aaName;
-  console.log(falsyAAObject.aaName, 'ADSASDASDDAS NAME');
   falsyAAObject.biologists = [{ userEmail: bilogistEmail, name: `${biologistFirstName} ${bilogistLastName}` }];
   falsyAAObject.leadBiologist = { userEmail: bilogistEmail, name: `${biologistFirstName} ${bilogistLastName}` };
   await createAA(falsyAAObject, projectID);
@@ -130,7 +124,6 @@ export const handleCreateStation = async (
 ) => {
   const ID = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
   await createStation(projectID, ID, stationName, projectName, creator);
-  //setShowCreatePage("");
   getProjectStations(projectID);
   setSelectedApp('ecosnap');
 };

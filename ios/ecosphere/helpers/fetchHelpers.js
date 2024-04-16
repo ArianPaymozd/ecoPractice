@@ -382,10 +382,6 @@ export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRe
   });
   const {orgs, lastOrg} = await orgData.json();
   setOrgs(orgs);
-  // if (obj[0].transferRequests.length >= 0) {
-  //   setHasRequest(true);
-  // }
-  // await AsyncStorage.setItem("role", obj[0].role)
   if (orgs.length === 0) {
     return returnHasRequest ? { hasOrg: false, hasRequest: false } : false;
   } else {
@@ -411,7 +407,6 @@ export const checkOrg = async (setLogo, userEmail, setOrgCode, setOrgs, setHasRe
 };
 
 export const updateLastOrg = async (userEmail, orgCode) => {
-  console.log(userEmail, orgCode)
   await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update-last-org`, {
     method: 'POST',
     headers: {
@@ -479,7 +474,6 @@ export const favoriteAA = async (aaID, status) => {
   });
 };
 export const favoriteStation = async (stationID, status) => {
-  console.log(status);
   await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/favorite`, {
     method: 'POST',
     headers: {

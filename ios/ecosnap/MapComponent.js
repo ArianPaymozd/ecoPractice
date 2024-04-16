@@ -4,7 +4,6 @@ import { useUniversalState } from '../Context';
 import { useGlobalState } from './Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
-  Button,
   Image,
   ScrollView,
   Text,
@@ -12,12 +11,11 @@ import {
   View,
   StyleSheet,
   Pressable,
-  TextInput,
   Keyboard,
 } from 'react-native';
-import GreyPin from './pin-grey.svg';
-import RedPin from './pin-red.svg';
-import { gridArea } from './layoutHelpers';
+import GreyPin from './assets/images/pin-grey.svg';
+import RedPin from './assets/images/pin-red.svg';
+import { gridArea } from '../layoutHelpers';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 
 import EcoLeave from './assets/icons/EcoLeave.svg';
@@ -31,29 +29,36 @@ import { Input } from '@rneui/base';
 import * as Location from 'expo-location';
 import Config from '../Config';
 import SlideUp from '../SlideUp';
-import { VIRO_VERSION } from '@viro-community/react-viro';
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
 const MapComponent = (props) => {
   const {
-    curStation,
-    setStationData,
-    stationData,
     getStations,
     setLeaving,
     setOmnibarSelectionState,
-    setCurStation,
     setUploadProjectID,
     setShowMainNav,
   } = useGlobalState();
-  const { deviceHeight, deviceWidth, setStationID, keyboardVisible, getResponsiveWidth, getResponsiveHeight, projects, userEmail, projectID, setPopupMsgState, setClearPopupState } = useUniversalState();
+  const { 
+    setStationData,
+    stationData,
+    deviceHeight, 
+    deviceWidth, 
+    setStationID, 
+    keyboardVisible, 
+    getResponsiveWidth, 
+    getResponsiveHeight, 
+    projects, 
+    userEmail, 
+    projectID, 
+    setPopupMsgState, 
+    setClearPopupState 
+  } = useUniversalState();
   const [initialLocation, setInitialLocation] = useState([]);
-  const [showFavorites, setShowFavorites] = useState(false);
   const [newLocation, setNewLocation] = useState([]);
   const [selectedStation, setSelectedStation] = useState(null);
   const [relocating, setRelocating] = useState(false);
-  const [openLocationSearch, setOpenLocationSearch] = useState(false);
   const [moved, setMoved] = useState(false);
   const [oldLocation, setOldLocation] = useState([]);
   const [unplaced, setUnplaced] = useState([]);
@@ -101,7 +106,6 @@ const MapComponent = (props) => {
     });
   };
 
-  const handleAddress = () => {};
 
   const selectMarker = (station) => {
     getStations(false, station.stationID);
@@ -123,7 +127,7 @@ const MapComponent = (props) => {
     });
   };
 
-  const deselectMarker = (station) => {
+  const deselectMarker = () => {
     getStations(false, selectedStation.stationID);
     setNewLocation([]);
     setSelectedStation(null);
@@ -135,11 +139,6 @@ const MapComponent = (props) => {
     zoomToStations();
   };
 
-  const goToGallery = async () => {
-    Object.keys(selectedStation.stationData).length ?
-      setOmnibarSelectionState('gallery')
-    : setOmnibarSelectionState('upload');
-  };
 
   const relocateStation = async (stationID) => {
     const coords = stationData.filter((station) => stationID === station.stationID)[0].coordinates;
@@ -181,16 +180,9 @@ const MapComponent = (props) => {
         onMapReady={(map) => {
           zoomToStations();
         }}
-        // initialRegion={{
-        // latitude: initialLocation[1],
-        // longitude: initialLocation[0],
-        // latitudeDelta: 0.0922,
-        // longitudeDelta: 0.0421,
-        // }}
       >
         {placed.map((station, idx) => {
           if (
-            (showFavorites && !station.favorite) ||
             (selectedStation && selectedStation.stationID !== station.stationID)
           )
             return;
@@ -201,7 +193,6 @@ const MapComponent = (props) => {
                 onPress={() => {
                   selectMarker(station);
                 }}
-                // onDeselect={() => {setNewLocation([]); setSelectedStation(null); setStationID(""); setMoved(false)}}
                 onDrag={(e) => {
                   setNewLocation([e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude]);
                 }}
@@ -225,14 +216,7 @@ const MapComponent = (props) => {
                 coordinate={{ latitude: station.coordinates[1], longitude: station.coordinates[0] }}
                 title={null}
                 draggable={selectedStation !== null && projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit}
-                // pinColor={'red'}
-                // onDragEnd={(e) => relocateStation({stationID: station.stationID, ...e.nativeEvent.coordinate})}
               >
-                {/* {selectedStation && selectedStation.stationID === station.stationID 
-              ? <Text style={{position: "absolute", top: -20, width: 100}}>
-                {station.stationName}
-              </Text>
-              : null} */}
 
                 {selectedStation && selectedStation.stationID === station.stationID ?
                   <View style={{ alignItems: 'center' }}>
@@ -248,7 +232,6 @@ const MapComponent = (props) => {
                     <RedPin width={16} height={30} />
                   </View>
                 }
-                {/* <RedPin  width={selectedStation && selectedStation.stationID === station.stationID ? 28 : 16} height={selectedStation && selectedStation.stationID === station.stationID ? 51 : 30}/> */}
               </Marker>
             );
         })}
@@ -272,7 +255,6 @@ const MapComponent = (props) => {
                 setShowMainNav(false);
               }}
               onSelect={() => null}
-              // onDeselect={() => {setShowSelectionPopUp(false); setNewLocation([]); setSelectedStation(null); setStationID(""); setMoved(false)}}
               onDrag={(e) => {
                 setNewLocation([e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude]);
               }}
@@ -315,16 +297,10 @@ const MapComponent = (props) => {
                   <GreyPin width={16} height={30} />
                 </View>
               }
-              {/* {idx === 0 && !selectedStation ?  <Text style={{position: "absolute", top: -20, width: 100}}>{unplaced.length}</Text> : null}
-            <GreyPin width={selectedStation && selectedStation.stationID === station.stationID ? 28 : 16} height={selectedStation && selectedStation.stationID === station.stationID ? 51 : 30} /> */}
             </Marker>
           );
         })}
 
-        {/* <Marker
-            coordinate={{ latitude: stationData[0].coordinates[1], longitude: stationData[0].coordinates[0] }}
-            title={stationData[0].stationName}
-          /> */}
       </MapView>
       {selectedStation && projects.find(project => project.projectID === projectID).users.find(user => user.email === userEmail).edit ?
         <View
@@ -418,7 +394,6 @@ const MapComponent = (props) => {
                 });
               }}
               onFail={(error) => console.log(error)}
-              onNotFound={() => console.log('no results')}
               query={{ key: 'AIzaSyB9lzomKWxCr-zWY5HSXVkDd7RN6srZaWY' }}
               styles={{
                 row: {
@@ -653,7 +628,6 @@ const MapComponent = (props) => {
               <Pressable>
                 {unplaced.map((station, idx) => {
                   return (
-                    // <View key={idx} style={{flexDirection: "row", marginBottom: 44, justifyContent: 'space-between', borderColor: 'white', borderWidth: 1}}>
                     <TouchableOpacity
                       key={idx}
                       onPress={() => selectMarker(station)}
@@ -693,7 +667,6 @@ const MapComponent = (props) => {
                           <Text style={{ fontSize: 12, fontFamily: 'Poppins-Italic', color: '#fea91d' }}>
                             Missing Location
                           </Text>
-                          {/* <TouchableOpacity onPress={() => selectMarker(station)}><Text>Select</Text></TouchableOpacity> */}
                         </View>
                       </View>
 
@@ -766,20 +739,6 @@ const MapComponent = (props) => {
                 <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Leave</Text>
               </TouchableOpacity>
             </View>
-            {/* <Button
-              title='Cancel'
-              onPress={() => {
-                setClearing(false);
-                setClearing(false);
-              }}
-            />
-            <Button
-              title='Delete'
-              onPress={() => {
-                clearPhotos();
-                setClearing(false);
-              }}
-            /> */}
           </View>
         </View>
       </View>

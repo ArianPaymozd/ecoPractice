@@ -20,11 +20,9 @@ import * as ImagePicker from 'expo-image-picker';
 import { useUniversalState } from '../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import GuidedCamera from './Camera';
-import { Dimensions } from 'react-native';
-import { Accelerometer, DeviceMotion, Magnetometer, MagnetometerMeasurement } from 'expo-sensors';
+import {DeviceMotion } from 'expo-sensors';
 import * as Location from 'expo-location';
 import { gridArea } from '../layoutHelpers';
-import DateTimePicker from '@react-native-community/datetimepicker';
 import ARCamera from './ARCamera';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, {
@@ -54,41 +52,26 @@ const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
 const Upload = () => {
   const {
-    omnibarSelectionState,
     setOmnibarSelectionState,
-    images,
-    map,
-    setMap,
-    set,
-    setStationData,
-    stationData,
-    curStation,
-    date1,
-    setDate1,
-    date2,
-    setDate2,
     getStations,
-    setCurStation,
     setUploadState,
-    selectUploadStation,
-    setSelectUploadStation,
     uploadState,
     uploadProjectID,
     setUploadProjectID,
     setLeaving,
     setShowMainNav,
     openingShowed,
-    setOpeningShowed,
   } = useGlobalState();
 
   const {
+    images,
+    setStationData,
+    stationData,
     projectName,
     projectID,
-    setSelecting,
     deviceHeight,
     deviceWidth,
     orientation,
-    setOrientation,
     stationID,
     setBuffering,
     setBufferProgress,
@@ -109,8 +92,6 @@ const Upload = () => {
   deviceOrientationRef.current = deviceOrientation;
   const [deviceBearing, setDeviceBearing] = useState(0);
   const deviceBearingRef = useRef(null);
-  const [assistedPhotos, setAssistedPhotos] = useState([]);
-  const [loading, setLoading] = useState(false);
   const [clearing, setClearing] = useState(false);
   const [manualDate, setManualDate] = useState('');
   const [showDatePicker, setShowDatePicker] = useState(false);
@@ -139,7 +120,6 @@ const Upload = () => {
 
   const findSliderOptionLayout = (layout, option) => {
     const { x, y, width, height } = layout;
-    console.log({ x, y, width, height });
     setSliderOptions((prev) => ({
       ...prev,
       [option]: { x, y, width, height, middle: x + width / 2 },
@@ -156,7 +136,6 @@ const Upload = () => {
         sliderX.value = slideTouch - sliderWidth.value / 2;
       }
     } else {
-      console.log('ELSE');
     }
   }, [slideTouch]);
 
@@ -254,9 +233,6 @@ const Upload = () => {
     { label: 'Northwest', value: 'NW' },
   ];
 
-  // useEffect(() => {
-  //   setManualDate(new Date())
-  // }, [])
 
   const [dir, setDir] = useState('');
   const [subscription, setSubscription] = useState(null);
@@ -346,7 +322,6 @@ const Upload = () => {
 
   const __startCamera = async () => {
     const { status } = await Camera.requestCameraPermissionsAsync();
-    console.log(status);
     if (status === 'granted') {
       setStartCamera(true);
     } else {
@@ -381,8 +356,6 @@ const Upload = () => {
     NW: { progress: 0, image: '' },
   });
   const [files, setFiles] = useState([]);
-  const [create, setCreate] = useState(0);
-  const [parse, setParse] = useState(true);
   const [manualStationObj, setManualStationObj] = useState({});
   const [manualImageObj, setManualImageObj] = useState({
     type: 'Feature',
@@ -423,7 +396,6 @@ const Upload = () => {
   };
 
   const getDroneDirection = (getBearing) => {
-    console.log(getBearing);
     if (getBearing <= 22.5 && getBearing >= -22.5) {
       return 'N';
     } else if (getBearing <= 112.5 && getBearing >= 67.5) {
@@ -468,13 +440,6 @@ const Upload = () => {
     }
   };
 
-  const toBase64 = (file) =>
-    new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = (error) => reject(error);
-    });
   const AsyncAlert = async () =>
     new Promise((resolve) => {
       Alert.alert(
@@ -502,8 +467,6 @@ const Upload = () => {
 
   const findDirection = async (file, stationObject, centroidFeature, isDrone = true) => {
     try {
-      //getting the center point of all coordinates
-      //getting direction between center and first image
       const coordinates = file.exif;
       const longRef = coordinates.GPSLongitudeRef === 'W' ? -1 : 1;
       const latRef = coordinates.GPSLatitudeRef === 'S' ? -1 : 1;
@@ -523,8 +486,6 @@ const Upload = () => {
         const day = dateA.substring(8, 10);
         return `${year}-${month}-${day}`;
       };
-
-      // const datURL = await toBase64(file)
       const dir = isDrone ? getDroneDirection(Number(getBearing)) : getPhoneDirection(coordinates.GPSImgDirection);
       const date = getCreatedTime();
       const tempObject = {
@@ -542,7 +503,6 @@ const Upload = () => {
       if (!stationObject[date]) {
         stationObject[date] = {};
       }
-      console.log(dir);
 
       setProgress((prev) => ({
         ...prev,
@@ -552,26 +512,8 @@ const Upload = () => {
         },
       }));
 
-      // if (FileReader && file) {
-      //   var fr = new FileReader();
-      //   fr.onload = function () {
-      //     setProgress(prev => ({
-      //       ...prev,
-      //       [dir]: {
-      //         ...prev[dir],
-      //         image: fr.result
-      //       }
-      //     }))
-      //   }
-      //   fr.readAsDataURL(file);
-      // }
 
       stationObject[date][dir] = tempObject;
-      // check for duplicates in directions inside the results array
-      // resultsArray.sort(function (a, b) {
-      //   return a.createdAt - b.createdAt;
-      // });
-      // console.log(resultsArray);
     } catch (error) {}
   };
 
@@ -579,14 +521,10 @@ const Upload = () => {
     try {
       const longRef = file.exif.GPSLongitudeRef === 'W' ? -1 : 1;
       const latRef = file.exif.GPSLatitudeRef === 'S' ? -1 : 1;
-      // file.exif.GPSLongitude = file.exif.GPSLongitude * longRef
-      // file.exif.GPSLatitude = file.exif.GPSLatitude * latRef
       imagesObject.geometry.coordinates[0] += (file.exif.GPSLongitude * longRef) / 8;
       imagesObject.geometry.coordinates[1] += (file.exif.GPSLatitude * latRef) / 8;
-      console.log(imagesObject.geometry.coordinates)
     } catch (err) {
       console.log(err);
-      setParse(false);
     }
   };
 
@@ -604,9 +542,7 @@ const Upload = () => {
       isDrone = answer;
       if (!isDrone) return
     }
-    console.log(result.assets[0].exif)
     setFiles(result.assets);
-    console.log(result.assets.length);
     for (const file of result.assets) {
       await parseImage(file, imageObjectRef.current);
     }
@@ -615,11 +551,6 @@ const Upload = () => {
     }
   };
 
-  const fetchImageFromUri = async (uri) => {
-    const response = await fetch(uri);
-    const blob = await response.blob();
-    return blob;
-  };
 
   const handleImages = async (e) => {
     setUploadState('');
@@ -627,7 +558,6 @@ const Upload = () => {
     setBuffering(true);
     if (files.length <= 0 || files === undefined) return;
     const imageArray = [];
-    const newStationID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
     const imageObject = imageObjectRef.current;
     const stationObject = stationObjectRef.current;
     if (!isConnected) {
@@ -656,11 +586,9 @@ const Upload = () => {
         setBufferProgress((prev) => prev + .125);
       }
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
-      console.log(curData)
       let curImages = curData.stations[projectID].images || images
       const curStations = curData.stations[projectID].projObj || stationData
       const curStation = curStations.find((station) => station.stationID === uploadProjectID);
-      console.log(curStation)
       curImages = [...curImages, ...imageArray]
       !curStation.stationData && (curStation.stationData = {});
       curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]]
@@ -672,9 +600,7 @@ const Upload = () => {
       setStationData(newStations)
       setImages(curImages)
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-      console.log(JSON.parse(await AsyncStorage.getItem('offlineData')))
       setNewStationName('');
-      setCreate(0);
       setBuffering(false);
       setShowBufferProgress(false);
       setBufferProgress(0);
@@ -682,20 +608,6 @@ const Upload = () => {
       setOmnibarSelectionState('gallery');
       return
     }
-    // setStationData(prev => ({
-    //   ...prev,
-    //   [stationID]: {
-    //     ...prev[stationID],
-    //     [(stationObject)]: stationObject
-    //   }
-    // }))
-    const newStationData = {
-      ...stationData,
-      [uploadProjectID]: {
-        ...stationObject,
-        ...stationData[uploadProjectID],
-      },
-    };
     for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
       let localUri = progress[dir].image;
       let filename = localUri.split('/').pop();
@@ -743,8 +655,6 @@ const Upload = () => {
         images: imageArray,
       }),
     });
-    const dataJson = await data.json();
-    console.log("COORDS", imageObject.geometry.coordinates);
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
       method: 'POST',
       headers: {
@@ -758,7 +668,6 @@ const Upload = () => {
     });
     await getStations(false, uploadProjectID);
     setNewStationName('');
-    setCreate(0);
     setBuffering(false);
     setShowBufferProgress(false);
     setBufferProgress(0);
@@ -801,14 +710,6 @@ const Upload = () => {
       },
     }));
 
-    // console.log(JSON.stringify(manualDate).substring(1,11))
-    // const getCreatedTime = async () => {
-    //   const dateA = file.exif.DateTimeOriginal
-    //   const year = dateA.substring(0, 4);
-    //   const month = dateA.substring(5, 7);
-    //   const day = dateA.substring(8, 10);
-    //   return `${year}-${month}-${day}`;
-    // };
     const dateA = new Date();
     const year = dateA.getFullYear();
     const month = dateA.getMonth();
@@ -818,7 +719,6 @@ const Upload = () => {
         JSON.stringify(manualDate).substring(1, 11)
       : `${year}-${month + 1 < 10 ? 0 : ''}${month + 1}-${day < 10 ? 0 : ''}${day}`;
 
-    console.log(imageObject.geometry.coordinates);
     const tempObject = {
       fileData: file,
       createdAt: date,
@@ -839,16 +739,8 @@ const Upload = () => {
     setShowBufferProgress(true)
     setBuffering(true);
     const imageArray = [];
-    const newStationID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
     const stationObject = manualStationObj;
     const imageObject = manualImageObj;
-    // setStationData(prev => ({
-    //   ...prev,
-    //   [stationID]: {
-    //     ...prev[stationID],
-    //     [(stationObject)]: stationObject
-    //   }
-    // }))
     if (!isConnected) {
       setPopupMsgState({ message: 'Changes saved locally', success: true });
       setClearPopupState(true);
@@ -875,11 +767,9 @@ const Upload = () => {
         setBufferProgress((prev) => prev + .125);
       }
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
-      console.log(curData)
       let curImages = curData.stations[projectID].images || images
       const curStations = curData.stations[projectID].projObj || stationData
       const curStation = curStations.find((station) => station.stationID === uploadProjectID);
-      console.log(curStation)
       curImages = [...curImages, ...imageArray]
       !curStation.stationData && (curStation.stationData = {});
       curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]]
@@ -891,9 +781,7 @@ const Upload = () => {
       setStationData(newStations)
       setImages(curImages)
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-      console.log(JSON.parse(await AsyncStorage.getItem('offlineData')))
       setNewStationName('');
-      setCreate(0);
       setBuffering(false);
       setShowBufferProgress(false);
       setBufferProgress(0);
@@ -901,7 +789,6 @@ const Upload = () => {
       setOmnibarSelectionState('gallery');
       return
     }
-    let bufferProgress = 0;
     for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
       let formData = new FormData();
       let localUri = progress[dir].image;
@@ -934,13 +821,6 @@ const Upload = () => {
         image: imageLink,
       });
       setBufferProgress((prev) => prev + .125);
-      const newStationData = [
-        ...stationData,
-        {
-          ...stationObject,
-          ...stationData[stationID],
-        },
-      ];
     }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
       method: 'PUT',
@@ -956,7 +836,6 @@ const Upload = () => {
       }),
     });
     if (uploadState === 'camera') {
-      console.log("COORDS", imageObject.geometry.coordinates);
       await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
         method: 'POST',
         headers: {
@@ -996,10 +875,6 @@ const Upload = () => {
     setShowDatePicker(false);
   };
 
-  const onDateSelect = (event, selectedDate) => {
-    const currentDate = selectedDate;
-    setManualDate(currentDate);
-  };
 
   const handleCreateStation = async () => {
     if (!isConnected) {
@@ -1019,7 +894,6 @@ const Upload = () => {
         uploadProjectID: projectID,
         station: newStation
       }
-      console.log("STATION", newStation)
       const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
       actionArray.push(action);
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
@@ -1092,13 +966,6 @@ const Upload = () => {
                   </Text>
                 </View>
               }
-              {/* <input
-                  onChange={(e) => handleImages(e)}
-                  type="file"
-                  ref={autoUploadInput}
-                  style={{ display: 'none' }}
-                  multiple
-              /> */}
               <View
                 style={{
                   ...gridArea(360, 9, [330, 3, 390, 6]),
@@ -1120,7 +987,6 @@ const Upload = () => {
           </Text>
           <ScrollView>
             <Pressable>
-              {/* <Text>{JSON.stringify(Object.values(progress).length)}</Text> */}
               {dirs.map(({ label, value }) => {
                 if (!progress[value].image.length) return;
                 return (
@@ -1135,8 +1001,6 @@ const Upload = () => {
               })}
             </Pressable>
           </ScrollView>
-          {/* {files.length === 8 ? <Button onPress={() => setClearing(true)} title="Clear" /> : null}
-          {files.length === 8 ? <Button onPress={() => handleImages()} title="Upload" /> : null} */}
         </View>
       }
       {files.length === 8 ?
@@ -1195,11 +1059,8 @@ const Upload = () => {
             <EcoManualDateEdit />
           </View>
         </TouchableOpacity>
-        {/* <Button title="set date" onPress={() => setShowDatePicker(true)} /> */}
         <ScrollView>
           <Pressable>
-            {/* {files.length ? <Button disabled={files.length !== 8} onPress={() => handleManualUpload()} title="Upload" /> : null}
-              {files.length ? <Button onPress={() => setClearing(true)} title="Clear" /> : null} */}
             {dirs.map(({ label, value }, idx) => {
               return (
                 <View key={idx}>
@@ -1224,7 +1085,6 @@ const Upload = () => {
                             Replace
                           </Text>
                         </TouchableOpacity>
-                        {/* <Button title="Replace" onPress={() => parseManualPic(value)} /> */}
                       </View>
                     </View>
                   : <TouchableOpacity onPress={() => parseManualPic(value)}>
@@ -1319,8 +1179,6 @@ const Upload = () => {
               todayBackgroundColor='#1e1e1e'
               todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
             />
-            {/* <Button title="Cancel"  onPress={() => {setManualDate(""); setShowDatePicker(false)}}/>
-            <Button title="Confirm" onPress={() => confirmManulaDate()} /> */}
             <View
               style={{
                 flexDirection: 'row',
@@ -1420,7 +1278,6 @@ const Upload = () => {
           {uploadProjectID.length ?
             <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
               <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-                {/* <View> */}
                 <View
                   style={{
                     flexDirection: 'row',
@@ -1609,20 +1466,6 @@ const Upload = () => {
                           <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Restart</Text>
                         </TouchableOpacity>
                       </View>
-                      {/* <Button
-                        title='Cancel'
-                        onPress={() => {
-                          setClearing(false);
-                          setClearing(false);
-                        }}
-                      />
-                      <Button
-                        title='Delete'
-                        onPress={() => {
-                          clearPhotos();
-                          setClearing(false);
-                        }}
-                      /> */}
                     </View>
                   </View>
                 </View>
@@ -1686,26 +1529,11 @@ const Upload = () => {
                           <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Clear All</Text>
                         </TouchableOpacity>
                       </View>
-                      {/* <Button
-                        title='Cancel'
-                        onPress={() => {
-                          setClearing(false);
-                          setClearing(false);
-                        }}
-                      />
-                      <Button
-                        title='Delete'
-                        onPress={() => {
-                          clearPhotos();
-                          setClearing(false);
-                        }}
-                      /> */}
                     </View>
                   </View>
                 </View>
               : <>{changing ? null : renderPage()}</>}
 
-              {/* {renderPage()} */}
             </View>
           : <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
               <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
@@ -1732,9 +1560,6 @@ const Upload = () => {
                 <View style={{ height: 505 }}>
                   <ScrollView>
                     {stationData.filter(i => !i.archived || i.archived === undefined).map((station, idx) => {
-                      // return <View style={{height: 51, backgroundColor: '#5A5A5A', borderRadius: 9, marginBottom: 16}}>
-                      //   <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} />
-                      // </View>
                       return (
                         <TouchableOpacity
                           key={idx}
@@ -1755,7 +1580,6 @@ const Upload = () => {
                               marginBottom: 16,
                             }}
                           >
-                            {/* <Button key={idx} onPress={() => setUploadProjectID(station.stationID)} title={station.stationName} /> */}
                             <Text
                               numberOfLines={1}
                               style={{
