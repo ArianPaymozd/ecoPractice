@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { Dimensions, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
+import React, {  useEffect } from 'react';
+import { View } from 'react-native';
 import MainNav from './MainNav';
 import { useGlobalState } from './Context';
 import Upload from './Upload';
@@ -37,7 +37,6 @@ function App() {
     const projObj = await updateStations(projectID, true)
     if (stationID.length > 0) {
       const cur = projObj.filter((station) => station.stationID === stationID)[0];
-      // console.log("STATION LOG", cur.stationData["2023-12-06"].N);
       setCurStation(cur);
       setDate1(Object.keys(cur.stationData)[0]);
     }
@@ -59,8 +58,6 @@ function App() {
   };
   return (
     <>
-      {/* {page === 0 ? <LoadingPage /> : <Project />} */}
-      {/* <div id="export"></div> */}
     <RefreshContainer onRefresh={handleRefresh}>
       <View style={{ width: deviceWidth, height: deviceHeight }}>
         {render()}

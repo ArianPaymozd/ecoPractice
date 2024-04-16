@@ -1,23 +1,37 @@
 import { gridArea } from '../../layoutHelpers';
-// import PropagateLoader from 'react-spinners/PropagateLoader';
-import { useSpring, animated } from '@react-spring/native';
 import * as Linking from 'expo-linking';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useGlobalState } from '../Context';
 import EAAnimation from '../animations/EAAnimation';
-import StripeStatusPage from './StripeStatusPage';
 import { checkOrg, checkToken } from '../helpers/fetchHelpers';
 import { useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useUniversalState } from '../../Context';
-import * as Device from 'expo-device';
 
 const LoadingScreen = (props) => {
-  const { setPageState, setOrgCode, setOrgs, accountDisabled, setHasRequest, setAccountDisabled, orgCode } = useGlobalState();
-  const { setShowJoinOrg, setInviteOrgCode, setInviteOrgName, setUserEmail, userEmail, setFirstName, setLastName, setAuthState, setProfilePicture, setLogo, isConnected, orgs } =
-    useUniversalState();
+  const { 
+    setPageState, 
+    setHasRequest, 
+  } = useGlobalState();
+  const { 
+    orgCode,
+    setOrgCode, 
+    setOrgs,
+    setShowJoinOrg, 
+    setInviteOrgCode, 
+    setInviteOrgName, 
+    setUserEmail, 
+    userEmail, 
+    setFirstName, 
+    setLastName, 
+    setAuthState, 
+    setProfilePicture, 
+    setLogo, 
+    isConnected, 
+    orgs 
+  } = useUniversalState();
 
   const getToken = async () => {
     const tokenString = await AsyncStorage.getItem('token');
@@ -25,8 +39,6 @@ const LoadingScreen = (props) => {
     return userToken;
   };
   const handleLoad = async () => {
-    console.log(Device.deviceType);
-    // await AsyncStorage.clear()
     AsyncStorage.getAllKeys((err, keys) => {
       AsyncStorage.multiGet(keys, (error, stores) => {
         stores.map((result, i, store) => {
@@ -35,16 +47,12 @@ const LoadingScreen = (props) => {
       });
     });
     const token = await getToken();
-    console.log(token)
     const matchToken = await checkToken(token);
-    console.log(matchToken);
     if (!matchToken.auth) {
       await AsyncStorage.removeItem('token');
       setTimeout(() => {
-        //      props.fadeLoadingDiv();
         setTimeout(() => {
           setPageState(1);
-          //      props.setLoadingState(false);
         }, 400);
       }, 2000);
     } else {
@@ -52,12 +60,8 @@ const LoadingScreen = (props) => {
         if (matchToken.user.profilePicture) setProfilePicture(matchToken.user.profilePicture);
 
         async function handleDeepLink(event, orgs) {
-          let { path, queryParams } = Linking.parse(event.url);
-          // path: the path of the url
-          // queryParams: an object containing the query parameters
-          console.log(`Linked to app with path: ${path} and data: ${JSON.stringify(queryParams)}`);
+          let { queryParams } = Linking.parse(event.url);
           const { o, oN, u } = queryParams
-          console.log(o, oN, u, userEmail)
           if (u !== userEmail || orgs.some(org => org.orgCode === o)) return;
           setInviteOrgName(oN)
           setInviteOrgCode(o)
@@ -68,7 +72,6 @@ const LoadingScreen = (props) => {
         setUserEmail(matchToken.userEmail);
         setFirstName(matchToken.user.firstName);
         setLastName(matchToken.user.lastName);
-        // await AsyncStorage.setItem('role', JSON.stringify(matchToken.role))
         const { hasOrg, hasRequest, orgs } = await checkOrg(
           setLogo,
           matchToken.userEmail.toLowerCase(),

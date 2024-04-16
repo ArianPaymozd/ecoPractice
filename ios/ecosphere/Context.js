@@ -1,5 +1,5 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
-import { checkOrg, getAAs, getDocs, getFolders, getStations } from './helpers/fetchHelpers';
+import React, { useContext, useEffect, useState } from 'react';
+import { checkOrg, getAAs, getDocs, getFolders } from './helpers/fetchHelpers';
 import { Dimensions } from 'react-native';
 import { useUniversalState } from '../Context';
 
@@ -10,7 +10,20 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
-  const { setProjectName, projectID, orgJoined, setOrgJoined, setLogo, userEmail, orgCode, orgName, orgTier, orgs, setOrgs, setOrgTier, setOrgName, setOrgCode, projects, setProjects, updateStations, filtered, setFiltered, isConnected } = useUniversalState();
+  const { 
+    setProjectName, 
+    projectID, 
+    orgJoined, 
+    setOrgJoined, 
+    setLogo, 
+    userEmail, 
+    orgCode, 
+    orgs, 
+    setOrgs, 
+    setOrgCode, 
+    projects, 
+    updateStations, 
+  } = useUniversalState();
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -26,8 +39,6 @@ export function ContextProvider({ children }) {
   const [projectDocs, setProjectDocs] = useState([]);
   const [filteredDocs, setFilteredDocs] = useState([]);
   const [selectedApp, setSelectedApp] = useState('');
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
   const [showAddAssetState, setShowAddAssetState] = useState('');
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [modalProjectID, setModalProjectID] = useState('');
@@ -111,19 +122,11 @@ export function ContextProvider({ children }) {
         password,
         confirmPassword,
         pageState,
-        projects,
-        filtered,
         showCreatePage,
         projectAAs,
         projectStations,
         projectDocs,
         selectedApp,
-        orgCode,
-        orgName,
-        orgTier,
-        orgs,
-        firstName,
-        lastName,
         filteredAAs,
         filteredStations,
         filteredDocs,
@@ -159,19 +162,11 @@ export function ContextProvider({ children }) {
         setFilteredDocs,
         setFilteredAAs,
         setFilteredStations,
-        setFirstName,
-        setLastName,
-        setOrgs,
-        setOrgTier,
-        setOrgName,
-        setOrgCode,
         setSelectedApp,
         setProjectAAs,
         setProjectStations,
         setProjectDocs,
         setShowCreatePage,
-        setFiltered,
-        setProjects,
         setAuthState,
         setConfirmPassword,
         setPassword,

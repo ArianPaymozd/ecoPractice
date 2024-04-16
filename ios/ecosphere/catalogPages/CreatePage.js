@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  Button,
   Dimensions,
   Text,
   TextInput,
@@ -11,9 +10,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  Alert,
 } from 'react-native';
-import DropDownPicker from 'react-native-dropdown-picker';
 import EcoSnapDropDownArrow from '../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 
 import AddProjAssets from '../components/AddProjAssets';
@@ -23,7 +20,7 @@ import Fuse from 'fuse.js';
 
 import { handleCreateProject } from '../helpers/catalogHelpers';
 import { gridArea } from '../../layoutHelpers';
-import { createFolder, getAAs, getStations } from '../helpers/fetchHelpers';
+import { createFolder, getStations } from '../helpers/fetchHelpers';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import { useGlobalState } from '../Context';
@@ -48,29 +45,37 @@ import SlideUp from '../../SlideUp';
 
 const CreatePage = () => {
   const {
-    setProjects,
-    setFiltered,
-    showCreatePage,
     setShowCreatePage,
-    orgCode,
     setShowAddAssetState,
     showAddAssetState,
     selectedApp,
-    filtered,
     getOrgFolders,
-    projects,
     populateCreatePage,
     setPopulateCreatePage,
     folders,
     filteredAAs,
-    filteredStations,
     listView,
     setListView,
     setShowMainNav,
-    orgs
   } = useGlobalState();
 
-  const { projectID, setProjectID, setBuffering, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth, userEmail, isConnected } = useUniversalState();
+  const { 
+    orgs,
+    projects,
+    filtered,
+    orgCode,
+    setProjects,
+    setFiltered,
+    projectID, 
+    setProjectID, 
+    setBuffering, 
+    setPopupMsgState, 
+    setClearPopupState, 
+    getResponsiveHeight, 
+    getResponsiveWidth, 
+    userEmail, 
+    isConnected 
+  } = useUniversalState();
 
 
 const styles = StyleSheet.create({
@@ -249,8 +254,6 @@ const styles = StyleSheet.create({
   const [creatingFolder, setCreatingFolder] = useState(false);
   const [folderError, setFolderError] = useState('');
   const [projectSearch, setProjectSearch] = useState('');
-  const [AAs, setAAs] = useState([]);
-  const [openFolderDropdown, setOpenFolderDropdown] = useState(false);
   const [selectedFolder, setSelectedFolder] = useState('');
   const [sortedProjects, setSortedProjects] = useState([]);
   const [renderedProjects, setRenderedProjects] = useState([]);
@@ -259,19 +262,6 @@ const styles = StyleSheet.create({
   const [searchFocusState, setSearchFocusState] = useState(true);
   const [searching, setSearching] = useState(false);
   const fuseOptions = {
-    // isCaseSensitive: false,
-    // includeScore: false,
-    // shouldSort: true,
-    // includeMatches: false,
-    // findAllMatches: false,
-    // minMatchCharLength: 1,
-    // location: 0,
-    // threshold: 0.6,
-    // distance: 100,
-    // useExtendedSearch: false,
-    // ignoreLocation: false,
-    // ignoreFieldNorm: false,
-    // fieldNormWeight: 1,
     keys: ['projectName', 'aaName', 'stationName'],
   };
 
@@ -316,10 +306,6 @@ const styles = StyleSheet.create({
   const deviceHeight = Dimensions.get('window').height;
   const deviceWidth = Dimensions.get('window').width;
 
-  const getProjectAAs = async (projectID) => {
-    const aas = await getAAs(projectID);
-    setAAs(aas.length ? aas[0].projObj : []);
-  };
 
   const getProjectStations = async (projectID) => {
     if (isConnected) {
@@ -335,10 +321,8 @@ const styles = StyleSheet.create({
   const handleSelectedProject = async (projectID) => {
     setBuffering(true);
     setSelectedProjectID(projectID);
-    // await getProjectAAs(projectID);
     await getProjectStations(projectID);
     setBuffering(false);
-    // await getProjectDocs(projectID)
   };
 
   const handleProjectCreation = async () => {
@@ -387,7 +371,6 @@ const styles = StyleSheet.create({
           action: "create-project",
           project: newProject
         }
-        console.log("PROJECT", newProject)
         const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
         actionArray.push(action);
         const curData = JSON.parse(await AsyncStorage.getItem('offlineData'))
@@ -573,7 +556,6 @@ const styles = StyleSheet.create({
           <TouchableOpacity
             onPress={() => {
               handleSelectedProject(project.projectID);
-              console.log('SADASDADAD');
             }}
             key={project.projectID}
             style={{
@@ -711,7 +693,6 @@ const styles = StyleSheet.create({
                     </View>
                   </View>
                 </TouchableOpacity>
-                {/* <Button title="New Folder" onPress={() => setCreatingFolder(true)} /> */}
                 <TouchableOpacity disabled={!isConnected} onPress={() => setCreatingFolder(true)}>
                   <View style={{ height: getResponsiveHeight(37), flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(12) }}>
                     <View style={{ width: getResponsiveWidth(52), alignItems: 'center' }}>
@@ -726,7 +707,6 @@ const styles = StyleSheet.create({
                     </View>
                   </View>
                 </TouchableOpacity>
-                {/* <Button title="New Project" onPress={() => setShowAddAssetState("ecosphere")} /> */}
                 <TouchableOpacity onPress={() => setShowAddAssetState('ecosphere')}>
                   <View style={{ height: getResponsiveHeight(52), flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(19) }}>
                     <View style={{}}>
@@ -739,9 +719,7 @@ const styles = StyleSheet.create({
                     </View>
                   </View>
                 </TouchableOpacity>
-                {/* <Button title="Close" onPress={() => setShowCreatePage(false)} /> */}
                 <TouchableOpacity onPress={() => closePage()}>
-                  {/* <Text style={{color: "white", fontSize: 20, height: 54}}>x</Text> */}
                   <View style={{ height: getResponsiveHeight(58), flexDirection: 'row', justifyContent: 'center' }}>
                     <View style={{ width: getResponsiveWidth(58), height: '100%', ...styles.closeCreatePageBtn }}>
                       <EcoCloseX />
@@ -921,20 +899,6 @@ const styles = StyleSheet.create({
                     </Text>
                     <EcoDropDownArrow style={{ marginRight: getResponsiveWidth(16) }} />
                   </TouchableOpacity>
-                  {/* <DropDownPicker
-                  style={{ ...styles.inputBox, ...styles.inputText }}
-                  placeholder='Select a folder'
-                  textStyle={{ ...styles.dropdownFont }}
-                  open={openFolderDropdown}
-                  value={selectedFolder}
-                  items={folders.map((folder) => {
-                    return { label: folder, value: folder, containerStyle: { ...styles.dropdownExpanded } };
-                  })}
-                  setOpen={setOpenFolderDropdown}
-                  // setValue={setSortState}
-                  onSelectItem={(item) => setSelectedFolder(item.value)}
-                  theme='DARK'
-                /> */}
                 </View>
               </View>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}>

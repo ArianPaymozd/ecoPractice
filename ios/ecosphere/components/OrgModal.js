@@ -1,5 +1,4 @@
 import {
-    Button,
     ScrollView,
     Text,
     TextInput,
@@ -10,33 +9,16 @@ import {
     Platform,
     KeyboardAvoidingView,
   } from 'react-native';
-  import { handleDeleteAA, handleDeleteProject, handleDeleteStation } from '../helpers/projectHandlers';
   import { useGlobalState } from '../Context';
-  import { fillProjects } from '../helpers/catalogHelpers';
   import {
-      checkOrg,
-    editAA,
-    editProject,
-    favoriteAA,
-    favoriteProject,
-    favoriteStation,
-    moveProject,
+    checkOrg,
   } from '../helpers/fetchHelpers';
   import { gridArea } from '../../layoutHelpers';
   import { useEffect, useState } from 'react';
   import { useUniversalState } from '../../Context';
   import Fuse from 'fuse.js';
   
-  import EcoCloseX from '../assets/icons/EcoCloseX.svg';
-  import EcoStarOpen from '../assets/icons/EcoStarOpen.svg';
-  import EcoUserProfileEdit from '../assets/icons/EcoUserProfileEdit.svg';
-  import EcoMove from '../assets/icons/EcoMove.svg';
-  import EcoTrashcan from '../assets/icons/EcoTrashcan.svg';
-  import EcoFilledStar from '../assets/icons/EcoFilledStar.svg';
-  import Picker from '../../Picker';
   import EcoInvite from '../assets/icons/EcoInvite.svg';
-  import EcoRequestTransfer from '../assets/icons/EcoRequestTransfer.svg';
-  import EcoTransferOwnership from '../assets/icons/EcoTransferOwnership.svg';
   import EcoLeaveOrg from '../assets/icons/EcoLeaveOrg.svg';
   import EcoMembersList from '../assets/icons/EcoMembersList.svg';
   import EcoError from '../assets/icons/EcoError.svg';
@@ -49,38 +31,30 @@ import {
   import EcoBlueCheck from '../../assets/EcoBlueCheck.svg';
   import Config from '../../Config';
   import AsyncStorage from '@react-native-async-storage/async-storage';
-  import center from '@turf/center';
 import SlideUp from '../../SlideUp';
   
-  const OrgModal = ({ toggler, app = "ecosphere" }) => {
+  const OrgModal = ({ toggler }) => {
     const {
       getOrgFolders,
-      filteredAAs,
-      filteredStations,
-      setFiltered,
+      setShowMainNav,
+      setHasRequest
+    } = useGlobalState();
+  
+    const { 
       orgCode,
-      projectAAs,
-      projectStations,
-      setProjects,
-      getProjectAAs,
-      getProjectStations,
       setOrgCode,
       setOrgs,
       orgs,
       deviceHeight,
       deviceWidth,
-      projects,
-      modalProjectID,
-      setModalProjectID,
-      isModalVisible,
-      setIsModalVisible,
-      folders,
-      setShowMainNav,
-      setHasRequest
-    } = useGlobalState();
-  
-    const { setProjectID, setLogo, projectID, userEmail, setPopupMsgState, setClearPopupState, getResponsiveHeight, getResponsiveWidth, isConnected } = useUniversalState();
-    const [selected, setSelected] = useState(null);
+      setLogo, 
+      userEmail, 
+      setPopupMsgState, 
+      setClearPopupState, 
+      getResponsiveHeight, 
+      getResponsiveWidth, 
+    } = useUniversalState();
+
     const [leaving, setLeaving] = useState(false);
     const [inviting, setInviting] = useState(false);
     const [transfering, setTransfering] = useState(false);
@@ -89,7 +63,6 @@ import SlideUp from '../../SlideUp';
     const [deleting, setDeleting] = useState(false);
     const [showMemberControl, setShowMemberControl] = useState(false);
     const [showRoleControl, setShowRoleControl] = useState(false);
-    const [newName, setNewName] = useState('');
     const [inviteRecipient, setInviteRecipient] = useState('');
     const [orgInviteErrMsg, setOrgInviteErrMsg] = useState('');
     const [searchFocusState, setSearchFocusState] = useState(false);
@@ -99,19 +72,6 @@ import SlideUp from '../../SlideUp';
     const [userSearch, setUserSearch] = useState('');
     const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
     const fuseOptions = {
-      // isCaseSensitive: false,
-      // includeScore: false,
-      // shouldSort: true,
-      // includeMatches: false,
-      // findAllMatches: false,
-      // minMatchCharLength: 1,
-      // location: 0,
-      // threshold: 0.6,
-      // distance: 100,
-      // useExtendedSearch: false,
-      // ignoreLocation: false,
-      // ignoreFieldNorm: false,
-      // fieldNormWeight: 1,
       keys: ['email', 'name'],
     };
   
@@ -347,7 +307,6 @@ const styles = StyleSheet.create({
       setUsers(userList)
       fuseProject.setCollection(userList)
       setFilteredUsers(userList)
-      console.log(userList)
     }
 
     const updateSelectedMember = () => {
@@ -363,17 +322,6 @@ const styles = StyleSheet.create({
       setMemberNames()
       updateSelectedMember()
     }, [orgCode, JSON.stringify(orgs)]);
-  
-    const handleCloseModal = () => {
-      setIsModalVisible(false);
-      setModalProjectID('');
-      setShowMainNav(true);
-      setSelected(null);
-      setDeleting(false);
-      setEditing(false);
-      setMoving(false);
-      setNewName('');
-    };
 
 
   const handleInvite = async () => {
@@ -481,177 +429,9 @@ const styles = StyleSheet.create({
         role: role,
       }),
     });
-    console.log("ASDJKASJDKAJSDKASKD")
     await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
   };
   
-    const handleSelectedProject = async (modalProjectID) => {
-      setProjectID(modalProjectID);
-      // await getProjectAAs(modalProjectID);
-      await getProjectStations(modalProjectID);
-      // await getProjectDocs(projectID)
-      handleCloseModal();
-    };
-  
-    const handleMove = async (folder) => {
-      await moveProject(modalProjectID, folder);
-      await fillProjects(
-        isConnected,
-        setLogo,
-        setProjects,
-        setFiltered,
-        setProjectID,
-        orgCode,
-        handleSelectedProject,
-        userEmail,
-        setOrgCode,
-        setOrgs,
-        orgs,
-        false
-      );
-      handleCloseModal();
-      setPopupMsgState({ message: `Success: Moved to ${folder}`, success: true });
-      setClearPopupState(true);
-    };
-  
-    const handleFavoriteProject = async () => {
-      const status = selected.favorite === undefined ? true : !selected.favorite;
-      switch (app) {
-        case 'ecosphere':
-          await favoriteProject(modalProjectID, status);
-          await fillProjects(
-            isConnected,
-            setLogo,
-            setProjects,
-            setFiltered,
-            setProjectID,
-            orgCode,
-            handleSelectedProject,
-            userEmail,
-            setOrgCode,
-            setOrgs,
-            orgs,
-            false
-          );
-          break;
-        case 'ecoscan':
-          await favoriteAA(modalProjectID, status);
-          await getProjectAAs(projectID);
-          break;
-        case 'ecosnap':
-          await favoriteStation(modalProjectID, status);
-          await getProjectStations(projectID)
-          break;
-      }
-    };
-  
-    const handleSubmit = async () => {
-      switch (app) {
-        case 'ecosphere':
-          newProj = projects.filter((proj) => proj.projectID === modalProjectID)[0];
-          newProj.projectName = newName;
-          await editProject(modalProjectID, newProj, setPopupMsgState, setClearPopupState);
-          await fillProjects(
-            isConnected,
-            setLogo,
-            setProjects,
-            setFiltered,
-            setProjectID,
-            orgCode,
-            handleSelectedProject,
-            userEmail,
-            setOrgCode,
-            setOrgs,
-            orgs,
-            false
-          );
-          break;
-        case 'ecoscan':
-          await editAA(modalProjectID, newName);
-          await getProjectAAs(projectID);
-          break;
-        case 'ecosnap':
-          await editStation(modalProjectID, newName, setPopupMsgState, setClearPopupState);
-          await getProjectStations(projectID);
-          break;
-      }
-    };
-  
-    const handleDelete = async () => {
-      let idx = 0;
-      setDeleting(false);
-      switch (app) {
-        case 'ecosphere':
-          await handleDeleteProject(
-            modalProjectID,
-            projectAAs,
-            projectStations,
-            setProjects,
-            setFiltered,
-            orgCode,
-            handleSelectedProject
-          );
-          setPopupMsgState({ message: `Success: Project Deleted`, success: true });
-          setClearPopupState(true);
-          break;
-        case 'ecoscan':
-          let index = 0;
-          filteredAAs.forEach((proj, i) => {
-            if (proj.aaID === modalProjectID) index = i;
-          });
-          await handleDeleteAA(index, false, projectAAs, projectID, getProjectAAs);
-          setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
-          setClearPopupState(true);
-          break;
-        case 'ecosnap':
-          let idx = 0;
-          filteredStations.forEach((proj, i) => {
-            if (proj.stationID === modalProjectID) idx = i;
-          });
-          await handleDeleteStation(idx, false, projectStations, projectID, getProjectStations);
-          setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
-          setClearPopupState(true);
-          break;
-      }
-      handleCloseModal();
-    };
-  
-    const getSubtitle = () => {
-      if (app === 'ecosphere') {
-        return selected.projectNumber;
-      } else {
-        return selected.name ? selected.name : projects.filter((proj) => proj.projectID === projectID)[0].projectName;
-      }
-    };
-  
-    const getRows = (height) => {
-      const rowHeight = deviceHeight / 844;
-      return Math.ceil(height / rowHeight);
-    };
-    const ecosphereHeight = deviceHeight * 0.4;
-    const assetsHeight = deviceHeight * 0.32;
-    const renameHeight = deviceHeight * 0.3;
-  
-    const names = {
-      ecosphere: 'Project',
-      ecoscan: 'AA',
-      ecosnap: 'Station',
-    };
-    
-    const returnRoleRow = () => {
-      const org = orgs.filter((org) => org.orgCode === orgCode)[0];
-      console.log(org)
-      if (userEmail === getOrgAtribute('owner')) {
-        return 551
-      }
-      if (getOrgAtribute('role') === 1) {
-        return 551
-      }
-      if (getOrgAtribute('role') === 2) {
-        return 598
-      }
-    }
-
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
     const renderMemberList = () => {
@@ -828,8 +608,6 @@ const styles = StyleSheet.create({
           <View
             style={{
               ...gridArea(844, 9, [0, 0, 844, 9]),
-              // paddingVertical: (24 / 844) * deviceHeight,
-              // paddingHorizontal: (16 / 390) * deviceWidth,
               justifyContent: 'center',
               backgroundColor: 'rgba(0,0,0,0.83)', 
               paddingHorizontal: getResponsiveWidth(16),
@@ -1057,19 +835,6 @@ const styles = StyleSheet.create({
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}>Members List</Text>
                   </Pressable>
-                  {/* {userEmail == getOrgAtribute('owner') && <Pressable
-                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
-                    onPress={() => {
-                      // setTransfering(true);
-                    }}
-                  >
-                    <View style={{ width: 40 }}>
-                      <EcoRequestTransfer />
-                    </View>
-                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: 15 }}>
-                      Request Ownership
-                    </Text>
-                  </Pressable>} */}
                   <Pressable
                     style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28)}}
                     onPress={() => {
@@ -1081,26 +846,6 @@ const styles = StyleSheet.create({
                     </View>
                     <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}>Leave Organization</Text>
                   </Pressable>
-                  {/* <Pressable
-                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center' }}
-                    onPress={() => {
-                      setDeleting(true);
-                    }}
-                  >
-                    <View style={{ width: 40 }}>
-                      <EcoTrashcan stroke={'#CF6679'}/>
-                    </View>
-                    <Text style={{ color: '#CF6679', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}>Delete Organization</Text>
-                  </Pressable> */}
-
-                  {/* <Button title={`Favorite ${names[app]}`} onPress={() => handleFavoriteProject()} /> */}
-                  {/* <Button title={`Rename ${names[app]}`} onPress={() => {setEditing(true); setNewName(projects.filter(proj => proj.projectID === modalProjectID)[0].projectName)}} /> */}
-                  {/* <View className='options-modal-item'>
-                    <View>Delete Project</View>
-                    <View><FaTrashAlt size={20} onClick={() => handleDeleteProject(projectID, projectAAs, projectStations, setProjects, setFiltered, orgCode, handleSelectedProject)}/></View>
-                  </View> */}
-                  {/* {app === "ecosphere" ? <Button title={`Move ${names[app]}`} onPress={() => {setMoving(true)}} /> : null}
-                  <Button title={`Delete ${names[app]}`} onPress={() => {setDeleting(true)}} /> */}
                   <View style={{height: getResponsiveHeight(56)}} />
               </>
               }
@@ -1111,8 +856,6 @@ const styles = StyleSheet.create({
         <View
           style={{
             ...gridArea(844, 9, [0, 1, 844, 8]),
-            // paddingVertical: (24 / 844) * deviceHeight,
-            // paddingHorizontal: (16 / 390) * deviceWidth,
             justifyContent: 'center',
             zIndex: 999999999999999999,
           }}
@@ -1191,8 +934,6 @@ const styles = StyleSheet.create({
         <View
           style={{
             ...gridArea(844, 9, [0, 1, 844, 8]),
-            // paddingVertical: (24 / 844) * deviceHeight,
-            // paddingHorizontal: (16 / 390) * deviceWidth,
             justifyContent: 'center',
           }}
         >
@@ -1280,8 +1021,6 @@ const styles = StyleSheet.create({
                   contents.
                 </Text>
               </View>
-              {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setPassword("")}} />
-                            <Button title="Delete" onPress={() => handleDeleteUser()} /> */}
               <View style={{ marginTop: getResponsiveHeight(32), flexDirection: 'row', justifyContent: 'space-between' }}>
                 <TouchableOpacity
                   style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions }}

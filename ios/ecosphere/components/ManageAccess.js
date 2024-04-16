@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useGlobalState } from "../Context";
 import { gridArea } from "../../layoutHelpers";
 import { useUniversalState } from "../../Context";
-import { Keyboard, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Keyboard, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import EcoBack from "../assets/icons/EcoBack.svg";
 import EcoSearch from "../assets/icons/EcoSearch.svg";
 import EcoManageSettings from "../assets/icons/EcoManageSettings.svg";
@@ -19,7 +19,14 @@ const ManageAccess = ({toggler}) => {
     const [assigned, setAssigned] = useState([]);
     const [unassigned, setUnassigned] = useState([]);
     const {modalProjectID} = useGlobalState()
-    const {orgs, orgCode, getResponsiveHeight, getResponsiveWidth, setProjects, projects} = useUniversalState()
+    const {
+        orgs, 
+        orgCode, 
+        getResponsiveHeight, 
+        getResponsiveWidth, 
+        setProjects, 
+        projects
+    } = useUniversalState()
     const [filtered, setFiltered] = useState([])
     const [searching, setSearching] = useState(false)
     const [search, setSearch] = useState('')
@@ -28,19 +35,6 @@ const ManageAccess = ({toggler}) => {
     const [showMemberControl, setShowMemberControl] = useState(false)
     const [deleting, setDeleting] = useState(false)
     const fuseOptions = {
-      // isCaseSensitive: false,
-      // includeScore: false,
-      // shouldSort: true,
-      // includeMatches: false,
-      // findAllMatches: false,
-      // minMatchCharLength: 1,
-      // location: 0,
-      // threshold: 0.6,
-      // distance: 100,
-      // useExtendedSearch: false,
-      // ignoreLocation: false,
-      // ignoreFieldNorm: false,
-      // fieldNormWeight: 1,
       keys: ['email', 'name'],
     };
   
@@ -118,11 +112,9 @@ const ManageAccess = ({toggler}) => {
         const projectUsers = projects.find(project => project.projectID === modalProjectID).users
         for (const user of users) {
             if (!projectUsers.some(i => i.email === user.email)) {
-                console.log(user)
                 newUnassigned.push(user)
             }
         }
-        console.log(newUnassigned)
         fuseMembers.setCollection(newUnassigned)
         setFiltered(newUnassigned)
         setUnassigned(newUnassigned)

@@ -1,9 +1,8 @@
-import { Image, Pressable, ScrollView, Text, Touchable, TouchableOpacity, View } from 'react-native';
+import {  Pressable, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { gridArea } from '../../layoutHelpers';
 import { useUniversalState } from '../../Context';
 import EcoRightArrow from '../../assets/EcoRightArrow.svg'
 import EcoTrashRed from '../assets/icons/EcoTrashRed.svg'
-import EcoSnapDropDownArrow from '../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useState } from 'react';
 import { useGlobalState } from '../Context';
 import Config from '../../Config';
@@ -23,10 +22,22 @@ const Alerts = () => {
   const [clearing, setClearinng] = useState(false)
   const [withdrawing, setWithdrawing] = useState(false)
   const [denying, setDenying] = useState(false)
-  const [showUserRequests, setShowUserRequests] = useState(true)
-  const {setShowMainNav, setHasRequest} = useGlobalState();
+  const {
+    setShowMainNav, 
+    setHasRequest
+  } = useGlobalState();
   const [requestState, setRequestState] = useState('incoming')
-  const {getResponsiveHeight, getResponsiveWidth, orgs, orgCode, projects, userEmail, logo, setOrgs, setOrgCode, setLogo,  setPopupMsgState, setClearPopupState} = useUniversalState();
+  const {
+    getResponsiveHeight, 
+    getResponsiveWidth, 
+    orgs, 
+    userEmail, 
+    setOrgs, 
+    setOrgCode, 
+    setLogo, 
+    setPopupMsgState, 
+    setClearPopupState
+  } = useUniversalState();
 
   const handleClearAll = async () => {
     try {
@@ -63,8 +74,14 @@ const Alerts = () => {
           }
         }
       }
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
-      setClearinng(false)
+      await checkOrg(setLogo, userEmail, setOrgCode, 
+        setOrgs, 
+        setHasRequest, 
+        false, 
+        rgCode)
+
+        setClearinng
+        (false)
       setShowMainNav(true)
       setPopupMsgState({ message: `All requests cleared`, success: true });
       setClearPopupState(true);
@@ -114,8 +131,14 @@ const Alerts = () => {
         },
         body: JSON.stringify(selectedRequest)
       })
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
-      setShowPreview(false)
+      await checkOrg(setLogo, userEmail, setOrgCode, 
+        setOrgs, 
+        setHasRequest, 
+        false, 
+        rgCode)
+
+        setShowPreview
+        (false)
       setShowMainNav(true)
       setSelectedRequest(null)
       setPopupMsgState({ message: 'Request accepted', success: true });
@@ -136,8 +159,14 @@ const Alerts = () => {
         },
         body: JSON.stringify(selectedRequest)
       })
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
-      setDenying(false)
+      await checkOrg(setLogo, userEmail, setOrgCode, 
+        setOrgs, 
+        setHasRequest, 
+        false, 
+        rgCode)
+
+        setDenying
+        (false)
       setShowPreview(false)
       setShowMainNav(true)
       setSelectedRequest(null)
@@ -160,8 +189,14 @@ const Alerts = () => {
         },
         body: JSON.stringify(selectedRequest)
       })
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode)
-      setWithdrawing(false)
+      await checkOrg(setLogo, userEmail, setOrgCode, 
+        setOrgs, 
+        setHasRequest, 
+        false, 
+        rgCode)
+
+        setWithdrawing
+        (false)
       setShowMainNav(true)
       setSelectedRequest(null)
       setPopupMsgState({ message: 'Request withdrawn', success: true });

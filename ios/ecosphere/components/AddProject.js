@@ -1,9 +1,8 @@
 import React, { useState, useRef } from 'react';
 import { useGlobalState } from '../Context';
 import { BsFillXSquareFill } from 'react-icons/bs';
-import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Button, TextInput, TouchableOpacity, View } from 'react-native';
 import { Svg } from 'react-native-svg';
-// import '../pages/Catalog'
 
 const AddProject = (props) => {
   const { selectedApp } = useGlobalState();
@@ -29,12 +28,6 @@ const AddProject = (props) => {
         </TouchableOpacity>
       </View>
       {newProjectName.length > 0 && (
-        // <View
-        //   className="project-naming-submit"
-        //   onClick={() => createHandler(newProjectNameRef.current)}
-        // >
-        //   <span>Submit</span>
-        // </View>
 
         <Button
           title='Submit'

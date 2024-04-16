@@ -1,13 +1,12 @@
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, Alert, ImageBackground, Image, ScrollView, Pressable, } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, } from 'react-native';
 import { Camera } from 'expo-camera';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import Compass from './Compass';
 import { useUniversalState } from '../Context';
 
 import EcoCameraModeAlbum from './assets/icons/EcoCameraModeAlbum.svg';
-import EcoCameraButton from './assets/icons/EcoCameraButton.svg';
 import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import { gridArea } from '../layoutHelpers';
@@ -19,7 +18,6 @@ export default function GuidedCamera({
   location,
   parse,
   capturedImage,
-  setCapturedImage,
   upload,
   setUploadState,
   setNextUploadState,
@@ -27,15 +25,14 @@ export default function GuidedCamera({
   changing,
   clearPhotos,
   nextUploadState,
-  progress,
   startCamera, 
-  setStartCamera
 }) {
-  const { deviceWidth, deviceHeight, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
-  const [showAlbum, setShowAlbum] = useState(false);
-  const [previewVisible, setPreviewVisible] = useState(false);
-  const [cameraType, setCameraType] = useState(Camera.Constants.Type.back);
-  const [flashMode, setFlashMode] = useState('off');
+  const { 
+    deviceWidth, 
+    deviceHeight, 
+    getResponsiveHeight, 
+    getResponsiveWidth 
+  } = useUniversalState();
 
   const alignmentMap = {
     0: { name: 'North', value: 'N', bearing: 0 },
@@ -59,7 +56,6 @@ export default function GuidedCamera({
     if (capturedImage.length >= 8) return "You're all set! Select Upload to finish.";
       const info = alignmentMap[capturedImage.length];
       const turnDirection = Math.abs(correctOrientation(Math.round(info.bearing - orientation))) > 180 ? 'right' : 'left';
-      // console.log(correctOrientation(Math.round(info.bearing - orientation)))
       const degrees = turnDirection === 'left' ? Math.abs(Math.round(info.bearing - orientation)) : 360 - Math.abs(correctOrientation(Math.round(info.bearing - orientation)));
       if (dir === info.value) return 'Awesome work! Snap a photo!';
       return `Please turn ${degrees} degrees ${turnDirection} to face ${
@@ -89,28 +85,6 @@ export default function GuidedCamera({
     });
     await parse(alignmentMap[capturedImage.length].value, true, photo);
   };
-  const __savePhoto = () => {};
-  const __retakePicture = () => {
-    setCapturedImage(null);
-    setPreviewVisible(false);
-    __startCamera();
-  };
-  const __handleFlashMode = () => {
-    if (flashMode === 'on') {
-      setFlashMode('off');
-    } else if (flashMode === 'off') {
-      setFlashMode('on');
-    } else {
-      setFlashMode('auto');
-    }
-  };
-  const __switchCamera = () => {
-    if (cameraType === 'back') {
-      setCameraType('front');
-    } else {
-      setCameraType('back');
-    }
-  };
   return (
     <View style={styles.container}>
       <View
@@ -120,8 +94,8 @@ export default function GuidedCamera({
         }}
       >
         {startCamera && <Camera
-          type={cameraType}
-          flashMode={flashMode}
+          type={Camera.Constants.Type.back}
+          flashMode={'off'}
           style={{ flex: 1 }}
           ref={(r) => {
             camera = r;
@@ -148,7 +122,6 @@ export default function GuidedCamera({
                 alignItems: 'center',
               }}
               onPress={() => {
-                console.log("SADASD")
                 setNextUploadState('auto');
                 if (capturedImage.length) {
                   setChanging(true);
@@ -156,7 +129,6 @@ export default function GuidedCamera({
                   setUploadState('auto');
                 }}}
             >
-              {/* <Text style={{ textAlign: 'center', color: 'white' }}>Back</Text> */}
               <EcoBackArrow width={7} height={14}/>
             </TouchableOpacity>
             <View
@@ -200,18 +172,6 @@ export default function GuidedCamera({
                 </Text>
                 <EcoCameraModeAlbum />
               </View>
-              {/* <View
-                style={{
-                  width: 75,
-                  height: 75,
-                  top: deviceHeight - 399.5,
-                  borderRadius: 40, // Half of width and height
-                  borderWidth: 4, // Thickness of the border
-                  borderColor: '#F1F1F1', // Color of the border
-                  backgroundColor: 'transparent', // Make the inside of the circle transparent
-                  zIndex: 11,
-                }}
-              /> */}
               <TouchableOpacity
                 onPress={__takePicture}
                 disabled={!(capturedImage.length < 8 && alignmentMap[capturedImage.length].value === dir)}
@@ -262,18 +222,6 @@ export default function GuidedCamera({
               <Compass bearing={-Math.round(orientation) * 13 + deviceWidth / 2} />
             </View>
           </View>
-        {/* {showAlbum && (
-          <View style={{...gridArea(844, 9, [300, 1, 600, 8]), backgroundColor: "blue"}}>
-            {Object.keys(alignmentMap).map(i => {
-              return (
-                <View>
-                  {progress[alignmentMap[i].value].image.length ? <Image source={{ uri: progress[alignmentMap[i].value].image }} style={{ width: 50, height: 50 }} /> : <View><Text>PLACEHOLDER</Text></View>}
-                  <Text>{alignmentMap[i].name}</Text>
-                </View>
-              )
-            })}
-          </View>
-        )} */}
           {changing && (
             <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)', zIndex: 99999999 }}>
               <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), justifyContent: 'center' }}>
@@ -335,20 +283,6 @@ export default function GuidedCamera({
                       <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Restart</Text>
                     </TouchableOpacity>
                   </View>
-                  {/* <Button
-                    title='Cancel'
-                    onPress={() => {
-                      setClearing(false);
-                      setClearing(false);
-                    }}
-                  />
-                  <Button
-                    title='Delete'
-                    onPress={() => {
-                      clearPhotos();
-                      setClearing(false);
-                    }}
-                  /> */}
                 </View>
               </View>
             </View>
@@ -370,78 +304,3 @@ const styles = StyleSheet.create({
   },
 });
 
-const CameraPreview = ({ photo, retakePicture, savePhoto }) => {
-  console.log('sdsfds', photo);
-  return (
-    <View
-      style={{
-        backgroundColor: 'transparent',
-        flex: 1,
-        width: '100%',
-        height: '100%',
-      }}
-    >
-      <ImageBackground
-        source={{ uri: photo && photo.uri }}
-        style={{
-          flex: 1,
-        }}
-      >
-        <View
-          style={{
-            flex: 1,
-            flexDirection: 'column',
-            padding: 15,
-            justifyContent: 'flex-end',
-          }}
-        >
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-            }}
-          >
-            <TouchableOpacity
-              onPress={retakePicture}
-              style={{
-                width: 130,
-                height: 40,
-
-                alignItems: 'center',
-                borderRadius: 4,
-              }}
-            >
-              <Text
-                style={{
-                  color: '#fff',
-                  fontSize: 20,
-                }}
-              >
-                Re-take
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={savePhoto}
-              style={{
-                width: 130,
-                height: 40,
-
-                alignItems: 'center',
-                borderRadius: 4,
-              }}
-            >
-              <Text
-                style={{
-                  color: '#fff',
-                  fontSize: 20,
-                }}
-              >
-                save photo
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </ImageBackground>
-    </View>
-  );
-};

@@ -5,7 +5,6 @@ import Letter from "./ecosphere/animations/LetterAnimaton";
 
 const ImageLoader = ({img, style = {borderWidth: 0}}) => {
     const [loaded, setLoaded] = useState(false);
-    const [progress, setProgress] = useState(0);
     const [toggle, setToggle] = useState(false);
     const toggleRef = useRef(null)
     toggleRef.current = toggle;

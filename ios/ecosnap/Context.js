@@ -1,9 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { Alert, Dimensions } from 'react-native';
+import { Dimensions } from 'react-native';
 import { useUniversalState } from '../Context';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import Config from '../Config';
-import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 
 const GlobalContext = React.createContext();
 
@@ -12,7 +9,7 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
-  const {stationData, setStationData, images, setImages, updateStations, isConnected} = useUniversalState()
+  const {stationData, setStationData, images, setImages, updateStations} = useUniversalState()
   const [leaving, setLeaving] = useState(false);
   const [curStation, setCurStation] = useState({});
   const [page, setPage] = useState(0);
@@ -35,13 +32,11 @@ export function ContextProvider({ children }) {
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
 
-  const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
   const getStations = async (passedStationID = stationID) => {
     const projObj = await updateStations(projectID)
     if (passedStationID.length > 0) {
       const cur = projObj.filter((station) => station.stationID === passedStationID)[0];
-      // console.log("STATION LOG", cur.stationData["2023-12-06"].N);
       setCurStation(cur);
       setDate1(Object.keys(cur.stationData)[0]);
     }

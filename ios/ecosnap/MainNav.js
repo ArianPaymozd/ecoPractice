@@ -1,6 +1,5 @@
-import { Button, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-// import { useGlobalState } from "../Context";
-import { gridArea } from './layoutHelpers';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { gridArea } from '../layoutHelpers';
 import { useGlobalState } from './Context';
 import { useUniversalState } from '../Context';
 
@@ -9,16 +8,26 @@ import EcoExport from './assets/icons/EcoExport.svg';
 import EcoGallery from './assets/icons/EcoGallery.svg';
 import EcoMap from './assets/icons/EcoMap.svg';
 import EcoLocked from '../assets/EcoLocked.svg';
-import { useNetInfo } from '@react-native-community/netinfo';
 import { useEffect } from 'react';
 
 const MainNav = () => {
-  const { setOmnibarSelectionState, omnibarSelectionState, leaving, setLeaving, setUploadProjectID, showMainNav, getStations } = useGlobalState();
-  const { setAppState, setProjectID, projects, projectID, userEmail, isConnected, stationID, getResponsiveHeight, getResponsiveWidth, } = useUniversalState();
-
-  //   const {
-  //     setShowCreatePage,
-  //   } = useGlobalState();
+  const { 
+    setOmnibarSelectionState, 
+    omnibarSelectionState, 
+    leaving, 
+    setLeaving, 
+    setUploadProjectID, 
+    showMainNav, 
+    getStations 
+  } = useGlobalState();
+  const { 
+    setAppState, 
+    projects, 
+    projectID, 
+    userEmail, 
+    isConnected, 
+    stationID 
+  } = useUniversalState();
 
   const handleOffline = async (state) => {
     if (!state) {

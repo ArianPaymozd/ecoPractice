@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useGlobalState } from './Context';
 import {
-  Button,
-  Image,
   View,
   Text,
   TouchableOpacity,
@@ -10,13 +8,11 @@ import {
   StyleSheet,
   TextInput,
   KeyboardAvoidingView,
-  Platform,
   Pressable,
 } from 'react-native';
 
 import Animated, { measure, runOnUI, useAnimatedRef, useSharedValue, withSpring } from 'react-native-reanimated';
-import DropDownPicker from 'react-native-dropdown-picker';
-import { gridArea } from './layoutHelpers';
+import { gridArea } from '../layoutHelpers';
 import { useUniversalState } from '../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as ImagePicker from 'expo-image-picker';
@@ -32,7 +28,6 @@ import EcoSnapDropDownArrow from './assets/icons/EcoSnapDropDownArrow.svg';
 import Picker from '../Picker';
 import Config from '../Config';
 import ImageLoader from '../ImageLoader';
-// import { LinearGradient } from 'react-native-svg';
 
 const Gallery = () => {
   const [dir, setDir] = useState('N');
@@ -41,7 +36,6 @@ const Gallery = () => {
   const [dropdown2, setDropdown2] = useState(false);
   const [directionDropdown, setDirectionDropdown] = useState(false);
   const [photoStationDropdown, setPhotoStationDropdown] = useState(false);
-  const [photoStationName, setPhotoStationName] = useState('');
   const [editing, setEditing] = useState(false);
   const [newStationName, setNewStationName] = useState(null);
   const [newImage1, setNewImage1] = useState(null);
@@ -51,10 +45,7 @@ const Gallery = () => {
   const [stationInputWidth, setStationInputWidth] = useState(null);
   const [canceling, setCanceling] = useState(false);
   const {
-    projectName,
     setShowMainNav,
-    setStationData,
-    stationData,
     getStations,
     date1,
     setDate1,
@@ -64,8 +55,22 @@ const Gallery = () => {
     setLeaving,
     setCurStation
   } = useGlobalState();
-  const { stationID, setStationID, projectID, deviceWidth, deviceHeight, setPopupMsgState, setClearPopupState, projects, userEmail, isConnected, images, setImages } =
-    useUniversalState();
+  const { 
+    setStationData,
+    stationData,
+    stationID, 
+    setStationID, 
+    projectID, 
+    deviceWidth, 
+    deviceHeight, 
+    setPopupMsgState, 
+    setClearPopupState, 
+    projects, 
+    userEmail, 
+    isConnected, 
+    images, 
+    setImages 
+  } = useUniversalState();
 
   const translateX = useSharedValue(0);
   const stationInputRef = useAnimatedRef();
@@ -102,7 +107,6 @@ const Gallery = () => {
   useEffect(() => {
     runOnUI(() => {
       setStationInputWidth(measure(stationInputRef).width);
-      console.log(measure.width);
     });
   }, []);
 
@@ -133,11 +137,6 @@ const Gallery = () => {
     }
 
     setShowMainNav(false);
-
-    // setNewCaption1(curStation.stationData[date1][dir].caption)
-    // setNewImage1(curStation.stationData[date1][dir].fileData)
-    // setNewCaption2(curStation.stationData[date2][dir].caption)
-    // setNewImage2(curStation.stationData[date2][dir].fileData)
   };
 
   useEffect(() => {
@@ -158,11 +157,6 @@ const Gallery = () => {
     setNewStationName(name);
   };
 
-  const fetchImageFromUri = async (uri) => {
-    const response = await fetch(uri);
-    const blob = await response.blob();
-    return blob;
-  };
 
   const handleSaveImage = async (date, image) => {
     let localUri = image.uri;
@@ -194,7 +188,6 @@ const Gallery = () => {
       curImages = [...curImages, { stationID: stationID, date: date, dir: dir, image: localUri }];
       const curStations = curData.stations[projectID].projObj || stationData
       const currStation = curStations.find((station) => station.stationID === stationID);
-      console.log("CURRSTATION", currStation)
       currStation.stationData[date][dir].fileData = localUri;
       const newStations = curStations.filter((station) => station.stationID !== stationID);
       newStations.push(currStation);
@@ -239,7 +232,6 @@ const Gallery = () => {
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
       const curStations = curData.stations[projectID].projObj || stationData
       const currStation = curStations.find((station) => station.stationID === stationID);
-      console.log("CURRSTATION", currStation)
       currStation.stationData[date][dir].caption = caption;
       const newStations = curStations.filter((station) => station.stationID !== stationID);
       newStations.push(currStation);
@@ -275,10 +267,8 @@ const Gallery = () => {
       actionArray.push(action);
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
-      console.log(curData)
       const curStations = curData.stations[projectID].projObj || stationData;
       const currStation = curStations.find((station) => station.stationID === stationID);
-      console.log("CURRSTATION", currStation, curStations, curData, JSON.parse(await AsyncStorage.getItem('offlineData')))
       currStation.stationName = newStationName;
       const newStations = curStations.filter((station) => station.stationID !== stationID);
       newStations.push(currStation);
@@ -469,7 +459,6 @@ const Gallery = () => {
             : { ...gridArea(844, 9, [150, 1, 300, 8]), zIndex: 9, width: 'fit-content' }
           }
         >
-          {/* <Button title="show favorites" onPress={() => setShowFavorites(prev => !prev)} /> */}
           <TouchableOpacity
             style={{ flexDirection: 'row', alignItems: 'center' }}
             onPress={() => setDirectionDropdown(true)}
@@ -605,9 +594,6 @@ const Gallery = () => {
                     value={newCaption1}
                     editable={date1}
                     onChangeText={setNewCaption1}
-                    // style={{ ...styles.captionBox, color: '#f1f1f1' }}
-                    // placeholderTextColor='#cccccc'
-                    // placeholderStyle={{ ...styles.captionPlaceHolderText }}
                     style={{ ...styles.captionBox, ...styles.inputText }}
                     placeholderTextColor={styles.captionPlaceHolderText.color}
                     placeholderStyle={styles.captionPlaceHolderText.fontFamily }
@@ -663,9 +649,6 @@ const Gallery = () => {
                     value={newCaption2}
                     editable={date2}
                     onChangeText={setNewCaption2}
-                    // style={{ ...styles.captionBox, color: '#f1f1f1' }}
-                    // placeholderTextColor='#cccccc'
-                    // placeholderStyle={styles.captionPlaceHolderText.fontFamily}
                     style={{ ...styles.captionBox, ...styles.inputText }}
                     placeholderTextColor={styles.captionPlaceHolderText.color}
                     placeholderStyle={styles.captionPlaceHolderText.fontFamily }
@@ -736,20 +719,6 @@ const Gallery = () => {
                   <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Leave</Text>
                 </TouchableOpacity>
               </View>
-              {/* <Button
-                title='Cancel'
-                onPress={() => {
-                  setClearing(false);
-                  setClearing(false);
-                }}
-              />
-              <Button
-                title='Delete'
-                onPress={() => {
-                  clearPhotos();
-                  setClearing(false);
-                }}
-              /> */}
             </View>
           </View>
         </View>
@@ -795,8 +764,6 @@ const Gallery = () => {
               <Text style={{ ...styles.buttonText, color: madeEdits() ? '#f1f1f1' : '#818181' }}>Save</Text>
             </TouchableOpacity>
           </View>
-          {/* // <Button title="Save" onPress={() => handleSave()} />
-                      // <Button title='Cancel' onPress={() => stopEditing()} /> */}
         </LinearGradient>
       : null}
       {dropdown1 ?

@@ -1,23 +1,20 @@
 import {
-  Button,
   Image,
   Text,
   TouchableOpacity,
   View,
   ScrollView,
   StyleSheet,
-  Touchable,
   Pressable,
   FlatList
 } from 'react-native';
 import * as Print from 'expo-print';
 import { useUniversalState } from '../Context';
 import { shareAsync } from 'expo-sharing';
-import { WebView } from 'react-native-webview';
 import { useGlobalState } from './Context';
 import { gridArea } from '../layoutHelpers';
 import { useRef, useState, useEffect } from 'react';
-import Canvas, { Image as CanvasImage, Path2D, ImageData } from 'react-native-canvas';
+import Canvas from 'react-native-canvas';
 import CalendarPicker from 'react-native-calendar-picker';
 import MapView, { Marker } from 'react-native-maps';
 import { manipulateAsync } from 'expo-image-manipulator';
@@ -35,24 +32,35 @@ import Pdf from 'react-native-pdf';
 import { LinearGradient } from 'expo-linear-gradient';
 import ImageLoader from '../ImageLoader';
 import SlideUp from '../SlideUp';
-import center from '@turf/center';
 
 const Export = () => {
-  const { images, stationData, setShowMainNav, setLeaving } = useGlobalState();
-  const { deviceHeight, deviceWidth, stationID, projectName, logo, projectClient, getPixelsFromRow, getRowFromPixels, getResponsiveWidth, getResponsiveHeight, setBuffering } =
-    useUniversalState();
+  const { 
+    setShowMainNav, 
+    setLeaving 
+  } = useGlobalState();
+  const { 
+    images, 
+    stationData, 
+    deviceHeight, 
+    deviceWidth, 
+    projectName, 
+    logo, 
+    projectClient, 
+    getPixelsFromRow, 
+    getResponsiveWidth, 
+    getResponsiveHeight, 
+    setBuffering 
+  } = useUniversalState();
   const [exports, setExports] = useState([]);
   const [pdfUri, setPdfUri] = useState('');
   const canvasRef = useRef(null);
   const [showFilter, setShowFilter] = useState(false);
-  const [filterSize, setFilterSize] = useState([400, 0, 844, 9]);
   const [filterState, setFilterState] = useState('');
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedDirs, setSelectedDirs] = useState([]);
   const [selectedStations, setSelectedStations] = useState([]);
   const [filteredImages, setFilteredImages] = useState(images);
   const [originaFilters, setOriginalFilters] = useState(null);
-  const [renderMap, setRenderMap] = useState(false);
   const [curMapCoord, setCurMapCoord] = useState(null);
   const [exportState, setExportState] = useState(false);
   const [showExportPopup, setShowExportPopup] = useState(false);
@@ -89,8 +97,6 @@ const Export = () => {
   useEffect(() => {
     Image.getSize(logo, (width, height) => {
       const newSize = constrainImageDimensions(width, height, 200, 55);
-
-      console.log("LOGO", newSize, height, width);
 
       setLogoSize(newSize);
     })
@@ -143,33 +149,10 @@ const Export = () => {
       }
     }
     setExports(newExports);
-    console.log(exports);
-  };
-
-  const getDataURL = async (link) => {
-    const canvas = canvasRef.current;
-    let imgElement = new CanvasImage(canvas, 300, 400);
-    imgElement.crossOrigin = 'Anonymous';
-    const ctx = canvas.getContext('2d');
-    ctx.imageSmoothingEnabled = false;
-    // Draw the image
-    let dataURL = '';
-    imgElement.onload = async function () {
-      canvas.width = 400;
-      canvas.height = 300;
-
-      await ctx.drawImage(imgElement, 0, 0, 400, 300);
-      dataURL = await canvas.toDataURL();
-      return dataURL;
-    };
-    imgElement.src = link;
-    const res = await imgElement.onload();
-    return res;
   };
 
 
   const print = async (preview = false) => {
-    setRenderMap(true);
     const projectNameFontSize = '2.8vh';
     const stationNumberFontSize = '1.8vh';
     const directionFontSize = '2.1vh';
@@ -611,8 +594,6 @@ const Export = () => {
       for (const image of curImages) {
         const maxYear = parseInt(image.date.replace(/-/g, '').substr(0, 4));
         if (maxYear > lastDate) lastDate = maxYear;
-        //   const newImage = await getDataURL(`${image.image}&dontcache=${Date.now()}`)
-        //   image.image = newImage
       }
       const stationNumber = stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber;
       const continuationMax = Math.ceil(curImages.length / 5);
@@ -666,7 +647,6 @@ const Export = () => {
     const handlePreview = () => {
       setPdfUri(uri);
       setShowMainNav(false);
-      console.log('ASDASDSAD');
     };
 
     const handleExport = async () => {
@@ -688,14 +668,7 @@ const Export = () => {
   ];
 
   const filterPage = () => {
-    //replace 400 with your initial start row in the variable below
     let restoredFilters = originaFilters
-    const defaultFilterArea = [414, 0, 844, 9];
-    const defaultFilterHeight = Math.round(((844 - 400) / 844) * deviceHeight);
-    const backButtonHeight = defaultFilterHeight * 0.15;
-    const dateButtonHeight = defaultFilterHeight * 0.2;
-    const directionButtonHeight = defaultFilterHeight * 0.25;
-    const photoStationButtonHeight = defaultFilterHeight * 0.2;
     const dirButtonStyle = {
       height: 46,
       width: deviceWidth * 0.17,
@@ -704,13 +677,9 @@ const Export = () => {
       borderRadius: 9999,
     };
     const totalWidth = deviceWidth * 0.92;
-    const stationRowHeight = Math.ceil(10 / 3) * 56;
-    const stationRowNumber = stationRowHeight / (deviceHeight / 844);
-    const stationRowStart = 844 - stationRowNumber - 414;
     const stationButtonStyle = {
       height: 40,
       width: totalWidth / 3 - 20,
-      // marginHorizontal: deviceWidth * 0.027,
       marginHorizontal: 10,
       marginBottom: 16,
       borderRadius: 5,
@@ -719,28 +688,22 @@ const Export = () => {
     const openDate = () => {
       if (filterState === 'date') {
         setFilterState('');
-        setFilterSize(defaultFilterArea);
       } else {
         setFilterState('date');
-        setFilterSize([74, 0, 844, 9]);
       }
     };
     const openDir = () => {
       if (filterState === 'dir') {
         setFilterState('');
-        setFilterSize(defaultFilterArea);
       } else {
         setFilterState('dir');
-        setFilterSize([218, 0, 844, 9]);
       }
     };
     const openStation = () => {
       if (filterState === 'station') {
         setFilterState('');
-        setFilterSize(defaultFilterArea);
       } else {
         setFilterState('station');
-        setFilterSize([stationRowStart, 0, 844, 9]);
       }
     };
 
@@ -748,7 +711,6 @@ const Export = () => {
       setSelectedDate(JSON.stringify(date).substring(1, 11));
     };
     const setDirs = (dir) => {
-      console.log(selectedDirs);
       if (selectedDirs.includes(dir)) {
         const newDirs = selectedDirs.filter((i) => i !== dir);
         setSelectedDirs(newDirs);
@@ -774,7 +736,6 @@ const Export = () => {
 
 
     const restoreFilters = () => {
-      console.log(restoredFilters)
       if (restoredFilters) {
         setSelectedDate(restoredFilters.date);
         setSelectedDirs(restoredFilters.dirs);
@@ -785,7 +746,6 @@ const Export = () => {
     const applyFilters = () => {
       let newImages = images;
       if (selectedDate) {
-        console.log('ASDASDAS');
         newImages = newImages.filter((img) => {
           return img.date === selectedDate;
         });
@@ -800,7 +760,6 @@ const Export = () => {
           return selectedDirs.includes(img.dir);
         });
       }
-      console.log(newImages.length)
       setOriginalFilters({ date: selectedDate, dirs: selectedDirs, stations: selectedStations });
       setFilteredImages(newImages);
       setShowFilter(false);
@@ -873,35 +832,9 @@ const Export = () => {
                 Selected: {selectedDate}
               </Text>
             )}
-              {/* {selectedDate.length === 0 ? null : <Text style={{...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 12}}>Selected: {selectedDate}</Text>} */}
             </TouchableOpacity>
           </View>
         }
-
-        {/* <TouchableOpacity
-          onPress={() => {
-            openDate();
-          }}
-        >
-          <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20}}>
-            <Text style={{ color:'#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Date</Text>
-            {filterState === 'date' ? <EcoDownArrow style={{ transform: [{ rotate: '180deg' }] }} /> : <EcoDownArrow />}
-          </View>
-
-        </TouchableOpacity>
-        {filterState === 'date' ?
-          <View style={{paddingVertical: 28}}>
-            <CalendarPicker 
-              onDateChange={setDate} 
-              textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
-              selectedDayStyle={{ backgroundColor: '#76b1cc' }}
-              selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}
-              monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
-              yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
-              todayBackgroundColor='#1e1e1e'
-              todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }} />
-            </View>
-        : null} */}
 
         {filterState === 'dir' ?
           <View style={{ paddingVertical: 20, borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingHorizontal: getResponsiveWidth(16) }}>
@@ -972,33 +905,6 @@ const Export = () => {
             </TouchableOpacity>
           </View>
         }
-        {/* 
-        <TouchableOpacity onPress={() => openDir()}>
-          <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 20}}>
-            <Text style={{ color:'#ededed', fontSize: 15, fontFamily: 'Poppins-Medium', marginBottom: filterState === 'dir' ? 28 : 0}}>Direction</Text>
-            {filterState === 'dir' ? <EcoDownArrow style={{ transform: [{ rotate: '180deg' }] }} /> : <EcoDownArrow />}
-          </View>
-          {selectedDirs.length === 0 ? null : <Text style={{...styles.italicText, color: '#cccccc', fontSize: 13}}>Selected: {selectedDirs}</Text>}
-          {filterState === 'dir' ? null : <View style={{...styles.line}}></View>}
-        </TouchableOpacity>
-        {filterState === 'dir' ?
-          <View style={{ height: 140, flexWrap: 'wrap', flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: '#5a5a5a' }}>
-            {directions.map((dir, idx) => {
-              return (
-                <TouchableOpacity
-                  key={idx}
-                  onPress={() => {
-                    setDirs(dir);
-                  }}
-                >
-                  <View style={{ ...dirButtonStyle, backgroundColor: selectedDirs.includes(dir) ? '#76b1cc' : '#3f3f3f', alignItems: 'center', justifyContent: 'center' }}>
-                    <Text style={{ ...styles.medium, fontSize: 15, color: selectedDirs.includes(dir) ? "#f1f1f1" : "#cccccc" }}>{dir}</Text>
-                  </View>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
-        : null} */}
 
         {filterState === 'station' ?
           <View style={{paddingHorizontal: getResponsiveWidth(16)}}>
@@ -1008,10 +914,6 @@ const Export = () => {
                   <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Photo Station(s)</Text>
                   <EcoDownArrow />
                 </View>
-                {/* {selectedStations.length === 0 ? null : <Text style={{...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 12}}>Selected:{" "}
-                  {stationData.map((station, idx) => {
-                    if (selectedStations.includes(station.stationID)) return selectedStations[selectedStations.length - 1] === station.stationID ? station.stationName : `${station.stationName}, `
-                    })}</Text>} */}
               </TouchableOpacity>
             </View>
             <ScrollView
@@ -1047,7 +949,6 @@ const Export = () => {
                       for (const station of stationData) {
                         all.push(station.stationID);
                       }
-                      console.log(all);
                       setSelectedStations(all);
                     }
                   }}
@@ -1119,64 +1020,6 @@ const Export = () => {
             </TouchableOpacity>
           </View>
         }
-
-        {/* <TouchableOpacity onPress={() => openStation()}>
-          <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20}}>
-            <Text style={{ color:'#ededed', fontSize: 15, fontFamily: 'Poppins-Medium'}}>Photo Station(s)</Text>
-            {filterState === 'station' ? <EcoDownArrow style={{ transform: [{ rotate: '180deg' }] }} /> : <EcoDownArrow />}
-          </View>
-        </TouchableOpacity> */}
-        {/* {filterState === 'station' ?
-          <ScrollView style={{ width: deviceWidth }}>
-            <View
-              style={{
-                width: deviceWidth,
-                height: Math.ceil(stationData.length / 4) * 90,
-                flexWrap: 'wrap',
-                flexDirection: 'row',
-              }}
-            >
-              <TouchableOpacity
-                onPress={() => {
-                  const all = [];
-                  for (const station of stationData) {
-                    all.push(station.stationID);
-                  }
-                  console.log(all);
-                  setSelectedStations(all);
-                }}
-              >
-                <View
-                  style={{
-                    ...stationButtonStyle,
-                    backgroundColor: selectedStations.length === stationData.length ? 'blue' : 'gray',
-                  }}
-                >
-                  <Text style={{ color: 'white' }}>All</Text>
-                </View>
-              </TouchableOpacity>
-              {stationData.map((station, idx) => {
-                return (
-                  <TouchableOpacity
-                    key={idx}
-                    onPress={() => {
-                      setStations(station.stationID);
-                    }}
-                  >
-                    <View
-                      style={{
-                        ...stationButtonStyle,
-                        backgroundColor: selectedStations.includes(station.stationID) ? 'blue' : 'gray',
-                      }}
-                    >
-                      <Text style={{ color: 'white' }}>{station.stationName}</Text>
-                    </View>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
-          </ScrollView>
-        : null} */}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 44, paddingHorizontal: getResponsiveWidth(16) }}>
           <TouchableOpacity
             onPress={() => clearFilters()}
@@ -1292,9 +1135,6 @@ const Export = () => {
                   <EcoFilter />
                 </TouchableOpacity>
               </View>
-
-              {/* <Button title="Export" onPress={() => print()} />
-              <Button title="Filter" onPress={() => {setShowFilter(true); setShowMainNav(false)}} /> */}
               {filteredImages.filter(image => (!selectedStations.length || selectedStations.includes(image.stationID)) && (image.archived === undefined || !image.archived)).length ? <FlatList
                 initialNumToRender={3}
                 maxToRenderPerBatch={2}
@@ -1356,7 +1196,6 @@ const Export = () => {
                                   style={{ backgroundColor: '#76B1CC', borderRadius: 9999, width: 18, height: 18 }}
                                 ></View>}
                               </View>
-                              {/* <Text style={{color: 'white'}}>{exports.some(item => item.dir === image.dir & item.date === image.date & item.stationID === image.stationID) ? "Selected" : "Not Selected"}</Text> */}
                             </View>
                           </Pressable>
                         </View>
@@ -1420,18 +1259,6 @@ const Export = () => {
                 <Pressable>
                   <Pdf
                     source={{ uri: pdfUri }}
-                    // onLoadComplete={(numberOfPages,filePath) => {
-                    //     console.log(`Number of pages: ${numberOfPages}`);
-                    // }}
-                    // onPageChanged={(page,numberOfPages) => {
-                    //     console.log(`Current page: ${page}`);
-                    // }}
-                    // onError={(error) => {
-                    //     console.log(error);
-                    // }}
-                    // onPressLink={(uri) => {
-                    //     console.log(`Link pressed: ${uri}`);
-                    // }}
                     style={{ height: deviceHeight }}
                   />
                 </Pressable>
@@ -1450,22 +1277,6 @@ const Export = () => {
           padding={true}
           zIndex={10}
         >
-          {/* <View
-            style={{
-              position: 'absolute',
-              left: 0,
-              width: deviceWidth,
-              bottom: 0,
-              height: exports.length > 4 
-              ? ((((deviceHeight * .1) + 20) * 4) + deviceHeight * .1 + 60) + getPixelsFromRow(108)
-              : ((((deviceHeight * .1) + 20) * exports.length) + deviceHeight * .1 + 60) + getPixelsFromRow(108),
-              borderTopLeftRadius: 24,
-              borderTopRightRadius: 24,
-              backgroundColor: '#1e1e1e',
-              zIndex: 10,
-              paddingHorizontal: '4%',
-            }}
-          > */}
             <View style={{ 
               flexDirection: 'row', 
               alignItems: 'center', 
