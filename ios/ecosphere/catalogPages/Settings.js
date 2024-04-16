@@ -1331,7 +1331,7 @@ const Settings = () => {
             <View style={{ ...styles.popup, paddingHorizontal: 16, paddingVertical: 24 }}>
               <Text style={{ ...styles.popupHeader, fontFamily: 'Poppins-Bold' }}>DELETE ACCOUNT?</Text>
               <View style={{ ...styles.redPopup, marginTop: 20 }}>
-                <Text style={{ ...styles.normalText, fontFamily: 'Poppins-SemiBold' }}>
+                <Text style={{ ...styles.normalText, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>
                   Are you sure you want to delete your account?{'\n\n'}This action is irreversible and will permanently
                   remove your account.{'\n\n'}Once deleted, you will no longer be able to access your account or its
                   contents.
@@ -1453,6 +1453,7 @@ const Settings = () => {
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Grid/Row View</Text>: Selecting on the grid/row icon at the top right allows you to change the view on how projects are displayed.{'\n'} 
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Filter</Text>: A filter bar is present, allowing you to filter through various options to locate your project easier.{'\n'} 
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Project component</Text>: A project holds all the contents of your work for every Eco app. From an initial glance, a project will display the name of your project, client name, and project number on it. A “…” pressable icon is also present, where clicking it expands to reveal 4 additional options:{'\n'} 
+                        {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Manage Access</Text>: Owners and admins are able to manage project access rights for members of their organization. This includes the ability to merge/copy, create, and edit assets.{'\n'}
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Favorite</Text>: Favorite any project to reference back to them at any time. Has its own designated filter option on the Projects page.{'\n'} 
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Rename</Text>: Rename your project.{'\n'} 
                         {'\u2022'} <Text style={{fontFamily: 'Poppins-Medium', color: '#ededed'}}>Move</Text>: Move your project to an existing folder.{'\n'} 
@@ -1475,6 +1476,8 @@ const Settings = () => {
                         Aside from its main purpose, the Assets page is also equipped with a search feature and grid/row view toggle at the top right much like the main Projects page. Their functionality remains the same.{'\n\n'}
 
                         To create a new asset for your project, simply press on the blue “New Asset” button present near the top of the screen or interact with the blue plus icon on the navigation bar below to do so.{'\n\n'}
+
+                        Depending on access rights, users will be able to edit, request copies, request merges, delete, and favorite assets. For clarification purposes, sending in a copy request will allow you to request your asset be copied into another project while a merge request allows you to merge an asset into another asset.{'\n\n\n'}
                         </Text>
 
                         <View style={{borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)'}}></View>

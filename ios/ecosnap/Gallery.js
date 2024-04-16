@@ -844,7 +844,7 @@ const Gallery = () => {
 const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
-    fontSize: 26,
+    fontSize: 24,
     fontFamily: 'Poppins-SemiBold',
   },
 

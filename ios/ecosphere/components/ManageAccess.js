@@ -170,8 +170,8 @@ const ManageAccess = ({toggler}) => {
                 : assigned.map((user, idx) => {
                     return (
                         <View style={{paddingVertical: getResponsiveHeight(16), borderBottomWidth: 1, borderColor: 'rgba(204, 204, 204, 0.24)', paddingHorizontal: getResponsiveWidth(16)}}>
-                            <Text style={{fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium'}}>{user.name}</Text>
-                            <Text style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4)}}>{user.email}</Text>
+                            <Text numberOfLines= {1} style={{fontSize: getResponsiveHeight(14), color: "#F1F1F1", fontFamily: 'Poppins-Medium', maxWidth: getResponsiveWidth(276)}}>{user.name}</Text>
+                            <Text numberOfLines= {1} style={{fontSize: getResponsiveHeight(12), color: "#CCCCCC", fontFamily: 'Poppins-Medium', marginTop: getResponsiveHeight(4), maxWidth: getResponsiveWidth(276)}}>{user.email}</Text>
                             <View style={{position: 'absolute', right: getResponsiveWidth(17), top: getResponsiveHeight(27), width: getResponsiveWidth(64), justifyContent: 'flex-start', alignItems: 'center', flexDirection: 'row'}}>
                                 <TouchableOpacity onPress={() => {setShowMemberControl(true); setSelectedMember(user)}} style={{marginRight: getResponsiveWidth(20)}}>
                                     <EcoManageSettings height={getResponsiveHeight(23)} width={getResponsiveWidth(23)} /> 
@@ -190,28 +190,28 @@ const ManageAccess = ({toggler}) => {
 
                   <View
                     style={{
-                      marginTop: 28,
+                      marginTop: getResponsiveHeight(28),
                       borderBottomWidth: 1,
                       borderBottomColor: 'rgba(204,204,204,0.6)',
-                      paddingBottom: 16,
+                      paddingBottom: getResponsiveHeight(16),
                     }}
                   >
                     <View style={{flexDirection: 'row', alignItems: 'center'}}>
                       <Text
                         numberOfLines={1}
-                        style={{ fontSize: 16, fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: 358 }}
+                        style={{ fontSize: getResponsiveHeight(16), fontFamily: 'Poppins-Medium', color: '#f1f1f1', maxWidth: getResponsiveWidth(358) }}
                       >
                         {selectedMember.name}
                       </Text>
                     </View>
-                    <View style={{marginTop: 8, flexDirection: 'row', alignItems: 'center'}}>
+                    <View style={{marginTop: getResponsiveHeight(8), flexDirection: 'row', alignItems: 'center'}}>
                       <Text
                         numberOfLines={1}
                         style={{
-                          fontSize: 13,
+                          fontSize: getResponsiveHeight(13),
                           fontFamily: 'Poppins-Medium',
                           color: '#cccccc',
-                          maxWidth: 358,
+                          maxWidth: getResponsiveWidth(358),
                         }}
                       >
                         {selectedMember.email}
@@ -219,7 +219,7 @@ const ManageAccess = ({toggler}) => {
                     </View>
                   </View>
                   <View
-                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center', justifyContent: 'space-between' }}
+                    style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center', justifyContent: 'space-between' }}
                     onPress={() => handleUpdateRole(1)}
                   >
                     <View>
@@ -235,7 +235,7 @@ const ManageAccess = ({toggler}) => {
                     </TouchableOpacity>
                   </View>
                   <View
-                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center', justifyContent: 'space-between' }}
+                    style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center', justifyContent: 'space-between' }}
                     onPress={() => handleUpdateRole(2)}
                   >
                     <View>
@@ -251,7 +251,7 @@ const ManageAccess = ({toggler}) => {
                     </TouchableOpacity>
                   </View>
                   <View
-                    style={{ flexDirection: 'row', marginTop: 28, alignItems: 'center', justifyContent: 'space-between' }}
+                    style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center', justifyContent: 'space-between' }}
                     onPress={() => handleUpdateRole(2)}
                   >
                     <View>
