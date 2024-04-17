@@ -8,6 +8,7 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  Touchable,
 } from 'react-native';
 import { useGlobalState } from '../Context';
 import { gridArea } from '../../layoutHelpers';
@@ -93,8 +94,8 @@ const OrgSettings = () => {
       borderRadius: 7,
       borderWidth: 2,
       backgroundColor: '#1e1e1e',
-      paddingVertical: getResponsiveHeight(32),
-      paddingHorizontal: getResponsiveWidth(20),
+      paddingVertical: getResponsiveHeight(24),
+      paddingHorizontal: getResponsiveWidth(16),
     },
     header: {
       color: '#f1f1f1',
@@ -193,11 +194,11 @@ const OrgSettings = () => {
       flexDirection: 'row',
       justifyContent: 'center',
     },
-    buttonText: {
-      color: '#f1f1f1',
-      fontFamily: 'Poppins-SemiBold',
-      fontSize: getResponsiveHeight(16),
-    },
+    // buttonText: {
+    //   color: '#f1f1f1',
+    //   fontFamily: 'Poppins-SemiBold',
+    //   fontSize: getResponsiveHeight(16),
+    // },
     slideUp: {
       backgroundColor: '#1e1e1e',
       borderTopLeftRadius: 24,
@@ -205,7 +206,7 @@ const OrgSettings = () => {
       zIndex: 100,
     },
     inputBox: {
-      borderColor: 'rgba(204, 204, 204, 0.6)',
+      borderColor: 'rgba(204, 204, 204, 0.4)',
       borderRadius: 9,
       backgroundColor: '#2a2a2a',
       paddingBottom: getResponsiveHeight(15),
@@ -617,7 +618,7 @@ const OrgSettings = () => {
         >
           <Text
             style={{
-              fontSize: 14,
+              fontSize: 15,
               fontFamily: 'Poppins-SemiBold',
               color: '#93ddff',
             }}
@@ -641,13 +642,13 @@ const OrgSettings = () => {
             color: '#cccccc',
           }}
         >
-          Assign licenses by selecting names below
+          Select names below to assign licenses
         </Text>
       </View>
 
       <View
         style={{
-          ...gridArea(844, 9, [176, 1, 216, 8]),
+          ...gridArea(844, 9, [184, 1, 224, 8]),
           ...styles.searchBarView,
           borderColor: searchFocusState ? '#3886C7' : '#696969',
           flexDirection: 'row',
@@ -688,7 +689,7 @@ const OrgSettings = () => {
       </View>
       <View
         style={{
-          ...gridArea(844, 9, [244, 1, 267, 8]),
+          ...gridArea(844, 9, [260, 1, 283, 8]),
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -711,7 +712,7 @@ const OrgSettings = () => {
         style={{
           position: 'absolute',
           height: getPixelsFromRow(380),
-          top: getPixelsFromRow(283),
+          top: getPixelsFromRow(299),
           width: deviceWidth * 0.92,
           left: deviceWidth * 0.04,
         }}
@@ -782,33 +783,41 @@ const OrgSettings = () => {
       {cancelingSub ?
         <View
           style={{
-            ...gridArea(844, 9, quantity > 0 ? [243, 1, 668, 8] : [292, 1, 616, 8]),
+            ...gridArea(844, 9, [207, 1, 641, 8]),
             zIndex: 999,
             ...styles.popup,
-            borderColor: appColors[selectedApp],
+            // borderColor: appColors[selectedApp],
           }}
         >
           <View style={{ justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center' }}>
             <View>
               <View style={{ flexDirection: 'row' }}>
-                <TouchableOpacity
+                {/* <TouchableOpacity
                   style={{ marginRight: 10 }}
                   onPress={() => {
                     setCancelingSub(false), setShowMainNav(true);
                   }}
                 >
                   <EcoBack />
-                </TouchableOpacity>
-                <Text style={{ fontSize: 17, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 10 }}>
+                </TouchableOpacity> */}
+                {/* <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 10 }}>
                   Manage {selectedApp} License
+                </Text> */}
+                <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 16 }}>
+                  Manage License(s)
                 </Text>
               </View>
               <Text
-                style={{ marginLeft: 24, color: '#f1f1f1', fontFamily: 'Poppins-Italic', fontSize: 13, marginTop: 8 }}
+                style={{ 
+                  color: '#f1f1f1', 
+                  fontFamily: 'Poppins-Regular', 
+                  fontSize: 13 }}
               >
-                Select how many licenses to remove.
+                Select how many licenses you wish to remove. These changes will reflect during the next payment period.{'\n\n'}
+
+                Please note you are only able to remove licenses currently not in use. 
               </Text>
-              <Text
+              {/* <Text
                 style={{
                   marginLeft: 24,
                   color: '#cccccc',
@@ -819,7 +828,7 @@ const OrgSettings = () => {
               >
                 (Please note that you can only remove licenses that are currently not in use. License quantity will
                 update the following payment period.)
-              </Text>
+              </Text> */}
             </View>
           </View>
           <View
@@ -827,9 +836,10 @@ const OrgSettings = () => {
               flexDirection: 'row',
               marginTop: 44,
               justifyContent: 'center',
-              borderBottomWidth: 0.5,
-              borderColor: '#cccccc',
-              paddingBottom: 28,
+              // borderBottomWidth: 0.5,
+              // borderColor: '#cccccc',
+              // paddingBottom: 28,
+              marginBottom: 24,
             }}
           >
             <View
@@ -865,13 +875,7 @@ const OrgSettings = () => {
             </View>
           </View>
 
-          <View
-            style={{
-              flexDirection: 'row',
-              marginTop: 20,
-              justifyContent: 'center',
-            }}
-          >
+          <View style={{alignItems: 'center'}}>
             <TouchableOpacity
               onPress={() =>
                 setQuantity(orgs.filter((org) => org.orgCode === orgCode)[0].licenses.available[selectedApp])
@@ -880,7 +884,63 @@ const OrgSettings = () => {
               <Text style={{ ...styles.selectAllText, color: '#93ddff' }}>Select All Licenses</Text>
             </TouchableOpacity>
           </View>
-          {quantity > 0 && (
+
+          <View style={{
+            borderColor: 'rgba(204, 204, 204, 0.6)',
+            borderBottomWidth: 0.5,
+            marginTop: 32, 
+            marginBottom: 30,
+          }}>
+          </View>
+
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+            }}
+          >
+
+        
+
+            <TouchableOpacity 
+              onPress={() => {
+                setCancelingSub(false), setShowMainNav(true);
+              }}
+              style={{
+                ...styles.backButton,
+                width: getResponsiveWidth(155),
+                backgroundColor: '#1e1e1e',
+                borderColor: '#707070',
+                borderWidth: 1.5,
+              }}
+            >
+              <Text style={{...styles.buttonText}}>Cancel</Text>
+            </TouchableOpacity>
+
+            {quantity > 0 ?
+              <TouchableOpacity
+                style={{
+                  ...styles.createButton,
+                  width: getResponsiveWidth(155),
+                  backgroundColor: '#cf6679',
+                }}
+                >
+                <Text style={{...styles.buttonText, color: '#f1f1f1'}}>Remove</Text>
+              </TouchableOpacity> : 
+              
+              <View
+                style={{
+                  ...styles.createButton,
+                  width: getResponsiveWidth(155),
+                  backgroundColor: '#3f3f3f',
+                }}
+                >
+                <Text style={{...styles.buttonText, color: '#818181'}}>Remove</Text>
+              </View>
+            }
+
+          </View>
+          {/* {quantity > 0 && (
             <TouchableOpacity
               onPress={() => handleRemoveSub()}
               style={{
@@ -894,7 +954,7 @@ const OrgSettings = () => {
             >
               <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Remove Licenses</Text>
             </TouchableOpacity>
-          )}
+          )} */}
         </View>
       : null}
       {canceledSub ?
@@ -1021,7 +1081,7 @@ const OrgSettings = () => {
                 </View>
                 <View style={{}}>
                   <View style={{ marginTop: getResponsiveHeight(36) }}>
-                    <Text style={{ ...styles.popupDescriptionText, marginBottom: getResponsiveHeight(12) }}>
+                    <Text style={{ ...styles.popupDescriptionText, marginBottom: getResponsiveHeight(12), fontSize: getResponsiveHeight(13) }}>
                       Organization Name *
                     </Text>
                     <TextInput
@@ -1037,8 +1097,8 @@ const OrgSettings = () => {
                     style={{
                       flexDirection: 'row',
                       justifyContent: 'space-between',
-                      marginTop: getResponsiveHeight(52),
-                      marginBottom: getResponsiveHeight(48),
+                      marginTop: getResponsiveHeight(56),
+                      marginBottom: getResponsiveHeight(36),
                     }}
                   >
                     <TouchableOpacity

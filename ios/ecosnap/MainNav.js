@@ -20,7 +20,7 @@ const MainNav = () => {
     showMainNav,
     getStations,
   } = useGlobalState();
-  const { setAppState, projects, projectID, userEmail, isConnected, stationID } = useUniversalState();
+  const { setAppState, projects, projectID, userEmail, isConnected, stationID, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
 
   const handleOffline = async (state) => {
     if (!state) {
@@ -73,7 +73,7 @@ const MainNav = () => {
                 style={{
                   ...styles.leavePopupCancel,
                   width: getResponsiveWidth(155),
-                  paddingVertical: getResponsiveHeight(13),
+                  paddingVertical: getResponsiveHeight(12),
                 }}
                 onPress={() => setLeaving(false)}
               >
@@ -83,7 +83,7 @@ const MainNav = () => {
                 style={{
                   ...styles.leavePopupBtn,
                   width: getResponsiveWidth(155),
-                  paddingVertical: getResponsiveHeight(13),
+                  paddingVertical: getResponsiveHeight(12),
                 }}
                 onPress={() => {
                   setAppState(0);

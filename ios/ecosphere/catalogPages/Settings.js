@@ -107,7 +107,7 @@ const Settings = () => {
   const styles = StyleSheet.create({
     header: {
       fontFamily: 'Poppins-SemiBold',
-      fontSize: getResponsiveHeight(20),
+      fontSize: getResponsiveHeight(18.5),
       color: '#f1f1f1',
     },
 
@@ -227,7 +227,7 @@ const Settings = () => {
     },
 
     popupButton: {
-      paddingVertical: getResponsiveHeight(13),
+      paddingVertical: getResponsiveHeight(12),
       borderRadius: 9999,
     },
 
@@ -351,12 +351,12 @@ const Settings = () => {
 
   const fullPageButtonDimentions = {
     width: getResponsiveWidth(171),
-    height: getResponsiveHeight(52),
+    height: getResponsiveHeight(46),
   };
 
   const popupButtonDimentions = {
-    width: getResponsiveWidth(150),
-    height: getResponsiveHeight(47),
+    width: getResponsiveWidth(152),
+    height: getResponsiveHeight(46),
   };
 
   const handleLogout = async () => {

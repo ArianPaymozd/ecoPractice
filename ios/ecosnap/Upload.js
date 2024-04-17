@@ -1651,7 +1651,7 @@ const Upload = () => {
                   />
                 </View>
                 <View
-                  style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52, marginBottom: 48 }}
+                  style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 56, marginBottom: 36 }}
                 >
                   <TouchableOpacity
                     style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
@@ -1690,7 +1690,7 @@ const Upload = () => {
 const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
-    fontSize: 26,
+    fontSize: 24,
     fontFamily: 'Poppins-SemiBold',
   },
 
@@ -1784,7 +1784,7 @@ const styles = StyleSheet.create({
 
   header: {
     color: '#f1f1f1',
-    fontSize: 20,
+    fontSize: 18,
     fontFamily: 'Poppins-SemiBold',
   },
   backButton: {
@@ -1808,7 +1808,7 @@ const styles = StyleSheet.create({
     zIndex: 100,
   },
   inputBox: {
-    borderColor: 'rgba(204, 204, 204, 0.6)',
+    borderColor: 'rgba(204, 204, 204, 0.4)',
     borderRadius: 9,
     backgroundColor: '#2a2a2a',
     paddingBottom: 15,

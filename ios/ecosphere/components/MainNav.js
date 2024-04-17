@@ -13,14 +13,14 @@ import EcoCreateAdd from '../assets/icons/EcoCreateAdd.svg';
 import { useUniversalState } from '../../Context';
 
 const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
-  const { setProjectID, isConnected } = useUniversalState();
+  const { setProjectID, isConnected, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
   const { setShowCreatePage, setSelectedApp, setShowLicensePage, setShowStripe } = useGlobalState();
   return (
     <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
       <View style={{ ...gridArea(109, 9, [-30, 3, 30, 6]), flexDirection: 'row', justifyContent: 'center' }}>
         <TouchableOpacity style={styles.createPageBtn} onPress={() => setShowCreatePage((prev) => !prev)}>
           {/* <Text style={{ color: 'white', fontSize: getResponsiveHeight(40), height: getResponsiveHeight(54) }}>+</Text> */}
-          <EcoCreateAdd />
+          <EcoCreateAdd width={24} height={24}/>
         </TouchableOpacity>
       </View>
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 2]), justifyContent: 'center' }}>
