@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import MainNav from './MainNav';
 import { useGlobalState } from './Context';
-import Upload from './Upload';
+import Upload from './Upload/Upload';
 import Gallery from './Gallery';
 import MapComponent from './MapComponent';
 import Export from './Export';

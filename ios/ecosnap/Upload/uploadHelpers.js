@@ -1,0 +1,1007 @@
+import { useEffect, useRef, useState } from "react";
+import { useUniversalState } from "../../Context";
+import { useGlobalState } from "../Context";
+import {
+  Alert, StyleSheet,
+} from 'react-native';
+import { point } from '@turf/helpers';
+import bearing from '@turf/bearing';
+import distance from '@turf/distance';
+import * as ImagePicker from 'expo-image-picker';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { DeviceMotion } from 'expo-sensors';
+import * as Location from 'expo-location';
+import  {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
+import { Camera } from 'expo-camera';
+import Config from '../../Config';
+
+
+const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
+
+
+const useUploadHelpers = () => {
+
+// CONTEXT VALUES
+  const {
+    setOmnibarSelectionState,
+    getStations,
+    setUploadState,
+    uploadState,
+    uploadProjectID,
+    setUploadProjectID,
+    setShowMainNav,
+    openingShowed,
+  } = useGlobalState();
+
+  const {
+    images,
+    setStationData,
+    stationData,
+    projectName,
+    projectID,
+    setBuffering,
+    setBufferProgress,
+    firstName,
+    lastName,
+    setShowBufferProgress,
+    setPopupMsgState,
+    setClearPopupState,
+    projects,
+    isConnected,
+    setImages,
+  } = useUniversalState();
+
+
+
+
+// STATE VALUES
+  const [deviceOrientation, setDeviceOrientation] = useState(null);
+  const [deviceBearing, setDeviceBearing] = useState(0);
+  const [clearing, setClearing] = useState(false);
+  const [manualDate, setManualDate] = useState('');
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [cameraState, setCameraState] = useState(null);
+  const [creatingStation, setCreatingStation] = useState(false);
+  const [newStationName, setNewStationName] = useState('');
+  const [changing, setChanging] = useState(false);
+  const [nextUploadState, setNextUploadState] = useState(false);
+  const [initialSlideTouch, setInitialSlideTouch] = useState(null);
+  const [slideTouch, setSlideTouch] = useState(null);
+  const [sliderOptions, setSliderOptions] = useState({});
+  const [startCamera, setStartCamera] = useState(false);
+  const [dir, setDir] = useState('');
+  const [subscription, setSubscription] = useState(null);
+  const [files, setFiles] = useState([]);
+  const [manualStationObj, setManualStationObj] = useState({});
+  const [location, setLocation] = useState({
+    longitude: 0,
+    latitude: 0,
+    altitude: 0,
+  });
+  const [progress, setProgress] = useState({
+    N: { progress: 0, image: '' },
+    NE: { progress: 0, image: '' },
+    E: { progress: 0, image: '' },
+    SE: { progress: 0, image: '' },
+    S: { progress: 0, image: '' },
+    SW: { progress: 0, image: '' },
+    W: { progress: 0, image: '' },
+    NW: { progress: 0, image: '' },
+  });
+  const [manualImageObj, setManualImageObj] = useState({
+    type: 'Feature',
+    geometry: {
+      type: 'Point',
+      coordinates: [0, 0],
+    },
+  });
+
+
+
+
+// REFS
+  const deviceOrientationRef = useRef(null);
+  const deviceBearingRef = useRef(null);
+  const stationObjectRef = useRef({});
+  const imageObjectRef = useRef({
+    type: 'Feature',
+    geometry: {
+      type: 'Point',
+      coordinates: [0, 0],
+    },
+  });
+
+  deviceOrientationRef.current = deviceOrientation;
+  deviceBearingRef.current = deviceBearing;
+
+
+
+
+// CONSTANTS
+  const dirs = [
+    { label: 'North', value: 'N' },
+    { label: 'Northeast', value: 'NE' },
+    { label: 'East', value: 'E' },
+    { label: 'Southeast', value: 'SE' },
+    { label: 'South', value: 'S' },
+    { label: 'Southwest', value: 'SW' },
+    { label: 'West', value: 'W' },
+    { label: 'Northwest', value: 'NW' },
+  ];
+
+
+
+
+// ANIMATIONs
+  const sliderX = useSharedValue(0);
+  const sliderWidth = useSharedValue(0);
+  const animatedSliderStyles = useAnimatedStyle(() => ({
+    left: withSpring(sliderX.value, { mass: 4, damping: 1000, stiffness: 2000 }),
+    width: withSpring(sliderWidth.value, { mass: 4, damping: 1000, stiffness: 2000 }),
+  }));
+
+  const findSliderOptionLayout = (layout, option) => {
+    const { x, y, width, height } = layout;
+    setSliderOptions((prev) => ({
+      ...prev,
+      [option]: { x, y, width, height, middle: x + width / 2 },
+    }));
+    if (option === uploadState) {
+      sliderWidth.value = width;
+      sliderX.value = x;
+    }
+  };
+
+
+
+
+// useEffects
+  const _subscribe = () => {
+    DeviceMotion.setUpdateInterval(1000);
+    setSubscription(
+      DeviceMotion.addListener((res) => {
+        if (
+          uploadState === 'camera' &&
+          cameraState === 'pam' &&
+          Math.abs(res.rotation.gamma * 60 - deviceOrientationRef.current) > 1
+        )
+          setDeviceOrientation(res.rotation.gamma * 60);
+      })
+    );
+    DeviceMotion.setUpdateInterval(1000);
+  };
+
+
+  useEffect(() => {
+    if (initialSlideTouch !== null && slideTouch !== null) {
+      if (Math.abs(initialSlideTouch - slideTouch) > 0) {
+        sliderX.value = slideTouch - sliderWidth.value / 2;
+      }
+    } else {
+    }
+  }, [slideTouch]);
+
+  useEffect(() => {
+    if (uploadProjectID === '') {
+      setShowMainNav(true);
+    }
+  }, [uploadProjectID]);
+
+  useEffect(() => {
+    if (
+      openingShowed &&
+      uploadState === 'auto' &&
+      Object.keys(stationData.find((station) => station.stationID === uploadProjectID).stationData).length === 0
+    ) {
+      handleAutoSelect();
+    }
+    if (!uploadState.length) {
+      setUploadState('auto');
+    }
+    if (uploadState === 'camera') {
+      setCameraState(
+        stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ? 'ar' : 'pam'
+      );
+      setShowMainNav(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      setShowMainNav(true);
+    };
+  }, []);
+
+  useEffect(() => {
+    setClearing(false);
+    setChanging(false);
+  }, [uploadState, uploadProjectID]);
+
+  const _unsubscribe = () => {
+    subscription && subscription.remove();
+    setSubscription(null);
+  };
+
+  useEffect(() => {
+    DeviceMotion.setUpdateInterval(1000);
+    _subscribe();
+    DeviceMotion.setUpdateInterval(1000);
+
+    return () => _unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      setUploadProjectID('');
+    };
+  }, []);
+
+  const __startCamera = async () => {
+    const { status } = await Camera.requestCameraPermissionsAsync();
+    if (status === 'granted') {
+      setStartCamera(true);
+    } else {
+      Alert.alert('Access denied');
+    }
+  };
+
+  useEffect(() => {
+    if (uploadState === 'camera' && cameraState === 'pam') {
+      getLocation();
+      __startCamera();
+    }
+  }, [uploadState, cameraState]);
+
+  const getLocation = async () => {
+    await Location.requestForegroundPermissionsAsync();
+    Location.watchHeadingAsync((value) => {
+      if (Math.abs(value.magHeading - deviceBearingRef.current) > 1) {
+        setDeviceBearing(value.magHeading);
+        setDir(getDroneDirection(value.magHeading));
+      }
+    });
+    Location.watchPositionAsync({}, (value) => {
+      if (
+        Math.abs(value.coords.latitude - location.latitude) > 1 ||
+        Math.abs(value.coords.longitude - location.longitude) > 1 ||
+        Math.abs(value.coords.altitude - location.altitude) > 1
+      )
+        setLocation(value.coords);
+    });
+  };
+
+
+
+
+// FUNCTIONS
+  const getDeviceDirection = (returnBearing = false) => {
+    let bearing = deviceBearing - deviceOrientation;
+    if (bearing > 360) bearing = bearing - 360;
+    if (bearing < 0) bearing = bearing + 360;
+    if (!returnBearing) {
+      switch (true) {
+        case bearing >= -3 && bearing <= 3:
+          return 'N';
+        case bearing >= 42 && bearing <= 48:
+          return 'NE';
+        case bearing >= 87 && bearing <= 93:
+          return 'E';
+        case bearing >= 132 && bearing <= 138:
+          return 'SE';
+        case bearing >= 177 && bearing <= 183:
+          return 'S';
+        case bearing >= 222 && bearing <= 228:
+          return 'SW';
+        case bearing >= 267 && bearing <= 273:
+          return 'W';
+        case bearing >= 312 && bearing <= 318:
+          return 'NW';
+        default:
+          return bearing;
+      }
+    } else {
+      return bearing;
+    }
+  };
+
+  const getDroneDirection = (getBearing) => {
+    if (getBearing <= 22.5 && getBearing >= -22.5) {
+      return 'N';
+    } else if (getBearing <= 112.5 && getBearing >= 67.5) {
+      return 'E';
+    } else if ((getBearing <= 180 && getBearing >= 157.5) || (getBearing <= -157.5 && getBearing > -180)) {
+      return 'S';
+    } else if (getBearing >= -112.5 && getBearing <= -67.5) {
+      return 'W';
+    } else if (getBearing > 22.5 && getBearing < 67.5) {
+      return 'NE';
+    } else if (getBearing > 112.5 && getBearing < 157.5) {
+      return 'SE';
+    } else if (getBearing < -112.5 && getBearing > -157.5) {
+      return 'SW';
+    } else if (getBearing < -22.5 && getBearing > -67.5) {
+      return 'NW';
+    } else {
+      return '';
+    }
+  };
+
+  const getPhoneDirection = (bearing) => {
+    switch (true) {
+      case bearing > 338 || bearing <= 23:
+        return 'N';
+      case bearing > 23 && bearing <= 68:
+        return 'NE';
+      case bearing > 68 && bearing <= 113:
+        return 'E';
+      case bearing >= 114 && bearing <= 158:
+        return 'SE';
+      case bearing > 158 && bearing <= 203:
+        return 'S';
+      case bearing > 203 && bearing <= 248:
+        return 'SW';
+      case bearing > 248 && bearing <= 293:
+        return 'W';
+      case bearing > 293 && bearing <= 338:
+        return 'NW';
+      default:
+        return bearing;
+    }
+  };
+
+  const AsyncAlert = async () =>
+  new Promise((resolve) => {
+    Alert.alert(
+      'Were these pictures taken with a drone?',
+      'If not, please use manual upload.',
+      [
+        {
+          text: 'Yes',
+          onPress: () => {
+            resolve(true);
+          },
+        },
+        {
+          text: 'No',
+          onPress: () => {
+            clearPhotos();
+            setUploadState('manual');
+            resolve(false);
+          },
+        },
+      ],
+      { cancelable: false }
+    );
+  });
+
+  const findDirection = async (file, stationObject, centroidFeature, isDrone = true) => {
+    try {
+      const coordinates = file.exif;
+      const longRef = coordinates.GPSLongitudeRef === 'W' ? -1 : 1;
+      const latRef = coordinates.GPSLatitudeRef === 'S' ? -1 : 1;
+      const createdPointFromFirstFileCoordinates = point([
+        coordinates.GPSLongitude * longRef,
+        coordinates.GPSLatitude * latRef,
+      ]);
+
+      const getBearing = bearing(createdPointFromFirstFileCoordinates, centroidFeature);
+
+      const getDistance = distance(createdPointFromFirstFileCoordinates, centroidFeature);
+
+      const getCreatedTime = () => {
+        const dateA = coordinates.DateTimeOriginal;
+        const year = dateA.substring(0, 4);
+        const month = dateA.substring(5, 7);
+        const day = dateA.substring(8, 10);
+        return `${year}-${month}-${day}`;
+      };
+      const dir = isDrone ? getDroneDirection(Number(getBearing)) : getPhoneDirection(coordinates.GPSImgDirection);
+      const date = getCreatedTime();
+      const tempObject = {
+        fileData: file,
+        createdAt: date,
+        bearingAngle: getBearing,
+        distance: getDistance,
+        bearingDirection: dir,
+        coordinates: [coordinates.GPSLongitude * longRef, coordinates.GPSLatitude * latRef],
+        caption: '',
+      };
+      if (!stationObject[date]) {
+        stationObject[date] = {};
+      }
+
+      setProgress((prev) => ({
+        ...prev,
+        [dir]: {
+          ...prev[dir],
+          image: file.uri,
+        },
+      }));
+
+      stationObject[date][dir] = tempObject;
+    } catch (error) {}
+  };
+
+  const parseImage = async (file, imagesObject) => {
+    try {
+      const longRef = file.exif.GPSLongitudeRef === 'W' ? -1 : 1;
+      const latRef = file.exif.GPSLatitudeRef === 'S' ? -1 : 1;
+      imagesObject.geometry.coordinates[0] += (file.exif.GPSLongitude * longRef) / 8;
+      imagesObject.geometry.coordinates[1] += (file.exif.GPSLatitude * latRef) / 8;
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  const parseManualPic = async (direction, assisted = false, photo = null) => {
+    let file;
+    if (!assisted) {
+      let result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: 'Images',
+        quality: 1,
+        exif: true,
+        allowsMultipleSelection: false,
+      });
+      if (!result.assets) return;
+      file = result.assets[0];
+    } else {
+      file = photo;
+    }
+    const newFiles = files.filter((file) => file.dir !== direction);
+    setFiles([...newFiles, { dir: direction, file: file }]);
+    const imageObject = manualImageObj;
+    const stationObject = manualStationObj;
+    try {
+      await parseImage(file, imageObject);
+    } catch (error) {
+      console.log(error);
+      return;
+    }
+
+    setProgress((prev) => ({
+      ...prev,
+      [direction]: {
+        ...prev[direction],
+        image: file.uri,
+      },
+    }));
+
+    const dateA = new Date();
+    const year = dateA.getFullYear();
+    const month = dateA.getMonth();
+    const day = dateA.getDate();
+    const date =
+      uploadState !== 'camera' ?
+        JSON.stringify(manualDate).substring(1, 11)
+      : `${year}-${month + 1 < 10 ? 0 : ''}${month + 1}-${day < 10 ? 0 : ''}${day}`;
+
+    const tempObject = {
+      fileData: file,
+      createdAt: date,
+      bearingDirection: direction,
+      coordinates: imageObject.geometry.coordinates,
+    };
+
+    if (!stationObject[tempObject.createdAt]) {
+      stationObject[tempObject.createdAt] = {};
+    }
+    stationObject[tempObject.createdAt][tempObject.bearingDirection] = tempObject;
+    setManualImageObj(imageObject);
+    setManualStationObj(stationObject);
+  };
+
+  const setDate = (date) => {
+    setManualDate(JSON.stringify(date).substring(1, 11));
+  };
+
+  const confirmManualDate = () => {
+    const curDate = Object.keys(manualStationObj)[0];
+    const newStationObj = {
+      [manualDate]: manualStationObj[curDate],
+    };
+    for (const dir of dirs) {
+      if (!progress[dir.value].image.length) continue;
+      newStationObj[manualDate][dir.value].createdAt = manualDate;
+    }
+    setManualStationObj(newStationObj);
+    setShowDatePicker(false);
+  };
+
+
+
+
+// HANDLERS
+  const handleSlideEnd = (e) => {
+    const x = e.nativeEvent.locationX;
+    let closest = '';
+    for (const option of Object.keys(sliderOptions)) {
+      if (closest === '') {
+        closest = option;
+      } else if (Math.abs(x - sliderOptions[option].middle) < Math.abs(x - sliderOptions[closest].middle)) {
+        closest = option;
+      }
+    }
+    sliderWidth.value = sliderOptions[closest].width;
+    sliderX.value = sliderOptions[closest].x;
+    setTimeout(() => {
+      switch (closest) {
+        case 'auto':
+          setNextUploadState('auto');
+          if (uploadState !== 'auto' && files.length) {
+            setChanging(true);
+          } else if (!files.length && uploadState !== 'auto') {
+            setUploadState('auto');
+          }
+          break;
+        case 'manual':
+          sliderWidth.value = sliderOptions.manual.width;
+          sliderX.value = sliderOptions.manual.x;
+          setNextUploadState('manual');
+          if (uploadState !== 'manual' && files.length) {
+            setChanging(true);
+          } else if (!files.length && uploadState !== 'manual') {
+            setUploadState('manual');
+          }
+          break;
+        case 'camera':
+          sliderWidth.value = sliderOptions.camera.width;
+          sliderX.value = sliderOptions.camera.x;
+          setNextUploadState('camera');
+          if (uploadState !== 'camera' && files.length) {
+            setChanging(true);
+          } else if (!files.length && uploadState !== 'camera') {
+            setUploadState('camera');
+          }
+          stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ?
+            setCameraState('ar')
+          : setCameraState('pam');
+          break;
+      }
+    }, 250);
+    setInitialSlideTouch(null);
+    setSlideTouch(null);
+  };
+
+  const clearPhotos = () => {
+    setFiles([]);
+    setProgress({
+      N: { progress: 0, image: '' },
+      NE: { progress: 0, image: '' },
+      E: { progress: 0, image: '' },
+      SE: { progress: 0, image: '' },
+      S: { progress: 0, image: '' },
+      SW: { progress: 0, image: '' },
+      W: { progress: 0, image: '' },
+      NW: { progress: 0, image: '' },
+    });
+    stationObjectRef.current = {};
+    imageObjectRef.current = {
+      type: 'Feature',
+      geometry: {
+        type: 'Point',
+        coordinates: [0, 0],
+      },
+    };
+    setManualStationObj({});
+    setManualImageObj({
+      type: 'Feature',
+      geometry: {
+        type: 'Point',
+        coordinates: [0, 0],
+      },
+    });
+  };
+
+  const handleAutoSelect = async (files) => {
+    let result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: 'Images',
+      quality: 8,
+      exif: true,
+      allowsMultipleSelection: true,
+    });
+    let isDrone = false;
+    if (!result.assets[0].exif || !result.assets[0].exif.GPSImgDirection) {
+      const answer = await AsyncAlert();
+      isDrone = answer;
+      if (!isDrone) return;
+    }
+    setFiles(result.assets);
+    for (const file of result.assets) {
+      await parseImage(file, imageObjectRef.current);
+    }
+    for (const file of result.assets) {
+      await findDirection(file, stationObjectRef.current, imageObjectRef.current, isDrone);
+    }
+  };
+
+
+  const handleImgUpload = async (imgObj, stnObj, mode, relocate) => {
+    setUploadState('');
+    setShowBufferProgress(true);
+    setBuffering(true);
+    const imageArray = [];
+    const stationObject = stnObj;
+    const imageObject = imgObj;
+    if (!isConnected) {
+      setPopupMsgState({ message: 'Changes saved locally', success: true });
+      setClearPopupState(true);
+      const action = {
+        action: mode === "auto" ? "auto-upload" : 'manual-upload',
+        progress: progress,
+        imageObject: imgObj,
+        stationObject: stnObj,
+        stationID: uploadProjectID,
+        timestamp: Date.now(),
+      };
+      const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+      actionArray.push(action);
+      await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+      for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
+        const imageLink = progress[dir].image;
+        stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
+        imageArray.push({
+          stationID: uploadProjectID,
+          date: Object.keys(stationObject)[0],
+          dir: dir,
+          image: imageLink,
+        });
+        setBufferProgress((prev) => prev + 0.125);
+      }
+      const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
+      let curImages = curData.stations[projectID].images || images;
+      const curStations = curData.stations[projectID].projObj || stationData;
+      const curStation = curStations.find((station) => station.stationID === uploadProjectID);
+      curImages = [...curImages, ...imageArray];
+      !curStation.stationData && (curStation.stationData = {});
+      curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]];
+      curStation.coordinates = imageObject.geometry.coordinates;
+      const newStations = curStations.filter((station) => station.stationID !== uploadProjectID);
+      newStations.push(curStation);
+      curData.stations[projectID].projObj = newStations;
+      curData.stations[projectID].images = curImages;
+      setStationData(newStations);
+      setImages(curImages);
+      await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+      setNewStationName('');
+      setBuffering(false);
+      setShowBufferProgress(false);
+      setBufferProgress(0);
+      setShowMainNav(true);
+      setOmnibarSelectionState('gallery');
+      return;
+    }
+    for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
+      let formData = new FormData();
+      let localUri = progress[dir].image;
+      let filename = localUri.split('/').pop();
+
+      // Infer the type of the image
+      let match = /\.(\w+)$/.exec(filename);
+      let type = match ? `image/${match[1]}` : 'image';
+
+      formData.append('image', { uri: localUri, name: filename, type });
+      formData.append(
+        'data',
+        JSON.stringify({
+          stationID: uploadProjectID,
+          projectID: projectID,
+          stationObject: stationObject,
+          dir: dir,
+        })
+      );
+      const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: formData,
+      });
+      const imageLink = await imageLinkData.json();
+      stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
+      imageArray.push({
+        stationID: uploadProjectID,
+        date: Object.keys(stationObject)[0],
+        dir: dir,
+        image: imageLink,
+      });
+      setBufferProgress((prev) => prev + 0.125);
+    }
+    await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        date: Object.keys(stationObject)[0],
+        stationID: uploadProjectID,
+        stationObject: stationObject,
+        images: imageArray,
+      }),
+    });
+    if (relocate) {
+      await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({
+          coordinates: imageObject.geometry.coordinates,
+          stationID: uploadProjectID,
+        }),
+      });
+    }
+    await getStations(false, uploadProjectID);
+    setShowMainNav(true);
+    setBuffering(false);
+    setShowBufferProgress(true);
+    setBufferProgress(0);
+    setOmnibarSelectionState('gallery');
+    setPopupMsgState({ message: `Success: Photos uploaded`, success: true });
+    setClearPopupState(true);
+  };
+
+  const handleCreateStation = async () => {
+    if (!isConnected) {
+      setPopupMsgState({ message: 'Changes saved locally', success: true });
+      setClearPopupState(true);
+      const newStation = {
+        stationName: newStationName,
+        stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+        images: [],
+        projectName: projects.filter((project) => project.projectID === projectID)[0].projectName,
+        name: `${firstName} ${lastName}`,
+        stationData: {},
+        coordinates: [],
+      };
+      const action = {
+        action: 'create-station',
+        uploadProjectID: projectID,
+        station: newStation,
+      };
+      const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+      actionArray.push(action);
+      const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+      curData.stations[projectID] = {
+        projObj: [...curData.stations[projectID].projObj, newStation],
+        images: [...curData.stations[projectID].images],
+      };
+      await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+      await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+      await getStations();
+    } else {
+      const id = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
+      const stationIDData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project`, {
+        method: 'PUT',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          projObj: {
+            stationName: newStationName,
+            stationID: id,
+            images: [],
+            projectName: projectName,
+            name: `${firstName} ${lastName}`,
+            stationData: {},
+          },
+          projectID: projectID,
+        }),
+      });
+      if (stationIDData.ok) {
+        setPopupMsgState({ message: `Success: ${newStationName} created`, success: true });
+        setClearPopupState(true);
+      }
+      await getStations();
+    }
+    setCreatingStation(false);
+    setNewStationName('');
+  };
+
+
+
+
+
+const styles = StyleSheet.create({
+  headerText: {
+    color: '#F1F1F1',
+    fontSize: 26,
+    fontFamily: 'Poppins-SemiBold',
+  },
+
+  datePicker: {
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    backgroundColor: '#1e1e1e',
+    paddingVertical: 28,
+  },
+
+  subHeaderContainer: {
+    paddingTop: 12,
+    paddingBottom: 20,
+  },
+
+  uploadChoiceUnselect: {
+    color: '#cccccc',
+    fontSize: 16,
+    fontFamily: 'Poppins-Medium',
+    paddingHorizontal: 8,
+  },
+
+  uploadChoiceSelect: {
+    color: '#f1f1f1',
+    fontSize: 16,
+    fontFamily: 'Poppins-Bold',
+    paddingHorizontal: 8,
+  },
+
+  uploadChoiceLine: {
+    borderBottomWidth: 1.75,
+    borderBottomColor: '#ededed',
+    paddingBottom: 4,
+  },
+
+  grayButton: {
+    backgroundColor: '#5e5e5e',
+    borderRadius: 99,
+    height: 48,
+  },
+
+  buttonText: {
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 16,
+    color: '#f1f1f1',
+  },
+
+  line: {
+    borderColor: '#rgba(204,204,204,0.6)',
+    borderWidth: 1,
+  },
+
+  subHeaderText: {
+    color: '#cccccc',
+    fontSize: 13,
+    fontFamily: 'Poppins-Medium',
+  },
+  selectImagesBtn: {
+    height: 60,
+    width: 60,
+    aspectRatio: 1,
+    backgroundColor: '#76B1CC',
+    borderRadius: 9999,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  emptyDateText: {
+    color: '#cccccc',
+    fontFamily: 'Poppins-Italic',
+    fontSize: 15,
+  },
+
+  manualPhotoSelect: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#2A2A2A',
+    paddingVertical: 15,
+    paddingHorizontal: 20,
+    borderRadius: 9,
+    borderColor: 'rgba(204,204,204,0.55)',
+    borderWidth: 1,
+  },
+
+  directionText: {
+    fontFamily: 'Poppins-Medium',
+    fontSize: 14,
+    color: '#ededed',
+  },
+
+  header: {
+    color: '#f1f1f1',
+    fontSize: 20,
+    fontFamily: 'Poppins-SemiBold',
+  },
+  backButton: {
+    backgroundColor: '#3f3f3f',
+    borderRadius: 9999,
+    paddingVertical: 12,
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  createButton: {
+    backgroundColor: '#76b1cc',
+    borderRadius: 9999,
+    paddingVertical: 12,
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  slideUp: {
+    backgroundColor: '#1e1e1e',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    zIndex: 100,
+  },
+  inputBox: {
+    borderColor: 'rgba(204, 204, 204, 0.6)',
+    borderRadius: 9,
+    backgroundColor: '#2a2a2a',
+    paddingBottom: 15,
+    paddingTop: 15,
+    paddingLeft: 24,
+    borderWidth: 1,
+  },
+  placeholderInputText: {
+    color: '#cccccc',
+    fontFamily: 'Poppins-Regular',
+    fontSize: 14,
+  },
+  inputText: {
+    color: '#f1f1f1',
+    fontFamily: 'Poppins-Medium',
+    fontSize: 14,
+  },
+});
+
+    return {
+      clearing, setClearing,
+      startCamera, setStartCamera,
+      showDatePicker, setShowDatePicker,
+      creatingStation, setCreatingStation,
+      changing, setChanging,
+      manualDate, setManualDate,
+      newStationName, setNewStationName,
+      dir, setDir,
+      progress, setProgress,
+      files, setFiles,
+      cameraState, setCameraState,
+      nextUploadState, setNextUploadState,
+      initialSlideTouch, setInitialSlideTouch,
+      slideTouch, setSlideTouch,
+      sliderOptions, setSliderOptions,
+      subscription, setSubscription,
+      location, setLocation,
+      deviceBearing, setDeviceBearing,
+      deviceOrientation, setDeviceOrientation,
+      manualStationObj, setManualStationObj,
+      manualImageObj, setManualImageObj,
+      stationObjectRef,
+      imageObjectRef,
+      deviceOrientationRef,
+      deviceBearingRef,
+
+
+      animatedSliderStyles,
+      
+
+      findSliderOptionLayout,
+      handleSlideEnd,
+      dirs,
+      _subscribe,
+      getLocation,
+      getDeviceDirection,
+      clearPhotos,
+      getDroneDirection,
+      getPhoneDirection,
+      AsyncAlert,
+      findDirection,
+      parseImage,
+      handleAutoSelect,
+      parseManualPic,
+      handleImgUpload,
+      setDate,
+      confirmManualDate,
+      handleCreateStation,
+
+
+      styles
+    }
+}
+
+export default useUploadHelpers;
