@@ -22,6 +22,7 @@ import Config from '../../Config';
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
+let camera = Camera;
 
 const useUploadHelpers = () => {
 
@@ -132,6 +133,17 @@ const useUploadHelpers = () => {
     { label: 'West', value: 'W' },
     { label: 'Northwest', value: 'NW' },
   ];
+  
+  const alignmentMap = {
+    0: { name: 'North', value: 'N', bearing: 0 },
+    1: { name: 'North East', value: 'NE', bearing: 45 },
+    2: { name: 'East', value: 'E', bearing: 90 },
+    3: { name: 'South East', value: 'SE', bearing: 135 },
+    4: { name: 'South', value: 'S', bearing: 180 },
+    5: { name: 'South West', value: 'SW', bearing: 225 },
+    6: { name: 'West', value: 'W', bearing: 270 },
+    7: { name: 'North West', value: 'NW', bearing: 315 },
+  };
 
 
 
@@ -512,6 +524,40 @@ const useUploadHelpers = () => {
   };
 
 
+  const correctOrientation = (difference) => {
+    if (difference > 0) {
+      return -360 + difference;
+    } else {
+      return difference;
+    }
+  };
+
+  const displayText = () => {
+    if (files.length >= 8) return "You're all set! Select Upload to finish.";
+    const info = alignmentMap[files.length];
+    const turnDirection = Math.abs(correctOrientation(Math.round(info.bearing - getDeviceDirection(true)))) > 180 ? 'right' : 'left';
+    const degrees =
+      turnDirection === 'left' ?
+        Math.abs(Math.round(info.bearing - getDeviceDirection(true)))
+      : 360 - Math.abs(correctOrientation(Math.round(info.bearing - getDeviceDirection(true))));
+    if (getDeviceDirection() === info.value) return 'Awesome work! Snap a photo!';
+    return `Please turn ${degrees} degrees ${turnDirection} to face ${info.name}`;
+  };
+
+
+  const __takePicture = async () => {
+    const photo = await camera.takePictureAsync({
+      exif: true,
+      additionalExif: {
+        GPSLatitude: location.latitude,
+        GPSLongitude: location.longitude,
+        GPSAltitude: location.altitude,
+      },
+    });
+    await parseManualPic(alignmentMap[files.length].value, true, photo);
+  };
+
+
 
 
 // HANDLERS
@@ -807,7 +853,6 @@ const useUploadHelpers = () => {
 
 
 
-
 const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
@@ -947,6 +992,12 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Medium',
     fontSize: 14,
   },
+  container: {
+    flex: 1,
+    backgroundColor: '#1E1E1E',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });
 
     return {
@@ -977,12 +1028,15 @@ const styles = StyleSheet.create({
       deviceBearingRef,
 
 
+      dirs,
+      alignmentMap,
+
+
       animatedSliderStyles,
       
 
       findSliderOptionLayout,
       handleSlideEnd,
-      dirs,
       _subscribe,
       getLocation,
       getDeviceDirection,
@@ -998,6 +1052,9 @@ const styles = StyleSheet.create({
       setDate,
       confirmManualDate,
       handleCreateStation,
+      correctOrientation,
+      displayText,
+      __takePicture,
 
 
       styles

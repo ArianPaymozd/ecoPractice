@@ -1,0 +1,210 @@
+import { useState, useEffect, useRef } from 'react';
+import * as Location from 'expo-location';
+import { useGlobalState } from '../../../Context';
+import { useUniversalState } from '../../../../Context';
+
+const useARHelpers = () => {
+
+  // CONTEXT VALUES
+  const {
+    stationData,
+    setBuffering,
+    setShowBufferProgress,
+    setBufferProgress,
+  } = useUniversalState();
+  const { 
+    uploadProjectID
+   } = useGlobalState();
+  
+  
+  
+  // STATE VALUES
+  const [moved, setMoved] = useState(false);
+  const [userPos, setUserPos] = useState(null);
+  const [positionGathered, setPositionGathered] = useState(false);
+  const [showButton, setShowButton] = useState(false);
+  const [showMap, setShowMap] = useState(false);
+  const [pos, setPos] = useState([0, 1, 2]);
+  const [showCircle, setShowCircle] = useState(false);
+  const [distance, setDistance] = useState([]);
+
+  
+  
+  
+  
+  // REFS
+  const navigatorRef = useRef(null);
+  const mapRef = useRef(null);
+  
+  
+  
+  
+  // CONSTANTS
+  
+  
+  
+  
+  
+  // ANIMATIONs
+  
+  
+  
+  
+  
+  // useEffects
+  useEffect(() => {
+    getUserPosition();
+  }, []);
+
+  useEffect(() => {
+    // getLocation()
+    const subscription = getUserPos();
+    return async () => (await subscription).remove();
+  }, [JSON.stringify(pos)]);
+  
+  
+  
+  
+  
+  // FUNCTIONS
+  const zoomToStations = () => {
+    const coords = stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates;
+    mapRef.current.fitToCoordinates(
+      [
+        { latitude: coords[1], longitude: coords[0] },
+        { latitude: userPos[0], longitude: userPos[1] },
+      ],
+      {
+        animated: true,
+        edgePadding: {
+          top: 240,
+          right: 40,
+          bottom: 140,
+          left: 40,
+        },
+      }
+    );
+  };
+
+  const getLocation = async () => {
+    await Location.requestForegroundPermissionsAsync();
+  };
+
+  const getUserPosition = async () => {
+    setShowBufferProgress(true);
+    setBuffering(true);
+    const bufferInterval = setInterval(() => {
+      setBufferProgress((prev) => prev + 0.1);
+    }, 1000);
+    await getLocation();
+    let latLngQueue = [];
+    const maxObservations = 50;
+    const subscription = Location.watchPositionAsync({ accuracy: 6, distanceInterval: 0 }, (pos) => {
+      const coords = pos.coords;
+      latLngQueue.push({ latitude: coords.latitude, longitude: coords.longitude });
+      if (latLngQueue.length > maxObservations) {
+        latLngQueue.shift();
+      }
+    });
+
+    setTimeout(async () => {
+      (await subscription).remove;
+
+      let latWeightedSum = 0;
+      let lngWeightedSum = 0;
+
+      for (let i = 1; i < latLngQueue.length; i++) {
+        latWeightedSum += latLngQueue[i].latitude;
+        lngWeightedSum += latLngQueue[i].longitude;
+      }
+      const avgLat = latWeightedSum / (latLngQueue.length - 1);
+      const avgLng = lngWeightedSum / (latLngQueue.length - 1);
+
+      setUserPos([avgLat, avgLng]);
+      setPositionGathered(true);
+      clearInterval(bufferInterval);
+      setShowBufferProgress(false);
+      setBuffering(false);
+      setBufferProgress(0);
+    }, 10000);
+  };
+
+  const getUserPos = async () => {
+    const subscription = await Location.watchPositionAsync({ accuracy: 6, distanceInterval: 1 }, (value) => {
+      const latMobile = value.coords.latitude;
+      const longMobile = value.coords.longitude;
+      const [longObj, latObj] = stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates;
+      const longDiff = longMobile - longObj;
+      const latDiff = latMobile - latObj;
+      const x = (longDiff / 0.00000001) * 0.001;
+      const z = (latDiff / 0.00000001) * 0.001;
+      if (pos[1] === 0 && (x !== pos[0] || z !== pos[2])) setMoved(true);
+      setDistance([x, z]);
+      if (Math.abs(x) <= 5 && Math.abs(z) <= 5) {
+        setShowCircle(true);
+        setShowButton(true);
+      } else {
+        setShowCircle(false);
+        setShowButton(false);
+      }
+    });
+    return subscription;
+  };
+
+  const transformGpsToAR = () => {
+    const [longObj, latObj] = stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates;
+    const latMobile = userPos[0];
+    const longMobile = userPos[1];
+    const longDiff = longMobile - longObj;
+    const latDiff = latMobile - latObj;
+    const x = (longDiff / 0.00000001) * 0.001;
+    const z = (latDiff / 0.00000001) * 0.001;
+
+    setPos([-x, -2, z]);
+  };
+
+  async function onInitialized(state) {
+    if (state === 2) {
+      transformGpsToAR();
+    }
+  }
+
+
+    
+  
+  
+  
+  
+  // HANDLERS
+    
+  
+  
+  
+  
+  
+    return {
+      moved, setMoved,
+      userPos, setUserPos,
+      positionGathered, setPositionGathered,
+      showButton, setShowButton,
+      showMap, setShowMap,
+      pos, setPos,
+      showCircle, setShowCircle,
+      distance, setDistance,
+
+
+
+      navigatorRef,
+      mapRef,
+
+
+
+      zoomToStations,
+      getLocation,
+      getUserPosition,
+      getUserPos,
+      onInitialized,
+    }
+  }
+  
+  export default useARHelpers;

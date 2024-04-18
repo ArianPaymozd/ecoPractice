@@ -1,133 +1,61 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { ViroARScene, ViroText, ViroARSceneNavigator, ViroImage, ViroFlexView } from '@viro-community/react-viro';
-import RedPin from './/assets/images/pin-red.svg';
-import * as Location from 'expo-location';
-import { useGlobalState } from './Context';
-import { useUniversalState } from '../Context';
-import { gridArea } from '../layoutHelpers';
-import EcoBackArrow from './assets/icons/EcoBackArrow.svg';
-import EcoCamera from './assets/icons/EcoCamera.svg';
-import EcoARMap from './assets/icons/EcoARMap.svg';
+import RedPin from '../../../assets/images/pin-red.svg';
+import { useGlobalState } from '../../../Context';
+import { useUniversalState } from '../../../../Context';
+import { gridArea } from '../../../../layoutHelpers';
+import EcoBackArrow from '../../../assets/icons/EcoBackArrow.svg';
+import EcoCamera from '../../../assets/icons/EcoCamera.svg';
+import EcoARMap from '../../../assets/icons/EcoARMap.svg';
 import MapView, { Marker } from 'react-native-maps';
+import useARHelpers from './useARHelpers';
 
-export default ARCamera = (props) => {
-  const { uploadProjectID } = useGlobalState();
-  const [moved, setMoved] = useState(false);
+export default ARCamera = ({useUploadHelpers}) => {
   const {
     stationData,
     deviceHeight,
     deviceWidth,
     getPixelsFromRow,
-    setBuffering,
-    setShowBufferProgress,
-    setBufferProgress,
   } = useUniversalState();
-  const [userPos, setUserPos] = useState(null);
-  const [positionGathered, setPositionGathered] = useState(false);
-  const navigatorRef = useRef(null);
-  const [showButton, setShowButton] = useState(false);
-  const [showMap, setShowMap] = useState(false);
 
-  const mapRef = useRef(null);
+  const { 
+    uploadProjectID,
+    setUploadState
+   } = useGlobalState();
 
-  const getLocation = async () => {
-    await Location.requestForegroundPermissionsAsync();
-  };
 
-  const getUserPosition = async () => {
-    setShowBufferProgress(true);
-    setBuffering(true);
-    const bufferInterval = setInterval(() => {
-      setBufferProgress((prev) => prev + 0.1);
-    }, 1000);
-    await getLocation();
-    let latLngQueue = [];
-    const maxObservations = 50;
-    const subscription = Location.watchPositionAsync({ accuracy: 6, distanceInterval: 0 }, (pos) => {
-      const coords = pos.coords;
-      latLngQueue.push({ latitude: coords.latitude, longitude: coords.longitude });
-      if (latLngQueue.length > maxObservations) {
-        latLngQueue.shift();
-      }
-    });
+  const {
+    setCameraState,
 
-    setTimeout(async () => {
-      (await subscription).remove;
 
-      let latWeightedSum = 0;
-      let lngWeightedSum = 0;
+    styles
+  } = useUploadHelpers
 
-      for (let i = 1; i < latLngQueue.length; i++) {
-        latWeightedSum += latLngQueue[i].latitude;
-        lngWeightedSum += latLngQueue[i].longitude;
-      }
-      const avgLat = latWeightedSum / (latLngQueue.length - 1);
-      const avgLng = lngWeightedSum / (latLngQueue.length - 1);
+  
+  const helpers = useARHelpers();
 
-      setUserPos([avgLat, avgLng]);
-      setPositionGathered(true);
-      clearInterval(bufferInterval);
-      setShowBufferProgress(false);
-      setBuffering(false);
-      setBufferProgress(0);
-    }, 10000);
-  };
+  const {
+    moved,
+    positionGathered,
+    showButton,
+    showMap, setShowMap,
+    pos,
+    showCircle,
+    distance,
 
-  useEffect(() => {
-    getUserPosition();
-  }, []);
+
+
+    navigatorRef,
+    mapRef,
+
+
+
+    zoomToStations,
+    onInitialized,
+  } = helpers
 
   const Scene = () => {
-    const [pos, setPos] = useState([0, 1, 2]);
-    const [showCircle, setShowCircle] = useState(false);
-    const [distance, setDistance] = useState([]);
-
-    const transformGpsToAR = () => {
-      const [longObj, latObj] = stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates;
-      const latMobile = userPos[0];
-      const longMobile = userPos[1];
-      const longDiff = longMobile - longObj;
-      const latDiff = latMobile - latObj;
-      const x = (longDiff / 0.00000001) * 0.001;
-      const z = (latDiff / 0.00000001) * 0.001;
-
-      setPos([-x, -2, z]);
-    };
-
-    const getUserPos = async () => {
-      const subscription = await Location.watchPositionAsync({ accuracy: 6, distanceInterval: 1 }, (value) => {
-        const latMobile = value.coords.latitude;
-        const longMobile = value.coords.longitude;
-        const [longObj, latObj] = stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates;
-        const longDiff = longMobile - longObj;
-        const latDiff = latMobile - latObj;
-        const x = (longDiff / 0.00000001) * 0.001;
-        const z = (latDiff / 0.00000001) * 0.001;
-        if (pos[1] === 0 && (x !== pos[0] || z !== pos[2])) setMoved(true);
-        setDistance([x, z]);
-        if (Math.abs(x) <= 5 && Math.abs(z) <= 5) {
-          setShowCircle(true);
-          setShowButton(true);
-        } else {
-          setShowCircle(false);
-          setShowButton(false);
-        }
-      });
-      return subscription;
-    };
-
-    useEffect(() => {
-      // getLocation()
-      const subscription = getUserPos();
-      return async () => (await subscription).remove();
-    }, [JSON.stringify(pos)]);
-
-    async function onInitialized(state) {
-      if (state === 2) {
-        transformGpsToAR();
-      }
-    }
 
     return (
       <ViroARScene ref={navigatorRef} onTrackingUpdated={onInitialized}>
@@ -148,7 +76,7 @@ export default ARCamera = (props) => {
         </ViroFlexView>
         <ViroImage
           source={
-            !showCircle ? require('./assets/images/red-pin-big.png') : require('./assets/images/blue-circle-big.png')
+            !showCircle ? require('../../../assets/images/red-pin-big.png') : require('../../../assets/images/blue-circle-big.png')
           }
           scale={[1, 1, 1]}
           transformBehaviors={!showCircle ? ['billboard'] : null}
@@ -160,24 +88,6 @@ export default ARCamera = (props) => {
     );
   };
 
-  const zoomToStations = () => {
-    const coords = stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates;
-    mapRef.current.fitToCoordinates(
-      [
-        { latitude: coords[1], longitude: coords[0] },
-        { latitude: userPos[0], longitude: userPos[1] },
-      ],
-      {
-        animated: true,
-        edgePadding: {
-          top: 240,
-          right: 40,
-          bottom: 140,
-          left: 40,
-        },
-      }
-    );
-  };
   return (
     <>
       {positionGathered ?
@@ -221,7 +131,7 @@ export default ARCamera = (props) => {
         </>
       : null}
       <TouchableOpacity
-        onPress={() => props.setUploadState('auto')}
+        onPress={() => setUploadState('auto')}
         style={{
           position: 'absolute',
           top: getPixelsFromRow(76),
@@ -239,7 +149,7 @@ export default ARCamera = (props) => {
       </TouchableOpacity>
       {showButton ?
         <TouchableOpacity
-          onPress={() => props.setCameraState('pam')}
+          onPress={() => setCameraState('pam')}
           style={{
             position: 'absolute',
             top: getPixelsFromRow(728),

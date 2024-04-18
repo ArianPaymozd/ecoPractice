@@ -1,5 +1,4 @@
 import {
-    Button,
     Image,
     ScrollView,
     Text,
@@ -10,11 +9,11 @@ import {
   } from 'react-native';
   import React from 'react';
   import { gridArea } from '../../../layoutHelpers';
-  import { LinearGradient } from 'expo-linear-gradient';
   
   import EcoUploadAdd from '../../assets/icons/EcoUploadAdd.svg';
   import EcoCloudUpload from '../../assets/icons/EcoCloudUpload.svg';
   import { useUniversalState } from '../../../Context';
+import TwoButtonGradient from '../components/TwoButtonGradient';
   
   
   const AutoPage = ({useUploadHelpers}) => {
@@ -45,7 +44,7 @@ import {
 
     return (
         <View style={{ ...gridArea(844, 9, [180, 0, 844, 9]) }}>
-          {files.length !== 8 ?
+          {files.length !== 8 &&
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
               <TouchableOpacity onPress={() => handleAutoSelect()} style={{ marginTop: 100 }}>
                 <View
@@ -60,22 +59,16 @@ import {
                   {stationID.length === 0 ?
                     <TextInput onChangeText={setNewStationName} placeholder='Station Name' />
                   : null}
-                  {files.length === 8 ?
-                    <Button onPress={() => handleImages(imageObjectRef.current, stationObjectRef.current, 'auto', true)} title='Upload' />
-                  : null}
                   <View style={{ marginBottom: 36 }}>
                     <EcoCloudUpload width={63} height={45} stroke={'#f1f1f1'} />
                   </View>
-                  {files.length === 8 ?
-                    <Button onPress={() => setClearing(true)} title='Clear' />
-                  : <View style={{ paddingHorizontal: 16 }}>
-                      <Text style={{ fontFamily: 'Poppins-Regular', fontSize: 14, color: '#EDEDED', textAlign: 'center' }}>
-                        Browse and select
-                        <Text style={{ fontFamily: 'Poppins-Bold', fontSize: 14, color: '#93DDFF' }}> 8 </Text>
-                        photos you wish to upload
-                      </Text>
-                    </View>
-                  }
+                  <View style={{ paddingHorizontal: 16 }}>
+                    <Text style={{ fontFamily: 'Poppins-Regular', fontSize: 14, color: '#EDEDED', textAlign: 'center' }}>
+                      Browse and select
+                      <Text style={{ fontFamily: 'Poppins-Bold', fontSize: 14, color: '#93DDFF' }}> 8 </Text>
+                      photos you wish to upload
+                    </Text>
+                  </View>
                   <View
                     style={{
                       ...gridArea(360, 9, [330, 3, 390, 6]),
@@ -91,7 +84,8 @@ import {
                 </View>
               </TouchableOpacity>
             </View>
-          : <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 20, height: deviceHeight * 0.77 }}>
+           }
+           {files.length === 8 && <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 20, height: deviceHeight * 0.77 }}>
               <Text style={{ ...styles.uploadChoiceUnselect, marginBottom: 12, paddingHorizontal: 0 }}>
                 {Object.keys(stationObjectRef.current)[0]}
               </Text>
@@ -113,40 +107,15 @@ import {
               </ScrollView>
             </View>
           }
-          {files.length === 8 ?
-            <LinearGradient
-              start={[0, 0]}
-              end={[0, 1]}
-              colors={['transparent', '#222222']}
-              style={{ ...gridArea(844, 9, [736, 0, 844, 9]) }}
-            >
-              <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), flexDirection: 'row', justifyContent: 'space-between' }}>
-                <TouchableOpacity
-                  style={{
-                    ...styles.grayButton,
-                    width: deviceWidth / 2 - 24,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                  onPress={() => setClearing(true)}
-                >
-                  <Text style={{ ...styles.buttonText }}>Clear All</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={{
-                    ...styles.grayButton,
-                    backgroundColor: '#76b1cc',
-                    width: deviceWidth / 2 - 24,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                  onPress={() => handleImgUpload(imageObjectRef.current, stationObjectRef.current, 'auto', true)}
-                >
-                  <Text style={{ ...styles.buttonText, color: '#f1f1f1' }}>Upload</Text>
-                </TouchableOpacity>
-              </View>
-            </LinearGradient>
-          : null}
+          {files.length === 8 && 
+            <TwoButtonGradient
+              height={108}
+              leftText={'Clear All'}
+              rightText={'Upload'}
+              leftHandler={() => setClearing(true)}
+              rightHandler={() => handleImgUpload(imageObjectRef.current, stationObjectRef.current, 'auto', true)}
+            />
+          }
         </View>
     )
 }

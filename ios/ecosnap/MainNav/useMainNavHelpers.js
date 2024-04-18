@@ -1,0 +1,133 @@
+import { StyleSheet} from 'react-native';
+import { useGlobalState } from '../Context';
+import { useUniversalState } from '../../Context';
+
+import { useEffect } from 'react';
+
+const useMainNavHelpers = () => {
+  const {
+    setOmnibarSelectionState,
+    omnibarSelectionState,
+    getStations,
+  } = useGlobalState();
+  
+  const { 
+    isConnected, 
+    stationID, 
+  } = useUniversalState();
+
+// CONTEXT VALUES
+
+
+
+
+// STATE VALUES
+
+
+
+
+// REFS
+
+
+
+
+// CONSTANTS
+
+
+
+
+
+// ANIMATIONs
+
+
+
+
+
+// useEffects
+  useEffect(() => {
+    handleOffline(isConnected);
+  }, [isConnected]);
+
+
+
+
+
+// FUNCTIONS
+  
+
+
+
+
+// HANDLERS
+  const handleOffline = async (state) => {
+    if (!state) {
+      if (omnibarSelectionState === 'gallery' || omnibarSelectionState === 'upload') {
+        return;
+      }
+      const projObj = await getStations();
+      const station = projObj.find((station) => station.stationID === stationID);
+      if (stationID && Object.keys(station.stationData).length !== 0) {
+        setOmnibarSelectionState('gallery');
+      }
+    }
+  };
+  
+
+
+const styles = StyleSheet.create({
+    project: {
+      height: 100,
+      margin: 10,
+      marginTop: 50,
+      borderWidth: 1,
+      padding: 10,
+    },
+    assetButtonContainer: {
+      display: 'flex',
+      flexDirection: 'row',
+    },
+  
+    mainNavBar: {
+      borderRadius: 14,
+      zIndex: 2,
+      backgroundColor: '#2A2A2A',
+      display: 'flex',
+      flexDirection: 'row',
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    leavePopup: {
+      borderRadius: 7,
+      backgroundColor: '#1E1E1E',
+    },
+    leavePopupBodyText: {
+      fontFamily: 'Poppins-Regular',
+      color: '#F1F1F1',
+    },
+    leavePopupCancel: {
+      borderColor: '#5d5d5d',
+      borderWidth: 1.5,
+      borderRadius: 9999,
+      alignItems: 'center',
+    },
+    leavePopupBtn: {
+      borderRadius: 9999,
+      backgroundColor: '#cf6679',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    leavePopupBtnText: {
+      fontFamily: 'Poppins-Bold',
+      color: '#f1f1f1',
+    },
+  });
+
+
+
+
+    return {
+        styles
+    }
+}
+
+export default useMainNavHelpers;
