@@ -1,0 +1,408 @@
+import React from 'react';
+import { useUniversalState } from '../../Context';
+import { useGlobalState } from '../Context';
+import { Image, ScrollView, Text, TouchableOpacity, View, StyleSheet, Pressable, Keyboard } from 'react-native';
+import { gridArea } from '../../layoutHelpers';
+import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
+
+import EcoLeave from '../assets/icons/EcoLeave.svg';
+import EcoClearAll from '../../assets/EcoClearAll.svg';
+import EcoBackArrow from '../assets/icons/EcoBackArrow.svg';
+import EcoCenterMap from '../assets/icons/EcoCenterMap.svg';
+import EcoWarn from '../assets/icons/EcoWarn.svg';
+import EcoUndo from '../assets/icons/EcoUndo.svg';
+import EcoSnapEmptyPic from '../assets/icons/EcoSnapEmptyPic.svg';
+import { Input } from '@rneui/base';
+import SlideUp from '../../SlideUp';
+import UnplacedList from './popups/UnplacedList';
+import Deselecting from './popups/Deselecting';
+
+
+const MapUI = ({useMapHelpers}) => {
+  const { 
+    setLeaving, 
+    setShowMainNav 
+  } = useGlobalState();
+
+  const {
+    setStationData,
+    stationData,
+    deviceHeight,
+    deviceWidth,
+    keyboardVisible,
+    getResponsiveWidth,
+    getResponsiveHeight,
+    projects,
+    userEmail,
+    projectID,
+  } = useUniversalState();
+
+  const {
+    initialLocation, setInitialLocation,
+    newLocation, setNewLocation,
+    selectedStation,
+    relocating,
+    moved, setMoved,
+    oldLocation, setOldLocation,
+    unplaced,
+    placed,
+    showSelectionPopUp, setShowSelectionPopUp,
+    searchValue, setSearchValue,
+    deselecting, setDeselecting,
+
+
+
+    mapRef,
+
+
+
+    zoomToStations,
+    selectMarker,
+    deselectMarker,
+    relocateStation,
+
+
+
+    styles
+  } = useMapHelpers
+
+
+  return (
+    <>
+      {(
+        selectedStation &&
+        projects.find((project) => project.projectID === projectID).users.find((user) => user.email === userEmail).edit
+      ) &&
+        <View
+          style={
+            keyboardVisible ?
+              {
+                ...gridArea(844, 9, [0, 0, 844, 9]),
+                zIndex: 100,
+                backgroundColor: '#1e1e1e',
+              }
+            : {
+                position: 'absolute',
+                width: deviceWidth * 0.9,
+                marginTop: 132,
+                left: deviceWidth / 2 - deviceWidth * 0.45,
+                overflow: 'visible',
+              }
+          }
+        >
+          <View style={keyboardVisible ? { ...gridArea(844, 9, [0, 0, 844, 9]), marginTop: 60 } : null}>
+            <GooglePlacesAutocomplete
+              placeholder='Search Location'
+              minLength={2}
+              autoFocus={false}
+              textInputProps={{
+                InputComp: Input,
+                placeholderTextColor: '#f1f1f1',
+                errorStyle: { color: 'red' },
+                inputContainerStyle: {
+                  borderBottomWidth: 0,
+                },
+                value: searchValue,
+                onChange: setSearchValue,
+                inputStyle: {
+                  paddingLeft: keyboardVisible ? 36 : 20,
+                  paddingRight: 20,
+                },
+                rightIcon:
+                  keyboardVisible ?
+                    <Pressable style={{ backgroundColor: '#2a2a2a', width: 20 }} onPress={() => setSearchValue('')}>
+                      <EcoClearAll />
+                    </Pressable>
+                  : null,
+                rightIconContainerStyle:
+                  keyboardVisible ?
+                    {
+                      position: 'absolute',
+                      right: 10,
+                      bottom: 3,
+                    }
+                  : null,
+                leftIcon:
+                  keyboardVisible ?
+                    <Pressable style={{ backgroundColor: '#2a2a2a', width: 20 }} onPress={() => Keyboard.dismiss()}>
+                      <EcoBackArrow />
+                    </Pressable>
+                  : null,
+                leftIconContainerStyle:
+                  keyboardVisible ?
+                    {
+                      position: 'absolute',
+                      left: 14,
+                      bottom: 3,
+                      zIndex: 1000,
+                    }
+                  : null,
+              }}
+              returnKeyType={'default'}
+              fetchDetails={true}
+              onPress={(data, details = null) => {
+                const coords = details.geometry.location;
+                if (selectedStation !== null) {
+                  setNewLocation([coords.lat, coords.lng]);
+                  setMoved(true);
+                  setStationData(
+                    stationData.map((movedStation) => {
+                      if (movedStation.stationID === selectedStation.stationID)
+                        movedStation.coordinates = [coords.lng, coords.lat];
+                      return movedStation;
+                    })
+                  );
+                }
+                mapRef.current.fitToCoordinates([{ latitude: coords.lat, longitude: coords.lng }], {
+                  animated: true,
+                  edgePadding: {
+                    top: 240,
+                    right: 40,
+                    bottom: 140,
+                    left: 40,
+                  },
+                });
+              }}
+              onFail={(error) => console.log(error)}
+              query={{ key: 'AIzaSyB9lzomKWxCr-zWY5HSXVkDd7RN6srZaWY' }}
+              styles={{
+                row: {
+                  backgroundColor: '#1e1e1e',
+                  paddingBottom: 12,
+                },
+                description: {
+                  color: 'white',
+                },
+                poweredContainer: {
+                  opacity: 0,
+                },
+                textInput: {
+                  backgroundColor: '#2a2a2a',
+                  color: 'white',
+                  fontSize: 14,
+                  borderColor: keyboardVisible ? '#3886c7' : 'rgba(204,204,204,0.55)',
+                  borderWidth: keyboardVisible ? 1.25 : 1.75,
+                  borderRadius: 6,
+                  flex: 1,
+                  paddingVertical: 13,
+                  paddingHorizontal: 16,
+                  fontFamily: 'Lato-Regular',
+                },
+                predefinedPlacesDescription: {
+                  color: '#1faadb',
+                },
+              }}
+              renderRow={(rowData) => {
+                const title = rowData.structured_formatting.main_text;
+                const address = rowData.structured_formatting.secondary_text;
+                return (
+                  <View
+                    style={{
+                      backgroundColor: '#1e1e1e',
+                      flex: 1,
+                      height: '100%',
+                      paddingVertical: 4,
+                    }}
+                  >
+                    <Text style={{ fontSize: 14, fontFamily: 'Poppins-Medium', color: '#f1f1f1', marginBottom: 8 }}>
+                      {title}
+                    </Text>
+                    <Text style={{ fontSize: 12, fontFamily: 'Poppins-Medium', color: '#cccccc' }}>{address}</Text>
+                  </View>
+                );
+              }}
+            />
+          </View>
+        </View>
+      }
+      <View style={{ ...gridArea(844, 9, [0, 0, 120, 9]), backgroundColor: '#222222' }}>
+        {!selectedStation &&
+          <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, marginTop: 68 }}>
+            <TouchableOpacity
+              onPress={() => {
+                setLeaving(true);
+              }}
+              style={{ width: 39 }}
+            >
+              <EcoLeave />
+            </TouchableOpacity>
+            <Text style={{ ...styles.headerText }}>Map</Text>
+          </View>
+        }
+        {selectedStation && 
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              paddingHorizontal: 16,
+              marginTop: 68,
+              justifyContent: 'space-between',
+            }}
+          >
+            <TouchableOpacity
+              onPress={() => {
+                moved ? setDeselecting(true) : deselectMarker();
+                moved && setMoved(false);
+              }}
+              style={{ flexDirection: 'row', alignItems: 'center' }}
+            >
+              <EcoBackArrow />
+              <Text style={{ color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: 13, marginLeft: 12 }}>Map</Text>
+            </TouchableOpacity>
+            {(
+              unplaced.some((station) => {
+                return station.stationID === selectedStation.stationID;
+              })
+            ) &&
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Text
+                  numberOfLines={1}
+                  style={{
+                    ...styles.headerText,
+                    fontSize: 19,
+                    justifyContent: 'center',
+                    maxWidth: 141,
+                    marginRight: 8,
+                  }}
+                >
+                  {selectedStation.stationName}
+                </Text>
+                <EcoWarn />
+              </View>
+            }
+            {(
+              !unplaced.some((station) => {
+                return station.stationID === selectedStation.stationID;
+              })
+            ) && <View>
+                <Text
+                  numberOfLines={1}
+                  style={{ ...styles.headerText, fontSize: 19, justifyContent: 'center', maxWidth: 171 }}
+                >
+                  {selectedStation.stationName}
+                </Text>
+              </View>
+            }
+
+            {moved &&
+              <TouchableOpacity onPress={() => relocateStation(selectedStation.stationID)}>
+                <Text style={{ ...styles.saveText }}>Save</Text>
+              </TouchableOpacity>
+            }
+            {!moved && 
+              <View style={{ width: 43, height: 26 }}></View>
+            }
+          </View>
+        }
+      </View>
+
+      {selectedStation &&
+        <View style={{ ...gridArea(844, 9, [680, 7, 844, 8]), alignItems: 'center' }}>
+          <TouchableOpacity
+            onPress={() => zoomToStations()}
+            style={{
+              backgroundColor: '#2A2A2A',
+              padding: 16,
+              paddingRight: 17,
+              borderRadius: 9999,
+              alignSelf: 'flex-end',
+            }}
+          >
+            <EcoCenterMap />
+          </TouchableOpacity>
+        </View>
+      }
+
+      {moved &&
+        <View style={{ ...gridArea(844, 9, [614, 7, 844, 8]), alignItems: 'center' }}>
+          <TouchableOpacity
+            onPress={() => {
+              mapRef.current.fitToCoordinates([{ latitude: oldLocation[1], longitude: oldLocation[0] }], {
+                animated: true,
+                edgePadding: {
+                  top: 240,
+                  right: 40,
+                  bottom: 140,
+                  left: 40,
+                },
+              });
+              setStationData(
+                stationData.map((movedStation) => {
+                  if (movedStation.stationID === selectedStation.stationID) movedStation.coordinates = oldLocation;
+                  return movedStation;
+                })
+              );
+              setMoved(false);
+            }}
+            style={{ backgroundColor: '#2A2A2A', padding: 14, borderRadius: 9999, alignSelf: 'flex-end' }}
+          >
+            <EcoUndo />
+          </TouchableOpacity>
+        </View>
+      }
+
+      {newLocation.length > 0 &&
+        <View
+          style={[
+            {
+              ...gridArea(844, 9, [189, 2, 244, 7]),
+              ...styles.mapBubble,
+              justifyContent: 'center',
+              alignItems: 'center',
+            },
+            !projects.find((project) => project.projectID === projectID).users.find((user) => user.email === userEmail)
+              .edit && {
+              ...gridArea(844, 9, [138, 2, 182, 7]),
+            },
+          ]}
+        >
+          {
+            projects.find((project) => project.projectID === projectID).users.find((user) => user.email === userEmail)
+            .edit && 
+              <Text style={{ fontSize: 12, fontFamily: 'Poppins-Italic', color: '#f1f1f1' }}>
+                (Optional: Drag and drop pin)
+              </Text>
+          }
+          <View
+            style={{
+              flexDirection: 'row',
+            }}
+          >
+            <Text
+              style={{
+                marginHorizontal: getResponsiveWidth(3),
+                fontSize: 14,
+                fontFamily: 'Poppins-SemiBold',
+                color: '#f1f1f1',
+              }}
+            >
+              {Math.abs(newLocation[1]).toFixed(4)}
+              {newLocation[1] >= 0 ? 'N' : 'S'}
+            </Text>
+            <Text
+              style={{
+                marginHorizontal: getResponsiveWidth(3),
+                fontSize: 14,
+                fontFamily: 'Poppins-SemiBold',
+                color: '#f1f1f1',
+              }}
+            >
+              {Math.abs(newLocation[0]).toFixed(4)}
+              {newLocation[0] >= 0 ? 'E' : 'W'}
+            </Text>
+          </View>
+        </View>
+      }
+
+      {showSelectionPopUp &&
+        <UnplacedList useMapHelpers={useMapHelpers} />
+      }
+
+      {deselecting && (
+        <Deselecting useMapHelpers={useMapHelpers} />
+      )}
+    </>
+  );
+};
+
+export default MapUI;

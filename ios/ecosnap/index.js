@@ -1,5 +1,5 @@
 import { ContextProvider } from './Context';
-import App from './App';
+import App from './App/App';
 
 const Ecosnap = () => {
   return (

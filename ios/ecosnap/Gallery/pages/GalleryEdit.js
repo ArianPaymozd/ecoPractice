@@ -1,0 +1,311 @@
+import { useGlobalState } from '../../Context';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ScrollView,
+  TextInput,
+  KeyboardAvoidingView,
+  Pressable,
+} from 'react-native';
+
+import Animated from 'react-native-reanimated';
+import { gridArea } from '../../../layoutHelpers';
+import { useUniversalState } from '../../../Context';
+import { LinearGradient } from 'expo-linear-gradient';
+
+import EcoSnapEmptyPic from '../../assets/icons/EcoSnapEmptyPic.svg';
+import EcoSnapBluePencil from '../../assets/icons/EcoSnapBluePencil.svg';
+import EcoEmptyCloud from '../../assets/icons/EcoEmptyCloud.svg';
+import EcoSnapDropDownArrow from '../../assets/icons/EcoSnapDropDownArrow.svg';
+
+import Picker from '../../../Picker';
+import ImageLoader from '../../../ImageLoader';
+import Canceling from '../popups/Canceling';
+
+const GalleryEdit = ({useGalleryHelpers}) => {
+  const { 
+    setShowMainNav, 
+    date1, 
+    setDate1, 
+    date2, 
+    setDate2, 
+    curStation, 
+  } = useGlobalState();
+
+  const {
+    stationData,
+    stationID,
+    deviceWidth,
+  } = useUniversalState();
+
+  const {
+    dir, setDir,
+    dateDropdown,
+    dropdown1, setDropdown1,
+    dropdown2, setDropdown2,
+    directionDropdown, setDirectionDropdown,
+    photoStationDropdown, setPhotoStationDropdown,
+    newStationName,
+    newImage1,
+    newImage2,
+    newCaption1, setNewCaption1,
+    newCaption2, setNewCaption2,
+    canceling, setCanceling,
+
+
+
+    dirMap,
+
+
+
+    translateX,
+    stationInputRef,
+
+
+
+    stopEditing,
+    madeEdits,
+    getPixelsFromRow,
+
+
+
+    handleStationPickerChange,
+    handleStationNameChange,
+    handleImageSelect,
+    handleSave,
+
+
+
+    styles
+  } = useGalleryHelpers
+
+
+  return (
+    <>
+      <KeyboardAvoidingView
+        behavior={'height'}
+        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#222222' }}
+      >
+        <View style={{ ...gridArea(844, 9, [68, 1, 110, 8]) }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Animated.View ref={stationInputRef} style={{ alignItems: 'center', flexDirection: 'row' }}>
+              <TextInput
+                placeholder={curStation.stationName}
+                value={newStationName}
+                onChangeText={handleStationNameChange}
+                numberOfLines={1}
+                style={{ ...styles.headerText, paddingRight: 40, maxWidth: deviceWidth * 0.95 }}
+              />
+              <Animated.View
+                style={{
+                  width: 43,
+                  position: 'absolute',
+                  height: '100%',
+                  right: 0,
+                  top: 0,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  zIndex: -1,
+                  transform: [{ translateX }],
+                }}
+              >
+                <EcoSnapBluePencil />
+              </Animated.View>
+            </Animated.View>
+          </View>
+        </View>
+        <View style={{ ...gridArea(844, 9, [126, 1, 127, 8]), ...styles.line }}></View>
+        <View
+          style={
+            { ...gridArea(844, 9, [150, 1, 300, 8]), zIndex: 9, width: 'fit-content' }
+          }
+        >
+          <TouchableOpacity
+            style={{ flexDirection: 'row', alignItems: 'center' }}
+            onPress={() => setDirectionDropdown(true)}
+          >
+            <Text style={{ ...styles.directionText }}>{dirMap.filter((i) => i.value === dir)[0].label}</Text>
+            <View style={{ marginLeft: 10 }}>
+              <EcoSnapDropDownArrow />
+            </View>
+          </TouchableOpacity>
+        </View>
+        <View
+          style={
+            { ...gridArea(844, 9, [215, 1, 844, 8]), zIndex: 100 }
+          }
+        >
+          <ScrollView>
+            <Pressable>
+              <TouchableOpacity
+                style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12, alignSelf: 'flex-start' }}
+                onPress={() => setDropdown1(true)}
+              >
+                {date1 &&
+                  <Text style={{ ...styles.dateText }}>{date1}</Text>
+                }
+                {!date1 && 
+                  <Text style={{ ...styles.emptyDateText }}>Select a Date</Text>
+                }
+                <View style={{ marginLeft: 10 }}>
+                  <EcoSnapDropDownArrow />
+                </View>
+              </TouchableOpacity>
+              <TouchableOpacity disabled={!date1} onPress={() => handleImageSelect(1)}>
+                {newImage1 && newImage1 !== undefined &&
+                  <ImageLoader
+                    style={{ height: 159, width: deviceWidth - 32, borderRadius: 7 }}
+                    img={newImage1.uri}
+                  />
+                }
+                {(!newImage1 || newImage1 === undefined) && 
+                  <View
+                    style={{
+                      ...styles.emptyPic,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: deviceWidth - 32,
+                    }}
+                  >
+                    <EcoSnapEmptyPic />
+                  </View>
+                }
+              </TouchableOpacity>
+              {newImage1 && newImage1 !== undefined &&
+                <TouchableOpacity style={{ alignSelf: 'flex-start' }} onPress={() => handleImageSelect(1)}>
+                  <Text style={{ justifyContent: 'flex-end', ...styles.replaceText, marginTop: 12 }}>Replace</Text>
+                </TouchableOpacity>
+              }
+              <View style={{ marginTop: 28 }}>
+                <Text style={{ ...styles.captionHeader, marginBottom: 8 }}>CAPTION</Text>
+                <TextInput
+                  placeholder='Add caption (optional)'
+                  multiline={true}
+                  value={newCaption1}
+                  editable={date1}
+                  onChangeText={setNewCaption1}
+                  style={{ ...styles.captionBox, ...styles.inputText }}
+                  placeholderTextColor={styles.captionPlaceHolderText.color}
+                  placeholderStyle={styles.captionPlaceHolderText.fontFamily}
+                />
+              </View>
+              <View style={{ paddingVertical: 32 }}>
+                <View style={{ ...styles.line }}></View>
+              </View>
+              <TouchableOpacity
+                style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12, alignSelf: 'flex-start' }}
+                onPress={() => setDropdown2(true)}
+              >
+                {date2 &&
+                  <Text style={{ ...styles.dateText }}>{date2}</Text>
+                }
+                {!date2 && 
+                  <Text style={{ ...styles.emptyDateText }}>Select a Date</Text>
+                }
+                <View style={{ marginLeft: 10 }}>
+                  <EcoSnapDropDownArrow />
+                </View>
+              </TouchableOpacity>
+              <TouchableOpacity disabled={!date2} onPress={() => handleImageSelect(2)}>
+                {newImage2 && newImage2 !== undefined &&
+                  <ImageLoader
+                    style={{ height: 159, width: deviceWidth - 32, borderRadius: 7 }}
+                    img={newImage2.uri}
+                  />
+                }
+                {(!newImage2 || newImage2 === undefined) && 
+                  <View
+                    style={{
+                      ...styles.emptyPic,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: deviceWidth - 32,
+                    }}
+                  >
+                    <EcoEmptyCloud />
+                    <Text style={{ marginTop: 20, ...styles.subheaderText, color: '#ededed' }}>
+                      Select to upload a photo
+                    </Text>
+                  </View>
+                }
+              </TouchableOpacity>
+              {newImage2 && newImage2 !== undefined &&
+                <TouchableOpacity onPress={() => handleImageSelect(2)}>
+                  <Text style={{ justifyContent: 'flex-end', ...styles.replaceText, marginTop: 12 }}>Replace</Text>
+                </TouchableOpacity>
+              }
+              {/* <Button title="replace" onPress={() => handleImageSelect(2)} />  */}
+              <View style={{ marginTop: 28 }}>
+                <Text style={{ ...styles.captionHeader, marginBottom: 8 }}>CAPTION</Text>
+                <TextInput
+                  placeholder='Add caption (optional)'
+                  multiline={true}
+                  value={newCaption2}
+                  editable={date2}
+                  onChangeText={setNewCaption2}
+                  style={{ ...styles.captionBox, ...styles.inputText }}
+                  placeholderTextColor={styles.captionPlaceHolderText.color}
+                  placeholderStyle={styles.captionPlaceHolderText.fontFamily}
+                />
+              </View>
+              <View style={{ height: getPixelsFromRow(120) }}></View>
+            </Pressable>
+          </ScrollView>
+        </View>
+      </KeyboardAvoidingView>
+      {canceling && (
+        <Canceling useGalleryHelpers={useGalleryHelpers} />
+      )}
+      {!canceling &&
+        <LinearGradient
+          start={[0, 0]}
+          end={[0, 1]}
+          colors={['transparent', '#222222']}
+          style={{ ...gridArea(844, 9, [736, 0, 844, 9]) }}
+        >
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              ...gridArea(844, 9, [0, 1, 844, 8]),
+              paddingTop: 20,
+              paddingBottom: 40,
+            }}
+          >
+            <TouchableOpacity
+              style={{
+                ...styles.grayButton,
+                width: deviceWidth / 2 - 24,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+              onPress={() => (madeEdits() ? setCanceling(true) : stopEditing())}
+            >
+              <Text style={{ ...styles.buttonText }}>Cancel</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                ...styles.grayButton,
+                backgroundColor: madeEdits() ? '#76b1cc' : '#3f3f3f',
+                width: deviceWidth / 2 - 24,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+              disabled={!madeEdits()}
+              onPress={() => {
+                handleSave();
+                setShowMainNav(true);
+              }}
+            >
+              <Text style={{ ...styles.buttonText, color: madeEdits() ? '#f1f1f1' : '#818181' }}>Save</Text>
+            </TouchableOpacity>
+          </View>
+        </LinearGradient>
+      }
+    </>
+  );
+};
+
+
+export default GalleryEdit;

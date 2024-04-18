@@ -6,9 +6,9 @@ import {
 import React from 'react';
 import { useGlobalState } from '../Context';
 import { useUniversalState } from '../../Context';
-import GuidedCamera from '../Camera';
+import GuidedCamera from './cameras/Camera/Camera';
 import { gridArea } from '../../layoutHelpers';
-import ARCamera from '../ARCamera';
+import ARCamera from './cameras/ARCamera/ARCamera';
 import Animated from 'react-native-reanimated';
 
 import EcoBackArrow from '../assets/icons/EcoBackArrow.svg';
@@ -85,36 +85,18 @@ const Upload = () => {
     switch (cameraState) {
       case 'ar':
         return orientation !== 'landscape' ?
-            <ARCamera setCameraState={setCameraState} setUploadState={setUploadState} />
+            <ARCamera useUploadHelpers={helpers}/>
           : null;
       case 'pam':
         return (
-          <GuidedCamera
-            setStartCamera={setStartCamera}
-            startCamera={startCamera}
-            progress={progress}
-            nextUploadState={nextUploadState}
-            clearPhotos={clearPhotos}
-            changing={changing}
-            setChanging={setChanging}
-            setNextUploadState={setNextUploadState}
-            setUploadState={setUploadState}
-            setCameraState={setCameraState}
-            upload={() => handleImgUpload(manualImageObj, manualStationObj, 'camera', true)}
-            capturedImage={files}
-            setCapturedImage={setFiles}
-            parse={parseManualPic}
-            location={location}
-            dir={getDeviceDirection()}
-            orientation={getDeviceDirection(true)}
-          />
+          <GuidedCamera useUploadHelpers={helpers}/>
         );
     }
   }
 
   return (
     <>
-      {uploadProjectID.length &&
+      {uploadProjectID.length > 0 &&
         <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
               <View

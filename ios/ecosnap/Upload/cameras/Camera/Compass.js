@@ -1,5 +1,5 @@
 import { Image, View } from 'react-native';
-import { useUniversalState } from '../Context';
+import { useUniversalState } from '../../../../Context';
 
 const Compass = ({ bearing }) => {
   const { deviceWidth } = useUniversalState();
@@ -19,17 +19,17 @@ const Compass = ({ bearing }) => {
         <Image
           resizeMode='contain'
           style={{ overflow: 'visible', height: 40, width: 585 }}
-          source={require('./assets/images/ecoSnap-optimize-start-ticks.png')}
+          source={require('../../../assets/images/ecoSnap-optimize-start-ticks.png')}
         />
         <Image
           resizeMode='contain'
           style={{ overflow: 'hidden', height: 40, width: 4680 }}
-          source={require('./assets/images/ecoSnap-ticks.png')}
+          source={require('../../../assets/images/ecoSnap-ticks.png')}
         />
         <Image
           resizeMode='contain'
           style={{ overflow: 'visible', height: 40, width: 1170 }}
-          source={require('./assets/images/ecoSnap-optimize-end-ticks.png')}
+          source={require('../../../assets/images/ecoSnap-optimize-end-ticks.png')}
         />
       </View>
     </View>

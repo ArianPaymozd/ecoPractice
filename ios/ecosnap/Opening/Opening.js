@@ -1,32 +1,26 @@
-import { useGlobalState } from './Context';
-import { gridArea } from '../layoutHelpers';
+import { useGlobalState } from '../Context';
+import { gridArea } from '../../layoutHelpers';
 import { View, StyleSheet, Text, TouchableOpacity } from 'react-native';
-import EAAnimation from '../ecosphere/animations/EAAnimation';
-import { useUniversalState } from '../Context';
+import EAAnimation from '../../ecosphere/animations/EAAnimation';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import EcoLeave from './assets/icons/EcoLeave.svg';
-import EcoAMUpload from './assets/icons/EcoAMUpload.svg';
-import EcoCamUpload from './assets/icons/EcoCamUpload.svg';
+import EcoLeave from '../assets/icons/EcoLeave.svg';
+import EcoAMUpload from '../assets/icons/EcoAMUpload.svg';
+import EcoCamUpload from '../assets/icons/EcoCamUpload.svg';
+import useOpeningHelpers from './useHelpersTemplate';
 
-const Opening = (props) => {
+const Opening = () => {
   const {
     setLeaving,
-    setOmnibarSelectionState,
-    setUploadState,
-    setSelectUploadStation,
-    setUploadProjectID,
     setShowMainNav,
   } = useGlobalState();
-  const { stationID } = useUniversalState();
 
-  const setPage = (uploadState) => {
-    setUploadState(uploadState);
-    setUploadProjectID(stationID);
-    setSelectUploadStation(false);
-    setOmnibarSelectionState('upload');
-    setShowMainNav(false);
-  };
+  const helpers = useOpeningHelpers();
+  const {
+    setPage,
+  } = helpers
+
+
 
   return (
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#222222', zIndex: 4 }}>
@@ -73,8 +67,6 @@ const Opening = (props) => {
           </View>
           <Text style={{ ...styles.buttonText }}>Manual Upload</Text>
         </TouchableOpacity>
-        {/* <Button onPress={() => {setPage("auto")}} title="auto" />
-        <Button onPress={() => {setPage("manual")}} title="manual" /> */}
       </View>
       <View style={{ ...gridArea(844, 9, [653, 3, 844, 6]) }}>
         <TouchableOpacity
@@ -96,7 +88,6 @@ const Opening = (props) => {
           </LinearGradient>
           <Text style={{ ...styles.buttonText }}>Camera</Text>
         </TouchableOpacity>
-        {/* <Button onPress={() => {setPage("camera")}} title="camera" /> */}
       </View>
     </View>
   );
