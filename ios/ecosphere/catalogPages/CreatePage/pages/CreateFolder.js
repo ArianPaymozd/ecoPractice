@@ -1,0 +1,124 @@
+import {
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+
+import { useUniversalState } from '../../../../Context';
+
+import EcoCloseX from '../../../assets/icons/EcoCloseX.svg';
+import EcoWarning from '../../../assets/icons/EcoWarning.svg';
+import SlideUp from '../../../../SlideUp';
+
+const CreateFolder = ({useCreatePageHelpers}) => {
+
+  const {
+    getResponsiveHeight,
+    getResponsiveWidth,
+  } = useUniversalState();
+
+  const {
+    newFolder, setNewFolder,
+    setCreatingFolder,
+    folderError, setFolderError,
+
+
+
+
+    buttonDimentions,
+
+
+
+
+    closePage,
+
+
+
+
+    handleCreateFolder,
+
+
+
+
+    styles
+  } = useCreatePageHelpers
+
+
+
+  return (
+    <SlideUp toggler={closePage} padding={true}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
+        <TouchableOpacity
+          onPress={() => {
+            closePage();
+          }}
+        >
+          <EcoCloseX />
+        </TouchableOpacity>
+        <View style={{ marginLeft: getResponsiveWidth(20) }}>
+          <Text style={{ ...styles.header }}>New Folder</Text>
+        </View>
+      </View>
+      <Text style={{ ...styles.inputText, marginTop: getResponsiveHeight(36) }}>Folder Name *</Text>
+      <View style={{ marginTop: getResponsiveHeight(12) }}>
+        <TextInput
+          placeholder='Folder Name'
+          style={{
+            ...styles.inputBox,
+            ...styles.inputText,
+            borderColor: folderError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.4)',
+          }}
+          value={newFolder}
+          onChangeText={setNewFolder}
+          placeholderTextColor={styles.placeholderInputText.color}
+          placeholderStyle={styles.placeholderInputText.fontFamily}
+        />
+      </View>
+      <View
+        style={{
+          flexDirection: 'row',
+          marginTop: getResponsiveHeight(8),
+          height: getResponsiveHeight(16),
+          flexWrap: 'wrap',
+        }}
+      >
+        {folderError.length > 0 &&
+          <>
+            <EcoWarning />
+            <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>
+              {folderError}
+            </Text>
+          </>
+        }
+      </View>
+
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          marginTop: getResponsiveHeight(44),
+          marginBottom: getResponsiveHeight(36),
+        }}
+      >
+        <TouchableOpacity
+          style={{ ...styles.backButton, ...buttonDimentions }}
+          onPress={() => {
+            setCreatingFolder(false);
+            setFolderError('');
+          }}
+        >
+          <Text style={{ ...styles.buttonText }}>Back</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={{ ...styles.createButton, ...buttonDimentions }}
+          onPress={() => handleCreateFolder()}
+        >
+          <Text style={{ ...styles.buttonText }}>Create Folder</Text>
+        </TouchableOpacity>
+      </View>
+    </SlideUp>
+  );
+};
+
+export default CreateFolder;

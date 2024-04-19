@@ -1,0 +1,256 @@
+import {
+  Text,
+  TextInput,
+  View,
+  TouchableOpacity,
+  Pressable,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
+import { useGlobalState } from '../../../Context';
+import { gridArea } from '../../../../layoutHelpers';
+import { useEffect, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import Stripe from '../../../components/Stripe';
+import { useUniversalState } from '../../../../Context';
+
+import EcoDropDownArrow from '../../../assets/icons/EcoDropDownArrow.svg';
+import EcoMore from '../../../assets/icons/EcoMore.svg';
+import EcoBluePlus from '../../../assets/icons/EcoBluePlus.svg';
+
+import OrgAppItem from '../../../components/OrgAppItem';
+
+const Dashboard = ({useOrgSettingshelpers}) => {
+  const {
+    setPageState,
+    setHasRequest,
+    getOrgFolders,
+    setShowMainNav,
+    showLicensePage,
+    setShowLicensePage,
+    showStripe,
+    setShowStripe,
+  } = useGlobalState();
+  const {
+    setOrgs,
+    orgs,
+    orgCode,
+    setOrgCode,
+    deviceHeight,
+    deviceWidth,
+    userEmail,
+    setPopupMsgState,
+    setClearPopupState,
+    setLogo,
+    getResponsiveHeight,
+    getResponsiveWidth,
+    firstName,
+    lastName,
+    projects,
+  } = useUniversalState();
+
+  const {
+    openDropdown, setOpenDropdown,
+    dropdownItems, setDropdownItems,
+    selectedApp, setSelectedApp,
+    cancelingSub, setCancelingSub,
+    canceledSub, setCanceledSub,
+    newOrgName, setNewOrgName,
+    org, setOrg,
+    filteredUsers, setFilteredUsers,
+    userList, setUserList,
+    assignedUsers, setAssignedUsers,
+    searchFocusState, setSearchFocusState,
+    userSearch, setUserSearch,
+    quantity, setQuantity,
+    showModal, setShowModal,
+    showNewOrg, setShowNewOrg,
+
+
+
+    fuseOptions,
+    fuseProject,
+    buttonDimentions,
+
+
+
+
+    getPixelsFromRow,
+    timeConverter,
+    setOrgInfo,
+
+
+
+
+    handleUserSearch,
+    handleOrgSwitch,
+    handleCheckUser,
+    handleCreateOrg,
+
+
+
+
+    styles,
+  } = useOrgSettingshelpers
+
+  return (
+    <>
+      <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
+        <View style={{ ...gridArea(844, 9, [80, 1, 844, 8]) }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ ...styles.header }}>Organization</Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center' }}>
+              <TouchableOpacity
+                onPress={() => {
+                  setShowNewOrg(true);
+                  setShowMainNav(false);
+                }}
+              >
+                <EcoBluePlus width={getResponsiveHeight(21)} height={getResponsiveHeight(21)} />
+              </TouchableOpacity>
+              {orgs[0].orgCode !== orgCode && (
+                <TouchableOpacity
+                  style={{ width: getResponsiveWidth(24), justifyContent: 'flex-end', alignItems: 'flex-end' }}
+                  onPress={() => {
+                    setShowModal(true);
+                    setShowMainNav(false);
+                  }}
+                >
+                  <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(21)} />
+                </TouchableOpacity>
+              )}
+            </View>
+          </View>
+          <View style={{ marginTop: 8 }}>
+            <TouchableOpacity
+              onPress={() => setOpenDropdown(true)}
+              style={{ flexDirection: 'row', alignItems: 'center' }}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Text style={{ ...styles.subText, marginRight: 10, maxWidth: 166 }} numberOfLines={1}>
+                  {org.orgName}
+                </Text>
+                <EcoDropDownArrow />
+              </View>
+            </TouchableOpacity>
+          </View>
+
+          {org.userList.find((i) => i.email === userEmail).role === 0 &&
+            <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
+              {org.owner === userEmail && (
+                <View>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      ...styles.grayTab,
+                      width: getResponsiveWidth(368),
+                      height: getResponsiveHeight(64),
+                      paddingVertical: getResponsiveHeight(12),
+                      paddingHorizontal: getResponsiveWidth(16),
+                    }}
+                  >
+                    <Text
+                      style={{
+                        textAlign: 'center',
+                        fontSize: getResponsiveHeight(12.5),
+                        color: '#F1F1F1',
+                        fontFamily: 'Poppins-Regular',
+                      }}
+                    >
+                      Please visit{' '}
+                      <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium' }}>ecoanalytics.com </Text>
+                      to manage your subscriptions.
+                    </Text>
+                  </View>
+                </View>
+              )}
+            </View>
+          }
+
+          <View
+            style={[
+              {
+                ...gridArea(844, 9, [
+                  org.userList.find((i) => i.email === userEmail).role === 0 ? 220 : 100,
+                  0,
+                  org.userList.find((i) => i.email === userEmail).role === 0 ? 391 : 271,
+                  9,
+                ]),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+              },
+              org.userList.find((i) => i.email === userEmail).role > 1 && {
+                pointerEvents: 'none',
+                ...gridArea(844, 9, [116, 0, 229, 9]),
+              },
+            ]}
+          >
+            <OrgAppItem
+              locked={org.licenses.total.ecoScan === 0}
+              onPress={() => {
+                setSelectedApp('ecoScan');
+                setShowLicensePage(true);
+                setShowMainNav(false);
+              }}
+              app='ecoscan'
+              appName='ecoScan'
+              nextPayment={org.licenses.nextPayment.ecoScan}
+              quantity={org.licenses.total.ecoScan}
+              appColor='#A9C7E1'
+            />
+            <OrgAppItem
+              locked={org.licenses.total.ecoSnap === 0}
+              onPress={() => {
+                setSelectedApp('ecoSnap');
+                setShowLicensePage(true);
+                setShowMainNav(false);
+              }}
+              app='ecosnap'
+              appName='ecoSnap'
+              nextPayment={org.licenses.nextPayment.ecoSnap}
+              quantity={org.licenses.total.ecoSnap}
+              appColor='#BFACE4'
+            />
+          </View>
+          <View
+            style={[
+              {
+                ...gridArea(844, 9, [
+                  org.userList.find((i) => i.email === userEmail).role === 0 ? 435 : 312,
+                  0,
+                  org.userList.find((i) => i.email === userEmail).role === 0 ? 586 : 483,
+                  9,
+                ]),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+              },
+              org.userList.find((i) => i.email === userEmail).role > 1 && {
+                pointerEvents: 'none',
+                ...gridArea(844, 9, [270, 0, 383, 9]),
+              },
+            ]}
+          >
+            <OrgAppItem
+              locked={org.licenses.total.ecoDocs === 0}
+              onPress={() => {
+                setSelectedApp('ecoDocs');
+                setShowLicensePage(true);
+                setShowMainNav(false);
+              }}
+              app='ecodocs'
+              appName='ecoDocs'
+              nextPayment={org.licenses.nextPayment.ecoDocs}
+              quantity={org.licenses.total.ecoDocs}
+              appColor='#DCC38C'
+            />
+          </View>
+        </View>
+      </View>
+    </>
+  );
+};
+
+export default Dashboard;

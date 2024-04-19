@@ -62,7 +62,6 @@ const AddProjAssets = (props) => {
       backgroundColor: '#1e1e1e',
       borderTopLeftRadius: 24,
       borderTopRightRadius: 24,
-      zIndex: 100,
     },
     inputBox: {
       borderColor: 'rgba(204, 204, 204, 0.6)',
@@ -178,7 +177,7 @@ const AddProjAssets = (props) => {
     height: getResponsiveHeight(48),
   };
   return (
-    <View style={{ ...gridArea(844, 9, [565, 0, 844, 9]), ...styles.slideUp }}>
+    <View style={{ ...gridArea(844, 9, [565, 0, 844, 9]), zIndex: 10200020000, ...styles.slideUp }}>
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
           <TouchableOpacity onPress={() => (populateCreatePage ? toggleHandler() : setShowAddAssetState(''))}>

@@ -1,0 +1,273 @@
+import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from 'react-native';
+import { useGlobalState } from '../../../Context';
+import { gridArea } from '../../../../layoutHelpers';
+import { useEffect, useState } from 'react';
+import Fuse from 'fuse.js';
+import Project from '../../../components/Project';
+import SubProject from '../../../components/SubProject';
+import Modal from '../../../components/Modal';
+import AppPageItem from '../../../components/AppPageItem';
+import { useUniversalState } from '../../../../Context';
+
+import EcoRow from '../../../assets/icons/EcoRow.svg';
+import EcoGrid from '../../../assets/icons/EcoGrid.svg';
+import EcoSearch from '../../../assets/icons/EcoSearch.svg';
+import EcoSearchBackArrow from '../../../assets/icons/EcoSearchBackArrow.svg';
+import EcoClearAll from '../../../../assets/EcoClearAll.svg';
+import EcoSnapDropDownArrow from '../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
+
+const ProjectPage = ({useProjectHelpers}) => {
+  const {
+    setFilteredAAs,
+    filteredAAs,
+    filteredStations,
+    setFilteredStations,
+    projectStations,
+    setShowCreatePage,
+    selectedApp,
+    setSelectedApp,
+    searching,
+    setSearching,
+    isModalVisible,
+    setIsModalVisible,
+    setModalProjectID,
+    setPopulateCreatePage,
+    setShowMainNav,
+    listView,
+    setListView,
+    setProjectStations,
+  } = useGlobalState();
+  const {
+    orgs,
+    orgCode,
+    projects,
+    filtered,
+    setFiltered,
+    deviceWidth,
+    deviceHeight,
+    projectID,
+    setProjectID,
+    setBuffering,
+    getResponsiveWidth,
+    userEmail,
+    stationData,
+  } = useUniversalState();
+
+  const {
+    openDropdown, setOpenDropdown,
+    sortState, setSortState,
+    aaSortState, setAASortState,
+    sortedAAs, setSortedAAs,
+    sortedProjects, setSortedProjects,
+    renderedProjects, setRenderedProjects,
+    projectSearch, setProjectSearch,
+    stationSearch, setStationSearch,
+    expantionMap, setExpantionMap,
+    searchFocusState, setSearchFocusState,
+
+
+
+    fuseOptions,
+    fuseProject,
+    fuseStation,
+    projectHeight,
+    projectWidth,
+    projectVerticalMargin,
+
+
+
+
+    renderProjects,
+
+
+
+
+    handleProjectSearch,
+    handleStationSearch,
+    handleSort,
+    handleAASort,
+    handleToggleDropdown,
+
+
+
+    
+    styles,
+  } = useProjectHelpers;
+
+
+  return (
+    <>
+      <View style={{ ...gridArea(844, 9, [76, 1, 118, 8]) }}>
+        {!searching &&
+          <Text style={{ ...styles.headerText }}>Projects</Text>
+        }
+      </View>
+      {!searching &&
+        <View
+          style={{ ...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 10 }}
+        >
+          <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+            {!listView &&
+              <EcoRow />
+            }
+            {listView &&
+              <EcoGrid />
+            }
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={{ marginLeft: 20 }}
+            onPress={() => {
+              setFiltered([]);
+              setProjectSearch('');
+              setSearching(true);
+              setShowMainNav(false);
+            }}
+          >
+            <EcoSearch />
+          </TouchableOpacity>
+        </View>
+      }
+      {searching && projectID.length === 0 &&
+        <View
+          style={{
+            ...gridArea(844, 9, [68, 1, 112, 8]),
+            ...styles.searchBarView,
+            borderColor: searchFocusState ? '#3886C7' : '#696969',
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}
+        >
+          <Pressable
+            onPress={() => {
+              setFiltered(projects);
+              setProjectSearch('');
+              setSearching(false);
+              setShowMainNav(true);
+            }}
+            style={{ ...styles.searchButtonPadding }}
+          >
+            <EcoSearchBackArrow />
+          </Pressable>
+          <TextInput
+            autoFocus={true}
+            onBlur={() => setSearchFocusState(false)}
+            onFocus={() => setSearchFocusState(true)}
+            placeholder='Search Project'
+            placeholderTextColor={styles.searchBarPlaceholderText.color}
+            placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
+            style={{ ...styles.searchBar, ...styles.searchBarInputText }}
+            value={projectSearch}
+            onChangeText={handleProjectSearch}
+          />
+          <Pressable
+            onPress={() => {
+              handleProjectSearch('');
+            }}
+            style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
+          >
+            <EcoClearAll />
+          </Pressable>
+        </View>
+      }
+      {searching &&
+        <View
+          style={{
+            ...gridArea(844, 9, [138, 7, 155, 8]),
+            flexDirection: 'row',
+            justifyContent: 'flex-end',
+            zIndex: 10,
+          }}
+        >
+          <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+            {!listView &&
+              <EcoRow />
+            }
+            {listView &&
+              <EcoGrid />
+            }
+          </TouchableOpacity>
+        </View>
+      }
+      {!searching &&
+        <View style={{ ...gridArea(844, 9, [154, 1, 200, 8]), zIndex: 100 }}>
+          <TouchableOpacity
+            style={{
+              paddingHorizontal: 16,
+              paddingVertical: 10,
+              borderRadius: 6,
+              borderWidth: 1,
+              borderColor: '#696969',
+              backgroundColor: 'black',
+              justifyContent: 'space-between',
+              flexDirection: 'row',
+              alignItems: 'center',
+              backgroundColor: '#0d0d0d',
+            }}
+            onPress={() => handleToggleDropdown(true)}
+          >
+            <Text style={{ color: '#f1f1f1', fontSize: 13, fontFamily: 'Poppins-Regular' }}>
+              {
+                [
+                  { label: 'Project Name', value: 'name' },
+                  { label: 'Project Client', value: 'client' },
+                  { label: 'Project Number (Numeric Order)', value: 'number' },
+                  { label: 'Folder', value: 'folder' },
+                  { label: 'Favorite', value: 'favorite' },
+                ].filter((item) => item.value === sortState)[0].label
+              }
+            </Text>
+            <View style={{ marginLeft: 22 }}>
+              <EcoSnapDropDownArrow />
+            </View>
+          </TouchableOpacity>
+        </View>
+      }
+      <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, !searching ? 618 : 844, 8]) }}>
+        <ScrollView
+          stickyHeaderIndices={expantionMap.length ? [0] : null}
+          style={{ height: '100%', position: 'absolute', marginTop: 40, top: !searching ? 140 : 20 }}
+        >
+          {expantionMap.length > 0 &&
+            <View>
+              <View
+                style={{
+                  backgroundColor: '#1e1e1e',
+                  marginBottom: 8,
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}
+              >
+                <Text
+                  numberOfLines={1}
+                  style={{
+                    fontFamily: 'Poppins-Medium',
+                    fontSize: 16,
+                    color: '#f1f1f1',
+                    maxWidth: getResponsiveWidth(285),
+                  }}
+                >
+                  {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}
+                </Text>
+                <TouchableOpacity
+                  onPress={() => {
+                    setExpantionMap('');
+                    setFiltered(projects);
+                  }}
+                >
+                  <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>View Less</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          }
+          <Pressable>
+            {renderedProjects}
+          </Pressable>
+        </ScrollView>
+      </View>
+    </>
+  );
+};
+
+
+export default ProjectPage;

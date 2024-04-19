@@ -1,0 +1,234 @@
+import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from 'react-native';
+import { useGlobalState } from '../../../Context';
+import { gridArea } from '../../../../layoutHelpers';
+import { useEffect, useState } from 'react';
+import Fuse from 'fuse.js';
+import Project from '../../../components/Project';
+import SubProject from '../../../components/SubProject';
+import Modal from '../../../components/Modal';
+import AppPageItem from '../../../components/AppPageItem';
+import { useUniversalState } from '../../../../Context';
+
+import EcoRow from '../../../assets/icons/EcoRow.svg';
+import EcoGrid from '../../../assets/icons/EcoGrid.svg';
+import EcoSearch from '../../../assets/icons/EcoSearch.svg';
+import EcoSearchBackArrow from '../../../assets/icons/EcoSearchBackArrow.svg';
+import EcoBack from '../../../assets/icons/EcoBack.svg';
+import EcoClearAll from '../../../../assets/EcoClearAll.svg';
+import StationList from '../lists/StationList';
+
+const StationPage = ({useProjectHelpers}) => {
+  const {
+    setFilteredAAs,
+    filteredAAs,
+    filteredStations,
+    setFilteredStations,
+    projectStations,
+    setShowCreatePage,
+    selectedApp,
+    setSelectedApp,
+    searching,
+    setSearching,
+    isModalVisible,
+    setIsModalVisible,
+    setModalProjectID,
+    setPopulateCreatePage,
+    setShowMainNav,
+    listView,
+    setListView,
+    setProjectStations,
+  } = useGlobalState();
+  const {
+    orgs,
+    orgCode,
+    projects,
+    filtered,
+    setFiltered,
+    deviceWidth,
+    deviceHeight,
+    projectID,
+    setProjectID,
+    setBuffering,
+    getResponsiveWidth,
+    userEmail,
+    stationData,
+  } = useUniversalState();
+
+  const {
+    openDropdown, setOpenDropdown,
+    sortState, setSortState,
+    aaSortState, setAASortState,
+    sortedAAs, setSortedAAs,
+    sortedProjects, setSortedProjects,
+    renderedProjects, setRenderedProjects,
+    projectSearch, setProjectSearch,
+    stationSearch, setStationSearch,
+    expantionMap, setExpantionMap,
+    searchFocusState, setSearchFocusState,
+
+
+
+    fuseOptions,
+    fuseProject,
+    fuseStation,
+    projectHeight,
+    projectWidth,
+    projectVerticalMargin,
+
+
+
+
+    renderProjects,
+
+
+
+
+    handleProjectSearch,
+    handleStationSearch,
+    handleSort,
+    handleAASort,
+    handleToggleDropdown,
+
+
+
+    
+    styles,
+  } = useProjectHelpers;
+
+
+  return (
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 500, backgroundColor: '#1e1e1e' }}>
+      {!searching &&
+        <View style={{ ...gridArea(844, 9, [87, 1, 844, 8]) }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <TouchableOpacity onPress={() => setSelectedApp('')}>
+              <EcoBack />
+            </TouchableOpacity>
+            <View style={{ alignItems: 'center', flexDirection: 'row' }}>
+              <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+                {!listView &&
+                  <EcoRow />
+                }
+                {listView &&
+                  <EcoGrid />
+                }
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={{ marginLeft: 20 }}
+                onPress={() => {
+                  setSearching(true), setShowMainNav(false);
+                }}
+              >
+                <EcoSearch />
+              </TouchableOpacity>
+            </View>
+          </View>
+          <View style={{ marginTop: 30 }}>
+            <Text style={{ ...styles.header2 }}>Photo Stations</Text>
+          </View>
+          <View style={{ marginTop: 8 }}>
+            <Text numberOfLines={1} style={{ ...styles.appNameText, width: 358 }}>
+              {selectedApp.length >= 4 &&
+                selectedApp.slice(0, 3) + selectedApp.charAt(3).toUpperCase() + selectedApp.slice(4)
+              }
+              {selectedApp.length < 4 && 
+                selectedApp
+              }
+              {' '}-{' '}
+              {filtered.find((project) => project.projectID === projectID) &&
+                filtered.filter((project) => project.projectID === projectID)[0].projectName
+              }
+            </Text>
+          </View>
+          {projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail).create &&
+            <View style={{ marginTop: 36 }}>
+              <TouchableOpacity
+                onPress={() => {
+                  setBuffering(true);
+                  setPopulateCreatePage(true), setShowCreatePage(true);
+                }}
+              >
+                <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>
+                  New Asset +
+                </Text>
+              </TouchableOpacity>
+            </View>
+          }
+        </View>
+      }
+      <View style={{ ...gridArea(844, 9, [!searching ? 286 : 170, 1, !searching ? 735 : 844, 8]) }}>
+        <ScrollView style={{ height: '100%' }}>
+          <Pressable>
+            <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>
+              <StationList useProjectHelpers={useProjectHelpers} />
+            </View>
+          </Pressable>
+        </ScrollView>
+      </View>
+      {searching &&
+        <View
+          style={{
+            ...gridArea(844, 9, [68, 1, 112, 8]),
+            ...styles.searchBarView,
+            borderColor: searchFocusState ? '#3886C7' : '#696969',
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}
+        >
+          <Pressable
+            onPress={() => {
+              setFilteredStations(projectStations);
+              setStationSearch('');
+              setSearching(false);
+              setShowMainNav(true);
+            }}
+            style={{ ...styles.searchButtonPadding }}
+          >
+            <EcoSearchBackArrow />
+          </Pressable>
+          <TextInput
+            autoFocus={true}
+            onBlur={() => setSearchFocusState(false)}
+            onFocus={() => setSearchFocusState(true)}
+            placeholder='Search Station'
+            placeholderTextColor={styles.searchBarPlaceholderText.color}
+            placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
+            style={{ ...styles.searchBar, ...styles.searchBarInputText }}
+            value={stationSearch}
+            onChangeText={handleStationSearch}
+          />
+          <Pressable
+            onPress={() => {
+              handleStationSearch('');
+            }}
+            style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
+          >
+            <EcoClearAll />
+          </Pressable>
+        </View>
+      }
+      {searching &&
+        <View
+          style={{
+            ...gridArea(844, 9, [138, 7, 155, 8]),
+            flexDirection: 'row',
+            justifyContent: 'flex-end',
+            zIndex: 10,
+          }}
+        >
+          <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+            {!listView &&
+              <EcoRow />
+            }
+            {listView &&
+              <EcoGrid />
+            }
+          </TouchableOpacity>
+        </View>
+      }
+    </View>
+  )
+};
+
+
+export default StationPage;
