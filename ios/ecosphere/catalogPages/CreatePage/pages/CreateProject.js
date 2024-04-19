@@ -1,0 +1,244 @@
+import {
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+
+import Picker from '../../../../Picker';
+
+import { gridArea } from '../../../../layoutHelpers';
+
+import { useGlobalState } from '../../../Context';
+import { useUniversalState } from '../../../../Context';
+
+import EcoCloseX from '../../../assets/icons/EcoCloseX.svg';
+import EcoWarning from '../../../assets/icons/EcoWarning.svg';
+import EcoDropDownArrow from '../../../assets/icons/EcoDropDownArrow.svg';
+
+const CreateProject = ({useCreatePageHelpers}) => {
+  const {
+    setShowAddAssetState,
+    folders,
+  } = useGlobalState();
+
+  const {
+    getResponsiveHeight,
+    getResponsiveWidth,
+  } = useUniversalState();
+
+  const {
+    newName, setNewName,
+    newProjNameError,
+    newClient, setNewClient,
+    newClientError,
+    newNumber, setNewNumber,
+    newProjNumError, 
+    setShowCreateProject,
+    selectedFolder, setSelectedFolder,
+    chooseFolderDropdown, setChooseFolderDropdown,
+
+
+
+
+    buttonDimentions,
+
+
+
+
+    closePage,
+
+
+
+
+    handleProjectCreation,
+
+
+
+
+    styles
+  } = useCreatePageHelpers
+
+
+
+  return (
+    <>
+      <View style={{ ...gridArea(844, 9, [125, 0, 844, 9]), ...styles.slideUp, zIndex: 101 }}>
+        <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
+            <TouchableOpacity
+              onPress={() => {
+                closePage();
+              }}
+            >
+              <EcoCloseX />
+            </TouchableOpacity>
+            <View style={{ marginLeft: getResponsiveWidth(20) }}>
+              <Text style={{ ...styles.header }}>New Project</Text>
+            </View>
+          </View>
+          <View style={{ marginTop: getResponsiveHeight(36) }}>
+            <Text style={{ ...styles.inputText }}>Project Name *</Text>
+            <View style={{ marginTop: getResponsiveHeight(12) }}>
+              <TextInput
+                placeholder='Project Name'
+                style={{
+                  ...styles.inputBox,
+                  ...styles.inputText,
+                  borderColor: newProjNameError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
+                }}
+                value={newName}
+                onChangeText={setNewName}
+                placeholderTextColor={styles.placeholderInputText.color}
+                placeholderStyle={styles.placeholderInputText.fontFamily}
+              />
+            </View>
+          </View>
+          <View
+            style={{
+              flexDirection: 'row',
+              marginTop: getResponsiveHeight(8),
+              height: getResponsiveHeight(16),
+              flexWrap: 'wrap',
+            }}
+          >
+            {newProjNameError.length > 0 &&
+              <>
+                <EcoWarning />
+                <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>
+                  {newProjNameError}
+                </Text>
+              </>
+            }
+          </View>
+          <View style={{ marginTop: getResponsiveHeight(24) }}>
+            <Text style={{ ...styles.inputText }}>Client Name *</Text>
+            <View style={{ marginTop: getResponsiveHeight(12) }}>
+              <TextInput
+                placeholder='Client Name'
+                style={{
+                  ...styles.inputBox,
+                  ...styles.inputText,
+                  borderColor: newClientError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
+                }}
+                value={newClient}
+                onChangeText={setNewClient}
+                placeholderTextColor={styles.placeholderInputText.color}
+                placeholderStyle={styles.placeholderInputText.fontFamily}
+              />
+            </View>
+          </View>
+          <View
+            style={{
+              flexDirection: 'row',
+              marginTop: getResponsiveHeight(8),
+              height: getResponsiveHeight(16),
+              flexWrap: 'wrap',
+            }}
+          >
+            {newClientError.length > 0 &&
+              <>
+                <EcoWarning />
+                <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>
+                  {newClientError}
+                </Text>
+              </>
+            }
+          </View>
+          <View style={{ marginTop: getResponsiveHeight(24) }}>
+            <Text style={{ ...styles.inputText }}>Project Number *</Text>
+            <View style={{ marginTop: getResponsiveHeight(12) }}>
+              <TextInput
+                placeholder='Project Number'
+                keyboardType='number-pad'
+                style={{
+                  ...styles.inputBox,
+                  ...styles.inputText,
+                  borderColor: newProjNumError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
+                }}
+                value={newNumber}
+                onChangeText={setNewNumber}
+                placeholderTextColor={styles.placeholderInputText.color}
+                placeholderStyle={styles.placeholderInputText.fontFamily}
+              />
+            </View>
+          </View>
+          <View
+            style={{
+              flexDirection: 'row',
+              marginTop: getResponsiveHeight(8),
+              height: getResponsiveHeight(16),
+              flexWrap: 'wrap',
+            }}
+          >
+            {newProjNumError.length > 0 &&
+              <>
+                <EcoWarning />
+                <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>
+                  {newProjNumError}
+                </Text>
+              </>
+            }
+          </View>
+          <View style={{ marginTop: getResponsiveHeight(24) }}>
+            <Text style={{ ...styles.inputText }}>Folder Location (Optional)</Text>
+            <View style={{ marginTop: getResponsiveHeight(12) }}>
+              <TouchableOpacity
+                style={{
+                  ...styles.inputBox,
+                  ...styles.inputText,
+                  height: getResponsiveHeight(54),
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  borderColor: 'rgba(204, 204, 204, 0.45)',
+                }}
+                onPress={() => setChooseFolderDropdown(true)}
+              >
+                <Text style={{ ...styles.inputText }}>
+                  {selectedFolder.length ? selectedFolder : 'Choose folder'}
+                </Text>
+                <EcoDropDownArrow style={{ marginRight: getResponsiveWidth(16) }} />
+              </TouchableOpacity>
+            </View>
+          </View>
+          <View
+            style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}
+          >
+            <TouchableOpacity
+              style={{ ...styles.backButton, ...buttonDimentions }}
+              onPress={() => {
+                setShowAddAssetState('');
+                setSelectedFolder('');
+                setShowCreateProject(false)
+              }}
+            >
+              <Text style={{ ...styles.buttonText }}>Back</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{ ...styles.createButton, ...buttonDimentions }}
+              onPress={() => handleProjectCreation()}
+            >
+              <Text style={{ ...styles.buttonText }}>Create Project</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+      {chooseFolderDropdown &&
+        <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), ...styles.slideUp }}>
+          <Picker
+            selected={selectedFolder}
+            set={setSelectedFolder}
+            items={folders.map((folder) => {
+              return { label: folder, value: folder };
+            })}
+            toggler={setChooseFolderDropdown}
+            name='Change Photo Station'
+          />
+        </View>
+      }
+    </>
+  );
+};
+
+export default CreateProject;

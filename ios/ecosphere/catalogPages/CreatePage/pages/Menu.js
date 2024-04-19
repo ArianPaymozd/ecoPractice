@@ -1,0 +1,128 @@
+import {
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+
+import { gridArea } from '../../../../layoutHelpers';
+
+import { useGlobalState } from '../../../Context';
+import { useUniversalState } from '../../../../Context';
+
+import EcoCloseX from '../../../assets/icons/EcoCloseX.svg';
+import EcoNewProject from '../../../assets/icons/EcoNewProject.svg';
+import EcoNewFolder from '../../../assets/icons/EcoNewFolder.svg';
+import EcoNewAsset from '../../../assets/icons/EcoNewAsset.svg';
+import EcoLocked from '../../../../assets/EcoLocked.svg';
+
+const Menu = ({useCreatePageHelpers}) => {
+  const {
+    setShowAddAssetState,
+  } = useGlobalState();
+
+  const {
+    getResponsiveHeight,
+    getResponsiveWidth,
+    isConnected,
+  } = useUniversalState();
+
+  const {
+    setSelectingAsset,
+    setCreatingFolder,
+    setShowCreateProject,
+    setShowCreateAsset,
+
+
+
+
+    closePage,
+
+
+
+
+    styles
+  } = useCreatePageHelpers
+
+
+
+  return (
+    <View style={{ ...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'center', zIndex: 101 }}>
+      {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
+      <TouchableOpacity onPress={() => {setSelectingAsset(true); setShowCreateAsset(true)}}>
+        <View
+          style={{
+            height: getResponsiveHeight(37),
+            flexDirection: 'row',
+            marginBottom: getResponsiveHeight(19),
+          }}
+        >
+          <View style={{ width: getResponsiveWidth(52), alignItems: 'center' }}>
+            <View style={{ width: getResponsiveWidth(37), height: '100%', ...styles.closeCreatePageBtn }}>
+              <EcoNewAsset height={getResponsiveHeight(20)} />
+            </View>
+          </View>
+          <View style={styles.createPageOption}>
+            <Text style={{ ...styles.caption }}>New Asset</Text>
+          </View>
+        </View>
+      </TouchableOpacity>
+      <TouchableOpacity disabled={!isConnected} onPress={() => setCreatingFolder(true)}>
+        <View
+          style={{
+            height: getResponsiveHeight(37),
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginBottom: getResponsiveHeight(12),
+          }}
+        >
+          <View style={{ width: getResponsiveWidth(52), alignItems: 'center' }}>
+            <View style={{ width: getResponsiveWidth(37), height: '100%', ...styles.closeCreatePageBtn }}>
+              <EcoNewFolder stroke={isConnected ? '#93DDFF' : '#A7A7A7'} />
+            </View>
+          </View>
+          <View style={{ ...styles.createPageOption, flexDirection: 'row', alignItems: 'center' }}>
+            <Text style={[{ ...styles.caption }, !isConnected && { color: '#A7A7A7' }]}>New Folder</Text>
+
+            {!isConnected && (
+              <View style={{ marginLeft: 8 }}>
+                <EcoLocked
+                  width={getResponsiveWidth(14)}
+                  height={getResponsiveHeight(16)}
+                  stroke={'#818181'}
+                />
+              </View>
+            )}
+          </View>
+        </View>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={() => {setShowAddAssetState('ecosphere'); setShowCreateProject(true)}}>
+        <View
+          style={{
+            height: getResponsiveHeight(52),
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginBottom: getResponsiveHeight(19),
+          }}
+        >
+          <View style={{}}>
+            <View style={{ width: getResponsiveWidth(52), height: '100%', ...styles.closeCreatePageBtn }}>
+              <EcoNewProject />
+            </View>
+          </View>
+          <View style={styles.createPageOption}>
+            <Text style={{ ...styles.caption }}>New Project</Text>
+          </View>
+        </View>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={() => closePage()}>
+        <View style={{ height: getResponsiveHeight(58), flexDirection: 'row', justifyContent: 'center' }}>
+          <View style={{ width: getResponsiveWidth(58), height: '100%', ...styles.closeCreatePageBtn }}>
+            <EcoCloseX />
+          </View>
+        </View>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+export default Menu;
