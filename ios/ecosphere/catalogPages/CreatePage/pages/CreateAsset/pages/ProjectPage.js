@@ -41,6 +41,7 @@ const ProjectPage = ({useCreatePageHelpers}) => {
     renderedProjects,
     searchFocusState, setSearchFocusState,
     searching, setSearching,
+    sortState,
 
 
 

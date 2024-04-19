@@ -8,8 +8,18 @@ import LockedApp from './LockedApp';
 import { useUniversalState } from '../../Context';
 
 const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, locked = false, showArrow = true }) => {
-  const { setShowCreatePage, setShowAddAssetState, setSelectedApp, setPopulateCreatePage } = useGlobalState();
-  const { deviceWidth, projects, userEmail, projectID } = useUniversalState();
+  const { 
+    setShowCreatePage,
+    setShowAddAssetState, 
+    setSelectedApp, 
+    setPopulateCreatePage 
+  } = useGlobalState();
+  const { 
+    deviceWidth, 
+    projects, 
+    userEmail,
+    projectID 
+  } = useUniversalState();
 
   return (
     <>

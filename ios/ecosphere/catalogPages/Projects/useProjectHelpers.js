@@ -4,9 +4,6 @@ import { gridArea } from '../../../layoutHelpers';
 import { useEffect, useState } from 'react';
 import Fuse from 'fuse.js';
 import Project from '../../components/Project';
-import SubProject from '../../components/SubProject';
-import Modal from '../../components/Modal';
-import AppPageItem from '../../components/AppPageItem';
 import { useUniversalState } from '../../../Context';
 
 import EcoRow from '../../assets/icons/EcoRow.svg';

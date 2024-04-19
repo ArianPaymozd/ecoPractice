@@ -31,6 +31,10 @@ const useCreatePageHelpers = () => {
     folders,
     listView,
     setShowMainNav,
+    getProjectDocs,
+    getProjectAAs,
+    setSelectedApp,
+    showAddAssetState,
   } = useGlobalState();
 
   const {
@@ -51,6 +55,8 @@ const useCreatePageHelpers = () => {
     isConnected,
     deviceHeight,
     deviceWidth,
+    firstName,
+    lastName,
   } = useUniversalState();
       
       
@@ -82,6 +88,7 @@ const useCreatePageHelpers = () => {
   const [chooseFolderDropdown, setChooseFolderDropdown] = useState(false);
   const [searchFocusState, setSearchFocusState] = useState(true);
   const [searching, setSearching] = useState(false);
+  const [name, setName] = useState('');
       
   
       
@@ -102,6 +109,7 @@ const useCreatePageHelpers = () => {
   };
 
   const fuseProject = new Fuse(projects, fuseOptions);
+
       
       
       
@@ -120,6 +128,7 @@ const useCreatePageHelpers = () => {
     }
     if (selectedApp.length && populateCreatePage) {
       setShowAddAssetState(selectedApp);
+      setShowCreateAsset(true);
     }
   }, [projectID]);
 
@@ -406,6 +415,94 @@ const useCreatePageHelpers = () => {
     await getOrgFolders(orgCode);
     setFolderError('');
     setCreatingFolder(false);
+  };
+
+  const handleCreateAsset = async () => {
+    switch (showAddAssetState) {
+      case 'ecoscan':
+        setSelectedApp('ecoscan');
+        try {
+          await handleCreateAA(
+            name,
+            selectedProjectID,
+            closePage,
+            getProjectAAs,
+            setSelectedApp,
+            userEmail,
+            firstName,
+            lastName
+          );
+          setPopupMsgState({ message: `${name} has been created.`, success: true });
+          setClearPopupState(true);
+        } catch (error) {
+          setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+          setClearPopupState(true);
+        }
+
+        break;
+      case 'ecosnap':
+        setSelectedApp('ecosnap');
+        try {
+          if (!isConnected) {
+            setPopupMsgState({ message: 'Changes saved locally', success: true });
+            setClearPopupState(true);
+            const newStation = {
+              stationName: name,
+              stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+              images: [],
+              projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
+              name: `${firstName} ${lastName}`,
+              stationData: {},
+              coordinates: [],
+            };
+            const action = {
+              action: 'create-station',
+              uploadProjectID: selectedProjectID,
+              station: newStation,
+            };
+            const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+            actionArray.push(action);
+            const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+            curData.stations[selectedProjectID] = {
+              projObj: [...curData.stations[selectedProjectID].projObj, newStation],
+              images: [...curData.stations[selectedProjectID].images],
+            };
+            await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+            await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+            await getProjectStations(selectedProjectID);
+          } else {
+            await handleCreateStation(
+              name,
+              selectedProjectID,
+              closePage,
+              getProjectStations,
+              setSelectedApp,
+              projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
+              `${firstName} ${lastName}`
+            );
+            setPopupMsgState({ message: `${name} has been created.`, success: true });
+            setClearPopupState(true);
+          }
+        } catch (error) {
+          console.log(error);
+          setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+          setClearPopupState(true);
+        }
+        break;
+      case 'ecodocs':
+        setSelectedApp('ecodocs');
+        try {
+          await handleCreateDoc(name, selectedProjectID, closePage, getProjectDocs, setSelectedApp);
+          setPopupMsgState({ message: `${name} has been created.`, success: true });
+          setClearPopupState(true);
+        } catch (error) {
+          setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+          setClearPopupState(true);
+        }
+        break;
+    }
+    setProjectID(selectedProjectID);
+    closePage();
   };
 
   const handleSort = async (sort) => {
@@ -714,6 +811,7 @@ const useCreatePageHelpers = () => {
       chooseFolderDropdown, setChooseFolderDropdown,
       searchFocusState, setSearchFocusState,
       searching, setSearching,
+      name, setName,
 
 
 
@@ -739,6 +837,7 @@ const useCreatePageHelpers = () => {
       handleProjectCreation,
       handleCreateFolder,
       handleSort,
+      handleCreateAsset,
 
 
 
