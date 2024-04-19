@@ -70,7 +70,6 @@ const RefreshContainer = ({ children, onRefresh }) => {
 
   const arrowStyles = useAnimatedStyle(() => ({
     transform: [{ scaleY: arrowScale.value }, { rotate: `${arrowRotation.value}deg` }],
-    transformOrigin: 'top',
   }));
   return (
     <GestureHandlerRootView>
