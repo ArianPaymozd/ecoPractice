@@ -1,9 +1,9 @@
 import { Text, TouchableOpacity, View } from 'react-native';
-import { gridArea } from '../../../layoutHelpers';
-import { useGlobalState } from '../../Context';
+import { gridArea } from '../../../../layoutHelpers';
+import { useGlobalState } from '../../../Context';
 
 
-import EcoBack from '../../assets/icons/EcoBack.svg';
+import EcoBack from '../../../assets/icons/EcoBack.svg';
 
 const AccountDisabled = ({useLoginHelpers}) => {
   const {accountDisabled, setAccountDisabled} = useGlobalState();

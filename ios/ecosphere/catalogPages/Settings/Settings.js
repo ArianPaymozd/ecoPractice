@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   Pressable,
 } from 'react-native';
-import User from '../../components/User';
+import User from './components/User';
 import { gridArea } from '../../../layoutHelpers';
 import { useUniversalState } from '../../../Context';
 

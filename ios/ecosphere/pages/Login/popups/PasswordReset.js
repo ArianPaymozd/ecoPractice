@@ -1,37 +1,30 @@
 import { Text, TextInput, View, StyleSheet, TouchableOpacity, KeyboardAvoidingView } from 'react-native';
 import { useState } from 'react';
-import { gridArea } from '../../layoutHelpers';
-import Config from '../../Config';
-import { useUniversalState } from '../../Context';
+import { gridArea } from '../../../../layoutHelpers';
+import Config from '../../../../Config';
+import { useUniversalState } from '../../../../Context';
 
-const PasswordReset = ({ visible, setVisible }) => {
-  if (!visible) return;
-  const { deviceWidth, setPopupMsgState, setClearPopupState } = useUniversalState();
-  const [sent, setSent] = useState(false);
-  const [email, setEmail] = useState('');
-  const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
+const PasswordReset = ({ useLoginHelpers }) => {
+  const { 
+    resettingPassword, setResettingPassword,
+    sent, setSent,
+    email, setEmail,
 
-  const handleSendEmail = async () => {
-    const sentData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/reset-link`, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify({
-        userEmail: email.toLowerCase(),
-      }),
-    });
-    if (sentData.ok) {
-      setSent(true);
-    } else {
-      setPopupMsgState({ message: `Error: Invalid Email`, success: false });
-      setClearPopupState(true);
-    }
-  };
+
+
+    handleSendEmail,
+  } = useLoginHelpers;
+  if (!resettingPassword) return;
+  const { 
+    deviceWidth, 
+    setPopupMsgState, 
+    setClearPopupState 
+  } = useUniversalState();
+
 
   return (
     <>
-      {!sent ?
+      {!sent &&
         <KeyboardAvoidingView
           style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -53,7 +46,7 @@ const PasswordReset = ({ visible, setVisible }) => {
               behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             >
               <TouchableOpacity
-                onPress={() => setVisible(false)}
+                onPress={() => setResettingPassword(false)}
                 style={{
                   ...styles.modalButton,
                   width: deviceWidth / 2 - 24,
@@ -76,7 +69,9 @@ const PasswordReset = ({ visible, setVisible }) => {
             </KeyboardAvoidingView>
           </View>
         </KeyboardAvoidingView>
-      : <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}>
+      }
+      {sent && 
+        <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}>
           <View style={{ ...gridArea(844, 9, [304, 1, 594, 8]) }}>
             <View style={{ ...styles.popup }}>
               <Text style={styles.popupHeaderText}>Reset Link Sent</Text>
@@ -85,7 +80,7 @@ const PasswordReset = ({ visible, setVisible }) => {
                 <Text style={{ fontSize: 13, color: '#f1f1f1', fontFamily: 'Poppins-SemiBold' }}>{email}</Text> with
                 instructions on how to reset your password.
               </Text>
-              {/* <Button title='Return' onPress={() => setVisible(false)} /> */}
+              {/* <Button title='Return' onPress={() => setResettingPassword(false)} /> */}
               <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
                 <TouchableOpacity
                   style={{
@@ -95,7 +90,7 @@ const PasswordReset = ({ visible, setVisible }) => {
                     width: deviceWidth / 2 - 40,
                   }}
                   onPress={() => {
-                    setVisible(false);
+                    setResettingPassword(false);
                   }}
                 >
                   <Text style={{ ...styles.buttonText }}>Return</Text>

@@ -12,7 +12,6 @@ import { useGlobalState } from '../../../Context';
 import { gridArea } from '../../../../layoutHelpers';
 import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Stripe from '../../../components/Stripe';
 import { useUniversalState } from '../../../../Context';
 
 import EcoSubLicense from '../../../assets/icons/EcoSubLicense.svg';

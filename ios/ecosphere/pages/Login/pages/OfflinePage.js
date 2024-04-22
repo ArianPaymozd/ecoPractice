@@ -1,5 +1,5 @@
 import { Text, View } from 'react-native';
-import { useUniversalState } from '../../../Context';
+import { useUniversalState } from '../../../../Context';
 
 const Offline = () => {
   const { 

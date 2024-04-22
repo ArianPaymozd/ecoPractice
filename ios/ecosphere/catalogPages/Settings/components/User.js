@@ -1,5 +1,5 @@
 import { Image, Text, View, StyleSheet } from 'react-native';
-import { useUniversalState } from '../../Context';
+import { useUniversalState } from '../../../../Context';
 
 const User = () => {
   const { orgs, orgCode, userEmail, firstName, lastName, profilePicture } = useUniversalState();
@@ -35,9 +35,10 @@ const User = () => {
           postion: 'relative',
         }}
       >
-        {profilePicture.length ?
+        {profilePicture.length > 0 &&
           <Image source={{ uri: profilePicture }} style={{ width: 114, height: 114, borderRadius: 9999 }} />
-        : <View
+        }
+        {profilePicture.length === 0 && <View
             style={{
               backgroundColor: '#3f3f3f',
               borderRadius: 9999,

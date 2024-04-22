@@ -1,0 +1,276 @@
+import { useEffect, useState } from 'react';
+import { useGlobalState } from '../../../../../../Context';
+import { gridArea } from '../../../../../../../layoutHelpers';
+import { useUniversalState } from '../../../../../../../Context';
+import { Keyboard, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import EcoBack from '../../../../../../assets/icons/EcoBack.svg';
+import EcoSearch from '../../../../../../assets/icons/EcoSearch.svg';
+import EcoManageSettings from '../../../../../../assets/icons/EcoManageSettings.svg';
+import EcoRemove from '../../../../../../assets/icons/EcoRemove.svg';
+import EcoGiveAccess from '../../../../../../assets/icons/EcoGiveAccess.svg';
+import Fuse from 'fuse.js';
+import Config from '../../../../../../../Config';
+import { getProjects } from '../../../../../../helpers/fetchHelpers';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import SlideUp from '../../../../../../../SlideUp';
+const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
+
+const MemberControl = ({ useManageAccessHelpers }) => {
+  const { 
+    modalProjectID
+  } = useGlobalState();
+
+  const { 
+    orgs, 
+    orgCode, 
+    getResponsiveHeight, 
+    getResponsiveWidth, 
+    setProjects, 
+    projects 
+  } = useUniversalState();
+
+
+  const {
+    assigned, setAssigned,
+    unassigned, setUnassigned,
+    filtered, setFiltered,
+    searching, setSearching,
+    search, setSearch,
+    searchFocusState, setSearchFocusState,
+    selectedMember, setSelectedMember,
+    showMemberControl, setShowMemberControl,
+    deleting, setDeleting,
+
+
+
+
+    fuseOptions,
+    fuseMembers,
+
+
+
+
+    handleMemberSearch,
+    handleUpdatePermissions,
+    handleRemove,
+    handleAdd,
+  } = useManageAccessHelpers;
+
+
+  return (
+    <>
+      <SlideUp padding={true} toggler={setShowMemberControl}>
+        <View
+          style={{
+            marginTop: getResponsiveHeight(28),
+            borderBottomWidth: 1,
+            borderBottomColor: 'rgba(204,204,204,0.6)',
+            paddingBottom: getResponsiveHeight(16),
+          }}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Text
+              numberOfLines={1}
+              style={{
+                fontSize: getResponsiveHeight(16),
+                fontFamily: 'Poppins-Medium',
+                color: '#f1f1f1',
+                maxWidth: getResponsiveWidth(358),
+              }}
+            >
+              {selectedMember.name}
+            </Text>
+          </View>
+          <View style={{ marginTop: getResponsiveHeight(8), flexDirection: 'row', alignItems: 'center' }}>
+            <Text
+              numberOfLines={1}
+              style={{
+                fontSize: getResponsiveHeight(13),
+                fontFamily: 'Poppins-Medium',
+                color: '#cccccc',
+                maxWidth: getResponsiveWidth(358),
+              }}
+            >
+              {selectedMember.email}
+            </Text>
+          </View>
+        </View>
+        <View
+          style={{
+            flexDirection: 'row',
+            marginTop: getResponsiveHeight(28),
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+          onPress={() => handleUpdateRole(1)}
+        >
+          <View>
+            <Text
+              style={{
+                color: '#F1F1F1',
+                fontFamily: selectedMember.role === 1 ? 'Poppins-SemiBold' : 'Poppins-Regular',
+                fontSize: getResponsiveHeight(14),
+              }}
+            >
+              Can Merge/Copy Assets
+            </Text>
+            <Text
+              style={{
+                color: '#CCCCCC',
+                fontFamily: 'Poppins-Italic',
+                fontSize: getResponsiveHeight(12),
+                marginTop: getResponsiveHeight(8),
+                width: getResponsiveWidth(310),
+              }}
+            >
+              Integrate or make copies of your assets within shared projects
+            </Text>
+          </View>
+          <TouchableOpacity
+            onPress={() => handleUpdatePermissions(selectedMember.email, 'merge', !selectedMember.merge)}
+            style={{
+              height: getResponsiveHeight(16),
+              width: getResponsiveWidth(28),
+              backgroundColor: selectedMember.merge ? '#7da632' : '#1E1E1E',
+              borderWidth: selectedMember.merge ? 0 : 2,
+              borderColor: '#F1F1F1',
+              borderRadius: 25,
+              justifyContent: 'center',
+              alignItems: selectedMember.merge ? 'flex-end' : 'flex-start',
+              paddingHorizontal: getResponsiveWidth(2),
+            }}
+          >
+            <View
+              style={{
+                height: getResponsiveHeight(8),
+                width: getResponsiveWidth(8),
+                backgroundColor: selectedMember.merge ? '#F1F1F1' : '#1E1E1E',
+                borderWidth: 2,
+                borderColor: '#F1F1F1',
+                borderRadius: 25,
+              }}
+            />
+          </TouchableOpacity>
+        </View>
+        <View
+          style={{
+            flexDirection: 'row',
+            marginTop: getResponsiveHeight(28),
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+          onPress={() => handleUpdateRole(2)}
+        >
+          <View>
+            <Text
+              style={{
+                color: '#F1F1F1',
+                fontFamily: selectedMember.role === 2 ? 'Poppins-SemiBold' : 'Poppins-Regular',
+                fontSize: getResponsiveHeight(14),
+              }}
+            >
+              Can Create Assets
+            </Text>
+            <Text
+              style={{
+                color: '#CCCCCC',
+                fontFamily: 'Poppins-Italic',
+                fontSize: getResponsiveHeight(12),
+                marginTop: getResponsiveHeight(8),
+                width: getResponsiveWidth(310),
+              }}
+            >
+              Create brand new assets within shared projects
+            </Text>
+          </View>
+          <TouchableOpacity
+            onPress={() => handleUpdatePermissions(selectedMember.email, 'create', !selectedMember.create)}
+            style={{
+              height: getResponsiveHeight(16),
+              width: getResponsiveWidth(28),
+              backgroundColor: selectedMember.create ? '#7da632' : '#1E1E1E',
+              borderWidth: selectedMember.create ? 0 : 2,
+              borderColor: '#F1F1F1',
+              borderRadius: 25,
+              justifyContent: 'center',
+              alignItems: selectedMember.create ? 'flex-end' : 'flex-start',
+              paddingHorizontal: getResponsiveWidth(2),
+            }}
+          >
+            <View
+              style={{
+                height: getResponsiveHeight(8),
+                width: getResponsiveWidth(8),
+                backgroundColor: selectedMember.create ? '#F1F1F1' : '#1E1E1E',
+                borderWidth: 2,
+                borderColor: '#F1F1F1',
+                borderRadius: 25,
+              }}
+            />
+          </TouchableOpacity>
+        </View>
+        <View
+          style={{
+            flexDirection: 'row',
+            marginTop: getResponsiveHeight(28),
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+          onPress={() => handleUpdateRole(2)}
+        >
+          <View>
+            <Text
+              style={{
+                color: '#F1F1F1',
+                fontFamily: selectedMember.role === 2 ? 'Poppins-SemiBold' : 'Poppins-Regular',
+                fontSize: getResponsiveHeight(14),
+              }}
+            >
+              Can Edit Assets
+            </Text>
+            <Text
+              style={{
+                color: '#CCCCCC',
+                fontFamily: 'Poppins-Italic',
+                fontSize: getResponsiveHeight(12),
+                marginTop: getResponsiveHeight(8),
+                width: getResponsiveWidth(310),
+              }}
+            >
+              Edit and manage asset information. Note: this option must be enabled to access enabled merge and copy
+              request privileges
+            </Text>
+          </View>
+          <TouchableOpacity
+            onPress={() => handleUpdatePermissions(selectedMember.email, 'edit', !selectedMember.edit)}
+            style={{
+              height: getResponsiveHeight(16),
+              width: getResponsiveWidth(28),
+              backgroundColor: selectedMember.edit ? '#7da632' : '#1E1E1E',
+              borderWidth: selectedMember.edit ? 0 : 2,
+              borderColor: '#F1F1F1',
+              borderRadius: 25,
+              justifyContent: 'center',
+              alignItems: selectedMember.edit ? 'flex-end' : 'flex-start',
+              paddingHorizontal: getResponsiveWidth(2),
+            }}
+          >
+            <View
+              style={{
+                height: getResponsiveHeight(8),
+                width: getResponsiveWidth(8),
+                backgroundColor: selectedMember.edit ? '#F1F1F1' : '#1E1E1E',
+                borderWidth: 2,
+                borderColor: '#F1F1F1',
+                borderRadius: 25,
+              }}
+            />
+          </TouchableOpacity>
+        </View>
+        <View style={{ height: getResponsiveHeight(56) }} />
+      </SlideUp>
+    </>
+  );
+};
+
+export default MemberControl;

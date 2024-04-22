@@ -1,0 +1,186 @@
+import { Pressable, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { gridArea } from '../../../../../../layoutHelpers';
+import { useUniversalState } from '../../../../../../Context';
+import EcoRow from '../../../../../assets/icons/EcoRow.svg';
+import EcoGrid from '../../../../../assets/icons/EcoGrid.svg';
+import EcoSearch from '../../../../../assets/icons/EcoSearch.svg';
+import EcoBack from '../../../../../assets/icons/EcoBack.svg';
+import EcoSnapDropDownArrow from '../../../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
+import { useGlobalState } from '../../../../../Context';
+import { useEffect, useState } from 'react';
+import Project from '../../../../../components/Project';
+import Picker from '../../../../../../Picker';
+import Config from '../../../../../../Config';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { checkOrg, getProjects } from '../../../../../helpers/fetchHelpers';
+import useCopyAssetHelpers from './useCopyAssetHelpers';
+import ProjectList from './pages/ProjectList';
+const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
+
+const CopyAsset = ({ toggler }) => {
+  const {
+    listView, 
+    setListView, 
+    modalProjectID, 
+    projectStations, 
+    setHasRequest 
+  } = useGlobalState();
+  const {
+    userEmail,
+    getResponsiveWidth,
+    getResponsiveHeight,
+    orgs,
+    orgCode,
+    projects,
+    projectID,
+    firstName,
+    lastName,
+    setLogo,
+    setOrgCode,
+    setOrgs,
+    setPopupMsgState,
+    setClearPopupState,
+    filtered,
+    setFiltered,
+  } = useUniversalState();
+
+  const helpers = useCopyAssetHelpers(toggler);
+  const {
+    projectSortState, setProjectSortState,
+    sortedProjects, setSortedProjects,
+    renderedProjects, setRenderedProjects,
+    projectDropdown, setProjectDropdown,
+    orgDropdown, setOrgDropdown,
+    expantionMap, setExpantionMap,
+    mergeProjectID, setMergeProjectID,
+    modalAsset, setModalAsset,
+    selectedProject, setSelectedProject,
+    modalProjects, setModalProjects,
+    modalFiltered, setModalFiltered,
+    modalOrgCode, setModalOrgCode,
+
+
+
+
+    projectSortData,
+
+
+
+    renderProjects,
+
+
+
+
+    handleSendRequest,
+    handleOrgSwitch,
+    handleSort,
+  } = helpers;
+
+  return (
+    <>
+      <View
+        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)', zIndex: 99999999999 }}
+      />
+      <View
+        style={{
+          ...gridArea(844, 9, [64, 0, 844, 9]),
+          backgroundColor: '#1E1E1E',
+          paddingHorizontal: getResponsiveWidth(16),
+          borderTopRightRadius: 24,
+          borderTopLeftRadius: 24,
+          zIndex: 99999999999,
+        }}
+      >
+        <View
+          style={{
+            marginTop: getResponsiveHeight(32),
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
+          <View style={{ flexDirection: 'row' }}>
+            <TouchableOpacity
+              onPress={() => {
+                toggler(false);
+              }}
+              style={{ width: getResponsiveWidth(29), justifyContent: 'center', alignItems: 'flex-start' }}
+            >
+              <EcoBack width={getResponsiveWidth(12)} height={getResponsiveHeight(21)} />
+            </TouchableOpacity>
+            <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(19), color: '#F1F1F1' }}>
+              Copy Asset
+            </Text>
+          </View>
+          <View style={{ flexDirection: 'row' }}>
+            <TouchableOpacity
+              onPress={() => {
+                setListView(!listView);
+                renderProjects(sortedProjects, projectSortState, !listView);
+              }}
+              style={{ marginRight: getResponsiveWidth(20) }}
+            >
+              {!listView &&
+                <EcoRow width={getResponsiveWidth(21)} height={getResponsiveHeight(21)} />
+              }
+              {listView &&
+                <EcoGrid width={getResponsiveWidth(21)} height={getResponsiveHeight(21)} />
+              }
+            </TouchableOpacity>
+            <TouchableOpacity>
+              <EcoSearch width={getResponsiveWidth(21)} height={getResponsiveHeight(21)} />
+            </TouchableOpacity>
+          </View>
+        </View>
+        {!mergeProjectID && (
+          <TouchableOpacity
+            onPress={() => setOrgDropdown(true)}
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'flex-center',
+              alignItems: 'center',
+              width: getResponsiveWidth(115),
+              marginLeft: getResponsiveWidth(29),
+              marginTop: getResponsiveHeight(12),
+            }}
+          >
+            <Text
+              style={{
+                color: '#CCCCCC',
+                fontFamily: 'Poppins-SemiBold',
+                fontSize: getResponsiveHeight(14),
+                marginRight: getResponsiveWidth(10),
+              }}
+            >
+              {orgs.find((org) => org.orgCode === modalOrgCode).orgName}
+            </Text>
+            <EcoSnapDropDownArrow width={getResponsiveWidth(14)} height={getResponsiveHeight(8)} />
+          </TouchableOpacity>
+        )}
+        <ProjectList useCopyAssetHelpers={helpers} />
+      </View>
+      {projectDropdown && (
+        <Picker
+          toggler={setProjectDropdown}
+          set={handleSort}
+          selected={projectSortState}
+          name='Sorting - Projects'
+          items={projectSortData}
+        />
+      )}
+      {orgDropdown && (
+        <Picker
+          set={handleOrgSwitch}
+          name='Switch Organization'
+          items={orgs.map((org) => {
+            return { label: org.orgName, value: org.orgCode };
+          })}
+          selected={modalOrgCode}
+          toggler={setOrgDropdown}
+        />
+      )}
+    </>
+  );
+};
+
+export default CopyAsset;

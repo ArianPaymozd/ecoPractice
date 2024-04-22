@@ -50,6 +50,8 @@ const useLoginHelpers = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const [resetingPassword, setResetingPassword] = useState(false);
   const [hidePass, setHidePass] = useState(true);
+  const [sent, setSent] = useState(false);
+  const [email, setEmail] = useState('');
       
   
       
@@ -177,6 +179,24 @@ const useLoginHelpers = () => {
     }
   };
 
+  const handleSendEmail = async () => {
+    const sentData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/reset-link`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        userEmail: email.toLowerCase(),
+      }),
+    });
+    if (sentData.ok) {
+      setSent(true);
+    } else {
+      setPopupMsgState({ message: `Error: Invalid Email`, success: false });
+      setClearPopupState(true);
+    }
+  };
+
 
 
 
@@ -266,6 +286,8 @@ const styles = StyleSheet.create({
     errorMessage, setErrorMessage,
     resetingPassword, setResetingPassword,
     hidePass, setHidePass,
+    sent, setSent,
+    email, setEmail,
 
 
 
@@ -277,6 +299,7 @@ const styles = StyleSheet.create({
 
     handleLogin,
     handleReactivate,
+    handleSendEmail,
 
 
 

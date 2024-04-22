@@ -32,9 +32,9 @@ import EcoTrashcan from '../../../../assets/icons/EcoTrashcan.svg';
 import EcoLocked from '../../../../../assets/EcoLocked.svg';
 
 import Picker from '../../../../../Picker';
-import ManageAccess from '../pages/ManageAccess';
-import MergeAsset from '../pages/MergeAsset';
-import CopyAsset from '../pages/CopyAsset';
+import ManageAccess from '../pages/ManageAccess./ManageAccess';
+import MergeAsset from '../pages/MergeAsset/MergeAsset';
+import CopyAsset from '../pages/CopyAsset/CopyAsset';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../SlideUp';
 import useModalHelpers from '../useModalHelpers';
