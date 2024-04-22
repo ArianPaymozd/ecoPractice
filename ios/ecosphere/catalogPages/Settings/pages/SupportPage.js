@@ -13,7 +13,7 @@ import {
   Keyboard,
 } from 'react-native';
 import { useGlobalState } from '../../../Context';
-import User from '../../../components/User';
+import User from '../components/User';
 import { gridArea } from '../../../../layoutHelpers';
 import { useEffect, useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
@@ -26,9 +26,9 @@ import EcoBack from '../../../assets/icons/EcoBack.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
 import EcoSnapDropDownArrow from '../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 
-import Picker from '../../../../Picker';
+import Picker from '../../../../universalComponents/Picker';
 import Config from '../../../../Config';
-import SlideUp from '../../../../SlideUp';
+import SlideUp from '../../../../universalComponents/SlideUp';
 
 const SupportPage = ({useSettingsHelpers}) => {
 

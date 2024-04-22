@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import MainNav from '../MainNav/MainNav';
 import { useGlobalState } from '../Context';
-import RefreshContainer from '../../RefreshContainer';
+import RefreshContainer from '../../universalComponents/RefreshContainer';
 import useAppHelpers from './useAppHelpers';
 
 function App() {

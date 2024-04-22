@@ -13,7 +13,7 @@ import EcoPreview from '../assets/icons/EcoPreview.svg';
 import EcoBackArrow from '../assets/icons/EcoBackArrow.svg';
 
 import Pdf from 'react-native-pdf';
-import ImageLoader from '../../ImageLoader';
+import ImageLoader from '../../universalComponents/ImageLoader';
 import useExportHelpers from './useExportHelper';
 import ExportList from './popups/ExportList';
 import Filter from './popups/Filter';

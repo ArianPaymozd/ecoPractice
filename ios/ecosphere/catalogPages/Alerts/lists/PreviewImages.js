@@ -1,6 +1,6 @@
 import { Text } from 'react-native';
 import { useUniversalState } from '../../../../Context';
-import ImageLoader from '../../../../ImageLoader';
+import ImageLoader from '../../../../universalComponents/ImageLoader';
 
 const PreviewImages = ({useAlertHelpers}) => {
 

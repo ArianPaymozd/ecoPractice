@@ -1,0 +1,53 @@
+import { useEffect } from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { gridArea } from '../layoutHelpers/';
+import { useUniversalState } from '../Context';
+
+const PopupMessage = () => {
+  const { popupMsgState, setPopupMsgState, clearPopupState, setClearPopupState } = useUniversalState();
+
+  useEffect(() => {
+    if (clearPopupState) {
+      let timer1 = setTimeout(() => {
+        setPopupMsgState({ message: '', success: null });
+        setClearPopupState(false);
+      }, 2000);
+
+      return () => {
+        clearTimeout(timer1);
+      };
+    }
+  }, [clearPopupState]);
+
+  return (
+    <>
+      {popupMsgState.message ?
+        <View
+          style={{
+            ...gridArea(844, 9, [642, 1, 690, 8]),
+            ...styles.popupContainer,
+            backgroundColor: popupMsgState.success ? '#7DA632' : '#CF6679',
+          }}
+        >
+          <Text style={{ ...styles.popupText }}>{popupMsgState.message}</Text>
+        </View>
+      : null}
+    </>
+  );
+};
+
+const styles = StyleSheet.create({
+  popupContainer: {
+    zIndex: 999999999999999,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  popupText: {
+    color: '#F1F1F1',
+    fontSize: 13,
+    fontFamily: 'Poppins-SemiBold',
+  },
+});
+
+export default PopupMessage;

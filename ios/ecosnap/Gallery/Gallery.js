@@ -2,7 +2,7 @@ import { useGlobalState } from '../Context';
 
 import { useUniversalState } from '../../Context';
 
-import Picker from '../../Picker';
+import Picker from '../../universalComponents/Picker';
 import useGalleryHelpers from './useGalleryHelpers.js.js';
 import GalleryEdit from './pages/GalleryEdit';
 import GalleryStatic from './pages/GalleryStatic';

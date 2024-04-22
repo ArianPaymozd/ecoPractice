@@ -5,7 +5,7 @@ import { Image, ScrollView, Text, TouchableOpacity, View, Pressable } from 'reac
 
 import EcoBackArrow from '../../assets/icons/EcoBackArrow.svg';
 import EcoSnapEmptyPic from '../../assets/icons/EcoSnapEmptyPic.svg';
-import SlideUp from '../../../SlideUp';
+import SlideUp from '../../../universalComponents/SlideUp';
 
 
 const UnplacedList = ({useMapHelpers}) => {

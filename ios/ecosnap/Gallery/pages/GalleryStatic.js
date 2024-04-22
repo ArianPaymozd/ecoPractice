@@ -16,7 +16,7 @@ import EcoSnapDropDownPin from '../../assets/icons/EcoSnapDropDownPin.svg';
 import EcoSnapEmptyPic from '../../assets/icons/EcoSnapEmptyPic.svg';
 import EcoSnapDropDownArrow from '../../assets/icons/EcoSnapDropDownArrow.svg';
 
-import ImageLoader from '../../../ImageLoader';
+import ImageLoader from '../../../universalComponents/ImageLoader';
 
 const GalleryStatic = ({useGalleryHelpers}) => {
   const { 

@@ -6,7 +6,7 @@ import EcoBackArrow from '../../assets/icons/EcoBackArrow.svg';
 import EcoExportDelete from '../../assets/icons/EcoExportDelete.svg';
 
 import { LinearGradient } from 'expo-linear-gradient';
-import SlideUp from '../../../SlideUp';
+import SlideUp from '../../../universalComponents/SlideUp';
 
 const ExportList = ({useExportHelpers}) => {
   const { setShowMainNav } = useGlobalState();

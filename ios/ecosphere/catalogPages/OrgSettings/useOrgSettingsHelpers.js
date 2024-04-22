@@ -13,7 +13,6 @@ import { useGlobalState } from '../../Context';
 import { gridArea } from '../../../layoutHelpers';
 import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Stripe from '../../components/Stripe';
 import { useUniversalState } from '../../../Context';
 
 import EcoSubLicense from '../../assets/icons/EcoSubLicense.svg';
@@ -22,13 +21,13 @@ import EcoDropDownArrow from '../../assets/icons/EcoDropDownArrow.svg';
 import EcoSearch from '../../assets/icons/EcoSearch.svg';
 import EcoBack from '../../assets/icons/EcoBack.svg';
 import EcoBlueCheck from '../../../assets/EcoBlueCheck.svg';
-import OrgAppItem from '../../components/OrgAppItem';
+import OrgAppItem from './components/OrgAppItem/OrgAppItem';
 import Fuse from 'fuse.js';
 import { checkOrg, updateLastOrg } from '../../helpers/fetchHelpers';
-import Picker from '../../../Picker';
+import Picker from '../../../universalComponents/Picker';
 import Config from '../../../Config';
 import EcoClearAll from '../../../assets/EcoClearAll.svg';
-import OrgModal from '../../components/OrgModal';
+import OrgModal from './popups/OrgModal/OrgModal';
 import EcoMore from '../../assets/icons/EcoMore.svg';
 import EcoBluePlus from '../../assets/icons/EcoBluePlus.svg';
 

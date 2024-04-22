@@ -5,17 +5,17 @@ import { useUniversalState } from '../../../Context';
 
 import { gridArea } from '../../../layoutHelpers';
 
-import PasswordReset from '../../components/PasswordReset';
-import TransferRequest from '../../components/TransferRequest';
-import AccountDisabled from './AccountDisabled';
-import BufferScreen from '../../../BufferScreen';
+import PasswordReset from './popups/PasswordReset';
+import TransferRequest from './popups/TransferRequest/TransferRequest';
+import AccountDisabled from './popups/AccountDisabled';
+import BufferScreen from '../../../universalComponents/BufferScreen';
 
 import LogoAnimation from '../../animations/LogoAnimation';
 
 import EcoEyeOpen from '../../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../../assets/icons/EcoEyeClosed.svg';
 import EcoWarning from '../../assets/icons/EcoWarning.svg';
-import Offline from './OfflinePage';
+import Offline from './pages/OfflinePage';
 import useLoginHelpers from './useLoginHelpers';
 
 const LoginPage = () => {
@@ -127,7 +127,7 @@ const LoginPage = () => {
               </TouchableOpacity>
             </View>
           </View>
-          <PasswordReset visible={resetingPassword} setVisible={setResetingPassword} />
+          <PasswordReset useLoginHelpers={helpers} />
           <TransferRequest />
           <AccountDisabled 
             useLoginHelpers={helpers}

@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   Pressable,
 } from 'react-native';
-import User from '../../components/User';
+import User from './components/User';
 import { gridArea } from '../../../layoutHelpers';
 import { useUniversalState } from '../../../Context';
 
@@ -19,7 +19,7 @@ import EcoUPDisable from '../../assets/icons/EcoUPDisable.svg';
 import EcoUPDocs from '../../assets/icons/EcoUPDocs.svg';
 import EcoUPOrgLogo from '../../assets/icons/EcoUPOrgLogo.svg';
 
-import Picker from '../../../Picker';
+import Picker from '../../../universalComponents/Picker';
 import useSettingsHelpers from './useSettingsHelpers';
 import ProfilePage from './pages/ProfilePage';
 import LogoPage from './pages/LogoPage';

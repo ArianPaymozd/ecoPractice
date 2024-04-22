@@ -12,11 +12,10 @@ import { useGlobalState } from '../../Context';
 import { gridArea } from '../../../layoutHelpers';
 import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Stripe from '../../components/Stripe';
 import { useUniversalState } from '../../../Context';
 
-import Picker from '../../../Picker';
-import OrgModal from '../../components/OrgModal';
+import Picker from '../../../universalComponents/Picker';
+import OrgModal from './popups/OrgModal/OrgModal';
 import useOrgSettingshelpers from './useOrgSettingsHelpers';
 import Dashboard from './pages/Dashboard';
 import Licenses from './pages/Licenses';

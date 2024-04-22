@@ -12,7 +12,7 @@ import EcoSearch from '../../assets/icons/EcoSearch.svg';
 import EcoSearchBackArrow from '../../assets/icons/EcoSearchBackArrow.svg';
 import EcoMore from '../../assets/icons/EcoMore.svg';
 import EcoBack from '../../assets/icons/EcoBack.svg';
-import Picker from '../../../Picker';
+import Picker from '../../../universalComponents/Picker';
 import EcoClearAll from '../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 

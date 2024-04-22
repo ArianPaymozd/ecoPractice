@@ -23,7 +23,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
 
   return (
     <>
-      {!locked ?
+      {!locked &&
         <View>
           <TouchableOpacity
             onPress={() => {
@@ -55,11 +55,11 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                     showPlus &&
                     projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail)
                       .create
-                  ) ?
+                  ) &&
                     <View style={{ ...styles.addAssetButton }}>
                       <EcoAddAsset />
                     </View>
-                  : null}
+                  }
                 </TouchableOpacity>
               </View>
               <View
@@ -71,14 +71,17 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                     {assetObj.filter((project) => project.archived === undefined || !project.archived).length}
                   </Text>
                 </Text>
-                {showArrow ?
+                {showArrow &&
                   <EcoAppPageArrow />
-                : null}
+                }
               </View>
             </View>
           </TouchableOpacity>
         </View>
-      : <LockedApp app={appName} color={appColor} />}
+      }
+      {locked && 
+        <LockedApp app={appName} color={appColor} />
+      }
     </>
   );
 };

@@ -12,14 +12,13 @@ import { useGlobalState } from '../../../Context';
 import { gridArea } from '../../../../layoutHelpers';
 import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Stripe from '../../../components/Stripe';
 import { useUniversalState } from '../../../../Context';
 
 import EcoDropDownArrow from '../../../assets/icons/EcoDropDownArrow.svg';
 import EcoMore from '../../../assets/icons/EcoMore.svg';
 import EcoBluePlus from '../../../assets/icons/EcoBluePlus.svg';
 
-import OrgAppItem from '../../../components/OrgAppItem';
+import OrgAppItem from '../components/OrgAppItem/OrgAppItem';
 
 const Dashboard = ({useOrgSettingshelpers}) => {
   const {
