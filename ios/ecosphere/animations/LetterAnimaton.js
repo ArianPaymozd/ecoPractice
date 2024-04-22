@@ -6,6 +6,8 @@ import Animated, {
   useSharedValue,
   withDelay,
   withSpring,
+  createAnimatedPropAdapter,
+  processColor
 } from 'react-native-reanimated';
 import { Path } from 'react-native-svg';
 import * as path from 'svg-path-properties';
@@ -66,7 +68,17 @@ function Letter({ color, d, toggle, delay, fillDelay, loader, progress, loop = f
       strokeDasharray: withDelay(delay, withSpring(lengthVal.value, { mass: 5, damping: 1000, stifness: 300 })),
       fill: interpolateColor(fillProgress.value, [0, 1], ['transparent', color]),
     };
-  });
+  }
+  , [], createAnimatedPropAdapter(
+    (props) => {
+      if (Object.keys(props).includes('fill')) {
+        props.fill = {type: 0, payload: processColor(props.fill)}
+      }
+      if (Object.keys(props).includes('stroke')) {
+        props.stroke = {type: 0, payload: processColor(props.stroke)}
+      }
+    },
+    ['fill', 'stroke']));
   return <AnimatedPath animatedProps={animationFillStyle} fillOpacity={1} stroke={color} strokeWidth='1' d={d} />;
 }
 
