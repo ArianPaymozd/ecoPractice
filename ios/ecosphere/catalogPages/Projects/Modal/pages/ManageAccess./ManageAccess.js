@@ -12,7 +12,7 @@ import Fuse from 'fuse.js';
 import Config from '../../../../../../Config';
 import { getProjects } from '../../../../../helpers/fetchHelpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import SlideUp from '../../../../../../SlideUp';
+import SlideUp from '../../../../../../universalComponents/SlideUp';
 import useManageAccessHelpers from './useManageAccessHelpers';
 import UserList from './lists/UserList';
 import MemberControl from './popups/MemberControl';

@@ -25,7 +25,7 @@ import EcoKick from '../../../../../../../assets/icons/EcoKick.svg';
 import EcoBlueCheck from '../../../../../../../../assets/EcoBlueCheck.svg';
 import Config from '../../../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import SlideUp from '../../../../../../../../SlideUp';
+import SlideUp from '../../../../../../../../universalComponents/SlideUp';
 import useOrgModalHelpers from '../../../useOrgModalHelpers';
 
 const Kicking = ({ useOrgModalHelpers }) => {

@@ -7,7 +7,7 @@ import Alerts from '../../catalogPages/Alerts/Alerts';
 import CreatePage from '../../catalogPages/CreatePage/CreatePage';
 import Settings from '../../catalogPages/Settings/Settings';
 import MainNav from '../../components/MainNav';
-import RefreshContainer from '../../../RefreshContainer';
+import RefreshContainer from '../../../universalComponents/RefreshContainer';
 import useCatalogHelpers from './useCatalogHelpers';
 import { useUniversalState } from '../../../Context';
 

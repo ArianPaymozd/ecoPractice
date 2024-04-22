@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { gridArea } from './layoutHelpers/';
-import { useUniversalState } from './Context';
+import { gridArea } from '../layoutHelpers/';
+import { useUniversalState } from '../Context';
 
 const PopupMessage = () => {
   const { popupMsgState, setPopupMsgState, clearPopupState, setClearPopupState } = useUniversalState();

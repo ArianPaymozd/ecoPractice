@@ -1,7 +1,7 @@
 import { Text, View } from 'react-native';
-import { useUniversalState } from './Context';
+import { useUniversalState } from '../Context';
 import { Svg } from 'react-native-svg';
-import Letter from './ecosphere/animations/LetterAnimaton';
+import Letter from '../ecosphere/animations/LetterAnimaton';
 import { useEffect, useState } from 'react';
 
 const BufferScreen = ({ visible }) => {

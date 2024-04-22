@@ -31,12 +31,12 @@ import EcoMove from '../../../../assets/icons/EcoMove.svg';
 import EcoTrashcan from '../../../../assets/icons/EcoTrashcan.svg';
 import EcoLocked from '../../../../../assets/EcoLocked.svg';
 
-import Picker from '../../../../../Picker';
+import Picker from '../../../../../universalComponents/Picker';
 import ManageAccess from '../pages/ManageAccess./ManageAccess';
 import MergeAsset from '../pages/MergeAsset/MergeAsset';
 import CopyAsset from '../pages/CopyAsset/CopyAsset';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import SlideUp from '../../../../../SlideUp';
+import SlideUp from '../../../../../universalComponents/SlideUp';
 import useModalHelpers from '../useModalHelpers';
 
 const Rename = ({useModalHelpers}) => {

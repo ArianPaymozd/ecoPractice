@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Image, View } from 'react-native';
 import { Svg } from 'react-native-svg';
-import Letter from './ecosphere/animations/LetterAnimaton';
+import Letter from '../ecosphere/animations/LetterAnimaton';
 
 const ImageLoader = ({ img, style = { borderWidth: 0 } }) => {
   const [loaded, setLoaded] = useState(false);

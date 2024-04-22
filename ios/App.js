@@ -2,13 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { Keyboard, StyleSheet, Text, TouchableWithoutFeedback, View, TextInput } from 'react-native';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import * as Font from 'expo-font';
-import JoinOrg from './JoinOrg';
+import JoinOrg from './universalComponents/JoinOrg';
 import { ContextProvider } from './Context';
 import RenderApp from './RenderApp';
-import BufferScreen from './BufferScreen';
-import PopupMessage from './PopupMessage';
-import Syncing from './Syncing';
-import OfflineMessage from './OfflineMessage';
+import BufferScreen from './universalComponents/BufferScreen';
+import PopupMessage from './universalComponents/PopupMessage';
+import Syncing from './universalComponents/Syncing';
+import OfflineMessage from './universalComponents/OfflineMessage';
 
 Text.defaultProps = Text.defaultProps || {};
 Text.defaultProps.allowFontScaling = false;

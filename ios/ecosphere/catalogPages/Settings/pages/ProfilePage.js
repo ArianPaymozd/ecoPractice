@@ -11,7 +11,7 @@ import EcoUPCamera from '../../../assets/icons/EcoUPCamera.svg';
 import EcoBack from '../../../assets/icons/EcoBack.svg';
 import EcoError from '../../../assets/icons/EcoError.svg';
 
-import SlideUp from '../../../../SlideUp';
+import SlideUp from '../../../../universalComponents/SlideUp';
 
 const ProfilePage = ({useSettingsHelpers}) => {
 

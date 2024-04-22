@@ -1,7 +1,7 @@
 import { View, Text, TouchableOpacity } from 'react-native';
-import { useUniversalState } from './Context';
-import { gridArea } from './layoutHelpers';
-import { joinOrg } from './ecosphere/helpers/fetchHelpers';
+import { useUniversalState } from '../Context';
+import { gridArea } from '../layoutHelpers';
+import { joinOrg } from '../ecosphere/helpers/fetchHelpers';
 
 const JoinOrg = () => {
   const {

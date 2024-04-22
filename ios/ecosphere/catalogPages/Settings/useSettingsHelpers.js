@@ -39,9 +39,9 @@ import EcoError from '../../assets/icons/EcoError.svg';
 import EcoWarning from '../../assets/icons/EcoWarning.svg';
 import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 
-import Picker from '../../../Picker';
+import Picker from '../../../universalComponents/Picker';
 import Config from '../../../Config';
-import SlideUp from '../../../SlideUp';
+import SlideUp from '../../../universalComponents/SlideUp';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 

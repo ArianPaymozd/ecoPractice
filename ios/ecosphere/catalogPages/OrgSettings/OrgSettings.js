@@ -14,7 +14,7 @@ import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useUniversalState } from '../../../Context';
 
-import Picker from '../../../Picker';
+import Picker from '../../../universalComponents/Picker';
 import OrgModal from './popups/OrgModal/OrgModal';
 import useOrgSettingshelpers from './useOrgSettingsHelpers';
 import Dashboard from './pages/Dashboard';

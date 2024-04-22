@@ -1,8 +1,8 @@
 import { ScrollView, Text, TouchableOpacity, View, StyleSheet, Pressable } from 'react-native';
-import { useUniversalState } from './Context';
+import { useUniversalState } from '../Context';
 
-import EcoBackArrow from './assets/EcoBackArrow.svg';
-import EcoBlueCheck from './assets/EcoBlueCheck.svg';
+import EcoBackArrow from '../assets/EcoBackArrow.svg';
+import EcoBlueCheck from '../assets/EcoBlueCheck.svg';
 import { useEffect, useState } from 'react';
 import SlideUp from './SlideUp';
 

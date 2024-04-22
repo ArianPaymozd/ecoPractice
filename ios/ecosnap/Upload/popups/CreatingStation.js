@@ -10,7 +10,7 @@ import { useUniversalState } from '../../../Context';
 import { gridArea } from '../../../layoutHelpers';
 
 import EcoBackArrow from '../../assets/icons/EcoBackArrow.svg';
-import SlideUp from '../../../SlideUp';
+import SlideUp from '../../../universalComponents/SlideUp';
   
 
 const CreatingStation = ({useUploadHelpers}) => {

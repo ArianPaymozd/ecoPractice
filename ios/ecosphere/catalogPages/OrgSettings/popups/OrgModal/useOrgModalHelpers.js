@@ -29,7 +29,7 @@ import EcoKick from '../../../../assets/icons/EcoKick.svg';
 import EcoBlueCheck from '../../../../../assets/EcoBlueCheck.svg';
 import Config from '../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import SlideUp from '../../../../../SlideUp';
+import SlideUp from '../../../../../universalComponents/SlideUp';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
@@ -623,7 +623,7 @@ const useOrgModalHelpers = (toggler) => {
 
 
 
-    
+
     styles,
     passedStyles,
   }

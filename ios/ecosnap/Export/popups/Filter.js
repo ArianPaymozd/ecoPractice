@@ -6,7 +6,7 @@ import CalendarPicker from 'react-native-calendar-picker';
 import EcoBackArrow from '../../assets/icons/EcoBackArrow.svg';
 import EcoDownArrow from '../../assets/icons/EcoDownArrow.svg';
 
-import SlideUp from '../../../SlideUp';
+import SlideUp from '../../../universalComponents/SlideUp';
 
 const Filter = ({useExportHelpers}) => {
   const { setShowMainNav } = useGlobalState();

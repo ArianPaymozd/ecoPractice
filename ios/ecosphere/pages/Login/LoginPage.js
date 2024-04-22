@@ -8,7 +8,7 @@ import { gridArea } from '../../../layoutHelpers';
 import PasswordReset from './popups/PasswordReset';
 import TransferRequest from './popups/TransferRequest/TransferRequest';
 import AccountDisabled from './popups/AccountDisabled';
-import BufferScreen from '../../../BufferScreen';
+import BufferScreen from '../../../universalComponents/BufferScreen';
 
 import LogoAnimation from '../../animations/LogoAnimation';
 

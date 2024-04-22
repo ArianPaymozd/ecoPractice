@@ -6,13 +6,13 @@ import {
   deleteProject,
   deleteStation,
   getProjects,
-} from './ecosphere/helpers/fetchHelpers';
-import Config from './Config';
-import { useUniversalState } from './Context';
+} from '../ecosphere/helpers/fetchHelpers';
+import Config from '../Config';
+import { useUniversalState } from '../Context';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { gridArea } from './layoutHelpers';
+import { gridArea } from '../layoutHelpers';
 import { useState } from 'react';
-import EcoLoading from './assets/EcoLoading.svg';
+import EcoLoading from '../assets/EcoLoading.svg';
 import Animated, {
   cancelAnimation,
   useAnimatedStyle,

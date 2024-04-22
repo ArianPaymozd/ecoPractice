@@ -24,7 +24,7 @@ import EcoBlueCheck from '../../../assets/EcoBlueCheck.svg';
 import OrgAppItem from './components/OrgAppItem/OrgAppItem';
 import Fuse from 'fuse.js';
 import { checkOrg, updateLastOrg } from '../../helpers/fetchHelpers';
-import Picker from '../../../Picker';
+import Picker from '../../../universalComponents/Picker';
 import Config from '../../../Config';
 import EcoClearAll from '../../../assets/EcoClearAll.svg';
 import OrgModal from './popups/OrgModal/OrgModal';

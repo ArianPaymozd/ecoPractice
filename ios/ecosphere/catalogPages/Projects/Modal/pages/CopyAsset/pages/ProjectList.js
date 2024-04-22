@@ -5,7 +5,7 @@ import EcoSnapDropDownArrow from '../../../../../../../ecosnap/assets/icons/EcoS
 import { useGlobalState } from '../../../../../../Context';
 import { useEffect, useState } from 'react';
 import Project from '../../../../../../components/Project';
-import Picker from '../../../../../../../Picker';
+import Picker from '../../../../../../../universalComponents/Picker';
 import Config from '../../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg, getProjects } from '../../../../../../helpers/fetchHelpers';

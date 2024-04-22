@@ -9,10 +9,10 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
-import { useUniversalState } from './Context';
+import { useUniversalState } from '../Context';
 import { useState } from 'react';
-import EcoLoading from './assets/EcoLoading.svg';
-import EcoDownRefresh from './assets/EcoDownRefresh.svg';
+import EcoLoading from '../assets/EcoLoading.svg';
+import EcoDownRefresh from '../assets/EcoDownRefresh.svg';
 
 const RefreshContainer = ({ children, onRefresh }) => {
   const { deviceHeight, deviceWidth } = useUniversalState();

@@ -12,7 +12,7 @@ import Fuse from 'fuse.js';
 import Config from '../../../../../../Config';
 import { getProjects } from '../../../../../helpers/fetchHelpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import SlideUp from '../../../../../../SlideUp';
+import SlideUp from '../../../../../../universalComponents/SlideUp';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 

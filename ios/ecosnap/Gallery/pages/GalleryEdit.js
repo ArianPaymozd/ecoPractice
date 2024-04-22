@@ -19,8 +19,8 @@ import EcoSnapBluePencil from '../../assets/icons/EcoSnapBluePencil.svg';
 import EcoEmptyCloud from '../../assets/icons/EcoEmptyCloud.svg';
 import EcoSnapDropDownArrow from '../../assets/icons/EcoSnapDropDownArrow.svg';
 
-import Picker from '../../../Picker';
-import ImageLoader from '../../../ImageLoader';
+import Picker from '../../../universalComponents/Picker';
+import ImageLoader from '../../../universalComponents/ImageLoader';
 import Canceling from '../popups/Canceling';
 
 const GalleryEdit = ({useGalleryHelpers}) => {

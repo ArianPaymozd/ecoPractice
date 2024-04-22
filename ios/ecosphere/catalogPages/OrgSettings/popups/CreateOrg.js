@@ -9,7 +9,7 @@ import { gridArea } from '../../../../layoutHelpers';
 import { useUniversalState } from '../../../../Context';
 
 import EcoBack from '../../../assets/icons/EcoBack.svg';
-import SlideUp from '../../../../SlideUp';
+import SlideUp from '../../../../universalComponents/SlideUp';
 import { useGlobalState } from '../../../Context';
 
 const CreateOrg = ({useOrgSettingshelpers}) => {

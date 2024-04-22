@@ -20,8 +20,8 @@ import EcoExportDelete from '../assets/icons/EcoExportDelete.svg';
 
 import Pdf from 'react-native-pdf';
 import { LinearGradient } from 'expo-linear-gradient';
-import ImageLoader from '../../ImageLoader';
-import SlideUp from '../../SlideUp';
+import ImageLoader from '../../universalComponents/ImageLoader';
+import SlideUp from '../../universalComponents/SlideUp';
 
 const useExportHelpers = () => {
 

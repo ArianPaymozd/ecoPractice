@@ -11,7 +11,7 @@ import EcoEyeOpen from '../../../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../../../assets/icons/EcoEyeClosed.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
 
-import SlideUp from '../../../../SlideUp';
+import SlideUp from '../../../../universalComponents/SlideUp';
 
 const PasswordPage = ({useSettingsHelpers}) => {
 

@@ -9,7 +9,7 @@ import { useUniversalState } from '../../../../Context';
 
 import EcoCloseX from '../../../assets/icons/EcoCloseX.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
-import SlideUp from '../../../../SlideUp';
+import SlideUp from '../../../../universalComponents/SlideUp';
 
 const CreateFolder = ({useCreatePageHelpers}) => {
 

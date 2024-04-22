@@ -5,7 +5,7 @@ import {
   View,
 } from 'react-native';
 
-import Picker from '../../../../Picker';
+import Picker from '../../../../universalComponents/Picker';
 
 import { gridArea } from '../../../../layoutHelpers';
 

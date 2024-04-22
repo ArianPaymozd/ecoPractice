@@ -13,7 +13,7 @@ import EcoWarn from '../assets/icons/EcoWarn.svg';
 import EcoUndo from '../assets/icons/EcoUndo.svg';
 import EcoSnapEmptyPic from '../assets/icons/EcoSnapEmptyPic.svg';
 import { Input } from '@rneui/base';
-import SlideUp from '../../SlideUp';
+import SlideUp from '../../universalComponents/SlideUp';
 import UnplacedList from './popups/UnplacedList';
 import Deselecting from './popups/Deselecting';
 
