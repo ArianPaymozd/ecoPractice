@@ -1,0 +1,145 @@
+import { Text, TextInput, View, TouchableOpacity } from 'react-native';
+
+import { useGlobalState } from '../../Context';
+import { useUniversalState } from '../../../Context';
+
+import { gridArea } from '../../../layoutHelpers';
+
+import PasswordReset from '../../components/PasswordReset';
+import TransferRequest from '../../components/TransferRequest';
+import AccountDisabled from './AccountDisabled';
+import BufferScreen from '../../../BufferScreen';
+
+import LogoAnimation from '../../animations/LogoAnimation';
+
+import EcoEyeOpen from '../../assets/icons/EcoEyeOpen.svg';
+import EcoEyeClosed from '../../assets/icons/EcoEyeClosed.svg';
+import EcoWarning from '../../assets/icons/EcoWarning.svg';
+import Offline from './OfflinePage';
+import useLoginHelpers from './useLoginHelpers';
+
+const LoginPage = () => {
+  const { 
+    accountDisabled, 
+    setAccountDisabled 
+  } = useGlobalState();
+  const {
+    userEmail,
+    isConnected,
+  } = useUniversalState();
+
+  const helpers = useLoginHelpers();
+
+  const {
+    password, setPassword,
+    showError,
+    errorMessage,
+    resetingPassword, setResetingPassword,
+    hidePass, setHidePass,
+
+
+
+
+    lowercaseEmail,
+
+
+
+    
+    handleLogin,
+
+
+
+    styles
+  } = helpers;
+
+  return (
+    <>
+      {isConnected &&
+        <View style={{ flex: 1 }}>
+          <View style={{ ...gridArea(844, 9, [64, 2, 93, 7]) }}>
+            <LogoAnimation />
+          </View>
+          <View style={{ ...gridArea(844, 9, [209, 1, 239, 8]) }}>
+            <Text style={{ ...styles.welcomeText }}>Welcome back!</Text>
+          </View>
+          <View
+            style={{
+              ...gridArea(844, 9, [293, 1, 326, 8]),
+              ...styles.inputBorder,
+              borderBottomWidth: showError ? 2 : 1.5,
+              borderBottomColor: showError ? '#CF6679' : '#717171',
+            }}
+          >
+            <TextInput
+              onChangeText={lowercaseEmail}
+              placeholder='Email Address'
+              value={userEmail}
+              style={{ ...styles.inputText, flex: 1 }}
+              placeholderTextColor={styles.placeInputText.color}
+              placeholderStyle={styles.placeInputText.fontFamily}
+            />
+          </View>
+          <View
+            style={{
+              ...gridArea(844, 9, [366, 1, 399, 8]),
+              ...styles.inputBorder,
+              borderBottomWidth: showError ? 2 : 1.5,
+              borderBottomColor: showError ? '#CF6679' : '#717171',
+              justifyContent: 'space-between',
+            }}
+          >
+            <TextInput
+              onChangeText={setPassword}
+              placeholder='Password'
+              secureTextEntry={hidePass}
+              value={password}
+              style={{ ...styles.inputText, flex: 1 }}
+              placeholderTextColor={styles.placeInputText.color}
+              placeholderStyle={styles.placeInputText.fontFamily}
+            />
+            <TouchableOpacity onPress={() => setHidePass((prev) => !prev)}>
+              {hidePass &&
+                <EcoEyeClosed />
+              }
+              {!hidePass && 
+                <EcoEyeOpen />
+              }
+            </TouchableOpacity>
+          </View>
+          <View style={{ ...gridArea(844, 9, [411, 1, 429, 8]) }}>
+            {showError &&
+              <View style={{ flexDirection: 'row' }}>
+                <EcoWarning />
+                <Text style={{ ...styles.errorText }}>{errorMessage}</Text>
+              </View>
+            }
+          </View>
+          <View style={{ ...gridArea(844, 9, [608, 1, 666, 8]) }}>
+            <TouchableOpacity onPress={() => handleLogin()} style={styles.logInBtn}>
+              <Text style={styles.logInText}>Log In</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={{ ...gridArea(844, 9, [690, 1, 710, 8]), flexDirection: 'row', justifyContent: 'center' }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
+              <Text style={styles.resetPassPrompt}>Having trouble logging in? </Text>
+              <TouchableOpacity onPress={() => setResetingPassword(true)}>
+                <Text style={styles.resetPassBtn}>Reset Password</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+          <PasswordReset visible={resetingPassword} setVisible={setResetingPassword} />
+          <TransferRequest />
+          <AccountDisabled 
+            useLoginHelpers={helpers}
+          />
+          <BufferScreen />
+        </View>
+      }
+      {!isConnected && 
+        <Offline />
+      }
+    </>
+  );
+};
+
+export default LoginPage;

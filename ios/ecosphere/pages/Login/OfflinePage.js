@@ -1,8 +1,14 @@
 import { Text, View } from 'react-native';
-import { useUniversalState } from '../../Context';
+import { useUniversalState } from '../../../Context';
 
 const Offline = () => {
-  const { deviceHeight, deviceWidth, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
+  const { 
+    deviceHeight, 
+    deviceWidth, 
+    getResponsiveWidth, 
+    getResponsiveHeight 
+  } = useUniversalState();
+  
   return (
     <View
       style={{

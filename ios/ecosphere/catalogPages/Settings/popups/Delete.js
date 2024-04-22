@@ -1,0 +1,111 @@
+import {
+  Text,
+  TextInput,
+  View,
+  TouchableOpacity,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
+import { gridArea } from '../../../../layoutHelpers';
+
+import EcoEyeOpen from '../../../assets/icons/EcoEyeOpen.svg';
+import EcoEyeClosed from '../../../assets/icons/EcoEyeClosed.svg';
+import EcoWarning from '../../../assets/icons/EcoWarning.svg';
+
+
+const Delete = ({useSettingsHelpers}) => {
+
+
+  const {
+    setSelectedSetting,
+    password, setPassword,
+    deleteError, 
+    deleteErrorMessage, 
+    hideConfirmPass, setHideConfirmPass,
+
+
+
+    popupButtonDimentions,
+
+
+
+    handleDeleteUser,
+
+
+
+    styles,
+  } = useSettingsHelpers;
+
+  return (
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      style={{ ...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 2, alignItems: 'center', justifyContent: 'center' }}
+    >
+      <View style={{ ...styles.popup, paddingHorizontal: 16, paddingVertical: 24 }}>
+        <Text style={{ ...styles.popupHeader, fontFamily: 'Poppins-Bold' }}>DELETE ACCOUNT?</Text>
+        <View style={{ ...styles.redPopup, marginTop: 20 }}>
+          <Text style={{ ...styles.normalText, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>
+            Are you sure you want to delete your account?{'\n\n'}This action is irreversible and will permanently
+            remove your account.{'\n\n'}Once deleted, you will no longer be able to access your account or its
+            contents.
+          </Text>
+        </View>
+        <Text style={{ ...styles.inputQuestion, marginTop: 60 }}>Password *</Text>
+        <View style={{ marginTop: 20, ...styles.inputLine }}>
+          <TextInput
+            placeholder='Enter Password'
+            secureTextEntry={hideConfirmPass}
+            style={{ ...styles.inputText, flex: 1 }}
+            placeholderTextColor={styles.placeInputText.color}
+            placeholderStyle={{ ...styles.placeInputText.fontFamily }}
+            onChangeText={setPassword}
+          />
+          <TouchableOpacity onPress={() => setHideConfirmPass((prev) => !prev)}>
+            {hideConfirmPass &&
+              <EcoEyeClosed />
+            }
+            {!hideConfirmPass && 
+              <EcoEyeOpen />
+            }
+          </TouchableOpacity>
+        </View>
+        <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+          {deleteError &&
+            <>
+              <EcoWarning />
+              <Text style={{ ...styles.errorText, marginLeft: 8 }}>{deleteErrorMessage}</Text>
+            </>
+          }
+        </View>
+        <View style={{ marginTop: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+          <TouchableOpacity
+            style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions }}
+            onPress={() => {
+              setSelectedSetting('');
+              setPassword('');
+            }}
+          >
+            <Text style={{ ...styles.popupButtonText }}>Cancel</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            disabled={!password.length}
+            style={{
+              ...styles.popupButton,
+              ...popupButtonDimentions,
+              backgroundColor: password.length ? '#CF6679' : '#3f3f3f',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            onPress={() => handleDeleteUser()}
+          >
+            <Text style={{ ...styles.popupButtonText, color: password.length ? '#F1F1F1' : '#727272' }}>
+              Delete Account
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </KeyboardAvoidingView>
+        );
+};
+
+export default Delete;

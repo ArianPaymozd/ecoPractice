@@ -1,19 +1,19 @@
 import { Pressable, ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { gridArea } from '../../layoutHelpers';
-import { useUniversalState } from '../../Context';
-import EcoRow from '../assets/icons/EcoRow.svg';
-import EcoGrid from '../assets/icons/EcoGrid.svg';
-import EcoSearch from '../assets/icons/EcoSearch.svg';
-import EcoBack from '../assets/icons/EcoBack.svg';
-import EcoSnapDropDownArrow from '../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
-import { useGlobalState } from '../Context';
+import { gridArea } from '../../../../../layoutHelpers';
+import { useUniversalState } from '../../../../../Context';
+import EcoRow from '../../../../assets/icons/EcoRow.svg';
+import EcoGrid from '../../../../assets/icons/EcoGrid.svg';
+import EcoSearch from '../../../../assets/icons/EcoSearch.svg';
+import EcoBack from '../../../../assets/icons/EcoBack.svg';
+import EcoSnapDropDownArrow from '../../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
+import { useGlobalState } from '../../../../Context';
 import { useEffect, useState } from 'react';
-import Project from './Project';
-import Picker from '../../Picker';
-import SubProject from './SubProject';
-import Config from '../../Config';
+import Project from '../../../../components/Project';
+import Picker from '../../../../../Picker';
+import SubProject from '../../../../components/SubProject';
+import Config from '../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { checkOrg, getProjects } from '../helpers/fetchHelpers';
+import { checkOrg, getProjects } from '../../../../helpers/fetchHelpers';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const MergeAsset = ({ toggler }) => {

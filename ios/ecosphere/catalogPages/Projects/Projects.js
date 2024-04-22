@@ -5,8 +5,7 @@ import { useEffect, useState } from 'react';
 import Fuse from 'fuse.js';
 import Project from '../../components/Project';
 import SubProject from '../../components/SubProject';
-import Modal from '../../components/Modal';
-import AppPageItem from '../../components/AppPageItem';
+import Modal from './Modal/Modal';
 import { useUniversalState } from '../../../Context';
 
 import EcoRow from '../../assets/icons/EcoRow.svg';
@@ -108,7 +107,7 @@ const Projects = () => {
   return (
     <>
       <View style={{ ...styles.page, height: deviceHeight, width: deviceWidth, position: 'relative' }}>
-        <Modal app={selectedApp.length ? selectedApp : 'ecosphere'} />
+        <Modal />
         <ProjectPage useProjectHelpers={helpers} />
         {projectID.length > 0 && selectedApp.length === 0 &&
           <AppPage useProjectHelpers={helpers} />

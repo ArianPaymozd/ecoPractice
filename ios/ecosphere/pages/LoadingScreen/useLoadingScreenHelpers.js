@@ -1,17 +1,19 @@
-import { gridArea } from '../../layoutHelpers';
 import * as Linking from 'expo-linking';
 
-import { View } from 'react-native';
-
-import { useGlobalState } from '../Context';
-import EAAnimation from '../animations/EAAnimation';
-import { checkOrg, checkToken } from '../helpers/fetchHelpers';
+import { useGlobalState } from '../../Context';
+import { checkOrg, checkToken } from '../../helpers/fetchHelpers';
 import { useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useUniversalState } from '../../Context';
+import { useUniversalState } from '../../../Context';
 
-const LoadingScreen = (props) => {
-  const { setPageState, setHasRequest } = useGlobalState();
+
+const useLoadingScreenHelpers = () => {
+
+  // CONTEXT VALUES
+  const { 
+    setPageState, 
+    setHasRequest 
+  } = useGlobalState();
   const {
     orgCode,
     setOrgCode,
@@ -29,12 +31,53 @@ const LoadingScreen = (props) => {
     isConnected,
     orgs,
   } = useUniversalState();
+      
+      
+      
+      
+  // STATE VALUES
 
+      
+  
+      
+      
+  // REFS
+      
+      
+      
+      
+  // CONSTANTS
+      
+      
+      
+      
+      
+  // ANIMATIONs
+      
+      
+      
+      
+      
+  // useEffects
+  useEffect(() => {
+    handleOffline();
+  }, [isConnected]);
+      
+      
+      
+      
+  // FUNCTIONS
   const getToken = async () => {
     const tokenString = await AsyncStorage.getItem('token');
     const userToken = JSON.parse(tokenString);
     return userToken;
   };
+        
+      
+      
+      
+      
+  // HANDLERS
   const handleLoad = async () => {
     AsyncStorage.getAllKeys((err, keys) => {
       AsyncStorage.multiGet(keys, (error, stores) => {
@@ -113,18 +156,10 @@ const LoadingScreen = (props) => {
       }, 3100);
     }
   };
-
-  useEffect(() => {
-    handleOffline();
-  }, [isConnected]);
-
-  return (
-    <View style={{ flex: 1 }}>
-      <View style={{ ...gridArea(844, 9, [300, 2, 544, 8]) }}>
-        <EAAnimation />
-      </View>
-    </View>
-  );
-};
-
-export default LoadingScreen;
+      
+      
+    return {
+    }
+  }
+      
+  export default useLoadingScreenHelpers;

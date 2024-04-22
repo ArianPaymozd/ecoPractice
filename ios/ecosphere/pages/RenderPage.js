@@ -1,8 +1,8 @@
 import React from 'react';
 import { useGlobalState } from '../Context';
-import Catalog from './Catalog';
-import LoadingScreen from './LoadingScreen';
-import LoginPage from './LoginPage';
+import Catalog from './Catalog/Catalog';
+import LoadingScreen from './LoadingScreen/LoadingScreen';
+import LoginPage from './Login/LoginPage';
 
 const RenderPage = (props) => {
   const { pageState } = useGlobalState();
