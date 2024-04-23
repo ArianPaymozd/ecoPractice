@@ -84,8 +84,8 @@ const SupportPage = ({useSettingsHelpers}) => {
       padding={true}
       offset={-200}
     >
-      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
-        <View style={{ width: 29 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(32) }}>
+        <View style={{ width: getResponsiveWidth(29) }}>
           <TouchableOpacity
             onPress={() => {
               setSelectedSetting('');
@@ -109,7 +109,7 @@ const SupportPage = ({useSettingsHelpers}) => {
       </View>
       <View
         style={{
-          marginTop: 12,
+          marginTop: getResponsiveHeight(12),
           ...styles.supportInputLine,
           borderColor: supportError ? '#CF6679' : 'rgba(204,204,204,0.5)',
           backgroundColor: '#2a2a2a',
@@ -124,10 +124,10 @@ const SupportPage = ({useSettingsHelpers}) => {
           placeholderStyle={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14) }}
         />
       </View>
-      <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+      <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>
         {supportError &&
           <>
-            <Text style={{ ...styles.errorText, marginLeft: 8 }}>Please enter a subject.</Text>
+            <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8) }}>Please enter a subject.</Text>
           </>
         }
       </View>
@@ -140,7 +140,7 @@ const SupportPage = ({useSettingsHelpers}) => {
           setShowAppDropdown(true);
         }}
         style={{
-          marginTop: 12,
+          marginTop: getResponsiveHeight(12),
           ...styles.supportInputLine,
           backgroundColor: '#2a2a2a',
           borderColor: appSelectionError ? '#CF6679' : 'rgba(204,204,204,0.5)',
@@ -156,10 +156,10 @@ const SupportPage = ({useSettingsHelpers}) => {
         </Text>
         <EcoSnapDropDownArrow />
       </TouchableOpacity>
-      <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+      <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>
         {appSelectionError &&
           <>
-            <Text style={{ ...styles.errorText, marginLeft: 8 }}>Please select an app</Text>
+            <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8) }}>Please select an app</Text>
           </>
         }
       </View>
@@ -174,7 +174,7 @@ const SupportPage = ({useSettingsHelpers}) => {
               setShowCategoryDropdown(true);
             }}
             style={{
-              marginTop: 12,
+              marginTop: getResponsiveHeight(12),
               backgroundColor: '#2a2a2a',
               ...styles.supportInputLine,
               borderColor: categoryError ? '#CF6679' : 'rgba(204,204,204,0.5)',
@@ -190,11 +190,11 @@ const SupportPage = ({useSettingsHelpers}) => {
             </Text>
             <EcoSnapDropDownArrow />
           </TouchableOpacity>
-          <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+          <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>
             {categoryError &&
               <>
                 <EcoWarning />
-                <Text style={{ ...styles.errorText, marginLeft: 8 }}>Please select a category</Text>
+                <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8) }}>Please select a category</Text>
               </>
             }
           </View>
@@ -205,7 +205,7 @@ const SupportPage = ({useSettingsHelpers}) => {
       </View>
       <View
         style={{
-          marginTop: 12,
+          marginTop: getResponsiveHeight(12),
           ...styles.supportInputLine,
           borderColor: messageError ? '#CF6679' : 'rgba(204,204,204,0.5)',
           backgroundColor: '#2a2a2a',
@@ -230,11 +230,11 @@ const SupportPage = ({useSettingsHelpers}) => {
           placeholderStyle={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14) }}
         />
       </View>
-      <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+      <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>
         {messageError &&
           <>
             <EcoWarning />
-            <Text style={{ ...styles.errorText, marginLeft: 8 }}>Please enter a message</Text>
+            <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8) }}>Please enter a message</Text>
           </>
         }
       </View>

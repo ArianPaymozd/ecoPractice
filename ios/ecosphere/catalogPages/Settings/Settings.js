@@ -98,10 +98,10 @@ const Settings = () => {
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
+                    <View style={{ height: getResponsiveHeight(20), width: getResponsiveWidth(28), justifyContent: 'center', flexDirection: 'row' }}>
                       <EcoUPSwitchOrganization />
                     </View>
-                    <Text style={{ ...styles.sectionText, marginLeft: 16 }}>Switch Organization</Text>
+                    <Text style={{ ...styles.sectionText, marginLeft: getResponsiveWidth(16) }}>Switch Organization</Text>
                   </View>
                   <View style={{ justifyContent: 'flex-end' }}>
                     <EcoUPArrow />
@@ -119,10 +119,10 @@ const Settings = () => {
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
+                    <View style={{ height: getResponsiveHeight(20), width: getResponsiveWidth(28), justifyContent: 'center', flexDirection: 'row' }}>
                       <EcoUPOrgLogo />
                     </View>
-                    <Text style={{ ...styles.sectionText, marginLeft: 16 }}>Organization Logo</Text>
+                    <Text style={{ ...styles.sectionText, marginLeft: getResponsiveWidth(16) }}>Organization Logo</Text>
                   </View>
                   <View style={{ justifyContent: 'flex-end' }}>
                     <EcoUPArrow />
@@ -143,10 +143,10 @@ const Settings = () => {
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
+                    <View style={{ height: getResponsiveHeight(20), width: getResponsiveWidth(28), justifyContent: 'center', flexDirection: 'row' }}>
                       <EcoUPChangePass />
                     </View>
-                    <Text style={{ ...styles.sectionText, marginLeft: 16 }}>Change Password</Text>
+                    <Text style={{ ...styles.sectionText, marginLeft: getResponsiveWidth(16) }}>Change Password</Text>
                   </View>
                   <View style={{ justifyContent: 'flex-end' }}>
                     <EcoUPArrow />
@@ -164,10 +164,10 @@ const Settings = () => {
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
+                    <View style={{ height: getResponsiveHeight(20), width: getResponsiveWidth(28), justifyContent: 'center', flexDirection: 'row' }}>
                       <EcoUPDisable />
                     </View>
-                    <Text style={{ ...styles.sectionText, marginLeft: 16 }}>Disable Account</Text>
+                    <Text style={{ ...styles.sectionText, marginLeft: getResponsiveWidth(16) }}>Disable Account</Text>
                   </View>
                   <View style={{ justifyContent: 'flex-end' }}>
                     <EcoUPArrow />
@@ -185,10 +185,10 @@ const Settings = () => {
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
+                    <View style={{ height: getResponsiveHeight(20), width: getResponsiveWidth(28), justifyContent: 'center', flexDirection: 'row' }}>
                       <EcoUPDelete />
                     </View>
-                    <Text style={{ ...styles.redText, marginLeft: 16 }}>Delete Account</Text>
+                    <Text style={{ ...styles.redText, marginLeft: getResponsiveWidth(16) }}>Delete Account</Text>
                   </View>
                   <View style={{ justifyContent: 'flex-end' }}>
                     <EcoUPArrow />
@@ -212,10 +212,10 @@ const Settings = () => {
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
+                    <View style={{ height: getResponsiveHeight(20), width: getResponsiveWidth(28), justifyContent: 'center', flexDirection: 'row' }}>
                       <EcoSupport />
                     </View>
-                    <Text style={{ ...styles.sectionText, marginLeft: 16 }}>Support/Help Desk</Text>
+                    <Text style={{ ...styles.sectionText, marginLeft: getResponsiveWidth(16) }}>Support/Help Desk</Text>
                   </View>
                   <View style={{ justifyContent: 'flex-end' }}>
                     <EcoUPArrow />
@@ -237,10 +237,10 @@ const Settings = () => {
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
+                    <View style={{ height: getResponsiveHeight(20), width: getResponsiveWidth(28), justifyContent: 'center', flexDirection: 'row' }}>
                       <EcoUPDocs />
                     </View>
-                    <Text style={{ ...styles.sectionText, marginLeft: 16 }}>ecoSphere Guide</Text>
+                    <Text style={{ ...styles.sectionText, marginLeft: getResponsiveWidth(16) }}>ecoSphere Guide</Text>
                   </View>
                   <View style={{ justifyContent: 'flex-end' }}>
                     <EcoUPArrow />
@@ -258,10 +258,10 @@ const Settings = () => {
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
+                    <View style={{ height: getResponsiveHeight(20), width: getResponsiveWidth(28), justifyContent: 'center', flexDirection: 'row' }}>
                       <EcoUPDocs />
                     </View>
-                    <Text style={{ ...styles.sectionText, marginLeft: 16 }}>ecoSnap Guide</Text>
+                    <Text style={{ ...styles.sectionText, marginLeft: getResponsiveWidth(16) }}>ecoSnap Guide</Text>
                   </View>
                   <View style={{ justifyContent: 'flex-end' }}>
                     <EcoUPArrow />
@@ -282,10 +282,10 @@ const Settings = () => {
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
+                    <View style={{ height: getResponsiveHeight(20), width: getResponsiveWidth(28), justifyContent: 'center', flexDirection: 'row' }}>
                       <EcoUPDocs />
                     </View>
-                    <Text style={{ ...styles.sectionText, marginLeft: 16 }}>Terms of Service</Text>
+                    <Text style={{ ...styles.sectionText, marginLeft: getResponsiveWidth(16) }}>Terms of Service</Text>
                   </View>
                   <View style={{ justifyContent: 'flex-end' }}>
                     <EcoUPArrow />
@@ -303,10 +303,10 @@ const Settings = () => {
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{ height: 20, width: 28, justifyContent: 'center', flexDirection: 'row' }}>
+                    <View style={{ height: getResponsiveHeight(20), width: getResponsiveWidth(28), justifyContent: 'center', flexDirection: 'row' }}>
                       <EcoUPDocs />
                     </View>
-                    <Text style={{ ...styles.sectionText, marginLeft: 16 }}>Privacy Policy</Text>
+                    <Text style={{ ...styles.sectionText, marginLeft: getResponsiveHeight(16) }}>Privacy Policy</Text>
                   </View>
                   <View style={{ justifyContent: 'flex-end' }}>
                     <EcoUPArrow />
@@ -331,7 +331,7 @@ const Settings = () => {
               height: deviceHeight,
               width: deviceWidth,
               backgroundColor: 'black',
-              paddingTop: 50,
+              paddingTop: getResponsiveHeight(50),
               position: 'absolute',
               top: 0,
               left: 0,

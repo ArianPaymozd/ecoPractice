@@ -15,6 +15,7 @@ const PrivacyPage = ({useSettingsHelpers}) => {
 
   const {
     getResponsiveHeight,
+    getResponsiveWidth
   } = useUniversalState();
 
   const {
@@ -32,10 +33,10 @@ const PrivacyPage = ({useSettingsHelpers}) => {
           flexDirection: 'row',
           alignItems: 'center',
           marginTop: getResponsiveHeight(56),
-          marginBottom: 26,
+          marginBottom: getResponsiveHeight(26),
         }}
       >
-        <View style={{ width: 29 }}>
+        <View style={{ width: getResponsiveWidth(29) }}>
           <TouchableOpacity
             onPress={() => {
               setSelectedSetting('');
@@ -48,7 +49,7 @@ const PrivacyPage = ({useSettingsHelpers}) => {
       </View>
       <ScrollView style={{ height: getResponsiveHeight(700) }}>
         <Pressable>
-          <Text style={{ ...styles.guideText, marginTop: 40, marginBottom: 20 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(40), marginBottom: getResponsiveHeight(20) }}>
             Effective as of February 2, 2023. EcoAnalytics Corp. (alternatively, “EcoAnalytics”, “we”, “us”, or
             “our”) respects your privacy and is committed to protecting it as set forth in this privacy policy
             (“Privacy Policy”). This Privacy Policy describes what personal information we collect about you,

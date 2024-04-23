@@ -15,6 +15,7 @@ const SphereGuide = ({useSettingsHelpers}) => {
 
   const {
     getResponsiveHeight,
+    getResponsiveWidth,
   } = useUniversalState();
 
   const {
@@ -30,10 +31,10 @@ const SphereGuide = ({useSettingsHelpers}) => {
           flexDirection: 'row',
           alignItems: 'center',
           marginTop: getResponsiveHeight(56),
-          marginBottom: 26,
+          marginBottom: getResponsiveHeight(26),
         }}
       >
-        <View style={{ width: 29 }}>
+        <View style={{ width: getResponsiveWidth(29) }}>
           <TouchableOpacity
             onPress={() => {
               setSelectedSetting('');
@@ -46,22 +47,22 @@ const SphereGuide = ({useSettingsHelpers}) => {
       </View>
       <ScrollView style={{ height: getResponsiveHeight(700) }}>
         <Pressable>
-          <Text style={{ ...styles.guideText, marginTop: 40, marginBottom: 12 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(40), marginBottom: getResponsiveHeight(12) }}>
             Welcome to ecoSphere, a project management tool for your organization! Let{'’'}s do a rundown of its
             features:{'\n'}
           </Text>
           <View style={{ borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)' }}></View>
 
           <Text
-            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline' }}
+            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: getResponsiveHeight(36), textDecorationLine: 'underline' }}
           >
             Starting Note: Navigation Bar Feature
           </Text>
 
-          <Text style={{ ...styles.guideText, marginTop: 28 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(28) }}>
             Present on every main page on ecoSphere is a navigation bar, allowing you to navigate freely through
             the app. The navigation bar offers 4 main pages to explore:{'\n\n'}
-            <Text style={{ paddingLeft: 40 }}>
+            <Text style={{ paddingLeft: getResponsiveWidth(40) }}>
               {'\u2022'} <Text style={{ fontFamily: 'Poppins-Medium', color: '#ededed' }}>Projects</Text>:
               Contains projects within your organization.{'\n'}
             </Text>
@@ -90,12 +91,12 @@ const SphereGuide = ({useSettingsHelpers}) => {
           <View style={{ borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)' }}></View>
 
           <Text
-            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline' }}
+            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: getResponsiveHeight(36), textDecorationLine: 'underline' }}
           >
             Projects Tab
           </Text>
 
-          <Text style={{ ...styles.guideText, marginTop: 28 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(28) }}>
             The Projects tab is your project management tool, holding all of your work. There are many layers to
             this tab, so let's go through them one by one.{'\n\n'}
             Starting off, the main projects page is dedicated to holding all of your projects. The features are as
@@ -126,7 +127,7 @@ const SphereGuide = ({useSettingsHelpers}) => {
           </Text>
 
           <Text style={{ ...styles.guideSubHeader, textDecorationLine: 'underline' }}>App Page</Text>
-          <Text style={{ ...styles.guideText, marginTop: 8 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(8) }}>
             Moving forward, clicking on a project will take you to an App page. Since each project holds all the
             content from every Eco app, that information is then separated/organized into its respective Eco app.
             Due to this, you{'’'}ll first be prompted to select the Eco app you want to access content (assets)
@@ -134,7 +135,7 @@ const SphereGuide = ({useSettingsHelpers}) => {
             <Text style={{ ...styles.guideSubHeader, textDecorationLine: 'underline' }}>Asset Page</Text>
           </Text>
 
-          <Text style={{ ...styles.guideText, marginTop: 8 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(8) }}>
             After selecting an Eco app, you{'’'}ll then be able to see the Assets page. So what are “assets”?
             Within ecoSphere, assets are contents from an Eco app that holds app-specific data in it. For example,
             ecoSnap, EcoAnalytics{'’'} photo-taking app, will have photo stations as its asset component which
@@ -155,12 +156,12 @@ const SphereGuide = ({useSettingsHelpers}) => {
           <View style={{ borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)' }}></View>
 
           <Text
-            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline' }}
+            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: getResponsiveHeight(36), textDecorationLine: 'underline' }}
           >
             Organization Tab
           </Text>
 
-          <Text style={{ ...styles.guideText, marginTop: 28 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(28) }}>
             The Organization tab is designated for managing your organizations and licenses for each Eco app. At
             the top of the Organization page is the option to switch between organizations you{'’'}re a part of by
             interacting with the dropdown menu under the “Organization” text header.{'\n\n'}
@@ -192,7 +193,7 @@ const SphereGuide = ({useSettingsHelpers}) => {
 
           <Text style={{ ...styles.guideSubHeader, textDecorationLine: 'underline' }}>Managing Licenses</Text>
 
-          <Text style={{ ...styles.guideText, marginTop: 8 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(8) }}>
             For owners and admins, pressing on an Eco app on the organizations page will allow you to manage the
             distribution of licenses to organization members.{'\n\n'}
             You{'’'}ll be able to view the total quantity of licenses owned per Eco app and how many are currently
@@ -210,12 +211,12 @@ const SphereGuide = ({useSettingsHelpers}) => {
           <View style={{ borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)' }}></View>
 
           <Text
-            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline' }}
+            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: getResponsiveHeight(36), textDecorationLine: 'underline' }}
           >
             Alerts Tab
           </Text>
 
-          <Text style={{ ...styles.guideText, marginTop: 28 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(28) }}>
             The Alerts tab is dedicated to holding all notification/alert related material. To start off, we{'’'}
             ve included the “Requests” section within the Alerts tab, with future section expansions in place.
             {'\n\n'}
@@ -237,12 +238,12 @@ const SphereGuide = ({useSettingsHelpers}) => {
           <View style={{ borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)' }}></View>
 
           <Text
-            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline' }}
+            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: getResponsiveHeight(36), textDecorationLine: 'underline' }}
           >
             Profile Tab
           </Text>
 
-          <Text style={{ ...styles.guideText, marginTop: 28 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(28) }}>
             The Profile tab contains the details of a personal profile as well as important app-related
             information. The features are as follows:{'\n\n'}
             {'\u2022'} <Text style={{ fontFamily: 'Poppins-Medium', color: '#ededed' }}>Edit Profile</Text>:

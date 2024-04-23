@@ -15,6 +15,7 @@ const TOSPage = ({useSettingsHelpers}) => {
 
   const {
     getResponsiveHeight,
+    getResponsiveWidth,
   } = useUniversalState();
 
   const {
@@ -32,10 +33,10 @@ const TOSPage = ({useSettingsHelpers}) => {
           flexDirection: 'row',
           alignItems: 'center',
           marginTop: getResponsiveHeight(56),
-          marginBottom: 26,
+          marginBottom: getResponsiveHeight(26),
         }}
       >
-        <View style={{ width: 29 }}>
+        <View style={{ width: getResponsiveWidth(29) }}>
           <TouchableOpacity
             onPress={() => {
               setSelectedSetting('');
@@ -48,7 +49,7 @@ const TOSPage = ({useSettingsHelpers}) => {
       </View>
       <ScrollView style={{ height: getResponsiveHeight(700) }}>
         <Pressable>
-          <Text style={{ ...styles.guideText, marginTop: 40 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(40) }}>
             This Master Services Agreement (this “Agreement”) applies to your use of the Services. If you have an
             active, duly executed contract that covers the Services defined below (“Existing Contract”) and
             disclaims the applicability of this Agreement, the Existing Contract will govern your use of the

@@ -18,7 +18,9 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
     deviceWidth, 
     projects, 
     userEmail,
-    projectID 
+    projectID,
+    getResponsiveWidth,
+    getResponsiveHeight,
   } = useUniversalState();
 
   return (
@@ -42,7 +44,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
               }}
             >
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                <Text style={{ ...styles.appName }}>{appName}</Text>
+                <Text style={{ ...styles.appName, fontSize: getResponsiveHeight(16) }}>{appName}</Text>
                 <TouchableOpacity
                   onPress={() => {
                     setPopulateCreatePage(true);
@@ -63,7 +65,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                 </TouchableOpacity>
               </View>
               <View
-                style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 38 }}
+                style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: getResponsiveHeight(38) }}
               >
                 <Text>
                   Assets:{' '}
@@ -89,7 +91,6 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
 const styles = StyleSheet.create({
   appName: {
     color: '#1e1e1e',
-    fontSize: 16,
     fontFamily: 'Poppins-SemiBold',
   },
   addAssetButton: {

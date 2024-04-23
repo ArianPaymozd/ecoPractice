@@ -7,7 +7,7 @@ import EcoMore from '../assets/icons/EcoMore.svg';
 
 const Project = ({ projectName, projectID, projObj, showMore = false }) => {
   const { getProjectStations, setIsModalVisible, setModalProjectID, setShowMainNav, listView } = useGlobalState();
-  const { setProjectID, setBuffering, setProjectClient, updateStations } = useUniversalState();
+  const { setProjectID, setBuffering, setProjectClient, updateStations, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
   const [lines, setLines] = useState(1);
   const handleButtonClick = () => {
     setIsModalVisible(true);
@@ -24,10 +24,10 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
   };
   return listView ?
       <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
-        <View style={{ ...styles.project, paddingLeft: 16 }}>
+        <View style={{ ...styles.project, paddingLeft: getResponsiveWidth(16) }}>
           <View>
             <View
-              style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16 }}
+              style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: getResponsiveHeight(16) }}
             >
               <Text
                 numberOfLines={2}
