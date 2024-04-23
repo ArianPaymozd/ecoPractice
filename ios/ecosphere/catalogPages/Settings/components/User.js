@@ -2,7 +2,7 @@ import { Image, Text, View, StyleSheet } from 'react-native';
 import { useUniversalState } from '../../../../Context';
 
 const User = () => {
-  const { orgs, orgCode, userEmail, firstName, lastName, profilePicture } = useUniversalState();
+  const { orgs, orgCode, userEmail, firstName, lastName, profilePicture, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
 
   return (
     <View
@@ -15,13 +15,13 @@ const User = () => {
       }}
     >
       <View>
-        <Text numberOfLines={1} style={{ ...styles.nameStyle, maxWidth: 170 }}>
+        <Text numberOfLines={1} style={{ ...styles.nameStyle, fontSize: getResponsiveHeight(22), maxWidth: getResponsiveWidth(170) }}>
           {firstName} {lastName}
         </Text>
-        <Text numberOfLines={1} style={{ ...styles.emailStyle, marginTop: 21, maxWidth: 170 }}>
+        <Text numberOfLines={1} style={{ ...styles.emailStyle, fontSize: getResponsiveHeight(12), marginTop: getResponsiveHeight(21), maxWidth: getResponsiveWidth(170) }}>
           {userEmail}
         </Text>
-        <Text numberOfLines={1} style={{ ...styles.organizationStyle, marginTop: 4, maxWidth: 170 }}>
+        <Text numberOfLines={1} style={{ ...styles.organizationStyle, fontSize: getResponsiveHeight(13), marginTop: getResponsiveHeight(4), maxWidth: getResponsiveWidth(170) }}>
           {orgs.filter((org) => org.orgCode === orgCode)[0].orgName}
         </Text>
       </View>
@@ -30,25 +30,25 @@ const User = () => {
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'center',
-          width: 114,
-          height: 114,
+          width: getResponsiveWidth(114),
+          height: getResponsiveHeight(114),
           postion: 'relative',
         }}
       >
         {profilePicture.length > 0 &&
-          <Image source={{ uri: profilePicture }} style={{ width: 114, height: 114, borderRadius: 9999 }} />
+          <Image source={{ uri: profilePicture }} style={{ width: getResponsiveWidth(114), height: getResponsiveHeight(114), borderRadius: 9999 }} />
         }
         {profilePicture.length === 0 && <View
             style={{
               backgroundColor: '#3f3f3f',
               borderRadius: 9999,
-              width: 114,
-              height: 114,
+              width: getResponsiveWidth(114),
+              height: getResponsiveHeight(114),
               alignItems: 'center',
               justifyContent: 'center',
             }}
           >
-            <Text style={{ color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: 40 }}>
+            <Text style={{ color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(40) }}>
               {firstName.charAt(0).toUpperCase()}
               {lastName.charAt(0).toUpperCase()}
             </Text>
@@ -67,19 +67,16 @@ const styles = StyleSheet.create({
 
   nameStyle: {
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 22,
     color: '#f1f1f1',
   },
 
   organizationStyle: {
     fontFamily: 'Poppins-Medium',
-    fontSize: 13,
     color: '#f1f1f1',
   },
 
   emailStyle: {
     fontFamily: 'Poppins-Medium',
-    fontSize: 12,
     color: '#cccccc',
   },
 });

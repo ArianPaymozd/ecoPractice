@@ -144,7 +144,7 @@ const CanceledSub = ({useOrgSettingshelpers}) => {
               setShowMainNav(true);
             }}
             style={{
-              height: 52,
+              height: getResponsiveHeight(52),
               width: (deviceWidth * 0.92 - 48) / 2,
               borderRadius: 29,
               backgroundColor: '#76B1CC',

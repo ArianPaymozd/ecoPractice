@@ -115,7 +115,7 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
         <View style={{ justifyContent: 'space-between', flexDirection: 'row', alignItems: 'center' }}>
           <View>
             <View style={{ flexDirection: 'row' }}>
-              <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: 16 }}>
+              <Text style={{ fontSize: getResponsiveHeight(16), fontFamily: 'Poppins-SemiBold', color: '#f1f1f1', marginBottom: getResponsiveHeight(16) }}>
                 Manage License(s)
               </Text>
             </View>
@@ -123,7 +123,7 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
               style={{ 
                 color: '#f1f1f1', 
                 fontFamily: 'Poppins-Regular', 
-                fontSize: 13 }}
+                fontSize: getResponsiveHeight(13) }}
             >
               Select how many licenses you wish to remove. These changes will reflect during the next payment period.{'\n\n'}
 
@@ -134,9 +134,9 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
         <View
           style={{
             flexDirection: 'row',
-            marginTop: 44,
+            marginTop: getResponsiveHeight(44),
             justifyContent: 'center',
-            marginBottom: 24,
+            marginBottom: getResponsiveHeight(24),
           }}
         >
           <View
@@ -144,9 +144,9 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
               borderRadius: 99999,
               backgroundColor: '#f1f1f1',
               justifyContent: 'space-between',
-              paddingHorizontal: 12,
-              height: 32,
-              width: 100,
+              paddingHorizontal: getResponsiveWidth(12),
+              height: getResponsiveHeight(32),
+              width: getResponsiveWidth(100),
               alignItems: 'center',
               flexDirection: 'row',
             }}
@@ -155,17 +155,17 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
               onPress={() => {
                 if (quantity > 0) setQuantity((prev) => prev - 1);
               }}
-              style={{ height: 24, width: 24, justifyContent: 'center' }}
+              style={{ height: getResponsiveHeight(24), width: getResponsiveWidth(24), justifyContent: 'center' }}
             >
               <EcoSubLicense />
             </TouchableOpacity>
-            <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}>{quantity}</Text>
+            <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}>{quantity}</Text>
             <TouchableOpacity
               onPress={() => {
                 if (quantity < orgs.filter((org) => org.orgCode === orgCode)[0].licenses.available[selectedApp])
                   setQuantity((prev) => prev + 1);
               }}
-              style={{ height: 24, width: 24, justifyContent: 'center', alignItems: 'flex-end' }}
+              style={{ height: getResponsiveHeight(24), width: getResponsiveWidth(24), justifyContent: 'center', alignItems: 'flex-end' }}
             >
               <EcoAddLicense />
             </TouchableOpacity>
@@ -185,8 +185,8 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
         <View style={{
           borderColor: 'rgba(204, 204, 204, 0.6)',
           borderBottomWidth: 0.5,
-          marginTop: 32, 
-          marginBottom: 30,
+          marginTop: getResponsiveHeight(32), 
+          marginBottom: getResponsiveHeight(30),
         }}>
         </View>
 

@@ -184,9 +184,9 @@ const useCreatePageHelpers = () => {
       };
       const group = sortedProjects[idx];
       const expandable = [];
-      const projectHeight = listView ? 121 : 154;
+      const projectHeight = listView ? getResponsiveHeight(121) : getResponsiveHeight(154);
       const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
-      const projectVerticalMargin = listView ? 8 : 10;
+      const projectVerticalMargin = listView ? getResponsiveHeight(8) : getResponsiveHeight(10);
       const projectTotalVerticalMargin = projectVerticalMargin * 2;
 
       group.forEach((project, idx) => {
@@ -200,7 +200,7 @@ const useCreatePageHelpers = () => {
               marginVertical: projectVerticalMargin,
               height: projectHeight,
               width: projectWidth,
-              marginHorizontal: 5,
+              marginHorizontal: getResponsiveWidth(5),
             }}
           >
             <View style={{ position: 'relative', zIndex: -1, pointerEvents: 'none' }}>
@@ -227,8 +227,8 @@ const useCreatePageHelpers = () => {
         <View
           key={`${idx}label`}
           style={{
-            marginTop: searching ? 0 : 32,
-            marginBottom: 8,
+            marginTop: searching ? 0 : getResponsiveHeight(32),
+            marginBottom: getResponsiveHeight(8),
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -238,9 +238,9 @@ const useCreatePageHelpers = () => {
             numberOfLines={1}
             style={{
               fontFamily: 'Poppins-SemiBold',
-              fontSize: 16,
+              fontSize: getResponsiveHeight(16),
               color: '#f1f1f1',
-              maxWidth: expandable.length > 10 ? 265 : 358,
+              maxWidth: expandable.length > 10 ? getResponsiveWidth(265) : getResponsiveWidth(358),
             }}
           >
             {sortState === 'name' ? label.toUpperCase()[0] : label}
@@ -257,7 +257,7 @@ const useCreatePageHelpers = () => {
                 );
               }}
             >
-              <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>
+              <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>
                 {expantionMap[label] === true ? 'View Less' : 'View All'}
               </Text>
             </TouchableOpacity>
@@ -275,7 +275,7 @@ const useCreatePageHelpers = () => {
           key={result.length}
           style={{
             overflow: 'hidden',
-            marginBottom: listView ? 48 : 44,
+            marginBottom: listView ? getResponsiveHeight(48) : getResponsiveHeight(44),
             height: expantionMap[label] === true || expandable.length < 10 ? expandedHeight : collapsedHeight,
             flexWrap: 'wrap',
             flexDirection: 'row',
