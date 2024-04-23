@@ -1,5 +1,5 @@
 import React from 'react';
-import MapView, { Marker } from 'react-native-maps';
+import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { useUniversalState } from '../../Context';
 import { useGlobalState } from '../Context';
 import { Image, ScrollView, Text, TouchableOpacity, View, StyleSheet, Pressable, Keyboard } from 'react-native';
@@ -74,6 +74,7 @@ const MapComponent = () => {
   return (
     <>
       <MapView
+        provider={PROVIDER_GOOGLE}
         showsUserLocation={true}
         ref={(ref) => (mapRef.current = ref)}
         onLongPress={() => {

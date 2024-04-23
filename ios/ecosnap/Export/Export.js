@@ -4,7 +4,7 @@ import { shareAsync } from 'expo-sharing';
 import { useGlobalState } from '../Context';
 import { gridArea } from '../../layoutHelpers';
 import Canvas from 'react-native-canvas';
-import MapView, { Marker } from 'react-native-maps';
+import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 
 import EcoLeave from '../assets/icons/EcoLeave.svg';
 import EcoFilter from '../assets/icons/EcoFilter.svg';
@@ -349,7 +349,7 @@ const Export = () => {
       {showExportPopup && <ExportList useExportHelpers={helpers} />}
 
       <View style={{ opacity: 0 }}>
-        <MapView mapType='satellite' ref={(ref) => (mapRef.current = ref)}>
+        <MapView provider={PROVIDER_GOOGLE} mapType='satellite' ref={(ref) => (mapRef.current = ref)}>
           <Marker coordinate={curMapCoord ? { latitude: curMapCoord[0], longitude: curMapCoord[1] } : null} />
         </MapView>
       </View>

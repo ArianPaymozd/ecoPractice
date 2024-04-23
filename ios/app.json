@@ -44,7 +44,12 @@
         "android.permission.DOWNLOAD_WITHOUT_NOTIFICATION",
         "android.permission.ACCESS_NETWORK_STATE"
       ],
-      "package": "com.ecoanalytics.ios"
+      "package": "com.ecoanalytics.ios",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyB9lzomKWxCr-zWY5HSXVkDd7RN6srZaWY"
+        }
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
