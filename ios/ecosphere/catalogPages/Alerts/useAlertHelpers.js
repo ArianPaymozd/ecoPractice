@@ -23,6 +23,7 @@ const useAlertHelpers = () => {
     setLogo,
     setPopupMsgState,
     setClearPopupState,
+    orgCode
   } = useUniversalState();
       
       
@@ -146,7 +147,7 @@ const useAlertHelpers = () => {
           }
         }
       }
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, rgCode);
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
 
       setClearing(false);
       setShowMainNav(true);
@@ -198,7 +199,7 @@ const useAlertHelpers = () => {
         },
         body: JSON.stringify(selectedRequest),
       });
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, rgCode);
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
 
       setShowPreview(false);
       setShowMainNav(true);
@@ -221,7 +222,7 @@ const useAlertHelpers = () => {
         },
         body: JSON.stringify(selectedRequest),
       });
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, rgCode);
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
 
       setDenying(false);
       setShowPreview(false);
@@ -245,7 +246,7 @@ const useAlertHelpers = () => {
         },
         body: JSON.stringify(selectedRequest),
       });
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, rgCode);
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
 
       setWithdrawing(false);
       setShowMainNav(true);

@@ -199,7 +199,6 @@ const useModalHelpers = () => {
       userEmail,
       setOrgCode,
       setOrgs,
-      orgs,
       false
     );
     handleCloseModal();
@@ -223,7 +222,6 @@ const useModalHelpers = () => {
           userEmail,
           setOrgCode,
           setOrgs,
-          orgs,
           false
         );
         break;
@@ -255,7 +253,6 @@ const useModalHelpers = () => {
           userEmail,
           setOrgCode,
           setOrgs,
-          orgs,
           false
         );
         break;

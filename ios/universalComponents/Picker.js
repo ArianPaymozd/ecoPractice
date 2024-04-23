@@ -10,9 +10,9 @@ import SlideUp from './SlideUp';
 const Picker = ({ items, set, toggler, name, selected }) => {
   const [selectedOption, setSelectedOption] = useState(null);
   const { deviceHeight, deviceWidth, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
-  const titleHeight = 60;
-  const itemHeight = 40;
-  const maxModalHeight = Math.round(((844 - 56) / 844) * deviceHeight);
+  const titleHeight = getResponsiveHeight(60);
+  const itemHeight = getResponsiveHeight(60);
+  const maxModalHeight = getResponsiveHeight(600);
   useEffect(() => {
     setSelectedOption(selected);
   }, [selected]);
@@ -21,7 +21,7 @@ const Picker = ({ items, set, toggler, name, selected }) => {
     const rowHeight = deviceHeight / 844;
     return Math.ceil(height / rowHeight);
   };
-  const fullHeight = getRows(items.length * (itemHeight + 20)) + getRows(titleHeight) + getRows(68) + getRows(110);
+  const fullHeight = (items.length * itemHeight) + titleHeight + getRows(68) + getRows(110);
   return (
     <>
       <SlideUp toggler={toggler}>

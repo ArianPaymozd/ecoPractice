@@ -4,6 +4,7 @@ import {
     TouchableOpacity,
     View,
     KeyboardAvoidingView,
+    Platform,
 } from 'react-native';
 import React from 'react';
 import { useUniversalState } from '../../../Context';

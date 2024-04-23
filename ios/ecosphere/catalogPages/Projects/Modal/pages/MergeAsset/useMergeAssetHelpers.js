@@ -310,24 +310,24 @@ const useMergeAssetHelpers = (toggler) => {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        newProjectID: projectID,
-        newAssetID: modalAsset.stationID,
-        projectID: mergeProjectID,
-        assetID: selectedAsset.stationID,
-        assetName: selectedAsset.stationName,
-        newAssetName: modalAsset.stationName,
+        newProjectID: mergeProjectID,
+        newAssetID: selectedAsset.stationID,
+        projectID: projectID,
+        assetID: modalAsset.stationID,
+        assetName: modalAsset.stationName,
+        newAssetName: selectedAsset.stationName,
         destination: 'asset',
         user: {
           name: `${firstName} ${lastName}`,
           email: userEmail,
         },
         org: {
-          orgCode: modalOrgCode,
-          orgName: orgs.find((org) => org.orgCode === modalOrgCode).orgName,
-        },
-        newOrg: {
           orgCode: orgCode,
           orgName: orgs.find((org) => org.orgCode === orgCode).orgName,
+        },
+        newOrg: {
+          orgCode: modalOrgCode,
+          orgName: orgs.find((org) => org.orgCode === modalOrgCode).orgName,
         },
       }),
     });

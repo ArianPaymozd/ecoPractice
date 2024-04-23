@@ -56,8 +56,8 @@ export function ContextProvider({ children }) {
 
   const refreshGestureRef = useRef(Gesture.Pan())
 
-  let deviceHeight = Dimensions.get('window').height;
-  let deviceWidth = Dimensions.get('window').width;
+  let deviceHeight = Dimensions.get('screen').height;
+  let deviceWidth = Dimensions.get('screen').width;
 
   const getResponsiveHeight = (height) => {
     const percent = height / 844;
@@ -73,8 +73,9 @@ export function ContextProvider({ children }) {
     const dim = Dimensions.addEventListener('change', () => {
       const dim = Dimensions.get('screen');
       setOrientation(dim.width >= dim.height ? 'landscape' : 'portrait');
-      deviceHeight = Dimensions.get('window').height;
-      deviceWidth = Dimensions.get('window').width;
+      console.log(dim.height)
+      deviceHeight = Dimensions.get('screen').height;
+      deviceWidth = Dimensions.get('screen').width;
     });
 
     const keyboardShowListener = Keyboard.addListener('keyboardDidShow', () => {

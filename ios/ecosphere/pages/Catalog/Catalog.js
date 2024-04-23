@@ -45,12 +45,12 @@ const Catalog = () => {
       {omnibarSelectionState === 'settings' &&
         <Settings />
       }
-        {showCreatePage &&
-          <CreatePage />
-        }
-        {showMainNav &&
-          <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} />
-        }
+      {showMainNav &&
+        <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} />
+      }
+      {showCreatePage &&
+        <CreatePage />
+      }
       </View>
     </RefreshContainer>
   );

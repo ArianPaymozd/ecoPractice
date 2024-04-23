@@ -633,7 +633,7 @@ const useCreatePageHelpers = () => {
       aspectRatio: 1,
       backgroundColor: '#3F3F3F',
       borderRadius: 9999,
-      borderWidth: '1px',
+      borderWidth: 1,
       justifyContent: 'center',
       alignItems: 'center',
       width: getResponsiveWidth(58),

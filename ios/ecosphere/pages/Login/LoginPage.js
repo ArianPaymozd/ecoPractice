@@ -127,7 +127,7 @@ const LoginPage = () => {
               </TouchableOpacity>
             </View>
           </View>
-          <PasswordReset useLoginHelpers={helpers} />
+          {resetingPassword && <PasswordReset useLoginHelpers={helpers} />}
           <TransferRequest />
           <AccountDisabled 
             useLoginHelpers={helpers}

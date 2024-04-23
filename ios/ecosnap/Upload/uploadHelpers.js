@@ -425,6 +425,7 @@ const useUploadHelpers = () => {
       if (!stationObject[date]) {
         stationObject[date] = {};
       }
+      console.log(dir)
 
       setProgress((prev) => ({
         ...prev,
@@ -644,12 +645,13 @@ const useUploadHelpers = () => {
 
   const handleAutoSelect = async (files) => {
     let result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: 'Images',
-      quality: 8,
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      quality: 1,
       exif: true,
       allowsMultipleSelection: true,
     });
     let isDrone = false;
+    if (result.canceled) return;
     if (!result.assets[0].exif || !result.assets[0].exif.GPSImgDirection) {
       const answer = await AsyncAlert();
       isDrone = answer;
@@ -660,6 +662,7 @@ const useUploadHelpers = () => {
       await parseImage(file, imageObjectRef.current);
     }
     for (const file of result.assets) {
+      console.log(file)
       await findDirection(file, stationObjectRef.current, imageObjectRef.current, isDrone);
     }
   };

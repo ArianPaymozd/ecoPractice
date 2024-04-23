@@ -1,4 +1,4 @@
-import { Text, TextInput, View, StyleSheet, TouchableOpacity, KeyboardAvoidingView } from 'react-native';
+import { Text, TextInput, View, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform } from 'react-native';
 import { useState } from 'react';
 import { gridArea } from '../../../../layoutHelpers';
 import Config from '../../../../Config';
@@ -6,7 +6,7 @@ import { useUniversalState } from '../../../../Context';
 
 const PasswordReset = ({ useLoginHelpers }) => {
   const { 
-    resettingPassword, setResettingPassword,
+    resettingPassword, setResetingPassword,
     sent, setSent,
     email, setEmail,
 
@@ -14,7 +14,6 @@ const PasswordReset = ({ useLoginHelpers }) => {
 
     handleSendEmail,
   } = useLoginHelpers;
-  if (!resettingPassword) return;
   const { 
     deviceWidth, 
     setPopupMsgState, 
@@ -46,7 +45,7 @@ const PasswordReset = ({ useLoginHelpers }) => {
               behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             >
               <TouchableOpacity
-                onPress={() => setResettingPassword(false)}
+                onPress={() => setResetingPassword(false)}
                 style={{
                   ...styles.modalButton,
                   width: deviceWidth / 2 - 24,
@@ -80,7 +79,7 @@ const PasswordReset = ({ useLoginHelpers }) => {
                 <Text style={{ fontSize: 13, color: '#f1f1f1', fontFamily: 'Poppins-SemiBold' }}>{email}</Text> with
                 instructions on how to reset your password.
               </Text>
-              {/* <Button title='Return' onPress={() => setResettingPassword(false)} /> */}
+              {/* <Button title='Return' onPress={() => setResetingPassword(false)} /> */}
               <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
                 <TouchableOpacity
                   style={{
@@ -90,7 +89,7 @@ const PasswordReset = ({ useLoginHelpers }) => {
                     width: deviceWidth / 2 - 40,
                   }}
                   onPress={() => {
-                    setResettingPassword(false);
+                    setResetingPassword(false);
                   }}
                 >
                   <Text style={{ ...styles.buttonText }}>Return</Text>

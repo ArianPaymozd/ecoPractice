@@ -8,7 +8,7 @@ import {
   
   
   const TwoButtonGradient = ({
-    zIndex = "auto",
+    zIndex = 10,
     height = 108, 
     leftText = "Cancel",
     rightText = "Accept",

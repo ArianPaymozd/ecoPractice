@@ -45,7 +45,7 @@ const Delete = ({useSettingsHelpers}) => {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={{ ...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 2, alignItems: 'center', justifyContent: 'center' }}
+      style={{ ...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 200, alignItems: 'center', justifyContent: 'center' }}
     >
       <View style={{ ...styles.popup, paddingHorizontal: getResponsiveWidth(16), paddingVertical: getResponsiveHeight(24) }}>
         <Text style={{ ...styles.popupHeader, fontFamily: 'Poppins-Bold' }}>DELETE ACCOUNT?</Text>

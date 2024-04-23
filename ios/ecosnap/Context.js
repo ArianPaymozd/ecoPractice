@@ -29,8 +29,8 @@ export function ContextProvider({ children }) {
   const stationIDRef = useRef(null);
   stationIDRef.current = stationID;
 
-  var deviceHeight = Dimensions.get('window').height;
-  var deviceWidth = Dimensions.get('window').width;
+  var deviceHeight = Dimensions.get('screen').height;
+  var deviceWidth = Dimensions.get('screen').width;
 
   const getStations = async (passedStationID = stationID) => {
     const projObj = await updateStations(projectID);

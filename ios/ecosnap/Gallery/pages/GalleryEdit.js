@@ -183,7 +183,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                   placeholder='Add caption (optional)'
                   multiline={true}
                   value={newCaption1}
-                  editable={date1}
+                  editable={date1 === true ? true : false}
                   onChangeText={setNewCaption1}
                   style={{ ...styles.captionBox, ...styles.inputText }}
                   placeholderTextColor={styles.captionPlaceHolderText.color}
@@ -242,7 +242,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                   placeholder='Add caption (optional)'
                   multiline={true}
                   value={newCaption2}
-                  editable={date2}
+                  editable={date2 === true ? true : false}
                   onChangeText={setNewCaption2}
                   style={{ ...styles.captionBox, ...styles.inputText }}
                   placeholderTextColor={styles.captionPlaceHolderText.color}

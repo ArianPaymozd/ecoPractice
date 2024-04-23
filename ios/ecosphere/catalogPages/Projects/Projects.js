@@ -107,7 +107,6 @@ const Projects = () => {
   return (
     <>
       <View style={{ ...styles.page, height: deviceHeight, width: deviceWidth, position: 'relative' }}>
-        <Modal />
         <ProjectPage useProjectHelpers={helpers} />
         {projectID.length > 0 && selectedApp.length === 0 &&
           <AppPage useProjectHelpers={helpers} />
@@ -131,6 +130,9 @@ const Projects = () => {
             { label: 'Favorite', value: 'favorite' },
           ]}
         />
+      }
+      {isModalVisible && 
+        <Modal />
       }
     </>
   );
