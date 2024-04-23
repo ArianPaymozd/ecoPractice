@@ -20,6 +20,7 @@ const ProfilePage = ({useSettingsHelpers}) => {
     lastName,
     profilePicture,
     getResponsiveHeight,
+    getResponsiveWidth,
   } = useUniversalState();
 
   const {
@@ -55,8 +56,8 @@ const ProfilePage = ({useSettingsHelpers}) => {
       padding={true}
       avoid={false}
     >
-      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
-        <View style={{ width: 29 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(32) }}>
+        <View style={{ width: getResponsiveWidth(29) }}>
           <TouchableOpacity
             onPress={() => {
               setSelectedSetting('');
@@ -74,33 +75,33 @@ const ProfilePage = ({useSettingsHelpers}) => {
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'center',
-            width: 140,
-            height: 140,
-            marginTop: 40,
+            width: getResponsiveWidth(140),
+            height: getResponsiveHeight(140),
+            marginTop: getResponsiveHeight(40),
           }}
         >
           <TouchableOpacity onPress={() => handleDocumentSelection()}>
             {newProfilePicture &&
               <Image
                 source={{ uri: newProfilePicture.uri }}
-                style={{ width: 140, height: 140, borderRadius: 9999 }}
+                style={{ width: getResponsiveWidth(140), height: getResponsiveHeight(140), borderRadius: 9999 }}
               />
             }
             {!newProfilePicture && profilePicture &&
-              <Image source={{ uri: profilePicture }} style={{ width: 140, height: 140, borderRadius: 9999 }} />
+              <Image source={{ uri: profilePicture }} style={{ width: getResponsiveWidth(140), height: getResponsiveHeight(140), borderRadius: 9999 }} />
             }
             {!newProfilePicture && !profilePicture && 
               <View
                 style={{
                   backgroundColor: '#3f3f3f',
                   borderRadius: 9999,
-                  width: 140,
-                  height: 140,
+                  width: getResponsiveWidth(140),
+                  height: getResponsiveHeight(140),
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <Text style={{ color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: 40 }}>
+                <Text style={{ color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(40) }}>
                   {firstName[0]}
                   {lastName[0]}
                 </Text>
@@ -115,12 +116,12 @@ const ProfilePage = ({useSettingsHelpers}) => {
           </TouchableOpacity>
         </View>
       </View>
-      <View style={{ marginTop: 32 }}>
+      <View style={{ marginTop: getResponsiveHeight(32) }}>
         <Text style={{ ...styles.inputQuestion }}>First Name *</Text>
       </View>
       <View
         style={{
-          marginTop: 20,
+          marginTop: getResponsiveHeight(20),
           ...(!newFirstName.length && changeNameError ? styles.errorLine : styles.inputLine),
         }}
       >
@@ -134,19 +135,19 @@ const ProfilePage = ({useSettingsHelpers}) => {
         />
       </View>
       {!newFirstName.length && changeNameError &&
-        <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: 8 }}>
+        <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: getResponsiveHeight(8) }}>
           <EcoError />
-          <Text style={{ fontSize: 12, fontFamily: 'Poppins-SemiBold', color: '#cf6679', marginLeft: 8 }}>
+          <Text style={{ fontSize: getResponsiveHeight(12), fontFamily: 'Poppins-SemiBold', color: '#cf6679', marginLeft: getResponsiveWidth(8) }}>
             {changeNameErrorMessage}
           </Text>
         </View>
       }
-      <View style={{ marginTop: 48 }}>
+      <View style={{ marginTop: getResponsiveHeight(48) }}>
         <Text style={{ ...styles.inputQuestion }}>Last Name *</Text>
       </View>
       <View
         style={{
-          marginTop: 20,
+          marginTop: getResponsiveHeight(20),
           ...(!newLastName.length && changeNameError ? styles.errorLine : styles.inputLine),
         }}
       >
@@ -161,9 +162,9 @@ const ProfilePage = ({useSettingsHelpers}) => {
       </View>
 
       {!newLastName.length && changeNameError &&
-        <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: 8 }}>
+        <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: getResponsiveHeight(8) }}>
           <EcoError />
-          <Text style={{ fontSize: 12, fontFamily: 'Poppins-SemiBold', color: '#cf6679', marginLeft: 8 }}>
+          <Text style={{ fontSize: getResponsiveHeight(12), fontFamily: 'Poppins-SemiBold', color: '#cf6679', marginLeft: getResponsiveWidth(8) }}>
             {changeNameErrorMessage}
           </Text>
         </View>

@@ -17,6 +17,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
 
   const {
     getResponsiveHeight,
+    getResponsiveWidth,
   } = useUniversalState();
 
   const {
@@ -57,8 +58,8 @@ const PasswordPage = ({useSettingsHelpers}) => {
       padding={true}
       avoid={false}
     >
-      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 32 }}>
-        <View style={{ width: 29 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(32) }}>
+        <View style={{ width: getResponsiveWidth(29) }}>
           <TouchableOpacity
             onPress={() => {
               setPassword('');
@@ -74,11 +75,11 @@ const PasswordPage = ({useSettingsHelpers}) => {
         </View>
         <Text style={{ ...styles.header }}>Change Password</Text>
       </View>
-      <View style={{ marginTop: 52 }}>
+      <View style={{ marginTop: getResponsiveHeight(52) }}>
         <Text style={{ ...styles.inputQuestion }}>Old Password *</Text>
       </View>
       <View
-        style={{ marginTop: 20, ...styles.inputLine, borderBottomColor: passwordError ? '#CF6679' : '#717171' }}
+        style={{ marginTop: getResponsiveHeight(20), ...styles.inputLine, borderBottomColor: passwordError ? '#CF6679' : '#717171' }}
       >
         <TextInput
           placeholder='Enter old password'
@@ -98,22 +99,22 @@ const PasswordPage = ({useSettingsHelpers}) => {
           }
         </TouchableOpacity>
       </View>
-      <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+      <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>
         {passwordError &&
           <>
             <EcoWarning />
-            <Text style={{ ...styles.errorText, marginLeft: 8 }}>
+            <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8) }}>
               Your password is incorrect. Please try again.
             </Text>
           </>
         }
       </View>
-      <View style={{ marginTop: 56 }}>
+      <View style={{ marginTop: getResponsiveHeight(56) }}>
         <Text style={{ ...styles.inputQuestion }}>New Password *</Text>
       </View>
       <View
         style={{
-          marginTop: 20,
+          marginTop: getResponsiveHeight(20),
           ...styles.inputLine,
           borderBottomColor: passwordMessage.length ? '#CF6679' : '#717171',
         }}
@@ -136,20 +137,20 @@ const PasswordPage = ({useSettingsHelpers}) => {
           }
         </TouchableOpacity>
       </View>
-      <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+      <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>
         {passwordMessage.length > 0 &&
           <>
             <EcoWarning />
-            <Text style={{ ...styles.errorText, marginLeft: 8 }}>{passwordMessage}</Text>
+            <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8) }}>{passwordMessage}</Text>
           </>
         }
       </View>
-      <View style={{ marginTop: 56 }}>
+      <View style={{ marginTop: getResponsiveHeight(56) }}>
         <Text style={{ ...styles.inputQuestion }}>Confirm New Password *</Text>
       </View>
       <View
         style={{
-          marginTop: 20,
+          marginTop: getResponsiveHeight(20),
           ...styles.inputLine,
           borderBottomColor: passwordMessage.length ? '#CF6679' : '#717171',
         }}
@@ -172,11 +173,11 @@ const PasswordPage = ({useSettingsHelpers}) => {
           }
         </TouchableOpacity>
       </View>
-      <View style={{ flexDirection: 'row', marginTop: 8, height: 16 }}>
+      <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>
         {passwordMessage.length > 0 &&
           <>
             <EcoWarning />
-            <Text style={{ ...styles.errorText, marginLeft: 8 }}>{passwordMessage}</Text>
+            <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8) }}>{passwordMessage}</Text>
           </>
         }
       </View>

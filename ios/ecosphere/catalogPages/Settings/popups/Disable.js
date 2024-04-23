@@ -7,12 +7,18 @@ import {
   Platform,
 } from 'react-native';
 import { gridArea } from '../../../../layoutHelpers';
+import { useUniversalState } from '../../../../Context';
 
 import EcoEyeOpen from '../../../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../../../assets/icons/EcoEyeClosed.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
 
 const Disable = ({useSettingsHelpers}) => {
+
+  const {
+    getResponsiveHeight,
+    getResponsiveWidth,
+  } = useUniversalState();
 
 
   const {
@@ -39,17 +45,17 @@ const Disable = ({useSettingsHelpers}) => {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{ ...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 2, alignItems: 'center', justifyContent: 'center' }}
     >
-      <View style={{ ...styles.popup, paddingHorizontal: 16, paddingVertical: 24 }}>
+      <View style={{ ...styles.popup, paddingHorizontal: getResponsiveWidth(16), paddingVertical: getResponsiveHeight(24) }}>
         <Text style={{ ...styles.popupHeader }}>Disable Account</Text>
-        <Text style={{ marginTop: 20, ...styles.normalText }}>
+        <Text style={{ marginTop: getResponsiveHeight(20), ...styles.normalText }}>
           Disabling your account will temporarily deactivate your account and gray your name from your existing
           organizations on EcoSphere.{'\n\n'}Your license(s) will also be returned to your organization
           administrator(s).{'\n\n'}You can reactivate your account anytime by logging back in.
         </Text>
-        <Text style={{ ...styles.inputQuestion, marginTop: 60 }}>Password *</Text>
+        <Text style={{ ...styles.inputQuestion, marginTop: getResponsiveHeight(60) }}>Password *</Text>
         <View
           style={{
-            marginTop: 20,
+            marginTop: getResponsiveHeight(20),
             ...styles.inputLine,
             borderBottomColor: disablePassErrMsgState.length ? '#CF6679' : '#717171',
           }}
@@ -73,12 +79,12 @@ const Disable = ({useSettingsHelpers}) => {
           </TouchableOpacity>
         </View>
         {disablePassErrMsgState.length > 0 &&
-          <View style={{ flexDirection: 'row', marginTop: 8 }}>
+          <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8) }}>
             <EcoWarning />
-            <Text style={{ ...styles.errorText, marginLeft: 8 }}>{disablePassErrMsgState}</Text>
+            <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8) }}>{disablePassErrMsgState}</Text>
           </View>
         }
-        <View style={{ marginTop: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View style={{ marginTop: getResponsiveHeight(52), flexDirection: 'row', justifyContent: 'space-between' }}>
           <TouchableOpacity
             style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions }}
             onPress={() => {

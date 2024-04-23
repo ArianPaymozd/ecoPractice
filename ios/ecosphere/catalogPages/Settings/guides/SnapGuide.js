@@ -15,6 +15,7 @@ const SnapGuide = ({useSettingsHelpers}) => {
 
   const {
     getResponsiveHeight,
+    getResponsiveWidth,
   } = useUniversalState();
 
   const {
@@ -32,10 +33,10 @@ const SnapGuide = ({useSettingsHelpers}) => {
           flexDirection: 'row',
           alignItems: 'center',
           marginTop: getResponsiveHeight(56),
-          marginBottom: 26,
+          marginBottom: getResponsiveHeight(26),
         }}
       >
-        <View style={{ width: 29 }}>
+        <View style={{ width: getResponsiveWidth(29) }}>
           <TouchableOpacity
             onPress={() => {
               setSelectedSetting('');
@@ -48,7 +49,7 @@ const SnapGuide = ({useSettingsHelpers}) => {
       </View>
       <ScrollView style={{ height: getResponsiveHeight(700) }}>
         <Pressable>
-          <Text style={{ ...styles.guideText, marginTop: 40, marginBottom: 12 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(40), marginBottom: getResponsiveHeight(12) }}>
             Welcome to EcoSnap™! Now that you{'’'}ve accessed your photo station, let's take you through the
             ropes of the app.{'\n\n'}
             *Please note that you{'’'}re able to return to EcoSphere™ at any time by clicking the exit door icon
@@ -58,12 +59,12 @@ const SnapGuide = ({useSettingsHelpers}) => {
           <View style={{ borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)' }}></View>
 
           <Text
-            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline' }}
+            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: getResponsiveHeight(36), textDecorationLine: 'underline' }}
           >
             Upload Tab
           </Text>
 
-          <Text style={{ ...styles.guideText, marginTop: 28 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(28) }}>
             You{'’'}re able to upload your own photo set 3 ways: Camera, Auto, and Manual. You can access this
             feature from the app{'’'}s opening screen (when you open a new photo station asset through
             EcoSphere™) OR the Upload tab itself upon selecting the appropriate photo station within EcoSnap™:
@@ -102,19 +103,19 @@ const SnapGuide = ({useSettingsHelpers}) => {
           <View style={{ borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)' }}></View>
 
           <Text
-            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline' }}
+            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: getResponsiveHeight(36), textDecorationLine: 'underline' }}
           >
             Gallery Tab
           </Text>
 
-          <Text style={{ ...styles.guideText, marginTop: 28 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(28) }}>
             The Gallery tab serves as a way for you to view all the photos you{'’'}ve taken and uploaded to
             EcoSnap™. The Gallery is split into 2 main features: Gallery and Edit.{'\n\n'}
           </Text>
 
           <Text style={{ ...styles.guideSubHeader, textDecorationLine: 'underline' }}>Gallery</Text>
 
-          <Text style={{ ...styles.guideText, marginTop: 8 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(8) }}>
             The gallery itself has 2 sections to it, these are intended to display two images side by side for
             comparison purposes. The available features for this screen are as follows:{'\n\n'}
             {'\u2022'}{' '}
@@ -131,7 +132,7 @@ const SnapGuide = ({useSettingsHelpers}) => {
 
           <Text style={{ ...styles.guideSubHeader, textDecorationLine: 'underline' }}>Edit Mode</Text>
 
-          <Text style={{ ...styles.guideText, marginTop: 8 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(8) }}>
             Edit mode allows you to update the information of your images. The available features are as follows:
             {'\n\n'}
             {'\u2022'}{' '}
@@ -156,12 +157,12 @@ const SnapGuide = ({useSettingsHelpers}) => {
           <View style={{ borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)' }}></View>
 
           <Text
-            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline' }}
+            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: getResponsiveHeight(36), textDecorationLine: 'underline' }}
           >
             Map Tab
           </Text>
 
-          <Text style={{ ...styles.guideText, marginTop: 28 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(28) }}>
             The Map tab acts as a visual guide for you to locate all your photo stations within your project. Each
             pin represents a photo station. Let me explain the features:{'\n\n'}
             <Text style={{ fontFamily: 'Poppins-Medium', color: '#ededed' }}>Red pins</Text> are photo stations
@@ -189,12 +190,12 @@ const SnapGuide = ({useSettingsHelpers}) => {
           <View style={{ borderWidth: 0.5, borderColor: 'rgba(204,204,204,0.6)' }}></View>
 
           <Text
-            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: 36, textDecorationLine: 'underline' }}
+            style={{ ...styles.guideHeader, textAlign: 'center', marginTop: getResponsiveHeight(36), textDecorationLine: 'underline' }}
           >
             Export Tab
           </Text>
 
-          <Text style={{ ...styles.guideText, marginTop: 28, marginBottom: 20 }}>
+          <Text style={{ ...styles.guideText, marginTop: getResponsiveHeight(28), marginBottom: getResponsiveHeight(20) }}>
             The Export tab is dedicated to allow for the export of imported images on a pre-designed template to
             best display necessary information. This tab is intended for those who wish to export their work and
             share when the team. The available features are as follows:{'\n\n'}
