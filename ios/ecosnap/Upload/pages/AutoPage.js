@@ -1,6 +1,5 @@
 import {
     Image,
-    ScrollView,
     Text,
     TextInput,
     Pressable,
@@ -9,6 +8,7 @@ import {
   } from 'react-native';
   import React from 'react';
   import { gridArea } from '../../../layoutHelpers';
+  import { ScrollView } from 'react-native-gesture-handler';
   
   import EcoUploadAdd from '../../assets/icons/EcoUploadAdd.svg';
   import EcoCloudUpload from '../../assets/icons/EcoCloudUpload.svg';

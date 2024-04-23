@@ -5,6 +5,7 @@ import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from './Config';
 import { getProjects } from './ecosphere/helpers/fetchHelpers';
+import { Gesture } from 'react-native-gesture-handler';
 
 const GlobalContext = React.createContext();
 
@@ -52,6 +53,8 @@ export function ContextProvider({ children }) {
   const [filtered, setFiltered] = useState([]);
   const [showOfflineMessage, setShowOfflineMessage] = useState(false);
   const [offlinePopupClosed, setOfflinePopupClosed] = useState(false);
+
+  const refreshGestureRef = useRef(Gesture.Pan())
 
   let deviceHeight = Dimensions.get('window').height;
   let deviceWidth = Dimensions.get('window').width;
@@ -352,6 +355,7 @@ export function ContextProvider({ children }) {
         curSyncing,
         filtered,
         showOfflineMessage,
+        refreshGestureRef,
         setOfflinePopupClosed,
         setShowOfflineMessage,
         setFiltered,

@@ -1,5 +1,4 @@
 import {
-    ScrollView,
     Text,
     TouchableOpacity,
     View,
@@ -11,6 +10,7 @@ import { gridArea } from '../../../layoutHelpers';
 
 import EcoForwardArrow from '../../assets/icons/EcoForwardArrow.svg';
 import EcoLeave from '../../assets/icons/EcoLeave.svg';
+import { ScrollView } from 'react-native-gesture-handler';
   
 
 const StationList = ({useUploadHelpers}) => {
@@ -26,6 +26,7 @@ const StationList = ({useUploadHelpers}) => {
         projectID,
         projects,
         userEmail,
+        refreshGestureRef
     } = useUniversalState();
 
     const {

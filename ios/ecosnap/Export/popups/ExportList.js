@@ -1,4 +1,5 @@
-import { Image, Text, TouchableOpacity, View, ScrollView, Pressable } from 'react-native';
+import { Image, Text, TouchableOpacity, View, Pressable } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { useUniversalState } from '../../../Context';
 import { useGlobalState } from '../../Context';
 

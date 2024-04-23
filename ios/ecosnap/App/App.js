@@ -4,8 +4,9 @@ import MainNav from '../MainNav/MainNav';
 import { useGlobalState } from '../Context';
 import RefreshContainer from '../../universalComponents/RefreshContainer';
 import useAppHelpers from './useAppHelpers';
+import { gestureHandlerRootHOC } from 'react-native-gesture-handler';
 
-function App() {
+const App =  gestureHandlerRootHOC(() => {
   const {
     deviceHeight,
     deviceWidth,
@@ -25,6 +26,6 @@ function App() {
       </View>
     </RefreshContainer>
   );
-}
+})
 
 export default App;

@@ -3,9 +3,9 @@ import {
   TextInput,
   TouchableOpacity,
   View,
-  ScrollView,
   Pressable,
 } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import EcoSnapDropDownArrow from '../../../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 
 import { gridArea } from '../../../../../../layoutHelpers';

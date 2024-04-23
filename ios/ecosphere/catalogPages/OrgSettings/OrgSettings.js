@@ -4,10 +4,10 @@ import {
   View,
   TouchableOpacity,
   Pressable,
-  ScrollView,
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { useGlobalState } from '../../Context';
 import { gridArea } from '../../../layoutHelpers';
 import { useEffect, useState } from 'react';

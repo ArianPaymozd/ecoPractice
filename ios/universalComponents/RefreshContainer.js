@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, {
   cancelAnimation,
@@ -15,7 +15,7 @@ import EcoLoading from '../assets/EcoLoading.svg';
 import EcoDownRefresh from '../assets/EcoDownRefresh.svg';
 
 const RefreshContainer = ({ children, onRefresh }) => {
-  const { deviceHeight, deviceWidth } = useUniversalState();
+  const { deviceHeight, deviceWidth, refreshGestureRef } = useUniversalState();
   const [refreshing, setRefreshing] = useState(false);
   const [showArrow, setShowArrow] = useState(true);
   const initialY = useSharedValue(0);
@@ -40,6 +40,7 @@ const RefreshContainer = ({ children, onRefresh }) => {
     .onStart((e) => {
       initialY.value = e.y;
       runOnJS(setShowArrow)(true);
+      // runOnJS(console.log("ASDASD"))
     })
     .onChange((e) => {
       const difference = e.y - initialY.value;
@@ -58,7 +59,8 @@ const RefreshContainer = ({ children, onRefresh }) => {
       } else {
         translateY.value = withSpring(0, { mass: 4, damping: 1000, stiffness: 2000 });
       }
-    });
+    })
+    .withRef(refreshGestureRef);
 
   const animatedStyles = useAnimatedStyle(() => ({
     transform: [{ translateY: translateY.value }],
@@ -72,9 +74,9 @@ const RefreshContainer = ({ children, onRefresh }) => {
     transform: [{ scaleY: arrowScale.value }, { rotate: `${arrowRotation.value}deg` }],
   }));
   return (
-    <GestureHandlerRootView>
-      <GestureDetector gesture={refreshGesture}>
-        <View
+    <GestureHandlerRootView style={{flex: 1}}>
+      <GestureDetector  gesture={refreshGesture}>
+        <Pressable
           style={{
             height: deviceHeight,
             width: deviceWidth,
@@ -122,7 +124,7 @@ const RefreshContainer = ({ children, onRefresh }) => {
           >
             {children}
           </Animated.View>
-        </View>
+        </Pressable>
       </GestureDetector>
     </GestureHandlerRootView>
   );

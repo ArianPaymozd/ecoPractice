@@ -1,7 +1,8 @@
 import React from 'react';
 import { useUniversalState } from '../../../Context';
 import { useGlobalState } from '../../Context';
-import { Image, ScrollView, Text, TouchableOpacity, View, Pressable } from 'react-native';
+import { Image, Text, TouchableOpacity, View, Pressable } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 
 import EcoBackArrow from '../../assets/icons/EcoBackArrow.svg';
 import EcoSnapEmptyPic from '../../assets/icons/EcoSnapEmptyPic.svg';
