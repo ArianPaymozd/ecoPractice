@@ -1,4 +1,5 @@
-import { Image, Text, TouchableOpacity, View, ScrollView, StyleSheet, Pressable, FlatList } from 'react-native';
+import { Image, Text, TouchableOpacity, View, StyleSheet, Pressable, FlatList } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import * as Print from 'expo-print';
 import { useUniversalState } from '../../Context';
 import { shareAsync } from 'expo-sharing';

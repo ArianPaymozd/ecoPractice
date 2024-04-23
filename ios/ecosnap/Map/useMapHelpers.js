@@ -29,7 +29,7 @@ const useMapHelpers = () => {
   
   
   // STATE VALUES
-  const [initialLocation, setInitialLocation] = useState([]);
+  const [initialLocation, setInitialLocation] = useState([0, 0]);
   const [newLocation, setNewLocation] = useState([]);
   const [selectedStation, setSelectedStation] = useState(null);
   const [relocating, setRelocating] = useState(false);

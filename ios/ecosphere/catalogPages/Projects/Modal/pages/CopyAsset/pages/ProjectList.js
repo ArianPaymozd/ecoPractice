@@ -1,4 +1,5 @@
-import { Pressable, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Pressable, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { gridArea } from '../../../../../../../layoutHelpers';
 import { useUniversalState } from '../../../../../../../Context';
 import EcoSnapDropDownArrow from '../../../../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';

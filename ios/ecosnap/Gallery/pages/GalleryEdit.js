@@ -3,11 +3,11 @@ import {
   View,
   Text,
   TouchableOpacity,
-  ScrollView,
   TextInput,
   KeyboardAvoidingView,
   Pressable,
 } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 
 import Animated from 'react-native-reanimated';
 import { gridArea } from '../../../layoutHelpers';

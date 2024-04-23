@@ -2,11 +2,12 @@ import React from 'react';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { useUniversalState } from '../../Context';
 import { useGlobalState } from '../Context';
-import { Image, ScrollView, Text, TouchableOpacity, View, StyleSheet, Pressable, Keyboard } from 'react-native';
+import { Image, Text, TouchableOpacity, View, StyleSheet, Pressable, Keyboard } from 'react-native';
 import GreyPin from '../assets/images/pin-grey.svg';
 import RedPin from '../assets/images/pin-red.svg';
 import { gridArea } from '../../layoutHelpers';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
+import { ScrollView } from 'react-native-gesture-handler';
 
 import EcoLeave from '../assets/icons/EcoLeave.svg';
 import EcoClearAll from '../../assets/EcoClearAll.svg';
@@ -247,7 +248,7 @@ const MapComponent = () => {
           );
         })}
       </MapView>
-      <MapUI useMapHelpers={helpers} />
+      {/* <MapUI useMapHelpers={helpers} /> */}
     </>
   );
 };

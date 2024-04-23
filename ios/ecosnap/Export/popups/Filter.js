@@ -1,4 +1,5 @@
-import { Text, TouchableOpacity, View, ScrollView } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { useUniversalState } from '../../../Context';
 import { useGlobalState } from '../../Context';
 import CalendarPicker from 'react-native-calendar-picker';

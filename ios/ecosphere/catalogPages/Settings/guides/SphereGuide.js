@@ -1,10 +1,10 @@
 import {
-  ScrollView,
   Text,
   View,
   TouchableOpacity,
   Pressable,
 } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { useUniversalState } from '../../../../Context';
 
 import EcoBack from '../../../assets/icons/EcoBack.svg';

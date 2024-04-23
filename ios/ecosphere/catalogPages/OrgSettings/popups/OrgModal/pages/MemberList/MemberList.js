@@ -1,5 +1,4 @@
 import {
-  ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
@@ -9,6 +8,7 @@ import {
   Platform,
   KeyboardAvoidingView,
 } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { useGlobalState } from '../../../../../../Context';
 import { checkOrg } from '../../../../../../helpers/fetchHelpers';
 import { gridArea } from '../../../../../../../layoutHelpers';

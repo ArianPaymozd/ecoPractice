@@ -1,5 +1,6 @@
-import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from 'react-native';
+import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from 'react-native';
 import { useGlobalState } from '../../../Context';
+import { ScrollView } from 'react-native-gesture-handler';
 import { gridArea } from '../../../../layoutHelpers';
 import { useEffect, useState } from 'react';
 import Fuse from 'fuse.js';
