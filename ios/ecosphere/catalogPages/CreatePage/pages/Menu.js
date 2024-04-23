@@ -84,7 +84,7 @@ const Menu = ({useCreatePageHelpers}) => {
             <Text style={[{ ...styles.caption }, !isConnected && { color: '#A7A7A7' }]}>New Folder</Text>
 
             {!isConnected && (
-              <View style={{ marginLeft: 8 }}>
+              <View style={{ marginLeft: getResponsiveHeight(8) }}>
                 <EcoLocked
                   width={getResponsiveWidth(14)}
                   height={getResponsiveHeight(16)}

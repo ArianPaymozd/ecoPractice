@@ -118,7 +118,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
             setSearchFocusState(false);
             setShowMainNav(true);
           }}
-          style={{ width: 37 }}
+          style={{ width: getResponsiveWidth(37) }}
         >
           <EcoBack />
         </TouchableOpacity>
@@ -132,7 +132,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
       >
         <Text
           style={{
-            fontSize: 15,
+            fontSize: getResponsiveHeight(15),
             fontFamily: 'Poppins-SemiBold',
             color: '#93ddff',
           }}
@@ -148,7 +148,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
         flexDirection: 'row',
       }}
     >
-      <View style={{ width: 37 }}></View>
+      <View style={{ width: getResponsiveWidth(37) }}></View>
       <Text
         style={{
           fontSize: getResponsiveHeight(13),
@@ -247,8 +247,8 @@ const Licenses = ({useOrgSettingshelpers}) => {
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   // height: getPixelsFromRow(51),
-                  paddingVertical: 15,
-                  paddingHorizontal: 18,
+                  paddingVertical: getResponsiveHeight(15),
+                  paddingHorizontal: getResponsiveWidth(18),
                 }}
               >
                 <Text numberOfLines={1} style={{ ...styles.userNameText, maxWidth: getResponsiveWidth(279) }}>
@@ -259,14 +259,14 @@ const Licenses = ({useOrgSettingshelpers}) => {
                     style={{
                       borderWidth: 1.75,
                       borderColor: '#93DDFF',
-                      height: 23,
-                      width: 23,
+                      height: getResponsiveHeight(23),
+                      width: getResponsiveWidth(23),
                       borderRadius: 50,
                       justifyContent: 'center',
                       alignItems: 'center',
                     }}
                   >
-                    <EcoBlueCheck width={14} />
+                    <EcoBlueCheck width={getResponsiveWidth(14)} />
                   </View>
                 }
                 {!assignedUsers || selectedApp.length === 0 || !assignedUsers[user.email] && 
@@ -274,8 +274,8 @@ const Licenses = ({useOrgSettingshelpers}) => {
                     style={{
                       borderWidth: 1.75,
                       borderColor: 'rgba(204, 204, 204, 0.55)',
-                      height: 23,
-                      width: 23,
+                      height: getResponsiveHeight(23),
+                      width: getResponsiveWidth(23),
                       borderRadius: 50,
                     }}
                   />

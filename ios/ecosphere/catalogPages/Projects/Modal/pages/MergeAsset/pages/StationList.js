@@ -92,7 +92,7 @@ const StationList = ({ useMergeAssetHelpers }) => {
 
   return (
     <>
-      <View style={{ height: 1, backgroundColor: '#CCCCCC', marginTop: getResponsiveHeight(16), opacity: 0.6 }} />
+      <View style={{ height: getResponsiveHeight(1), backgroundColor: '#CCCCCC', marginTop: getResponsiveHeight(16), opacity: 0.6 }} />
       <Text
         style={{
           fontFamily: 'Poppins-SemiBold',
@@ -148,7 +148,7 @@ const StationList = ({ useMergeAssetHelpers }) => {
       <ScrollView style={{ height: getResponsiveHeight(332), marginTop: getResponsiveHeight(32) }}>
         <Pressable style={{ flexWrap: 'wrap', flexDirection: 'row' }}>
           {renderStations()}
-          <View style={{ height: getResponsiveHeight(88), width: 1 }} />
+          <View style={{ height: getResponsiveHeight(88), width: getResponsiveWidth(1) }} />
         </Pressable>
       </ScrollView>
       {selectedAsset && (

@@ -121,13 +121,13 @@ const Dashboard = ({useOrgSettingshelpers}) => {
               )}
             </View>
           </View>
-          <View style={{ marginTop: 8 }}>
+          <View style={{ marginTop: getResponsiveHeight(8) }}>
             <TouchableOpacity
               onPress={() => setOpenDropdown(true)}
               style={{ flexDirection: 'row', alignItems: 'center' }}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Text style={{ ...styles.subText, marginRight: 10, maxWidth: 166 }} numberOfLines={1}>
+                <Text style={{ ...styles.subText, marginRight: getResponsiveWidth(10), maxWidth: getResponsiveWidth(166) }} numberOfLines={1}>
                   {org.orgName}
                 </Text>
                 <EcoDropDownArrow />
@@ -136,7 +136,7 @@ const Dashboard = ({useOrgSettingshelpers}) => {
           </View>
 
           {org.userList.find((i) => i.email === userEmail).role === 0 &&
-            <View style={{ flexDirection: 'row', marginTop: 28, justifyContent: 'space-between' }}>
+            <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), justifyContent: 'space-between' }}>
               {org.owner === userEmail && (
                 <View>
                   <View
