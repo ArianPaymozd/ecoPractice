@@ -1,11 +1,11 @@
-import { Text, TouchableOpacity, View, Pressable, FlatList } from 'react-native';
+import { Text, TouchableOpacity, View, Pressable } from 'react-native';
 import { useUniversalState } from '../../Context';
 import { shareAsync } from 'expo-sharing';
 import { useGlobalState } from '../Context';
 import { gridArea } from '../../layoutHelpers';
 import Canvas from 'react-native-canvas';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
-import { ScrollView } from 'react-native-gesture-handler';
+import { FlatList, ScrollView } from 'react-native-gesture-handler';
 
 import EcoLeave from '../assets/icons/EcoLeave.svg';
 import EcoFilter from '../assets/icons/EcoFilter.svg';
@@ -71,22 +71,22 @@ const Export = () => {
       {pdfUri.length === 0 &&
         <>
           {!showFilter &&
-            <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
+            <View style={{ paddingHorizontal: getResponsiveWidth(16) }}>
               <View
                 style={{
                   backgroundColor: '#F1F1F1',
-                  marginTop: 68,
-                  marginRight: -8,
+                  marginTop: getResponsiveHeight(68),
+                  marginRight: getResponsiveWidth(-8),
                   borderRadius: 999,
                   alignSelf: 'flex-end',
                   alignItems: 'flex-start',
                 }}
               >
-                <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 10 }}> {exports.length} </Text>
+                <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(10) }}> {exports.length} </Text>
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: 39 }}>
+                  <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: getResponsiveWidth(39) }}>
                     <EcoLeave />
                   </TouchableOpacity>
                   <Text style={{ ...styles.headerText }}>Export</Text>
@@ -100,7 +100,7 @@ const Export = () => {
                       setShowMainNav(false);
                       setBuffering(false);
                     }}
-                    style={{ marginRight: 20 }}
+                    style={{ marginRight: getResponsiveWidth(20) }}
                   >
                     <EcoPreview />
                   </TouchableOpacity>
@@ -117,17 +117,17 @@ const Export = () => {
               </View>
 
               <View>
-                <Text style={{ ...styles.italicText, marginLeft: 39, marginTop: 12 }}>
+                <Text style={{ ...styles.italicText, marginLeft: getResponsiveWidth(39), marginTop: getResponsiveHeight(12) }}>
                   Select photos to export.
                 </Text>
               </View>
 
               <View
-                style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', marginTop: 20, marginBottom: 24 }}
+                style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', marginTop: getResponsiveHeight(20), marginBottom: getResponsiveHeight(24) }}
               ></View>
 
               <View
-                style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}
+                style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: getResponsiveHeight(4) }}
               >
                 <TouchableOpacity onPress={() => handleCheckAll()}>
                   <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
@@ -141,7 +141,7 @@ const Export = () => {
                     setShowMainNav(false);
                   }}
                 >
-                  <Text style={{ ...styles.semiBold, color: '#93ddff', marginRight: 8 }}>
+                  <Text style={{ ...styles.semiBold, color: '#93ddff', marginRight: getResponsiveWidth(8) }}>
                     {/* Filter {filterTotalState} */}
                     Filter{filterTotalState ? ` (${filterTotalState})` : null}
                   </Text>
@@ -179,15 +179,15 @@ const Export = () => {
                     return (
                       <View
                         key={idx + imgIDX}
-                        style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: 20 }}
+                        style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: getResponsiveHeight(20) }}
                       >
                         <Pressable onPress={() => handleCheck(image.date, image.dir, idx)}>
                           <ImageLoader
                             style={{
-                              height: 159,
+                              height: getResponsiveHeight(159),
                               width: deviceWidth - getResponsiveWidth(32),
                               borderRadius: 7,
-                              marginBottom: 12,
+                              marginBottom: getResponsiveHeight(12),
                               borderColor: '#76B1CC',
                               borderWidth:
                                 (
@@ -211,16 +211,16 @@ const Export = () => {
                             }}
                           >
                             <View>
-                              <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
+                              <Text style={{ ...styles.semiBold, marginBottom: getResponsiveHeight(16) }}>
                                 {dirMap.find((i) => i.value === image.dir)?.label}
                               </Text>
                               <Text
                                 numberOfLines={1}
                                 style={{
                                   ...styles.italicText,
-                                  fontSize: 11,
-                                  marginBottom: 4,
-                                  maxWidth: deviceWidth * 0.8,
+                                  fontSize: getResponsiveHeight(11),
+                                  marginBottom: getResponsiveHeight(4),
+                                  maxWidth: getResponsiveWidth(281),
                                 }}
                               >
                                 {station.stationName}
@@ -229,8 +229,8 @@ const Export = () => {
                             </View>
                             <View
                               style={{
-                                width: 28,
-                                height: 28,
+                                width: getResponsiveHeight(28),
+                                height: getResponsiveHeight(28),
                                 borderRadius: 9999,
                                 borderColor:
                                   (
@@ -268,7 +268,7 @@ const Export = () => {
                               ) ?
                                 null
                               : <View
-                                  style={{ backgroundColor: '#76B1CC', borderRadius: 9999, width: 18, height: 18 }}
+                                  style={{ backgroundColor: '#76B1CC', borderRadius: 9999, width:getResponsiveHeight(18), height:getResponsiveHeight(18) }}
                                 ></View>}
                             </View>
                           </View>
@@ -300,7 +300,7 @@ const Export = () => {
       {pdfUri.length > 0 && <>
           {
             <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
-              <View style={{ ...gridArea(844, 9, [68, 1, 844, 8]) }}>
+              <View style={{ marginTop: getResponsiveHeight(64), paddingHorizontal: getResponsiveWidth(16) }}>
                 <View
                   style={{
                     flexDirection: 'row',
@@ -314,7 +314,7 @@ const Export = () => {
                         setPdfUri('');
                         setShowMainNav(true);
                       }}
-                      style={{ width: 32 }}
+                      style={{ width: getResponsiveWidth(32) }}
                     >
                       <EcoBackArrow />
                     </TouchableOpacity>

@@ -803,7 +803,7 @@ const useExportHelpers = () => {
 const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
-    fontSize: 24,
+    fontSize: getResponsiveHeight(24),
     fontFamily: 'Poppins-SemiBold',
   },
 
@@ -814,19 +814,19 @@ const styles = StyleSheet.create({
   },
 
   italicText: {
-    fontSize: 12,
+    fontSize: getResponsiveHeight(12),
     fontFamily: 'Poppins-Italic',
     color: '#ededed',
   },
 
   semiBold: {
-    fontSize: 14,
+    fontSize: getResponsiveHeight(14),
     color: '#ededed',
     fontFamily: 'Poppins-SemiBold',
   },
 
   medium: {
-    fontSize: 13,
+    fontSize: getResponsiveHeight(13),
     fontFamily: 'Poppins-Medium',
     color: '#cccccc',
   },
@@ -839,24 +839,24 @@ const styles = StyleSheet.create({
   grayButton: {
     backgroundColor: '#3f3f3f',
     borderRadius: 99,
-    height: 48,
+    height: getResponsiveHeight(48),
   },
 
   blueButton: {
     backgroundColor: '#76b1cc',
     borderRadius: 99,
-    height: 48,
+    height: getResponsiveHeight(48),
   },
 
   buttonText: {
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 16,
+    fontSize: getResponsiveHeight(16),
     color: '#f1f1f1',
   },
 
   disabledText: {
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 16,
+    fontSize: getResponsiveHeight(16),
     color: '#b1b1b1',
   }, 
 })   
@@ -886,6 +886,7 @@ const styles = StyleSheet.create({
 
 
           dirMap,
+          directions,
 
 
 
