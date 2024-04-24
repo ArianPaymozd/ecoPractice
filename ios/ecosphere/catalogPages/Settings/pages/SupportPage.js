@@ -49,6 +49,7 @@ const SupportPage = ({useSettingsHelpers}) => {
     messageError, setMessageError,
     setShowAppDropdown,
     setShowCategoryDropdown,
+    avoidanceOffset, setAvoidanceOffset,
 
 
 
@@ -82,7 +83,7 @@ const SupportPage = ({useSettingsHelpers}) => {
         setMessageError(false);
       }}
       padding={true}
-      offset={-200}
+      offset={avoidanceOffset}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(32) }}>
         <View style={{ width: getResponsiveWidth(29) }}>
@@ -122,6 +123,7 @@ const SupportPage = ({useSettingsHelpers}) => {
           style={{ ...styles.inputText, fontFamily: 'Poppins-Regular', flex: 1 }}
           placeholderTextColor={'rgba(204,204,204,0.8)'}
           placeholderStyle={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14) }}
+          onFocus={() => {setAvoidanceOffset(-400)}}
         />
       </View>
       <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>
@@ -228,6 +230,7 @@ const SupportPage = ({useSettingsHelpers}) => {
           }}
           placeholderTextColor={'rgba(204,204,204,0.8)'}
           placeholderStyle={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14) }}
+          onFocus={() => {setAvoidanceOffset(-100)}}
         />
       </View>
       <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>

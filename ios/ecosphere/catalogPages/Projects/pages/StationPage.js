@@ -144,7 +144,8 @@ const StationPage = ({useProjectHelpers}) => {
               <TouchableOpacity
                 onPress={() => {
                   setBuffering(true);
-                  setPopulateCreatePage(true), setShowCreatePage(true);
+                  setPopulateCreatePage(true);
+                  setShowCreatePage(true);
                 }}
               >
                 <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>

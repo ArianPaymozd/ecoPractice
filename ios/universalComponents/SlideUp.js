@@ -8,7 +8,7 @@ const SlideUp = ({ children, toggler, zIndex = 999999999999, padding = false, av
     <>
       {avoid ?
         <KeyboardAvoidingView
-          keyboardVerticalOffset={Platform.OS === 'ios' ? getResponsiveHeight(offset) : 0}
+          keyboardVerticalOffset={getResponsiveHeight(offset)}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={{
             position: 'absolute',

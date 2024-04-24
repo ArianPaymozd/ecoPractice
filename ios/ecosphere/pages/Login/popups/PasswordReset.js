@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { gridArea } from '../../../../layoutHelpers';
 import Config from '../../../../Config';
 import { useUniversalState } from '../../../../Context';
+import SlideUp from '../../../../universalComponents/SlideUp';
 
 const PasswordReset = ({ useLoginHelpers }) => {
   const { 
@@ -17,19 +18,17 @@ const PasswordReset = ({ useLoginHelpers }) => {
   const { 
     deviceWidth, 
     setPopupMsgState, 
-    setClearPopupState 
+    setClearPopupState,
+    getResponsiveHeight,
+    getResponsiveWidth,
   } = useUniversalState();
 
 
   return (
     <>
       {!sent &&
-        <KeyboardAvoidingView
-          style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        >
-          <View style={{ ...gridArea(844, 9, [503, 0, 844, 9]), ...styles.modal }}>
-            <Text style={styles.headerText}>Forgot password?</Text>
+        <SlideUp toggler={setResetingPassword} padding={true} avoid={true}>
+            <Text style={{...styles.headerText, marginTop: getResponsiveHeight(26)}}>Forgot password?</Text>
             <Text style={styles.bodyText}>
               Please enter the email associated with your account below to begin the recovery process.
             </Text>
@@ -40,9 +39,8 @@ const PasswordReset = ({ useLoginHelpers }) => {
               value={email}
               onChangeText={setEmail}
             />
-            <KeyboardAvoidingView
-              style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 56 }}
-              behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            <View
+              style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(56), marginBottom: getResponsiveHeight(48) }}
             >
               <TouchableOpacity
                 onPress={() => setResetingPassword(false)}
@@ -65,9 +63,8 @@ const PasswordReset = ({ useLoginHelpers }) => {
               >
                 <Text style={{ ...styles.buttonText }}>Send</Text>
               </TouchableOpacity>
-            </KeyboardAvoidingView>
-          </View>
-        </KeyboardAvoidingView>
+            </View>
+        </SlideUp>
       }
       {sent && 
         <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)' }}>

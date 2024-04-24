@@ -46,3 +46,5 @@ const useAWSHelpers = () => {
   };
 }
 
+export default useAWSHelpers;
+

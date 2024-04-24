@@ -50,7 +50,6 @@ const CreatePage = () => {
       }
       {showCreateAsset &&
         <CreateAsset useCreatePageHelpers={helpers} />
-
       }
 
       {openDropdown &&
