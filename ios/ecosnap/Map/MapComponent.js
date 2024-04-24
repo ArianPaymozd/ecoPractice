@@ -248,7 +248,7 @@ const MapComponent = () => {
           );
         })}
       </MapView>
-      {/* <MapUI useMapHelpers={helpers} /> */}
+      <MapUI useMapHelpers={helpers} />
     </>
   );
 };

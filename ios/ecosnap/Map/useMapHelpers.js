@@ -5,6 +5,7 @@ import {  StyleSheet } from 'react-native';
 
 import Config from '../../Config';
 import * as Location from 'expo-location';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;

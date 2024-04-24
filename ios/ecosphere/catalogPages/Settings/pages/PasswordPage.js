@@ -30,6 +30,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
     hideOldPass, setHideOldPass,
     hideNewPass, setHideNewPass,
     hideConfirmPass, setHideConfirmPass,
+    avoidanceOffset, setAvoidanceOffset,
 
 
 
@@ -56,7 +57,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
         setSelectedSetting('');
       }}
       padding={true}
-      avoid={false}
+      offset={avoidanceOffset}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(32) }}>
         <View style={{ width: getResponsiveWidth(29) }}>
@@ -89,6 +90,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
           style={{ ...styles.inputText, flex: 1 }}
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={{ ...styles.placeInputText.fontFamily }}
+          onFocus={() => {setAvoidanceOffset(-400)}}
         />
         <TouchableOpacity onPress={() => setHideOldPass((prev) => !prev)}>
           {hideOldPass &&
@@ -127,6 +129,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
           style={{ ...styles.inputText, flex: 1 }}
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={{ ...styles.placeInputText.fontFamily }}
+          onFocus={() => {setAvoidanceOffset(-400)}}
         />
         <TouchableOpacity onPress={() => setHideNewPass((prev) => !prev)}>
           {hideNewPass &&
@@ -163,6 +166,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
           style={{ ...styles.inputText, flex: 1 }}
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={{ ...styles.placeInputText.fontFamily }}
+          onFocus={() => {setAvoidanceOffset(-300)}}
         />
         <TouchableOpacity onPress={() => setHideConfirmPass((prev) => !prev)}>
           {hideConfirmPass &&

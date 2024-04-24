@@ -36,6 +36,7 @@ const ProjectPage = ({useCreatePageHelpers}) => {
   } = useUniversalState();
 
   const {
+    setShowCreateAsset,
     setSelectingAsset,
     projectSearch, setProjectSearch,
     renderedProjects,
@@ -80,6 +81,7 @@ const ProjectPage = ({useCreatePageHelpers}) => {
                 <TouchableOpacity
                   onPress={() => {
                     setSelectingAsset(false);
+                    setShowCreateAsset(false);
                   }}
                 >
                   <EcoBack />

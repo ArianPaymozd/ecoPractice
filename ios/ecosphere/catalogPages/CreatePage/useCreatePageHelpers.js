@@ -9,7 +9,7 @@ import {
 import Project from '../../components/Project';
 import Fuse from 'fuse.js';
 
-import { handleCreateProject } from '../../helpers/catalogHelpers';
+import { handleCreateProject, handleCreateStation } from '../../helpers/catalogHelpers';
 import { createFolder, getStations } from '../../helpers/fetchHelpers';
 
 import { useGlobalState } from '../../Context';
@@ -158,6 +158,8 @@ const useCreatePageHelpers = () => {
     setCreatingFolder(false);
     setShowAddAssetState('');
     setSelectedProjectID('');
+    setShowCreateAsset(false);
+    setShowCreateProject(false);
     setShowCreatePage(false);
   };
 

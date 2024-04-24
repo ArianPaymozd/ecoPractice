@@ -18,7 +18,6 @@ import { gridArea } from '../../../layoutHelpers';
 import { useEffect, useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { editLogo, editProfilePicture } from '../../helpers/awsHelpers';
 import { useUniversalState } from '../../../Context';
 import { checkOrg, checkToken, updateLastOrg } from '../../helpers/fetchHelpers';
 
@@ -42,11 +41,12 @@ import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownA
 import Picker from '../../../universalComponents/Picker';
 import Config from '../../../Config';
 import SlideUp from '../../../universalComponents/SlideUp';
+import useAWSHelpers from '../../helpers/awsHelpers';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const useSettingsHelpers = () => {
-
+const { editLogo, editProfilePicture } = useAWSHelpers();
 
   // CONTEXT VALUES
   const { 
@@ -115,6 +115,7 @@ const useSettingsHelpers = () => {
   const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
   const [changeNameErrorMessage, setchangeNameErrorMessage] = useState('');
   const [disablePassErrMsgState, setDisablePassErrMsgState] = useState('');
+  const [avoidanceOffset, setAvoidanceOffset] = useState(-400);
       
   
       
@@ -732,6 +733,7 @@ const useSettingsHelpers = () => {
     showCategoryDropdown, setShowCategoryDropdown,
     changeNameErrorMessage, setchangeNameErrorMessage,
     disablePassErrMsgState, setDisablePassErrMsgState,
+    avoidanceOffset, setAvoidanceOffset,
 
 
 

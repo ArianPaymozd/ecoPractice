@@ -21,6 +21,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
     projectID,
     getResponsiveWidth,
     getResponsiveHeight,
+    setBuffering,
   } = useUniversalState();
 
   return (
@@ -47,9 +48,10 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                 <Text style={{ ...styles.appName, fontSize: getResponsiveHeight(16) }}>{appName}</Text>
                 <TouchableOpacity
                   onPress={() => {
+                    setBuffering(true);
+                    setSelectedApp(app);
                     setPopulateCreatePage(true);
                     setShowCreatePage(true);
-                    setShowAddAssetState(app);
                   }}
                   style={{ zIndex: 5 }}
                 >
