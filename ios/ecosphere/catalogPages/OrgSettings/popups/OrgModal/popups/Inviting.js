@@ -147,7 +147,7 @@ const Inviting = ({ useOrgModalHelpers }) => {
       }
       <View
         style={{
-          width: '100%',
+          width: getResponsiveWidth(358),
           flexDirection: 'row',
           justifyContent: 'space-between',
           marginTop: getResponsiveHeight(56),

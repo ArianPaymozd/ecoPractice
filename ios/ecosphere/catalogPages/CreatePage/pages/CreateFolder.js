@@ -84,12 +84,12 @@ const CreateFolder = ({useCreatePageHelpers}) => {
         }}
       >
         {folderError.length > 0 &&
-          <>
+          <View style={{flexDirection: 'row'}}>
             <EcoWarning />
-            <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>
+            <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: getResponsiveWidth(333) }}>
               {folderError}
             </Text>
-          </>
+          </View>
         }
       </View>
 

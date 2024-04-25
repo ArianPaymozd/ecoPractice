@@ -40,8 +40,8 @@ const OrgAppItem = ({ appColor, appName, quantity, locked = false, onPress, next
                   backgroundColor: appColor,
                   borderRadius: 10,
                   height: getResponsiveHeight(171),
-                  width: deviceWidth / 2 - 24,
-                  paddingHorizontal: 16,
+                  width: getResponsiveWidth(171),
+                  paddingHorizontal: getResponsiveWidth(16),
                   paddingVertical: getResponsiveHeight(20),
                 }}
               >
@@ -84,8 +84,8 @@ const OrgAppItem = ({ appColor, appName, quantity, locked = false, onPress, next
                 backgroundColor: appColor,
                 borderRadius: 8,
                 height: getResponsiveHeight(113),
-                width: deviceWidth / 2 - 24,
-                paddingHorizontal: 16,
+                width: getResponsiveWidth(171),
+                paddingHorizontal: getResponsiveWidth(16),
                 paddingVertical: getResponsiveHeight(16),
                 justifyContent: 'space-between',
                 flexDirection: 'column',

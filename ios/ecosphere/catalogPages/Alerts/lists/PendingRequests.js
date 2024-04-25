@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { useUniversalState } from '../../../../Context';
 import EcoTrashRed from '../../../assets/icons/EcoTrashRed.svg';
 import { useGlobalState } from '../../../Context';
+import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 const PendingRequests = ({useAlertHelpers}) => {
   const { 
@@ -31,7 +32,8 @@ const PendingRequests = ({useAlertHelpers}) => {
           <View
             style={{
               paddingHorizontal: getResponsiveWidth(16),
-              height: getResponsiveHeight(121),
+              // height: getResponsiveHeight(121),
+              paddingVertical: getResponsiveHeight(16),
               borderTopWidth: 1,
               borderColor: 'rgba(204, 204, 204, 0.24)',
             }}
@@ -41,7 +43,7 @@ const PendingRequests = ({useAlertHelpers}) => {
                 color: '#F1F1F1',
                 fontFamily: 'Poppins-SemiBold',
                 fontSize: getResponsiveHeight(15),
-                marginTop: getResponsiveHeight(16),
+                // marginTop: getResponsiveHeight(16),
               }}
             >
               {request.destination === 'project' ? 'Copy' : 'Merge'} Request

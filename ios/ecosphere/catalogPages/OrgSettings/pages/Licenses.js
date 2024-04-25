@@ -227,14 +227,14 @@ const Licenses = ({useOrgSettingshelpers}) => {
         position: 'absolute',
         height: getPixelsFromRow(380),
         top: getPixelsFromRow(299),
-        width: deviceWidth * 0.92,
-        left: deviceWidth * 0.04,
+        width: getResponsiveWidth(358),
+        left: getResponsiveWidth(16),
       }}
     >
       <Pressable>
         {filteredUsers.map((user, idx) => {
           return (
-            <Pressable onPress={() => handleCheckUser(user)} style={{ marginBottom: 16 }}>
+            <Pressable onPress={() => handleCheckUser(user)} style={{ marginBottom: getResponsiveHeight(16) }}>
               <View
                 key={idx}
                 style={{

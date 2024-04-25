@@ -21,6 +21,7 @@ import EcoBack from '../../../assets/icons/EcoBack.svg';
 import EcoBlueCheck from '../../../../assets/EcoBlueCheck.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import CancelingSub from '../popups/CancelingSub';
+import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 const CanceledSub = ({useOrgSettingshelpers}) => {
   const {
@@ -110,18 +111,18 @@ const CanceledSub = ({useOrgSettingshelpers}) => {
           backgroundColor: '#1E1E1E',
           ...gridArea(844, 9, [289, 1, 556, 8]),
           borderRadius: 7,
-          paddingVertical: (24 / 844) * deviceHeight,
-          paddingHorizontal: (16 / 390) * deviceWidth,
+          paddingVertical: getResponsiveHeight(24),
+          paddingHorizontal: getResponsiveWidth(16),
           zIndex: 11,
         }}
       >
         <Text style={{ ...styles.popupHeaderText }}>Subscription Canceled</Text>
-        <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+        <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
           Your subscription for{' '}
           <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>{selectedApp}</Text> has been cancelled
           and you will no longer be billed.
         </Text>
-        <Text style={{ ...styles.popupDescriptionText, marginTop: (16 / 844) * deviceHeight }}>
+        <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
           You will continue to have access to{' '}
           <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>{selectedApp}</Text> until the end of
           your current billing cycle on:{' '}
@@ -132,10 +133,10 @@ const CanceledSub = ({useOrgSettingshelpers}) => {
         </Text>
         <View
           style={{
-            width: '100%',
+            width: getResponsiveWidth(326),
             flexDirection: 'row',
             justifyContent: 'center',
-            marginTop: (52 / 844) * deviceHeight,
+            marginTop: getResponsiveHeight(52),
           }}
         >
           <TouchableOpacity
@@ -145,7 +146,7 @@ const CanceledSub = ({useOrgSettingshelpers}) => {
             }}
             style={{
               height: getResponsiveHeight(52),
-              width: (deviceWidth * 0.92 - 48) / 2,
+              width: getResponsiveWidth(171),
               borderRadius: 29,
               backgroundColor: '#76B1CC',
               justifyContent: 'center',

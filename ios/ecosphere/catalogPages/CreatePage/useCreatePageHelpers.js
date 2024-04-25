@@ -16,6 +16,7 @@ import { useGlobalState } from '../../Context';
 import { useUniversalState } from '../../../Context';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 
 const useCreatePageHelpers = () => {
@@ -187,7 +188,7 @@ const useCreatePageHelpers = () => {
       const group = sortedProjects[idx];
       const expandable = [];
       const projectHeight = listView ? getResponsiveHeight(121) : getResponsiveHeight(154);
-      const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
+      const projectWidth = listView ? getResponsiveWidth(358) : getResponsiveWidth(171);
       const projectVerticalMargin = listView ? getResponsiveHeight(8) : getResponsiveHeight(10);
       const projectTotalVerticalMargin = projectVerticalMargin * 2;
 
@@ -631,7 +632,7 @@ const useCreatePageHelpers = () => {
 
   const styles = StyleSheet.create({
     closeCreatePageBtn: {
-      height: '100%',
+      height: getResponsiveHeight(58),
       aspectRatio: 1,
       backgroundColor: '#3F3F3F',
       borderRadius: 9999,
@@ -752,7 +753,6 @@ const useCreatePageHelpers = () => {
       justifyContent: 'center',
       color: '#727272',
     },
-    darkGradient: {},
     errorText: {
       fontFamily: 'Poppins-SemiBold',
       fontSize: getResponsiveHeight(12),

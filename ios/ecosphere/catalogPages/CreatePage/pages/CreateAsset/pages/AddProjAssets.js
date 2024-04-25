@@ -54,7 +54,7 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
           </Text>
         </View>
       </View>
-      <View style={{}}>
+      <View>
         <View style={{ marginTop: getResponsiveHeight(36) }}>
           <TextInput
             placeholder={`New Asset Name`}

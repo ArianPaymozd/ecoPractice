@@ -59,7 +59,7 @@ const Denying = ({useAlertHelpers}) => {
         </Text>
         <View
           style={{
-            width: '100%',
+            width: getResponsiveWidth(327),
             position: 'absolute',
             bottom: getResponsiveHeight(24),
             left: getResponsiveWidth(16),

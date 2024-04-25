@@ -69,7 +69,7 @@ const Deleting = ({ useManageAccessHelpers }) => {
           paddingVertical: getResponsiveHeight(24),
         }}
       >
-        <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16), color: '#F1F1F1' }}>
+        <Text numberOfLines={1} style={{ fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16), color: '#F1F1F1' }}>
           Remove {selectedMember.name}?
         </Text>
         <Text
@@ -93,7 +93,7 @@ const Deleting = ({ useManageAccessHelpers }) => {
         </Text>
         <View
           style={{
-            width: '100%',
+            width: getResponsiveWidth(326),
             position: 'absolute',
             bottom: getResponsiveHeight(24),
             left: getResponsiveWidth(16),
