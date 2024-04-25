@@ -129,7 +129,7 @@ const PreviewPage = ({useAlertHelpers}) => {
       </View>
       <View
         style={{
-          height: 1,
+          height: getResponsiveHeight(1),
           backgroundColor: '#CCCCCC',
           opacity: 0.24,
           marginTop: getResponsiveHeight(10),
@@ -159,7 +159,7 @@ const PreviewPage = ({useAlertHelpers}) => {
         style={{
           height: getResponsiveHeight(108),
           paddingHorizontal: getResponsiveWidth(16),
-          width: '100%',
+          width: getResponsiveWidth(390),
           position: 'absolute',
           bottom: 0,
           flexDirection: 'row',

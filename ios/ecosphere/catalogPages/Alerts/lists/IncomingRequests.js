@@ -29,7 +29,8 @@ const IncomingRequests = ({useAlertHelpers}) => {
             onPress={() => handleSelectRequest(request)}
             style={{
               paddingHorizontal: getResponsiveWidth(16),
-              height: getResponsiveHeight(144),
+              // height: getResponsiveHeight(144),
+              paddingVertical: getResponsiveHeight(16),
               borderTopWidth: 1,
               borderColor: 'rgba(204, 204, 204, 0.24)',
             }}
@@ -40,7 +41,7 @@ const IncomingRequests = ({useAlertHelpers}) => {
                 color: '#F1F1F1',
                 fontFamily: 'Poppins-SemiBold',
                 fontSize: getResponsiveHeight(15),
-                marginTop: getResponsiveHeight(16),
+                // marginTop: getResponsiveHeight(16),
                 maxWidth: getResponsiveWidth(323),
               }}
             >

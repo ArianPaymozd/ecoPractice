@@ -152,10 +152,10 @@ const ProjectPage = ({useCreatePageHelpers}) => {
           </>
         }
 
-        <ScrollView style={{ height: getResponsiveHeight(10), marginTop: searching ? getPixelsFromRow(165) : 80 }}>
+        <ScrollView style={{ height: getResponsiveHeight(10), marginTop: searching ? getResponsiveHeight(165) : getResponsiveHeight(80) }}>
           <Pressable>
             {renderedProjects}
-            <View style={{ height: getPixelsFromRow(112) }}></View>
+            <View style={{ height: getResponsiveHeight(112) }}></View>
           </Pressable>
         </ScrollView>
       </View>

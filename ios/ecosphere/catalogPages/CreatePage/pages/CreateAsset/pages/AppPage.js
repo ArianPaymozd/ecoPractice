@@ -50,7 +50,7 @@ const AppPage = ({useCreatePageHelpers}) => {
           flexDirection: 'row',
           justifyContent: 'space-between',
           marginTop: getResponsiveHeight(32),
-          marginLeft: '4%',
+          marginLeft: getResponsiveWidth(16),
         }}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -70,7 +70,7 @@ const AppPage = ({useCreatePageHelpers}) => {
         style={{
           ...styles.subtitle,
           marginTop: getResponsiveHeight(8),
-          marginLeft: getResponsiveWidth(33) + deviceWidth * 0.04,
+          marginLeft: getResponsiveWidth(50.5),
         }}
       >
         Select an app to add an asset to.

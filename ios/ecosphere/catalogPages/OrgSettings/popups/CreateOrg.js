@@ -107,7 +107,7 @@ const CreateOrg = ({useOrgSettingshelpers}) => {
           <Text style={{ ...styles.inviteHeader }}>New Organization</Text>
         </View>
       </View>
-      <View style={{}}>
+      <View>
         <View style={{ marginTop: getResponsiveHeight(36) }}>
           <Text style={{ ...styles.popupDescriptionText, marginBottom: getResponsiveHeight(12), fontSize: getResponsiveHeight(13) }}>
             Organization Name *

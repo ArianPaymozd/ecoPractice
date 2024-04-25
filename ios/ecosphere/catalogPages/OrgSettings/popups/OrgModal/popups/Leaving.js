@@ -129,7 +129,7 @@ const Leaving = ({ useOrgModalHelpers }) => {
         </View>
         <View
           style={{
-            width: '100%',
+            width: getResponsiveWidth(326),
             flexDirection: 'row',
             justifyContent: 'space-between',
             marginTop: getResponsiveHeight(52),

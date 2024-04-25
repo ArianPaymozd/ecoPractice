@@ -49,6 +49,7 @@ const StationPage = ({useProjectHelpers}) => {
     setProjectID,
     setBuffering,
     getResponsiveWidth,
+    getResponsiveHeight,
     userEmail,
     stationData,
   } = useUniversalState();
@@ -113,7 +114,7 @@ const StationPage = ({useProjectHelpers}) => {
                 }
               </TouchableOpacity>
               <TouchableOpacity
-                style={{ marginLeft: 20 }}
+                style={{ marginLeft: getResponsiveWidth(20) }}
                 onPress={() => {
                   setSearching(true), setShowMainNav(false);
                 }}
@@ -122,11 +123,11 @@ const StationPage = ({useProjectHelpers}) => {
               </TouchableOpacity>
             </View>
           </View>
-          <View style={{ marginTop: 30 }}>
+          <View style={{ marginTop: getResponsiveHeight(30) }}>
             <Text style={{ ...styles.header2 }}>Photo Stations</Text>
           </View>
-          <View style={{ marginTop: 8 }}>
-            <Text numberOfLines={1} style={{ ...styles.appNameText, width: 358 }}>
+          <View style={{ marginTop: getResponsiveHeight(8) }}>
+            <Text numberOfLines={1} style={{ ...styles.appNameText, width: getResponsiveWidth(358) }}>
               {selectedApp.length >= 4 &&
                 selectedApp.slice(0, 3) + selectedApp.charAt(3).toUpperCase() + selectedApp.slice(4)
               }
@@ -140,7 +141,7 @@ const StationPage = ({useProjectHelpers}) => {
             </Text>
           </View>
           {projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail).create &&
-            <View style={{ marginTop: 36 }}>
+            <View style={{ marginTop: getResponsiveHeight(36) }}>
               <TouchableOpacity
                 onPress={() => {
                   setBuffering(true);
@@ -148,7 +149,7 @@ const StationPage = ({useProjectHelpers}) => {
                   setShowCreatePage(true);
                 }}
               >
-                <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>
+                <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>
                   New Asset +
                 </Text>
               </TouchableOpacity>
@@ -157,7 +158,7 @@ const StationPage = ({useProjectHelpers}) => {
         </View>
       }
       <View style={{ ...gridArea(844, 9, [!searching ? 286 : 170, 1, !searching ? 735 : 844, 8]) }}>
-        <ScrollView style={{ height: '100%' }}>
+        <ScrollView style={{ height: getResponsiveHeight(626) }}>
           <Pressable>
             <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>
               <StationList useProjectHelpers={useProjectHelpers} />

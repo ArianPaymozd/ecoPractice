@@ -57,8 +57,8 @@ const Menu = ({useCreatePageHelpers}) => {
           }}
         >
           <View style={{ width: getResponsiveWidth(52), alignItems: 'center' }}>
-            <View style={{ width: getResponsiveWidth(37), height: '100%', ...styles.closeCreatePageBtn }}>
-              <EcoNewAsset height={getResponsiveHeight(20)} />
+            <View style={{ width: getResponsiveWidth(37), height: getResponsiveHeight(37), ...styles.closeCreatePageBtn }}>
+              <EcoNewAsset/>
             </View>
           </View>
           <View style={styles.createPageOption}>
@@ -76,7 +76,7 @@ const Menu = ({useCreatePageHelpers}) => {
           }}
         >
           <View style={{ width: getResponsiveWidth(52), alignItems: 'center' }}>
-            <View style={{ width: getResponsiveWidth(37), height: '100%', ...styles.closeCreatePageBtn }}>
+            <View style={{ width: getResponsiveWidth(37), height: getResponsiveHeight(37), ...styles.closeCreatePageBtn }}>
               <EcoNewFolder stroke={isConnected ? '#93DDFF' : '#A7A7A7'} />
             </View>
           </View>
@@ -104,8 +104,8 @@ const Menu = ({useCreatePageHelpers}) => {
             marginBottom: getResponsiveHeight(19),
           }}
         >
-          <View style={{}}>
-            <View style={{ width: getResponsiveWidth(52), height: '100%', ...styles.closeCreatePageBtn }}>
+          <View>
+            <View style={{ width: getResponsiveWidth(52), height: getResponsiveHeight(52), ...styles.closeCreatePageBtn }}>
               <EcoNewProject />
             </View>
           </View>
@@ -116,7 +116,7 @@ const Menu = ({useCreatePageHelpers}) => {
       </TouchableOpacity>
       <TouchableOpacity onPress={() => closePage()}>
         <View style={{ height: getResponsiveHeight(58), flexDirection: 'row', justifyContent: 'center' }}>
-          <View style={{ width: getResponsiveWidth(58), height: '100%', ...styles.closeCreatePageBtn }}>
+          <View style={{ width: getResponsiveWidth(58), height: getResponsiveHeight(58), ...styles.closeCreatePageBtn }}>
             <EcoCloseX />
           </View>
         </View>

@@ -103,12 +103,12 @@ const CreateProject = ({useCreatePageHelpers}) => {
             }}
           >
             {newProjNameError.length > 0 &&
-              <>
+              <View style={{flexDirection: 'row'}}>
                 <EcoWarning />
-                <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>
+                <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: getResponsiveWidth(333) }}>
                   {newProjNameError}
                 </Text>
-              </>
+              </View>
             }
           </View>
           <View style={{ marginTop: getResponsiveHeight(24) }}>
@@ -137,12 +137,12 @@ const CreateProject = ({useCreatePageHelpers}) => {
             }}
           >
             {newClientError.length > 0 &&
-              <>
+              <View style={{flexDirection: 'row'}}>
                 <EcoWarning />
-                <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>
+                <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: getResponsiveWidth(333) }}>
                   {newClientError}
                 </Text>
-              </>
+              </View>
             }
           </View>
           <View style={{ marginTop: getResponsiveHeight(24) }}>
@@ -172,12 +172,12 @@ const CreateProject = ({useCreatePageHelpers}) => {
             }}
           >
             {newProjNumError.length > 0 &&
-              <>
+              <View style={{flexDirection: 'row'}}>
                 <EcoWarning />
-                <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: '93%' }}>
+                <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: getResponsiveWidth(333) }}>
                   {newProjNumError}
                 </Text>
-              </>
+              </View>
             }
           </View>
           <View style={{ marginTop: getResponsiveHeight(24) }}>

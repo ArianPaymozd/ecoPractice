@@ -65,7 +65,7 @@ const Clearing = ({useAlertHelpers}) => {
         </Text>
         <View
           style={{
-            width: '100%',
+            width: getResponsiveWidth(327),
             position: 'absolute',
             bottom: getResponsiveHeight(24),
             left: getResponsiveWidth(16),
@@ -83,7 +83,7 @@ const Clearing = ({useAlertHelpers}) => {
               height: getResponsiveHeight(47),
               width: getResponsiveWidth(155),
               borderRadius: 29,
-              borderWidth: 1,
+              borderWidth: 1.5,
               borderColor: '#5D5D5D',
               justifyContent: 'center',
               alignItems: 'center',

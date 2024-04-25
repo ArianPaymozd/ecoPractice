@@ -121,7 +121,7 @@ const ManageAccess = ({ toggler }) => {
         <TextInput
           placeholder='Add people'
           style={{
-            height: '100%',
+            height: getResponsiveHeight(358),
             width: getResponsiveWidth(276),
             color: '#f1f1f1',
             fontFamily: 'Poppins-Regular',

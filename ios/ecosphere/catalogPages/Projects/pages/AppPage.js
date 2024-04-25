@@ -44,6 +44,7 @@ const AppPage = ({useProjectHelpers}) => {
     setProjectID,
     setBuffering,
     getResponsiveWidth,
+    getResponsiveHeight,
     userEmail,
     stationData,
   } = useUniversalState();
@@ -103,7 +104,7 @@ const AppPage = ({useProjectHelpers}) => {
           onPress={() => {
             setProjectID('');
           }}
-          style={{ width: 40, height: 40, justifyContent: 'center', alignItems: 'flex-start' }}
+          style={{ width: getResponsiveWidth(40), height: getResponsiveHeight(40), justifyContent: 'center', alignItems: 'flex-start' }}
         >
           <EcoBack />
         </TouchableOpacity>
@@ -113,14 +114,14 @@ const AppPage = ({useProjectHelpers}) => {
             setModalProjectID(projectID);
             setShowMainNav(false);
           }}
-          style={{ width: 50, height: 50, justifyContent: 'center', alignItems: 'flex-end' }}
+          style={{ width: getResponsiveWidth(50), height: getResponsiveHeight(50), justifyContent: 'center', alignItems: 'flex-end' }}
         >
           <EcoMore />
         </TouchableOpacity>
       </View>
       <View style={{ ...gridArea(844, 9, [140, 1, 173, 8]) }}>
         {projectID.length > 0 && filtered.length > 0 &&
-          <Text numberOfLines={1} style={{ ...styles.header2, width: 358 }}>
+          <Text numberOfLines={1} style={{ ...styles.header2, width: getResponsiveWidth(358) }}>
             {filtered.filter((project) => project.projectID === projectID)[0].projectName}
           </Text>
         }
@@ -140,7 +141,7 @@ const AppPage = ({useProjectHelpers}) => {
           ...gridArea(844, 9, [355, 1, 473, 8]),
           flexDirection: 'row',
           justifyContent: 'space-between',
-          marginTop: 24,
+          marginTop: getResponsiveHeight(24),
         }}
       >
         <AppPageItem

@@ -48,6 +48,7 @@ const ProjectPage = ({useProjectHelpers}) => {
     setProjectID,
     setBuffering,
     getResponsiveWidth,
+    getResponsiveHeight, 
     userEmail,
     stationData,
   } = useUniversalState();
@@ -114,7 +115,7 @@ const ProjectPage = ({useProjectHelpers}) => {
             }
           </TouchableOpacity>
           <TouchableOpacity
-            style={{ marginLeft: 20 }}
+            style={{ marginLeft: getResponsiveWidth(20) }}
             onPress={() => {
               setFiltered([]);
               setProjectSearch('');
@@ -191,8 +192,8 @@ const ProjectPage = ({useProjectHelpers}) => {
         <View style={{ ...gridArea(844, 9, [154, 1, 200, 8]), zIndex: 100 }}>
           <TouchableOpacity
             style={{
-              paddingHorizontal: 16,
-              paddingVertical: 10,
+              paddingHorizontal: getResponsiveWidth(16),
+              paddingVertical: getResponsiveHeight(10),
               borderRadius: 6,
               borderWidth: 1,
               borderColor: '#696969',
@@ -204,7 +205,7 @@ const ProjectPage = ({useProjectHelpers}) => {
             }}
             onPress={() => handleToggleDropdown(true)}
           >
-            <Text style={{ color: '#f1f1f1', fontSize: 13, fontFamily: 'Poppins-Regular' }}>
+            <Text style={{ color: '#f1f1f1', fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Regular' }}>
               {
                 [
                   { label: 'Project Name', value: 'name' },
@@ -215,7 +216,7 @@ const ProjectPage = ({useProjectHelpers}) => {
                 ].filter((item) => item.value === sortState)[0].label
               }
             </Text>
-            <View style={{ marginLeft: 22 }}>
+            <View style={{ marginLeft: getResponsiveWidth(22) }}>
               <EcoSnapDropDownArrow />
             </View>
           </TouchableOpacity>
@@ -224,14 +225,14 @@ const ProjectPage = ({useProjectHelpers}) => {
       <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, !searching ? 618 : 844, 8]) }}>
         <ScrollView
           stickyHeaderIndices={expantionMap.length ? [0] : null}
-          style={{ height: '100%', position: 'absolute', marginTop: 40, top: !searching ? 140 : 20 }}
+          style={{ height: getResponsiveHeight(612), position: 'absolute', marginTop: getResponsiveHeight(40), top: !searching ? getResponsiveHeight(140) : getResponsiveHeight(20) }}
         >
           {expantionMap.length > 0 &&
             <View>
               <View
                 style={{
                   backgroundColor: '#1e1e1e',
-                  marginBottom: 8,
+                  marginBottom: getResponsiveHeight(8),
                   flexDirection: 'row',
                   justifyContent: 'space-between',
                   alignItems: 'center',
@@ -241,7 +242,7 @@ const ProjectPage = ({useProjectHelpers}) => {
                   numberOfLines={1}
                   style={{
                     fontFamily: 'Poppins-Medium',
-                    fontSize: 16,
+                    fontSize: getResponsiveHeight(16),
                     color: '#f1f1f1',
                     maxWidth: getResponsiveWidth(285),
                   }}
@@ -254,7 +255,7 @@ const ProjectPage = ({useProjectHelpers}) => {
                     setFiltered(projects);
                   }}
                 >
-                  <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>View Less</Text>
+                  <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>View Less</Text>
                 </TouchableOpacity>
               </View>
             </View>

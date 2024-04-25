@@ -53,6 +53,7 @@ const useProjectHelpers = () => {
     setProjectID,
     setBuffering,
     getResponsiveWidth,
+    getResponsiveHeight,
     userEmail,
     stationData,
   } = useUniversalState();
@@ -95,9 +96,9 @@ const useProjectHelpers = () => {
     fuseOptions
   );
 
-  const projectHeight = listView ? 121 : 154;
-  const projectWidth = listView ? deviceWidth * 0.92 : deviceWidth / 2 - 28;
-  const projectVerticalMargin = listView ? 8 : 10;
+  const projectHeight = listView ? getResponsiveHeight(121) : getResponsiveHeight(154);
+  const projectWidth = listView ? getResponsiveHeight(358) : getResponsiveHeight(171);
+  const projectVerticalMargin = listView ? getResponsiveHeight(8) : getResponsiveHeight(10);
       
       
       
@@ -153,7 +154,7 @@ const useProjectHelpers = () => {
               marginVertical: projectVerticalMargin,
               height: projectHeight,
               width: projectWidth,
-              marginHorizontal: 5,
+              marginHorizontal: getResponsiveWidth(5),
             }}
           >
             <Project
@@ -179,7 +180,7 @@ const useProjectHelpers = () => {
             <View
               key={`${idx}label`}
               style={{
-                marginBottom: 8,
+                marginBottom: getResponsiveHeight(8),
                 flexDirection: 'row',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -189,7 +190,7 @@ const useProjectHelpers = () => {
                 numberOfLines={1}
                 style={{
                   fontFamily: 'Poppins-Medium',
-                  fontSize: 16,
+                  fontSize: getResponsiveHeight(16),
                   color: '#f1f1f1',
                   maxWidth: expandable.length > 10 ? getResponsiveWidth(285) : getResponsiveWidth(358),
                 }}
@@ -207,7 +208,7 @@ const useProjectHelpers = () => {
                     );
                   }}
                 >
-                  <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: 14 }}>
+                  <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>
                     {expantionMap === label ? 'View Less' : 'View All'}
                   </Text>
                 </TouchableOpacity>
@@ -227,7 +228,7 @@ const useProjectHelpers = () => {
           key={result.length}
           style={{
             overflow: 'hidden',
-            marginBottom: listView ? 48 : 44,
+            marginBottom: listView ? getResponsiveHeight(48) : getResponsiveHeight(44),
             height: expantionMap === label || expandable.length < 10 ? expandedHeight : collapsedHeight,
             flexWrap: 'wrap',
             flexDirection: 'row',
@@ -510,30 +511,30 @@ const useProjectHelpers = () => {
 
   const styles = StyleSheet.create({
     project: {
-      height: 100,
-      margin: 10,
-      marginTop: 50,
+      height: getResponsiveHeight(100),
+      margin: getResponsiveHeight(10),
+      marginTop: getResponsiveHeight(50),
       borderWidth: 1,
-      padding: 10,
+      padding: getResponsiveHeight(10),
     },
     headerText: {
       color: '#F1F1F1',
-      fontSize: 26,
+      fontSize: getResponsiveHeight(26),
       fontFamily: 'Poppins-SemiBold',
     },
     subheaderText: {
       color: '#cccccc',
       fontFamily: 'Poppins-Medium',
-      fontSize: 13,
+      fontSize: getResponsiveHeight(13),
     },
     header2: {
       color: '#F1F1F1',
-      fontSize: 22,
+      fontSize: getResponsiveHeight(22),
       fontFamily: 'Poppins-SemiBold',
     },
     appName: {
       color: '#1e1e1e',
-      fontSize: 16,
+      fontSize: getResponsiveHeight(16),
       fontFamily: 'Poppins-SemiBold',
     },
     assetButtonContainer: {
@@ -547,12 +548,12 @@ const useProjectHelpers = () => {
     searchBarView: {
       borderRadius: 5,
       borderWidth: 1.35,
-      paddingRight: 16,
+      paddingRight: getResponsiveWidth(16),
       backgroundColor: '#0D0D0D',
     },
     searchButtonPadding: {
-      paddingHorizontal: 16,
-      height: 40,
+      paddingHorizontal: getResponsiveWidth(16),
+      height: getResponsiveHeight(40),
       flexDirection: 'row',
       alignItems: 'center',
     },
@@ -561,7 +562,7 @@ const useProjectHelpers = () => {
       flex: 1,
     },
     addAssetButton: {
-      padding: 9,
+      padding: getResponsiveHeight(9),
       backgroundColor: '#f6f6f6',
       borderRadius: 7,
     },
@@ -581,29 +582,29 @@ const useProjectHelpers = () => {
       borderRadius: 6,
       backgroundColor: '#0d0d0d',
       borderColor: '#696969',
-      paddingHorizontal: 16,
+      paddingHorizontal: getResponsiveWidth(16),
     },
     projectEntry: {
       borderRadius: 7,
     },
     searchBarPlaceholderText: {
-      fontSize: 14,
+      fontSize: getResponsiveHeight(14),
       fontFamily: 'Lato-Regular',
       color: '#7c7c7c',
     },
     searchBarInputText: {
-      fontSize: 14,
+      fontSize: getResponsiveHeight(14),
       fontFamily: 'Lato-Regular',
       color: '#f1f1f1',
     },
     dropdownFont: {
-      fontSize: 14,
+      fontSize: getResponsiveHeight(14),
       fontFamily: 'Poppins-Regular',
       color: '#f1f1f1',
     },
     dropdownExpanded: {
       backgroundColor: '#0d0d0d',
-      paddingHorizontal: 16,
+      paddingHorizontal: getResponsiveWidth(16),
       borderLeftColor: '#696969',
       borderRightColor: '#696969',
       borderWidth: 1,
@@ -611,7 +612,7 @@ const useProjectHelpers = () => {
 
     dropdownExpandedEnd: {
       backgroundColor: '#0d0d0d',
-      paddingHorizontal: 16,
+      paddingHorizontal: getResponsiveWidth(16),
       borderLeftColor: '#696969',
       borderRightColor: '#696969',
       borderBottomColor: '#696969',
@@ -623,7 +624,7 @@ const useProjectHelpers = () => {
     appNameText: {
       color: '#cccccc',
       fontFamily: 'Poppins-SemiBold',
-      fontSize: 14,
+      fontSize: getResponsiveHeight(14),
     },
   });
       

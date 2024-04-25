@@ -8,7 +8,7 @@ const User = () => {
     <View
       style={{
         ...styles.profileBox,
-        padding: 20,
+        padding: getResponsiveHeight(20),
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
