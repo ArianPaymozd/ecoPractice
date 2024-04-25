@@ -3,7 +3,7 @@ import EcoLock from '../assets/icons/EcoLock.svg';
 import { useUniversalState } from '../../Context';
 
 const LockedApp = ({ app, color, height = 118 }) => {
-  const { deviceWidth, getResponsiveHeight } = useUniversalState();
+  const { deviceWidth, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
   return (
     <View>
       <View
@@ -11,9 +11,9 @@ const LockedApp = ({ app, color, height = 118 }) => {
           borderColor: color,
           borderWidth: 1.5,
           borderRadius: 8,
-          height: height,
-          width: deviceWidth / 2 - 28,
-          padding: 16,
+          height: getResponsiveHeight(height),
+          width: getResponsiveWidth(171),
+          padding: getResponsiveHeight(16),
           justifyContent: 'center',
           alignItems: 'center',
         }}

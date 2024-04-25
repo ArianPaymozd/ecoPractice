@@ -9,11 +9,13 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
   const { getProjectStations, setIsModalVisible, setModalProjectID, setShowMainNav, listView } = useGlobalState();
   const { setProjectID, setBuffering, setProjectClient, updateStations, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
   const [lines, setLines] = useState(1);
+  
   const handleButtonClick = () => {
     setIsModalVisible(true);
     setModalProjectID(projectID);
     setShowMainNav(false);
   };
+
   const handleSelectedProject = async (projectID) => {
     setBuffering(true);
     setProjectID(projectID);
@@ -22,6 +24,7 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
     await getProjectStations(projectID);
     setBuffering(false);
   };
+  
   return listView ?
       <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
         <View style={{ ...styles.project, paddingLeft: getResponsiveWidth(16) }}>
@@ -127,7 +130,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#f1f1f1',
   },
-
   projectMoreBtn: {
     zIndex: 30,
     width: 30,

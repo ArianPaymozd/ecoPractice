@@ -14,6 +14,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
     setSelectedApp, 
     setPopulateCreatePage 
   } = useGlobalState();
+  
   const { 
     deviceWidth, 
     projects, 
@@ -23,6 +24,18 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
     getResponsiveHeight,
     setBuffering,
   } = useUniversalState();
+
+  const styles = StyleSheet.create({
+    appName: {
+      color: '#1e1e1e',
+      fontFamily: 'Poppins-SemiBold',
+    },
+    addAssetButton: {
+      padding: getResponsiveHeight(9),
+      backgroundColor: '#f6f6f6',
+      borderRadius: 7,
+    },
+  });
 
   return (
     <>
@@ -39,9 +52,9 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
               style={{
                 backgroundColor: appColor,
                 borderRadius: 8,
-                height: 118,
-                width: deviceWidth / 2 - 28,
-                padding: 16,
+                height: getResponsiveHeight(118),
+                width: getResponsiveWidth(171),
+                padding: getResponsiveHeight(16),
               }}
             >
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -89,17 +102,5 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
     </>
   );
 };
-
-const styles = StyleSheet.create({
-  appName: {
-    color: '#1e1e1e',
-    fontFamily: 'Poppins-SemiBold',
-  },
-  addAssetButton: {
-    padding: 9,
-    backgroundColor: '#f6f6f6',
-    borderRadius: 7,
-  },
-});
 
 export default AppPageItem;
