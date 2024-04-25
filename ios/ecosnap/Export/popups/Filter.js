@@ -27,6 +27,10 @@ const Filter = ({useExportHelpers}) => {
 
 
 
+    directions,
+
+
+
     clearFilters,
     restoreFilters,
     applyFilters,
@@ -66,18 +70,18 @@ const Filter = ({useExportHelpers}) => {
             setShowFilter(false);
             setShowMainNav(true);
           }}
-          style={{ width: 27 }}
+          style={{ width: getResponsiveWidth(24) }}
         >
           <EcoBackArrow />
         </TouchableOpacity>
-        <Text style={{ fontSize: 18, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Filter</Text>
+        <Text style={{ fontSize: getResponsiveHeight(18), fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Filter</Text>
       </View>
-      <View style={{ ...styles.line, paddingBottom: 20 }}></View>
+      <View style={{ ...styles.line, paddingBottom: getResponsiveHeight(20) }}></View>
 
       {filterState === 'date' &&
         <View
           style={{
-            paddingVertical: 20,
+            paddingVertical: getResponsiveHeight(20),
             borderBottomWidth: 1,
             borderBottomColor: '#5a5a5a',
             paddingHorizontal: getResponsiveWidth(16),
@@ -87,27 +91,27 @@ const Filter = ({useExportHelpers}) => {
             onPress={() => openDate()}
             style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
           >
-            <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Date</Text>
+            <Text style={{ color: '#ededed', fontSize: getResponsiveHeight(15), fontFamily: 'Poppins-Medium' }}>Date</Text>
             <EcoDownArrow style={{ transform: [{ rotate: '180deg' }] }} />
           </TouchableOpacity>
           {!selectedDate ? null : (
-            <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 16 }}>
+            <Text style={{ ...styles.italicText, color: '#cccccc', fontSize:getResponsiveHeight(13), marginTop:getResponsiveHeight(16) }}>
               Selected: {selectedDate}
             </Text>
           )}
 
-          <View style={{ marginTop: 28 }}>
+          <View style={{ marginTop: getResponsiveHeight(28) }}>
             <CalendarPicker
               initialDate={selectedDate ? selectedDate : new Date()}
               selectedStartDate={selectedDate ? selectedDate : new Date()}
               onDateChange={setDate}
-              textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
+              textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}
               selectedDayStyle={{ backgroundColor: '#76b1cc' }}
-              selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}
-              monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
-              yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
+              selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}
+              monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}
+              yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}
               todayBackgroundColor='#1e1e1e'
-              todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
+              todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}
             />
           </View>
         </View>
@@ -119,16 +123,16 @@ const Filter = ({useExportHelpers}) => {
             style={{
               borderBottomWidth: 1,
               borderBottomColor: '#5a5a5a',
-              paddingVertical: 20,
+              paddingVertical: getResponsiveHeight(20),
               paddingHorizontal: getResponsiveWidth(16),
             }}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Date</Text>
+              <Text style={{ color: '#ededed', fontSize: getResponsiveHeight(15), fontFamily: 'Poppins-Medium' }}>Date</Text>
               <EcoDownArrow />
             </View>
             {!selectedDate ? null : (
-              <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 16 }}>
+              <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: getResponsiveHeight(13), marginTop: getResponsiveHeight(16) }}>
                 Selected: {selectedDate}
               </Text>
             )}
@@ -138,7 +142,7 @@ const Filter = ({useExportHelpers}) => {
       {filterState === 'dir' &&
         <View
           style={{
-            paddingVertical: 20,
+            paddingVertical: getResponsiveHeight(20),
             borderBottomWidth: 1,
             borderBottomColor: '#5a5a5a',
             paddingHorizontal: getResponsiveWidth(16),
@@ -150,19 +154,19 @@ const Filter = ({useExportHelpers}) => {
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'space-between',
-              marginBottom: selectedDirs.length === 0 ? 28 : 0,
+              marginBottom: selectedDirs.length === 0 ? getResponsiveHeight(28) : 0,
             }}
           >
-            <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Direction</Text>
+            <Text style={{ color: '#ededed', fontSize: getResponsiveHeight(15), fontFamily: 'Poppins-Medium' }}>Direction</Text>
             <EcoDownArrow style={{ transform: [{ rotate: '180deg' }] }} />
           </TouchableOpacity>
           {selectedDirs.length === 0 ? null : (
-            <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 16, marginBottom: 28 }}>
+            <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: getResponsiveHeight(13), marginTop: getResponsiveHeight(16), marginBottom: getResponsiveHeight(28) }}>
               Selected: {selectedDirs.join(', ')}
             </Text>
           )}
 
-          <View style={{ height: 130, flexWrap: 'wrap', flexDirection: 'row' }}>
+          <View style={{ height: getResponsiveHeight(130), flexWrap: 'wrap', flexDirection: 'row' }}>
             {directions.map((dir, idx) => {
               return (
                 <TouchableOpacity
@@ -182,7 +186,7 @@ const Filter = ({useExportHelpers}) => {
                     <Text
                       style={{
                         ...styles.medium,
-                        fontSize: 15,
+                        fontSize: getResponsiveHeight(15),
                         color: selectedDirs.includes(dir) ? '#f1f1f1' : '#cccccc',
                       }}
                     >
@@ -202,16 +206,16 @@ const Filter = ({useExportHelpers}) => {
             style={{
               borderBottomWidth: 1,
               borderBottomColor: '#5a5a5a',
-              paddingVertical: 20,
+              paddingVertical: getResponsiveHeight(20),
               paddingHorizontal: getResponsiveWidth(16),
             }}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Direction</Text>
+              <Text style={{ color: '#ededed', fontSize: getResponsiveHeight(15), fontFamily: 'Poppins-Medium' }}>Direction</Text>
               <EcoDownArrow />
             </View>
             {selectedDirs.length === 0 ? null : (
-              <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 12 }}>
+              <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: getResponsiveHeight(13), marginTop: getResponsiveHeight(12) }}>
                 Selected: {selectedDirs.join(', ')}
               </Text>
             )}
@@ -222,9 +226,9 @@ const Filter = ({useExportHelpers}) => {
       {filterState === 'station' &&
         <View style={{ paddingHorizontal: getResponsiveWidth(16) }}>
           <View>
-            <TouchableOpacity onPress={() => openStation()} style={{ paddingVertical: 20 }}>
+            <TouchableOpacity onPress={() => openStation()} style={{ paddingVertical: getResponsiveHeight(20) }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Photo Station(s)</Text>
+                <Text style={{ color: '#ededed', fontSize: getResponsiveHeight(15), fontFamily: 'Poppins-Medium' }}>Photo Station(s)</Text>
                 <EcoDownArrow />
               </View>
             </TouchableOpacity>
@@ -233,12 +237,12 @@ const Filter = ({useExportHelpers}) => {
             style={{
               width: deviceWidth,
               height:
-                (stationData.length > 15 ? Math.ceil(15 / 3) * 52 : Math.ceil(stationData.length / 3) * 52) +
+                (stationData.length > 15 ? Math.ceil(15 / 3) * getResponsiveHeight(52) : Math.ceil(stationData.length / 3) * getResponsiveHeight(52)) +
                 getResponsiveHeight(20),
             }}
           >
             {selectedStations.length > 0 && 
-              <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: 13 }}>
+              <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: getResponsiveHeight(13) }}>
                 Selected:{' '}
                 {selectedStations.map((id, idx) => {
                   const station = stationData.find((i) => i.stationID === id);
@@ -250,7 +254,6 @@ const Filter = ({useExportHelpers}) => {
             }
             <View
               style={{
-                width: totalWidth,
                 flexWrap: 'wrap',
                 flexDirection: 'row',
               }}
@@ -279,7 +282,7 @@ const Filter = ({useExportHelpers}) => {
                   <Text
                     style={{
                       color: selectedStations.length === stationData.length ? '#f1f1f1' : '#cccccc',
-                      fontSize: 14,
+                      fontSize: getResponsiveHeight(14),
                       fontFamily: 'Poppins-SemiBold',
                     }}
                   >
@@ -308,7 +311,7 @@ const Filter = ({useExportHelpers}) => {
                         <Text
                           style={{
                             color: selectedStations.length === stationData.length ? '#f1f1f1' : '#cccccc',
-                            fontSize: 14,
+                            fontSize: getResponsiveHeight(14),
                             fontFamily: 'Poppins-SemiBold',
                           }}
                           numberOfLines={1}
@@ -327,14 +330,14 @@ const Filter = ({useExportHelpers}) => {
         <View>
           <TouchableOpacity
             onPress={() => openStation()}
-            style={{ paddingVertical: 20, paddingHorizontal: getResponsiveWidth(16) }}
+            style={{ paddingVertical: getResponsiveHeight(20), paddingHorizontal: getResponsiveWidth(16) }}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Text style={{ color: '#ededed', fontSize: 15, fontFamily: 'Poppins-Medium' }}>Photo Station(s)</Text>
+              <Text style={{ color: '#ededed', fontSize: getResponsiveHeight(15), fontFamily: 'Poppins-Medium' }}>Photo Station(s)</Text>
               <EcoDownArrow />
             </View>
             {selectedStations.length === 0 ? null : (
-              <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: 13, marginTop: 12 }}>
+              <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: getResponsiveHeight(13), marginTop: getResponsiveHeight(12) }}>
                 Selected:{' '}
                 {stationData.map((station, idx) => {
                   if (selectedStations.includes(station.stationID))
@@ -351,7 +354,7 @@ const Filter = ({useExportHelpers}) => {
         style={{
           flexDirection: 'row',
           justifyContent: 'space-between',
-          paddingVertical: 44,
+          paddingVertical: getResponsiveHeight(44),
           paddingHorizontal: getResponsiveWidth(16),
         }}
       >
@@ -359,7 +362,7 @@ const Filter = ({useExportHelpers}) => {
           onPress={() => clearFilters()}
           style={{
             ...styles.grayButton,
-            width: deviceWidth / 2 - 24,
+            width: getResponsiveWidth(171),
             alignItems: 'center',
             justifyContent: 'center',
           }}
@@ -374,7 +377,7 @@ const Filter = ({useExportHelpers}) => {
               styles.grayButton
             : styles.blueButton,
             {
-              width: deviceWidth / 2 - 24,
+              width: getResponsiveWidth(171),
               alignItems: 'center',
               justifyContent: 'center',
             },

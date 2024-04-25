@@ -14,6 +14,8 @@ const useMainNavHelpers = () => {
   const { 
     isConnected, 
     stationID, 
+    getResponsiveHeight,
+    getRsponsiveWidth
   } = useUniversalState();
 
 // CONTEXT VALUES
@@ -76,11 +78,11 @@ const useMainNavHelpers = () => {
 
 const styles = StyleSheet.create({
     project: {
-      height: 100,
-      margin: 10,
-      marginTop: 50,
+      height: getResponsiveHeight(100),
+      margin: getResponsiveHeight(10),
+      marginTop: getResponsiveHeight(50),
       borderWidth: 1,
-      padding: 10,
+      padding: getResponsiveHeight(10),
     },
     assetButtonContainer: {
       display: 'flex',
@@ -93,7 +95,7 @@ const styles = StyleSheet.create({
       backgroundColor: '#2A2A2A',
       display: 'flex',
       flexDirection: 'row',
-      justifyContent: 'center',
+      justifyContent: 'flex-start',
       alignItems: 'center',
     },
     leavePopup: {

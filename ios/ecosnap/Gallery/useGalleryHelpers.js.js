@@ -45,6 +45,8 @@ const useGalleryHelpers = () => {
     isConnected,
     images,
     setImages,
+    getResponsiveHeight,
+    getResponsiveWidth
   } = useUniversalState();
 
 
@@ -403,26 +405,26 @@ const useGalleryHelpers = () => {
 const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
-    fontSize: 24,
+    fontSize: getResponsiveHeight(24),
     fontFamily: 'Poppins-SemiBold',
   },
 
   directionText: {
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 19,
+    fontSize: getResponsiveHeight(19),
     color: '#ededed',
   },
 
   buttonText: {
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 16,
+    fontSize: getResponsiveHeight(16),
     color: '#f1f1f1',
   },
 
   subheaderText: {
     color: '#cccccc',
     fontFamily: 'Poppins-Medium',
-    fontSize: 13,
+    fontSize: getResponsiveHeight(13),
   },
 
   line: {
@@ -433,53 +435,53 @@ const styles = StyleSheet.create({
   dateText: {
     color: '#ededed',
     fontFamily: 'Poppins-Medium',
-    fontSize: 15,
+    fontSize: getResponsiveHeight(15),
   },
 
   emptyDateText: {
     color: '#cccccc',
-    fontSize: 15,
+    fontSize: getResponsiveHeight(15),
     fontFamily: 'Poppins-Italic',
   },
 
   emptyPic: {
     backgroundColor: 'rgba(90, 90, 90, 0.4)',
     borderRadius: 7,
-    height: 159,
+    height: getResponsiveHeight(159),
   },
 
   captionText: {
     color: '#ededed',
     fontFamily: 'Poppins-Regular',
-    fontSize: 12,
+    fontSize: getResponsiveHeight(12),
   },
 
   captionPlaceHolderText: {
     color: '#cccccc',
     fontFamily: 'Poppins-Italic',
-    fontSize: 13,
+    fontSize: getResponsiveHeight(13),
   },
 
   captionHeader: {
     color: '#cccccc',
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 11,
+    fontSize: getResponsiveHeight(11),
   },
 
   grayButton: {
     backgroundColor: '#3f3f3f',
     borderRadius: 99,
-    height: 48,
+    height: getResponsiveHeight(48),
   },
 
   blueButton: {
     backgroundColor: '#76B1CC',
     borderRadius: 99,
-    height: 48,
+    height: getResponsiveHeight(48),
   },
 
   replaceText: {
-    fontSize: 14,
+    fontSize: getResponsiveHeight(14),
     fontFamily: 'Poppins-SemiBold',
     color: '#93ddff',
   },
@@ -490,15 +492,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#2a2a2a',
     borderRadius: 9,
     width: '99%',
-    paddingBottom: 15,
-    paddingTop: 15,
-    paddingHorizontal: 16,
+    paddingBottom: getResponsiveHeight(15),
+    paddingTop: getResponsiveHeight(15),
+    paddingHorizontal: getResponsiveWidth(16),
   },
 
   inputText: {
     color: '#f1f1f1',
     fontFamily: 'Poppins-Medium',
-    fontSize: 13,
+    fontSize: getResponsiveHeight(13),
   },
 });
 

@@ -52,8 +52,8 @@ const ExportList = ({useExportHelpers}) => {
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'center',
-          width: '30%',
-          marginTop: 28,
+          width: getResponsiveWidth(113),
+          marginTop: getResponsiveHeight(28),
         }}
       >
         <TouchableOpacity
@@ -61,30 +61,29 @@ const ExportList = ({useExportHelpers}) => {
             setShowExportPopup(false);
             setShowMainNav(true);
           }}
-          style={{ width: 27 }}
+          style={{ width: getResponsiveWidth(24) }}
         >
           <EcoBackArrow />
         </TouchableOpacity>
-        <Text style={{ ...styles.headerText, fontSize: 18 }}>Export ({exports.length})</Text>
+        <Text style={{ ...styles.headerText, fontSize: getResponsiveHeight(18) }}>Export ({exports.length})</Text>
       </View>
 
       <View
         style={{
-          marginTop: 20,
+          marginVertical: getResponsiveHeight(20),
           borderBottomWidth: 1,
           borderBottomColor: 'rgba(204,204,204,0.6)',
-          marginBottom: 20,
         }}
       ></View>
 
-      {!exports.length &&
+      {exports.length === 0 &&
         <View
           style={{
             alignItems: 'center',
-            marginTop: 16,
+            marginTop: getResponsiveHeight(16),
           }}
         >
-          <Text style={{ fontSize: 14, fontFamily: 'Poppins-Italic', color: '#cccccc' }}>
+          <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Italic', color: '#cccccc' }}>
             No photos selected for export
           </Text>
         </View>
@@ -105,13 +104,13 @@ const ExportList = ({useExportHelpers}) => {
               .map((image, imgIDX) => {
                 if (item.stationID === image.stationID && item.dir === image.dir && item.date === image.date)
                   return (
-                    <View key={idx} style={{ paddingVertical: 20, flexDirection: 'row' }}>
+                    <View key={idx} style={{ paddingVertical: getResponsiveHeight(20), flexDirection: 'row' }}>
                       <Image
                         style={{
                           height: getResponsiveHeight(84),
-                          width: deviceWidth * 0.44,
+                          width: getResponsiveWidth(171),
                           borderRadius: 7,
-                          marginRight: deviceWidth * 0.04,
+                          marginRight: getResponsiveWidth(16),
                         }}
                         source={{ uri: image.image }}
                       />
@@ -121,16 +120,16 @@ const ExportList = ({useExportHelpers}) => {
                           alignItems: 'flex-start',
                           justifyContent: 'space-between',
                           flexDirection: 'column',
-                          width: deviceWidth * 0.38,
+                          width: getResponsiveWidth(148),
                         }}
                       >
-                        <Text style={{ ...styles.semiBold, marginBottom: 16 }}>
+                        <Text style={{ ...styles.semiBold, marginBottom: getResponsiveHeight(24) }}>
                           {dirMap.find((i) => i.value === item.dir)?.label}
                         </Text>
                         <View>
                           <Text
                             numberOfLines={1}
-                            style={{ ...styles.italicText, fontSize: 11, marginBottom: 4, maxWidth: 129 }}
+                            style={{ ...styles.italicText, fontSize: getResponsiveHeight(11), marginBottom: getResponsiveHeight(4), maxWidth: getResponsiveWidth(129) }}
                           >
                             {stationData.filter((station) => station.stationID === item.stationID)[0].stationName}
                           </Text>
@@ -147,9 +146,9 @@ const ExportList = ({useExportHelpers}) => {
                               )
                             )
                           }
-                          style={{ justifyContent: 'center', alignItems: 'center', height: deviceWidth * 0.08 }}
+                          style={{ justifyContent: 'center', alignItems: 'center', height: getResponsiveHeight(22) }}
                         >
-                          <EcoExportDelete height={deviceWidth * 0.05} />
+                          <EcoExportDelete height={getResponsiveHeight(22)} />
                         </TouchableOpacity>
                       </View>
                     </View>
@@ -182,7 +181,7 @@ const ExportList = ({useExportHelpers}) => {
           }}
           style={{
             ...styles.grayButton,
-            width: deviceWidth / 2 - 24,
+            width: getResponsiveWidth(171),
             alignItems: 'center',
             justifyContent: 'center',
           }}
@@ -200,7 +199,7 @@ const ExportList = ({useExportHelpers}) => {
           style={[
             !exports.length ? styles.grayButton : styles.blueButton,
             {
-              width: deviceWidth / 2 - 24,
+              width: getResponsiveWidth(171),
               alignItems: 'center',
               justifyContent: 'center',
             },

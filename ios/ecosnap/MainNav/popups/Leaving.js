@@ -22,7 +22,7 @@ const Leaving = ({useMainNavHelpers}) => {
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)', zIndex: 999 }}>
       <View
         style={{
-          ...gridArea(844, 9, [308, 1, 535, 8]),
+          ...gridArea(844, 9, [308, 1, 540, 8]),
           ...styles.leavePopup,
           paddingHorizontal: getResponsiveWidth(16),
           paddingVertical: getResponsiveHeight(24),
@@ -42,11 +42,6 @@ const Leaving = ({useMainNavHelpers}) => {
           return to <Text style={{ fontFamily: 'Poppins-SemiBold' }}>EcoSphere</Text>.
         </Text>
         <View style={{ marginTop: getResponsiveHeight(52), flexDirection: 'row', justifyContent: 'space-between' }}>
-          {/* <Button title="Cancel" onPress={() => setLeaving(false)} />
-        <Button title="Leave" onPress={() => {
-          setAppState(0);
-          setProjectID("")
-        }} /> */}
           <TouchableOpacity
             style={{
               ...styles.leavePopupCancel,

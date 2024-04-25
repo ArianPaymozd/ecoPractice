@@ -41,7 +41,7 @@ const MainNav = () => {
       }
       {showMainNav && (
         <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
-          <View style={{ ...gridArea(844, 9, [0, 1, 844, 2]), justifyContent: 'center' }}>
+          <View style={{height: getResponsiveHeight(45), width: getResponsiveWidth(42), marginLeft: getResponsiveWidth(34), justifyContent: 'center' }}>
             <TouchableOpacity
               style={{ alignItems: 'center' }}
               onPress={() => {
@@ -66,14 +66,15 @@ const MainNav = () => {
                 </View>
               )}
               <EcoCloudUpload
-                width={getResponsiveWidth(22)}
+                width={getResponsiveWidth(24)}
+                height={getResponsiveHeight(20)}
                 style={{ marginBottom: getResponsiveHeight(8) }}
                 stroke={omnibarSelectionState !== 'upload' ? '#818181' : '#F1F1F1'}
               />
-              <Text style={{ color: omnibarSelectionState === 'upload' ? '#F1F1F1' : '#818181' }}>Upload</Text>
+              <Text style={{ fontSize: getResponsiveHeight(13), color: omnibarSelectionState === 'upload' ? '#F1F1F1' : '#818181' }}>Upload</Text>
             </TouchableOpacity>
           </View>
-          <View style={{ ...gridArea(844, 9, [0, 3, 844, 4]), justifyContent: 'center' }}>
+          <View style={{height: getResponsiveHeight(45), width: getResponsiveWidth(42), marginLeft: getResponsiveWidth(53), justifyContent: 'center' }}>
             <TouchableOpacity
               style={{ alignItems: 'center' }}
               onPress={() => {
@@ -82,14 +83,15 @@ const MainNav = () => {
               }}
             >
               <EcoGallery
-                width={getResponsiveWidth(22)}
+                width={getResponsiveWidth(24)}
+                height={getResponsiveHeight(20)}
                 style={{ marginBottom: getResponsiveHeight(8) }}
                 stroke={omnibarSelectionState === 'gallery' ? '#F1F1F1' : '#818181'}
               />
-              <Text style={{ color: omnibarSelectionState === 'gallery' ? '#F1F1F1' : '#818181' }}>Gallery</Text>
+              <Text style={{ fontSize: getResponsiveHeight(13), color: omnibarSelectionState === 'gallery' ? '#F1F1F1' : '#818181' }}>Gallery</Text>
             </TouchableOpacity>
           </View>
-          <View style={{ ...gridArea(844, 9, [0, 5, 844, 6]), justifyContent: 'center' }}>
+          <View style={{height: getResponsiveHeight(45), width: getResponsiveWidth(42), marginLeft: getResponsiveWidth(53), justifyContent: 'center' }}>
             <TouchableOpacity
               style={{ alignItems: 'center' }}
               onPress={() => {
@@ -104,14 +106,15 @@ const MainNav = () => {
                 </View>
               )}
               <EcoMap
-                width={getResponsiveWidth(22)}
+                width={getResponsiveWidth(24)}
+                height={getResponsiveHeight(20)}
                 style={{ marginBottom: getResponsiveHeight(8) }}
                 stroke={omnibarSelectionState === 'map' ? '#F1F1F1' : '#818181'}
               />
-              <Text style={{ color: omnibarSelectionState === 'map' ? '#F1F1F1' : '#818181' }}>Map</Text>
+              <Text style={{ fontSize: getResponsiveHeight(13), color: omnibarSelectionState === 'map' ? '#F1F1F1' : '#818181' }}>Map</Text>
             </TouchableOpacity>
           </View>
-          <View style={{ ...gridArea(844, 9, [0, 7, 844, 8]), justifyContent: 'center' }}>
+          <View style={{height: getResponsiveHeight(45), width: getResponsiveWidth(42), marginLeft: getResponsiveWidth(53), justifyContent: 'center' }}>
             <TouchableOpacity
               style={{ alignItems: 'center' }}
               onPress={() => {
@@ -126,11 +129,12 @@ const MainNav = () => {
                 </View>
               )}
               <EcoExport
-                width={getResponsiveWidth(22)}
+                width={getResponsiveWidth(24)}
+                height={getResponsiveHeight(20)}
                 style={{ marginBottom: getResponsiveHeight(8) }}
                 stroke={omnibarSelectionState === 'export' ? '#F1F1F1' : '#818181'}
               />
-              <Text style={{ color: omnibarSelectionState === 'export' ? '#F1F1F1' : '#818181' }}>Export</Text>
+              <Text style={{ fontSize: getResponsiveHeight(13), color: omnibarSelectionState === 'export' ? '#F1F1F1' : '#818181' }}>Export</Text>
             </TouchableOpacity>
           </View>
         </View>
