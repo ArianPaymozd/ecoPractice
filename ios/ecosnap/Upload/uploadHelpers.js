@@ -22,7 +22,6 @@ import Config from '../../Config';
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
-let camera = Camera;
 
 const useUploadHelpers = () => {
 
@@ -547,7 +546,7 @@ const useUploadHelpers = () => {
 
 
   const __takePicture = async () => {
-    const photo = await camera.takePictureAsync({
+    const photo = await Camera.takePictureAsync({
       exif: true,
       additionalExif: {
         GPSLatitude: location.latitude,

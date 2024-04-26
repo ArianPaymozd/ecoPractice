@@ -67,8 +67,8 @@ const ProjectPage = ({useCreatePageHelpers}) => {
   return (
     <View
       style={[
-        searching && { ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e', zIndex: 101 },
-        !searching && { ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 101 },
+        searching && { ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e', zIndex: 20 },
+        !searching && { ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 20 },
       ]}
     >
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
@@ -115,7 +115,7 @@ const ProjectPage = ({useCreatePageHelpers}) => {
               Select a project to add an asset to.
             </Text>
 
-            <View style={{ ...gridArea(844, 9, [130, 0, 176, 9]), zIndex: 100 }}>
+            <View style={{ ...gridArea(844, 9, [130, 0, 176, 9]), zIndex: 20 }}>
               <TouchableOpacity
                 style={{
                   paddingHorizontal: getResponsiveWidth(16),
@@ -167,7 +167,7 @@ const ProjectPage = ({useCreatePageHelpers}) => {
             borderColor: searchFocusState ? '#3886C7' : '#696969',
             flexDirection: 'row',
             alignItems: 'center',
-            zIndex: 10,
+            zIndex: 20,
           }}
         >
           <Pressable
@@ -207,7 +207,7 @@ const ProjectPage = ({useCreatePageHelpers}) => {
             ...gridArea(844, 9, [138, 7, 155, 8]),
             flexDirection: 'row',
             justifyContent: 'flex-end',
-            zIndex: 10,
+            zIndex: 20,
           }}
         >
           <TouchableOpacity onPress={() => setListView((prev) => !prev)}>

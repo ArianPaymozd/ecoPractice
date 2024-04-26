@@ -122,7 +122,7 @@ const OrgModal = ({ toggler }) => {
             toggler(false);
             setShowMainNav(true);
           }}
-          zIndex={99999999999}
+          zIndex={15}
           padding={true}
         >
           <>

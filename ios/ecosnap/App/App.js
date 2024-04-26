@@ -10,6 +10,7 @@ const App =  gestureHandlerRootHOC(() => {
   const {
     deviceHeight,
     deviceWidth,
+    omnibarSelectionState,
   } = useGlobalState();
 
   const {
@@ -19,12 +20,22 @@ const App =  gestureHandlerRootHOC(() => {
 
 
   return (
-    <RefreshContainer onRefresh={handleRefresh}>
-      <View style={{ width: deviceWidth, height: deviceHeight }}>
-        {render()}
-        <MainNav />
-      </View>
-    </RefreshContainer>
+    <>
+      {omnibarSelectionState !== "map" && 
+        <RefreshContainer onRefresh={handleRefresh}>
+          <View style={{ width: deviceWidth, height: deviceHeight }}>
+            {render()}
+            <MainNav />
+          </View>
+        </RefreshContainer>
+      }
+      {omnibarSelectionState === "map" && 
+          <View style={{ width: deviceWidth, height: deviceHeight }}>
+            {render()}
+            <MainNav />
+          </View>
+      }
+    </>
   );
 })
 

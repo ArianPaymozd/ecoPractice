@@ -1,10 +1,10 @@
-import { Text, TouchableOpacity, View, Pressable } from 'react-native';
+import { Text, TouchableOpacity, View, Pressable, Platform } from 'react-native';
 import { useUniversalState } from '../../Context';
 import { shareAsync } from 'expo-sharing';
 import { useGlobalState } from '../Context';
 import { gridArea } from '../../layoutHelpers';
 import Canvas from 'react-native-canvas';
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from 'react-native-maps';
 import { FlatList, ScrollView } from 'react-native-gesture-handler';
 
 import EcoLeave from '../assets/icons/EcoLeave.svg';
@@ -350,7 +350,11 @@ const Export = () => {
       {showExportPopup && <ExportList useExportHelpers={helpers} />}
 
       <View style={{ opacity: 0 }}>
-        <MapView provider={PROVIDER_GOOGLE} mapType='satellite' ref={(ref) => (mapRef.current = ref)}>
+        <MapView
+          style={{
+            width: '100%',
+            height: '100%',
+          }} provider={Platform.OS === 'ios' ? PROVIDER_DEFAULT : PROVIDER_GOOGLE} mapType='satellite' ref={(ref) => (mapRef.current = ref)}>
           <Marker coordinate={curMapCoord ? { latitude: curMapCoord[0], longitude: curMapCoord[1] } : { latitude: 0, longitude: 0 }} />
         </MapView>
       </View>

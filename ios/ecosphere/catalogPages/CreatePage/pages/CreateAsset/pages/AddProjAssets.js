@@ -43,7 +43,7 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
 
 
   return (
-    <SlideUp toggler={() => (populateCreatePage ? closePage() : setShowAddAssetState(''))} padding={true} zIndex={102}>
+    <SlideUp toggler={() => (populateCreatePage ? closePage() : setShowAddAssetState(''))} padding={true} zIndex={20}>
       <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
         <TouchableOpacity onPress={() => (populateCreatePage ? closePage() : setShowAddAssetState(''))}>
           <EcoBack />

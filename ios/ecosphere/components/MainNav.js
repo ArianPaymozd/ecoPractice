@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#2A2A2A',
     borderTopLeftRadius: 14,
     borderTopRightRadius: 14,
-    zIndex: 100,
+    zIndex: 10,
   },
   createPageBtn: {
     aspectRatio: 1,

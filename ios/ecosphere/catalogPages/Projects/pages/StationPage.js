@@ -97,7 +97,7 @@ const StationPage = ({useProjectHelpers}) => {
 
 
   return (
-    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 500, backgroundColor: '#1e1e1e' }}>
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 7, backgroundColor: '#1e1e1e' }}>
       {!searching &&
         <View style={{ ...gridArea(844, 9, [87, 1, 844, 8]) }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -214,7 +214,7 @@ const StationPage = ({useProjectHelpers}) => {
             ...gridArea(844, 9, [138, 7, 155, 8]),
             flexDirection: 'row',
             justifyContent: 'flex-end',
-            zIndex: 10,
+            zIndex: 7,
           }}
         >
           <TouchableOpacity onPress={() => setListView((prev) => !prev)}>

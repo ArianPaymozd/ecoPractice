@@ -1,8 +1,8 @@
 import React from 'react';
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from 'react-native-maps';
 import { useUniversalState } from '../../Context';
 import { useGlobalState } from '../Context';
-import { Image, Text, TouchableOpacity, View, StyleSheet, Pressable, Keyboard } from 'react-native';
+import { Image, Text, TouchableOpacity, View, StyleSheet, Pressable, Keyboard, Platform } from 'react-native';
 import GreyPin from '../assets/images/pin-grey.svg';
 import RedPin from '../assets/images/pin-red.svg';
 import { gridArea } from '../../layoutHelpers';
@@ -75,7 +75,7 @@ const MapComponent = () => {
   return (
     <>
       <MapView
-        provider={PROVIDER_GOOGLE}
+        provider={Platform.OS === 'ios' ? PROVIDER_DEFAULT : PROVIDER_GOOGLE}
         showsUserLocation={true}
         ref={(ref) => (mapRef.current = ref)}
         onLongPress={() => {

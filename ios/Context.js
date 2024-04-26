@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { Dimensions, Keyboard } from 'react-native';
+import { Dimensions, Keyboard, StatusBar } from 'react-native';
 import * as Linking from 'expo-linking';
 import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -56,7 +56,7 @@ export function ContextProvider({ children }) {
 
   const refreshGestureRef = useRef(Gesture.Pan())
 
-  let deviceHeight = Dimensions.get('screen').height;
+  let deviceHeight = Dimensions.get('window').height + StatusBar.currentHeight;
   let deviceWidth = Dimensions.get('screen').width;
 
   const getResponsiveHeight = (height) => {
@@ -74,7 +74,7 @@ export function ContextProvider({ children }) {
       const dim = Dimensions.get('screen');
       setOrientation(dim.width >= dim.height ? 'landscape' : 'portrait');
       console.log(dim.height)
-      deviceHeight = Dimensions.get('screen').height;
+      deviceHeight = Dimensions.get('window').height + StatusBar.currentHeight;
       deviceWidth = Dimensions.get('screen').width;
     });
 

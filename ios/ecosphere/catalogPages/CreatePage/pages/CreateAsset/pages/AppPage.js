@@ -44,7 +44,7 @@ const AppPage = ({useCreatePageHelpers}) => {
 
 
   return (
-    <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 101 }}>
+    <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 20 }}>
       <View
         style={{
           flexDirection: 'row',

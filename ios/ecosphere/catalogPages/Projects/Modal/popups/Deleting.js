@@ -99,7 +99,7 @@ const Deleting = ({useModalHelpers}) => {
       style={{
         // ...gridArea(844, 9, [299, 1, 546, 8]),
         ...gridArea(844, 9, [0, 0, 844, 9]),
-        zIndex: 999999999999999,
+        zIndex: 15,
         alignItems: 'center',
         justifyContent: 'center',
       }}

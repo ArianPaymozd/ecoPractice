@@ -104,7 +104,7 @@ const MemberControl = ({ useOrgModalHelpers }) => {
 
   return (
     <>
-      <SlideUp toggler={setShowMemberControl} zIndex={999999999999} padding={true}>
+      <SlideUp toggler={setShowMemberControl} zIndex={15} padding={true}>
         <View
           style={{
             marginTop: getResponsiveHeight(28),

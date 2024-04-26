@@ -10,13 +10,18 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { gridArea } from '../../../../layoutHelpers';
 import useCameraHelpers from './useCameraHelpers';
 import Changing from '../../popups/Changing';
+import { useGlobalState } from '../../../Context';
 
 let camera = Camera;
-export default function GuidedCamera({ useUploadHelpers}) {
+export default function GuidedCamera({ useUploadHelpers }) {
   const { 
     deviceWidth, 
     deviceHeight, 
   } = useUniversalState();
+
+  const {
+    setUploadState,
+  } = useGlobalState()
 
   const {
     startCamera,
@@ -135,8 +140,8 @@ export default function GuidedCamera({ useUploadHelpers}) {
                   <EcoCameraModeAlbum />
                 </View>
                 <TouchableOpacity
-                  onPress={__takePicture}
-                  disabled={!(files.length < 8 && alignmentMap[files.length].value === getDeviceDirection())}
+                  onPress={() => __takePicture()}
+                  disabled={!(files.length < 8 && Math.abs(alignmentMap[files.length].value - getDeviceDirection()) <= 5)}
                   style={{
                     borderWidth: 4,
                     borderColor: '#F1F1F1', // Color of the border
@@ -147,7 +152,7 @@ export default function GuidedCamera({ useUploadHelpers}) {
                     borderRadius: 50,
                     zIndex: 10,
                     backgroundColor:
-                      files.length < 8 && alignmentMap[files.length].value === getDeviceDirection() ? '#F1F1F1' : 'gray',
+                      files.length < 8 && Math.abs(alignmentMap[files.length].value - getDeviceDirection()) <= 5 ? '#F1F1F1' : 'gray',
                   }}
                 />
 

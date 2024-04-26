@@ -100,7 +100,7 @@ const Modal = () => {
 
   return (
     <>
-      <SlideUp toggler={handleCloseModal} zIndex={9999999999999}>
+      <SlideUp toggler={handleCloseModal} zIndex={15}>
         <View
           style={{
             paddingHorizontal: getResponsiveWidth(16),
