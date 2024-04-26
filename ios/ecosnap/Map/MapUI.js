@@ -83,14 +83,14 @@ const MapUI = ({useMapHelpers}) => {
               }
             : {
                 position: 'absolute',
-                width: deviceWidth * 0.9,
-                marginTop: 132,
-                left: deviceWidth / 2 - deviceWidth * 0.45,
+                width: getResponsiveWidth(358),
+                marginTop: getResponsiveHeight(132),
+                left: getResponsiveWidth(16),
                 overflow: 'visible',
               }
           }
         >
-          <View style={keyboardVisible ? { ...gridArea(844, 9, [0, 0, 844, 9]), marginTop: 60 } : null}>
+          <View style={keyboardVisible ? { ...gridArea(844, 9, [0, 0, 844, 9]), marginTop: getResponsiveHeight(60) } : null}>
             <GooglePlacesAutocomplete
               placeholder='Search Location'
               minLength={2}
@@ -105,12 +105,12 @@ const MapUI = ({useMapHelpers}) => {
                 value: searchValue,
                 onChange: setSearchValue,
                 inputStyle: {
-                  paddingLeft: keyboardVisible ? 36 : 20,
-                  paddingRight: 20,
+                  paddingLeft: keyboardVisible ? getResponsiveWidth(36) : getResponsiveWidth(20),
+                  paddingRight: getResponsiveWidth(20),
                 },
                 rightIcon:
                   keyboardVisible ?
-                    <Pressable style={{ backgroundColor: '#2a2a2a', width: 20 }} onPress={() => setSearchValue('')}>
+                    <Pressable style={{ backgroundColor: '#2a2a2a', width: getResponsiveWidth(20) }} onPress={() => setSearchValue('')}>
                       <EcoClearAll />
                     </Pressable>
                   : null,
@@ -118,13 +118,13 @@ const MapUI = ({useMapHelpers}) => {
                   keyboardVisible ?
                     {
                       position: 'absolute',
-                      right: 10,
-                      bottom: 3,
+                      right: getResponsiveWidth(10),
+                      bottom: getResponsiveHeight(3),
                     }
                   : null,
                 leftIcon:
                   keyboardVisible ?
-                    <Pressable style={{ backgroundColor: '#2a2a2a', width: 20 }} onPress={() => Keyboard.dismiss()}>
+                    <Pressable style={{ backgroundColor: '#2a2a2a', width: getResponsiveWidth(20) }} onPress={() => Keyboard.dismiss()}>
                       <EcoBackArrow />
                     </Pressable>
                   : null,
@@ -132,8 +132,8 @@ const MapUI = ({useMapHelpers}) => {
                   keyboardVisible ?
                     {
                       position: 'absolute',
-                      left: 14,
-                      bottom: 3,
+                      left: getResponsiveWidth(14),
+                      bottom: getResponsiveHeight(3),
                       zIndex: 1000,
                     }
                   : null,
@@ -168,7 +168,7 @@ const MapUI = ({useMapHelpers}) => {
               styles={{
                 row: {
                   backgroundColor: '#1e1e1e',
-                  paddingBottom: 12,
+                  paddingBottom: getResponsiveHeight(12),
                 },
                 description: {
                   color: 'white',
@@ -179,13 +179,13 @@ const MapUI = ({useMapHelpers}) => {
                 textInput: {
                   backgroundColor: '#2a2a2a',
                   color: 'white',
-                  fontSize: 14,
+                  fontSize: getResponsiveHeight(14),
                   borderColor: keyboardVisible ? '#3886c7' : 'rgba(204,204,204,0.55)',
                   borderWidth: keyboardVisible ? 1.25 : 1.75,
                   borderRadius: 6,
                   flex: 1,
-                  paddingVertical: 13,
-                  paddingHorizontal: 16,
+                  paddingVertical: getResponsiveHeight(13),
+                  paddingHorizontal: getResponsiveWidth(16),
                   fontFamily: 'Lato-Regular',
                 },
                 predefinedPlacesDescription: {
@@ -200,14 +200,14 @@ const MapUI = ({useMapHelpers}) => {
                     style={{
                       backgroundColor: '#1e1e1e',
                       flex: 1,
-                      height: '100%',
-                      paddingVertical: 4,
+                      height: getResponsiveHeight(66),
+                      paddingVertical: getResponsiveHeight(4),
                     }}
                   >
-                    <Text style={{ fontSize: 14, fontFamily: 'Poppins-Medium', color: '#f1f1f1', marginBottom: 8 }}>
+                    <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Medium', color: '#f1f1f1', marginBottom: getResponsiveHeight(8) }}>
                       {title}
                     </Text>
-                    <Text style={{ fontSize: 12, fontFamily: 'Poppins-Medium', color: '#cccccc' }}>{address}</Text>
+                    <Text style={{ fontSize: getResponsiveHeight(12), fontFamily: 'Poppins-Medium', color: '#cccccc' }}>{address}</Text>
                   </View>
                 );
               }}
@@ -217,12 +217,12 @@ const MapUI = ({useMapHelpers}) => {
       }
       <View style={{ ...gridArea(844, 9, [0, 0, 120, 9]), backgroundColor: '#222222' }}>
         {!selectedStation &&
-          <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, marginTop: 68 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: getResponsiveWidth(16), marginTop: getResponsiveHeight(68) }}>
             <TouchableOpacity
               onPress={() => {
                 setLeaving(true);
               }}
-              style={{ width: 39 }}
+              style={{ width: getResponsiveWidth(39) }}
             >
               <EcoLeave />
             </TouchableOpacity>
@@ -234,8 +234,8 @@ const MapUI = ({useMapHelpers}) => {
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-              paddingHorizontal: 16,
-              marginTop: 68,
+              paddingHorizontal: getResponsiveWidth(16),
+              marginTop: getResponsiveHeight(68),
               justifyContent: 'space-between',
             }}
           >
@@ -247,7 +247,7 @@ const MapUI = ({useMapHelpers}) => {
               style={{ flexDirection: 'row', alignItems: 'center' }}
             >
               <EcoBackArrow />
-              <Text style={{ color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: 13, marginLeft: 12 }}>Map</Text>
+              <Text style={{ color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(13), marginLeft: getResponsiveWidth(12) }}>Map</Text>
             </TouchableOpacity>
             {(
               unplaced.some((station) => {
@@ -259,10 +259,10 @@ const MapUI = ({useMapHelpers}) => {
                   numberOfLines={1}
                   style={{
                     ...styles.headerText,
-                    fontSize: 19,
+                    fontSize: getResponsiveHeight(19),
                     justifyContent: 'center',
-                    maxWidth: 141,
-                    marginRight: 8,
+                    maxWidth: getResponsiveWidth(141),
+                    marginRight: getResponsiveWidth(8),
                   }}
                 >
                   {selectedStation.stationName}
@@ -277,7 +277,7 @@ const MapUI = ({useMapHelpers}) => {
             ) && <View>
                 <Text
                   numberOfLines={1}
-                  style={{ ...styles.headerText, fontSize: 19, justifyContent: 'center', maxWidth: 171 }}
+                  style={{ ...styles.headerText, fontSize: getResponsiveHeight(19), justifyContent: 'center', maxWidth: getResponsiveWidth(171) }}
                 >
                   {selectedStation.stationName}
                 </Text>
@@ -290,7 +290,7 @@ const MapUI = ({useMapHelpers}) => {
               </TouchableOpacity>
             }
             {!moved && 
-              <View style={{ width: 43, height: 26 }}></View>
+              <View style={{ width: getResponsiveWidth(43), height: getResponsiveHeight(26) }}></View>
             }
           </View>
         }
@@ -302,8 +302,8 @@ const MapUI = ({useMapHelpers}) => {
             onPress={() => zoomToStations()}
             style={{
               backgroundColor: '#2A2A2A',
-              padding: 16,
-              paddingRight: 17,
+              padding: getResponsiveHeight(16),
+              paddingRight: getResponsiveWidth(17),
               borderRadius: 9999,
               alignSelf: 'flex-end',
             }}
@@ -334,7 +334,7 @@ const MapUI = ({useMapHelpers}) => {
               );
               setMoved(false);
             }}
-            style={{ backgroundColor: '#2A2A2A', padding: 14, borderRadius: 9999, alignSelf: 'flex-end' }}
+            style={{ backgroundColor: '#2A2A2A', padding: getResponsiveHeight(14), borderRadius: 9999, alignSelf: 'flex-end' }}
           >
             <EcoUndo />
           </TouchableOpacity>
@@ -359,7 +359,7 @@ const MapUI = ({useMapHelpers}) => {
           {
             projects.find((project) => project.projectID === projectID).users.find((user) => user.email === userEmail)
             .edit && 
-              <Text style={{ fontSize: 12, fontFamily: 'Poppins-Italic', color: '#f1f1f1' }}>
+              <Text style={{ fontSize: getResponsiveHeight(12), fontFamily: 'Poppins-Italic', color: '#f1f1f1' }}>
                 (Optional: Drag and drop pin)
               </Text>
           }
@@ -371,7 +371,7 @@ const MapUI = ({useMapHelpers}) => {
             <Text
               style={{
                 marginHorizontal: getResponsiveWidth(3),
-                fontSize: 14,
+                fontSize: getResponsiveHeight(14),
                 fontFamily: 'Poppins-SemiBold',
                 color: '#f1f1f1',
               }}
@@ -382,7 +382,7 @@ const MapUI = ({useMapHelpers}) => {
             <Text
               style={{
                 marginHorizontal: getResponsiveWidth(3),
-                fontSize: 14,
+                fontSize: getResponsiveHeight(14),
                 fontFamily: 'Poppins-SemiBold',
                 color: '#f1f1f1',
               }}

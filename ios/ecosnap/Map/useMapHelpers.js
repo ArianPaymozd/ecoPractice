@@ -24,6 +24,8 @@ const useMapHelpers = () => {
     setStationID,
     setPopupMsgState,
     setClearPopupState,
+    getResponsiveHeight,
+    getResponsiveWidth
   } = useUniversalState();
   
   
@@ -179,14 +181,14 @@ const useMapHelpers = () => {
   const styles = StyleSheet.create({
     headerText: {
       color: '#F1F1F1',
-      fontSize: 24,
+      fontSize: getResponsiveHeight(24),
       fontFamily: 'Poppins-SemiBold',
     },
 
     saveText: {
       color: '#93ddff',
       fontFamily: 'Poppins-SemiBold',
-      fontSize: 17,
+      fontSize: getResponsiveHeight(17),
     },
 
     mapBubble: {
@@ -201,7 +203,7 @@ const useMapHelpers = () => {
     },
 
     subtitle: {
-      fontSize: 12.5,
+      fontSize: getResponsiveHeight(12.5),
       fontFamily: 'Poppins-Regular',
       color: '#cccccc',
     },

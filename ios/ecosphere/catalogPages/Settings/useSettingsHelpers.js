@@ -486,7 +486,7 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
 
     blueIcon: {
       backgroundColor: '#76b1cc',
-      padding: 8,
+      padding: getResponsiveHeight(8),
       borderRadius: 9999,
       height: getResponsiveHeight(32),
       width: getResponsiveHeight(32),

@@ -86,18 +86,18 @@ const useExportHelpers = () => {
   const totalWidth = deviceWidth * 0.92;
 
   const stationButtonStyle = {
-    height: 40,
+    height: getResponsiveHeight(40),
     width: totalWidth / 3 - 20,
-    marginHorizontal: 10,
-    marginBottom: 16,
+    marginHorizontal: getResponsiveWidth(10),
+    marginBottom: getResponsiveHeight(16),
     borderRadius: 5,
   };
 
   const dirButtonStyle = {
-    height: 46,
+    height: getResponsiveHeight(46),
     width: deviceWidth * 0.17,
     marginHorizontal: deviceWidth * 0.027,
-    marginBottom: 24,
+    marginBottom: getResponsiveHeight(24),
     borderRadius: 9999,
   };
   
@@ -552,15 +552,15 @@ const useExportHelpers = () => {
         mapRef.current.fitToCoordinates([{ latitude: station.coordinates[1], longitude: station.coordinates[0] }], {
           // animated: true,
           edgePadding: {
-            top: 240,
-            right: 40,
-            bottom: 140,
-            left: 40,
+            top: getResponsiveHeight(240),
+            right: getResponsiveWidth(40),
+            bottom: getResponsiveHeight(140),
+            left: getResponsiveWidth(40),
           },
         });
         const screenshot = await mapRef.current.takeSnapshot({
-          width: 255,
-          height: 230,
+          width: getResponsiveWidth(255),
+          height: getResponsiveHeight(230),
           format: 'png', // image formats: 'png', 'jpg' (default: 'png')
           region: {
             latitude: station.coordinates[1],

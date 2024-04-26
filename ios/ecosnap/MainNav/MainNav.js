@@ -41,7 +41,7 @@ const MainNav = () => {
       }
       {showMainNav && (
         <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
-          <View style={{height: getResponsiveHeight(45), width: getResponsiveWidth(42), marginLeft: getResponsiveWidth(34), justifyContent: 'center' }}>
+          <View style={{height: getResponsiveHeight(45), width: getResponsiveWidth(44), marginLeft: getResponsiveWidth(34), justifyContent: 'center' }}>
             <TouchableOpacity
               style={{ alignItems: 'center' }}
               onPress={() => {
@@ -74,7 +74,7 @@ const MainNav = () => {
               <Text style={{ fontSize: getResponsiveHeight(13), color: omnibarSelectionState === 'upload' ? '#F1F1F1' : '#818181' }}>Upload</Text>
             </TouchableOpacity>
           </View>
-          <View style={{height: getResponsiveHeight(45), width: getResponsiveWidth(42), marginLeft: getResponsiveWidth(53), justifyContent: 'center' }}>
+          <View style={{height: getResponsiveHeight(45), width: getResponsiveWidth(43), marginLeft: getResponsiveWidth(53), justifyContent: 'center' }}>
             <TouchableOpacity
               style={{ alignItems: 'center' }}
               onPress={() => {

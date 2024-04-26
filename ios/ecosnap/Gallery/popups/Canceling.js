@@ -27,7 +27,7 @@ const Canceling = ({useGalleryHelpers}) => {
 
   return (
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0,0,0,0.83)' }}>
-      <View style={{ paddingHorizontal: getResponsiveWidth(16), justifyContent: 'center' }}>
+      <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), paddingHorizontal: getResponsiveWidth(16), justifyContent: 'center', }}>
         <View
           style={{
             zIndex: 100,

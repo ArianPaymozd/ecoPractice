@@ -4,6 +4,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useUniversalState } from '../../Context';
 
 import EcoMore from '../assets/icons/EcoMore.svg';
+import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 const Project = ({ projectName, projectID, projObj, showMore = false }) => {
   const { getProjectStations, setIsModalVisible, setModalProjectID, setShowMainNav, listView } = useGlobalState();
@@ -34,7 +35,7 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
             >
               <Text
                 numberOfLines={2}
-                style={{ ...styles.projectNameText, width: '85%' }}
+                style={{ ...styles.projectNameText, width: getResponsiveWidth(358) }}
                 onTextLayout={({ nativeEvent: { lines } }) => {
                   setLines(lines.length);
                 }}
@@ -50,24 +51,24 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
                 </TouchableOpacity>
               )}
             </View>
-            <View style={{ marginTop: lines === 2 ? 12 : 24 }}>
+            <View style={{ marginTop: lines === 2 ? getResponsiveHeight(12) : getResponsiveHeight(24) }}>
               <Text style={{ ...styles.projectClientText }}>{projObj.projectClient}</Text>
             </View>
-            <View style={{ marginTop: 4 }}>
+            <View style={{ marginTop: getResponsiveHeight(4) }}>
               <Text style={{ ...styles.projectNumberText }}>{projObj.projectNumber}</Text>
             </View>
           </View>
         </View>
       </TouchableOpacity>
     : <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
-        <View style={{ ...styles.project, paddingLeft: 16 }}>
+        <View style={{ ...styles.project, paddingLeft: getResponsiveWidth(16) }}>
           <View>
             <View
-              style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16 }}
+              style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: getResponsiveHeight(16) }}
             >
               <Text
                 numberOfLines={3}
-                style={{ ...styles.projectNameText, width: '75%' }}
+                style={{ ...styles.projectNameText, width: getResponsiveWidth(171) }}
                 onTextLayout={({ nativeEvent: { lines } }) => {
                   setLines(lines.length);
                 }}
@@ -84,14 +85,14 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
             <View
               style={{
                 marginTop:
-                  lines === 1 ? 56
-                  : lines === 2 ? 44
-                  : 24,
+                  lines === 1 ? getResponsiveHeight(56)
+                  : lines === 2 ? getResponsiveHeight(44)
+                  : getResponsiveHeight(24),
               }}
             >
               <Text style={{ ...styles.projectClientText }}>{projObj.projectClient}</Text>
             </View>
-            <View style={{ marginTop: 4 }}>
+            <View style={{ marginTop: getResponsiveHeight(4) }}>
               <Text style={{ ...styles.projectNumberText }}>{projObj.projectNumber}</Text>
             </View>
           </View>
