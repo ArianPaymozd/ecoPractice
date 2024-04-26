@@ -135,30 +135,30 @@ const MapComponent = () => {
                       numberOfLines={1}
                       style={{
                         maxWidth: getResponsiveWidth(75),
-                        marginBottom: 8,
-                        fontSize: 18,
+                        marginBottom: getResponsiveHeight(8),
+                        fontSize: getResponsiveHeight(18),
                         color: 'black',
                         fontFamily: 'Poppins-SemiBold',
                       }}
                     >
                       {station.stationName}
                     </Text>
-                    <RedPin width={28} height={51} />
+                    <RedPin width={getResponsiveWidth(28)} height={getResponsiveHeight(51)} />
                   </View>
                 : <View style={{ alignItems: 'center' }}>
                     <Text
                       numberOfLines={1}
                       style={{
                         maxWidth: getResponsiveWidth(75),
-                        marginBottom: 4,
-                        fontSize: 12,
+                        marginBottom: getResponsiveHeight(4),
+                        fontSize: getResponsiveHeight(12),
                         color: 'black',
                         fontFamily: 'Poppins-Medium',
                       }}
                     >
                       {station.stationName}
                     </Text>
-                    <RedPin width={16} height={30} />
+                    <RedPin width={getResponsiveWidth(16)} height={getResponsiveHeight(30)} />
                   </View>
                 }
               </Marker>
@@ -218,30 +218,30 @@ const MapComponent = () => {
                     numberOfLines={1}
                     style={{
                       maxWidth: getResponsiveWidth(75),
-                      marginBottom: 8,
-                      fontSize: 18,
+                      marginBottom: getResponsiveHeight(8),
+                      fontSize: getResponsiveHeight(18),
                       color: 'black',
                       fontFamily: 'Poppins-SemiBold',
                     }}
                   >
                     {unplaced.length}
                   </Text>
-                  <GreyPin width={28} height={51} />
+                  <GreyPin width={getResponsiveWidth(28)} height={getResponsiveHeight(51)} />
                 </View>
               : <View style={{ alignItems: 'center' }}>
                   <Text
                     numberOfLines={1}
                     style={{
                       maxWidth: getResponsiveWidth(75),
-                      marginBottom: 4,
-                      fontSize: 12,
+                      marginBottom: getResponsiveHeight(4),
+                      fontSize: getResponsiveHeight(12),
                       color: 'black',
                       fontFamily: 'Poppins-Medium',
                     }}
                   >
                     {station.stationName}
                   </Text>
-                  <GreyPin width={16} height={30} />
+                  <GreyPin width={getResponsiveWidth(16)} height={getResponsiveHeight(30)} />
                 </View>
               }
             </Marker>

@@ -491,7 +491,7 @@ const styles = StyleSheet.create({
     borderWidth: 0.5,
     backgroundColor: '#2a2a2a',
     borderRadius: 9,
-    width: '99%',
+    width: getResponsiveWidth(358),
     paddingBottom: getResponsiveHeight(15),
     paddingTop: getResponsiveHeight(15),
     paddingHorizontal: getResponsiveWidth(16),

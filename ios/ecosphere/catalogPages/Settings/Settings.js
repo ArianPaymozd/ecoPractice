@@ -80,7 +80,7 @@ const Settings = () => {
               <User />
               <TouchableOpacity
                 onPress={() => setSelectedSetting('profile')}
-                style={{ ...styles.blueIcon, position: 'absolute', right: 20, bottom: 20 }}
+                style={{ ...styles.blueIcon, position: 'absolute', right: getResponsiveWidth(20), bottom: getResponsiveHeight(20) }}
               >
                 <EcoUserProfileEdit />
               </TouchableOpacity>
@@ -94,7 +94,7 @@ const Settings = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     ...styles.topBox,
-                    top: 8,
+                    top: getResponsiveHeight(8),
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -115,7 +115,7 @@ const Settings = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     ...styles.bottomBox,
-                    top: 8,
+                    top: getResponsiveHeight(8),
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -139,7 +139,7 @@ const Settings = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     ...styles.topBox,
-                    top: 8,
+                    top: getResponsiveHeight(8),
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -160,7 +160,7 @@ const Settings = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     ...styles.middleBox,
-                    top: 8,
+                    top: getResponsiveHeight(8),
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -181,7 +181,7 @@ const Settings = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     ...styles.bottomBox,
-                    top: 8,
+                    top: getResponsiveHeight(8),
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -208,7 +208,7 @@ const Settings = () => {
                     backgroundColor: 'rgba(0,0,0,0.3)',
                     paddingVertical: getResponsiveHeight(20),
                     paddingHorizontal: getResponsiveWidth(24),
-                    top: 8,
+                    top: getResponsiveHeight(8),
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -233,7 +233,7 @@ const Settings = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     ...styles.topBox,
-                    top: 8,
+                    top: getResponsiveHeight(8),
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -254,7 +254,7 @@ const Settings = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     ...styles.bottomBox,
-                    top: 8,
+                    top: getResponsiveHeight(8),
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -278,7 +278,7 @@ const Settings = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     ...styles.topBox,
-                    top: 8,
+                    top: getResponsiveHeight(8),
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -299,7 +299,7 @@ const Settings = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     ...styles.bottomBox,
-                    top: 8,
+                    top: getResponsiveHeight(8),
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>

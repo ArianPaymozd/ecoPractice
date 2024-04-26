@@ -204,7 +204,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 {!date2 && 
                   <Text style={{ ...styles.emptyDateText }}>Select a Date</Text>
                 }
-                <View style={{ marginLeft: 10 }}>
+                <View style={{ marginLeft: getResponsiveWidth(10) }}>
                   <EcoSnapDropDownArrow />
                 </View>
               </TouchableOpacity>
@@ -237,7 +237,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 </TouchableOpacity>
               }
               <View style={{ marginTop: getResponsiveHeight(28) }}>
-                <Text style={{ ...styles.captionHeader, marginBottom: 8 }}>CAPTION</Text>
+                <Text style={{ ...styles.captionHeader, marginBottom: getResponsiveHeight(8) }}>CAPTION</Text>
                 <TextInput
                   placeholder='Add caption (optional)'
                   multiline={true}

@@ -3,6 +3,7 @@ import { gridArea } from '../../layoutHelpers';
 import { View, StyleSheet, Text, TouchableOpacity } from 'react-native';
 import EAAnimation from '../../ecosphere/animations/EAAnimation';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useUniversalState } from '../../Context';
 
 import EcoLeave from '../assets/icons/EcoLeave.svg';
 import EcoAMUpload from '../assets/icons/EcoAMUpload.svg';
@@ -20,6 +21,11 @@ const Opening = () => {
     setPage,
   } = helpers
 
+  const {
+    getResponsiveWidth,
+    getResponsiveHeight,
+  } = useUniversalState();
+
 
 
   return (
@@ -34,7 +40,7 @@ const Opening = () => {
         </TouchableOpacity>
       </View>
       <View style={{ ...gridArea(844, 9, [228, 3, 338, 8]) }}>
-        <EAAnimation width='206' height='111' />
+        <EAAnimation width={getResponsiveWidth(206)} height={getResponsiveHeight(111)} />
       </View>
       <View
         style={{
@@ -42,7 +48,7 @@ const Opening = () => {
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
-          paddingHorizontal: 24,
+          paddingHorizontal: getResponsiveWidth(24),
         }}
       >
         <TouchableOpacity
@@ -51,10 +57,10 @@ const Opening = () => {
           }}
           style={{ alignItems: 'center' }}
         >
-          <View style={{ ...styles.grayCircle, alignItems: 'center', justifyContent: 'center' }}>
+          <View style={{ ...styles.grayCircle, alignItems: 'center', justifyContent: 'center', width: getResponsiveWidth(60), height: getResponsiveHeight(60), marginBottom: getResponsiveHeight(8)  }}>
             <EcoAMUpload />
           </View>
-          <Text style={{ ...styles.buttonText }}>Auto Upload</Text>
+          <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(14) }}>Auto Upload</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => {
@@ -62,10 +68,10 @@ const Opening = () => {
           }}
           style={{ alignItems: 'center' }}
         >
-          <View style={{ ...styles.grayCircle, alignItems: 'center', justifyContent: 'center' }}>
+          <View style={{ ...styles.grayCircle, alignItems: 'center', justifyContent: 'center', width: getResponsiveWidth(60), height: getResponsiveHeight(60), marginBottom: getResponsiveHeight(8) }}>
             <EcoAMUpload />
           </View>
-          <Text style={{ ...styles.buttonText }}>Manual Upload</Text>
+          <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(14) }}>Manual Upload</Text>
         </TouchableOpacity>
       </View>
       <View style={{ ...gridArea(844, 9, [653, 3, 844, 6]) }}>
@@ -80,13 +86,13 @@ const Opening = () => {
             colors={['#3886c7', '#88b934']}
             start={[0.25, 0]}
             end={[1, 0]}
-            style={{ ...styles.cameraButton, alignItems: 'center', justifyContent: 'center' }}
+            style={{ ...styles.cameraButton, alignItems: 'center', justifyContent: 'center', width: getResponsiveWidth(86), height: getResponsiveHeight(86), marginBottom: getResponsiveHeight(8) }}
           >
             <View>
               <EcoCamUpload />
             </View>
           </LinearGradient>
-          <Text style={{ ...styles.buttonText }}>Camera</Text>
+          <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(14) }}>Camera</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -95,24 +101,17 @@ const Opening = () => {
 
 const styles = StyleSheet.create({
   grayCircle: {
-    width: 60,
-    height: 60,
     borderRadius: 99999,
     borderColor: '#cccccc',
     borderWidth: 1.75,
-    marginBottom: 8,
   },
 
   buttonText: {
-    fontSize: 14,
     fontFamily: 'Poppins-Medium',
     color: '#cccccc',
   },
 
   cameraButton: {
-    width: 86,
-    height: 86,
-    marginBottom: 8,
     borderRadius: 99999,
   },
 });

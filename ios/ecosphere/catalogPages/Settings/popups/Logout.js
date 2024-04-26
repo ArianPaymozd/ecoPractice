@@ -34,7 +34,7 @@ const Logout = ({useSettingsHelpers}) => {
     <View
       style={{ ...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 200, alignItems: 'center', justifyContent: 'center' }}
     >
-      <View style={{ ...styles.popup, paddingHorizontal: getResponsiveWidth(16), paddingVertical: getResponsiveHeight(24), width: '100%' }}>
+      <View style={{ ...styles.popup, paddingHorizontal: getResponsiveWidth(16), paddingVertical: getResponsiveHeight(24), width: getResponsiveWidth(358) }}>
         <Text style={{ ...styles.popupHeader }}>Log Out</Text>
         <Text style={{ marginTop: getResponsiveHeight(20), ...styles.normalText }}>Are you sure you want to log out?</Text>
         <View style={{ marginTop: getResponsiveHeight(52), flexDirection: 'row', justifyContent: 'space-between' }}>

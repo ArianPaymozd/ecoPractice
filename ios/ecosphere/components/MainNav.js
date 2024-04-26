@@ -18,9 +18,9 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
   return (
     <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
       <View style={{ ...gridArea(109, 9, [-30, 3, 30, 6]), flexDirection: 'row', justifyContent: 'center' }}>
-        <TouchableOpacity style={styles.createPageBtn} onPress={() => setShowCreatePage((prev) => !prev)}>
+        <TouchableOpacity style={{...styles.createPageBtn, height: getResponsiveHeight(58)}} onPress={() => setShowCreatePage((prev) => !prev)}>
           {/* <Text style={{ color: 'white', fontSize: getResponsiveHeight(40), height: getResponsiveHeight(54) }}>+</Text> */}
-          <EcoCreateAdd width={24} height={24}/>
+          <EcoCreateAdd width={getResponsiveWidth(24)} height={getResponsiveHeight(24)}/>
         </TouchableOpacity>
       </View>
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 2]), justifyContent: 'center' }}>
@@ -144,7 +144,6 @@ const styles = StyleSheet.create({
     zIndex: 100,
   },
   createPageBtn: {
-    height: '100%',
     aspectRatio: 1,
     backgroundColor: '#76B1CC',
     borderRadius: 9999,

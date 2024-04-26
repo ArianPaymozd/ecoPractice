@@ -166,7 +166,7 @@ const ExportList = ({useExportHelpers}) => {
           position: 'absolute',
           bottom: 0,
           left: getResponsiveWidth(16),
-          width: '100%',
+          width: getResponsiveWidth(390),
           height: getResponsiveHeight(96),
           flexDirection: 'row',
           alignItems: 'center',

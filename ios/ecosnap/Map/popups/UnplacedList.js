@@ -17,6 +17,7 @@ const UnplacedList = ({useMapHelpers}) => {
   const {
     deviceWidth,
     getResponsiveHeight,
+    getResponsiveWidth,
   } = useUniversalState();
 
   const {
@@ -44,7 +45,7 @@ const UnplacedList = ({useMapHelpers}) => {
       >
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
           <TouchableOpacity
-            style={{ width: 27 }}
+            style={{ width: getResponsiveWidth(27) }}
             onPress={() => {
               setShowSelectionPopUp(false);
               setShowMainNav(true);
@@ -52,17 +53,17 @@ const UnplacedList = ({useMapHelpers}) => {
           >
             <EcoBackArrow />
           </TouchableOpacity>
-          <Text style={{ ...styles.headerText, fontSize: 18 }}>Unspecified Photo Stations ({unplaced.length})</Text>
+          <Text style={{ ...styles.headerText, fontSize: getResponsiveHeight(18) }}>Unspecified Photo Stations ({unplaced.length})</Text>
         </View>
-        <View style={{ marginLeft: 27 }}>
-          <Text style={{ ...styles.subtitle, marginTop: 12 }}>Select a photo station to add a location to.</Text>
+        <View style={{ marginLeft: getResponsiveWidth(27) }}>
+          <Text style={{ ...styles.subtitle, marginTop: getResponsiveHeight(12) }}>Select a photo station to add a location to.</Text>
         </View>
         <View
           style={{
             borderBottomWidth: 1,
             borderBottomColor: 'rgba(204,204,204, 0.6)',
-            marginBottom: 28,
-            marginTop: 20,
+            marginBottom: getResponsiveHeight(28),
+            marginTop: getResponsiveHeight(20),
           }}
         ></View>
         <ScrollView style={{ height: getResponsiveHeight(128), marginBottom: getResponsiveHeight(24) }}>
@@ -72,40 +73,40 @@ const UnplacedList = ({useMapHelpers}) => {
                 <TouchableOpacity
                   key={idx}
                   onPress={() => selectMarker(station)}
-                  style={{ flexDirection: 'row', marginBottom: 44, justifyContent: 'space-between' }}
+                  style={{ flexDirection: 'row', marginBottom: getResponsiveHeight(44), justifyContent: 'space-between' }}
                 >
                   <View style={{ flexDirection: 'row' }}>
                     {Object.keys(station.stationData).length > 0 ?
                       <Image
-                        style={{ height: 84, width: deviceWidth / 2 - 0.08 * deviceWidth, borderRadius: 7 }}
+                        style={{ height: getResponsiveHeight(84), width: getResponsiveWidth(171), borderRadius: 7 }}
                         source={{ uri: station.stationData[Object.keys(station.stationData)[0]]['N'].fileData }}
                       />
                     : <View
                         style={{
-                          height: 84,
-                          width: deviceWidth / 2 - 24,
+                          height: getResponsiveHeight(84),
+                          width: getResponsiveWidth(171),
                           borderRadius: 7,
                           backgroundColor: 'rgba(90, 90, 90, 0.4)',
                           alignItems: 'center',
                           justifyContent: 'center',
                         }}
                       >
-                        <EcoSnapEmptyPic width={23} height={19} />
+                        <EcoSnapEmptyPic width={getResponsiveWidth(23)} height={getResponsiveHeight(19)} />
                       </View>
                     }
 
-                    <View style={{ marginLeft: 16 }}>
+                    <View style={{ marginLeft: getResponsiveWidth(16) }}>
                       <Text
                         style={{
                           fontFamily: 'Poppins-SemiBold',
-                          fontSize: 15,
+                          fontSize: getResponsiveHeight(15),
                           color: 'rgba(241, 241, 241, 0.8)',
-                          marginBottom: 12,
+                          marginBottom: getResponsiveHeight(12),
                         }}
                       >
                         {station.stationName}
                       </Text>
-                      <Text style={{ fontSize: 12, fontFamily: 'Poppins-Italic', color: '#fea91d' }}>
+                      <Text style={{ fontSize: getResponsiveHeight(12), fontFamily: 'Poppins-Italic', color: '#fea91d' }}>
                         Missing Location
                       </Text>
                     </View>
