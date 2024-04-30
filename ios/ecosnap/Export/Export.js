@@ -349,7 +349,7 @@ const Export = () => {
       }
       {showExportPopup && <ExportList useExportHelpers={helpers} />}
 
-      <View style={{ opacity: 0 }}>
+      <View style={{ opacity: 0, zIndex: -1 }}>
         <MapView
           style={{
             width: '100%',
