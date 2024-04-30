@@ -71,7 +71,7 @@ const Settings = () => {
   return (
     <>
       <View style={{ ...gridArea(844, 9, [0, 1, 740, 8]) }}>
-        <ScrollView style={{ backgroundColor: '#1e1e1e', zIndex: selectedSetting.length ? 3 : 2 }}>
+        <ScrollView style={{ backgroundColor: '#1e1e1e', zIndex: 5 }}>
           <Pressable>
             <View style={{ marginTop: getResponsiveHeight(76) }}>
               <Text style={{ ...styles.header }}>Profile</Text>
@@ -336,7 +336,7 @@ const Settings = () => {
               top: 0,
               left: 0,
               opacity: 0.5,
-              zIndex: 200
+              zIndex: 15
             }}
           />
           

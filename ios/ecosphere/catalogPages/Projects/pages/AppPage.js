@@ -91,7 +91,7 @@ const AppPage = ({useProjectHelpers}) => {
   } = useProjectHelpers;
 
   return (
-    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 500, ...styles.backgroundC }}>
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 6, ...styles.backgroundC }}>
       <View
         style={{
           ...gridArea(844, 9, [87, 1, 108, 8]),

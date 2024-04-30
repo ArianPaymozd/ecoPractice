@@ -109,7 +109,7 @@ const Leaving = ({ useOrgModalHelpers }) => {
       style={{
         ...gridArea(844, 9, [0, 1, 844, 8]),
         justifyContent: 'center',
-        zIndex: 999999999999999,
+        zIndex: 15,
       }}
     >
       <View

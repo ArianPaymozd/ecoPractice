@@ -95,7 +95,7 @@ const MergeAsset = ({ toggler }) => {
   return (
     <>
       <View
-        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)', zIndex: 99999999999 }}
+        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)', zIndex: 15 }}
       />
       <View
         style={{
@@ -104,7 +104,7 @@ const MergeAsset = ({ toggler }) => {
           paddingHorizontal: getResponsiveWidth(16),
           borderTopRightRadius: 24,
           borderTopLeftRadius: 24,
-          zIndex: 99999999999,
+          zIndex: 15,
         }}
       >
         <View

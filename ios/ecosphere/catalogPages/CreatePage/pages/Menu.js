@@ -46,7 +46,7 @@ const Menu = ({useCreatePageHelpers}) => {
 
 
   return (
-    <View style={{ ...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'center', zIndex: 101 }}>
+    <View style={{ ...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'center', zIndex: 15 }}>
       {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
       <TouchableOpacity onPress={() => {setSelectingAsset(true); setShowCreateAsset(true)}}>
         <View

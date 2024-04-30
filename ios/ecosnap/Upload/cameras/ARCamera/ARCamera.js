@@ -8,7 +8,7 @@ import { gridArea } from '../../../../layoutHelpers';
 import EcoBackArrow from '../../../assets/icons/EcoBackArrow.svg';
 import EcoCamera from '../../../assets/icons/EcoCamera.svg';
 import EcoARMap from '../../../assets/icons/EcoARMap.svg';
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from 'react-native-maps';
 import useARHelpers from './useARHelpers';
 
 export default ARCamera = ({useUploadHelpers}) => {
@@ -95,7 +95,7 @@ export default ARCamera = ({useUploadHelpers}) => {
           {showMap ?
             <View style={{ height: deviceHeight, width: deviceHeight, position: 'absolute', top: 0, left: 0 }}>
               <MapView
-                provider={PROVIDER_GOOGLE}
+                provider={Platform.OS === 'ios' ? PROVIDER_DEFAULT : PROVIDER_GOOGLE}
                 style={{ height: deviceHeight, width: deviceWidth }}
                 showsUserLocation={true}
                 ref={(ref) => (mapRef.current = ref)}

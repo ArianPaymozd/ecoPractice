@@ -35,7 +35,7 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
             >
               <Text
                 numberOfLines={2}
-                style={{ ...styles.projectNameText, width: getResponsiveWidth(358) }}
+                style={{ ...styles.projectNameText, width: getResponsiveWidth(300) }}
                 onTextLayout={({ nativeEvent: { lines } }) => {
                   setLines(lines.length);
                 }}
@@ -68,19 +68,21 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
             >
               <Text
                 numberOfLines={3}
-                style={{ ...styles.projectNameText, width: getResponsiveWidth(171) }}
+                style={{ ...styles.projectNameText, width: getResponsiveWidth(121) }}
                 onTextLayout={({ nativeEvent: { lines } }) => {
                   setLines(lines.length);
                 }}
               >
                 {projectName}
               </Text>
-              <TouchableOpacity
-                onPress={handleButtonClick}
-                style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
-              >
-                <EcoMore />
-              </TouchableOpacity>
+              {showMore && (
+                <TouchableOpacity
+                  onPress={handleButtonClick}
+                  style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
+                >
+                  <EcoMore />
+                </TouchableOpacity>
+              )}
             </View>
             <View
               style={{
@@ -132,7 +134,6 @@ const styles = StyleSheet.create({
     color: '#f1f1f1',
   },
   projectMoreBtn: {
-    zIndex: 30,
     width: 30,
     height: 25,
     justifyContent: 'flex-end',

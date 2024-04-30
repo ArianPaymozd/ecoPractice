@@ -39,7 +39,7 @@ const CreatePage = () => {
     <>
       <Pressable
         onPress={() => closePage()}
-        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)', zIndex: 101 }}
+        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: 'rgba(0, 0, 0, 0.83)', zIndex: 15 }}
       ></Pressable>
       <Menu useCreatePageHelpers={helpers} />
       {creatingFolder &&

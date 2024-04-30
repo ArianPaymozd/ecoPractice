@@ -104,7 +104,7 @@ const ProjectPage = ({useProjectHelpers}) => {
       </View>
       {!searching &&
         <View
-          style={{ ...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 10 }}
+          style={{ ...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 5 }}
         >
           <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
             {!listView &&
@@ -175,7 +175,7 @@ const ProjectPage = ({useProjectHelpers}) => {
             ...gridArea(844, 9, [138, 7, 155, 8]),
             flexDirection: 'row',
             justifyContent: 'flex-end',
-            zIndex: 10,
+            zIndex: 5,
           }}
         >
           <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
@@ -189,7 +189,7 @@ const ProjectPage = ({useProjectHelpers}) => {
         </View>
       }
       {!searching &&
-        <View style={{ ...gridArea(844, 9, [154, 1, 200, 8]), zIndex: 100 }}>
+        <View style={{ ...gridArea(844, 9, [154, 1, 200, 8]), zIndex: 5 }}>
           <TouchableOpacity
             style={{
               paddingHorizontal: getResponsiveWidth(16),

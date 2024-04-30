@@ -59,7 +59,7 @@ const useExportHelpers = () => {
   const [exportState, setExportState] = useState(false);
   const [showExportPopup, setShowExportPopup] = useState(false);
   const [filterTotalState, setFilterTotalState] = useState(0);
-  const [logoSize, setLogoSize] = useState({ width: 0, height: 0 });
+  const [logoSize, setLogoSize] = useState({ width: 1, height: 1 });
     
 
     
@@ -155,7 +155,12 @@ const useExportHelpers = () => {
     const coordinateFontSize = '1.63vh';
     const captionFontSize = '1.26vh';
     const createTable = async (item, images, lastDate, idx, continuationNum, continuationMax) => {
-      const mapImage = await manipulateAsync(item.map, [], { base64: true });
+      const mapImage = await manipulateAsync(item.map, [{
+        resize: {
+          height: 230, 
+          width: 255
+        }
+      }], { base64: true });
       return `
       <html>
         <head>
@@ -552,15 +557,15 @@ const useExportHelpers = () => {
         mapRef.current.fitToCoordinates([{ latitude: station.coordinates[1], longitude: station.coordinates[0] }], {
           // animated: true,
           edgePadding: {
-            top: getResponsiveHeight(240),
-            right: getResponsiveWidth(40),
-            bottom: getResponsiveHeight(140),
-            left: getResponsiveWidth(40),
+            top: 240,
+            right: 40,
+            bottom: 140,
+            left: 40,
           },
         });
         const screenshot = await mapRef.current.takeSnapshot({
-          width: getResponsiveWidth(255),
-          height: getResponsiveHeight(230),
+          width: 255,
+          height: 230,
           format: 'png', // image formats: 'png', 'jpg' (default: 'png')
           region: {
             latitude: station.coordinates[1],

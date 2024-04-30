@@ -32,7 +32,7 @@ const Logout = ({useSettingsHelpers}) => {
 
   return (
     <View
-      style={{ ...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 200, alignItems: 'center', justifyContent: 'center' }}
+      style={{ ...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 15, alignItems: 'center', justifyContent: 'center' }}
     >
       <View style={{ ...styles.popup, paddingHorizontal: getResponsiveWidth(16), paddingVertical: getResponsiveHeight(24), width: getResponsiveWidth(358) }}>
         <Text style={{ ...styles.popupHeader }}>Log Out</Text>

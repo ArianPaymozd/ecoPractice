@@ -47,7 +47,7 @@ const CreateFolder = ({useCreatePageHelpers}) => {
 
 
   return (
-    <SlideUp toggler={closePage} padding={true}>
+    <SlideUp toggler={closePage} padding={true} zIndex={20}>
       <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
         <TouchableOpacity
           onPress={() => {

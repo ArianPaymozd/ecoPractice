@@ -95,7 +95,7 @@ const Rename = ({useModalHelpers}) => {
 
 
   return (
-    <SlideUp toggler={() => setEditing(false)} zIndex={99999999999} padding={true}>
+    <SlideUp toggler={() => setEditing(false)} zIndex={15} padding={true}>
       <Text
         style={{
           ...styles.headerText,
