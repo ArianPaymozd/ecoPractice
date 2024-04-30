@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useUniversalState } from "../../Context";
 import { useGlobalState } from "../Context";
 import {
-  Alert, StyleSheet,
+  Alert, PermissionsAndroid, Platform, StyleSheet,
 } from 'react-native';
 import { point } from '@turf/helpers';
 import bearing from '@turf/bearing';
@@ -18,6 +18,7 @@ import  {
 } from 'react-native-reanimated';
 import { Camera } from 'expo-camera';
 import Config from '../../Config';
+import * as MediaLibrary from 'expo-media-library';
 
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
@@ -77,6 +78,7 @@ const useUploadHelpers = () => {
   const [subscription, setSubscription] = useState(null);
   const [files, setFiles] = useState([]);
   const [manualStationObj, setManualStationObj] = useState({});
+  const [permissionResponse, requestPermission] = MediaLibrary.usePermissions();
   const [location, setLocation] = useState({
     longitude: 0,
     latitude: 0,
@@ -270,12 +272,13 @@ const useUploadHelpers = () => {
   const getLocation = async () => {
     await Location.requestForegroundPermissionsAsync();
     Location.watchHeadingAsync((value) => {
-      if (Math.abs(value.magHeading - deviceBearingRef.current) > 1) {
+      const offset = Platform.OS === 'ios' ? 1 : 5;
+      if (Math.abs(value.magHeading - deviceBearingRef.current) > offset) {
         setDeviceBearing(value.magHeading);
         setDir(getDroneDirection(value.magHeading));
       }
     });
-    Location.watchPositionAsync({}, (value) => {
+    Location.watchPositionAsync({ accuracy: 6, distanceInterval: 0 }, (value) => {
       if (
         Math.abs(value.coords.latitude - location.latitude) > 1 ||
         Math.abs(value.coords.longitude - location.longitude) > 1 ||
@@ -290,7 +293,7 @@ const useUploadHelpers = () => {
 
 // FUNCTIONS
   const getDeviceDirection = (returnBearing = false) => {
-    let bearing = deviceBearing - deviceOrientation;
+    let bearing = deviceBearing;
     if (bearing > 360) bearing = bearing - 360;
     if (bearing < 0) bearing = bearing + 360;
     if (!returnBearing) {
@@ -424,7 +427,6 @@ const useUploadHelpers = () => {
       if (!stationObject[date]) {
         stationObject[date] = {};
       }
-      console.log(dir)
 
       setProgress((prev) => ({
         ...prev,
@@ -643,12 +645,50 @@ const useUploadHelpers = () => {
   };
 
   const handleAutoSelect = async (files) => {
+    await ImagePicker.requestMediaLibraryPermissionsAsync()
+    const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
+    if (!allowed.granted) return
     let result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       quality: 1,
       exif: true,
       allowsMultipleSelection: true,
     });
+    if (Platform.OS === 'android') {
+      await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.ACCESS_MEDIA_LOCATION,
+        {
+          title: 'Access to Media Location',
+          message:
+            'let us access media location',
+          buttonNeutral: 'Ask Me Later',
+          buttonNegative: 'Cancel',
+          buttonPositive: 'OK',
+        },
+      );
+      await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.READ_MEDIA_IMAGES,
+        {
+          title: 'Read Media',
+          message:
+            'let us read media ',
+          buttonNegative: 'Cancel',
+          buttonPositive: 'OK',
+        },
+      );
+      if (permissionResponse.status !== 'granted') {
+        await requestPermission();
+      }
+      for (const asset of result.assets) {
+        const imgInfo = await MediaLibrary.getAssetInfoAsync(asset.fileName.split('.')[0]);
+        const longRef = imgInfo.location.longitude < 0 ? "W" : "E";
+        const latRef = imgInfo.location.latitude < 0 ? "S" : "N";
+        asset.exif.GPSLongitudeRef = longRef;
+        asset.exif.GPSLatitudeRef = latRef;
+        asset.exif.GPSLongitude = Math.abs(imgInfo.location.longitude);
+        asset.exif.GPSLatitude = Math.abs(imgInfo.location.latitude);
+      }
+    }
     let isDrone = false;
     if (result.canceled) return;
     if (!result.assets[0].exif || !result.assets[0].exif.GPSImgDirection) {
@@ -661,7 +701,6 @@ const useUploadHelpers = () => {
       await parseImage(file, imageObjectRef.current);
     }
     for (const file of result.assets) {
-      console.log(file)
       await findDirection(file, stationObjectRef.current, imageObjectRef.current, isDrone);
     }
   };

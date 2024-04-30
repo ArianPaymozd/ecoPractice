@@ -84,9 +84,10 @@ const MapUI = ({useMapHelpers}) => {
             : {
                 position: 'absolute',
                 width: getResponsiveWidth(358),
-                marginTop: getResponsiveHeight(132),
+                top: getResponsiveHeight(132),
                 left: getResponsiveWidth(16),
                 overflow: 'visible',
+                zIndex: 100,
               }
           }
         >
