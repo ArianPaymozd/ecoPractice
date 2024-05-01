@@ -9,7 +9,7 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
-  const { stationData, setStationData, images, setImages, updateStations } = useUniversalState();
+  const { stationData, setStationData, images, setImages, updateStations, deviceHeight, deviceWidth } = useUniversalState();
   const [leaving, setLeaving] = useState(false);
   const [curStation, setCurStation] = useState({});
   const [page, setPage] = useState(0);
@@ -28,9 +28,7 @@ export function ContextProvider({ children }) {
   const { projectID, stationID } = useUniversalState();
   const stationIDRef = useRef(null);
   stationIDRef.current = stationID;
-
-  var deviceHeight = Dimensions.get('screen').height;
-  var deviceWidth = Dimensions.get('screen').width;
+]
 
   const getStations = async (passedStationID = stationID) => {
     const projObj = await updateStations(projectID);

@@ -45,7 +45,7 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
               {showMore && (
                 <TouchableOpacity
                   onPress={handleButtonClick}
-                  style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
+                  style={{ ...styles.projectMoreBtn, justifyContent: 'center', alignItems: 'center' }}
                 >
                   <EcoMore />
                 </TouchableOpacity>
