@@ -28,7 +28,6 @@ export function ContextProvider({ children }) {
   const { projectID, stationID } = useUniversalState();
   const stationIDRef = useRef(null);
   stationIDRef.current = stationID;
-]
 
   const getStations = async (passedStationID = stationID) => {
     const projObj = await updateStations(projectID);
