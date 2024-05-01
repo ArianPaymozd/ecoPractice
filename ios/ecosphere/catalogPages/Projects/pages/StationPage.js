@@ -157,13 +157,14 @@ const StationPage = ({useProjectHelpers}) => {
           }
         </View>
       }
-      <View style={{ ...gridArea(844, 9, [!searching ? 286 : 170, 1, !searching ? 735 : 844, 8]) }}>
+      <View style={{ ...gridArea(844, 9, [!searching ? 286 : 170, 1, 844, 8]) }}>
         <ScrollView style={{ height: getResponsiveHeight(626) }}>
           <Pressable>
             <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>
               <StationList useProjectHelpers={useProjectHelpers} />
             </View>
           </Pressable>
+          <View style={{ height: getResponsiveHeight(!searching ? 109 : 0) }} />
         </ScrollView>
       </View>
       {searching &&

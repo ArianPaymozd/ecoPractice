@@ -263,6 +263,7 @@ const ProjectPage = ({useProjectHelpers}) => {
           <Pressable>
             {renderedProjects}
           </Pressable>
+          <View style={{ height: getResponsiveHeight(109) }} />
         </ScrollView>
       </View>
     </>

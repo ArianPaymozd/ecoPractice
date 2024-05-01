@@ -66,8 +66,7 @@ const LogoPage = ({useSettingsHelpers}) => {
           }
         </View>
       </View>
-      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(10) }}>
-        <View style={{ width: getResponsiveWidth(29) }}></View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(10), paddingHorizontal: getResponsiveWidth(29) }}>
         <Text style={{ ...styles.subtitle }}>
           Upload an organization logo to display on your exported documents.
         </Text>
