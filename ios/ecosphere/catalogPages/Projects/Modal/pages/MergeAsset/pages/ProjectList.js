@@ -15,6 +15,7 @@ import SubProject from '../../../../../../components/SubProject';
 import Config from '../../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg, getProjects } from '../../../../../../helpers/fetchHelpers';
+import SearchPage from '../../../../../../../universalComponents/SearchScreen';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const ProjectList = ({ useMergeAssetHelpers }) => {
@@ -65,6 +66,7 @@ const ProjectList = ({ useMergeAssetHelpers }) => {
     modalProjects, setModalProjects,
     modalFiltered, setModalFiltered,
     modalOrgCode, setModalOrgCode,
+    searching, setSearching,
 
 
 
@@ -77,6 +79,7 @@ const ProjectList = ({ useMergeAssetHelpers }) => {
 
     renderProjects,
     renderStations,
+    renderSearchProjects,
 
 
 

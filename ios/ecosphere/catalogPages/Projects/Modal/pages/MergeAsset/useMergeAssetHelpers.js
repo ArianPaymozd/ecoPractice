@@ -64,6 +64,7 @@ const useMergeAssetHelpers = (toggler) => {
   const [modalProjects, setModalProjects] = useState(projects);
   const [modalFiltered, setModalFiltered] = useState(filtered);
   const [modalOrgCode, setModalOrgCode] = useState(orgCode);
+  const [searching, setSearching] = useState(false);
       
   
       
@@ -105,17 +106,17 @@ const useMergeAssetHelpers = (toggler) => {
 
   useEffect(() => {
     handleStationSort(stationSortState);
-  }, [JSON.stringify(filteredStations)]);
+  }, [JSON.stringify(filteredStations), listView]);
 
   useEffect(() => {
     handleSort(projectSortState);
-  }, [JSON.stringify(modalFiltered)]);
+  }, [JSON.stringify(modalFiltered), listView]);
       
       
       
       
   // FUNCTIONS 
-  const renderProjects = async (sortedProjects, sortState, listViewVal = listView) => {
+  const renderProjects = async (sortedProjects, sortState) => {
     let result = [];
     for (const idx in sortedProjects) {
       const sortMap = {
@@ -127,9 +128,9 @@ const useMergeAssetHelpers = (toggler) => {
       };
       const group = sortedProjects[idx];
       const expandable = [];
-      const projectHeight = listViewVal ? getResponsiveHeight(116) : getResponsiveHeight(154);
-      const projectWidth = listViewVal ? getResponsiveWidth(358) : getResponsiveWidth(171);
-      const projectVerticalMargin = listViewVal ? getResponsiveHeight(8) : getResponsiveHeight(10);
+      const projectHeight = listView ? getResponsiveHeight(116) : getResponsiveHeight(154);
+      const projectWidth = listView ? getResponsiveWidth(358) : getResponsiveWidth(171);
+      const projectVerticalMargin = listView ? getResponsiveHeight(8) : getResponsiveHeight(10);
       const projectTotalVerticalMargin = projectVerticalMargin * 2;
 
       group.forEach((project, idx) => {
@@ -141,7 +142,7 @@ const useMergeAssetHelpers = (toggler) => {
               height: projectHeight,
               width: projectWidth,
               marginRight:
-                listViewVal ? 0
+                listView ? 0
                 : idx % 2 === 0 ? getResponsiveWidth(15)
                 : 0,
             }}
@@ -212,11 +213,11 @@ const useMergeAssetHelpers = (toggler) => {
         </>
       );
       const expandedHeight =
-        listViewVal ?
+        listView ?
           (projectHeight + projectTotalVerticalMargin) * expandable.length
         : (projectHeight + projectTotalVerticalMargin) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1);
       const collapsedHeight =
-        listViewVal ?
+        listView ?
           (projectHeight + projectTotalVerticalMargin) * 10
         : (projectHeight + projectTotalVerticalMargin) * 5;
       result.push(
@@ -224,13 +225,13 @@ const useMergeAssetHelpers = (toggler) => {
           key={result.length}
           style={{
             overflow: 'hidden',
-            marginBottom: listViewVal ? getResponsiveHeight(48) : getResponsiveHeight(44),
+            marginBottom: listView ? getResponsiveHeight(48) : getResponsiveHeight(44),
             height: expantionMap === label || expandable.length < 10 ? expandedHeight : collapsedHeight,
             flexWrap: 'wrap',
             flexDirection: 'row',
             justifyContent:
               expandable.length % 2 === 0 ? 'space-evenly'
-              : listViewVal ? 'space-evenly'
+              : listView ? 'space-evenly'
               : 'flex-start',
           }}
         >
@@ -599,6 +600,7 @@ const useMergeAssetHelpers = (toggler) => {
       modalProjects, setModalProjects,
       modalFiltered, setModalFiltered,
       modalOrgCode, setModalOrgCode,
+      searching, setSearching,
 
 
 
