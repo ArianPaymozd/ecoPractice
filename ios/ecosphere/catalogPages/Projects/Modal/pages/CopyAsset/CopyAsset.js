@@ -15,6 +15,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg, getProjects } from '../../../../../helpers/fetchHelpers';
 import useCopyAssetHelpers from './useCopyAssetHelpers';
 import ProjectList from './pages/ProjectList';
+import SearchPage from '../../../../../../universalComponents/SearchScreen';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const CopyAsset = ({ toggler }) => {
@@ -58,6 +59,7 @@ const CopyAsset = ({ toggler }) => {
     modalProjects, setModalProjects,
     modalFiltered, setModalFiltered,
     modalOrgCode, setModalOrgCode,
+    searching, setSearching,
 
 
 
@@ -127,7 +129,9 @@ const CopyAsset = ({ toggler }) => {
                 <EcoGrid width={getResponsiveWidth(21)} height={getResponsiveHeight(21)} />
               }
             </TouchableOpacity>
-            <TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => setSearching(true)}
+            >
               <EcoSearch width={getResponsiveWidth(21)} height={getResponsiveHeight(21)} />
             </TouchableOpacity>
           </View>
@@ -159,6 +163,12 @@ const CopyAsset = ({ toggler }) => {
         )}
         <ProjectList useCopyAssetHelpers={helpers} />
       </View>
+      
+      {searching && 
+        <SearchPage fullList={projects} setFilteredList={setModalFiltered} searchParams={['projectName']} zIndex={20} toggler={() => setSearching(false)}>
+          {renderedProjects}
+        </SearchPage>
+      }
       {projectDropdown && (
         <Picker
           toggler={setProjectDropdown}

@@ -17,6 +17,7 @@ import { checkOrg, getProjects } from '../../../../../helpers/fetchHelpers';
 import useMergeAssetHelpers from './useMergeAssetHelpers';
 import ProjectList from './pages/ProjectList';
 import StationList from './pages/StationList';
+import SearchPage from '../../../../../../universalComponents/SearchScreen';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const MergeAsset = ({ toggler }) => {
@@ -68,6 +69,7 @@ const MergeAsset = ({ toggler }) => {
     modalProjects, setModalProjects,
     modalFiltered, setModalFiltered,
     modalOrgCode, setModalOrgCode,
+    searching, setSearching,
 
 
 
@@ -143,7 +145,9 @@ const MergeAsset = ({ toggler }) => {
                 <EcoGrid width={getResponsiveWidth(21)} height={getResponsiveHeight(21)} />
               }
             </TouchableOpacity>
-            <TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => setSearching(true)}
+            >
               <EcoSearch width={getResponsiveWidth(21)} height={getResponsiveHeight(21)} />
             </TouchableOpacity>
           </View>
@@ -180,6 +184,17 @@ const MergeAsset = ({ toggler }) => {
           <StationList useMergeAssetHelpers={helpers} />
         }
       </View>
+
+      {searching && !mergeProjectID && 
+        <SearchPage fullList={projects} setFilteredList={setModalFiltered} searchParams={['projectName']} zIndex={20} toggler={() => setSearching(false)}>
+          {renderedProjects}
+        </SearchPage>
+      }
+      {searching && mergeProjectID && 
+        <SearchPage fullList={projectStations} setFilteredList={setFilteredStations} searchParams={['stationName']} zIndex={20} toggler={() => setSearching(false)}>
+          {renderStations()}
+        </SearchPage>
+      }
       {projectDropdown && (
         <Picker
           toggler={setProjectDropdown}

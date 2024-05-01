@@ -56,6 +56,7 @@ const useCopyAssetHelpers = (toggler) => {
   const [modalProjects, setModalProjects] = useState(projects);
   const [modalFiltered, setModalFiltered] = useState(filtered);
   const [modalOrgCode, setModalOrgCode] = useState(orgCode);
+  const [searching, setSearching] = useState(false);
 
       
   
@@ -93,7 +94,7 @@ const useCopyAssetHelpers = (toggler) => {
 
   useEffect(() => {
     handleSort(projectSortState);
-  }, [JSON.stringify(modalFiltered), selectedProject]);
+  }, [JSON.stringify(modalFiltered), selectedProject, listView]);
       
       
       
@@ -460,6 +461,7 @@ const useCopyAssetHelpers = (toggler) => {
       modalProjects, setModalProjects,
       modalFiltered, setModalFiltered,
       modalOrgCode, setModalOrgCode,
+      searching, setSearching,
 
 
 
