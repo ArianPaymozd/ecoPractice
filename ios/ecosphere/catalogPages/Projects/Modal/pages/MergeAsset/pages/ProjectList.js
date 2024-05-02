@@ -104,10 +104,12 @@ const ProjectList = ({ useMergeAssetHelpers }) => {
           marginTop: getResponsiveHeight(40),
         }}
       >
-        Locate the project with the asset you wish to merge into{' '}
+        Locate the project with the asset you wish to merge{' '}
         <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>
-          {modalAsset && modalAsset.stationName}:
+          {modalAsset && modalAsset.stationName}
         </Text>
+        {' '}into:
+
       </Text>
       <TouchableOpacity
         onPress={() => setProjectDropdown(true)}
