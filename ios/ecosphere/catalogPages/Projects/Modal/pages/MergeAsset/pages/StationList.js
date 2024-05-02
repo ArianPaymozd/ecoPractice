@@ -114,10 +114,11 @@ const StationList = ({ useMergeAssetHelpers }) => {
           marginTop: getResponsiveHeight(32),
         }}
       >
-        Locate and confirm the asset you wish to merge into{' '}
+        Locate and confirm the asset you wish to merge{' '}
         <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold' }}>
-          {modalAsset && modalAsset.stationName}:
+          {modalAsset && modalAsset.stationName}
         </Text>
+        {' '}into:
       </Text>
       <TouchableOpacity
         onPress={() => setStationDropdown(true)}

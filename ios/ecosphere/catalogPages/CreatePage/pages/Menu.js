@@ -68,7 +68,7 @@ const Menu = ({useCreatePageHelpers}) => {
               />
             </View>
           </View>
-          <View style={styles.createPageOption}>
+          <View style={{...styles.createPageOption, marginLeft: getResponsiveWidth(19)}}>
             <Text style={{ ...styles.caption, }}>New Asset</Text>
           </View>
         </View>
@@ -95,7 +95,7 @@ const Menu = ({useCreatePageHelpers}) => {
               />
             </View>
           </View>
-          <View style={{ ...styles.createPageOption, flexDirection: 'row', alignItems: 'center' }}>
+          <View style={{ ...styles.createPageOption, marginLeft: getResponsiveWidth(19), flexDirection: 'row', alignItems: 'center' }}>
             <Text style={[{ ...styles.caption }, !isConnected && { color: '#A7A7A7' }]}>New Folder</Text>
 
             {!isConnected && (
