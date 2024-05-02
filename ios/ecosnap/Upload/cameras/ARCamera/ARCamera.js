@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { ViroARScene, ViroText, ViroARSceneNavigator, ViroImage, ViroFlexView } from '@viro-community/react-viro';
 import RedPin from '../../../assets/images/pin-red.svg';
 import { useGlobalState } from '../../../Context';
@@ -9,6 +9,7 @@ import EcoBackArrow from '../../../assets/icons/EcoBackArrow.svg';
 import EcoCamera from '../../../assets/icons/EcoCamera.svg';
 import EcoARMap from '../../../assets/icons/EcoARMap.svg';
 import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from 'react-native-maps';
+import * as ScreenOrientation from 'expo-screen-orientation';
 import useARHelpers from './useARHelpers';
 
 export default ARCamera = ({useUploadHelpers}) => {
@@ -150,7 +151,7 @@ export default ARCamera = ({useUploadHelpers}) => {
       </TouchableOpacity>
       {showButton ?
         <TouchableOpacity
-          onPress={() => setCameraState('pam')}
+          onPress={async () => {await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_RIGHT); setCameraState('pam'); }}
           style={{
             position: 'absolute',
             top: getPixelsFromRow(728),

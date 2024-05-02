@@ -122,15 +122,24 @@ const GalleryStatic = ({useGalleryHelpers}) => {
         <View style={{ marginTop: getResponsiveHeight(18), marginHorizontal: getResponsiveWidth(16), ...styles.line }}></View>
         <View
           style={
-            { marginTop: getResponsiveHeight(24), paddingHorizontal: getResponsiveWidth(16), zIndex: 9, width: 'fit-content' }
+            { marginTop: getResponsiveHeight(24), paddingHorizontal: getResponsiveWidth(16) }
           }
         >
           <TouchableOpacity
-            style={{ flexDirection: 'row', alignItems: 'center' }}
+            style={{ flexDirection: 'row', alignItems: 'center', }}
             onPress={() => setDirectionDropdown(true)}
           >
-            <Text style={{ ...styles.directionText }}>{dirMap.filter((i) => i.value === dir)[0].label}</Text>
-            <View style={{ marginLeft: getResponsiveWidth(10) }}>
+            <Text 
+              style={{ 
+                fontFamily: 'Poppins-SemiBold',
+                fontSize: getResponsiveHeight(19),
+                color: '#f1f1f1',
+                height: getResponsiveHeight(25),
+              }}
+            >
+              {dirMap.filter((i) => i.value === dir)[0].label}
+            </Text>
+            <View style={{ marginLeft: getResponsiveWidth(10), marginTop: getResponsiveHeight(4) }}>
               <EcoSnapDropDownArrow />
             </View>
           </TouchableOpacity>

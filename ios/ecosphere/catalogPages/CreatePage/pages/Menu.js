@@ -46,9 +46,14 @@ const Menu = ({useCreatePageHelpers}) => {
 
 
   return (
-    <View style={{ ...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'center', zIndex: 15 }}>
+    <View style={{ ...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'flex-start', zIndex: 15 }}>
       {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
-      <TouchableOpacity onPress={() => {setSelectingAsset(true); setShowCreateAsset(true)}}>
+      <TouchableOpacity
+        style={{
+          marginLeft: getResponsiveWidth(108),
+        }}
+        onPress={() => {setSelectingAsset(true); setShowCreateAsset(true)}}
+      >
         <View
           style={{
             height: getResponsiveHeight(37),
@@ -56,28 +61,38 @@ const Menu = ({useCreatePageHelpers}) => {
             marginBottom: getResponsiveHeight(19),
           }}
         >
-          <View style={{ width: getResponsiveWidth(52), alignItems: 'center' }}>
-            <View style={{ width: getResponsiveWidth(37), height: getResponsiveHeight(37), ...styles.closeCreatePageBtn }}>
-              <EcoNewAsset/>
+          <View style={{ width: getResponsiveHeight(37), alignItems: 'center' }}>
+            <View style={{...styles.closeCreatePageBtn, width: getResponsiveHeight(37), height: getResponsiveHeight(37),  }}>
+              <EcoNewAsset
+                height={getResponsiveHeight(16)}
+              />
             </View>
           </View>
           <View style={styles.createPageOption}>
-            <Text style={{ ...styles.caption }}>New Asset</Text>
+            <Text style={{ ...styles.caption, }}>New Asset</Text>
           </View>
         </View>
       </TouchableOpacity>
-      <TouchableOpacity disabled={!isConnected} onPress={() => setCreatingFolder(true)}>
+      <TouchableOpacity
+        style={{
+          marginLeft: getResponsiveWidth(108),
+        }}
+        disabled={!isConnected} 
+        onPress={() => setCreatingFolder(true)}
+      >
         <View
           style={{
             height: getResponsiveHeight(37),
             flexDirection: 'row',
-            alignItems: 'center',
             marginBottom: getResponsiveHeight(12),
           }}
         >
-          <View style={{ width: getResponsiveWidth(52), alignItems: 'center' }}>
-            <View style={{ width: getResponsiveWidth(37), height: getResponsiveHeight(37), ...styles.closeCreatePageBtn }}>
-              <EcoNewFolder stroke={isConnected ? '#93DDFF' : '#A7A7A7'} />
+          <View style={{ width: getResponsiveHeight(37), alignItems: 'center' }}>
+            <View style={{...styles.closeCreatePageBtn, width: getResponsiveHeight(37), height: getResponsiveHeight(37),  }}>
+              <EcoNewFolder 
+                height={getResponsiveHeight(14)}
+                stroke={isConnected ? '#93DDFF' : '#A7A7A7'}
+              />
             </View>
           </View>
           <View style={{ ...styles.createPageOption, flexDirection: 'row', alignItems: 'center' }}>
@@ -95,7 +110,12 @@ const Menu = ({useCreatePageHelpers}) => {
           </View>
         </View>
       </TouchableOpacity>
-      <TouchableOpacity onPress={() => {setShowAddAssetState('ecosphere'); setShowCreateProject(true)}}>
+      <TouchableOpacity 
+        style={{
+          marginLeft: getResponsiveWidth(100),
+        }}
+        onPress={() => {setShowAddAssetState('ecosphere'); setShowCreateProject(true)}}
+      >
         <View
           style={{
             height: getResponsiveHeight(52),
@@ -105,8 +125,10 @@ const Menu = ({useCreatePageHelpers}) => {
           }}
         >
           <View>
-            <View style={{ width: getResponsiveWidth(52), height: getResponsiveHeight(52), ...styles.closeCreatePageBtn }}>
-              <EcoNewProject />
+            <View style={{ ...styles.closeCreatePageBtn, width: getResponsiveWidth(52), height: getResponsiveHeight(52), }}>
+              <EcoNewProject
+                height={getResponsiveHeight(18)}
+              />
             </View>
           </View>
           <View style={styles.createPageOption}>
@@ -114,9 +136,14 @@ const Menu = ({useCreatePageHelpers}) => {
           </View>
         </View>
       </TouchableOpacity>
-      <TouchableOpacity onPress={() => closePage()}>
+      <TouchableOpacity 
+        style={{
+          marginLeft: getResponsiveWidth(166),
+        }}
+        onPress={() => closePage()}
+      >
         <View style={{ height: getResponsiveHeight(58), flexDirection: 'row', justifyContent: 'center' }}>
-          <View style={{ width: getResponsiveWidth(58), height: getResponsiveHeight(58), ...styles.closeCreatePageBtn }}>
+          <View style={{  ...styles.closeCreatePageBtn, width: getResponsiveWidth(58), height: getResponsiveHeight(58), }}>
             <EcoCloseX />
           </View>
         </View>

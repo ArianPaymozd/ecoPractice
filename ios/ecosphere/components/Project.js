@@ -35,7 +35,7 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
             >
               <Text
                 numberOfLines={2}
-                style={{ ...styles.projectNameText, width: getResponsiveWidth(300) }}
+                style={{ ...styles.projectNameText, fontSize: getResponsiveHeight(14), width: getResponsiveWidth(300) }}
                 onTextLayout={({ nativeEvent: { lines } }) => {
                   setLines(lines.length);
                 }}
@@ -45,17 +45,17 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
               {showMore && (
                 <TouchableOpacity
                   onPress={handleButtonClick}
-                  style={{ ...styles.projectMoreBtn, justifyContent: 'center', alignItems: 'center' }}
+                  style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center', alignItems: 'center' }}
                 >
                   <EcoMore />
                 </TouchableOpacity>
               )}
             </View>
             <View style={{ marginTop: lines === 2 ? getResponsiveHeight(12) : getResponsiveHeight(24) }}>
-              <Text style={{ ...styles.projectClientText }}>{projObj.projectClient}</Text>
+              <Text style={{ ...styles.projectClientText, fontSize: getResponsiveHeight(11), }}>{projObj.projectClient}</Text>
             </View>
             <View style={{ marginTop: getResponsiveHeight(4) }}>
-              <Text style={{ ...styles.projectNumberText }}>{projObj.projectNumber}</Text>
+              <Text style={{ ...styles.projectNumberText, fontSize: getResponsiveHeight(12), }}>{projObj.projectNumber}</Text>
             </View>
           </View>
         </View>
@@ -68,7 +68,7 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
             >
               <Text
                 numberOfLines={3}
-                style={{ ...styles.projectNameText, width: getResponsiveWidth(121) }}
+                style={{ ...styles.projectNameText, fontSize: getResponsiveHeight(14), width: getResponsiveWidth(121) }}
                 onTextLayout={({ nativeEvent: { lines } }) => {
                   setLines(lines.length);
                 }}
@@ -78,7 +78,7 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
               {showMore && (
                 <TouchableOpacity
                   onPress={handleButtonClick}
-                  style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
+                  style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center' }}
                 >
                   <EcoMore />
                 </TouchableOpacity>
@@ -92,10 +92,10 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
                   : getResponsiveHeight(24),
               }}
             >
-              <Text style={{ ...styles.projectClientText }}>{projObj.projectClient}</Text>
+              <Text style={{ ...styles.projectClientText, fontSize: getResponsiveHeight(11), }}>{projObj.projectClient}</Text>
             </View>
             <View style={{ marginTop: getResponsiveHeight(4) }}>
-              <Text style={{ ...styles.projectNumberText }}>{projObj.projectNumber}</Text>
+              <Text style={{ ...styles.projectNumberText, fontSize: getResponsiveHeight(12), }}>{projObj.projectNumber}</Text>
             </View>
           </View>
         </View>
@@ -119,23 +119,18 @@ const styles = StyleSheet.create({
   },
   projectNameText: {
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 14,
     color: '#f1f1f1',
     width: '79%',
   },
   projectClientText: {
     fontFamily: 'Poppins-Medium',
-    fontSize: 11,
     color: '#cccccc',
   },
   projectNumberText: {
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 12,
     color: '#f1f1f1',
   },
   projectMoreBtn: {
-    width: 30,
-    height: 25,
     justifyContent: 'flex-end',
     flexDirection: 'row',
   },

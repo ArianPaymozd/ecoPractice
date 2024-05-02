@@ -348,16 +348,15 @@ const Export = () => {
         </>
       }
       {showExportPopup && <ExportList useExportHelpers={helpers} />}
-
-      <View style={{ opacity: 0, zIndex: -1 }}>
-        <MapView
-          style={{
-            width: '100%',
-            height: '100%',
-          }} provider={Platform.OS === 'ios' ? PROVIDER_DEFAULT : PROVIDER_GOOGLE} mapType='satellite' ref={(ref) => (mapRef.current = ref)}>
-          <Marker coordinate={curMapCoord ? { latitude: curMapCoord[0], longitude: curMapCoord[1] } : { latitude: 0, longitude: 0 }} />
-        </MapView>
-      </View>
+        <View style={{ opacity: 0, left: deviceWidth }}>
+          <MapView
+            style={{
+              width: '100%',
+              height: '100%',
+            }} provider={Platform.OS === 'ios' ? PROVIDER_DEFAULT : PROVIDER_GOOGLE} mapType='satellite' ref={(ref) => (mapRef.current = ref)}>
+            <Marker coordinate={curMapCoord ? { latitude: curMapCoord[0], longitude: curMapCoord[1] } : { latitude: 0, longitude: 0 }} />
+          </MapView>
+        </View>
     </View>
   );
 };

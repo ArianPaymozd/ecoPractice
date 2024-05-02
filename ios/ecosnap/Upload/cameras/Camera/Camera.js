@@ -44,7 +44,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
     styles
   } = useUploadHelpers
 
-  const helpers = useCameraHelpers();
+  useCameraHelpers();
 
 
 

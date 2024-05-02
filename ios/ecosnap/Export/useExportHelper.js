@@ -280,7 +280,7 @@ const useExportHelpers = () => {
               left: 1;
               top: -42;
               height: 230px;
-              width: 100%;
+              width: 255px;
             }
 
             .photoText {
@@ -653,6 +653,7 @@ const useExportHelpers = () => {
       await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
       setShowMainNav(true);
     };
+    setCurMapCoord(null);
     preview ? handlePreview() : await handleExport();
   };
 

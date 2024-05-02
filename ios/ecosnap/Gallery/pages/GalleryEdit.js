@@ -126,7 +126,16 @@ const GalleryEdit = ({useGalleryHelpers}) => {
             style={{ flexDirection: 'row', alignItems: 'center' }}
             onPress={() => setDirectionDropdown(true)}
           >
-            <Text style={{ ...styles.directionText }}>{dirMap.filter((i) => i.value === dir)[0].label}</Text>
+          <Text 
+            style={{ 
+              fontFamily: 'Poppins-SemiBold',
+              fontSize: getResponsiveHeight(19),
+              color: '#f1f1f1',
+              height: getResponsiveHeight(25),
+            }}
+          >
+            {dirMap.filter((i) => i.value === dir)[0].label}
+          </Text>
             <View style={{ marginLeft: getResponsiveWidth(10) }}>
               <EcoSnapDropDownArrow />
             </View>

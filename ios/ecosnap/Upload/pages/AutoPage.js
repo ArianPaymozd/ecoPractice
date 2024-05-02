@@ -22,6 +22,7 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
       deviceHeight,
       deviceWidth,
       stationID,
+      getResponsiveHeight,
     } = useUniversalState();
   
     const {
@@ -104,6 +105,7 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
                     );
                   })}
                 </Pressable>
+              <View style={{ height: getResponsiveHeight(80) }} />
               </ScrollView>
             </View>
           }

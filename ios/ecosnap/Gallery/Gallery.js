@@ -42,7 +42,7 @@ const Gallery = () => {
 
 
   return (
-    <View>
+    <>
       {editing && <GalleryEdit useGalleryHelpers={helpers} />}
       {!editing && <GalleryStatic useGalleryHelpers={helpers} />}
       {dropdown1 &&
@@ -83,7 +83,7 @@ const Gallery = () => {
           name='Change Cardinal Direction'
         />
       }
-    </View>
+    </>
   );
 };
 
