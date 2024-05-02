@@ -226,7 +226,7 @@ const SupportPage = ({useSettingsHelpers}) => {
             fontFamily: 'Poppins-Regular',
             flex: 1,
             textAlignVertical: 'top',
-            height: getResponsiveHeight(147),
+            height: getResponsiveHeight(117),
           }}
           placeholderTextColor={'rgba(204,204,204,0.8)'}
           placeholderStyle={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14) }}

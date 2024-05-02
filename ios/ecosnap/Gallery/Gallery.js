@@ -6,6 +6,7 @@ import Picker from '../../universalComponents/Picker';
 import useGalleryHelpers from './useGalleryHelpers.js.js';
 import GalleryEdit from './pages/GalleryEdit';
 import GalleryStatic from './pages/GalleryStatic';
+import { View } from 'react-native';
 
 const Gallery = () => {
   const { 
@@ -41,7 +42,7 @@ const Gallery = () => {
 
 
   return (
-    <>
+    <View>
       {editing && <GalleryEdit useGalleryHelpers={helpers} />}
       {!editing && <GalleryStatic useGalleryHelpers={helpers} />}
       {dropdown1 &&
@@ -82,7 +83,7 @@ const Gallery = () => {
           name='Change Cardinal Direction'
         />
       }
-    </>
+    </View>
   );
 };
 

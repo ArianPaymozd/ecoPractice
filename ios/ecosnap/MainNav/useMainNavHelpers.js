@@ -90,8 +90,9 @@ const styles = StyleSheet.create({
     },
   
     mainNavBar: {
-      borderRadius: 14,
-      zIndex: 2,
+      borderTopRightRadius: 14,
+      borderTopLeftRadius: 14,
+      zIndex: 15,
       backgroundColor: '#2A2A2A',
       display: 'flex',
       flexDirection: 'row',

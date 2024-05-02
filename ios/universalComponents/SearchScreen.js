@@ -84,7 +84,7 @@ const SearchPage = ({children, fullList, setFilteredList, searchParams, zIndex =
           autoFocus={true}
           onBlur={() => setSearchFocusState(false)}
           onFocus={() => setSearchFocusState(true)}
-          placeholder='Search Project'
+          placeholder='Search'
           placeholderTextColor={'#7c7c7c'}
           placeholderStyle={'Lato-Regular'}
           style={{ 

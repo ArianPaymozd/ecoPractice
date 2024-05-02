@@ -40,7 +40,7 @@ const MainNav = () => {
         <Leaving useMainNavHelpers={helpers} />
       }
       {showMainNav && (
-        <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
+        <View style={{ ...gridArea(844, 9, [735, 0, 845, 9]), ...styles.mainNavBar }}>
           <View style={{height: getResponsiveHeight(45), width: getResponsiveWidth(44), marginLeft: getResponsiveWidth(34), justifyContent: 'center' }}>
             <TouchableOpacity
               style={{ alignItems: 'center' }}

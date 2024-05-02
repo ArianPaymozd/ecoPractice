@@ -152,28 +152,6 @@ const StationList = ({ useMergeAssetHelpers }) => {
           <View style={{ height: getResponsiveHeight(88), width: getResponsiveWidth(1) }} />
         </Pressable>
       </ScrollView>
-      {selectedAsset && (
-        <TouchableOpacity
-          onPress={() => {
-            handleSendRequest();
-          }}
-          style={{
-            position: 'absolute',
-            bottom: getResponsiveHeight(36),
-            borderRadius: 29,
-            backgroundColor: '#76B1CC',
-            justifyContent: 'center',
-            alignItems: 'center',
-            height: getResponsiveHeight(52),
-            width: getResponsiveWidth(358),
-            left: getResponsiveWidth(16),
-          }}
-        >
-          <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16), color: '#F1F1F1' }}>
-            Confirm
-          </Text>
-        </TouchableOpacity>
-      )}
     </>
   );
 };

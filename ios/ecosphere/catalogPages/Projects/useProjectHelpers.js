@@ -97,7 +97,7 @@ const useProjectHelpers = () => {
   );
 
   const projectHeight = listView ? getResponsiveHeight(121) : getResponsiveHeight(154);
-  const projectWidth = listView ? getResponsiveHeight(358) : getResponsiveHeight(171);
+  const projectWidth = listView ? getResponsiveHeight(365) : getResponsiveHeight(171);
   const projectVerticalMargin = listView ? getResponsiveHeight(8) : getResponsiveHeight(10);
       
       

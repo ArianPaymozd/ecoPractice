@@ -38,7 +38,9 @@ const useLoginHelpers = () => {
     setProfilePicture,
     setLogo,
     setPopupMsgState, 
-    setClearPopupState
+    setClearPopupState,
+    getResponsiveHeight,
+    getResponsiveWidth
   } = useUniversalState();
       
       
@@ -203,13 +205,13 @@ const useLoginHelpers = () => {
 const styles = StyleSheet.create({
   welcomeText: {
     color: '#F1F1F1',
-    fontSize: 20,
+    fontSize: getResponsiveHeight(20),
     fontFamily: 'Poppins-Medium',
   },
   inputText: {
     color: '#F1F1F1',
-    height: 33,
-    fontSize: 14,
+    height: getResponsiveHeight(33),
+    fontSize: getResponsiveHeight(14),
     fontFamily: 'Poppins-Medium',
   },
   placeInputText: {
@@ -231,49 +233,49 @@ const styles = StyleSheet.create({
   logInText: {
     color: '#F1F1F1',
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 16,
+    fontSize: getResponsiveHeight(16),
   },
   resetPassPrompt: {
     color: '#f1f1f1',
     fontFamily: 'Poppins-Regular',
-    fontSize: 13.5,
+    fontSize: getResponsiveHeight(13.5),
   },
   resetPassBtn: {
     color: '#93DDFF',
-    fontSize: 13.5,
+    fontSize: getResponsiveHeight(13.5),
     fontFamily: 'Poppins-SemiBold',
   },
   errorText: {
     color: '#CF6679',
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 12,
-    marginLeft: 8,
+    fontSize: getResponsiveHeight(12),
+    marginLeft: getResponsiveWidth(8),
   },
   headerText: {
     color: '#F1F1F1',
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 20,
-    marginLeft: 16,
+    fontSize: getResponsiveHeight(20),
+    marginLeft: getResponsiveWidth(16),
   },
   bodyText: {
     color: '#CCCCCC',
     fontFamily: 'Poppins-Regular',
-    marginLeft: 30,
-    marginTop: 8,
-    marginBottom: 28,
+    marginLeft: getResponsiveWidth(30),
+    marginTop: getResponsiveHeight(8),
+    marginBottom: getResponsiveHeight(28),
   },
   modalBtn: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    height: 50,
+    height: getResponsiveHeight(50),
     borderRadius: 50,
-    marginTop: 24,
+    marginTop: getResponsiveHeight(24),
   },
   btnText: {
     color: '#F1F1F1',
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 14,
+    fontSize: getResponsiveHeight(14),
   },
 });
 

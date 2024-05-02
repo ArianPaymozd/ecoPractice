@@ -119,7 +119,7 @@ const LoginPage = () => {
               <Text style={styles.logInText}>Log In</Text>
             </TouchableOpacity>
           </View>
-          <View style={{ ...gridArea(844, 9, [690, 1, 710, 8]), flexDirection: 'row', justifyContent: 'center' }}>
+          <View style={{ ...gridArea(844, 9, [690, 1, 730, 8]), flexDirection: 'row', justifyContent: 'center' }}>
             <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
               <Text style={styles.resetPassPrompt}>Having trouble logging in? </Text>
               <TouchableOpacity onPress={() => setResetingPassword(true)}>

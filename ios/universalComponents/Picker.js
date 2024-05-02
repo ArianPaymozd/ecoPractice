@@ -10,18 +10,15 @@ import SlideUp from './SlideUp';
 const Picker = ({ items, set, toggler, name, selected }) => {
   const [selectedOption, setSelectedOption] = useState(null);
   const { deviceHeight, deviceWidth, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
-  const titleHeight = getResponsiveHeight(60);
+  const titleHeight = getResponsiveHeight(70);
   const itemHeight = getResponsiveHeight(60);
-  const maxModalHeight = getResponsiveHeight(600);
+  const maxModalHeight = getResponsiveHeight(700);
+
   useEffect(() => {
     setSelectedOption(selected);
   }, [selected]);
 
-  const getRows = (height) => {
-    const rowHeight = deviceHeight / 844;
-    return Math.ceil(height / rowHeight);
-  };
-  const fullHeight = (items.length * itemHeight) + titleHeight + getRows(68) + getRows(110);
+  const fullHeight = (items.length * (itemHeight + getResponsiveHeight(20))) + titleHeight + getResponsiveHeight(78);
   return (
     <>
       <SlideUp toggler={toggler}>
@@ -29,26 +26,25 @@ const Picker = ({ items, set, toggler, name, selected }) => {
           style={{
             alignItems: 'center',
             flexDirection: 'row',
-            marginTop: 28,
+            marginTop: getResponsiveHeight(28),
             paddingHorizontal: getResponsiveWidth(16),
           }}
         >
-          <TouchableOpacity onPress={() => toggler(false)} style={{ width: 27, height: 27, justifyContent: 'center' }}>
+          <TouchableOpacity onPress={() => toggler(false)} style={{ width: getResponsiveHeight(27), height: getResponsiveHeight(27), justifyContent: 'center' }}>
             <EcoBackArrow />
           </TouchableOpacity>
-          <Text style={{ fontSize: 18, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>{name}</Text>
+          <Text style={{ fontSize: getResponsiveHeight(18), fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>{name}</Text>
         </View>
-        <View style={{ ...styles.line, paddingBottom: 20 }}></View>
-        <View style={{ padding: 4 }}></View>
+        <View style={{ ...styles.line, paddingBottom: getResponsiveHeight(20), marginBottom: getResponsiveHeight(4) }}></View>
         <View
           style={{
             paddingHorizontal: getResponsiveWidth(16),
           }}
         >
-          {fullHeight <= 788 ?
+          {fullHeight <= getResponsiveHeight(700) ?
             items.map((item, idx) => {
               return (
-                <TouchableOpacity onPress={() => setSelectedOption(item.value)} style={{ marginTop: 20 }}>
+                <TouchableOpacity onPress={() => setSelectedOption(item.value)} style={{ marginTop: getResponsiveHeight(20) }}>
                   <View
                     style={{
                       height: itemHeight,
@@ -79,7 +75,7 @@ const Picker = ({ items, set, toggler, name, selected }) => {
                 </TouchableOpacity>
               );
             })
-          : <ScrollView style={{ width: deviceWidth, height: maxModalHeight - titleHeight }}>
+          : <ScrollView style={{ width: deviceWidth, height: maxModalHeight - titleHeight - getResponsiveHeight(78) }}>
               {items.map((item, idx) => {
                 return (
                   <TouchableOpacity onPress={() => setSelectedOption(item.value)} style={{ marginTop: 20 }}>
@@ -116,11 +112,12 @@ const Picker = ({ items, set, toggler, name, selected }) => {
             </ScrollView>
           }
         </View>
-        <View style={{ height: 30, flexDirection: 'row', justifyContent: 'center', marginVertical: 48 }}>
+        <View style={{ height: getResponsiveHeight(48), flexDirection: 'row', justifyContent: 'center', marginVertical: getResponsiveHeight(30) }}>
           <TouchableOpacity
             style={{
               ...styles.grayButton,
               backgroundColor: JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#76b1cc' : '#3f3f3f',
+              height: getResponsiveHeight(48),
               width: deviceWidth * 0.92 - 24,
               alignItems: 'center',
               justifyContent: 'center',

@@ -2,7 +2,7 @@ import { KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useUniversalState } from '../Context';
 
-const SlideUp = ({ children, toggler, zIndex = 999999999999, padding = false, avoid = true, offset = -100 }) => {
+const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = true, offset = -100 }) => {
   const { deviceHeight, deviceWidth, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
   return (
     <>

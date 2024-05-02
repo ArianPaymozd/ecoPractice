@@ -353,6 +353,7 @@ const useMergeAssetHelpers = (toggler) => {
 
   const handleSelectedProject = async (projectID, buffer = true) => {
     if (buffer) setBuffering(true);
+    setSearching(false);
     setMergeProjectID(projectID);
     await getProjectStations(projectID);
     if (buffer) setBuffering(false);
