@@ -9,7 +9,6 @@ import EcoBackArrow from '../../../assets/icons/EcoBackArrow.svg';
 import EcoCamera from '../../../assets/icons/EcoCamera.svg';
 import EcoARMap from '../../../assets/icons/EcoARMap.svg';
 import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from 'react-native-maps';
-import * as ScreenOrientation from 'expo-screen-orientation';
 import useARHelpers from './useARHelpers';
 
 export default ARCamera = ({useUploadHelpers}) => {
@@ -34,7 +33,7 @@ export default ARCamera = ({useUploadHelpers}) => {
   } = useUploadHelpers
 
   
-  const helpers = useARHelpers();
+  const helpers = useARHelpers(useUploadHelpers);
 
   const {
     moved,
@@ -54,6 +53,10 @@ export default ARCamera = ({useUploadHelpers}) => {
 
     zoomToStations,
     onInitialized,
+
+
+
+    handleConfirmStation
   } = helpers
 
   const Scene = () => {
@@ -151,10 +154,10 @@ export default ARCamera = ({useUploadHelpers}) => {
       </TouchableOpacity>
       {showButton ?
         <TouchableOpacity
-          onPress={async () => {await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_RIGHT); setCameraState('pam'); }}
+          onPress={async () => handleConfirmStation()}
           style={{
             position: 'absolute',
-            top: getPixelsFromRow(728),
+            top: getPixelsFromRow(748),
             left: getPixelsFromRow(16),
             height: 48,
             width: deviceWidth - 32,

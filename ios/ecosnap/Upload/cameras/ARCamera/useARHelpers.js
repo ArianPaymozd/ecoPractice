@@ -2,8 +2,10 @@ import { useState, useEffect, useRef } from 'react';
 import * as Location from 'expo-location';
 import { useGlobalState } from '../../../Context';
 import { useUniversalState } from '../../../../Context';
+import * as ScreenOrientation from 'expo-screen-orientation';
+import { Platform } from 'react-native';
 
-const useARHelpers = () => {
+const useARHelpers = (useUploadHelpers) => {
 
   // CONTEXT VALUES
   const {
@@ -15,6 +17,13 @@ const useARHelpers = () => {
   const { 
     uploadProjectID
    } = useGlobalState();
+
+  const {
+    setCameraState,
+
+
+    styles
+  } = useUploadHelpers
   
   
   
@@ -176,6 +185,17 @@ const useARHelpers = () => {
   
   
   // HANDLERS
+
+  const handleConfirmStation = async () => {
+    await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_RIGHT)
+    if (Platform.OS === 'ios') {
+      setCameraState('pam');
+    } else {
+      setTimeout(() => {
+        setCameraState('pam');
+      }, 500);
+    }
+  }
     
   
   
@@ -204,6 +224,10 @@ const useARHelpers = () => {
       getUserPosition,
       getUserPos,
       onInitialized,
+
+
+
+      handleConfirmStation
     }
   }
   
