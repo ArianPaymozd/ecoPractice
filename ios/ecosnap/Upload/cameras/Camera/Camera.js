@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, StatusBar } from 'react-native';
 import { Camera } from 'expo-camera';
 import Compass from './Compass';
 import { useUniversalState } from '../../../../Context';
@@ -44,7 +44,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
     styles
   } = useUploadHelpers
 
-  useCameraHelpers();
+  const helpers = useCameraHelpers();
 
 
 
@@ -68,7 +68,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
             <View
               style={{
                 flex: 1,
-                width: '100%',
+                width: deviceWidth - StatusBar.currentHeight,
                 backgroundColor: 'transparent',
                 flexDirection: 'row',
               }}

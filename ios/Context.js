@@ -73,9 +73,13 @@ export function ContextProvider({ children }) {
     const dim = Dimensions.addEventListener('change', () => {
       const dim = Dimensions.get('screen');
       setOrientation(dim.width >= dim.height ? 'landscape' : 'portrait');
-      console.log(dim.height)
-      deviceHeight = Dimensions.get('window').height + StatusBar.currentHeight;
-      deviceWidth = Dimensions.get('screen').width;
+      if (dim.width > dim.height) {
+        deviceHeight = Dimensions.get('screen').height;
+        deviceWidth = Dimensions.get('window').width + StatusBar.currentHeight;
+      } else {
+        deviceHeight = Dimensions.get('window').height + StatusBar.currentHeight;
+        deviceWidth = Dimensions.get('screen').width;
+      }
     });
 
     const keyboardShowListener = Keyboard.addListener('keyboardDidShow', () => {

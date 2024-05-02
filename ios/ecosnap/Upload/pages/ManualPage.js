@@ -32,6 +32,8 @@ const ManualPage = ({useUploadHelpers}) => {
         deviceHeight,
         deviceWidth,
         getPixelsFromRow,
+        getResponsiveHeight,
+        getResponsiveWidth
     } = useUniversalState();
   
     const {
@@ -77,7 +79,7 @@ const ManualPage = ({useUploadHelpers}) => {
                 <Pressable>
                 {dirs.map(({ label, value }, idx) => {
                     return (
-                    <View key={idx}>
+                    <View style={{marginBottom: getResponsiveHeight(16)}} key={idx}>
                         {progress[value].image.length > 0 &&
                             <View>
                                 <Image
