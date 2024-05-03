@@ -67,48 +67,51 @@ const StationList = ({useUploadHelpers}) => {
             )}
             <View style={{ height: getResponsiveHeight(505) }}>
                 <ScrollView>
-                {stationData
-                    .filter((i) => !i.archived || i.archived === undefined)
-                    .map((station, idx) => {
-                    return (
-                        <TouchableOpacity
-                        key={idx}
-                        onPress={() => {
-                            setUploadProjectID(station.stationID);
-                            setUploadState('auto');
-                            setShowMainNav(false);
-                        }}
-                        >
-                        <View
-                            style={{
-                            flexDirection: 'row',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            height: getResponsiveHeight(51),
-                            backgroundColor: 'rgba(90,90,90,0.4)',
-                            borderRadius: 9,
-                            marginBottom: getResponsiveHeight(16),
-                            }}
-                        >
-                            <Text
-                            numberOfLines={1}
-                            style={{
-                                fontFamily: 'Poppins-SemiBold',
-                                color: '#F1F1F1',
-                                fontSize: getResponsiveHeight(15),
-                                marginLeft: getResponsiveWidth(16),
-                                maxWidth: getResponsiveWidth(303),
+                    <Pressable>
+                    {stationData
+                        .filter((i) => !i.archived || i.archived === undefined)
+                        .map((station, idx) => {
+                        return (
+                            <TouchableOpacity
+                            key={idx}
+                            onPress={() => {
+                                setUploadProjectID(station.stationID);
+                                setUploadState('auto');
+                                setShowMainNav(false);
                             }}
                             >
-                            {station.stationName}
-                            </Text>
-                            <View style={{ marginRight: getResponsiveWidth(18) }}>
-                            <EcoForwardArrow />
+                            <View
+                                style={{
+                                flexDirection: 'row',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                height: getResponsiveHeight(51),
+                                backgroundColor: 'rgba(90,90,90,0.4)',
+                                borderRadius: 9,
+                                marginBottom: getResponsiveHeight(16),
+                                }}
+                            >
+                                <Text
+                                numberOfLines={1}
+                                style={{
+                                    fontFamily: 'Poppins-SemiBold',
+                                    color: '#F1F1F1',
+                                    fontSize: getResponsiveHeight(15),
+                                    marginLeft: getResponsiveWidth(16),
+                                    maxWidth: getResponsiveWidth(303),
+                                }}
+                                >
+                                {station.stationName}
+                                </Text>
+                                <View style={{ marginRight: getResponsiveWidth(18) }}>
+                                <EcoForwardArrow />
+                                </View>
                             </View>
-                        </View>
-                        </TouchableOpacity>
-                    );
+                            </TouchableOpacity>
+                        );
                     })}
+                    </Pressable>
+                    <View style={{ height: getResponsiveHeight(80) }} />
                 </ScrollView>
             </View>
             </View>

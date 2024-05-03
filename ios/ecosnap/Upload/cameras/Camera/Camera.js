@@ -19,6 +19,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
     deviceHeight, 
     getResponsiveHeight,
     getResponsiveWidth,
+    navBarHeight
   } = useUniversalState();
 
   const {
