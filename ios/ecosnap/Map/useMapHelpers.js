@@ -98,7 +98,7 @@ const useMapHelpers = () => {
         coords.push({ latitude: station.coordinates[1], longitude: station.coordinates[0] });
       }
     }
-    mapRef.current.fitToCoordinates(coords, {
+    mapRef.current && mapRef.current.fitToCoordinates(coords, {
       animated: true,
       edgePadding: {
         top: 240,

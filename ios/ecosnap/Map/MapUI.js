@@ -78,7 +78,7 @@ const MapUI = ({useMapHelpers}) => {
             keyboardVisible ?
               {
                 ...gridArea(844, 9, [0, 0, 844, 9]),
-                zIndex: 100,
+                zIndex: 101,
                 backgroundColor: '#1e1e1e',
               }
             : {
