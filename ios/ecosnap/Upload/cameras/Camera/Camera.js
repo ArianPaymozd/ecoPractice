@@ -117,7 +117,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 style={{
                   position: 'absolute',
                   zIndex: 2,
-                  right: 0,
+                  right: StatusBar.currentHeight,
                   height: deviceHeight,
                   width: deviceWidth * 0.14,
                   backgroundColor: 'rgba(30,30,30,0.9)',
