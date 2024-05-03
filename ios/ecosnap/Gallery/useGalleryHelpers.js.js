@@ -130,6 +130,15 @@ const useGalleryHelpers = () => {
     }
   }, [dir, date1, date2]);
 
+  useEffect(() => {
+    const values = [dropdown1, dropdown2, directionDropdown, photoStationDropdown, editing];
+    if (values.includes(true)) {
+      setShowMainNav(false);
+    } else {
+      setShowMainNav(true);
+    }
+  }, [dropdown1, dropdown2, directionDropdown, photoStationDropdown]);
+
 
 
 

@@ -156,6 +156,7 @@ const Export = () => {
                 ).length > 0
               ) &&
                 <FlatList
+                  style={{ height: getResponsiveHeight(500) }}
                   initialNumToRender={3}
                   maxToRenderPerBatch={2}
                   onEndReachedThreshold={0.1}

@@ -123,13 +123,43 @@ const Upload = () => {
                         setChanging(true);
                         setNextUploadState('projects');
                       } else {
-                        setUploadState('');
-                        clearPhotos();
-                        setUploadProjectID('');
-                        setShowMainNav(true);
+                        if (files.length) {
+                          setChanging(true);
+                          setNextUploadState('projects');
+                        } else {
+                          setUploadState('');
+                          clearPhotos();
+                          setUploadProjectID('');
+                          setShowMainNav(true);
+                        }
                       }
-                    }
+                    }}
+                  >
+                    <EcoBackArrow />
+                  </TouchableOpacity>
+                  <Text
+                    numberOfLines={1}
+                    style={{ fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', maxWidth: 331 }}
+                  >
+                    {stationData.length &&
+                      stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
+                  </Text>
+                </View>
+                <View
+                  onTouchEnd={(e) => {
+                    handleSlideEnd(e);
                   }}
+                  style={{
+                    height: 100,
+                    width: deviceWidth * 0.92,
+                    position: 'absolute',
+                    zIndex: 100000,
+                    top: 110,
+                    left: 0,
+                  }}
+                ></View>
+                <View
+                  style={{ flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24, position: 'relative' }}
                 >
                   <EcoBackArrow />
                 </TouchableOpacity>
