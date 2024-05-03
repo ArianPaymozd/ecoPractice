@@ -65,13 +65,13 @@ const ManualPage = ({useUploadHelpers}) => {
             }}
             >
             <TouchableOpacity
-                style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 20, alignSelf: 'flex-start' }}
+                style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(20), alignSelf: 'flex-start' }}
                 onPress={() => setShowDatePicker(true)}
             >
                 {manualDate.length ?
-                <Text style={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}>{manualDate}</Text>
+                <Text style={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}>{manualDate}</Text>
                 : <Text style={{ ...styles.emptyDateText }}>Select a Date</Text>}
-                <View style={{ marginLeft: 10 }}>
+                <View style={{ marginLeft: getResponsiveWidth(10) }}>
                 <EcoManualDateEdit />
                 </View>
             </TouchableOpacity>
@@ -79,25 +79,25 @@ const ManualPage = ({useUploadHelpers}) => {
                 <Pressable>
                 {dirs.map(({ label, value }, idx) => {
                     return (
-                    <View style={{marginBottom: getResponsiveHeight(16)}} key={idx}>
+                    <View style={{marginBottom: getResponsiveHeight(4)}} key={idx}>
                         {progress[value].image.length > 0 &&
                             <View>
                                 <Image
                                 source={{ uri: progress[value].image }}
-                                style={{ width: deviceWidth - 32, height: 159, borderRadius: 7 }}
+                                style={{ width: getResponsiveWidth(358), height: getResponsiveHeight(159), borderRadius: 7 }}
                                 />
                                 <View
                                 style={{
                                     flexDirection: 'row',
                                     justifyContent: 'space-between',
                                     alignItems: 'center',
-                                    marginBottom: 40,
-                                    marginTop: 8,
+                                    marginBottom: getResponsiveHeight(40),
+                                    marginTop: getResponsiveHeight(8),
                                 }}
                                 >
                                 <Text style={{ ...styles.directionText }}>{label}</Text>
                                 <TouchableOpacity onPress={() => parseManualPic(value)}>
-                                    <Text style={{ color: '#98c93c', fontFamily: 'Poppins-SemiBold', fontSize: 14 }}>
+                                    <Text style={{ color: '#98c93c', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(14) }}>
                                     Replace
                                     </Text>
                                 </TouchableOpacity>
@@ -106,8 +106,8 @@ const ManualPage = ({useUploadHelpers}) => {
                         }
                         {progress[value].image.length === 0 &&
                             <TouchableOpacity onPress={() => parseManualPic(value)}>
-                                <View style={{ ...styles.manualPhotoSelect, marginBottom: 16 }}>
-                                <Text style={{ color: '#F1F1F1', fontSize: 14, fontFamily: 'Poppins-Regular' }}>{label}</Text>
+                                <View style={{ ...styles.manualPhotoSelect, marginBottom: getResponsiveHeight(16) }}>
+                                <Text style={{ color: '#F1F1F1', fontSize:getResponsiveHeight(14.5), fontFamily: 'Poppins-Regular' }}>{label}</Text>
                                 <View>
                                     <EcoCirclePlus />
                                 </View>
@@ -118,14 +118,14 @@ const ManualPage = ({useUploadHelpers}) => {
                     );
                 })}
                 {files.length > 0 &&
-                    <View style={{ height: getPixelsFromRow(108) }}></View>
+                    <View style={{ height: getResponsiveHeight(108) }}></View>
                 }
                 </Pressable>
             </ScrollView>
             </View>
             {files.length > 0 &&
                 <TwoButtonGradient
-                    height={108}
+                    height={getResponsiveHeight(108)}
                     rightBackground={files.length === 8 && manualDate.length ? '#98c93c' : '#5e5e5e'}
                     rightDisabled={files.length !== 8 || !manualDate.length}
                     leftText='Clear All'
@@ -156,27 +156,27 @@ const ManualPage = ({useUploadHelpers}) => {
                     >
                     <CalendarPicker
                         onDateChange={setDate}
-                        textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
+                        textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}
                         selectedDayStyle={{ backgroundColor: '#98c93c' }}
-                        selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: 15 }}
-                        monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
-                        yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: 16 }}
+                        selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}
+                        monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}
+                        yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}
                         todayBackgroundColor='#1e1e1e'
-                        todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: 15 }}
+                        todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}
                     />
                     <View
                         style={{
                         flexDirection: 'row',
                         justifyContent: 'space-between',
-                        paddingHorizontal: 16,
+                        paddingHorizontal: getResponsiveWidth(16),
                         zIndex: 40,
-                        marginTop: 28,
+                        marginTop: getResponsiveHeight(28),
                         }}
                     >
                         <TouchableOpacity
                         style={{
                             ...styles.grayButton,
-                            width: deviceWidth / 2 - 24,
+                            width: getResponsiveWidth(171),
                             alignItems: 'center',
                             justifyContent: 'center',
                         }}
@@ -191,7 +191,7 @@ const ManualPage = ({useUploadHelpers}) => {
                         style={{
                             ...styles.grayButton,
                             backgroundColor: '#98c93c',
-                            width: deviceWidth / 2 - 24,
+                            width: getResponsiveWidth(171),
                             alignItems: 'center',
                             justifyContent: 'center',
                         }}

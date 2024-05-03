@@ -17,8 +17,8 @@ export default function GuidedCamera({ useUploadHelpers }) {
   const { 
     deviceWidth, 
     deviceHeight, 
+    getResponsiveHeight,
     getResponsiveWidth,
-    navBarHeight
   } = useUniversalState();
 
   const {
@@ -78,11 +78,11 @@ export default function GuidedCamera({ useUploadHelpers }) {
             >
               <TouchableOpacity
                 style={{
-                  height: 50,
-                  width: 50,
+                  height: getResponsiveHeight(50),
+                  width: getResponsiveWidth(50),
                   position: 'absolute',
-                  top: 20,
-                  left: 30,
+                  top: getResponsiveHeight(20),
+                  left: getResponsiveWidth(30),
                   backgroundColor: 'rgba(30,30,30,0.75)',
                   borderRadius: 50,
                   justifyContent: 'center',
@@ -101,18 +101,18 @@ export default function GuidedCamera({ useUploadHelpers }) {
               </TouchableOpacity>
               <View
                 style={{
-                  height: 42,
-                  width: 365,
+                  height: getResponsiveHeight(42),
+                  width: getResponsiveWidth(365),
                   position: 'absolute',
-                  top: 20,
+                  top: getResponsiveHeight(20),
                   left: deviceWidth / 2 - 150,
-                  paddingHorizontal: 24,
-                  paddingVertical: 12,
+                  paddingHorizontal: getResponsiveWidth(24),
+                  paddingVertical: getResponsiveHeight(12),
                   backgroundColor: 'rgba(30,30,30,0.75)',
                   borderRadius: 999,
                 }}
               >
-                <Text style={{ textAlign: 'center', color: 'white', fontSize: 13, fontFamily: 'Poppins-Medium' }}>
+                <Text style={{ textAlign: 'center', color: 'white', fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Medium' }}>
                   {displayText()}
                 </Text>
               </View>
@@ -137,7 +137,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                     alignItems: 'center',
                   }}
                 >
-                  <Text style={{ color: '#F1F1F1', fontSize: 15, fontFamily: 'Poppins-Medium', marginBottom: 8 }}>
+                  <Text style={{ color: '#F1F1F1', fontSize: getResponsiveHeight(15), fontFamily: 'Poppins-Medium', marginBottom: getResponsiveHeight(8) }}>
                     {files.length}/8
                   </Text>
                   <EcoCameraModeAlbum />
@@ -148,8 +148,8 @@ export default function GuidedCamera({ useUploadHelpers }) {
                   style={{
                     borderWidth: 4,
                     borderColor: '#F1F1F1', // Color of the border
-                    width: 75,
-                    height: 75,
+                    width: getResponsiveWidth(75),
+                    height: getResponsiveHeight(75),
                     position: 'absolute',
                     top: deviceHeight / 2 - 32.5,
                     borderRadius: 50,
@@ -171,10 +171,10 @@ export default function GuidedCamera({ useUploadHelpers }) {
                   >
                     <Text
                       style={{
-                        fontSize: 14,
+                        fontSize: getResponsiveHeight(14),
                         fontFamily: 'Poppins-Bold',
                         color: '#99CA3C',
-                        marginBottom: 80,
+                        marginBottom: getResponsiveHeight(80),
                       }}
                     >
                       Upload
@@ -188,7 +188,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 colors={['rgba(34, 34, 34, 0)', 'rgba(30, 30, 30, 1)']}
                 style={{ position: 'absolute', height: deviceHeight * 0.17, width: deviceWidth, bottom: 0 }}
               />
-              <View style={{ position: 'absolute', bottom: 40, left: 0 }}>
+              <View style={{ position: 'absolute', bottom: getResponsiveHeight(40), left: 0 }}>
                 <Compass bearing={-Math.round(getDeviceDirection(true)) * 13 + deviceWidth / 2} />
               </View>
             </View>

@@ -17,6 +17,8 @@ const Changing = ({useUploadHelpers}) => {
 
     const {
         deviceWidth,
+        getResponsiveHeight, 
+        getResponsiveWidth, 
     } = useUniversalState();
 
     const {
@@ -37,21 +39,21 @@ const Changing = ({useUploadHelpers}) => {
                 zIndex: 100,
                 borderRadius: 7,
                 backgroundColor: '#1e1e1e',
-                paddingHorizontal: 16,
-                paddingVertical: 24,
+                paddingHorizontal: getResponsiveWidth(16),
+                paddingVertical: getResponsiveHeight(24),
                 justifyContent: 'center',
                 }}
             >
-                <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Restart</Text>
-                <Text style={{ fontSize: 13, fontFamily: 'Poppins-Regular', color: '#ededed', marginTop: 16 }}>
-                Are you sure you want to restart? This action is irreversible and will clear all of your
+                <Text style={{ fontSize: getResponsiveHeight(16), fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Leave</Text>
+                <Text style={{ fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Regular', color: '#ededed', marginTop: getResponsiveHeight(16) }}>
+                Are you sure you want to leave? This action is irreversible and will clear all of your
                 currently uploaded photos and restart your progress.
                 </Text>
                 <View
                 style={{
                     justifyContent: 'space-between',
                     alignItems: 'center',
-                    marginTop: 52,
+                    marginTop: getResponsiveHeight(52),
                     flexDirection: 'row',
                 }}
                 >
@@ -61,16 +63,16 @@ const Changing = ({useUploadHelpers}) => {
                     setNextUploadState('');
                     }}
                     style={{
-                    width: deviceWidth / 2 - 40,
+                    width: getResponsiveWidth(155),
                     borderColor: '#5d5d5d',
                     borderWidth: 1.5,
                     justifyContent: 'center',
                     alignItems: 'center',
                     borderRadius: 999999,
-                    paddingVertical: 13,
+                    paddingVertical: getResponsiveHeight(13),
                     }}
                 >
-                    <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Cancel</Text>
+                    <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                     onPress={() => {
@@ -79,15 +81,15 @@ const Changing = ({useUploadHelpers}) => {
                     setChanging(false);
                     }}
                     style={{
-                    width: deviceWidth / 2 - 40,
+                    width: getResponsiveWidth(155),
                     backgroundColor: '#cf6679',
                     justifyContent: 'center',
                     alignItems: 'center',
                     borderRadius: 999999,
-                    paddingVertical: 13,
+                    paddingVertical: getResponsiveHeight(13),
                     }}
                 >
-                    <Text style={{ fontSize: 14, fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Restart</Text>
+                    <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Leave</Text>
                 </TouchableOpacity>
                 </View>
             </View>
