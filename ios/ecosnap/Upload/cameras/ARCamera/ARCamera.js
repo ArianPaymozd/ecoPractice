@@ -17,6 +17,8 @@ export default ARCamera = ({useUploadHelpers}) => {
     deviceHeight,
     deviceWidth,
     getPixelsFromRow,
+    getResponsiveHeight,
+    getResponsiveWidth,
   } = useUniversalState();
 
   const { 
@@ -72,7 +74,7 @@ export default ARCamera = ({useUploadHelpers}) => {
           style={{ justifyContent: 'center', alignItems: 'center' }}
         >
           <ViroText
-            fontSize={24}
+            fontSize={getResponsiveHeight(24)}
             width={0.25}
             transformBehaviors={!showCircle ? ['billboard'] : null}
             text={`${parseInt(String(Math.round(Math.sqrt((distance[0] ^ 2) * (distance[1] ^ 2)))).padStart(4, '0'))}`}
@@ -116,10 +118,10 @@ export default ARCamera = ({useUploadHelpers}) => {
                   draggable={false}
                 >
                   <View style={{ alignItems: 'center' }}>
-                    <Text style={{ marginBottom: 8, fontSize: 18, color: 'black', fontFamily: 'Poppins-SemiBold' }}>
+                    <Text style={{ marginBottom: getResponsiveHeight(8), fontSize: getResponsiveHeight(18), color: 'black', fontFamily: 'Poppins-SemiBold' }}>
                       {stationData.filter((station) => uploadProjectID === station.stationID)[0].stationName}
                     </Text>
-                    <RedPin width={28} height={51} />
+                    <RedPin width={getResponsiveWidth(28)} height={getResponsiveHeight(51)} />
                   </View>
                 </Marker>
               </MapView>
@@ -139,8 +141,8 @@ export default ARCamera = ({useUploadHelpers}) => {
         onPress={() => setUploadState('auto')}
         style={{
           position: 'absolute',
-          top: getPixelsFromRow(76),
-          left: getPixelsFromRow(16),
+          top: getResponsiveHeight(76),
+          left: getResponsiveWidth(16),
           height: deviceHeight * 0.05,
           width: deviceHeight * 0.05,
           borderRadius: 50,
@@ -150,17 +152,17 @@ export default ARCamera = ({useUploadHelpers}) => {
           backgroundColor: 'rgba(30, 30, 30, 0.85)',
         }}
       >
-        <EcoBackArrow width={getPixelsFromRow(7)} height={getPixelsFromRow(14)} />
+        <EcoBackArrow width={getResponsiveWidth(8)} height={getResponsiveHeight(16)} />
       </TouchableOpacity>
       {showButton ?
         <TouchableOpacity
           onPress={async () => handleConfirmStation()}
           style={{
             position: 'absolute',
-            top: getPixelsFromRow(748),
-            left: getPixelsFromRow(16),
-            height: 48,
-            width: deviceWidth - 32,
+            top: getResponsiveHeight(748),
+            left: getResponsiveWidth(16),
+            height: getResponsiveHeight(48),
+            width: getResponsiveWidth(358),
             borderRadius: 50,
             justifyContent: 'center',
             alignItems: 'center',
@@ -169,7 +171,7 @@ export default ARCamera = ({useUploadHelpers}) => {
             backgroundColor: showMap ? '#7da632' : '#689bb3',
           }}
         >
-          <Text style={{ fontSize: 16, fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Confirm Photo Station</Text>
+          <Text style={{ fontSize: getResponsiveHeight(16), fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Confirm Photo Station</Text>
         </TouchableOpacity>
       : null}
       {positionGathered ?
@@ -178,10 +180,10 @@ export default ARCamera = ({useUploadHelpers}) => {
             onPress={() => setShowMap((prev) => !prev)}
             style={[
               {
-                padding: 6,
+                padding: getResponsiveHeight(6),
                 position: 'absolute',
-                top: getPixelsFromRow(76),
-                left: getPixelsFromRow(339),
+                top: getResponsiveHeight(76),
+                left: getResponsiveWidth(339),
                 height: deviceHeight * 0.08,
                 width: deviceHeight * 0.04,
                 borderRadius: 50,
@@ -229,8 +231,8 @@ export default ARCamera = ({useUploadHelpers}) => {
                 borderRadius: 12,
                 justifyContent: 'center',
                 alignItems: 'center',
-                paddingVertical: 16,
-                paddingHorizontal: 20,
+                paddingVertical: getResponsiveHeight(16),
+                paddingHorizontal: getResponsiveWidth(20),
               }}
             >
               {moved ?
@@ -240,8 +242,8 @@ export default ARCamera = ({useUploadHelpers}) => {
                       color: '#f1f1f1',
                       textAlign: 'center',
                       fontFamily: 'Poppins-Medium',
-                      fontSize: 14,
-                      marginBottom: 15,
+                      fontSize: getResponsiveHeight(14),
+                      marginBottom: getResponsiveHeight(15),
                     }}
                     numberOfLines={1}
                   >
@@ -251,7 +253,7 @@ export default ARCamera = ({useUploadHelpers}) => {
                         color: '#f1f1f1',
                         textAlign: 'center',
                         fontFamily: 'Poppins-Italic',
-                        fontSize: 14,
+                        fontSize: getResponsiveHeight(14),
                       }}
                     >
                       {' '}
@@ -263,7 +265,7 @@ export default ARCamera = ({useUploadHelpers}) => {
                       color: '#f1f1f1',
                       textAlign: 'center',
                       fontFamily: 'Poppins-Medium',
-                      fontSize: 14,
+                      fontSize: getResponsiveHeight(14),
                     }}
                   >
                     Step into the polygon to enter
@@ -272,7 +274,7 @@ export default ARCamera = ({useUploadHelpers}) => {
                         color: '#f1f1f1',
                         textAlign: 'center',
                         fontFamily: 'Poppins-Bold',
-                        fontSize: 14,
+                        fontSize: getResponsiveHeight(14),
                       }}
                     >
                       {' '}
@@ -286,7 +288,7 @@ export default ARCamera = ({useUploadHelpers}) => {
                     color: '#f1f1f1',
                     textAlign: 'center',
                     fontFamily: 'Poppins-Medium',
-                    fontSize: 14,
+                    fontSize: getResponsiveHeight(14),
                   }}
                 >
                   Welcome to
@@ -295,7 +297,7 @@ export default ARCamera = ({useUploadHelpers}) => {
                       color: '#f1f1f1',
                       textAlign: 'center',
                       fontFamily: 'Poppins-SemiBold',
-                      fontSize: 14,
+                      fontSize: getResponsiveHeight(14),
                     }}
                   >
                     {' '}

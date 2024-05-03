@@ -18,6 +18,8 @@ const CreatingStation = ({useUploadHelpers}) => {
 
     const {
         deviceWidth,
+        getResponsiveHeight,
+        getResponsiveWidth,
     } = useUniversalState();
 
     const {
@@ -38,18 +40,18 @@ const CreatingStation = ({useUploadHelpers}) => {
             style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 101 }}
         >
             <SlideUp toggler={setCreatingStation} padding={true}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 28 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
                 <TouchableOpacity onPress={() => setCreatingStation(false)}>
                 <EcoBackArrow />
                 </TouchableOpacity>
-                <View style={{ marginLeft: 20 }}>
+                <View style={{ marginLeft: getResponsiveWidth(20) }}>
                 <Text style={{ ...styles.header }}>New Photo Station</Text>
                 </View>
             </View>
             <View style={{}}>
-                <View style={{ marginTop: 36 }}>
+                <View style={{ marginTop: getResponsiveHeight(36) }}>
                 {/* <span className='col-item-aaName'>AA1</span> */}
-                <Text style={{ ...styles.directionText, marginBottom: 12 }}>Photo Station Name*</Text>
+                <Text style={{ ...styles.directionText, marginBottom: getResponsiveHeight(12) }}>Photo Station Name *</Text>
                 <TextInput
                     placeholder={`Photo Station Name`}
                     multiline={true}
@@ -61,10 +63,10 @@ const CreatingStation = ({useUploadHelpers}) => {
                 />
                 </View>
                 <View
-                style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 52, marginBottom: 48 }}
+                style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52), marginBottom: getResponsiveHeight(48) }}
                 >
                 <TouchableOpacity
-                    style={{ ...styles.backButton, width: deviceWidth / 2 - 24 }}
+                    style={{ ...styles.backButton, width: getResponsiveWidth(171) }}
                     onPress={() => {
                     setCreatingStation(false);
                     setNewStationName('');
@@ -79,7 +81,7 @@ const CreatingStation = ({useUploadHelpers}) => {
                     disabled={!newStationName.length}
                     style={{
                     ...styles.createButton,
-                    width: deviceWidth / 2 - 24,
+                    width: getResponsiveWidth(171),
                     backgroundColor: !newStationName.length ? '#3f3f3f' : '#76b1cc',
                     }}
                 >

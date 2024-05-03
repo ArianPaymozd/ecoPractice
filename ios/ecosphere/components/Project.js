@@ -28,14 +28,14 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
   
   return listView ?
       <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
-        <View style={{ ...styles.project, paddingLeft: getResponsiveWidth(16) }}>
+        <View style={{ ...styles.project, paddingHorizontal: getResponsiveWidth(16), width: getResponsiveWidth(358) }}>
           <View>
             <View
               style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: getResponsiveHeight(16) }}
             >
               <Text
                 numberOfLines={2}
-                style={{ ...styles.projectNameText, fontSize: getResponsiveHeight(14), width: getResponsiveWidth(300) }}
+                style={{ ...styles.projectNameText, fontSize: getResponsiveHeight(14), width: getResponsiveWidth(306) }}
                 onTextLayout={({ nativeEvent: { lines } }) => {
                   setLines(lines.length);
                 }}
@@ -120,7 +120,6 @@ const styles = StyleSheet.create({
   projectNameText: {
     fontFamily: 'Poppins-SemiBold',
     color: '#f1f1f1',
-    width: '79%',
   },
   projectClientText: {
     fontFamily: 'Poppins-Medium',

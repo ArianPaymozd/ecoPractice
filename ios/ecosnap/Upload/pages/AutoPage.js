@@ -23,6 +23,7 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
       deviceWidth,
       stationID,
       getResponsiveHeight,
+      getResponsiveWidth,
     } = useUniversalState();
   
     const {
@@ -47,12 +48,12 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
         <View style={{ ...gridArea(844, 9, [180, 0, 844, 9]) }}>
           {files.length !== 8 &&
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-              <TouchableOpacity onPress={() => handleAutoSelect()} style={{ marginTop: 100 }}>
+              <TouchableOpacity onPress={() => handleAutoSelect()} style={{ marginTop: getResponsiveHeight(100) }}>
                 <View
                   style={{
                     backgroundColor: 'rgba(90,90,90,0.4)',
                     borderRadius: 20,
-                    height: 358,
+                    height: getResponsiveHeight(358),
                     justifyContent: 'center',
                     alignItems: 'center',
                   }}
@@ -60,13 +61,13 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
                   {stationID.length === 0 ?
                     <TextInput onChangeText={setNewStationName} placeholder='Station Name' />
                   : null}
-                  <View style={{ marginBottom: 36 }}>
-                    <EcoCloudUpload width={63} height={45} stroke={'#f1f1f1'} />
+                  <View style={{ marginBottom: getResponsiveHeight(36) }}>
+                    <EcoCloudUpload width={getResponsiveWidth(63)} height={getResponsiveHeight(45)} stroke={'#f1f1f1'} />
                   </View>
-                  <View style={{ paddingHorizontal: 16 }}>
-                    <Text style={{ fontFamily: 'Poppins-Regular', fontSize: 14, color: '#EDEDED', textAlign: 'center' }}>
+                  <View style={{ paddingHorizontal: getResponsiveWidth(16) }}>
+                    <Text style={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14), color: '#EDEDED', textAlign: 'center' }}>
                       Browse and select
-                      <Text style={{ fontFamily: 'Poppins-Bold', fontSize: 14, color: '#93DDFF' }}> 8 </Text>
+                      <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#93DDFF' }}> 8 </Text>
                       photos you wish to upload
                     </Text>
                   </View>
@@ -86,8 +87,8 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
               </TouchableOpacity>
             </View>
            }
-           {files.length === 8 && <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: 20, height: deviceHeight * 0.77 }}>
-              <Text style={{ ...styles.uploadChoiceUnselect, marginBottom: 12, paddingHorizontal: 0 }}>
+           {files.length === 8 && <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: getResponsiveHeight(20), height: deviceHeight * 0.77 }}>
+              <Text style={{ ...styles.uploadChoiceUnselect, marginBottom: getResponsiveHeight(12), paddingHorizontal: 0 }}>
                 {Object.keys(stationObjectRef.current)[0]}
               </Text>
               <ScrollView>
@@ -98,9 +99,9 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
                       <View key={value}>
                         <Image
                           source={{ uri: progress[value].image }}
-                          style={{ width: deviceWidth - 32, height: 159, borderRadius: 7 }}
+                          style={{ width: getResponsiveWidth(358), height: getResponsiveHeight(159), borderRadius: 7 }}
                         />
-                        <Text style={{ ...styles.directionText, marginTop: 8, marginBottom: 36 }}>{label}</Text>
+                        <Text style={{ ...styles.directionText, marginTop: getResponsiveHeight(8), marginBottom: getResponsiveHeight(36) }}>{label}</Text>
                       </View>
                     );
                   })}
@@ -111,7 +112,7 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
           }
           {files.length === 8 && 
             <TwoButtonGradient
-              height={108}
+              height={getResponsiveHeight(108)}
               leftText={'Clear All'}
               rightText={'Upload'}
               leftHandler={() => setClearing(true)}

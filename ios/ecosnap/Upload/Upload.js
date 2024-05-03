@@ -35,6 +35,8 @@ const Upload = () => {
     stationData,
     deviceWidth,
     orientation,
+    getResponsiveHeight, 
+    getResponsiveWidth,
   } = useUniversalState();
 
   const helpers = useUploadHelpers();
@@ -102,15 +104,15 @@ const Upload = () => {
               <View
                 style={{
                   flexDirection: 'row',
-                  marginTop: 75,
-                  paddingBottom: 20,
+                  marginTop: getResponsiveHeight(75),
+                  paddingBottom: getResponsiveHeight(20),
                   borderColor: '#rgba(204,204,204,0.6)',
                   borderBottomWidth: 1,
                   alignItems: 'center',
                 }}
               >
                 <TouchableOpacity
-                  style={{ width: 30 }}
+                  style={{ width: getResponsiveWidth(30) }}
                   onPress={() => {
                     const station = stationData.filter((station) => station.stationID === uploadProjectID)[0];
                     if (!Object.keys(station.stationData).length && openingShowed) {
@@ -133,40 +135,40 @@ const Upload = () => {
                 </TouchableOpacity>
                 <Text
                   numberOfLines={1}
-                  style={{ fontSize: 18, color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', maxWidth: 331 }}
+                  style={{ fontSize: getResponsiveHeight(18), color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', maxWidth: getResponsiveWidth(331) }}
                 >
                   {stationData.length &&
                     stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
                 </Text>
               </View>
-              <View
+              {/* <View
                 onTouchStart={(e) => setInitialSlideTouch(e.nativeEvent.locationX)}
                 onTouchMove={(e) => setSlideTouch(e.nativeEvent.locationX)}
                 onTouchEnd={(e) => {
                   handleSlideEnd(e);
                 }}
                 style={{
-                  height: 100,
+                  height: getResponsiveHeight(100),
                   width: deviceWidth * 0.92,
                   position: 'absolute',
                   zIndex: 100000,
-                  top: 110,
+                  top: getResponsiveHeight(110),
                   left: 0,
                 }}
-              ></View>
+              ></View> */}
               <View
-                style={{ flexDirection: 'row', justifyContent: 'space-evenly', marginTop: 24, position: 'relative' }}
+                style={{ flexDirection: 'row', justifyContent: 'space-evenly', marginTop: getResponsiveHeight(24), position: 'relative' }}
               >
                 <Animated.View
                   style={[
                     sliderOptions.auto && {
                       height: sliderOptions.auto.height,
-                      width: 100,
+                      width: getResponsiveWidth(100),
                       position: 'absolute',
                       top: 0,
                       borderBottomWidth: 1.75,
                       borderBottomColor: '#ededed',
-                      paddingBottom: 4,
+                      paddingBottom: getResponsiveHeight(4),
                     },
                     animatedSliderStyles,
                   ]}

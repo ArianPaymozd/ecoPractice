@@ -26,7 +26,9 @@ const StationList = ({useUploadHelpers}) => {
         projectID,
         projects,
         userEmail,
-        refreshGestureRef
+        refreshGestureRef,
+        getResponsiveHeight, 
+        getResponsiveWidth,
     } = useUniversalState();
 
     const {
@@ -39,30 +41,30 @@ const StationList = ({useUploadHelpers}) => {
     return (
         <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 68 }}>
-                <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: 39 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(68) }}>
+                <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: getResponsiveWidth(39) }}>
                 <EcoLeave />
                 </TouchableOpacity>
                 <Text style={styles.headerText}>Upload</Text>
             </View>
             <View style={styles.subHeaderContainer}>
-                <Text style={{ ...styles.subHeaderText, paddingLeft: 39 }}>
+                <Text style={{ ...styles.subHeaderText, paddingLeft: getResponsiveWidth(39) }}>
                 Select a <Text style={{ fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>photo station</Text> to
                 upload photos to.
                 </Text>
             </View>
-            <View style={{ marginBottom: 28 }}>
+            <View style={{ marginBottom: getResponsiveHeight(28) }}>
                 <View style={{ ...styles.line }}></View>
             </View>
             {projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail)
                 .create && (
-                <View style={{ marginBottom: 28 }}>
+                <View style={{ marginBottom: getResponsiveHeight(28) }}>
                 <TouchableOpacity onPress={() => setCreatingStation(true)}>
-                    <Text style={{ color: '#93DDFF', fontWeight: 'bold', fontSize: 15 }}>New Photo Station +</Text>
+                    <Text style={{ color: '#93DDFF', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15.5) }}>New Photo Station +</Text>
                 </TouchableOpacity>
                 </View>
             )}
-            <View style={{ height: 505 }}>
+            <View style={{ height: getResponsiveHeight(505) }}>
                 <ScrollView>
                 {stationData
                     .filter((i) => !i.archived || i.archived === undefined)
@@ -81,10 +83,10 @@ const StationList = ({useUploadHelpers}) => {
                             flexDirection: 'row',
                             justifyContent: 'space-between',
                             alignItems: 'center',
-                            height: 51,
+                            height: getResponsiveHeight(51),
                             backgroundColor: 'rgba(90,90,90,0.4)',
                             borderRadius: 9,
-                            marginBottom: 16,
+                            marginBottom: getResponsiveHeight(16),
                             }}
                         >
                             <Text
@@ -92,14 +94,14 @@ const StationList = ({useUploadHelpers}) => {
                             style={{
                                 fontFamily: 'Poppins-SemiBold',
                                 color: '#F1F1F1',
-                                fontSize: 15,
-                                marginLeft: 16,
-                                maxWidth: '80%',
+                                fontSize: getResponsiveHeight(15),
+                                marginLeft: getResponsiveWidth(16),
+                                maxWidth: getResponsiveWidth(303),
                             }}
                             >
                             {station.stationName}
                             </Text>
-                            <View style={{ marginRight: 18 }}>
+                            <View style={{ marginRight: getResponsiveWidth(18) }}>
                             <EcoForwardArrow />
                             </View>
                         </View>

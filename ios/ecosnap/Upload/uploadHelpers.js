@@ -54,6 +54,8 @@ const useUploadHelpers = () => {
     projects,
     isConnected,
     setImages,
+    getResponsiveHeight,
+    getResponsiveWidth,
   } = useUniversalState();
 
 
@@ -897,7 +899,7 @@ const useUploadHelpers = () => {
 const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
-    fontSize: 26,
+    fontSize: getResponsiveHeight(26),
     fontFamily: 'Poppins-SemiBold',
   },
 
@@ -905,43 +907,43 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     backgroundColor: '#1e1e1e',
-    paddingVertical: 28,
+    paddingVertical: getResponsiveHeight(28),
   },
 
   subHeaderContainer: {
-    paddingTop: 12,
-    paddingBottom: 20,
+    paddingTop: getResponsiveHeight(12),
+    paddingBottom: getResponsiveHeight(20),
   },
 
   uploadChoiceUnselect: {
     color: '#cccccc',
-    fontSize: 16,
+    fontSize: getResponsiveHeight(16),
     fontFamily: 'Poppins-Medium',
-    paddingHorizontal: 8,
+    paddingHorizontal: getResponsiveWidth(8),
   },
 
   uploadChoiceSelect: {
     color: '#f1f1f1',
-    fontSize: 16,
+    fontSize: getResponsiveHeight(16),
     fontFamily: 'Poppins-Bold',
-    paddingHorizontal: 8,
+    paddingHorizontal: getResponsiveWidth(8),
   },
 
   uploadChoiceLine: {
     borderBottomWidth: 1.75,
     borderBottomColor: '#ededed',
-    paddingBottom: 4,
+    paddingBottom: getResponsiveHeight(4),
   },
 
   grayButton: {
     backgroundColor: '#5e5e5e',
     borderRadius: 99,
-    height: 48,
+    height: getResponsiveHeight(48),
   },
 
   buttonText: {
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 16,
+    fontSize: getResponsiveHeight(16),
     color: '#f1f1f1',
   },
 
@@ -952,12 +954,12 @@ const styles = StyleSheet.create({
 
   subHeaderText: {
     color: '#cccccc',
-    fontSize: 13,
+    fontSize: getResponsiveHeight(13),
     fontFamily: 'Poppins-Medium',
   },
   selectImagesBtn: {
-    height: 60,
-    width: 60,
+    height: getResponsiveHeight(60),
+    width: getResponsiveWidth(60),
     aspectRatio: 1,
     backgroundColor: '#76B1CC',
     borderRadius: 9999,
@@ -968,7 +970,7 @@ const styles = StyleSheet.create({
   emptyDateText: {
     color: '#cccccc',
     fontFamily: 'Poppins-Italic',
-    fontSize: 15,
+    fontSize: getResponsiveHeight(15),
   },
 
   manualPhotoSelect: {
@@ -976,8 +978,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: '#2A2A2A',
-    paddingVertical: 15,
-    paddingHorizontal: 20,
+    paddingVertical: getResponsiveHeight(15),
+    paddingHorizontal: getResponsiveWidth(20),
     borderRadius: 9,
     borderColor: 'rgba(204,204,204,0.55)',
     borderWidth: 1,
@@ -985,26 +987,26 @@ const styles = StyleSheet.create({
 
   directionText: {
     fontFamily: 'Poppins-Medium',
-    fontSize: 14,
+    fontSize: getResponsiveHeight(14),
     color: '#ededed',
   },
 
   header: {
     color: '#f1f1f1',
-    fontSize: 20,
+    fontSize: getResponsiveHeight(20),
     fontFamily: 'Poppins-SemiBold',
   },
   backButton: {
     backgroundColor: '#3f3f3f',
     borderRadius: 9999,
-    paddingVertical: 12,
+    paddingVertical: getResponsiveHeight(12),
     flexDirection: 'row',
     justifyContent: 'center',
   },
   createButton: {
     backgroundColor: '#76b1cc',
     borderRadius: 9999,
-    paddingVertical: 12,
+    paddingVertical: getResponsiveHeight(12),
     flexDirection: 'row',
     justifyContent: 'center',
   },
@@ -1015,23 +1017,23 @@ const styles = StyleSheet.create({
     zIndex: 100,
   },
   inputBox: {
-    borderColor: 'rgba(204, 204, 204, 0.6)',
+    borderColor: 'rgba(204, 204, 204, 0.5)',
     borderRadius: 9,
     backgroundColor: '#2a2a2a',
-    paddingBottom: 15,
-    paddingTop: 15,
-    paddingLeft: 24,
+    paddingBottom: getResponsiveHeight(15),
+    paddingTop: getResponsiveHeight(15),
+    paddingLeft: getResponsiveWidth(24),
     borderWidth: 1,
   },
   placeholderInputText: {
     color: '#cccccc',
     fontFamily: 'Poppins-Regular',
-    fontSize: 14,
+    fontSize: getResponsiveHeight(14),
   },
   inputText: {
     color: '#f1f1f1',
     fontFamily: 'Poppins-Medium',
-    fontSize: 14,
+    fontSize: getResponsiveHeight(14),
   },
   container: {
     flex: 1,

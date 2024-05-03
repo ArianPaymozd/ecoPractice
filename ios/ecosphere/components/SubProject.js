@@ -31,14 +31,14 @@ const SubProject = (props) => {
 
   return listView ?
       <TouchableOpacity onPress={() => handleRedirect()}>
-        <View style={{ ...styles.project, paddingLeft: getResponsiveWidth(16) }}>
+        <View style={{ ...styles.project, paddingHorizontal: getResponsiveWidth(16), width: getResponsiveWidth(358) }}>
           <View>
             <View
               style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: getResponsiveHeight(16) }}
             >
               <Text
                 numberOfLines={2}
-                style={{ ...styles.projectNameText, fontSize: getResponsiveHeight(14), width: '85%' }}
+                style={{ ...styles.projectNameText, fontSize: getResponsiveHeight(14), width: getResponsiveWidth(306) }}
                 onTextLayout={({ nativeEvent: { lines } }) => {
                   setLines(lines.length);
                 }}
@@ -55,8 +55,8 @@ const SubProject = (props) => {
                   </TouchableOpacity>
                 )}
             </View>
-            <View style={{ marginTop: getResponsiveHeight(24) / lines }}>
-              <Text style={{ ...styles.projectClientText, fontSize: getResponsiveHeight(11), }}>{creator.length ? creator : 'Name'}</Text>
+            <View style={{ marginTop: lines > 0 ? getResponsiveHeight(24) / lines : getResponsiveHeight(48) }}>
+              <Text numberOfLines={1} style={{ ...styles.projectClientText, fontSize: getResponsiveHeight(12), width: getResponsiveWidth(326)}}>{creator.length ? creator : 'Name'}</Text>
             </View>
             <View style={{ marginTop: getResponsiveHeight(4) }}>
               <Text
@@ -76,7 +76,7 @@ const SubProject = (props) => {
             >
               <Text
                 numberOfLines={3}
-                style={{ ...styles.projectNameText, fontSize: getResponsiveHeight(14), width: '75%' }}
+                style={{ ...styles.projectNameText, fontSize: getResponsiveHeight(14), width: getResponsiveWidth(306) }}
                 onTextLayout={({ nativeEvent: { lines } }) => {
                   setLines(lines.length);
                 }}
@@ -102,7 +102,7 @@ const SubProject = (props) => {
             >
               <Text style={{ ...styles.projectClientText, fontSize: getResponsiveHeight(11), }}>Name</Text>
             </View>
-            <View style={{ marginTop: 4 }}>
+            <View style={{ marginTop: getResponsiveHeight(4) }}>
               <Text
                 style={{ ...styles.projectNumberText, fontSize: getResponsiveHeight(12), fontFamily: date.length ? 'Poppins-SemiBold' : 'Poppins-Italic' }}
               >
