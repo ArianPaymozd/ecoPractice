@@ -53,10 +53,11 @@ export function ContextProvider({ children }) {
   const [filtered, setFiltered] = useState([]);
   const [showOfflineMessage, setShowOfflineMessage] = useState(false);
   const [offlinePopupClosed, setOfflinePopupClosed] = useState(false);
+  const [navBarHeight, setNavBarHeight] = useState(0);
 
   const refreshGestureRef = useRef(Gesture.Pan())
 
-  let deviceHeight = Dimensions.get('window').height + StatusBar.currentHeight;
+  let deviceHeight = Dimensions.get('screen').height - (Dimensions.get('screen').height -( Dimensions.get('window').height + StatusBar.currentHeight));
   let deviceWidth = Dimensions.get('screen').width;
 
   const getResponsiveHeight = (height) => {
@@ -70,14 +71,19 @@ export function ContextProvider({ children }) {
   };
 
   useEffect(() => {
+    const navBar = Dimensions.get('screen').height -( Dimensions.get('window').height + StatusBar.currentHeight)
+    setNavBarHeight(navBar);
+    deviceHeight = Dimensions.get('screen').height - navBar
     const dim = Dimensions.addEventListener('change', () => {
       const dim = Dimensions.get('screen');
       setOrientation(dim.width >= dim.height ? 'landscape' : 'portrait');
       if (dim.width > dim.height) {
+        const navBar = Dimensions.get('screen').width -( Dimensions.get('window').width + StatusBar.currentHeight)
         deviceHeight = Dimensions.get('screen').height;
-        deviceWidth = Dimensions.get('window').width + StatusBar.currentHeight;
+        deviceWidth = Dimensions.get('screen').width - navBar;
       } else {
-        deviceHeight = Dimensions.get('window').height + StatusBar.currentHeight;
+        const navBar = Dimensions.get('screen').height -( Dimensions.get('window').height + StatusBar.currentHeight)
+        deviceHeight = Dimensions.get('screen').height - navBar;
         deviceWidth = Dimensions.get('screen').width;
       }
     });
@@ -361,6 +367,8 @@ export function ContextProvider({ children }) {
         filtered,
         showOfflineMessage,
         refreshGestureRef,
+        navBarHeight,
+        setNavBarHeight,
         setOfflinePopupClosed,
         setShowOfflineMessage,
         setFiltered,

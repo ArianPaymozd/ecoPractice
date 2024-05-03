@@ -17,6 +17,8 @@ export default function GuidedCamera({ useUploadHelpers }) {
   const { 
     deviceWidth, 
     deviceHeight, 
+    getResponsiveWidth,
+    navBarHeight
   } = useUniversalState();
 
   const {
@@ -49,18 +51,19 @@ export default function GuidedCamera({ useUploadHelpers }) {
 
 
   return (
-    <View style={styles.container}>
-      <View
-        style={{
-          flex: 1,
-          width: '100%',
-        }}
-      >
+      <>
         {startCamera && (
           <Camera
             type={Camera.Constants.Type.back}
             flashMode={'off'}
-            style={{ flex: 1 }}
+            style={{ 
+              width: deviceWidth - navBarHeight - StatusBar.currentHeight,
+              height: deviceHeight,
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              zIndex: 30
+            }}
             ref={(r) => {
               camera = r;
             }}
@@ -68,7 +71,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
             <View
               style={{
                 flex: 1,
-                width: deviceWidth - StatusBar.currentHeight,
+                width: "100%",
                 backgroundColor: 'transparent',
                 flexDirection: 'row',
               }}
@@ -117,7 +120,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 style={{
                   position: 'absolute',
                   zIndex: 2,
-                  right: StatusBar.currentHeight,
+                  right: 0,
                   height: deviceHeight,
                   width: deviceWidth * 0.14,
                   backgroundColor: 'rgba(30,30,30,0.9)',
@@ -194,7 +197,6 @@ export default function GuidedCamera({ useUploadHelpers }) {
             }
           </Camera>
         )}
-      </View>
-    </View>
+      </>
   );
 }

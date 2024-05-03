@@ -1,4 +1,5 @@
 import {
+    Pressable,
     Text,
     TouchableOpacity,
     View,
@@ -26,7 +27,8 @@ const StationList = ({useUploadHelpers}) => {
         projectID,
         projects,
         userEmail,
-        refreshGestureRef
+        refreshGestureRef,
+        getResponsiveHeight,
     } = useUniversalState();
 
     const {
@@ -64,48 +66,52 @@ const StationList = ({useUploadHelpers}) => {
             )}
             <View style={{ height: 505 }}>
                 <ScrollView>
-                {stationData
-                    .filter((i) => !i.archived || i.archived === undefined)
-                    .map((station, idx) => {
-                    return (
-                        <TouchableOpacity
-                        key={idx}
-                        onPress={() => {
-                            setUploadProjectID(station.stationID);
-                            setUploadState('auto');
-                            setShowMainNav(false);
-                        }}
-                        >
-                        <View
-                            style={{
-                            flexDirection: 'row',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            height: 51,
-                            backgroundColor: 'rgba(90,90,90,0.4)',
-                            borderRadius: 9,
-                            marginBottom: 16,
-                            }}
-                        >
-                            <Text
-                            numberOfLines={1}
-                            style={{
-                                fontFamily: 'Poppins-SemiBold',
-                                color: '#F1F1F1',
-                                fontSize: 15,
-                                marginLeft: 16,
-                                maxWidth: '80%',
-                            }}
-                            >
-                            {station.stationName}
-                            </Text>
-                            <View style={{ marginRight: 18 }}>
-                            <EcoForwardArrow />
-                            </View>
-                        </View>
-                        </TouchableOpacity>
-                    );
-                    })}
+                    <Pressable>
+                        {stationData
+                            .filter((i) => !i.archived || i.archived === undefined)
+                            .map((station, idx) => {
+                            return (
+                                <TouchableOpacity
+                                key={idx}
+                                onPress={() => {
+                                    setUploadProjectID(station.stationID);
+                                    setUploadState('auto');
+                                    setShowMainNav(false);
+                                }}
+                                >
+                                <View
+                                    style={{
+                                    flexDirection: 'row',
+                                    justifyContent: 'space-between',
+                                    alignItems: 'center',
+                                    height: 51,
+                                    backgroundColor: 'rgba(90,90,90,0.4)',
+                                    borderRadius: 9,
+                                    marginBottom: 16,
+                                    }}
+                                >
+                                    <Text
+                                    numberOfLines={1}
+                                    style={{
+                                        fontFamily: 'Poppins-SemiBold',
+                                        color: '#F1F1F1',
+                                        fontSize: 15,
+                                        marginLeft: 16,
+                                        maxWidth: '80%',
+                                    }}
+                                    >
+                                    {station.stationName}
+                                    </Text>
+                                    <View style={{ marginRight: 18 }}>
+                                    <EcoForwardArrow />
+                                    </View>
+                                </View>
+                                </TouchableOpacity>
+                            );
+                        })}
+                    </Pressable>
+
+          <View style={{ height: getResponsiveHeight(80) }} />
                 </ScrollView>
             </View>
             </View>

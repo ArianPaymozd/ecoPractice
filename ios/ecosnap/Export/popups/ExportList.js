@@ -164,9 +164,9 @@ const ExportList = ({useExportHelpers}) => {
         colors={['transparent', '#222222']}
         style={{
           position: 'absolute',
-          bottom: 0,
+          bottom: -1,
           left: getResponsiveWidth(16),
-          width: getResponsiveWidth(390),
+          width: getResponsiveWidth(357),
           height: getResponsiveHeight(96),
           flexDirection: 'row',
           alignItems: 'center',

@@ -289,6 +289,16 @@ const useUploadHelpers = () => {
   };
 
 
+  useEffect(() => {
+    const values = [creatingStation];
+    if (values.includes(true)) {
+      setShowMainNav(false);
+    } else {
+      setShowMainNav(true);
+    }
+  }, [creatingStation]);
+
+
 
 
 // FUNCTIONS
