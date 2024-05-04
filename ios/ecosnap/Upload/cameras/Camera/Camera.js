@@ -79,11 +79,11 @@ export default function GuidedCamera({ useUploadHelpers }) {
             >
               <TouchableOpacity
                 style={{
-                  height: getResponsiveHeight(50),
-                  width: getResponsiveWidth(50),
+                  height: getResponsiveHeight(100),
+                  width: getResponsiveHeight(100),
                   position: 'absolute',
-                  top: getResponsiveHeight(20),
-                  left: getResponsiveWidth(30),
+                  top: getResponsiveHeight(32),
+                  left: getResponsiveWidth(22),
                   backgroundColor: 'rgba(30,30,30,0.75)',
                   borderRadius: 50,
                   justifyContent: 'center',
@@ -98,11 +98,11 @@ export default function GuidedCamera({ useUploadHelpers }) {
                   }
                 }}
               >
-                <EcoBackArrow width={7} height={14} />
+                <EcoBackArrow width={getResponsiveWidth(8)} height={16} />
               </TouchableOpacity>
               <View
                 style={{
-                  height: getResponsiveHeight(42),
+                  height: getResponsiveHeight(60),
                   width: getResponsiveWidth(365),
                   position: 'absolute',
                   top: getResponsiveHeight(20),
