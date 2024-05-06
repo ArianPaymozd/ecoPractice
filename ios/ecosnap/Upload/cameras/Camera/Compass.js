@@ -1,15 +1,16 @@
-import { Image, View } from 'react-native';
+import { Image, StatusBar, View } from 'react-native';
 import { useUniversalState } from '../../../../Context';
 
 const Compass = ({ bearing }) => {
   const { 
     deviceWidth,
     getResponsiveWidth,
-    getResponsiveHeight
+    getResponsiveHeight,
+    navBarHeight
    } = useUniversalState();
 
   return (
-    <View style={{ width: deviceWidth, height: 20, display: 'flex', flexDirection: 'row', position: 'relative' }}>
+    <View style={{ width: deviceWidth - navBarHeight - StatusBar.currentHeight, height: getResponsiveHeight(20), display: 'flex', flexDirection: 'row', position: 'relative' }}>
       <View
         style={{
           width: '100%',
@@ -17,7 +18,7 @@ const Compass = ({ bearing }) => {
           flexDirection: 'row',
           alignItems: 'center',
           position: 'absolute',
-          transform: [{ translateX: bearing - 585 }],
+          transform: [{ translateX: bearing - getResponsiveHeight(585) }],
         }}
       >
         <Image

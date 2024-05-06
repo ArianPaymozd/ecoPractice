@@ -12,7 +12,6 @@ import useCameraHelpers from './useCameraHelpers';
 import Changing from '../../popups/Changing';
 import { useGlobalState } from '../../../Context';
 
-let camera = Camera;
 export default function GuidedCamera({ useUploadHelpers }) {
   const { 
     deviceWidth, 
@@ -36,6 +35,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
 
 
     alignmentMap,
+    camera,
     
 
     getDeviceDirection,
@@ -65,9 +65,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
               top: 0,
               zIndex: 30
             }}
-            ref={(r) => {
-              camera = r;
-            }}
+            ref={camera}
           >
             <View
               style={{
@@ -79,8 +77,8 @@ export default function GuidedCamera({ useUploadHelpers }) {
             >
               <TouchableOpacity
                 style={{
-                  height: getResponsiveHeight(100),
-                  width: getResponsiveHeight(100),
+                  height: getResponsiveHeight(44),
+                  width: getResponsiveHeight(44),
                   position: 'absolute',
                   top: getResponsiveHeight(32),
                   left: getResponsiveWidth(22),
@@ -103,10 +101,9 @@ export default function GuidedCamera({ useUploadHelpers }) {
               <View
                 style={{
                   height: getResponsiveHeight(60),
-                  width: getResponsiveWidth(365),
                   position: 'absolute',
                   top: getResponsiveHeight(20),
-                  left: deviceWidth / 2 - 150,
+                  left: deviceWidth / 2 - getResponsiveWidth(182.5),
                   paddingHorizontal: getResponsiveWidth(24),
                   paddingVertical: getResponsiveHeight(12),
                   backgroundColor: 'rgba(30,30,30,0.75)',
@@ -123,7 +120,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                   zIndex: 2,
                   right: 0,
                   height: deviceHeight,
-                  width: deviceWidth * 0.14,
+                  width: getResponsiveWidth(90),
                   backgroundColor: 'rgba(30,30,30,0.9)',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -133,7 +130,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 <View
                   style={{
                     position: 'absolute',
-                    top: deviceHeight * 0.24,
+                    top: getResponsiveHeight(84),
                     flexDirection: 'column',
                     alignItems: 'center',
                   }}
@@ -145,18 +142,18 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 </View>
                 <TouchableOpacity
                   onPress={() => __takePicture()}
-                  disabled={!(files.length < 8 && Math.abs(alignmentMap[files.length].value - getDeviceDirection()) <= 5)}
+                  disabled={!(files.length < 8 && Math.abs(alignmentMap[files.length].bearing - getDeviceDirection(true)) <= 5)}
                   style={{
                     borderWidth: 4,
-                    borderColor: '#F1F1F1', // Color of the border
-                    width: getResponsiveWidth(75),
-                    height: getResponsiveHeight(75),
+                    borderColor: '#F1F1F1',
+                    width: getResponsiveHeight(70),
+                    height: getResponsiveHeight(70),
                     position: 'absolute',
-                    top: deviceHeight / 2 - 32.5,
+                    top: getResponsiveHeight(160),
                     borderRadius: 50,
                     zIndex: 10,
                     backgroundColor:
-                      files.length < 8 && Math.abs(alignmentMap[files.length].value - getDeviceDirection()) <= 5 ? '#F1F1F1' : 'gray',
+                      (files.length < 8 && (Math.abs(alignmentMap[files.length].bearing - getDeviceDirection(true)) <= 5)) ? '#F1F1F1' : 'gray',
                   }}
                 />
 
@@ -164,7 +161,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                   <TouchableOpacity
                     style={{
                       position: 'absolute',
-                      top: deviceHeight * 0.79,
+                      top: getResponsiveHeight(308),
                       flexDirection: 'column',
                       alignItems: 'center',
                     }}
@@ -187,7 +184,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 start={[0, 0]}
                 end={[0, 1]}
                 colors={['rgba(34, 34, 34, 0)', 'rgba(30, 30, 30, 1)']}
-                style={{ position: 'absolute', height: deviceHeight * 0.17, width: deviceWidth, bottom: 0 }}
+                style={{ position: 'absolute', height: getResponsiveHeight(66), width: deviceWidth, bottom: 0 }}
               />
               <View style={{ position: 'absolute', bottom: getResponsiveHeight(40), left: 0 }}>
                 <Compass bearing={-Math.round(getDeviceDirection(true)) * 13 + deviceWidth / 2} />
