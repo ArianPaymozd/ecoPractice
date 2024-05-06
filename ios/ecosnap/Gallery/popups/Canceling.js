@@ -62,7 +62,7 @@ const Canceling = ({useGalleryHelpers}) => {
                 justifyContent: 'center',
                 alignItems: 'center',
                 borderRadius: 999999,
-                paddingVertical: getResponsiveHeight(13),
+                height: getResponsiveHeight(46),
               }}
             >
               <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Cancel</Text>
@@ -77,7 +77,7 @@ const Canceling = ({useGalleryHelpers}) => {
                 justifyContent: 'center',
                 alignItems: 'center',
                 borderRadius: 999999,
-                paddingVertical: getResponsiveHeight(13),
+                height: getResponsiveHeight(46),
               }}
             >
               <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Leave</Text>

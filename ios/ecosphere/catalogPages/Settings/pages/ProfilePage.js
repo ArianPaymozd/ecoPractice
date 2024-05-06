@@ -174,8 +174,8 @@ const ProfilePage = ({useSettingsHelpers}) => {
         style={{
           justifyContent: 'space-between',
           flexDirection: 'row',
-          marginTop: getResponsiveHeight(278),
-          marginBottom: getResponsiveHeight(36),
+          marginTop: getResponsiveHeight(220),
+          marginBottom: getResponsiveHeight(44),
         }}
       >
         <TouchableOpacity
