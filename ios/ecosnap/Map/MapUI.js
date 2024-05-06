@@ -346,7 +346,7 @@ const MapUI = ({useMapHelpers}) => {
         <View
           style={[
             {
-              ...gridArea(844, 9, [189, 2, 244, 7]),
+              ...gridArea(844, 9, [189, 2, 252, 7]),
               ...styles.mapBubble,
               justifyContent: 'center',
               alignItems: 'center',
@@ -360,7 +360,7 @@ const MapUI = ({useMapHelpers}) => {
           {
             projects.find((project) => project.projectID === projectID).users.find((user) => user.email === userEmail)
             .edit && 
-              <Text style={{ fontSize: getResponsiveHeight(12), fontFamily: 'Poppins-Italic', color: '#f1f1f1' }}>
+              <Text style={{ fontSize: getResponsiveHeight(12), fontFamily: 'Poppins-Italic', color: '#f1f1f1', alignItems: 'center' }}>
                 (Optional: Drag and drop pin)
               </Text>
           }

@@ -185,7 +185,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
           </>
         }
       </View>
-      <View style={{ marginTop: getResponsiveHeight(218), marginBottom: getResponsiveHeight(36) }}>
+      <View style={{ marginTop: getResponsiveHeight(168), marginBottom: getResponsiveHeight(36) }}>
         <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
           <TouchableOpacity
             style={{ ...styles.grayButton, alignItems: 'center', ...fullPageButtonDimentions }}

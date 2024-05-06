@@ -66,7 +66,7 @@ const LogoPage = ({useSettingsHelpers}) => {
           }
         </View>
       </View>
-      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(10), paddingHorizontal: getResponsiveWidth(29) }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(10), paddingHorizontal: getResponsiveWidth(29), marginBottom: getResponsiveHeight(4) }}>
         <Text style={{ ...styles.subtitle }}>
           Upload an organization logo to display on your exported documents.
         </Text>
@@ -89,7 +89,7 @@ const LogoPage = ({useSettingsHelpers}) => {
           }
         </TouchableOpacity>
       </View>
-      <TouchableOpacity style={{ marginBottom: getResponsiveHeight(305) }} onPress={() => handleLogoSelection()}>
+      <TouchableOpacity style={{ marginBottom: getResponsiveHeight(280) }} onPress={() => handleLogoSelection()}>
         <View style={{ marginTop: getResponsiveHeight(48), alignItems: 'center', ...styles.longBlueButton }}>
           <Text style={{ ...styles.longButtonText }}>Select Photo</Text>
         </View>

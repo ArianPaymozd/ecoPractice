@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
   resetPassPrompt: {
     color: '#f1f1f1',
     fontFamily: 'Poppins-Regular',
-    fontSize: getResponsiveHeight(13.5),
+    fontSize: getResponsiveHeight(14),
   },
   resetPassBtn: {
     color: '#93DDFF',

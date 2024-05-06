@@ -86,7 +86,7 @@ const Disable = ({useSettingsHelpers}) => {
         }
         <View style={{ marginTop: getResponsiveHeight(52), flexDirection: 'row', justifyContent: 'space-between' }}>
           <TouchableOpacity
-            style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions }}
+            style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions, justifyContent: 'center' }}
             onPress={() => {
               setSelectedSetting('');
               setPassword('');
