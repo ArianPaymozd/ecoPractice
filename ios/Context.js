@@ -61,12 +61,12 @@ export function ContextProvider({ children }) {
   let deviceWidth = Dimensions.get('screen').width;
 
   const getResponsiveHeight = (height) => {
-    const percent = height / 844;
+    const percent = orientation === "landscape" ? height / 390 : height / 844;
     return deviceHeight * percent;
   };
 
   const getResponsiveWidth = (width) => {
-    const percent = width / 390;
+    const percent = orientation === "portrait" ? width / 390 : width / 844;
     return deviceWidth * percent;
   };
 

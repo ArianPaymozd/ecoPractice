@@ -16,7 +16,7 @@ import  {
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
-import { Camera } from 'expo-camera';
+import {Camera} from 'expo-camera';
 import Config from '../../Config';
 import * as MediaLibrary from 'expo-media-library';
 
@@ -108,6 +108,7 @@ const useUploadHelpers = () => {
 
 
 // REFS
+  const camera = useRef(null);
   const deviceOrientationRef = useRef(null);
   const deviceBearingRef = useRef(null);
   const stationObjectRef = useRef({});
@@ -242,11 +243,42 @@ const useUploadHelpers = () => {
   };
 
   useEffect(() => {
-    DeviceMotion.setUpdateInterval(1000);
-    _subscribe();
-    DeviceMotion.setUpdateInterval(1000);
+    DeviceMotion.setUpdateInterval(200)
+    let deviceMotionSubscription
+    if (Platform.OS === 'ios') {
+      _subscribe();
 
-    return () => _unsubscribe();
+    } else {
+      deviceMotionSubscription = DeviceMotion.addListener(({ rotation }) => {
+        // Extract rotation data
+        const { alpha } = rotation ? rotation : { alpha: 0 };
+
+        // Calculate heading
+        let calculatedHeading = 360 - (alpha * 180 / Math.PI);
+        if (calculatedHeading < 0) {
+          calculatedHeading += 360;
+        }
+        if (calculatedHeading > 360) {
+          calculatedHeading -= 360;
+        }
+        console.log(calculatedHeading)
+
+
+        if (Math.abs(calculatedHeading - deviceBearingRef.current) > 1) {
+          setDeviceBearing(calculatedHeading);
+          setDir(getDroneDirection(calculatedHeading));
+        }
+      });
+    }
+
+    return () => {
+      if (Platform.OS === 'ios') {
+        _unsubscribe()
+      } else {
+        deviceMotionSubscription && deviceMotionSubscription.remove();
+        
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -273,13 +305,15 @@ const useUploadHelpers = () => {
 
   const getLocation = async () => {
     await Location.requestForegroundPermissionsAsync();
-    Location.watchHeadingAsync((value) => {
-      const offset = Platform.OS === 'ios' ? 1 : 5;
-      if (Math.abs(value.magHeading - deviceBearingRef.current) > offset) {
-        setDeviceBearing(value.magHeading);
-        setDir(getDroneDirection(value.magHeading));
-      }
-    });
+    if (Platform.OS === 'ios') {
+      Location.watchHeadingAsync((value) => {
+        const offset = Platform.OS === 'ios' ? 1 : 5;
+        if (Math.abs(value.magHeading - deviceBearingRef.current) > offset) {
+          setDeviceBearing(value.magHeading);
+          setDir(getDroneDirection(value.magHeading));
+        }
+      });
+    }
     Location.watchPositionAsync({ accuracy: 6, distanceInterval: 0 }, (value) => {
       if (
         Math.abs(value.coords.latitude - location.latitude) > 1 ||
@@ -305,9 +339,9 @@ const useUploadHelpers = () => {
 
 // FUNCTIONS
   const getDeviceDirection = (returnBearing = false) => {
-    let bearing = deviceBearing;
-    if (bearing > 360) bearing = bearing - 360;
-    if (bearing < 0) bearing = bearing + 360;
+    let bearing = deviceBearingRef.current;
+    if (bearing > 360 && Platform.OS === "ios") bearing = bearing - 360;
+    if (bearing < 0 && Platform.OS === "ios") bearing = bearing + 360;
     if (!returnBearing) {
       switch (true) {
         case bearing >= -3 && bearing <= 3:
@@ -554,13 +588,13 @@ const useUploadHelpers = () => {
       turnDirection === 'left' ?
         Math.abs(Math.round(info.bearing - getDeviceDirection(true)))
       : 360 - Math.abs(correctOrientation(Math.round(info.bearing - getDeviceDirection(true))));
-    if (getDeviceDirection() === info.value) return 'Awesome work! Snap a photo!';
+    if (Math.abs(getDeviceDirection(true) - info.bearing) <= 5) return 'Awesome work! Snap a photo!';
     return `Please turn ${degrees} degrees ${turnDirection} to face ${info.name}`;
   };
 
 
   const __takePicture = async () => {
-    const photo = await Camera.takePictureAsync({
+    const photo = await camera.current.takePictureAsync({
       exif: true,
       additionalExif: {
         GPSLatitude: location.latitude,
@@ -1083,6 +1117,7 @@ const styles = StyleSheet.create({
 
       dirs,
       alignmentMap,
+      camera,
 
 
       animatedSliderStyles,
