@@ -75,7 +75,7 @@ const OrgAppItem = ({ appColor, appName, quantity, locked = false, onPress, next
               </View>
             </TouchableOpacity>
           </View>
-        : <LockedApp height={getResponsiveHeight(171)} app={appName} color={appColor} />
+        : <LockedApp height={171} app={appName} color={appColor} />
       : !locked ?
         <View>
           <TouchableOpacity onPress={() => onPress()}>
@@ -98,7 +98,7 @@ const OrgAppItem = ({ appColor, appName, quantity, locked = false, onPress, next
             </View>
           </TouchableOpacity>
         </View>
-      : <LockedApp height={getResponsiveHeight(113)} app={appName} color={appColor} />}
+      : <LockedApp height={113} app={appName} color={appColor} />}
     </>
   );
 };

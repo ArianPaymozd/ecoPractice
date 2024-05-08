@@ -170,7 +170,7 @@ const useProjectHelpers = () => {
       });
       const label =
         sortState === 'favorite' ?
-          group[0][sortMap[sortState]] === true ?
+          idx === "0" ?
             'Favorites'
           : 'Non-Favorites'
         : group[0][sortMap[sortState]];
@@ -204,7 +204,7 @@ const useProjectHelpers = () => {
                     if (sortState === "favorite") {
                       setFiltered(
                         expantionMap === label ? projects : (
-                          filtered.filter((project) => project[sortMap[sortState]] === true)
+                          filtered.filter((project) => project.favorite === (label === "Favorites" ? true : false))
                         )
                       );
                     }else {
@@ -236,14 +236,12 @@ const useProjectHelpers = () => {
           key={result.length}
           style={{
             overflow: 'hidden',
-            marginBottom: listView ? getResponsiveHeight(48) : getResponsiveHeight(44),
+            width: getResponsiveWidth(362),
+            marginBottom: listView ? getResponsiveHeight(44) : getResponsiveHeight(44),
             height: expantionMap === label || expandable.length < 10 ? expandedHeight : collapsedHeight,
             flexWrap: 'wrap',
             flexDirection: 'row',
-            justifyContent:
-              expandable.length % 2 === 0 ? 'space-evenly'
-              : listView ? 'space-evenly'
-              : 'flex-start',
+            justifyContent: 'space-between',
           }}
         >
           {expandable}

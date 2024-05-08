@@ -123,7 +123,7 @@ const ManualPage = ({useUploadHelpers}) => {
                 </Pressable>
             </ScrollView>
             </View>
-            {files.length > 0 &&
+            {files.length > 0 && !showDatePicker &&
                 <TwoButtonGradient
                     height={getResponsiveHeight(108)}
                     rightBackground={files.length === 8 && manualDate.length ? '#98c93c' : '#5e5e5e'}

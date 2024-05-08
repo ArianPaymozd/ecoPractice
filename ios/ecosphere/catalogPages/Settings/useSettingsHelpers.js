@@ -154,12 +154,12 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
   }, [firstName, lastName]);
 
   useEffect(() => {
-    if (selectedSetting.length) {
+    if (selectedSetting.length || showOrgPicker) {
       setShowMainNav(false);
     } else {
       setShowMainNav(true);
     }
-  }, [selectedSetting]);
+  }, [selectedSetting, showOrgPicker]);
       
       
       

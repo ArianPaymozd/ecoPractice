@@ -7,6 +7,7 @@ import {
   KeyboardAvoidingView,
   Pressable,
   Platform,
+  Keyboard,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 
@@ -149,7 +150,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
             { marginTop: getResponsiveHeight(36), paddingHorizontal: getResponsiveWidth(16), zIndex: 100 }
           }
         >
-          <ScrollView style={{height: getResponsiveHeight(700)}}>
+          <ScrollView style={{height: getResponsiveHeight(Keyboard.isVisible() ? 350 : 700)}}>
             <Pressable>
               <TouchableOpacity
                 style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(12), alignSelf: 'flex-start' }}

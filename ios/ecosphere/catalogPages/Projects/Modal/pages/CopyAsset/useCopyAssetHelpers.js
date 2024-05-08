@@ -440,7 +440,7 @@ const useCopyAssetHelpers = (toggler) => {
       }
       setSortedProjects(newSorted);
       setModalFiltered(newList);
-      await renderProjects(newSorted, sort);
+      renderProjects(newSorted, sort);
     } catch (err) {
       console.error(err);
     }

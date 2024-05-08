@@ -90,6 +90,7 @@ const useCreatePageHelpers = () => {
   const [searchFocusState, setSearchFocusState] = useState(true);
   const [searching, setSearching] = useState(false);
   const [name, setName] = useState('');
+  const [avoidanceOffset, setAvoidanceOffset] = useState(-1000);
       
   
       
@@ -814,6 +815,7 @@ const useCreatePageHelpers = () => {
       searchFocusState, setSearchFocusState,
       searching, setSearching,
       name, setName,
+      avoidanceOffset, setAvoidanceOffset,
 
 
 
