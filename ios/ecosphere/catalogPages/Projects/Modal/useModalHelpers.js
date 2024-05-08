@@ -288,6 +288,7 @@ const useModalHelpers = () => {
         await getProjectStations(projectID);
         break;
     }
+    handleCloseModal();
   };
 
   const handleDelete = async () => {

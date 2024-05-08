@@ -1,4 +1,4 @@
-import { Image, Text, TouchableOpacity, View, StyleSheet, Pressable, FlatList } from 'react-native';
+import { Image, Text, TouchableOpacity, View, StyleSheet, Pressable, FlatList, Platform } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import * as Print from 'expo-print';
 import { useUniversalState } from '../../Context';
@@ -169,7 +169,7 @@ const useExportHelpers = () => {
           <style>
             .page {
               width: 87%;
-              height: 93.9%;
+              height: ${Platform.OS === "ios" ? '93.9%' : '90.5%'};
               display: flex;
               flex-direction: row;
               flex-wrap: wrap;

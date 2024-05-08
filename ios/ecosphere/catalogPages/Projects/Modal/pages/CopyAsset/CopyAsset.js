@@ -184,6 +184,7 @@ const CopyAsset = ({ toggler }) => {
             height: getResponsiveHeight(52),
             width: getResponsiveWidth(358),
             left: getResponsiveWidth(16),
+            zIndex: 9999,
           }}
         >
           <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16), color: '#F1F1F1' }}>

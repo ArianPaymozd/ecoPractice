@@ -64,7 +64,7 @@ const CreateProject = ({useCreatePageHelpers}) => {
 
   return (
     <>
-      <SlideUp padding={true} toggler={() => setShowCreateProject(false)} zIndex={20}>
+      <SlideUp padding={true} toggler={() => setShowCreateProject(false)} offset={-1000} zIndex={20}>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
           <TouchableOpacity
             onPress={() => {
@@ -91,6 +91,7 @@ const CreateProject = ({useCreatePageHelpers}) => {
               onChangeText={setNewName}
               placeholderTextColor={styles.placeholderInputText.color}
               placeholderStyle={styles.placeholderInputText.fontFamily}
+              onFocus={() => {setAvoidanceOffset(-250)}}
             />
           </View>
         </View>

@@ -9,6 +9,7 @@ import BufferScreen from './universalComponents/BufferScreen';
 import PopupMessage from './universalComponents/PopupMessage';
 import Syncing from './universalComponents/Syncing';
 import OfflineMessage from './universalComponents/OfflineMessage';
+import {StatusBar} from 'expo-status-bar'
 
 Text.defaultProps = Text.defaultProps || {};
 Text.defaultProps.allowFontScaling = false;
@@ -49,7 +50,8 @@ export default function App() {
 
   return (
     <ContextProvider>
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <StatusBar translucent={true} />
+      <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
         <View style={styles.container}>
           <JoinOrg />
           <RenderApp />
@@ -65,7 +67,7 @@ export default function App() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor: '#1E1E1E',
+    flex: 1,
   },
 });

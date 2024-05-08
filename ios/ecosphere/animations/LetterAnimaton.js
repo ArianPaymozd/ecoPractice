@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import React from 'react';
+import { Platform } from 'react-native';
 import Animated, {
   interpolateColor,
   useAnimatedProps,
@@ -18,6 +19,8 @@ function Letter({ color, d, toggle, delay, fillDelay, loader, progress, loop = f
   const properties = path.svgPathProperties(d);
   const length = properties.getTotalLength();
   const lengthVal = useSharedValue(length);
+  const offsetVal = useSharedValue(lengthVal.value);
+  const arrayVal = useSharedValue(0);
   const fillProgress = useSharedValue(0);
   const AnimatedPath = Animated.createAnimatedComponent(Path);
   useEffect(() => {
@@ -45,6 +48,20 @@ function Letter({ color, d, toggle, delay, fillDelay, loader, progress, loop = f
   }, [toggle]);
 
   useEffect(() => {
+    offsetVal.value = withDelay(
+      delay,
+      withSpring(
+          loader ? lengthVal.value * (1 - progress)
+          : 0
+        ,
+        { mass: 5, damping: 1000, stifness: 300 }
+      )
+    )
+
+  }, [])
+
+
+  useEffect(() => {
     if (loader) {
       withSpring(toggle ? lengthVal.value * (1 - progress) : lengthVal.value, {
         mass: 5,
@@ -53,7 +70,16 @@ function Letter({ color, d, toggle, delay, fillDelay, loader, progress, loop = f
       });
     }
   }, [progress]);
-  const animationFillStyle = useAnimatedProps(() => {
+
+
+  const adapter = createAnimatedPropAdapter(
+    (props) => {
+      if (Object.keys(props).includes('fill')) {
+        props.fill = {type: 0, payload: processColor(props.fill)}
+      }
+    }, ['fill'])
+    
+  const animationFillStyle = Platform.OS === 'ios' ?  useAnimatedProps(() => {
     return {
       strokeDashoffset: withDelay(
         delay,
@@ -68,17 +94,15 @@ function Letter({ color, d, toggle, delay, fillDelay, loader, progress, loop = f
       strokeDasharray: withDelay(delay, withSpring(lengthVal.value, { mass: 5, damping: 1000, stifness: 300 })),
       fill: interpolateColor(fillProgress.value, [0, 1], ['transparent', color]),
     };
-  }
-  , [], createAnimatedPropAdapter(
-    (props) => {
-      if (Object.keys(props).includes('fill')) {
-        props.fill = {type: 0, payload: processColor(props.fill)}
-      }
-      if (Object.keys(props).includes('stroke')) {
-        props.stroke = {type: 0, payload: processColor(props.stroke)}
-      }
-    },
-    ['fill', 'stroke']));
+  })
+    : useAnimatedProps(() => {
+      return {
+        strokeDashoffset: parseInt(offsetVal.value),
+        strokeDasharray: parseInt(withDelay(delay, withSpring(lengthVal.value, { mass: 5, damping: 1000, stifness: 300 }))),
+        fill: interpolateColor(fillProgress.value, [0, 1], ['transparent', color]),
+      };
+    }
+    , [], adapter);
   return <AnimatedPath animatedProps={animationFillStyle} fillOpacity={1} stroke={color} strokeWidth='1' d={d} />;
 }
 

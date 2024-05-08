@@ -201,11 +201,19 @@ const useProjectHelpers = () => {
                 <TouchableOpacity
                   onPress={() => {
                     setExpantionMap(expantionMap === label ? '' : label);
-                    setFiltered(
-                      expantionMap === label ? projects : (
-                        filtered.filter((project) => project[sortMap[sortState]] === label)
-                      )
-                    );
+                    if (sortState === "favorite") {
+                      setFiltered(
+                        expantionMap === label ? projects : (
+                          filtered.filter((project) => project[sortMap[sortState]] === true)
+                        )
+                      );
+                    }else {
+                      setFiltered(
+                        expantionMap === label ? projects : (
+                          filtered.filter((project) => project[sortMap[sortState]] === label)
+                        )
+                      );
+                    }
                   }}
                 >
                   <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>
