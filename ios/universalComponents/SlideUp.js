@@ -1,4 +1,4 @@
-import { KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useUniversalState } from '../Context';
 
@@ -20,6 +20,7 @@ const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = t
             justifyContent: 'flex-end',
           }}
         >
+
           <Animated.View
             entering={FadeIn}
             exiting={FadeOut}
@@ -47,7 +48,9 @@ const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = t
               paddingHorizontal: padding ? getResponsiveWidth(16) : 0,
             }}
           >
-            {children}
+            <Pressable onPress={() => Keyboard.dismiss()}> 
+              {children}
+            </Pressable>
           </Animated.View>
         </KeyboardAvoidingView>
       : <View
@@ -61,6 +64,7 @@ const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = t
             justifyContent: 'flex-end',
           }}
         >
+
           <Animated.View
             entering={FadeIn}
             exiting={FadeOut}
@@ -88,7 +92,9 @@ const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = t
               paddingHorizontal: padding ? getResponsiveWidth(16) : 0,
             }}
           >
-            {children}
+            <Pressable onPress={() => Keyboard.dismiss()}> 
+              {children}
+            </Pressable>
           </Animated.View>
         </View>
       }

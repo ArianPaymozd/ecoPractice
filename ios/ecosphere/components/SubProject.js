@@ -76,21 +76,22 @@ const SubProject = (props) => {
             >
               <Text
                 numberOfLines={3}
-                style={{ ...styles.projectNameText, fontSize: getResponsiveHeight(14), width: getResponsiveWidth(306) }}
+                style={{ ...styles.projectNameText, fontSize: getResponsiveHeight(14), width: getResponsiveWidth(103) }}
                 onTextLayout={({ nativeEvent: { lines } }) => {
                   setLines(lines.length);
                 }}
               >
                 {subProjectName}
               </Text>
-              {projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail).edit && (
-                <TouchableOpacity
-                  onPress={handleButtonClick}
-                  style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center' }}
-                >
-                  <EcoMore />
-                </TouchableOpacity>
-              )}
+              {showMore &&
+                projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail).edit && (
+                  <TouchableOpacity
+                    onPress={handleButtonClick}
+                    style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center' }}
+                  >
+                    <EcoMore />
+                  </TouchableOpacity>
+                )}
             </View>
             <View
               style={{

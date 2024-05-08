@@ -166,7 +166,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
           style={{ ...styles.inputText, flex: 1 }}
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={{ ...styles.placeInputText.fontFamily }}
-          onFocus={() => {setAvoidanceOffset(-300)}}
+          onFocus={() => {setAvoidanceOffset(-250)}}
         />
         <TouchableOpacity onPress={() => setHideConfirmPass((prev) => !prev)}>
           {hideConfirmPass &&

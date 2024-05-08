@@ -204,6 +204,8 @@ const useUploadHelpers = () => {
   useEffect(() => {
     if (uploadProjectID === '') {
       setShowMainNav(true);
+    } else {
+      setShowMainNav(false);
     }
   }, [uploadProjectID]);
 
@@ -228,7 +230,7 @@ const useUploadHelpers = () => {
 
   useEffect(() => {
     return () => {
-      setShowMainNav(true);
+      if (!openingShowed) setShowMainNav(true);
     };
   }, []);
 
@@ -261,8 +263,6 @@ const useUploadHelpers = () => {
         if (calculatedHeading > 360) {
           calculatedHeading -= 360;
         }
-        console.log(calculatedHeading)
-
 
         if (Math.abs(calculatedHeading - deviceBearingRef.current) > 1) {
           setDeviceBearing(calculatedHeading);
@@ -281,11 +281,6 @@ const useUploadHelpers = () => {
     };
   }, []);
 
-  useEffect(() => {
-    return () => {
-      setUploadProjectID('');
-    };
-  }, []);
 
   const __startCamera = async () => {
     const { status } = await Camera.requestCameraPermissionsAsync();
@@ -326,13 +321,13 @@ const useUploadHelpers = () => {
 
 
   useEffect(() => {
-    const values = [creatingStation];
+    const values = [creatingStation, uploadProjectID.length > 0];
     if (values.includes(true)) {
       setShowMainNav(false);
     } else {
       setShowMainNav(true);
     }
-  }, [creatingStation]);
+  }, [creatingStation, uploadProjectID]);
 
 
 

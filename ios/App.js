@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Keyboard, StyleSheet, Text, TouchableWithoutFeedback, View, TextInput, StatusBar } from 'react-native';
+import { Keyboard, StyleSheet, Text, TouchableWithoutFeedback, View, TextInput } from 'react-native';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import * as Font from 'expo-font';
 import JoinOrg from './universalComponents/JoinOrg';
@@ -9,7 +9,7 @@ import BufferScreen from './universalComponents/BufferScreen';
 import PopupMessage from './universalComponents/PopupMessage';
 import Syncing from './universalComponents/Syncing';
 import OfflineMessage from './universalComponents/OfflineMessage';
-import { Status } from '@stripe/stripe-react-native/lib/typescript/src/types/PaymentIntent';
+import {StatusBar} from 'expo-status-bar'
 
 Text.defaultProps = Text.defaultProps || {};
 Text.defaultProps.allowFontScaling = false;
@@ -50,7 +50,8 @@ export default function App() {
 
   return (
     <ContextProvider>
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <StatusBar translucent={true} />
+      <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
         <View style={styles.container}>
           <JoinOrg />
           <RenderApp />
@@ -66,9 +67,7 @@ export default function App() {
 
 const styles = StyleSheet.create({
   container: {
-    position: 'absolute',
-    top: -StatusBar.currentHeight,
-    left: 0,
     backgroundColor: '#1E1E1E',
+    flex: 1,
   },
 });

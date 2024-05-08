@@ -31,6 +31,7 @@ const ProfilePage = ({useSettingsHelpers}) => {
     setNewLogo,
     changeNameError, 
     changeNameErrorMessage,
+    avoidanceOffset, setAvoidanceOffset,
 
 
 
@@ -54,7 +55,7 @@ const ProfilePage = ({useSettingsHelpers}) => {
         setNewLogo(null);
       }}
       padding={true}
-      avoid={false}
+      offset={avoidanceOffset}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(32) }}>
         <View style={{ width: getResponsiveWidth(29) }}>
@@ -132,6 +133,7 @@ const ProfilePage = ({useSettingsHelpers}) => {
           style={{ ...styles.inputText, flex: 1 }}
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={{ ...styles.placeInputText.fontFamily }}
+          onFocus={() => {setAvoidanceOffset(-400)}}
         />
       </View>
       {!newFirstName.length && changeNameError &&
@@ -158,6 +160,7 @@ const ProfilePage = ({useSettingsHelpers}) => {
           style={{ ...styles.inputText, flex: 1 }}
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={{ ...styles.placeInputText.fontFamily }}
+          onFocus={() => {setAvoidanceOffset(-275)}}
         />
       </View>
 

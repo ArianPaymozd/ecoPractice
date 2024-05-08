@@ -6,6 +6,7 @@ import {
   TextInput,
   KeyboardAvoidingView,
   Pressable,
+  Platform,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 
@@ -85,7 +86,9 @@ const GalleryEdit = ({useGalleryHelpers}) => {
   return (
     <>
       <KeyboardAvoidingView
-        behavior={'height'}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        enabled
+        keyboardVerticalOffset={100}
         style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#222222' }}
       >
         <View style={{ marginTop: getResponsiveHeight(68), height: getResponsiveHeight(42), paddingHorizontal: getResponsiveWidth(16) }}>

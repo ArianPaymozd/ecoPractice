@@ -279,7 +279,7 @@ const useMergeAssetHelpers = (toggler) => {
           >
             <View style={{ position: 'relative', zIndex: -1, pointerEvents: 'none' }}>
               <SubProject
-                showMore={true}
+                showMore={false}
                 key={idx}
                 subProjectID={station.stationID}
                 idx={idx}

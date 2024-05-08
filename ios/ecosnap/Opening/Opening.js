@@ -78,7 +78,6 @@ const Opening = () => {
         <TouchableOpacity
           onPress={() => {
             setPage('camera');
-            setShowMainNav(false);
           }}
           style={{ alignItems: 'center' }}
         >
