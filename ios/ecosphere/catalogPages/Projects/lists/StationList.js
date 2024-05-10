@@ -69,6 +69,7 @@ const StationList = ({useProjectHelpers}) => {
 
 
 
+    showAsset,
     renderProjects,
 
 
@@ -88,7 +89,7 @@ const StationList = ({useProjectHelpers}) => {
 
 
   return filteredStations
-    .filter((project) => project.archived === undefined || !project.archived)
+    .filter((project) => showAsset(project))
     .map((station, idx) => {
       let displayDate = '';
       if (station.stationData) {

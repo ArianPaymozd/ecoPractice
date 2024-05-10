@@ -36,6 +36,7 @@ const StationPage = ({useProjectHelpers}) => {
     listView,
     setListView,
     setProjectStations,
+    setShowAddAssetState, 
   } = useGlobalState();
   const {
     orgs,
@@ -146,6 +147,7 @@ const StationPage = ({useProjectHelpers}) => {
                 onPress={() => {
                   setBuffering(true);
                   setPopulateCreatePage(true);
+                  setShowAddAssetState(selectedApp);
                   setShowCreatePage(true);
                 }}
               >

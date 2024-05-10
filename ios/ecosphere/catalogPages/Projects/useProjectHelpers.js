@@ -132,6 +132,16 @@ const useProjectHelpers = () => {
       
       
   // FUNCTIONS
+  const showAsset = (asset) => {
+    let res = true
+    if (asset.archived === true) {
+      res = false
+    }
+    if (asset.stationData !== undefined && Object.keys(asset.stationData).length === 0 && !projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail).edit) {
+      res = false
+    }
+    return res
+  }
   const renderProjects = async (sortedProjects, sortState) => {
     let result = [];
     for (const idx in sortedProjects) {
@@ -659,6 +669,7 @@ const useProjectHelpers = () => {
 
 
 
+    showAsset,
     renderProjects,
 
 

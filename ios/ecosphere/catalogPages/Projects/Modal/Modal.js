@@ -174,7 +174,7 @@ const Modal = () => {
               )}
               {app === 'ecosnap' &&
                 projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail)
-                  .merge && (
+                  .merge && selected && Object.keys(selected.stationData).length > 0 && (
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                     onPress={() => setMerging(true)}
@@ -205,7 +205,7 @@ const Modal = () => {
                 )}
               {app === 'ecosnap' &&
                 projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail)
-                  .merge && (
+                  .merge && selected && Object.keys(selected.stationData).length > 0 && (
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                     onPress={() => setCopying(true)}

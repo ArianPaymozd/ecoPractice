@@ -128,8 +128,7 @@ const useCreatePageHelpers = () => {
     if (projectID.length && populateCreatePage) {
       handleSelectedProject(projectID);
     }
-    if (selectedApp.length && populateCreatePage) {
-      setShowAddAssetState(selectedApp);
+    if (showAddAssetState.length && populateCreatePage) {
       setShowCreateAsset(true);
     }
   }, [projectID]);
@@ -505,7 +504,6 @@ const useCreatePageHelpers = () => {
         }
         break;
     }
-    setProjectID(selectedProjectID);
     closePage();
   };
 

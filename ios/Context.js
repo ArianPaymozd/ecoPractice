@@ -310,6 +310,35 @@ export function ContextProvider({ children }) {
     }
   };
 
+  const handleDeleteAssociatedRequests = async (id) => {
+    try {
+      let deleted = false
+      for (const org of orgs) {
+        if (
+          org.mergeRequests &&
+          org.mergeRequests.length
+        ) {
+          for (const request of org.mergeRequests) {
+            if (request.projectID === id || request.assetID === id || request.newAssetID === id || request.newProjectID === id) {
+              await fetch(`${Config.ECOSPHERE_SERVER}/api/org/remove-request`, {
+                method: 'POST',
+                headers: {
+                  Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(request),
+              });
+              deleted = true
+            }
+          }
+        }
+      }
+      return deleted
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state) => {
       handleOffline(state);
@@ -409,6 +438,7 @@ export function ContextProvider({ children }) {
         getRowFromPixels,
         getResponsiveHeight,
         getResponsiveWidth,
+        handleDeleteAssociatedRequests,
       }}
     >
       {children}

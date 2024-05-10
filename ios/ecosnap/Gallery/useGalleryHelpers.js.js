@@ -168,6 +168,11 @@ const useGalleryHelpers = () => {
 
   const stopEditing = () => {
     setEditing(false);
+    setNewStationName(null);
+    setNewImage1(null);
+    setNewImage2(null);
+    setNewCaption1(null);
+    setNewCaption2(null);
     setShowMainNav(true);
   };
 

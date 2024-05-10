@@ -27,7 +27,8 @@ const UserList = ({ useManageAccessHelpers }) => {
     getResponsiveHeight, 
     getResponsiveWidth, 
     setProjects, 
-    projects 
+    projects,
+    userEmail
   } = useUniversalState();
 
 
@@ -61,7 +62,7 @@ const UserList = ({ useManageAccessHelpers }) => {
   return (
     <ScrollView style={{ marginTop: getResponsiveHeight(44), height: getResponsiveHeight(575) }}>
       {searching &&
-        filtered.map((user, idx) => {
+        filtered.filter(i => i.email !== userEmail).map((user, idx) => {
           return (
             <View
               style={{
@@ -141,7 +142,7 @@ const UserList = ({ useManageAccessHelpers }) => {
                   right: getResponsiveWidth(17),
                   top: getResponsiveHeight(27),
                   width: getResponsiveWidth(64),
-                  justifyContent: 'flex-start',
+                  justifyContent: user.email === userEmail ? 'flex-end' : 'flex-start',
                   alignItems: 'center',
                   flexDirection: 'row',
                 }}
@@ -151,17 +152,17 @@ const UserList = ({ useManageAccessHelpers }) => {
                     setShowMemberControl(true);
                     setSelectedMember(user);
                   }}
-                  style={{ marginRight: getResponsiveWidth(20) }}
+                  style={{ marginRight: getResponsiveWidth(user.email === userEmail ? 0 : 20) }}
                 >
                   <EcoManageSettings height={getResponsiveHeight(23)} width={getResponsiveWidth(23)} />
                 </TouchableOpacity>
-                <TouchableOpacity
+                {user.email !== userEmail && <TouchableOpacity
                   onPress={() => {
                     setDeleting(true), setSelectedMember(user);
                   }}
                 >
                   <EcoRemove height={getResponsiveHeight(23)} width={getResponsiveWidth(23)} />
-                </TouchableOpacity>
+                </TouchableOpacity>}
               </View>
             </View>
           );

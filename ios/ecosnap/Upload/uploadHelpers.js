@@ -433,6 +433,24 @@ const useUploadHelpers = () => {
     );
   });
 
+
+  const AsyncPhotoLengthAlert = async () =>
+  new Promise((resolve) => {
+    Alert.alert(
+      'Please select 8 photos',
+      '',
+      [
+        {
+          text: 'Ok',
+          onPress: () => {
+            resolve(true);
+          },
+        }
+      ],
+      { cancelable: false }
+    );
+  });
+
   const findDirection = async (file, stationObject, centroidFeature, isDrone = true) => {
     try {
       const coordinates = file.exif;
@@ -695,6 +713,10 @@ const useUploadHelpers = () => {
       exif: true,
       allowsMultipleSelection: true,
     });
+    if (result.assets.length !== 8) {
+      await AsyncPhotoLengthAlert();
+      return
+    }
     if (Platform.OS === 'android') {
       await PermissionsAndroid.request(
         PermissionsAndroid.PERMISSIONS.ACCESS_MEDIA_LOCATION,

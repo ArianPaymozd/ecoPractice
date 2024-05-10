@@ -62,7 +62,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                 <TouchableOpacity
                   onPress={() => {
                     setBuffering(true);
-                    setSelectedApp(app);
+                    setShowAddAssetState(app)
                     setPopulateCreatePage(true);
                     setShowCreatePage(true);
                   }}

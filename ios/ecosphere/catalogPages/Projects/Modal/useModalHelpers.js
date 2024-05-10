@@ -12,6 +12,7 @@ import { handleDeleteAA, handleDeleteProject, handleDeleteStation } from '../../
 import { useGlobalState } from '../../../Context';
 import { fillProjects } from '../../../helpers/catalogHelpers';
 import {
+  checkOrg,
   editAA,
   editProject,
   editStation,
@@ -73,6 +74,7 @@ const useModalHelpers = () => {
     setPopupMsgState,
     setClearPopupState,
     isConnected,
+    handleDeleteAssociatedRequests
   } = useUniversalState();
       
       
@@ -373,6 +375,10 @@ const useModalHelpers = () => {
           setClearPopupState(true);
         }
         break;
+    }
+    const deletedRequest = await handleDeleteAssociatedRequests(modalProjectID);
+    if (deletedRequest) {
+      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, () => {}, false, orgCode);
     }
     handleCloseModal();
   };

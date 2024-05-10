@@ -106,7 +106,7 @@ const CreateProject = ({useCreatePageHelpers}) => {
           {newProjNameError.length > 0 &&
             <View style={{flexDirection: 'row'}}>
               <EcoWarning />
-              <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: getResponsiveWidth(333) }}>
+              <Text numberOfLines={2} style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: getResponsiveWidth(300), height: getResponsiveHeight(40) }}>
                 {newProjNameError}
               </Text>
             </View>
@@ -140,7 +140,7 @@ const CreateProject = ({useCreatePageHelpers}) => {
           {newClientError.length > 0 &&
             <View style={{flexDirection: 'row'}}>
               <EcoWarning />
-              <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: getResponsiveWidth(333) }}>
+              <Text numberOfLines={2} style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: getResponsiveWidth(300), height: getResponsiveHeight(40) }}>
                 {newClientError}
               </Text>
             </View>
@@ -176,7 +176,7 @@ const CreateProject = ({useCreatePageHelpers}) => {
           {newProjNumError.length > 0 &&
             <View style={{flexDirection: 'row'}}>
               <EcoWarning />
-              <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: getResponsiveWidth(333) }}>
+              <Text numberOfLines={2} style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: getResponsiveWidth(300), height: getResponsiveHeight(40) }}>
                 {newProjNumError}
               </Text>
             </View>

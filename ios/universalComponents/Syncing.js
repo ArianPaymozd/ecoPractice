@@ -34,6 +34,7 @@ const Syncing = () => {
     orgCode,
     setProjects,
     setFiltered,
+    handleDeleteAssociatedRequests
   } = useUniversalState();
   const [syncStarted, setSyncStarted] = useState(false);
   const [syncError, setSyncError] = useState('');
@@ -323,11 +324,13 @@ const Syncing = () => {
   const syncProjectArchive = async (action) => {
     const { deleteID } = action;
     await deleteProject(deleteID);
+    await handleDeleteAssociatedRequests(deleteID);
   };
 
   const syncStationArchive = async (action) => {
     const { deleteID } = action;
     await deleteStation(deleteID);
+    await handleDeleteAssociatedRequests(deleteID);
   };
 
   const updateProjects = async () => {
