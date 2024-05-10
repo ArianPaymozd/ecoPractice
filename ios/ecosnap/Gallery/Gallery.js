@@ -38,6 +38,8 @@ const Gallery = () => {
 
 
     handleStationPickerChange,
+    handleSetDate1,
+    handleSetDate2,
   } = helpers
 
 
@@ -48,7 +50,7 @@ const Gallery = () => {
       {dropdown1 &&
         <Picker
           selected={date1}
-          set={setDate1}
+          set={handleSetDate1}
           items={dateDropdown}
           toggler={setDropdown1}
           name={date1.length ? 'Change Date' : 'Select a Date'}
@@ -57,7 +59,7 @@ const Gallery = () => {
       {dropdown2 &&
         <Picker
           selected={date2}
-          set={setDate2}
+          set={handleSetDate2}
           items={dateDropdown}
           toggler={setDropdown2}
           name={date2.length ? 'Change Date' : 'Select Date'}
@@ -67,7 +69,7 @@ const Gallery = () => {
         <Picker
           selected={stationID}
           set={handleStationPickerChange}
-          items={stationData.map((station) => {
+          items={stationData.filter(i => Object.keys(i.stationData).length > 0).map((station) => {
             return { label: station.stationName, value: station.stationID };
           })}
           toggler={setPhotoStationDropdown}

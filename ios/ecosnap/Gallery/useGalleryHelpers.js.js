@@ -128,7 +128,7 @@ const useGalleryHelpers = () => {
     if (editing) {
       startEditing();
     }
-  }, [dir, date1, date2]);
+  }, [dir,]);
 
   useEffect(() => {
     const values = [dropdown1, dropdown2, directionDropdown, photoStationDropdown, editing];
@@ -205,6 +205,29 @@ const useGalleryHelpers = () => {
 
 
 // HANDLERS
+
+  const handleSetDate1 = (date) => {
+    if (Object.keys(curStation.stationData).length && curStation.stationData[date][dir]) {
+      setNewImage1({ uri: curStation.stationData[date][dir].fileData });
+
+      if (curStation.stationData[date][dir].caption !== undefined) {
+        setNewCaption1(curStation.stationData[date][dir].caption);
+      }
+    }
+    setDate1(date);
+  }
+
+  const handleSetDate2 = (date) => {
+    if (Object.keys(curStation.stationData).length && curStation.stationData[date][dir]) {
+      setNewImage2({ uri: curStation.stationData[date][dir].fileData });
+
+      if (curStation.stationData[date][dir].caption !== undefined) {
+        setNewCaption2(curStation.stationData[date][dir].caption);
+      }
+    }
+    setDate2(date);
+  }
+
   const handleStationPickerChange = (item) => {
     setDate1('');
     setDate2('');
@@ -555,6 +578,8 @@ const styles = StyleSheet.create({
 
 
 
+    handleSetDate1,
+    handleSetDate2,
     handleStationPickerChange,
     handleStationNameChange,
     handleSaveImage,

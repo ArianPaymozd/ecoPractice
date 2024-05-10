@@ -43,7 +43,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
         <View>
           <TouchableOpacity
             onPress={() => {
-              setSelectedApp(app);
+              showPlus && setSelectedApp(app);
               !showPlus && setShowAddAssetState(app);
               if (sort) sort('date');
             }}

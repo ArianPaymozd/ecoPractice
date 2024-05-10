@@ -108,7 +108,6 @@ export const handleCreateAA = async (
   await createAA(falsyAAObject, projectID);
   setShowCreatePage('');
   getProjectAAs(projectID);
-  setSelectedApp('ecosphere');
 };
 
 export const handleCreateStation = async (
@@ -123,14 +122,12 @@ export const handleCreateStation = async (
   const ID = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
   await createStation(projectID, ID, stationName, projectName, creator);
   getProjectStations(projectID);
-  setSelectedApp('ecosnap');
 };
 
 export const handleCreateDoc = async (docName, projectID, setShowCreatePage, getProjectDocs, setSelectedApp) => {
   await createDoc(projectID, docName);
   setShowCreatePage('');
   getProjectDocs(projectID);
-  setSelectedApp('ecosphere');
 };
 
 export const handleSendInvite = async (recipientEmail, orgCode) => {

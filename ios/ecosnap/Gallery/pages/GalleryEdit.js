@@ -229,19 +229,35 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                   />
                 }
                 {(!newImage2 || newImage2 === undefined) && 
-                  <View
-                    style={{
-                      ...styles.emptyPic,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      width: getResponsiveWidth(358),
-                    }}
-                  >
-                    <EcoEmptyCloud />
-                    <Text style={{ marginTop: getResponsiveHeight(20), ...styles.subheaderText, color: '#ededed' }}>
-                      Select to upload a photo
-                    </Text>
-                  </View>
+                  <>
+                    {date2 && date2.length > 0 &&
+                      <View
+                        style={{
+                          ...styles.emptyPic,
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          width: getResponsiveWidth(358),
+                        }}
+                      >
+                        <EcoEmptyCloud />
+                        <Text style={{ marginTop: getResponsiveHeight(20), ...styles.subheaderText, color: '#ededed' }}>
+                          Select to upload a photo
+                        </Text>
+                      </View>
+                    }
+                    {!date2 && !date2.length > 0 &&
+                      <View
+                        style={{
+                          ...styles.emptyPic,
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          width: getResponsiveWidth(358),
+                        }}
+                      >
+                        <EcoSnapEmptyPic />
+                      </View>
+                    }
+                  </>
                 }
               </TouchableOpacity>
               {newImage2 && newImage2 !== undefined &&
@@ -249,19 +265,22 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                   <Text style={{ justifyContent: 'flex-end', ...styles.replaceText, marginTop: getResponsiveHeight(12) }}>Replace</Text>
                 </TouchableOpacity>
               }
-              <View style={{ marginTop: getResponsiveHeight(28) }}>
-                <Text style={{ ...styles.captionHeader, marginBottom: getResponsiveHeight(8) }}>CAPTION</Text>
-                <TextInput
-                  placeholder='Add caption (optional)'
-                  multiline={true}
-                  value={newCaption2}
-                  editable={date2 !== null && date2.length > 0 ? true : false}
-                  onChangeText={setNewCaption2}
-                  style={{ ...styles.captionBox, ...styles.inputText }}
-                  placeholderTextColor={styles.captionPlaceHolderText.color}
-                  placeholderStyle={styles.captionPlaceHolderText.fontFamily}
-                />
-              </View>
+              
+              {date2 && date2.length > 0 &&
+                <View style={{ marginTop: getResponsiveHeight(28) }}>
+                  <Text style={{ ...styles.captionHeader, marginBottom: getResponsiveHeight(8) }}>CAPTION</Text>
+                  <TextInput
+                    placeholder='Add caption (optional)'
+                    multiline={true}
+                    value={newCaption2}
+                    editable={date2 !== null && date2.length > 0 ? true : false}
+                    onChangeText={setNewCaption2}
+                    style={{ ...styles.captionBox, ...styles.inputText }}
+                    placeholderTextColor={styles.captionPlaceHolderText.color}
+                    placeholderStyle={styles.captionPlaceHolderText.fontFamily}
+                  />
+                </View>
+              }
               <View style={{ height: getResponsiveHeight(200) }}></View>
             </Pressable>
           </ScrollView>

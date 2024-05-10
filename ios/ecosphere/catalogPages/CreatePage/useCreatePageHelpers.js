@@ -423,7 +423,6 @@ const useCreatePageHelpers = () => {
   const handleCreateAsset = async () => {
     switch (showAddAssetState) {
       case 'ecoscan':
-        setSelectedApp('ecoscan');
         try {
           await handleCreateAA(
             name,
@@ -444,7 +443,6 @@ const useCreatePageHelpers = () => {
 
         break;
       case 'ecosnap':
-        setSelectedApp('ecosnap');
         try {
           if (!isConnected) {
             setPopupMsgState({ message: 'Changes saved locally', success: true });
@@ -493,7 +491,6 @@ const useCreatePageHelpers = () => {
         }
         break;
       case 'ecodocs':
-        setSelectedApp('ecodocs');
         try {
           await handleCreateDoc(name, selectedProjectID, closePage, getProjectDocs, setSelectedApp);
           setPopupMsgState({ message: `${name} has been created.`, success: true });
