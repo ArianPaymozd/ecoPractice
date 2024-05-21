@@ -1,3 +1,4 @@
+import { Image as Compressor } from 'react-native-compressor';
 import { Image, Text, TouchableOpacity, View, StyleSheet, Pressable, FlatList, Platform } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import * as Print from 'expo-print';
@@ -23,6 +24,7 @@ import Pdf from 'react-native-pdf';
 import { LinearGradient } from 'expo-linear-gradient';
 import ImageLoader from '../../universalComponents/ImageLoader';
 import SlideUp from '../../universalComponents/SlideUp';
+
 
 const useExportHelpers = () => {
 
@@ -595,6 +597,19 @@ const useExportHelpers = () => {
         for (const image of curImages) {
           const maxYear = parseInt(image.date.replace(/-/g, '').substr(0, 4));
           if (maxYear > lastDate) lastDate = maxYear;
+
+          try {
+            await Image.getSize(image.image, async (width, height) => {
+              const result = await Compressor.compress(image.image, {
+                compressionMethod: 'manual',
+                quality: 0.3,
+              });
+              image.image = result;
+            });
+          } catch (err) {
+            console.log(err)
+          }
+
         }
         const stationNumber = stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber;
         const continuationMax = Math.ceil(curImages.length / 5);

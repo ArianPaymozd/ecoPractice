@@ -288,7 +288,6 @@ const Export = () => {
                   </Text>
                 </View>
               }
-              <Canvas ref={canvasRef} />
             </View>
           }
           {showFilter && <Filter useExportHelpers={helpers} />}
@@ -355,6 +354,8 @@ const Export = () => {
             <Marker coordinate={curMapCoord  ? { latitude: curMapCoord[0], longitude: curMapCoord[1] } : { latitude: 0, longitude: 0 }} />
           </MapView>
         </View>
+      
+        <Canvas ref={(ref) => {canvasRef.current = ref}} />
     </View>
   );
 };
