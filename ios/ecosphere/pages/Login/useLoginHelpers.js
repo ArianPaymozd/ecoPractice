@@ -21,7 +21,9 @@ const useLoginHelpers = () => {
   const { 
     setPageState, 
     setHasRequest, 
-    setAccountDisabled 
+    setAccountDisabled,
+    permissions,
+    setPermissions,
   } = useGlobalState();
   const {
     setOrgCode,
@@ -138,6 +140,16 @@ const useLoginHelpers = () => {
           setHasRequest,
           true
         );
+        const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-user`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ userEmail: userEmail }),
+        });
+        const permissions = await permissionsData.json();
+        setPermissions(permissions);
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
         setAuthState(authData.auth);
         Linking.getInitialURL().then((url) => {

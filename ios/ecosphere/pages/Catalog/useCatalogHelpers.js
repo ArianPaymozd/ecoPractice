@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useGlobalState } from '../../Context';
-import { checkOrg, getProjects } from '../../helpers/fetchHelpers';
+import { checkOrg, getPermissions, getProjects } from '../../helpers/fetchHelpers';
 import { useUniversalState } from '../../../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -11,7 +11,8 @@ const useCatalogHelpers = () => {
   const { 
     getProjectStations, 
     getOrgFolders, 
-    setHasRequest 
+    setHasRequest,
+    setPermissions,
   } = useGlobalState();
 
   const { 
@@ -72,6 +73,8 @@ const useCatalogHelpers = () => {
     if (isConnected) {
       await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
       const projectsArr = await getProjects(orgCode);
+      const permissions = await getPermissions(userEmail);
+      setPermissions(permissions);
       setProjects(projectsArr[0].projObj);
       setFiltered(projectsArr[0].projObj);
     } else {
@@ -87,9 +90,6 @@ const useCatalogHelpers = () => {
       
   // HANDLERS
   const handleRefresh = async () => {
-    if (isConnected) {
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
-    }
     await fillProjects();
     if (projectID && projectID.length) {
       await getProjectStations(projectID);

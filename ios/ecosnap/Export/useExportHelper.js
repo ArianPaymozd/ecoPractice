@@ -1,4 +1,4 @@
-import { Image as Compressor } from 'react-native-compressor';
+
 import { Image, Text, TouchableOpacity, View, StyleSheet, Pressable, FlatList, Platform } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import * as Print from 'expo-print';

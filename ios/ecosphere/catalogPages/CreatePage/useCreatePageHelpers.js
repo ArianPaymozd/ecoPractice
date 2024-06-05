@@ -364,9 +364,6 @@ const useCreatePageHelpers = () => {
           orgCode: orgCode,
           projectClient: newClient,
           projectNumber: newNumber,
-          users: orgs
-            .find((org) => org.orgCode === orgCode)
-            .userList.map((user) => ({ email: user.email, create: true, edit: true, merge: false })),
         };
         const action = {
           action: 'create-project',

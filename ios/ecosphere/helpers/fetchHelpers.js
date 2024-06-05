@@ -226,8 +226,22 @@ export const getProjects = async (orgCode) => {
   });
 
   const project = await projectData.json();
+  
   return project;
 };
+
+export const getPermissions = async (userEmail) => {
+  const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-user`, {
+    method: 'POST',
+    headers: {
+      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ userEmail: userEmail }),
+  });
+  const permissions = await permissionsData.json();
+  return permissions
+}
 
 export const getAAs = async (projectID) => {
   const aaData = await fetch(`${REACT_APP_ECOSCAN_SERVER}/api/projects`, {

@@ -37,6 +37,7 @@ const useAlertHelpers = () => {
   const [withdrawing, setWithdrawing] = useState(false);
   const [denying, setDenying] = useState(false);
   const [requestState, setRequestState] = useState('incoming');
+  const [requests, setRequests] = useState([]);
       
   
       
@@ -74,33 +75,34 @@ const useAlertHelpers = () => {
       
       
   // FUNCTIONS
-  const returnIncomingRequests = () => {
-    let requests = [];
+  const returnIncomingRequests = async () => {
+    let requestsArr = []
     for (const org of orgs) {
-      if (
-        org.mergeRequests &&
-        org.mergeRequests.length &&
-        org.userList.find((i) => i.email === userEmail) &&
-        org.userList.find((i) => i.email === userEmail).role < 2
-      ) {
-        requests = [...requests, ...org.mergeRequests];
-      }
+      const requestsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/merge/org-requests`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ orgCode: orgCode }),
+      });
+      const requests = await requestsData.json();
+      requestsArr = [...requestsArr, ...requests];
     }
-    return requests
+    setRequests(requestsArr);
   };
 
-  const returnPendingRequests = () => {
-    let requests = [];
-    for (const org of orgs) {
-      if (org.mergeRequests && org.mergeRequests.length) {
-        for (const request of org.mergeRequests) {
-          if (request.user.email === userEmail) {
-            requests.push(request);
-          }
-        }
-      }
-    }
-    return requests
+  const returnPendingRequests = async () => {
+    const requestsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/merge/user-requests`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ userEmail: userEmail }),
+    });
+    const requests = await requestsData.json();
+    setRequests(requests);
   };
         
       
@@ -110,45 +112,21 @@ const useAlertHelpers = () => {
   // HANDLERS
   const handleClearAll = async () => {
     try {
-      if (requestState === 'incoming') {
-        for (const org of orgs) {
-          if (
-            org.mergeRequests &&
-            org.mergeRequests.length &&
-            org.userList.find((i) => i.email === userEmail).role < 2
-          ) {
-            for (const request of org.mergeRequests) {
-              await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
-                method: 'POST',
-                headers: {
-                  Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(request),
-              });
-            }
-          }
-        }
-      } else {
-        for (const org of orgs) {
-          if (org.mergeRequests && org.mergeRequests.length) {
-            for (const request of org.mergeRequests) {
-              if (request.user.email === userEmail) {
-                await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
-                  method: 'POST',
-                  headers: {
-                    Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-                    'Content-Type': 'application/json',
-                  },
-                  body: JSON.stringify(request),
-                });
-              }
-            }
-          }
-        }
+      for (const request of requests) {
+        await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/merge/remove-request`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(request),
+        });
       }
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
-
+      if (requestState === 'incoming') {
+        await returnIncomingRequests();
+      } else {
+        await returnPendingRequests();
+      }
       setClearing(false);
       setShowMainNav(true);
       setPopupMsgState({ message: `All requests cleared`, success: true });
@@ -191,7 +169,7 @@ const useAlertHelpers = () => {
           }),
         });
       }
-      await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
+      await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/merge/remove-request`, {
         method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -199,7 +177,11 @@ const useAlertHelpers = () => {
         },
         body: JSON.stringify(selectedRequest),
       });
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+      if (requestState === 'incoming') {
+        await returnIncomingRequests();
+      } else {
+        await returnPendingRequests();
+      }
 
       setShowPreview(false);
       setShowMainNav(true);
@@ -214,7 +196,7 @@ const useAlertHelpers = () => {
 
   const handleDenyRequest = async () => {
     try {
-      await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
+      await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/merge/remove-request`, {
         method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -222,7 +204,11 @@ const useAlertHelpers = () => {
         },
         body: JSON.stringify(selectedRequest),
       });
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+      if (requestState === 'incoming') {
+        await returnIncomingRequests();
+      } else {
+        await returnPendingRequests();
+      }
 
       setDenying(false);
       setShowPreview(false);
@@ -238,7 +224,7 @@ const useAlertHelpers = () => {
 
   const handleWithdrawRequest = async () => {
     try {
-      await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/remove-request`, {
+      await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/merge/remove-request`, {
         method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -246,7 +232,11 @@ const useAlertHelpers = () => {
         },
         body: JSON.stringify(selectedRequest),
       });
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+      if (requestState === 'incoming') {
+        await returnIncomingRequests();
+      } else {
+        await returnPendingRequests();
+      }
 
       setWithdrawing(false);
       setShowMainNav(true);
