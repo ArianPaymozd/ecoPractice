@@ -11,7 +11,7 @@ const IncomingRequests = ({useAlertHelpers}) => {
 
 
   const {
-    returnIncomingRequests,
+    requests, setRequests,
 
 
 
@@ -23,7 +23,7 @@ const IncomingRequests = ({useAlertHelpers}) => {
 
   return (
     <>
-      {returnIncomingRequests().map((request) => {
+      {requests.map((request) => {
         return (
           <TouchableOpacity
             onPress={() => handleSelectRequest(request)}

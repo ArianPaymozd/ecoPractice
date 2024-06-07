@@ -5,6 +5,7 @@ import { checkOrg, checkToken } from '../../helpers/fetchHelpers';
 import { useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useUniversalState } from '../../../Context';
+import useInfoHelpers from '../../../useFetchHelpers';
 
 
 const useLoadingScreenHelpers = () => {
@@ -12,7 +13,8 @@ const useLoadingScreenHelpers = () => {
   // CONTEXT VALUES
   const { 
     setPageState, 
-    setHasRequest 
+    setHasRequest,
+    setPermissions
   } = useGlobalState();
   const {
     orgCode,
@@ -31,6 +33,12 @@ const useLoadingScreenHelpers = () => {
     isConnected,
     orgs,
   } = useUniversalState();
+
+  const {
+    fillOrgInfo,
+    fillPermissionInfo,
+    fillRoleInfo,
+  } = useInfoHelpers()
       
       
       
@@ -111,15 +119,9 @@ const useLoadingScreenHelpers = () => {
         setUserEmail(matchToken.userEmail);
         setFirstName(matchToken.user.firstName);
         setLastName(matchToken.user.lastName);
-        const { hasOrg, hasRequest, orgs } = await checkOrg(
-          setLogo,
-          matchToken.userEmail.toLowerCase(),
-          setOrgCode,
-          setOrgs,
-          setHasRequest,
-          true,
-          orgCode.length ? orgCode : null
-        );
+        await fillOrgInfo();
+        await fillPermissionInfo();
+        await fillRoleInfo();
         setAuthState(true);
         Linking.getInitialURL().then((url) => {
           if (url) handleDeepLink({ url }, orgs);

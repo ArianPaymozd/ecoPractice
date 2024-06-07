@@ -48,6 +48,7 @@ const Kicking = ({ useOrgModalHelpers }) => {
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
+    org
   } = useUniversalState();
 
 
@@ -123,9 +124,9 @@ const Kicking = ({ useOrgModalHelpers }) => {
           <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
             Are you sure you want to kick{' '}
             <Text style={{ fontFamily: 'Poppins-SemiBold' }}>{selectedMember.name}</Text> from{' '}
-            <Text style={{ fontFamily: 'Poppins-SemiBold' }}>{getOrgAtribute('orgName')}</Text>? Doing so will
+            <Text style={{ fontFamily: 'Poppins-SemiBold' }}>{org.orgName}</Text>? Doing so will
             remove them the organization and deny them access to projects and assets within{' '}
-            <Text style={{ fontFamily: 'Poppins-SemiBold' }}>{getOrgAtribute('orgName')}</Text>.
+            <Text style={{ fontFamily: 'Poppins-SemiBold' }}>{org.orgName}</Text>.
           </Text>
         </View>
         <View

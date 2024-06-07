@@ -24,7 +24,6 @@ export function ContextProvider({ children }) {
     projects,
     updateStations,
   } = useUniversalState();
-  const [permissions, setPermissions] = useState({});
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -145,8 +144,6 @@ export function ContextProvider({ children }) {
         assigned,
         showLicensePage,
         showStripe,
-        permissions,
-        setPermissions,
         setShowStripe,
         setShowLicensePage,
         setAssigned,

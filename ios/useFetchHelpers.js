@@ -1,0 +1,97 @@
+// CREATE
+
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import Config from './Config';
+import { useUniversalState } from './Context';
+const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
+
+const useInfoHelpers = () => {
+  const {
+    setLogo,
+    userEmail,
+    setOrgCode,
+    setOrgs,
+    setPermissions,
+    setRoles,
+    roles,
+    permissions,
+    orgCode,
+    setOrg,
+    projectID
+  } = useUniversalState();
+
+
+  const fillOrgInfo = async () => {
+    const orgData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/org`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ userEmail: userEmail }),
+    });
+    const { orgs, lastOrg } = await orgData.json();
+    setOrgs(orgs);
+    if (orgs.length === 0) {
+      return
+    } else {
+      const curOrg =
+        lastOrg && orgs.filter((org) => org.orgCode === lastOrg).length ?
+          orgs.filter((org) => org.orgCode === lastOrg)[0]
+        : orgs[0];
+      setOrgCode(curOrg.orgCode);
+      setOrg(curOrg);
+      if (curOrg.logo) setLogo(curOrg.logo);
+      if (curOrg.customerID) await AsyncStorage.setItem('customerID', JSON.stringify(curOrg.customerID));
+    }
+  };
+
+  const fillPermissionInfo = async () => {
+    const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-users`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ userEmail: userEmail }),
+    });
+    const permissions = await permissionsData.json();
+    setPermissions(permissions);
+  }
+
+  const fillRoleInfo = async (code = orgCode) => {
+    const rolesData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/roles/get`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ orgCode: code }),
+    });
+    const roles = await rolesData.json();
+    setUserRole(roles.find((role) => role.userEmail === userEmail))
+    setRoles(roles);
+  }
+
+  const getRoleAttribute = async (email, attribute) => {
+    return roles.find((role) => role.email === email)[attribute];
+  }
+
+  const getPermissionAttribute = async (email, attribute) => {
+    return permissions.find((permission) => permission.email === email)[attribute];
+  }
+
+  return {
+    fillOrgInfo,
+    fillPermissionInfo,
+    fillRoleInfo,
+    getRoleAttribute,
+    getPermissionAttribute
+  };
+}
+
+export default useInfoHelpers
+
+
+
+

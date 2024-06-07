@@ -30,6 +30,7 @@ import EcoBlueCheck from '../../../../../assets/EcoBlueCheck.svg';
 import Config from '../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../universalComponents/SlideUp';
+import useInfoHelpers from '../../../../../useFetchHelpers';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
@@ -55,7 +56,13 @@ const useOrgModalHelpers = (toggler) => {
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
+    roles
   } = useUniversalState();
+
+  const {
+    fillOrgInfo,
+    fillRoleInfo,
+  } = useInfoHelpers();
       
       
       
@@ -73,7 +80,6 @@ const useOrgModalHelpers = (toggler) => {
   const [orgInviteErrMsg, setOrgInviteErrMsg] = useState('');
   const [searchFocusState, setSearchFocusState] = useState(false);
   const [filteredUsers, setFilteredUsers] = useState([]);
-  const [users, setUsers] = useState([]);
   const [selectedMember, setSelectedMember] = useState(null);
   const [userSearch, setUserSearch] = useState('');
       
@@ -90,7 +96,7 @@ const useOrgModalHelpers = (toggler) => {
     keys: ['email', 'name'],
   };
 
-  const fuseProject = new Fuse(users, fuseOptions);
+  const fuseProject = new Fuse(roles, fuseOptions);
 
   const popupButtonDimentions = {
     width: getResponsiveWidth(155),
@@ -123,21 +129,15 @@ const useOrgModalHelpers = (toggler) => {
       
       
   // FUNCTIONS
-  const getOrgAtribute = (atribute) => {
-    const org = orgs.filter((org) => org.orgCode === orgCode)[0];
-    return org ? org[atribute] : '';
-  };
 
   const setMemberNames = async () => {
-    const userList = getOrgAtribute('userList');
-    setUsers(userList);
-    fuseProject.setCollection(userList);
-    setFilteredUsers(userList);
+    fuseProject.setCollection(roles);
+    setFilteredUsers(roles);
   };
 
   const updateSelectedMember = () => {
     if (selectedMember) {
-      const user = getOrgAtribute('userList').find((user) => user.email === selectedMember.email);
+      const user = roles.find((user) => user.email === selectedMember.email);
       setSelectedMember(user);
     } else {
       setSelectedMember(null);
@@ -151,7 +151,7 @@ const useOrgModalHelpers = (toggler) => {
   // HANDLERS
   const handleUserSearch = (name) => {
     if (name.length === 0) {
-      setFilteredUsers(users);
+      setFilteredUsers(roles);
       setUserSearch(name);
       return;
     }
@@ -209,7 +209,8 @@ const useOrgModalHelpers = (toggler) => {
       setPopupMsgState({ message: `Success: Organization left`, success: true });
       setClearPopupState(true);
     }
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+    await fillOrgInfo();
+    await fillRoleInfo();
     toggler(false);
     setShowMainNav(true);
     setLeaving(false);
@@ -233,7 +234,8 @@ const useOrgModalHelpers = (toggler) => {
     }
     setKicking(false);
     setShowMemberControl(false);
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+    await fillOrgInfo();
+    await fillRoleInfo();
   };
 
   const handleTransfer = async () => {
@@ -265,7 +267,8 @@ const useOrgModalHelpers = (toggler) => {
         role: role,
       }),
     });
-    await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+    await fillOrgInfo();
+    await fillRoleInfo();
   };
 
   const handleSetRecipient = (user) => {
@@ -591,7 +594,6 @@ const useOrgModalHelpers = (toggler) => {
     orgInviteErrMsg, setOrgInviteErrMsg,
     searchFocusState, setSearchFocusState,
     filteredUsers, setFilteredUsers,
-    users, setUsers,
     selectedMember, setSelectedMember,
     userSearch, setUserSearch,
 
@@ -606,7 +608,6 @@ const useOrgModalHelpers = (toggler) => {
 
 
 
-    getOrgAtribute,
     setMemberNames,
     updateSelectedMember,
 

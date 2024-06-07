@@ -17,6 +17,7 @@ const PendingRequests = ({useAlertHelpers}) => {
   const {
     setSelectedRequest,
     setWithdrawing,
+    requests,
 
 
 
@@ -27,7 +28,7 @@ const PendingRequests = ({useAlertHelpers}) => {
 
   return (
     <>
-      {returnPendingRequests().map((request) => {
+      {requests.map((request) => {
         return (
           <View
             style={{

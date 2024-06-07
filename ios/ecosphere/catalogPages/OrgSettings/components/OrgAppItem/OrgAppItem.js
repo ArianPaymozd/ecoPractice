@@ -10,16 +10,13 @@ const OrgAppItem = ({ appColor, appName, quantity, locked = false, onPress, next
   const { 
     getResponsiveHeight, 
     getResponsiveWidth,
-    userEmail, 
-    deviceWidth, 
-    orgs, 
-    orgCode 
+    roles,
+    userRole
   } = useUniversalState();
 
   const helpers = useOrgAppItemHelpers(appName);
   const {
     timeConverter,
-    getOrgAtribute,
     renderPrice,
 
 
@@ -31,7 +28,7 @@ const OrgAppItem = ({ appColor, appName, quantity, locked = false, onPress, next
 
   return (
     <>
-      {getOrgAtribute('userList').length && getOrgAtribute('userList').find((i) => i.email === userEmail).role < 2 ?
+      {roles.length && userRole.role < 2 ?
         !locked ?
           <View>
             <TouchableOpacity onPress={() => onPress()}>

@@ -50,6 +50,8 @@ const Licenses = ({useOrgSettingshelpers}) => {
     firstName,
     lastName,
     projects,
+    org,
+    userRole
   } = useUniversalState();
 
   const {
@@ -59,7 +61,6 @@ const Licenses = ({useOrgSettingshelpers}) => {
     cancelingSub, setCancelingSub,
     canceledSub, setCanceledSub,
     newOrgName, setNewOrgName,
-    org, setOrg,
     filteredUsers, setFilteredUsers,
     userList, setUserList,
     assignedUsers, setAssignedUsers,
@@ -211,13 +212,13 @@ const Licenses = ({useOrgSettingshelpers}) => {
     >
       <View style={{ flexDirection: 'row' }}>
         <Text style={{ ...styles.quantityText }}>Quantity: </Text>
-        <Text style={{ ...styles.quantityNumberText }}>{org.licenses.total[selectedApp]}</Text>
+        <Text style={{ ...styles.quantityNumberText }}>{org[`licenses_total_${selectedApp}`]}</Text>
       </View>
       <View style={{ flexDirection: 'row' }}>
         <Text style={{ ...styles.quantityText }}>Remaining: </Text>
         {assignedUsers && (
           <Text style={{ ...styles.quantityNumberText }}>
-            {org.licenses.total[selectedApp] - Object.keys(assignedUsers).length}
+            {org[`licenses_available_${selectedApp}`]}
           </Text>
         )}
       </View>
@@ -254,7 +255,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
                 <Text numberOfLines={1} style={{ ...styles.userNameText, maxWidth: getResponsiveWidth(279) }}>
                   {user.name}
                 </Text>
-                {assignedUsers && selectedApp.length && assignedUsers[user.email] &&
+                {assignedUsers && selectedApp.length && userRole[`assigned_${selectedApp}`] &&
                   <View
                     style={{
                       borderWidth: 1.75,
@@ -269,7 +270,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
                     <EcoBlueCheck width={getResponsiveWidth(14)} />
                   </View>
                 }
-                {!assignedUsers || selectedApp.length === 0 || !assignedUsers[user.email] && 
+                {!assignedUsers || selectedApp.length === 0 || !userRole[`assigned_${selectedApp}`] && 
                   <View
                     style={{
                       borderWidth: 1.75,

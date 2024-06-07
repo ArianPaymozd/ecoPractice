@@ -26,6 +26,12 @@ const useCatalogHelpers = () => {
     isConnected, 
     projectID 
   } = useUniversalState();
+
+  const {
+    fillOrgInfo,
+    fillPermissionInfo,
+    fillRoleInfo,
+  } = useInfoHelpers()
       
       
       
@@ -62,7 +68,6 @@ const useCatalogHelpers = () => {
   
   useEffect(() => {
     fillProjects();
-    getOrgFolders(orgCode);
   }, [orgCode]);
       
       
@@ -71,10 +76,11 @@ const useCatalogHelpers = () => {
   // FUNCTIONS
   const fillProjects = async () => {
     if (isConnected) {
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+      await getOrgFolders(orgCode);
       const projectsArr = await getProjects(orgCode);
-      const permissions = await getPermissions(userEmail);
-      setPermissions(permissions);
+      await fillOrgInfo();
+      await fillRoleInfo();
+      await fillPermissionInfo();
       setProjects(projectsArr[0].projObj);
       setFiltered(projectsArr[0].projObj);
     } else {

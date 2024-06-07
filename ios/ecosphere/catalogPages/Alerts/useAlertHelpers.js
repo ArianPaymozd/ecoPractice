@@ -1,5 +1,5 @@
 import { useUniversalState } from '../../../Context';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useGlobalState } from '../../Context';
 import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -70,6 +70,13 @@ const useAlertHelpers = () => {
       
       
   // useEffects
+  useEffect(() => {
+    if (requestState === 'incoming') {
+      returnIncomingRequests();
+    } else {
+      returnPendingRequests();
+    }
+  }, [requestState]);
       
       
       
@@ -328,6 +335,7 @@ const useAlertHelpers = () => {
       withdrawing, setWithdrawing,
       denying, setDenying,
       requestState, setRequestState,
+      requests, setRequests,
 
 
 

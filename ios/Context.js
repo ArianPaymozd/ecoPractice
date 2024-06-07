@@ -14,6 +14,11 @@ export function useUniversalState() {
 }
 
 export function ContextProvider({ children }) {
+  const [org, setOrg] = useState({});
+  const [userRole, setUserRole] = useState({});
+  const [roles, setRoles] = useState([]);
+  const [permissions, setPermissions] = useState({});
+  const [userPermission, setUserPermission] = useState({});
   const [appState, setAppState] = useState(0);
   const [userEmail, setUserEmail] = useState('');
   const userEmailRef = useRef(null);
@@ -397,6 +402,16 @@ export function ContextProvider({ children }) {
         showOfflineMessage,
         refreshGestureRef,
         navBarHeight,
+        permissions,
+        roles,
+        org,
+        userRole,
+        userPermission,
+        setUserPermission,
+        setUserRole,
+        setOrg,
+        setRoles,
+        setPermissions,
         setNavBarHeight,
         setOfflinePopupClosed,
         setShowOfflineMessage,

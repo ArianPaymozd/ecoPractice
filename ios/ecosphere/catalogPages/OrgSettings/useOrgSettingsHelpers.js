@@ -30,6 +30,7 @@ import EcoClearAll from '../../../assets/EcoClearAll.svg';
 import OrgModal from './popups/OrgModal/OrgModal';
 import EcoMore from '../../assets/icons/EcoMore.svg';
 import EcoBluePlus from '../../assets/icons/EcoBluePlus.svg';
+import useInfoHelpers from '../../../useFetchHelpers';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 const useOrgSettingshelpers = () => {
@@ -61,7 +62,14 @@ const useOrgSettingshelpers = () => {
     firstName,
     lastName,
     projects,
+    roles,
+    org
   } = useUniversalState();
+
+  const {
+    fillOrgInfo,
+    fillRoleInfo,
+  } = useInfoHelpers();
       
       
       
@@ -73,9 +81,7 @@ const useOrgSettingshelpers = () => {
   const [cancelingSub, setCancelingSub] = useState(false);
   const [canceledSub, setCanceledSub] = useState(false);
   const [newOrgName, setNewOrgName] = useState('');
-  const [org, setOrg] = useState(orgs.filter((org) => org.orgCode === orgCode)[0]);
   const [filteredUsers, setFilteredUsers] = useState([]);
-  const [userList, setUserList] = useState([]);
   const [assignedUsers, setAssignedUsers] = useState(null);
   const [searchFocusState, setSearchFocusState] = useState(false);
   const [userSearch, setUserSearch] = useState('');
@@ -135,11 +141,11 @@ const useOrgSettingshelpers = () => {
 
   useEffect(() => {
     if (selectedApp.length) {
-      setAssignedUsers(org.assignedUsers[selectedApp]);
+      setAssignedUsers(roles.filter((role) => role[`assigned_${selectedApp}`] === true));
     } else {
       setAssignedUsers(null);
     }
-  }, [selectedApp, JSON.stringify(org.assignedUsers)]);
+  }, [selectedApp, JSON.stringify(roles.filter((role) => role[`assigned_${selectedApp}`] === true))]);
       
       
       
@@ -159,14 +165,9 @@ const useOrgSettingshelpers = () => {
     return time;
   }
   const setOrgInfo = async () => {
-    const org =
-      orgs.filter((org) => org.orgCode === orgCode).length ? orgs.filter((org) => org.orgCode === orgCode)[0] : orgs[0];
-
-    setAssignedUsers(org.assignedUsers[selectedApp]);
-    setUserList(org.userList);
-    setFilteredUsers(org.userList);
-    fuseProject.setCollection(org.userList);
-    setOrg(org);
+    setAssignedUsers(roles.filter((role) => role[`assigned_${selectedApp}`] === true));
+    setFilteredUsers(roles);
+    fuseProject.setCollection(roles);
     getOrgFolders(orgCode);
     if (org.transferRequests.length) {
       setHasRequest(true);
@@ -209,7 +210,7 @@ const useOrgSettingshelpers = () => {
 
   const handleUserSearch = (name) => {
     if (name.length === 0) {
-      setFilteredUsers(userList);
+      setFilteredUsers(roles);
       setUserSearch(name);
       return;
     }
@@ -226,7 +227,8 @@ const useOrgSettingshelpers = () => {
   const handleOrgSwitch = async (orgCode) => {
     try {
       await updateLastOrg(userEmail, orgCode);
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+      await fillOrgInfo();
+      await fillRoleInfo(orgCode);
       setPopupMsgState({ message: `Switch to ${orgs.find((i) => i.orgCode === orgCode).orgName}`, success: true });
       setClearPopupState(true);
     } catch (error) {
@@ -238,31 +240,9 @@ const useOrgSettingshelpers = () => {
 
 
   const handleCheckUser = async (user) => {
-    if (assignedUsers[user.email] === true) {
+    if (assignedUsers.some((role) => role.email === user.email)) {
       const newAssigned = assignedUsers;
       delete newAssigned[user.email];
-      const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
-      const distributeData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
-        method: 'POST',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          customerID: customerID,
-          assignedUsers: { ...newAssigned },
-          app: selectedApp,
-        }),
-      });
-      if (distributeData.ok) {
-        await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
-      } else {
-        setPopupMsgState({ message: `An error occured, Please try again`, success: false });
-        setClearPopupState(true);
-      }
-    } else {
-      const newAssigned = assignedUsers;
-      newAssigned[user.email] = true;
       const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
       const distributeData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
         method: 'POST',
@@ -277,7 +257,31 @@ const useOrgSettingshelpers = () => {
         }),
       });
       if (distributeData.ok) {
-        await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+        await fillOrgInfo();
+        await fillRoleInfo();
+      } else {
+        setPopupMsgState({ message: `An error occured, Please try again`, success: false });
+        setClearPopupState(true);
+      }
+    } else {
+      const newAssigned = assignedUsers;
+      newAssigned.some((role) => role.email === user.email);
+      const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
+      const distributeData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          customerID: customerID,
+          assignedUsers: newAssigned,
+          app: selectedApp,
+        }),
+      });
+      if (distributeData.ok) {
+        await fillOrgInfo();
+        await fillRoleInfo();
       } else {
         setPopupMsgState({ message: `An error occured, Please try again`, success: false });
         setClearPopupState(true);
@@ -291,10 +295,7 @@ const useOrgSettingshelpers = () => {
       orgCode: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
       orgName: newOrgName,
       owner: userEmail,
-      userList: [{ email: userEmail, name: `${firstName} ${lastName}` }],
-      projectList: [],
       logo: '',
-      transferRequests: [],
     };
     const response = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/create`, {
       method: 'POST',
@@ -310,7 +311,8 @@ const useOrgSettingshelpers = () => {
       setShowNewOrg(false);
       setNewOrgName('');
       setShowMainNav(true);
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, newOrgObj.orgCode);
+      await fillOrgInfo();
+      await fillRoleInfo();
       setOrgCode(newOrgObj.orgCode);
     } else {
       setPopupMsgState({ message: `An error occured, Please try again`, success: false });

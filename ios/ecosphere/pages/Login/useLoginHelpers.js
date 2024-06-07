@@ -11,6 +11,7 @@ import { loginUser } from '../../helpers/loginHelpers';
 
 
 import Config from '../../../Config';
+import useInfoHelpers from '../../../useFetchHelpers';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -44,6 +45,12 @@ const useLoginHelpers = () => {
     getResponsiveHeight,
     getResponsiveWidth
   } = useUniversalState();
+
+  const {
+    fillOrgInfo,
+    fillPermissionInfo,
+    fillRoleInfo,
+  } = useInfoHelpers()
       
       
       
@@ -132,24 +139,9 @@ const useLoginHelpers = () => {
           setShowJoinOrg(true);
         }
 
-        const { hasOrg, hasRequest, orgs } = await checkOrg(
-          setLogo,
-          authData.user.userEmail,
-          setOrgCode,
-          setOrgs,
-          setHasRequest,
-          true
-        );
-        const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-user`, {
-          method: 'POST',
-          headers: {
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ userEmail: userEmail }),
-        });
-        const permissions = await permissionsData.json();
-        setPermissions(permissions);
+        await fillOrgInfo();
+        await fillPermissionInfo();
+        await fillRoleInfo();
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
         setAuthState(authData.auth);
         Linking.getInitialURL().then((url) => {

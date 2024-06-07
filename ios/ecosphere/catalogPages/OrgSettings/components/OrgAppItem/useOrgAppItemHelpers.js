@@ -13,7 +13,8 @@ const useOrgAppItemHelpers = (appName) => {
     userEmail, 
     deviceWidth, 
     orgs, 
-    orgCode 
+    orgCode,
+    org
   } = useUniversalState();
       
       
@@ -56,14 +57,9 @@ const useOrgAppItemHelpers = (appName) => {
     return time;
   }
 
-  const getOrgAtribute = (atribute) => {
-    const org = orgs.filter((org) => org.orgCode === orgCode)[0];
-    return org ? org[atribute] : '';
-  };
-
   const renderPrice = () => {
     let price = 0;
-    const total = orgs.filter((org) => org.orgCode === orgCode)[0].licenses.total[appName];
+    const total = org[`licenses_total_${appName}`];
     switch (appName) {
       case 'ecoScan':
         for (let i = 1; i <= total; i++) {

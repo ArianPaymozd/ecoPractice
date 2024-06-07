@@ -44,6 +44,8 @@ const Dashboard = ({useOrgSettingshelpers}) => {
     setLogo,
     getResponsiveHeight,
     getResponsiveWidth,
+    org,
+    userRole,
     firstName,
     lastName,
     projects,
@@ -56,7 +58,6 @@ const Dashboard = ({useOrgSettingshelpers}) => {
     cancelingSub, setCancelingSub,
     canceledSub, setCanceledSub,
     newOrgName, setNewOrgName,
-    org, setOrg,
     filteredUsers, setFilteredUsers,
     userList, setUserList,
     assignedUsers, setAssignedUsers,
@@ -135,7 +136,7 @@ const Dashboard = ({useOrgSettingshelpers}) => {
             </TouchableOpacity>
           </View>
 
-          {org.userList.find((i) => i.email === userEmail).role === 0 &&
+          {userRole.role === 0 &&
             <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), justifyContent: 'space-between' }}>
               {org.owner === userEmail && (
                 <View>
@@ -173,22 +174,22 @@ const Dashboard = ({useOrgSettingshelpers}) => {
             style={[
               {
                 ...gridArea(844, 9, [
-                  org.userList.find((i) => i.email === userEmail).role === 0 ? 220 : 100,
+                  userRole.role === 0 ? 220 : 100,
                   0,
-                  org.userList.find((i) => i.email === userEmail).role === 0 ? 391 : 271,
+                  userRole.role === 0 ? 391 : 271,
                   9,
                 ]),
                 flexDirection: 'row',
                 justifyContent: 'space-between',
               },
-              org.userList.find((i) => i.email === userEmail).role > 1 && {
+              userRole.role > 1 && {
                 pointerEvents: 'none',
                 ...gridArea(844, 9, [116, 0, 229, 9]),
               },
             ]}
           >
             <OrgAppItem
-              locked={org.licenses.total.ecoScan === 0}
+              locked={org[`licenses_total_ecoScan`] === 0}
               onPress={() => {
                 setSelectedApp('ecoScan');
                 setShowLicensePage(true);
@@ -196,12 +197,12 @@ const Dashboard = ({useOrgSettingshelpers}) => {
               }}
               app='ecoscan'
               appName='ecoScan'
-              nextPayment={org.licenses.nextPayment.ecoScan}
-              quantity={org.licenses.total.ecoScan}
+              nextPayment={org[`licenses_nextPayment_ecoScan`]}
+              quantity={org[`licenses_total_ecoScan`]}
               appColor='#A9C7E1'
             />
             <OrgAppItem
-              locked={org.licenses.total.ecoSnap === 0}
+              locked={org[`licenses_total_ecoSnap`] === 0}
               onPress={() => {
                 setSelectedApp('ecoSnap');
                 setShowLicensePage(true);
@@ -209,8 +210,8 @@ const Dashboard = ({useOrgSettingshelpers}) => {
               }}
               app='ecosnap'
               appName='ecoSnap'
-              nextPayment={org.licenses.nextPayment.ecoSnap}
-              quantity={org.licenses.total.ecoSnap}
+              nextPayment={org[`licenses_nextPayment_ecoSnap`]}
+              quantity={org[`licenses_total_ecoSnap`]}
               appColor='#BFACE4'
             />
           </View>
@@ -218,22 +219,22 @@ const Dashboard = ({useOrgSettingshelpers}) => {
             style={[
               {
                 ...gridArea(844, 9, [
-                  org.userList.find((i) => i.email === userEmail).role === 0 ? 435 : 312,
+                  userRole.role === 0 ? 435 : 312,
                   0,
-                  org.userList.find((i) => i.email === userEmail).role === 0 ? 586 : 483,
+                  userRole.role === 0 ? 586 : 483,
                   9,
                 ]),
                 flexDirection: 'row',
                 justifyContent: 'space-between',
               },
-              org.userList.find((i) => i.email === userEmail).role > 1 && {
+              userRole.role > 1 && {
                 pointerEvents: 'none',
                 ...gridArea(844, 9, [270, 0, 383, 9]),
               },
             ]}
           >
             <OrgAppItem
-              locked={org.licenses.total.ecoDocs === 0}
+              locked={org[`licenses_total_ecoDocs`] === 0}
               onPress={() => {
                 setSelectedApp('ecoDocs');
                 setShowLicensePage(true);
@@ -241,8 +242,8 @@ const Dashboard = ({useOrgSettingshelpers}) => {
               }}
               app='ecodocs'
               appName='ecoDocs'
-              nextPayment={org.licenses.nextPayment.ecoDocs}
-              quantity={org.licenses.total.ecoDocs}
+              nextPayment={org[`licenses_nextPayment_ecoDocs`]}
+              quantity={org[`licenses_total_ecoDocs`]}
               appColor='#DCC38C'
             />
           </View>
