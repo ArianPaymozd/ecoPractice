@@ -48,6 +48,7 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
     firstName,
     lastName,
     projects,
+    org
   } = useUniversalState();
 
   const {
@@ -57,7 +58,6 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
     cancelingSub, setCancelingSub,
     canceledSub, setCanceledSub,
     newOrgName, setNewOrgName,
-    org, setOrg,
     filteredUsers, setFilteredUsers,
     userList, setUserList,
     assignedUsers, setAssignedUsers,
@@ -162,7 +162,7 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
             <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}>{quantity}</Text>
             <TouchableOpacity
               onPress={() => {
-                if (quantity < orgs.filter((org) => org.orgCode === orgCode)[0].licenses.available[selectedApp])
+                if (quantity < org[`licenses_available_${selectedApp}`])
                   setQuantity((prev) => prev + 1);
               }}
               style={{ height: getResponsiveHeight(24), width: getResponsiveWidth(24), justifyContent: 'center', alignItems: 'flex-end' }}
@@ -175,7 +175,7 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
         <View style={{alignItems: 'center'}}>
           <TouchableOpacity
             onPress={() =>
-              setQuantity(orgs.filter((org) => org.orgCode === orgCode)[0].licenses.available[selectedApp])
+              setQuantity(org[`licenses_available_${selectedApp}`])
             }
           >
             <Text style={{ ...styles.selectAllText, color: '#93ddff' }}>Select All Licenses</Text>
@@ -196,9 +196,6 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
             justifyContent: 'space-between',
           }}
         >
-
-      
-
           <TouchableOpacity 
             onPress={() => {
               setCancelingSub(false), setShowMainNav(true);

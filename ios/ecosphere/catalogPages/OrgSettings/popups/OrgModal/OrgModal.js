@@ -57,6 +57,9 @@ const OrgModal = ({ toggler }) => {
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
+    roles,
+    org,
+    userRole
   } = useUniversalState();
 
   const helpers = useOrgModalHelpers(toggler);
@@ -148,7 +151,7 @@ const OrgModal = ({ toggler }) => {
                       maxWidth: getResponsiveWidth(358),
                     }}
                   >
-                    {getOrgAtribute('orgName')}
+                    {orgCode.orgName}
                   </Text>
                   <Text
                     numberOfLines={1}
@@ -162,11 +165,11 @@ const OrgModal = ({ toggler }) => {
                   >
                     Owner:{' '}
                     <Text style={{ color: '#f1f1f1' }}>
-                      {users.length ? users.filter((user) => user.email === getOrgAtribute('owner'))[0].name : null}
+                      {roles.length ? roles.filter((user) => user.email === org.owner)[0].name : null}
                     </Text>
                   </Text>
                 </View>
-                {getOrgAtribute('userList').find((i) => i.email === userEmail).role < 2 && (
+                {userRole.role < 2 && (
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                     onPress={() => setInviting(true)}
