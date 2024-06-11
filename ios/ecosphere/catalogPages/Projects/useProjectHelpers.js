@@ -56,6 +56,7 @@ const useProjectHelpers = () => {
     getResponsiveHeight,
     userEmail,
     stationData,
+    permissions
   } = useUniversalState();
       
       
@@ -137,7 +138,7 @@ const useProjectHelpers = () => {
     if (asset.archived === true) {
       res = false
     }
-    if (asset.stationData !== undefined && Object.keys(asset.stationData).length === 0 && !projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail).edit) {
+    if (asset.stationData !== undefined && Object.keys(asset.stationData).length === 0 && !permissions[`${projectID}_edit`]) {
       res = false
     }
     return res
@@ -293,7 +294,7 @@ const useProjectHelpers = () => {
       const newList = filtered.filter(
         (project) =>
           (project.archived === undefined || !project.archived) &&
-          project.users.some((user) => user.email === userEmail)
+          permissions[`${project.projectID}_view`] === true
       );
       setSortState(sort);
       switch (sort) {

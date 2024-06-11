@@ -80,7 +80,17 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
+    setOrg,
+    serPermissions,
+    serUserRole,
+    setRoles
   } = useUniversalState();
+
+  const {
+    fillOrgInfo,
+    fillPermissionInfo,
+    fillRoleInfo,
+  } = useInfoHelpers()
       
       
       
@@ -217,6 +227,10 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     setPageState(0);
     setOrgs([]);
     setOrgCode('');
+    setOrg({})
+    serPermissions({})
+    serUserRole({})
+    setRoles([])
   };
 
   const handleDocumentSelection = async () => {
@@ -346,7 +360,9 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
       setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
       setClearPopupState(true);
     }
-    setLogo(link);
+    await fillOrgInfo()
+    await fillPermissionInfo()
+    await fillRoleInfo()
     setNewLogo(null);
     setSelectedSetting('');
   };
@@ -390,6 +406,10 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
 
     const token = await getToken();
     const matchToken = await checkToken(token);
+
+    await fillOrgInfo()
+    await fillPermissionInfo()
+    await fillRoleInfo()
 
     setFirstName(matchToken.user.firstName);
     setLastName(matchToken.user.lastName);
@@ -454,7 +474,9 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
   const handleOrgSwitch = async (orgCode) => {
     try {
       await updateLastOrg(userEmail, orgCode);
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+      await fillOrgInfo()
+      await fillPermissionInfo()
+      await fillRoleInfo()
       setPopupMsgState({ message: `Switch to ${orgs.find((i) => i.orgCode === orgCode).orgName}`, success: true });
       setClearPopupState(true);
     } catch (error) {

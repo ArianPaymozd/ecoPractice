@@ -31,6 +31,7 @@ const useCopyAssetHelpers = (toggler) => {
     setClearPopupState,
     filtered,
     setFiltered,
+    permissions
   } = useUniversalState();
   const { 
     listView, 
@@ -290,7 +291,7 @@ const useCopyAssetHelpers = (toggler) => {
           modalFiltered.filter(
             (project) =>
               (project.archived === undefined || !project.archived) &&
-              project.users.some((user) => user.email === userEmail)
+              permissions[`${project.projectID}_view`]
           )
         : [];
       setProjectSortState(sort);

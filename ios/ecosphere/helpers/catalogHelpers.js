@@ -11,6 +11,8 @@ import {
   getProjects,
 } from './fetchHelpers';
 
+
+
 export const fillProjects = async (
   isConnected,
   setLogo,

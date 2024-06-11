@@ -28,7 +28,8 @@ const UserList = ({ useManageAccessHelpers }) => {
     getResponsiveWidth, 
     setProjects, 
     projects,
-    userEmail
+    userEmail,
+    permissions
   } = useUniversalState();
 
 

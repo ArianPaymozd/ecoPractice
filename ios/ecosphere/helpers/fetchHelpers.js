@@ -69,20 +69,6 @@ export const createProject = async (falsyObject, orgCode) => {
   return projectID;
 };
 
-export const createProjectObject = async (orgCode) => {
-  const projectIDData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/create-project-object`, {
-    method: 'POST',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      orgCode: orgCode,
-    }),
-  });
-  const projectID = await projectIDData.text();
-  return projectID;
-};
 
 export const createAAObject = async (projectID) => {
   await fetch(`${REACT_APP_ECOSCAN_SERVER}/api/create-aa-object`, {

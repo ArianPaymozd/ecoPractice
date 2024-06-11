@@ -8,7 +8,6 @@ import {
   Platform,
   KeyboardAvoidingView,
 } from 'react-native';
-import { handleDeleteAA, handleDeleteProject, handleDeleteStation } from '../../../helpers/projectHandlers';
 import { useGlobalState } from '../../../Context';
 import { fillProjects } from '../../../helpers/catalogHelpers';
 import {
@@ -41,7 +40,7 @@ import useModalHelpers from './useModalHelpers';
 import Rename from './popups/Rename';
 import Deleting from './popups/Deleting';
 
-const Modal = () => {
+const Modal = ({useCatalogHelpers}) => {
   const {
     isModalVisible,
     folders,
@@ -58,9 +57,11 @@ const Modal = () => {
     getResponsiveHeight,
     getResponsiveWidth,
     isConnected,
+    permissions,
+    userRole
   } = useUniversalState();
 
-  const helpers = useModalHelpers()
+  const helpers = useModalHelpers(useCatalogHelpers)
 
   const {
     selected,
@@ -173,8 +174,10 @@ const Modal = () => {
                 </Pressable>
               )}
               {app === 'ecosnap' &&
-                projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail)
-                  .merge && selected && Object.keys(selected.stationData).length > 0 && (
+                permissions[`${projectID}_merge`]
+                && selected 
+                && Object.keys(selected.stationData).length > 0 
+                && (
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                     onPress={() => setMerging(true)}
@@ -204,8 +207,10 @@ const Modal = () => {
                   </Pressable>
                 )}
               {app === 'ecosnap' &&
-                projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail)
-                  .merge && selected && Object.keys(selected.stationData).length > 0 && (
+                permissions[`${projectID}_merge`] 
+                && selected 
+                && Object.keys(selected.stationData).length > 0 
+                && (
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                     onPress={() => setCopying(true)}
@@ -235,8 +240,8 @@ const Modal = () => {
                   </Pressable>
                 )}
               {app === 'ecosphere' &&
-                orgs.find((org) => org.orgCode === orgCode).userList.find((i) => i.email === userEmail).role <
-                  2 && (
+                userRole.role < 2 
+                && (
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                     onPress={() => setManagingAccess(true)}

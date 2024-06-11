@@ -34,7 +34,7 @@ const Catalog = () => {
     <RefreshContainer onRefresh={handleRefresh}>
       <View style={{ height: deviceHeight, width: deviceWidth }}>
       {omnibarSelectionState === 'projects' &&
-        <Projects setOmnibarSelectionState={setOmnibarSelectionState} />
+        <Projects useCatalogHelpers={helpers} setOmnibarSelectionState={setOmnibarSelectionState} />
       }
       {omnibarSelectionState === 'org' &&
         <OrgSettings />

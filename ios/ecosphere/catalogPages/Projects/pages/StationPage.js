@@ -53,6 +53,7 @@ const StationPage = ({useProjectHelpers}) => {
     getResponsiveHeight,
     userEmail,
     stationData,
+    permissions
   } = useUniversalState();
 
   const {
@@ -141,7 +142,7 @@ const StationPage = ({useProjectHelpers}) => {
               }
             </Text>
           </View>
-          {projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail).create &&
+          {permissions[`${projectID}_create`] &&
             <View style={{ marginTop: getResponsiveHeight(36) }}>
               <TouchableOpacity
                 onPress={() => {

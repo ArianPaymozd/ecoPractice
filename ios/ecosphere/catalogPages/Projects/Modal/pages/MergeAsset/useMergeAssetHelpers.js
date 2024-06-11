@@ -33,6 +33,7 @@ const useMergeAssetHelpers = (toggler) => {
     setClearPopupState,
     filtered,
     setFiltered,
+    permissions
   } = useUniversalState();
   const {
     listView,
@@ -243,7 +244,11 @@ const useMergeAssetHelpers = (toggler) => {
   };
   const renderStations = () => {
     return sortedStations
-      .filter((project) => project.archived === undefined || !project.archived)
+      .filter((project) => 
+        (project.archived === undefined 
+        || !project.archived) 
+        &&  permissions[`${project.projectID}_view`]
+      )
       .map((station, idx) => {
         let displayDate = '';
         if (station.stationData) {

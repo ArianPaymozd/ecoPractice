@@ -2,7 +2,7 @@ import { Image, Text, View, StyleSheet } from 'react-native';
 import { useUniversalState } from '../../../../Context';
 
 const User = () => {
-  const { orgs, orgCode, userEmail, firstName, lastName, profilePicture, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
+  const { userEmail, firstName, lastName, profilePicture, getResponsiveHeight, getResponsiveWidth, org } = useUniversalState();
 
   return (
     <View
@@ -22,7 +22,7 @@ const User = () => {
           {userEmail}
         </Text>
         <Text numberOfLines={1} style={{ ...styles.organizationStyle, fontSize: getResponsiveHeight(13), marginTop: getResponsiveHeight(4), maxWidth: getResponsiveWidth(170) }}>
-          {orgs.filter((org) => org.orgCode === orgCode)[0].orgName}
+          {org.orgName}
         </Text>
       </View>
       <View

@@ -8,7 +8,6 @@ import {
   Platform,
   KeyboardAvoidingView,
 } from 'react-native';
-import { handleDeleteAA, handleDeleteProject, handleDeleteStation } from '../../../../helpers/projectHandlers';
 import { useGlobalState } from '../../../../Context';
 import { fillProjects } from '../../../../helpers/catalogHelpers';
 import {

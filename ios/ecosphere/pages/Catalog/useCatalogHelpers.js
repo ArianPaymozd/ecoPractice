@@ -71,8 +71,6 @@ const useCatalogHelpers = () => {
   }, [orgCode]);
       
       
-      
-      
   // FUNCTIONS
   const fillProjects = async () => {
     if (isConnected) {

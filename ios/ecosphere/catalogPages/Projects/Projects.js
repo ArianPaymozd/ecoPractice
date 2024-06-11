@@ -22,7 +22,7 @@ import AppPage from './pages/AppPage';
 import AssetPage from './pages/AssetPage';
 import ProjectPage from './pages/ProjectPage';
 
-const Projects = () => {
+const Projects = ({useCatalogHelpers}) => {
   const {
     setFilteredAAs,
     filteredAAs,
@@ -132,7 +132,7 @@ const Projects = () => {
         />
       }
       {isModalVisible && 
-        <Modal />
+        <Modal useCatalogHelpers={useCatalogHelpers} />
       }
     </>
   );

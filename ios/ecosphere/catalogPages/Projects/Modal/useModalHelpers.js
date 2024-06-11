@@ -8,9 +8,8 @@ import {
   Platform,
   KeyboardAvoidingView,
 } from 'react-native';
-import { handleDeleteAA, handleDeleteProject, handleDeleteStation } from '../../../helpers/projectHandlers';
+import { deleteFromAWS } from './awsHelpers';
 import { useGlobalState } from '../../../Context';
-import { fillProjects } from '../../../helpers/catalogHelpers';
 import {
   checkOrg,
   editAA,
@@ -20,6 +19,11 @@ import {
   favoriteProject,
   favoriteStation,
   moveProject,
+  deleteAA, 
+  deleteProject, 
+  deleteStation, 
+  getProjects, 
+  updateProject
 } from '../../../helpers/fetchHelpers';
 import { gridArea } from '../../../../layoutHelpers';
 import { useEffect, useState } from 'react';
@@ -41,7 +45,7 @@ import SlideUp from '../../../../universalComponents/SlideUp';
 
 
 
-const useModalHelpers = () => {
+const useModalHelpers = (useCatalogHelpers) => {
 
   // CONTEXT VALUES
   const {
@@ -76,6 +80,16 @@ const useModalHelpers = () => {
     isConnected,
     handleDeleteAssociatedRequests
   } = useUniversalState();
+
+  const {
+    fillOrgInfo,
+    fillPermissionInfo,
+    fillRoleInfo,
+  } = useInfoHelpers()
+
+  const {
+    fillProjects
+  } = useCatalogHelpers;
       
       
       
@@ -169,6 +183,42 @@ const useModalHelpers = () => {
       
       
   // HANDLERS
+  const handleDeleteAA = async (idx) => {
+    await deleteAA(projectAAs[idx].aaID);
+    await deleteFromAWS(
+      process.env.EXPO_PUBLIC_ECOSCAN_BUCKET,
+      process.env.EXPO_PUBLIC_ECOSCAN_REGION,
+      modalProjectID,
+      projectAAs[idx].aaID
+    );
+  };
+
+  const handleDeleteStation = async (group) => {
+    await deleteStation(modalProjectID);
+    try {
+      await deleteFromAWS(
+        process.env.EXPO_PUBLIC_ECOSNAP_BUCKET,
+        process.env.EXPO_PUBLIC_ECOSNAP_REGION,
+        modalProjectID,
+        modalProjectID
+      );
+    } catch (err) {
+      console.log(err);
+    }
+
+    group !== true && getProjectStations(modalProjectID);
+  };
+
+  const handleDeleteProject = async () => {
+    await deleteProject(modalProjectID);
+    for (const i in projectStations[modalProjectID]) {
+      await handleDeleteStation(true);
+    }
+    const projects = await getProjects(orgCode);
+    setProjects(projects[0].projObj);
+    setFiltered(projects[0].projObj);
+  };
+
   const handleCloseModal = () => {
     setIsModalVisible(false);
     setModalProjectID('');
@@ -190,19 +240,7 @@ const useModalHelpers = () => {
 
   const handleMove = async (folder) => {
     await moveProject(modalProjectID, folder);
-    await fillProjects(
-      isConnected,
-      setLogo,
-      setProjects,
-      setFiltered,
-      setProjectID,
-      orgCode,
-      handleSelectedProject,
-      userEmail,
-      setOrgCode,
-      setOrgs,
-      false
-    );
+    await fillProjects();
     handleCloseModal();
     setPopupMsgState({ message: `Success: Moved to ${folder}`, success: true });
     setClearPopupState(true);
@@ -213,19 +251,7 @@ const useModalHelpers = () => {
     switch (app) {
       case 'ecosphere':
         await favoriteProject(modalProjectID, status);
-        await fillProjects(
-          isConnected,
-          setLogo,
-          setProjects,
-          setFiltered,
-          setProjectID,
-          orgCode,
-          handleSelectedProject,
-          userEmail,
-          setOrgCode,
-          setOrgs,
-          false
-        );
+        await fillProjects();
         break;
       case 'ecoscan':
         await favoriteAA(modalProjectID, status);
@@ -244,19 +270,7 @@ const useModalHelpers = () => {
         newProj = projects.filter((proj) => proj.projectID === modalProjectID)[0];
         newProj.projectName = newName;
         await editProject(modalProjectID, newProj, setPopupMsgState, setClearPopupState);
-        await fillProjects(
-          isConnected,
-          setLogo,
-          setProjects,
-          setFiltered,
-          setProjectID,
-          orgCode,
-          handleSelectedProject,
-          userEmail,
-          setOrgCode,
-          setOrgs,
-          false
-        );
+        await fillProjects();
         break;
       case 'ecoscan':
         await editAA(modalProjectID, newName);
@@ -328,6 +342,8 @@ const useModalHelpers = () => {
             orgCode,
             handleSelectedProject
           );
+          await fillPermissionInfo();
+          await fillProjects();
           setPopupMsgState({ message: `Success: Project Deleted`, success: true });
           setClearPopupState(true);
         }
@@ -337,7 +353,7 @@ const useModalHelpers = () => {
         filteredAAs.forEach((proj, i) => {
           if (proj.aaID === modalProjectID) index = i;
         });
-        await handleDeleteAA(index, false, projectAAs, projectID, getProjectAAs);
+        await handleDeleteAA(index);
         setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
         setClearPopupState(true);
         break;
@@ -370,7 +386,7 @@ const useModalHelpers = () => {
           await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
           await getProjectStations(projectID);
         } else {
-          await handleDeleteStation(modalProjectID, false, projectStations, projectID, getProjectStations);
+          await handleDeleteStation(false);
           setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
           setClearPopupState(true);
         }
@@ -378,7 +394,9 @@ const useModalHelpers = () => {
     }
     const deletedRequest = await handleDeleteAssociatedRequests(modalProjectID);
     if (deletedRequest) {
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, () => {}, false, orgCode);
+      await fillOrgInfo()
+      await fillPermissionInfo()
+      await fillRoleInfo()
     }
     handleCloseModal();
   };

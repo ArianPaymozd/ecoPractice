@@ -73,27 +73,45 @@ const useManageAccessHelpers = () => {
       
   // useEffects
   useEffect(() => {
-    const newUnassigned = [];
-    const users = orgs.find((org) => org.orgCode === orgCode).userList;
-    const projectUsers = projects.find((project) => project.projectID === modalProjectID).users;
-    for (const user of users) {
-      if (!projectUsers.some((i) => i.email === user.email)) {
-        newUnassigned.push(user);
-      }
-    }
-    fuseMembers.setCollection(newUnassigned);
-    setFiltered(newUnassigned);
-    setUnassigned(newUnassigned);
-    setAssigned(projectUsers);
-    if (selectedMember) {
-      setSelectedMember(projectUsers.find((i) => i.email === selectedMember.email));
-    }
-  }, [JSON.stringify(projects.find((project) => project.projectID === modalProjectID).users)]);
+    fillUsers()
+  }, []);
       
       
       
       
   // FUNCTIONS
+
+  const fillUsers = async () => {
+    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-users`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        projectID: modalProjectID,
+      }),
+    });
+    const unassignedData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-unassigned`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        projectID: modalProjectID,
+      }),
+    });
+    const assignedUsers = await data.json();
+    const unassignedUsers = await unassignedData.json();
+    fuseMembers.setCollection(unassignedUsers);
+    setFiltered(unassignedUsers);
+    setUnassigned(unassignedUsers);
+    setAssigned(assignedUsers);
+    if (selectedMember) {
+      setSelectedMember(assignedUsers.find((i) => i.email === selectedMember.email));
+    }
+  }
         
       
       
@@ -124,8 +142,7 @@ const useManageAccessHelpers = () => {
         projectID: modalProjectID,
       }),
     });
-    const projects = await getProjects(orgCode);
-    projects[0].projObj && setProjects(projects[0].projObj);
+    await fillUsers();
   };
 
   const handleRemove = async (email) => {
@@ -140,8 +157,7 @@ const useManageAccessHelpers = () => {
         projectID: modalProjectID,
       }),
     });
-    const projects = await getProjects(orgCode);
-    projects[0].projObj && setProjects(projects[0].projObj);
+    await fillUsers();
     setDeleting(false);
     setSelectedMember({});
   };
@@ -159,8 +175,7 @@ const useManageAccessHelpers = () => {
         projectID: modalProjectID,
       }),
     });
-    const projects = await getProjects(orgCode);
-    projects[0].projObj && setProjects(projects[0].projObj);
+    await fillUsers();
   };
 
       
