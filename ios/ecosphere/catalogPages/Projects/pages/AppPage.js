@@ -47,7 +47,7 @@ const AppPage = ({useProjectHelpers}) => {
     getResponsiveHeight,
     userEmail,
     stationData,
-    userRole
+    userRole,
   } = useUniversalState();
 
   const {
@@ -130,7 +130,7 @@ const AppPage = ({useProjectHelpers}) => {
       <View style={{ ...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between' }}>
         <AppPageItem locked={true} app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
         <AppPageItem
-          locked={userRole[`assigned_ecoSnap`] !== true}
+          locked={userRole[`assignedUser_ecoSnap`] !== true}
           app='ecosnap'
           appName='ecoSnap'
           assetObj={filteredStations}

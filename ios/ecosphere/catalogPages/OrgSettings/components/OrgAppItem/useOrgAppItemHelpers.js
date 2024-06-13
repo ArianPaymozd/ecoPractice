@@ -129,7 +129,6 @@ const useOrgAppItemHelpers = (appName) => {
       
     return {
       timeConverter,
-      getOrgAtribute,
       renderPrice,
 
 

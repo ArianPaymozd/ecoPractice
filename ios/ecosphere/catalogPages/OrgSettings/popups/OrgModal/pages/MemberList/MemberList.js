@@ -52,6 +52,8 @@ const MemberList = ({ useOrgModalHelpers }) => {
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
+    roles,
+    userRole
   } = useUniversalState();
 
 
@@ -68,7 +70,6 @@ const MemberList = ({ useOrgModalHelpers }) => {
     orgInviteErrMsg, setOrgInviteErrMsg,
     searchFocusState, setSearchFocusState,
     filteredUsers, setFilteredUsers,
-    users, setUsers,
     selectedMember, setSelectedMember,
     userSearch, setUserSearch,
 
@@ -187,7 +188,7 @@ const MemberList = ({ useOrgModalHelpers }) => {
                 fontFamily: 'Poppins-Medium',
               }}
             >
-              {users.find((i) => i.role === 0).name}
+              {roles.find((i) => i.role === 0).name}
             </Text>
             <Text
               numberOfLines={1}
@@ -199,7 +200,7 @@ const MemberList = ({ useOrgModalHelpers }) => {
                 marginTop: getResponsiveHeight(4),
               }}
             >
-              {users.find((i) => i.role === 0).email}
+              {roles.find((i) => i.role === 0).email}
             </Text>
           </View>
           {filteredUsers.filter((user) => user.role === 1).length > 0 &&
@@ -250,7 +251,7 @@ const MemberList = ({ useOrgModalHelpers }) => {
                       >
                         {user.email}
                       </Text>
-                      {getOrgAtribute('userList').find((i) => i.email === userEmail).role < 1 && (
+                      {userRole.role < 1 && (
                         <TouchableOpacity
                           onPress={() => {
                             setShowMemberControl(true);
@@ -321,7 +322,7 @@ const MemberList = ({ useOrgModalHelpers }) => {
                       >
                         {user.email}
                       </Text>
-                      {getOrgAtribute('userList').find((i) => i.email === userEmail).role < 2 && (
+                      {userRole.role < 2 && (
                         <TouchableOpacity
                           onPress={() => {
                             setShowMemberControl(true);

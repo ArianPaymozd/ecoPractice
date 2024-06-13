@@ -42,6 +42,7 @@ import Picker from '../../../universalComponents/Picker';
 import Config from '../../../Config';
 import SlideUp from '../../../universalComponents/SlideUp';
 import useAWSHelpers from '../../helpers/awsHelpers';
+import useInfoHelpers from '../../../useFetchHelpers';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 

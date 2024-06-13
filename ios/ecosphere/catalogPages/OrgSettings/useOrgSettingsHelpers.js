@@ -102,7 +102,7 @@ const useOrgSettingshelpers = () => {
     keys: ['email', 'name'],
   };
 
-  const fuseProject = new Fuse(userList, fuseOptions);
+  const fuseProject = new Fuse(roles, fuseOptions);
 
   const buttonDimentions = {
     width: getResponsiveWidth(171),
@@ -475,9 +475,7 @@ const useOrgSettingshelpers = () => {
       cancelingSub, setCancelingSub,
       canceledSub, setCanceledSub,
       newOrgName, setNewOrgName,
-      org, setOrg,
       filteredUsers, setFilteredUsers,
-      userList, setUserList,
       assignedUsers, setAssignedUsers,
       searchFocusState, setSearchFocusState,
       userSearch, setUserSearch,

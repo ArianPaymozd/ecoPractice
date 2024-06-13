@@ -8,7 +8,7 @@ import EcoMore from '../assets/icons/EcoMore.svg';
 const SubProject = (props) => {
   const { subProjectName = '', date, app, subProjectID, showMore = false, creator = '' } = props;
   const { setIsModalVisible, setModalProjectID, setShowMainNav, listView } = useGlobalState();
-  const { projectID, setAppState, setStationID, projects, userEmail, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
+  const { projectID, setAppState, setStationID, projects, userEmail, getResponsiveHeight, getResponsiveWidth, permissions } = useUniversalState();
   const [lines, setLines] = useState(1);
   const handleButtonClick = () => {
     setIsModalVisible(true);
@@ -46,7 +46,7 @@ const SubProject = (props) => {
                 {subProjectName}
               </Text>
               {showMore &&
-                projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail).edit && (
+                permissions[`${projectID}_edit`] && (
                   <TouchableOpacity
                     onPress={handleButtonClick}
                     style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center' }}
@@ -84,7 +84,7 @@ const SubProject = (props) => {
                 {subProjectName}
               </Text>
               {showMore &&
-                projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail).edit && (
+                permissions[`${projectID}_edit`] && (
                   <TouchableOpacity
                     onPress={handleButtonClick}
                     style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center' }}

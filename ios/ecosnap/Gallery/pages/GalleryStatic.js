@@ -35,6 +35,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
     userEmail,
     getResponsiveHeight,
     getResponsiveWidth,
+    permissions
   } = useUniversalState();
 
   const {
@@ -109,9 +110,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
               </View>
             </TouchableOpacity>
             {(
-              projects
-                .find((project) => project.projectID === projectID)
-                .users.find((user) => user.email === userEmail).edit
+              permissions[`${projectID}_edit`]
             ) &&
               <TouchableOpacity onPress={() => startEditing()}>
                 <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93DDFF', fontSize: getResponsiveHeight(16) }}>Edit</Text>

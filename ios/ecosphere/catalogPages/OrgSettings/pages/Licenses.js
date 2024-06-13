@@ -255,7 +255,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
                 <Text numberOfLines={1} style={{ ...styles.userNameText, maxWidth: getResponsiveWidth(279) }}>
                   {user.name}
                 </Text>
-                {assignedUsers && selectedApp.length && userRole[`assigned_${selectedApp}`] &&
+                {selectedApp.length && userRole[`assignedUser_${selectedApp}`] &&
                   <View
                     style={{
                       borderWidth: 1.75,
@@ -270,7 +270,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
                     <EcoBlueCheck width={getResponsiveWidth(14)} />
                   </View>
                 }
-                {!assignedUsers || selectedApp.length === 0 || !userRole[`assigned_${selectedApp}`] && 
+                {selectedApp.length === 0 || !userRole[`assignedUser_${selectedApp}`] && 
                   <View
                     style={{
                       borderWidth: 1.75,

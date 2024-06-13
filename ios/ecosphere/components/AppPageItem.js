@@ -12,7 +12,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
     setShowCreatePage,
     setShowAddAssetState, 
     setSelectedApp, 
-    setPopulateCreatePage 
+    setPopulateCreatePage,
   } = useGlobalState();
   
   const { 
@@ -23,6 +23,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
     getResponsiveWidth,
     getResponsiveHeight,
     setBuffering,
+    permissions
   } = useUniversalState();
 
   const styles = StyleSheet.create({
@@ -70,8 +71,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                 >
                   {(
                     showPlus &&
-                    projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail)
-                      .create
+                    permissions[`${projectID}_create`]
                   ) &&
                     <View style={{ ...styles.addAssetButton }}>
                       <EcoAddAsset />

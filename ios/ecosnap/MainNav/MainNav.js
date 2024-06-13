@@ -26,7 +26,8 @@ const MainNav = () => {
     userEmail, 
     isConnected, 
     getResponsiveWidth, 
-    getResponsiveHeight 
+    getResponsiveHeight,
+    permissions 
   } = useUniversalState();
 
   const helpers = useMainNavHelpers()
@@ -49,14 +50,10 @@ const MainNav = () => {
                 setOmnibarSelectionState('upload');
               }}
               disabled={
-                !projects
-                  .find((project) => project.projectID === projectID)
-                  .users.find((user) => user.email === userEmail).edit
+                !permissions[`${projectID}_edit`]
               }
             >
-              {!projects
-                .find((project) => project.projectID === projectID)
-                .users.find((user) => user.email === userEmail).edit && (
+              {!permissions[`${projectID}_edit`] && (
                 <View style={{ position: 'absolute', top: getResponsiveHeight(-10), right: getResponsiveWidth(20) }}>
                   <EcoLocked
                     width={getResponsiveWidth(11)}

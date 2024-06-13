@@ -147,11 +147,11 @@ const useLoginHelpers = () => {
         Linking.getInitialURL().then((url) => {
           if (url) handleDeepLink({ url, orgs });
         });
-        if (hasRequest) {
+        if (false) {
           setBuffering(false);
           return;
         }
-        if (!hasOrg) {
+        if (false) {
           setPageState(2);
         } else {
           setPageState(3);

@@ -296,7 +296,6 @@ const useProjectHelpers = () => {
       const newList = filtered.filter(
         (project) =>
           {
-            console.log(project.projectID, Object.keys(permissions).some(key => key.startsWith(project.projectID)))
             return (project.archived === undefined || !project.archived) &&
             permissions[`${project.projectID}_view`] === true
           }

@@ -57,7 +57,6 @@ const useInfoHelpers = () => {
       body: JSON.stringify({ email: email }),
     });
     const permissions = await permissionsData.json();
-    console.log(permissions)
     setPermissions(permissions);
   }
 
@@ -71,7 +70,9 @@ const useInfoHelpers = () => {
       body: JSON.stringify({ orgCode: code }),
     });
     const roles = await rolesData.json();
-    setUserRole(roles.find((role) => role.userEmail === userEmail))
+    const role = roles.find((role) => role.email === userEmail)
+    console.log(roles)
+    setUserRole(role)
     setRoles(roles);
   }
 
