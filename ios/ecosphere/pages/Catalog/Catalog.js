@@ -14,7 +14,7 @@ import { useUniversalState } from '../../../Context';
 const Catalog = () => {
   const {
     deviceHeight, 
-    deviceWidth
+    deviceWidth,
   } = useUniversalState();
 
   const { 

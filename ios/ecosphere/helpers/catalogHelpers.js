@@ -29,11 +29,11 @@ export const fillProjects = async (
   if (isConnected) {
     await checkOrg(setLogo, userEmail, setOrgCode, setOrgs);
     const projectsArr = await getProjects(orgCode);
-    setProjects(projectsArr[0].projObj);
-    setFiltered(projectsArr[0].projObj);
-    select && projectsArr[0].projObj.length && setProjectID(projectsArr[0].projObj[0].projectID);
+    // setProjects(projectsArr);
+    // setFiltered(projectsArr);
+    select && projectsArr[0].projObj.length && setProjectID(projectsArr[0].projectID);
     if (select) {
-      handleSelectedProject(projectsArr[0].projObj.length ? projectsArr[0].projObj[0].projectID : 'sd', 0);
+      handleSelectedProject(projectsArr[0].length ? projectsArr[0].projectID : 'sd', 0);
     }
   } else {
     const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;
@@ -77,8 +77,8 @@ export const handleCreateProject = async (
     await createStationObject(falsyObject.projectID);
     await createProject(falsyObject, orgCode);
     const projects = await getProjects(orgCode);
-    setProjects(projects[0].projObj);
-    setFiltered(projects[0].projObj);
+    setProjects(projects);
+    setFiltered(projects);
 
     if (projects[0].projObj.length <= 1) {
       setProjectID(projects[0].projObj[0].projectID);

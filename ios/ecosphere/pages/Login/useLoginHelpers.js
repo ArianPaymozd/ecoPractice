@@ -139,8 +139,8 @@ const useLoginHelpers = () => {
           setShowJoinOrg(true);
         }
 
-        await fillOrgInfo();
-        await fillPermissionInfo();
+        await fillOrgInfo(userEmail);
+        await fillPermissionInfo(userEmail);
         await fillRoleInfo();
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
         setAuthState(authData.auth);

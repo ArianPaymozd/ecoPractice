@@ -8,7 +8,7 @@ import {
   Platform,
   KeyboardAvoidingView,
 } from 'react-native';
-import { deleteFromAWS } from './awsHelpers';
+import { deleteFromAWS } from '../../../helpers/awsHelpers';
 import { useGlobalState } from '../../../Context';
 import {
   checkOrg,
@@ -215,8 +215,8 @@ const useModalHelpers = (useCatalogHelpers) => {
       await handleDeleteStation(true);
     }
     const projects = await getProjects(orgCode);
-    setProjects(projects[0].projObj);
-    setFiltered(projects[0].projObj);
+    setProjects(projects);
+    setFiltered(projects);
   };
 
   const handleCloseModal = () => {

@@ -3,6 +3,7 @@ import { useGlobalState } from '../../Context';
 import { checkOrg, getPermissions, getProjects } from '../../helpers/fetchHelpers';
 import { useUniversalState } from '../../../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import useInfoHelpers from '../../../useFetchHelpers.js';
 
 
 const useCatalogHelpers = () => {
@@ -20,6 +21,7 @@ const useCatalogHelpers = () => {
     setOrgs, 
     orgCode, 
     setProjects, 
+    projects,
     setFiltered, 
     userEmail, 
     setLogo, 
@@ -69,18 +71,18 @@ const useCatalogHelpers = () => {
   useEffect(() => {
     fillProjects();
   }, [orgCode]);
-      
+
       
   // FUNCTIONS
   const fillProjects = async () => {
     if (isConnected) {
       await getOrgFolders(orgCode);
       const projectsArr = await getProjects(orgCode);
+      setProjects(projectsArr);
+      setFiltered(projectsArr);
       await fillOrgInfo();
       await fillRoleInfo();
       await fillPermissionInfo();
-      setProjects(projectsArr[0].projObj);
-      setFiltered(projectsArr[0].projObj);
     } else {
       const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;
       setProjects(projectsArr);

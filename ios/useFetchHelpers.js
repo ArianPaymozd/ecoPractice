@@ -17,18 +17,19 @@ const useInfoHelpers = () => {
     permissions,
     orgCode,
     setOrg,
+    setUserRole,
     projectID
   } = useUniversalState();
 
 
-  const fillOrgInfo = async () => {
+  const fillOrgInfo = async (email = userEmail) => {
     const orgData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/org`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ userEmail: userEmail }),
+      body: JSON.stringify({ userEmail: email }),
     });
     const { orgs, lastOrg } = await orgData.json();
     setOrgs(orgs);
@@ -46,16 +47,17 @@ const useInfoHelpers = () => {
     }
   };
 
-  const fillPermissionInfo = async () => {
-    const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-users`, {
+  const fillPermissionInfo = async (email = userEmail) => {
+    const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-user`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ userEmail: userEmail }),
+      body: JSON.stringify({ email: email }),
     });
     const permissions = await permissionsData.json();
+    console.log(permissions)
     setPermissions(permissions);
   }
 

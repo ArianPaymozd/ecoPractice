@@ -119,17 +119,17 @@ const useLoadingScreenHelpers = () => {
         setUserEmail(matchToken.userEmail);
         setFirstName(matchToken.user.firstName);
         setLastName(matchToken.user.lastName);
-        await fillOrgInfo();
-        await fillPermissionInfo();
+        await fillOrgInfo(matchToken.userEmail);
+        await fillPermissionInfo(matchToken.userEmail);
         await fillRoleInfo();
         setAuthState(true);
         Linking.getInitialURL().then((url) => {
           if (url) handleDeepLink({ url }, orgs);
         });
         setTimeout(() => {
-          if (!hasOrg) {
+          if (false) {
             setPageState(2);
-          } else if (hasRequest) {
+          } else if (false) {
             setPageState(1);
           } else {
             setPageState(3);

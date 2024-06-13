@@ -288,13 +288,18 @@ const useProjectHelpers = () => {
     setStationSearch(name);
   };
 
+  
+
 
   const handleSort = async (sort) => {
     try {
       const newList = filtered.filter(
         (project) =>
-          (project.archived === undefined || !project.archived) &&
-          permissions[`${project.projectID}_view`] === true
+          {
+            console.log(project.projectID, Object.keys(permissions).some(key => key.startsWith(project.projectID)))
+            return (project.archived === undefined || !project.archived) &&
+            permissions[`${project.projectID}_view`] === true
+          }
       );
       setSortState(sort);
       switch (sort) {

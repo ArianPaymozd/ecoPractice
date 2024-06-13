@@ -303,8 +303,8 @@ export function ContextProvider({ children }) {
       } else {
         if (orgCode.length) {
           const projectsArr = await getProjects(orgCode);
-          setProjects(projectsArr[0].projObj);
-          setFiltered(projectsArr[0].projObj);
+          setProjects(projectsArr);
+          setFiltered(projectsArr);
           projectID && projectID.length && (await updateStations(projectID, false, true));
         }
         (await AsyncStorage.getItem('offlineAction')) !== null && (await AsyncStorage.removeItem('offlineAction'));
