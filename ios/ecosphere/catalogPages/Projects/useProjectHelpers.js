@@ -118,7 +118,7 @@ const useProjectHelpers = () => {
 
   useEffect(() => {
     handleSort(sortState);
-  }, [JSON.stringify(filtered)]);
+  }, [JSON.stringify(filtered), JSON.stringify(permissions)]);
 
   useEffect(() => {
     handleAASort(aaSortState);

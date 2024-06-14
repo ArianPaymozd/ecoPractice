@@ -23,6 +23,7 @@ const AppPage = ({useCreatePageHelpers}) => {
     getResponsiveHeight,
     getResponsiveWidth,
     deviceWidth,
+    userRole
   } = useUniversalState();
 
   const {
@@ -90,7 +91,7 @@ const AppPage = ({useCreatePageHelpers}) => {
         <AppPageItem
           showArrow={false}
           showPlus={false}
-          locked={orgs.filter((org) => org.orgCode === orgCode)[0].assigned.ecoSnap !== true}
+          locked={userRole[`assignedUser_ecoSnap`] !== true}
           app='ecosnap'
           appName='ecoSnap'
           assetObj={stations}

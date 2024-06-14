@@ -74,15 +74,10 @@ export const handleCreateProject = async (
   falsyObject.projectNumber = newNumber;
 
   try {
-    await createStationObject(falsyObject.projectID);
     await createProject(falsyObject, orgCode);
     const projects = await getProjects(orgCode);
     setProjects(projects);
     setFiltered(projects);
-
-    if (projects[0].projObj.length <= 1) {
-      setProjectID(projects[0].projObj[0].projectID);
-    }
   } catch (error) {
     console.log('An error occurred in one of the async/await calls.');
   }

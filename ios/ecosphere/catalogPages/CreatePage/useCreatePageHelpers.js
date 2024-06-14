@@ -17,6 +17,7 @@ import { useUniversalState } from '../../../Context';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
+import useInfoHelpers from '../../../useFetchHelpers';
 
 
 const useCreatePageHelpers = () => {
@@ -58,8 +59,13 @@ const useCreatePageHelpers = () => {
     deviceWidth,
     firstName,
     lastName,
+    permissions
   } = useUniversalState();
       
+
+  const {
+    fillPermissionInfo,
+  } = useInfoHelpers();
       
       
       
@@ -393,6 +399,7 @@ const useCreatePageHelpers = () => {
           newNumber,
           selectedFolder
         );
+        await fillPermissionInfo()
         closePage();
         setPopupMsgState({ message: `${newName} has been created.`, success: true });
         setClearPopupState(true);
@@ -506,8 +513,8 @@ const useCreatePageHelpers = () => {
       const newList = filtered.filter(
         (project) =>
           (project.archived === undefined || !project.archived) &&
-          project.users.some((user) => user.email === userEmail) &&
-          project.users.find((user) => user.email === userEmail).create
+          permissions[`${project.projectID}_view`] === true &&
+          permissions[`${project.projectID}_create`] === true
       );
       setSortState(sort);
       switch (sort) {

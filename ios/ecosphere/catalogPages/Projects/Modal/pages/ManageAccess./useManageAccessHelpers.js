@@ -74,6 +74,7 @@ const useManageAccessHelpers = () => {
   // useEffects
   useEffect(() => {
     fillUsers()
+    console.log("ASDASDASDASDASD")
   }, []);
       
       
@@ -105,6 +106,8 @@ const useManageAccessHelpers = () => {
     const assignedUsers = await data.json();
     const unassignedUsers = await unassignedData.json();
     fuseMembers.setCollection(unassignedUsers);
+    console.log('unassignedUsers', unassignedUsers)
+    console.log('assignedUsers', assignedUsers)
     setFiltered(unassignedUsers);
     setUnassigned(unassignedUsers);
     setAssigned(assignedUsers);
@@ -129,7 +132,8 @@ const useManageAccessHelpers = () => {
   };
 
   const handleUpdatePermissions = async (email, key, status) => {
-    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project/update-user`, {
+    console.log(key, status, email, modalProjectID)
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/update-user`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -146,7 +150,7 @@ const useManageAccessHelpers = () => {
   };
 
   const handleRemove = async (email) => {
-    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project/remove-user`, {
+    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/remove-user`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -163,7 +167,7 @@ const useManageAccessHelpers = () => {
   };
 
   const handleAdd = async (email, name) => {
-    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project/add-user`, {
+    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/add-user`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,

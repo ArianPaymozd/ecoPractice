@@ -26,7 +26,8 @@ const MemberControl = ({ useManageAccessHelpers }) => {
     getResponsiveHeight, 
     getResponsiveWidth, 
     setProjects, 
-    projects 
+    projects,
+    userRole
   } = useUniversalState();
 
 
@@ -102,13 +103,12 @@ const MemberControl = ({ useManageAccessHelpers }) => {
             alignItems: 'center',
             justifyContent: 'space-between',
           }}
-          onPress={() => handleUpdateRole(1)}
         >
           <View>
             <Text
               style={{
                 color: '#F1F1F1',
-                fontFamily: selectedMember.role === 1 ? 'Poppins-SemiBold' : 'Poppins-Regular',
+                fontFamily: selectedMember[`${modalProjectID}_merge`] ? 'Poppins-SemiBold' : 'Poppins-Regular',
                 fontSize: getResponsiveHeight(14),
               }}
             >
@@ -127,16 +127,16 @@ const MemberControl = ({ useManageAccessHelpers }) => {
             </Text>
           </View>
           <TouchableOpacity
-            onPress={() => handleUpdatePermissions(selectedMember.email, 'merge', !selectedMember.merge)}
+            onPress={() => handleUpdatePermissions(selectedMember.email, 'merge', !selectedMember[`${modalProjectID}_merge`])}
             style={{
               height: getResponsiveHeight(16),
               width: getResponsiveWidth(28),
-              backgroundColor: selectedMember.merge ? '#7da632' : '#1E1E1E',
-              borderWidth: selectedMember.merge ? 0 : 2,
+              backgroundColor: selectedMember[`${modalProjectID}_merge`] ? '#7da632' : '#1E1E1E',
+              borderWidth: selectedMember[`${modalProjectID}_merge`] ? 0 : 2,
               borderColor: '#F1F1F1',
               borderRadius: 25,
               justifyContent: 'center',
-              alignItems: selectedMember.merge ? 'flex-end' : 'flex-start',
+              alignItems: selectedMember[`${modalProjectID}_merge`] ? 'flex-end' : 'flex-start',
               paddingHorizontal: getResponsiveWidth(2),
             }}
           >
@@ -144,7 +144,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
               style={{
                 height: getResponsiveHeight(8),
                 width: getResponsiveWidth(8),
-                backgroundColor: selectedMember.merge ? '#F1F1F1' : '#1E1E1E',
+                backgroundColor: selectedMember[`${modalProjectID}_merge`] ? '#F1F1F1' : '#1E1E1E',
                 borderWidth: 2,
                 borderColor: '#F1F1F1',
                 borderRadius: 25,
@@ -159,13 +159,12 @@ const MemberControl = ({ useManageAccessHelpers }) => {
             alignItems: 'center',
             justifyContent: 'space-between',
           }}
-          onPress={() => handleUpdateRole(2)}
         >
           <View>
             <Text
               style={{
                 color: '#F1F1F1',
-                fontFamily: selectedMember.role === 2 ? 'Poppins-SemiBold' : 'Poppins-Regular',
+                fontFamily: selectedMember[`${modalProjectID}_create`] ? 'Poppins-SemiBold' : 'Poppins-Regular',
                 fontSize: getResponsiveHeight(14),
               }}
             >
@@ -184,16 +183,16 @@ const MemberControl = ({ useManageAccessHelpers }) => {
             </Text>
           </View>
           <TouchableOpacity
-            onPress={() => handleUpdatePermissions(selectedMember.email, 'create', !selectedMember.create)}
+            onPress={() => handleUpdatePermissions(selectedMember.email, 'create', !selectedMember[`${modalProjectID}_create`])}
             style={{
               height: getResponsiveHeight(16),
               width: getResponsiveWidth(28),
-              backgroundColor: selectedMember.create ? '#7da632' : '#1E1E1E',
-              borderWidth: selectedMember.create ? 0 : 2,
+              backgroundColor: selectedMember[`${modalProjectID}_create`] ? '#7da632' : '#1E1E1E',
+              borderWidth: selectedMember[`${modalProjectID}_create`] ? 0 : 2,
               borderColor: '#F1F1F1',
               borderRadius: 25,
               justifyContent: 'center',
-              alignItems: selectedMember.create ? 'flex-end' : 'flex-start',
+              alignItems: selectedMember[`${modalProjectID}_create`] ? 'flex-end' : 'flex-start',
               paddingHorizontal: getResponsiveWidth(2),
             }}
           >
@@ -201,7 +200,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
               style={{
                 height: getResponsiveHeight(8),
                 width: getResponsiveWidth(8),
-                backgroundColor: selectedMember.create ? '#F1F1F1' : '#1E1E1E',
+                backgroundColor: selectedMember[`${modalProjectID}_create`] ? '#F1F1F1' : '#1E1E1E',
                 borderWidth: 2,
                 borderColor: '#F1F1F1',
                 borderRadius: 25,
@@ -216,13 +215,12 @@ const MemberControl = ({ useManageAccessHelpers }) => {
             alignItems: 'center',
             justifyContent: 'space-between',
           }}
-          onPress={() => handleUpdateRole(2)}
         >
           <View>
             <Text
               style={{
                 color: '#F1F1F1',
-                fontFamily: selectedMember.role === 2 ? 'Poppins-SemiBold' : 'Poppins-Regular',
+                fontFamily: selectedMember[`${modalProjectID}_edit`] ? 'Poppins-SemiBold' : 'Poppins-Regular',
                 fontSize: getResponsiveHeight(14),
               }}
             >
@@ -242,16 +240,16 @@ const MemberControl = ({ useManageAccessHelpers }) => {
             </Text>
           </View>
           <TouchableOpacity
-            onPress={() => handleUpdatePermissions(selectedMember.email, 'edit', !selectedMember.edit)}
+            onPress={() => handleUpdatePermissions(selectedMember.email, 'edit', !selectedMember[`${modalProjectID}_edit`])}
             style={{
               height: getResponsiveHeight(16),
               width: getResponsiveWidth(28),
-              backgroundColor: selectedMember.edit ? '#7da632' : '#1E1E1E',
-              borderWidth: selectedMember.edit ? 0 : 2,
+              backgroundColor: selectedMember[`${modalProjectID}_edit`] ? '#7da632' : '#1E1E1E',
+              borderWidth: selectedMember[`${modalProjectID}_edit`] ? 0 : 2,
               borderColor: '#F1F1F1',
               borderRadius: 25,
               justifyContent: 'center',
-              alignItems: selectedMember.edit ? 'flex-end' : 'flex-start',
+              alignItems: selectedMember[`${modalProjectID}_edit`] ? 'flex-end' : 'flex-start',
               paddingHorizontal: getResponsiveWidth(2),
             }}
           >
@@ -259,7 +257,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
               style={{
                 height: getResponsiveHeight(8),
                 width: getResponsiveWidth(8),
-                backgroundColor: selectedMember.edit ? '#F1F1F1' : '#1E1E1E',
+                backgroundColor: selectedMember[`${modalProjectID}_edit`] ? '#F1F1F1' : '#1E1E1E',
                 borderWidth: 2,
                 borderColor: '#F1F1F1',
                 borderRadius: 25,
