@@ -137,7 +137,7 @@ const useOrgSettingshelpers = () => {
 
   useEffect(() => {
     setOrgInfo();
-  }, [orgCode, JSON.stringify(orgs)]);
+  }, [orgCode, JSON.stringify(orgs), JSON.stringify(roles)]);
 
   useEffect(() => {
     if (selectedApp.length) {
@@ -165,7 +165,7 @@ const useOrgSettingshelpers = () => {
     return time;
   }
   const setOrgInfo = async () => {
-    setAssignedUsers(roles.filter((role) => role[`assigned_${selectedApp}`] === true));
+    setAssignedUsers(roles.filter((role) => role[`assignedUser_${selectedApp}`] === true));
     setFilteredUsers(roles);
     fuseProject.setCollection(roles);
     getOrgFolders(orgCode);
@@ -240,52 +240,28 @@ const useOrgSettingshelpers = () => {
 
 
   const handleCheckUser = async (user) => {
-    if (assignedUsers.some((role) => role.email === user.email)) {
-      const newAssigned = assignedUsers;
-      delete newAssigned[user.email];
-      const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
-      const distributeData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
-        method: 'POST',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          customerID: customerID,
-          assignedUsers: newAssigned,
-          app: selectedApp,
-        }),
-      });
-      if (distributeData.ok) {
-        await fillOrgInfo();
-        await fillRoleInfo();
-      } else {
-        setPopupMsgState({ message: `An error occured, Please try again`, success: false });
-        setClearPopupState(true);
-      }
+    const newAssigned = assignedUsers.some((role) => role.email === user.email) ? assignedUsers.filter((role) => role.email !== user.email) : [...assignedUsers, user]
+    const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
+    console.log("ASSIGNED", assignedUsers)
+    const distributeData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        customerID: customerID,
+        assignedUsers: newAssigned,
+        app: selectedApp,
+        orgCode: orgCode,
+      }),
+    });
+    if (distributeData.ok) {
+      await fillOrgInfo();
+      await fillRoleInfo();
     } else {
-      const newAssigned = assignedUsers;
-      newAssigned.some((role) => role.email === user.email);
-      const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
-      const distributeData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
-        method: 'POST',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          customerID: customerID,
-          assignedUsers: newAssigned,
-          app: selectedApp,
-        }),
-      });
-      if (distributeData.ok) {
-        await fillOrgInfo();
-        await fillRoleInfo();
-      } else {
-        setPopupMsgState({ message: `An error occured, Please try again`, success: false });
-        setClearPopupState(true);
-      }
+      setPopupMsgState({ message: `An error occured, Please try again`, success: false });
+      setClearPopupState(true);
     }
   };
 

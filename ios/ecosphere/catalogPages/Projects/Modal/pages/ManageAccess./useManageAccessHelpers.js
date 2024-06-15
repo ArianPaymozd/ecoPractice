@@ -106,8 +106,6 @@ const useManageAccessHelpers = () => {
     const assignedUsers = await data.json();
     const unassignedUsers = await unassignedData.json();
     fuseMembers.setCollection(unassignedUsers);
-    console.log('unassignedUsers', unassignedUsers)
-    console.log('assignedUsers', assignedUsers)
     setFiltered(unassignedUsers);
     setUnassigned(unassignedUsers);
     setAssigned(assignedUsers);

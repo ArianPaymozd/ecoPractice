@@ -123,7 +123,7 @@ const useOrgModalHelpers = (toggler) => {
   useEffect(() => {
     setMemberNames();
     updateSelectedMember();
-  }, [orgCode, JSON.stringify(orgs)]);
+  }, [orgCode, JSON.stringify(orgs), JSON.stringify(roles)]);
       
       
       
@@ -254,7 +254,7 @@ const useOrgModalHelpers = (toggler) => {
   };
 
   const handleUpdateRole = async (role) => {
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/update-role`, {
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update-role`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
