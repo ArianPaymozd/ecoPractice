@@ -45,7 +45,7 @@ const IncomingRequests = ({useAlertHelpers}) => {
                 maxWidth: getResponsiveWidth(323),
               }}
             >
-              {request.user.name}
+              {request.userName}
             </Text>
             <Text
               numberOfLines={1}
@@ -57,7 +57,7 @@ const IncomingRequests = ({useAlertHelpers}) => {
                 maxWidth: getResponsiveWidth(323),
               }}
             >
-              {request.org.orgName}
+              {request.originalOrgName}
             </Text>
             <Text
               numberOfLines={1}

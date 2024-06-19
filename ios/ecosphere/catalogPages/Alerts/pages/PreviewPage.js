@@ -81,7 +81,7 @@ const PreviewPage = ({useAlertHelpers}) => {
             maxWidth: getResponsiveWidth(358),
           }}
         >
-          {selectedRequest && selectedRequest.user.name}
+          {selectedRequest && selectedRequest.userName}
         </Text>
         <Text
           numberOfLines={1}
@@ -93,7 +93,7 @@ const PreviewPage = ({useAlertHelpers}) => {
             maxWidth: getResponsiveWidth(358),
           }}
         >
-          {selectedRequest && selectedRequest.org.orgName}
+          {selectedRequest && selectedRequest.originalOrgName}
         </Text>
         {selectedRequest && selectedRequest.destination === 'project' &&
           <Text

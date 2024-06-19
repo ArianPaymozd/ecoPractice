@@ -9,6 +9,7 @@ import SubProject from '../../../../../components/SubProject';
 import Config from '../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg, getProjects } from '../../../../../helpers/fetchHelpers';
+import useInfoHelpers from '../../../../../../useFetchHelpers';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -35,6 +36,7 @@ const useMergeAssetHelpers = (toggler) => {
     setFiltered,
     permissions
   } = useUniversalState();
+
   const {
     listView,
     setListView,
@@ -45,6 +47,12 @@ const useMergeAssetHelpers = (toggler) => {
     getProjectStations,
     setHasRequest,
   } = useGlobalState();
+
+  const {
+    fillOrgInfo,
+    fillPermissionInfo,
+    fillRoleInfo,
+  } = useInfoHelpers()
       
       
       
@@ -309,7 +317,7 @@ const useMergeAssetHelpers = (toggler) => {
   
   // HANDLERS  
   const handleSendRequest = async () => {
-    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/add-request`, {
+    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/merge/create-request`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -323,22 +331,18 @@ const useMergeAssetHelpers = (toggler) => {
         assetName: modalAsset.stationName,
         newAssetName: selectedAsset.stationName,
         destination: 'asset',
-        user: {
-          name: `${firstName} ${lastName}`,
-          email: userEmail,
-        },
-        org: {
-          orgCode: orgCode,
-          orgName: orgs.find((org) => org.orgCode === orgCode).orgName,
-        },
-        newOrg: {
-          orgCode: modalOrgCode,
-          orgName: orgs.find((org) => org.orgCode === modalOrgCode).orgName,
-        },
+        userName: `${firstName} ${lastName}`,
+        userEmail: userEmail,
+        originalOrgCode: orgCode,
+        originalOrgName: orgs.find((org) => org.orgCode === orgCode).orgName,
+        newOrgCode: modalOrgCode,
+        newOrgName: orgs.find((org) => org.orgCode === modalOrgCode).orgName,
       }),
     });
     if (data.ok) {
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+      await fillOrgInfo()
+      await fillPermissionInfo()
+      await fillRoleInfo()
       toggler(false);
       handleSelectedProject(projectID, false);
       setPopupMsgState({ message: 'Merge request sent', success: true });

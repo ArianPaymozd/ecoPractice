@@ -59,7 +59,7 @@ const PendingRequests = ({useAlertHelpers}) => {
                 maxWidth: getResponsiveWidth(323),
               }}
             >
-              {request.org.orgName}
+              {request.originalOrgName}
             </Text>
             {request.destination === 'project' &&
               <Text

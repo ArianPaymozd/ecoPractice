@@ -8,6 +8,7 @@ import Picker from '../../../../../../universalComponents/Picker';
 import Config from '../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg, getProjects } from '../../../../../helpers/fetchHelpers';
+import useInfoHelpers from '../../../../../../useFetchHelpers';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -33,6 +34,7 @@ const useCopyAssetHelpers = (toggler) => {
     setFiltered,
     permissions
   } = useUniversalState();
+
   const { 
     listView, 
     setListView, 
@@ -40,6 +42,12 @@ const useCopyAssetHelpers = (toggler) => {
     projectStations, 
     setHasRequest 
   } = useGlobalState();
+
+  const {
+    fillOrgInfo,
+    fillPermissionInfo,
+    fillRoleInfo,
+  } = useInfoHelpers()
       
       
       
@@ -238,7 +246,7 @@ const useCopyAssetHelpers = (toggler) => {
       
   // HANDLERS
   const handleSendRequest = async () => {
-    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/add-request`, {
+    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/merge/create-request`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -252,22 +260,15 @@ const useCopyAssetHelpers = (toggler) => {
         assetName: modalAsset.stationName,
         projectName: modalProjects.find((i) => i.projectID === selectedProject).projectName,
         destination: 'project',
-        user: {
-          name: `${firstName} ${lastName}`,
-          email: userEmail,
-        },
-        org: {
-          orgCode: orgCode,
-          orgName: orgs.find((org) => org.orgCode === orgCode).orgName,
-        },
-        newOrg: {
-          orgCode: modalOrgCode,
-          orgName: orgs.find((org) => org.orgCode === modalOrgCode).orgName,
-        },
+        userName: `${firstName} ${lastName}`,
+        userEmail: userEmail,
+        originalOrgCode: orgCode,
+        originalOrgName: orgs.find((org) => org.orgCode === orgCode).orgName,
+        newOrgCode: modalOrgCode,
+        newOrgName: orgs.find((org) => org.orgCode === modalOrgCode).orgName,
       }),
     });
     if (data.ok) {
-      await checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
       toggler(false);
       setPopupMsgState({ message: 'Copy request sent', success: true });
       setClearPopupState(true);

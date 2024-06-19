@@ -91,7 +91,7 @@ const useAlertHelpers = () => {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ orgCode: orgCode }),
+        body: JSON.stringify({ orgCode: org.orgCode }),
       });
       const requests = await requestsData.json();
       requestsArr = [...requestsArr, ...requests];
@@ -158,7 +158,7 @@ const useAlertHelpers = () => {
             newStationID: selectedRequest.newAssetID,
             projectID: selectedRequest.projectID,
             newProjectID: selectedRequest.newProjectID,
-            creator: selectedRequest.user.name,
+            creator: selectedRequest.userName,
           }),
         });
       } else {
