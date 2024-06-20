@@ -17,7 +17,8 @@ const useAppHelpers = () => {
         stationID, 
         setBuffering, 
         updateStations, 
-        projectID 
+        projectID,
+        images
     } = useUniversalState();
 
     const {
@@ -44,8 +45,8 @@ const useAppHelpers = () => {
     const hasPictures = async () => {
         setBuffering(true);
         const stations = await getStations(stationID);
-        const station = stations.filter((station) => station.stationID === stationID)[0];
-        if (!Object.keys(station.stationData).length) {
+        const stationImages = images.filter((image) => image.stationID === stationID);
+        if (!stationImages.length) {
             setOmnibarSelectionState('open');
             setShowMainNav(false);
             setOpeningShowed(true);

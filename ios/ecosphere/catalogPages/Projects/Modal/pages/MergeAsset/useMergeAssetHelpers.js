@@ -34,7 +34,8 @@ const useMergeAssetHelpers = (toggler) => {
     setClearPopupState,
     filtered,
     setFiltered,
-    permissions
+    permissions,
+    images
   } = useUniversalState();
 
   const {
@@ -259,15 +260,15 @@ const useMergeAssetHelpers = (toggler) => {
       )
       .map((station, idx) => {
         let displayDate = '';
-        if (station.stationData) {
-          const dates = Object.keys(station.stationData);
-          let earliest = Infinity;
-          for (const date of dates) {
-            const curDate = parseInt(date.replace(/-/g, ''));
-            if (curDate < earliest) {
-              earliest = curDate;
-              displayDate = date;
-            }
+        const stationImages = images.filter((image) => image.stationID === station.stationID);
+        const dates = stationImages.map((image) => image.date);
+        console.log("DATES")
+        let earliest = Infinity;
+        for (const date of dates) {
+          const curDate = parseInt(date.replace(/-/g, ''));
+          if (curDate < earliest) {
+            earliest = curDate;
+            displayDate = date;
           }
         }
         const projectHeight = listView ? getResponsiveHeight(116) : getResponsiveHeight(154);

@@ -56,7 +56,8 @@ const useProjectHelpers = () => {
     getResponsiveHeight,
     userEmail,
     stationData,
-    permissions
+    permissions,
+    images
   } = useUniversalState();
       
       
@@ -138,7 +139,7 @@ const useProjectHelpers = () => {
     if (asset.archived === true) {
       res = false
     }
-    if (asset.stationData !== undefined && Object.keys(asset.stationData).length === 0 && !permissions[`${projectID}_edit`]) {
+    if (images.filter(i => i.stationID === asset.stationID).length === 0 && !permissions[`${projectID}_edit`]) {
       res = false
     }
     return res

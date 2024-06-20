@@ -43,6 +43,7 @@ const StationList = ({useProjectHelpers}) => {
     getResponsiveWidth,
     userEmail,
     stationData,
+    images,
   } = useUniversalState();
 
   const {
@@ -92,15 +93,15 @@ const StationList = ({useProjectHelpers}) => {
     .filter((project) => showAsset(project))
     .map((station, idx) => {
       let displayDate = '';
-      if (station.stationData) {
-        const dates = Object.keys(station.stationData);
-        let earliest = Infinity;
-        for (const date of dates) {
-          const curDate = parseInt(date.replace(/-/g, ''));
-          if (curDate < earliest) {
-            earliest = curDate;
-            displayDate = date;
-          }
+      const stationImages = images.filter((image) => image.stationID === station.stationID);
+      const dates = stationImages.map((image) => image.date);
+      console.log("DATES")
+      let earliest = Infinity;
+      for (const date of dates) {
+        const curDate = parseInt(date.replace(/-/g, ''));
+        if (curDate < earliest) {
+          earliest = curDate;
+          displayDate = date;
         }
       }
       return (
@@ -112,9 +113,7 @@ const StationList = ({useProjectHelpers}) => {
             idx={idx}
             subProjectName={station.stationName}
             projectName={projects.filter((project) => project.projectID === projectID)[0].projectName}
-            info={`(${station.coordinates.length ? station.coordinates[0] : ''}), (${
-              station.coordinates.length ? station.coordinates[1] : ''
-            })`}
+            info={`(${station.stationLat}), (${station.stationLng})`}
             date={displayDate}
             creator={station.name}
             app='ecosnap'

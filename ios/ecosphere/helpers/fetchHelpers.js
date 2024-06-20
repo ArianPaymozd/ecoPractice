@@ -133,21 +133,16 @@ export const createAA = async (falsyAAObject, projectID) => {
 };
 
 export const createStation = async (projectID, id, name, projectName, creator) => {
-  const stationIDData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project`, {
-    method: 'PUT',
+  const stationIDData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/create`, {
+    method: 'POST',
     headers: {
       Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      projObj: {
-        stationName: name,
-        stationID: id,
-        images: [],
-        projectName: projectName,
-        name: creator,
-        stationData: {},
-      },
+      stationName: name,
+      projectName: projectName,
+      creator: creator,
       projectID: projectID,
     }),
   });
@@ -246,7 +241,7 @@ export const getAAs = async (projectID) => {
 
 export const getStations = async (projectID) => {
   try {
-    const stationData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/projects`, {
+    const stationData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/get-stations`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

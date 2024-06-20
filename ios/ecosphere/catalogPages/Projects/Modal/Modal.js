@@ -65,6 +65,7 @@ const Modal = ({useCatalogHelpers}) => {
 
   const {
     selected,
+    selectedImages,
     deleting, setDeleting,
     editing, setEditing,
     moving, setMoving,
@@ -175,8 +176,8 @@ const Modal = ({useCatalogHelpers}) => {
               )}
               {app === 'ecosnap' &&
                 permissions[`${projectID}_merge`]
-                && selected 
-                && Object.keys(selected.stationData).length > 0 
+                && selectedImages
+                && selectedImages.length > 0 
                 && (
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
@@ -208,8 +209,8 @@ const Modal = ({useCatalogHelpers}) => {
                 )}
               {app === 'ecosnap' &&
                 permissions[`${projectID}_merge`] 
-                && selected 
-                && Object.keys(selected.stationData).length > 0 
+                && selectedImages 
+                && selectedImages.length > 0 
                 && (
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}

@@ -79,7 +79,8 @@ const useModalHelpers = (useCatalogHelpers) => {
     setPopupMsgState,
     setClearPopupState,
     isConnected,
-    handleDeleteAssociatedRequests
+    handleDeleteAssociatedRequests,
+    images
   } = useUniversalState();
 
   const {
@@ -97,6 +98,8 @@ const useModalHelpers = (useCatalogHelpers) => {
       
   // STATE VALUES
   const [selected, setSelected] = useState(null);
+  const [selectedImages, setSelectedImages] = useState(null);
+
   const [deleting, setDeleting] = useState(false);
   const [editing, setEditing] = useState(false);
   const [moving, setMoving] = useState(false);
@@ -142,13 +145,14 @@ const useModalHelpers = (useCatalogHelpers) => {
     if (isModalVisible) {
       switch (app) {
         case 'ecosphere':
-          setSelected(projects.filter((proj) => proj.projectID === modalProjectID)[0]);
+          setSelected(projects.find((proj) => proj.projectID === modalProjectID));
           break;
         case 'ecoscan':
           setSelected(projectAAs.filter((aa) => aa.aaID === modalProjectID)[0]);
           break;
         case 'ecosnap':
-          setSelected(projectStations.filter((station) => station.stationID === modalProjectID)[0]);
+          setSelected(projectStations.find((station) => station.stationID === modalProjectID));
+          setSelectedImages(images.filter((image) => image.stationID === modalProjectID));
           break;
       }
     }
@@ -225,6 +229,7 @@ const useModalHelpers = (useCatalogHelpers) => {
     setModalProjectID('');
     setShowMainNav(true);
     setSelected(null);
+    setSelectedImages(null);
     setDeleting(false);
     setEditing(false);
     setMoving(false);
@@ -455,6 +460,7 @@ const styles = StyleSheet.create({
       
   return {
     selected, setSelected,
+    selectedImages, setSelectedImages,
     deleting, setDeleting,
     editing, setEditing,
     moving, setMoving,

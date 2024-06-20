@@ -30,13 +30,13 @@ export function ContextProvider({ children }) {
   stationIDRef.current = stationID;
 
   const getStations = async (passedStationID = stationID) => {
-    const projObj = await updateStations(projectID);
+    const stations = await updateStations(projectID);
     if (passedStationID.length > 0) {
-      const cur = projObj.filter((station) => station.stationID === passedStationID)[0];
+      const cur = stations.filter((station) => station.stationID === passedStationID)[0];
       setCurStation(cur);
-      setDate1(Object.keys(cur.stationData)[0]);
+      setDate1(images[0].date);
     }
-    return projObj;
+    return stations;
   };
 
   useEffect(() => {

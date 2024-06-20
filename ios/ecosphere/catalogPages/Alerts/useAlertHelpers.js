@@ -32,6 +32,7 @@ const useAlertHelpers = () => {
   // STATE VALUES
   const [selectedRequest, setSelectedRequest] = useState(null);
   const [previewAsset, setPreviewAsset] = useState(null);
+  const [previewAssetImages, setPreviewAssetImages] = useState(null);
   const [showPreview, setShowPreview] = useState(false);
   const [clearing, setClearing] = useState(false);
   const [withdrawing, setWithdrawing] = useState(false);
@@ -147,7 +148,7 @@ const useAlertHelpers = () => {
   const handleAcceptRequest = async () => {
     try {
       if (selectedRequest.destination === 'project') {
-        await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/copy`, {
+        await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/copy`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -162,7 +163,7 @@ const useAlertHelpers = () => {
           }),
         });
       } else {
-        await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/merge`, {
+        await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/merge`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -258,7 +259,7 @@ const useAlertHelpers = () => {
 
   const handleSelectRequest = async (request) => {
 
-    const stationData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project`, {
+    const stationData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/get-station`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -268,40 +269,37 @@ const useAlertHelpers = () => {
         stationID: request.assetID,
       }),
     });
-    const station = await stationData.json();
+    const {station, images} = await stationData.json();
     let renewed = false;
-    for (const date of Object.keys(station.stationData)) {
-      for (const dir of dirs) {
-        const expiration =
-          (
-            station.stationData[date][dir.value] &&
-            station.stationData[date][dir.value].fileData &&
-            station.stationData[date][dir.value].fileData.length
-          ) ?
-            parseInt(station.stationData[date][dir.value].fileData.split('Expires=')[1].split('&')[0])
-          : Date.now();
-        if (Date.now() / 1000 > expiration) {
-          await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/renew`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-            },
-            body: JSON.stringify({
-              stationID: station.stationID,
-              date: date,
-              dir: dir.value,
-              image: station.stationData[date][dir.value].fileData,
-              projectID: station.projectID,
-            }),
-          });
-          renewed = true;
-        }
+    for (const image of images) {
+      const expiration =
+        (
+          image.imageLink &&
+          image.imageLink.length
+        ) ?
+          parseInt(image.imageLink.split('Expires=')[1].split('&')[0])
+        : Date.now();
+      if (Date.now() / 1000 > expiration) {
+        await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/image/renew`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: JSON.stringify({
+            stationID: station.stationID,
+            date: image.date,
+            dir: image.dir,
+            image: image.imageLink,
+            projectID: station.projectID,
+          }),
+        });
+        renewed = true;
       }
     }
 
     if (renewed) {
-      const newStationData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project`, {
+      const newStationData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/get-station`, {
         method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -311,14 +309,16 @@ const useAlertHelpers = () => {
           stationID: request.assetID,
         }),
       });
-      const newStation = await newStationData.json();
+      const newStationdata = await newStationData.json();
       setSelectedRequest(request);
-      setPreviewAsset(newStation);
+      setPreviewAsset(newStationdata.station);
+      setPreviewAssetImages(newStationdata.images)
       setShowMainNav(false);
       setShowPreview(true);
     } else {
       setSelectedRequest(request);
       setPreviewAsset(station);
+      setPreviewAssetImages(images)
       setShowMainNav(false);
       setShowPreview(true);
     }
@@ -330,6 +330,7 @@ const useAlertHelpers = () => {
     return {
       selectedRequest, setSelectedRequest,
       previewAsset, setPreviewAsset,
+      previewAssetImages, setPreviewAssetImages,
       showPreview, setShowPreview,
       clearing, setClearing,
       withdrawing, setWithdrawing,

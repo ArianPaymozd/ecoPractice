@@ -164,10 +164,10 @@ export function ContextProvider({ children }) {
   const updateStations = async (passedProjectID = projectID, renew = false, connected = isConnected) => {
     let data;
     let stationsJson;
-    let projObj = [];
+    let stations = [];
     let images = [];
     if (connected) {
-      data = await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
+      data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-stations`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -178,14 +178,10 @@ export function ContextProvider({ children }) {
         }),
       });
       stationsJson = await data.json();
-      projObj =
-        stationsJson.length ? stationsJson[0].projObj.filter((i) => !i.archived || i.archived === undefined) : [];
-      images =
-        stationsJson.length ?
-          await removeDuplicates(
-            stationsJson[0].images.reverse().filter((i) => !i.archived || i.archived === undefined)
-          )
-        : [];
+      stations = stationsJson.stations.filter(i => i.archived !== true)
+      images = await removeDuplicates(
+        stationsJson.images.reverse().filter((i) => i => i.archived !== true)
+      )
       if (renew) {
         for (const image of images) {
           const expiration = parseInt(image.image.split('Expires=')[1].split('&')[0]);
@@ -200,7 +196,7 @@ export function ContextProvider({ children }) {
             });
           }
         }
-        data = await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
+        data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-stations`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -211,14 +207,10 @@ export function ContextProvider({ children }) {
           }),
         });
         stationsJson = await data.json();
-        projObj =
-          stationsJson.length ? stationsJson[0].projObj.filter((i) => !i.archived || i.archived === undefined) : [];
-        images =
-          stationsJson.length ?
-            await removeDuplicates(
-              stationsJson[0].images.reverse().filter((i) => !i.archived || i.archived === undefined)
-            )
-          : [];
+        stations = stationsJson.stations.filter(i => i.archived !== true)
+        images = await removeDuplicates(
+          stationsJson.images.reverse().filter((i) => i => i.archived !== true)
+        )
       }
     } else {
       const offlineData = await AsyncStorage.getItem('offlineData');
@@ -230,9 +222,9 @@ export function ContextProvider({ children }) {
           await removeDuplicates(data.images.reverse().filter((i) => !i.archived || i.archived === undefined))
         : [];
     }
-    setStationData(projObj);
+    setStationData(stations);
     setImages(images);
-    return projObj;
+    return stations;
   };
 
   const handleOffline = async (state) => {

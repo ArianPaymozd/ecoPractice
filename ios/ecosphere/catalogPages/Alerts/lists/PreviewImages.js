@@ -12,6 +12,7 @@ const PreviewImages = ({useAlertHelpers}) => {
 
   const {
     previewAsset,
+    previewAssetImages,
 
 
 
@@ -22,7 +23,7 @@ const PreviewImages = ({useAlertHelpers}) => {
 
   return (
     <>
-      {Object.keys(previewAsset.stationData).map((date, idx) => {
+      {previewAssetImages.filter(i => i.archived !== true).map((image, idx) => {
         return (
           <>
             <Text
@@ -35,38 +36,25 @@ const PreviewImages = ({useAlertHelpers}) => {
             >
               {date}
             </Text>
-            {dirs
-              .filter(
-                (i) =>
-                  previewAsset.stationData[date][i.value] &&
-                  previewAsset.stationData[date][i.value].fileData &&
-                  previewAsset.stationData[date][i.value].fileData.length
-              )
-              .map((dir, dirIDX) => {
-                return (
-                  <>
-                    <ImageLoader
-                      style={{
-                        width: getResponsiveWidth(358),
-                        height: getResponsiveHeight(159),
-                        borderRadius: 7,
-                      }}
-                      img={previewAsset.stationData[date][dir.value].fileData}
-                    />
-                    <Text
-                      style={{
-                        color: '#CCCCCC',
-                        fontFamily: 'Poppins-Regular',
-                        fontSize: getResponsiveHeight(14),
-                        marginTop: getResponsiveWidth(8),
-                        marginBottom: getResponsiveHeight(32),
-                      }}
-                    >
-                      {dir.label}
-                    </Text>
-                  </>
-                );
-              })}
+            <ImageLoader
+              style={{
+                width: getResponsiveWidth(358),
+                height: getResponsiveHeight(159),
+                borderRadius: 7,
+              }}
+              img={image.imageLink}
+            />
+            <Text
+              style={{
+                color: '#CCCCCC',
+                fontFamily: 'Poppins-Regular',
+                fontSize: getResponsiveHeight(14),
+                marginTop: getResponsiveWidth(8),
+                marginBottom: getResponsiveHeight(32),
+              }}
+            >
+              {dirs.find((dir) => dir.dirID === image.dirID).label}
+            </Text>
           </>
         );
       })}

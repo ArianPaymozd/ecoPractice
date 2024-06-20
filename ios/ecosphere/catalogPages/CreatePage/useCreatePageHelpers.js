@@ -172,8 +172,8 @@ const useCreatePageHelpers = () => {
 
   const getProjectStations = async (projectID) => {
     if (isConnected) {
-      const stations = await getStations(projectID);
-      setStations(stations.length ? stations[0].projObj : []);
+      const stationInfo = await getStations(projectID);
+      setStations(stationInfo.stations);
     } else {
       const data = JSON.parse(await AsyncStorage.getItem('offlineData'));
       const stations = data.stations[projectID].projObj;
@@ -454,11 +454,9 @@ const useCreatePageHelpers = () => {
             const newStation = {
               stationName: name,
               stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
-              images: [],
               projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
               name: `${firstName} ${lastName}`,
-              stationData: {},
-              coordinates: [],
+              projectID: selectedProjectID,
             };
             const action = {
               action: 'create-station',
