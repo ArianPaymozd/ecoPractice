@@ -89,7 +89,7 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
            }
            {files.length === 8 && <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: getResponsiveHeight(20), height: deviceHeight * 0.77 }}>
               <Text style={{ ...styles.uploadChoiceUnselect, marginBottom: getResponsiveHeight(12), paddingHorizontal: 0 }}>
-                {Object.keys(stationObjectRef.current)[0]}
+                {stationObjectRef.current.length > 0 && stationObjectRef.current[0].date}
               </Text>
               <ScrollView>
                 <Pressable>

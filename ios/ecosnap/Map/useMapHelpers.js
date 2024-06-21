@@ -25,19 +25,30 @@ const useMapHelpers = () => {
     setPopupMsgState,
     setClearPopupState,
     getResponsiveHeight,
-    getResponsiveWidth
+    getResponsiveWidth,
+    images
   } = useUniversalState();
   
   
   
   
   // STATE VALUES
-  const [initialLocation, setInitialLocation] = useState([0, 0]);
-  const [newLocation, setNewLocation] = useState([]);
+  const [initialLocation, setInitialLocation] = useState({
+    lat: 0,
+    lng: 0
+  });
+  const [newLocation, setNewLocation] = useState({
+    lat: 0,
+    lng: 0
+  });
   const [selectedStation, setSelectedStation] = useState(null);
+  const [selectedStationImages, setSelectedStationImages] = useState([]);
   const [relocating, setRelocating] = useState(false);
   const [moved, setMoved] = useState(false);
-  const [oldLocation, setOldLocation] = useState([]);
+  const [oldLocation, setOldLocation] = useState({
+    lat: 0,
+    lng: 0
+  });
   const [unplaced, setUnplaced] = useState([]);
   const [placed, setPlaced] = useState([]);
   const [showSelectionPopUp, setShowSelectionPopUp] = useState(false);
@@ -71,7 +82,8 @@ const useMapHelpers = () => {
     const placed = [];
     const unplaced = [];
     for (const station of stationData) {
-      if (!station.coordinates.length || station.unplaced) {
+      console.log(station.stationLat, station.stationLng, station)
+      if (station.stationLat + station.stationLng === 0 || station.unplaced) {
         station.unplaced = true;
         unplaced.push(station);
       } else {
@@ -94,8 +106,8 @@ const useMapHelpers = () => {
   const zoomToStations = () => {
     const coords = [];
     for (const station of stationData) {
-      if (station.coordinates.length === 2) {
-        coords.push({ latitude: station.coordinates[1], longitude: station.coordinates[0] });
+      if (station.stationLat + station.stationLng !== 0) {
+        coords.push({ latitude: station.stationLat, longitude: station.stationLng });
       }
     }
     mapRef.current && mapRef.current.fitToCoordinates(coords, {
@@ -112,13 +124,14 @@ const useMapHelpers = () => {
   const selectMarker = (station) => {
     getStations(false, station.stationID);
     setStationID(station.stationID);
-    setNewLocation(station.unplaced ? initialLocation : station.coordinates);
+    setNewLocation(station.unplaced ? initialLocation : {lat: selectedStation.stationLat, lng: selectedStation.stationLng});
     setSelectedStation(station);
+    setSelectedStationImages(images.filter((image) => image.stationID === station.stationID));
     setUploadProjectID(station.stationID);
     setRelocating(false);
     setShowSelectionPopUp(false);
     setShowMainNav(false);
-    mapRef.current.fitToCoordinates([{ latitude: station.coordinates[1], longitude: station.coordinates[0] }], {
+    mapRef.current.fitToCoordinates([{ latitude: selectedStation.stationLat, longitude: selectedStation.stationLng }], {
       animated: true,
       edgePadding: {
         top: 240,
@@ -131,8 +144,12 @@ const useMapHelpers = () => {
 
   const deselectMarker = () => {
     getStations(false, selectedStation.stationID);
-    setNewLocation([]);
+    setNewLocation({
+      lat: 0,
+      lng: 0
+    });
     setSelectedStation(null);
+    setSelectedStationImages([]);
     setUploadProjectID('');
     setRelocating(false);
     setShowSelectionPopUp(false);
@@ -141,24 +158,24 @@ const useMapHelpers = () => {
     zoomToStations();
   };
 
-  const relocateStation = async (stationID) => {
-    const coords = stationData.filter((station) => stationID === station.stationID)[0].coordinates;
-    const data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
+  const relocateStation = async () => {
+    await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/relocate`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       },
       body: JSON.stringify({
-        coordinates: coords,
-        stationID: stationID,
+        lat: selectedStation.lat,
+        lng: selectedStation.lng,
+        stationID: selectedStation.stationID,
       }),
     });
     if (data.ok) {
       setPopupMsgState({ message: `Success: Station relocated`, success: true });
       setClearPopupState(true);
       setMoved(false);
-      await getStations(false, stationID);
+      await getStations(false, selectedStation.stationID);
     } else {
       setPopupMsgState({ message: `Station relocation failed. Please try again`, success: false });
       setClearPopupState(true);
@@ -212,6 +229,7 @@ const useMapHelpers = () => {
   return {
     initialLocation, setInitialLocation,
     newLocation, setNewLocation,
+    selectedStationImages, setSelectedStationImages,
     selectedStation, setSelectedStation,
     relocating, setRelocating,
     moved, setMoved,

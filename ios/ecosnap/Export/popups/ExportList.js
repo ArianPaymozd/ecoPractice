@@ -100,7 +100,7 @@ const ExportList = ({useExportHelpers}) => {
         <Pressable>
           {exports.map((item, idx) => {
             return filteredImages
-              .filter((i) => i.archived === undefined || !i.archived)
+              .filter((i) => i.archived !== true)
               .map((image, imgIDX) => {
                 if (item.stationID === image.stationID && item.dir === image.dir && item.date === image.date)
                   return (
@@ -112,7 +112,7 @@ const ExportList = ({useExportHelpers}) => {
                           borderRadius: 7,
                           marginRight: getResponsiveWidth(16),
                         }}
-                        source={{ uri: image.image }}
+                        source={{ uri: image.imageLink }}
                       />
                       <View
                         style={{
@@ -131,7 +131,7 @@ const ExportList = ({useExportHelpers}) => {
                             numberOfLines={1}
                             style={{ ...styles.italicText, fontSize: getResponsiveHeight(11), marginBottom: getResponsiveHeight(4), maxWidth: getResponsiveWidth(129) }}
                           >
-                            {stationData.filter((station) => station.stationID === item.stationID)[0].stationName}
+                            {stationData.find((station) => station.stationID === item.stationID).stationName}
                           </Text>
                           <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{item.date}</Text>
                         </View>

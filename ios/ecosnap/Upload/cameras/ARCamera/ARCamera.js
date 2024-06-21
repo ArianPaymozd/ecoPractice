@@ -28,6 +28,7 @@ export default ARCamera = ({useUploadHelpers}) => {
 
 
   const {
+    selectedStation,
     setCameraState,
 
 
@@ -111,15 +112,15 @@ export default ARCamera = ({useUploadHelpers}) => {
               >
                 <Marker
                   coordinate={{
-                    latitude: stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates[1],
-                    longitude: stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates[0],
+                    latitude: selectedStation.stationLat,
+                    longitude: selectedStation.stationLng,
                   }}
                   title={null}
                   draggable={false}
                 >
                   <View style={{ alignItems: 'center' }}>
                     <Text style={{ marginBottom: getResponsiveHeight(8), fontSize: getResponsiveHeight(18), color: 'black', fontFamily: 'Poppins-SemiBold' }}>
-                      {stationData.filter((station) => uploadProjectID === station.stationID)[0].stationName}
+                      {selectedStation.stationName}
                     </Text>
                     <RedPin width={getResponsiveWidth(28)} height={getResponsiveHeight(51)} />
                   </View>
@@ -257,7 +258,7 @@ export default ARCamera = ({useUploadHelpers}) => {
                       }}
                     >
                       {' '}
-                      {stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
+                      {selectedStation.stationName}
                     </Text>
                   </Text>
                   <Text

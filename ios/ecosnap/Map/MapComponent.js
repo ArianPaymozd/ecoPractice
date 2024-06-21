@@ -39,6 +39,7 @@ const MapComponent = () => {
     projects,
     userEmail,
     projectID,
+    permissions
   } = useUniversalState();
 
   const helpers = useMapHelpers()
@@ -84,8 +85,8 @@ const MapComponent = () => {
         }}
         style={{ height: deviceHeight, width: deviceWidth }}
         onRegionChangeComplete={(region) => {
-          if (initialLocation.length) return;
-          setInitialLocation([region.longitude, region.latitude]);
+          if (initialLocation.lat + initialLocation.lng !== 0) return;
+          setInitialLocation({lng: region.longitude, lat: region.latitude});
         }}
         onMapReady={(map) => {
           zoomToStations();
@@ -93,7 +94,7 @@ const MapComponent = () => {
       >
         {placed.map((station, idx) => {
           if (selectedStation && selectedStation.stationID !== station.stationID) return;
-          if (station.coordinates.length)
+          if (selectedStation && selectedStation.stationLat + selectedStation.stationLng !== 0)
             return (
               <Marker
                 onSelect={() => null}
@@ -101,32 +102,29 @@ const MapComponent = () => {
                   selectMarker(station);
                 }}
                 onDrag={(e) => {
-                  setNewLocation([e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude]);
+                  setNewLocation({lng: e.nativeEvent.coordinate.longitude, lat: e.nativeEvent.coordinate.latitude});
                 }}
                 onDragEnd={(e) => {
                   setMoved(true);
                   setStationData(
                     stationData.map((movedStation) => {
-                      if (movedStation.stationID === station.stationID)
-                        movedStation.coordinates = [
-                          e.nativeEvent.coordinate.longitude,
-                          e.nativeEvent.coordinate.latitude,
-                        ];
+                      if (movedStation.stationID === station.stationID) {
+                        movedStation.stationLng = e.nativeEvent.coordinate.longitude
+                        movedStation.stationLat = e.nativeEvent.coordinate.latitude
+                      }
                       return movedStation;
                     })
                   );
                 }}
                 onDragStart={(e) => {
-                  setOldLocation([e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude]);
+                  setOldLocation({lng: e.nativeEvent.coordinate.longitude, lat: e.nativeEvent.coordinate.latitude});
                 }}
                 key={idx}
-                coordinate={{ latitude: station.coordinates[1], longitude: station.coordinates[0] }}
+                coordinate={{ latitude: station.stationLat, longitude: station.stationLng }}
                 title={null}
                 draggable={
                   selectedStation !== null &&
-                  projects
-                    .find((project) => project.projectID === projectID)
-                    .users.find((user) => user.email === userEmail).edit
+                  permissions[`${projectID}_edit`]
                 }
               >
                 {selectedStation && selectedStation.stationID === station.stationID ?
@@ -185,17 +183,16 @@ const MapComponent = () => {
               }}
               onSelect={() => null}
               onDrag={(e) => {
-                setNewLocation([e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude]);
+                setNewLocation({lng: e.nativeEvent.coordinate.longitude, lat: e.nativeEvent.coordinate.latitude});
               }}
               onDragEnd={(e) => {
                 setMoved(true);
                 setStationData(
                   stationData.map((movedStation) => {
-                    if (movedStation.stationID === station.stationID)
-                      movedStation.coordinates = [
-                        e.nativeEvent.coordinate.longitude,
-                        e.nativeEvent.coordinate.latitude,
-                      ];
+                    if (movedStation.stationID === station.stationID) {
+                      movedStation.stationLng = e.nativeEvent.coordinate.longitude
+                      movedStation.stationLat = e.nativeEvent.coordinate.latitude
+                    }
                     return movedStation;
                   })
                 );
@@ -205,9 +202,9 @@ const MapComponent = () => {
               }}
               key={idx}
               coordinate={
-                station.coordinates.length ?
-                  { latitude: station.coordinates[1], longitude: station.coordinates[0] }
-                : { latitude: initialLocation[1], longitude: initialLocation[0] }
+                selectedStation && selectedStation.stationLat + selectedStation.stationLng !== 0 ?
+                  { latitude: station.stationLat, longitude: station.stationLng }
+                : { latitude: initialLocation.lat, longitude: initialLocation.lng }
               }
               title={null}
               draggable={selectedStation !== null}

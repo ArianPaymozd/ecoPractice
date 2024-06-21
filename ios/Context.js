@@ -224,7 +224,7 @@ export function ContextProvider({ children }) {
     }
     setStationData(stations);
     setImages(images);
-    return stations;
+    return {stations, images};
   };
 
   const handleOffline = async (state) => {

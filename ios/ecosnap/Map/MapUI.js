@@ -35,6 +35,7 @@ const MapUI = ({useMapHelpers}) => {
     projects,
     userEmail,
     projectID,
+    permissions
   } = useUniversalState();
 
   const {
@@ -71,7 +72,7 @@ const MapUI = ({useMapHelpers}) => {
     <>
       {(
         selectedStation &&
-        projects.find((project) => project.projectID === projectID).users.find((user) => user.email === userEmail).edit
+        permissions[`${projectID}_edit`]
       ) &&
         <View
           style={
@@ -144,12 +145,13 @@ const MapUI = ({useMapHelpers}) => {
               onPress={(data, details = null) => {
                 const coords = details.geometry.location;
                 if (selectedStation !== null) {
-                  setNewLocation([coords.lat, coords.lng]);
+                  setNewLocation({lat: coords.lat, lng: coords.lng});
                   setMoved(true);
                   setStationData(
                     stationData.map((movedStation) => {
                       if (movedStation.stationID === selectedStation.stationID)
-                        movedStation.coordinates = [coords.lng, coords.lat];
+                        movedStation.stationLat = coords.lat;
+                        movedStation.stationLng = coords.lng;
                       return movedStation;
                     })
                   );
@@ -318,7 +320,7 @@ const MapUI = ({useMapHelpers}) => {
         <View style={{ ...gridArea(844, 9, [614, 7, 844, 8]), alignItems: 'center' }}>
           <TouchableOpacity
             onPress={() => {
-              mapRef.current.fitToCoordinates([{ latitude: oldLocation[1], longitude: oldLocation[0] }], {
+              mapRef.current.fitToCoordinates([{ latitude: oldLocation.lat, longitude: oldLocation.lng }], {
                 animated: true,
                 edgePadding: {
                   top: 240,
@@ -329,7 +331,10 @@ const MapUI = ({useMapHelpers}) => {
               });
               setStationData(
                 stationData.map((movedStation) => {
-                  if (movedStation.stationID === selectedStation.stationID) movedStation.coordinates = oldLocation;
+                  if (movedStation.stationID === selectedStation.stationID) {
+                    movedStation.stationLat = oldLocation.lat;
+                    movedStation.stationLng = oldLocation.lng;
+                  }
                   return movedStation;
                 })
               );
@@ -351,15 +356,13 @@ const MapUI = ({useMapHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             },
-            !projects.find((project) => project.projectID === projectID).users.find((user) => user.email === userEmail)
-              .edit && {
+            !permissions[`${projectID}_edit`] && {
               ...gridArea(844, 9, [138, 2, 182, 7]),
             },
           ]}
         >
           {
-            projects.find((project) => project.projectID === projectID).users.find((user) => user.email === userEmail)
-            .edit && 
+            permissions[`${projectID}_edit`] && 
               <Text style={{ fontSize: getResponsiveHeight(12), fontFamily: 'Poppins-Italic', color: '#f1f1f1', alignItems: 'center' }}>
                 (Optional: Drag and drop pin)
               </Text>
@@ -378,7 +381,7 @@ const MapUI = ({useMapHelpers}) => {
               }}
             >
               {Math.abs(newLocation[1]).toFixed(4)}
-              {newLocation[1] >= 0 ? 'N' : 'S'}
+              {newLocation.lat >= 0 ? 'N' : 'S'}
             </Text>
             <Text
               style={{
@@ -389,7 +392,7 @@ const MapUI = ({useMapHelpers}) => {
               }}
             >
               {Math.abs(newLocation[0]).toFixed(4)}
-              {newLocation[0] >= 0 ? 'E' : 'W'}
+              {newLocation.lng >= 0 ? 'E' : 'W'}
             </Text>
           </View>
         </View>

@@ -27,6 +27,7 @@ const useAppHelpers = () => {
         setOpeningShowed,
         setShowMainNav,
         setCurStation,
+        setCurImages,
         setDate1,
     } = useGlobalState();
 
@@ -44,7 +45,6 @@ const useAppHelpers = () => {
 // HANDLERS
     const hasPictures = async () => {
         setBuffering(true);
-        const stations = await getStations(stationID);
         const stationImages = images.filter((image) => image.stationID === stationID);
         if (!stationImages.length) {
             setOmnibarSelectionState('open');
@@ -57,10 +57,12 @@ const useAppHelpers = () => {
     };
 
     const handleRefresh = async () => {
-        const projObj = await updateStations(projectID, true);
+        const {stations, images} = await updateStations(projectID, true);
         if (stationID.length > 0) {
-            const cur = projObj.filter((station) => station.stationID === stationID)[0];
+            const cur = stations.find((station) => station.stationID === stationID)[0];
+            const curImgs = images.filter((image) => image.stationID === stationID);
             setCurStation(cur);
+            setCurImages(curImgs);
             setDate1(Object.keys(cur.stationData)[0]);
         }
     };

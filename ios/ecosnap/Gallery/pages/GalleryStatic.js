@@ -22,7 +22,8 @@ const GalleryStatic = ({useGalleryHelpers}) => {
   const { 
     date1, 
     date2, 
-    curStation, 
+    curStation,
+    curImages, 
     setLeaving, 
   } = useGlobalState();
 
@@ -40,6 +41,8 @@ const GalleryStatic = ({useGalleryHelpers}) => {
 
   const {
     dir,
+    img1,
+    img2,
     setDropdown1,
     setDropdown2,
     setDirectionDropdown,
@@ -103,7 +106,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                 <EcoSnapDropDownPin />
               </View>
               <Text numberOfLines={1} style={{ ...styles.subheaderText, maxWidth: getResponsiveWidth(175) }}>
-                {stationData.filter((station) => station.stationID === stationID)[0].stationName}
+                {curStation.stationName}
               </Text>
               <View style={{ marginLeft: getResponsiveWidth(16) }}>
                 <EcoSnapDropDownArrow />
@@ -163,20 +166,20 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                   <EcoSnapDropDownArrow />
                 </View>
               </TouchableOpacity>
-              {curStation !== undefined && Object.keys(curStation.stationData).length > 0 && date1 &&
+              {img1 &&
                 <View>
                   <ImageLoader
                     style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7 }}
-                    img={curStation.stationData[date1][dir].fileData}
+                    img={img1.imageLink}
                   />
-                  {curStation.stationData[date1][dir].caption ?
+                  {img1.caption &&
                     <Text style={{ ...styles.captionText, marginTop: getResponsiveHeight(12) }}>
-                      {curStation.stationData[date1][dir].caption}
+                      {img1.caption}
                     </Text>
-                  : null}
+                  }
                 </View>
               }
-              {(curStation === undefined || Object.keys(curStation.stationData).length === 0 || !date1) && <View
+              {(!img1 || !date1) && <View
                   style={{
                     ...styles.emptyPic,
                     alignItems: 'center',
@@ -201,20 +204,20 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                   </View>
                 </TouchableOpacity>
               </View>
-              {curStation !== undefined && Object.keys(curStation.stationData).length > 0 && date2 &&
+              {img2 && date2 &&
                 <View>
                   <ImageLoader
                     style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7 }}
-                    img={curStation.stationData[date2][dir].fileData}
+                    img={img2.imageLink}
                   />
-                  {curStation.stationData[date2][dir].caption ?
+                  {img2.caption &&
                     <Text style={{ ...styles.captionText, marginTop: getResponsiveHeight(12) }}>
-                      {curStation.stationData[date2][dir].caption}
+                      {img2.caption}
                     </Text>
-                  : null}
+                  }
                 </View>
               }
-              {(curStation === undefined || Object.keys(curStation.stationData).length === 0 || !date2) && 
+              {(!img2 || !date2) && 
                 <View
                   style={{
                     ...styles.emptyPic,

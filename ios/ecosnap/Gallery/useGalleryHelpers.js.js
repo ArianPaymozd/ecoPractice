@@ -26,8 +26,10 @@ const useGalleryHelpers = () => {
     date2, 
     setDate2, 
     curStation, 
+    curImages,
     setLeaving, 
-    setCurStation 
+    setCurStation,
+    setCurImages
   } = useGlobalState();
 
   const {
@@ -55,6 +57,8 @@ const useGalleryHelpers = () => {
 // STATE VALUES
   const [dir, setDir] = useState('N');
   const [dateDropdown, setDateDropdown] = useState([]);
+  const [img1, setImg1] = useState(null);
+  const [img2, setImg2] = useState(null);
   const [dropdown1, setDropdown1] = useState(false);
   const [dropdown2, setDropdown2] = useState(false);
   const [directionDropdown, setDirectionDropdown] = useState(false);
@@ -102,21 +106,23 @@ const useGalleryHelpers = () => {
 
 // useEffects
   useEffect(() => {
-    if (Object.keys(curStation).length === 0) return;
-    const dates = Object.keys(curStation.stationData);
+    if (curImages.length === 0) return;
+    const dates = curImages.map((image) => image.date);
     const info = dates
       .map((date) => {
         return { label: date, value: date };
       })
-      .filter((date) => date.value !== 'undefined');
     setDateDropdown(info);
     setDate1(dates[0]);
+    setImg1(curImages.find((image) => image.date === dates[0]));
+    setImg2({});
     setDate2('');
-  }, [JSON.stringify(curStation)]);
+  }, [JSON.stringify(curImages)]);
 
   useEffect(() => {
     setCurStation(stationData.find((station) => station.stationID === stationID));
-  }, [JSON.stringify(stationData)]);
+    setCurImages(images.filter((image) => image.stationID === stationID));
+  }, [JSON.stringify(stationData), JSON.stringify(images)]);
 
   useEffect(() => {
     runOnUI(() => {
@@ -128,7 +134,7 @@ const useGalleryHelpers = () => {
     if (editing) {
       startEditing();
     }
-  }, [dir,]);
+  }, [dir]);
 
   useEffect(() => {
     const values = [dropdown1, dropdown2, directionDropdown, photoStationDropdown, editing];
@@ -146,20 +152,19 @@ const useGalleryHelpers = () => {
   const startEditing = () => {
     setEditing(true);
     setNewStationName(curStation.stationName);
+    if (img1) {
+      setNewImage1({ uri: img1.imageLink });
 
-    if (Object.keys(curStation.stationData).length && date1 && date1.length && curStation.stationData[date1][dir]) {
-      setNewImage1({ uri: curStation.stationData[date1][dir].fileData });
-
-      if (curStation.stationData[date1][dir].caption !== undefined) {
-        setNewCaption1(curStation.stationData[date1][dir].caption);
+      if (img1.caption) {
+        setNewCaption1(img1.caption);
       }
     }
 
-    if (Object.keys(curStation.stationData).length && date2 && date2.length && curStation.stationData[date2][dir]) {
-      setNewImage2({ uri: curStation.stationData[date2][dir].fileData });
+    if (img2) {
+      setNewImage2({ uri: img2.imageLink });
 
-      if (curStation.stationData[date2][dir].caption !== undefined) {
-        setNewCaption2(curStation.stationData[date2][dir].caption);
+      if (img2.caption) {
+        setNewCaption2(img2.caption);
       }
     }
 
@@ -179,17 +184,17 @@ const useGalleryHelpers = () => {
   const madeEdits = () => {
     let res = false;
     if (newStationName !== curStation.stationName) res = true;
-    if (newImage1 && newImage1 !== curStation.stationData[date1][dir].fileData) res = true;
-    if (date2 && newImage2 && newImage2 !== curStation.stationData[date2][dir].fileData) res = true;
+    if (img1 && newImage1.uri !== img1.imageLink) res = true;
+    if (img2 && newImage2.uri !== img2.imageLink) res = true;
     if (
-      (curStation.stationData[date1][dir].caption || newCaption1) &&
-      newCaption1 !== curStation.stationData[date1][dir].caption
+      (img1.caption || newCaption1) &&
+      newCaption1 !== img1.caption
     )
       res = true;
     if (
       date2 &&
-      (curStation.stationData[date2][dir].caption || newCaption2) &&
-      newCaption2 !== curStation.stationData[date2][dir].caption
+      (img2.caption || newCaption2) &&
+      newCaption2 !== img2.caption
     )
       res = true;
     return res;
@@ -207,22 +212,26 @@ const useGalleryHelpers = () => {
 // HANDLERS
 
   const handleSetDate1 = (date) => {
-    if (Object.keys(curStation.stationData).length && curStation.stationData[date][dir]) {
-      setNewImage1({ uri: curStation.stationData[date][dir].fileData });
+    const img = curImages.find((image) => image.date === date && image.dir === dir);
+    setImg1(img);
+    if (img) {
+      setNewImage1({ uri: img.imageLink });
 
-      if (curStation.stationData[date][dir].caption !== undefined) {
-        setNewCaption1(curStation.stationData[date][dir].caption);
+      if (img.caption) {
+        setNewCaption1(img.caption);
       }
     }
     setDate1(date);
   }
 
   const handleSetDate2 = (date) => {
-    if (Object.keys(curStation.stationData).length && curStation.stationData[date][dir]) {
-      setNewImage2({ uri: curStation.stationData[date][dir].fileData });
+    const img = curImages.find((image) => image.date === date && image.dir === dir);
+    setImg2(img);
+    if (img) {
+      setNewImage2({ uri: img.imageLink});
 
-      if (curStation.stationData[date][dir].caption !== undefined) {
-        setNewCaption2(curStation.stationData[date][dir].caption);
+      if (img.caption) {
+        setNewCaption2(img.caption);
       }
     }
     setDate2(date);
@@ -288,10 +297,9 @@ const useGalleryHelpers = () => {
         stationID: stationID,
         date: date,
         dir: dir,
-        fileName: filename,
       })
     );
-    await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/update-image`, {
+    await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/update-image`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -324,7 +332,7 @@ const useGalleryHelpers = () => {
       setStationData(newStations);
       return;
     }
-    await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/update-caption`, {
+    await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/caption`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -361,7 +369,7 @@ const useGalleryHelpers = () => {
       setStationData(newStations);
       return;
     }
-    await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/rename`, {
+    await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/rename`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -388,16 +396,16 @@ const useGalleryHelpers = () => {
 
   const handleSave = async () => {
     try {
-      if (newImage1.uri !== curStation.stationData[date1][dir].fileData) {
+      if (img1 && newImage1.uri !== img1.imageLink) {
         await handleSaveImage(date1, newImage1);
       }
-      if (date2 && newImage2.uri !== curStation.stationData[date2][dir].fileData) {
+      if (img2 && newImage2.uri !== img2.imageLink) {
         await handleSaveImage(date2, newImage2);
       }
-      if (newCaption1 !== curStation.stationData[date1][dir].caption) {
+      if (img1 && newCaption1 !== img1.caption) {
         await handleSaveCaption(newCaption1, date1);
       }
-      if (date2 && newCaption2 !== curStation.stationData[date2][dir].caption) {
+      if (img2 && newCaption2 !== img2.caption) {
         await handleSaveCaption(newCaption2, date2);
       }
       if (newStationName !== curStation.stationName) {
@@ -417,19 +425,19 @@ const useGalleryHelpers = () => {
   };
 
   const handleCancelEdit = async () => {
-    if (Object.keys(curStation.stationData).length && date1 && date1.length && curStation.stationData[date1][dir]) {
-      setNewImage1({ uri: curStation.stationData[date1][dir].fileData });
+    if (img1) {
+      setNewImage1({ uri: img1.imageLink });
 
-      if (curStation.stationData[date1][dir].caption !== undefined) {
-        setNewCaption1(curStation.stationData[date1][dir].caption);
+      if (img1.caption) {
+        setNewCaption1(img1.caption);
       }
     }
 
-    if (Object.keys(curStation.stationData).length && date2 && date2.length && curStation.stationData[date2][dir]) {
-      setNewImage2({ uri: curStation.stationData[date2][dir].fileData });
+    if (img2) {
+      setNewImage2({ uri: img2.imageLink });
 
-      if (curStation.stationData[date2][dir].caption !== undefined) {
-        setNewCaption2(curStation.stationData[date2][dir].caption);
+      if (img2.caption !== undefined) {
+        setNewCaption2(img2.caption);
       }
     }
     stopEditing();
@@ -547,6 +555,8 @@ const styles = StyleSheet.create({
   return {
     dir, setDir,
     dateDropdown, setDateDropdown,
+    img1, setImg1,
+    img2, setImg2,
     dropdown1, setDropdown1,
     dropdown2, setDropdown2,
     directionDropdown, setDirectionDropdown,

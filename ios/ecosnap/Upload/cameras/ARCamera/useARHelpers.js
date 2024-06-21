@@ -19,6 +19,7 @@ const useARHelpers = (useUploadHelpers) => {
    } = useGlobalState();
 
   const {
+    selectedStation,
     setCameraState,
 
 
@@ -77,10 +78,9 @@ const useARHelpers = (useUploadHelpers) => {
   
   // FUNCTIONS
   const zoomToStations = () => {
-    const coords = stationData.filter((station) => uploadProjectID === station.stationID)[0].coordinates;
     mapRef.current.fitToCoordinates(
       [
-        { latitude: coords[1], longitude: coords[0] },
+        { latitude: selectedStation.stationLat, longitude: selectedStation.stationLng },
         { latitude: userPos[0], longitude: userPos[1] },
       ],
       {
@@ -142,7 +142,8 @@ const useARHelpers = (useUploadHelpers) => {
     const subscription = await Location.watchPositionAsync({ accuracy: 6, distanceInterval: 1 }, (value) => {
       const latMobile = value.coords.latitude;
       const longMobile = value.coords.longitude;
-      const [longObj, latObj] = stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates;
+      const latObj = selectedStation.stationLat;
+      const longObj = selectedStation.stationLng;
       const longDiff = longMobile - longObj;
       const latDiff = latMobile - latObj;
       const x = (longDiff / 0.00000001) * 0.001;
@@ -161,7 +162,8 @@ const useARHelpers = (useUploadHelpers) => {
   };
 
   const transformGpsToAR = () => {
-    const [longObj, latObj] = stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates;
+    const latObj = selectedStation.stationLat;
+    const longObj = selectedStation.stationLng;
     const latMobile = userPos[0];
     const longMobile = userPos[1];
     const longDiff = longMobile - longObj;

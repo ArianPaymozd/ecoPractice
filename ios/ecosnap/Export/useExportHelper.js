@@ -402,7 +402,7 @@ const useExportHelpers = () => {
                 <div class='project-client'>
                   Client: <b class="client-name">${projectClient}</b>
                 </div>
-                (${item.coords[1].toFixed(6)}, ${item.coords[0].toFixed(6)})
+                (${item.stationLat.toFixed(6)}, ${item.stationLng.toFixed(6)})
               </div>
               <div class='photoCaption'>
                 <b class='photo-date'>${images[0].date}:</b> ${images[0].caption ? images[0].caption : ''}
@@ -555,9 +555,9 @@ const useExportHelpers = () => {
           done[item.stationID] = { [item.dir]: true };
         }
         if (!maps[item.stationID]) {
-          const station = stationData.filter((station) => station.stationID === item.stationID)[0];
-          setCurMapCoord([station.coordinates[1], station.coordinates[0]]);
-          mapRef.current.fitToCoordinates([{ latitude: station.coordinates[1], longitude: station.coordinates[0] }], {
+          const station = stationData.find((station) => station.stationID === item.stationID);
+          setCurMapCoord([station.stationLat, station.stationLng]);
+          mapRef.current.fitToCoordinates([{ latitude: station.stationLat, longitude: station.stationLng }], {
             // animated: true,
             edgePadding: {
               top: 240,
@@ -571,8 +571,8 @@ const useExportHelpers = () => {
             height: 230,
             format: 'png', // image formats: 'png', 'jpg' (default: 'png')
             region: {
-              latitude: station.coordinates[1],
-              longitude: station.coordinates[0],
+              latitude: station.stationLat,
+              longitude: station.stationLng,
               latitudeDelta: 0.001,
               longitudeDelta: 0.001,
             },
@@ -598,20 +598,19 @@ const useExportHelpers = () => {
           const maxYear = parseInt(image.date.replace(/-/g, '').substr(0, 4));
           if (maxYear > lastDate) lastDate = maxYear;
 
-          try {
-            await Image.getSize(image.image, async (width, height) => {
-              const result = await Compressor.compress(image.image, {
-                compressionMethod: 'manual',
-                quality: 0.3,
-              });
-              image.image = result;
-            });
-          } catch (err) {
-            console.log(err)
-          }
+          // try {
+          //   await Image.getSize(image.image, async (width, height) => {
+          //     const result = await Compressor.compress(image.image, {
+          //       compressionMethod: 'manual',
+          //       quality: 0.3,
+          //     });
+          //     image.image = result;
+          //   });
+          // } catch (err) {
+          //   console.log(err)
+          // }
 
         }
-        const stationNumber = stationData.filter((station) => station.stationID === item.stationID)[0].stationNumber;
         const continuationMax = Math.ceil(curImages.length / 5);
         tables.push(await createTable(item, curImages, lastDate, tables.length + 1, 1, continuationMax, item.stationID));
         if (curImages.length > 5) {
@@ -754,6 +753,7 @@ const useExportHelpers = () => {
   const setDate = (date) => {
     setSelectedDate(JSON.stringify(date).substring(1, 11));
   };
+
   const setDirs = (dir) => {
     if (selectedDirs.includes(dir)) {
       const newDirs = selectedDirs.filter((i) => i !== dir);
@@ -762,6 +762,7 @@ const useExportHelpers = () => {
       setSelectedDirs((prev) => [...prev, dir]);
     }
   };
+
   const setStations = (stationID) => {
     if (selectedStations.includes(stationID)) {
       const newStations = selectedStations.filter((i) => i !== stationID);
@@ -776,25 +777,28 @@ const useExportHelpers = () => {
     
     
 // HANDLERS
-  const handleCheck = async (date, dir, idx) => {
+  const handleCheck = async (date, dir, stationID) => {
+    const img = filteredImages.find((image) => image.date === date && image.dir === dir && image.stationID === stationID);
+    const station = stationData.find((station) => station.stationID === stationID)
     if (exports.length >= 500) return;
     let newExports = exports;
     if (
-      exports.some((item) => item.dir === dir && item.date === date && item.stationID === stationData[idx].stationID)
+      exports.some((item) => item.dir === dir && item.date === date && item.stationID === stationID)
     ) {
       newExports = exports.filter(
-        (station) => station.stationID !== stationData[idx].stationID || station.dir !== dir || station.date !== date
+        (station) => station.stationID !== stationID || station.dir !== dir || station.date !== date
       );
     } else {
       newExports = [
         ...newExports,
         {
-          stationID: stationData[idx].stationID,
-          stationName: stationData[idx].stationName,
+          stationID: station.stationID,
+          stationName: station.stationName,
           dir: dir,
           date: date,
-          coords: stationData[idx].coordinates,
-          data: stationData[idx].stationData,
+          stationLat: station.stationLat,
+          stationLng: station.stationLng,
+          data: img,
         },
       ];
     }
@@ -804,7 +808,7 @@ const useExportHelpers = () => {
   const handleCheckAll = () => {
     let newExports = [];
     for (const image of filteredImages) {
-      const idx = stationData.findIndex((station) => station.stationID === image.stationID);
+      const station = stationData.find((station) => station.stationID === image.stationID);
 
       if (exports.length === filteredImages.length) {
         newExports = [];
@@ -812,12 +816,13 @@ const useExportHelpers = () => {
         newExports = [
           ...newExports,
           {
-            stationID: stationData[idx].stationID,
-            stationName: stationData[idx].stationName,
+            stationID: station.stationID,
+            stationName: station.stationName,
             dir: image.dir,
             date: image.date,
-            coords: stationData[idx].coordinates,
-            data: stationData[idx].stationData,
+            stationLat: station.stationLat,
+            stationLng: station.stationLng,
+            data: image,
           },
         ];
       }

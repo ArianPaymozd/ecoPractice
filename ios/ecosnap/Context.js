@@ -12,6 +12,7 @@ export function ContextProvider({ children }) {
   const { stationData, setStationData, images, setImages, updateStations, deviceHeight, deviceWidth } = useUniversalState();
   const [leaving, setLeaving] = useState(false);
   const [curStation, setCurStation] = useState({});
+  const [curImages, setCurImages] = useState([]);
   const [page, setPage] = useState(0);
   const stationDataRef = useRef(null);
   stationDataRef.current = stationData;
@@ -30,10 +31,13 @@ export function ContextProvider({ children }) {
   stationIDRef.current = stationID;
 
   const getStations = async (passedStationID = stationID) => {
-    const stations = await updateStations(projectID);
+    const {stations, images} = await updateStations(projectID);
+    console.log(images.length)
     if (passedStationID.length > 0) {
-      const cur = stations.filter((station) => station.stationID === passedStationID)[0];
+      const cur = stations.find((station) => station.stationID === passedStationID);
+      const curImgs = images.filter((image) => image.stationID === passedStationID);
       setCurStation(cur);
+      setCurImages(curImgs);
       setDate1(images[0].date);
     }
     return stations;
@@ -65,6 +69,8 @@ export function ContextProvider({ children }) {
         uploadProjectID,
         showMainNav,
         openingShowed,
+        curImages,
+        setCurImages,
         setOpeningShowed,
         setShowMainNav,
         setUploadProjectID,

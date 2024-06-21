@@ -62,6 +62,8 @@ const useUploadHelpers = () => {
 
 
 // STATE VALUES
+  const [selectedStation, setSelectedStation] = useState({});
+  const [selectedStationImages, setSelectedStationImages] = useState([]);
   const [deviceOrientation, setDeviceOrientation] = useState(null);
   const [deviceBearing, setDeviceBearing] = useState(0);
   const [clearing, setClearing] = useState(false);
@@ -79,7 +81,7 @@ const useUploadHelpers = () => {
   const [dir, setDir] = useState('');
   const [subscription, setSubscription] = useState(null);
   const [files, setFiles] = useState([]);
-  const [manualStationObj, setManualStationObj] = useState({});
+  const [manualStationObj, setManualStationObj] = useState([]);
   const [permissionResponse, requestPermission] = MediaLibrary.usePermissions();
   const [location, setLocation] = useState({
     longitude: 0,
@@ -97,11 +99,8 @@ const useUploadHelpers = () => {
     NW: { progress: 0, image: '' },
   });
   const [manualImageObj, setManualImageObj] = useState({
-    type: 'Feature',
-    geometry: {
-      type: 'Point',
-      coordinates: [0, 0],
-    },
+    lat: 0,
+    lng: 0
   });
 
 
@@ -111,13 +110,10 @@ const useUploadHelpers = () => {
   const camera = useRef(null);
   const deviceOrientationRef = useRef(null);
   const deviceBearingRef = useRef(null);
-  const stationObjectRef = useRef({});
+  const stationObjectRef = useRef([]);
   const imageObjectRef = useRef({
-    type: 'Feature',
-    geometry: {
-      type: 'Point',
-      coordinates: [0, 0],
-    },
+    lat: 0,
+    lng: 0
   });
 
   deviceOrientationRef.current = deviceOrientation;
@@ -205,6 +201,10 @@ const useUploadHelpers = () => {
     if (uploadProjectID === '') {
       setShowMainNav(true);
     } else {
+      const station = stationData.find((station) => station.stationID === uploadProjectID);
+      const stationImages = images.filter((image) => image.stationID === uploadProjectID);
+      setSelectedStation(station);
+      setSelectedStationImages(stationImages);
       setShowMainNav(false);
     }
   }, [uploadProjectID]);
@@ -213,7 +213,7 @@ const useUploadHelpers = () => {
     if (
       openingShowed &&
       uploadState === 'auto' &&
-      Object.keys(stationData.find((station) => station.stationID === uploadProjectID).stationData).length === 0
+      images.filter((image) => image.stationID === uploadProjectID).length === 0
     ) {
       handleAutoSelect();
     }
@@ -451,15 +451,24 @@ const useUploadHelpers = () => {
     );
   });
 
-  const findDirection = async (file, stationObject, centroidFeature, isDrone = true) => {
+  const findDirection = async (file, stationObject, imgObj, isDrone = true) => {
     try {
       const coordinates = file.exif;
       const longRef = coordinates.GPSLongitudeRef === 'W' ? -1 : 1;
       const latRef = coordinates.GPSLatitudeRef === 'S' ? -1 : 1;
+      const imgLat = coordinates.GPSLatitude * latRef
+      const imgLng = coordinates.GPSLongitude * longRef
       const createdPointFromFirstFileCoordinates = point([
-        coordinates.GPSLongitude * longRef,
-        coordinates.GPSLatitude * latRef,
+        imgLng,
+        imgLat,
       ]);
+      const centroidFeature = {
+        type: 'Feature',
+        geometry: {
+          type: 'Point',
+          coordinates: [imgObj.lng, imgObj.lat],
+        },
+      }
 
       const getBearing = bearing(createdPointFromFirstFileCoordinates, centroidFeature);
 
@@ -475,17 +484,18 @@ const useUploadHelpers = () => {
       const dir = isDrone ? getDroneDirection(Number(getBearing)) : getPhoneDirection(coordinates.GPSImgDirection);
       const date = getCreatedTime();
       const tempObject = {
-        fileData: file,
-        createdAt: date,
+        projectID: projectID,
+        stationID: uploadProjectID,
+        date: date,
+        dir: dir,
+        imgLink: file,
+        archived: false,
         bearingAngle: getBearing,
         distance: getDistance,
-        bearingDirection: dir,
-        coordinates: [coordinates.GPSLongitude * longRef, coordinates.GPSLatitude * latRef],
         caption: '',
+        imgLat: imgLat,
+        imgLng: imgLng,
       };
-      if (!stationObject[date]) {
-        stationObject[date] = {};
-      }
 
       setProgress((prev) => ({
         ...prev,
@@ -495,7 +505,7 @@ const useUploadHelpers = () => {
         },
       }));
 
-      stationObject[date][dir] = tempObject;
+      stationObject.push(tempObject);
     } catch (error) {}
   };
 
@@ -503,8 +513,8 @@ const useUploadHelpers = () => {
     try {
       const longRef = file.exif.GPSLongitudeRef === 'W' ? -1 : 1;
       const latRef = file.exif.GPSLatitudeRef === 'S' ? -1 : 1;
-      imagesObject.geometry.coordinates[0] += (file.exif.GPSLongitude * longRef) / 8;
-      imagesObject.geometry.coordinates[1] += (file.exif.GPSLatitude * latRef) / 8;
+      imagesObject.lng += (file.exif.GPSLongitude * longRef) / 8;
+      imagesObject.lat += (file.exif.GPSLatitude * latRef) / 8;
     } catch (err) {
       console.log(err);
     }
@@ -524,6 +534,11 @@ const useUploadHelpers = () => {
     } else {
       file = photo;
     }
+    const coordinates = file.exif;
+    const longRef = coordinates.GPSLongitudeRef === 'W' ? -1 : 1;
+    const latRef = coordinates.GPSLatitudeRef === 'S' ? -1 : 1;
+    const imgLat = coordinates.GPSLatitude * latRef
+    const imgLng = coordinates.GPSLongitude * longRef
     const newFiles = files.filter((file) => file.dir !== direction);
     setFiles([...newFiles, { dir: direction, file: file }]);
     const imageObject = manualImageObj;
@@ -553,16 +568,18 @@ const useUploadHelpers = () => {
       : `${year}-${month + 1 < 10 ? 0 : ''}${month + 1}-${day < 10 ? 0 : ''}${day}`;
 
     const tempObject = {
-      fileData: file,
-      createdAt: date,
-      bearingDirection: direction,
-      coordinates: imageObject.geometry.coordinates,
+      projectID: projectID,
+      stationID: uploadProjectID,
+      date: date,
+      dir: direction,
+      imageLink: file,
+      archived: false,
+      caption: '',
+      imgLat: imgLat,
+      imgLng: imgLng,
     };
 
-    if (!stationObject[tempObject.createdAt]) {
-      stationObject[tempObject.createdAt] = {};
-    }
-    stationObject[tempObject.createdAt][tempObject.bearingDirection] = tempObject;
+    stationObject.push(tempObject);
     setManualImageObj(imageObject);
     setManualStationObj(stationObject);
   };
@@ -572,15 +589,12 @@ const useUploadHelpers = () => {
   };
 
   const confirmManualDate = () => {
-    const curDate = Object.keys(manualStationObj)[0];
-    const newStationObj = {
-      [manualDate]: manualStationObj[curDate],
-    };
-    for (const dir of dirs) {
-      if (!progress[dir.value].image.length) continue;
-      newStationObj[manualDate][dir.value].createdAt = manualDate;
+    const stnObj = manualStationObj;
+    for (const img of stnObj) {
+      if (!progress[img.dir].image.length) continue;
+      img.date = manualDate;
     }
-    setManualStationObj(newStationObj);
+    setManualStationObj(stnObj);
     setShowDatePicker(false);
   };
 
@@ -685,21 +699,14 @@ const useUploadHelpers = () => {
       W: { progress: 0, image: '' },
       NW: { progress: 0, image: '' },
     });
-    stationObjectRef.current = {};
-    imageObjectRef.current = {
-      type: 'Feature',
-      geometry: {
-        type: 'Point',
-        coordinates: [0, 0],
-      },
+    stationObjectRef.current = {
+      lat: 0,
+      lng: 0
     };
     setManualStationObj({});
     setManualImageObj({
-      type: 'Feature',
-      geometry: {
-        type: 'Point',
-        coordinates: [0, 0],
-      },
+      lat: 0,
+      lng: 0
     });
   };
 
@@ -824,9 +831,9 @@ const useUploadHelpers = () => {
       setOmnibarSelectionState('gallery');
       return;
     }
-    for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
+    for (const img of stationObject) {
       let formData = new FormData();
-      let localUri = progress[dir].image;
+      let localUri = progress[img.dir].image;
       let filename = localUri.split('/').pop();
 
       // Infer the type of the image
@@ -843,7 +850,7 @@ const useUploadHelpers = () => {
           dir: dir,
         })
       );
-      const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/initial`, {
+      const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/aws-upload`, {
         method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -851,26 +858,18 @@ const useUploadHelpers = () => {
         body: formData,
       });
       const imageLink = await imageLinkData.json();
-      stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
-      imageArray.push({
-        stationID: uploadProjectID,
-        date: Object.keys(stationObject)[0],
-        dir: dir,
-        image: imageLink,
-      });
+      img.imagelink = imageLink;
       setBufferProgress((prev) => prev + 0.125);
     }
-    await fetch(`${REACT_APP_ECOSNAP_PROXY}/projects`, {
+    await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/upload`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       },
       body: JSON.stringify({
-        date: Object.keys(stationObject)[0],
         stationID: uploadProjectID,
-        stationObject: stationObject,
-        images: imageArray,
+        images: stationObject,
       }),
     });
     if (relocate) {
@@ -881,7 +880,8 @@ const useUploadHelpers = () => {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         },
         body: JSON.stringify({
-          coordinates: imageObject.geometry.coordinates,
+          lat: imageObject.lat,
+          lng: imageObject.lng,
           stationID: uploadProjectID,
         }),
       });
@@ -1105,6 +1105,8 @@ const styles = StyleSheet.create({
 });
 
     return {
+      selectedStation, setSelectedStation,
+      selectedStationImages, setSelectedStationImages,
       clearing, setClearing,
       startCamera, setStartCamera,
       showDatePicker, setShowDatePicker,
@@ -1126,6 +1128,9 @@ const styles = StyleSheet.create({
       deviceOrientation, setDeviceOrientation,
       manualStationObj, setManualStationObj,
       manualImageObj, setManualImageObj,
+
+
+
       stationObjectRef,
       imageObjectRef,
       deviceOrientationRef,

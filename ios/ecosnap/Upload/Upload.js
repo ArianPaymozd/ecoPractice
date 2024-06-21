@@ -42,6 +42,8 @@ const Upload = () => {
   const helpers = useUploadHelpers();
 
   const {
+    selectedStation,
+    selectedStationImages,
     clearing,
     startCamera, setStartCamera,
     creatingStation,
@@ -115,8 +117,7 @@ const Upload = () => {
                   <TouchableOpacity
                     style={{ width: getResponsiveWidth(30) }}
                     onPress={() => {
-                      const station = stationData.filter((station) => station.stationID === uploadProjectID)[0];
-                      if (!Object.keys(station.stationData).length && openingShowed) {
+                      if (!selectedStationImages.length && openingShowed) {
                         setOmnibarSelectionState('open');
                         setShowMainNav(false);
                       } else {
@@ -138,8 +139,8 @@ const Upload = () => {
                     numberOfLines={1}
                     style={{ fontSize: getResponsiveHeight(18), color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', maxWidth: getResponsiveWidth(331) }}
                   >
-                    {stationData.length &&
-                      stationData.filter((station) => station.stationID === uploadProjectID)[0].stationName}
+                    {selectedStation &&
+                      selectedStation.stationName}
                   </Text>
                 </View>
                 <View
@@ -183,7 +184,7 @@ const Upload = () => {
                       } else if (!files.length && uploadState !== 'camera') {
                         setUploadState('camera');
                       }
-                      stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ?
+                      selectedStation.stationLat + selectedStation.stationLng !== 0 ?
                         setCameraState('ar')
                       : setCameraState('pam');
                     }}

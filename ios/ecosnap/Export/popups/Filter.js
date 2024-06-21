@@ -291,7 +291,7 @@ const Filter = ({useExportHelpers}) => {
                 </View>
               </TouchableOpacity>
               {stationData
-                .filter((i) => !i.archived || i.archived === undefined)
+                .filter((i) => i.archived !== true)
                 .map((station, idx) => {
                   return (
                     <TouchableOpacity

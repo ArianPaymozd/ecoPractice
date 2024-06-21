@@ -148,7 +148,7 @@ const Export = () => {
                 filteredImages.filter(
                   (image) =>
                     (!selectedStations.length || selectedStations.includes(image.stationID)) &&
-                    (image.archived === undefined || !image.archived)
+                    (image.archived !== true)
                 ).length > 0
               ) &&
                 <FlatList
@@ -161,9 +161,10 @@ const Export = () => {
                       return filteredImages
                         .filter(
                           (image) =>
-                            image.stationID === station.stationID && (image.archived === undefined || !image.archived)
+                            image.stationID === station.stationID && (image.archived !== true)
                         )
                         .map((image, imgIDX) => {
+                          console.log('image', image)
                           if (image.stationID === station.stationID) {
                             return { station: station, image: image, idx: idx, imgIDX: imgIDX };
                           }
@@ -178,7 +179,7 @@ const Export = () => {
                         key={idx + imgIDX}
                         style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: getResponsiveHeight(20) }}
                       >
-                        <Pressable onPress={() => handleCheck(image.date, image.dir, idx)}>
+                        <Pressable onPress={() => handleCheck(image.date, image.dir)}>
                           <ImageLoader
                             style={{
                               height: getResponsiveHeight(159),
@@ -198,7 +199,7 @@ const Export = () => {
                                   0
                                 : 2.75,
                             }}
-                            img={image.image}
+                            img={image.imageLink}
                           />
                           <View
                             style={{
@@ -279,7 +280,7 @@ const Export = () => {
                 filteredImages.filter(
                   (image) =>
                     (!selectedStations.length || selectedStations.includes(image.stationID)) &&
-                    (image.archived === undefined || !image.archived)
+                    (image.archived !== true)
                 ).length === 0
               ) && 
                 <View style={{ height: getResponsiveHeight(520), alignItems: 'center', justifyContent: 'center' }}>

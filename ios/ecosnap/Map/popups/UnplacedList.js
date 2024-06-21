@@ -18,9 +18,11 @@ const UnplacedList = ({useMapHelpers}) => {
     deviceWidth,
     getResponsiveHeight,
     getResponsiveWidth,
+    images
   } = useUniversalState();
 
   const {
+    selectedStationImages,
     unplaced,
     setShowSelectionPopUp,
 
@@ -76,10 +78,10 @@ const UnplacedList = ({useMapHelpers}) => {
                   style={{ flexDirection: 'row', marginBottom: getResponsiveHeight(44), justifyContent: 'space-between' }}
                 >
                   <View style={{ flexDirection: 'row' }}>
-                    {Object.keys(station.stationData).length > 0 ?
+                    {selectedStationImages > 0 ?
                       <Image
                         style={{ height: getResponsiveHeight(84), width: getResponsiveWidth(171), borderRadius: 7 }}
-                        source={{ uri: station.stationData[Object.keys(station.stationData)[0]]['N'].fileData }}
+                        source={{ uri: images.find(i => i.stationID === station.stationID && i.dir === "N") }}
                       />
                     : <View
                         style={{
