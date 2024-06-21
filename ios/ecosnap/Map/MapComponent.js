@@ -94,7 +94,7 @@ const MapComponent = () => {
       >
         {placed.map((station, idx) => {
           if (selectedStation && selectedStation.stationID !== station.stationID) return;
-          if (selectedStation && selectedStation.stationLat + selectedStation.stationLng !== 0)
+          if (selectedStation && selectedStation.stationLat + selectedStation.stationLng === 0) return;
             return (
               <Marker
                 onSelect={() => null}

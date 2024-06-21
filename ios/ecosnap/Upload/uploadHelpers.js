@@ -590,9 +590,11 @@ const useUploadHelpers = () => {
 
   const confirmManualDate = () => {
     const stnObj = manualStationObj;
-    for (const img of stnObj) {
-      if (!progress[img.dir].image.length) continue;
-      img.date = manualDate;
+    if (stnObj.length) {
+      for (const img of stnObj) {
+        if (!progress[img.dir].image.length) continue;
+        img.date = manualDate;
+      }
     }
     setManualStationObj(stnObj);
     setShowDatePicker(false);
@@ -699,11 +701,12 @@ const useUploadHelpers = () => {
       W: { progress: 0, image: '' },
       NW: { progress: 0, image: '' },
     });
-    stationObjectRef.current = {
+    stationObjectRef.current = [];
+    imageObjectRef.current = {
       lat: 0,
       lng: 0
-    };
-    setManualStationObj({});
+    }
+    setManualStationObj([]);
     setManualImageObj({
       lat: 0,
       lng: 0

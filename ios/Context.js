@@ -179,20 +179,18 @@ export function ContextProvider({ children }) {
       });
       stationsJson = await data.json();
       stations = stationsJson.stations.filter(i => i.archived !== true)
-      images = await removeDuplicates(
-        stationsJson.images.reverse().filter((i) => i => i.archived !== true)
-      )
+      images = stationsJson.images.filter((i) => i => i.archived !== true)
       if (renew) {
         for (const image of images) {
-          const expiration = parseInt(image.image.split('Expires=')[1].split('&')[0]);
+          const expiration = parseInt(image.imageLink.split('Expires=')[1].split('&')[0]);
           if (Date.now() / 1000 > expiration) {
-            await fetch(`${Config.ECOSNAP_SERVER}/api/project/renew`, {
+            await fetch(`${Config.ECOSNAP_SERVER}/api/image/renew`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
                 Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
               },
-              body: JSON.stringify({ ...image, projectID: passedProjectID }),
+              body: JSON.stringify(image),
             });
           }
         }
@@ -208,9 +206,7 @@ export function ContextProvider({ children }) {
         });
         stationsJson = await data.json();
         stations = stationsJson.stations.filter(i => i.archived !== true)
-        images = await removeDuplicates(
-          stationsJson.images.reverse().filter((i) => i => i.archived !== true)
-        )
+        images = stationsJson.images.filter((i) => i => i.archived !== true)
       }
     } else {
       const offlineData = await AsyncStorage.getItem('offlineData');

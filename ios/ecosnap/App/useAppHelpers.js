@@ -59,11 +59,11 @@ const useAppHelpers = () => {
     const handleRefresh = async () => {
         const {stations, images} = await updateStations(projectID, true);
         if (stationID.length > 0) {
-            const cur = stations.find((station) => station.stationID === stationID)[0];
+            const cur = stations.find((station) => station.stationID === stationID);
             const curImgs = images.filter((image) => image.stationID === stationID);
             setCurStation(cur);
             setCurImages(curImgs);
-            setDate1(Object.keys(cur.stationData)[0]);
+            setDate1(curImgs[0].date);
         }
     };
 

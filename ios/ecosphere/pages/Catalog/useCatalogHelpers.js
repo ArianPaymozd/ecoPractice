@@ -80,8 +80,6 @@ const useCatalogHelpers = () => {
       const projectsArr = await getProjects(orgCode);
       setProjects(projectsArr);
       setFiltered(projectsArr);
-      await fillOrgInfo();
-      await fillRoleInfo();
       await fillPermissionInfo();
     } else {
       const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;

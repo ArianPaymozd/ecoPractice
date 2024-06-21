@@ -95,7 +95,6 @@ const StationList = ({useProjectHelpers}) => {
       let displayDate = '';
       const stationImages = images.filter((image) => image.stationID === station.stationID);
       const dates = stationImages.map((image) => image.date);
-      console.log("DATES")
       let earliest = Infinity;
       for (const date of dates) {
         const curDate = parseInt(date.replace(/-/g, ''));

@@ -384,10 +384,10 @@ const useExportHelpers = () => {
               <div class='map-image-div'>
                 <img class='map-image' src="data:image/png;base64,${item.map}" />
               </div>
-              <img src="${images[0].image}"/>
+              <img src="${images[0].imageLink}"/>
               ${
                 images.length > 1 ?
-                  `<img src="${images[1].image}"/>`
+                  `<img src="${images[1].imageLink}"/>`
                 : `<div class='photoText'>
                   <svg width="100%" height="100%" viewBox="0 0 216 124" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect width="100%" height="100%" fill="#CCCCCC" fill-opacity="0.3"/>
@@ -424,7 +424,7 @@ const useExportHelpers = () => {
               </div>
               ${
                 images.length >= 3 ?
-                  ` <img src="${images[2].image}"/>`
+                  ` <img src="${images[2].imageLink}"/>`
                 : `<div class='photoText'>
                     <svg width="100%" height="100%" viewBox="0 0 216 124" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <rect width="100%" height="100%" fill="#CCCCCC" fill-opacity="0.3"/>
@@ -437,7 +437,7 @@ const useExportHelpers = () => {
               }
               ${
                 images.length >= 4 ?
-                  ` <img src="${images[3].image}"/>`
+                  ` <img src="${images[3].imageLink}"/>`
                 : `<div class='photoText'>
                     <svg width="100%" height="100%" viewBox="0 0 216 124" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <rect width="100%" height="100%" fill="#CCCCCC" fill-opacity="0.3"/>
@@ -450,7 +450,7 @@ const useExportHelpers = () => {
               }
               ${
                 images.length >= 5 ?
-                  ` <img src="${images[4].image}"/>`
+                  ` <img src="${images[4].imageLink}"/>`
                 : `<div class='photoText'>
                     <svg width="100%" height="100%" viewBox="0 0 216 124" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <rect width="100%" height="100%" fill="#CCCCCC" fill-opacity="0.3"/>

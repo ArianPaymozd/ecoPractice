@@ -141,7 +141,7 @@ const useLoginHelpers = () => {
 
         await fillOrgInfo(userEmail);
         await fillPermissionInfo(userEmail);
-        await fillRoleInfo();
+        await fillRoleInfo(authData.user.lastOrg);
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
         setAuthState(authData.auth);
         Linking.getInitialURL().then((url) => {

@@ -30,6 +30,7 @@ const StationList = ({useUploadHelpers}) => {
         refreshGestureRef,
         getResponsiveHeight, 
         getResponsiveWidth,
+        permissions
     } = useUniversalState();
 
     const {
@@ -57,8 +58,7 @@ const StationList = ({useUploadHelpers}) => {
             <View style={{ marginBottom: getResponsiveHeight(28) }}>
                 <View style={{ ...styles.line }}></View>
             </View>
-            {projects.find((i) => i.projectID === projectID).users.find((user) => user.email === userEmail)
-                .create && (
+            {permissions[`${projectID}_create`] && (
                 <View style={{ marginBottom: getResponsiveHeight(28) }}>
                 <TouchableOpacity onPress={() => setCreatingStation(true)}>
                     <Text style={{ color: '#93DDFF', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15.5) }}>New Photo Station +</Text>

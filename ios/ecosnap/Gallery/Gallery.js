@@ -19,6 +19,7 @@ const Gallery = () => {
   const {
     stationData,
     stationID,
+    images
   } = useUniversalState();
 
   const helpers = useGalleryHelpers()
@@ -69,7 +70,7 @@ const Gallery = () => {
         <Picker
           selected={stationID}
           set={handleStationPickerChange}
-          items={stationData.filter(i => Object.keys(i.stationData).length > 0).map((station) => {
+          items={stationData.filter(i => images.some(j => j.stationID === i.stationID && j.archived !== true)).map((station) => {
             return { label: station.stationName, value: station.stationID };
           })}
           toggler={setPhotoStationDropdown}

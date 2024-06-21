@@ -82,7 +82,7 @@ const useMapHelpers = () => {
     const placed = [];
     const unplaced = [];
     for (const station of stationData) {
-      console.log(station.stationLat, station.stationLng, station)
+      console.log(station.stationLat, station.stationLng)
       if (station.stationLat + station.stationLng === 0 || station.unplaced) {
         station.unplaced = true;
         unplaced.push(station);
@@ -92,8 +92,15 @@ const useMapHelpers = () => {
     }
     setPlaced(placed);
     setUnplaced(unplaced);
+    if (selectedStation) {
+      const station = stationData.find((station) => station.stationID === selectedStation.stationID);
+      const stationImages = images.filter((image) => image.stationID === selectedStation.stationID);
+      setSelectedStation(station);
+      setSelectedStationImages(stationImages);
+    }
   }, [JSON.stringify(stationData)]);
-  
+
+
   
   
   
@@ -124,14 +131,14 @@ const useMapHelpers = () => {
   const selectMarker = (station) => {
     getStations(false, station.stationID);
     setStationID(station.stationID);
-    setNewLocation(station.unplaced ? initialLocation : {lat: selectedStation.stationLat, lng: selectedStation.stationLng});
+    setNewLocation(station.unplaced ? initialLocation : {lat: station.stationLat, lng: station.stationLng});
     setSelectedStation(station);
     setSelectedStationImages(images.filter((image) => image.stationID === station.stationID));
     setUploadProjectID(station.stationID);
     setRelocating(false);
     setShowSelectionPopUp(false);
     setShowMainNav(false);
-    mapRef.current.fitToCoordinates([{ latitude: selectedStation.stationLat, longitude: selectedStation.stationLng }], {
+    mapRef.current.fitToCoordinates([station.unplaced ? {latitude: initialLocation.lat, longitude: initialLocation.lng} : { latitude: station.stationLat, longitude: station.stationLng }], {
       animated: true,
       edgePadding: {
         top: 240,
@@ -159,15 +166,15 @@ const useMapHelpers = () => {
   };
 
   const relocateStation = async () => {
-    await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/relocate`, {
+    const data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/relocate`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       },
       body: JSON.stringify({
-        lat: selectedStation.lat,
-        lng: selectedStation.lng,
+        lat: newLocation.lat,
+        lng: newLocation.lng,
         stationID: selectedStation.stationID,
       }),
     });

@@ -108,11 +108,16 @@ const useGalleryHelpers = () => {
   useEffect(() => {
     if (curImages.length === 0) return;
     const dates = curImages.map((image) => image.date);
-    const info = dates
-      .map((date) => {
-        return { label: date, value: date };
+    const done = {}
+    const uniqueDates = []
+    dates
+      .forEach((date) => {
+        if (done[date]) return;
+        done[date] = true;
+        uniqueDates.push({ label: date, value: date });
       })
-    setDateDropdown(info);
+    
+    setDateDropdown(uniqueDates);
     setDate1(dates[0]);
     setImg1(curImages.find((image) => image.date === dates[0]));
     setImg2({});

@@ -166,7 +166,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                   <EcoSnapDropDownArrow />
                 </View>
               </TouchableOpacity>
-              {img1 &&
+              {img1 && date1 &&
                 <View>
                   <ImageLoader
                     style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7 }}

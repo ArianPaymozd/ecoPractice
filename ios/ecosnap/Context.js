@@ -32,13 +32,13 @@ export function ContextProvider({ children }) {
 
   const getStations = async (passedStationID = stationID) => {
     const {stations, images} = await updateStations(projectID);
-    console.log(images.length)
+    console.log(projectID, images.length)
     if (passedStationID.length > 0) {
       const cur = stations.find((station) => station.stationID === passedStationID);
       const curImgs = images.filter((image) => image.stationID === passedStationID);
       setCurStation(cur);
       setCurImages(curImgs);
-      setDate1(images[0].date);
+      setDate1(curImgs[0].date);
     }
     return stations;
   };

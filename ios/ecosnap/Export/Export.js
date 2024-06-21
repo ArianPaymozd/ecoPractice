@@ -164,7 +164,7 @@ const Export = () => {
                             image.stationID === station.stationID && (image.archived !== true)
                         )
                         .map((image, imgIDX) => {
-                          console.log('image', image)
+                          console.log(image)
                           if (image.stationID === station.stationID) {
                             return { station: station, image: image, idx: idx, imgIDX: imgIDX };
                           }
@@ -179,7 +179,7 @@ const Export = () => {
                         key={idx + imgIDX}
                         style={{ borderBottomWidth: 1, borderBottomColor: '#5a5a5a', paddingVertical: getResponsiveHeight(20) }}
                       >
-                        <Pressable onPress={() => handleCheck(image.date, image.dir)}>
+                        <Pressable onPress={() => handleCheck(image.date, image.dir, image.stationID)}>
                           <ImageLoader
                             style={{
                               height: getResponsiveHeight(159),

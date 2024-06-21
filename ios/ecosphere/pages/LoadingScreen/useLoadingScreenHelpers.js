@@ -119,9 +119,9 @@ const useLoadingScreenHelpers = () => {
         setUserEmail(matchToken.userEmail);
         setFirstName(matchToken.user.firstName);
         setLastName(matchToken.user.lastName);
+        await fillRoleInfo(matchToken.user.lastOrg);
         await fillOrgInfo(matchToken.userEmail);
         await fillPermissionInfo(matchToken.userEmail);
-        await fillRoleInfo();
         setAuthState(true);
         Linking.getInitialURL().then((url) => {
           if (url) handleDeepLink({ url }, orgs);
