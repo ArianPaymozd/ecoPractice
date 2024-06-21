@@ -60,7 +60,7 @@ const useInfoHelpers = () => {
     setPermissions(permissions);
   }
 
-  const fillRoleInfo = async (code = orgCode) => {
+  const fillRoleInfo = async (code = orgCode, email = userEmail) => {
     const rolesData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/roles/get`, {
       method: 'POST',
       headers: {
@@ -70,7 +70,7 @@ const useInfoHelpers = () => {
       body: JSON.stringify({ orgCode: code }),
     });
     const roles = await rolesData.json();
-    const role = roles.find((role) => role.email === userEmail)
+    const role = roles.find((role) => role.email === email)
     setUserRole(role)
     setRoles(roles);
   }

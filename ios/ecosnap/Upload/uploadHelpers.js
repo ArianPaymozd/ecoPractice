@@ -861,11 +861,11 @@ const useUploadHelpers = () => {
         body: formData,
       });
       const imageLink = await imageLinkData.json();
-      img.imagelink = imageLink;
+      img.imageLink = imageLink;
       setBufferProgress((prev) => prev + 0.125);
     }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/upload`, {
-      method: 'PUT',
+      method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,

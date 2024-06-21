@@ -106,7 +106,9 @@ const useLoadingScreenHelpers = () => {
     } else {
       setTimeout(async () => {
         if (matchToken.user.profilePicture) setProfilePicture(matchToken.user.profilePicture);
-
+        await fillOrgInfo(matchToken.userEmail);
+        await fillRoleInfo(matchToken.user.lastOrg, matchToken.userEmail);
+        await fillPermissionInfo(matchToken.userEmail);
         async function handleDeepLink(event, orgs) {
           let { queryParams } = Linking.parse(event.url);
           const { o, oN, u } = queryParams;
@@ -115,13 +117,9 @@ const useLoadingScreenHelpers = () => {
           setInviteOrgCode(o);
           setShowJoinOrg(true);
         }
-
         setUserEmail(matchToken.userEmail);
         setFirstName(matchToken.user.firstName);
         setLastName(matchToken.user.lastName);
-        await fillRoleInfo(matchToken.user.lastOrg);
-        await fillOrgInfo(matchToken.userEmail);
-        await fillPermissionInfo(matchToken.userEmail);
         setAuthState(true);
         Linking.getInitialURL().then((url) => {
           if (url) handleDeepLink({ url }, orgs);
