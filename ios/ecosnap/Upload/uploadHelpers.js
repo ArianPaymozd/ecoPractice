@@ -679,7 +679,7 @@ const useUploadHelpers = () => {
           } else if (!files.length && uploadState !== 'camera') {
             setUploadState('camera');
           }
-          stationData.filter((station) => station.stationID === uploadProjectID)[0].coordinates.length ?
+          selectedStation.stationLat + selectedStation.stationLng !== 0 ?
             setCameraState('ar')
           : setCameraState('pam');
           break;
@@ -929,21 +929,16 @@ const useUploadHelpers = () => {
       await getStations();
     } else {
       const id = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
-      const stationIDData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/project`, {
-        method: 'PUT',
+      const stationIDData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/create`, {
+        method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          projObj: {
-            stationName: newStationName,
-            stationID: id,
-            images: [],
-            projectName: projectName,
-            name: `${firstName} ${lastName}`,
-            stationData: {},
-          },
+          stationName: newStationName,
+          projectName: projectName,
+          creator: `${firstName} ${lastName}`,
           projectID: projectID,
         }),
       });

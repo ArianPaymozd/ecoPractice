@@ -10,7 +10,7 @@ import {
   KeyboardAvoidingView,
 } from 'react-native';
 import { useGlobalState } from '../../../../Context';
-import { checkOrg } from '../../../../helpers/fetchHelpers';
+import { checkOrg, updateLastOrg } from '../../../../helpers/fetchHelpers';
 import { gridArea } from '../../../../../layoutHelpers';
 import { useEffect, useState } from 'react';
 import { useUniversalState } from '../../../../../Context';
@@ -206,6 +206,7 @@ const useOrgModalHelpers = (toggler) => {
       }),
     });
     if (data.ok) {
+      await updateLastOrg(userEmail, orgs[0].orgCode);
       setPopupMsgState({ message: `Success: Organization left`, success: true });
       setClearPopupState(true);
     }
@@ -229,6 +230,16 @@ const useOrgModalHelpers = (toggler) => {
       }),
     });
     if (data.ok) {
+      const rolesData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/roles/get-user`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email: selectedMember.email }),
+      });
+      const roles = await rolesData.json();
+      await updateLastOrg(selectedMember.email, roles[0].orgCode);
       setPopupMsgState({ message: `Success: Kicked ${selectedMember.name}`, success: true });
       setClearPopupState(true);
     }

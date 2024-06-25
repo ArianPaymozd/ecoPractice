@@ -12,7 +12,6 @@ import { useGlobalState } from '../../../../Context';
 import { fillProjects } from '../../../../helpers/catalogHelpers';
 import {
   editAA,
-  editProject,
   editStation,
   favoriteAA,
   favoriteProject,

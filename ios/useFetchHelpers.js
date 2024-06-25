@@ -71,6 +71,7 @@ const useInfoHelpers = () => {
     });
     const roles = await rolesData.json();
     const role = roles.find((role) => role.email === email)
+    console.log(roles, code)
     setUserRole(role)
     setRoles(roles);
   }

@@ -13,7 +13,6 @@ import { useGlobalState } from '../../../Context';
 import {
   checkOrg,
   editAA,
-  editProject,
   editStation,
   favoriteAA,
   favoriteProject,
@@ -43,6 +42,7 @@ import CopyAsset from './pages/CopyAsset/CopyAsset';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../universalComponents/SlideUp';
 import useInfoHelpers from '../../../../useFetchHelpers';
+import Config from '../../../../Config';
 
 
 
@@ -270,12 +270,40 @@ const useModalHelpers = (useCatalogHelpers) => {
     }
   };
 
+  const handleEditProject = async (key, value) => {
+    try {
+      const data = await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
+        method: 'PUT',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          projectID: modalProjectID,
+          key: key,
+          value: value,
+        }),
+      });
+  
+      if (!data.ok) {
+        setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+        setClearPopupState(true);
+        throw new Error('Network response was not ok');
+      } else {
+        setPopupMsgState({ message: 'Your project has been updated.', success: true });
+        setClearPopupState(true);
+      }
+    } catch (error) {
+      console.log('Network response was not ok');
+    }
+  }
+
   const handleSubmit = async () => {
     switch (app) {
       case 'ecosphere':
         newProj = projects.filter((proj) => proj.projectID === modalProjectID)[0];
         newProj.projectName = newName;
-        await editProject(modalProjectID, newProj, setPopupMsgState, setClearPopupState);
+        await handleEditProject('projectName', newName);
         await fillProjects();
         break;
       case 'ecoscan':

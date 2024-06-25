@@ -59,7 +59,8 @@ const useCreatePageHelpers = () => {
     deviceWidth,
     firstName,
     lastName,
-    permissions
+    permissions,
+    updateStations
   } = useUniversalState();
       
 
@@ -483,6 +484,7 @@ const useCreatePageHelpers = () => {
               projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
               `${firstName} ${lastName}`
             );
+            await updateStations(selectedProjectID)
             setPopupMsgState({ message: `${name} has been created.`, success: true });
             setClearPopupState(true);
           }
@@ -503,6 +505,7 @@ const useCreatePageHelpers = () => {
         }
         break;
     }
+    
     closePage();
   };
 

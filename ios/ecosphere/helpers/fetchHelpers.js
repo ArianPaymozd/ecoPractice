@@ -275,32 +275,6 @@ export const getDocs = async (projectID) => {
 
 // UPDATE
 
-export const editProject = async (projectID, projObj, setPopupMsgState, setClearPopupState) => {
-  try {
-    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/projects`, {
-      method: 'PUT',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        projectID: projectID,
-        projObj: projObj,
-      }),
-    });
-
-    if (!data.ok) {
-      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
-      setClearPopupState(true);
-      throw new Error('Network response was not ok');
-    } else {
-      setPopupMsgState({ message: 'Your project has been updated.', success: true });
-      setClearPopupState(true);
-    }
-  } catch (error) {
-    console.log('Network response was not ok');
-  }
-};
 
 export const editAA = async (aaID, aaName) => {
   await fetch(`${REACT_APP_ECOSCAN_SERVER}/api/project/update-value`, {

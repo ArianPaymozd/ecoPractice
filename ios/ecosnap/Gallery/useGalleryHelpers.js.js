@@ -119,7 +119,8 @@ const useGalleryHelpers = () => {
     
     setDateDropdown(uniqueDates);
     setDate1(dates[0]);
-    setImg1(curImages.find((image) => image.date === dates[0]));
+    console.log(curImages.find((image) => image.date === dates[0]))
+    setImg1(curImages.find((image) => image.date === dates[0] && image.dir === dir));
     setImg2({});
     setDate2('');
   }, [JSON.stringify(curImages)]);
@@ -408,6 +409,7 @@ const useGalleryHelpers = () => {
         await handleSaveImage(date2, newImage2);
       }
       if (img1 && newCaption1 !== img1.caption) {
+        console.log('caption1', newCaption1, date1, dir)
         await handleSaveCaption(newCaption1, date1);
       }
       if (img2 && newCaption2 !== img2.caption) {
