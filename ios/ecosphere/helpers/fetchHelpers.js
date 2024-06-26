@@ -180,8 +180,8 @@ export const deleteAA = async (aaID) => {
 };
 
 export const deleteStation = async (stationID) => {
-  await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project`, {
-    method: 'DELETE',
+  await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/archive`, {
+    method: 'POST',
     headers: {
       Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       'Content-Type': 'application/json',
@@ -293,7 +293,7 @@ export const editAA = async (aaID, aaName) => {
 
 export const editStation = async (stationID, stationName, setPopupMsgState, setClearPopupState) => {
   try {
-    const data = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/project/rename`, {
+    const data = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/rename`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,

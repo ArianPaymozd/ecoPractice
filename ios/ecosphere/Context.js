@@ -91,7 +91,7 @@ export function ContextProvider({ children }) {
 
   const getOrgFolders = async (orgCode) => {
     const folders = await getFolders(orgCode);
-    setFolders(folders.length ? folders[0].folders : []);
+    setFolders(folders.length ? folders : []);
   };
 
   useEffect(() => {

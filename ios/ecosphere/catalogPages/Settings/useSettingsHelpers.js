@@ -82,8 +82,8 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     getResponsiveHeight,
     getResponsiveWidth,
     setOrg,
-    serPermissions,
-    serUserRole,
+    setPermissions,
+    setUserRole,
     setRoles
   } = useUniversalState();
 
@@ -229,8 +229,8 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     setOrgs([]);
     setOrgCode('');
     setOrg({})
-    serPermissions({})
-    serUserRole({})
+    setPermissions({})
+    setUserRole({})
     setRoles([])
   };
 
@@ -443,6 +443,7 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
         const res = await data.json();
       }
     } catch (error) {
+      console.log(error)
       setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
       setClearPopupState(true);
     }

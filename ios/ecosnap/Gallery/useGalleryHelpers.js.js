@@ -118,11 +118,13 @@ const useGalleryHelpers = () => {
       })
     
     setDateDropdown(uniqueDates);
-    setDate1(dates[0]);
+    const d1 = !date1 || !date1.length ? dates[0] : date1;
+    const d2 = !date2 || !date2.length ? "" : date2;
+    setDate1(d1);
     console.log(curImages.find((image) => image.date === dates[0]))
-    setImg1(curImages.find((image) => image.date === dates[0] && image.dir === dir));
-    setImg2({});
-    setDate2('');
+    setImg1(curImages.find((image) => image.date === d1 && image.dir === dir));
+    setImg2(d2.length ? curImages.find((image) => image.date === d2 && image.dir === dir) :{});
+    setDate2(d2);;
   }, [JSON.stringify(curImages)]);
 
   useEffect(() => {
@@ -419,7 +421,7 @@ const useGalleryHelpers = () => {
         await handleSaveName();
       }
       if (isConnected) {
-        await getStations();
+        await getStations(stationID, false);
       }
       stopEditing();
       setPopupMsgState({ message: `Success: Station updated`, success: true });

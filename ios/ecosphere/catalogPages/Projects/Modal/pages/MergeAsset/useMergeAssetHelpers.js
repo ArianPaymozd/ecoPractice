@@ -302,8 +302,8 @@ const useMergeAssetHelpers = (toggler) => {
                     modalProjects.filter((project) => project.projectID === mergeProjectID)[0].projectName
                   : ''
                 }
-                info={`(${station.coordinates.length ? station.coordinates[0] : ''}), (${
-                  station.coordinates.length ? station.coordinates[1] : ''
+                info={`(${station.stationLat}), (${
+                  station.stationLng
                 })`}
                 date={displayDate}
                 creator={station.name}
@@ -384,7 +384,7 @@ const useMergeAssetHelpers = (toggler) => {
           modalFiltered.filter(
             (project) =>
               (project.archived === undefined || !project.archived) &&
-              project.users.some((user) => user.email === userEmail)
+              permissions[`${project.projectID}_merge`]
           )
         : [];
       setProjectSortState(sort);

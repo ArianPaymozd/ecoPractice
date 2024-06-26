@@ -13,6 +13,10 @@ const PasswordReset = ({ useLoginHelpers }) => {
 
 
 
+    lowercaseResetEmail,
+
+
+
     handleSendEmail,
   } = useLoginHelpers;
   const { 
@@ -45,7 +49,7 @@ const PasswordReset = ({ useLoginHelpers }) => {
                 width: getResponsiveWidth(358),
                }}
               value={email}
-              onChangeText={setEmail}
+              onChangeText={lowercaseResetEmail}
             />
             <View
               style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(56), marginBottom: getResponsiveHeight(48) }}
@@ -97,6 +101,7 @@ const PasswordReset = ({ useLoginHelpers }) => {
                     width: getResponsiveWidth(171),
                   }}
                   onPress={() => {
+                    setSent(false)
                     setResetingPassword(false);
                   }}
                 >

@@ -363,7 +363,7 @@ const Modal = ({useCatalogHelpers}) => {
           name='Move Project'
           toggler={setMoving}
           items={folders.map((folder) => {
-            return { label: folder, value: folder };
+            return { label: folder.folder, value: folder.folder };
           })}
           selected={selected && selected.folder}
           set={handleMove}

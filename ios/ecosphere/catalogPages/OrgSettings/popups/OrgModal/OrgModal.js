@@ -151,7 +151,7 @@ const OrgModal = ({ toggler }) => {
                       maxWidth: getResponsiveWidth(358),
                     }}
                   >
-                    {orgCode.orgName}
+                    {org.orgName}
                   </Text>
                   <Text
                     numberOfLines={1}

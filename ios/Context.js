@@ -313,7 +313,7 @@ export function ContextProvider({ children }) {
         ) {
           for (const request of org.mergeRequests) {
             if (request.projectID === id || request.assetID === id || request.newAssetID === id || request.newProjectID === id) {
-              await fetch(`${Config.ECOSPHERE_SERVER}/api/org/remove-request`, {
+              await fetch(`${Config.ECOSPHERE_SERVER}/api/merge/remove-request`, {
                 method: 'POST',
                 headers: {
                   Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,

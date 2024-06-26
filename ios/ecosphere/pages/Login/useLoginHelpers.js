@@ -93,6 +93,10 @@ const useLoginHelpers = () => {
   const lowercaseEmail = (email) => {
     setUserEmail(email.toLowerCase());
   };
+
+  const lowercaseResetEmail = (email) => {
+    setEmail(email.toLowerCase());
+  };
         
       
       
@@ -299,6 +303,7 @@ const styles = StyleSheet.create({
 
 
     lowercaseEmail,
+    lowercaseResetEmail,
 
 
 

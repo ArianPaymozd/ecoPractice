@@ -211,7 +211,7 @@ const useOrgModalHelpers = (toggler) => {
       setClearPopupState(true);
     }
     await fillOrgInfo();
-    await fillRoleInfo();
+    await fillRoleInfo(orgs[0].orgCode);
     toggler(false);
     setShowMainNav(true);
     setLeaving(false);

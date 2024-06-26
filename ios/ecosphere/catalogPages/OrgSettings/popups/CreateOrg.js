@@ -90,6 +90,7 @@ const CreateOrg = ({useOrgSettingshelpers}) => {
       toggler={() => {
         setShowMainNav(true);
         setShowNewOrg(false);
+        setNewOrgName('');
       }}
       padding={true}
       zIndex={10}
@@ -99,6 +100,7 @@ const CreateOrg = ({useOrgSettingshelpers}) => {
           onPress={() => {
             setShowNewOrg(false);
             setShowMainNav(true);
+            setNewOrgName('');
           }}
         >
           <EcoBack />

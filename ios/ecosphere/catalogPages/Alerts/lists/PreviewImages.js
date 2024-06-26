@@ -34,7 +34,7 @@ const PreviewImages = ({useAlertHelpers}) => {
                 marginBottom: getResponsiveHeight(16),
               }}
             >
-              {date}
+              {image.date}
             </Text>
             <ImageLoader
               style={{

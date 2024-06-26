@@ -292,7 +292,7 @@ const useCopyAssetHelpers = (toggler) => {
           modalFiltered.filter(
             (project) =>
               (project.archived === undefined || !project.archived) &&
-              permissions[`${project.projectID}_view`]
+              permissions[`${project.projectID}_merge`]
           )
         : [];
       setProjectSortState(sort);

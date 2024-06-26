@@ -8,7 +8,6 @@ import {
   Platform,
   KeyboardAvoidingView,
 } from 'react-native';
-import { deleteFromAWS } from '../../../helpers/awsHelpers';
 import { useGlobalState } from '../../../Context';
 import {
   checkOrg,
@@ -43,6 +42,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../universalComponents/SlideUp';
 import useInfoHelpers from '../../../../useFetchHelpers';
 import Config from '../../../../Config';
+import useAWSHelpers from '../../../helpers/awsHelpers';
 
 
 
@@ -80,7 +80,8 @@ const useModalHelpers = (useCatalogHelpers) => {
     setClearPopupState,
     isConnected,
     handleDeleteAssociatedRequests,
-    images
+    images,
+    updateStations
   } = useUniversalState();
 
   const {
@@ -88,6 +89,10 @@ const useModalHelpers = (useCatalogHelpers) => {
     fillPermissionInfo,
     fillRoleInfo,
   } = useInfoHelpers()
+
+  const {
+    deleteFromAWS
+  } = useAWSHelpers()
 
   const {
     fillProjects
@@ -200,16 +205,16 @@ const useModalHelpers = (useCatalogHelpers) => {
 
   const handleDeleteStation = async (group) => {
     await deleteStation(modalProjectID);
-    try {
-      await deleteFromAWS(
-        process.env.EXPO_PUBLIC_ECOSNAP_BUCKET,
-        process.env.EXPO_PUBLIC_ECOSNAP_REGION,
-        modalProjectID,
-        modalProjectID
-      );
-    } catch (err) {
-      console.log(err);
-    }
+    // try {
+    //   await deleteFromAWS(
+    //     process.env.EXPO_PUBLIC_ECOSNAP_BUCKET,
+    //     process.env.EXPO_PUBLIC_ECOSNAP_REGION,
+    //     modalProjectID,
+    //     modalProjectID
+    //   );
+    // } catch (err) {
+    //   console.log(err);
+    // }
 
     group !== true && getProjectStations(modalProjectID);
   };
@@ -421,6 +426,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           await getProjectStations(projectID);
         } else {
           await handleDeleteStation(false);
+          await updateStations(projectID);
           setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
           setClearPopupState(true);
         }

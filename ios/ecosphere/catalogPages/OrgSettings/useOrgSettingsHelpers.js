@@ -169,10 +169,10 @@ const useOrgSettingshelpers = () => {
     setFilteredUsers(roles);
     fuseProject.setCollection(roles);
     getOrgFolders(orgCode);
-    if (org.transferRequests.length) {
-      setHasRequest(true);
-      setPageState(1);
-    }
+    // if (org.transferRequests.length) {
+    //   setHasRequest(true);
+    //   setPageState(1);
+    // }
   };
 
         
@@ -287,8 +287,9 @@ const useOrgSettingshelpers = () => {
       setShowNewOrg(false);
       setNewOrgName('');
       setShowMainNav(true);
+      await updateLastOrg(userEmail, newOrgObj.orgCode);
       await fillOrgInfo();
-      await fillRoleInfo();
+      await fillRoleInfo(newOrgObj.orgCode);
       setOrgCode(newOrgObj.orgCode);
     } else {
       setPopupMsgState({ message: `An error occured, Please try again`, success: false });

@@ -13,6 +13,7 @@ import Config from '../../../../../../Config';
 import { getProjects } from '../../../../../helpers/fetchHelpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
+import useInfoHelpers from '../../../../../../useFetchHelpers';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -30,6 +31,12 @@ const useManageAccessHelpers = () => {
     setProjects, 
     projects 
   } = useUniversalState();
+
+  const {
+    fillOrgInfo,
+    fillPermissionInfo,
+    fillRoleInfo,
+  } = useInfoHelpers()
 
       
       
@@ -144,6 +151,7 @@ const useManageAccessHelpers = () => {
         projectID: modalProjectID,
       }),
     });
+    await fillPermissionInfo();
     await fillUsers();
   };
 
