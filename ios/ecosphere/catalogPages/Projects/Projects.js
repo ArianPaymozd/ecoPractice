@@ -21,6 +21,7 @@ import useProjectHelpers from './useProjectHelpers';
 import AppPage from './pages/AppPage';
 import AssetPage from './pages/AssetPage';
 import ProjectPage from './pages/ProjectPage';
+import ArchivePage from './pages/ArchivePage/ArchivePage';
 
 const Projects = ({useCatalogHelpers}) => {
   const {
@@ -72,6 +73,7 @@ const Projects = ({useCatalogHelpers}) => {
     stationSearch, setStationSearch,
     expantionMap, setExpantionMap,
     searchFocusState, setSearchFocusState,
+    showArchive,
 
 
 
@@ -113,6 +115,9 @@ const Projects = ({useCatalogHelpers}) => {
         }
         {projectID.length > 0 && selectedApp.length > 0 &&
           <AssetPage useProjectHelpers={helpers} />
+        }
+        {showArchive &&
+          <ArchivePage useProjectHelpers={helpers} />
         }
       </View>
 

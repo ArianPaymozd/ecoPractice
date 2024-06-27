@@ -28,6 +28,7 @@ import EcoUserProfileEdit from '../../../../assets/icons/EcoUserProfileEdit.svg'
 import EcoMove from '../../../../assets/icons/EcoMove.svg';
 import EcoTrashcan from '../../../../assets/icons/EcoTrashcan.svg';
 import EcoLocked from '../../../../../assets/EcoLocked.svg';
+import EcoCloseX from '../../../../assets/icons/EcoCloseX.svg';
 
 import Picker from '../../../../../universalComponents/Picker';
 import ManageAccess from '../pages/ManageAccess./ManageAccess';
@@ -62,6 +63,8 @@ const Rename = ({useModalHelpers}) => {
     editing, setEditing,
     moving, setMoving,
     newName, setNewName,
+    newClient, setNewClient,
+    newNumber, setNewNumber,
     managingAccess, setManagingAccess,
     merging, setMerging,
     copying, setCopying,
@@ -94,15 +97,38 @@ const Rename = ({useModalHelpers}) => {
 
   return (
     <SlideUp toggler={() => setEditing(false)} zIndex={15} padding={true}>
-      <Text
+      <View
         style={{
-          ...styles.headerText,
-          fontSize: getResponsiveHeight(16),
+          flexDirection: 'row',
+          alignItems: 'center',
           marginTop: getResponsiveHeight(28),
           marginBottom: getResponsiveHeight(32),
         }}
       >
-        Rename {app == 'ecosphere' ? 'Project' : 'Asset'}
+        <TouchableOpacity
+          onPress={() => setEditing(false)}
+        >
+          <EcoCloseX height={getResponsiveHeight(13)}/>
+        </TouchableOpacity>
+        <Text
+          style={{
+            ...styles.headerText,
+            marginLeft: getResponsiveWidth(20),
+            fontSize: getResponsiveHeight(18),
+          }}
+        >
+          Rename {app == 'ecosphere' ? 'Project' : 'Asset'}
+        </Text>
+      </View>
+      <Text
+        style={{
+          marginBottom: getResponsiveHeight(12),
+          fontSize: getResponsiveHeight(14),
+          color: '#EDEDED',
+          fontFamily: 'Poppins-Regular',
+        }}
+      >
+        Project Name
       </Text>
       <TextInput
         value={newName}
@@ -112,8 +138,57 @@ const Rename = ({useModalHelpers}) => {
           fontSize: getResponsiveHeight(14),
           paddingVertical: getResponsiveHeight(15),
           paddingHorizontal: getResponsiveWidth(16),
+          marginBottom: getResponsiveHeight(44)
         }}
         onChangeText={setNewName}
+        placeholderTextColor={styles.placeholderInputText.color}
+        placeholderStyle={styles.placeholderInputText.fontFamily}
+      />
+      <Text
+        style={{
+          marginBottom: getResponsiveHeight(12),
+          fontSize: getResponsiveHeight(14),
+          color: '#EDEDED',
+          fontFamily: 'Poppins-Regular',
+        }}
+      >
+        Client Name
+      </Text>
+      <TextInput
+        value={newClient}
+        style={{
+          ...styles.inputBox,
+          ...styles.inputText,
+          fontSize: getResponsiveHeight(14),
+          paddingVertical: getResponsiveHeight(15),
+          paddingHorizontal: getResponsiveWidth(16),
+          marginBottom: getResponsiveHeight(44)
+        }}
+        onChangeText={setNewClient}
+        placeholderTextColor={styles.placeholderInputText.color}
+        placeholderStyle={styles.placeholderInputText.fontFamily}
+      />
+      <Text
+        style={{
+          marginBottom: getResponsiveHeight(12),
+          fontSize: getResponsiveHeight(14),
+          color: '#EDEDED',
+          fontFamily: 'Poppins-Regular',
+        }}
+      >
+        Project Number
+      </Text>
+      <TextInput
+        value={newNumber}
+        keyboardType='number-pad'
+        style={{
+          ...styles.inputBox,
+          ...styles.inputText,
+          fontSize: getResponsiveHeight(14),
+          paddingVertical: getResponsiveHeight(15),
+          paddingHorizontal: getResponsiveWidth(16),
+        }}
+        onChangeText={setNewNumber}
         placeholderTextColor={styles.placeholderInputText.color}
         placeholderStyle={styles.placeholderInputText.fontFamily}
       />

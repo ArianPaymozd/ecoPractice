@@ -109,6 +109,8 @@ const useModalHelpers = (useCatalogHelpers) => {
   const [editing, setEditing] = useState(false);
   const [moving, setMoving] = useState(false);
   const [newName, setNewName] = useState('');
+  const [newClient, setNewClient] = useState('');
+  const [newNumber, setNewNumber] = useState(0);
   const [managingAccess, setManagingAccess] = useState(false);
   const [merging, setMerging] = useState(false);
   const [copying, setCopying] = useState(false);
@@ -275,40 +277,63 @@ const useModalHelpers = (useCatalogHelpers) => {
     }
   };
 
-  const handleEditProject = async (key, value) => {
+  const handleEditProject = async () => {
     try {
-      const data = await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
-        method: 'PUT',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          projectID: modalProjectID,
-          key: key,
-          value: value,
-        }),
-      });
-  
-      if (!data.ok) {
-        setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
-        setClearPopupState(true);
-        throw new Error('Network response was not ok');
-      } else {
-        setPopupMsgState({ message: 'Your project has been updated.', success: true });
-        setClearPopupState(true);
+      if (newName !== selected.projectName) {
+        await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
+          method: 'PUT',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            projectID: modalProjectID,
+            key: "projectName",
+            value: newName,
+          }),
+        });
       }
+      if (newClient !== selected.projectClient) {
+        await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
+          method: 'PUT',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            projectID: modalProjectID,
+            key: "projectClient",
+            value: newClient,
+          }),
+        });
+      }
+      if (newNumber !== selected.projectNumber) {
+        await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
+          method: 'PUT',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            projectID: modalProjectID,
+            key: "projectNumber",
+            value: newNumber,
+          }),
+        });
+      }
+      setPopupMsgState({ message: 'Your project has been updated.', success: true });
+      setClearPopupState(true);
     } catch (error) {
-      console.log('Network response was not ok');
+      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      setClearPopupState(true);
+      throw new Error('Network response was not ok');
     }
   }
 
   const handleSubmit = async () => {
     switch (app) {
       case 'ecosphere':
-        newProj = projects.filter((proj) => proj.projectID === modalProjectID)[0];
-        newProj.projectName = newName;
-        await handleEditProject('projectName', newName);
+        await handleEditProject();
         await fillProjects();
         break;
       case 'ecoscan':
@@ -499,6 +524,8 @@ const styles = StyleSheet.create({
     editing, setEditing,
     moving, setMoving,
     newName, setNewName,
+    newClient, setNewClient,
+    newNumber, setNewNumber,
     managingAccess, setManagingAccess,
     merging, setMerging,
     copying, setCopying,

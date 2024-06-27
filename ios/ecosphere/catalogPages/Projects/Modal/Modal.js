@@ -69,6 +69,8 @@ const Modal = ({useCatalogHelpers}) => {
     editing, setEditing,
     moving, setMoving,
     newName, setNewName,
+    newClient, setNewClient,
+    newNumber, setNewNumber,
     managingAccess, setManagingAccess,
     merging, setMerging,
     copying, setCopying,
@@ -275,6 +277,8 @@ const Modal = ({useCatalogHelpers}) => {
                 onPress={() => {
                   setEditing(true);
                   setNewName(getProjectName());
+                  setNewClient(selected.projectClient);
+                  setNewNumber(selected.projectNumber);
                 }}
                 disabled={!isConnected}
               >

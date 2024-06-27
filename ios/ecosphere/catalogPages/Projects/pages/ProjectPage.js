@@ -9,6 +9,7 @@ import SubProject from '../../../components/SubProject';
 import { useUniversalState } from '../../../../Context';
 
 import EcoRow from '../../../assets/icons/EcoRow.svg';
+import EcoTrashcan from '../../../assets/icons/EcoRecycleBin.svg';
 import EcoGrid from '../../../assets/icons/EcoGrid.svg';
 import EcoSearch from '../../../assets/icons/EcoSearch.svg';
 import EcoSearchBackArrow from '../../../assets/icons/EcoSearchBackArrow.svg';
@@ -64,6 +65,7 @@ const ProjectPage = ({useProjectHelpers}) => {
     stationSearch, setStationSearch,
     expantionMap, setExpantionMap,
     searchFocusState, setSearchFocusState,
+    showArchive, setShowArchive,
 
 
 
@@ -106,7 +108,18 @@ const ProjectPage = ({useProjectHelpers}) => {
         <View
           style={{ ...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 5 }}
         >
-          <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+          <TouchableOpacity
+            onPress={() => {
+              setShowArchive(true)
+              setShowMainNav(false)
+            }}
+          >
+            <EcoTrashcan />
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={{ marginLeft: getResponsiveWidth(20) }}
+            onPress={() => setListView((prev) => !prev)}
+          >
             {!listView &&
               <EcoRow />
             }

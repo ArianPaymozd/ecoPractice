@@ -153,8 +153,8 @@ export const createStation = async (projectID, id, name, projectName, creator) =
 // DELETE
 
 export const deleteProject = async (projectID) => {
-  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project`, {
-    method: 'DELETE',
+  await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project/archive`, {
+    method: 'POST',
     headers: {
       Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       'Content-Type': 'application/json',
