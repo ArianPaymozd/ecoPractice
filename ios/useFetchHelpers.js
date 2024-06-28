@@ -18,7 +18,8 @@ const useInfoHelpers = () => {
     orgCode,
     setOrg,
     setUserRole,
-    projectID
+    projectID,
+    setTransferRequests,
   } = useUniversalState();
 
 
@@ -40,6 +41,16 @@ const useInfoHelpers = () => {
         lastOrg && orgs.filter((org) => org.orgCode === lastOrg).length ?
           orgs.filter((org) => org.orgCode === lastOrg)[0]
         : orgs[0];
+      const transferRequestsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/transfer/get`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ orgCode: curOrg.orgCode }),
+      });
+      const transferRequests = await transferRequestsData.json();
+      setTransferRequests(transferRequests);
       setOrgCode(curOrg.orgCode);
       setOrg(curOrg);
       if (curOrg.logo) setLogo(curOrg.logo);

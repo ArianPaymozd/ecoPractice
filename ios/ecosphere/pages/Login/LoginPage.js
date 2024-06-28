@@ -6,7 +6,6 @@ import { useUniversalState } from '../../../Context';
 import { gridArea } from '../../../layoutHelpers';
 
 import PasswordReset from './popups/PasswordReset';
-import TransferRequest from './popups/TransferRequest/TransferRequest';
 import AccountDisabled from './popups/AccountDisabled';
 import BufferScreen from '../../../universalComponents/BufferScreen';
 
@@ -128,7 +127,6 @@ const LoginPage = () => {
             </View>
           </View>
           {resetingPassword && <PasswordReset useLoginHelpers={helpers} />}
-          <TransferRequest />
           <AccountDisabled 
             useLoginHelpers={helpers}
           />

@@ -32,7 +32,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import MemberList from '../pages/MemberList/MemberList';
 
-const Transfering = ({ useOrgModalHelpers }) => {
+const ForceTransfer = ({ useOrgModalHelpers }) => {
   const { 
     getOrgFolders, 
     setShowMainNav, 
@@ -52,6 +52,7 @@ const Transfering = ({ useOrgModalHelpers }) => {
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
+    org
   } = useUniversalState();
 
   const {
@@ -70,6 +71,8 @@ const Transfering = ({ useOrgModalHelpers }) => {
     users, setUsers,
     selectedMember, setSelectedMember,
     userSearch, setUserSearch,
+    setShowTransferList,
+    setShowForceTransfer,
 
 
 
@@ -119,16 +122,9 @@ const Transfering = ({ useOrgModalHelpers }) => {
           paddingHorizontal: getResponsiveWidth(16),
         }}
       >
-        <Text style={{ ...styles.popupHeaderText }}>Transfer Request</Text>
+        <Text style={{ ...styles.popupHeaderText }}>Hold on!</Text>
         <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
-          Requesting a transfer will notify the current organization owner of your request to take ownership of
-          ecoAnalytics.
-        </Text>
-        <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
-          Organization owners will have 1 week to respond to your request before it is automatically accepted.
-        </Text>
-        <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
-          While a request is active, no other administrators can send a transfer request for ecoAnalytics.
+          You will need to transfer ownership of <Text style={{fontFamily: "Poppins-SemiBold", color: "#EDEDED"}}>{org.orgName}</Text> before you can leave the organization.
         </Text>
         <View
           style={{
@@ -140,7 +136,7 @@ const Transfering = ({ useOrgModalHelpers }) => {
         >
           <TouchableOpacity
             onPress={() => {
-              setTransfering(false);
+              setShowForceTransfer(false);
             }}
             style={{
               height: getResponsiveHeight(47),
@@ -161,8 +157,7 @@ const Transfering = ({ useOrgModalHelpers }) => {
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => {
-              handleTransfer();
-              setShowMainNav(true);
+              setShowTransferList(true);
             }}
             style={{
               height: getResponsiveHeight(47),
@@ -178,7 +173,7 @@ const Transfering = ({ useOrgModalHelpers }) => {
                 ...styles.buttonText,
               }}
             >
-              Send Request
+              Next
             </Text>
           </TouchableOpacity>
         </View>
@@ -187,4 +182,4 @@ const Transfering = ({ useOrgModalHelpers }) => {
   );
 };
 
-export default Transfering;
+export default ForceTransfer;

@@ -20,6 +20,7 @@ import EcoInvite from '../../../../assets/icons/EcoInvite.svg';
 import EcoLeaveOrg from '../../../../assets/icons/EcoLeaveOrg.svg';
 import EcoMembersList from '../../../../assets/icons/EcoMembersList.svg';
 import EcoTrashRed from '../../../../assets/icons/EcoTrashRed.svg';
+import EcoTransferOwnership from '../../../../assets/icons/EcoTransferOwnership.svg';
 import EcoError from '../../../../assets/icons/EcoError.svg';
 import EcoBack from '../../../../assets/icons/EcoBack.svg';
 import EcoSearch from '../../../../assets/icons/EcoSearch.svg';
@@ -35,8 +36,11 @@ import useOrgModalHelpers from './useOrgModalHelpers';
 import MemberList from './pages/MemberList/MemberList';
 import Inviting from './popups/Inviting';
 import Leaving from './popups/Leaving';
-import Transfering from './popups/Transfering';
 import Deleting from './popups/Deleting';
+import TransferingOwnership from './popups/TransferingOwnership';
+import RequestingOwnership from './popups/RequestingOwnership';
+import TransferList from './popups/TransferList';
+import ForceTransfer from './popups/ForceTransfer';
 
 const OrgModal = ({ toggler }) => {
   const { 
@@ -69,7 +73,9 @@ const OrgModal = ({ toggler }) => {
     leaving, setLeaving,
     inviting, setInviting,
     transfering, setTransfering,
+    requesting, setRequesting,
     showMembers, setShowMembers,
+    showTransferList, setShowTransferList,
     kicking, setKicking,
     deleting, setDeleting,
     showMemberControl, setShowMemberControl,
@@ -81,6 +87,7 @@ const OrgModal = ({ toggler }) => {
     users, setUsers,
     selectedMember, setSelectedMember,
     userSearch, setUserSearch,
+    showForceTransfer, setShowForceTransfer,
 
 
 
@@ -120,7 +127,7 @@ const OrgModal = ({ toggler }) => {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{ ...styles.modalStyle, top: 0, left: 0, width: deviceWidth, height: deviceHeight }}
     >
-      {!leaving && !deleting && !transfering &&
+      {!leaving && !deleting && !transfering && !requesting && !showForceTransfer &&
         <SlideUp
           toggler={() => {
             toggler(false);
@@ -194,6 +201,19 @@ const OrgModal = ({ toggler }) => {
                     Members List
                   </Text>
                 </Pressable>
+                <Pressable
+                  style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
+                  onPress={() => {userRole.role === 0 ? setTransfering(true) : setRequesting(true)}}
+                >
+                  <View style={{ width: getResponsiveWidth(40) }}>
+                    <EcoTransferOwnership />
+                  </View>
+                  <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}>
+                    {
+                      userRole.role === 0 ? 'Transfer Ownership' : 'Request Ownership'
+                    }
+                  </Text>
+                </Pressable>
                 <View 
                   style={{
                     height: 1,
@@ -216,19 +236,21 @@ const OrgModal = ({ toggler }) => {
                     Leave Organization
                   </Text>
                 </Pressable>
-                <Pressable
-                  style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}
-                  onPress={() => {
-                    setDeleting(true);
-                  }}
-                >
-                  <View style={{ width: getResponsiveWidth(40) }}>
-                    <EcoTrashRed />
-                  </View>
-                  <Text style={{ color: '#CF6679', fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(15) }}>
-                    Delete Organization
-                  </Text>
-                </Pressable>
+                {userRole.role === 0 && 
+                  <Pressable
+                    style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}
+                    onPress={() => {
+                      setDeleting(true);
+                    }}
+                  >
+                    <View style={{ width: getResponsiveWidth(40) }}>
+                      <EcoTrashRed />
+                    </View>
+                    <Text style={{ color: '#CF6679', fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(15) }}>
+                      Delete Organization
+                    </Text>
+                  </Pressable>
+                }
                 <View style={{ height: getResponsiveHeight(56) }} />
               </>
             }
@@ -239,7 +261,16 @@ const OrgModal = ({ toggler }) => {
         <Leaving useOrgModalHelpers={helpers} />
       }
       {transfering &&
-        <Transfering useOrgModalHelpers={helpers} />
+        <TransferingOwnership useOrgModalHelpers={helpers} />
+      }
+      {showForceTransfer &&
+        <ForceTransfer useOrgModalHelpers={helpers} />
+      }
+      {showTransferList &&
+        <TransferList useOrgModalHelpers={helpers} />
+      }
+      {requesting &&
+        <RequestingOwnership useOrgModalHelpers={helpers} />
       }
       {deleting &&
         <Deleting useOrgModalHelpers={helpers} />

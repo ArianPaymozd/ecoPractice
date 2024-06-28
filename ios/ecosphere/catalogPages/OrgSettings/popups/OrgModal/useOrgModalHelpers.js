@@ -56,7 +56,9 @@ const useOrgModalHelpers = (toggler) => {
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
-    roles
+    roles,
+    userRole,
+    org
   } = useUniversalState();
 
   const {
@@ -71,6 +73,8 @@ const useOrgModalHelpers = (toggler) => {
   const [leaving, setLeaving] = useState(false);
   const [inviting, setInviting] = useState(false);
   const [transfering, setTransfering] = useState(false);
+  const [requesting, setRequesting] = useState(false);
+  const [showTransferList, setShowTransferList] = useState(false); 
   const [showMembers, setShowMembers] = useState(false);
   const [kicking, setKicking] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -82,6 +86,8 @@ const useOrgModalHelpers = (toggler) => {
   const [filteredUsers, setFilteredUsers] = useState([]);
   const [selectedMember, setSelectedMember] = useState(null);
   const [userSearch, setUserSearch] = useState('');
+  const [selectedRequester, setSelectedRequester] = useState(null);
+  const [showForceTransfer, setShowForceTransfer] = useState(false);
       
   
       
@@ -194,6 +200,11 @@ const useOrgModalHelpers = (toggler) => {
   };
 
   const handleLeave = async () => {
+    if (userRole.role === 0 || org.owner === userEmail) {
+      setLeaving(false);
+      setShowForceTransfer(true);
+      return;
+    }
     const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/leave`, {
       method: 'POST',
       headers: {
@@ -262,6 +273,7 @@ const useOrgModalHelpers = (toggler) => {
       }),
     });
     setTransfering(false);
+    setShowForceTransfer(false);
   };
 
   const handleDeleteOrg = async () => {
@@ -304,6 +316,57 @@ const useOrgModalHelpers = (toggler) => {
     setInviteRecipient(user.toLowerCase());
   };
 
+  const handleSendRequest = async () => {
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/transfer/request`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        userEmail: userEmail,
+      }),
+    })
+    await fillOrgInfo();
+    await fillRoleInfo();
+    setRequesting(false);
+  }
+
+  const handleAcceptRequest = async () => {
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/transfer/accept`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        userEmail: selectedRequester.email,
+        admin: userEmail,
+      }),
+    })
+    await fillOrgInfo();
+    await fillRoleInfo();
+    setTransfering(false);
+    setShowTransferList(false);
+  }
+
+  const handleDenyRequest = async () => {
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/transfer/request`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        userEmail: selectedRequester.email,
+      }),
+    })
+    await fillOrgInfo();
+    await fillRoleInfo();
+  }
 
 
 
@@ -611,9 +674,12 @@ const useOrgModalHelpers = (toggler) => {
       
       
   return {
+    selectedRequester, setSelectedRequester,
     leaving, setLeaving,
     inviting, setInviting,
     transfering, setTransfering,
+    requesting, setRequesting,
+    showTransferList, setShowTransferList,
     showMembers, setShowMembers,
     kicking, setKicking,
     deleting, setDeleting,
@@ -625,6 +691,7 @@ const useOrgModalHelpers = (toggler) => {
     filteredUsers, setFilteredUsers,
     selectedMember, setSelectedMember,
     userSearch, setUserSearch,
+    showForceTransfer, setShowForceTransfer,
 
 
 
@@ -651,6 +718,9 @@ const useOrgModalHelpers = (toggler) => {
     handleUpdateRole,
     handleSetRecipient,
     handleDeleteOrg,
+    handleSendRequest,
+    handleAcceptRequest,
+    handleDenyRequest,
 
 
 

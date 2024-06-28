@@ -169,10 +169,6 @@ const useOrgSettingshelpers = () => {
     setFilteredUsers(roles);
     fuseProject.setCollection(roles);
     getOrgFolders(orgCode);
-    // if (org.transferRequests.length) {
-    //   setHasRequest(true);
-    //   setPageState(1);
-    // }
   };
 
         

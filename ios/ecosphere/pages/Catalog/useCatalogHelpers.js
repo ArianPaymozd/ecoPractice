@@ -94,6 +94,8 @@ const useCatalogHelpers = () => {
       
   // HANDLERS
   const handleRefresh = async () => {
+    await fillOrgInfo();
+    await fillRoleInfo();
     await fillProjects();
     if (projectID && projectID.length) {
       await getProjectStations(projectID);
