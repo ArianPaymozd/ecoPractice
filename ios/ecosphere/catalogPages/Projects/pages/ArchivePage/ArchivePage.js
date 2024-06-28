@@ -9,8 +9,16 @@ import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry";
 import ProjectOptions from "./popups/Options/ProjectOptions";
 import ProjectRestore from "./popups/Restore/ProjectRestore";
 import ProjectDelete from "./popups/Delete/ProjectDelete";
+import Picker from "../../../../../universalComponents/Picker";
+import ProjectList from "./lists/ProjectList";
+import SnapList from "./lists/SnapList";
+import SnapOptions from "./popups/Options/SnapOptions";
+import SnapRestore from "./popups/Restore/SnapRestore";
+import SnapDelete from "./popups/Delete/SnapDelete";
+import { useGlobalState } from "../../../../Context";
+import ImagePreview from "./lists/ImagePreview";
 
-const ArchivePage = ({useProjectHelpers}) => {
+const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
@@ -19,18 +27,34 @@ const ArchivePage = ({useProjectHelpers}) => {
     projects
   } = useUniversalState();
 
-  const helpers = useArchiveHelpers();
+  const {
+    setShowMainNav
+  } = useGlobalState()
+
+  const helpers = useArchiveHelpers(useCatalogHelpers);
 
   const {
     showProjectOptions, setShowProjectOptions,
     selectedProject, setSelectedProject,
     restoringProject, setRestoringProject,
     deletingProject, setDeletingProject,
+    snapItems, setSnapItems,
+    archiveState, setArchiveState,
+    showDropdown, setShowDropdown,
+    selectedSnapItem, setSelectedSnapItem,
+    showSnapOptions, setShowSnapOptions,
+    deletingSnapItem, setDeletingSnapItem,
+    restoringSnapItem, setRestoringSnapItem,
+    showImagePreview, setShowImagePreview,
+
+
+
+    handleFillList
 
   } = helpers;
 
   const {
-    
+    setShowArchive
   } = useProjectHelpers;
 
   
@@ -55,6 +79,7 @@ const ArchivePage = ({useProjectHelpers}) => {
           style={{
             marginRight: getResponsiveWidth(20),
           }}
+          onPress={() => {setShowArchive(false); setShowMainNav(true)}}
         >
           <EcoBack height={getResponsiveHeight(18)} width={getResponsiveWidth(11)}/>
         </TouchableOpacity>
@@ -68,13 +93,14 @@ const ArchivePage = ({useProjectHelpers}) => {
           Archive
         </Text>
       </View>
-      <View
+      <TouchableOpacity
         style={{
           flexDirection: "row",
           alignItems: "center",
           marginLeft: getResponsiveWidth(46),
           marginTop: getResponsiveHeight(9),
         }}
+        onPress={() => setShowDropdown(true)}
       >
         <Text
           style={{
@@ -84,10 +110,10 @@ const ArchivePage = ({useProjectHelpers}) => {
             marginRight: getResponsiveWidth(10),
           }}
         >
-          Projects
+          {archiveState === "ecoSphere" ? "Projects" : "Photo Stations, Sets, Individual Photos"}
         </Text>
         <EcoDropDownArrow height={getResponsiveHeight(8)} width={getResponsiveWidth(14)}/>
-      </View>
+      </TouchableOpacity>
       <Text
         style={{
           marginLeft: getResponsiveWidth(16),
@@ -109,56 +135,7 @@ const ArchivePage = ({useProjectHelpers}) => {
       <ScrollView>
         <Pressable>
           {
-            projects.filter((project) => project.archived === true).map((project) => {
-              return (
-                <View
-                  style={{
-                    position: "relative",
-                    padding: getResponsiveWidth(16),
-                    borderBottomWidth: 1,
-                    borderColor: "rgba(204, 204, 204, 0.24)"
-                  }}
-                >
-                  <TouchableOpacity
-                    style={{
-                      justifyContent: "center",
-                      alignItems: "center",
-                      width: getResponsiveWidth(32),
-                      height: getResponsiveHeight(17),
-                      position: "absolute",
-                      right: 0,
-                      top: getResponsiveHeight(20),
-                    }}
-                    onPress={() => {
-                      setSelectedProject(project);
-                      setShowProjectOptions(true);
-                    }}
-                  >
-                    <EcoMore />
-                  </TouchableOpacity>
-                  <Text
-                    style={{
-                      fontSize: getResponsiveHeight(15),
-                      width: getResponsiveWidth(334),
-                      color: "#F1F1F1",
-                      fontFamily: "Poppins-SemiBold",
-                    }}
-                  >
-                    {project.projectName}
-                  </Text>
-                  <Text
-                    style={{
-                      fontSize: getResponsiveHeight(12),
-                      color: "#EDEDED",
-                      marginTop: getResponsiveHeight(8),
-                      fontFamily: "Poppins-Italic",
-                    }}
-                  >
-                    28 days remaining
-                  </Text>
-                </View>
-              )
-            })
+            archiveState === "ecoSphere" ? <ProjectList useArchiveHelpers={helpers} /> : <SnapList useArchiveHelpers={helpers} />
           }
         </Pressable>
       </ScrollView>
@@ -166,10 +143,35 @@ const ArchivePage = ({useProjectHelpers}) => {
         showProjectOptions && <ProjectOptions useArchiveHelpers={helpers} />
       }
       {
+        showSnapOptions && <SnapOptions useArchiveHelpers={helpers} />
+      }
+      {
         restoringProject && <ProjectRestore useArchiveHelpers={helpers} />
       }
       {
         deletingProject && <ProjectDelete useArchiveHelpers={helpers} />
+      }
+      {
+        restoringSnapItem && <SnapRestore useArchiveHelpers={helpers} />
+      }
+      {
+        deletingSnapItem && <SnapDelete useArchiveHelpers={helpers} />
+      }
+      {
+        showImagePreview && <ImagePreview useArchiveHelpers={helpers} />
+      }
+      {
+        showDropdown && 
+          <Picker
+            toggler={() => setShowDropdown(false)}
+            set={handleFillList}
+            selected={archiveState}
+            name='Select items to view'
+            items={[
+              { label: 'Projects', value: 'ecoSphere' },
+              { label: 'Photo Stations, Sets, Individual Photos', value: 'ecoSnap' },
+            ]}
+          />
       }
     </View>
   );

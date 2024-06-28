@@ -117,7 +117,7 @@ const Projects = ({useCatalogHelpers}) => {
           <AssetPage useProjectHelpers={helpers} />
         }
         {showArchive &&
-          <ArchivePage useProjectHelpers={helpers} />
+          <ArchivePage useProjectHelpers={helpers} useCatalogHelpers={useCatalogHelpers} />
         }
       </View>
 

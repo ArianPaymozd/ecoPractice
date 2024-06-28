@@ -2,7 +2,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 import { useUniversalState } from "../../../../../../../Context";
 
 
-const Delete = ({useArchiveHelpers}) => {
+const ProjectDelete = ({useArchiveHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
@@ -12,7 +12,8 @@ const Delete = ({useArchiveHelpers}) => {
 
   const {
     selectedProject,
-    setDeletingProject
+    setDeletingProject,
+    handleDeleteProject,
   } = useArchiveHelpers;
 
   return (
@@ -97,6 +98,7 @@ const Delete = ({useArchiveHelpers}) => {
               alignItems: 'center',
               justifyContent: 'center',
             }}
+            onPress={() => handleDeleteProject()}
           >
             <Text
               style={{
@@ -115,4 +117,4 @@ const Delete = ({useArchiveHelpers}) => {
   )
 }
 
-export default Delete;
+export default ProjectDelete;

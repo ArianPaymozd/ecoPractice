@@ -1,17 +1,23 @@
 import { useState } from "react";
 import Config from "../../../../../Config";
 import { useUniversalState } from "../../../../../Context";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 
 
-const useArchiveHelpers = () => {
+const useArchiveHelpers = (useCatalogHelpers) => {
 
   // CONTEXT VALUES
 
   const {
     setPopupMsgState,
     setClearPopupState,
+    projects
   } = useUniversalState();
+
+  const {
+    fillProjects
+  } = useCatalogHelpers
       
       
       
@@ -22,6 +28,14 @@ const useArchiveHelpers = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [restoringProject, setRestoringProject] = useState(false);
   const [deletingProject, setDeletingProject] = useState(false);
+  const [snapItems, setSnapItems] = useState({});
+  const [archiveState, setArchiveState] = useState("ecoSphere");
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [selectedSnapItem, setSelectedSnapItem] = useState(null);
+  const [showSnapOptions, setShowSnapOptions] = useState(false);
+  const [deletingSnapItem, setDeletingSnapItem] = useState(false);
+  const [restoringSnapItem, setRestoringSnapItem] = useState(false);
+  const [showImagePreview, setShowImagePreview] = useState(false);
       
   
       
@@ -32,6 +46,17 @@ const useArchiveHelpers = () => {
       
       
   // CONSTANTS
+
+  const dirs = [
+    { label: 'North', value: 'N' },
+    { label: 'Northeast', value: 'NE' },
+    { label: 'East', value: 'E' },
+    { label: 'Southeast', value: 'SE' },
+    { label: 'South', value: 'S' },
+    { label: 'Southwest', value: 'SW' },
+    { label: 'West', value: 'W' },
+    { label: 'Northwest', value: 'NW' },
+  ];
       
       
       
@@ -69,11 +94,151 @@ const useArchiveHelpers = () => {
       }),
     });
     if (data.ok) {
+      await fillProjects()
+      setRestoringProject(false);
+      setShowProjectOptions(false);
       setPopupMsgState({ message: `${selectedProject.projectName} has been restored`, success: true });
       setClearPopupState(true);
     } else {
-      setPopupMsgState({ message: `Failed to restore${selectedProject.projectName}`, success: false });
+      setPopupMsgState({ message: `Failed to restore ${selectedProject.projectName}`, success: false });
       setClearPopupState(true);
+    }
+  }
+
+
+  const handleDeleteProject = async () => {
+    const data = await fetch(`${Config.ECOSPHERE_SERVER}/api/project`, {
+      method: 'Delete',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        projectID: selectedProject.projectID,
+      }),
+    });
+    if (data.ok) {
+      await fetch(`${Config.ECOSNAP_SERVER}/api/station/delete-project`, {
+        method: 'Delete',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          projectID: selectedProject.projectID,
+        }),
+      });
+      await fillProjects()
+      setDeletingProject(false);
+      setShowProjectOptions(false);
+      setPopupMsgState({ message: `${selectedProject.projectName} has been deleted`, success: true });
+      setClearPopupState(true);
+    } else {
+      setPopupMsgState({ message: `Failed to delete ${selectedProject.projectName}`, success: false });
+      setClearPopupState(true);
+    }
+  }
+
+
+
+  const handleRestoreSnapItem = async () => {
+    let data
+    if (selectedSnapItem.type === "Individual Photo") {
+      data = await fetch(`${Config.ECOSNAP_SERVER}/api/image/restore`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(selectedSnapItem),
+      });
+    }
+    if (selectedSnapItem.type === "Photo Station") {
+      data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/restore`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          stationID: selectedSnapItem.stationID,
+        }),
+      });
+    }
+    if (data.ok) {
+      await handleGetSnapInfo()
+      setRestoringSnapItem(false);
+      setShowSnapOptions(false);
+      setPopupMsgState({ message: `${selectedSnapItem.type} has been restored`, success: true });
+      setClearPopupState(true);
+    } else {
+      setPopupMsgState({ message: `Failed to restore ${selectedSnapItem.type}`, success: false });
+      setClearPopupState(true);
+    }
+  }
+
+
+  const handleDeleteSnapItem = async () => {
+    let data
+    if (selectedSnapItem.type === "Individual Photo") {
+      data = await fetch(`${Config.ECOSNAP_SERVER}/api/image/delete`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(selectedSnapItem),
+      });
+    }
+    if (selectedSnapItem.type === "Photo Station") {
+      data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/delete`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          stationID: selectedSnapItem.stationID,
+        }),
+      });
+    }
+    if (data.ok) {
+      await handleGetSnapInfo()
+      setDeletingSnapItem(false);
+      setShowSnapOptions(false);
+      setPopupMsgState({ message: `${selectedSnapItem.type} has been deleted`, success: true });
+      setClearPopupState(true);
+    } else {
+      setPopupMsgState({ message: `Failed to delete ${selectedSnapItem.type}`, success: false });
+      setClearPopupState(true);
+    }
+  }
+
+  const handleGetSnapInfo = async () => {
+    const projectIDs = projects.filter(project => project.archived !== true).map((project) => project.projectID);
+    const data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-archived-items`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        projects: projectIDs,
+      }),
+    });
+    const newSnapItems = await data.json();
+    console.log(newSnapItems)
+    setSnapItems(newSnapItems);
+  }
+
+  const handleFillList = async (app) => {
+    if (app === 'ecoSphere') {
+      await fillProjects()
+      setArchiveState("ecoSphere");
+    } 
+    if (app === 'ecoSnap') {
+      await handleGetSnapInfo()
+      setArchiveState("ecoSnap");
     }
   }
 
@@ -87,10 +252,26 @@ const useArchiveHelpers = () => {
     selectedProject, setSelectedProject,
     restoringProject, setRestoringProject,
     deletingProject, setDeletingProject,
+    snapItems, setSnapItems,
+    archiveState, setArchiveState,
+    showDropdown, setShowDropdown,
+    selectedSnapItem, setSelectedSnapItem,
+    showSnapOptions, setShowSnapOptions,
+    deletingSnapItem, setDeletingSnapItem,
+    restoringSnapItem, setRestoringSnapItem,
+    showImagePreview, setShowImagePreview,
+
+
+
+    dirs,
 
 
 
     handleRestoreProject,
+    handleDeleteProject,
+    handleRestoreSnapItem,
+    handleDeleteSnapItem,
+    handleFillList
   }
 }
       

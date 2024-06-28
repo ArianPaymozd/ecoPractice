@@ -19,6 +19,7 @@ import Fuse from 'fuse.js';
 import EcoInvite from '../../../../assets/icons/EcoInvite.svg';
 import EcoLeaveOrg from '../../../../assets/icons/EcoLeaveOrg.svg';
 import EcoMembersList from '../../../../assets/icons/EcoMembersList.svg';
+import EcoTrashRed from '../../../../assets/icons/EcoTrashRed.svg';
 import EcoError from '../../../../assets/icons/EcoError.svg';
 import EcoBack from '../../../../assets/icons/EcoBack.svg';
 import EcoSearch from '../../../../assets/icons/EcoSearch.svg';
@@ -193,6 +194,15 @@ const OrgModal = ({ toggler }) => {
                     Members List
                   </Text>
                 </Pressable>
+                <View 
+                  style={{
+                    height: 1,
+                    backgroundColor: '#CCCCCC',
+                    opacity: 0.35,
+                    marginTop: getResponsiveHeight(20),
+                    marginLeft: getResponsiveWidth(54),
+                  }}
+                />
                 <Pressable
                   style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}
                   onPress={() => {
@@ -204,6 +214,19 @@ const OrgModal = ({ toggler }) => {
                   </View>
                   <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}>
                     Leave Organization
+                  </Text>
+                </Pressable>
+                <Pressable
+                  style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}
+                  onPress={() => {
+                    setDeleting(true);
+                  }}
+                >
+                  <View style={{ width: getResponsiveWidth(40) }}>
+                    <EcoTrashRed />
+                  </View>
+                  <Text style={{ color: '#CF6679', fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(15) }}>
+                    Delete Organization
                   </Text>
                 </Pressable>
                 <View style={{ height: getResponsiveHeight(56) }} />

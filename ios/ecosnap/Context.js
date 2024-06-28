@@ -38,7 +38,7 @@ export function ContextProvider({ children }) {
       const curImgs = images.filter((image) => image.stationID === passedStationID);
       setCurStation(cur);
       setCurImages(curImgs);
-      if (setDate) setDate1(curImgs[0].date);
+      if (setDate && curImgs.length) setDate1(curImgs[0].date);
     }
     return stations;
   };

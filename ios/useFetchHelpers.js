@@ -45,6 +45,7 @@ const useInfoHelpers = () => {
       if (curOrg.logo) setLogo(curOrg.logo);
       if (curOrg.customerID) await AsyncStorage.setItem('customerID', JSON.stringify(curOrg.customerID));
     }
+    return lastOrg
   };
 
   const fillPermissionInfo = async (email = userEmail) => {

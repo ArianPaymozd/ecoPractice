@@ -264,6 +264,24 @@ const useOrgModalHelpers = (toggler) => {
     setTransfering(false);
   };
 
+  const handleDeleteOrg = async () => {
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/delete`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+      }),
+    });
+    setDeleting(false);
+    const lastOrg = await fillOrgInfo();
+    await fillRoleInfo(lastOrg);
+    toggler(false);
+    setShowMainNav(true);
+  }
+
   const handleUpdateRole = async (role) => {
     await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update-role`, {
       method: 'POST',
@@ -632,6 +650,7 @@ const useOrgModalHelpers = (toggler) => {
     handleTransfer,
     handleUpdateRole,
     handleSetRecipient,
+    handleDeleteOrg,
 
 
 

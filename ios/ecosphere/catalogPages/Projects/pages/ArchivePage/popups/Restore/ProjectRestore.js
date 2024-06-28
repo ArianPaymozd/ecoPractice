@@ -2,7 +2,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 import { useUniversalState } from "../../../../../../../Context";
 
 
-const Restore = ({useArchiveHelpers}) => {
+const ProjectRestore = ({useArchiveHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
@@ -12,6 +12,7 @@ const Restore = ({useArchiveHelpers}) => {
 
   const {
     setRestoringProject,
+    handleRestoreProject,
   } = useArchiveHelpers;
 
   return (
@@ -96,6 +97,7 @@ const Restore = ({useArchiveHelpers}) => {
               alignItems: 'center',
               justifyContent: 'center',
             }}
+            onPress={() => handleRestoreProject()}
           >
             <Text
               style={{
@@ -114,4 +116,4 @@ const Restore = ({useArchiveHelpers}) => {
   )
 }
 
-export default Restore;
+export default ProjectRestore;

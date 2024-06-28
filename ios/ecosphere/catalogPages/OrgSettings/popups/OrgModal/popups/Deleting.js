@@ -52,6 +52,7 @@ const Deleting = ({ useOrgModalHelpers }) => {
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
+    org,
   } = useUniversalState();
 
   const {
@@ -96,6 +97,7 @@ const Deleting = ({ useOrgModalHelpers }) => {
     handleTransfer,
     handleUpdateRole,
     handleSetRecipient,
+    handleDeleteOrg,
 
 
 
@@ -107,40 +109,86 @@ const Deleting = ({ useOrgModalHelpers }) => {
   return (
     <View
       style={{
-        ...gridArea(844, 9, [300, 1, 650, 8]),
-        ...styles.popup,
+        marginTop: getResponsiveHeight(299),
+        backgroundColor: '#1E1E1E',
+        borderRadius: 7,
+        marginHorizontal: getResponsiveWidth(16),
         paddingHorizontal: getResponsiveWidth(16),
         paddingVertical: getResponsiveHeight(24),
       }}
     >
-      <Text style={{ ...styles.popupHeader, fontFamily: 'Poppins-Bold' }}>DELETE ACCOUNT?</Text>
-      <View style={{ ...styles.redPopup, marginTop: getResponsiveHeight(20) }}>
-        <Text style={{ ...styles.normalText, fontFamily: 'Poppins-SemiBold' }}>
-          Are you sure you want to delete your account?{'\n\n'}This action is irreversible and will permanently
-          remove your account.{'\n\n'}Once deleted, you will no longer be able to access your account or its
-          contents.
-        </Text>
-      </View>
-      <View style={{ marginTop: getResponsiveHeight(32), flexDirection: 'row', justifyContent: 'space-between' }}>
-        <TouchableOpacity
-          style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions }}
-          onPress={() => {
-            setDeleting(false);
-          }}
-        >
-          <Text style={{ ...styles.popupButtonText }}>Cancel</Text>
-        </TouchableOpacity>
+      <Text
+        style={{
+          fontSize: getResponsiveHeight(16),
+          color: '#F1F1F1',
+          fontFamily: 'Poppins-SemiBold',
+        }}
+      >
+        Delete Project
+      </Text>
+      <Text
+        style={{
+          marginTop: getResponsiveHeight(16),
+          fontSize: getResponsiveHeight(13),
+          color: '#CCCCCC',
+          fontFamily: 'Poppins-Regular',
+        }}
+      >
+        Are you sure you want to delete <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{org.orgName}</Text>? This action is irreversible and will permanently delete your organization and its contents.
+      </Text>
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginTop: getResponsiveHeight(52),
+        }}
+      >
         <TouchableOpacity
           style={{
-            ...styles.popupButton,
-            ...popupButtonDimentions,
-            backgroundColor: '#CF6679',
+            borderColor: '#5D5D5D',
+            borderWidth: 1,
+            borderRadius: 29,
+            height: getResponsiveHeight(45),
+            width: getResponsiveWidth(155),
             alignItems: 'center',
             justifyContent: 'center',
           }}
-          onPress={() => handleDeleteUser()}
+          onPress={() => setDeletingProject(false)}
         >
-          <Text style={{ ...styles.popupButtonText, color: '#F1F1F1' }}>Delete</Text>
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(14),
+              color: '#F1F1F1',
+              fontFamily: 'Poppins-Bold',
+            
+            }}
+          >
+            Cancel
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={{
+            backgroundColor: '#CF6679',
+            borderWidth: 1,
+            borderRadius: 29,
+            height: getResponsiveHeight(45),
+            width: getResponsiveWidth(155),
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+          onPress={() => handleDeleteOrg()}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(14),
+              color: '#F1F1F1',
+              fontFamily: 'Poppins-Bold',
+            
+            }}
+          >
+            Delete
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
