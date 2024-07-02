@@ -124,7 +124,7 @@ const Deleting = ({ useOrgModalHelpers }) => {
           fontFamily: 'Poppins-SemiBold',
         }}
       >
-        Delete Project
+        Delete Organization
       </Text>
       <Text
         style={{
@@ -154,7 +154,7 @@ const Deleting = ({ useOrgModalHelpers }) => {
             alignItems: 'center',
             justifyContent: 'center',
           }}
-          onPress={() => setDeletingProject(false)}
+          onPress={() => setDeleting(false)}
         >
           <Text
             style={{

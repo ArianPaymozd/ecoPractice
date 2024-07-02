@@ -85,6 +85,7 @@ const useAlertHelpers = () => {
   // FUNCTIONS
   const returnIncomingRequests = async () => {
     let requestsArr = []
+    const retrievedOrgs = []
     for (const org of orgs) {
       const requestsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/merge/org-requests`, {
         method: 'POST',

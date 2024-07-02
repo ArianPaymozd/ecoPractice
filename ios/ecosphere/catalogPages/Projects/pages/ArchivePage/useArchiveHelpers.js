@@ -12,7 +12,8 @@ const useArchiveHelpers = (useCatalogHelpers) => {
   const {
     setPopupMsgState,
     setClearPopupState,
-    projects
+    projects,
+    handleDeleteAssociatedRequests,
   } = useUniversalState();
 
   const {
@@ -128,6 +129,7 @@ const useArchiveHelpers = (useCatalogHelpers) => {
           projectID: selectedProject.projectID,
         }),
       });
+      await handleDeleteAssociatedRequests(selectedProject.projectID);
       await fillProjects()
       setDeletingProject(false);
       setShowProjectOptions(false);
@@ -166,6 +168,7 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       });
     }
     if (data.ok) {
+      await handleDeleteAssociatedRequests(selectedSnapItem.stationID);
       await handleGetSnapInfo()
       setRestoringSnapItem(false);
       setShowSnapOptions(false);
@@ -187,7 +190,7 @@ const useArchiveHelpers = (useCatalogHelpers) => {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(selectedSnapItem),
+        body: JSON.stringify({...selectedSnapItem, deleteAWS: true}),
       });
     }
     if (selectedSnapItem.type === "Photo Station") {

@@ -209,25 +209,12 @@ const useModalHelpers = (useCatalogHelpers) => {
 
   const handleDeleteStation = async (group) => {
     await deleteStation(modalProjectID);
-    // try {
-    //   await deleteFromAWS(
-    //     process.env.EXPO_PUBLIC_ECOSNAP_BUCKET,
-    //     process.env.EXPO_PUBLIC_ECOSNAP_REGION,
-    //     modalProjectID,
-    //     modalProjectID
-    //   );
-    // } catch (err) {
-    //   console.log(err);
-    // }
 
     group !== true && getProjectStations(modalProjectID);
   };
 
   const handleDeleteProject = async () => {
     await deleteProject(modalProjectID);
-    for (const i in projectStations[modalProjectID]) {
-      await handleDeleteStation(true);
-    }
     const projects = await getProjects(orgCode);
     setProjects(projects);
     setFiltered(projects);
@@ -507,7 +494,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           );
           await fillPermissionInfo();
           await fillProjects();
-          setPopupMsgState({ message: `Success: Project Deleted`, success: true });
+          setPopupMsgState({ message: `Success: project archived`, success: true });
           setClearPopupState(true);
         }
         break;
@@ -551,7 +538,7 @@ const useModalHelpers = (useCatalogHelpers) => {
         } else {
           await handleDeleteStation(false);
           await updateStations(projectID);
-          setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
+          setPopupMsgState({ message: `Success: asset archived`, success: true });
           setClearPopupState(true);
         }
         break;

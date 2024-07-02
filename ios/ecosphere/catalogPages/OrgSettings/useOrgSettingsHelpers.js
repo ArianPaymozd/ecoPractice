@@ -88,6 +88,8 @@ const useOrgSettingshelpers = () => {
   const [quantity, setQuantity] = useState(0);
   const [showModal, setShowModal] = useState(false);
   const [showNewOrg, setShowNewOrg] = useState(false);
+  const [requestIndex, serRequestIndex] = useState(0);
+  const [showTransferRequests, setShowTransferRequests] = useState(false);
       
   
       
@@ -455,6 +457,8 @@ const useOrgSettingshelpers = () => {
       quantity, setQuantity,
       showModal, setShowModal,
       showNewOrg, setShowNewOrg,
+      requestIndex, serRequestIndex,
+      showTransferRequests, setShowTransferRequests,
 
 
 

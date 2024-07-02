@@ -356,7 +356,7 @@ const Modal = ({useCatalogHelpers}) => {
                 <Text
                   style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}
                 >
-                  Delete
+                  Archive
                 </Text>
               </Pressable>
             </>

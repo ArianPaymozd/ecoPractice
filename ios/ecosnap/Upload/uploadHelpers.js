@@ -866,6 +866,8 @@ const useUploadHelpers = () => {
       });
       const imageLink = await imageLinkData.json();
       img.imageLink = imageLink;
+      img.projectName = selectedStation.projectName;
+      img.stationName = selectedStation.stationName;
       setBufferProgress((prev) => prev + 0.125);
     }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/upload`, {

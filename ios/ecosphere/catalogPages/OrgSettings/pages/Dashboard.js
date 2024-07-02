@@ -17,6 +17,7 @@ import { useUniversalState } from '../../../../Context';
 import EcoDropDownArrow from '../../../assets/icons/EcoDropDownArrow.svg';
 import EcoMore from '../../../assets/icons/EcoMore.svg';
 import EcoBluePlus from '../../../assets/icons/EcoBluePlus.svg';
+import EcoTransferAlert from '../../../assets/icons/EcoTransferAlert.svg';
 
 import OrgAppItem from '../components/OrgAppItem/OrgAppItem';
 
@@ -67,6 +68,7 @@ const Dashboard = ({useOrgSettingshelpers}) => {
     quantity, setQuantity,
     showModal, setShowModal,
     showNewOrg, setShowNewOrg,
+    showTransferRequests, setShowTransferRequests,
 
 
 
@@ -101,7 +103,7 @@ const Dashboard = ({useOrgSettingshelpers}) => {
         <View style={{ ...gridArea(844, 9, [80, 1, 844, 8]) }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ ...styles.header }}>Organization</Text>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <TouchableOpacity
                 onPress={() => {
                   setShowNewOrg(true);
@@ -112,13 +114,12 @@ const Dashboard = ({useOrgSettingshelpers}) => {
               </TouchableOpacity>
               {transferRequests.length > 0 && (
                 <TouchableOpacity
-                  style={{ width: getResponsiveWidth(24), justifyContent: 'flex-end', alignItems: 'flex-end' }}
+                  style={{ width: getResponsiveWidth(24), justifyContent: 'flex-end', alignItems: 'flex-end', marginLeft: getResponsiveWidth(16) }}
                   onPress={() => {
-                    setShowModal(true);
-                    setShowMainNav(false);
+                    setShowTransferRequests(true);
                   }}
                 >
-                  <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(21)} />
+                  <EcoTransferAlert width={getResponsiveWidth(24)} height={getResponsiveHeight(28)} />
                 </TouchableOpacity>
               )}
               {orgs[0].orgCode !== orgCode && (

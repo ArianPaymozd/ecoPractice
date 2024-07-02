@@ -20,6 +20,7 @@ import useOrgSettingshelpers from './useOrgSettingsHelpers';
 import Dashboard from './pages/Dashboard';
 import Licenses from './pages/Licenses';
 import CreateOrg from './popups/CreateOrg';
+import TransferRequests from './popups/TransferRequests';
 
 const OrgSettings = () => {
   const {
@@ -68,6 +69,7 @@ const OrgSettings = () => {
     quantity, setQuantity,
     showModal, setShowModal,
     showNewOrg, setShowNewOrg,
+    showTransferRequests, setShowTransferRequests,
 
 
 
@@ -115,7 +117,10 @@ const OrgSettings = () => {
           toggler={setOpenDropdown}
         />
       )}
-      {showLicensePage ? <Licenses useOrgSettingshelpers={helpers} /> : null}
+      {showLicensePage && <Licenses useOrgSettingshelpers={helpers} />}
+      {showTransferRequests && 
+        <TransferRequests useOrgSettingshelpers={helpers} />
+      }
     </>
   );
 };

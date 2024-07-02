@@ -102,7 +102,7 @@ const Deleting = ({useModalHelpers}) => {
         justifyContent: 'center',
       }}
     >
-      <View style={{ ...gridArea(844, 9, [299, 1, 546, 8]) }}>
+      <View style={{ ...gridArea(844, 9, [229, 1, 594, 8]) }}>
         <View
           style={{
             ...styles.popup,
@@ -110,7 +110,7 @@ const Deleting = ({useModalHelpers}) => {
             paddingHorizontal: getResponsiveWidth(16),
           }}
         >
-          <Text style={{ ...styles.headerText, fontSize: getResponsiveHeight(16) }}>Delete {names[app]}</Text>
+          <Text style={{ ...styles.headerText, fontSize: getResponsiveHeight(16) }}>Archive {names[app]}</Text>
           <Text
             style={{
               fontSize: getResponsiveHeight(14),
@@ -119,14 +119,25 @@ const Deleting = ({useModalHelpers}) => {
               marginTop: getResponsiveHeight(16),
             }}
           >
-            Are you sure you want to delete{' '}
+            Are you sure you want to archive{' '}
             <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Medium', color: '#f1f1f1' }}>
               {getProjectName()}
             </Text>
-            ? This action is irreversible and will permanently delete its contents.
+            ? This action will move your project, assets, and related requests into EcoSphere’s archive. You can access the archive on the main Projects page by selecting the trash icon on the top right.
+
+            Projects will be permanently deleted within 30 days of being archived.
             {/* {projects.filter((proj) => proj.projectID === modalProjectID)[0].projectName} */}
           </Text>
-
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(14),
+              fontFamily: 'Poppins-Regular',
+              color: '#cccccc',
+              marginTop: getResponsiveHeight(16),
+            }}
+          >
+            Projects will be permanently deleted within 30 days of being archived.
+          </Text>
           <View
             style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}
           >
@@ -159,7 +170,7 @@ const Deleting = ({useModalHelpers}) => {
               }}
             >
               <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#f1f1f1' }}>
-                Delete
+                Archive
               </Text>
             </TouchableOpacity>
           </View>

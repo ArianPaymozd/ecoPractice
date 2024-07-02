@@ -309,11 +309,20 @@ export function ContextProvider({ children }) {
     try {
       let deleted = false
       for (const org of orgs) {
+        const requestsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/merge/org-requests`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ orgCode: org.orgCode }),
+        });
+        const requests = await requestsData.json();
         if (
-          org.mergeRequests &&
-          org.mergeRequests.length
+          requests &&
+          requests.length
         ) {
-          for (const request of org.mergeRequests) {
+          for (const request of requests) {
             if (request.projectID === id || request.assetID === id || request.newAssetID === id || request.newProjectID === id) {
               await fetch(`${Config.ECOSPHERE_SERVER}/api/merge/remove-request`, {
                 method: 'POST',
