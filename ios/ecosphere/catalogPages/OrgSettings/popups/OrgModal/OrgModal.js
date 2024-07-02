@@ -21,6 +21,7 @@ import EcoLeaveOrg from '../../../../assets/icons/EcoLeaveOrg.svg';
 import EcoMembersList from '../../../../assets/icons/EcoMembersList.svg';
 import EcoTrashRed from '../../../../assets/icons/EcoTrashRed.svg';
 import EcoTransferOwnership from '../../../../assets/icons/EcoTransferOwnership.svg';
+import EcoUserProfileEdit from '../../../../assets/icons/EcoUserProfileEdit.svg';
 import EcoError from '../../../../assets/icons/EcoError.svg';
 import EcoBack from '../../../../assets/icons/EcoBack.svg';
 import EcoSearch from '../../../../assets/icons/EcoSearch.svg';
@@ -41,6 +42,7 @@ import TransferingOwnership from './popups/TransferingOwnership';
 import RequestingOwnership from './popups/RequestingOwnership';
 import TransferList from './popups/TransferList';
 import ForceTransfer from './popups/ForceTransfer';
+import Renaming from './popups/Renaming';
 
 const OrgModal = ({ toggler }) => {
   const { 
@@ -88,6 +90,8 @@ const OrgModal = ({ toggler }) => {
     selectedMember, setSelectedMember,
     userSearch, setUserSearch,
     showForceTransfer, setShowForceTransfer,
+    renaming, setRenaming,
+    newOrgName, setNewOrgName,
 
 
 
@@ -127,7 +131,7 @@ const OrgModal = ({ toggler }) => {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{ ...styles.modalStyle, top: 0, left: 0, width: deviceWidth, height: deviceHeight }}
     >
-      {!leaving && !deleting && !transfering && !requesting && !showForceTransfer &&
+      {!leaving && !deleting && !transfering && !requesting && !showForceTransfer && !renaming &&
         <SlideUp
           toggler={() => {
             toggler(false);
@@ -190,6 +194,21 @@ const OrgModal = ({ toggler }) => {
                     </Text>
                   </Pressable>
                 )}
+                {userRole.role === 0 && 
+                  <Pressable
+                    style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}
+                    onPress={() => {
+                      setRenaming(true);
+                    }}
+                  >
+                    <View style={{ width: getResponsiveWidth(40) }}>
+                      <EcoUserProfileEdit height={getResponsiveHeight(20)} width={getResponsiveWidth(20)} />
+                    </View>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}>
+                      Rename
+                    </Text>
+                  </Pressable>
+                }
                 <Pressable
                   style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                   onPress={() => setShowMembers(true)}
@@ -201,19 +220,21 @@ const OrgModal = ({ toggler }) => {
                     Members List
                   </Text>
                 </Pressable>
-                <Pressable
-                  style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
-                  onPress={() => {userRole.role === 0 ? setTransfering(true) : setRequesting(true)}}
-                >
-                  <View style={{ width: getResponsiveWidth(40) }}>
-                    <EcoTransferOwnership />
-                  </View>
-                  <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}>
-                    {
-                      userRole.role === 0 ? 'Transfer Ownership' : 'Request Ownership'
-                    }
-                  </Text>
-                </Pressable>
+                {userRole.role < 2 &&
+                  <Pressable
+                    style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
+                    onPress={() => {userRole.role === 0 ? setTransfering(true) : setRequesting(true)}}
+                  >
+                    <View style={{ width: getResponsiveWidth(40) }}>
+                      <EcoTransferOwnership />
+                    </View>
+                    <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}>
+                      {
+                        userRole.role === 0 ? 'Transfer Ownership' : 'Request Ownership'
+                      }
+                    </Text>
+                  </Pressable>
+                }
                 <View 
                   style={{
                     height: 1,
@@ -256,6 +277,9 @@ const OrgModal = ({ toggler }) => {
             }
           </>
         </SlideUp>
+      }
+      {renaming && 
+        <Renaming useOrgModalHelpers={helpers} />
       }
       {leaving &&
         <Leaving useOrgModalHelpers={helpers} />

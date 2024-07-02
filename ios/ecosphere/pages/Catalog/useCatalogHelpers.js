@@ -83,6 +83,8 @@ const useCatalogHelpers = () => {
       await fillPermissionInfo();
     } else {
       const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;
+      const offlinePermissions = JSON.parse(await AsyncStorage.getItem('offlineData')).permissions;
+      setPermissions(offlinePermissions);
       setProjects(projectsArr);
       setFiltered(projectsArr);
     }

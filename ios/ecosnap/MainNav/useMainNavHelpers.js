@@ -9,13 +9,18 @@ const useMainNavHelpers = () => {
     setOmnibarSelectionState,
     omnibarSelectionState,
     getStations,
+    setCurImages,
+    setCurStation,
+    setDate1,
   } = useGlobalState();
   
   const { 
     isConnected, 
     stationID, 
     getResponsiveHeight,
-    getRsponsiveWidth
+    getRsponsiveWidth,
+    updateStations,
+    projectID
   } = useUniversalState();
 
 // CONTEXT VALUES
@@ -66,9 +71,13 @@ const useMainNavHelpers = () => {
       if (omnibarSelectionState === 'gallery' || omnibarSelectionState === 'upload') {
         return;
       }
-      const projObj = await getStations();
-      const station = projObj.find((station) => station.stationID === stationID);
-      if (stationID && Object.keys(station.stationData).length !== 0) {
+      const {stations, images} = await updateStations(projectID);
+      const cur = stations.find((station) => station.stationID === stationID);
+      const curImgs = images.filter((image) => image.stationID === stationID);
+      if (stationID && curImgs.length) {
+        setCurStation(cur);
+        setCurImages(curImgs);
+        setDate1(curImgs[0].date);
         setOmnibarSelectionState('gallery');
       }
     }

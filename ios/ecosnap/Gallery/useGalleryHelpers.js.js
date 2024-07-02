@@ -258,7 +258,7 @@ const useGalleryHelpers = () => {
     setNewStationName(name);
   };
 
-  const handleSaveImage = async (date, image) => {
+  const handleSaveImage = async (date, image, data) => {
     let localUri = image.uri;
     let filename = localUri.split('/').pop();
 
@@ -282,17 +282,11 @@ const useGalleryHelpers = () => {
       actionArray.push(action);
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
-      let curImages = curData.stations[projectID].images || images;
+      let curImages = curData.assets[projectID].images || images;
       curImages = curImages.filter((img) => img.stationID !== stationID && img.date !== date && img.dir !== dir);
-      curImages = [...curImages, { stationID: stationID, date: date, dir: dir, image: localUri }];
-      const curStations = curData.stations[projectID].projObj || stationData;
-      const currStation = curStations.find((station) => station.stationID === stationID);
-      currStation.stationData[date][dir].fileData = localUri;
-      const newStations = curStations.filter((station) => station.stationID !== stationID);
-      newStations.push(currStation);
-      curData.stations[projectID].projObj = newStations;
+      curImages = [...curImages, { ...data, imageLink: localUri}];
+      curData.assets[projectID].images = curImages;
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-      setStationData(newStations);
       setImages(curImages);
       return;
     }
@@ -316,7 +310,7 @@ const useGalleryHelpers = () => {
     });
   };
 
-  const handleSaveCaption = async (caption, date) => {
+  const handleSaveCaption = async (caption, date, data) => {
     if (!isConnected) {
       const action = {
         action: 'update-caption',
@@ -330,14 +324,12 @@ const useGalleryHelpers = () => {
       actionArray.push(action);
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
-      const curStations = curData.stations[projectID].projObj || stationData;
-      const currStation = curStations.find((station) => station.stationID === stationID);
-      currStation.stationData[date][dir].caption = caption;
-      const newStations = curStations.filter((station) => station.stationID !== stationID);
-      newStations.push(currStation);
-      curData.stations[projectID].projObj = newStations;
+      let curImages = curData.assets[projectID].images || images;
+      curImages = curImages.filter((img) => img.stationID !== stationID && img.date !== date && img.dir !== dir);
+      curImages = [...curImages, { ...data, caption: caption}];
+      curData.assets[projectID].images = curImages;
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-      setStationData(newStations);
+      setImages(curImages);
       return;
     }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/caption`, {
@@ -358,7 +350,7 @@ const useGalleryHelpers = () => {
   const handleSaveName = async () => {
     if (!isConnected) {
       const action = {
-        action: 'rename',
+        action: 'rename-station',
         stationID: stationID,
         newName: newStationName,
         timestamp: Date.now(),
@@ -367,12 +359,12 @@ const useGalleryHelpers = () => {
       actionArray.push(action);
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
-      const curStations = curData.stations[projectID].projObj || stationData;
+      const curStations = curData.assets[projectID].stations || stationData;
       const currStation = curStations.find((station) => station.stationID === stationID);
       currStation.stationName = newStationName;
       const newStations = curStations.filter((station) => station.stationID !== stationID);
       newStations.push(currStation);
-      curData.stations[projectID].projObj = newStations;
+      curData.assets[projectID].stations = newStations;
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
       setStationData(newStations);
       return;
@@ -405,17 +397,17 @@ const useGalleryHelpers = () => {
   const handleSave = async () => {
     try {
       if (img1 && newImage1.uri !== img1.imageLink) {
-        await handleSaveImage(date1, newImage1);
+        await handleSaveImage(date1, newImage1, img1);
       }
       if (img2 && newImage2.uri !== img2.imageLink) {
-        await handleSaveImage(date2, newImage2);
+        await handleSaveImage(date2, newImage2, img2);
       }
       if (img1 && newCaption1 !== img1.caption) {
         console.log('caption1', newCaption1, date1, dir)
-        await handleSaveCaption(newCaption1, date1);
+        await handleSaveCaption(newCaption1, date1, img1);
       }
       if (img2 && newCaption2 !== img2.caption) {
-        await handleSaveCaption(newCaption2, date2);
+        await handleSaveCaption(newCaption2, date2, img2);
       }
       if (newStationName !== curStation.stationName) {
         await handleSaveName();

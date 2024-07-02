@@ -491,6 +491,8 @@ const useUploadHelpers = () => {
       const tempObject = {
         projectID: projectID,
         stationID: uploadProjectID,
+        stationName: selectedStation.stationName,
+        projectName: selectedStation.projectName,
         date: date,
         dir: dir,
         imgLink: file,
@@ -575,6 +577,8 @@ const useUploadHelpers = () => {
     const tempObject = {
       projectID: projectID,
       stationID: uploadProjectID,
+      stationName: selectedStation.stationName,
+      projectName: selectedStation.projectName,
       date: date,
       dir: direction,
       imageLink: file,
@@ -795,25 +799,21 @@ const useUploadHelpers = () => {
       setPopupMsgState({ message: 'Changes saved locally', success: true });
       setClearPopupState(true);
       const action = {
-        action: mode === "auto" ? "auto-upload" : 'manual-upload',
+        action: "photo-set-upload",
         progress: progress,
         imageObject: imgObj,
         stationObject: stnObj,
         stationID: uploadProjectID,
         timestamp: Date.now(),
+        relocate: relocate,
       };
       const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
       actionArray.push(action);
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
-      for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
+      for (const img of stationObject) {
         const imageLink = progress[dir].image;
-        stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
-        imageArray.push({
-          stationID: uploadProjectID,
-          date: Object.keys(stationObject)[0],
-          dir: dir,
-          image: imageLink,
-        });
+        img.image = imageLink;
+        imageArray.push(img);
         setBufferProgress((prev) => prev + 0.125);
       }
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
@@ -821,12 +821,11 @@ const useUploadHelpers = () => {
       const curStations = curData.stations[projectID].projObj || stationData;
       const curStation = curStations.find((station) => station.stationID === uploadProjectID);
       curImages = [...curImages, ...imageArray];
-      !curStation.stationData && (curStation.stationData = {});
-      curStation.stationData[Object.keys(stationObject)[0]] = stationObject[Object.keys(stationObject)[0]];
-      curStation.coordinates = imageObject.geometry.coordinates;
+      if (relocate) curStation.stationLat = imageObject.lat;
+      if (relocate) curStation.stationLng = imageObject.lng;
       const newStations = curStations.filter((station) => station.stationID !== uploadProjectID);
       newStations.push(curStation);
-      curData.stations[projectID].projObj = newStations;
+      curData.assets[projectID].stations = newStations;
       curData.stations[projectID].images = curImages;
       setStationData(newStations);
       setImages(curImages);
@@ -911,11 +910,8 @@ const useUploadHelpers = () => {
       const newStation = {
         stationName: newStationName,
         stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
-        images: [],
-        projectName: projects.filter((project) => project.projectID === projectID)[0].projectName,
+        projectName: projectName,
         name: `${firstName} ${lastName}`,
-        stationData: {},
-        coordinates: [],
       };
       const action = {
         action: 'create-station',

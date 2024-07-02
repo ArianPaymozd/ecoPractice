@@ -38,6 +38,7 @@ import SlideUp from '../../../../universalComponents/SlideUp';
 import useModalHelpers from './useModalHelpers';
 import Rename from './popups/Rename';
 import Deleting from './popups/Deleting';
+import RenameAsset from './popups/RenameAsset';
 
 const Modal = ({useCatalogHelpers}) => {
   const {
@@ -74,6 +75,8 @@ const Modal = ({useCatalogHelpers}) => {
     managingAccess, setManagingAccess,
     merging, setMerging,
     copying, setCopying,
+    renamingAsset, setRenamingAsset,
+    newAssetName, setNewAssetName,
 
 
     names,
@@ -275,10 +278,15 @@ const Modal = ({useCatalogHelpers}) => {
               <Pressable
                 style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                 onPress={() => {
-                  setEditing(true);
-                  setNewName(getProjectName());
-                  setNewClient(selected.projectClient);
-                  setNewNumber(selected.projectNumber);
+                  if (app === 'ecosphere') {
+                    setEditing(true);
+                    setNewName(getProjectName());
+                    setNewClient(selected.projectClient);
+                    setNewNumber(selected.projectNumber);
+                  } else {
+                    setRenamingAsset(true);
+                    setNewAssetName(getProjectName());
+                  }
                 }}
                 disabled={!isConnected}
               >
@@ -357,6 +365,9 @@ const Modal = ({useCatalogHelpers}) => {
       </SlideUp>
       {editing && 
         <Rename useModalHelpers={helpers} />
+      }
+      {renamingAsset &&
+        <RenameAsset useModalHelpers={helpers} />
       }
       {deleting &&
         <Deleting useModalHelpers={helpers} />

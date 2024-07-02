@@ -49,6 +49,7 @@ const Dashboard = ({useOrgSettingshelpers}) => {
     firstName,
     lastName,
     projects,
+    transferRequests,
   } = useUniversalState();
 
   const {
@@ -109,6 +110,17 @@ const Dashboard = ({useOrgSettingshelpers}) => {
               >
                 <EcoBluePlus width={getResponsiveHeight(21)} height={getResponsiveHeight(21)} />
               </TouchableOpacity>
+              {transferRequests.length > 0 && (
+                <TouchableOpacity
+                  style={{ width: getResponsiveWidth(24), justifyContent: 'flex-end', alignItems: 'flex-end' }}
+                  onPress={() => {
+                    setShowModal(true);
+                    setShowMainNav(false);
+                  }}
+                >
+                  <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(21)} />
+                </TouchableOpacity>
+              )}
               {orgs[0].orgCode !== orgCode && (
                 <TouchableOpacity
                   style={{ width: getResponsiveWidth(24), justifyContent: 'flex-end', alignItems: 'flex-end' }}

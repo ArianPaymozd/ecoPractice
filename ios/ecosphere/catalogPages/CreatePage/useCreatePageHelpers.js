@@ -60,7 +60,8 @@ const useCreatePageHelpers = () => {
     firstName,
     lastName,
     permissions,
-    updateStations
+    updateStations,
+    setPermissions,
   } = useUniversalState();
       
 
@@ -177,7 +178,7 @@ const useCreatePageHelpers = () => {
       setStations(stationInfo.stations);
     } else {
       const data = JSON.parse(await AsyncStorage.getItem('offlineData'));
-      const stations = data.stations[projectID].projObj;
+      const stations = data.assets[projectID].stations;
       setStations(stations);
     }
   };
@@ -382,9 +383,20 @@ const useCreatePageHelpers = () => {
         const curProjects = curData.projects;
         curProjects.push(newProject);
         curData.projects = curProjects;
-        curData.stations[newProject.projectID] = { projObj: [], images: [] };
+        curData.assets[newProject.projectID] = { stations: [], images: [] };
+        curData.permissions[`${newProject.projectID}_view`] = true;
+        curData.permissions[`${newProject.projectID}_create`] = true;
+        curData.permissions[`${newProject.projectID}_edit`] = true;
+        curData.permissions[`${newProject.projectID}_merge`] = true;
         await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
         await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+        setPermissions((prev) => ({
+          ...prev,
+          [`${newProject.projectID}_view`]: true,
+          [`${newProject.projectID}_create`]: true,
+          [`${newProject.projectID}_edit`]: true,
+          [`${newProject.projectID}_merge`]: true,
+        }))
         setProjects(curProjects);
         setFiltered(curProjects);
         closePage();
@@ -467,9 +479,9 @@ const useCreatePageHelpers = () => {
             const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
             actionArray.push(action);
             const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
-            curData.stations[selectedProjectID] = {
-              projObj: [...curData.stations[selectedProjectID].projObj, newStation],
-              images: [...curData.stations[selectedProjectID].images],
+            curData.assets[selectedProjectID] = {
+              stations: [...curData.assets[selectedProjectID].stations, newStation],
+              images: [...curData.assets[selectedProjectID].images],
             };
             await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
             await AsyncStorage.setItem('offlineData', JSON.stringify(curData));

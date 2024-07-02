@@ -115,6 +115,10 @@ const TransferList = ({ useOrgModalHelpers }) => {
           style={{
             marginRight: getResponsiveWidth(20)
           }}
+          onPress={() => {
+            setShowTransferList(false);
+            setTransfering(false);
+          }}  
         >
           <EcoBack />
         </TouchableOpacity>

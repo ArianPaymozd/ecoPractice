@@ -81,7 +81,7 @@ const useModalHelpers = (useCatalogHelpers) => {
     isConnected,
     handleDeleteAssociatedRequests,
     images,
-    updateStations
+    updateStations,
   } = useUniversalState();
 
   const {
@@ -114,6 +114,8 @@ const useModalHelpers = (useCatalogHelpers) => {
   const [managingAccess, setManagingAccess] = useState(false);
   const [merging, setMerging] = useState(false);
   const [copying, setCopying] = useState(false);
+  const [renamingAsset, setRenamingAsset] = useState(false);
+  const [newAssetName, setNewAssetName] = useState('');
       
   
       
@@ -280,6 +282,45 @@ const useModalHelpers = (useCatalogHelpers) => {
   const handleEditProject = async () => {
     try {
       if (newName !== selected.projectName) {
+        if (!isConnected) {
+          setPopupMsgState({ message: 'Changes saved locally', success: true });
+          setClearPopupState(true);
+          const action = {
+            action: 'edit-project',
+            projectID: modalProjectID,
+            key: "projectName",
+            value: newName,
+          };
+          const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+          actionArray.push(action);
+          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+          const curProjects = curData.projects.map((proj) => {
+            if (proj.projectID === modalProjectID) {
+              proj.projectName = newName;
+            }
+            return proj;
+          });
+          const curStations = curData.assets[projectID].stations.map((proj) => {
+            if (proj.projectID === modalProjectID) {
+              proj.projectName = newName;
+            }
+            return proj;
+          });
+          const curImages = curData.assets[projectID].images.map((proj) => {
+            if (proj.projectID === modalProjectID) {
+              proj.projectName = newName;
+            }
+            return proj;
+          });
+          curData.assets[projectID].stations = curStations;
+          curData.assets[projectID].images = curImages;
+          curData.projects = curProjects;
+          await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+          await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+          setProjects(curProjects);
+          setFiltered(curProjects);
+          return
+        }
         await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
           method: 'PUT',
           headers: {
@@ -294,6 +335,31 @@ const useModalHelpers = (useCatalogHelpers) => {
         });
       }
       if (newClient !== selected.projectClient) {
+        if (!isConnected) {
+          setPopupMsgState({ message: 'Changes saved locally', success: true });
+          setClearPopupState(true);
+          const action = {
+            action: 'edit-project',
+            projectID: modalProjectID,
+            key: "projectClient",
+            value: newClient,
+          };
+          const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+          actionArray.push(action);
+          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+          const curProjects = curData.projects.map((proj) => {
+            if (proj.projectID === modalProjectID) {
+              proj.projectClient = newClient;
+            }
+            return proj;
+          });
+          curData.projects = curProjects;
+          await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+          await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+          setProjects(curProjects);
+          setFiltered(curProjects);
+          return
+        }
         await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
           method: 'PUT',
           headers: {
@@ -308,6 +374,31 @@ const useModalHelpers = (useCatalogHelpers) => {
         });
       }
       if (newNumber !== selected.projectNumber) {
+        if (!isConnected) {
+          setPopupMsgState({ message: 'Changes saved locally', success: true });
+          setClearPopupState(true);
+          const action = {
+            action: 'edit-project',
+            projectID: modalProjectID,
+            key: "projectNumber",
+            value: newNumber,
+          };
+          const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+          actionArray.push(action);
+          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+          const curProjects = curData.projects.map((proj) => {
+            if (proj.projectID === modalProjectID) {
+              proj.projectNumber = newNumber;
+            }
+            return proj;
+          });
+          curData.projects = curProjects;
+          await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+          await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+          setProjects(curProjects);
+          setFiltered(curProjects);
+          return
+        }
         await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
           method: 'PUT',
           headers: {
@@ -345,26 +436,34 @@ const useModalHelpers = (useCatalogHelpers) => {
           setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);
           const action = {
-            action: 'rename',
+            action: 'rename-station',
             stationID: modalProjectID,
-            newName: newName,
+            newName: newAssetName,
             timestamp: Date.now(),
           };
           const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction'));
           actionArray.push(action);
           await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
           const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
-          const curStations = curData.stations[projectID].projObj;
+          const curStations = curData.assets[projectID].stations;
+          const curImages = curData.assets[projectID].images;
           const currStation = curStations.find((station) => station.stationID === modalProjectID);
-          currStation.stationName = newName;
+          currStation.stationName = newAssetName;
           const newStations = curStations.filter((station) => station.stationID !== modalProjectID);
           newStations.push(currStation);
-          curData.stations[projectID].projObj = newStations;
+          const newImages = curImages.map((image) => {
+            if (image.stationID === modalProjectID) {
+              image.stationName = newAssetName;
+            }
+            return image;
+          })
+          curData.assets[projectID].images = newImages;
+          curData.assets[projectID].stations = newStations;
           await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
           await getProjectStations(projectID);
           return;
         }
-        await editStation(modalProjectID, newName, setPopupMsgState, setClearPopupState);
+        await editStation(modalProjectID, newAssetName, setPopupMsgState, setClearPopupState);
         await getProjectStations(projectID);
         break;
     }
@@ -432,13 +531,13 @@ const useModalHelpers = (useCatalogHelpers) => {
           const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
           actionArray.push(action);
           const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
-          const curStations = curData.stations[projectID].projObj.map((proj) => {
+          const curStations = curData.assets[projectID].stations.map((proj) => {
             if (proj.stationID === modalProjectID) {
               proj.archived = true;
             }
             return proj;
           });
-          const curImages = curData.stations[projectID].images.map((proj) => {
+          const curImages = curData.assets[projectID].images.map((proj) => {
             if (proj.stationID === modalProjectID) {
               proj.archived = true;
             }
@@ -529,6 +628,8 @@ const styles = StyleSheet.create({
     managingAccess, setManagingAccess,
     merging, setMerging,
     copying, setCopying,
+    renamingAsset, setRenamingAsset,
+    newAssetName, setNewAssetName,
 
 
     names,

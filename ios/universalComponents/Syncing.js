@@ -20,6 +20,7 @@ import Animated, {
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
+import { act } from 'react';
 
 const Syncing = () => {
   const {
@@ -40,7 +41,7 @@ const Syncing = () => {
   const [syncError, setSyncError] = useState('');
   const loaderRotation = useSharedValue(0);
 
-  const getTimestamps = async (id, time) => {
+  const getTimestamps = async (idType, id, time) => {
     const timestampData = await fetch(`${Config.ECOSPHERE_SERVER}/api/get-asset-timestamps`, {
       method: 'POST',
       headers: {
@@ -48,7 +49,7 @@ const Syncing = () => {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       },
       body: JSON.stringify({
-        idType: 'assetID',
+        idType: idType,
         id: id,
         time: time,
       }),
@@ -57,161 +58,98 @@ const Syncing = () => {
     return timestamps;
   };
 
-  const syncManualUpload = async (action, timestamps) => {
-    const newChanges = timestamps.filter((i) => i.action === 'update' && i.key === `stationData.${action.date}`);
-    if (!newChanges.length) {
-      const imageArray = [];
-      const stationObject = action.stationObject;
-      const imageObject = action.imageObject;
-      const progress = action.progress;
-      const uploadProjectID = action.stationID;
-      const projectID = action.projectID;
-      const uploadState = action.uploadState;
-      for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
-        let formData = new FormData();
-        let localUri = progress[dir].image;
-        let filename = localUri.split('/').pop();
+  const syncPhotoSetUpload = async (action) => {
+    const stationObject = action.stationObject;
+    const imageObject = action.imageObject;
+    const progress = action.progress;
+    const uploadProjectID = action.stationID;
+    const projectID = action.projectID;
+    const relocate = action.relocate;
+    for (const img of stationObject) {
+      let formData = new FormData();
+      let localUri = progress[img.dir].image;
+      let filename = localUri.split('/').pop();
 
-        // Infer the type of the image
-        let match = /\.(\w+)$/.exec(filename);
-        let type = match ? `image/${match[1]}` : 'image';
+      // Infer the type of the image
+      let match = /\.(\w+)$/.exec(filename);
+      let type = match ? `image/${match[1]}` : 'image';
 
-        formData.append('image', { uri: localUri, name: filename, type });
-        formData.append(
-          'data',
-          JSON.stringify({
-            stationID: uploadProjectID,
-            projectID: projectID,
-            stationObject: stationObject,
-            dir: dir,
-          })
-        );
-        const imageLinkData = await fetch(`${Config.ECOSNAP_SERVER}/api/project/initial`, {
-          method: 'POST',
-          headers: {
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          },
-          body: formData,
-        });
-        const imageLink = await imageLinkData.json();
-        stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
-        imageArray.push({
+      formData.append('image', { uri: localUri, name: filename, type });
+      formData.append(
+        'data',
+        JSON.stringify({
           stationID: uploadProjectID,
-          date: Object.keys(stationObject)[0],
+          projectID: projectID,
+          stationObject: stationObject,
           dir: dir,
-          image: imageLink,
-        });
-      }
-      await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
-        method: 'PUT',
+        })
+      );
+      const imageLinkData = await fetch(`${Config.ECOSNAP_SERVER}/image/aws-upload`, {
+        method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         },
-        body: JSON.stringify({
-          date: Object.keys(stationObject)[0],
-          stationID: uploadProjectID,
-          stationObject: stationObject,
-          images: imageArray,
-        }),
+        body: formData,
       });
-      if (uploadState === 'camera') {
-        await fetch(`${Config.ECOSNAP_SERVER}/api/project/relocate`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          },
-          body: JSON.stringify({
-            coordinates: imageObject.geometry.coordinates,
-            stationID: uploadProjectID,
-          }),
-        });
-      }
+      const imageLink = await imageLinkData.json();
+      img.imageLink = imageLink;
+      setBufferProgress((prev) => prev + 0.125);
     }
-  };
-
-  const syncAutoUpload = async (action, timestamps) => {
-    const newChanges = timestamps.filter((i) => i.action === 'update' && i.key === `stationData.${action.date}`);
-    if (!newChanges.length) {
-      const imageArray = [];
-      const stationObject = action.stationObject;
-      const imageObject = action.imageObject;
-      const progress = action.progress;
-      const uploadProjectID = action.stationID;
-      const projectID = action.projectID;
-      for (const dir of Object.keys(stationObject[Object.keys(stationObject)[0]])) {
-        let localUri = progress[dir].image;
-        let filename = localUri.split('/').pop();
-
-        // Infer the type of the image
-        let match = /\.(\w+)$/.exec(filename);
-        let type = match ? `image/${match[1]}` : 'image';
-
-        // Prepare the formData
-        let formData = new FormData();
-        formData.append('image', { uri: localUri, name: filename, type });
-        formData.append(
-          'data',
-          JSON.stringify({
-            stationID: uploadProjectID,
-            projectID: projectID,
-            stationObject: stationObject,
-            dir: dir,
-          })
-        );
-        const imageLinkData = await fetch(`${Config.ECOSNAP_SERVER}/api/project/initial`, {
-          method: 'POST',
-          headers: {
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          },
-          body: formData,
-        });
-        const imageLink = await imageLinkData.json();
-        stationObject[Object.keys(stationObject)[0]][dir].fileData = imageLink;
-        imageArray.push({
-          stationID: uploadProjectID,
-          date: Object.keys(stationObject)[0],
-          dir: dir,
-          image: imageLink,
-        });
-      }
-      await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        },
-        body: JSON.stringify({
-          date: Object.keys(stationObject)[0],
-          stationID: uploadProjectID,
-          stationObject: stationObject,
-          images: imageArray,
-        }),
-      });
-      await fetch(`${Config.ECOSNAP_SERVER}/api/project/relocate`, {
+    await fetch(`${Config.ECOSNAP_SERVER}/image/upload`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        stationID: uploadProjectID,
+        images: stationObject,
+      }),
+    });
+    if (relocate) {
+      await fetch(`${Config.ECOSNAP_SERVER}/project/relocate`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         },
         body: JSON.stringify({
-          coordinates: imageObject.geometry.coordinates,
+          lat: imageObject.lat,
+          lng: imageObject.lng,
           stationID: uploadProjectID,
         }),
       });
     }
   };
 
-  const syncRename = async (action, timestamps) => {
+  const syncEditProject = async (action, timestamps) => {
+    const newChanges = timestamps.filter((i) => i.action === 'update' && i.key === action.key);
+    if (!newChanges.length) {
+      await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({
+          projectID: action.projectID,
+          key: action.key,
+          value: action.newName,
+        }),
+      });
+    }
+  };
+
+
+  const syncRenameStation = async (action, timestamps) => {
     const newChanges = timestamps.filter((i) => i.action === 'rename' && i.key === `stationName`);
     if (!newChanges.length) {
       const { newName, stationID } = action;
-      await fetch(`${Config.ECOSNAP_SERVER}/api/project/rename`, {
+      await fetch(`${Config.ECOSNAP_SERVER}/api/station/rename`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           stationID: stationID,
@@ -223,7 +161,7 @@ const Syncing = () => {
 
   const syncImageUpdate = async (action, timestamps) => {
     const newChanges = timestamps.filter(
-      (i) => i.action === 'update-image' && i.key === `stationData.${action.date}.${action.dir}.fileData`
+      (i) => i.action === 'update-image' && i.key === `imageLink`
     );
     const { image, projectID, stationID, date, dir } = action;
     if (!newChanges.length) {
@@ -244,10 +182,9 @@ const Syncing = () => {
           stationID: stationID,
           date: date,
           dir: dir,
-          fileName: filename,
         })
       );
-      await fetch(`${Config.ECOSNAP_SERVER}/api/project/update-image`, {
+      await fetch(`${Config.ECOSNAP_SERVER}/image/update-image`, {
         method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -259,11 +196,11 @@ const Syncing = () => {
 
   const syncCaptionUpdate = async (action, timestamps) => {
     const newChanges = timestamps.filter(
-      (i) => i.action === 'update-caption' && i.key === `stationData.${action.date}.${action.dir}.caption`
+      (i) => i.action === 'update-caption' && i.key === `caption`
     );
     if (!newChanges.length) {
       const { caption, stationID, date, dir } = action;
-      await fetch(`${Config.ECOSNAP_SERVER}/api/project/update-caption`, {
+      await fetch(`${Config.ECOSNAP_SERVER}/image/caption`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -290,7 +227,6 @@ const Syncing = () => {
         i.projectNmber === project.projectNumber
     );
     if (!projectExists) {
-      await createStationObject(project.projectID);
       await createProject(project, orgCode);
     }
   };
@@ -298,18 +234,19 @@ const Syncing = () => {
   const syncStationCreate = async (action) => {
     const { station, uploadProjectID } = action;
     delete station.coordinates;
-    const data = await fetch(`${Config.ECOSNAP_SERVER}/api/projects`, {
+    const data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-stations`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       },
       body: JSON.stringify({
-        projectID: uploadProjectID,
+        projectID: passedProjectID,
       }),
     });
-    const stations = await data.json();
-    const stationExists = stations[0].projObj.some((i) => i.stationID === station.stationID);
+    const stationsJson = await data.json();
+    const stations = stationsJson.stations
+    const stationExists = stations.some((i) => i.stationID === station.stationID);
     if (!stationExists) {
       await createStation(
         uploadProjectID,
@@ -335,8 +272,8 @@ const Syncing = () => {
 
   const updateProjects = async () => {
     const projectsArr = await getProjects(orgCode);
-    setProjects(projectsArr[0].projObj);
-    setFiltered(projectsArr[0].projObj);
+    setProjects(projectsArr);
+    setFiltered(projectsArr);
   };
 
   const handleSyncData = async () => {
@@ -394,23 +331,23 @@ const Syncing = () => {
         }
         await AsyncStorage.removeItem('offlineAction');
         await AsyncStorage.removeItem('offlineData');
-        const noTimestampActions = ['create-project', 'create-station', 'archive-project', 'archive-station'];
+        const noTimestampActions = ['create-project', 'create-station', 'archive-project', 'archive-station', 'photo-set-upload'];
         for (const curAction of compressedActions) {
           const { action } = curAction;
           const timestamps =
-            noTimestampActions.includes(action) ? [] : await getTimestamps(curAction.stationID, curAction.timestamp);
+            noTimestampActions.includes(action) ? [] : await getTimestamps(action === "editProject" ? "projectID" : "assetID", action === "editProject" ? curAction.projectID : curAction.stationID, curAction.timestamp);
           switch (action) {
-            case 'manual-upload':
-              setCurSyncing('Uploading manual images...');
-              await syncManualUpload(curAction, timestamps);
+            case 'photo-set-upload':
+              setCurSyncing('Uploading photo set...');
+              await syncPhotoSetUpload(curAction);
               break;
-            case 'auto-upload':
-              setCurSyncing('Uploading auto images...');
-              await syncAutoUpload(curAction, timestamps);
+            case 'edit-project':
+              setCurSyncing('Editing project...');
+              await syncEditProject(curAction, timestamps);
               break;
-            case 'rename':
+            case 'rename-station':
               setCurSyncing('Renaming station...');
-              await syncRename(curAction, timestamps);
+              await syncRenameStation(curAction, timestamps);
               break;
             case 'update-image':
               setCurSyncing('Updating image...');

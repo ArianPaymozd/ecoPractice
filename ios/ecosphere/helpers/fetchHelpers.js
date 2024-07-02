@@ -132,7 +132,7 @@ export const createAA = async (falsyAAObject, projectID) => {
   return aaID;
 };
 
-export const createStation = async (projectID, id, name, projectName, creator) => {
+export const createStation = async (projectID, id = "", name, projectName, creator) => {
   const stationIDData = await fetch(`${REACT_APP_ECOSNAP_SERVER}/api/station/create`, {
     method: 'POST',
     headers: {
@@ -144,6 +144,7 @@ export const createStation = async (projectID, id, name, projectName, creator) =
       projectName: projectName,
       creator: creator,
       projectID: projectID,
+      id: id,
     }),
   });
   const stationID = await stationIDData.json();

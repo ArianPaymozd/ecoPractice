@@ -160,6 +160,7 @@ const useAlertHelpers = () => {
             projectID: selectedRequest.projectID,
             newProjectID: selectedRequest.newProjectID,
             creator: selectedRequest.userName,
+            projectName: selectedRequest.projectName,
           }),
         });
       } else {
@@ -174,6 +175,8 @@ const useAlertHelpers = () => {
             newStationID: selectedRequest.newAssetID,
             projectID: selectedRequest.projectID,
             newProjectID: selectedRequest.newProjectID,
+            projectName: selectedRequest.projectName,
+            stationName: selectedRequest.newStationName,
           }),
         });
       }

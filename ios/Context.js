@@ -213,10 +213,10 @@ export function ContextProvider({ children }) {
       const offlineData = await AsyncStorage.getItem('offlineData');
 
       data = JSON.parse(offlineData).stations[passedProjectID];
-      projObj = data ? data.projObj.filter((i) => !i.archived || i.archived === undefined) : [];
+      stations = data ? data.stations.filter((i) => i.archived !== true) : [];
       images =
         data ?
-          await removeDuplicates(data.images.reverse().filter((i) => !i.archived || i.archived === undefined))
+          data.images.filter((i) => i.archived !== true)
         : [];
     }
     setStationData(stations);
@@ -233,15 +233,15 @@ export function ContextProvider({ children }) {
       }
       let data = {
         projects: [],
-        stations: {},
+        assets: {},
       };
       if (appState === 1) {
         if (offlineData !== null) {
           data.projects = JSON.parse(offlineData).projects;
-          data.stations = JSON.parse(offlineData).stations;
-          if (!data.stations[projectID]) {
-            data.stations[projectID] = {
-              projObj: stationData,
+          data.assets = JSON.parse(offlineData).assets;
+          if (!data.assets[projectID]) {
+            data.assets[projectID] = {
+              stations: stationData,
               images: images,
             };
           }
@@ -258,11 +258,11 @@ export function ContextProvider({ children }) {
       } else {
         if (offlineData !== null) {
           data.projects = JSON.parse(offlineData).projects;
-          data.stations = JSON.parse(offlineData).stations;
+          data.assets = JSON.parse(offlineData).assets;
           if (projectID && projectID.length) {
-            if (!data.stations[projectID]) {
-              data.stations[projectID] = {
-                projObj: stationData,
+            if (!data.assets[projectID]) {
+              data.assets[projectID] = {
+                stations: stationData,
                 images: images,
               };
             }
@@ -273,13 +273,14 @@ export function ContextProvider({ children }) {
         } else {
           if (projectID && projectID.length) {
             data.projects.push(projects.find((i) => i.projectID === projectID));
-            data.stations[projectID] = {
-              projObj: stationData,
+            data.assets[projectID] = {
+              stations: stationData,
               images: images,
             };
           }
         }
       }
+      data.permissions = permissions;
       setProjects(data.projects);
       setFiltered(data.projects);
       await AsyncStorage.setItem('offlineData', JSON.stringify(data));

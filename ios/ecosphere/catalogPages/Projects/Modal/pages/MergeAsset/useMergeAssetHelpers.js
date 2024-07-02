@@ -330,6 +330,7 @@ const useMergeAssetHelpers = (toggler) => {
         assetID: modalAsset.stationID,
         assetName: modalAsset.stationName,
         newAssetName: selectedAsset.stationName,
+        projectName: modalProjects.find((project) => project.projectID === mergeProjectID).projectName,
         destination: 'asset',
         userName: `${firstName} ${lastName}`,
         userEmail: userEmail,

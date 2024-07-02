@@ -117,7 +117,7 @@ const Rename = ({useModalHelpers}) => {
             fontSize: getResponsiveHeight(18),
           }}
         >
-          Rename {app == 'ecosphere' ? 'Project' : 'Asset'}
+          Rename Project
         </Text>
       </View>
       <Text

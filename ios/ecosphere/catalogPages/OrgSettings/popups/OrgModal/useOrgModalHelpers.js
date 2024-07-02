@@ -74,6 +74,9 @@ const useOrgModalHelpers = (toggler) => {
   const [inviting, setInviting] = useState(false);
   const [transfering, setTransfering] = useState(false);
   const [requesting, setRequesting] = useState(false);
+  const [renaming, setRenaming] = useState(false);
+  const [newOrgName, setNewOrgName] = useState('');
+  const [renameOrgErrMsg, setRenameOrgErrMsg] = useState('');
   const [showTransferList, setShowTransferList] = useState(false); 
   const [showMembers, setShowMembers] = useState(false);
   const [kicking, setKicking] = useState(false);
@@ -366,6 +369,34 @@ const useOrgModalHelpers = (toggler) => {
     })
     await fillOrgInfo();
     await fillRoleInfo();
+  }
+
+
+  const handleRenameOrg = async () => {
+    const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/rename`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        orgName: newOrgName,
+      }),
+    })
+    if (data.ok) {
+      await fillOrgInfo();
+      await fillRoleInfo();
+      setRenaming(false);
+      setNewOrgName('');
+      setRenameOrgErrMsg('');
+      setPopupMsgState({ message: `Success: name changed to ${newOrgName}`, success: true });
+      setClearPopupState(true);
+    } else {
+      setPopupMsgState({ message: `Failed to update name, please try again`, success: false });
+      setClearPopupState(true);
+      setRenameOrgErrMsg('An error occured. Please try again.');
+    }
   }
 
 
@@ -680,6 +711,7 @@ const useOrgModalHelpers = (toggler) => {
     transfering, setTransfering,
     requesting, setRequesting,
     showTransferList, setShowTransferList,
+    renameOrgErrMsg, setRenameOrgErrMsg,
     showMembers, setShowMembers,
     kicking, setKicking,
     deleting, setDeleting,
@@ -692,6 +724,8 @@ const useOrgModalHelpers = (toggler) => {
     selectedMember, setSelectedMember,
     userSearch, setUserSearch,
     showForceTransfer, setShowForceTransfer,
+    renaming, setRenaming,
+    newOrgName, setNewOrgName,
 
 
 
@@ -721,6 +755,7 @@ const useOrgModalHelpers = (toggler) => {
     handleSendRequest,
     handleAcceptRequest,
     handleDenyRequest,
+    handleRenameOrg,
 
 
 
