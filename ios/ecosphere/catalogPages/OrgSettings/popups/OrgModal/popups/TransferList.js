@@ -36,7 +36,8 @@ const TransferList = ({ useOrgModalHelpers }) => {
     getResponsiveHeight,
     getResponsiveWidth,
     org,
-    transferRequests
+    transferRequests,
+    roles
   } = useUniversalState();
 
   const {
@@ -58,6 +59,7 @@ const TransferList = ({ useOrgModalHelpers }) => {
     userSearch, setUserSearch,
     showTransferList, setShowTransferList,
     setShowForceTransfer,
+    confirmingTransfer, setConfirmingTransfer,
 
 
 
@@ -141,12 +143,12 @@ const TransferList = ({ useOrgModalHelpers }) => {
       />
       <ScrollView 
         style={{
-          height: getResponsiveHeight(transferRequests.length > 11 ? 740 : transferRequests.length * 51),
+          height: getResponsiveHeight(roles.length - 1 > 11 ? 740 : (roles.length - 1) * 51),
           marginTop: getResponsiveHeight(28),
         }}
       >
         {
-          transferRequests.map((requester, index) => {
+          roles.filter(i => i.email !== userEmail).map((requester, index) => {
             return (
               <TouchableOpacity
                 style={{
@@ -221,7 +223,7 @@ const TransferList = ({ useOrgModalHelpers }) => {
             alignItems: 'center',
             justifyContent: 'center',
           }}
-          onPress={() => handleAcceptRequest()}
+          onPress={() => {setConfirmingTransfer(true); setShowTransferList(false); setTransfering(false)}}
         >
           <Text
             style={{

@@ -672,7 +672,6 @@ const useExportHelpers = () => {
       setCurMapCoord(null);
       preview ? handlePreview() : await handleExport();
       setBuffering(false);
-      setShowMainNav(false);
     } catch (error) {
       setBuffering(false);
       console.error(error);

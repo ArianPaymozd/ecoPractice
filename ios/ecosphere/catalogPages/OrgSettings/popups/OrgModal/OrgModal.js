@@ -43,6 +43,7 @@ import RequestingOwnership from './popups/RequestingOwnership';
 import TransferList from './popups/TransferList';
 import ForceTransfer from './popups/ForceTransfer';
 import Renaming from './popups/Renaming';
+import ConfirmingTransfer from './popups/ConfirmingTransfer';
 
 const OrgModal = ({ toggler }) => {
   const { 
@@ -92,6 +93,7 @@ const OrgModal = ({ toggler }) => {
     showForceTransfer, setShowForceTransfer,
     renaming, setRenaming,
     newOrgName, setNewOrgName,
+    confirmingTransfer,
 
 
 
@@ -131,7 +133,7 @@ const OrgModal = ({ toggler }) => {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{ ...styles.modalStyle, top: 0, left: 0, width: deviceWidth, height: deviceHeight }}
     >
-      {!leaving && !deleting && !transfering && !requesting && !showForceTransfer && !renaming &&
+      {!leaving && !deleting && !transfering && !requesting && !showForceTransfer && !renaming && !confirmingTransfer &&
         <SlideUp
           toggler={() => {
             toggler(false);
@@ -301,6 +303,9 @@ const OrgModal = ({ toggler }) => {
       }
       {showMembers && 
         <MemberList useOrgModalHelpers={helpers} />
+      }
+      {confirmingTransfer &&
+        <ConfirmingTransfer useOrgModalHelpers={helpers} />
       }
     </KeyboardAvoidingView>
   );

@@ -98,7 +98,7 @@ const RenameAsset = ({useModalHelpers}) => {
 
 
   return (
-    <SlideUp toggler={() => setEditing(false)} zIndex={15} padding={true}>
+    <SlideUp toggler={() => setRenamingAsset(false)} zIndex={15} padding={true}>
       <View
         style={{
           flexDirection: 'row',
@@ -108,7 +108,7 @@ const RenameAsset = ({useModalHelpers}) => {
         }}
       >
         <TouchableOpacity
-          onPress={() => setEditing(false)}
+          onPress={() => setRenamingAsset(false)}
         >
           <EcoCloseX height={getResponsiveHeight(13)}/>
         </TouchableOpacity>
@@ -159,15 +159,16 @@ const RenameAsset = ({useModalHelpers}) => {
           onPress={async () => await handleSubmit()}
           style={{
             ...styles.modalButton,
-            backgroundColor: '#76b1cc',
+            backgroundColor: !newAssetName.length ? "#3F3F3F" : '#76b1cc',
             flexDirection: 'row',
             height: getResponsiveHeight(47),
             width: getResponsiveWidth(171),
             alignItems: 'center',
             justifyContent: 'center',
           }}
+          disabled={!newAssetName.length}
         >
-          <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(16) }}>Save</Text>
+          <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(16), color: !newAssetName.length ? "#727272" : "#F1F1F1" }}>Save</Text>
         </TouchableOpacity>
       </View>
     </SlideUp>

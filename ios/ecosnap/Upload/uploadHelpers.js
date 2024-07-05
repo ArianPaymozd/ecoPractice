@@ -640,6 +640,7 @@ const useUploadHelpers = () => {
         GPSAltitude: location.altitude,
       },
     });
+    console.log(location.longitude, location.latitude);
     await parseManualPic(alignmentMap[files.length].value, true, photo);
   };
 
@@ -882,15 +883,15 @@ const useUploadHelpers = () => {
       }),
     });
     if (relocate) {
-      await fetch(`${REACT_APP_ECOSNAP_PROXY}/project/relocate`, {
+      await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/relocate`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         },
         body: JSON.stringify({
-          lat: imageObject.lat,
-          lng: imageObject.lng,
+          lat: mode === "camera" ? location.latitude : imageObject.lat,
+          lng: mode === "camera" ? location.longitude : imageObject.lng,
           stationID: uploadProjectID,
         }),
       });

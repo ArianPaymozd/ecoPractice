@@ -235,7 +235,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
       <Pressable>
         {filteredUsers.map((user, idx) => {
           return (
-            <Pressable onPress={() => handleCheckUser(user)} style={{ marginBottom: getResponsiveHeight(16) }}>
+            <Pressable onPress={async () => await handleCheckUser(user)} style={{ marginBottom: getResponsiveHeight(16) }}>
               <View
                 key={idx}
                 style={{

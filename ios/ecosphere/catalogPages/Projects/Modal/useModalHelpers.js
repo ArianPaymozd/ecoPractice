@@ -268,7 +268,7 @@ const useModalHelpers = (useCatalogHelpers) => {
 
   const handleEditProject = async () => {
     try {
-      if (newName !== selected.projectName) {
+      if (newName.length) {
         if (!isConnected) {
           setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);
@@ -321,7 +321,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           }),
         });
       }
-      if (newClient !== selected.projectClient) {
+      if (newClient.length) {
         if (!isConnected) {
           setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);
@@ -360,7 +360,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           }),
         });
       }
-      if (newNumber !== selected.projectNumber) {
+      if (newNumber.length) {
         if (!isConnected) {
           setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);

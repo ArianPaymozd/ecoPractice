@@ -84,7 +84,7 @@ const Syncing = () => {
           dir: dir,
         })
       );
-      const imageLinkData = await fetch(`${Config.ECOSNAP_SERVER}/image/aws-upload`, {
+      const imageLinkData = await fetch(`${Config.ECOSNAP_SERVER}/api/image/aws-upload`, {
         method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -95,7 +95,7 @@ const Syncing = () => {
       img.imageLink = imageLink;
       setBufferProgress((prev) => prev + 0.125);
     }
-    await fetch(`${Config.ECOSNAP_SERVER}/image/upload`, {
+    await fetch(`${Config.ECOSNAP_SERVER}/api/image/upload`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -107,7 +107,7 @@ const Syncing = () => {
       }),
     });
     if (relocate) {
-      await fetch(`${Config.ECOSNAP_SERVER}/project/relocate`, {
+      await fetch(`${Config.ECOSNAP_SERVER}/api/station/relocate`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -184,7 +184,7 @@ const Syncing = () => {
           dir: dir,
         })
       );
-      await fetch(`${Config.ECOSNAP_SERVER}/image/update-image`, {
+      await fetch(`${Config.ECOSNAP_SERVER}/api/image/update-image`, {
         method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -194,13 +194,15 @@ const Syncing = () => {
     }
   };
 
+  curl -H 'content-type: application/json' -H 'authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyRW1haWwiOiJhcmlhbnlhemRpQHlhaG9vLmNvbSIsImlhdCI6MTcyMDIxODUyNiwiZXhwIjoxNzIwMzA0OTI2fQ.4kHwfQ7ryhdvr2XqgXwektp4yegNMMhEccNYn7vjvoI' -v -X POST -d '{"code": "#TeamRicoForever!12", "userEmail": "knguyen@ecoanalytics.com", "firstName": "Apple", "lastName": "Tester", "password": "Apple123_", "trial": true}' https://ecoanalytics.com/api/user/admin
+
   const syncCaptionUpdate = async (action, timestamps) => {
     const newChanges = timestamps.filter(
       (i) => i.action === 'update-caption' && i.key === `caption`
     );
     if (!newChanges.length) {
       const { caption, stationID, date, dir } = action;
-      await fetch(`${Config.ECOSNAP_SERVER}/image/caption`, {
+      await fetch(`${Config.ECOSNAP_SERVER}/api/image/caption`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

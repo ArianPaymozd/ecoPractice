@@ -63,7 +63,8 @@ const useOrgSettingshelpers = () => {
     lastName,
     projects,
     roles,
-    org
+    org,
+    transferRequests
   } = useUniversalState();
 
   const {
@@ -88,7 +89,7 @@ const useOrgSettingshelpers = () => {
   const [quantity, setQuantity] = useState(0);
   const [showModal, setShowModal] = useState(false);
   const [showNewOrg, setShowNewOrg] = useState(false);
-  const [requestIndex, serRequestIndex] = useState(0);
+  const [requestIndex, setRequestIndex] = useState(0);
   const [showTransferRequests, setShowTransferRequests] = useState(false);
       
   
@@ -143,11 +144,11 @@ const useOrgSettingshelpers = () => {
 
   useEffect(() => {
     if (selectedApp.length) {
-      setAssignedUsers(roles.filter((role) => role[`assigned_${selectedApp}`] === true));
+      setAssignedUsers(roles.filter((role) => role[`assignedUser_${selectedApp}`] === true));
     } else {
       setAssignedUsers(null);
     }
-  }, [selectedApp, JSON.stringify(roles.filter((role) => role[`assigned_${selectedApp}`] === true))]);
+  }, [selectedApp, JSON.stringify(roles.filter((role) => role[`assignedUser_${selectedApp}`] === true))]);
       
       
       
@@ -166,6 +167,15 @@ const useOrgSettingshelpers = () => {
     const time = `${month}/${date}/${year}`;
     return time;
   }
+
+  const getDaysRemaining = (time) => {
+    const expiration = time + 604800;
+    const currentTime = new Date() / 1000;
+    const daysRemaining = Math.round((expiration - currentTime) / 86400);
+
+    return daysRemaining > 6 ? "1 week" : `${daysRemaining} days`;
+  }
+
   const setOrgInfo = async () => {
     setAssignedUsers(roles.filter((role) => role[`assignedUser_${selectedApp}`] === true));
     setFilteredUsers(roles);
@@ -238,9 +248,7 @@ const useOrgSettingshelpers = () => {
 
 
   const handleCheckUser = async (user) => {
-    const newAssigned = assignedUsers.some((role) => role.email === user.email) ? assignedUsers.filter((role) => role.email !== user.email) : [...assignedUsers, user]
     const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
-    console.log("ASSIGNED", assignedUsers)
     const distributeData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
       method: 'POST',
       headers: {
@@ -249,9 +257,8 @@ const useOrgSettingshelpers = () => {
       },
       body: JSON.stringify({
         customerID: customerID,
-        assignedUsers: newAssigned,
+        user: user,
         app: selectedApp,
-        orgCode: orgCode,
       }),
     });
     if (distributeData.ok) {
@@ -294,6 +301,45 @@ const useOrgSettingshelpers = () => {
       setClearPopupState(true);
     }
   };
+
+
+  const handleAcceptRequest = async () => {
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/transfer/accept`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        userEmail: transferRequests[requestIndex].email,
+        admin: userEmail,
+      }),
+    })
+    setShowTransferRequests(false);
+    await fillOrgInfo();
+    await fillRoleInfo();
+  }
+
+  const handleDenyRequest = async () => {
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/transfer/deny`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        userEmail: transferRequests[requestIndex].email,
+      }),
+    })
+    if (transferRequests.length === 1) {
+      setShowTransferRequests(false);
+    }
+    setRequestIndex(0);
+    await fillOrgInfo();
+    await fillRoleInfo();
+  }
       
 
 
@@ -457,7 +503,7 @@ const useOrgSettingshelpers = () => {
       quantity, setQuantity,
       showModal, setShowModal,
       showNewOrg, setShowNewOrg,
-      requestIndex, serRequestIndex,
+      requestIndex, setRequestIndex,
       showTransferRequests, setShowTransferRequests,
 
 
@@ -472,6 +518,7 @@ const useOrgSettingshelpers = () => {
       getPixelsFromRow,
       timeConverter,
       setOrgInfo,
+      getDaysRemaining,
 
 
 
@@ -481,6 +528,8 @@ const useOrgSettingshelpers = () => {
       handleCheckUser,
       handleCreateOrg,
       handleRemoveSub,
+      handleAcceptRequest,
+      handleDenyRequest,
 
 
 

@@ -51,7 +51,7 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
                 </TouchableOpacity>
               )}
             </View>
-            <View style={{ marginTop: getResponsiveHeight(24) / lines }}>
+            <View style={{ marginTop: lines > 0 ? getResponsiveHeight(24) / lines : getResponsiveHeight(24) }}>
               <Text style={{ ...styles.projectClientText, fontSize: getResponsiveHeight(11), }}>{projObj.projectClient}</Text>
             </View>
             <View style={{ marginTop: getResponsiveHeight(4) }}>

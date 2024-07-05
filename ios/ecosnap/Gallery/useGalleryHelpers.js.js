@@ -153,6 +153,11 @@ const useGalleryHelpers = () => {
     }
   }, [dropdown1, dropdown2, directionDropdown, photoStationDropdown]);
 
+  useEffect(() => {
+    setImg1(curImages.find((image) => image.date === date1 && image.dir === dir));
+    setImg2(date2.length ? curImages.find((image) => image.date === date2 && image.dir === dir) :{});
+  }, [dir]);
+
 
 
 

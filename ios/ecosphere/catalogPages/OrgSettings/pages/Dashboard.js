@@ -112,7 +112,7 @@ const Dashboard = ({useOrgSettingshelpers}) => {
               >
                 <EcoBluePlus width={getResponsiveHeight(21)} height={getResponsiveHeight(21)} />
               </TouchableOpacity>
-              {transferRequests.length > 0 && (
+              {transferRequests.length > 0 && userRole.role === 0 && (
                 <TouchableOpacity
                   style={{ width: getResponsiveWidth(24), justifyContent: 'flex-end', alignItems: 'flex-end', marginLeft: getResponsiveWidth(16) }}
                   onPress={() => {
@@ -182,7 +182,6 @@ const Dashboard = ({useOrgSettingshelpers}) => {
               )}
             </View>
           }
-
           <View
             style={[
               {

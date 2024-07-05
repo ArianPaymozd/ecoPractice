@@ -280,12 +280,8 @@ const Modal = ({useCatalogHelpers}) => {
                 onPress={() => {
                   if (app === 'ecosphere') {
                     setEditing(true);
-                    setNewName(getProjectName());
-                    setNewClient(selected.projectClient);
-                    setNewNumber(selected.projectNumber);
                   } else {
                     setRenamingAsset(true);
-                    setNewAssetName(getProjectName());
                   }
                 }}
                 disabled={!isConnected}

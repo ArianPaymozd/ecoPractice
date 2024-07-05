@@ -216,15 +216,16 @@ const Rename = ({useModalHelpers}) => {
           onPress={async () => await handleSubmit()}
           style={{
             ...styles.modalButton,
-            backgroundColor: '#76b1cc',
+            backgroundColor: !newName.length && !newClient.length && !newNumber.length ? "#3F3F3F" : '#76b1cc',
             flexDirection: 'row',
             height: getResponsiveHeight(47),
             width: getResponsiveWidth(171),
             alignItems: 'center',
             justifyContent: 'center',
           }}
+          disabled={!newName.length && !newClient.length && !newNumber.length}
         >
-          <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(16) }}>Save</Text>
+          <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(16), color: !newName.length && !newClient.length && !newNumber.length ? "#727272" : "#F1F1F1" }}>Save</Text>
         </TouchableOpacity>
       </View>
     </SlideUp>

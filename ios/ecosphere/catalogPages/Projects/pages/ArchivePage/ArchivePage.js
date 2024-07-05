@@ -120,6 +120,7 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
           marginTop: getResponsiveHeight(52),
           fontSize: getResponsiveHeight(14),
           color: "#EDEDED",
+          fontFamily: "Poppins-Regular",
         }}
       >
         Projects are permanently deleted after 30 days.

@@ -91,6 +91,7 @@ const useOrgModalHelpers = (toggler) => {
   const [userSearch, setUserSearch] = useState('');
   const [selectedRequester, setSelectedRequester] = useState(null);
   const [showForceTransfer, setShowForceTransfer] = useState(false);
+  const [confirmingTransfer, setConfirmingTransfer] = useState(false);
       
   
       
@@ -351,6 +352,7 @@ const useOrgModalHelpers = (toggler) => {
     })
     await fillOrgInfo();
     await fillRoleInfo();
+    setConfirmingTransfer(false);
     setTransfering(false);
     setShowTransferList(false);
   }
@@ -726,6 +728,7 @@ const useOrgModalHelpers = (toggler) => {
     showForceTransfer, setShowForceTransfer,
     renaming, setRenaming,
     newOrgName, setNewOrgName,
+    confirmingTransfer, setConfirmingTransfer,
 
 
 

@@ -49,7 +49,7 @@ const TransferRequests = ({useOrgSettingshelpers}) => {
     quantity, setQuantity,
     showModal, setShowModal,
     showNewOrg, setShowNewOrg,
-    requestIndex, serRequestIndex,
+    requestIndex, setRequestIndex,
     showTransferRequests, setShowTransferRequests,
 
 
@@ -64,6 +64,7 @@ const TransferRequests = ({useOrgSettingshelpers}) => {
     getPixelsFromRow,
     timeConverter,
     setOrgInfo,
+    getDaysRemaining,
 
 
 
@@ -72,6 +73,8 @@ const TransferRequests = ({useOrgSettingshelpers}) => {
     handleOrgSwitch,
     handleCheckUser,
     handleCreateOrg,
+    handleAcceptRequest,
+    handleDenyRequest,
 
 
 
@@ -114,6 +117,7 @@ const TransferRequests = ({useOrgSettingshelpers}) => {
               width: getResponsiveWidth(27),
               justifyContent: 'flex-start',
             }}
+            onPress={() => setShowTransferRequests(false)}
           >
             <EcoBack />
           </TouchableOpacity>
@@ -124,7 +128,7 @@ const TransferRequests = ({useOrgSettingshelpers}) => {
               fontFamily: 'Poppins-Bold',
             }}
           >
-            Transfer Request
+            Transfer Request {transferRequests.length > 1 ? `(${requestIndex + 1} of ${transferRequests.length})` : ''}
           </Text>
         </View>
         <View
@@ -143,7 +147,7 @@ const TransferRequests = ({useOrgSettingshelpers}) => {
               fontFamily: 'Poppins-Medium',
             }}
           >
-            {transferRequests[requestIndex].name} is requesting ownership of {org.orgName}.
+            <Text style={{fontFamily: "Poppins-Bold"}}>{transferRequests[requestIndex].name}</Text> is requesting ownership of <Text style={{fontFamily: "Poppins-Bold"}}>{org.orgName}</Text>.
           </Text>
           <Text
             style={{
@@ -153,7 +157,7 @@ const TransferRequests = ({useOrgSettingshelpers}) => {
               marginTop: getResponsiveHeight(24),
             }}
           >
-            {transferRequests[requestIndex].name} is requesting ownership of {org.orgName}.
+            You currently have <Text style={{fontFamily: "Poppins-Bold"}}>{getDaysRemaining(transferRequests[requestIndex].transferRequests)}</Text> to respond. Failing to do so will result in ownership being transferred to <Text style={{fontFamily: "Poppins-Bold"}}>{transferRequests[requestIndex].name}</Text> automatically.
           </Text>
           <Text
             style={{
@@ -163,9 +167,94 @@ const TransferRequests = ({useOrgSettingshelpers}) => {
               marginTop: getResponsiveHeight(24),
             }}
           >
-            {transferRequests[requestIndex].name} is requesting ownership of {org.orgName}.
+            Please select your response below
           </Text>
         </View>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            marginTop: getResponsiveHeight(52),
+          }}
+        >
+          <TouchableOpacity
+            style={{
+              height: getResponsiveHeight(47),
+              width: getResponsiveWidth(155),
+              borderWidth: 1.5,
+              borderColor: '#5D5D5D',
+              borderRadius: 29,
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}
+            onPress={() => handleAcceptRequest()}
+          >
+            <Text
+              style={{
+                fontSize: getResponsiveHeight(14),
+                color: '#F1F1F1',
+                fontFamily: 'Poppins-Bold',
+              }}
+            >
+              Accept Request
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={{
+              height: getResponsiveHeight(47),
+              width: getResponsiveWidth(155),
+              backgroundColor: "#CF6679",
+              borderRadius: 29,
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}
+            onPress={() => handleDenyRequest()}
+          >
+            <Text
+              style={{
+                fontSize: getResponsiveHeight(14),
+                color: '#F1F1F1',
+                fontFamily: 'Poppins-Bold',
+              }}
+            >
+              Deny Request
+            </Text>
+          </TouchableOpacity>
+        </View>
+        {transferRequests.length > 1 && 
+          <View
+            style={{
+              flexDirection: 'row',
+              marginTop: getResponsiveHeight(44),
+              width: "100%",
+              justifyContent: 'center',
+            }}
+          >
+            <TouchableOpacity
+              style={{
+                width: getResponsiveWidth(21),
+                justifyContent: 'center',
+                marginRight : getResponsiveWidth(29),
+              }}
+              disabled={requestIndex === 0}
+              onPress={() => setRequestIndex(requestIndex - 1)}
+            >
+              <EcoBack />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                width: getResponsiveWidth(21),
+                justifyContent: 'center',
+                transform: [{rotate: '180deg'}],
+              }}
+              disabled={requestIndex === transferRequests.length - 1}
+              onPress={() => setRequestIndex(requestIndex + 1)}
+            >
+              <EcoBack />
+            </TouchableOpacity>
+
+          </View>
+        }
       </View>
     </>
   )
