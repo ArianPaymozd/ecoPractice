@@ -194,7 +194,6 @@ const Syncing = () => {
     }
   };
 
-  curl -H 'content-type: application/json' -H 'authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyRW1haWwiOiJhcmlhbnlhemRpQHlhaG9vLmNvbSIsImlhdCI6MTcyMDIxODUyNiwiZXhwIjoxNzIwMzA0OTI2fQ.4kHwfQ7ryhdvr2XqgXwektp4yegNMMhEccNYn7vjvoI' -v -X POST -d '{"code": "#TeamRicoForever!12", "userEmail": "knguyen@ecoanalytics.com", "firstName": "Apple", "lastName": "Tester", "password": "Apple123_", "trial": true}' https://ecoanalytics.com/api/user/admin
 
   const syncCaptionUpdate = async (action, timestamps) => {
     const newChanges = timestamps.filter(
