@@ -82,6 +82,7 @@ const useModalHelpers = (useCatalogHelpers) => {
     handleDeleteAssociatedRequests,
     images,
     updateStations,
+    stationData
   } = useUniversalState();
 
   const {
@@ -116,6 +117,9 @@ const useModalHelpers = (useCatalogHelpers) => {
   const [copying, setCopying] = useState(false);
   const [renamingAsset, setRenamingAsset] = useState(false);
   const [newAssetName, setNewAssetName] = useState('');
+  const [renameProjectError, setRenameProjectError] = useState(false);
+  const [newProjectNumberError, setNewProjectNumberError] = useState(false);
+  const [renameStationError, setRenameStationError] = useState(false);
       
   
       
@@ -230,6 +234,10 @@ const useModalHelpers = (useCatalogHelpers) => {
     setEditing(false);
     setMoving(false);
     setNewName('');
+    setRenameProjectError(false);
+    setNewProjectNumberError(false);
+    setNewClient('');
+    setNewNumber('');
   };
 
   const handleSelectedProject = async (modalProjectID) => {
@@ -399,6 +407,8 @@ const useModalHelpers = (useCatalogHelpers) => {
           }),
         });
       }
+      setRenameProjectError(false);
+      setNewProjectNumberError(false);
       setPopupMsgState({ message: 'Your project has been updated.', success: true });
       setClearPopupState(true);
     } catch (error) {
@@ -411,7 +421,22 @@ const useModalHelpers = (useCatalogHelpers) => {
   const handleSubmit = async () => {
     switch (app) {
       case 'ecosphere':
+        let duplicate = false;
+        if (projects.some((proj) => proj.projectName === newName)) {
+          setRenameProjectError(true);
+          duplicate = true
+        } else {
+          setRenameProjectError(false);
+        }
+        if (projects.some((proj) => proj.projectNumber === newNumber)) {
+          setNewProjectNumberError(true);
+          duplicate = true
+        } else {
+          setNewProjectNumberError(false);
+        }
+        if (duplicate) return;
         await handleEditProject();
+        handleCloseModal();
         await fillProjects();
         break;
       case 'ecoscan':
@@ -419,6 +444,10 @@ const useModalHelpers = (useCatalogHelpers) => {
         await getProjectAAs(projectID);
         break;
       case 'ecosnap':
+        if (stationData.some((station) => station.stationName === newAssetName)) {
+          setRenameStationError(true);
+          return;
+        }
         if (!isConnected) {
           setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);
@@ -452,9 +481,10 @@ const useModalHelpers = (useCatalogHelpers) => {
         }
         await editStation(modalProjectID, newAssetName, setPopupMsgState, setClearPopupState);
         await getProjectStations(projectID);
+        setRenameStationError(false);
+        handleCloseModal();
         break;
     }
-    handleCloseModal();
   };
 
   const handleDelete = async () => {
@@ -617,6 +647,9 @@ const styles = StyleSheet.create({
     copying, setCopying,
     renamingAsset, setRenamingAsset,
     newAssetName, setNewAssetName,
+    renameProjectError, setRenameProjectError,
+    newProjectNumberError, setNewProjectNumberError,
+    renameStationError, setRenameStationError,
 
 
     names,

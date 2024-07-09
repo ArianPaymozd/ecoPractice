@@ -855,7 +855,7 @@ const useUploadHelpers = () => {
           stationID: uploadProjectID,
           projectID: projectID,
           stationObject: stationObject,
-          dir: dir,
+          dir: img.dir,
         })
       );
       const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/aws-upload`, {

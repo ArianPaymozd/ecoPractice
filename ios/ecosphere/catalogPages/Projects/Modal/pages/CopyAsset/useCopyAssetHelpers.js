@@ -246,6 +246,22 @@ const useCopyAssetHelpers = (toggler) => {
       
   // HANDLERS
   const handleSendRequest = async () => {
+    const projectStations = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-stations`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        projectID: selectedProject,
+      }),
+    });
+    const {stations} = await projectStations.json();
+    if (stations.some((station) => station.stationName === modalAsset.stationName)) {
+      setPopupMsgState({ message: 'An asset with this name already exists in the project', success: false });
+      setClearPopupState(true);
+      return;
+    }
     const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/merge/create-request`, {
       method: 'POST',
       headers: {

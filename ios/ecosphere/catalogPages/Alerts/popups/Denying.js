@@ -54,7 +54,7 @@ const Denying = ({useAlertHelpers}) => {
           }}
         >
           Are you sure you want to deny{' '}
-          <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#F1F1F1' }}>{selectedRequest.user.name}’s</Text>{' '}
+          <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#F1F1F1' }}>{selectedRequest.userName}’s</Text>{' '}
           request? Doing so will require a new request submittal for future merge attempts.
         </Text>
         <View

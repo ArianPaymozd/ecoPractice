@@ -231,7 +231,7 @@ const CreateProject = ({useCreatePageHelpers}) => {
             selected={selectedFolder}
             set={setSelectedFolder}
             items={folders.map((folder) => {
-              return { label: folder, value: folder };
+              return { label: folder.folder, value: folder.folder };
             })}
             toggler={setChooseFolderDropdown}
             name='Change Photo Station'

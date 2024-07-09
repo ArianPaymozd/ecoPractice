@@ -29,6 +29,7 @@ import EcoMove from '../../../../assets/icons/EcoMove.svg';
 import EcoTrashcan from '../../../../assets/icons/EcoTrashcan.svg';
 import EcoLocked from '../../../../../assets/EcoLocked.svg';
 import EcoCloseX from '../../../../assets/icons/EcoCloseX.svg';
+import EcoWarning from '../../../../assets/icons/EcoWarning.svg';
 
 import Picker from '../../../../../universalComponents/Picker';
 import ManageAccess from '../pages/ManageAccess./ManageAccess';
@@ -68,6 +69,8 @@ const Rename = ({useModalHelpers}) => {
     managingAccess, setManagingAccess,
     merging, setMerging,
     copying, setCopying,
+    renameProjectError,
+    newProjectNumberError,
 
 
     names,
@@ -132,24 +135,51 @@ const Rename = ({useModalHelpers}) => {
       </Text>
       <TextInput
         value={newName}
-        style={{
+        style={[{
           ...styles.inputBox,
           ...styles.inputText,
           fontSize: getResponsiveHeight(14),
           paddingVertical: getResponsiveHeight(15),
           paddingHorizontal: getResponsiveWidth(16),
-          marginBottom: getResponsiveHeight(44)
-        }}
+        },
+        renameProjectError && {
+          borderColor: "#CF6679",
+          borderWidth: 2.5
+        }
+        ]}
         onChangeText={setNewName}
         placeholderTextColor={styles.placeholderInputText.color}
         placeholderStyle={styles.placeholderInputText.fontFamily}
       />
+      {renameProjectError && 
+        <View
+          style={{
+            marginTop: getResponsiveHeight(8),
+            alignItems: 'center',
+            flexDirection: 'row',
+          }}
+        >
+          <EcoWarning height={getResponsiveHeight(17)} width={getResponsiveWidth(17)} />
+          <Text
+            style={{
+              marginLeft: getResponsiveWidth(8),
+              fontSize: getResponsiveHeight(12),
+              color: '#CF6679',
+              fontFamily: 'Poppins-SemiBold',
+            
+            }}
+          >
+            A project with this name already exists
+          </Text>
+        </View>
+      }
       <Text
         style={{
           marginBottom: getResponsiveHeight(12),
           fontSize: getResponsiveHeight(14),
           color: '#EDEDED',
           fontFamily: 'Poppins-Regular',
+          marginTop: getResponsiveHeight(44)
         }}
       >
         Client Name
@@ -162,7 +192,6 @@ const Rename = ({useModalHelpers}) => {
           fontSize: getResponsiveHeight(14),
           paddingVertical: getResponsiveHeight(15),
           paddingHorizontal: getResponsiveWidth(16),
-          marginBottom: getResponsiveHeight(44)
         }}
         onChangeText={setNewClient}
         placeholderTextColor={styles.placeholderInputText.color}
@@ -174,6 +203,7 @@ const Rename = ({useModalHelpers}) => {
           fontSize: getResponsiveHeight(14),
           color: '#EDEDED',
           fontFamily: 'Poppins-Regular',
+          marginTop: getResponsiveHeight(44)
         }}
       >
         Project Number
@@ -181,17 +211,44 @@ const Rename = ({useModalHelpers}) => {
       <TextInput
         value={newNumber}
         keyboardType='number-pad'
-        style={{
+        style={[{
           ...styles.inputBox,
           ...styles.inputText,
           fontSize: getResponsiveHeight(14),
           paddingVertical: getResponsiveHeight(15),
           paddingHorizontal: getResponsiveWidth(16),
-        }}
+        },
+        newProjectNumberError && {
+          borderColor: "#CF6679",
+          borderWidth: 2.5
+        }
+        ]}
         onChangeText={setNewNumber}
         placeholderTextColor={styles.placeholderInputText.color}
         placeholderStyle={styles.placeholderInputText.fontFamily}
       />
+      {newProjectNumberError && 
+        <View
+          style={{
+            marginTop: getResponsiveHeight(8),
+            alignItems: 'center',
+            flexDirection: 'row',
+          }}
+        >
+          <EcoWarning height={getResponsiveHeight(17)} width={getResponsiveWidth(17)} />
+          <Text
+            style={{
+              marginLeft: getResponsiveWidth(8),
+              fontSize: getResponsiveHeight(12),
+              color: '#CF6679',
+              fontFamily: 'Poppins-SemiBold',
+            
+            }}
+          >
+            A project with this number already exists
+          </Text>
+        </View>
+      }
       <View
         style={{
           flexDirection: 'row',

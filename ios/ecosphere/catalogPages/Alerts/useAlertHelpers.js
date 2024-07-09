@@ -177,7 +177,7 @@ const useAlertHelpers = () => {
             projectID: selectedRequest.projectID,
             newProjectID: selectedRequest.newProjectID,
             projectName: selectedRequest.projectName,
-            stationName: selectedRequest.newStationName,
+            newAssetName: selectedRequest.newAssetName,
           }),
         });
       }

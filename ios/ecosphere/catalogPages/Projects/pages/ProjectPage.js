@@ -52,6 +52,7 @@ const ProjectPage = ({useProjectHelpers}) => {
     getResponsiveHeight, 
     userEmail,
     stationData,
+    isConnected
   } = useUniversalState();
 
   const {
@@ -108,14 +109,14 @@ const ProjectPage = ({useProjectHelpers}) => {
         <View
           style={{ ...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 5 }}
         >
-          <TouchableOpacity
+          {isConnected && <TouchableOpacity
             onPress={() => {
               setShowArchive(true)
               setShowMainNav(false)
             }}
           >
             <EcoTrashcan />
-          </TouchableOpacity>
+          </TouchableOpacity>}
           <TouchableOpacity 
             style={{ marginLeft: getResponsiveWidth(20) }}
             onPress={() => setListView((prev) => !prev)}

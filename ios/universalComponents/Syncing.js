@@ -81,7 +81,7 @@ const Syncing = () => {
           stationID: uploadProjectID,
           projectID: projectID,
           stationObject: stationObject,
-          dir: dir,
+          dir: img.dir,
         })
       );
       const imageLinkData = await fetch(`${Config.ECOSNAP_SERVER}/api/image/aws-upload`, {

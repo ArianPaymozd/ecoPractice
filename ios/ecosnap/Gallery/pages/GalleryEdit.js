@@ -222,29 +222,14 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 </View>
               </TouchableOpacity>
               <TouchableOpacity disabled={!date2} onPress={() => handleImageSelect(2)}>
-                {newImage2 && newImage2 !== undefined &&
+                {date2 && date2.length && newImage2 && newImage2 !== undefined &&
                   <ImageLoader
                     style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7 }}
                     img={newImage2.uri}
                   />
                 }
-                {(!newImage2 || newImage2 === undefined) && 
+                {(!date2 || !newImage2 || newImage2 === undefined) && 
                   <>
-                    {date2 && date2.length > 0 &&
-                      <View
-                        style={{
-                          ...styles.emptyPic,
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          width: getResponsiveWidth(358),
-                        }}
-                      >
-                        <EcoEmptyCloud />
-                        <Text style={{ marginTop: getResponsiveHeight(20), ...styles.subheaderText, color: '#ededed' }}>
-                          Select to upload a photo
-                        </Text>
-                      </View>
-                    }
                     {!date2 && !date2.length > 0 &&
                       <View
                         style={{
@@ -260,7 +245,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                   </>
                 }
               </TouchableOpacity>
-              {newImage2 && newImage2 !== undefined &&
+              {date2 && date2.length > 0 && newImage2 && newImage2 !== undefined &&
                 <TouchableOpacity onPress={() => handleImageSelect(2)}>
                   <Text style={{ justifyContent: 'flex-end', ...styles.replaceText, marginTop: getResponsiveHeight(12) }}>Replace</Text>
                 </TouchableOpacity>
