@@ -3,7 +3,7 @@
     "name": "EcoAnalytics",
     "scheme": "ecoanalytics",
     "slug": "ecoanalytics",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "orientation": "default",
     "icon": "./assets/ecoicon.png",
     "userInterfaceStyle": "light",
@@ -21,7 +21,7 @@
       ],
       "supportsTablet": false,
       "requireFullScreen": true,
-      "buildNumber": "2.0.0",
+      "buildNumber": "2.0.1",
       "bundleIdentifier": "com.ecoanalytics.ecoanalytics",
       "infoPlist": {
         "NSMotionUsageDescription": "Turning on motion allows us to help you take accurate photos.",
@@ -34,7 +34,7 @@
       }
     },
     "android": {
-      "versionCode": 200,
+      "versionCode": 201,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
