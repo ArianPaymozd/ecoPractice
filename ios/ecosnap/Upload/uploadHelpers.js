@@ -812,14 +812,14 @@ const useUploadHelpers = () => {
       actionArray.push(action);
       await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
       for (const img of stationObject) {
-        const imageLink = progress[dir].image;
+        const imageLink = progress[img.dir].image;
         img.image = imageLink;
         imageArray.push(img);
         setBufferProgress((prev) => prev + 0.125);
       }
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
-      let curImages = curData.stations[projectID].images || images;
-      const curStations = curData.stations[projectID].projObj || stationData;
+      let curImages = curData.assets[projectID].images || images;
+      const curStations = curData.assets[projectID].stations || stationData;
       const curStation = curStations.find((station) => station.stationID === uploadProjectID);
       curImages = [...curImages, ...imageArray];
       if (relocate) curStation.stationLat = imageObject.lat;
@@ -827,7 +827,7 @@ const useUploadHelpers = () => {
       const newStations = curStations.filter((station) => station.stationID !== uploadProjectID);
       newStations.push(curStation);
       curData.assets[projectID].stations = newStations;
-      curData.stations[projectID].images = curImages;
+      curData.assets[projectID].images = curImages;
       setStationData(newStations);
       setImages(curImages);
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));

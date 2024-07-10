@@ -408,7 +408,6 @@ const useGalleryHelpers = () => {
         await handleSaveImage(date2, newImage2, img2);
       }
       if (img1 && newCaption1 !== img1.caption) {
-        console.log('caption1', newCaption1, date1, dir)
         await handleSaveCaption(newCaption1, date1, img1);
       }
       if (img2 && newCaption2 !== img2.caption) {

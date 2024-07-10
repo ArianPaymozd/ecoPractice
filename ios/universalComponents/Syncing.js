@@ -93,7 +93,6 @@ const Syncing = () => {
       });
       const imageLink = await imageLinkData.json();
       img.imageLink = imageLink;
-      setBufferProgress((prev) => prev + 0.125);
     }
     await fetch(`${Config.ECOSNAP_SERVER}/api/image/upload`, {
       method: 'POST',
@@ -221,7 +220,7 @@ const Syncing = () => {
     const { project } = action;
     delete project.users;
     const projects = await getProjects(orgCode);
-    const projectExists = projects[0].projObj.some(
+    const projectExists = projects.some(
       (i) =>
         i.projectID === project.projectID ||
         i.projectName === project.projectName ||

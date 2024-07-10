@@ -212,7 +212,7 @@ export function ContextProvider({ children }) {
     } else {
       const offlineData = await AsyncStorage.getItem('offlineData');
 
-      data = JSON.parse(offlineData).stations[passedProjectID];
+      data = JSON.parse(offlineData).assets[passedProjectID];
       stations = data ? data.stations.filter((i) => i.archived !== true) : [];
       images =
         data ?
@@ -234,6 +234,7 @@ export function ContextProvider({ children }) {
       let data = {
         projects: [],
         assets: {},
+        permissions: {},
       };
       if (appState === 1) {
         if (offlineData !== null) {
@@ -250,8 +251,8 @@ export function ContextProvider({ children }) {
           }
         } else {
           data.projects = [projects.find((i) => i.projectID === projectID)];
-          data.stations[projectID] = {
-            projObj: stationData,
+          data.assets[projectID] = {
+            stations: stationData,
             images: images,
           };
         }
@@ -267,12 +268,13 @@ export function ContextProvider({ children }) {
               };
             }
             if (!data.projects.some((i) => i.projectID === projectID)) {
-              data.projects.push(projects.find((i) => i.projectID === projectID));
+              const curProject = projects.find((i) => i.projectID === projectID);
+              data.projects.push(curProject);
             }
           }
         } else {
-          if (projectID && projectID.length) {
-            data.projects.push(projects.find((i) => i.projectID === projectID));
+          if (projectID && projectID.length > 0) {
+            data.projects = [projects.find((i) => i.projectID === projectID)];
             data.assets[projectID] = {
               stations: stationData,
               images: images,

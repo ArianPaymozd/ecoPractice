@@ -13,7 +13,6 @@ const useCatalogHelpers = () => {
     getProjectStations, 
     getOrgFolders, 
     setHasRequest,
-    setPermissions,
   } = useGlobalState();
 
   const { 
@@ -26,7 +25,8 @@ const useCatalogHelpers = () => {
     userEmail, 
     setLogo, 
     isConnected, 
-    projectID 
+    projectID,
+    setPermissions,
   } = useUniversalState();
 
   const {
@@ -82,11 +82,13 @@ const useCatalogHelpers = () => {
       setFiltered(projectsArr);
       await fillPermissionInfo();
     } else {
-      const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;
-      const offlinePermissions = JSON.parse(await AsyncStorage.getItem('offlineData')).permissions;
-      setPermissions(offlinePermissions);
-      setProjects(projectsArr);
-      setFiltered(projectsArr);
+      if (await AsyncStorage.getItem('offlineData')) {
+        const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;
+        const offlinePermissions = JSON.parse(await AsyncStorage.getItem('offlineData')).permissions;
+        setPermissions(offlinePermissions);
+        setProjects(projectsArr);
+        setFiltered(projectsArr);
+      }
     }
   };
         
