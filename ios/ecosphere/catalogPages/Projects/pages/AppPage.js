@@ -48,6 +48,7 @@ const AppPage = ({useProjectHelpers}) => {
     userEmail,
     stationData,
     userRole,
+    setAppState
   } = useUniversalState();
 
   const {
@@ -137,22 +138,23 @@ const AppPage = ({useProjectHelpers}) => {
           appColor='#BFACE4'
         />
       </View>
-      <View
+      <TouchableOpacity
         style={{
           ...gridArea(844, 9, [355, 1, 473, 8]),
           flexDirection: 'row',
           justifyContent: 'space-between',
           marginTop: getResponsiveHeight(24),
         }}
+        onPress={() => {setAppState(2)}}
       >
         <AppPageItem
-          locked={true}
+          locked={false}
           app='ecodocs'
           appName='ecoDocs'
-          assetObj={filteredAAs}
+          assetObj={filteredStations}
           appColor='#DCC38C'
         />
-      </View>
+      </TouchableOpacity>
     </View>
   );
 };

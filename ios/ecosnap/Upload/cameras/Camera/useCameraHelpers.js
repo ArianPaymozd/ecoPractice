@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import * as ScreenOrientation from 'expo-screen-orientation';
 
-const useCameraHelpers = () => {
+const useCameraHelpers = (camera) => {
 
   // CONTEXT VALUES
   
@@ -9,6 +9,7 @@ const useCameraHelpers = () => {
   
   
   // STATE VALUES
+  const [isLocked, setIsLocked] = useState(true);
   
   
   
@@ -34,6 +35,14 @@ const useCameraHelpers = () => {
   useEffect(() => {
     async function changeScreenOrientation() {
       await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_RIGHT);
+      await camera.current.takePictureAsync({quality: 0, onPictureSaved: (photo) => {
+        console.log(photo)
+        if (photo.height > photo.width) {
+          setIsLocked(true)
+        } else {
+          setIsLocked(false)
+        }
+      }})
     }
     changeScreenOrientation();
 
@@ -60,6 +69,7 @@ const useCameraHelpers = () => {
   
   
       return {
+        isLocked, setIsLocked
       }
   }
   

@@ -2,6 +2,7 @@ import { View } from 'react-native';
 import { useUniversalState } from './Context';
 import Ecosnap from './ecosnap';
 import Ecosphere from './ecosphere/Ecosphere';
+import Ecodocs from './ecodocs/EcoDocs';
 
 const RenderApp = () => {
   const { appState, deviceHeight, deviceWidth } = useUniversalState();
@@ -32,6 +33,21 @@ const RenderApp = () => {
           }}
         >
           <Ecosnap />
+        </View>
+      )}
+      {appState === 2 && (
+        <View
+          style={{
+            height: deviceHeight,
+            width: deviceWidth,
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            zIndex: 1,
+            backgroundColor: '#1E1E1E',
+          }}
+        >
+          <Ecodocs />
         </View>
       )}
     </>
