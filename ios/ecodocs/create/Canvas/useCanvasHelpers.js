@@ -78,7 +78,6 @@ const useCanvasHelpers = () => {
       const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
       newUsed = [...newUsed, range]
     }
-    console.log("newUsed", docInfo)
     setUsed(newUsed)
   }, [])
   
@@ -134,7 +133,7 @@ const useCanvasHelpers = () => {
       const newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, selected.height)
       if (newInvalid !== invalid) setInvalid(newInvalid)
     })
-    .onEnd((event) => {
+    .onEnd(() => {
       if (!moving) return
       if (!selected) return
       handleDropElement()
@@ -172,7 +171,6 @@ const useCanvasHelpers = () => {
         const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
         newUsed = [...newUsed, range]
       }
-      console.log("newUsed", newUsed)
       setUsed(newUsed)
       setDocInfo(newDocInfo)
       setSelected(null)
