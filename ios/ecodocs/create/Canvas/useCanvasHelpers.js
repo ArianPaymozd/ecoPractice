@@ -158,7 +158,13 @@ const useCanvasHelpers = () => {
     }
 
     const handleDropElement = () => {
-      if (invalid) return
+      if (invalid) {
+        dragX.value = 0
+        dragY.value = 0
+        setInvalid(false)
+        setMoving(false)
+        return
+      }
       if (!selected) return
       const x = selected.x + dragX.value
       const y = selected.y + dragY.value
