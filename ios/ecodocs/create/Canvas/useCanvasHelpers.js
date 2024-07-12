@@ -1,0 +1,217 @@
+import { useEffect, useState } from "react";
+import { useUniversalState } from "../../../Context";
+
+import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { Gesture } from "react-native-gesture-handler";
+
+const useCanvasHelpers = () => {
+
+  // CONTEXT VALUES
+  const {
+    deviceHeight,
+    deviceWidth,
+  } = useUniversalState()
+  
+  
+  
+  // STATE VALUES
+  const [invalid, setInvalid] = useState(false)
+  const [used, setUsed] = useState([])
+  const [docInfo, setDocInfo] = useState([
+    {
+      elementID: "12309dsfij1",
+      x: 0,
+      y: 0,
+      height: 100,
+      width: 100
+    }
+  ])
+  const [moving, setMoving] = useState(false)
+  const [selected, setSelected] = useState(null)
+  
+  
+  
+  
+  // REFS
+  const dragX = useSharedValue (0);
+  const dragY = useSharedValue(0);
+  
+  
+  
+  
+  // CONSTANTS
+  const canvasWidth = 360
+  const canvasHeight = 700
+
+  const elementSelection = [
+    {
+      type: "text",
+      x: 0,
+      y: 0,
+      height: 200,
+      width: 200
+    }
+  ]
+
+  const dragStyles = useAnimatedStyle(() => ({
+    transform: [
+      { translateX: dragX.value },
+      { translateY: dragY.value },
+    ],
+  }));
+  
+  
+  
+  
+  
+  // ANIMATIONs
+  
+  
+  
+  
+  
+  // useEffects
+  useEffect(() => {
+    let newUsed = []
+    for (const doc of docInfo) {
+      if (selected && doc.elementID === selected.elementID) continue
+      const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
+      newUsed = [...newUsed, range]
+    }
+    console.log("newUsed", docInfo)
+    setUsed(newUsed)
+  }, [])
+  
+  
+  
+  
+  
+  // FUNCTIONS
+  const isInvalid = (x, y, width, height) => {
+    const maxX = x + width
+    const maxY = y + height
+    for (const range of used) {
+      if (range.id === selected.elementID) continue
+      if (maxX >= range.xMin && maxX <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
+
+      if (x >= range.xMin && x <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
+
+      if (maxX >= range.xMin && maxX <= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
+
+      if (x >= range.xMin && x <= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
+
+      if (maxX >= range.xMin && maxX <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
+
+      if (x >= range.xMin && x <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
+      
+      if (x <= range.xMin && maxX >= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
+
+      if (x <= range.xMin && maxX >= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
+    }
+    return false
+  }
+    
+  const drag = Gesture.Pan()
+    .minDistance(1)
+    .onStart((event) => {
+      const {x, y, translationX, translationY} = event
+      for (const range of used) {
+        if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
+          const element = docInfo.find(doc => doc.elementID === range.id)
+          dragX.value = translationX
+          dragY.value = translationY
+          setSelected(element)
+          setMoving(true)
+        }
+      }
+    })
+    .onUpdate((event) => {
+      if (!moving) return
+      if (!selected) return
+      const {translationX, translationY} = event
+      dragX.value = translationX
+      dragY.value = translationY
+      const newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, selected.height)
+      if (newInvalid !== invalid) setInvalid(newInvalid)
+    })
+    .onEnd((event) => {
+      if (!moving) return
+      if (!selected) return
+      handleDropElement()
+    })
+    .runOnJS(true);
+  
+  
+  
+  // HANDLERS
+    const handleSelectElement = (element) => {
+      const id = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
+      element.elementID = id
+      const middleX = (canvasWidth / 2) - (element.width / 2)
+      const middleY = (canvasHeight / 2) - (element.height / 2)
+      element.x = middleX
+      element.y = middleY
+      console.log("SELEDCT")
+      setDocInfo(prev => ([...prev, element]))
+      const range = {id: id, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height}
+      setUsed(prev => ([...prev, range]))
+
+    }
+
+    const handleDropElement = () => {
+      if (invalid) return
+      if (!selected) return
+      const x = selected.x + dragX.value
+      const y = selected.y + dragY.value
+      dragX.value = 0
+      dragY.value = 0
+      const newDocInfo = docInfo.filter(doc => doc.elementID !== selected.elementID)
+      newDocInfo.push({...selected, x, y})
+      let newUsed = []
+      for (const doc of newDocInfo) {
+        const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
+        newUsed = [...newUsed, range]
+      }
+      console.log("newUsed", newUsed)
+      setUsed(newUsed)
+      setDocInfo(newDocInfo)
+      setSelected(null)
+      setMoving(false)
+    }
+  
+  
+  
+  
+    return {
+      invalid, setInvalid,
+      docInfo, setDocInfo,
+      moving, setMoving,
+      selected, setSelected,
+
+
+
+
+      dragX,
+      dragY,
+
+
+
+
+      canvasHeight,
+      canvasWidth,
+      elementSelection,
+      dragStyles,
+
+
+
+      drag,
+
+
+
+
+      handleSelectElement,
+      handleDropElement,
+    }
+  }
+  
+  export default useCanvasHelpers;
