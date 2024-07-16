@@ -10,6 +10,8 @@ const useCanvasHelpers = () => {
   const {
     deviceHeight,
     deviceWidth,
+    getResponsiveHeight,
+    getResponsiveWidth,
   } = useUniversalState()
   
   
@@ -40,7 +42,7 @@ const useCanvasHelpers = () => {
   
   
   // CONSTANTS
-  const canvasWidth = 360
+  const canvasWidth = 390
   const canvasHeight = 700
 
   const elementSelection = [

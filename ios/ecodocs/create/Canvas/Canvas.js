@@ -86,12 +86,13 @@ const Canvas = () => {
       <GestureDetector gesture={drag}>
         <View
           style={{
-            height: getResponsiveHeight(canvasHeight),
-            width: getResponsiveWidth(canvasWidth),
+            height: canvasHeight,
+            width: canvasWidth,
             backgroundColor: "white",
             justifyContent: "center",
             alignItems: "center",
-            position: "relative"
+            position: "relative",
+            transform: [{scale: 1}]
           }}
         >
           {
@@ -99,13 +100,13 @@ const Canvas = () => {
               return selected && selected.elementID === element.elementID ?  <Animated.View
                   key={index}
                   style={[{
-                    height: getResponsiveHeight(element.height),
-                    width: getResponsiveWidth(element.width),
+                    height: element.height,
+                    width: element.width,
                     backgroundColor: "black",
                     position: "absolute",
                     borderColor: invalid ? "red" : "blue",
-                    top: getResponsiveHeight(element.y),
-                    left: getResponsiveWidth(element.x),
+                    top: element.y,
+                    left: element.x,
                     borderWidth: 1,
                   }, dragStyles]}
                 >
@@ -113,13 +114,13 @@ const Canvas = () => {
                 <View
                   key={index}
                   style={{
-                    height: getResponsiveHeight(element.height),
-                    width: getResponsiveWidth(element.width),
+                    height: element.height,
+                    width: element.width,
                     backgroundColor: "black",
                     position: "absolute",
                     borderColor: invalid ? "red" : "blue",
-                    top: getResponsiveHeight(element.y),
-                    left: getResponsiveWidth(element.x),
+                    top: element.y,
+                    left: element.x,
                   }}
                 />
               
