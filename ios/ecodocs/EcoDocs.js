@@ -1,5 +1,5 @@
 import { useUniversalState } from "../Context";
-import { ContextProvider } from "./Context";
+import { ContextProvider, useGlobalState } from "./Context";
 import Consume from "./consume/Consume";
 import Create from "./create/Create";
 

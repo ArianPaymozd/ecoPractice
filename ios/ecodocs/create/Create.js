@@ -3,8 +3,13 @@ import useCreateHelpers from "./useCreateHelpers"
 import Modal from "./Modal/Modal"
 import Canvas from "./Canvas/Canvas"
 import Templates from "./Templates/Templates"
+import { useGlobalState } from "../Context"
+import InitialLoading from "./InitialLoading/InitalLoading"
 
 const Create = () => {
+  const {
+    showLoading
+  } = useGlobalState()
   const helpers = useCreateHelpers()
   const {
     showModal, setShowModal,
@@ -15,13 +20,16 @@ const Create = () => {
   return (
     <>
       {
-        showModal && <Modal />
+        showLoading && <InitialLoading useCreateHelpers={helpers}/>
+      }
+      {
+        showTemplatePage && <Templates />
       }
       {
         showCanvas && <Canvas />
       }
       {
-        showTemplatePage && <Templates />
+        showModal && <Modal />
       }
     </>
   )

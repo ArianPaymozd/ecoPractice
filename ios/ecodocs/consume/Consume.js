@@ -1,18 +1,23 @@
 import { Text, View } from "react-native"
+import useConsumeHelpers from "./useConsumeHelpers"
+import DaysRemaining from "./pages/DaysRemaining"
+import ConsumeForm from "./pages/ConsumeForm"
 
 const Consume = () => {
+  const helpers = useConsumeHelpers()
+  const {
+    showDaysRemaining, setShowDaysRemaining,
+    showConsumeForm, setShowConsumeForm
+  } = helpers
   return (
-    <View>
-      <Text
-        style={{
-          fontSize: 24,
-          fontWeight: 'Poppins-Bold',
-          color: 'white',
-        }}
-      >
-        Consume
-      </Text>
-    </View>
+    <>
+      {
+        showDaysRemaining && <DaysRemaining useConsumeHelpers={helpers} />
+      }
+      {
+        showConsumeForm && <ConsumeForm useConsumeHelpers={helpers} />
+      }
+    </>
   )
 }
 
