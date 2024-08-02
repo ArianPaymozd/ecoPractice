@@ -23,7 +23,7 @@ const Create = () => {
         showLoading && <InitialLoading useCreateHelpers={helpers}/>
       }
       {
-        showTemplatePage && <Templates />
+        showTemplatePage && <Templates useCreateHelpers={helpers}/>
       }
       {
         showCanvas && <Canvas />

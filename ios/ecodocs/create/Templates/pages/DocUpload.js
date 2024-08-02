@@ -1,5 +1,8 @@
-import { Text, TouchableOpacity, View } from "react-native"
+import { Text, TouchableOpacity, View, Pressable } from "react-native"
 import { useUniversalState } from "../../../../Context"
+
+import EcoBackArrow from '../../../assets/icons/EcoBackArrow.svg';
+import EcoUpload from '../assets/icons/EcoUpload.svg'
 
 const DocUpload = ({useTemplateHelpers}) => {
   const {
@@ -11,6 +14,7 @@ const DocUpload = ({useTemplateHelpers}) => {
 
   const {
     setShowDocUpload,
+    handleSelectDocument
   } = useTemplateHelpers
   
 
@@ -22,31 +26,26 @@ const DocUpload = ({useTemplateHelpers}) => {
         position: 'absolute',
         top: 0,
         left: 0,
-        justifyContent: 'center',
-        alignItems: 'center',
         backgroundColor: '#1E1E1E',
       }}
     >
-      <TouchableOpacity
-        onPress={() => setShowDocUpload(false)}
-      >
-        <Text
-          style={{
-            color: 'white',
-            fontSize: getResponsiveWidth(30),
-          }}
-        >
-          BACK
-        </Text>
+      <View style={{alignItems: 'center', flexDirection: 'row'}}>
+        <Pressable onPress={() => setShowDocUpload(false)}>
+          <EcoBackArrow />
+        </Pressable>
+        <Text style={{fontSize: getResponsiveHeight(20), color: '#f1f1f1', fontFamily: "Poppins-SemiBold", marginLeft: getResponsiveWidth(20)}}>Upload Document</Text>
+      </View>
+
+      <Text style={{marginLeft: getResponsiveWidth(44), fontSize: getResponsiveHeight(13), color: "#ededed", fontFamily: 'Poppins'}}>Upload a PDF document to parse onto a template.</Text>
+
+      <TouchableOpacity onPress={() => handleSelectDocument()}>
+        <View style={{}}>
+          <DocUpload />
+          <Text>Upload Document</Text>
+        </View>
       </TouchableOpacity>
-      <Text
-        style={{
-          color: 'white',
-          fontSize: getResponsiveWidth(50),
-        }}
-      >
-        DOC UPLOAD
-      </Text>
+
+      <TouchableOpacity onPress={() => handleSelectDocument()} style={{}}>Upload Document</TouchableOpacity>
     </View>
   )
 }

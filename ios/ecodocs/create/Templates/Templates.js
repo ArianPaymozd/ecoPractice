@@ -5,7 +5,7 @@ import DocUpload from "./pages/DocUpload"
 import TemplateList from "./pages/TemplateList"
 import BlankTemplate from "./popups/BlankTemplate"
 
-const Templates = () => {
+const Templates = ({useCreateHelpers}) => {
   const helpers = useTemplateHelpers()
   const {
     showTypeSelection, setShowTypeSelection,
@@ -14,6 +14,7 @@ const Templates = () => {
     showBlankTemplate, setShowBlankTemplate,
     showConfirmTemplate, setShowConfirmTemplate,
   } = helpers
+
   return (
     <>
       {
@@ -26,7 +27,7 @@ const Templates = () => {
         showTemplateList && <TemplateList useTemplateHelpers={helpers} />
       }
       {
-        showBlankTemplate && <BlankTemplate useTemplateHelpers={helpers} />
+        showBlankTemplate && <BlankTemplate useTemplateHelpers={helpers} useCreateHelpers/>
       }
       
     </>

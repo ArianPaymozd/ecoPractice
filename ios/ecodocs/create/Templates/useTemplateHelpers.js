@@ -1,4 +1,5 @@
 import { useState } from "react";
+import * as DocumentPicker from 'expo-document-picker';
 
 const useTemplateHelpers = () => {
 
@@ -20,8 +21,8 @@ const useTemplateHelpers = () => {
   const [searchingTemplates, setSearchingTemplates] = useState(false)
   const [templateSearchValue, setTemplateSearchValue] = useState('')
   const [newDocName, setNewDocName] = useState('')
+  const [newDocInfo, setNewDocInfo] = useState(null)
 
-  
   
   
   // REFS
@@ -54,7 +55,10 @@ const useTemplateHelpers = () => {
   
   
   // HANDLERS
-  
+    const handleSelectDocument = async() => {
+      const doc = await DocumentPicker.getDocumentAsync()
+      setNewDocInfo(doc)
+    }
   
   
   
@@ -64,6 +68,11 @@ const useTemplateHelpers = () => {
         showTemplateList, setShowTemplateList,
         showBlankTemplate, setShowBlankTemplate,
         showConfirmTemplate, setShowConfirmTemplate,
+        newDocName, setNewDocName,
+
+
+
+        handleSelectDocument
       }
   }
   

@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
+import { TextInput } from "react-native-gesture-handler"
+import useCreateHelpers from "../../useCreateHelpers"
 
 const BlankTemplate = ({useTemplateHelpers}) => {
   const {
@@ -11,7 +13,13 @@ const BlankTemplate = ({useTemplateHelpers}) => {
 
   const {
     setShowBlankTemplate,
+    newDocName, setNewDocName, 
   } = useTemplateHelpers
+
+  const {
+    setShowCanvas, 
+    setshowTemplatePage
+  } = useCreateHelpers
   
 
   return (
@@ -24,29 +32,32 @@ const BlankTemplate = ({useTemplateHelpers}) => {
         left: 0,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: '#1E1E1E',
+        backgroundColor: 'rgba(0,0,0,0.83)',
+        paddingHorizontal: getResponsiveWidth(16),
       }}
     >
-      <TouchableOpacity
-        onPress={() => setShowBlankTemplate(false)}
-      >
-        <Text
-          style={{
-            color: 'white',
-            fontSize: getResponsiveWidth(30),
-          }}
-        >
-          BACK
-        </Text>
-      </TouchableOpacity>
-      <Text
+      <View
         style={{
-          color: 'white',
-          fontSize: getResponsiveWidth(50),
-        }}
-      >
-        BLANK TEMPLATE
-      </Text>
+          backgroundColor: '#1e1e1e',
+          paddingHorizontal: getResponsiveWidth(16),
+          paddingVertical: getResponsiveHeight(24),
+        }}>
+
+          <Text>New Document</Text>
+          <Text>Enter a name for your new document below:</Text>
+          <Text>Document Name</Text>
+          <TextInput 
+            placeholder="Enter document name"
+            value = {newDocName}
+            onChangeText={setNewDocName}
+          />
+
+          <View>
+            <TouchableOpacity onPress={() => setShowBlankTemplate(false)}>Cancel</TouchableOpacity>
+            <TouchableOpacity disable ={newDocName.length === 0} onPress={ () => {setShowCanvas(true); setshowTemplatePage(false)}}>Create</TouchableOpacity>
+          </View>
+
+      </View>
     </View>
   )
 }
