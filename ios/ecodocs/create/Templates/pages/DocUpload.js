@@ -1,8 +1,8 @@
 import { Text, TouchableOpacity, View, Pressable } from "react-native"
 import { useUniversalState } from "../../../../Context"
 
-import EcoBackArrow from '../../../assets/icons/EcoBackArrow.svg';
-import EcoUpload from '../assets/icons/EcoUpload.svg'
+import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
+import EcoUpload from '../../../assets/icons/EcoUpload.svg'
 
 const DocUpload = ({useTemplateHelpers}) => {
   const {
