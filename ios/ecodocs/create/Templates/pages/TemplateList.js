@@ -11,6 +11,7 @@ const TemplateList = ({useTemplateHelpers}) => {
 
   const {
     setShowTemplateList,
+    orgTemplates,
   } = useTemplateHelpers
   
 
@@ -39,14 +40,24 @@ const TemplateList = ({useTemplateHelpers}) => {
         BACK
       </Text>
     </TouchableOpacity>
-      <Text
-        style={{
-          color: 'white',
-          fontSize: getResponsiveWidth(50),
-        }}
-      >
-        Template List
-      </Text>
+    {
+      orgTemplates.map((template, index) => {
+        return (
+          <TouchableOpacity
+            key={index}
+          >
+            <Text
+              style={{
+                color: 'white',
+                fontSize: getResponsiveWidth(50),
+              }}
+            >
+              {template.templateName}
+            </Text>
+          </TouchableOpacity>
+        )
+      })
+    }
     </View>
   )
 }
