@@ -1,14 +1,19 @@
 import { Text, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
 
-const Versions = () => {
+import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
+
+const Versions = ({useModalHelpers}) => {
   const {
     deviceWidth,
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
   } = useUniversalState()
-  
+
+  const {
+    setVersions,
+  } = useModalHelpers
 
   return (
     <View
@@ -24,7 +29,7 @@ const Versions = () => {
         zIndex: 30,
       }}
     >
-      <TouchableOpacity
+      {/* <TouchableOpacity
         onPress={() => setShowConfirmTemplate(false)}
       >
         <Text
@@ -35,6 +40,9 @@ const Versions = () => {
         >
           BACK
         </Text>
+      </TouchableOpacity> */}
+      <TouchableOpacity onPress={() => setVersions(false)}>
+        <EcoBackArrow />
       </TouchableOpacity>
       <Text
         style={{
@@ -42,8 +50,9 @@ const Versions = () => {
           fontSize: getResponsiveWidth(50),
         }}
       >
-        Versions
+        Version Control
       </Text>
+      <Text>Last Updated: {}</Text>
     </View>
   )
 }

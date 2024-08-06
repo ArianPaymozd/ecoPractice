@@ -1,9 +1,8 @@
 import { Text, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
 import { TextInput } from "react-native-gesture-handler"
-import useCreateHelpers from "../../useCreateHelpers"
 
-const BlankTemplate = ({useTemplateHelpers}) => {
+const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
   const {
     deviceWidth,
     deviceHeight,

@@ -1,13 +1,19 @@
 import { Text, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
 
-const Export = () => {
+import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
+
+const Export = ({useModalHelpers}) => {
   const {
     deviceWidth,
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
   } = useUniversalState()
+
+  const {
+    setShowExport
+  } = useModalHelpers
 
 
   return (
@@ -27,14 +33,7 @@ const Export = () => {
       <TouchableOpacity
         onPress={() => setShowExport(false)}
       >
-        <Text
-          style={{
-            color: 'white',
-            fontSize: getResponsiveWidth(30),
-          }}
-        >
-          BACK
-        </Text>
+        <EcoBackArrow />
       </TouchableOpacity>
       <Text
         style={{
@@ -44,6 +43,7 @@ const Export = () => {
       >
         Export
       </Text>
+      <Text>Select a teammate${`’`}s response to export.</Text>
     </View>
   )
 }
