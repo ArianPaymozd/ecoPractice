@@ -1,7 +1,9 @@
 import { Text, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
 
-const Tags = () => {
+import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
+
+const Tags = ({useModalHelpers}) => {
   const {
     deviceWidth,
     deviceHeight,
@@ -9,6 +11,9 @@ const Tags = () => {
     getResponsiveHeight,
   } = useUniversalState()
 
+  const {
+    setShowTags
+  } = useModalHelpers
 
   return (
     <View
@@ -24,26 +29,21 @@ const Tags = () => {
         zIndex: 30,
       }}
     >
-      <TouchableOpacity
-        onPress={() => setShowExport(false)}
-      >
+      <View style={{flexDirection: 'row'}}>
+        <TouchableOpacity
+          onPress={() => setShowTags(false)}
+        >
+          <EcoBackArrow/>
+        </TouchableOpacity>
         <Text
           style={{
             color: 'white',
-            fontSize: getResponsiveWidth(30),
+            fontSize: getResponsiveWidth(50),
           }}
         >
-          BACK
+          Tags
         </Text>
-      </TouchableOpacity>
-      <Text
-        style={{
-          color: 'white',
-          fontSize: getResponsiveWidth(50),
-        }}
-      >
-        Tags
-      </Text>
+      </View>
     </View>
   )
 }

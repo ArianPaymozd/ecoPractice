@@ -1,6 +1,5 @@
-import { Text, TouchableOpacity, View } from "react-native"
+import { Text, TouchableOpacity, View, TextInput } from "react-native"
 import { useUniversalState } from "../../../../Context"
-import { TextInput } from "react-native-gesture-handler"
 
 const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
   const {
@@ -52,8 +51,12 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
           />
 
           <View>
-            <TouchableOpacity onPress={() => setShowBlankTemplate(false)}>Cancel</TouchableOpacity>
-            <TouchableOpacity disable ={newDocName.length === 0} onPress={ () => {setShowCanvas(true); setshowTemplatePage(false)}}>Create</TouchableOpacity>
+            <TouchableOpacity onPress={() => setShowBlankTemplate(false)}>
+              <Text>Cancel</Text>
+            </TouchableOpacity>
+            <TouchableOpacity disable ={newDocName.length === 0} onPress={ () => {setShowCanvas(true); setshowTemplatePage(false)}}>
+            <Text>Create</Text>
+            </TouchableOpacity>
           </View>
 
       </View>

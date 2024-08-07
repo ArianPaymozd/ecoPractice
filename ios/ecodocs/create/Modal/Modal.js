@@ -1,8 +1,15 @@
 import { Text, View, TouchableOpacity } from "react-native"
+import { useUniversalState } from '../../../Context';
 import SlideUp from "../../../universalComponents/SlideUp"
 import useModalHelpers from "./useModalHelpers"
 import Versions from "./pages/Versions"
 import Export from "./pages/Export"
+import Upload from "./pages/Upload"
+import Assign from "./pages/Assign"
+import Share from "./popups/Share"
+import Tags from "./pages/Tags"
+import Rename from "./popups/Rename"
+import Archive from "./popups/Archive"
 
 import EcoFav from '../../assets/icons/EcoFav.svg'
 
@@ -20,7 +27,10 @@ const Modal = () => {
     showUpload, setShowUpload,
     showAssignDocument, setShowAssignDocument,
     showShareTemplate, setShowShareTemplate,
-    isFavorite, setIsFavorite
+    showTags, setShowTags,
+    showRename, setShowRename,
+    showArchive, setShowArchive,
+    isFavorite, setIsFavorite,
   } = helpers
 
   return (
@@ -28,7 +38,7 @@ const Modal = () => {
       <SlideUp>
         <View>
           <Text>Document Name</Text>
-          <Text style={{marginTop: getResponsiveHeight(4)}}>Last modified: {}</Text>
+          <Text style={{marginTop: getResponsiveHeight(4)}}>Last modified:</Text>
 
           <TouchableOpacity onPress={() => isFavorite ? setIsFavorite(false) : setIsFavorite(true)} style={{flexDirection: 'row'}}>
             <EcoFav stroke={isFavorite ? '#FDCC0D' : '#c4c4c4'} />
@@ -58,6 +68,18 @@ const Modal = () => {
             <Text>Share Template</Text>
           </TouchableOpacity>
 
+          <TouchableOpacity onPress={() => setShowTags(true)}>
+            <Text>Add/Edit Tags</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity onPress={() => setShowRename(true)}>
+            <Text>Rename</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity onPress={() => setShowArchive(true)}>
+            <Text>Archive</Text>
+          </TouchableOpacity>
+
         </View>
       </SlideUp>
       {
@@ -68,6 +90,21 @@ const Modal = () => {
       }
       {
         showUpload && <Upload useModalHelpers={helpers} />
+      }
+      {
+        showAssignDocument && <Assign useModalHelpers={helpers}/>
+      }
+      {
+        showShareTemplate && <Share useModalHelpers={helpers}/>
+      }
+      {
+        showTags && <Tags useModalHelpers={helpers}/>
+      }
+      {
+        showRename && <Rename useModalHelpers={helpers}/>
+      }
+      {
+        showArchive && <Archive useModalHelpers={helpers}/>
       }
     </>
   )

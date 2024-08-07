@@ -15,6 +15,10 @@ const useModalHelpers = () => {
   const [showUpload, setShowUpload] = useState(false)
   const [showAssignDocument, setShowAssignDocument] = useState(false)
   const [showShareTemplate, setShowShareTemplate] = useState(false)
+  const [showTags, setShowTags] = useState(false)
+  const [showRename, setShowRename] = useState(false)
+  const [showArchive, setShowArchive] = useState(false)
+  const [shared, setShared] = useState('No One')
   const [versions, setVersions] = useState(null)
   const [isFavorite, setIsFavorite] = useState(false)
   const [newDocument, setNewDocument] = useState(null)
@@ -28,7 +32,12 @@ const useModalHelpers = () => {
   
   
   // CONSTANTS
-  
+  const sharedWith = [
+    {label: 'Everyone (Organization & Global)', value: 'Everyone'},
+    {label: 'Global', value: 'Global'},
+    {label: 'Organization', value: 'Organization'},
+    {label: 'No One', value: 'No One'}
+  ]
   
   
   
@@ -65,12 +74,18 @@ const useModalHelpers = () => {
         showUpload, setShowUpload,
         showAssignDocument, setShowAssignDocument,
         showShareTemplate, setShowShareTemplate,
+        showTags, setShowTags,
+        showRename, setShowRename,
+        showArchive, setShowArchive,
+        shared, setShared,
         versions, setVersions,
         isFavorite, setIsFavorite,
+        
+
+        sharedWith,
 
 
-
-        handleSelectDocument
+        handleSelectDocument,
       }
   }
   
