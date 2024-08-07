@@ -45,7 +45,7 @@ const DocUpload = ({useTemplateHelpers}) => {
         </View>
       </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => handleSelectDocument()} style={{}}>Upload Document</TouchableOpacity>
+      <TouchableOpacity onPress={() => handleSelectDocument()}>Upload Document</TouchableOpacity>
     </View>
   )
 }

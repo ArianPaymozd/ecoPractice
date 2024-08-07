@@ -33,9 +33,11 @@ const Upload = ({useModalHelpers}) => {
         >
 
           <View style={{flexDirection: 'row'}}>
-            <TouchableOpacity onPress={() => setShowUpload(false)}><EcoBackArrow /></TouchableOpacity>
+            <TouchableOpacity onPress={() => setShowUpload(false)}>
+              <EcoBackArrow />
+            </TouchableOpacity>
             <Text>Upload Document</Text>
-          </View>
+          </View> 
 
           <Text>Upload an existing PDF document to parse and replace the current document.</Text>
 
@@ -44,7 +46,9 @@ const Upload = ({useModalHelpers}) => {
             <Text>Upload Document</Text>
           </View>
 
-          <TouchableOpacity onPress={() => handleSelectDocument()}>Upload Document</TouchableOpacity>
+          <TouchableOpacity onPress={() => handleSelectDocument()}>
+            <Text>Upload Document</Text>
+          </TouchableOpacity>
 
         </View>
     )
