@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { StyleSheet } from "react-native";
 import * as DocumentPicker from 'expo-document-picker';
 
 const useTemplateHelpers = () => {
@@ -59,6 +60,21 @@ const useTemplateHelpers = () => {
       const doc = await DocumentPicker.getDocumentAsync()
       setNewDocInfo(doc)
     }
+
+
+    const styles = StyleSheet.create({
+      whiteBorder: {
+        borderColor: '#cccccc', 
+        borderRadius: 9, 
+        borderWidth: 1.5
+      },
+
+      whiteText: {
+        fontFamily: 'Poppins-Medium',
+        color: '#cccccc',
+      },
+
+    })
   
   
   
@@ -72,7 +88,10 @@ const useTemplateHelpers = () => {
 
 
 
-        handleSelectDocument
+        handleSelectDocument,
+
+
+        styles,
       }
   }
   

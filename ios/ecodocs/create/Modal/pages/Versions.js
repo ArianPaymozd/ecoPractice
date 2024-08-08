@@ -12,7 +12,7 @@ const Versions = ({useModalHelpers}) => {
   } = useUniversalState()
 
   const {
-    setVersions,
+    setShowVersionControl,
   } = useModalHelpers
 
   return (
@@ -41,7 +41,7 @@ const Versions = ({useModalHelpers}) => {
           BACK
         </Text>
       </TouchableOpacity> */}
-      <TouchableOpacity onPress={() => setVersions(false)}>
+      <TouchableOpacity onPress={() => setShowVersionControl(false)}>
         <EcoBackArrow />
       </TouchableOpacity>
       <Text

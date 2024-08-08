@@ -26,7 +26,7 @@ const Tags = ({useModalHelpers}) => {
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: '#1E1E1E',
-        zIndex: 30,
+        zIndex: 99999,
       }}
     >
       <View style={{flexDirection: 'row'}}>

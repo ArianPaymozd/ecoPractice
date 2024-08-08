@@ -8,7 +8,7 @@ const useCreateHelpers = () => {
 
 
 // STATE VALUES
-const [showModal, setShowModal] = useState(true)
+const [showModal, setShowModal] = useState(false)
 const [showTemplatePage, setShowTemplatePage] = useState(false)
 const [showCanvas, setShowCanvas] = useState(false)
 

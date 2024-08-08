@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useSafeAreaFrame } from "react-native-safe-area-context"
+import {StyleSheet} from "react-native"
 import * as DocumentPicker from 'expo-document-picker';
 
 const useModalHelpers = () => {
@@ -65,6 +65,39 @@ const useModalHelpers = () => {
     const doc = await DocumentPicker.getDocumentAsync()
     setNewDocument(doc)
   }
+
+
+  const styles = StyleSheet.create({
+    popup: {
+      borderRadius: 7,
+      backgroundColor: '#1e1e1e',
+    },
+
+    headerText: {
+      fontFamily: 'Poppins-Medium',
+      color: '#f1f1f1',
+    },
+
+    modalText: {
+      fontFamily: 'Poppins-Regular',
+      color: '#f1f1f1',
+    },
+
+    subtext: {
+      fontFamily: 'Poppins-Italic',
+      color: '#cccccc',
+    },
+
+    redText :{
+      color: '#CF6679', 
+      fontFamily: 'Poppins-SemiBold',
+    },
+
+    line: {
+      borderColor: 'rgba(204,204,204,0.35)'
+    },
+
+  })
   
   
   
@@ -86,6 +119,9 @@ const useModalHelpers = () => {
 
 
         handleSelectDocument,
+
+
+        styles,
       }
   }
   

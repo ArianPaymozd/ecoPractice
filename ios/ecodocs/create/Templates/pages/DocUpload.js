@@ -39,13 +39,15 @@ const DocUpload = ({useTemplateHelpers}) => {
       <Text style={{marginLeft: getResponsiveWidth(44), fontSize: getResponsiveHeight(13), color: "#ededed", fontFamily: 'Poppins'}}>Upload a PDF document to parse onto a template.</Text>
 
       <TouchableOpacity onPress={() => handleSelectDocument()}>
-        <View style={{}}>
-          <DocUpload />
+        <View>
+          <EcoUpload />
           <Text>Upload Document</Text>
         </View>
       </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => handleSelectDocument()}>Upload Document</TouchableOpacity>
+      <TouchableOpacity onPress={() => handleSelectDocument()}>
+        <Text>Upload Document</Text>
+      </TouchableOpacity>
     </View>
   )
 }

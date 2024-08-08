@@ -47,7 +47,7 @@ const Upload = ({useModalHelpers}) => {
           </View>
 
           <TouchableOpacity onPress={() => handleSelectDocument()}>
-            <Text>Upload Document</Text>
+            <Text style={{color: 'white'}}>Upload Document</Text>
           </TouchableOpacity>
 
         </View>

@@ -27,7 +27,7 @@ const Export = ({useModalHelpers}) => {
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: '#1E1E1E',
-        zIndex: 30,
+        zIndex: 99999,
       }}
     >
       <TouchableOpacity
@@ -43,7 +43,7 @@ const Export = ({useModalHelpers}) => {
       >
         Export
       </Text>
-      <Text>Select a teammate${`’`}s response to export.</Text>
+      <Text>Select a teammate{`’`}s response to export.</Text>
     </View>
   )
 }
