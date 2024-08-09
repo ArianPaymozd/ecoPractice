@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
+import { useGlobalState } from "../../../Context";
 import { LinearGradient } from 'expo-linear-gradient';
 
 import EcoLeave from '../../../assets/icons/EcoLeave.svg'
@@ -8,18 +9,25 @@ import EcoTemplate from '../../../assets/icons/EcoTemplate.svg'
 import EcoBlankTemplate from '../../../assets/icons/EcoBlankTemplate.svg'
 import EcoShare from '../../../assets/icons/EcoShare.svg'
 
-const TemplateTypeSelection = ({useTemplateHelpers}) => {
+const TemplateTypeSelection = ({useTemplateHelpers, ContextProvider}) => {
   const {
     deviceWidth,
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
-  } = useUniversalState()
+  } = useUniversalState();
+
+  const {
+    setShowLeaving,
+  } = useGlobalState();
   
   const {
     showDocUpload, setShowDocUpload,
     showTemplateList, setShowTemplateList,
     showBlankTemplate, setShowBlankTemplate,
+
+    
+    handleSelectDocument,
 
 
     styles,
@@ -37,7 +45,7 @@ const TemplateTypeSelection = ({useTemplateHelpers}) => {
         marginTop: getResponsiveHeight(70),
         marginLeft: getResponsiveWidth(16),
       }}>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => setShowLeaving(true)}>
           <EcoLeave />
         </TouchableOpacity>
       </View>
@@ -55,6 +63,7 @@ const TemplateTypeSelection = ({useTemplateHelpers}) => {
       }}>
         <TouchableOpacity
           onPress={() => setShowDocUpload(true)}
+          // onPress={() => handleSelectDocument()}
           style={{
             ...styles.whiteBorder,
             paddingVertical: getResponsiveHeight(21),
@@ -71,7 +80,7 @@ const TemplateTypeSelection = ({useTemplateHelpers}) => {
             fontSize: getResponsiveHeight(15), 
             marginLeft: getResponsiveHeight(20)
           }}>
-            Upload Existing Document
+            Parse Existing Document
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -90,7 +99,7 @@ const TemplateTypeSelection = ({useTemplateHelpers}) => {
           <Text style={{
             ...styles.whiteText,
             fontSize: getResponsiveHeight(15), 
-            marginLeft: getResponsiveHeight(20)
+            marginLeft: getResponsiveHeight(19)
           }}>
             Templates
           </Text>

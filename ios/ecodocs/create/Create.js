@@ -5,10 +5,12 @@ import Canvas from "./Canvas/Canvas"
 import Templates from "./Templates/Templates"
 import { useGlobalState } from "../Context"
 import InitialLoading from "./InitialLoading/InitalLoading"
+import Leaving from "../global/Leaving"
 
 const Create = () => {
   const {
-    showLoading
+    showLoading,
+    showLeaving,
   } = useGlobalState()
   const helpers = useCreateHelpers()
   const {
@@ -31,6 +33,9 @@ const Create = () => {
       }
       {
         showModal && <Modal />
+      }
+      {
+        showLeaving && <Leaving />
       }
     </>
   )

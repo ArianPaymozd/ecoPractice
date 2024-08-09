@@ -6,6 +6,7 @@ import TemplateList from "./pages/TemplateList"
 import BlankTemplate from "./popups/BlankTemplate"
 
 const Templates = ({useCreateHelpers}) => {
+
   const helpers = useTemplateHelpers()
   const {
     showTypeSelection, setShowTypeSelection,
@@ -27,7 +28,7 @@ const Templates = ({useCreateHelpers}) => {
         showTemplateList && <TemplateList useTemplateHelpers={helpers} />
       }
       {
-        showBlankTemplate && <BlankTemplate useTemplateHelpers={helpers} useCreateHelpers/>
+        showBlankTemplate && <BlankTemplate useTemplateHelpers={helpers} useCreateHelpers={useCreateHelpers} />
       }
       
     </>

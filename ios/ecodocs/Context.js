@@ -9,13 +9,14 @@ export function useGlobalState() {
 
 export function ContextProvider({ children }) {
   const [showLoading, setShowLoading] = useState(true);
+  const [showLeaving, setShowLeaving] = useState(false);
 
 
   return (
     <GlobalContext.Provider
       value={{
-        showLoading, setShowLoading
-
+        showLoading, setShowLoading,
+        showLeaving, setShowLeaving,
       }}
     >
       {children}
