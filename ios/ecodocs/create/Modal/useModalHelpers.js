@@ -22,6 +22,7 @@ const useModalHelpers = () => {
   const [versions, setVersions] = useState(null)
   const [isFavorite, setIsFavorite] = useState(false)
   const [newDocument, setNewDocument] = useState(null)
+  const [exportSelection, setExportSelection] = useState(0)
 
   
   
@@ -74,12 +75,12 @@ const useModalHelpers = () => {
     },
 
     headerText: {
-      fontFamily: 'Poppins-Medium',
+      fontFamily: 'Poppins-SemiBold',
       color: '#f1f1f1',
     },
 
     modalText: {
-      fontFamily: 'Poppins-Regular',
+      fontFamily: 'Poppins-Medium',
       color: '#f1f1f1',
     },
 
@@ -97,6 +98,36 @@ const useModalHelpers = () => {
       borderColor: 'rgba(204,204,204,0.35)'
     },
 
+    cancelButton: {
+      borderRadius: 9999,
+      borderWidth: 1.5, 
+      borderColor: '#5d5d5d',
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+  
+    fillButton: {
+      borderRadius: 9999,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: '#CF6679',
+    },
+
+    description: {
+      fontFamily: 'Poppins-Regular',
+      color: '#ededed',
+    },
+  
+    buttonText: {
+      fontFamily: 'Poppins-Bold',
+      color: '#f1f1f1',
+    },
+
+    question: {
+      fontFamily: 'Poppins-Medium',
+      color: '#ededed',
+    }
+
   })
   
   
@@ -113,6 +144,7 @@ const useModalHelpers = () => {
         shared, setShared,
         versions, setVersions,
         isFavorite, setIsFavorite,
+        exportSelection, setExportSelection,
         
 
         sharedWith,

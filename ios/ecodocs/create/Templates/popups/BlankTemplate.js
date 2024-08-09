@@ -40,6 +40,7 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
       <View
         style={{
           backgroundColor: '#1e1e1e',
+          width: deviceWidth - 32,
           paddingHorizontal: getResponsiveWidth(16),
           paddingVertical: getResponsiveHeight(24),
           borderRadius: 7
@@ -56,7 +57,7 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
           <Text style={{
             ...styles.subText,
             fontSize: getResponsiveHeight(13),
-            marginBottom: getResponsiveHeight(40),
+            marginBottom: getResponsiveHeight(52),
           }}>
             Enter a name for your new document below:
           </Text>
@@ -107,7 +108,6 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
 
             <TouchableOpacity 
               disabled ={newDocName.length === 0} 
-              numberOfLines={1}
               onPress={ () => {setShowCanvas(true); setshowTemplatePage(false)}}
               style={{
                 ...styles.fillButton,

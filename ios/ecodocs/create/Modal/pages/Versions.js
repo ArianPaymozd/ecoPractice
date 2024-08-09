@@ -13,6 +13,9 @@ const Versions = ({useModalHelpers}) => {
 
   const {
     setShowVersionControl,
+
+
+    styles,
   } = useModalHelpers
 
   return (
@@ -23,36 +26,41 @@ const Versions = ({useModalHelpers}) => {
         position: 'absolute',
         top: 0,
         left: 0,
-        justifyContent: 'center',
-        alignItems: 'center',
+        // justifyContent: 'center',
+        // alignItems: 'center',
         backgroundColor: '#1E1E1E',
-        zIndex: 30,
+        paddingHorizontal: getResponsiveWidth(16),
+        zIndex: 99999,
       }}
     >
-      {/* <TouchableOpacity
-        onPress={() => setShowConfirmTemplate(false)}
-      >
+      <View style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginTop: getResponsiveHeight(76),
+      }}>
+        <TouchableOpacity onPress={() => setShowVersionControl(false)}>
+          <EcoBackArrow />
+        </TouchableOpacity>
         <Text
           style={{
-            color: 'white',
-            fontSize: getResponsiveWidth(30),
+            ...styles.headerText,
+            fontSize: getResponsiveHeight(20),
+            marginLeft: getResponsiveWidth(20),
           }}
         >
-          BACK
+          Version Control
         </Text>
-      </TouchableOpacity> */}
-      <TouchableOpacity onPress={() => setShowVersionControl(false)}>
-        <EcoBackArrow />
-      </TouchableOpacity>
-      <Text
-        style={{
-          color: 'white',
-          fontSize: getResponsiveWidth(50),
-        }}
-      >
-        Version Control
+      </View>
+
+      <Text style={{
+        ...styles.description,
+        fontSize: getResponsiveHeight(13),
+        marginLeft: getResponsiveWidth(28),
+        marginTop: getResponsiveHeight(8),
+      }}>
+        Last Updated: {}
       </Text>
-      <Text>Last Updated: {}</Text>
+
     </View>
   )
 }

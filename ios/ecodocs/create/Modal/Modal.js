@@ -21,11 +21,15 @@ import EcoTag from '../../assets/icons/EcoTag.svg'
 import EcoEdit from '../../assets/icons/EcoEdit.svg'
 import EcoArchive from '../../assets/icons/EcoArchive.svg'
 
-const Modal = () => {
+const Modal = ({useCreateHelpers}) => {
   const {
     getResponsiveWidth,
     getResponsiveHeight,
   } = useUniversalState()
+
+  const {
+    setShowModal,
+  } = useCreateHelpers
 
   const helpers = useModalHelpers()
 
@@ -40,6 +44,8 @@ const Modal = () => {
     showArchive, setShowArchive,
     isFavorite, setIsFavorite,
 
+    handleSelectDocument,
+
     styles,
   } = helpers
 
@@ -48,11 +54,11 @@ const Modal = () => {
       <SlideUp>
         <View 
           style={{
-            marginHorizontal: getResponsiveHeight(16),
+            paddingHorizontal: getResponsiveWidth(16),
           }}>
           <Text style={{
             fontSize: getResponsiveHeight(16), 
-            ...styles.headerText, 
+            ...styles.modalText, 
             marginTop: getResponsiveHeight(28)}}>
               Document Name
           </Text>
@@ -84,7 +90,7 @@ const Modal = () => {
           </TouchableOpacity>
           
           <TouchableOpacity 
-            onPress={() => setShowUpload(true)}
+            onPress={() => handleSelectDocument()}
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(28)}}>
             <EcoUpload 
               width={getResponsiveWidth(18)} 
@@ -189,7 +195,7 @@ const Modal = () => {
           </TouchableOpacity>
 
           <TouchableOpacity 
-            onPress={() => setShowArchive(true)}
+            onPress={() => {setShowArchive(true); setShowModal(false)}}
             style={{flexDirection: 'row', 
             marginTop: getResponsiveHeight(28), 
             marginBottom: getResponsiveHeight(56)}}>

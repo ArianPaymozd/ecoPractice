@@ -80,7 +80,7 @@ const DocUpload = ({useTemplateHelpers}) => {
           <View>
             <Text style={{
               ...styles.buttonText,
-              fontSize: getResponsiveHeight(14),
+              fontSize: getResponsiveHeight(15),
             }}>
               Redo
             </Text>
@@ -97,7 +97,7 @@ const DocUpload = ({useTemplateHelpers}) => {
         }}>
           <Text style={{
             ...styles.buttonText,
-            fontSize: getResponsiveHeight(14),
+            fontSize: getResponsiveHeight(15),
           }}>
             Upload
           </Text>

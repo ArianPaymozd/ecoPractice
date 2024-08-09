@@ -1,7 +1,7 @@
-import { Text, TouchableOpacity, View} from "react-native"
+import { Text, TouchableOpacity, View, StyleSheet} from "react-native"
 import { useUniversalState } from "../../../../Context"
 
-const Archive = ({useModalHelpers}) => {
+const Archive = ({useModalHelpers, useCreateHelpers}) => {
   const {
     deviceWidth,
     deviceHeight,
@@ -11,6 +11,9 @@ const Archive = ({useModalHelpers}) => {
 
   const {
     setShowArchive,
+
+
+    styles,
   } = useModalHelpers
 
   return (
@@ -25,37 +28,78 @@ const Archive = ({useModalHelpers}) => {
         alignItems: 'center',
         backgroundColor: 'rgba(0,0,0,0.83)',
         paddingHorizontal: getResponsiveWidth(16),
-        zIndex: 99999
+        zIndex: 35
       }}
     >
       <View
         style={{
           backgroundColor: '#1e1e1e',
+          borderRadius: 7, 
+          width: deviceWidth - 32,
           paddingHorizontal: getResponsiveWidth(16),
           paddingVertical: getResponsiveHeight(24),
         }}>
         
-        <Text>Archive Document</Text>
-        <Text>Are you sure you want to archive PLACEHOLDER? This action will move your document into EcoSphere${`’`}s archive. 
-          You can access the archive on the main Projects page by selecting the trash icon on the top right. 
-          Documents will be permanently deleted within 30 days of being archived.</Text>
+        <Text style={{
+          ...styles.headerText,
+          marginBottom: getResponsiveHeight(16),
+          fontSize: getResponsiveHeight(16),
+        }}>
+          Archive Document
+        </Text>
 
-        <View>
-          <TouchableOpacity onPress={() => setShowArchive(false)}>
-            <Text>
+        <Text style={{
+          ...styles.description,
+          fontSize: getResponsiveHeight(13),
+          marginBottom: getResponsiveHeight(52),
+        }}>
+          Are you sure you want to archive [PLACEHOLDER]? This action will move your document into EcoSphere{`’`}s archive. 
+          You can access the archive on the main Projects page by selecting the trash icon on the top right. 
+          {'\n\n'}
+          Documents will be permanently deleted after 30 days of being archived.
+        </Text>
+
+        <View style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+        }}>
+          <TouchableOpacity 
+            onPress={() => setShowArchive(false)}
+            style={{
+              ...styles.cancelButton, 
+              width: getResponsiveWidth((deviceWidth/2) - 48),
+              paddingVertical: getResponsiveHeight(10),
+            }}
+          >
+            <Text style={{
+              ...styles.buttonText,
+              fontSize: getResponsiveHeight(13),
+            }}>
               Cancel
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity>
-            <Text>
+
+          <TouchableOpacity 
+          onPress={() =>{}}
+          style={{
+            ...styles.fillButton,
+            width: getResponsiveWidth((deviceWidth/2) - 48),
+            paddingVertical: getResponsiveHeight(10),
+          }}>
+            <Text style={{
+              ...styles.buttonText,
+              fontSize: getResponsiveHeight(13),
+            }}>
               Archive
             </Text>
           </TouchableOpacity>
+
         </View>
 
       </View>
     </View>
   )
 }
+
 
 export default Archive

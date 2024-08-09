@@ -32,6 +32,7 @@ const Leaving = () => {
   <View
     style={{
       backgroundColor: '#1e1e1e',
+      width: deviceWidth - 32,
       paddingHorizontal: getResponsiveWidth(16),
       paddingVertical: getResponsiveHeight(24),
       borderRadius: 7, 

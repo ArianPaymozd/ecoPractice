@@ -1,5 +1,6 @@
-import { Text, TouchableOpacity, View } from "react-native"
+import { Text, Touchable, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
+import { LinearGradient } from 'expo-linear-gradient';
 
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
 
@@ -12,7 +13,11 @@ const Export = ({useModalHelpers}) => {
   } = useUniversalState()
 
   const {
-    setShowExport
+    setShowExport,
+    exportSelection, setExportSelection,
+
+
+    styles,
   } = useModalHelpers
 
 
@@ -24,26 +29,72 @@ const Export = ({useModalHelpers}) => {
         position: 'absolute',
         top: 0,
         left: 0,
-        justifyContent: 'center',
-        alignItems: 'center',
+        // justifyContent: 'center',
+        // alignItems: 'center',
         backgroundColor: '#1E1E1E',
-        zIndex: 99999,
+        paddingHorizontal: getResponsiveWidth(16),
+        zIndex: 30,
       }}
     >
-      <TouchableOpacity
-        onPress={() => setShowExport(false)}
-      >
-        <EcoBackArrow />
-      </TouchableOpacity>
-      <Text
+      <View style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginTop: getResponsiveHeight(76),
+      }}>
+        <TouchableOpacity
+          onPress={() => setShowExport(false)}
+        >
+          <EcoBackArrow />
+        </TouchableOpacity>
+
+        <Text
+          style={{
+            ...styles.headerText,
+            fontSize: getResponsiveHeight(20),
+            marginLeft: getResponsiveWidth(20),
+          }}
+        >
+          Export
+        </Text>
+      </View>
+
+      <Text style={{
+        ...styles.description,
+        fontSize: getResponsiveHeight(13),
+        marginLeft: getResponsiveWidth(28),
+        marginTop: getResponsiveHeight(4),
+      }}>
+        Select a teammate{`’`}s response to export.
+      </Text>
+
+      <LinearGradient
+        start={[0, 0]}
+        end={[0, 1]}
+        colors={['transparent', '#222222']}
         style={{
-          color: 'white',
-          fontSize: getResponsiveWidth(50),
+          paddingTop: getResponsiveHeight(20),
+          paddingBottom: getResponsiveHeight(40),
         }}
       >
-        Export
-      </Text>
-      <Text>Select a teammate{`’`}s response to export.</Text>
+        <TouchableOpacity 
+          disabled = {exportSelection <= 0}
+          style={{
+            ...styles.fillButton,
+            backgroundColor: exportSelection <= 0 ? '#3f3f3f' : '#76B1CC',
+            width: getResponsiveWidth(deviceWidth - 32),
+            paddingVertical: getResponsiveHeight(13),
+          }}>
+          <Text style={{
+            ...styles.headerText, 
+            color: exportSelection <= 0 ? '#727272' : '#f1f1f1',
+            fontSize: getResponsiveHeight(14),
+            fontFamily: 'Poppins-Bold',
+          }}>
+            Export
+          </Text>
+        </TouchableOpacity>
+      </LinearGradient>
+
     </View>
   )
 }

@@ -59,6 +59,7 @@ const useTemplateHelpers = () => {
     const handleSelectDocument = async() => {
       const doc = await DocumentPicker.getDocumentAsync()
       setNewDocInfo(doc)
+      setShowDocUpload(true)
     }
 
 
