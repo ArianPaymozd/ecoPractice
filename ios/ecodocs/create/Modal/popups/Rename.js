@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View, TextInput } from "react-native"
 import { useUniversalState } from "../../../../Context"
+import { useGlobalState } from "../../../Context"
 
 const Rename = ({useModalHelpers}) => {
   const {
@@ -10,7 +11,12 @@ const Rename = ({useModalHelpers}) => {
   } = useUniversalState()
 
   const {
+    docInfo, setDocInfo
+  } = useGlobalState()
+
+  const {
     setShowRename,
+    renamedDoc, setRenamedDoc,
 
 
     styles,
@@ -57,8 +63,10 @@ const Rename = ({useModalHelpers}) => {
           </Text>
           
           <TextInput 
-            placeholder="Current Document Name"
+            placeholder={docInfo.formName}
             placeholderTextColor= '#cccccc'
+            value = {renamedDoc}
+            onChangeText={setRenamedDoc}
             style={{
               borderBottomColor: '#717171',
               borderBottomWidth: 1.5,

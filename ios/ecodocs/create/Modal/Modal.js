@@ -21,15 +21,11 @@ import EcoTag from '../../assets/icons/EcoTag.svg'
 import EcoEdit from '../../assets/icons/EcoEdit.svg'
 import EcoArchive from '../../assets/icons/EcoArchive.svg'
 
-const Modal = ({useCreateHelpers}) => {
+const Modal = () => {
   const {
     getResponsiveWidth,
     getResponsiveHeight,
   } = useUniversalState()
-
-  const {
-    setShowModal,
-  } = useCreateHelpers
 
   const helpers = useModalHelpers()
 
@@ -51,7 +47,7 @@ const Modal = ({useCreateHelpers}) => {
 
   return (
     <>
-      <SlideUp>
+      <SlideUp zIndex={20}>
         <View 
           style={{
             paddingHorizontal: getResponsiveWidth(16),
@@ -195,7 +191,7 @@ const Modal = ({useCreateHelpers}) => {
           </TouchableOpacity>
 
           <TouchableOpacity 
-            onPress={() => {setShowArchive(true); setShowModal(false)}}
+            onPress={() => setShowArchive(true)}
             style={{flexDirection: 'row', 
             marginTop: getResponsiveHeight(28), 
             marginBottom: getResponsiveHeight(56)}}>

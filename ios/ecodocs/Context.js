@@ -10,6 +10,7 @@ export function useGlobalState() {
 export function ContextProvider({ children }) {
   const [showLoading, setShowLoading] = useState(true);
   const [showLeaving, setShowLeaving] = useState(false);
+  const [docInfo, setDocInfo] =  useState({});
 
 
   return (
@@ -17,6 +18,7 @@ export function ContextProvider({ children }) {
       value={{
         showLoading, setShowLoading,
         showLeaving, setShowLeaving,
+        docInfo, setDocInfo
       }}
     >
       {children}

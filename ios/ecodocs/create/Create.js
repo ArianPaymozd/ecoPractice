@@ -32,7 +32,7 @@ const Create = () => {
         showCanvas && <Canvas />
       }
       {
-        showModal && <Modal useCreateHelpers={helpers}/>
+        showModal && <Modal />
       }
       {
         showLeaving && <Leaving />

@@ -30,7 +30,7 @@ const Versions = ({useModalHelpers}) => {
         // alignItems: 'center',
         backgroundColor: '#1E1E1E',
         paddingHorizontal: getResponsiveWidth(16),
-        zIndex: 99999,
+        zIndex: 30,
       }}
     >
       <View style={{

@@ -23,6 +23,7 @@ const useModalHelpers = () => {
   const [isFavorite, setIsFavorite] = useState(false)
   const [newDocument, setNewDocument] = useState(null)
   const [exportSelection, setExportSelection] = useState(0)
+  const [renamedDoc, setRenamedDoc] = useState('')
 
   
   
@@ -65,6 +66,10 @@ const useModalHelpers = () => {
   const handleSelectDocument = async() => {
     const doc = await DocumentPicker.getDocumentAsync()
     setNewDocument(doc)
+  }
+
+  const handleDelete = () => {
+    
   }
 
 
@@ -145,6 +150,7 @@ const useModalHelpers = () => {
         versions, setVersions,
         isFavorite, setIsFavorite,
         exportSelection, setExportSelection,
+        renamedDoc, setRenamedDoc,
         
 
         sharedWith,
