@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { StyleSheet } from "react-native";
 import * as DocumentPicker from 'expo-document-picker';
 
 const useTemplateHelpers = () => {
@@ -58,7 +59,52 @@ const useTemplateHelpers = () => {
     const handleSelectDocument = async() => {
       const doc = await DocumentPicker.getDocumentAsync()
       setNewDocInfo(doc)
+      setShowDocUpload(true)
     }
+
+
+    const styles = StyleSheet.create({
+      whiteBorder: {
+        borderColor: '#cccccc', 
+        borderRadius: 9, 
+        borderWidth: 1.25
+      },
+
+      headerText: {
+        fontFamily: 'Poppins-SemiBold',
+        color: '#f1f1f1',
+      },
+
+      subText: {
+        fontFamily: 'Poppins-Regular',
+        color: '#cccccc',
+      },
+
+      whiteText: {
+        fontFamily: 'Poppins-Medium',
+        color: '#cccccc',
+      },
+
+      cancelButton: {
+        borderRadius: 9999,
+        borderWidth: 1.5, 
+        borderColor: '#707070',
+        justifyContent: 'center',
+        alignItems: 'center',
+      },
+
+      fillButton: {
+        borderRadius: 9999,
+        justifyContent: 'center',
+        alignItems: 'center',
+      },
+
+      buttonText: {
+        fontFamily: 'Poppins-Bold',
+        color: '#f1f1f1',
+      },
+
+    })
   
   
   
@@ -72,7 +118,10 @@ const useTemplateHelpers = () => {
 
 
 
-        handleSelectDocument
+        handleSelectDocument,
+
+
+        styles,
       }
   }
   

@@ -12,11 +12,14 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
   const {
     setShowBlankTemplate,
     newDocName, setNewDocName, 
+    
+
+    styles,
   } = useTemplateHelpers
 
   const {
     setShowCanvas, 
-    setshowTemplatePage
+    setShowTemplatePage
   } = useCreateHelpers
   
 
@@ -37,25 +40,89 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
       <View
         style={{
           backgroundColor: '#1e1e1e',
+          width: deviceWidth - 32,
           paddingHorizontal: getResponsiveWidth(16),
           paddingVertical: getResponsiveHeight(24),
+          borderRadius: 7
         }}>
 
-          <Text>New Document</Text>
-          <Text>Enter a name for your new document below:</Text>
-          <Text>Document Name</Text>
+          <Text style={{
+            ...styles.headerText,
+            fontSize: getResponsiveHeight(16),
+            marginBottom: getResponsiveHeight(16),
+          }}>
+            New Document
+          </Text>
+
+          <Text style={{
+            ...styles.subText,
+            fontSize: getResponsiveHeight(13),
+            marginBottom: getResponsiveHeight(52),
+          }}>
+            Enter a name for your new document below:
+          </Text>
+
+          <Text style={{
+            ...styles.whiteText,
+            fontSize: getResponsiveHeight(12.5),
+            marginBottom: getResponsiveHeight(16),
+            color: '#ededed',
+          }}>Document Name</Text>
           <TextInput 
             placeholder="Enter document name"
+            placeholderTextColor= '#cccccc'
             value = {newDocName}
             onChangeText={setNewDocName}
+            style={{
+              borderBottomColor: '#717171',
+              borderBottomWidth: 1.5,
+              paddingBottom: getResponsiveHeight(8),
+              ...styles.subText,
+              fontSize: getResponsiveHeight(14),
+              color: '#f1f1f1',
+            }}
           />
 
-          <View>
-            <TouchableOpacity onPress={() => setShowBlankTemplate(false)}>
-              <Text>Cancel</Text>
+          <View style={{
+            flexDirection: 'row',
+            marginTop: getResponsiveHeight(52),
+            justifyContent: 'space-between',
+          }}>
+            <TouchableOpacity 
+              onPress={() => setShowBlankTemplate(false)}
+              style={{
+                ...styles.cancelButton,
+                width: getResponsiveWidth((deviceWidth/2) - 48),
+                paddingVertical: getResponsiveHeight(10),
+              }}>
+
+              <Text style={{
+                ...styles.headerText, 
+                fontSize: getResponsiveHeight(13),
+                fontFamily: 'Poppins-Bold',
+              }}>
+                Cancel
+              </Text>
+
             </TouchableOpacity>
-            <TouchableOpacity disable ={newDocName.length === 0} onPress={ () => {setShowCanvas(true); setshowTemplatePage(false)}}>
-            <Text>Create</Text>
+
+            <TouchableOpacity 
+              disabled ={newDocName.length === 0} 
+              onPress={ () => {setShowCanvas(true); setshowTemplatePage(false)}}
+              style={{
+                ...styles.fillButton,
+                backgroundColor: newDocName.length === 0 ? '#3f3f3f' : '#76B1CC',
+                width: getResponsiveWidth((deviceWidth/2) - 48),
+                paddingVertical: getResponsiveHeight(10),
+              }}>
+            <Text style={{
+              ...styles.headerText, 
+              color: newDocName.length === 0 ? '#727272' : '#f1f1f1',
+              fontSize: getResponsiveHeight(13),
+              fontFamily: 'Poppins-Bold',
+            }}>
+              Create
+            </Text>
             </TouchableOpacity>
           </View>
 

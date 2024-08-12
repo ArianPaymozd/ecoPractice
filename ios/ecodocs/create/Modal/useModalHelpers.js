@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useSafeAreaFrame } from "react-native-safe-area-context"
+import {StyleSheet} from "react-native"
 import * as DocumentPicker from 'expo-document-picker';
 
 const useModalHelpers = () => {
@@ -22,6 +22,8 @@ const useModalHelpers = () => {
   const [versions, setVersions] = useState(null)
   const [isFavorite, setIsFavorite] = useState(false)
   const [newDocument, setNewDocument] = useState(null)
+  const [exportSelection, setExportSelection] = useState(0)
+  const [renamedDoc, setRenamedDoc] = useState('')
 
   
   
@@ -65,6 +67,73 @@ const useModalHelpers = () => {
     const doc = await DocumentPicker.getDocumentAsync()
     setNewDocument(doc)
   }
+
+  const handleDelete = () => {
+    
+  }
+
+
+  const styles = StyleSheet.create({
+    popup: {
+      borderRadius: 7,
+      backgroundColor: '#1e1e1e',
+    },
+
+    headerText: {
+      fontFamily: 'Poppins-SemiBold',
+      color: '#f1f1f1',
+    },
+
+    modalText: {
+      fontFamily: 'Poppins-Medium',
+      color: '#f1f1f1',
+    },
+
+    subtext: {
+      fontFamily: 'Poppins-Italic',
+      color: '#cccccc',
+    },
+
+    redText :{
+      color: '#CF6679', 
+      fontFamily: 'Poppins-SemiBold',
+    },
+
+    line: {
+      borderColor: 'rgba(204,204,204,0.35)'
+    },
+
+    cancelButton: {
+      borderRadius: 9999,
+      borderWidth: 1.5, 
+      borderColor: '#5d5d5d',
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+  
+    fillButton: {
+      borderRadius: 9999,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: '#CF6679',
+    },
+
+    description: {
+      fontFamily: 'Poppins-Regular',
+      color: '#ededed',
+    },
+  
+    buttonText: {
+      fontFamily: 'Poppins-Bold',
+      color: '#f1f1f1',
+    },
+
+    question: {
+      fontFamily: 'Poppins-Medium',
+      color: '#ededed',
+    }
+
+  })
   
   
   
@@ -80,12 +149,17 @@ const useModalHelpers = () => {
         shared, setShared,
         versions, setVersions,
         isFavorite, setIsFavorite,
+        exportSelection, setExportSelection,
+        renamedDoc, setRenamedDoc,
         
 
         sharedWith,
 
 
         handleSelectDocument,
+
+
+        styles,
       }
   }
   

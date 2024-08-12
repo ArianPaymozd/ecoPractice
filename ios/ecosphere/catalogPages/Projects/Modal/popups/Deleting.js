@@ -125,7 +125,7 @@ const Deleting = ({useModalHelpers}) => {
             </Text>
             ? This action will move your project, assets, and related requests into EcoSphere’s archive. You can access the archive on the main Projects page by selecting the trash icon on the top right.
 
-            Projects will be permanently deleted within 30 days of being archived.
+            Projects will be permanently deleted after 30 days of being archived.
             {/* {projects.filter((proj) => proj.projectID === modalProjectID)[0].projectName} */}
           </Text>
           <Text
@@ -136,7 +136,7 @@ const Deleting = ({useModalHelpers}) => {
               marginTop: getResponsiveHeight(16),
             }}
           >
-            Projects will be permanently deleted within 30 days of being archived.
+            Projects will be permanently deleted after 30 days of being archived.
           </Text>
           <View
             style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}

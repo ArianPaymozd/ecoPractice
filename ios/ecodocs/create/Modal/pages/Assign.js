@@ -2,6 +2,7 @@ import { Text, Touchable, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
 
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
+import EcoEdit from '../../../assets/icons/EcoEdit.svg';
 
 const Assign = ({useModalHelpers}) => {
   const {
@@ -13,6 +14,9 @@ const Assign = ({useModalHelpers}) => {
   
   const {
     setShowAssignDocument,
+
+
+    styles,
   } = useModalHelpers
 
   return (
@@ -23,23 +27,52 @@ const Assign = ({useModalHelpers}) => {
         position: 'absolute',
         top: 0,
         left: 0,
-        justifyContent: 'center',
-        alignItems: 'center',
+        // justifyContent: 'center',
+        // alignItems: 'center',
         backgroundColor: '#1E1E1E',
+        paddingHorizontal: getResponsiveWidth(16),
         zIndex: 30,
       }}
     >
-      <View style={{flexDirection: 'row'}}>
+      <View style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginTop: getResponsiveHeight(76),
+      }}>
         <TouchableOpacity onPress={() => setShowAssignDocument(false)}>
           <EcoBackArrow />
         </TouchableOpacity>
-        <Text style={{color: 'white'}}>
+
+        <Text style={{
+          ...styles.headerText,
+          fontSize: getResponsiveHeight(16),
+          marginLeft: getResponsiveWidth(20),
+        }}>
           Assign Document/Assignment Status
         </Text>
+
       </View>
 
-      <TouchableOpacity style={{flexDirection: 'row'}}>
-        <Text>Edit Due Date</Text>
+      <TouchableOpacity 
+        style={{
+          flexDirection: 'row', 
+          marginLeft: getResponsiveWidth(28),
+          marginTop: getResponsiveHeight(12),
+        }}>
+
+        <Text style={{
+          ...styles.subtext,
+          marginRight: getResponsiveWidth(8),
+          fontSize: getResponsiveHeight(13),
+        }}>
+          Edit Due Date
+        </Text>
+        
+        <EcoEdit 
+          width={getResponsiveWidth(12)} 
+          height={getResponsiveHeight(12)}
+          stroke='#cccccc'/>
+
       </TouchableOpacity>
     </View>
   )
