@@ -55,34 +55,6 @@ const Canvas = () => {
         justifyContent: 'center',
       }}
     >
-      <View
-        style={{
-          height: getResponsiveHeight(100),
-          width: "100%",
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        {elementSelection.map((element, index) => {
-          return (
-            <TouchableOpacity
-              key={index}
-              onPress={() => handleSelectElement(element)}
-              style={{
-                height: getResponsiveHeight(10),
-                width: getResponsiveWidth(20),
-                backgroundColor: "white",
-                borderRadius: 5,
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <Text>{element.type}</Text>
-            </TouchableOpacity>
-          )
-        })}
-      </View>
       <GestureDetector gesture={drag}>
         <View
           style={{
