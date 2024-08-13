@@ -5,6 +5,8 @@ import {
   TextInput, 
   Pressable,
   ScrollView,
+  KeyboardAvoidingView,
+  Platform,
 } from "react-native"
 import { useUniversalState } from "../../../../Context"
 // import { ScrollView } from 'react-native-gesture-handler';
@@ -27,11 +29,13 @@ const Tags = ({useModalHelpers}) => {
     setShowTags,
     setShowClearPopup,
     newTagName, setNewTagName,
-    showTagList,
+    tagList,
 
 
     handleRemoveTag,
     handleAddTag,
+    scrollViewRef,
+    addTagAndScroll,
 
 
     styles,
@@ -107,7 +111,8 @@ const Tags = ({useModalHelpers}) => {
             placeholderTextColor='#7c7c7c'
             value={newTagName}
             onChangeText={setNewTagName}
-            onSubmitEditing={() => handleAddTag(newTagName)}
+            onSubmitEditing={() => addTagAndScroll(handleAddTag, newTagName)}
+            blurOnSubmit={false}
             style={{
               fontFamily: 'Lato-Regular',
               fontSize: getResponsiveWidth(14),
@@ -124,50 +129,90 @@ const Tags = ({useModalHelpers}) => {
 
         </View>
 
-        <ScrollView
-          style={{
-            height:
-              showTagList.length > 8 ?
-                (getResponsiveHeight(61)) * 8
-              : (getResponsiveHeight(61)) * showTagList.length,
-          }}
-        >
-          {showTagList.length > 0 ? 
-            showTagList.map((item, idx) => {
-              return (
-                <View 
-                  key={idx}
-                  style={{
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    paddingVertical: getResponsiveHeight(20),
-                    borderBottomColor: 'rgba(204,204,204,0.25)',
-                    borderBottomWidth: 1,
-                  }}>
+        {tagList.length >= 5 ?
+          <ScrollView
+            ref={scrollViewRef}
+            style={{
+              height: (getResponsiveHeight(61) * 5) - getResponsiveHeight(22),
+            }}>
+              <Pressable>
+                {
+                  tagList.map((item, idx) => {
+                    return (
+                      <View 
+                        key={idx}
+                        style={{
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          paddingVertical: getResponsiveHeight(20),
+                          borderBottomColor: 'rgba(204,204,204,0.25)',
+                          borderBottomWidth: 1,
+                        }}>
 
-                  <Text 
+                        <Text 
+                          style={{
+                            ...styles.headerText,
+                            fontSize: getResponsiveWidth(14),
+                            maxWidth: getResponsiveWidth(deviceWidth - 68),
+                          }}
+                          numberOfLines={1}
+                        >
+                          {item}
+                        </Text>
+
+                        <Pressable onPress={() => handleRemoveTag(item)}>
+                          <EcoDeleteTick />
+                        </Pressable>
+
+                      </View>
+                    )
+                  })
+                }
+                </Pressable>
+          </ScrollView>
+          :
+          <View style={{
+            height: getResponsiveHeight(61) * tagList.length,
+          }}>
+            {
+              tagList.map((item, idx) => {
+                return (
+                  <View 
+                    key={idx}
                     style={{
-                      ...styles.headerText,
-                      fontSize: getResponsiveWidth(14),
-                      maxWidth: getResponsiveWidth(deviceWidth - 68),
-                    }}
-                    numberOfLines={1}
-                  >
-                    {item}
-                  </Text>
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      paddingVertical: getResponsiveHeight(20),
+                      borderBottomColor: 'rgba(204,204,204,0.25)',
+                      borderBottomWidth: 1,
+                    }}>
 
-                  <Pressable onPress={() => handleRemoveTag(item)}>
-                    <EcoDeleteTick />
-                  </Pressable>
+                    <Text 
+                      style={{
+                        ...styles.headerText,
+                        fontSize: getResponsiveWidth(14),
+                        maxWidth: getResponsiveWidth(deviceWidth - 68),
+                      }}
+                      numberOfLines={1}
+                    >
+                      {item}
+                    </Text>
 
-                </View>)
-            })
+                    <Pressable onPress={() => handleRemoveTag(item)}>
+                      <EcoDeleteTick />
+                    </Pressable>
 
-          : null}
-        </ScrollView>
+                  </View>
+                )
+              })
+            }
+          </View>
+        }
+        
 
-        {showTagList.length === 0 ? 
+        {tagList.length === 0 ? 
           <View style={{marginBottom: getResponsiveHeight(56)}}></View>
         : <View style={{marginBottom: getResponsiveHeight(76)}}></View>}
 

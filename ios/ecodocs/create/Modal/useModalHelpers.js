@@ -1,11 +1,15 @@
-import { useState } from "react"
+import { useState, useRef } from "react"
 import {StyleSheet} from "react-native"
+import { useUniversalState } from '../../../Context';
 import * as DocumentPicker from 'expo-document-picker';
 
 const useModalHelpers = () => {
 
   // CONTEXT VALUES
-  
+  const {
+    setPopupMsgState,
+    setClearPopupState,
+  } = useUniversalState();
   
   
   
@@ -25,7 +29,7 @@ const useModalHelpers = () => {
   const [exportSelection, setExportSelection] = useState(0)
   const [renamedDoc, setRenamedDoc] = useState('')
   const [showClearPopup, setShowClearPopup] = useState(false)
-  const [showTagList, setShowTagList] = useState([])
+  const [tagList, setTagList] = useState([])
   const [newTagName, setNewTagName] = useState('')
 
   
@@ -72,18 +76,32 @@ const useModalHelpers = () => {
   }
 
   const handleRemoveTag = (tag) => {
-    let newTagList = showTagList
+    let newTagList = tagList
     newTagList = newTagList.filter((item) => item !== tag)
-    setShowTagList(newTagList) 
+    setTagList(newTagList) 
    }
 
   const handleAddTag = (newTagName) => {
-    if (newTagName.length > 0) {
-      setShowTagList([...showTagList, newTagName])
+    if (tagList.includes(newTagName)) {
+      setPopupMsgState({ message: `Tag already exists.`, success: false });
+      setClearPopupState(true);
+  } else if (newTagName.length <= 0) {
+      setPopupMsgState({ message: `Please enter a tag.`, success: false });
+      setClearPopupState(true);
+  } else {
+      setTagList([...tagList, newTagName])
       setNewTagName('')
   }
-    
-  }
+}
+
+  const scrollViewRef = useRef(null);
+
+  const addTagAndScroll = (handleAddTag, newTagName) => {
+    handleAddTag(newTagName);
+    setTimeout(() => {
+      scrollViewRef.current?.scrollToEnd({ animated: true });
+    }, 100); // Adding a slight delay to ensure the scroll happens after the state update
+  };
 
 
   const styles = StyleSheet.create({
@@ -173,7 +191,7 @@ const useModalHelpers = () => {
         renamedDoc, setRenamedDoc,
         showClearPopup, setShowClearPopup,
         newTagName, setNewTagName,
-        showTagList, setShowTagList,
+        tagList, setTagList,
         
 
         sharedWith,
@@ -182,6 +200,9 @@ const useModalHelpers = () => {
         handleSelectDocument,
         handleRemoveTag,
         handleAddTag,
+        scrollViewRef,
+        addTagAndScroll,
+
 
 
         styles,

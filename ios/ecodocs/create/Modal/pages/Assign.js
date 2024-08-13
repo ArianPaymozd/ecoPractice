@@ -58,6 +58,7 @@ const Assign = ({useModalHelpers}) => {
           flexDirection: 'row', 
           marginLeft: getResponsiveWidth(28),
           marginTop: getResponsiveHeight(12),
+          alignItems: 'center',
         }}>
 
         <Text style={{

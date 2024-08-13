@@ -40,6 +40,7 @@ const Export = ({useModalHelpers}) => {
         flexDirection: 'row',
         alignItems: 'center',
         marginTop: getResponsiveHeight(76),
+        
       }}>
         <TouchableOpacity
           onPress={() => setShowExport(false)}
@@ -67,33 +68,41 @@ const Export = ({useModalHelpers}) => {
         Select a teammate{`’`}s response to export.
       </Text>
 
-      <LinearGradient
-        start={[0, 0]}
-        end={[0, 1]}
-        colors={['transparent', '#222222']}
+      
+
+      <View 
         style={{
-          paddingTop: getResponsiveHeight(20),
-          paddingBottom: getResponsiveHeight(40),
-        }}
-      >
-        <TouchableOpacity 
-          disabled = {exportSelection <= 0}
+          flex: 1, 
+          justifyContent: 'flex-end'
+      }}>
+        <LinearGradient
+          start={[0, 0]}
+          end={[0, 1]}
+          colors={['transparent', '#222222']}
           style={{
-            ...styles.fillButton,
-            backgroundColor: exportSelection <= 0 ? '#3f3f3f' : '#76B1CC',
-            width: getResponsiveWidth(deviceWidth - 32),
-            paddingVertical: getResponsiveHeight(13),
-          }}>
-          <Text style={{
-            ...styles.headerText, 
-            color: exportSelection <= 0 ? '#727272' : '#f1f1f1',
-            fontSize: getResponsiveHeight(14),
-            fontFamily: 'Poppins-Bold',
-          }}>
-            Export
-          </Text>
-        </TouchableOpacity>
-      </LinearGradient>
+            paddingTop: getResponsiveHeight(20),
+            paddingBottom: getResponsiveHeight(44),
+          }}
+        >
+          <TouchableOpacity 
+            disabled = {exportSelection <= 0}
+            style={{
+              ...styles.fillButton,
+              backgroundColor: exportSelection <= 0 ? '#3f3f3f' : '#76B1CC',
+              width: getResponsiveWidth(deviceWidth - 32),
+              paddingVertical: getResponsiveHeight(13),
+            }}>
+            <Text style={{
+              ...styles.headerText, 
+              color: exportSelection <= 0 ? '#727272' : '#f1f1f1',
+              fontSize: getResponsiveHeight(14),
+              fontFamily: 'Poppins-Bold',
+            }}>
+              Export
+            </Text>
+          </TouchableOpacity>
+        </LinearGradient>
+      </View>
 
     </View>
   )

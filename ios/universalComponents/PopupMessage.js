@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Keyboard } from 'react-native';
 import { gridArea } from '../layoutHelpers/';
 import { useUniversalState } from '../Context';
 
@@ -24,7 +24,7 @@ const PopupMessage = () => {
       {popupMsgState.message ?
         <View
           style={{
-            ...gridArea(844, 9, [642, 1, 690, 8]),
+            ...gridArea(844, 9, Keyboard.isVisible() ? [448, 1, 496, 8] : [642, 1, 690, 8]),
             ...styles.popupContainer,
             backgroundColor: popupMsgState.success ? '#7DA632' : '#CF6679',
           }}

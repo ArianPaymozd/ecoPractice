@@ -7,12 +7,16 @@ const Clear = ({useModalHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
-    setAppState,
+
+
+
+    setPopupMsgState,
+    setClearPopupState
   } = useUniversalState()
 
   const {
     setShowClearPopup,
-    setShowTagList,
+    setTagList,
 
 
 
@@ -83,7 +87,12 @@ const Clear = ({useModalHelpers}) => {
             </Text>
           </TouchableOpacity>
           <TouchableOpacity 
-            onPress={() => {setShowTagList([]); setShowClearPopup(false)}}
+            onPress={() => {
+              setTagList([]); 
+              setShowClearPopup(false);
+              setPopupMsgState({ message: `Tags cleared!`, success: true });
+              setClearPopupState(true);
+            }}
             style={{
               ...styles.fillButton,
               width: getResponsiveWidth((deviceWidth/2) - 44),
