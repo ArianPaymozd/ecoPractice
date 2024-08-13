@@ -67,7 +67,7 @@ const Archive = ({useModalHelpers, useCreateHelpers}) => {
             onPress={() => setShowArchive(false)}
             style={{
               ...styles.cancelButton, 
-              width: getResponsiveWidth((deviceWidth/2) - 48),
+              width: getResponsiveWidth((deviceWidth/2) - 44),
               paddingVertical: getResponsiveHeight(10),
             }}
           >
@@ -83,7 +83,7 @@ const Archive = ({useModalHelpers, useCreateHelpers}) => {
           onPress={() =>{}}
           style={{
             ...styles.fillButton,
-            width: getResponsiveWidth((deviceWidth/2) - 48),
+            width: getResponsiveWidth((deviceWidth/2) - 44),
             paddingVertical: getResponsiveHeight(10),
           }}>
             <Text style={{

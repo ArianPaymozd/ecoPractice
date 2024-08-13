@@ -24,6 +24,9 @@ const useModalHelpers = () => {
   const [newDocument, setNewDocument] = useState(null)
   const [exportSelection, setExportSelection] = useState(0)
   const [renamedDoc, setRenamedDoc] = useState('')
+  const [showClearPopup, setShowClearPopup] = useState(false)
+  const [showTagList, setShowTagList] = useState([])
+  const [newTagName, setNewTagName] = useState('')
 
   
   
@@ -68,7 +71,17 @@ const useModalHelpers = () => {
     setNewDocument(doc)
   }
 
-  const handleDelete = () => {
+  const handleRemoveTag = (tag) => {
+    let newTagList = showTagList
+    newTagList = newTagList.filter((item) => item !== tag)
+    setShowTagList(newTagList) 
+   }
+
+  const handleAddTag = (newTagName) => {
+    if (newTagName.length > 0) {
+      setShowTagList([...showTagList, newTagName])
+      setNewTagName('')
+  }
     
   }
 
@@ -100,7 +113,7 @@ const useModalHelpers = () => {
     },
 
     line: {
-      borderColor: 'rgba(204,204,204,0.35)'
+      borderColor: 'rgba(204,204,204,0.35)',
     },
 
     cancelButton: {
@@ -131,6 +144,13 @@ const useModalHelpers = () => {
     question: {
       fontFamily: 'Poppins-Medium',
       color: '#ededed',
+    },
+
+    filterBox: {
+      backgroundColor: '#0d0d0d',
+      borderRadius: 4,
+      borderWidth: 1.25,
+      borderColor: '#686868',
     }
 
   })
@@ -151,12 +171,17 @@ const useModalHelpers = () => {
         isFavorite, setIsFavorite,
         exportSelection, setExportSelection,
         renamedDoc, setRenamedDoc,
+        showClearPopup, setShowClearPopup,
+        newTagName, setNewTagName,
+        showTagList, setShowTagList,
         
 
         sharedWith,
 
 
         handleSelectDocument,
+        handleRemoveTag,
+        handleAddTag,
 
 
         styles,

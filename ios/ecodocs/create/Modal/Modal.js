@@ -7,9 +7,10 @@ import Export from "./pages/Export"
 import Upload from "./pages/Upload"
 import Assign from "./pages/Assign"
 import Share from "./popups/Share"
-import Tags from "./pages/Tags"
+import Tags from "./popups/Tags"
 import Rename from "./popups/Rename"
 import Archive from "./popups/Archive"
+import Clear from "./popups/Clear"
 
 import EcoFav from '../../assets/icons/EcoFav.svg'
 import EcoUpload from '../../assets/icons/EcoUpload.svg'
@@ -39,6 +40,7 @@ const Modal = () => {
     showRename, setShowRename,
     showArchive, setShowArchive,
     isFavorite, setIsFavorite,
+    showClearPopup, setShowClearPopup,
 
     handleSelectDocument,
 
@@ -225,6 +227,9 @@ const Modal = () => {
       }
       {
         showTags && <Tags useModalHelpers={helpers}/>
+      }
+      {
+        showClearPopup && <Clear useModalHelpers={helpers}/>
       }
       {
         showRename && <Rename useModalHelpers={helpers}/>
