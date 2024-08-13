@@ -1,9 +1,21 @@
 import { Text, TouchableOpacity, View } from "react-native"
+import EcoDaysRemaining from "../../assets/icons/EcoDaysRemaining.svg"
+import EcoLeave from "../../assets/icons/EcoLeave.svg"
+import { useUniversalState } from "../../../Context"
 
 const DaysRemaining = ({useConsumeHelpers}) => {
   const {
+    deviceHeight,
+    deviceWidth,
+    getResponsiveWidth,
+    getResponsiveHeight,
+    setAppState,
+  } = useUniversalState()
+
+  const {
     showDaysRemaining, setShowDaysRemaining,
-    showConsumeForm, setShowConsumeForm
+    showForm, setShowForm,
+    elements, setElements
   } = useConsumeHelpers
 
   return (
@@ -14,25 +26,69 @@ const DaysRemaining = ({useConsumeHelpers}) => {
         position: "absolute",
         top: 0,
         left: 0,
-        justifyContent: "center",
-        alignItems: "center",
         backgroundColor: "#1E1E1E",
+        paddingHorizontal: getResponsiveWidth(16),
       }}
     >
       <TouchableOpacity
-        onPress={() => {
-          setShowDaysRemaining(false)
-          setShowConsumeForm(true)
+        style={{
+          position: "absolute",
+          top: getResponsiveHeight(72),
+          left: getResponsiveWidth(16),
         }}
+        onPress={() => setAppState(0)}
+      >
+        <EcoLeave height={getResponsiveHeight(19)} width={getResponsiveWidth(19)} />
+      </TouchableOpacity>
+      <View
+        style={{
+          marginTop: getResponsiveHeight(313),
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <EcoDaysRemaining height={getResponsiveHeight(66)} width={getResponsiveWidth(55)} />
+        <Text
+          style={{
+            marginTop: getResponsiveHeight(68),
+            fontSize: getResponsiveHeight(14),
+            fontFamily: 'Poppins-Regular',
+            color: '#EDEDED',
+          }}
+        >
+          You have <Text style={{fontFamily: 'Poppins-SemiBold',}}>3 days</Text> left to complete this form.       
+        </Text>
+        <Text
+          style={{
+            marginTop: getResponsiveHeight(20),
+            fontSize: getResponsiveHeight(14),
+            fontFamily: 'Poppins-Regular',
+            textAlign: 'center',
+            color: '#EDEDED',
+          }}
+        >
+          Save your progress at any time within the document.       
+        </Text>
+      </View>
+      <TouchableOpacity
+        style={{
+          marginTop: getResponsiveHeight(200),
+          justifyContent: "center",
+          alignItems: "center",
+          borderRadius: 29,
+          height: getResponsiveHeight(49),
+          backgroundColor: "#76B1CC",
+        }}
+        onPress={() => {setShowForm(true); setShowDaysRemaining(false)}}
       >
         <Text
           style={{
-            fontSize: 24,
-            fontWeight: 'Poppins-Bold',
-            color: 'white',
+            fontSize: getResponsiveHeight(15),
+            fontFamily: 'Poppins-SemiBold',
+            color: '#EDEDED',
           }}
         >
-          3 DAYS REMAINING
+          Start
         </Text>
       </TouchableOpacity>
     </View>

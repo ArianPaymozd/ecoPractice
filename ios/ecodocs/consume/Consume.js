@@ -7,7 +7,8 @@ const Consume = () => {
   const helpers = useConsumeHelpers()
   const {
     showDaysRemaining, setShowDaysRemaining,
-    showConsumeForm, setShowConsumeForm
+    showForm, setShowForm,
+    elements, setElements
   } = helpers
   return (
     <>
@@ -15,7 +16,7 @@ const Consume = () => {
         showDaysRemaining && <DaysRemaining useConsumeHelpers={helpers} />
       }
       {
-        showConsumeForm && <ConsumeForm useConsumeHelpers={helpers} />
+        showForm && <ConsumeForm useConsumeHelpers={helpers} />
       }
     </>
   )
