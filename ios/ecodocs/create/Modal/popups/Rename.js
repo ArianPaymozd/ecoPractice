@@ -86,7 +86,7 @@ const Rename = ({useModalHelpers}) => {
               onPress={() => setShowRename(false)}
               style={{
                 ...styles.cancelButton,
-                width: getResponsiveWidth((deviceWidth/2) - 48),
+                width: getResponsiveWidth((deviceWidth/2) - 44),
                 paddingVertical: getResponsiveHeight(10),
               }}
             >
@@ -104,8 +104,9 @@ const Rename = ({useModalHelpers}) => {
               onPress={ () => {}}
               style={{
                 ...styles.fillButton,
-                width: getResponsiveWidth((deviceWidth/2) - 48),
+                width: getResponsiveWidth((deviceWidth/2) - 44),
                 paddingVertical: getResponsiveHeight(10),
+                backgroundColor: '#76b1cc',
               }}>
               <Text style={{
               ...styles.headerText, 
