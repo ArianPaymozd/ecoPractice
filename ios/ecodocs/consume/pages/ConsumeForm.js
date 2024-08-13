@@ -1,6 +1,13 @@
 import { Text, View } from "react-native"
+import { useUniversalState } from "../../../Context"
 
 const ConsumeForm = () => {
+  const {
+    deviceHeight,
+    deviceWidth,
+    getResponsiveWidth,
+    getResponsiveHeight,
+  } = useUniversalState()
   return (
     <View
       style={{

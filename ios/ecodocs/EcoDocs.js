@@ -10,11 +10,11 @@ const Ecodocs = () => {
 
   return (
     <ContextProvider>
-      {
+      {/* {
         userRole.role < 2 && <Create />
-      }
+      } */}
       {
-        userRole.role === 2 && <Consume />
+        userRole.role !== 2 && <Consume />
       }
     </ContextProvider>
   );

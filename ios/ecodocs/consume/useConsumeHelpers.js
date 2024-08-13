@@ -1,3 +1,4 @@
+import { useState } from "react"
 
 const useConsumeHelpers = () => {
 
@@ -9,6 +10,7 @@ const useConsumeHelpers = () => {
   // STATE VALUES
   const [showDaysRemaining, setShowDaysRemaining] = useState(true)
   const [showForm, setShowForm] = useState(false)
+  const [elements, setElements] = useState([])
   
   
   
@@ -49,7 +51,8 @@ const useConsumeHelpers = () => {
   
       return {
         showDaysRemaining, setShowDaysRemaining,
-        showForm, setShowForm
+        showForm, setShowForm,
+        elements, setElements
       }
   }
   
