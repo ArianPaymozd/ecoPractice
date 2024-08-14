@@ -1,6 +1,8 @@
 import { useState, useRef } from "react"
 import {StyleSheet} from "react-native"
+import { useGlobalState } from "../../Context"
 import { useUniversalState } from '../../../Context';
+import { useFetchHelpers } from '.././useFetchHelpers';
 import * as DocumentPicker from 'expo-document-picker';
 
 const useModalHelpers = () => {
@@ -10,6 +12,15 @@ const useModalHelpers = () => {
     setPopupMsgState,
     setClearPopupState,
   } = useUniversalState();
+
+  const {
+    forms, setForms,
+  } = useGlobalState();
+
+  const {
+    updateForm,
+  } = useFetchHelpers
+  
   
   
   
@@ -73,6 +84,10 @@ const useModalHelpers = () => {
   const handleSelectDocument = async() => {
     const doc = await DocumentPicker.getDocumentAsync()
     setNewDocument(doc)
+  }
+
+  const handleArchive = async() => {
+    await updateForm(formID, 'archived', archived=true)
   }
 
   const handleRemoveTag = (tag) => {
@@ -200,6 +215,7 @@ const useModalHelpers = () => {
         handleSelectDocument,
         handleRemoveTag,
         handleAddTag,
+        handleArchive,
         scrollViewRef,
         addTagAndScroll,
 
