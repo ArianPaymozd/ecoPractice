@@ -2,7 +2,7 @@ import { useState, useRef } from "react"
 import {StyleSheet} from "react-native"
 import { useGlobalState } from "../../Context"
 import { useUniversalState } from '../../../Context';
-import { useFetchHelpers } from '.././useFetchHelpers';
+// import { useFetchHelpers } from '.././useFetchHelpers';
 import * as DocumentPicker from 'expo-document-picker';
 
 const useModalHelpers = () => {
@@ -17,14 +17,21 @@ const useModalHelpers = () => {
     forms, setForms,
   } = useGlobalState();
 
-  const {
-    updateForm,
-  } = useFetchHelpers
+  // const {
+  //   updateForm,
+  // } = useFetchHelpers
   
   
   
   
   // STATE VALUES
+  const [inDocument, setInDocument] = useState(true)
+  const [showFindAndReplace, setShowFindAndReplace] = useState(false)
+  const [showPageSetup, setShowPageSetup] = useState(false)
+  const [verticalOrientiation, setVerticalOrientation] = useState(true)
+  const [horizontalOrientiation, setHorizontalOrientation] = useState(false)
+  const [showPaperSize, setShowPaperSize] = useState(false)
+  const [showMargins, setShowMargins] = useState(false)
   const [showVersionControl, setShowVersionControl] = useState(false)
   const [showExport, setShowExport] = useState(false)
   const [showUpload, setShowUpload] = useState(false)
@@ -34,6 +41,7 @@ const useModalHelpers = () => {
   const [showRename, setShowRename] = useState(false)
   const [showArchive, setShowArchive] = useState(false)
   const [shared, setShared] = useState('No One')
+  const [paperSize, setPaperSize] = useState('Letter')
   const [versions, setVersions] = useState(null)
   const [isFavorite, setIsFavorite] = useState(false)
   const [newDocument, setNewDocument] = useState(null)
@@ -57,6 +65,12 @@ const useModalHelpers = () => {
     {label: 'Global', value: 'Global'},
     {label: 'Organization', value: 'Organization'},
     {label: 'No One', value: 'No One'}
+  ]
+
+  const paperSizes = [
+    {label: 'Letter (8.5 x 11 in)', value: 'Letter'},
+    {label: 'Legal (8.5 x 14 in)', value: 'Legal'},
+    {label: 'A4 (8.27 x 11.69 in)', value: 'A4'},
   ]
   
   
@@ -168,6 +182,11 @@ const useModalHelpers = () => {
       fontFamily: 'Poppins-Regular',
       color: '#ededed',
     },
+
+    grayText: {
+      fontFamily: 'Poppins-Regular',
+      color: '#cccccc',
+    },
   
     buttonText: {
       fontFamily: 'Poppins-Bold',
@@ -184,13 +203,20 @@ const useModalHelpers = () => {
       borderRadius: 4,
       borderWidth: 1.25,
       borderColor: '#686868',
-    }
+    },
 
   })
   
   
   
       return {
+        inDocument, setInDocument,
+        showFindAndReplace, setShowFindAndReplace,
+        showPageSetup, setShowPageSetup,
+        verticalOrientiation, setVerticalOrientation,
+        horizontalOrientiation, setHorizontalOrientation,
+        showPaperSize, setShowPaperSize,
+        showMargins, setShowMargins,
         showVersionControl, setShowVersionControl,
         showExport, setShowExport,
         showUpload, setShowUpload,
@@ -200,6 +226,7 @@ const useModalHelpers = () => {
         showRename, setShowRename,
         showArchive, setShowArchive,
         shared, setShared,
+        paperSize, setPaperSize,
         versions, setVersions,
         isFavorite, setIsFavorite,
         exportSelection, setExportSelection,
@@ -210,6 +237,7 @@ const useModalHelpers = () => {
         
 
         sharedWith,
+        paperSizes,
 
 
         handleSelectDocument,

@@ -2,6 +2,8 @@ import { Text, View, TouchableOpacity } from "react-native"
 import { useUniversalState } from '../../../Context';
 import SlideUp from "../../../universalComponents/SlideUp"
 import useModalHelpers from "./useModalHelpers"
+import FindAndReplace from "./popups/FindAndReplace"
+import PageSetup from "./popups/PageSetup"
 import Versions from "./pages/Versions"
 import Export from "./pages/Export"
 import Upload from "./pages/Upload"
@@ -21,6 +23,9 @@ import EcoShare from '../../assets/icons/EcoShare.svg'
 import EcoTag from '../../assets/icons/EcoTag.svg'
 import EcoEdit from '../../assets/icons/EcoEdit.svg'
 import EcoArchive from '../../assets/icons/EcoArchive.svg'
+import EcoFindReplace from '../../assets/icons/EcoFindReplace.svg'
+import EcoClearAll from '../../assets/icons/EcoClearAll.svg'
+import EcoBlankTemplate from '../../assets/icons/EcoBlankTemplate.svg'
 
 const Modal = () => {
   const {
@@ -31,6 +36,9 @@ const Modal = () => {
   const helpers = useModalHelpers()
 
   const {
+    inDocument, setInDocument,
+    showFindAndReplace, setShowFindAndReplace,
+    showPageSetup, setShowPageSetup,
     showVersionControl, setShowVersionControl,
     showExport, setShowExport,
     showUpload, setShowUpload,
@@ -73,9 +81,72 @@ const Modal = () => {
             borderBottomWidth: getResponsiveWidth(1),
             marginTop: getResponsiveHeight(16)}}></View>
 
+          {inDocument ?  
+            <View>
+              <TouchableOpacity
+                style={{
+                  flexDirection: 'row', 
+                  marginTop: getResponsiveHeight(20),
+                  alignItems: 'center',
+              }}>
+                <EcoClearAll />
+                <Text style={{
+                    ...styles.redText, 
+                    fontSize: getResponsiveHeight(15), 
+                    marginLeft: getResponsiveWidth(20),
+                }}>
+                  Clear All
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity   
+                onPress={() => setShowFindAndReplace(true)}              
+                style={{
+                  flexDirection: 'row', 
+                  marginTop: getResponsiveHeight(28),
+                  alignItems: 'center',
+              }}>
+                <EcoFindReplace />
+                <Text style={{
+                  ...styles.modalText, 
+                  marginLeft: getResponsiveWidth(22),
+                }}>
+                  Find and Replace
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={() => setShowPageSetup(true)}
+                style={{
+                  flexDirection: 'row', 
+                  marginTop: getResponsiveHeight(28),
+                  alignItems: 'center',
+              }}>
+                <EcoBlankTemplate 
+                  strokeWidth={1.4}
+                  stroke='#c4c4c4'
+                  width={getResponsiveWidth(15.83)}
+                  height={getResponsiveHeight(21.8)}
+                  marginLeft={getResponsiveWidth(2)}
+                />
+                <Text style={{
+                  ...styles.modalText, 
+                  marginLeft: getResponsiveWidth(24),
+                }}>
+                  Page Setup
+                </Text>
+              </TouchableOpacity>
+
+              <View style={{
+                borderBottomColor: 'rgba(204,204,204,0.35)', 
+                borderBottomWidth: getResponsiveWidth(1),
+                marginTop: getResponsiveHeight(20)}}></View>
+            </View> 
+          : null}
+
           <TouchableOpacity 
             onPress={() => isFavorite ? setIsFavorite(false) : setIsFavorite(true)} 
-            style={{flexDirection: 'row', marginTop: getResponsiveHeight(20)}}>
+            style={{flexDirection: 'row', marginTop: getResponsiveHeight(20), alignItems: 'center'}}>
             <EcoFav 
               stroke={isFavorite === true ? '#FDCC0D' : '#c4c4c4'}
               fill={isFavorite === true ? '#FDCC0D' : '#1e1e1e'}
@@ -89,7 +160,7 @@ const Modal = () => {
           
           <TouchableOpacity 
             onPress={() => handleSelectDocument()}
-            style={{flexDirection: 'row', marginTop: getResponsiveHeight(28)}}>
+            style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
             <EcoUpload 
               width={getResponsiveWidth(18)} 
               height={getResponsiveHeight(21.6)} 
@@ -106,7 +177,7 @@ const Modal = () => {
 
           <TouchableOpacity 
             onPress={() => setShowVersionControl(true)}
-            style={{flexDirection: 'row', marginTop: getResponsiveHeight(28)}}>
+            style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
               <EcoVersion />
             <Text 
               style={{
@@ -124,7 +195,7 @@ const Modal = () => {
 
           <TouchableOpacity 
             onPress={() => setShowAssignDocument(true)}
-            style={{flexDirection: 'row', marginTop: getResponsiveHeight(20)}}>
+            style={{flexDirection: 'row', marginTop: getResponsiveHeight(20), alignItems: 'center'}}>
             <EcoAssign />
             <Text 
               style={{
@@ -137,7 +208,7 @@ const Modal = () => {
 
           <TouchableOpacity 
             onPress={() => setShowExport(true)}
-            style={{flexDirection: 'row', marginTop: getResponsiveHeight(28)}}>
+            style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
             <EcoExport />
             <Text 
               style={{
@@ -150,7 +221,7 @@ const Modal = () => {
 
           <TouchableOpacity 
             onPress={() => setShowShareTemplate(true)}
-            style={{flexDirection: 'row', marginTop: getResponsiveHeight(28)}}>
+            style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
             <EcoShare />
             <Text 
               style={{
@@ -168,7 +239,7 @@ const Modal = () => {
 
           <TouchableOpacity 
             onPress={() => setShowTags(true)}
-            style={{flexDirection: 'row', marginTop: getResponsiveHeight(20)}}>
+            style={{flexDirection: 'row', marginTop: getResponsiveHeight(20), alignItems: 'center'}}>
             <EcoTag />
             <Text 
               style={{
@@ -181,7 +252,7 @@ const Modal = () => {
 
           <TouchableOpacity 
             onPress={() => setShowRename(true)}
-            style={{flexDirection: 'row', marginTop: getResponsiveHeight(28)}}>
+            style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
             <EcoEdit />
             <Text 
               style={{
@@ -196,7 +267,8 @@ const Modal = () => {
             onPress={() => setShowArchive(true)}
             style={{flexDirection: 'row', 
             marginTop: getResponsiveHeight(28), 
-            marginBottom: getResponsiveHeight(56)}}>
+            marginBottom: getResponsiveHeight(56),
+            alignItems: 'center'}}>
             <EcoArchive />
             <Text 
               style={{
@@ -210,6 +282,12 @@ const Modal = () => {
 
         </View>
       </SlideUp>
+      {
+        showFindAndReplace && <FindAndReplace useModalHelpers={helpers} />
+      }
+      {
+        showPageSetup && <PageSetup useModalHelpers={helpers} />
+      }
       {
         showVersionControl && <Versions useModalHelpers={helpers} />
       }

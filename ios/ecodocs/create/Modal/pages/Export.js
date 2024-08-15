@@ -89,7 +89,7 @@ const Export = ({useModalHelpers}) => {
             style={{
               ...styles.fillButton,
               backgroundColor: exportSelection <= 0 ? '#3f3f3f' : '#76B1CC',
-              width: getResponsiveWidth(deviceWidth - 32),
+              width: getResponsiveWidth(358),
               paddingVertical: getResponsiveHeight(13),
             }}>
             <Text style={{
