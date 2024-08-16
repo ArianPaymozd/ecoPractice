@@ -32,7 +32,7 @@ const Leaving = () => {
   <View
     style={{
       backgroundColor: '#1e1e1e',
-      width: deviceWidth - 32,
+      width: getResponsiveWidth(358),
       paddingHorizontal: getResponsiveWidth(16),
       paddingVertical: getResponsiveHeight(24),
       borderRadius: 7, 
@@ -63,7 +63,7 @@ const Leaving = () => {
           onPress={() => setShowLeaving(false)}
           style={{
             ...styles.cancelButton, 
-            width: getResponsiveWidth((deviceWidth/2) - 48),
+            width: getResponsiveWidth(155),
             paddingVertical: getResponsiveHeight(10),
           }}>
           <Text style={{
@@ -77,7 +77,7 @@ const Leaving = () => {
           onPress={() => setAppState(0)}
           style={{
             ...styles.fillButton,
-            width: getResponsiveWidth((deviceWidth/2) - 48),
+            width: getResponsiveWidth(155),
             paddingVertical: getResponsiveHeight(10),
           }}>
           <Text style={{
