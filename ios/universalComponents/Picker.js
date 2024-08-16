@@ -7,7 +7,7 @@ import EcoBlueCheck from '../assets/EcoBlueCheck.svg';
 import { useEffect, useState } from 'react';
 import SlideUp from './SlideUp';
 
-const Picker = ({ items, set, toggler, name, selected }) => {
+const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
   const [selectedOption, setSelectedOption] = useState(null);
   const { deviceHeight, deviceWidth, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
   const titleHeight = getResponsiveHeight(70);
@@ -49,7 +49,16 @@ const Picker = ({ items, set, toggler, name, selected }) => {
               return (
                 // <TouchableOpacity onPress={() => setSelectedOption(item.value)} style={{ marginTop: getResponsiveHeight(0) }}>
                 <TouchableOpacity 
-                  onPress={() => {setSelectedOption(item.value)}} 
+                  onPress={() => {
+                    if (auto) {
+                      setTimeout(() => {
+                        set(item.value);
+                        toggler(false);
+                      }, 55);
+                    } else {
+                      setSelectedOption(item.value);
+                    }
+                  }}
                   style={{ marginTop: getResponsiveHeight(0) }}
                 >
                   <View
@@ -85,7 +94,18 @@ const Picker = ({ items, set, toggler, name, selected }) => {
           : <ScrollView style={{ width: deviceWidth, height: maxModalHeight - titleHeight - getResponsiveHeight(78) }}>
               {items.map((item, idx) => {
                 return (
-                  <TouchableOpacity onPress={() => setSelectedOption(item.value)} style={{ marginTop: getResponsiveHeight(8) }}>
+                  <TouchableOpacity 
+                    onPress={() => {
+                      if (auto) {
+                        setTimeout(() => {
+                          set(item.value);
+                          toggler(false);
+                        }, 55);
+                      } else {
+                        setSelectedOption(item.value);
+                      }
+                    }} 
+                    style={{ marginTop: getResponsiveHeight(8) }}>
                     <View
                       style={{
                         width: '90%',
@@ -119,35 +139,37 @@ const Picker = ({ items, set, toggler, name, selected }) => {
             </ScrollView>
           }
         </View>
-
-        {/* <View style={{ height: getResponsiveHeight(48), flexDirection: 'row', justifyContent: 'center', marginVertical: getResponsiveHeight(30) }}>
-          <TouchableOpacity
-            style={{
-              ...styles.grayButton,
-              backgroundColor: JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#76b1cc' : '#3f3f3f',
-              height: getResponsiveHeight(48),
-              width: deviceWidth * 0.92 - 24,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-            disabled={JSON.stringify(selected) === JSON.stringify(selectedOption)}
-            onPress={() => {
-              set(selectedOption);
-              toggler(false);
-            }}
-          >
-            <Text
+        
+        {!auto ?
+          <View style={{ height: getResponsiveHeight(48), flexDirection: 'row', justifyContent: 'center', marginVertical: getResponsiveHeight(30) }}>
+            <TouchableOpacity
               style={{
-                ...styles.buttonText,
-                color: JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#f1f1f1' : '#818181',
+                ...styles.grayButton,
+                backgroundColor: JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#76b1cc' : '#3f3f3f',
+                height: getResponsiveHeight(48),
+                width: deviceWidth * 0.92 - 24,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+              disabled={JSON.stringify(selected) === JSON.stringify(selectedOption)}
+              onPress={() => {
+                set(selectedOption);
+                toggler(false);
               }}
             >
-              Apply
-            </Text>
-          </TouchableOpacity>
-        </View> */}
-
-        <View style={{marginBottom: getResponsiveHeight(52)}}></View>
+              <Text
+                style={{
+                  ...styles.buttonText,
+                  color: JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#f1f1f1' : '#818181',
+                }}
+              >
+                Apply
+              </Text>
+            </TouchableOpacity>
+          </View>
+            :
+          <View style={{marginBottom: getResponsiveHeight(52)}}></View>
+        }
       </SlideUp>
     </>
   );

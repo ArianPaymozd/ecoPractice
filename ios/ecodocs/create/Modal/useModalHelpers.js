@@ -28,10 +28,10 @@ const useModalHelpers = () => {
   const [inDocument, setInDocument] = useState(true)
   const [showFindAndReplace, setShowFindAndReplace] = useState(false)
   const [showPageSetup, setShowPageSetup] = useState(false)
-  const [verticalOrientiation, setVerticalOrientation] = useState(true)
-  const [horizontalOrientiation, setHorizontalOrientation] = useState(false)
+  const [verticalOrientation, setVerticalOrientation] = useState(true)
   const [showPaperSize, setShowPaperSize] = useState(false)
   const [showMargins, setShowMargins] = useState(false)
+  const [showCustomMargins, setShowCustomMargins] = useState(false)
   const [showVersionControl, setShowVersionControl] = useState(false)
   const [showExport, setShowExport] = useState(false)
   const [showUpload, setShowUpload] = useState(false)
@@ -41,7 +41,8 @@ const useModalHelpers = () => {
   const [showRename, setShowRename] = useState(false)
   const [showArchive, setShowArchive] = useState(false)
   const [shared, setShared] = useState('No One')
-  const [paperSize, setPaperSize] = useState('Letter')
+  const [paperSize, setPaperSize] = useState('Letter (8.5 x 11 in)')
+  const [margins, setMargins] = useState("Default")
   const [versions, setVersions] = useState(null)
   const [isFavorite, setIsFavorite] = useState(false)
   const [newDocument, setNewDocument] = useState(null)
@@ -50,6 +51,7 @@ const useModalHelpers = () => {
   const [showClearPopup, setShowClearPopup] = useState(false)
   const [tagList, setTagList] = useState([])
   const [newTagName, setNewTagName] = useState('')
+  const hiddenTextInputRef = useRef(null);
 
   
   
@@ -68,9 +70,24 @@ const useModalHelpers = () => {
   ]
 
   const paperSizes = [
-    {label: 'Letter (8.5 x 11 in)', value: 'Letter'},
-    {label: 'Legal (8.5 x 14 in)', value: 'Legal'},
-    {label: 'A4 (8.27 x 11.69 in)', value: 'A4'},
+    {label: 'Letter (8.5 x 11 in)', value: 'Letter (8.5 x 11 in)'},
+    {label: 'Legal (8.5 x 14 in)', value: 'Legal (8.5 x 14 in)'},
+    {label: 'A4 (8.27 x 11.69 in)', value: 'A4 (8.27 x 11.69 in)'},
+  ]
+
+
+  const marginOptions = [
+    {label: 'Default', value: 'Default'},
+    {label: 'Narrow', value: 'Narrow'},
+    {label: 'Wide', value: 'Wide'},
+    {label: 'Custom', value: 'Custom'},
+  ]
+
+  const customMargins = [
+    {label: 'Top', value: '1'},
+    {label: 'Bottom', value: '1'},
+    {label: 'Left', value: '1'},
+    {label: 'Right', value: '1'},
   ]
   
   
@@ -213,8 +230,7 @@ const useModalHelpers = () => {
         inDocument, setInDocument,
         showFindAndReplace, setShowFindAndReplace,
         showPageSetup, setShowPageSetup,
-        verticalOrientiation, setVerticalOrientation,
-        horizontalOrientiation, setHorizontalOrientation,
+        verticalOrientation, setVerticalOrientation,
         showPaperSize, setShowPaperSize,
         showMargins, setShowMargins,
         showVersionControl, setShowVersionControl,
@@ -227,6 +243,7 @@ const useModalHelpers = () => {
         showArchive, setShowArchive,
         shared, setShared,
         paperSize, setPaperSize,
+        margins, setMargins,
         versions, setVersions,
         isFavorite, setIsFavorite,
         exportSelection, setExportSelection,
@@ -234,10 +251,14 @@ const useModalHelpers = () => {
         showClearPopup, setShowClearPopup,
         newTagName, setNewTagName,
         tagList, setTagList,
+        hiddenTextInputRef,
+        showCustomMargins, setShowCustomMargins,
         
 
         sharedWith,
         paperSizes,
+        marginOptions,
+        customMargins,
 
 
         handleSelectDocument,
