@@ -33,6 +33,10 @@ const useModalHelpers = () => {
   const [showPaperSize, setShowPaperSize] = useState(false)
   const [showMargins, setShowMargins] = useState(false)
   const [showCustomMargins, setShowCustomMargins] = useState(false)
+  const [topCustomMargin, setTopCustomMargin] = useState(null)
+  const [bottomCustomMargin, setBottomCustomMargin] = useState(null)
+  const [leftCustomMargin, setLeftCustomMargin] = useState(null)
+  const [rightCustomMargin, setRightCustomMargin] = useState(null)
   const [showVersionControl, setShowVersionControl] = useState(false)
   const [showExport, setShowExport] = useState(false)
   const [showUpload, setShowUpload] = useState(false)
@@ -84,7 +88,7 @@ const useModalHelpers = () => {
     {label: 'Custom', value: 'Custom'},
   ]
 
-  const customMargins = [
+  let customMargins = [
     {label: 'Top', value: '1'},
     {label: 'Bottom', value: '1'},
     {label: 'Left', value: '1'},
@@ -141,13 +145,42 @@ const useModalHelpers = () => {
   }
 }
 
+  const updateCustomMargins = () => {
+    if(topCustomMargin <= 0 || 
+      bottomCustomMargin <= 0 || 
+      leftCustomMargin <= 0 || 
+      rightCustomMargin <= 0) {
+        setPopupMsgState({ message: `Please enter margin values above 0.`, success: false });
+        setClearPopupState(true);
+    } else {
+        if (topCustomMargin === null) setTopCustomMargin(1);
+        if (bottomCustomMargin === null) setBottomCustomMargin(1);
+        if (leftCustomMargin === null) setLeftCustomMargin(1);
+        if (rightCustomMargin === null) setRightCustomMargin(1);
+    
+        if (topCustomMargin !== customMargins[0].value || 
+            bottomCustomMargin !== customMargins[1].value || 
+            leftCustomMargin !== customMargins[2].value || 
+            rightCustomMargin !== customMargins[3].value) {
+          customMargins[0].value = topCustomMargin;
+          customMargins[1].value = bottomCustomMargin;
+          customMargins[2].value = leftCustomMargin;
+          customMargins[3].value = rightCustomMargin;
+        }
+    
+        setPopupMsgState({ message: `Changes saved!`, success: true });
+        setClearPopupState(true);
+    }
+  };
+
+
   const scrollViewRef = useRef(null);
 
   const addTagAndScroll = (handleAddTag, newTagName) => {
     handleAddTag(newTagName);
     setTimeout(() => {
       scrollViewRef.current?.scrollToEnd({ animated: true });
-    }, 100); // Adding a slight delay to ensure the scroll happens after the state update
+    }, 100); 
   };
 
 
@@ -254,6 +287,10 @@ const useModalHelpers = () => {
         tagList, setTagList,
         hiddenTextInputRef,
         showCustomMargins, setShowCustomMargins,
+        topCustomMargin, setTopCustomMargin,
+        bottomCustomMargin, setBottomCustomMargin,
+        leftCustomMargin, setLeftCustomMargin,
+        rightCustomMargin, setRightCustomMargin,
         
 
         sharedWith,
@@ -268,6 +305,8 @@ const useModalHelpers = () => {
         handleArchive,
         scrollViewRef,
         addTagAndScroll,
+        updateCustomMargins,
+
 
 
 
