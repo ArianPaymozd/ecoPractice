@@ -41,7 +41,7 @@ const Clear = ({useModalHelpers}) => {
       <View
         style={{
           backgroundColor: '#1e1e1e',
-          width: deviceWidth - 32,
+          width: getResponsiveWidth(358),
           paddingHorizontal: getResponsiveWidth(16),
           paddingVertical: getResponsiveHeight(24),
           borderRadius: 7, 
@@ -76,7 +76,7 @@ const Clear = ({useModalHelpers}) => {
             onPress={() => setShowClearPopup(false)}
             style={{
               ...styles.cancelButton, 
-              width: getResponsiveWidth((deviceWidth/2) - 44),
+              width: getResponsiveWidth(155),
               paddingVertical: getResponsiveHeight(10),
             }}>
             <Text style={{
@@ -95,7 +95,7 @@ const Clear = ({useModalHelpers}) => {
             }}
             style={{
               ...styles.fillButton,
-              width: getResponsiveWidth((deviceWidth/2) - 44),
+              width: getResponsiveWidth(155),
               paddingVertical: getResponsiveHeight(10),
             }}>
             <Text style={{

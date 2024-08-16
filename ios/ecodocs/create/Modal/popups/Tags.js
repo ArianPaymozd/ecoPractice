@@ -117,7 +117,7 @@ const Tags = ({useModalHelpers}) => {
               fontFamily: 'Lato-Regular',
               fontSize: getResponsiveWidth(14),
               color: '#f1f1f1',
-              maxWidth: getResponsiveWidth(deviceWidth - 91)
+              maxWidth: getResponsiveWidth(299)
           }} />
 
           {newTagName.length > 0 ? 
@@ -154,7 +154,7 @@ const Tags = ({useModalHelpers}) => {
                           style={{
                             ...styles.headerText,
                             fontSize: getResponsiveWidth(14),
-                            maxWidth: getResponsiveWidth(deviceWidth - 68),
+                            maxWidth: getResponsiveWidth(322),
                           }}
                           numberOfLines={1}
                         >
@@ -193,7 +193,7 @@ const Tags = ({useModalHelpers}) => {
                       style={{
                         ...styles.headerText,
                         fontSize: getResponsiveWidth(14),
-                        maxWidth: getResponsiveWidth(deviceWidth - 68),
+                        maxWidth: getResponsiveWidth(322),
                       }}
                       numberOfLines={1}
                     >

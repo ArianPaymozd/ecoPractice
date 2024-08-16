@@ -41,7 +41,7 @@ const Rename = ({useModalHelpers}) => {
         style={{
           backgroundColor: '#1e1e1e',
           borderRadius: 7, 
-          width: deviceWidth - 32,
+          width: getResponsiveWidth(358),
           paddingHorizontal: getResponsiveWidth(16),
           paddingVertical: getResponsiveHeight(24),
         }}>
@@ -86,7 +86,7 @@ const Rename = ({useModalHelpers}) => {
               onPress={() => setShowRename(false)}
               style={{
                 ...styles.cancelButton,
-                width: getResponsiveWidth((deviceWidth/2) - 44),
+                width: getResponsiveWidth(155),
                 paddingVertical: getResponsiveHeight(10),
               }}
             >
@@ -104,7 +104,7 @@ const Rename = ({useModalHelpers}) => {
               onPress={ () => {}}
               style={{
                 ...styles.fillButton,
-                width: getResponsiveWidth((deviceWidth/2) - 44),
+                width: getResponsiveWidth(155),
                 paddingVertical: getResponsiveHeight(10),
                 backgroundColor: '#76b1cc',
               }}>
