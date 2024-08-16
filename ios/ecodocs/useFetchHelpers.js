@@ -19,7 +19,7 @@ const useFetchHelpers = () => {
   // FORMS
 
   const uploadDoc = async (doc) => {
-    await fetch(`${Config.ECODOCS_SERVER}/forms/upload`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/forms/upload`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -36,22 +36,22 @@ const useFetchHelpers = () => {
   }
   
   const getTemplates = async () => {
-    const data = await fetch(`${Config.ECODOCS_SERVER}/forms/get`, {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       },
       body: JSON.stringify({
-        projectID: projectID,
+        orgCode: orgCode,
       }),
     });
     const templatesJson = await data.json()
     return templatesJson
   }
 
-  const getTemplate = async () => {
-    const data = await fetch(`${Config.ECODOCS_SERVER}/forms/get`, {
+  const getTemplate = async (formID) => {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -72,10 +72,13 @@ const useFetchHelpers = () => {
       userEmail: userEmail,
       userName: `${firstName} ${lastName}`,
       formName: newDocName,
+      shared: 0,
+      favorite: false,
+      archived: false,
       projectName: projects.find(project => project.projectID === projectID).projectName,
     }
 
-    await fetch(`${Config.ECODOCS_SERVER}/forms/create`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/forms/create`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -86,7 +89,7 @@ const useFetchHelpers = () => {
   }
 
   const updateForm = async(formID, key, value) => {
-    await fetch(`${Config.ECODOCS_SERVER}/forms/update`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/forms/update`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -103,7 +106,7 @@ const useFetchHelpers = () => {
   }
 
   const deleteForm = async(formID) => {
-    await fetch(`${Config.ECODOCS_SERVER}/forms/delete`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/forms/delete`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -123,7 +126,7 @@ const useFetchHelpers = () => {
   // ELEMENTS
 
   const createElements = async(formID, elements, versionID, versionNumber) => {
-    await fetch(`${Config.ECODOCS_SERVER}/elements/create`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/elements/create`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -141,7 +144,7 @@ const useFetchHelpers = () => {
   }
 
   const getElements = async(formID) => {
-    const data = await fetch(`${Config.ECODOCS_SERVER}/elements/get`, {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/elements/get`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -158,7 +161,7 @@ const useFetchHelpers = () => {
   }
 
   const updateElement = async(elementID, versionID, key, value) => {
-    await fetch(`${Config.ECODOCS_SERVER}/elements/update`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/elements/update`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -176,7 +179,7 @@ const useFetchHelpers = () => {
   }
 
   const deleteElement = async(elementID, versionID) => {
-    await fetch(`${Config.ECODOCS_SERVER}/elements/delete`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/elements/delete`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -197,7 +200,7 @@ const useFetchHelpers = () => {
   // VERSIONS
   
   const createVersion = async(formID, versionID, versionNumber) => {
-    await fetch(`${Config.ECODOCS_SERVER}/versions/create`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/versions/create`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -216,7 +219,7 @@ const useFetchHelpers = () => {
   }
 
   const getVersions = async(formID) => {
-    const data = await fetch(`${Config.ECODOCS_SERVER}/versions/get`, {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/versions/get`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -233,7 +236,7 @@ const useFetchHelpers = () => {
   }
 
   const deleteVersion = async(formID, versionID) => {
-    await fetch(`${Config.ECODOCS_SERVER}/versions/delete`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/versions/delete`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -254,7 +257,7 @@ const useFetchHelpers = () => {
   // SURVEYS
 
   const createSurvey = async(formID, versionID) => {
-    await fetch(`${Config.ECODOCS_SERVER}/surveys/create`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/surveys/create`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -272,7 +275,7 @@ const useFetchHelpers = () => {
   }
 
   const getSurvey = async(formID, versionID) => {
-    const data = await fetch(`${Config.ECODOCS_SERVER}/survey/get`, {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/survey/get`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -290,7 +293,7 @@ const useFetchHelpers = () => {
   }
 
   const getSurverys = async() => {
-    const data = await fetch(`${Config.ECODOCS_SERVER}/surveys/get`, {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/surveys/get`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -307,7 +310,7 @@ const useFetchHelpers = () => {
   }
 
   const updateSurvey = async(formID, versionID, key, value) => {
-    await fetch(`${Config.ECODOCS_SERVER}/surveys/update`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/surveys/update`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -325,7 +328,7 @@ const useFetchHelpers = () => {
   }
 
   const deleteSurvey = async(formID, versionID) => {
-    await fetch(`${Config.ECODOCS_SERVER}/surveys/delete`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/surveys/delete`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -341,7 +344,7 @@ const useFetchHelpers = () => {
   } 
 
   const copySurvey = async(formID, newProjectID) => {
-    await fetch(`${Config.ECODOCS_SERVER}/surveys/copy`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/surveys/copy`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -362,7 +365,7 @@ const useFetchHelpers = () => {
   // TAGS
 
   const createTag = async(formID, tag) => {
-    await fetch(`${Config.ECODOCS_SERVER}/tags/create`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/tags/create`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -378,7 +381,7 @@ const useFetchHelpers = () => {
   }
 
   const getTags = async(formID) => {
-    const data = await fetch(`${Config.ECODOCS_SERVER}/tags/get`, {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/tags/get`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -395,7 +398,7 @@ const useFetchHelpers = () => {
   }
 
   const getFormsByTag = async(tag) => {
-    const data = await fetch(`${Config.ECODOCS_SERVER}/tags/get-forms`, {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/tags/get-forms`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -412,7 +415,7 @@ const useFetchHelpers = () => {
   }
 
   const deleteTag = async(formID, tag) => {
-    await fetch(`${Config.ECODOCS_SERVER}/tags/delete`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/tags/delete`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

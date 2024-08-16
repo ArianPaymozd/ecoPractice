@@ -1,10 +1,25 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import * as DocumentPicker from 'expo-document-picker';
+import { useGlobalState } from "../../Context";
+import { useUniversalState } from "../../../Context";
+import useFetchHelpers from "../../useFetchHelpers";
 
 const useTemplateHelpers = () => {
 
   // CONTEXT VALUES
+  const {
+    orgCode
+  } = useUniversalState()
+  const {
+    forms, setForms
+  } = useGlobalState()
+
+  const {
+    createForm,
+    getTemplates,
+    updateForm
+  } = useFetchHelpers()
   
   
   
@@ -15,9 +30,11 @@ const useTemplateHelpers = () => {
   const [showTemplateList, setShowTemplateList] = useState(false)
   const [showBlankTemplate, setShowBlankTemplate] = useState(false)
   const [showConfirmTemplate, setShowConfirmTemplate] = useState(false)
+  const [templateListState, setTemplateListState] = useState('global')
   const [uploadDocInfo, setShowDocUploadInfo] = useState(null)
   const [globalTemplates, setGlobalTemplates] = useState(null)
   const [orgTemplates, setOrgTemplates] = useState(null)
+  const [favoriteTemplates, setFavoriteTemplates] = useState(null)
   const [selectedTemplate, setSelectedTemplate] = useState(null)
   const [searchingTemplates, setSearchingTemplates] = useState(false)
   const [templateSearchValue, setTemplateSearchValue] = useState('')
@@ -44,6 +61,25 @@ const useTemplateHelpers = () => {
   
   
   // useEffects
+  useEffect(() => {
+    let favorites = []
+    let org = []
+    let global = []
+    for (const form of forms) {
+      if (form.favorite) {
+        favorites.push(form)
+      }
+      if (form.orgCode === orgCode) {
+        org.push(form)
+      } else {
+        global.push(form)
+      }
+    }
+    setFavoriteTemplates(favorites)
+    setOrgTemplates(org)
+    setGlobalTemplates(global)
+    console.log(forms)
+  }, [JSON.stringify(forms)])
   
   
   
@@ -60,6 +96,19 @@ const useTemplateHelpers = () => {
       const doc = await DocumentPicker.getDocumentAsync()
       setNewDocInfo(doc)
       setShowDocUpload(true)
+    }
+
+    const handleCreateDoc = async () => {
+      await createForm(newDocName)
+      const templates = await getTemplates()
+      setForms(templates)
+      setShowBlankTemplate(false)
+    }
+
+    const handleFavoriteTemplate = async (formID, status) => {
+      await updateForm(formID, 'favorite', !status)
+      const templates = await getTemplates()
+      setForms(templates)
     }
 
 
@@ -115,10 +164,16 @@ const useTemplateHelpers = () => {
         showBlankTemplate, setShowBlankTemplate,
         showConfirmTemplate, setShowConfirmTemplate,
         newDocName, setNewDocName,
+        templateListState, setTemplateListState,
+        favoriteTemplates, setFavoriteTemplates,
+        orgTemplates, setOrgTemplates,
+        globalTemplates, setGlobalTemplates,
 
 
 
         handleSelectDocument,
+        handleCreateDoc,
+        handleFavoriteTemplate,
 
 
         styles,

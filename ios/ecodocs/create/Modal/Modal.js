@@ -27,11 +27,18 @@ import EcoFindReplace from '../../assets/icons/EcoFindReplace.svg'
 import EcoClearAll from '../../assets/icons/EcoClearAll.svg'
 import EcoBlankTemplate from '../../assets/icons/EcoBlankTemplate.svg'
 
-const Modal = () => {
+import { useGlobalState } from "../../Context";
+
+
+const Modal = ({useCreateHelpers}) => {
   const {
     getResponsiveWidth,
     getResponsiveHeight,
   } = useUniversalState()
+
+  const {
+    setShowModal
+  } = useCreateHelpers
 
   const helpers = useModalHelpers()
 
@@ -57,7 +64,7 @@ const Modal = () => {
 
   return (
     <>
-      <SlideUp zIndex={20}>
+      <SlideUp toggler={() => setShowModal(false)} zIndex={20}>
         <View 
           style={{
             paddingHorizontal: getResponsiveWidth(16),
