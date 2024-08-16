@@ -5,15 +5,21 @@ import { useGlobalState } from "../../Context";
 import { useUniversalState } from "../../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
 
-const useTemplateHelpers = () => {
+const useTemplateHelpers = (useCreateHelpers) => {
 
   // CONTEXT VALUES
   const {
     orgCode
   } = useUniversalState()
   const {
-    forms, setForms
+    forms, setForms,
+    docInfo, setDocInfo
   } = useGlobalState()
+
+  const {
+    setShowCanvas,
+    setShowTemplatePage,
+  } = useCreateHelpers
 
   const {
     createForm,
@@ -66,6 +72,9 @@ const useTemplateHelpers = () => {
     let org = []
     let global = []
     for (const form of forms) {
+      if (selectedTemplate && form.formID === selectedTemplate.formID) {
+        setSelectedTemplate(form)
+      }
       if (form.favorite) {
         favorites.push(form)
       }
@@ -105,10 +114,11 @@ const useTemplateHelpers = () => {
       setShowBlankTemplate(false)
     }
 
-    const handleFavoriteTemplate = async (formID, status) => {
-      await updateForm(formID, 'favorite', !status)
-      const templates = await getTemplates()
-      setForms(templates)
+
+    const handleSelectTemplate = (template) => {
+      setDocInfo(template)
+      setShowCanvas(true)
+      setShowTemplatePage(false)
     }
 
 
@@ -168,12 +178,13 @@ const useTemplateHelpers = () => {
         favoriteTemplates, setFavoriteTemplates,
         orgTemplates, setOrgTemplates,
         globalTemplates, setGlobalTemplates,
+        selectedTemplate, setSelectedTemplate,
 
 
 
         handleSelectDocument,
         handleCreateDoc,
-        handleFavoriteTemplate,
+        handleSelectTemplate,
 
 
         styles,

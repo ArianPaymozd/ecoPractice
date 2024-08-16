@@ -45,7 +45,6 @@ const useModalHelpers = () => {
   const [paperSize, setPaperSize] = useState('Letter (8.5 x 11 in)')
   const [margins, setMargins] = useState("Default")
   const [versions, setVersions] = useState(null)
-  const [isFavorite, setIsFavorite] = useState(false)
   const [newDocument, setNewDocument] = useState(null)
   const [exportSelection, setExportSelection] = useState(0)
   const [renamedDoc, setRenamedDoc] = useState('')
@@ -246,7 +245,6 @@ const useModalHelpers = () => {
         paperSize, setPaperSize,
         margins, setMargins,
         versions, setVersions,
-        isFavorite, setIsFavorite,
         exportSelection, setExportSelection,
         renamedDoc, setRenamedDoc,
         showClearPopup, setShowClearPopup,

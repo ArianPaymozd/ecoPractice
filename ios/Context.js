@@ -77,6 +77,16 @@ export function ContextProvider({ children }) {
     return deviceWidth * percent;
   };
 
+
+  function timeConverter(UNIX_timestamp) {
+    const a = new Date(UNIX_timestamp * 1000);
+    const year = a.getFullYear();
+    const month = a.getMonth() + 1;
+    const date = a.getDate();
+    const time = `${month}/${date}/${year}`;
+    return time;
+  }
+
   useEffect(() => {
     const navBar = Dimensions.get('screen').height -( Dimensions.get('window').height + StatusBar.currentHeight)
     setNavBarHeight(navBar);
@@ -460,6 +470,7 @@ export function ContextProvider({ children }) {
         getResponsiveHeight,
         getResponsiveWidth,
         handleDeleteAssociatedRequests,
+        timeConverter
       }}
     >
       {children}

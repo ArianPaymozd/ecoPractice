@@ -29,7 +29,7 @@ const Create = () => {
         showTemplatePage && <Templates useCreateHelpers={helpers}/>
       }
       {
-        showCanvas && <Canvas />
+        showCanvas && <Canvas useCreateHelpers={helpers} />
       }
       {
         showModal && <Modal useCreateHelpers={helpers} />

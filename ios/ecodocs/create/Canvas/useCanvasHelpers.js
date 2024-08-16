@@ -42,8 +42,8 @@ const useCanvasHelpers = () => {
   
   
   // CONSTANTS
-  const canvasWidth = 390
-  const canvasHeight = 700
+  const canvasWidth = getResponsiveWidth(358)
+  const canvasHeight = getResponsiveHeight(463)
 
   const elementSelection = [
     {

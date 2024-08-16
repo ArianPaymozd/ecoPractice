@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useGlobalState } from "../../Context";
 import { useUniversalState } from "../../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
@@ -27,6 +27,7 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
   
   
   // STATE VALUES
+  const [loadState, setLoadState] = useState(0)
   
   
   
@@ -66,6 +67,9 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
   // HANDLERS
   const handleLoad = async () => {
     try {
+      const interval = setInterval(() => {
+        setLoadState(prev => prev + 1)
+      }, 250) 
       if (docID.length) {
         const template = await getTemplate(docID)
         setDocInfo(template)
@@ -75,13 +79,19 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
         const templates = await getTemplates()
         console.log("TEMPLATES", templates)
         setForms(templates)
-        setShowTemplatePage(true)
-        setShowLoading(false)
+        clearInterval(interval)
+        setLoadState(100)
+        setTimeout(() => {
+          setShowTemplatePage(true)
+          setShowLoading(false)
+        }, 500)
       }
     } catch (error) {
       console.log(error)
-      setShowTemplatePage(true)
-      setShowLoading(false)
+      setTimeout(() => {
+        setShowTemplatePage(true)
+        setShowLoading(false)
+      }, 500)
     }
   }
   
@@ -89,6 +99,7 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
   
   
       return {
+        loadState, setLoadState,
       }
   }
   

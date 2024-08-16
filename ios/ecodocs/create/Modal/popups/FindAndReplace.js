@@ -1,13 +1,17 @@
-import { Text, TouchableOpacity, View } from "react-native"
+import { Text, TextInput, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
 
-const FindAndReplace = () => {
+const FindAndReplace = ({useModalHelpers}) => {
   const {
     deviceWidth,
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
   } = useUniversalState()
+
+  const {
+    setShowFindAndReplace
+  } = useModalHelpers
 
 
   return (
@@ -25,7 +29,7 @@ const FindAndReplace = () => {
       }}
     >
       <TouchableOpacity
-        onPress={() => {}}
+        onPress={() => {setShowFindAndReplace(false)}}
       >
         <Text
           style={{
