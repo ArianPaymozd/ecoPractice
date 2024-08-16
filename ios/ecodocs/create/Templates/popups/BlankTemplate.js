@@ -12,6 +12,10 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
   const {
     setShowBlankTemplate,
     newDocName, setNewDocName, 
+
+
+
+    handleCreateDoc,
     
 
     styles,
@@ -107,8 +111,8 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
             </TouchableOpacity>
 
             <TouchableOpacity 
-              disabled ={newDocName.length === 0} 
-              onPress={ () => {setShowCanvas(true); setshowTemplatePage(false)}}
+              disabled={newDocName.length === 0} 
+              onPress={ () => {handleCreateDoc()}}
               style={{
                 ...styles.fillButton,
                 backgroundColor: newDocName.length === 0 ? '#3f3f3f' : '#76B1CC',

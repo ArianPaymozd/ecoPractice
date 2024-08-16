@@ -23,7 +23,8 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
     getResponsiveWidth,
     getResponsiveHeight,
     setBuffering,
-    permissions
+    permissions,
+    setAppState,
   } = useUniversalState();
 
   const styles = StyleSheet.create({
@@ -62,6 +63,10 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                 <Text style={{ ...styles.appName, fontSize: getResponsiveHeight(16) }}>{appName}</Text>
                 <TouchableOpacity
                   onPress={() => {
+                    if (app === 'ecodocs') {
+                      setAppState(2);
+                      return;
+                    }
                     setBuffering(true);
                     setShowAddAssetState(app)
                     setPopulateCreatePage(true);

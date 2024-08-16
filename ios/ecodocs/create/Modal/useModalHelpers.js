@@ -2,8 +2,8 @@ import { useState, useRef } from "react"
 import {StyleSheet} from "react-native"
 import { useGlobalState } from "../../Context"
 import { useUniversalState } from '../../../Context';
-import { useFetchHelpers } from '.././useFetchHelpers';
 import * as DocumentPicker from 'expo-document-picker';
+import useFetchHelpers from "../../useFetchHelpers";
 
 const useModalHelpers = () => {
 
@@ -19,7 +19,7 @@ const useModalHelpers = () => {
 
   const {
     updateForm,
-  } = useFetchHelpers
+  } = useFetchHelpers()
   
   
   

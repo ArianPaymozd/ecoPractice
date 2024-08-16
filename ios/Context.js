@@ -27,6 +27,7 @@ export function ContextProvider({ children }) {
   const [projectID, setProjectID] = useState('');
   const [projectClient, setProjectClient] = useState('');
   const [stationID, setStationID] = useState('');
+  const [docID, setDocID] = useState('');
   const [aaID, setAAID] = useState('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -409,6 +410,8 @@ export function ContextProvider({ children }) {
         userRole,
         userPermission,
         transferRequests,
+        docID,
+        setDocID,
         setTransferRequests,
         setUserPermission,
         setUserRole,
