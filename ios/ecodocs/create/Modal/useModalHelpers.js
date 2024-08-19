@@ -16,6 +16,7 @@ const useModalHelpers = () => {
 
   const {
     forms, setForms,
+    docInfo,
   } = useGlobalState();
 
   const {
@@ -33,10 +34,12 @@ const useModalHelpers = () => {
   const [showPaperSize, setShowPaperSize] = useState(false)
   const [showMargins, setShowMargins] = useState(false)
   const [showCustomMargins, setShowCustomMargins] = useState(false)
-  const [topCustomMargin, setTopCustomMargin] = useState(null)
-  const [bottomCustomMargin, setBottomCustomMargin] = useState(null)
-  const [leftCustomMargin, setLeftCustomMargin] = useState(null)
-  const [rightCustomMargin, setRightCustomMargin] = useState(null)
+  const [customMargins, setCustomMargins] = useState([
+    {label: 'Top', value: null},
+    {label: 'Bottom', value: null},
+    {label: 'Left', value: null},
+    {label: 'Right', value: null},
+  ])
   const [showVersionControl, setShowVersionControl] = useState(false)
   const [showExport, setShowExport] = useState(false)
   const [showUpload, setShowUpload] = useState(false)
@@ -88,15 +91,6 @@ const useModalHelpers = () => {
     {label: 'Custom', value: 'Custom'},
   ]
 
-  let customMargins = [
-    {label: 'Top', value: '1'},
-    {label: 'Bottom', value: '1'},
-    {label: 'Left', value: '1'},
-    {label: 'Right', value: '1'},
-  ]
-  
-  
-  
   
   // ANIMATIONs
   
@@ -123,7 +117,7 @@ const useModalHelpers = () => {
   }
 
   const handleArchive = async() => {
-    await updateForm(formID, 'archived', archived=true)
+    await updateForm(formID, 'archived', true)
   }
 
   const handleRemoveTag = (tag) => {
@@ -146,32 +140,44 @@ const useModalHelpers = () => {
 }
 
   const updateCustomMargins = () => {
-    if(topCustomMargin <= 0 || 
-      bottomCustomMargin <= 0 || 
-      leftCustomMargin <= 0 || 
-      rightCustomMargin <= 0) {
+    let tempArray = customMargins;
+
+    for (let i = 0; i < 4; i++) {
+      if (tempArray[i].value === null) {
+        tempArray[i].value = 1;
+      }
+      if (tempArray[i].value < 0) {  
         setPopupMsgState({ message: `Please enter margin values above 0.`, success: false });
         setClearPopupState(true);
-    } else {
-        if (topCustomMargin === null) setTopCustomMargin(1);
-        if (bottomCustomMargin === null) setBottomCustomMargin(1);
-        if (leftCustomMargin === null) setLeftCustomMargin(1);
-        if (rightCustomMargin === null) setRightCustomMargin(1);
-    
-        if (topCustomMargin !== customMargins[0].value || 
-            bottomCustomMargin !== customMargins[1].value || 
-            leftCustomMargin !== customMargins[2].value || 
-            rightCustomMargin !== customMargins[3].value) {
-          customMargins[0].value = topCustomMargin;
-          customMargins[1].value = bottomCustomMargin;
-          customMargins[2].value = leftCustomMargin;
-          customMargins[3].value = rightCustomMargin;
-        }
-    
-        setPopupMsgState({ message: `Changes saved!`, success: true });
-        setClearPopupState(true);
+        revertCustomMargins();
+        return;
+      }
     }
+
+    for (const margin of tempArray) {
+      if (margin.value !== docInfo[`margin${margin.label}`]) {
+        updateForm(docInfo.formID, `margin${margin.label}`, margin.value);
+        }
+      }
+
+    setPopupMsgState({ message: `Changes saved!`, success: true });
+    setClearPopupState(true);
+    
   };
+
+  const updateCustomMarginInputs = (value, index) => {
+    const tempArray = [...customMargins];
+    tempArray[index].value = value; 
+    setCustomMargins(tempArray);
+  }
+
+  const revertCustomMargins = () => {
+    let tempArray = customMargins;
+
+    for (const margin of tempArray) {
+      margin.value = docInfo[`margin${margin.label}`] === undefined ? docInfo[`margin${margin.label}`] : null;
+    }
+  }
 
 
   const scrollViewRef = useRef(null);
@@ -256,6 +262,15 @@ const useModalHelpers = () => {
       borderColor: '#686868',
     },
 
+    findReplaceBox: {
+      backgroundColor: '#1e1e1e',
+      borderRadius: 5,
+      borderWidth: 1.35,
+      borderColor: 'rgba(204,204,204,0.5)',
+      color: '#f1f1f1',
+      fontFamily: 'Inter-Regular',
+    }
+
   })
   
   
@@ -287,16 +302,12 @@ const useModalHelpers = () => {
         tagList, setTagList,
         hiddenTextInputRef,
         showCustomMargins, setShowCustomMargins,
-        topCustomMargin, setTopCustomMargin,
-        bottomCustomMargin, setBottomCustomMargin,
-        leftCustomMargin, setLeftCustomMargin,
-        rightCustomMargin, setRightCustomMargin,
+        customMargins, setCustomMargins,
         
 
         sharedWith,
         paperSizes,
         marginOptions,
-        customMargins,
 
 
         handleSelectDocument,
@@ -306,6 +317,8 @@ const useModalHelpers = () => {
         scrollViewRef,
         addTagAndScroll,
         updateCustomMargins,
+        updateCustomMarginInputs,
+        revertCustomMargins,
 
 
 

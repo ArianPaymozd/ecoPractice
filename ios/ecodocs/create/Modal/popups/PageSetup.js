@@ -40,20 +40,18 @@ const PageSetup = ({useModalHelpers}) => {
     verticalOrientation, setVerticalOrientation,
     hiddenTextInputRef,
     showCustomMargins, setShowCustomMargins,
-    topCustomMargin, setTopCustomMargin,
-    bottomCustomMargin, setBottomCustomMargin,
-    leftCustomMargin, setLeftCustomMargin,
-    rightCustomMargin, setRightCustomMargin,
+    customMargins, setCustomMargins,
 
 
 
     paperSizes,
     marginOptions,
-    customMargins,
 
 
 
     updateCustomMargins,
+    updateCustomMarginInputs,
+    revertCustomMargins,
 
 
 
@@ -558,18 +556,18 @@ const PageSetup = ({useModalHelpers}) => {
                           ...styles.description,
                           fontSize: getResponsiveHeight(13),
                           marginBottom: getResponsiveHeight(4),
-                          color: !topCustomMargin ? 'rgba(204,204,204,0.9)' : '#f1f1f1',
+                          color: customMargins && customMargins.length && !customMargins[0].value ? 'rgba(204,204,204,0.9)' : '#f1f1f1',
                         }}>
                           Top
-                          {topCustomMargin ? `: ${customMargins[0].value}"` : ''}
+                          {customMargins && customMargins.length && customMargins[0].value ? `: ${customMargins[0].value}"` : ''}
                         </Text>
                         <Text style={{
                           ...styles.description,
                           fontSize: getResponsiveHeight(13),
-                          color: !leftCustomMargin ? 'rgba(204,204,204,0.9)' : '#f1f1f1',
+                          color: customMargins && customMargins.length && !customMargins[2].value ? 'rgba(204,204,204,0.9)' : '#f1f1f1',
                         }}>
                           Left
-                          {leftCustomMargin ? `: ${customMargins[2].value}"` : ''}
+                          {customMargins && customMargins.length && customMargins[2].value ? `: ${customMargins[2].value}"` : ''}
                         </Text>
                       </View>
                     </View>
@@ -592,18 +590,18 @@ const PageSetup = ({useModalHelpers}) => {
                           ...styles.description,
                           fontSize: getResponsiveHeight(13),
                           marginBottom: getResponsiveHeight(4),
-                          color: !bottomCustomMargin ? 'rgba(204,204,204,0.9)' : '#f1f1f1',
+                          color: customMargins && customMargins.length && !customMargins[1].value ? 'rgba(204,204,204,0.9)' : '#f1f1f1',
                         }}>
                           Bottom
-                          {bottomCustomMargin ? `: ${customMargins[1].value}"` : ''}
+                          {customMargins && customMargins.length && customMargins[1].value ? `: ${customMargins[1].value}"` : ''}
                         </Text>
                         <Text style={{
                           ...styles.description,
                           fontSize: getResponsiveHeight(13),
-                          color: !rightCustomMargin ? 'rgba(204,204,204,0.9)' : '#f1f1f1',
+                          color: customMargins && customMargins.length && !customMargins[3].value ? 'rgba(204,204,204,0.9)' : '#f1f1f1',
                         }}>
                           Right
-                          {rightCustomMargin ? `: ${customMargins[2].value}"` : ''}
+                          {customMargins && customMargins.length && customMargins[3].value ? `: ${customMargins[2].value}"` : ''}
                         </Text>
                       </View>
                     </View>
@@ -637,6 +635,7 @@ const PageSetup = ({useModalHelpers}) => {
               <TouchableOpacity
                 onPress={() => {
                   Keyboard.dismiss();
+                  revertCustomMargins();
                   setShowCustomMargins(false);
                 }}
               >
@@ -700,10 +699,10 @@ const PageSetup = ({useModalHelpers}) => {
                         Top:
                       </Text>
                       <TextInput 
-                        placeholder={customMargins[0].value}
+                        placeholder={customMargins[0].value === null ? '1' : customMargins[0].value.toString()}
                         placeholderTextColor= '#cccccc'
-                        value = {topCustomMargin}
-                        onChangeText={setTopCustomMargin}
+                        value = {customMargins[0].value}
+                        onChangeText={(value) => updateCustomMarginInputs(value, 0)}
                         style={{
                           borderBottomColor: '#cccccc',
                           borderBottomWidth: 1,
@@ -730,10 +729,10 @@ const PageSetup = ({useModalHelpers}) => {
                         Left:
                       </Text>
                       <TextInput 
-                        placeholder={customMargins[2].value}
+                        placeholder={customMargins[2].value === null ? '1' : customMargins[2].value.toString()}
                         placeholderTextColor= '#cccccc'
-                        value = {leftCustomMargin}
-                        onChangeText={setLeftCustomMargin}
+                        value = {customMargins[2].value}
+                        onChangeText={(value) => updateCustomMarginInputs(value, 2)}
                         style={{
                           borderBottomColor: '#cccccc',
                           borderBottomWidth: 1,
@@ -764,10 +763,10 @@ const PageSetup = ({useModalHelpers}) => {
                         Bottom:
                       </Text>
                       <TextInput 
-                        placeholder={customMargins[1].value}
+                        placeholder={customMargins[1].value === null ? '1' : customMargins[1].value.toString()}
                         placeholderTextColor= '#cccccc'
-                        value = {bottomCustomMargin}
-                        onChangeText={setBottomCustomMargin}
+                        value = {customMargins[1].value}
+                        onChangeText={(value) => updateCustomMarginInputs(value, 1)}
                         style={{
                           borderBottomColor: '#cccccc',
                           borderBottomWidth: 1,
@@ -794,10 +793,10 @@ const PageSetup = ({useModalHelpers}) => {
                         Right:
                       </Text>
                       <TextInput 
-                        placeholder={customMargins[3].value}
+                        placeholder={customMargins[3].value === null ? '1' : customMargins[3].value.toString()}
                         placeholderTextColor= '#cccccc'
-                        value = {rightCustomMargin}
-                        onChangeText={setRightCustomMargin}
+                        value = {customMargins[3].value}
+                        onChangeText={(value) => updateCustomMarginInputs(value, 3)}
                         style={{
                           borderBottomColor: '#cccccc',
                           borderBottomWidth: 1,
