@@ -2,7 +2,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View } from 'react
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useUniversalState } from '../Context';
 
-const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = true, offset = -100 }) => {
+const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = true, offset = -100, background=true }) => {
   const { deviceHeight, deviceWidth, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
   return (
     <>
@@ -30,7 +30,7 @@ const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = t
               left: 0,
               width: deviceWidth,
               height: deviceHeight,
-              backgroundColor: 'rgba(0,0,0,0.83)',
+              backgroundColor: !background ? 'transparent' : 'rgba(0,0,0,0.83)',
               zIndex: zIndex - 1,
             }}
           >

@@ -1,7 +1,19 @@
-import { Text, TouchableOpacity, View } from "react-native"
+import { 
+  Text, 
+  TouchableOpacity, 
+  View, 
+  TextInput, 
+  KeyboardAvoidingView 
+} from "react-native"
 import { useUniversalState } from "../../../../Context"
+import SlideUp from "../../../../universalComponents/SlideUp"
 
-const FindAndReplace = () => {
+import EcoX from '../../../assets/icons/EcoX.svg';
+import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
+import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry";
+
+
+const FindAndReplace = ({useModalHelpers}) => {
   const {
     deviceWidth,
     deviceHeight,
@@ -9,40 +21,134 @@ const FindAndReplace = () => {
     getResponsiveHeight,
   } = useUniversalState()
 
+  const {
+    setShowFindAndReplace,
+
+
+    styles,
+  } = useModalHelpers
+
 
   return (
-    <View
+    <KeyboardAvoidingView
       style={{
         height: deviceHeight,
         width: deviceWidth,
         position: 'absolute',
         top: 0,
         left: 0,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#1E1E1E',
-        zIndex: 30,
+        // justifyContent: 'center',
+        // alignItems: 'center',
+        backgroundColor: 'rgba(0,0,0,0.83)',
+        zIndex: 35,
       }}
     >
-      <TouchableOpacity
-        onPress={() => {}}
-      >
-        <Text
-          style={{
-            color: 'white',
-            fontSize: getResponsiveWidth(30),
-          }}
+      <View style={{
+        paddingHorizontal: getResponsiveWidth(16),
+        zIndex: 99999,
+      }}>
+        <TouchableOpacity
+          onPress={() => setShowFindAndReplace(false)}
+          style={{ marginTop: getResponsiveHeight(76) }}
         >
-          BACK
-        </Text>
-      </TouchableOpacity>
-      <TextInput
-        placeholder={"Find"}
-      />
-      <TextInput
-        placeholder={"Replace with"}
-      />
-    </View>
+          <EcoX />
+        </TouchableOpacity>
+      </View>
+
+      <SlideUp background={false} offset={0}>
+        <View style={{
+          paddingHorizontal: getResponsiveWidth(16),
+        }}>
+          <View style={{
+            marginTop: getResponsiveHeight(16),
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}>
+            <TextInput
+              placeholder="Find"
+              placeholderTextColor= '#cccccc'
+              style={{
+                ...styles.findReplaceBox, 
+                width: getResponsiveWidth(282),
+                paddingVertical: getResponsiveHeight(8),
+                paddingHorizontal: getResponsiveWidth(12),
+              }}
+              numberOfLines={1}
+            />
+            <TouchableOpacity 
+              width={getResponsiveWidth(6)} 
+              height={getResponsiveHeight(12)}
+              style={{ 
+                transform: [{ rotate: '270deg' }],
+                marginRight: getResponsiveWidth(28),
+                marginLeft: getResponsiveWidth(20),
+               }}
+              >
+              <EcoBackArrow />
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              width={getResponsiveWidth(6)} 
+              height={getResponsiveHeight(12)}
+              style={{ transform: [{ rotate: '90deg' }] }}
+              >
+              <EcoBackArrow />
+            </TouchableOpacity>
+          </View>
+          <View style={{
+            marginTop: getResponsiveHeight(12),
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginBottom: getResponsiveHeight(16),
+            justifyContent: 'space-between',
+          }}>
+            <TextInput
+              placeholder="Replace with"
+              placeholderTextColor= '#cccccc'
+              style={{
+                ...styles.findReplaceBox,
+                width: getResponsiveWidth(192),
+                paddingVertical: getResponsiveHeight(8),
+                paddingHorizontal: getResponsiveWidth(12),
+              }}
+              numberOfLines={1}
+            />
+            <TouchableOpacity style={{
+              ...styles.findReplaceBox,
+              borderRadius: 4,
+              paddingVertical: getResponsiveHeight(8),
+              width: getResponsiveWidth(93),
+              alignItems: 'center',
+            }}>
+              <Text style={{
+                fontFamily: 'Inter-Regular',
+                fontSize: getResponsiveHeight(14),
+                color: '#ededed',
+              }}>
+                Replace
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity style={{
+              ...styles.findReplaceBox,
+              borderRadius: 4,
+              paddingVertical: getResponsiveHeight(8),
+              width: getResponsiveWidth(57),
+              alignItems: 'center',
+            }}>
+              <Text style={{
+                fontFamily: 'Inter-Regular',
+                fontSize: getResponsiveHeight(14),
+                color: '#ededed',
+              }}>
+                All
+              </Text>
+            </TouchableOpacity>
+
+          </View>
+        </View>
+      </SlideUp>
+    </KeyboardAvoidingView>
   )
 }
 

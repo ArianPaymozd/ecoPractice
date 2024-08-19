@@ -1,3 +1,4 @@
+import React from 'react';
 import { 
   Text, 
   TouchableOpacity, 
@@ -14,6 +15,9 @@ import Picker from '../../../../universalComponents/Picker';
 import EcoX from '../../../assets/icons/EcoX.svg';
 import EcoArrow from '../../../assets/icons/EcoArrow.svg';
 import EcoDefaultMargin from '../../../assets/icons/EcoDefaultMargin.svg';
+import EcoNarrow from '../../../assets/icons/EcoNarrow.svg';
+import EcoWide from '../../../assets/icons/EcoWide.svg';
+import EcoCustom from '../../../assets/icons/EcoCustom.svg';
 import EcoOrientation from '../../../assets/icons/EcoOrientation.svg';
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
 import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry";
@@ -36,11 +40,19 @@ const PageSetup = ({useModalHelpers}) => {
     verticalOrientation, setVerticalOrientation,
     hiddenTextInputRef,
     showCustomMargins, setShowCustomMargins,
+    customMargins, setCustomMargins,
+
 
 
     paperSizes,
     marginOptions,
-    customMargins,
+
+
+
+    updateCustomMargins,
+    updateCustomMarginInputs,
+    revertCustomMargins,
+
 
 
     styles,
@@ -351,13 +363,13 @@ const PageSetup = ({useModalHelpers}) => {
                     {margins==='Narrow' ?  (
                       <View style={{padding: getResponsiveHeight(3.5)}}>
                         <View style={{borderWidth: 3.5, borderColor: '#007aff'}}>
-                          <EcoDefaultMargin />
+                          <EcoNarrow />
                         </View>
                       </View>
                     ) : ( 
                       <View style={{padding: getResponsiveHeight(3.5)}}>
                         <View style={{borderWidth: 3.5, borderColor: '#1e1e1e'}}>
-                          <EcoDefaultMargin />
+                          <EcoNarrow />
                         </View>
                       </View>
                     )}
@@ -429,13 +441,13 @@ const PageSetup = ({useModalHelpers}) => {
                     {margins==='Wide' ?  (
                       <View style={{padding: getResponsiveHeight(3.5)}}>
                         <View style={{borderWidth: 3.5, borderColor: '#007aff'}}>
-                          <EcoDefaultMargin />
+                          <EcoWide />
                         </View>
                       </View>
                     ) : ( 
                       <View style={{padding: getResponsiveHeight(3.5)}}>
                         <View style={{borderWidth: 3.5, borderColor: '#1e1e1e'}}>
-                          <EcoDefaultMargin />
+                          <EcoWide />
                         </View>
                       </View>
                     )}
@@ -506,7 +518,7 @@ const PageSetup = ({useModalHelpers}) => {
                     onPress={() => {
                       setMargins('Custom'); 
                       hiddenTextInputRef.current.focus(); 
-                      setShowCustomMargins(true)
+                      setShowCustomMargins(true);
                     }}
                     style={{
                       flexDirection: 'row', 
@@ -515,13 +527,13 @@ const PageSetup = ({useModalHelpers}) => {
                     {margins==='Custom' ?  (
                       <View style={{padding: getResponsiveHeight(3.5)}}>
                         <View style={{borderWidth: 3.5, borderColor: '#007aff'}}>
-                          <EcoDefaultMargin />
+                          <EcoCustom />
                         </View>
                       </View>
                     ) : ( 
                       <View style={{padding: getResponsiveHeight(3.5)}}>
                         <View style={{borderWidth: 3.5, borderColor: '#1e1e1e'}}>
-                          <EcoDefaultMargin />
+                          <EcoCustom />
                         </View>
                       </View>
                     )}
@@ -544,16 +556,18 @@ const PageSetup = ({useModalHelpers}) => {
                           ...styles.description,
                           fontSize: getResponsiveHeight(13),
                           marginBottom: getResponsiveHeight(4),
-                          color: 'rgba(204,204,204,0.9)',
+                          color: customMargins && customMargins.length && !customMargins[0].value ? 'rgba(204,204,204,0.9)' : '#f1f1f1',
                         }}>
                           Top
+                          {customMargins && customMargins.length && customMargins[0].value ? `: ${customMargins[0].value}"` : ''}
                         </Text>
                         <Text style={{
                           ...styles.description,
                           fontSize: getResponsiveHeight(13),
-                          color: 'rgba(204,204,204,0.9)',
+                          color: customMargins && customMargins.length && !customMargins[2].value ? 'rgba(204,204,204,0.9)' : '#f1f1f1',
                         }}>
                           Left
+                          {customMargins && customMargins.length && customMargins[2].value ? `: ${customMargins[2].value}"` : ''}
                         </Text>
                       </View>
                     </View>
@@ -576,16 +590,18 @@ const PageSetup = ({useModalHelpers}) => {
                           ...styles.description,
                           fontSize: getResponsiveHeight(13),
                           marginBottom: getResponsiveHeight(4),
-                          color: 'rgba(204,204,204,0.9)',
+                          color: customMargins && customMargins.length && !customMargins[1].value ? 'rgba(204,204,204,0.9)' : '#f1f1f1',
                         }}>
                           Bottom
+                          {customMargins && customMargins.length && customMargins[1].value ? `: ${customMargins[1].value}"` : ''}
                         </Text>
                         <Text style={{
                           ...styles.description,
                           fontSize: getResponsiveHeight(13),
-                          color: 'rgba(204,204,204,0.9)',
+                          color: customMargins && customMargins.length && !customMargins[3].value ? 'rgba(204,204,204,0.9)' : '#f1f1f1',
                         }}>
                           Right
+                          {customMargins && customMargins.length && customMargins[3].value ? `: ${customMargins[2].value}"` : ''}
                         </Text>
                       </View>
                     </View>
@@ -601,31 +617,36 @@ const PageSetup = ({useModalHelpers}) => {
         }
 
         {margins==='Custom' && showCustomMargins &&
-          <View
+          <KeyboardAvoidingView
             style={{
               height: deviceHeight,
               width: deviceWidth,
-              backgroundColor: '#1E1E1E',
+              backgroundColor: '#1e1e1e',
               zIndex: 30,
             }}
           >
             <View style={{
               flexDirection: 'row',
               alignItems: 'center',
-              marginTop: getResponsiveHeight(76),
+              marginTop: getResponsiveHeight(64),
               justifyContent: 'space-between',
               paddingHorizontal: getResponsiveWidth(16),
             }}>
               <TouchableOpacity
                 onPress={() => {
                   Keyboard.dismiss();
+                  revertCustomMargins();
                   setShowCustomMargins(false);
                 }}
               >
                 <EcoBackArrow />
               </TouchableOpacity>
 
-              <TouchableOpacity>
+              <TouchableOpacity 
+                onPress={() => {
+                  updateCustomMargins();
+                  setShowCustomMargins(false);
+                }}>
                 <Text style={{
                   ...styles.headerText, 
                   fontSize: getResponsiveHeight(15),
@@ -636,146 +657,164 @@ const PageSetup = ({useModalHelpers}) => {
               </TouchableOpacity>
             </View>
 
-            <View 
-              zIndex={35} 
-              style={{
-                backgroundColor: '#2a2a2a',
-                borderTopLeftRadius: 6, 
-                borderTopRightRadius: 6,
-                paddingHorizontal: getResponsiveWidth(16),
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              }}>
-              <View 
-                style={{
-                  flexDirection: 'column'
-                }}>
-                  <View style={{
-                    flexDirection: 'row',
-                    marginTop: getResponsiveHeight(16),
-                  }}>
-                    <Text style={{
-                      ...styles.description,
-                      fontSize: getResponsiveHeight(14),
-                      marginRight: getResponsiveWidth(12),
-                    }}>
-                      Top:
-                    </Text>
-                    <TextInput 
-                      placeholder={customMargins[0].value}
-                      placeholderTextColor= '#cccccc'
-                      // value = {renamedDoc}
-                      // onChangeText={setRenamedDoc}
-                      style={{
-                        borderBottomColor: '#cccccc',
-                        borderBottomWidth: 1,
-                        paddingBottom: getResponsiveHeight(4),
-                        fontFamily: 'Poppins-Medium',
-                        fontSize: getResponsiveHeight(14),
-                        color: '#f1f1f1',
-                        width: getResponsiveWidth(100),
-                        textAlign: 'center',
-                      }}
-                    />
-                  </View>
-
-                  <View style={{
-                    flexDirection: 'row',
-                    marginTop: getResponsiveHeight(28),
-                    marginBottom: getResponsiveHeight(20),
-                  }}>
-                    <Text style={{
-                      ...styles.description,
-                      fontSize: getResponsiveHeight(14),
-                      marginRight: getResponsiveWidth(12),
-                    }}>
-                      Left:
-                    </Text>
-                    <TextInput 
-                      placeholder={customMargins[2].value}
-                      placeholderTextColor= '#cccccc'
-                      // value = {renamedDoc}
-                      // onChangeText={setRenamedDoc}
-                      style={{
-                        borderBottomColor: '#cccccc',
-                        borderBottomWidth: 1,
-                        paddingBottom: getResponsiveHeight(4),
-                        fontFamily: 'Poppins-Medium',
-                        fontSize: getResponsiveHeight(14),
-                        color: '#f1f1f1',
-                        width: getResponsiveWidth(100),
-                        textAlign: 'center',
-                      }}
-                    />
-                  </View>
-              </View>
-
-              <View 
-                style={{
-                  flexDirection: 'column'
-                }}>
-                  <View style={{
-                    flexDirection: 'row',
-                    marginTop: getResponsiveHeight(16),
-                  }}>
-                    <Text style={{
-                      ...styles.description,
-                      fontSize: getResponsiveHeight(14),
-                      marginRight: getResponsiveWidth(12),
-                    }}>
-                      Bottom:
-                    </Text>
-                    <TextInput 
-                      placeholder={customMargins[1].value}
-                      placeholderTextColor= '#cccccc'
-                      // value = {renamedDoc}
-                      // onChangeText={setRenamedDoc}
-                      style={{
-                        borderBottomColor: '#cccccc',
-                        borderBottomWidth: 1,
-                        paddingBottom: getResponsiveHeight(4),
-                        fontFamily: 'Poppins-Medium',
-                        fontSize: getResponsiveHeight(14),
-                        color: '#f1f1f1',
-                        width: getResponsiveWidth(100),
-                        textAlign: 'center',
-                      }}
-                    />
-                  </View>
-
-                  <View style={{
-                    flexDirection: 'row',
-                    marginTop: getResponsiveHeight(28),
-                    justifyContent: 'flex-end'
-                  }}>
-                    <Text style={{
-                      ...styles.description,
-                      fontSize: getResponsiveHeight(14),
-                      marginRight: getResponsiveWidth(12),
-                    }}>
-                      Right:
-                    </Text>
-                    <TextInput 
-                      placeholder={customMargins[3].value}
-                      placeholderTextColor= '#cccccc'
-                      // value = {renamedDoc}
-                      // onChangeText={setRenamedDoc}
-                      style={{
-                        borderBottomColor: '#cccccc',
-                        borderBottomWidth: 1,
-                        paddingBottom: getResponsiveHeight(4),
-                        fontFamily: 'Poppins-Medium',
-                        fontSize: getResponsiveHeight(14),
-                        color: '#f1f1f1',
-                        width: getResponsiveWidth(100),
-                        textAlign: 'center',
-                      }}
-                    />
-                  </View>
-              </View>
-              
+            <View style={{
+              alignItems: 'center',
+            }}>
+              <View style={{
+                backgroundColor: '#f1f1f1',
+                width: getResponsiveWidth(190),
+                height: getResponsiveHeight(244),
+                marginTop: getResponsiveHeight(28),
+              }}></View>
             </View>
-          </View>
+            
+            <View style={{
+              position: 'absolute',
+              bottom: 100,
+              width: deviceWidth,
+            }}>
+              <View 
+                zIndex={35} 
+                style={{
+                  backgroundColor: '#2a2a2a',
+                  borderTopLeftRadius: 6, 
+                  borderTopRightRadius: 6,
+                  paddingHorizontal: getResponsiveWidth(16),
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                }}>
+                <View 
+                  style={{
+                    flexDirection: 'column'
+                  }}>
+                    <View style={{
+                      flexDirection: 'row',
+                      marginTop: getResponsiveHeight(16),
+                    }}>
+                      <Text style={{
+                        ...styles.description,
+                        fontSize: getResponsiveHeight(14),
+                        marginRight: getResponsiveWidth(12),
+                      }}>
+                        Top:
+                      </Text>
+                      <TextInput 
+                        placeholder={customMargins[0].value === null ? '1' : customMargins[0].value.toString()}
+                        placeholderTextColor= '#cccccc'
+                        value = {customMargins[0].value}
+                        onChangeText={(value) => updateCustomMarginInputs(value, 0)}
+                        style={{
+                          borderBottomColor: '#cccccc',
+                          borderBottomWidth: 1,
+                          paddingBottom: getResponsiveHeight(4),
+                          fontFamily: 'Poppins-Medium',
+                          fontSize: getResponsiveHeight(14),
+                          color: '#f1f1f1',
+                          width: getResponsiveWidth(100),
+                          textAlign: 'center',
+                        }}
+                      />
+                    </View>
+
+                    <View style={{
+                      flexDirection: 'row',
+                      marginTop: getResponsiveHeight(28),
+                      marginBottom: getResponsiveHeight(20),
+                    }}>
+                      <Text style={{
+                        ...styles.description,
+                        fontSize: getResponsiveHeight(14),
+                        marginRight: getResponsiveWidth(12),
+                      }}>
+                        Left:
+                      </Text>
+                      <TextInput 
+                        placeholder={customMargins[2].value === null ? '1' : customMargins[2].value.toString()}
+                        placeholderTextColor= '#cccccc'
+                        value = {customMargins[2].value}
+                        onChangeText={(value) => updateCustomMarginInputs(value, 2)}
+                        style={{
+                          borderBottomColor: '#cccccc',
+                          borderBottomWidth: 1,
+                          paddingBottom: getResponsiveHeight(4),
+                          fontFamily: 'Poppins-Medium',
+                          fontSize: getResponsiveHeight(14),
+                          color: '#f1f1f1',
+                          width: getResponsiveWidth(100),
+                          textAlign: 'center',
+                        }}
+                      />
+                    </View>
+                </View>
+
+                <View 
+                  style={{
+                    flexDirection: 'column'
+                  }}>
+                    <View style={{
+                      flexDirection: 'row',
+                      marginTop: getResponsiveHeight(16),
+                    }}>
+                      <Text style={{
+                        ...styles.description,
+                        fontSize: getResponsiveHeight(14),
+                        marginRight: getResponsiveWidth(12),
+                      }}>
+                        Bottom:
+                      </Text>
+                      <TextInput 
+                        placeholder={customMargins[1].value === null ? '1' : customMargins[1].value.toString()}
+                        placeholderTextColor= '#cccccc'
+                        value = {customMargins[1].value}
+                        onChangeText={(value) => updateCustomMarginInputs(value, 1)}
+                        style={{
+                          borderBottomColor: '#cccccc',
+                          borderBottomWidth: 1,
+                          paddingBottom: getResponsiveHeight(4),
+                          fontFamily: 'Poppins-Medium',
+                          fontSize: getResponsiveHeight(14),
+                          color: '#f1f1f1',
+                          width: getResponsiveWidth(100),
+                          textAlign: 'center',
+                        }}
+                      />
+                    </View>
+
+                    <View style={{
+                      flexDirection: 'row',
+                      marginTop: getResponsiveHeight(28),
+                      justifyContent: 'flex-end'
+                    }}>
+                      <Text style={{
+                        ...styles.description,
+                        fontSize: getResponsiveHeight(14),
+                        marginRight: getResponsiveWidth(12),
+                      }}>
+                        Right:
+                      </Text>
+                      <TextInput 
+                        placeholder={customMargins[3].value === null ? '1' : customMargins[3].value.toString()}
+                        placeholderTextColor= '#cccccc'
+                        value = {customMargins[3].value}
+                        onChangeText={(value) => updateCustomMarginInputs(value, 3)}
+                        style={{
+                          borderBottomColor: '#cccccc',
+                          borderBottomWidth: 1,
+                          paddingBottom: getResponsiveHeight(4),
+                          fontFamily: 'Poppins-Medium',
+                          fontSize: getResponsiveHeight(14),
+                          color: '#f1f1f1',
+                          width: getResponsiveWidth(100),
+                          textAlign: 'center',
+                        }}
+                      />
+                    </View>
+                </View>
+                
+              </View>
+            </View>
+
+          </KeyboardAvoidingView>
         }
 
     </SlideUp>
