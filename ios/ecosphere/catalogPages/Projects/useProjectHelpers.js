@@ -146,6 +146,7 @@ const useProjectHelpers = () => {
     }
     return res
   }
+  
   const renderProjects = async (sortedProjects, sortState) => {
     let result = [];
     for (const idx in sortedProjects) {

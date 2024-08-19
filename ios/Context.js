@@ -61,6 +61,7 @@ export function ContextProvider({ children }) {
   const [offlinePopupClosed, setOfflinePopupClosed] = useState(false);
   const [navBarHeight, setNavBarHeight] = useState(0);
   const [transferRequests, setTransferRequests] = useState([]);
+  const [forms, setForms] = useState([]);
 
   const refreshGestureRef = useRef(Gesture.Pan())
 
@@ -421,6 +422,8 @@ export function ContextProvider({ children }) {
         userPermission,
         transferRequests,
         docID,
+        forms,
+        setForms,
         setDocID,
         setTransferRequests,
         setUserPermission,

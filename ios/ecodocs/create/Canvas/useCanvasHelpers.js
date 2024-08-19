@@ -17,6 +17,7 @@ const useCanvasHelpers = () => {
   
   
   // STATE VALUES
+  const [showComponentsSlideup, setShowComponentsSlideup] = useState(false)
   const [invalid, setInvalid] = useState(false)
   const [used, setUsed] = useState([])
   const [docInfo, setDocInfo] = useState([
@@ -189,6 +190,7 @@ const useCanvasHelpers = () => {
   
   
     return {
+      showComponentsSlideup, setShowComponentsSlideup,
       invalid, setInvalid,
       docInfo, setDocInfo,
       moving, setMoving,

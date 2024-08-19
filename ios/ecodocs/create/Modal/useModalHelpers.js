@@ -12,11 +12,9 @@ const useModalHelpers = () => {
   const {
     setPopupMsgState,
     setClearPopupState,
+    forms, setForms,
   } = useUniversalState();
 
-  const {
-    forms, setForms,
-  } = useGlobalState();
 
   const {
     updateForm,

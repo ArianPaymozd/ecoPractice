@@ -7,7 +7,7 @@ import EcoMore from '../assets/icons/EcoMore.svg';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 const Project = ({ projectName, projectID, projObj, showMore = false }) => {
-  const { getProjectStations, setIsModalVisible, setModalProjectID, setShowMainNav, listView } = useGlobalState();
+  const { getProjectStations, setIsModalVisible, setModalProjectID, setShowMainNav, listView, getProjectDocs } = useGlobalState();
   const { setProjectID, setBuffering, setProjectClient, updateStations, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
   const [lines, setLines] = useState(1);
   
@@ -23,6 +23,7 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
     setProjectClient(projObj.projectClient);
     await updateStations(projectID);
     await getProjectStations(projectID);
+    await getProjectDocs()
     setBuffering(false);
   };
   

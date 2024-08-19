@@ -9,10 +9,10 @@ const useTemplateHelpers = (useCreateHelpers) => {
 
   // CONTEXT VALUES
   const {
-    orgCode
+    orgCode,
+    forms, setForms,
   } = useUniversalState()
   const {
-    forms, setForms,
     docInfo, setDocInfo
   } = useGlobalState()
 
