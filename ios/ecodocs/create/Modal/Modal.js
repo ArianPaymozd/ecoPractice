@@ -34,7 +34,12 @@ const Modal = ({useCreateHelpers}) => {
   const {
     getResponsiveWidth,
     getResponsiveHeight,
+    timeConverter,
   } = useUniversalState()
+  const {
+    docInfo,
+    handleFavoriteDocument,
+  } = useGlobalState()
 
   const {
     setShowModal
@@ -73,14 +78,14 @@ const Modal = ({useCreateHelpers}) => {
             fontSize: getResponsiveHeight(16), 
             ...styles.modalText, 
             marginTop: getResponsiveHeight(28)}}>
-              Document Name
+              {docInfo.formName}
           </Text>
 
           <Text style={{
             marginTop: getResponsiveHeight(12), 
             fontSize: getResponsiveHeight(13), 
             ...styles.subtext}}>
-              Last modified:
+              Last modified: {timeConverter(docInfo.lastModified / 1000)}
           </Text>
 
           <View style={{
@@ -88,7 +93,7 @@ const Modal = ({useCreateHelpers}) => {
             borderBottomWidth: getResponsiveWidth(1),
             marginTop: getResponsiveHeight(16)}}></View>
 
-          {inDocument ?  
+          {inDocument &&  
             <View>
               <TouchableOpacity
                 style={{
@@ -149,14 +154,14 @@ const Modal = ({useCreateHelpers}) => {
                 borderBottomWidth: getResponsiveWidth(1),
                 marginTop: getResponsiveHeight(20)}}></View>
             </View> 
-          : null}
+          }
 
           <TouchableOpacity 
-            onPress={() => isFavorite ? setIsFavorite(false) : setIsFavorite(true)} 
+            onPress={() => handleFavoriteDocument()} 
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(20), alignItems: 'center'}}>
             <EcoFav 
-              stroke={isFavorite === true ? '#FDCC0D' : '#c4c4c4'}
-              fill={isFavorite === true ? '#FDCC0D' : '#1e1e1e'}
+              stroke={docInfo.favorite === true ? '#FDCC0D' : '#c4c4c4'}
+              fill={docInfo.favorite === true ? '#FDCC0D' : '#1e1e1e'}
               strokeWidth={1.5} />
             <Text style={{
               marginLeft: getResponsiveWidth(22),
@@ -242,7 +247,8 @@ const Modal = ({useCreateHelpers}) => {
           <View style={{
             borderBottomColor: 'rgba(204,204,204,0.35)', 
             borderBottomWidth: getResponsiveWidth(1),
-            marginTop: getResponsiveHeight(20)}}></View>
+            marginTop: getResponsiveHeight(20)}}
+          />
 
           <TouchableOpacity 
             onPress={() => setShowTags(true)}

@@ -9,6 +9,7 @@ import { useUniversalState } from '../../../../Context';
 
 import AAPage from './AAPage';
 import StationPage from './StationPage';
+import DocPage from './DocPage';
 
 const AssetPage = ({useProjectHelpers}) => {
   const {
@@ -96,6 +97,10 @@ const AssetPage = ({useProjectHelpers}) => {
       }
       {selectedApp === 'ecosnap' &&
         <StationPage useProjectHelpers={useProjectHelpers} />
+      }
+      {
+        selectedApp === 'ecodocs' &&
+          <DocPage useProjectHelpers={useProjectHelpers} />
       }
     </>
   )

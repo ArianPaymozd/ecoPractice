@@ -23,6 +23,7 @@ export function ContextProvider({ children }) {
     setOrgCode,
     projects,
     updateStations,
+    setForms
   } = useUniversalState();
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
@@ -83,10 +84,12 @@ export function ContextProvider({ children }) {
     setFilteredStations(stations.length ? newList : []);
   };
 
-  const getProjectDocs = async (projectID) => {
-    const docs = await getDocs(projectID);
-    setProjectDocs(docs.length ? docs : []);
-    setFilteredDocs(docs.length ? docs : []);
+  const getProjectDocs = async () => {
+    const docs = await getDocs(orgCode);
+    const projectDocs = docs.filter((doc) => doc.projectID === projectID && doc.orgCode === orgCode);
+    setProjectDocs(projectDocs);
+    setForms(docs);
+    setFilteredDocs(projectDocs);
   };
 
   const getOrgFolders = async (orgCode) => {

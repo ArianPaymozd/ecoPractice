@@ -259,15 +259,15 @@ export const getStations = async (projectID) => {
   }
 };
 
-export const getDocs = async (projectID) => {
-  const formsData = await fetch(`${REACT_APP_ECODOCS_SERVER}/api/projects/form`, {
+export const getDocs = async (orgCode) => {
+  const formsData = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get`, {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
+      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
     },
     body: JSON.stringify({
-      public: false,
-      projectID: projectID,
+      orgCode: orgCode,
     }),
   });
   const forms = await formsData.json();

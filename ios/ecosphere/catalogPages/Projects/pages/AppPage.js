@@ -138,14 +138,13 @@ const AppPage = ({useProjectHelpers}) => {
           appColor='#BFACE4'
         />
       </View>
-      <TouchableOpacity
+      <View
         style={{
           ...gridArea(844, 9, [355, 1, 473, 8]),
           flexDirection: 'row',
           justifyContent: 'space-between',
           marginTop: getResponsiveHeight(24),
         }}
-        onPress={() => {setAppState(2)}}
       >
         <AppPageItem
           locked={false}
@@ -154,7 +153,7 @@ const AppPage = ({useProjectHelpers}) => {
           assetObj={filteredStations}
           appColor='#DCC38C'
         />
-      </TouchableOpacity>
+      </View>
     </View>
   );
 };

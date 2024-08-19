@@ -11,7 +11,20 @@ export function ContextProvider({ children }) {
   const [showLoading, setShowLoading] = useState(true);
   const [showLeaving, setShowLeaving] = useState(false);
   const [docInfo, setDocInfo] =  useState({});
-  const [forms, setForms] = useState([]);
+
+
+  const handleFavoriteTemplate = async (formID, status) => {
+    await updateForm(formID, 'favorite', !status)
+    const templates = await getTemplates()
+    setForms(templates)
+  }
+
+  useEffect(() => {
+    if (docInfo.docID) {
+      const form = forms.find(form => form.formID === docInfo.docID)
+      setDocInfo(form)
+    }
+  }, [JSON.stringify(forms)]);
 
 
   return (
@@ -20,7 +33,9 @@ export function ContextProvider({ children }) {
         showLoading, setShowLoading,
         showLeaving, setShowLeaving,
         docInfo, setDocInfo,
-        forms, setForms,
+
+
+        handleFavoriteTemplate,
       }}
     >
       {children}

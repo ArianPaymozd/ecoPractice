@@ -1,7 +1,8 @@
-import { Text, View } from "react-native"
+import { Image, Text, View } from "react-native"
 import { useUniversalState } from "../../../Context"
 import { useGlobalState } from "../../Context"
 import useInitialLoadingHelpers from "./useInitialLoadingHelpers"
+import EcoLogo from "../../assets/Eco-logo-short2.png"
 
 const InitialLoading = ({useCreateHelpers}) => {
   const {
@@ -16,6 +17,10 @@ const InitialLoading = ({useCreateHelpers}) => {
 
   const helpers = useInitialLoadingHelpers(useCreateHelpers)
 
+  const {
+    loadState, setLoadState,
+  } = helpers
+
 
   return (
     <View
@@ -25,19 +30,44 @@ const InitialLoading = ({useCreateHelpers}) => {
         position: "absolute",
         top: 0,
         left: 0,
-        justifyContent: "center",
-        alignItems: "center",
         backgroundColor: "#1E1E1E",
         zIndex: 30,
       }}
     >
-      <Text
+      <Image 
+        source={require('../../assets/Eco-logo-short2.png')} 
         style={{
-          color: "white",
-          fontSize: getResponsiveWidth(50),
+          width: getResponsiveWidth(220),
+          height: getResponsiveHeight(220),
+          marginTop: getResponsiveHeight(244),
+          marginLeft: getResponsiveWidth(100),
+        }}
+      />
+      <View
+        style={{
+          width: getResponsiveWidth(326),
+          height: getResponsiveHeight(20),
+          marginLeft: getResponsiveWidth(32),
         }}
       >
-        Loading...
+        <View
+          style={{
+            height: "100%",
+            width: `${loadState}%`,
+            backgroundColor: "#76B1CC",
+          }}
+        />
+      </View>
+      <Text
+        style={{
+          color: "#F1F1F1",
+          fontSize: getResponsiveWidth(15),
+          fontFamily: "Poppins-Regular",
+          marginLeft: getResponsiveWidth(95),
+          marginTop: getResponsiveHeight(88),
+        }}
+      >
+        Switching to <Text style={{fontFamily: "Poppins-SemiBold"}}>EcoDocs™</Text> . . .
       </Text>
     </View>
   )

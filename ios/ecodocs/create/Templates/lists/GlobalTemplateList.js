@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
 import EcoStarFilled from "../../../assets/icons/EcoStarFilled.svg"
 import EcoStarEmpty from "../../../assets/icons/EcoStarEmpty.svg"
+import { useGlobalState } from "../../../Context"
 
 const GlobalTemplateList = ({useTemplateHelpers}) => {
   const {
@@ -10,16 +11,19 @@ const GlobalTemplateList = ({useTemplateHelpers}) => {
     getResponsiveWidth,
     getResponsiveHeight,
   } = useUniversalState()
+  const {
+    handleFavoriteTemplate,
+  } = useGlobalState()
 
   const {
     setShowConfirmTemplate,
     favoriteTemplates, setFavoriteTemplates,
     orgTemplates, setOrgTemplates,
     globalTemplates, setGlobalTemplates,
+    selectedTemplate, setSelectedTemplate,
 
 
 
-    handleFavoriteTemplate,
   } = useTemplateHelpers
   
 
@@ -36,12 +40,16 @@ const GlobalTemplateList = ({useTemplateHelpers}) => {
     >
       {globalTemplates.map((doc, index) => {
         return (
-          <View
+          <TouchableOpacity
             key={index}
             style={{
               height: getResponsiveHeight(247),
               width: getResponsiveWidth(171),
               marginBottom: getResponsiveHeight(32),
+            }}
+            onPress={() => {
+              setSelectedTemplate(doc)
+              setShowConfirmTemplate(true)
             }}
           >
             <View
@@ -76,7 +84,7 @@ const GlobalTemplateList = ({useTemplateHelpers}) => {
                 <EcoStarEmpty height={getResponsiveHeight(23)} width={getResponsiveWidth(24)} />
               }
             </TouchableOpacity>
-          </View>
+          </TouchableOpacity>
         )
       })}
     </View>
