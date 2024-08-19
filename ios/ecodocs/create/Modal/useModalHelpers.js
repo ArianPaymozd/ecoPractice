@@ -16,7 +16,6 @@ const useModalHelpers = () => {
   } = useUniversalState();
 
   const {
-    forms, setForms,
     docInfo,
   } = useGlobalState();
 

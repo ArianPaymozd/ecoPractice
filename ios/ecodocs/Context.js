@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useUniversalState } from '../Context';
+import useFetchHelpers from './useFetchHelpers';
 
 const GlobalContext = React.createContext();
 
@@ -8,6 +9,15 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
+  const {
+    setForms,
+    forms,
+  } = useUniversalState();
+  const {
+    updateForm,
+    getTemplates,
+  } = useFetchHelpers();
+  
   const [showLoading, setShowLoading] = useState(true);
   const [showLeaving, setShowLeaving] = useState(false);
   const [docInfo, setDocInfo] =  useState({});
