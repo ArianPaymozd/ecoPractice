@@ -16,12 +16,12 @@ const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = t
             left: 0,
             width: deviceWidth,
             height: deviceHeight,
-            zIndex: zIndex,
+            zIndex: background ? zIndex : 0,
             justifyContent: 'flex-end',
           }}
         >
 
-          <Animated.View
+          {background && <Animated.View
             entering={FadeIn}
             exiting={FadeOut}
             style={{
@@ -30,12 +30,12 @@ const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = t
               left: 0,
               width: deviceWidth,
               height: deviceHeight,
-              backgroundColor: !background ? 'transparent' : 'rgba(0,0,0,0.83)',
+              backgroundColor: 'rgba(0,0,0,0.83)',
               zIndex: zIndex - 1,
             }}
           >
             <Pressable style={{ width: '100%', height: '100%' }} onPress={() => toggler(false)}></Pressable>
-          </Animated.View>
+          </Animated.View>}
           <Animated.View
             entering={SlideInDown}
             exiting={SlideOutDown}
@@ -60,12 +60,12 @@ const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = t
             left: 0,
             width: deviceWidth,
             height: deviceHeight,
-            zIndex: zIndex,
+            zIndex: background ? zIndex : 0,
             justifyContent: 'flex-end',
           }}
         >
 
-          <Animated.View
+          {background && <Animated.View
             entering={FadeIn}
             exiting={FadeOut}
             style={{
@@ -79,7 +79,7 @@ const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = t
             }}
           >
             <Pressable style={{ width: '100%', height: '100%' }} onPress={() => toggler(false)}></Pressable>
-          </Animated.View>
+          </Animated.View>}
           <Animated.View
             entering={SlideInDown}
             exiting={SlideOutDown}

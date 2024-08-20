@@ -39,13 +39,13 @@ const FindAndReplace = ({useModalHelpers}) => {
         left: 0,
         // justifyContent: 'center',
         // alignItems: 'center',
-        backgroundColor: 'rgba(0,0,0,0.83)',
+        // backgroundColor: 'rgba(0,0,0,0.83)',
         zIndex: 35,
       }}
     >
       <View style={{
         paddingHorizontal: getResponsiveWidth(16),
-        zIndex: 99999,
+        zIndex: 25,
       }}>
         <TouchableOpacity
           onPress={() => setShowFindAndReplace(false)}
@@ -55,7 +55,7 @@ const FindAndReplace = ({useModalHelpers}) => {
         </TouchableOpacity>
       </View>
 
-      <SlideUp background={false} offset={0}>
+      <SlideUp zIndex={25} background={false}  offset={0}>
         <View style={{
           paddingHorizontal: getResponsiveWidth(16),
         }}>
