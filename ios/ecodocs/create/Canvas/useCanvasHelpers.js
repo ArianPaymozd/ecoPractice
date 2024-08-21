@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useUniversalState } from "../../../Context";
 import { StyleSheet } from "react-native"
 
@@ -44,6 +44,8 @@ const useCanvasHelpers = () => {
   // REFS
   const dragX = useSharedValue (0);
   const dragY = useSharedValue(0);
+  const moveHistory = useRef([])
+  const moveIndex = useRef(0)
   
   
   
@@ -139,6 +141,7 @@ const useCanvasHelpers = () => {
     .minDistance(1)
     .onStart((event) => {
       const {x, y, translationX, translationY} = event
+      console.log(used)
       for (const range of used) {
         if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
           const element = elements.find(doc => doc.elementID === range.id)
@@ -180,7 +183,8 @@ const useCanvasHelpers = () => {
       const range = {id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height}
       console.log(elements)
       setUsed(prev => ([...prev, range]))
-
+      moveHistory.current = [...moveHistory.current.slice(0, moveIndex.current), {...element, move: "add"}]
+      moveIndex.current = moveHistory.current.length
     }
 
     const handleDropElement = () => {
@@ -203,11 +207,59 @@ const useCanvasHelpers = () => {
         const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
         newUsed = [...newUsed, range]
       }
+      moveHistory.current = [...moveHistory.current.slice(0, moveIndex.current), selected]
+      moveIndex.current = moveHistory.current.length
       setUsed(newUsed)
       setElements(newDocInfo)
       setSelected(null)
       setMoving(false)
     }
+  
+    const handleSave = async () => {
+      await createVersion(docInfo.formID, elements)
+    }
+
+    const handleUndo = () => {
+      console.log(moveIndex.current, moveHistory.current)
+      if (moveIndex.current === 0) return
+      const pevState = moveHistory.current[moveIndex.current - 1]
+      if (moveIndex.current >= moveHistory.current.length) {
+        const element = elements.find(doc => doc.elementID === pevState.elementID)
+        moveHistory.current = [...moveHistory.current, element]
+      }
+      const newElements = elements.filter(doc => doc.elementID !== pevState.elementID)
+      if (moveHistory.current[moveIndex.current - 1].move !== "add") {
+        newElements.push(pevState)
+      }
+      moveIndex.current = moveIndex.current - 1
+      let newUsed = []
+      for (const doc of newElements) {
+        const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
+        newUsed = [...newUsed, range]
+      }
+      setUsed(newUsed)
+      setElements(newElements)
+    }
+
+    const handleRedo = () => {
+      console.log(moveIndex.current, moveHistory.current)
+      if (moveIndex.current + 1 >= moveHistory.current.length) return
+      const nextState = moveHistory.current[moveIndex.current + 1]
+      const newElements = elements.filter(doc => doc.elementID !== nextState.elementID)
+      newElements.push(nextState)
+      moveIndex.current = moveIndex.current + 1
+      let newUsed = []
+      for (const doc of newElements) {
+        const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
+        newUsed = [...newUsed, range]
+      }
+      setUsed(newUsed)
+      setElements(newElements)
+
+    }
+
+
+
 
     const styles = StyleSheet.create({
       semiBold: {
@@ -233,10 +285,6 @@ const useCanvasHelpers = () => {
 
     })
 
-  
-    const handleSave = async () => {
-      await createVersion(docInfo.formID, elements)
-    }
   
   
   
@@ -272,6 +320,13 @@ const useCanvasHelpers = () => {
 
       handleSelectElement,
       handleDropElement,
+      handleSave,
+      handleUndo,
+      handleRedo,
+
+
+
+
       styles,
     }
   }
