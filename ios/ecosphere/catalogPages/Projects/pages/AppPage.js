@@ -31,6 +31,7 @@ const AppPage = ({useProjectHelpers}) => {
     listView,
     setListView,
     setProjectStations,
+    projectDocs,
   } = useGlobalState();
   const {
     orgs,
@@ -150,7 +151,7 @@ const AppPage = ({useProjectHelpers}) => {
           locked={false}
           app='ecodocs'
           appName='ecoDocs'
-          assetObj={filteredStations}
+          assetObj={projectDocs}
           appColor='#DCC38C'
         />
       </View>

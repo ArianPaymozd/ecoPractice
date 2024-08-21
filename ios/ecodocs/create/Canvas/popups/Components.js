@@ -17,17 +17,39 @@ const Components = ({useCanvasHelpers}) => {
 
   const {
     setShowComponentsSlideup,
-    setShowPageSlideup,
-
-
-    styles
   } = useCanvasHelpers
 
   return (
-    <SlideUp zIndex={25}>
-      <View style={{
-        paddingHorizontal: getResponsiveHeight(16),
-      }}>
+    <SlideUp toggler={() => setShowComponentsSlideup(false)} zIndex={25}>
+      <View
+        style={{
+          position: 'relative',
+          alignItems: 'center',
+          flexDirection: 'row',
+          marginTop: getResponsiveHeight(24),
+        }}
+      >
+        <TouchableOpacity
+        >
+          <EcoBackArrow height={getResponsiveHeight(16)} width={getResponsiveWidth(12)} />
+        </TouchableOpacity>
+        <TextInput 
+          style={{
+            width: getResponsiveWidth(358),
+            height: getResponsiveHeight(40),
+            marginLeft: getResponsiveWidth(16),
+            paddingLeft: getResponsiveWidth(38),
+            fontSize: getResponsiveHeight(14),
+            fontFamily: 'Poppins-Regular',
+            backgroundColor: '#0D0D0D',
+            color: '#F1F1F1',
+            borderColor: '#686868',
+            borderWidth: 1,
+            borderRadius: 4,
+          }}
+          placeholder='Search'
+          placeholderTextColor='#7C7C7C'
+        />
         <View
           style={{
             position: 'relative',

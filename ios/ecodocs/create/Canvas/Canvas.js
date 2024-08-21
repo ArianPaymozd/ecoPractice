@@ -12,6 +12,7 @@ import EcoMore from '../../assets/icons/EcoMore.svg'
 import EcoPlus from '../../assets/icons/EcoPlus.svg'
 import { useGlobalState } from "../../Context"
 import Components from "./popups/Components"
+import TextComponent from "./elements/Text"
 import Page from "./popups/Page"
 import Preview from "./pages/Preview"
 
@@ -21,12 +22,16 @@ const Canvas = ({useCreateHelpers}) => {
     deviceWidth,
     getResponsiveHeight,
     getResponsiveWidth,
- } = useUniversalState()
-
+  } = useUniversalState()
+  
+  const {
+    elements
+  } = useGlobalState()
+  
   const {
     setShowModal,
-    } = useCreateHelpers
-  
+  } = useCreateHelpers
+
   const helpers = useCanvasHelpers()
 
   const { 
@@ -34,7 +39,6 @@ const Canvas = ({useCreateHelpers}) => {
     showPageSlideup, setShowPageSlideup,
     showPreviewMode, setShowPreviewMode,
     invalid, setInvalid,
-    docInfo, setDocInfo,
     moving, setMoving,
     selected, setSelected,
 
@@ -181,35 +185,18 @@ const Canvas = ({useCreateHelpers}) => {
             }}
           >
             {
-              docInfo.map((element, index) => {
-                return selected && selected.elementID === element.elementID ?  <Animated.View
-                    key={index}
-                    style={[{
-                      height: element.height,
-                      width: element.width,
-                      backgroundColor: "black",
-                      position: "absolute",
-                      borderColor: invalid ? "red" : "blue",
-                      top: element.y,
-                      left: element.x,
-                      borderWidth: 1,
-                    }, dragStyles]}
-                  >
-                  </Animated.View> : 
-                  <View
-                    key={index}
-                    style={{
-                      height: element.height,
-                      width: element.width,
-                      backgroundColor: "black",
-                      position: "absolute",
-                      borderColor: invalid ? "red" : "blue",
-                      top: element.y,
-                      left: element.x,
-                    }}
-                  />
-                
-                })
+              elements.map((element, index) => {
+                if (element.elementType === "text") {
+                  console.log("ASDASDASD")
+                  return (
+                    <TextComponent
+                      index={index}
+                      element={element}
+                      useCanvasHelpers={helpers}
+                    />
+                  )
+                }
+              })
             }
           </View>
         </GestureDetector>
@@ -230,7 +217,7 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => setShowComponentsSlideup(true)}
+            onPress={() => handleSelectElement("text")}
           >
             <EcoPlus width={getResponsiveWidth(20)} height={getResponsiveHeight(20)}/>
           </TouchableOpacity>
