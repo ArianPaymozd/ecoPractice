@@ -1,5 +1,5 @@
 import { useState, useRef } from "react"
-import {StyleSheet} from "react-native"
+import { StyleSheet } from "react-native"
 import { useGlobalState } from "../../Context"
 import { useUniversalState } from '../../../Context';
 // import { useFetchHelpers } from '.././useFetchHelpers';
@@ -154,9 +154,9 @@ const useModalHelpers = () => {
     }
 
     for (const margin of tempArray) {
-      if (margin.value !== docInfo[`margin${margin.label}`]) {
+      // if (margin.value !== docInfo[`margin${margin.label}`]) {
         updateForm(docInfo.formID, `margin${margin.label}`, margin.value);
-        }
+        // }
       }
 
     setPopupMsgState({ message: `Changes saved!`, success: true });
@@ -174,7 +174,7 @@ const useModalHelpers = () => {
     let tempArray = customMargins;
 
     for (const margin of tempArray) {
-      margin.value = docInfo[`margin${margin.label}`] === undefined ? docInfo[`margin${margin.label}`] : null;
+      margin.value = docInfo[`margin${margin.label}`] ? docInfo[`margin${margin.label}`] : null;
     }
   }
 

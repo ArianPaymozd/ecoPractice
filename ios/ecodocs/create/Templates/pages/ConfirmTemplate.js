@@ -12,6 +12,7 @@ const ConfirmTemplate = ({useTemplateHelpers}) => {
     getResponsiveWidth,
     getResponsiveHeight,
   } = useUniversalState()
+
   const {
     handleFavoriteTemplate,
   } = useGlobalState()
@@ -42,21 +43,27 @@ const ConfirmTemplate = ({useTemplateHelpers}) => {
         style={{
           flexDirection: 'row',
           alignItems: 'center',
-          marginTop: getResponsiveHeight(69),
+          marginTop: getResponsiveHeight(76),
         }}
       >
         <TouchableOpacity
           onPress={() => setShowConfirmTemplate(false)}
         >
-          <EcoBackArrow width={getResponsiveWidth(12)} height={getResponsiveHeight(18)}/>
+          <EcoBackArrow 
+            width={getResponsiveWidth(8)} 
+            height={getResponsiveHeight(16)}
+            strokewidth={getResponsiveWidth(2)} 
+          />
         </TouchableOpacity>
         <Text
           style={{
             color: '#F1F1F1',
-            fontSize: getResponsiveWidth(20),
+            fontSize: getResponsiveHeight(18),
             marginLeft: getResponsiveWidth(20),
-            fontFamily: 'Poppins-Semibold',
+            fontFamily: 'Poppins-SemiBold',
+            maxWidth: getResponsiveWidth(284),
           }}
+          numberOfLines={1}
         >
           {selectedTemplate.formName}
         </Text>
@@ -64,7 +71,6 @@ const ConfirmTemplate = ({useTemplateHelpers}) => {
           style={{
             position: 'absolute',
             right: 0,
-            top: 0
           }}
           onPress={() => handleFavoriteTemplate(selectedTemplate.formID, selectedTemplate.favorite)}
         >
@@ -76,9 +82,10 @@ const ConfirmTemplate = ({useTemplateHelpers}) => {
           }
         </TouchableOpacity>
       </View>
+
       <View 
         style={{
-          marginTop: getResponsiveHeight(84),
+          marginTop: getResponsiveHeight(72),
           width: getResponsiveWidth(358),
           height: getResponsiveHeight(463),
           backgroundColor: '#F1F1F1',
@@ -87,19 +94,19 @@ const ConfirmTemplate = ({useTemplateHelpers}) => {
       <TouchableOpacity
         style={{
           width: getResponsiveWidth(358),
-          height: getResponsiveHeight(52),
+          height: getResponsiveHeight(48),
           backgroundColor: '#76B1CC',
           borderRadius: 29,
           justifyContent: 'center',
           alignItems: 'center',
-          marginTop: getResponsiveHeight(44),
+          marginTop: getResponsiveHeight(40),
         }}
         onPress={() => handleSelectTemplate(selectedTemplate)}
       >
         <Text
           style={{
             color: '#F1F1F1',
-            fontSize: getResponsiveWidth(16),
+            fontSize: getResponsiveHeight(15),
             fontFamily: 'Poppins-SemiBold',
           }}
         >
