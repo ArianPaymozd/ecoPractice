@@ -23,7 +23,7 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
     setProjectClient(projObj.projectClient);
     await updateStations(projectID);
     await getProjectStations(projectID);
-    await getProjectDocs()
+    await getProjectDocs(projectID)
     setBuffering(false);
   };
   

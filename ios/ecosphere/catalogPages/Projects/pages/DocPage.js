@@ -54,7 +54,10 @@ const DocPage = ({useProjectHelpers}) => {
     getResponsiveHeight,
     userEmail,
     stationData,
-    permissions
+    permissions,
+    timeConverter,  
+    setAppState,
+    setDocID
   } = useUniversalState();
 
   const {
@@ -82,6 +85,7 @@ const DocPage = ({useProjectHelpers}) => {
 
 
     renderProjects,
+    showAsset,
 
 
 
@@ -180,14 +184,103 @@ const DocPage = ({useProjectHelpers}) => {
           marginTop: getResponsiveHeight(32),
           alignItems: 'center',
           justifyContent: 'space-evenly',
+          flexDirection: 'row',
         }}
       >
-
+        <TouchableOpacity
+          style={{
+            borderBottomWidth: 1,
+            borderColor: '#F1F1F1',
+            paddingHorizontal: getResponsiveWidth(5),
+            paddingBottom: getResponsiveHeight(4),
+          }}
+        >
+          <Text
+            style={{
+              fontFamily: 'Poppins-Bold',
+              color: '#F1F1F1',
+              fontSize: getResponsiveHeight(15),
+            }}
+          >
+            Forms
+          </Text>
+        </TouchableOpacity>
+        <Text
+          style={{
+            fontFamily: 'Poppins-Medium',
+            color: '#CCCCCC',
+            fontSize: getResponsiveHeight(15),
+          }}
+        >
+          Surveys
+        </Text>
       </View>
-      <View style={{ ...gridArea(844, 9, [!searching ? 286 : 170, 1, 844, 8]) }}>
-        <ScrollView style={{ height: getResponsiveHeight(626) }}>
+      <View style={{ marginTop: getResponsiveHeight(20), paddingHorizontal: getResponsiveWidth(16) }}>
+        <ScrollView style={{ height: getResponsiveHeight(420) }}>
           <Pressable>
             <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>
+              {
+                projectDocs.filter((project) => showAsset(project)).map((doc, idx) => {
+                  return (
+                    <TouchableOpacity
+                      key={idx}
+                      onPress={() => {setDocID(doc.formID); setAppState(2)}}
+                      style={{
+                        width: getResponsiveWidth(358),
+                        height: getResponsiveHeight(150),
+                        backgroundColor: "#5A5A5A",
+                        marginBottom: getResponsiveHeight(projectVerticalMargin),
+                        borderRadius: 7,
+                        padding: getResponsiveHeight(16),
+                        flexDirection: 'row',
+                      }}
+                    >
+                      <View 
+                        style={{
+                          width: getResponsiveWidth(91),
+                          height: getResponsiveHeight(111),
+                          backgroundColor: '#F1F1F1',
+                        }}
+                      />
+                      <View
+                        style={{
+                          marginLeft: getResponsiveWidth(16),
+                        }}
+                      >
+                        <Text
+                          style={{
+                            fontFamily: 'Poppins-SemiBold',
+                            color: '#f1f1f1',
+                            fontSize: getResponsiveHeight(15),
+                          }}
+                        >
+                          {doc.formName}
+                        </Text>
+                        <Text
+                          style={{
+                            fontFamily: 'Poppins-Medium',
+                            color: '#CCCCCC',
+                            fontSize: getResponsiveHeight(12),
+                            marginTop: getResponsiveHeight(8),
+                          }}
+                        >
+                          Created by {doc.userName}
+                        </Text>
+                        <Text
+                          style={{
+                            fontFamily: 'Poppins-SemiBold',
+                            color: '#f1f1f1',
+                            fontSize: getResponsiveHeight(12),
+                            marginTop: getResponsiveHeight(50),
+                          }}
+                        >
+                          Last Updated: {timeConverter(doc.lastModified / 1000)}
+                        </Text>
+                      </View>
+                    </TouchableOpacity>
+                  );
+                })
+              }
             </View>
           </Pressable>
           <View style={{ height: getResponsiveHeight(!searching ? 109 : 0) }} />

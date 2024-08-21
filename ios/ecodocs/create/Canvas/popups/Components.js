@@ -13,8 +13,12 @@ const Components = ({useCanvasHelpers}) => {
     getResponsiveHeight,
   } = useUniversalState()
 
+  const {
+    setShowComponentsSlideup,
+  } = useCanvasHelpers
+
   return (
-    <SlideUp zIndex={25}>
+    <SlideUp toggler={() => setShowComponentsSlideup(false)} zIndex={25}>
       <View
         style={{
           position: 'relative',

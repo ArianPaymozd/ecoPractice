@@ -84,9 +84,10 @@ export function ContextProvider({ children }) {
     setFilteredStations(stations.length ? newList : []);
   };
 
-  const getProjectDocs = async () => {
+  const getProjectDocs = async (passedProjectID = projectID) => {
     const docs = await getDocs(orgCode);
-    const projectDocs = docs.filter((doc) => doc.projectID === projectID && doc.orgCode === orgCode);
+    const projectDocs = docs.filter((doc) => doc.projectID === passedProjectID && doc.orgCode === orgCode);
+    console.log('PROJECT DOCS', projectDocs);
     setProjectDocs(projectDocs);
     setForms(docs);
     setFilteredDocs(projectDocs);

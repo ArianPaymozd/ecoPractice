@@ -21,6 +21,7 @@ export function ContextProvider({ children }) {
   const [showLoading, setShowLoading] = useState(true);
   const [showLeaving, setShowLeaving] = useState(false);
   const [docInfo, setDocInfo] =  useState({});
+  const [elements, setElements] = useState([]);
 
 
   const handleFavoriteTemplate = async (formID, status) => {
@@ -43,6 +44,7 @@ export function ContextProvider({ children }) {
         showLoading, setShowLoading,
         showLeaving, setShowLeaving,
         docInfo, setDocInfo,
+        elements, setElements,
 
 
         handleFavoriteTemplate,

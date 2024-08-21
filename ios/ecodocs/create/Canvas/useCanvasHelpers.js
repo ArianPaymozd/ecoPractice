@@ -3,6 +3,8 @@ import { useUniversalState } from "../../../Context";
 
 import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { Gesture } from "react-native-gesture-handler";
+import { useGlobalState } from "../../Context";
+import useFetchHelpers from "../../useFetchHelpers";
 
 const useCanvasHelpers = () => {
 
@@ -13,6 +15,15 @@ const useCanvasHelpers = () => {
     getResponsiveHeight,
     getResponsiveWidth,
   } = useUniversalState()
+
+  const {
+    docInfo, setDocInfo,
+    elements, setElements
+  } = useGlobalState()
+
+  const {
+    createVersion
+  } = useFetchHelpers()
   
   
   
@@ -20,15 +31,6 @@ const useCanvasHelpers = () => {
   const [showComponentsSlideup, setShowComponentsSlideup] = useState(false)
   const [invalid, setInvalid] = useState(false)
   const [used, setUsed] = useState([])
-  const [docInfo, setDocInfo] = useState([
-    {
-      elementID: "12309dsfij1",
-      x: 0,
-      y: 0,
-      height: 100,
-      width: 100
-    }
-  ])
   const [moving, setMoving] = useState(false)
   const [selected, setSelected] = useState(null)
   
@@ -62,6 +64,22 @@ const useCanvasHelpers = () => {
       { translateY: dragY.value },
     ],
   }));
+
+  const elementTypes = {
+    text: {
+      elementType: "text",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 200,
+      width: 200,
+      rotation: 0,
+      linkID: null,
+      font: "Poppins-Regular",
+      color: "black",
+      text: ""
+    }
+  }
   
   
   
@@ -76,9 +94,9 @@ const useCanvasHelpers = () => {
   // useEffects
   useEffect(() => {
     let newUsed = []
-    for (const doc of docInfo) {
-      if (selected && doc.elementID === selected.elementID) continue
-      const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
+    for (const element of elements) {
+      if (selected && element.elementID === selected.elementID) continue
+      const range = {id: element.elementID, xMin: element.x, xMax: element.x + element.width, yMin: element.y, yMax: element.y + element.height}
       newUsed = [...newUsed, range]
     }
     setUsed(newUsed)
@@ -119,7 +137,7 @@ const useCanvasHelpers = () => {
       const {x, y, translationX, translationY} = event
       for (const range of used) {
         if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
-          const element = docInfo.find(doc => doc.elementID === range.id)
+          const element = elements.find(doc => doc.elementID === range.id)
           dragX.value = translationX
           dragY.value = translationY
           setSelected(element)
@@ -146,16 +164,17 @@ const useCanvasHelpers = () => {
   
   
   // HANDLERS
-    const handleSelectElement = (element) => {
-      const id = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
-      element.elementID = id
+    const handleSelectElement = (elementType) => {
+      const element = elementTypes[elementType]
+      element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
       const middleX = (canvasWidth / 2) - (element.width / 2)
       const middleY = (canvasHeight / 2) - (element.height / 2)
       element.x = middleX
       element.y = middleY
       console.log("SELEDCT")
-      setDocInfo(prev => ([...prev, element]))
-      const range = {id: id, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height}
+      setElements(prev => ([...prev, element]))
+      const range = {id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height}
+      console.log(elements)
       setUsed(prev => ([...prev, range]))
 
     }
@@ -173,7 +192,7 @@ const useCanvasHelpers = () => {
       const y = selected.y + dragY.value
       dragX.value = 0
       dragY.value = 0
-      const newDocInfo = docInfo.filter(doc => doc.elementID !== selected.elementID)
+      const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
       newDocInfo.push({...selected, x, y})
       let newUsed = []
       for (const doc of newDocInfo) {
@@ -181,18 +200,20 @@ const useCanvasHelpers = () => {
         newUsed = [...newUsed, range]
       }
       setUsed(newUsed)
-      setDocInfo(newDocInfo)
+      setElements(newDocInfo)
       setSelected(null)
       setMoving(false)
     }
   
+    const handleSave = async () => {
+      await createVersion(docInfo.formID)
+    }
   
   
   
     return {
       showComponentsSlideup, setShowComponentsSlideup,
       invalid, setInvalid,
-      docInfo, setDocInfo,
       moving, setMoving,
       selected, setSelected,
 

@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useUniversalState } from "../Context";
 import Config from "../Config";
+import { useGlobalState } from "./Context";
 
 const useFetchHelpers = () => {
 
@@ -10,8 +11,12 @@ const useFetchHelpers = () => {
     projects,
     userEmail,
     firstName,
-    lastName
+    lastName,
   } = useUniversalState();
+
+  const {
+    elements
+  } = useGlobalState();
 
 
 
@@ -51,7 +56,7 @@ const useFetchHelpers = () => {
   }
 
   const getTemplate = async (formID) => {
-    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get`, {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get-form`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -199,22 +204,21 @@ const useFetchHelpers = () => {
 
   // VERSIONS
   
-  const createVersion = async(formID, versionID, versionNumber) => {
+  const createVersion = async(formID) => {
     await fetch(`${Config.ECODOCS_SERVER}/api/versions/create`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       },
-      body: JSON.stringify(
-        {
+      body: JSON.stringify({
+        version: {
           formID: formID,
-          versionID: versionID,
-          versionNumber: versionNumber,
           userEmail: userEmail,
           userName: `${firstName} ${lastName}`,
-        }
-      ),
+        },
+        elements: elements
+      }),
     });
   }
 
