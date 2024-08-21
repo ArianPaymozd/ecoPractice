@@ -1,0 +1,109 @@
+import { Text, Touchable, TouchableOpacity, View, ScrollView } from "react-native"
+import { useUniversalState } from "../../../../Context"
+import EcoX from '../../../assets/icons/EcoX.svg';
+import EcoUndo from '../../../assets/icons/EcoUndo.svg'
+import EcoRedo from '../../../assets/icons/EcoRedo.svg'
+import EcoSave from '../../../assets/icons/EcoSave.svg'
+import EcoMore from '../../../assets/icons/EcoMore.svg'
+
+const Preview = ({useCanvasHelpers}) => {
+	const {
+		deviceHeight,
+		deviceWidth,
+		getResponsiveHeight,
+		getResponsiveWidth,
+	} = useUniversalState()
+
+	const {
+		setShowPreviewMode,
+
+
+		styles,
+	} = useCanvasHelpers
+
+	return (
+		<View
+			style={{
+				height: deviceHeight,
+				width: deviceWidth,
+				position: 'absolute',
+				top: 0,
+				left: 0,
+				// justifyContent: 'center',
+				// alignItems: 'center',
+				backgroundColor: '#1E1E1E',
+				zIndex: 30,
+			}}
+		>
+			<View style={{
+				flexDirection: 'row',
+				alignItems: 'center',
+				marginTop: getResponsiveHeight(76),
+				justifyContent: 'space-between',
+				paddingHorizontal: getResponsiveWidth(16),
+			}}>
+				<TouchableOpacity
+					onPress={() => setShowPreviewMode(false)}>
+					<EcoX />
+				</TouchableOpacity>
+
+				<View style={{
+					flexDirection: 'row',
+					alignItems: 'center',
+				}}>
+					<TouchableOpacity style={{marginRight: getResponsiveWidth(24)}}>
+						<EcoUndo />
+					</TouchableOpacity>
+
+					<TouchableOpacity style={{marginRight: getResponsiveWidth(24)}}>
+						<EcoRedo />
+					</TouchableOpacity>
+
+					<TouchableOpacity style={{marginRight: getResponsiveWidth(24)}}>
+						<EcoSave />
+					</TouchableOpacity>
+
+					<TouchableOpacity>
+						<EcoMore />
+					</TouchableOpacity>
+				</View>
+			</View>
+
+			<Text style={{
+				...styles.regular,
+				fontSize: getResponsiveHeight(13),
+				marginTop: getResponsiveHeight(40),
+				marginBottom: getResponsiveHeight(16),
+				paddingHorizontal: getResponsiveWidth(16),
+			}}>
+				This is what your teammates will see. Drag and drop questions to rearrange them. 
+			</Text>
+
+			<ScrollView style={{
+				backgroundColor: '#f1f1f1', 
+				height: getResponsiveHeight(666),
+			}}>
+
+			</ScrollView>
+
+			<View style={{
+				backgroundColor: '#1e1e1e',
+				borderTopRightRadius: 10,
+				borderTopLeftRadius: 10,
+				paddingHorizontal: getResponsiveWidth(16),
+			}}>
+				<Text style={{
+					...styles.italic,
+					fontSize: getResponsiveHeight(14),
+					marginBottom: getResponsiveHeight(28),
+					marginTop: getResponsiveHeight(16),
+				}}>
+					Preview Mode
+				</Text>
+			</View>
+
+		</View>
+	)
+}
+
+export default Preview;

@@ -12,6 +12,8 @@ import EcoMore from '../../assets/icons/EcoMore.svg'
 import EcoPlus from '../../assets/icons/EcoPlus.svg'
 import { useGlobalState } from "../../Context"
 import Components from "./popups/Components"
+import Page from "./popups/Page"
+import Preview from "./pages/Preview"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -20,12 +22,17 @@ const Canvas = ({useCreateHelpers}) => {
     getResponsiveHeight,
     getResponsiveWidth,
  } = useUniversalState()
- const {
-  setShowModal,
- } = useCreateHelpers
+
+  const {
+    setShowModal,
+    } = useCreateHelpers
+  
   const helpers = useCanvasHelpers()
+
   const { 
     showComponentsSlideup, setShowComponentsSlideup,
+    showPageSlideup, setShowPageSlideup,
+    showPreviewMode, setShowPreviewMode,
     invalid, setInvalid,
     docInfo, setDocInfo,
     moving, setMoving,
@@ -134,30 +141,32 @@ const Canvas = ({useCreateHelpers}) => {
           >
             Preview Mode
           </Text>
-          <View
-            style={{
-              borderRadius: 50,
-              width: getResponsiveWidth(28),
-              height: getResponsiveHeight(16),
-              marginLeft: getResponsiveWidth(12),
-              paddingHorizontal: getResponsiveWidth(2),
-              justifyContent: 'center',
-              alignItems: 'flex-start',
-              borderWidth: 2,
-              borderColor: "#F1F1F1",
-            }}
-          >
-            <View 
-              style={{
-                height: getResponsiveHeight(8),
-                width: getResponsiveWidth(8),
-                borderRadius: 50,
-                borderWidth: 2,
-                borderColor: "#F1F1F1",
-              }}
-            />
+            <TouchableOpacity onPress={() => setShowPreviewMode(true)}>
+              <View
+                style={{
+                  borderRadius: 50,
+                  width: getResponsiveWidth(28),
+                  height: getResponsiveHeight(16),
+                  marginLeft: getResponsiveWidth(12),
+                  paddingHorizontal: getResponsiveWidth(2),
+                  justifyContent: 'center',
+                  alignItems: 'flex-start',
+                  borderWidth: 2,
+                  borderColor: "#F1F1F1",
+                }}
+              >
+                <View 
+                  style={{
+                    height: getResponsiveHeight(8),
+                    width: getResponsiveWidth(8),
+                    borderRadius: 50,
+                    borderWidth: 2,
+                    borderColor: "#F1F1F1",
+                  }}
+                />
+              </View>
+            </TouchableOpacity>
           </View>
-        </View>
         <GestureDetector gesture={drag}>
           <View
             style={{
@@ -229,6 +238,12 @@ const Canvas = ({useCreateHelpers}) => {
       </GestureHandlerRootView>
       {
         showComponentsSlideup && <Components useCanvasHelpers={helpers}/>
+      }
+      {
+        showPageSlideup && <Page useCanvasHelpers={helpers}/>
+      }
+      {
+        showPreviewMode && <Preview useCanvasHelpers={helpers}/>
       }
     </>
   )

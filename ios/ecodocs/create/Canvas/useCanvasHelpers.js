@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useUniversalState } from "../../../Context";
+import { StyleSheet } from "react-native"
 
 import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { Gesture } from "react-native-gesture-handler";
@@ -18,6 +19,9 @@ const useCanvasHelpers = () => {
   
   // STATE VALUES
   const [showComponentsSlideup, setShowComponentsSlideup] = useState(false)
+  const [showPageSlideup, setShowPageSlideup] = useState(false)
+  const [showPreviewMode, setShowPreviewMode] = useState(false)
+  const [pageTab, setPageTab] = useState(null)
   const [invalid, setInvalid] = useState(false)
   const [used, setUsed] = useState([])
   const [docInfo, setDocInfo] = useState([
@@ -185,12 +189,40 @@ const useCanvasHelpers = () => {
       setSelected(null)
       setMoving(false)
     }
+
+    const styles = StyleSheet.create({
+      semiBold: {
+        fontFamily: 'Poppins-SemiBold',
+        color: '#f1f1f1'
+      },
+      
+      grayText: {
+        color: '#cccccc',
+        fontFamily: 'Poppins-Medium'
+      },
+
+      regular: {
+        fontFamily: 'Poppins-Regular',
+        color: '#f1f1f1',
+      },
+
+      italic: {
+        fontFamily: 'Poppins-Italic',
+        color: '#f1f1f1',
+      },
+
+
+    })
+
   
   
   
   
     return {
       showComponentsSlideup, setShowComponentsSlideup,
+      showPageSlideup, setShowPageSlideup,
+      showPreviewMode, setShowPreviewMode,
+      pageTab, setPageTab,
       invalid, setInvalid,
       docInfo, setDocInfo,
       moving, setMoving,
@@ -219,6 +251,7 @@ const useCanvasHelpers = () => {
 
       handleSelectElement,
       handleDropElement,
+      styles,
     }
   }
   
