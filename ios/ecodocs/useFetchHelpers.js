@@ -14,9 +14,6 @@ const useFetchHelpers = () => {
     lastName,
   } = useUniversalState();
 
-  const {
-    elements
-  } = useGlobalState();
 
 
 
@@ -204,7 +201,7 @@ const useFetchHelpers = () => {
 
   // VERSIONS
   
-  const createVersion = async(formID) => {
+  const createVersion = async(formID, elements) => {
     await fetch(`${Config.ECODOCS_SERVER}/api/versions/create`, {
       method: 'POST',
       headers: {

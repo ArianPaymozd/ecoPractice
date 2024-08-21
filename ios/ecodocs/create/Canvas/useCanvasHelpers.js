@@ -235,7 +235,7 @@ const useCanvasHelpers = () => {
 
   
     const handleSave = async () => {
-      await createVersion(docInfo.formID)
+      await createVersion(docInfo.formID, elements)
     }
   
   
