@@ -80,7 +80,9 @@ const PageSetup = ({useModalHelpers}) => {
           <TouchableOpacity 
             onPress={() => setShowPageSetup(false)}
           >
-            <EcoCheck />
+            <EcoCheck 
+              stroke='#76b1cc'
+            />
           </TouchableOpacity>
           <Text 
             style={{

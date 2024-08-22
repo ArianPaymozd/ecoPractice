@@ -3,7 +3,7 @@ import useCanvasHelpers from "./useCanvasHelpers"
 import { GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler"
 import { useUniversalState } from "../../../Context"
 import Animated from "react-native-reanimated"
-import EcoBackArrow from '../../../assets/EcoBackArrow.svg'
+import EcoLeave from '../../assets/icons/EcoLeave.svg'
 import EcoUndo from '../../assets/icons/EcoUndo.svg'
 import EcoRedo from '../../assets/icons/EcoRedo.svg'
 import EcoComment from '../../assets/icons/EcoComment.svg'
@@ -29,7 +29,8 @@ const Canvas = ({useCreateHelpers}) => {
   } = useUniversalState()
   
   const {
-    elements
+    elements,
+    setShowLeaving,
   } = useGlobalState()
   
   const {
@@ -42,7 +43,6 @@ const Canvas = ({useCreateHelpers}) => {
     showComponentsSlideup, setShowComponentsSlideup,
     showPageSlideup, setShowPageSlideup,
     showPreviewMode, setShowPreviewMode,
-    showHomePage, setShowHomePage,
     invalid, setInvalid,
     moving, setMoving,
     selected, setSelected,
@@ -97,11 +97,8 @@ const Canvas = ({useCreateHelpers}) => {
             marginTop: getResponsiveHeight(75),
           }}
         >
-          <TouchableOpacity onPress={() => setShowHomePage(true)}>
-            <EcoBackArrow 
-              width={getResponsiveWidth(12)} 
-              height={getResponsiveHeight(18)}
-            />
+          <TouchableOpacity onPress={() => setShowLeaving(true)}>
+            <EcoLeave />
           </TouchableOpacity>
           <TouchableOpacity
             style={{
@@ -254,9 +251,6 @@ const Canvas = ({useCreateHelpers}) => {
       }
       {
         showPreviewMode && <Preview useCanvasHelpers={helpers} useCreateHelpers={useCreateHelpers}/>
-      }
-      {
-        showHomePage && <Home useCanvasHelpers={helpers}/>
       }
     </>
   )

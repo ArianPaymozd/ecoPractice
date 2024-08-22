@@ -3,6 +3,7 @@ import { useUniversalState } from "../../../../Context"
 
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
 import EcoEdit from '../../../assets/icons/EcoEdit.svg';
+import EcoCheck from '../../../assets/icons/EcoCheck.svg';
 
 const Assign = ({useModalHelpers}) => {
   const {
@@ -14,6 +15,7 @@ const Assign = ({useModalHelpers}) => {
   
   const {
     setShowAssignDocument,
+    assignmentStatus, setAssignmentStatus,
 
 
     styles,
@@ -30,7 +32,6 @@ const Assign = ({useModalHelpers}) => {
         // justifyContent: 'center',
         // alignItems: 'center',
         backgroundColor: '#1E1E1E',
-        paddingHorizontal: getResponsiveWidth(16),
         zIndex: 30,
       }}
     >
@@ -38,6 +39,7 @@ const Assign = ({useModalHelpers}) => {
         flexDirection: 'row',
         alignItems: 'center',
         marginTop: getResponsiveHeight(76),
+        paddingHorizontal: getResponsiveWidth(16),
       }}>
         <TouchableOpacity onPress={() => setShowAssignDocument(false)}>
           <EcoBackArrow />
@@ -59,6 +61,7 @@ const Assign = ({useModalHelpers}) => {
           marginLeft: getResponsiveWidth(28),
           marginTop: getResponsiveHeight(12),
           alignItems: 'center',
+          paddingHorizontal: getResponsiveWidth(16),
         }}>
 
         <Text style={{
@@ -75,6 +78,129 @@ const Assign = ({useModalHelpers}) => {
           stroke='#cccccc'/>
 
       </TouchableOpacity>
+
+      <View style={{      
+        paddingBottom: getResponsiveHeight(40),
+        borderBottomWidth: 1,
+        borderBottomColor: 'rgba(204,204,204,0.24)',}}>
+      </View>
+
+      <View style={{      
+        borderBottomWidth: 1,
+        borderBottomColor: 'rgba(204,204,204,0.24)',
+      }}>
+        <View style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          paddingHorizontal: getResponsiveWidth(16),
+          paddingVertical: getResponsiveHeight(16),
+          justifyContent: 'space-between',
+        }}>
+
+          <View style={{
+            flexDirection: 'row',
+            alignItems: 'flex-start',
+          }}>
+            <View style={{
+              marginRight: getResponsiveWidth(12),
+              justifyContent: 'flex-start',
+          }}>
+            <View style={{
+              borderRadius: 9999,
+              width: getResponsiveWidth(36),
+              height: getResponsiveHeight(36),
+              backgroundColor: 'white'
+            }}>
+            </View>
+
+            </View>
+            <View style={{
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+            }}>
+              <Text style={{
+                ...styles.modalText,
+                fontSize: getResponsiveHeight(13),  
+              }}
+              numberOfLines={1}
+              maxwidth={getResponsiveWidth(229)}
+              >
+                [NAME]
+              </Text>
+
+              {assignmentStatus === 'completed' &&
+                <>
+                  <Text style={{
+                    marginTop: getResponsiveHeight(4),
+                    fontSize: getResponsiveHeight(12.5),
+                    ...styles.subtext,
+                  }}>
+                    Date completed: [DATE]
+                  </Text>
+                  
+                  <TouchableOpacity>
+                    <Text style={{
+                      marginTop: getResponsiveHeight(12),
+                      fontSize: getResponsiveHeight(12.5), 
+                      color: '#93ddff',
+                      fontFamily: 'Poppins-Medium',
+                    }}>
+                      Preview Response
+                    </Text>
+                  </TouchableOpacity>
+                </>
+              }
+            </View>
+          </View>
+
+          { assignmentStatus === 'assigned' &&
+            <TouchableOpacity>
+              <Text style={{
+                fontSize: getResponsiveHeight(13),
+                fontFamily: 'Poppins-Italic',
+                color: '#c0c0c0',
+              }}>
+                Assigned
+              </Text>
+            </TouchableOpacity>
+          }
+          { assignmentStatus === 'unassigned' &&
+            <TouchableOpacity>
+              <Text style={{
+                fontSize: getResponsiveHeight(13),
+                fontFamily: 'Poppins-SemiBold',
+                color: '#93ddff'
+              }}>
+                Assign
+              </Text>
+            </TouchableOpacity>
+          }
+
+          {assignmentStatus === 'completed' &&
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+            }}>
+              <Text style={{
+                fontSize: getResponsiveHeight(12),
+                marginRight: getResponsiveWidth(8),
+                fontFamily: 'Poppins-Italic',
+                color: '#9a9a9a',
+              }}>
+                Completed
+              </Text>
+              <EcoCheck 
+                width={getResponsiveWidth(11)}
+                height={getResponsiveHeight(8)}
+                stroke='#9a9a9a'
+                strokeWidth={1.5}
+              />
+            </View>
+          }
+
+        </View>
+      </View>
+
     </View>
   )
 }

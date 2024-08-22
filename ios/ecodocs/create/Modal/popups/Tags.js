@@ -63,7 +63,9 @@ const Tags = ({useModalHelpers}) => {
             <TouchableOpacity
               onPress={() => setShowTags(false)}
             >
-              <EcoCheck />
+              <EcoCheck 
+                stroke='#76b1cc'
+              />
             </TouchableOpacity>
 
             <Text

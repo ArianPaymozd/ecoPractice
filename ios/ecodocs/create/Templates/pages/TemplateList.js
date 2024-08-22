@@ -83,10 +83,11 @@ const TemplateList = ({useTemplateHelpers}) => {
       >
         <TouchableOpacity
           style={{
-            paddingHorizontal: getResponsiveWidth(10),
-            paddingVertical: getResponsiveHeight(4),
-            borderBottomWidth: templateListState === "favorites" ? 2 : 0,
-            borderBottomColor: '#F1F1F1',
+            // paddingHorizontal: getResponsiveWidth(10),
+            // paddingBottom: getResponsiveHeight(4),
+            // borderBottomWidth: templateListState === "favorites" ? 2 : 0,
+            // borderBottomColor: '#F1F1F1',
+            marginLeft: getResponsiveWidth(13),
           }}
           onPress={() => setTemplateListState("favorites")}
         >
@@ -102,12 +103,6 @@ const TemplateList = ({useTemplateHelpers}) => {
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
-          style={{
-            paddingHorizontal: getResponsiveWidth(10),
-            paddingVertical: getResponsiveHeight(4),
-            borderBottomWidth: templateListState === "org" ? 2 : 0,
-            borderBottomColor: '#F1F1F1',
-          }}
           onPress={() => setTemplateListState("org")}
         >
           <Text
@@ -123,10 +118,7 @@ const TemplateList = ({useTemplateHelpers}) => {
         </TouchableOpacity>
         <TouchableOpacity
           style={{
-            paddingHorizontal: getResponsiveWidth(10),
-            paddingVertical: getResponsiveHeight(4),
-            borderBottomWidth: templateListState === "global" ? 2 : 0,
-            borderBottomColor: '#F1F1F1',
+            marginRight: getResponsiveWidth(32),
           }}
           onPress={() => setTemplateListState("global")}
         >

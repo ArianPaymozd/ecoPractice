@@ -44,9 +44,11 @@ const useModalHelpers = () => {
   ])
   const [showClearAll, setShowClearAll] = useState(false)
   const [showVersionControl, setShowVersionControl] = useState(false)
+  const [docVersionDates, setDocVersionDates] = useState('newest')
   const [showExport, setShowExport] = useState(false)
   const [showUpload, setShowUpload] = useState(false)
   const [showAssignDocument, setShowAssignDocument] = useState(false)
+  const [assignmentStatus, setAssignmentStatus] = useState('completed')
   const [showShareTemplate, setShowShareTemplate] = useState(false)
   const [showTags, setShowTags] = useState(false)
   const [showRename, setShowRename] = useState(false)
@@ -289,9 +291,11 @@ const useModalHelpers = () => {
         showPaperSize, setShowPaperSize,
         showMargins, setShowMargins,
         showVersionControl, setShowVersionControl,
+        docVersionDates, setDocVersionDates,
         showExport, setShowExport,
         showUpload, setShowUpload,
         showAssignDocument, setShowAssignDocument,
+        assignmentStatus, setAssignmentStatus,
         showShareTemplate, setShowShareTemplate,
         showTags, setShowTags,
         showRename, setShowRename,
