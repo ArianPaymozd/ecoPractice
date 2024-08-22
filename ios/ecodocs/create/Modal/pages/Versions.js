@@ -1,7 +1,9 @@
 import { Text, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
+import { useGlobalState } from "../../../Context"
 
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
+import EcoArrowV2 from '../../../assets/icons/EcoArrowV2.svg';
 
 const Versions = ({useModalHelpers}) => {
   const {
@@ -9,7 +11,12 @@ const Versions = ({useModalHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    timeConverter,
   } = useUniversalState()
+
+  const {
+    docInfo,
+  } = useGlobalState()
 
   const {
     setShowVersionControl,
@@ -58,8 +65,22 @@ const Versions = ({useModalHelpers}) => {
         marginLeft: getResponsiveWidth(28),
         marginTop: getResponsiveHeight(8),
       }}>
-        Last Updated: {}
+        Last Updated:{' '}
+        <Text style={{
+          fontFamily: 'Poppins-Medium',
+        }}>
+          {timeConverter(docInfo.lastModified / 1000)}
+        </Text>
       </Text>
+      
+      <View>
+        <View style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+        }}>
+
+        </View>
+      </View>
 
     </View>
   )

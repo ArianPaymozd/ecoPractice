@@ -32,6 +32,9 @@ const useCanvasHelpers = () => {
   const [showComponentsSlideup, setShowComponentsSlideup] = useState(false)
   const [showPageSlideup, setShowPageSlideup] = useState(false)
   const [showPreviewMode, setShowPreviewMode] = useState(false)
+  const [showHomePage, setShowHomePage] = useState(false)
+  const [showFilter, setShowFilter] = useState(false)
+  const [docDateOrder, setDocDateOrder] = useState("asc")
   const [pageTab, setPageTab] = useState(null)
   const [invalid, setInvalid] = useState(false)
   const [used, setUsed] = useState([])
@@ -244,6 +247,8 @@ const useCanvasHelpers = () => {
       showComponentsSlideup, setShowComponentsSlideup,
       showPageSlideup, setShowPageSlideup,
       showPreviewMode, setShowPreviewMode,
+      showHomePage, setShowHomePage,
+      docDateOrder, setDocDateOrder,
       pageTab, setPageTab,
       invalid, setInvalid,
       moving, setMoving,

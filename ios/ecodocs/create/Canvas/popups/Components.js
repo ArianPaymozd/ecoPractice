@@ -17,19 +17,19 @@ const Components = ({useCanvasHelpers}) => {
 
   const {
     setShowComponentsSlideup,
+    setShowPageSlideup,
+
+
+
+    styles,
   } = useCanvasHelpers
 
   return (
     <SlideUp toggler={() => setShowComponentsSlideup(false)} zIndex={25}>
-      <View
-        style={{
-          position: 'relative',
-          alignItems: 'center',
-          flexDirection: 'row',
-          marginTop: getResponsiveHeight(24),
-        }}
-      >
-        <TouchableOpacity
+      <View style={{
+        paddingHorizontal: getResponsiveWidth(16),
+      }}>
+        {/* <TouchableOpacity
         >
           <EcoBackArrow height={getResponsiveHeight(16)} width={getResponsiveWidth(12)} />
         </TouchableOpacity>
@@ -40,7 +40,7 @@ const Components = ({useCanvasHelpers}) => {
             marginLeft: getResponsiveWidth(16),
             paddingLeft: getResponsiveWidth(38),
             fontSize: getResponsiveHeight(14),
-            fontFamily: 'Poppins-Regular',
+            fontFamily: 'Lato-Regular',
             backgroundColor: '#0D0D0D',
             color: '#F1F1F1',
             borderColor: '#686868',
@@ -49,10 +49,10 @@ const Components = ({useCanvasHelpers}) => {
           }}
           placeholder='Search'
           placeholderTextColor='#7C7C7C'
-        />
+        /> */}
         <View
           style={{
-            position: 'relative',
+            // position: 'relative',
             alignItems: 'center',
             flexDirection: 'row',
             marginTop: getResponsiveHeight(24),
@@ -119,7 +119,10 @@ const Components = ({useCanvasHelpers}) => {
           </TouchableOpacity>
 
           <TouchableOpacity
-            onPress={() => {setShowPageSlideup(true); setShowComponentsSlideup(false)}}
+            onPress={() => {
+              setShowPageSlideup(true); 
+              setShowComponentsSlideup(false);
+            }}
             style={{
               borderBottomWidth: 0.5,
               paddingBottom: getResponsiveHeight(12),

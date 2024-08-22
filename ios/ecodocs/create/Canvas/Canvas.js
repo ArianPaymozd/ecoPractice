@@ -15,6 +15,7 @@ import Components from "./popups/Components"
 import TextComponent from "./elements/Text"
 import Page from "./popups/Page"
 import Preview from "./pages/Preview"
+import Home from "./pages/Home"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -22,6 +23,9 @@ const Canvas = ({useCreateHelpers}) => {
     deviceWidth,
     getResponsiveHeight,
     getResponsiveWidth,
+
+    setPopupMsgState,
+    setClearPopupState,
   } = useUniversalState()
   
   const {
@@ -38,6 +42,7 @@ const Canvas = ({useCreateHelpers}) => {
     showComponentsSlideup, setShowComponentsSlideup,
     showPageSlideup, setShowPageSlideup,
     showPreviewMode, setShowPreviewMode,
+    showHomePage, setShowHomePage,
     invalid, setInvalid,
     moving, setMoving,
     selected, setSelected,
@@ -66,6 +71,10 @@ const Canvas = ({useCreateHelpers}) => {
 
     handleSelectElement,
     handleDropElement,
+
+
+
+    styles,
   } = helpers
 
   return (
@@ -88,8 +97,11 @@ const Canvas = ({useCreateHelpers}) => {
             marginTop: getResponsiveHeight(75),
           }}
         >
-          <TouchableOpacity>
-            <EcoBackArrow width={getResponsiveWidth(12)} height={getResponsiveHeight(18)}/>
+          <TouchableOpacity onPress={() => setShowHomePage(true)}>
+            <EcoBackArrow 
+              width={getResponsiveWidth(12)} 
+              height={getResponsiveHeight(18)}
+            />
           </TouchableOpacity>
           <TouchableOpacity
             style={{
@@ -145,7 +157,13 @@ const Canvas = ({useCreateHelpers}) => {
           >
             Preview Mode
           </Text>
-            <TouchableOpacity onPress={() => setShowPreviewMode(true)}>
+            <TouchableOpacity 
+              onPress={() => {
+                setShowPreviewMode(true);
+                setPopupMsgState({ message: `Switched to preview mode.`, success: true });
+                setClearPopupState(true);
+              }}
+            >
               <View
                 style={{
                   borderRadius: 50,
@@ -217,9 +235,14 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => handleSelectElement("text")}
+            onPress={() => handleSelectElement("text")
+            // onPress={() => setShowComponentsSlideup(true)
+            }
           >
-            <EcoPlus width={getResponsiveWidth(20)} height={getResponsiveHeight(20)}/>
+            <EcoPlus 
+              width={getResponsiveWidth(22)} 
+              height={getResponsiveHeight(22)}
+            />
           </TouchableOpacity>
         </View>
       </GestureHandlerRootView>
@@ -230,7 +253,10 @@ const Canvas = ({useCreateHelpers}) => {
         showPageSlideup && <Page useCanvasHelpers={helpers}/>
       }
       {
-        showPreviewMode && <Preview useCanvasHelpers={helpers}/>
+        showPreviewMode && <Preview useCanvasHelpers={helpers} useCreateHelpers={useCreateHelpers}/>
+      }
+      {
+        showHomePage && <Home useCanvasHelpers={helpers}/>
       }
     </>
   )

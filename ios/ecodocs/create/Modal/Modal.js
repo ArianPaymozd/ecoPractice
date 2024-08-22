@@ -12,7 +12,8 @@ import Share from "./popups/Share"
 import Tags from "./popups/Tags"
 import Rename from "./popups/Rename"
 import Archive from "./popups/Archive"
-import Clear from "./popups/Clear"
+import ClearTags from "./popups/ClearTags"
+import ClearAll from "./popups/ClearAll"
 
 import EcoFav from '../../assets/icons/EcoFav.svg'
 import EcoUpload from '../../assets/icons/EcoUpload.svg'
@@ -49,6 +50,7 @@ const Modal = ({useCreateHelpers}) => {
 
   const {
     inDocument, setInDocument,
+    showClearAll, setShowClearAll,
     showFindAndReplace, setShowFindAndReplace,
     showPageSetup, setShowPageSetup,
     showVersionControl, setShowVersionControl,
@@ -60,7 +62,7 @@ const Modal = ({useCreateHelpers}) => {
     showRename, setShowRename,
     showArchive, setShowArchive,
     isFavorite, setIsFavorite,
-    showClearPopup, setShowClearPopup,
+    showClearTagsPopup, setShowClearTagsPopup,
 
     handleSelectDocument,
 
@@ -69,7 +71,7 @@ const Modal = ({useCreateHelpers}) => {
 
   return (
     <>
-      <SlideUp toggler={() => setShowModal(false)} zIndex={20}>
+      <SlideUp toggler={() => setShowModal(false)} zIndex={30}>
         <View 
           style={{
             paddingHorizontal: getResponsiveWidth(16),
@@ -96,6 +98,7 @@ const Modal = ({useCreateHelpers}) => {
           {inDocument &&  
             <View>
               <TouchableOpacity
+                onPress={() => setShowClearAll(true)}
                 style={{
                   flexDirection: 'row', 
                   marginTop: getResponsiveHeight(20),
@@ -296,6 +299,9 @@ const Modal = ({useCreateHelpers}) => {
         </View>
       </SlideUp>
       {
+        showClearAll && <ClearAll useModalHelpers={helpers} useCreateHelpers={useCreateHelpers}/>
+      }
+      {
         showFindAndReplace && <FindAndReplace useModalHelpers={helpers} />
       }
       {
@@ -320,7 +326,7 @@ const Modal = ({useCreateHelpers}) => {
         showTags && <Tags useModalHelpers={helpers}/>
       }
       {
-        showClearPopup && <Clear useModalHelpers={helpers}/>
+        showClearTagsPopup && <ClearTags useModalHelpers={helpers}/>
       }
       {
         showRename && <Rename useModalHelpers={helpers}/>

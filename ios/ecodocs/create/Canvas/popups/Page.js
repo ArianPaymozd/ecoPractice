@@ -151,7 +151,7 @@ const Page = ({useCanvasHelpers}) => {
 						height={getResponsiveHeight(12)}
 						strokewidth={1.5}
 						style={{
-							transform: [{ rotate: '180deg' }] // Rotate 45 degrees
+							transform: [{ rotate: '180deg' }]
 						}}
 					/>
 				</TouchableOpacity>
