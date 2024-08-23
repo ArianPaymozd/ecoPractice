@@ -104,14 +104,14 @@ const Assign = ({useModalHelpers}) => {
             <View style={{
               marginRight: getResponsiveWidth(12),
               justifyContent: 'flex-start',
-          }}>
-            <View style={{
-              borderRadius: 9999,
-              width: getResponsiveWidth(36),
-              height: getResponsiveHeight(36),
-              backgroundColor: 'white'
             }}>
-            </View>
+              <View style={{
+                borderRadius: 9999,
+                width: getResponsiveWidth(36),
+                height: getResponsiveHeight(36),
+                backgroundColor: 'white'
+              }}>
+              </View>
 
             </View>
             <View style={{

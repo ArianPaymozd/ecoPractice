@@ -11,6 +11,8 @@ const useTemplateHelpers = (useCreateHelpers) => {
   const {
     orgCode,
     forms, setForms,
+    setPopupMsgState,
+    setClearPopupState,
   } = useUniversalState()
   const {
     docInfo, setDocInfo

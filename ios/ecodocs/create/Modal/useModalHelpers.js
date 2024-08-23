@@ -46,6 +46,7 @@ const useModalHelpers = () => {
   const [showVersionControl, setShowVersionControl] = useState(false)
   const [docVersionDates, setDocVersionDates] = useState('newest')
   const [showExport, setShowExport] = useState(false)
+  const [showPreview, setShowPreview] = useState(false) 
   const [showUpload, setShowUpload] = useState(false)
   const [showAssignDocument, setShowAssignDocument] = useState(false)
   const [assignmentStatus, setAssignmentStatus] = useState('completed')
@@ -58,7 +59,8 @@ const useModalHelpers = () => {
   const [margins, setMargins] = useState("Default")
   const [versions, setVersions] = useState(null)
   const [newDocument, setNewDocument] = useState(null)
-  const [exportSelection, setExportSelection] = useState(0)
+  const [exportList, setExportList] = useState([])
+  const [exportSelected, setExportSelected] = useState(false)
   const [renamedDoc, setRenamedDoc] = useState('')
   const [showClearTagsPopup, setShowClearTagsPopup] = useState(false)
   const [tagList, setTagList] = useState([])
@@ -142,6 +144,18 @@ const useModalHelpers = () => {
       setNewTagName('')
   }
 }
+
+  const handleAddExport = (doc) => {
+    let newExportList = exportList
+    newExportList.push(doc)
+    setExportList(newExportList)
+  }
+
+  const handleRemoveExport = (doc) => {
+    let newExportList = exportList
+    newExportList = newExportList.filter((item) => item !== doc)
+    setExportList(newExportList)
+  }
 
   const updateCustomMargins = () => {
     let tempArray = customMargins;
@@ -293,6 +307,7 @@ const useModalHelpers = () => {
         showVersionControl, setShowVersionControl,
         docVersionDates, setDocVersionDates,
         showExport, setShowExport,
+        showPreview, setShowPreview,
         showUpload, setShowUpload,
         showAssignDocument, setShowAssignDocument,
         assignmentStatus, setAssignmentStatus,
@@ -304,7 +319,8 @@ const useModalHelpers = () => {
         paperSize, setPaperSize,
         margins, setMargins,
         versions, setVersions,
-        exportSelection, setExportSelection,
+        exportList, setExportList,
+        exportSelected, setExportSelected,
         renamedDoc, setRenamedDoc,
         showClearTagsPopup, setShowClearTagsPopup,
         newTagName, setNewTagName,
@@ -328,6 +344,9 @@ const useModalHelpers = () => {
         updateCustomMargins,
         updateCustomMarginInputs,
         revertCustomMargins,
+        handleAddExport,
+        handleRemoveExport,
+
 
 
 

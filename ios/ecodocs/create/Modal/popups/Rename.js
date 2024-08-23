@@ -1,4 +1,10 @@
-import { Text, TouchableOpacity, View, TextInput } from "react-native"
+import { 
+  Text, 
+  TouchableOpacity, 
+  View, 
+  TextInput,
+  KeyboardAvoidingView,
+} from "react-native"
 import { useUniversalState } from "../../../../Context"
 import { useGlobalState } from "../../../Context"
 
@@ -23,7 +29,7 @@ const Rename = ({useModalHelpers}) => {
   } = useModalHelpers
 
   return (
-    <View
+    <KeyboardAvoidingView
       style={{
         height: deviceHeight,
         width: deviceWidth,
@@ -36,6 +42,8 @@ const Rename = ({useModalHelpers}) => {
         paddingHorizontal: getResponsiveWidth(16),
         zIndex: 35
       }}
+      behavior='padding'
+      keyboardVerticalOffset={getResponsiveHeight(-200)}
     >
       <View
         style={{
@@ -64,7 +72,7 @@ const Rename = ({useModalHelpers}) => {
           
           <TextInput 
             placeholder={docInfo.formName}
-            placeholderTextColor= '#cccccc'
+            placeholderTextColor= '#f1f1f1'
             value = {renamedDoc}
             onChangeText={setRenamedDoc}
             style={{
@@ -119,7 +127,7 @@ const Rename = ({useModalHelpers}) => {
           </View>
 
       </View>
-    </View>
+    </KeyboardAvoidingView>
   )
 }
 
