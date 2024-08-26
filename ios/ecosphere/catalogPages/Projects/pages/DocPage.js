@@ -151,7 +151,7 @@ const DocPage = ({useProjectHelpers}) => {
             </Text>
           </View>
           {permissions[`${projectID}_create`] &&
-            <View style={{ marginTop: getResponsiveHeight(36) }}>
+            <View style={{ marginTop: getResponsiveHeight(24) }}>
               <TouchableOpacity
                 onPress={() => {
                   setBuffering(true);
@@ -170,7 +170,7 @@ const DocPage = ({useProjectHelpers}) => {
       }
       <Text
         style={{
-          fontSize: getResponsiveHeight(13),
+          fontSize: getResponsiveHeight(12.5),
           fontFamily: 'Poppins-Regular',
           color: '#EDEDED',
           marginTop: getResponsiveHeight(24),
@@ -181,7 +181,7 @@ const DocPage = ({useProjectHelpers}) => {
       </Text>
       <View
         style={{
-          marginTop: getResponsiveHeight(32),
+          marginTop: getResponsiveHeight(40),
           alignItems: 'center',
           justifyContent: 'space-evenly',
           flexDirection: 'row',
@@ -189,7 +189,7 @@ const DocPage = ({useProjectHelpers}) => {
       >
         <TouchableOpacity
           style={{
-            borderBottomWidth: 1,
+            borderBottomWidth: 1.75,
             borderColor: '#F1F1F1',
             paddingHorizontal: getResponsiveWidth(5),
             paddingBottom: getResponsiveHeight(4),
@@ -205,15 +205,17 @@ const DocPage = ({useProjectHelpers}) => {
             Forms
           </Text>
         </TouchableOpacity>
-        <Text
-          style={{
-            fontFamily: 'Poppins-Medium',
-            color: '#CCCCCC',
-            fontSize: getResponsiveHeight(15),
-          }}
-        >
-          Surveys
-        </Text>
+        <TouchableOpacity>
+          <Text
+            style={{
+              fontFamily: 'Poppins-Medium',
+              color: '#CCCCCC',
+              fontSize: getResponsiveHeight(15),
+            }}
+          >
+            Surveys
+          </Text>
+        </TouchableOpacity>
       </View>
       <View style={{ marginTop: getResponsiveHeight(20), paddingHorizontal: getResponsiveWidth(16) }}>
         <ScrollView style={{ height: getResponsiveHeight(420) }}>
@@ -228,8 +230,8 @@ const DocPage = ({useProjectHelpers}) => {
                       style={{
                         width: getResponsiveWidth(358),
                         height: getResponsiveHeight(150),
-                        backgroundColor: "#5A5A5A",
-                        marginBottom: getResponsiveHeight(projectVerticalMargin),
+                        backgroundColor: "rgba(90, 90, 90,0.62)",
+                        marginBottom: getResponsiveHeight(12),
                         borderRadius: 7,
                         padding: getResponsiveHeight(16),
                         flexDirection: 'row',

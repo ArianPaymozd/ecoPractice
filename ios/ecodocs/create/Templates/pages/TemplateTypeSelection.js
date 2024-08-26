@@ -121,7 +121,9 @@ const TemplateTypeSelection = ({useTemplateHelpers, ContextProvider}) => {
               width: deviceWidth - getResponsiveWidth(32),
             }}
           >
-            <EcoBlankTemplate />
+            <EcoBlankTemplate 
+              stroke='#f1f1f1'
+            />
             <Text style={{
               ...styles.whiteText, 
               color:'#f1f1f1', 

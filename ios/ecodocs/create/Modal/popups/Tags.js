@@ -42,7 +42,12 @@ const Tags = ({useModalHelpers}) => {
   } = useModalHelpers
 
   return (
-    <SlideUp zIndex={35} avoid={true} offset={-50}>
+    <SlideUp 
+      zIndex={35} 
+      avoid={true} 
+      offset={-50}
+      toggler={() => setShowTags(false)}
+    >
       <View
         style={{
           paddingHorizontal: getResponsiveWidth(16),
@@ -63,7 +68,9 @@ const Tags = ({useModalHelpers}) => {
             <TouchableOpacity
               onPress={() => setShowTags(false)}
             >
-              <EcoCheck />
+              <EcoCheck 
+                stroke='#76b1cc'
+              />
             </TouchableOpacity>
 
             <Text

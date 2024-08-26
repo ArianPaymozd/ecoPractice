@@ -23,6 +23,8 @@ const FindAndReplace = ({useModalHelpers}) => {
 
   const {
     setShowFindAndReplace,
+    replacingText, setReplacingText,
+    findText, setFindText,
 
 
     styles,
@@ -67,6 +69,8 @@ const FindAndReplace = ({useModalHelpers}) => {
             <TextInput
               placeholder="Find"
               placeholderTextColor= '#cccccc'
+              value={findText}
+              onChangeText={setFindText}
               style={{
                 ...styles.findReplaceBox, 
                 width: getResponsiveWidth(282),
@@ -105,6 +109,8 @@ const FindAndReplace = ({useModalHelpers}) => {
             <TextInput
               placeholder="Replace with"
               placeholderTextColor= '#cccccc'
+              value={replacingText}
+              onChangeText={setReplacingText}
               style={{
                 ...styles.findReplaceBox,
                 width: getResponsiveWidth(192),

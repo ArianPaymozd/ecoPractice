@@ -3,6 +3,7 @@ import { useUniversalState } from "../../../../Context"
 import { LinearGradient } from 'expo-linear-gradient';
 
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
+import EcoCheck from '../../../assets/icons/EcoCheck.svg';
 
 const Export = ({useModalHelpers}) => {
   const {
@@ -14,7 +15,15 @@ const Export = ({useModalHelpers}) => {
 
   const {
     setShowExport,
-    exportSelection, setExportSelection,
+    exportList, setExportList,
+    exportSelected, setExportSelected,
+    setShowPreview,
+
+
+
+    handleAddExport,
+    handleRemoveExport,
+
 
 
     styles,
@@ -32,7 +41,6 @@ const Export = ({useModalHelpers}) => {
         // justifyContent: 'center',
         // alignItems: 'center',
         backgroundColor: '#1E1E1E',
-        paddingHorizontal: getResponsiveWidth(16),
         zIndex: 30,
       }}
     >
@@ -40,7 +48,7 @@ const Export = ({useModalHelpers}) => {
         flexDirection: 'row',
         alignItems: 'center',
         marginTop: getResponsiveHeight(76),
-        
+        paddingHorizontal: getResponsiveWidth(16),
       }}>
         <TouchableOpacity
           onPress={() => setShowExport(false)}
@@ -63,17 +71,136 @@ const Export = ({useModalHelpers}) => {
         ...styles.description,
         fontSize: getResponsiveHeight(13),
         marginLeft: getResponsiveWidth(28),
-        marginTop: getResponsiveHeight(4),
+        marginTop: getResponsiveHeight(8),
+        paddingHorizontal: getResponsiveWidth(16),
       }}>
         Select a teammate{`’`}s response to export.
       </Text>
 
-      
+      <View style={{      
+        paddingBottom: getResponsiveHeight(44),
+        borderBottomWidth: 1,
+        borderBottomColor: 'rgba(204,204,204,0.24)',}}>
+      </View>
+
+
+      <View style={{
+        flexDirection: 'row',
+        // alignItems: 'flex-start',
+        paddingVertical: getResponsiveHeight(16),
+        paddingHorizontal: getResponsiveWidth(16),
+        justifyContent: 'space-between',
+        borderBottomWidth: 1,
+        borderBottomColor: 'rgba(204,204,204,0.24)',
+      }}>
+        <View style={{
+          flexDirection: 'row',
+        }}>
+          <View style={{
+            marginRight: getResponsiveWidth(12),
+            justifyContent: 'flex-start',
+          }}>
+            <View style={{
+              borderRadius: 9999,
+              width: getResponsiveWidth(36),
+              height: getResponsiveHeight(36),
+              backgroundColor: 'white',
+              borderColor: exportSelected ? '#76B1CC' : '#cccccc',
+              borderWidth: exportSelected ? 2.25 : 0,
+            }}>
+            </View>
+
+          </View>
+
+          <View style={{
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+          }}>
+            <Text style={{
+              ...styles.modalText,
+              fontSize: getResponsiveHeight(13),  
+            }}
+            numberOfLines={1}
+            maxwidth={getResponsiveWidth(229)}
+            >
+              [NAME]
+            </Text>
+
+            <Text style={{
+              marginTop: getResponsiveHeight(4),
+              fontSize: getResponsiveHeight(12.5),
+              ...styles.subtext,
+            }}>
+              Date completed: [DATE]
+            </Text>
+            
+            <TouchableOpacity>
+              <Text style={{
+                marginTop: getResponsiveHeight(12),
+                fontSize: getResponsiveHeight(12.5), 
+                color: '#93ddff',
+                fontFamily: 'Poppins-Medium',
+              }}>
+                Preview Response
+              </Text>
+            </TouchableOpacity>
+
+          </View>
+        </View>
+        
+        {!exportSelected ?
+          <View style={{
+            justifyContent: 'center',
+          }}>
+            <TouchableOpacity 
+              onPress={() => {
+                setExportSelected(true);
+                // handleAddExport();
+              }}
+              style={{
+                borderWidth: 1.75,
+                borderColor: '#cccccc',
+                borderRadius: 2,
+                width: getResponsiveWidth(21),
+                height: getResponsiveHeight(21),
+              }}
+            /> 
+            </View>
+          :
+          <View style={{
+            justifyContent: 'center',
+          }}>
+            <TouchableOpacity 
+              onPress={() => {
+                setExportSelected(false);
+                // handleRemoveExport();
+              }}
+              style={{
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: 2,
+                width: getResponsiveWidth(21),
+                height: getResponsiveHeight(21),
+                backgroundColor: '#76B1CC',
+              }}
+            >
+              <EcoCheck 
+                stroke='#f1f1f1'
+                strokeWidth={2}
+                width={getResponsiveWidth(14)}
+                height={getResponsiveHeight(10)}
+              />
+            </TouchableOpacity>
+          </View>
+        }
+
+      </View>
 
       <View 
         style={{
           flex: 1, 
-          justifyContent: 'flex-end'
+          justifyContent: 'flex-end',
+          paddingHorizontal: getResponsiveWidth(16),
       }}>
         <LinearGradient
           start={[0, 0]}
@@ -85,16 +212,16 @@ const Export = ({useModalHelpers}) => {
           }}
         >
           <TouchableOpacity 
-            disabled = {exportSelection <= 0}
+            disabled = {exportList.length <= 0}
             style={{
               ...styles.fillButton,
-              backgroundColor: exportSelection <= 0 ? '#3f3f3f' : '#76B1CC',
+              backgroundColor: exportList.length <= 0 ? '#3f3f3f' : '#76B1CC',
               width: getResponsiveWidth(358),
               paddingVertical: getResponsiveHeight(13),
             }}>
             <Text style={{
               ...styles.headerText, 
-              color: exportSelection <= 0 ? '#727272' : '#f1f1f1',
+              color: exportList.length <= 0 ? '#727272' : '#f1f1f1',
               fontSize: getResponsiveHeight(14),
               fontFamily: 'Poppins-Bold',
             }}>

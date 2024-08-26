@@ -29,8 +29,10 @@ const useModalHelpers = () => {
   // STATE VALUES
   const [inDocument, setInDocument] = useState(true)
   const [showFindAndReplace, setShowFindAndReplace] = useState(false)
+  const [findText, setFindText] = useState('')
+  const [replacingText, setReplacingText] = useState('')
   const [showPageSetup, setShowPageSetup] = useState(false)
-  const [verticalOrientation, setVerticalOrientation] = useState(true)
+  const [orientation, setOrientation] = useState('vertical')
   const [showPaperSize, setShowPaperSize] = useState(false)
   const [showMargins, setShowMargins] = useState(false)
   const [showCustomMargins, setShowCustomMargins] = useState(false)
@@ -40,10 +42,14 @@ const useModalHelpers = () => {
     {label: 'Left', value: null},
     {label: 'Right', value: null},
   ])
+  const [showClearAll, setShowClearAll] = useState(false)
   const [showVersionControl, setShowVersionControl] = useState(false)
+  const [docVersionDates, setDocVersionDates] = useState('newest')
   const [showExport, setShowExport] = useState(false)
+  const [showPreview, setShowPreview] = useState(false) 
   const [showUpload, setShowUpload] = useState(false)
   const [showAssignDocument, setShowAssignDocument] = useState(false)
+  const [assignmentStatus, setAssignmentStatus] = useState('completed')
   const [showShareTemplate, setShowShareTemplate] = useState(false)
   const [showTags, setShowTags] = useState(false)
   const [showRename, setShowRename] = useState(false)
@@ -53,9 +59,10 @@ const useModalHelpers = () => {
   const [margins, setMargins] = useState("Default")
   const [versions, setVersions] = useState(null)
   const [newDocument, setNewDocument] = useState(null)
-  const [exportSelection, setExportSelection] = useState(0)
+  const [exportList, setExportList] = useState([])
+  const [exportSelected, setExportSelected] = useState(false)
   const [renamedDoc, setRenamedDoc] = useState('')
-  const [showClearPopup, setShowClearPopup] = useState(false)
+  const [showClearTagsPopup, setShowClearTagsPopup] = useState(false)
   const [tagList, setTagList] = useState([])
   const [newTagName, setNewTagName] = useState('')
   const hiddenTextInputRef = useRef(null);
@@ -138,6 +145,18 @@ const useModalHelpers = () => {
   }
 }
 
+  const handleAddExport = (doc) => {
+    let newExportList = exportList
+    newExportList.push(doc)
+    setExportList(newExportList)
+  }
+
+  const handleRemoveExport = (doc) => {
+    let newExportList = exportList
+    newExportList = newExportList.filter((item) => item !== doc)
+    setExportList(newExportList)
+  }
+
   const updateCustomMargins = () => {
     let tempArray = customMargins;
 
@@ -187,6 +206,7 @@ const useModalHelpers = () => {
       scrollViewRef.current?.scrollToEnd({ animated: true });
     }, 100); 
   };
+
 
 
   const styles = StyleSheet.create({
@@ -276,15 +296,21 @@ const useModalHelpers = () => {
   
       return {
         inDocument, setInDocument,
+        showClearAll, setShowClearAll,
         showFindAndReplace, setShowFindAndReplace,
+        findText, setFindText,
+        replacingText, setReplacingText,
         showPageSetup, setShowPageSetup,
-        verticalOrientation, setVerticalOrientation,
+        orientation, setOrientation,
         showPaperSize, setShowPaperSize,
         showMargins, setShowMargins,
         showVersionControl, setShowVersionControl,
+        docVersionDates, setDocVersionDates,
         showExport, setShowExport,
+        showPreview, setShowPreview,
         showUpload, setShowUpload,
         showAssignDocument, setShowAssignDocument,
+        assignmentStatus, setAssignmentStatus,
         showShareTemplate, setShowShareTemplate,
         showTags, setShowTags,
         showRename, setShowRename,
@@ -293,9 +319,10 @@ const useModalHelpers = () => {
         paperSize, setPaperSize,
         margins, setMargins,
         versions, setVersions,
-        exportSelection, setExportSelection,
+        exportList, setExportList,
+        exportSelected, setExportSelected,
         renamedDoc, setRenamedDoc,
-        showClearPopup, setShowClearPopup,
+        showClearTagsPopup, setShowClearTagsPopup,
         newTagName, setNewTagName,
         tagList, setTagList,
         hiddenTextInputRef,
@@ -317,6 +344,9 @@ const useModalHelpers = () => {
         updateCustomMargins,
         updateCustomMarginInputs,
         revertCustomMargins,
+        handleAddExport,
+        handleRemoveExport,
+
 
 
 

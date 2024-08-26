@@ -1,7 +1,7 @@
 import { Text, TouchableOpacity, View, StyleSheet } from "react-native"
 import { useUniversalState } from "../../../../Context"
 
-const Clear = ({useModalHelpers}) => {
+const ClearTags = ({useModalHelpers}) => {
   const {
     deviceWidth,
     deviceHeight,
@@ -15,7 +15,7 @@ const Clear = ({useModalHelpers}) => {
   } = useUniversalState()
 
   const {
-    setShowClearPopup,
+    setShowClearTagsPopup,
     setTagList,
 
 
@@ -73,7 +73,7 @@ const Clear = ({useModalHelpers}) => {
           justifyContent: 'space-between',
         }}>
           <TouchableOpacity 
-            onPress={() => setShowClearPopup(false)}
+            onPress={() => setShowClearTagsPopup(false)}
             style={{
               ...styles.cancelButton, 
               width: getResponsiveWidth(155),
@@ -89,7 +89,7 @@ const Clear = ({useModalHelpers}) => {
           <TouchableOpacity 
             onPress={() => {
               setTagList([]); 
-              setShowClearPopup(false);
+              setShowClearTagsPopup(false);
               setPopupMsgState({ message: `Tags cleared!`, success: true });
               setClearPopupState(true);
             }}
@@ -113,4 +113,4 @@ const Clear = ({useModalHelpers}) => {
 
 }
 
-export default Clear;
+export default ClearTags;

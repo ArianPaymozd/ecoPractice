@@ -6,12 +6,14 @@ import EcoRedo from '../../../assets/icons/EcoRedo.svg'
 import EcoSave from '../../../assets/icons/EcoSave.svg'
 import EcoMore from '../../../assets/icons/EcoMore.svg'
 
-const Preview = ({useCanvasHelpers}) => {
+const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 	const {
 		deviceHeight,
 		deviceWidth,
 		getResponsiveHeight,
 		getResponsiveWidth,
+		setPopupMsgState,
+    setClearPopupState,
 	} = useUniversalState()
 
 	const {
@@ -20,6 +22,10 @@ const Preview = ({useCanvasHelpers}) => {
 
 		styles,
 	} = useCanvasHelpers
+
+	const {
+		setShowModal,
+	} = useCreateHelpers
 
 	return (
 		<View
@@ -63,7 +69,7 @@ const Preview = ({useCanvasHelpers}) => {
 						<EcoSave />
 					</TouchableOpacity>
 
-					<TouchableOpacity>
+					<TouchableOpacity onPress={() => setShowModal(true)}>
 						<EcoMore />
 					</TouchableOpacity>
 				</View>
@@ -72,7 +78,7 @@ const Preview = ({useCanvasHelpers}) => {
 			<Text style={{
 				...styles.regular,
 				fontSize: getResponsiveHeight(13),
-				marginTop: getResponsiveHeight(40),
+				marginTop: getResponsiveHeight(44),
 				marginBottom: getResponsiveHeight(16),
 				paddingHorizontal: getResponsiveWidth(16),
 			}}>
@@ -94,9 +100,9 @@ const Preview = ({useCanvasHelpers}) => {
 			}}>
 				<Text style={{
 					...styles.italic,
-					fontSize: getResponsiveHeight(14),
+					fontSize: getResponsiveHeight(13.5),
 					marginBottom: getResponsiveHeight(28),
-					marginTop: getResponsiveHeight(16),
+					marginTop: getResponsiveHeight(12),
 				}}>
 					Preview Mode
 				</Text>

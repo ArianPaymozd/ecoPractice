@@ -1,4 +1,10 @@
-import { Text, TouchableOpacity, View, TextInput } from "react-native"
+import { 
+  Text, 
+  TouchableOpacity, 
+  View, 
+  TextInput,
+  KeyboardAvoidingView,
+ } from "react-native"
 import { useUniversalState } from "../../../../Context"
 
 const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
@@ -28,7 +34,7 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
   
 
   return (
-    <View
+    <KeyboardAvoidingView
       style={{
         height: deviceHeight,
         width: deviceWidth,
@@ -40,6 +46,8 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
         backgroundColor: 'rgba(0,0,0,0.83)',
         paddingHorizontal: getResponsiveWidth(16),
       }}
+      behavior='padding'
+      keyboardVerticalOffset={getResponsiveHeight(-120)}
     >
       <View
         style={{
@@ -55,7 +63,7 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
             fontSize: getResponsiveHeight(16),
             marginBottom: getResponsiveHeight(16),
           }}>
-            New Document
+            New Template
           </Text>
 
           <Text style={{
@@ -63,7 +71,7 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
             fontSize: getResponsiveHeight(13),
             marginBottom: getResponsiveHeight(52),
           }}>
-            Enter a name for your new document below:
+            Enter a name for your new template below:
           </Text>
 
           <Text style={{
@@ -71,9 +79,9 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
             fontSize: getResponsiveHeight(12.5),
             marginBottom: getResponsiveHeight(16),
             color: '#ededed',
-          }}>Document Name</Text>
+          }}>Template Name</Text>
           <TextInput 
-            placeholder="Enter document name"
+            placeholder="Enter template name"
             placeholderTextColor= '#cccccc'
             value = {newDocName}
             onChangeText={setNewDocName}
@@ -131,7 +139,7 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
           </View>
 
       </View>
-    </View>
+    </KeyboardAvoidingView>
   )
 }
 

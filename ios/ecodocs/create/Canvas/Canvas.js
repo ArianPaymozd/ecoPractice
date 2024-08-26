@@ -3,7 +3,7 @@ import useCanvasHelpers from "./useCanvasHelpers"
 import { GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler"
 import { useUniversalState } from "../../../Context"
 import Animated from "react-native-reanimated"
-import EcoBackArrow from '../../../assets/EcoBackArrow.svg'
+import EcoLeave from '../../assets/icons/EcoLeave.svg'
 import EcoUndo from '../../assets/icons/EcoUndo.svg'
 import EcoRedo from '../../assets/icons/EcoRedo.svg'
 import EcoComment from '../../assets/icons/EcoComment.svg'
@@ -15,6 +15,7 @@ import Components from "./popups/Components"
 import TextComponent from "./elements/Text"
 import Page from "./popups/Page"
 import Preview from "./pages/Preview"
+import Home from "./pages/Home"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -22,10 +23,14 @@ const Canvas = ({useCreateHelpers}) => {
     deviceWidth,
     getResponsiveHeight,
     getResponsiveWidth,
+
+    setPopupMsgState,
+    setClearPopupState,
   } = useUniversalState()
   
   const {
-    elements
+    elements,
+    setShowLeaving,
   } = useGlobalState()
   
   const {
@@ -66,6 +71,10 @@ const Canvas = ({useCreateHelpers}) => {
 
     handleSelectElement,
     handleDropElement,
+
+
+
+    styles,
     handleSave,
     handleUndo,
     handleRedo
@@ -91,8 +100,8 @@ const Canvas = ({useCreateHelpers}) => {
             marginTop: getResponsiveHeight(75),
           }}
         >
-          <TouchableOpacity>
-            <EcoBackArrow width={getResponsiveWidth(12)} height={getResponsiveHeight(18)}/>
+          <TouchableOpacity onPress={() => setShowLeaving(true)}>
+            <EcoLeave />
           </TouchableOpacity>
           <TouchableOpacity
             style={{
@@ -151,7 +160,13 @@ const Canvas = ({useCreateHelpers}) => {
           >
             Preview Mode
           </Text>
-            <TouchableOpacity onPress={() => setShowPreviewMode(true)}>
+            <TouchableOpacity 
+              onPress={() => {
+                setShowPreviewMode(true);
+                setPopupMsgState({ message: `Switched to preview mode.`, success: true });
+                setClearPopupState(true);
+              }}
+            >
               <View
                 style={{
                   borderRadius: 50,
@@ -223,9 +238,14 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => handleSelectElement("text")}
+            onPress={() => handleSelectElement("text")
+            // onPress={() => setShowComponentsSlideup(true)
+            }
           >
-            <EcoPlus width={getResponsiveWidth(20)} height={getResponsiveHeight(20)}/>
+            <EcoPlus 
+              width={getResponsiveWidth(22)} 
+              height={getResponsiveHeight(22)}
+            />
           </TouchableOpacity>
         </View>
       </GestureHandlerRootView>
@@ -236,7 +256,7 @@ const Canvas = ({useCreateHelpers}) => {
         showPageSlideup && <Page useCanvasHelpers={helpers}/>
       }
       {
-        showPreviewMode && <Preview useCanvasHelpers={helpers}/>
+        showPreviewMode && <Preview useCanvasHelpers={helpers} useCreateHelpers={useCreateHelpers}/>
       }
     </>
   )

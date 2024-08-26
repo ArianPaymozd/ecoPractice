@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
 import EcoStarFilled from "../../../assets/icons/EcoStarFilled.svg"
 import EcoStarEmpty from "../../../assets/icons/EcoStarEmpty.svg"
+import EcoBackArrow from "../../../../assets/EcoBackArrow.svg"
 import { useGlobalState } from "../../../Context"
 
 const GlobalTemplateList = ({useTemplateHelpers}) => {
@@ -11,6 +12,7 @@ const GlobalTemplateList = ({useTemplateHelpers}) => {
     getResponsiveWidth,
     getResponsiveHeight,
   } = useUniversalState()
+
   const {
     handleFavoriteTemplate,
   } = useGlobalState()
@@ -23,6 +25,8 @@ const GlobalTemplateList = ({useTemplateHelpers}) => {
     selectedTemplate, setSelectedTemplate,
 
 
+
+    styles,
 
   } = useTemplateHelpers
   
@@ -38,6 +42,31 @@ const GlobalTemplateList = ({useTemplateHelpers}) => {
         justifyContent: "space-between"
       }}
     >
+      {/* <View style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        marginBottom: getResponsiveHeight(8),
+        marginTop: getResponsiveHeight(44),
+      }}>
+        <Text style={{
+          fontSize: getResponsiveHeight(14),
+          fontFamily: 'Poppins-Medium',
+          color: '#f1f1f1'
+        }}>
+          [CATEGORY NAME]
+        </Text>
+        <TouchableOpacity>
+          <EcoBackArrow 
+            style={{
+              transform: [{ rotate: '180deg' }]
+            }}
+            strokeWidth={1.75}
+            width={getResponsiveWidth(7)}
+            height={getResponsiveHeight(14)}
+          />
+        </TouchableOpacity>
+      </View> */}
       {globalTemplates.map((doc, index) => {
         return (
           <TouchableOpacity

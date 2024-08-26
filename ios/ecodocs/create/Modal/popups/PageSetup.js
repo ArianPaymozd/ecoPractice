@@ -12,7 +12,7 @@ import { useUniversalState } from "../../../../Context"
 import SlideUp from "../../../../universalComponents/SlideUp"
 import Picker from '../../../../universalComponents/Picker';
 
-import EcoX from '../../../assets/icons/EcoX.svg';
+import EcoCheck from '../../../assets/icons/EcoCheck.svg';
 import EcoArrow from '../../../assets/icons/EcoArrow.svg';
 import EcoDefaultMargin from '../../../assets/icons/EcoDefaultMargin.svg';
 import EcoNarrow from '../../../assets/icons/EcoNarrow.svg';
@@ -29,6 +29,8 @@ const PageSetup = ({useModalHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    setPopupMsgState,
+    setClearPopupState,
   } = useUniversalState()
 
   const {
@@ -37,7 +39,7 @@ const PageSetup = ({useModalHelpers}) => {
     showMargins, setShowMargins,
     paperSize, setPaperSize,
     margins, setMargins,
-    verticalOrientation, setVerticalOrientation,
+    orientation, setOrientation,
     hiddenTextInputRef,
     showCustomMargins, setShowCustomMargins,
     customMargins, setCustomMargins,
@@ -60,7 +62,10 @@ const PageSetup = ({useModalHelpers}) => {
 
 
   return (
-    <SlideUp zIndex={35}>
+    <SlideUp 
+      zIndex={35}
+      toggler={() => setShowPageSetup(false)}
+    >
       <View
         style={{
           paddingHorizontal: showPageSetup ? getResponsiveWidth(16) : 0,
@@ -75,7 +80,9 @@ const PageSetup = ({useModalHelpers}) => {
           <TouchableOpacity 
             onPress={() => setShowPageSetup(false)}
           >
-            <EcoX />
+            <EcoCheck 
+              stroke='#76b1cc'
+            />
           </TouchableOpacity>
           <Text 
             style={{
@@ -114,9 +121,13 @@ const PageSetup = ({useModalHelpers}) => {
                 alignItems: 'center',
             }}>
               <TouchableOpacity
-                onPress={() => setVerticalOrientation(true)}
+                onPress={() => {
+                  setOrientation('vertical');  
+                  setPopupMsgState({ message: `Page orientation changed.`, success: true });
+                  setClearPopupState(true);
+                }}
               >
-                {verticalOrientation ?
+                {orientation === 'vertical' ?
                   <View 
                     style={{
                       backgroundColor: '#404040',
@@ -144,9 +155,13 @@ const PageSetup = ({useModalHelpers}) => {
               <View style={{marginRight: getResponsiveHeight(16)}}></View>
 
               <TouchableOpacity 
-                onPress={() => setVerticalOrientation(false)}
+                onPress={() => {
+                setOrientation('horizontal');         
+                setPopupMsgState({ message: `Page orientation changed.`, success: true });
+                setClearPopupState(true);
+              }}
               >
-                {!verticalOrientation ?
+                {orientation === 'horizontal' ?
                   <View 
                     style={{
                       backgroundColor: '#404040',
@@ -252,7 +267,10 @@ const PageSetup = ({useModalHelpers}) => {
 
         {showMargins &&
           <View style={{height: deviceHeight, width: deviceWidth}}>
-            <SlideUp zIndex={35}>
+            <SlideUp 
+              zIndex={35}
+              toggler={() => setShowMargins(false)}
+            >
               <View 
                 style={{
                   paddingHorizontal: getResponsiveWidth(16),

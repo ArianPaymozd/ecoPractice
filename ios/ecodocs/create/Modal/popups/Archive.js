@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View, StyleSheet} from "react-native"
 import { useUniversalState } from "../../../../Context"
+import { useGlobalState } from "../../../Context"
 
 const Archive = ({useModalHelpers, useCreateHelpers}) => {
   const {
@@ -8,6 +9,10 @@ const Archive = ({useModalHelpers, useCreateHelpers}) => {
     getResponsiveWidth,
     getResponsiveHeight,
   } = useUniversalState()
+
+  const {
+    docInfo,
+  } = useGlobalState()
 
   const {
     setShowArchive,
@@ -53,7 +58,15 @@ const Archive = ({useModalHelpers, useCreateHelpers}) => {
           fontSize: getResponsiveHeight(13),
           marginBottom: getResponsiveHeight(52),
         }}>
-          Are you sure you want to archive [PLACEHOLDER]? This action will move your document into EcoSphere{`’`}s archive. 
+          Are you sure you want to archive{' '}
+
+          <Text style={{
+            fontFamily: 'Poppins-SemiBold',
+          }}>
+            {docInfo.formName}
+          </Text>
+          
+          ? This action will move your document into EcoSphere{`’`}s archive. 
           You can access the archive on the main Projects page by selecting the trash icon on the top right. 
           {'\n\n'}
           Documents will be permanently deleted after 30 days of being archived.
