@@ -16,6 +16,7 @@ import TextComponent from "./elements/Text"
 import Page from "./popups/Page"
 import Preview from "./pages/Preview"
 import Home from "./pages/Home"
+import TextTools from "./tools/TextTools"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -257,6 +258,9 @@ const Canvas = ({useCreateHelpers}) => {
       }
       {
         showPreviewMode && <Preview useCanvasHelpers={helpers} useCreateHelpers={useCreateHelpers}/>
+      }
+      {
+        selected && selected.elementType === "text" && <TextTools useCanvasHelpers={helpers}/> 
       }
     </>
   )

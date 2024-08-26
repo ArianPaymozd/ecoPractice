@@ -39,6 +39,7 @@ const useCanvasHelpers = () => {
   const [used, setUsed] = useState([])
   const [moving, setMoving] = useState(false)
   const [selected, setSelected] = useState(null)
+  const [showTextOptions, setShowTextOptions] = useState(false)
   
   
   
@@ -83,7 +84,7 @@ const useCanvasHelpers = () => {
       width: 200,
       rotation: 0,
       linkID: null,
-      font: "Poppins-Regular",
+      font: "Arial",
       color: "black",
       text: ""
     }
@@ -173,6 +174,8 @@ const useCanvasHelpers = () => {
   
   
   // HANDLERS
+
+
     const handleSelectElement = (elementType) => {
       const element = elementTypes[elementType]
       element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
@@ -213,7 +216,6 @@ const useCanvasHelpers = () => {
       moveIndex.current = moveHistory.current.length
       setUsed(newUsed)
       setElements(newDocInfo)
-      setSelected(null)
       setMoving(false)
     }
   
@@ -262,6 +264,19 @@ const useCanvasHelpers = () => {
 
 
 
+    const handleEditElement = (elementID, key, value) => {
+      console.log(elementID, key, value)
+      const newElements = elements.map(doc => {
+        if (doc.elementID === elementID) {
+          doc[key] = value
+        }
+        return doc
+      })
+      setElements(newElements)
+    }
+
+
+
 
     const styles = StyleSheet.create({
       semiBold: {
@@ -299,6 +314,7 @@ const useCanvasHelpers = () => {
       invalid, setInvalid,
       moving, setMoving,
       selected, setSelected,
+      showTextOptions, setShowTextOptions,
 
 
 
@@ -326,6 +342,7 @@ const useCanvasHelpers = () => {
       handleSave,
       handleUndo,
       handleRedo,
+      handleEditElement,
 
 
 
