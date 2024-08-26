@@ -63,8 +63,8 @@ const useFetchHelpers = () => {
         formID: formID,
       }),
     });
-    const templateJson = await data.json()
-    return templateJson
+    const {form, elements} = await data.json()
+    return {template: form, elements: elements}
   }
   
   const createForm = async(newDocName) => {
@@ -202,6 +202,7 @@ const useFetchHelpers = () => {
   // VERSIONS
   
   const createVersion = async(formID, elements) => {
+    console.log("ELEMENTS", elements)
     await fetch(`${Config.ECODOCS_SERVER}/api/versions/create`, {
       method: 'POST',
       headers: {

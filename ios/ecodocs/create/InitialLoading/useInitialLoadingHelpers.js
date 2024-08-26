@@ -10,6 +10,7 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
     showLoading, setShowLoading,
     setForms,
     setDocInfo,
+    setElements
   } = useGlobalState()
   const {
     docID, setDocID,
@@ -71,8 +72,11 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
         setLoadState(prev => prev + 1)
       }, 250) 
       if (docID.length) {
-        const template = await getTemplate(docID)
+        const {template, elements} = await getTemplate(docID)
         console.log("TEMPLATE", template)
+        console.log("ELEMENTS", elements)
+        console.log("VERSION", template.currentVersion)
+        setElements(elements)
         setDocInfo(template)
         setShowCanvas(true)
         setShowLoading(false)

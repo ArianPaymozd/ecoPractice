@@ -75,6 +75,9 @@ const Canvas = ({useCreateHelpers}) => {
 
 
     styles,
+    handleSave,
+    handleUndo,
+    handleRedo
   } = helpers
 
   return (
@@ -104,6 +107,7 @@ const Canvas = ({useCreateHelpers}) => {
             style={{
               marginLeft: getResponsiveWidth(165),
             }}
+            onPress={() => handleUndo()}
           >
             <EcoUndo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
           </TouchableOpacity>
@@ -111,6 +115,7 @@ const Canvas = ({useCreateHelpers}) => {
             style={{
               marginLeft: getResponsiveWidth(24),
             }}
+            onPress={() => handleRedo()}
           >
             <EcoRedo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
           </TouchableOpacity>
@@ -125,6 +130,7 @@ const Canvas = ({useCreateHelpers}) => {
             style={{
               marginLeft: getResponsiveWidth(24),
             }}
+            onPress={() => handleSave()}
           >
             <EcoSave width={getResponsiveWidth(18)} height={getResponsiveHeight(18)}/>
           </TouchableOpacity>
