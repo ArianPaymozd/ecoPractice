@@ -68,7 +68,7 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
               style={
                 {
                   width: element.width,
-                  fontFamily: "Poppins-Regular",
+                  fontFamily: element.font,
                   fontSize: element.fontSize,
                   color: element.color,
                   fontWeight: element.bold ? 'bold' : "normal",

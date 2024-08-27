@@ -86,7 +86,8 @@ const useCanvasHelpers = () => {
       linkID: null,
       font: "Arial",
       color: "black",
-      text: ""
+      text: "",
+      fontSize: 12,
     }
   }
   
@@ -116,6 +117,16 @@ const useCanvasHelpers = () => {
   
   
   // FUNCTIONS
+  const orderElements = () => {
+    const arranged = []
+    const newElements = elements.sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
+    for (const i in newElements) {
+      newElements[i].index = i
+    }
+    console.log(newElements);
+    return newElements;
+  }
+
   const isInvalid = (x, y, width, height) => {
     const maxX = x + width
     const maxY = y + height
@@ -203,8 +214,6 @@ const useCanvasHelpers = () => {
       if (!selected) return
       const x = selected.x + dragX.value
       const y = selected.y + dragY.value
-      dragX.value = 0
-      dragY.value = 0
       const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
       newDocInfo.push({...selected, x, y})
       let newUsed = []
@@ -216,11 +225,14 @@ const useCanvasHelpers = () => {
       moveIndex.current = moveHistory.current.length
       setUsed(newUsed)
       setElements(newDocInfo)
+      dragX.value = 0
+      dragY.value = 0
       setMoving(false)
     }
   
     const handleSave = async () => {
-      await createVersion(docInfo.formID, elements)
+      const newElements = orderElements()
+      await createVersion(docInfo.formID, newElements)
     }
 
     const handleUndo = () => {

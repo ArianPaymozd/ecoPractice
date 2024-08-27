@@ -183,6 +183,7 @@ const TextTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
+              onPress={() => handleEditElement(selected.elementID, "bold", selected.bold ? false : true)}
             >
               <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -190,6 +191,7 @@ const TextTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
+              onPress={() => handleEditElement(selected.elementID, "italic", selected.italic ? false : true)}
             >
               <EcoItalics height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -197,6 +199,7 @@ const TextTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
+              onPress={() => handleEditElement(selected.elementID, "underline", selected.underline ? false : true)}
             >
               <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -270,14 +273,15 @@ const TextTools = ({useCanvasHelpers}) => {
                 alignItems: "center",
               }}
             >
-              <View
+              <TouchableOpacity
                 style={{
                   marginLeft: getResponsiveWidth(8),
                   transform: [{ rotate: "270deg" }]
                 }}
+                onPress={() => handleEditElement(selected.elementID, "fontSize", selected.fontSize - 1)}
               >
                 <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
-              </View>
+              </TouchableOpacity>
               <Text
                 style={{
                   color: "#FFFFFF",
@@ -288,14 +292,15 @@ const TextTools = ({useCanvasHelpers}) => {
               >
                 {selected.fontSize || 0}
               </Text>
-              <View
+              <TouchableOpacity
                 style={{
                   marginLeft: getResponsiveWidth(24),
                   transform: [{ rotate: "90deg" }]
                 }}
+                onPress={() => handleEditElement(selected.elementID, "fontSize", selected.fontSize + 1)}
               >
                 <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
-              </View>
+              </TouchableOpacity>
             </View>
           </View>
           <View
