@@ -39,6 +39,7 @@ const useCanvasHelpers = () => {
   const [used, setUsed] = useState([])
   const [moving, setMoving] = useState(false)
   const [selected, setSelected] = useState(null)
+  const [showTextOptions, setShowTextOptions] = useState(false)
   
   
   
@@ -83,9 +84,10 @@ const useCanvasHelpers = () => {
       width: 200,
       rotation: 0,
       linkID: null,
-      font: "Poppins-Regular",
+      font: "Arial",
       color: "black",
-      text: ""
+      text: "",
+      fontSize: 12,
     }
   }
   
@@ -115,6 +117,16 @@ const useCanvasHelpers = () => {
   
   
   // FUNCTIONS
+  const orderElements = () => {
+    const arranged = []
+    const newElements = elements.sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
+    for (const i in newElements) {
+      newElements[i].index = i
+    }
+    console.log(newElements);
+    return newElements;
+  }
+
   const isInvalid = (x, y, width, height) => {
     const maxX = x + width
     const maxY = y + height
@@ -173,6 +185,8 @@ const useCanvasHelpers = () => {
   
   
   // HANDLERS
+
+
     const handleSelectElement = (elementType) => {
       const element = elementTypes[elementType]
       element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
@@ -200,8 +214,6 @@ const useCanvasHelpers = () => {
       if (!selected) return
       const x = selected.x + dragX.value
       const y = selected.y + dragY.value
-      dragX.value = 0
-      dragY.value = 0
       const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
       newDocInfo.push({...selected, x, y})
       let newUsed = []
@@ -213,12 +225,14 @@ const useCanvasHelpers = () => {
       moveIndex.current = moveHistory.current.length
       setUsed(newUsed)
       setElements(newDocInfo)
-      setSelected(null)
+      dragX.value = 0
+      dragY.value = 0
       setMoving(false)
     }
   
     const handleSave = async () => {
-      await createVersion(docInfo.formID, elements)
+      const newElements = orderElements()
+      await createVersion(docInfo.formID, newElements)
     }
 
     const handleUndo = () => {
@@ -262,6 +276,19 @@ const useCanvasHelpers = () => {
 
 
 
+    const handleEditElement = (elementID, key, value) => {
+      console.log(elementID, key, value)
+      const newElements = elements.map(doc => {
+        if (doc.elementID === elementID) {
+          doc[key] = value
+        }
+        return doc
+      })
+      setElements(newElements)
+    }
+
+
+
 
     const styles = StyleSheet.create({
       semiBold: {
@@ -299,6 +326,7 @@ const useCanvasHelpers = () => {
       invalid, setInvalid,
       moving, setMoving,
       selected, setSelected,
+      showTextOptions, setShowTextOptions,
 
 
 
@@ -326,6 +354,7 @@ const useCanvasHelpers = () => {
       handleSave,
       handleUndo,
       handleRedo,
+      handleEditElement,
 
 
 
