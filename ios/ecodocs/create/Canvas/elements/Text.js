@@ -1,8 +1,11 @@
-import { Text, TouchableOpacity, View } from "react-native"
+import { Dimensions, Text, TouchableOpacity, View } from "react-native"
 import { TextInput } from "react-native-gesture-handler"
 import Animated from "react-native-reanimated"
+import { useUniversalState } from "../../../../Context"
+import DimentionAdjusters from "../tools/DimentionAdjusters"
 
 const TextComponent = ({element, index, useCanvasHelpers}) => {
+
   const { 
     invalid,
     selected, setSelected,
@@ -32,16 +35,16 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
               borderWidth: 1,
             }, dragStyles]}
           >
+            <DimentionAdjusters useCanvasHelpers={useCanvasHelpers} />
             <TextInput
               textAlign={element.textAlignment}
+              multiline={true}
               style={[
                 {
                   fontFamily: element.font,
                   fontSize: element.fontSize,
                   color: element.color,
-                  width: element.width - 2,
-                  borderColor: "black",
-                  borderWidth: 1,
+                  width: "100%",
                   fontWeight: element.bold ? "bold" : "normal",
                   fontStyle: element.italic ? "italic" : "normal",
                   textDecorationLine: element.underline ? "underline" : "none",
@@ -75,6 +78,8 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
                   fontStyle: element.italic ? "italic" : "normal",
                   textDecorationLine: element.underline ? "underline" : "none",
                   textAlign: element.textAlignment,
+                  width: "100%",
+                  height: "100%",
                 }
               }
             >

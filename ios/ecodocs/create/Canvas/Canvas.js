@@ -209,7 +209,6 @@ const Canvas = ({useCreateHelpers}) => {
             {
               elements.map((element, index) => {
                 if (element.elementType === "text") {
-                  console.log("ASDASDASD")
                   return (
                     <TextComponent
                       index={index}

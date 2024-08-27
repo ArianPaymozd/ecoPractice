@@ -40,6 +40,7 @@ const useCanvasHelpers = () => {
   const [moving, setMoving] = useState(false)
   const [selected, setSelected] = useState(null)
   const [showTextOptions, setShowTextOptions] = useState(false)
+  const [adjustingDimensions, setAdjustingDimensions] = useState(null)
   
   
   
@@ -47,6 +48,8 @@ const useCanvasHelpers = () => {
   // REFS
   const dragX = useSharedValue (0);
   const dragY = useSharedValue(0);
+  const resizeHeight = useSharedValue(0)
+  const resizeWidth = useSharedValue(0)
   const moveHistory = useRef([])
   const moveIndex = useRef(0)
   
@@ -68,6 +71,8 @@ const useCanvasHelpers = () => {
   ]
 
   const dragStyles = useAnimatedStyle(() => ({
+    height: resizeHeight.value > 0 || !selected ? resizeHeight.value : selected.height,
+    width: resizeWidth.value > 0 || !selected ? resizeWidth.value : selected.width,
     transform: [
       { translateX: dragX.value },
       { translateY: dragY.value },
@@ -111,6 +116,15 @@ const useCanvasHelpers = () => {
     }
     setUsed(newUsed)
   }, [])
+
+  useEffect(() => {
+    if (!selected) return
+    resizeHeight.value = selected.height
+    resizeWidth.value = selected.width
+    dragX.value = 0
+    dragY.value = 0
+  }, [JSON.stringify(selected)])
+  
   
   
   
@@ -154,7 +168,11 @@ const useCanvasHelpers = () => {
   const drag = Gesture.Pan()
     .minDistance(1)
     .onStart((event) => {
+      if (!selected) return
       const {x, y, translationX, translationY} = event
+      resizeHeight.value = selected.height
+      resizeWidth.value = selected.width
+      if (adjustingDimensions) return
       console.log(used)
       for (const range of used) {
         if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
@@ -167,16 +185,65 @@ const useCanvasHelpers = () => {
       }
     })
     .onUpdate((event) => {
+      const {translationX, translationY} = event
+      if (adjustingDimensions) {
+        let newWidth = selected.width - translationX
+        let newHeight = selected.height - translationY
+        let newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, newWidth, newHeight)
+        switch (adjustingDimensions) {
+          case "TL":
+            if (newHeight >= 0) {
+              dragY.value = translationY
+              resizeHeight.value = newHeight
+            }
+            if (newWidth >= 0) {
+              dragX.value = translationX
+              resizeWidth.value = newWidth
+            }
+            break;
+          case "TR":
+            newWidth = selected.width + translationX
+            if (newHeight >= 0) {
+              dragY.value = translationY
+              resizeHeight.value = newHeight
+            }
+            if (newWidth >= 0) {
+              resizeWidth.value = newWidth
+            }
+            break;
+          case "BL":
+            newHeight = selected.height + translationY
+            if (newHeight >= 0) {
+              resizeHeight.value = newHeight
+            }
+            if (newWidth >= 0) {
+              dragX.value = translationX
+              resizeWidth.value = newWidth
+            }
+            newInvalid = isInvalid(selected.x + translationX, selected.y, newWidth, newHeight)
+            break;
+          case "BR":
+            newWidth = selected.width + translationX
+            newHeight = selected.height + translationY
+            if (newHeight >= 0) {
+              resizeHeight.value = newHeight
+            }
+            if (newWidth >= 0) {
+              resizeWidth.value = newWidth
+            }
+            newInvalid = isInvalid(selected.x, selected.y, newWidth, newHeight)
+        }
+        if (newInvalid !== invalid) setInvalid(newInvalid)
+      }
       if (!moving) return
       if (!selected) return
-      const {translationX, translationY} = event
       dragX.value = translationX
       dragY.value = translationY
       const newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, selected.height)
       if (newInvalid !== invalid) setInvalid(newInvalid)
     })
     .onEnd(() => {
-      if (!moving) return
+      if (!moving && !adjustingDimensions) return
       if (!selected) return
       handleDropElement()
     })
@@ -207,15 +274,40 @@ const useCanvasHelpers = () => {
       if (invalid) {
         dragX.value = 0
         dragY.value = 0
+        resizeHeight.value = selected.height 
+        resizeWidth.value = selected.width
         setInvalid(false)
         setMoving(false)
+        setAdjustingDimensions(null)
         return
       }
-      if (!selected) return
-      const x = selected.x + dragX.value
-      const y = selected.y + dragY.value
+      const newElement = {...selected}
+      let x = selected.x + dragX.value
+      let y = selected.y + dragY.value
       const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
-      newDocInfo.push({...selected, x, y})
+      if (moving) {
+        newElement.x = x
+        newElement.y = y
+        dragX.value = 0
+        dragY.value = 0
+      }
+      if (adjustingDimensions) {
+        if (dragX.value !== 0) {
+          newElement.x = x
+          dragX.value = 0
+        }
+        if (dragY.value !== 0) {
+          newElement.y = y
+          dragY.value = 0
+        }
+        newElement.width = resizeWidth.value
+        newElement.height = resizeHeight.value
+        resizeHeight.value = 0
+        resizeWidth.value = 0
+        setAdjustingDimensions(null)
+      }
+      newDocInfo.push(newElement)
+      setSelected(newElement)
       let newUsed = []
       for (const doc of newDocInfo) {
         const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
@@ -225,8 +317,6 @@ const useCanvasHelpers = () => {
       moveIndex.current = moveHistory.current.length
       setUsed(newUsed)
       setElements(newDocInfo)
-      dragX.value = 0
-      dragY.value = 0
       setMoving(false)
     }
   
@@ -277,14 +367,14 @@ const useCanvasHelpers = () => {
 
 
     const handleEditElement = (elementID, key, value) => {
-      console.log(elementID, key, value)
-      const newElements = elements.map(doc => {
-        if (doc.elementID === elementID) {
+      const newElements = [...elements]
+      setElements(newElements.map(doc => {
+        if (doc.elementID == elementID) {
           doc[key] = value
+          console.log(doc[key])
         }
         return doc
-      })
-      setElements(newElements)
+      }))
     }
 
 
@@ -327,6 +417,7 @@ const useCanvasHelpers = () => {
       moving, setMoving,
       selected, setSelected,
       showTextOptions, setShowTextOptions,
+      adjustingDimensions, setAdjustingDimensions,
 
 
 
