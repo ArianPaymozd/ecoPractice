@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useUniversalState } from "../../../Context";
 import { StyleSheet } from "react-native"
 
-import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { RollInRight, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { Gesture } from "react-native-gesture-handler";
 import { useGlobalState } from "../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
@@ -41,17 +41,25 @@ const useCanvasHelpers = () => {
   const [selected, setSelected] = useState(null)
   const [showTextOptions, setShowTextOptions] = useState(false)
   const [adjustingDimensions, setAdjustingDimensions] = useState(null)
+  const [areaSize, setAreaSize] = useState({width: 0, height: 0})
   
   
   
   
   // REFS
+  const startScale = useSharedValue(0);
+  const scale = useSharedValue(1);
+  const zoomX = useSharedValue(0);
+  const zoomY = useSharedValue(0);
   const dragX = useSharedValue (0);
   const dragY = useSharedValue(0);
   const resizeHeight = useSharedValue(0)
   const resizeWidth = useSharedValue(0)
   const moveHistory = useRef([])
   const moveIndex = useRef(0)
+  const zoomDifference = useSharedValue({x: 0, y: 0})
+  const zoomStart = useSharedValue({x: 0, y: 0})
+  const panStart = useSharedValue({x: 0, y: 0})
   
   
   
@@ -69,6 +77,14 @@ const useCanvasHelpers = () => {
       width: 200
     }
   ]
+
+  const zoomStyles = useAnimatedStyle(() => ({
+    transform: [
+      { scale: scale.value },
+      { translateX: zoomX.value },
+      { translateY: zoomY.value },
+    ],
+  }))
 
   const dragStyles = useAnimatedStyle(() => ({
     transform: [
@@ -164,12 +180,67 @@ const useCanvasHelpers = () => {
     }
     return false
   }
+
+  function clamp(val, min, max) {
+    return Math.min(Math.max(val, min), max);
+  }
+
+  const zoom = Gesture.Pinch()
+  .onStart((event) => {
+    const middleX = areaSize.width / 2
+    const middleY = areaSize.height / 2
+    startScale.value = scale.value;
+    zoomDifference.value = {x: middleX - event.focalX, y: middleY - event.focalY}
+    zoomStart.value = {x: zoomX.value, y: zoomY.value}
+  })
+  .onUpdate((event) => {
+    const {velocity} = event
+    // zoomX + right
+    // zoomY + down
+    // differenceX - right
+    // differenceY - down
+    console.log(Math.abs(zoomX.value - zoomStart.value.x) - Math.abs(zoomDifference.value.x), Math.abs(zoomY.value - zoomStart.value.y) - Math.abs(zoomDifference.value.y))
+    if (velocity > 0) {
+      if (Math.abs(zoomX.value - zoomStart.value.x) < Math.abs(zoomDifference.value.x)) {  
+        if (zoomDifference.value.x > 0) {
+          zoomX.value = zoomX.value + (5 / scale.value)
+        } else {
+          zoomX.value = zoomX.value - (5 / scale.value)
+        }
+      }
+      if (Math.abs(zoomY.value - zoomStart.value.y) < Math.abs(zoomDifference.value.y)) {
+        if (zoomDifference.value.y > 0) {
+          zoomY.value = zoomY.value + (5 / scale.value)
+        } else {
+          zoomY.value = zoomY.value - (5 / scale.value)
+        }
+      }
+    } else {
+      if (zoomX.value > 0) {
+        zoomX.value = zoomX.value - (5 / scale.value)
+      }
+      if (zoomY.value > 0) {
+        zoomY.value = zoomY.value - (5 / scale.value)
+      }
+      if (zoomX.value < 0) {
+        zoomX.value = zoomX.value + (5 / scale.value)
+      }
+      if (zoomY.value < 0) {
+        zoomY.value = zoomY.value + (5 / scale.value)
+      }
+    }
+    scale.value = startScale.value * event.scale
+  })
+  
     
   const drag = Gesture.Pan()
     .minDistance(1)
     .onStart((event) => {
-      if (!selected) return
       const {x, y, translationX, translationY} = event
+      if (!selected) {
+        panStart.value = {x: zoomX.value, y: zoomY.value}
+        return
+      }
       resizeHeight.value = selected.height
       resizeWidth.value = selected.width
       if (adjustingDimensions) return
@@ -186,6 +257,11 @@ const useCanvasHelpers = () => {
     })
     .onUpdate((event) => {
       const {translationX, translationY} = event
+      if (!selected) {
+        zoomX.value = (translationX / scale.value) + panStart.value.x
+        zoomY.value = (translationY / scale.value) + panStart.value.y
+        return
+      }
       if (adjustingDimensions) {
         let newWidth = selected.width - translationX
         let newHeight = selected.height - translationY
@@ -236,7 +312,6 @@ const useCanvasHelpers = () => {
         if (newInvalid !== invalid) setInvalid(newInvalid)
       }
       if (!moving) return
-      if (!selected) return
       dragX.value = translationX
       dragY.value = translationY
       const newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, selected.height)
@@ -248,6 +323,8 @@ const useCanvasHelpers = () => {
       handleDropElement()
     })
     .runOnJS(true);
+
+    const gestures = Gesture.Simultaneous(drag, zoom)
   
   
   
@@ -425,6 +502,7 @@ const useCanvasHelpers = () => {
       selected, setSelected,
       showTextOptions, setShowTextOptions,
       adjustingDimensions, setAdjustingDimensions,
+      areaSize, setAreaSize,
 
 
 
@@ -439,10 +517,13 @@ const useCanvasHelpers = () => {
       canvasWidth,
       elementSelection,
       dragStyles,
+      zoomStyles,
 
 
 
       drag,
+      zoom,
+      gestures,
 
 
 

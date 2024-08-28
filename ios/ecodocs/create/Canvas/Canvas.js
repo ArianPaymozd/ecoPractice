@@ -47,6 +47,7 @@ const Canvas = ({useCreateHelpers}) => {
     invalid, setInvalid,
     moving, setMoving,
     selected, setSelected,
+    areaSize, setAreaSize,
 
 
 
@@ -61,11 +62,13 @@ const Canvas = ({useCreateHelpers}) => {
     canvasWidth,
     elementSelection,
     dragStyles,
+    zoomStyles,
 
 
 
 
     drag,
+    gestures,
 
 
 
@@ -91,7 +94,6 @@ const Canvas = ({useCreateHelpers}) => {
           top: 0,
           left: 0,
           backgroundColor: '#1E1E1E',
-          paddingHorizontal: getResponsiveWidth(16),
         }}
       >
         <View
@@ -99,6 +101,7 @@ const Canvas = ({useCreateHelpers}) => {
             flexDirection: 'row',
             alignItems: 'center',
             marginTop: getResponsiveHeight(75),
+            paddingHorizontal: getResponsiveWidth(16),
           }}
         >
           <TouchableOpacity onPress={() => setShowLeaving(true)}>
@@ -150,6 +153,7 @@ const Canvas = ({useCreateHelpers}) => {
             marginTop: getResponsiveHeight(57),
             flexDirection: 'row',
             justifyContent: 'flex-end',
+            paddingHorizontal: getResponsiveWidth(16),
           }}
         >
           <Text
@@ -193,32 +197,44 @@ const Canvas = ({useCreateHelpers}) => {
               </View>
             </TouchableOpacity>
           </View>
-        <GestureDetector gesture={drag}>
+        <GestureDetector gesture={gestures}>
           <View
             style={{
-              height: canvasHeight,
-              width: canvasWidth,
+              height: getResponsiveHeight(436),
+              width: "100%",
               marginTop: getResponsiveHeight(12),
-              backgroundColor: "white",
-              justifyContent: "center",
-              alignItems: "center",
-              position: "relative",
-              transform: [{scale: 1}]
-            }}
-          >
-            {
-              elements.map((element, index) => {
-                if (element.elementType === "text") {
-                  return (
-                    <TextComponent
-                      index={index}
-                      element={element}
-                      useCanvasHelpers={helpers}
-                    />
-                  )
-                }
-              })
+              paddingHorizontal: getResponsiveWidth(16),
+            }} 
+            onLayout={(event) => {
+                const {width, height} = event.nativeEvent.layout;
+                setAreaSize({width: width, height: height});
+              }
             }
+          >
+            <Animated.View
+              style={[{
+                height: canvasHeight,
+                width: canvasWidth,
+                backgroundColor: "white",
+                justifyContent: "center",
+                alignItems: "center",
+                position: "relative",
+              }, zoomStyles]}
+            >
+              {
+                elements.map((element, index) => {
+                  if (element.elementType === "text") {
+                    return (
+                      <TextComponent
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                })
+              }
+            </Animated.View>
           </View>
         </GestureDetector>
         <View
@@ -226,7 +242,7 @@ const Canvas = ({useCreateHelpers}) => {
             alignItems: 'center',
             justifyContent: 'center',
             marginTop: getResponsiveHeight(48),
-            width: "100%"
+            width: "100%",
           }}
         >
           <TouchableOpacity
