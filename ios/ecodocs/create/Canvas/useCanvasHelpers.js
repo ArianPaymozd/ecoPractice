@@ -71,12 +71,12 @@ const useCanvasHelpers = () => {
   ]
 
   const dragStyles = useAnimatedStyle(() => ({
-    height: resizeHeight.value > 0 || !selected ? resizeHeight.value : selected.height,
-    width: resizeWidth.value > 0 || !selected ? resizeWidth.value : selected.width,
     transform: [
       { translateX: dragX.value },
       { translateY: dragY.value },
     ],
+    height: resizeHeight.value,
+    width: resizeWidth.value,
   }));
 
   const elementTypes = {
@@ -254,7 +254,7 @@ const useCanvasHelpers = () => {
   // HANDLERS
 
 
-    const handleSelectElement = (elementType) => {
+    const handleAddElement = (elementType) => {
       const element = elementTypes[elementType]
       element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
       const middleX = (canvasWidth / 2) - (element.width / 2)
@@ -377,6 +377,13 @@ const useCanvasHelpers = () => {
       }))
     }
 
+    const handleSelectElement = (element) => {
+      setSelected({elementType: element.elementType})
+      resizeHeight.value = element.height
+      resizeWidth.value = element.width
+      setTimeout(() => {setSelected(element)}, [100])
+    }
+
 
 
 
@@ -440,12 +447,13 @@ const useCanvasHelpers = () => {
 
 
 
-      handleSelectElement,
+      handleAddElement,
       handleDropElement,
       handleSave,
       handleUndo,
       handleRedo,
       handleEditElement,
+      handleSelectElement,
 
 
 

@@ -17,6 +17,7 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
 
 
     handleEditElement,
+    handleSelectElement,
   } = useCanvasHelpers
 
 
@@ -55,7 +56,7 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
             />
           </Animated.View> : 
           <TouchableOpacity
-            onPress={() => setSelected(element)}
+            onPress={() => {handleSelectElement(element)}}
             key={index}
             style={{
               height: element.height,

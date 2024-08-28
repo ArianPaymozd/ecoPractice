@@ -70,7 +70,7 @@ const Canvas = ({useCreateHelpers}) => {
 
 
 
-    handleSelectElement,
+    handleAddElement,
     handleDropElement,
 
 
@@ -238,7 +238,7 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => handleSelectElement("text")
+            onPress={() => handleAddElement("text")
             // onPress={() => setShowComponentsSlideup(true)
             }
           >
