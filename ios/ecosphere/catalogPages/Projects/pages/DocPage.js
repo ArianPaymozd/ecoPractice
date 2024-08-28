@@ -154,10 +154,8 @@ const DocPage = ({useProjectHelpers}) => {
             <View style={{ marginTop: getResponsiveHeight(24) }}>
               <TouchableOpacity
                 onPress={() => {
-                  setBuffering(true);
-                  setPopulateCreatePage(true);
-                  setShowAddAssetState(selectedApp);
-                  setShowCreatePage(true);
+                  setDocID('');
+                  setAppState(2);
                 }}
               >
                 <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>
