@@ -199,7 +199,6 @@ const useCanvasHelpers = () => {
     // zoomY + down
     // differenceX - right
     // differenceY - down
-    console.log(Math.abs(zoomX.value - zoomStart.value.x) - Math.abs(zoomDifference.value.x), Math.abs(zoomY.value - zoomStart.value.y) - Math.abs(zoomDifference.value.y))
     if (velocity > 0) {
       if (Math.abs(zoomX.value - zoomStart.value.x) < Math.abs(zoomDifference.value.x)) {  
         if (zoomDifference.value.x > 0) {
@@ -244,7 +243,6 @@ const useCanvasHelpers = () => {
       resizeHeight.value = selected.height
       resizeWidth.value = selected.width
       if (adjustingDimensions) return
-      console.log(used)
       for (const range of used) {
         if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
           const element = elements.find(doc => doc.elementID === range.id)
