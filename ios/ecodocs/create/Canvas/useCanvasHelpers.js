@@ -48,6 +48,7 @@ const useCanvasHelpers = () => {
   
   // REFS
   const startScale = useSharedValue(0);
+  const zooming = useSharedValue(false) 
   const scale = useSharedValue(1);
   const zoomX = useSharedValue(0);
   const zoomY = useSharedValue(0);
@@ -187,18 +188,24 @@ const useCanvasHelpers = () => {
 
   const zoom = Gesture.Pinch()
   .onStart((event) => {
+    // const canvasX = zoomX.value === 0 ? getResponsiveWidth(16) : zoomX.value
+    // const canvasY = zoomY.value
+    zooming.value = true
     const middleX = areaSize.width / 2
     const middleY = areaSize.height / 2
     startScale.value = scale.value;
     zoomDifference.value = {x: middleX - event.focalX, y: middleY - event.focalY}
     zoomStart.value = {x: zoomX.value, y: zoomY.value}
+    console.log("START")
   })
   .onUpdate((event) => {
     const {velocity} = event
+    scale.value = startScale.value * event.scale
     // zoomX + right
     // zoomY + down
     // differenceX - right
     // differenceY - down
+    console.log(Math.abs(zoomX.value - zoomStart.value.x), Math.abs(zoomDifference.value.x))
     if (velocity > 0) {
       if (Math.abs(zoomX.value - zoomStart.value.x) < Math.abs(zoomDifference.value.x)) {  
         if (zoomDifference.value.x > 0) {
@@ -228,7 +235,9 @@ const useCanvasHelpers = () => {
         zoomY.value = zoomY.value + (5 / scale.value)
       }
     }
-    scale.value = startScale.value * event.scale
+  })
+  .onEnd(() => {
+    zooming.value = false
   })
   
     
@@ -237,12 +246,14 @@ const useCanvasHelpers = () => {
     .onStart((event) => {
       const {x, y, translationX, translationY} = event
       if (!selected) {
+        if (zooming.value) return
         panStart.value = {x: zoomX.value, y: zoomY.value}
         return
       }
       resizeHeight.value = selected.height
       resizeWidth.value = selected.width
       if (adjustingDimensions) return
+      console.log(used)
       for (const range of used) {
         if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
           const element = elements.find(doc => doc.elementID === range.id)
@@ -256,6 +267,7 @@ const useCanvasHelpers = () => {
     .onUpdate((event) => {
       const {translationX, translationY} = event
       if (!selected) {
+        if (zooming.value) return 
         zoomX.value = (translationX / scale.value) + panStart.value.x
         zoomY.value = (translationY / scale.value) + panStart.value.y
         return

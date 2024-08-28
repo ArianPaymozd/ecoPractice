@@ -200,7 +200,7 @@ const Canvas = ({useCreateHelpers}) => {
         <GestureDetector gesture={gestures}>
           <View
             style={{
-              height: getResponsiveHeight(436),
+              height: getResponsiveHeight(600),
               width: "100%",
               marginTop: getResponsiveHeight(12),
               paddingHorizontal: getResponsiveWidth(16),
