@@ -202,7 +202,6 @@ const useFetchHelpers = () => {
   // VERSIONS
   
   const createVersion = async(formID, elements) => {
-    console.log("ELEMENTS", elements)
     await fetch(`${Config.ECODOCS_SERVER}/api/versions/create`, {
       method: 'POST',
       headers: {

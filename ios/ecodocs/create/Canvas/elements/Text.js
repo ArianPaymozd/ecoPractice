@@ -10,6 +10,7 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
   const { 
     invalid,
     selected, setSelected,
+    selectedText, setSelectedText,
 
 
 
@@ -20,6 +21,8 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
     handleEditElement,
     handleSelectElement,
   } = useCanvasHelpers
+  
+
 
 
   return (
@@ -49,9 +52,11 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
                 fontStyle: element.italic ? "italic" : "normal",
                 textDecorationLine: element.underline ? "underline" : "none",
               }}
+              setSelectedText={setSelectedText}
               handler={(value) => handleEditElement(element.elementID, "text", value)}
               text={element.text}
               highlight={true}
+              terms={element.highlighted}
             />
           </Animated.View> : 
           <TouchableOpacity
@@ -78,8 +83,11 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
                 fontStyle: element.italic ? "italic" : "normal",
                 textDecorationLine: element.underline ? "underline" : "none",
               }}
+              setSelectedText={setSelectedText}
+              handler={(value) => handleEditElement(element.elementID, "text", value)}
               highlight={true}
               text={element.text}
+              terms={element.highlighted}
             />
           </TouchableOpacity>
       }

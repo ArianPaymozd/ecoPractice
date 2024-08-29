@@ -42,6 +42,7 @@ const useCanvasHelpers = () => {
   const [showTextOptions, setShowTextOptions] = useState(false)
   const [adjustingDimensions, setAdjustingDimensions] = useState(null)
   const [areaSize, setAreaSize] = useState({width: 0, height: 0})
+  const [selectedText, setSelectedText] = useState({})
   
   
   
@@ -84,6 +85,7 @@ const useCanvasHelpers = () => {
       color: "black",
       text: "",
       fontSize: 12,
+      highlighted: []
     }
   }
   
@@ -305,7 +307,6 @@ const useCanvasHelpers = () => {
     for (const i in newElements) {
       newElements[i].index = i
     }
-    console.log(newElements);
     return newElements;
   }
 
@@ -350,10 +351,9 @@ const useCanvasHelpers = () => {
       const middleY = (canvasHeight / 2) - (element.height / 2)
       element.x = middleX
       element.y = middleY
-      console.log("SELEDCT")
       setElements(prev => ([...prev, element]))
       const range = {id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height}
-      console.log(elements)
+  
       setUsed(prev => ([...prev, range]))
       moveHistory.current = [...moveHistory.current.slice(0, moveIndex.current), {...element, move: "add"}]
       moveIndex.current = moveHistory.current.length
@@ -415,7 +415,6 @@ const useCanvasHelpers = () => {
     }
 
     const handleUndo = () => {
-      console.log(moveIndex.current, moveHistory.current)
       if (moveIndex.current === 0) return
       const pevState = moveHistory.current[moveIndex.current - 1]
       if (moveIndex.current >= moveHistory.current.length) {
@@ -437,7 +436,6 @@ const useCanvasHelpers = () => {
     }
 
     const handleRedo = () => {
-      console.log(moveIndex.current, moveHistory.current)
       if (moveIndex.current + 1 >= moveHistory.current.length) return
       const nextState = moveHistory.current[moveIndex.current + 1]
       const newElements = elements.filter(doc => doc.elementID !== nextState.elementID)
@@ -460,7 +458,6 @@ const useCanvasHelpers = () => {
       setElements(newElements.map(doc => {
         if (doc.elementID == elementID) {
           doc[key] = value
-          console.log(doc[key])
         }
         return doc
       }))
@@ -515,6 +512,7 @@ const useCanvasHelpers = () => {
       showTextOptions, setShowTextOptions,
       adjustingDimensions, setAdjustingDimensions,
       areaSize, setAreaSize,
+      selectedText, setSelectedText,
 
 
 

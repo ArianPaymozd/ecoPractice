@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native"
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native"
 import SlideUp from "../../../../universalComponents/SlideUp"
 import { useUniversalState } from "../../../../Context"
 import EcoTextOptions from "../../../assets/icons/EcoTextOptions.svg"
@@ -21,24 +21,27 @@ const TextTools = ({useCanvasHelpers}) => {
     deviceWidth,
     getResponsiveHeight,
     getResponsiveWidth,
+    useKeyboard
   } = useUniversalState()
 
   const {
     selected,
     showTextOptions, setShowTextOptions,
+    selectedText, setSelectedText,
 
 
 
 
     handleEditElement,
   } = useCanvasHelpers 
+  const keyboardHeight = useKeyboard()
 
   return (
     <>
       <ScrollView
         style={{
           position: "absolute",
-          bottom: 0,
+          bottom: keyboardHeight,
           left: 0,
           width: getResponsiveWidth(390),
           height: getResponsiveHeight(75),
@@ -46,6 +49,7 @@ const TextTools = ({useCanvasHelpers}) => {
           zIndex: 20,
           paddingTop: getResponsiveHeight(20),
         }}
+        keyboardShouldPersistTaps={'always'}
         horizontal={true}
       >
         <Pressable
@@ -102,6 +106,7 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
+          onPress={() => handleEditElement(selected.elementID, "highlighted", selected.highlighted ? [...selected.highlighted, selectedText] : [selectedText])}
         >
           <EcoHighlight height={getResponsiveHeight(14)} width={getResponsiveWidth(14)} />
         </TouchableOpacity>

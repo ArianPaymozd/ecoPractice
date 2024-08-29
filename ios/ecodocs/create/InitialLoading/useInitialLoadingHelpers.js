@@ -73,16 +73,12 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
       }, 250) 
       if (docID.length) {
         const {template, elements} = await getTemplate(docID)
-        console.log("TEMPLATE", template)
-        console.log("ELEMENTS", elements)
-        console.log("VERSION", template.currentVersion)
         setElements(elements)
         setDocInfo(template)
         setShowCanvas(true)
         setShowLoading(false)
       } else {
         const templates = await getTemplates()
-        console.log("TEMPLATES", templates)
         setForms(templates)
         clearInterval(interval)
         setLoadState(100)
