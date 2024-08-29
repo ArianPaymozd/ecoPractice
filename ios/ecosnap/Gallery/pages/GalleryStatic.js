@@ -50,7 +50,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
     setDropdown2,
     setDirectionDropdown,
     setPhotoStationDropdown,
-
+    showLightbox,
 
 
     dirMap,
@@ -68,6 +68,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
 
   return (
     <>
+      {showLightbox && <Lightbox />}
       <KeyboardAvoidingView
         behavior={'height'}
         style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#222222' }}

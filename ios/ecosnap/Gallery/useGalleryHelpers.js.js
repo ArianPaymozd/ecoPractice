@@ -71,7 +71,7 @@ const useGalleryHelpers = () => {
   const [newCaption2, setNewCaption2] = useState(null);
   const [stationInputWidth, setStationInputWidth] = useState(null);
   const [canceling, setCanceling] = useState(false);
-
+  const [showLightbox, setShowLightbox] = useState(false);
 
 
 
@@ -574,7 +574,7 @@ const styles = StyleSheet.create({
     newCaption2, setNewCaption2,
     stationInputWidth, setStationInputWidth,
     canceling, setCanceling,
-
+    showLightbox, setShowLightbox,
 
 
     dirMap,
