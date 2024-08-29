@@ -204,6 +204,7 @@ const Canvas = ({useCreateHelpers}) => {
               width: "100%",
               marginTop: getResponsiveHeight(12),
               paddingHorizontal: getResponsiveWidth(16),
+              overflow: "hidden",
             }} 
             onLayout={(event) => {
                 const {width, height} = event.nativeEvent.layout;

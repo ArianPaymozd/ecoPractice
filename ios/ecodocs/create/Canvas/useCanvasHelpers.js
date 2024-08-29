@@ -47,20 +47,10 @@ const useCanvasHelpers = () => {
   
   
   // REFS
-  const startScale = useSharedValue(0);
-  const zooming = useSharedValue(false) 
-  const scale = useSharedValue(1);
-  const zoomX = useSharedValue(0);
-  const zoomY = useSharedValue(0);
-  const dragX = useSharedValue (0);
-  const dragY = useSharedValue(0);
   const resizeHeight = useSharedValue(0)
   const resizeWidth = useSharedValue(0)
   const moveHistory = useRef([])
   const moveIndex = useRef(0)
-  const zoomDifference = useSharedValue({x: 0, y: 0})
-  const zoomStart = useSharedValue({x: 0, y: 0})
-  const panStart = useSharedValue({x: 0, y: 0})
   
   
   
@@ -79,22 +69,6 @@ const useCanvasHelpers = () => {
     }
   ]
 
-  const zoomStyles = useAnimatedStyle(() => ({
-    transform: [
-      { scale: scale.value },
-      { translateX: zoomX.value },
-      { translateY: zoomY.value },
-    ],
-  }))
-
-  const dragStyles = useAnimatedStyle(() => ({
-    transform: [
-      { translateX: dragX.value },
-      { translateY: dragY.value },
-    ],
-    height: resizeHeight.value,
-    width: resizeWidth.value,
-  }));
 
   const elementTypes = {
     text: {
@@ -118,73 +92,36 @@ const useCanvasHelpers = () => {
   
   
   // ANIMATIONs
-  
-  
-  
-  
-  
-  // useEffects
-  useEffect(() => {
-    let newUsed = []
-    for (const element of elements) {
-      if (selected && element.elementID === selected.elementID) continue
-      const range = {id: element.elementID, xMin: element.x, xMax: element.x + element.width, yMin: element.y, yMax: element.y + element.height}
-      newUsed = [...newUsed, range]
-    }
-    setUsed(newUsed)
-  }, [])
+  const zoomDifference = useSharedValue({x: 0, y: 0})
+  const zoomStart = useSharedValue({x: 0, y: 0})
+  const panStart = useSharedValue({x: 0, y: 0})
+  const startScale = useSharedValue(0);
+  const zooming = useSharedValue(false) 
+  const scale = useSharedValue(1);
+  const zoomX = useSharedValue(0);
+  const zoomY = useSharedValue(0);
+  const dragX = useSharedValue (0);
+  const dragY = useSharedValue(0);
 
-  useEffect(() => {
-    if (!selected) return
-    resizeHeight.value = selected.height
-    resizeWidth.value = selected.width
-    dragX.value = 0
-    dragY.value = 0
-  }, [JSON.stringify(selected)])
-  
-  
-  
-  
-  
-  
-  // FUNCTIONS
-  const orderElements = () => {
-    const arranged = []
-    const newElements = elements.sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
-    for (const i in newElements) {
-      newElements[i].index = i
-    }
-    console.log(newElements);
-    return newElements;
-  }
 
-  const isInvalid = (x, y, width, height) => {
-    const maxX = x + width
-    const maxY = y + height
-    for (const range of used) {
-      if (range.id === selected.elementID) continue
-      if (maxX >= range.xMin && maxX <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
+  const zoomStyles = useAnimatedStyle(() => ({
+    transform: [
+      { scale: scale.value },
+      { translateX: zoomX.value },
+      { translateY: zoomY.value },
+    ],
+  }))
 
-      if (x >= range.xMin && x <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
+  const dragStyles = useAnimatedStyle(() => ({
+    transform: [
+      { translateX: dragX.value },
+      { translateY: dragY.value },
+    ],
+    height: resizeHeight.value,
+    width: resizeWidth.value,
+  }));
 
-      if (maxX >= range.xMin && maxX <= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
 
-      if (x >= range.xMin && x <= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
-
-      if (maxX >= range.xMin && maxX <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
-
-      if (x >= range.xMin && x <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
-      
-      if (x <= range.xMin && maxX >= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
-
-      if (x <= range.xMin && maxX >= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
-    }
-    return false
-  }
-
-  function clamp(val, min, max) {
-    return Math.min(Math.max(val, min), max);
-  }
 
   const zoom = Gesture.Pinch()
   .onStart((event) => {
@@ -196,7 +133,6 @@ const useCanvasHelpers = () => {
     startScale.value = scale.value;
     zoomDifference.value = {x: middleX - event.focalX, y: middleY - event.focalY}
     zoomStart.value = {x: zoomX.value, y: zoomY.value}
-    console.log("START")
   })
   .onUpdate((event) => {
     const {velocity} = event
@@ -205,7 +141,6 @@ const useCanvasHelpers = () => {
     // zoomY + down
     // differenceX - right
     // differenceY - down
-    console.log(Math.abs(zoomX.value - zoomStart.value.x), Math.abs(zoomDifference.value.x))
     if (velocity > 0) {
       if (Math.abs(zoomX.value - zoomStart.value.x) < Math.abs(zoomDifference.value.x)) {  
         if (zoomDifference.value.x > 0) {
@@ -253,7 +188,6 @@ const useCanvasHelpers = () => {
       resizeHeight.value = selected.height
       resizeWidth.value = selected.width
       if (adjustingDimensions) return
-      console.log(used)
       for (const range of used) {
         if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
           const element = elements.find(doc => doc.elementID === range.id)
@@ -335,6 +269,74 @@ const useCanvasHelpers = () => {
     .runOnJS(true);
 
     const gestures = Gesture.Simultaneous(drag, zoom)
+  
+  
+  
+  
+  
+  // useEffects
+  useEffect(() => {
+    let newUsed = []
+    for (const element of elements) {
+      if (selected && element.elementID === selected.elementID) continue
+      const range = {id: element.elementID, xMin: element.x, xMax: element.x + element.width, yMin: element.y, yMax: element.y + element.height}
+      newUsed = [...newUsed, range]
+    }
+    setUsed(newUsed)
+  }, [])
+
+  useEffect(() => {
+    if (!selected) return
+    resizeHeight.value = selected.height
+    resizeWidth.value = selected.width
+    dragX.value = 0
+    dragY.value = 0
+  }, [JSON.stringify(selected)])
+  
+  
+  
+  
+  
+  
+  // FUNCTIONS
+  const orderElements = () => {
+    const arranged = []
+    const newElements = elements.sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
+    for (const i in newElements) {
+      newElements[i].index = i
+    }
+    console.log(newElements);
+    return newElements;
+  }
+
+  const isInvalid = (x, y, width, height) => {
+    const maxX = x + width
+    const maxY = y + height
+    for (const range of used) {
+      if (range.id === selected.elementID) continue
+      if (maxX >= range.xMin && maxX <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
+
+      if (x >= range.xMin && x <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
+
+      if (maxX >= range.xMin && maxX <= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
+
+      if (x >= range.xMin && x <= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
+
+      if (maxX >= range.xMin && maxX <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
+
+      if (x >= range.xMin && x <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
+      
+      if (x <= range.xMin && maxX >= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
+
+      if (x <= range.xMin && maxX >= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
+    }
+    return false
+  }
+
+  function clamp(val, min, max) {
+    return Math.min(Math.max(val, min), max);
+  }
+
   
   
   
