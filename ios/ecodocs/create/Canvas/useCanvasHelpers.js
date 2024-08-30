@@ -86,6 +86,16 @@ const useCanvasHelpers = () => {
       text: "",
       fontSize: 12,
       highlighted: []
+    },
+    singleLineText: {
+      elementType: "singleLineText",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 40,
+      width: 200,
+      rotation: 0,
+      linkID: elements.find(element => element.elementType === "text").elementID,
     }
   }
   
@@ -284,6 +294,7 @@ const useCanvasHelpers = () => {
       const range = {id: element.elementID, xMin: element.x, xMax: element.x + element.width, yMin: element.y, yMax: element.y + element.height}
       newUsed = [...newUsed, range]
     }
+    console.log(dragStyles)
     setUsed(newUsed)
   }, [])
 
@@ -351,7 +362,21 @@ const useCanvasHelpers = () => {
       const middleY = (canvasHeight / 2) - (element.height / 2)
       element.x = middleX
       element.y = middleY
-      setElements(prev => ([...prev, element]))
+      if (elementType === "singleLineText") {
+        const linked = elements.find(element => element.elementType === "text")
+        element.linkID = linked.elementID
+        const newElements = [...elements]
+        newElements.push(element)
+        newElements.map(doc => {
+          if (doc.elementID === linked.elementID) {
+            doc.linkID = element.elementID
+          }
+          return doc
+        })
+        setElements(newElements)
+      } else {
+        setElements(prev => ([...prev, element])) 
+      }
       const range = {id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height}
   
       setUsed(prev => ([...prev, range]))

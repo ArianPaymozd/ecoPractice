@@ -46,6 +46,7 @@ export function ContextProvider({ children }) {
         docInfo, setDocInfo,
         elements, setElements,
 
+        
 
         handleFavoriteTemplate,
       }}

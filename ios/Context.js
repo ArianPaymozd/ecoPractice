@@ -63,6 +63,7 @@ export function ContextProvider({ children }) {
   const [navBarHeight, setNavBarHeight] = useState(0);
   const [transferRequests, setTransferRequests] = useState([]);
   const [forms, setForms] = useState([]);
+  const [surveys, setSurveys] = useState([]);
 
   const refreshGestureRef = useRef(Gesture.Pan())
 
@@ -448,6 +449,8 @@ const useKeyboard = () => {
         transferRequests,
         docID,
         forms,
+        surveys,
+        setSurveys,
         setForms,
         setDocID,
         setTransferRequests,

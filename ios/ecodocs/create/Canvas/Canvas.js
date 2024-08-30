@@ -1,6 +1,6 @@
 import { Text, TouchableOpacity, View } from "react-native"
 import useCanvasHelpers from "./useCanvasHelpers"
-import { GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler"
+import { GestureDetector, GestureHandlerRootView, TextInput } from "react-native-gesture-handler"
 import { useUniversalState } from "../../../Context"
 import Animated from "react-native-reanimated"
 import EcoLeave from '../../assets/icons/EcoLeave.svg'
@@ -17,6 +17,7 @@ import Page from "./popups/Page"
 import Preview from "./pages/Preview"
 import Home from "./pages/Home"
 import TextTools from "./tools/TextTools"
+import TextInputComponent from "./elements/TextInput"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -233,6 +234,15 @@ const Canvas = ({useCreateHelpers}) => {
                       />
                     )
                   }
+                  if (element.elementType === "singleLineText") {
+                    return (
+                      <TextInputComponent
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
                 })
               }
             </Animated.View>
@@ -255,7 +265,7 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => handleAddElement("text")
+            onPress={() => handleAddElement("singleLineText")
             // onPress={() => setShowComponentsSlideup(true)
             }
           >
