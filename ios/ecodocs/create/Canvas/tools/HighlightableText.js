@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { useUniversalState } from "../../../../Context";
-import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry";
 
-const HighlightableText = ({input, style, handler, highlight, text, setSelectedText, terms=[]}) => {
+const HighlightableText = ({input = true, style, handler, highlight, text, setSelectedText, terms=[], differentColor=[]}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
@@ -11,9 +10,6 @@ const HighlightableText = ({input, style, handler, highlight, text, setSelectedT
   const [lines, setLines] = useState([]);
   const [charWidths, setCharWidths] = useState({});
   const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 ".split("");
-  const differentColor = [
-    {start: 10, end: 15, color: "red"},
-  ]
 
   const returnColoredText = (text) => {
     const used = {}
@@ -60,7 +56,7 @@ const HighlightableText = ({input, style, handler, highlight, text, setSelectedT
               {!isNaN(beforeTerm) && !isNaN(termWidth) && <View
                 style={{
                   position: "absolute",
-                  top: line.y + (input ? 9 : 0),
+                  top: line.y + getResponsiveHeight(5),
                   left: line.x + beforeTermWidth,
                   width: termWidth,
                   height: line.height,
@@ -77,10 +73,10 @@ const HighlightableText = ({input, style, handler, highlight, text, setSelectedT
     <Text
       style={{...style, marginTop: getResponsiveHeight(5), position: 'relative', zIndex: 2}}
     >{returnColoredText(text)}</Text>
-    <TextInput
+    {input && <TextInput
       textAlign={style.textAlign}
       multiline={true}
-      style={{...style, color: "rgba(0,0,0,0)", position: "absolute", top: 0, left: 0, borderColor: "black", borderWidth: 1, zIndex: 4}}
+      style={{...style, color: "rgba(0,0,0,0)", position: "absolute", top: 0, left: 0, zIndex: 4}}
       value={text}
       onChangeText={handler}
       onSelectionChange={(event) => {
@@ -89,7 +85,7 @@ const HighlightableText = ({input, style, handler, highlight, text, setSelectedT
         setSelectedText({text: selected, index: start, color: "blue"});
         console.log(selected)
       }}
-    />
+    />}
 
 
 

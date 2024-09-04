@@ -1,10 +1,15 @@
-import { Text, Touchable, TouchableOpacity, View, ScrollView } from "react-native"
-import { useUniversalState } from "../../../../Context"
-import EcoX from '../../../assets/icons/EcoX.svg';
-import EcoUndo from '../../../assets/icons/EcoUndo.svg'
-import EcoRedo from '../../../assets/icons/EcoRedo.svg'
-import EcoSave from '../../../assets/icons/EcoSave.svg'
-import EcoMore from '../../../assets/icons/EcoMore.svg'
+import { Text, Touchable, TouchableOpacity, View, ScrollView, Pressable } from "react-native"
+import { useUniversalState } from "../../../../../Context"
+import EcoX from '../../../../assets/icons/EcoX.svg';
+import EcoUndo from '../../../../assets/icons/EcoUndo.svg'
+import EcoRedo from '../../../../assets/icons/EcoRedo.svg'
+import EcoSave from '../../../../assets/icons/EcoSave.svg'
+import EcoMore from '../../../../assets/icons/EcoMore.svg'
+import TextComponent from "../../../../consume/elements/TextComponent";
+import SingleLineInput from "../../../../consume/elements/SingleLineInput";
+import usePreviewHelpers from "./usePreviewHelpers";
+import { GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
+import Animated from "react-native-reanimated";
 
 const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 	const {
@@ -17,7 +22,25 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 	} = useUniversalState()
 
 	const {
+		selectedElement, setSelectedElement,
+
+
+		currentIndex,
+
+
+		dragStyles,
+		underStyles,
+
+
+		drag,
+
+
+		handleSelectElement,
+	} = usePreviewHelpers(useCanvasHelpers)
+
+	const {
 		setShowPreviewMode,
+		previewElements, setPreviewElements,
 
 
 		styles,
@@ -28,7 +51,7 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 	} = useCreateHelpers
 
 	return (
-		<View
+		<GestureHandlerRootView
 			style={{
 				height: deviceHeight,
 				width: deviceWidth,
@@ -89,7 +112,40 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 				backgroundColor: '#f1f1f1', 
 				height: getResponsiveHeight(666),
 			}}>
-
+				<GestureDetector gesture={drag}>
+					<Pressable>
+					{
+						previewElements && previewElements.sort((a, b) => a - b).map((element, idx) => {
+							return (
+								<Animated.View
+									onPressIn={() => handleSelectElement(element)}
+									style={[
+										{
+											width: '100%',
+										},
+										selectedElement && selectedElement.elementID === element.elementID ? dragStyles : {transform: [{translateY: 0}]},
+										currentIndex.current && currentIndex.current < idx && underStyles,
+									]}
+								>
+									<TouchableOpacity 
+										onPressIn={() => handleSelectElement(element)}
+										style={{
+											position: "absolute",
+											top: 0,
+											left: 0,
+											width: "100%",
+											height: "100%",
+											zIndex: 10,
+										}}
+									/>
+									{element.elementType === "text" && <TextComponent element={element} />}
+									{element.elementType === "singleLineText" && <SingleLineInput element={element} />}
+								</Animated.View>
+							)
+						})
+					}
+					</Pressable>
+				</GestureDetector>
 			</ScrollView>
 
 			<View style={{
@@ -108,7 +164,7 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 				</Text>
 			</View>
 
-		</View>
+		</GestureHandlerRootView>
 	)
 }
 

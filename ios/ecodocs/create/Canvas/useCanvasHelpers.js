@@ -43,6 +43,7 @@ const useCanvasHelpers = () => {
   const [adjustingDimensions, setAdjustingDimensions] = useState(null)
   const [areaSize, setAreaSize] = useState({width: 0, height: 0})
   const [selectedText, setSelectedText] = useState({})
+  const [previewElements, setPreviewElements] = useState(null)
   
   
   
@@ -305,6 +306,15 @@ const useCanvasHelpers = () => {
     dragX.value = 0
     dragY.value = 0
   }, [JSON.stringify(selected)])
+
+  useEffect(() => {
+    if (!showPreviewMode) {
+      setPreviewElements(null)
+    } else {
+      const newElements = orderElements()
+      setPreviewElements(newElements)
+    }
+  }, [JSON.stringify(showPreviewMode)])
   
   
   
@@ -313,11 +323,11 @@ const useCanvasHelpers = () => {
   
   // FUNCTIONS
   const orderElements = () => {
-    const arranged = []
-    const newElements = elements.sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
+    const newElements = elements.sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).filter(doc => doc.elementType !== "singleLineText" || doc.elementType !== "text")
     for (const i in newElements) {
       newElements[i].index = i
     }
+
     return newElements;
   }
 
@@ -538,6 +548,7 @@ const useCanvasHelpers = () => {
       adjustingDimensions, setAdjustingDimensions,
       areaSize, setAreaSize,
       selectedText, setSelectedText,
+      previewElements, setPreviewElements,
 
 
 
