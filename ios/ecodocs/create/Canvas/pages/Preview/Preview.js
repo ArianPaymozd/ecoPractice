@@ -9,7 +9,7 @@ import TextComponent from "../../../../consume/elements/TextComponent";
 import SingleLineInput from "../../../../consume/elements/SingleLineInput";
 import usePreviewHelpers from "./usePreviewHelpers";
 import { GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
-import Animated from "react-native-reanimated";
+import Animated, { useAnimatedStyle } from "react-native-reanimated";
 
 const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 	const {
@@ -23,13 +23,18 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 
 	const {
 		selectedElement, setSelectedElement,
+		loading, setLoading,
 
 
 		currentIndex,
+		prevIndex,
+		order,
 
 
 		dragStyles,
 		underStyles,
+		overStyles,
+		selectedHeight,
 
 
 		drag,
@@ -115,17 +120,28 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 				<GestureDetector gesture={drag}>
 					<Pressable>
 					{
-						previewElements && previewElements.sort((a, b) => a - b).map((element, idx) => {
+						!loading && previewElements && previewElements.sort((a, b) => a.index - b.index).map((element, idx) => {
 							return (
 								<Animated.View
+									key={element.elementID}
 									onPressIn={() => handleSelectElement(element)}
 									style={[
 										{
+											position: selectedElement && selectedElement.elementID === element.elementID ? 'absolute' : 'relative',
 											width: '100%',
+											marginTop: selectedElement && idx === currentIndex + 1 ? order.current[element.elementID].height : 0,
 										},
 										selectedElement && selectedElement.elementID === element.elementID ? dragStyles : {transform: [{translateY: 0}]},
-										currentIndex.current && currentIndex.current < idx && underStyles,
 									]}
+									onLayout={(event) => {
+										const {layout} = event.nativeEvent
+										if (order.current[element.elementID].height !== 0) return
+										order.current[element.elementID] = {
+											...order.current[element.elementID],
+											height: layout.height,
+											y: layout.y,
+										}
+									}}
 								>
 									<TouchableOpacity 
 										onPressIn={() => handleSelectElement(element)}
