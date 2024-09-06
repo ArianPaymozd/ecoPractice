@@ -295,7 +295,6 @@ const useCanvasHelpers = () => {
       const range = {id: element.elementID, xMin: element.x, xMax: element.x + element.width, yMin: element.y, yMax: element.y + element.height}
       newUsed = [...newUsed, range]
     }
-    console.log(dragStyles)
     setUsed(newUsed)
   }, [])
 

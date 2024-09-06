@@ -35,22 +35,15 @@ const HighlightableText = ({input = true, style, handler, highlight, text, setSe
     >
     {Object.keys(charWidths).length === chars.length && (
       lines.map((line, index) => {
-        console.log(terms)
         return terms.map(i => {
           const term = i.text
           const beforeLinesIndex = lines.map(item => item.text).slice(0, index).join("").length;
           if (!line.text.includes(term)) return
           const termIndex = line.text.indexOf(term);
-          if (beforeLinesIndex + termIndex === i.index) {
-            console.log(i.text, "found")
-          } else {
-            console.log(i.text, beforeLinesIndex + termIndex, i.index)
-          }
           if (beforeLinesIndex + termIndex !== i.index) return
           const beforeTerm = line.text.slice(0, termIndex).split("").reduce((acc, char) => acc + charWidths[char], 0);
           const termWidth = term.split("").reduce((acc, char) => acc + charWidths[char], 0);
           let beforeTermWidth = !isNaN(beforeTerm) ? beforeTerm : 0;
-          console.log(term, termWidth, beforeTerm, termIndex,charWidths)
           return (
             <>
               {!isNaN(beforeTerm) && !isNaN(termWidth) && <View
@@ -83,7 +76,6 @@ const HighlightableText = ({input = true, style, handler, highlight, text, setSe
         const {start, end} = event.nativeEvent.selection;
         const selected = text.slice(start, end);
         setSelectedText({text: selected, index: start, color: "blue"});
-        console.log(selected)
       }}
     />}
 

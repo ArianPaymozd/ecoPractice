@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react"
+import { View } from "react-native"
 import { Gesture } from "react-native-gesture-handler"
 import { useAnimatedProps, useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated"
+import TextComponent from "../../../../consume/elements/TextComponent"
+import SingleLineInput from "../../../../consume/elements/SingleLineInput"
 
 const usePreviewHelpers = (useCanvasHelpers) => {
 
@@ -14,15 +17,13 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   
   // STATE VALUES
   const [selectedElement, setSelectedElement] = useState(null)
-  const [currentIndex, setCurrentIndex] = useState(null)
-  const [prevIndex, setPrevIndex] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [startOrder, setStartOrder] = useState(null)
+  const [elementInfo, setElementInfo] = useState(null)
+
   
   
   
   // REFS
-  const order = useRef(null)
+  // const order = useRef(null)
   
   
   
@@ -37,48 +38,29 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   const dragY = useSharedValue(0)
   const selectedHeight = useSharedValue(0)
 
-  const dragStyles = useAnimatedStyle(() => ({
-    transform: [
-      {translateY: dragY.value},
-    ]
-  }))
-
-  const underStyles = useAnimatedStyle(() => ({
-    transform: [
-      {translateY: -selectedHeight.value},
-    ]
-  }))
-
-  const overStyles = useAnimatedStyle(() => ({
-    transform: [
-      {translateY: selectedHeight.value},
-    ]
-  }))
 
   const drag = Gesture.Pan()
   .minDistance(1)
   .onStart(() => {
     dragY.value = 0
-
   })
   .onUpdate((event) => {
     const {translationY} = event
     if (!selectedElement) return
     dragY.value = translationY
-    const currentY = selectedElement.y + translationY
-    const newIndex = sortedIndex(currentY)
-    console.log(newIndex)
-    if (newIndex === currentIndex) return
-    setCurrentIndex(newIndex)
+    const currentY = elementInfo[selectedElement.elementID].y + translationY
+    const index = sortedIndex(currentY)
+    const lastIndex = previewElements.findIndex((item) => item === "placeholder")
+    if (index === lastIndex) return
+    const newElements = moveItem([...previewElements], index, lastIndex)
+    setPreviewElements(newElements)
   })
   .onEnd(() => {
-    const newElements = moveItem([...previewElements])
-    for (let i = 0; i < newElements.length; i++) {
-      newElements[i].index = i
-    }
+    if (!selectedElement) return
+    const newElements = [...previewElements].map((item) => item === "placeholder" ? selectedElement : item)
     setPreviewElements(newElements)
-    setCurrentIndex(null)
     setSelectedElement(null)
+    dragY.value = 0
   }).runOnJS(true)
   
   
@@ -87,19 +69,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   
   // useEffects
 
-  useEffect(() => {
-    const newOrder = {}
-    if (!previewElements) return
-    for (const element of previewElements) {
-      newOrder[element.elementID] = {
-        y: 0,
-        height: 0,
-        index: element.index,
-      }
-    }
-    order.current = newOrder
-    setLoading(false)
-  }, [JSON.stringify(previewElements)])
+
   
   
   
@@ -108,26 +78,16 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   // FUNCTIONS
 
   const sortedIndex = (value) => {
-    let low = 0,
-      high = previewElements.length;
-  
-    while (low < high) {
-      const mid = low + high >>> 1;
-      if (startOrder[previewElements[mid].elementID].y + startOrder[previewElements[mid].elementID].height < value) low = mid + 1;
-      else high = mid;
-    }
-    return low;
+    const elements = Object.keys(elementInfo).map((key) => key === selectedElement.elementID ? {...elementInfo[key], y: value} : elementInfo[key]).sort((a, b) => a.y - b.y)
+    const index = elements.findIndex((item) => item.elementID === selectedElement.elementID)
+    return index
   }
 
-  const moveItem = (elements) => {
-    if (currentIndex >= elements.length) {
-        let k = currentIndex - elements.length + 1;
-        while (k--) {
-            elements.push(undefined);
-        }
-    }
-    elements.splice(currentIndex, 0, elements.splice(prevIndex, 1)[0]);
-    return elements; // for testing
+  const moveItem = (elements, currentIndex, prevIndex) => {
+    var element = elements[prevIndex];
+    elements.splice(prevIndex, 1);
+    elements.splice(currentIndex, 0, element);
+    return elements;
 };
 
   
@@ -136,13 +96,8 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   
   // HANDLERS
   const handleSelectElement = (element) => {
-    const curOrder = order.current
-    setStartOrder(curOrder)
-    dragY.value = curOrder[element.elementID].y
-    setCurrentIndex(element.index)
-    setPrevIndex(element.index)
-    selectedHeight.value = curOrder[element.elementID].height
-    console.log(curOrder[element.elementID].height)
+    const newElements = [...previewElements].map((item) => item.elementID === element.elementID ? "placeholder" : item)
+    setPreviewElements(newElements)
     setSelectedElement(element)
   }
   
@@ -151,22 +106,13 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   
       return {
         selectedElement, setSelectedElement,
-        currentIndex, setCurrentIndex,
-        prevIndex, setPrevIndex,
-        loading, setLoading,
+        elementInfo, setElementInfo,
 
 
 
-        order,
-
-
-
-
-        dragStyles,
-        underStyles,
-        overStyles,
         drag,
         selectedHeight,
+        dragY,
 
 
 

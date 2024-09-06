@@ -10,6 +10,8 @@ import SingleLineInput from "../../../../consume/elements/SingleLineInput";
 import usePreviewHelpers from "./usePreviewHelpers";
 import { GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
+import Animateditem from "./Animateditem";
+import DragableItem from "./DragableItem";
 
 const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 	const {
@@ -21,27 +23,16 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
     setClearPopupState,
 	} = useUniversalState()
 
+	const helpers = usePreviewHelpers(useCanvasHelpers)
+
 	const {
 		selectedElement, setSelectedElement,
-		loading, setLoading,
-
-
-		currentIndex,
-		prevIndex,
-		order,
-
-
-		dragStyles,
-		underStyles,
-		overStyles,
-		selectedHeight,
 
 
 		drag,
 
 
-		handleSelectElement,
-	} = usePreviewHelpers(useCanvasHelpers)
+	} = helpers
 
 	const {
 		setShowPreviewMode,
@@ -120,46 +111,15 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 				<GestureDetector gesture={drag}>
 					<Pressable>
 					{
-						!loading && previewElements && previewElements.sort((a, b) => a.index - b.index).map((element, idx) => {
-							return (
-								<Animated.View
-									key={element.elementID}
-									onPressIn={() => handleSelectElement(element)}
-									style={[
-										{
-											position: selectedElement && selectedElement.elementID === element.elementID ? 'absolute' : 'relative',
-											width: '100%',
-											marginTop: selectedElement && idx === currentIndex + 1 ? order.current[element.elementID].height : 0,
-										},
-										selectedElement && selectedElement.elementID === element.elementID ? dragStyles : {transform: [{translateY: 0}]},
-									]}
-									onLayout={(event) => {
-										const {layout} = event.nativeEvent
-										if (order.current[element.elementID].height !== 0) return
-										order.current[element.elementID] = {
-											...order.current[element.elementID],
-											height: layout.height,
-											y: layout.y,
-										}
-									}}
-								>
-									<TouchableOpacity 
-										onPressIn={() => handleSelectElement(element)}
-										style={{
-											position: "absolute",
-											top: 0,
-											left: 0,
-											width: "100%",
-											height: "100%",
-											zIndex: 10,
-										}}
-									/>
-									{element.elementType === "text" && <TextComponent element={element} />}
-									{element.elementType === "singleLineText" && <SingleLineInput element={element} />}
-								</Animated.View>
-							)
+						previewElements && previewElements.flatMap((element, idx) => {
+							if (selectedElement && selectedElement.elementID === element.elementID) {
+								return []
+							} else {
+								return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+							}
 						})
 					}
+					{selectedElement && <DragableItem element={selectedElement} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} />}
 					</Pressable>
 				</GestureDetector>
 			</ScrollView>

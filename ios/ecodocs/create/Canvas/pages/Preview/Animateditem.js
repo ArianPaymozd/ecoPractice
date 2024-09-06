@@ -1,5 +1,5 @@
 import { TouchableOpacity, View } from "react-native"
-import Animated from "react-native-reanimated"
+import Animated, { StretchInY, StretchOutY, useAnimatedStyle, withSpring } from "react-native-reanimated"
 import TextComponent from "../../../../consume/elements/TextComponent"
 import SingleLineInput from "../../../../consume/elements/SingleLineInput"
 
@@ -7,20 +7,17 @@ const Animateditem = ({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
 
 	const {
 		selectedElement, setSelectedElement,
+    elementInfo, setElementInfo,  
+
+
+    dragY,
 
 
 		currentIndex,
 		prevIndex,
-		order,
 
 
-		dragStyles,
-		underStyles,
-    overStyles,
-
-
-		drag,
-
+    selectedHeight,
 
 		handleSelectElement,
 	} = usePreviewHelpers
@@ -32,41 +29,54 @@ const Animateditem = ({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
 
 		styles,
 	} = useCanvasHelpers
+
+  const dragStyles = useAnimatedStyle(() => ({
+    transform: [
+      {translateY: withSpring(dragY.value)},
+      {scaleY: 1.1}
+    ]
+  }))
+
+  const moveStyles = useAnimatedStyle(() => ({
+    marginTop: withSpring(idx === currentIndex ? selectedHeight.value : 0)
+  }))
+  
+
   return (
-    <Animated.View
-      key={element.elementID}
-      onPressIn={() => handleSelectElement(element)}
-      style={[
-        {
-          width: '100%',
-        },
-        selectedElement && selectedElement.elementID === element.elementID ? dragStyles : {},
-        currentIndex.current > idx && idx < prevIndex.current && overStyles,
-      ]}
-      onLayout={(event) => {
-        const {layout} = event.nativeEvent
-        order.current[element.elementID] = {
-          ...order.current[element.elementID],
-          height: layout.height,
-          y: layout.y,
-        }
-      }}
-    >
-      <TouchableOpacity 
-        onPressIn={() => handleSelectElement(element)}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
-          zIndex: 10,
-        }}
-      />
-      {element.elementType === "text" && <TextComponent element={element} />}
-      {element.elementType === "singleLineText" && <SingleLineInput element={element} />}
-    </Animated.View>
-    
+    <>
+      {element === "placeholder" 
+        ? <Animated.View entering={StretchInY} exiting={StretchOutY} style={{height: elementInfo[selectedElement.elementID].height, width: "100%", backgroundColor: "#F1F1F1"}} />
+        : <Animated.View
+          key={element.elementID}
+          onLayout={(event) => {
+            if (selectedElement) return
+            const {height, y} = event.nativeEvent.layout
+            setElementInfo(prev => ({
+              ...prev,
+              [element.elementID]: {
+                elementID: element.elementID,
+                height,
+                y,
+              }
+            }))
+          }}
+        >
+          <TouchableOpacity 
+            onPressIn={() => handleSelectElement(element)}
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: "100%",
+              height: "100%",
+              zIndex: 10,
+            }}
+          />
+          {element.elementType === "text" && <TextComponent element={element} />}
+          {element.elementType === "singleLineText" && <SingleLineInput element={element} />}
+        </Animated.View>
+      }
+    </>
   )
 }
 
