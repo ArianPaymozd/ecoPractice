@@ -76,6 +76,7 @@ const Canvas = ({useCreateHelpers}) => {
 
     handleAddElement,
     handleDropElement,
+    handleOpenPreview,
 
 
 
@@ -168,7 +169,7 @@ const Canvas = ({useCreateHelpers}) => {
           </Text>
             <TouchableOpacity 
               onPress={() => {
-                setShowPreviewMode(true);
+                handleOpenPreview()
                 setPopupMsgState({ message: `Switched to preview mode.`, success: true });
                 setClearPopupState(true);
               }}

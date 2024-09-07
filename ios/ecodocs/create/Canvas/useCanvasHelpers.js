@@ -309,9 +309,6 @@ const useCanvasHelpers = () => {
   useEffect(() => {
     if (!showPreviewMode) {
       setPreviewElements(null)
-    } else {
-      const newElements = orderElements()
-      setPreviewElements(newElements)
     }
   }, [JSON.stringify(showPreviewMode)])
   
@@ -362,6 +359,12 @@ const useCanvasHelpers = () => {
   
   
   // HANDLERS
+
+    const handleOpenPreview = () => {
+      const newElements = orderElements()
+      setPreviewElements(newElements)
+      setShowPreviewMode(true)
+    }
 
 
     const handleAddElement = (elementType) => {
@@ -580,6 +583,7 @@ const useCanvasHelpers = () => {
       handleRedo,
       handleEditElement,
       handleSelectElement,
+      handleOpenPreview,
 
 
 

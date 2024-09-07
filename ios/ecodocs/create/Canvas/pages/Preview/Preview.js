@@ -107,11 +107,12 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 			<ScrollView style={{
 				backgroundColor: '#f1f1f1', 
 				height: getResponsiveHeight(666),
+				paddingHorizontal: getResponsiveWidth(16),
 			}}>
 				<GestureDetector gesture={drag}>
 					<Pressable>
 					{
-						previewElements && previewElements.flatMap((element, idx) => {
+						 previewElements && previewElements.flatMap((element, idx) => {
 							if (selectedElement && selectedElement.elementID === element.elementID) {
 								return []
 							} else {

@@ -6,8 +6,6 @@ const TextComponent = ({element}) => {
     <View
       style={{
         width: "100%",
-        borderWidth: 1,
-        borderColor: "black",
         backgroundColor: "#f1f1f1",
       }}
     >
