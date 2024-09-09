@@ -18,6 +18,9 @@ import EcoSnapDropDownArrow from '../../assets/icons/EcoSnapDropDownArrow.svg';
 
 import ImageLoader from '../../../universalComponents/ImageLoader';
 
+import Lightbox from '../popups/Lightbox';
+
+
 const GalleryStatic = ({useGalleryHelpers}) => {
   const { 
     date1, 
@@ -47,7 +50,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
     setDropdown2,
     setDirectionDropdown,
     setPhotoStationDropdown,
-
+    showLightbox,
 
 
     dirMap,
@@ -65,6 +68,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
 
   return (
     <>
+      {showLightbox && <Lightbox />}
       <KeyboardAvoidingView
         behavior={'height'}
         style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#222222' }}
@@ -168,10 +172,12 @@ const GalleryStatic = ({useGalleryHelpers}) => {
               </TouchableOpacity>
               {img1 && date1 &&
                 <View>
-                  <ImageLoader
-                    style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7 }}
-                    img={img1.imageLink}
-                  />
+                  <Pressable>
+                    <ImageLoader
+                      style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7 }}
+                      img={img1.imageLink}
+                    />
+                  </Pressable>
                   {img1.caption &&
                     <Text style={{ ...styles.captionText, marginTop: getResponsiveHeight(12) }}>
                       {img1.caption}
