@@ -136,7 +136,6 @@ const useProjectHelpers = () => {
       
   // FUNCTIONS
   const showAsset = (asset) => {
-    console.log(asset.archived, asset.stationName)
     let res = true
     if (asset.archived === true) {
       res = false

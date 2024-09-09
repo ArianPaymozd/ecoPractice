@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useUniversalState } from "../../../Context";
 import { StyleSheet } from "react-native"
 
-import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { RollInRight, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { Gesture } from "react-native-gesture-handler";
 import { useGlobalState } from "../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
@@ -41,13 +41,14 @@ const useCanvasHelpers = () => {
   const [selected, setSelected] = useState(null)
   const [showTextOptions, setShowTextOptions] = useState(false)
   const [adjustingDimensions, setAdjustingDimensions] = useState(null)
+  const [areaSize, setAreaSize] = useState({width: 0, height: 0})
+  const [selectedText, setSelectedText] = useState({})
+  const [previewElements, setPreviewElements] = useState(null)
   
   
   
   
   // REFS
-  const dragX = useSharedValue (0);
-  const dragY = useSharedValue(0);
   const resizeHeight = useSharedValue(0)
   const resizeWidth = useSharedValue(0)
   const moveHistory = useRef([])
@@ -70,14 +71,6 @@ const useCanvasHelpers = () => {
     }
   ]
 
-  const dragStyles = useAnimatedStyle(() => ({
-    transform: [
-      { translateX: dragX.value },
-      { translateY: dragY.value },
-    ],
-    height: resizeHeight.value,
-    width: resizeWidth.value,
-  }));
 
   const elementTypes = {
     text: {
@@ -93,6 +86,17 @@ const useCanvasHelpers = () => {
       color: "black",
       text: "",
       fontSize: 12,
+      highlighted: []
+    },
+    singleLineText: {
+      elementType: "singleLineText",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 40,
+      width: 200,
+      rotation: 0,
+      linkID: elements.find(element => element.elementType === "text").elementID,
     }
   }
   
@@ -101,79 +105,102 @@ const useCanvasHelpers = () => {
   
   
   // ANIMATIONs
-  
-  
-  
-  
-  
-  // useEffects
-  useEffect(() => {
-    let newUsed = []
-    for (const element of elements) {
-      if (selected && element.elementID === selected.elementID) continue
-      const range = {id: element.elementID, xMin: element.x, xMax: element.x + element.width, yMin: element.y, yMax: element.y + element.height}
-      newUsed = [...newUsed, range]
+  const zoomDifference = useSharedValue({x: 0, y: 0})
+  const zoomStart = useSharedValue({x: 0, y: 0})
+  const panStart = useSharedValue({x: 0, y: 0})
+  const startScale = useSharedValue(0);
+  const zooming = useSharedValue(false) 
+  const scale = useSharedValue(1);
+  const zoomX = useSharedValue(0);
+  const zoomY = useSharedValue(0);
+  const dragX = useSharedValue (0);
+  const dragY = useSharedValue(0);
+
+
+  const zoomStyles = useAnimatedStyle(() => ({
+    transform: [
+      { scale: scale.value },
+      { translateX: zoomX.value },
+      { translateY: zoomY.value },
+    ],
+  }))
+
+  const dragStyles = useAnimatedStyle(() => ({
+    transform: [
+      { translateX: dragX.value },
+      { translateY: dragY.value },
+    ],
+    height: resizeHeight.value,
+    width: resizeWidth.value,
+  }));
+
+
+
+  const zoom = Gesture.Pinch()
+  .onStart((event) => {
+    // const canvasX = zoomX.value === 0 ? getResponsiveWidth(16) : zoomX.value
+    // const canvasY = zoomY.value
+    zooming.value = true
+    const middleX = areaSize.width / 2
+    const middleY = areaSize.height / 2
+    startScale.value = scale.value;
+    zoomDifference.value = {x: middleX - event.focalX, y: middleY - event.focalY}
+    zoomStart.value = {x: zoomX.value, y: zoomY.value}
+  })
+  .onUpdate((event) => {
+    const {velocity} = event
+    scale.value = startScale.value * event.scale
+    // zoomX + right
+    // zoomY + down
+    // differenceX - right
+    // differenceY - down
+    if (velocity > 0) {
+      if (Math.abs(zoomX.value - zoomStart.value.x) < Math.abs(zoomDifference.value.x)) {  
+        if (zoomDifference.value.x > 0) {
+          zoomX.value = zoomX.value + (5 / scale.value)
+        } else {
+          zoomX.value = zoomX.value - (5 / scale.value)
+        }
+      }
+      if (Math.abs(zoomY.value - zoomStart.value.y) < Math.abs(zoomDifference.value.y)) {
+        if (zoomDifference.value.y > 0) {
+          zoomY.value = zoomY.value + (5 / scale.value)
+        } else {
+          zoomY.value = zoomY.value - (5 / scale.value)
+        }
+      }
+    } else {
+      if (zoomX.value > 0) {
+        zoomX.value = zoomX.value - (5 / scale.value)
+      }
+      if (zoomY.value > 0) {
+        zoomY.value = zoomY.value - (5 / scale.value)
+      }
+      if (zoomX.value < 0) {
+        zoomX.value = zoomX.value + (5 / scale.value)
+      }
+      if (zoomY.value < 0) {
+        zoomY.value = zoomY.value + (5 / scale.value)
+      }
     }
-    setUsed(newUsed)
-  }, [])
-
-  useEffect(() => {
-    if (!selected) return
-    resizeHeight.value = selected.height
-    resizeWidth.value = selected.width
-    dragX.value = 0
-    dragY.value = 0
-  }, [JSON.stringify(selected)])
+  })
+  .onEnd(() => {
+    zooming.value = false
+  })
   
-  
-  
-  
-  
-  
-  // FUNCTIONS
-  const orderElements = () => {
-    const arranged = []
-    const newElements = elements.sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
-    for (const i in newElements) {
-      newElements[i].index = i
-    }
-    console.log(newElements);
-    return newElements;
-  }
-
-  const isInvalid = (x, y, width, height) => {
-    const maxX = x + width
-    const maxY = y + height
-    for (const range of used) {
-      if (range.id === selected.elementID) continue
-      if (maxX >= range.xMin && maxX <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
-
-      if (x >= range.xMin && x <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
-
-      if (maxX >= range.xMin && maxX <= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
-
-      if (x >= range.xMin && x <= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
-
-      if (maxX >= range.xMin && maxX <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
-
-      if (x >= range.xMin && x <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
-      
-      if (x <= range.xMin && maxX >= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
-
-      if (x <= range.xMin && maxX >= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
-    }
-    return false
-  }
     
   const drag = Gesture.Pan()
     .minDistance(1)
     .onStart((event) => {
-      if (!selected) return
       const {x, y, translationX, translationY} = event
+      if (!selected) {
+        if (zooming.value) return
+        panStart.value = {x: zoomX.value, y: zoomY.value}
+        return
+      }
       resizeHeight.value = selected.height
       resizeWidth.value = selected.width
       if (adjustingDimensions) return
-      console.log(used)
       for (const range of used) {
         if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
           const element = elements.find(doc => doc.elementID === range.id)
@@ -186,6 +213,12 @@ const useCanvasHelpers = () => {
     })
     .onUpdate((event) => {
       const {translationX, translationY} = event
+      if (!selected) {
+        if (zooming.value) return 
+        zoomX.value = (translationX / scale.value) + panStart.value.x
+        zoomY.value = (translationY / scale.value) + panStart.value.y
+        return
+      }
       if (adjustingDimensions) {
         let newWidth = selected.width - translationX
         let newHeight = selected.height - translationY
@@ -236,7 +269,6 @@ const useCanvasHelpers = () => {
         if (newInvalid !== invalid) setInvalid(newInvalid)
       }
       if (!moving) return
-      if (!selected) return
       dragX.value = translationX
       dragY.value = translationY
       const newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, selected.height)
@@ -248,10 +280,91 @@ const useCanvasHelpers = () => {
       handleDropElement()
     })
     .runOnJS(true);
+
+    const gestures = Gesture.Simultaneous(drag, zoom)
+  
+  
+  
+  
+  
+  // useEffects
+  useEffect(() => {
+    let newUsed = []
+    for (const element of elements) {
+      if (selected && element.elementID === selected.elementID) continue
+      const range = {id: element.elementID, xMin: element.x, xMax: element.x + element.width, yMin: element.y, yMax: element.y + element.height}
+      newUsed = [...newUsed, range]
+    }
+    setUsed(newUsed)
+  }, [])
+
+  useEffect(() => {
+    if (!selected) return
+    resizeHeight.value = selected.height
+    resizeWidth.value = selected.width
+    dragX.value = 0
+    dragY.value = 0
+  }, [JSON.stringify(selected)])
+
+  useEffect(() => {
+    if (!showPreviewMode) {
+      setPreviewElements(null)
+    }
+  }, [JSON.stringify(showPreviewMode)])
+  
+  
+  
+  
+  
+  
+  // FUNCTIONS
+  const orderElements = () => {
+    const newElements = elements.sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).filter(doc => doc.elementType !== "singleLineText" || doc.elementType !== "text")
+    for (const i in newElements) {
+      newElements[i].index = i
+    }
+
+    return newElements;
+  }
+
+  const isInvalid = (x, y, width, height) => {
+    const maxX = x + width
+    const maxY = y + height
+    for (const range of used) {
+      if (range.id === selected.elementID) continue
+      if (maxX >= range.xMin && maxX <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
+
+      if (x >= range.xMin && x <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
+
+      if (maxX >= range.xMin && maxX <= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
+
+      if (x >= range.xMin && x <= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
+
+      if (maxX >= range.xMin && maxX <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
+
+      if (x >= range.xMin && x <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
+      
+      if (x <= range.xMin && maxX >= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
+
+      if (x <= range.xMin && maxX >= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
+    }
+    return false
+  }
+
+  function clamp(val, min, max) {
+    return Math.min(Math.max(val, min), max);
+  }
+
   
   
   
   // HANDLERS
+
+    const handleOpenPreview = () => {
+      const newElements = orderElements()
+      setPreviewElements(newElements)
+      setShowPreviewMode(true)
+    }
 
 
     const handleAddElement = (elementType) => {
@@ -261,10 +374,23 @@ const useCanvasHelpers = () => {
       const middleY = (canvasHeight / 2) - (element.height / 2)
       element.x = middleX
       element.y = middleY
-      console.log("SELEDCT")
-      setElements(prev => ([...prev, element]))
+      if (elementType === "singleLineText") {
+        const linked = elements.find(element => element.elementType === "text")
+        element.linkID = linked.elementID
+        const newElements = [...elements]
+        newElements.push(element)
+        newElements.map(doc => {
+          if (doc.elementID === linked.elementID) {
+            doc.linkID = element.elementID
+          }
+          return doc
+        })
+        setElements(newElements)
+      } else {
+        setElements(prev => ([...prev, element])) 
+      }
       const range = {id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height}
-      console.log(elements)
+  
       setUsed(prev => ([...prev, range]))
       moveHistory.current = [...moveHistory.current.slice(0, moveIndex.current), {...element, move: "add"}]
       moveIndex.current = moveHistory.current.length
@@ -326,7 +452,6 @@ const useCanvasHelpers = () => {
     }
 
     const handleUndo = () => {
-      console.log(moveIndex.current, moveHistory.current)
       if (moveIndex.current === 0) return
       const pevState = moveHistory.current[moveIndex.current - 1]
       if (moveIndex.current >= moveHistory.current.length) {
@@ -348,7 +473,6 @@ const useCanvasHelpers = () => {
     }
 
     const handleRedo = () => {
-      console.log(moveIndex.current, moveHistory.current)
       if (moveIndex.current + 1 >= moveHistory.current.length) return
       const nextState = moveHistory.current[moveIndex.current + 1]
       const newElements = elements.filter(doc => doc.elementID !== nextState.elementID)
@@ -371,7 +495,6 @@ const useCanvasHelpers = () => {
       setElements(newElements.map(doc => {
         if (doc.elementID == elementID) {
           doc[key] = value
-          console.log(doc[key])
         }
         return doc
       }))
@@ -425,6 +548,9 @@ const useCanvasHelpers = () => {
       selected, setSelected,
       showTextOptions, setShowTextOptions,
       adjustingDimensions, setAdjustingDimensions,
+      areaSize, setAreaSize,
+      selectedText, setSelectedText,
+      previewElements, setPreviewElements,
 
 
 
@@ -439,10 +565,13 @@ const useCanvasHelpers = () => {
       canvasWidth,
       elementSelection,
       dragStyles,
+      zoomStyles,
 
 
 
       drag,
+      zoom,
+      gestures,
 
 
 
@@ -454,6 +583,7 @@ const useCanvasHelpers = () => {
       handleRedo,
       handleEditElement,
       handleSelectElement,
+      handleOpenPreview,
 
 
 

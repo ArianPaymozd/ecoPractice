@@ -4,6 +4,7 @@ import { useUniversalState } from "../../../../Context"
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
 import EcoEdit from '../../../assets/icons/EcoEdit.svg';
 import EcoCheck from '../../../assets/icons/EcoCheck.svg';
+import { useGlobalState } from "../../../Context";
 
 const Assign = ({useModalHelpers}) => {
   const {
@@ -11,11 +12,21 @@ const Assign = ({useModalHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    roles,
+    surveys,
   } = useUniversalState()
+
+  const {
+    docInfo,
+   } = useGlobalState()
   
   const {
     setShowAssignDocument,
     assignmentStatus, setAssignmentStatus,
+
+
+
+    handleCreateSurvey,
 
 
     styles,
@@ -85,121 +96,126 @@ const Assign = ({useModalHelpers}) => {
         borderBottomColor: 'rgba(204,204,204,0.24)',}}>
       </View>
 
-      <View style={{      
-        borderBottomWidth: 1,
-        borderBottomColor: 'rgba(204,204,204,0.24)',
-      }}>
-        <View style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          paddingHorizontal: getResponsiveWidth(16),
-          paddingVertical: getResponsiveHeight(16),
-          justifyContent: 'space-between',
+      {roles.map((role, index) => {
+        const survey = surveys.find(survey => survey.userEmail === role.email && survey.formID === docInfo.formID && survey.versionID === docInfo.currentVersion)
+        return <View style={{      
+          borderBottomWidth: 1,
+          borderBottomColor: 'rgba(204,204,204,0.24)',
         }}>
-
           <View style={{
             flexDirection: 'row',
-            alignItems: 'flex-start',
+            alignItems: 'center',
+            paddingHorizontal: getResponsiveWidth(16),
+            paddingVertical: getResponsiveHeight(16),
+            justifyContent: 'space-between',
           }}>
-            <View style={{
-              marginRight: getResponsiveWidth(12),
-              justifyContent: 'flex-start',
-            }}>
-              <View style={{
-                borderRadius: 9999,
-                width: getResponsiveWidth(36),
-                height: getResponsiveHeight(36),
-                backgroundColor: 'white'
-              }}>
-              </View>
-
-            </View>
-            <View style={{
-              flexDirection: 'column',
-              alignItems: 'flex-start',
-            }}>
-              <Text style={{
-                ...styles.modalText,
-                fontSize: getResponsiveHeight(13),  
-              }}
-              numberOfLines={1}
-              maxwidth={getResponsiveWidth(229)}
-              >
-                [NAME]
-              </Text>
-
-              {assignmentStatus === 'completed' &&
-                <>
-                  <Text style={{
-                    marginTop: getResponsiveHeight(4),
-                    fontSize: getResponsiveHeight(12.5),
-                    ...styles.subtext,
-                  }}>
-                    Date completed: [DATE]
-                  </Text>
-                  
-                  <TouchableOpacity>
-                    <Text style={{
-                      marginTop: getResponsiveHeight(12),
-                      fontSize: getResponsiveHeight(12.5), 
-                      color: '#93ddff',
-                      fontFamily: 'Poppins-Medium',
-                    }}>
-                      Preview Response
-                    </Text>
-                  </TouchableOpacity>
-                </>
-              }
-            </View>
-          </View>
-
-          { assignmentStatus === 'assigned' &&
-            <TouchableOpacity>
-              <Text style={{
-                fontSize: getResponsiveHeight(13),
-                fontFamily: 'Poppins-Italic',
-                color: '#c0c0c0',
-              }}>
-                Assigned
-              </Text>
-            </TouchableOpacity>
-          }
-          { assignmentStatus === 'unassigned' &&
-            <TouchableOpacity>
-              <Text style={{
-                fontSize: getResponsiveHeight(13),
-                fontFamily: 'Poppins-SemiBold',
-                color: '#93ddff'
-              }}>
-                Assign
-              </Text>
-            </TouchableOpacity>
-          }
-
-          {assignmentStatus === 'completed' &&
+  
             <View style={{
               flexDirection: 'row',
-              alignItems: 'center',
+              alignItems: 'flex-start',
             }}>
-              <Text style={{
-                fontSize: getResponsiveHeight(12),
-                marginRight: getResponsiveWidth(8),
-                fontFamily: 'Poppins-Italic',
-                color: '#9a9a9a',
+              <View style={{
+                marginRight: getResponsiveWidth(12),
+                justifyContent: 'flex-start',
               }}>
-                Completed
-              </Text>
-              <EcoCheck 
-                width={getResponsiveWidth(11)}
-                height={getResponsiveHeight(8)}
-                stroke='#9a9a9a'
-                strokeWidth={1.5}
-              />
+                <View style={{
+                  borderRadius: 9999,
+                  width: getResponsiveWidth(36),
+                  height: getResponsiveHeight(36),
+                  backgroundColor: 'white'
+                }}>
+                </View>
+  
+              </View>
+              <View style={{
+                flexDirection: 'column',
+                alignItems: 'flex-start',
+              }}>
+                <Text style={{
+                  ...styles.modalText,
+                  fontSize: getResponsiveHeight(13),  
+                }}
+                numberOfLines={1}
+                maxwidth={getResponsiveWidth(229)}
+                >
+                  {role.name}
+                </Text>
+  
+                {survey !== undefined && survey.completed &&
+                  <>
+                    <Text style={{
+                      marginTop: getResponsiveHeight(4),
+                      fontSize: getResponsiveHeight(12.5),
+                      ...styles.subtext,
+                    }}>
+                      Date completed: [DATE]
+                    </Text>
+                    
+                    <TouchableOpacity>
+                      <Text style={{
+                        marginTop: getResponsiveHeight(12),
+                        fontSize: getResponsiveHeight(12.5), 
+                        color: '#93ddff',
+                        fontFamily: 'Poppins-Medium',
+                      }}>
+                        Preview Response
+                      </Text>
+                    </TouchableOpacity>
+                  </>
+                }
+              </View>
             </View>
-          }
-
+  
+            { survey !== undefined &&
+              <TouchableOpacity>
+                <Text style={{
+                  fontSize: getResponsiveHeight(13),
+                  fontFamily: 'Poppins-Italic',
+                  color: '#c0c0c0',
+                }}>
+                  Assigned
+                </Text>
+              </TouchableOpacity>
+            }
+            { survey === undefined &&
+              <TouchableOpacity
+                onPress={() => {handleCreateSurvey(role)}}
+              >
+                <Text style={{
+                  fontSize: getResponsiveHeight(13),
+                  fontFamily: 'Poppins-SemiBold',
+                  color: '#93ddff'
+                }}>
+                  Assign
+                </Text>
+              </TouchableOpacity>
+            }
+  
+            {survey !== undefined && survey.completed &&
+              <View style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+              }}>
+                <Text style={{
+                  fontSize: getResponsiveHeight(12),
+                  marginRight: getResponsiveWidth(8),
+                  fontFamily: 'Poppins-Italic',
+                  color: '#9a9a9a',
+                }}>
+                  Completed
+                </Text>
+                <EcoCheck 
+                  width={getResponsiveWidth(11)}
+                  height={getResponsiveHeight(8)}
+                  stroke='#9a9a9a'
+                  strokeWidth={1.5}
+                />
+              </View>
+            }
+  
+          </View>
         </View>
-      </View>
+      })}
 
     </View>
   )

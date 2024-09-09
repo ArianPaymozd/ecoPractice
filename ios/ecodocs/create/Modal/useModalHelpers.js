@@ -13,6 +13,10 @@ const useModalHelpers = () => {
     setPopupMsgState,
     setClearPopupState,
     forms, setForms,
+    userEmail,
+    firstName,
+    lastName,
+    setSurveys
   } = useUniversalState();
 
   const {
@@ -21,6 +25,8 @@ const useModalHelpers = () => {
 
   const {
     updateForm,
+    createSurvey,
+    getSurveys,
   } = useFetchHelpers()
   
   
@@ -117,6 +123,19 @@ const useModalHelpers = () => {
   
   
   // HANDLERS
+  const handleCreateSurvey = async (role) => {
+    const newSurvey = {
+      projectID: docInfo.projectID,
+      formID: docInfo.formID,
+      userEmail: role.email,
+      userName: role.name,
+      versionID: docInfo.currentVersion,
+    }
+    console.log(newSurvey)
+    await createSurvey(newSurvey)
+    const newSurveys = await getSurveys(docInfo.projectID)
+    setSurveys(newSurveys)
+  }
   const handleSelectDocument = async() => {
     const doc = await DocumentPicker.getDocumentAsync()
     setNewDocument(doc)
@@ -346,6 +365,7 @@ const useModalHelpers = () => {
         revertCustomMargins,
         handleAddExport,
         handleRemoveExport,
+        handleCreateSurvey,
 
 
 

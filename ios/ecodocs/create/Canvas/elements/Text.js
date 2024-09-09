@@ -3,12 +3,14 @@ import { TextInput } from "react-native-gesture-handler"
 import Animated from "react-native-reanimated"
 import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
+import HighlightableText from "../tools/HighlightableText"
 
 const TextComponent = ({element, index, useCanvasHelpers}) => {
 
   const { 
     invalid,
     selected, setSelected,
+    selectedText, setSelectedText,
 
 
 
@@ -19,6 +21,8 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
     handleEditElement,
     handleSelectElement,
   } = useCanvasHelpers
+  
+
 
 
   return (
@@ -37,22 +41,22 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
             }, dragStyles]}
           >
             <DimentionAdjusters useCanvasHelpers={useCanvasHelpers} />
-            <TextInput
-              textAlign={element.textAlignment}
-              multiline={true}
-              style={[
-                {
-                  fontFamily: element.font,
-                  fontSize: element.fontSize,
-                  color: element.color,
-                  width: "100%",
-                  fontWeight: element.bold ? "bold" : "normal",
-                  fontStyle: element.italic ? "italic" : "normal",
-                  textDecorationLine: element.underline ? "underline" : "none",
-                },
-              ]}
-              value={element.text}
-              onChangeText={(value) => handleEditElement(element.elementID, "text", value)}
+            <HighlightableText
+              input={true}
+              style={{
+                fontFamily: element.font,
+                fontSize: element.fontSize,
+                color: element.color,
+                width: "100%",
+                fontWeight: element.bold ? "bold" : "normal",
+                fontStyle: element.italic ? "italic" : "normal",
+                textDecorationLine: element.underline ? "underline" : "none",
+              }}
+              setSelectedText={setSelectedText}
+              handler={(value) => handleEditElement(element.elementID, "text", value)}
+              text={element.text}
+              highlight={true}
+              terms={element.highlighted}
             />
           </Animated.View> : 
           <TouchableOpacity
@@ -68,24 +72,23 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
               left: element.x,
             }}
           >
-            <Text
-              style={
-                {
-                  width: element.width,
-                  fontFamily: element.font,
-                  fontSize: element.fontSize,
-                  color: element.color,
-                  fontWeight: element.bold ? 'bold' : "normal",
-                  fontStyle: element.italic ? "italic" : "normal",
-                  textDecorationLine: element.underline ? "underline" : "none",
-                  textAlign: element.textAlignment,
-                  width: "100%",
-                  height: "100%",
-                }
-              }
-            >
-              {element.text}  
-            </Text>
+            <HighlightableText
+              input={false}
+              style={{
+                fontFamily: element.font,
+                fontSize: element.fontSize,
+                color: element.color,
+                width: "100%",
+                fontWeight: element.bold ? "bold" : "normal",
+                fontStyle: element.italic ? "italic" : "normal",
+                textDecorationLine: element.underline ? "underline" : "none",
+              }}
+              setSelectedText={setSelectedText}
+              handler={(value) => handleEditElement(element.elementID, "text", value)}
+              highlight={true}
+              text={element.text}
+              terms={element.highlighted}
+            />
           </TouchableOpacity>
       }
     </>

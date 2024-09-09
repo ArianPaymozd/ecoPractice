@@ -10,14 +10,17 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
     showLoading, setShowLoading,
     setForms,
     setDocInfo,
-    setElements
+    setElements,
   } = useGlobalState()
   const {
     docID, setDocID,
+    projectID,
+    setSurveys
   } = useUniversalState()
   const {
     getTemplate,
     getTemplates,
+    getSurveys,
   } = useFetchHelpers()
   const {
     showTemplatePage, setShowTemplatePage,
@@ -71,18 +74,16 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
       const interval = setInterval(() => {
         setLoadState(prev => prev + 1)
       }, 250) 
+      const surveys = await getSurveys(projectID)
+      setSurveys(surveys)
       if (docID.length) {
         const {template, elements} = await getTemplate(docID)
-        console.log("TEMPLATE", template)
-        console.log("ELEMENTS", elements)
-        console.log("VERSION", template.currentVersion)
         setElements(elements)
         setDocInfo(template)
         setShowCanvas(true)
         setShowLoading(false)
       } else {
         const templates = await getTemplates()
-        console.log("TEMPLATES", templates)
         setForms(templates)
         clearInterval(interval)
         setLoadState(100)

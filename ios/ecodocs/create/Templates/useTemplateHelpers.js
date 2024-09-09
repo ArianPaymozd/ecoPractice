@@ -89,7 +89,6 @@ const useTemplateHelpers = (useCreateHelpers) => {
     setFavoriteTemplates(favorites)
     setOrgTemplates(org)
     setGlobalTemplates(global)
-    console.log(forms)
   }, [JSON.stringify(forms)])
   
   

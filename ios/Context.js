@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from './Config';
 import { getProjects } from './ecosphere/helpers/fetchHelpers';
 import { Gesture } from 'react-native-gesture-handler';
+import { KeyboardEvent } from 'react-native';
 
 const GlobalContext = React.createContext();
 
@@ -62,6 +63,7 @@ export function ContextProvider({ children }) {
   const [navBarHeight, setNavBarHeight] = useState(0);
   const [transferRequests, setTransferRequests] = useState([]);
   const [forms, setForms] = useState([]);
+  const [surveys, setSurveys] = useState([]);
 
   const refreshGestureRef = useRef(Gesture.Pan())
 
@@ -357,6 +359,30 @@ export function ContextProvider({ children }) {
     }
   }
 
+
+const useKeyboard = () => {
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
+
+  useEffect(() => {
+    function onKeyboardDidShow(e) { // Remove type here if not using TypeScript
+      setKeyboardHeight(e.endCoordinates.height);
+    }
+
+    function onKeyboardDidHide() {
+      setKeyboardHeight(0);
+    }
+
+    const showSubscription = Keyboard.addListener('keyboardDidShow', onKeyboardDidShow);
+    const hideSubscription = Keyboard.addListener('keyboardDidHide', onKeyboardDidHide);
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, []);
+
+  return keyboardHeight;
+};
+
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state) => {
       handleOffline(state);
@@ -423,6 +449,8 @@ export function ContextProvider({ children }) {
         transferRequests,
         docID,
         forms,
+        surveys,
+        setSurveys,
         setForms,
         setDocID,
         setTransferRequests,
@@ -473,7 +501,8 @@ export function ContextProvider({ children }) {
         getResponsiveHeight,
         getResponsiveWidth,
         handleDeleteAssociatedRequests,
-        timeConverter
+        timeConverter,
+        useKeyboard,
       }}
     >
       {children}

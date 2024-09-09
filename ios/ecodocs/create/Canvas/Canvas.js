@@ -1,6 +1,6 @@
 import { Text, TouchableOpacity, View } from "react-native"
 import useCanvasHelpers from "./useCanvasHelpers"
-import { GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler"
+import { GestureDetector, GestureHandlerRootView, TextInput } from "react-native-gesture-handler"
 import { useUniversalState } from "../../../Context"
 import Animated from "react-native-reanimated"
 import EcoLeave from '../../assets/icons/EcoLeave.svg'
@@ -14,9 +14,10 @@ import { useGlobalState } from "../../Context"
 import Components from "./popups/Components"
 import TextComponent from "./elements/Text"
 import Page from "./popups/Page"
-import Preview from "./pages/Preview"
+import Preview from "./pages/Preview/Preview"
 import Home from "./pages/Home"
 import TextTools from "./tools/TextTools"
+import TextInputComponent from "./elements/TextInput"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -47,6 +48,7 @@ const Canvas = ({useCreateHelpers}) => {
     invalid, setInvalid,
     moving, setMoving,
     selected, setSelected,
+    areaSize, setAreaSize,
 
 
 
@@ -61,17 +63,20 @@ const Canvas = ({useCreateHelpers}) => {
     canvasWidth,
     elementSelection,
     dragStyles,
+    zoomStyles,
 
 
 
 
     drag,
+    gestures,
 
 
 
 
     handleAddElement,
     handleDropElement,
+    handleOpenPreview,
 
 
 
@@ -91,7 +96,6 @@ const Canvas = ({useCreateHelpers}) => {
           top: 0,
           left: 0,
           backgroundColor: '#1E1E1E',
-          paddingHorizontal: getResponsiveWidth(16),
         }}
       >
         <View
@@ -99,6 +103,7 @@ const Canvas = ({useCreateHelpers}) => {
             flexDirection: 'row',
             alignItems: 'center',
             marginTop: getResponsiveHeight(75),
+            paddingHorizontal: getResponsiveWidth(16),
           }}
         >
           <TouchableOpacity onPress={() => setShowLeaving(true)}>
@@ -150,6 +155,7 @@ const Canvas = ({useCreateHelpers}) => {
             marginTop: getResponsiveHeight(57),
             flexDirection: 'row',
             justifyContent: 'flex-end',
+            paddingHorizontal: getResponsiveWidth(16),
           }}
         >
           <Text
@@ -163,7 +169,7 @@ const Canvas = ({useCreateHelpers}) => {
           </Text>
             <TouchableOpacity 
               onPress={() => {
-                setShowPreviewMode(true);
+                handleOpenPreview()
                 setPopupMsgState({ message: `Switched to preview mode.`, success: true });
                 setClearPopupState(true);
               }}
@@ -193,32 +199,54 @@ const Canvas = ({useCreateHelpers}) => {
               </View>
             </TouchableOpacity>
           </View>
-        <GestureDetector gesture={drag}>
+        <GestureDetector gesture={gestures}>
           <View
             style={{
-              height: canvasHeight,
-              width: canvasWidth,
+              height: getResponsiveHeight(436),
+              width: "100%",
               marginTop: getResponsiveHeight(12),
-              backgroundColor: "white",
-              justifyContent: "center",
-              alignItems: "center",
-              position: "relative",
-              transform: [{scale: 1}]
-            }}
-          >
-            {
-              elements.map((element, index) => {
-                if (element.elementType === "text") {
-                  return (
-                    <TextComponent
-                      index={index}
-                      element={element}
-                      useCanvasHelpers={helpers}
-                    />
-                  )
-                }
-              })
+              paddingHorizontal: getResponsiveWidth(16),
+              overflow: "hidden",
+            }} 
+            onLayout={(event) => {
+                const {width, height} = event.nativeEvent.layout;
+                setAreaSize({width: width, height: height});
+              }
             }
+          >
+            <Animated.View
+              style={[{
+                height: canvasHeight,
+                width: canvasWidth,
+                backgroundColor: "white",
+                justifyContent: "center",
+                alignItems: "center",
+                position: "relative",
+              }, zoomStyles]}
+            >
+              {
+                elements.map((element, index) => {
+                  if (element.elementType === "text") {
+                    return (
+                      <TextComponent
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "singleLineText") {
+                    return (
+                      <TextInputComponent
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                })
+              }
+            </Animated.View>
           </View>
         </GestureDetector>
         <View
@@ -226,7 +254,7 @@ const Canvas = ({useCreateHelpers}) => {
             alignItems: 'center',
             justifyContent: 'center',
             marginTop: getResponsiveHeight(48),
-            width: "100%"
+            width: "100%",
           }}
         >
           <TouchableOpacity
@@ -238,7 +266,7 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => handleAddElement("text")
+            onPress={() => handleAddElement("singleLineText")
             // onPress={() => setShowComponentsSlideup(true)
             }
           >
