@@ -34,6 +34,7 @@ const StationList = ({useUploadHelpers}) => {
     } = useUniversalState();
 
     const {
+        showUploadOptions, setShowUploadOptions,
         setCreatingStation,
 
 
@@ -76,8 +77,9 @@ const StationList = ({useUploadHelpers}) => {
                             key={idx}
                             onPress={() => {
                                 setUploadProjectID(station.stationID);
-                                setUploadState('auto');
-                                setShowMainNav(false);
+                                setShowUploadOptions(true);
+                                // setUploadState('auto');
+                                // setShowMainNav(false);
                             }}
                             >
                             <View

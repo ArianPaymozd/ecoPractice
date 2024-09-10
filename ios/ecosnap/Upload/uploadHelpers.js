@@ -62,6 +62,7 @@ const useUploadHelpers = () => {
 
 
 // STATE VALUES
+  const [showUploadOptions, setShowUploadOptions] = useState(false);
   const [selectedStation, setSelectedStation] = useState({});
   const [selectedStationImages, setSelectedStationImages] = useState([]);
   const [deviceOrientation, setDeviceOrientation] = useState(null);
@@ -83,6 +84,7 @@ const useUploadHelpers = () => {
   const [files, setFiles] = useState([]);
   const [manualStationObj, setManualStationObj] = useState([]);
   const [permissionResponse, requestPermission] = MediaLibrary.usePermissions();
+  const [uploadNumber, setUploadNumber] = useState(8);
   const [location, setLocation] = useState({
     longitude: 0,
     latitude: 0,
@@ -123,6 +125,24 @@ const useUploadHelpers = () => {
 
 
 // CONSTANTS
+  const uploadNumberInfo = {
+    8: [
+      { label: 'North', value: 'N' },
+      { label: 'Northeast', value: 'NE' },
+      { label: 'East', value: 'E' },
+      { label: 'Southeast', value: 'SE' },
+      { label: 'South', value: 'S' },
+      { label: 'Southwest', value: 'SW' },
+      { label: 'West', value: 'W' },
+      { label: 'Northwest', value: 'NW' },
+    ],
+    4: [
+      { label: 'North', value: 'N' },
+      { label: 'East', value: 'E' },
+      { label: 'South', value: 'S' },
+      { label: 'West', value: 'W' },
+    ],  
+  }
   const dirs = [
     { label: 'North', value: 'N' },
     { label: 'Northeast', value: 'NE' },
@@ -135,16 +155,24 @@ const useUploadHelpers = () => {
   ];
   
   const alignmentMap = {
-    0: { name: 'North', value: 'N', bearing: 0 },
-    1: { name: 'North East', value: 'NE', bearing: 45 },
-    2: { name: 'East', value: 'E', bearing: 90 },
-    3: { name: 'South East', value: 'SE', bearing: 135 },
-    4: { name: 'South', value: 'S', bearing: 180 },
-    5: { name: 'South West', value: 'SW', bearing: 225 },
-    6: { name: 'West', value: 'W', bearing: 270 },
-    7: { name: 'North West', value: 'NW', bearing: 315 },
-  };
-
+    8: {
+      0: { name: 'North', value: 'N', bearing: 0 },
+      1: { name: 'North East', value: 'NE', bearing: 45 },
+      2: { name: 'East', value: 'E', bearing: 90 },
+      3: { name: 'South East', value: 'SE', bearing: 135 },
+      4: { name: 'South', value: 'S', bearing: 180 },
+      5: { name: 'South West', value: 'SW', bearing: 225 },
+      6: { name: 'West', value: 'W', bearing: 270 },
+      7: { name: 'North West', value: 'NW', bearing: 315 },
+    },
+    4: {
+      0: { name: 'North', value: 'N', bearing: 0 },
+      1: { name: 'East', value: 'E', bearing: 90 },
+      2: { name: 'South', value: 'S', bearing: 180 },
+      3: { name: 'West', value: 'W', bearing: 270 },
+    },
+  }
+  
 
 
 
@@ -326,13 +354,13 @@ const useUploadHelpers = () => {
 
 
   useEffect(() => {
-    const values = [creatingStation, uploadProjectID.length > 0];
+    const values = [creatingStation, (uploadProjectID.length > 0 && !showUploadOptions)];
     if (values.includes(true)) {
       setShowMainNav(false);
     } else {
       setShowMainNav(true);
     }
-  }, [creatingStation, uploadProjectID]);
+  }, [creatingStation, uploadProjectID, showUploadOptions]);
 
 
 
@@ -442,7 +470,7 @@ const useUploadHelpers = () => {
   const AsyncPhotoLengthAlert = async () =>
   new Promise((resolve) => {
     Alert.alert(
-      'Please select 8 photos',
+      `Please select ${uploadNumber} photos`,
       '',
       [
         {
@@ -520,8 +548,8 @@ const useUploadHelpers = () => {
     try {
       const longRef = file.exif.GPSLongitudeRef === 'W' ? -1 : 1;
       const latRef = file.exif.GPSLatitudeRef === 'S' ? -1 : 1;
-      imagesObject.lng += (file.exif.GPSLongitude * longRef) / 8;
-      imagesObject.lat += (file.exif.GPSLatitude * latRef) / 8;
+      imagesObject.lng += (file.exif.GPSLongitude * longRef) / uploadNumber;
+      imagesObject.lat += (file.exif.GPSLatitude * latRef) / uploadNumber;
     } catch (err) {
       console.log(err);
     }
@@ -619,8 +647,8 @@ const useUploadHelpers = () => {
   };
 
   const displayText = () => {
-    if (files.length >= 8) return "You're all set! Select Upload to finish.";
-    const info = alignmentMap[files.length];
+    if (files.length >= uploadNumber) return "You're all set! Select Upload to finish.";
+    const info = alignmentMap[uploadNumber][files.length];
     const turnDirection = Math.abs(correctOrientation(Math.round(info.bearing - getDeviceDirection(true)))) > 180 ? 'right' : 'left';
     const degrees =
       turnDirection === 'left' ?
@@ -641,7 +669,7 @@ const useUploadHelpers = () => {
       },
     });
     console.log(location.longitude, location.latitude);
-    await parseManualPic(alignmentMap[files.length].value, true, photo);
+    await parseManualPic(alignmentMap[uploadNumber][files.length].value, true, photo);
   };
 
 
@@ -731,9 +759,10 @@ const useUploadHelpers = () => {
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       quality: 1,
       exif: true,
+      quantity: uploadNumber,
       allowsMultipleSelection: true,
     });
-    if (result.assets.length !== 8) {
+    if (result.assets.length !== uploadNumber) {
       await AsyncPhotoLengthAlert();
       return
     }
@@ -869,7 +898,7 @@ const useUploadHelpers = () => {
       img.imageLink = imageLink;
       img.projectName = selectedStation.projectName;
       img.stationName = selectedStation.stationName;
-      setBufferProgress((prev) => prev + 0.125);
+      setBufferProgress((prev) => prev + (1 / uploadNumber));
     }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/upload`, {
       method: 'POST',
@@ -1107,6 +1136,7 @@ const styles = StyleSheet.create({
 });
 
     return {
+      showUploadOptions, setShowUploadOptions,
       selectedStation, setSelectedStation,
       selectedStationImages, setSelectedStationImages,
       clearing, setClearing,
@@ -1130,6 +1160,7 @@ const styles = StyleSheet.create({
       deviceOrientation, setDeviceOrientation,
       manualStationObj, setManualStationObj,
       manualImageObj, setManualImageObj,
+      uploadNumber, setUploadNumber,
 
 
 
@@ -1140,6 +1171,7 @@ const styles = StyleSheet.create({
 
 
       dirs,
+      uploadNumberInfo,
       alignmentMap,
       camera,
 

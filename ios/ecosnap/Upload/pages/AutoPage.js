@@ -27,6 +27,7 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
     } = useUniversalState();
   
     const {
+      uploadNumber,
       setClearing,
       setNewStationName,
       progress,
@@ -46,7 +47,7 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
 
     return (
         <View style={{ ...gridArea(844, 9, [180, 0, 844, 9]) }}>
-          {files.length !== 8 &&
+          {files.length !== uploadNumber &&
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
               <TouchableOpacity onPress={() => handleAutoSelect()} style={{ marginTop: getResponsiveHeight(100) }}>
                 <View
@@ -67,7 +68,7 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
                   <View style={{ paddingHorizontal: getResponsiveWidth(16) }}>
                     <Text style={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14), color: '#EDEDED', textAlign: 'center' }}>
                       Browse and select
-                      <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#93DDFF' }}> 8 </Text>
+                      <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#93DDFF' }}> {uploadNumber} </Text>
                       photos you wish to upload
                     </Text>
                   </View>
@@ -87,7 +88,7 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
               </TouchableOpacity>
             </View>
            }
-           {files.length === 8 && <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: getResponsiveHeight(20), height: deviceHeight * 0.77 }}>
+           {files.length === uploadNumber && <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: getResponsiveHeight(20), height: deviceHeight * 0.77 }}>
               <Text style={{ ...styles.uploadChoiceUnselect, marginBottom: getResponsiveHeight(12), paddingHorizontal: 0 }}>
                 {stationObjectRef.current.length > 0 && stationObjectRef.current[0].date}
               </Text>
@@ -110,7 +111,7 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
               </ScrollView>
             </View>
           }
-          {files.length === 8 && 
+          {files.length === uploadNumber && 
             <TwoButtonGradient
               height={getResponsiveHeight(108)}
               leftText={'Clear All'}

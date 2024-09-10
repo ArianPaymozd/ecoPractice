@@ -19,6 +19,7 @@ import Clearing from './popups/Clearing';
 import Changing from './popups/Changing';
 import StationList from './pages/StationList';
 import CreatingStation from './popups/CreatingStation';
+import UploadOptions from './pages/UploadOptions';
 
 const Upload = () => {
   const {
@@ -42,6 +43,7 @@ const Upload = () => {
   const helpers = useUploadHelpers();
 
   const {
+    showUploadOptions, setShowUploadOptions,
     selectedStation,
     selectedStationImages,
     clearing,
@@ -237,6 +239,7 @@ const Upload = () => {
           </View>
       }
       {!uploadProjectID.length && <StationList useUploadHelpers={helpers} />}
+      {showUploadOptions && <UploadOptions useUploadHelpers={helpers} />}
       {creatingStation && <CreatingStation useUploadHelpers={helpers} />}
     </>
   );
