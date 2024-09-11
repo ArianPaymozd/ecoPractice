@@ -34,6 +34,7 @@ const StationList = ({useUploadHelpers}) => {
     } = useUniversalState();
 
     const {
+        setSelectedStation,
         showUploadOptions, setShowUploadOptions,
         setCreatingStation,
 
@@ -61,7 +62,7 @@ const StationList = ({useUploadHelpers}) => {
             </View>
             {permissions[`${projectID}_create`] && (
                 <View style={{ marginBottom: getResponsiveHeight(28) }}>
-                <TouchableOpacity onPress={() => setCreatingStation(true)}>
+                <TouchableOpacity onPress={() =>  {setShowUploadOptions(true); setShowMainNav(false)}}>
                     <Text style={{ color: '#93DDFF', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15.5) }}>New Photo Station +</Text>
                 </TouchableOpacity>
                 </View>
@@ -76,10 +77,10 @@ const StationList = ({useUploadHelpers}) => {
                             <TouchableOpacity
                             key={idx}
                             onPress={() => {
+                                setSelectedStation(stationData.find((station) => station.stationID === station.stationID));
                                 setUploadProjectID(station.stationID);
-                                setShowUploadOptions(true);
-                                // setUploadState('auto');
-                                // setShowMainNav(false);
+                                setUploadState('auto');
+                                setShowMainNav(false);
                             }}
                             >
                             <View

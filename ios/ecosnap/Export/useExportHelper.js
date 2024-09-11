@@ -62,6 +62,7 @@ const useExportHelpers = () => {
   const [showExportPopup, setShowExportPopup] = useState(false);
   const [filterTotalState, setFilterTotalState] = useState(0);
   const [logoSize, setLogoSize] = useState({ width: 1, height: 1 });
+  const [maxNum, setMaxNum] = useState(8);
     
 
     
@@ -129,6 +130,15 @@ const useExportHelpers = () => {
 
     if (selectedDate !== null && selectedDate !== undefined && selectedDate !== '') {
       filterTotal += 1;
+    }
+
+    if (selectedStations.length) {
+      let max = 0
+      selectedStations.forEach((station) => {
+        const cur = stationData.find((s) => s.stationID === station);
+        if (cur.numDirections > max) max = cur.numDirections;
+      });
+      setMaxNum(max);
     }
 
     setFilterTotalState(filterTotal);
@@ -910,6 +920,7 @@ const styles = StyleSheet.create({
           showExportPopup, setShowExportPopup,
           filterTotalState, setFilterTotalState,
           logoSize, setLogoSize,
+          maxNum, setMaxNum,
 
 
 

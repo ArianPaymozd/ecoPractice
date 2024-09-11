@@ -26,6 +26,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
   } = useGlobalState()
 
   const {
+    selectedStation,
     startCamera,
     changing, setChanging,
     uploadNumber,
@@ -160,13 +161,13 @@ export default function GuidedCamera({ useUploadHelpers }) {
               }}
             >
               <Text style={{ color: '#F1F1F1', fontSize: getResponsiveHeight(15), fontFamily: 'Poppins-Medium', marginBottom: getResponsiveHeight(8) }}>
-                {files.length}/{uploadNumber}
+                {files.length}/{selectedStation.numDirections}
               </Text>
               <EcoCameraModeAlbum />
             </View>
             <TouchableOpacity
               onPress={() => __takePicture()}
-              disabled={!(files.length < uploadNumber && Math.abs(alignmentMap[uploadNumber][files.length].bearing - getDeviceDirection(true)) <= 5)}
+              disabled={!(files.length < selectedStation.numDirections && Math.abs(alignmentMap[selectedStation.numDirections][files.length].bearing - getDeviceDirection(true)) <= 5)}
               style={{
                 borderWidth: 4,
                 borderColor: '#F1F1F1',
@@ -177,11 +178,11 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 borderRadius: 50,
                 zIndex: 10,
                 backgroundColor:
-                  (files.length < uploadNumber && (Math.abs(alignmentMap[uploadNumber][files.length].bearing - getDeviceDirection(true)) <= 5)) ? '#F1F1F1' : 'gray',
+                  (files.length < selectedStation.numDirections && (Math.abs(alignmentMap[selectedStation.numDirections][files.length].bearing - getDeviceDirection(true)) <= 5)) ? '#F1F1F1' : 'gray',
               }}
             />
 
-            {files.length === uploadNumber &&
+            {files.length === selectedStation.numDirections &&
               <TouchableOpacity
                 style={{
                   position: 'absolute',

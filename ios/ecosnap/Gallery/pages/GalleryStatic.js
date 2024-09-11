@@ -133,7 +133,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
         >
           <TouchableOpacity
             style={{ flexDirection: 'row', alignItems: 'center', }}
-            onPress={() => setDirectionDropdown(true)}
+            onPress={() => curStation.numDirections !== 1 && setDirectionDropdown(true)}
           >
             <Text 
               style={{ 
@@ -145,9 +145,9 @@ const GalleryStatic = ({useGalleryHelpers}) => {
             >
               {dirMap.filter((i) => i.value === dir)[0].label}
             </Text>
-            <View style={{ marginLeft: getResponsiveWidth(10), marginTop: getResponsiveHeight(4) }}>
+            {curStation.numDirections !== 1 && <View style={{ marginLeft: getResponsiveWidth(10), marginTop: getResponsiveHeight(4) }}>
               <EcoSnapDropDownArrow />
-            </View>
+            </View>}
           </TouchableOpacity>
         </View>
         <View

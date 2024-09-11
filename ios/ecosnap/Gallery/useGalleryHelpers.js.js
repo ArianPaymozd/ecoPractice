@@ -156,8 +156,25 @@ const useGalleryHelpers = () => {
   useEffect(() => {
     setImg1(curImages.find((image) => image.date === date1 && image.dir === dir));
     setImg2(date2.length ? curImages.find((image) => image.date === date2 && image.dir === dir) :{});
-  }, [dir]);
+  }, [dir, JSON.stringify(curStation)]);
+  
 
+  useEffect(() => {
+    if (curStation.numDirections === 1) {
+      let cur = {
+        date: 0
+      }
+      curImages.forEach((image) => {
+        const date = parseInt(image.date.split('-').join(''));
+        if (date > cur.date) {
+          cur = image;
+        }
+      })
+      console.log("CURRENT", cur)
+      setImg1(cur);
+      return
+    }
+  }, [JSON.stringify(curStation), JSON.stringify(curImages)]);  
 
 
 

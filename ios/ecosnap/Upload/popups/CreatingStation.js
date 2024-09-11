@@ -27,6 +27,7 @@ const CreatingStation = ({useUploadHelpers}) => {
     const {
         setCreatingStation,
         newStationName, setNewStationName,
+        setShowUploadOptions,
         
 
         handleCreateStation,
@@ -44,7 +45,7 @@ const CreatingStation = ({useUploadHelpers}) => {
             <Pressable onPress={() => {Keyboard.isVisible() && Keyboard.dismiss()}}>
                 <SlideUp toggler={setCreatingStation} padding={true}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-                    <TouchableOpacity onPress={() => setCreatingStation(false)}>
+                    <TouchableOpacity onPress={() => {setShowUploadOptions(true); setCreatingStation(false)}}>
                     <EcoBackArrow />
                     </TouchableOpacity>
                     <View style={{ marginLeft: getResponsiveWidth(20) }}>

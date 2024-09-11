@@ -60,7 +60,8 @@ const UploadOptions = ({useUploadHelpers}) => {
       <TouchableOpacity
         onPress={() => {
           setUploadProjectID("")
-          setShowUploadOptions(false)
+          setShowUploadOptions(false); 
+          setShowMainNav(true)
         }}
         style={{ 
           marginTop: getResponsiveHeight(75),
@@ -70,45 +71,54 @@ const UploadOptions = ({useUploadHelpers}) => {
       </TouchableOpacity>
       <Text
         style={{
-          fontSize: getResponsiveHeight(27),
+          fontSize: getResponsiveHeight(24),
           color: "#F1F1F1",
           fontFamily: "Poppins-SemiBold",
-          marginTop: getResponsiveHeight(36),
+          marginTop: getResponsiveHeight(24),
         }}
       >
-        How many photos are you taking today?
+        What type of pictures are you taking today?
       </Text>
       <Text
         style={{
-          fontSize: getResponsiveHeight(15),
+          fontSize: getResponsiveHeight(16),
           color: "#F1F1F1",
           fontFamily: "Poppins-Italic",
-          marginTop: getResponsiveHeight(28),
+          marginTop: getResponsiveHeight(24),
         }}
       >
         Select an option:
       </Text>
+      <Text
+        style={{
+          fontSize: getResponsiveHeight(13),
+          color: "#F1F1F1",
+          fontFamily: "Poppins-Italic",
+          marginTop: getResponsiveHeight(12),
+        }}
+      >
+        * Please note that the option you choose cannot be changed for future uploads to the same file.
+      </Text>
       <TouchableOpacity
         onPress={() => {
           setUploadNumber(8);
-          setShowUploadOptions(false);
-          setUploadState('auto');
-          setShowMainNav(false);
+          setCreatingStation(true)
+          setShowUploadOptions(false);          
         }}
         style={{
           width: getResponsiveWidth(358),
-          height: getResponsiveHeight(107),
-          marginTop: getResponsiveHeight(52),
+          height: getResponsiveHeight(92),
+          marginTop: getResponsiveHeight(32),
           borderWidth: 2,
           borderColor: "#98C93C",
           borderRadius: 9,
           paddingHorizontal: getResponsiveWidth(24),
-          paddingVertical: getResponsiveHeight(20),
+          paddingVertical: getResponsiveHeight(16),
         }}
       >
         <Text
           style={{
-            fontSize: getResponsiveHeight(18),
+            fontSize: getResponsiveHeight(16),
             color: "#F1F1F1",
             fontFamily: "Poppins-SemiBold",
           }}
@@ -120,7 +130,7 @@ const UploadOptions = ({useUploadHelpers}) => {
             fontSize: getResponsiveHeight(13),
             color: "#F1F1F1",
             fontFamily: "Poppins-Italic",
-            marginTop: getResponsiveHeight(20),
+            marginTop: getResponsiveHeight(16),
           }}
         >
           Covers directions <Text style={{fontFamily: "Poppins-SemiBold"}}>N, E, S, W, NE, SE, SW, NW</Text>
@@ -129,16 +139,15 @@ const UploadOptions = ({useUploadHelpers}) => {
       <TouchableOpacity
         onPress={() => {
           setUploadNumber(4);
+          setCreatingStation(true)
           setShowUploadOptions(false);
-          setUploadState('auto');
-          setShowMainNav(false);
         }}
         style={{
           width: getResponsiveWidth(358),
-          height: getResponsiveHeight(107),
-          marginTop: getResponsiveHeight(28),
+          height: getResponsiveHeight(92),
+          marginTop: getResponsiveHeight(20),
           paddingHorizontal: getResponsiveWidth(24),
-          paddingVertical: getResponsiveHeight(20),
+          paddingVertical: getResponsiveHeight(16),
           borderWidth: 2,
           borderColor: "#91C5B7",
           borderRadius: 9,
@@ -146,7 +155,7 @@ const UploadOptions = ({useUploadHelpers}) => {
       >
         <Text
           style={{
-            fontSize: getResponsiveHeight(18),
+            fontSize: getResponsiveHeight(16),
             color: "#F1F1F1",
             fontFamily: "Poppins-SemiBold",
           }}
@@ -158,7 +167,7 @@ const UploadOptions = ({useUploadHelpers}) => {
             fontSize: getResponsiveHeight(13),
             color: "#F1F1F1",
             fontFamily: "Poppins-Italic",
-            marginTop: getResponsiveHeight(20),
+            marginTop: getResponsiveHeight(16),
           }}
         >
           Covers directions <Text style={{fontFamily: "Poppins-SemiBold"}}>N, E, S, W</Text>
@@ -167,16 +176,15 @@ const UploadOptions = ({useUploadHelpers}) => {
       <TouchableOpacity
         onPress={() => {
           setUploadNumber(1);
+          setCreatingStation(true)
           setShowUploadOptions(false);
-          setUploadState('auto');
-          setShowMainNav(false);
         }}
         style={{
           width: getResponsiveWidth(358),
-          height: getResponsiveHeight(127),
-          marginTop: getResponsiveHeight(28),
+          height: getResponsiveHeight(92),
+          marginTop: getResponsiveHeight(20),
           paddingHorizontal: getResponsiveWidth(24),
-          paddingVertical: getResponsiveHeight(20),
+          paddingVertical: getResponsiveHeight(16),
           borderWidth: 2,
           borderColor: "#93DDFF",
           borderRadius: 9,
@@ -184,22 +192,68 @@ const UploadOptions = ({useUploadHelpers}) => {
       >
         <Text
           style={{
-            fontSize: getResponsiveHeight(18),
+            fontSize: getResponsiveHeight(16),
             color: "#F1F1F1",
             fontFamily: "Poppins-SemiBold",
           }}
         >
-          1 Photo
+          Single Photo
         </Text>
         <Text
           style={{
             fontSize: getResponsiveHeight(13),
             color: "#F1F1F1",
             fontFamily: "Poppins-Italic",
-            marginTop: getResponsiveHeight(20),
+            marginTop: getResponsiveHeight(16),
           }}
         >
-          Covers one chosen direction. Direction cannot be changed for future iterations.
+          Covers any bearing angle 
+        </Text>
+      </TouchableOpacity>
+      <View 
+        style={{
+          marginTop: getResponsiveHeight(24),
+          width: getResponsiveWidth(358),
+          height: 1,
+          backgroundColor: "#CCCCCC",
+          opacity: 0.6,
+        }}
+      />
+      <TouchableOpacity
+        onPress={() => {
+          setUploadNumber(1);
+          setCreatingStation(true)
+          setShowUploadOptions(false);
+        }}
+        style={{
+          width: getResponsiveWidth(358),
+          height: getResponsiveHeight(112),
+          marginTop: getResponsiveHeight(24),
+          paddingHorizontal: getResponsiveWidth(24),
+          paddingVertical: getResponsiveHeight(16),
+          borderWidth: 2,
+          borderColor: "#8BC7FF",
+          borderRadius: 9,
+        }}
+      >
+        <Text
+          style={{
+            fontSize: getResponsiveHeight(16),
+            color: "#F1F1F1",
+            fontFamily: "Poppins-SemiBold",
+          }}
+        >
+        One-off
+        </Text>
+        <Text
+          style={{
+            fontSize: getResponsiveHeight(13),
+            color: "#F1F1F1",
+            fontFamily: "Poppins-Italic",
+            marginTop: getResponsiveHeight(16),
+          }}
+        >
+          A one-time upload of a photo. No future uploads available for this option.
         </Text>
       </TouchableOpacity>
     </View>

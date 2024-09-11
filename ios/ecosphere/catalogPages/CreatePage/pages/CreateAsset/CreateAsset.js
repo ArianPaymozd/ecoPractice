@@ -33,7 +33,7 @@ const CreateAsset = ({useCreatePageHelpers}) => {
       {showAppPage &&
         <AppPage useCreatePageHelpers={useCreatePageHelpers} />
       }
-      {showAddAssetState.length > 0 &&
+      {showAddAssetState.length > 0 && 
         <>
           <AddProjAssets useCreatePageHelpers={useCreatePageHelpers} />
         </>

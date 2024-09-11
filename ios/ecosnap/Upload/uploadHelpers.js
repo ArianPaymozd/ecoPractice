@@ -354,7 +354,7 @@ const useUploadHelpers = () => {
 
 
   useEffect(() => {
-    const values = [creatingStation, (uploadProjectID.length > 0 && !showUploadOptions)];
+    const values = [creatingStation, (uploadProjectID.length > 0), showUploadOptions];
     if (values.includes(true)) {
       setShowMainNav(false);
     } else {
@@ -470,7 +470,7 @@ const useUploadHelpers = () => {
   const AsyncPhotoLengthAlert = async () =>
   new Promise((resolve) => {
     Alert.alert(
-      `Please select ${uploadNumber} photos`,
+      `Please select ${selectedStation.numDirections} photos`,
       '',
       [
         {
@@ -548,8 +548,8 @@ const useUploadHelpers = () => {
     try {
       const longRef = file.exif.GPSLongitudeRef === 'W' ? -1 : 1;
       const latRef = file.exif.GPSLatitudeRef === 'S' ? -1 : 1;
-      imagesObject.lng += (file.exif.GPSLongitude * longRef) / uploadNumber;
-      imagesObject.lat += (file.exif.GPSLatitude * latRef) / uploadNumber;
+      imagesObject.lng += (file.exif.GPSLongitude * longRef) / selectedStation.numDirections;
+      imagesObject.lat += (file.exif.GPSLatitude * latRef) / selectedStation.numDirections;
     } catch (err) {
       console.log(err);
     }
@@ -647,8 +647,8 @@ const useUploadHelpers = () => {
   };
 
   const displayText = () => {
-    if (files.length >= uploadNumber) return "You're all set! Select Upload to finish.";
-    const info = alignmentMap[uploadNumber][files.length];
+    if (files.length >= selectedStation.numDirections) return "You're all set! Select Upload to finish.";
+    const info = alignmentMap[selectedStation.numDirections][files.length];
     const turnDirection = Math.abs(correctOrientation(Math.round(info.bearing - getDeviceDirection(true)))) > 180 ? 'right' : 'left';
     const degrees =
       turnDirection === 'left' ?
@@ -669,7 +669,7 @@ const useUploadHelpers = () => {
       },
     });
     console.log(location.longitude, location.latitude);
-    await parseManualPic(alignmentMap[uploadNumber][files.length].value, true, photo);
+    await parseManualPic(alignmentMap[selectedStation.numDirections][files.length].value, true, photo);
   };
 
 
@@ -759,10 +759,10 @@ const useUploadHelpers = () => {
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       quality: 1,
       exif: true,
-      quantity: uploadNumber,
+      quantity: selectedStation.numDirections,
       allowsMultipleSelection: true,
     });
-    if (result.assets.length !== uploadNumber) {
+    if (result.assets.length !== selectedStation.numDirections) {
       await AsyncPhotoLengthAlert();
       return
     }
@@ -898,7 +898,7 @@ const useUploadHelpers = () => {
       img.imageLink = imageLink;
       img.projectName = selectedStation.projectName;
       img.stationName = selectedStation.stationName;
-      setBufferProgress((prev) => prev + (1 / uploadNumber));
+      setBufferProgress((prev) => prev + (1 / selectedStation.numDirections));
     }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/upload`, {
       method: 'POST',
@@ -944,6 +944,8 @@ const useUploadHelpers = () => {
         stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
         projectName: projectName,
         name: `${firstName} ${lastName}`,
+        projectID: projectID,
+        numDirections: uploadNumber,
       };
       const action = {
         action: 'create-station',
@@ -961,7 +963,6 @@ const useUploadHelpers = () => {
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
       await getStations();
     } else {
-      const id = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
       const stationIDData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/create`, {
         method: 'POST',
         headers: {
@@ -973,6 +974,7 @@ const useUploadHelpers = () => {
           projectName: projectName,
           creator: `${firstName} ${lastName}`,
           projectID: projectID,
+          numDirections: uploadNumber,
         }),
       });
       if (stationIDData.ok) {

@@ -99,6 +99,7 @@ const useCreatePageHelpers = () => {
   const [searching, setSearching] = useState(false);
   const [name, setName] = useState('');
   const [avoidanceOffset, setAvoidanceOffset] = useState(-1000);
+  const [ecosnapPhotoNum, setEcosnapPhotoNum] = useState(null);
       
   
       
@@ -303,8 +304,7 @@ const useCreatePageHelpers = () => {
     setRenderedProjects(result);
   };
         
-      
-      
+
       
       
   // HANDLERS
@@ -470,6 +470,7 @@ const useCreatePageHelpers = () => {
               projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
               name: `${firstName} ${lastName}`,
               projectID: selectedProjectID,
+              numDirections: ecosnapPhotoNum,
             };
             const action = {
               action: 'create-station',
@@ -494,7 +495,8 @@ const useCreatePageHelpers = () => {
               getProjectStations,
               setSelectedApp,
               projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
-              `${firstName} ${lastName}`
+              `${firstName} ${lastName}`,
+              ecosnapPhotoNum
             );
             await updateStations(selectedProjectID)
             setPopupMsgState({ message: `${name} has been created.`, success: true });
@@ -828,6 +830,7 @@ const useCreatePageHelpers = () => {
       searching, setSearching,
       name, setName,
       avoidanceOffset, setAvoidanceOffset,
+      ecosnapPhotoNum, setEcosnapPhotoNum,
 
 
 
