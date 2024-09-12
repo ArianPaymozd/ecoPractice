@@ -85,6 +85,8 @@ const useUploadHelpers = () => {
   const [manualStationObj, setManualStationObj] = useState([]);
   const [permissionResponse, requestPermission] = MediaLibrary.usePermissions();
   const [uploadNumber, setUploadNumber] = useState(8);
+  const [singlePhotoDir, setSinglePhotoDir] = useState("N");
+  const [showDirPicker, setShowDirPicker] = useState(false);
   const [location, setLocation] = useState({
     longitude: 0,
     latitude: 0,
@@ -221,9 +223,8 @@ const useUploadHelpers = () => {
       if (Math.abs(initialSlideTouch - slideTouch) > 0) {
         sliderX.value = slideTouch - sliderWidth.value / 2;
       }
-    } else {
-    }
-  }, [slideTouch]);
+    } 
+  }, [slideTouch, uploadState]);
 
   useEffect(() => {
     if (uploadProjectID === '') {
@@ -541,6 +542,7 @@ const useUploadHelpers = () => {
       }));
 
       stationObject.push(tempObject);
+      return tempObject
     } catch (error) {}
   };
 
@@ -555,7 +557,7 @@ const useUploadHelpers = () => {
     }
   };
 
-  const parseManualPic = async (direction, assisted = false, photo = null) => {
+  const parseManualPic = async (direction, assisted = false, photo = null, passedDate = manualDate, add = true) => {
     let file;
     if (!assisted) {
       let result = await ImagePicker.launchImageLibraryAsync({
@@ -570,14 +572,24 @@ const useUploadHelpers = () => {
       file = photo;
     }
     const coordinates = file.exif;
-    const longRef = coordinates.GPSLongitudeRef === 'W' ? -1 : 1;
-    const latRef = coordinates.GPSLatitudeRef === 'S' ? -1 : 1;
-    const imgLat = coordinates.GPSLatitude * latRef
-    const imgLng = coordinates.GPSLongitude * longRef
+    let longRef = 1;
+    let latRef = 1;
+    let imgLat = 0
+    let imgLng = 0
+    if (coordinates && coordinates !== undefined) {
+      longRef = coordinates.GPSLongitudeRef === 'W' ? -1 : 1;
+      latRef = coordinates.GPSLatitudeRef === 'S' ? -1 : 1;
+      imgLat = coordinates.GPSLatitude * latRef
+      imgLng = coordinates.GPSLongitude * longRef
+
+    }
     const newFiles = files.filter((file) => file.dir !== direction);
-    setFiles([...newFiles, { dir: direction, file: file }]);
-    const imageObject = manualImageObj;
-    const stationObject = manualStationObj;
+    setFiles(add ? [...newFiles, { dir: direction, file: file }] : [{ dir: direction, file: file }]);
+    const imageObject = add ? manualImageObj : {
+      lat: 0,
+      lng: 0
+    };
+    const stationObject = add ? manualStationObj : [];
     try {
       await parseImage(file, imageObject);
     } catch (error) {
@@ -585,21 +597,35 @@ const useUploadHelpers = () => {
       return;
     }
 
-    setProgress((prev) => ({
-      ...prev,
-      [direction]: {
-        ...prev[direction],
-        image: file.uri,
-      },
-    }));
+    if (add) {
+      setProgress((prev) => ({
+        ...prev,
+        [direction]: {
+          ...prev[direction],
+          image: file.uri,
+        },
+      }));
+    } else {
+      const progress = {
+        N: { progress: 0, image: '' },
+        NE: { progress: 0, image: '' },
+        E: { progress: 0, image: '' },
+        SE: { progress: 0, image: '' },
+        S: { progress: 0, image: '' },
+        SW: { progress: 0, image: '' },
+        W: { progress: 0, image: '' },
+        NW: { progress: 0, image: ''}
+      }
+      progress[direction].image = file.uri;
+    }
 
     const dateA = new Date();
     const year = dateA.getFullYear();
     const month = dateA.getMonth();
     const day = dateA.getDate();
     const date =
-      uploadState !== 'camera' ?
-        JSON.stringify(manualDate).substring(1, 11)
+      uploadState !== 'camera' && passedDate.length > 0 ?
+        JSON.stringify(passedDate).substring(1, 11)
       : `${year}-${month + 1 < 10 ? 0 : ''}${month + 1}-${day < 10 ? 0 : ''}${day}`;
 
     const tempObject = {
@@ -612,9 +638,11 @@ const useUploadHelpers = () => {
       imageLink: file,
       archived: false,
       caption: '',
-      imgLat: imgLat,
-      imgLng: imgLng,
     };
+    if (imgLat !== 0 && imgLng !== 0) {
+      tempObject.imgLat = imgLat;
+      tempObject.imgLng = imgLng;
+    }
 
     stationObject.push(tempObject);
     setManualImageObj(imageObject);
@@ -648,7 +676,11 @@ const useUploadHelpers = () => {
 
   const displayText = () => {
     if (files.length >= selectedStation.numDirections) return "You're all set! Select Upload to finish.";
-    const info = alignmentMap[selectedStation.numDirections][files.length];
+    let alignmentIndex = 0
+    if (selectedStation.numDirections === 1) {
+      alignmentIndex = Object.keys(alignmentMap[8]).find(i => alignmentMap[8][i].value === selectedStationImages[0].dir)
+    }
+    const info = selectedStation.numDirections > 1 ? alignmentMap[selectedStation.numDirections][files.length] : alignmentMap[8][alignmentIndex];
     const turnDirection = Math.abs(correctOrientation(Math.round(info.bearing - getDeviceDirection(true)))) > 180 ? 'right' : 'left';
     const degrees =
       turnDirection === 'left' ?
@@ -658,6 +690,17 @@ const useUploadHelpers = () => {
     return `Please turn ${degrees} degrees ${turnDirection} to face ${info.name}`;
   };
 
+  const getAlignment = () => {
+    if (selectedStation.numDirections === 1) {
+      let alignmentIndex = 0
+      if (selectedStation.numDirections === 1) {
+        alignmentIndex = Object.keys(alignmentMap[8]).find(i => alignmentMap[8][i].value === selectedStationImages[0].dir)
+      }
+      return alignmentMap[8][alignmentIndex]
+    } else {
+      return alignmentMap[selectedStation.numDirections][files.length]
+    }
+  }
 
   const __takePicture = async () => {
     const photo = await camera.current.takePictureAsync({
@@ -669,6 +712,15 @@ const useUploadHelpers = () => {
       },
     });
     console.log(location.longitude, location.latitude);
+    if (selectedStation.numDirections === 1) {
+      if (selectedStationImages.length) {
+        await parseManualPic(getAlignment().value, true, photo);
+      } else {
+        await parseManualPic(getPhoneDirection(getDeviceDirection(true)), true, photo);
+      }
+      return
+    }
+    
     await parseManualPic(alignmentMap[selectedStation.numDirections][files.length].value, true, photo);
   };
 
@@ -801,19 +853,43 @@ const useUploadHelpers = () => {
         asset.exif.GPSLatitude = Math.abs(imgInfo.location.latitude);
       }
     }
+
+
+
+    if (selectedStation.numDirections === 1) {
+      const dir = selectedStationImages.length ? selectedStationImages[0].dir : 'N';
+      const needed = [result.assets[0].exif.DateTimeOriginal, result.assets[0].exif.GPSImgDirection, result.assets[0].exif.GPSLatitude, result.assets[0].exif.GPSLongitude, result.assets[0].exif.GPSLatitudeRef, result.assets[0].exif.GPSLongitudeRef];
+      if (needed.includes(undefined) || needed.includes(null)) {
+        let date = ""
+        if (result.assets[0].exif.DateTimeOriginal && result.assets[0].exif.DateTimeOriginal !== undefined) {
+          const dateA = result.assets[0].exif.DateTimeOriginal;
+          const year = dateA.substring(0, 4);
+          const month = dateA.substring(5, 7);
+          const day = dateA.substring(8, 10);
+          date = `${year}-${month}-${day}`;
+          setManualDate(`${year}-${month}-${day}`);
+        }
+        setSinglePhotoDir(dir);
+        await parseManualPic(dir, true, result.assets[0], date);
+        setUploadState('manual');
+        return
+      }
+    };
     let isDrone = false;
     if (result.canceled) return;
     if (!result.assets[0].exif || !result.assets[0].exif.GPSImgDirection) {
       const answer = await AsyncAlert();
       isDrone = answer;
       if (!isDrone) return;
+      
     }
     setFiles(result.assets);
     for (const file of result.assets) {
       await parseImage(file, imageObjectRef.current);
     }
     for (const file of result.assets) {
-      await findDirection(file, stationObjectRef.current, imageObjectRef.current, isDrone);
+      const data = await findDirection(file, stationObjectRef.current, imageObjectRef.current, isDrone);
+
     }
   };
 
@@ -986,6 +1062,78 @@ const useUploadHelpers = () => {
     setCreatingStation(false);
     setNewStationName('');
   };
+
+  const handleChangeSinglePhotoDir = async (direction) => {
+    const file = files[0];
+    setSinglePhotoDir(direction);
+    setManualStationObj([]);
+    setManualImageObj({
+      lat: 0,
+      lng: 0
+    });
+    await parseManualPic(direction, true, file, manualDate, false);
+  }
+
+
+  const handleCreateOneOffStation = async () => {
+    try {
+      if (!isConnected) {
+        setPopupMsgState({ message: 'Changes saved locally', success: true });
+        setClearPopupState(true);
+        const newStation = {
+          stationName: "",
+          stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+          projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
+          name: `${firstName} ${lastName}`,
+          projectID: projectID,
+          numDirections: 1,
+          oneOff: true,
+        };
+        const action = {
+          action: 'create-station',
+          uploadProjectID: selectedProjectID,
+          station: newStation,
+        };
+        const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+        actionArray.push(action);
+        const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+        curData.assets[selectedProjectID] = {
+          stations: [...curData.assets[selectedProjectID].stations, newStation],
+          images: [...curData.assets[selectedProjectID].images],
+        };
+        await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+        await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+        await getProjectStations(selectedProjectID);
+      } else {
+        const id = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
+        await fetch(`${Config.ECOSNAP_SERVER}/api/station/create`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            projectName: projects.filter((project) => project.projectID === projectID)[0].projectName,
+            creator: `${firstName} ${lastName}`,
+            projectID: projectID,
+            stationID: id,
+            numDirections: 1,
+            oneOff: true,
+          }),
+        });
+        const stations = await getStations();
+        setSelectedStation(stations.find((station) => station.stationID === id));
+        setSelectedStationImages([]);
+        setUploadState('auto');
+        setUploadProjectID(id);
+        setShowUploadOptions(false);
+      }
+    } catch (error) {
+      console.log(error);
+      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      setClearPopupState(true);
+    }
+  }
 
 
 
@@ -1163,6 +1311,8 @@ const styles = StyleSheet.create({
       manualStationObj, setManualStationObj,
       manualImageObj, setManualImageObj,
       uploadNumber, setUploadNumber,
+      singlePhotoDir, setSinglePhotoDir,
+      showDirPicker, setShowDirPicker,
 
 
 
@@ -1201,6 +1351,8 @@ const styles = StyleSheet.create({
       correctOrientation,
       displayText,
       __takePicture,
+      handleChangeSinglePhotoDir,
+      handleCreateOneOffStation,
 
 
       styles

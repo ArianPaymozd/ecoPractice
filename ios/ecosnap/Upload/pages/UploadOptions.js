@@ -42,6 +42,10 @@ const UploadOptions = ({useUploadHelpers}) => {
     setCreatingStation,
 
 
+
+    handleCreateOneOffStation,
+
+
     styles
   } = useUploadHelpers
 
@@ -221,9 +225,7 @@ const UploadOptions = ({useUploadHelpers}) => {
       />
       <TouchableOpacity
         onPress={() => {
-          setUploadNumber(1);
-          setCreatingStation(true)
-          setShowUploadOptions(false);
+          handleCreateOneOffStation()
         }}
         style={{
           width: getResponsiveWidth(358),

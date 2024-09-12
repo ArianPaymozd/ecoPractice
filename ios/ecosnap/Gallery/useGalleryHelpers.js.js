@@ -242,9 +242,9 @@ const useGalleryHelpers = () => {
 // HANDLERS
 
   const handleSetDate1 = (date) => {
-    const img = curImages.find((image) => image.date === date && image.dir === dir);
-    setImg1(img);
+    const img = curStation.numDirections > 1 ? curImages.find((image) => image.date === date && image.dir === dir) : curImages.find((image) => image.date === date);
     if (img) {
+      setImg1(img);
       setNewImage1({ uri: img.imageLink });
 
       if (img.caption) {

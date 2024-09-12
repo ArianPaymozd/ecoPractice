@@ -71,8 +71,9 @@ const StationList = ({useUploadHelpers}) => {
                 <ScrollView>
                     <Pressable>
                     {stationData
-                        .filter((i) => !i.archived || i.archived === undefined)
+                        .filter((i) => (!i.archived || i.archived === undefined) && i.oneOff !== true)
                         .map((station, idx) => {
+                            console.log(station.oneOff)
                         return (
                             <TouchableOpacity
                             key={idx}

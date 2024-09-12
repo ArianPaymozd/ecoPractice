@@ -18,6 +18,7 @@ import { useUniversalState } from '../../../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 import useInfoHelpers from '../../../useFetchHelpers';
+import Config from '../../../Config';
 
 
 const useCreatePageHelpers = () => {
@@ -62,6 +63,8 @@ const useCreatePageHelpers = () => {
     permissions,
     updateStations,
     setPermissions,
+    setStationID,
+    setAppState,
   } = useUniversalState();
       
 
@@ -523,6 +526,65 @@ const useCreatePageHelpers = () => {
     closePage();
   };
 
+  const handleCreateOneOffStation = async () => {
+    try {
+      if (!isConnected) {
+        setPopupMsgState({ message: 'Changes saved locally', success: true });
+        setClearPopupState(true);
+        const newStation = {
+          stationName: "",
+          stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+          projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
+          name: `${firstName} ${lastName}`,
+          projectID: selectedProjectID,
+          numDirections: 1,
+          oneOff: true,
+        };
+        const action = {
+          action: 'create-station',
+          uploadProjectID: selectedProjectID,
+          station: newStation,
+        };
+        const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+        actionArray.push(action);
+        const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+        curData.assets[selectedProjectID] = {
+          stations: [...curData.assets[selectedProjectID].stations, newStation],
+          images: [...curData.assets[selectedProjectID].images],
+        };
+        await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+        await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+        await getProjectStations(selectedProjectID);
+      } else {
+        const id = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
+        await fetch(`${Config.ECOSNAP_SERVER}/api/station/create`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
+            creator: `${firstName} ${lastName}`,
+            projectID: projectID,
+            stationID: id,
+            numDirections: 1,
+            oneOff: true,
+          }),
+        });
+        await updateStations(selectedProjectID)
+        setProjectID(selectedProjectID)
+        setStationID(id);
+        closePage()
+        setAppState(1)
+      }
+    } catch (error) {
+      console.log(error);
+      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      setClearPopupState(true);
+    }
+  }
+
   const handleSort = async (sort) => {
     try {
       const newList = filtered.filter(
@@ -857,6 +919,7 @@ const useCreatePageHelpers = () => {
       handleCreateFolder,
       handleSort,
       handleCreateAsset,
+      handleCreateOneOffStation,
 
 
 

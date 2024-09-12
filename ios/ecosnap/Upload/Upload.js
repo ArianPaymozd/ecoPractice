@@ -20,6 +20,7 @@ import Changing from './popups/Changing';
 import StationList from './pages/StationList';
 import CreatingStation from './popups/CreatingStation';
 import UploadOptions from './pages/UploadOptions';
+import SinglePhotoManual from './pages/SinglePhotoManual';
 
 const Upload = () => {
   const {
@@ -83,7 +84,7 @@ const Upload = () => {
       case 'auto':
         return <AutoPage useUploadHelpers={helpers} />;
       case 'manual':
-        return <ManualPage useUploadHelpers={helpers} />;
+        return selectedStation.numDirections > 1 ? <ManualPage useUploadHelpers={helpers} /> : <SinglePhotoManual useUploadHelpers={helpers} />;
     }
   };
 
@@ -212,7 +213,7 @@ const Upload = () => {
                       Auto
                     </Text>
                   </TouchableOpacity>
-                  <TouchableOpacity
+                  {selectedStation.numDirections !== 1 || uploadState === "manual" && <TouchableOpacity
                     onLayout={(e) => {
                       findSliderOptionLayout(e.nativeEvent.layout, 'manual');
                     }}
@@ -228,7 +229,7 @@ const Upload = () => {
                     <Text style={uploadState === 'manual' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
                       Manual
                     </Text>
-                  </TouchableOpacity>
+                  </TouchableOpacity>}
                 </View>
               </View>
             }

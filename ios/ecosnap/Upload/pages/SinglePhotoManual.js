@@ -22,6 +22,7 @@ import EcoManualDateEdit from '../../assets/icons/EcoManualDateEdit.svg';
 import EcoCirclePlus from '../../assets/icons/EcoCirclePlus.svg';
 import CalendarPicker from 'react-native-calendar-picker';
 import TwoButtonGradient from '../components/TwoButtonGradient';
+import Picker from '../../../universalComponents/Picker';
 
 
 const SinglePhotoManual = ({useUploadHelpers}) => {
@@ -46,6 +47,8 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
       files,
       manualStationObj,
       manualImageObj,
+      singlePhotoDir, setSinglePhotoDir,
+      showDirPicker, setShowDirPicker,
 
 
       dirs,
@@ -54,12 +57,20 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
       handleImgUpload,
       setDate,
       confirmManualDate,
+      handleChangeSinglePhotoDir,
 
 
       styles
   } = useUploadHelpers;
 
+  const returnDir = () => {
+    const dir = Object.keys(progress).find(i => progress[i].image.length > 0)
+    if (dir === undefined) return {value: "", label: ""}
+    return dirs.find(i => i.value === dir)
+  }
+
   return (
+    <>
       <View style={showDatePicker ? { ...gridArea(844, 9, [0, 0, 844, 9]) } : { ...gridArea(844, 9, [170, 0, 844, 9]) }}>
           <View
           style={{
@@ -67,64 +78,71 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
               height: deviceHeight * 0.74,
           }}
           >
-          <TouchableOpacity
-              style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(20), alignSelf: 'flex-start' }}
-              onPress={() => setShowDatePicker(true)}
+          <View
+            style={{
+                width: "100%",
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+            }}
           >
-              {manualDate.length ?
-              <Text style={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}>{manualDate}</Text>
-              : <Text style={{ ...styles.emptyDateText }}>Select a Date</Text>}
-              <View style={{ marginLeft: getResponsiveWidth(10) }}>
-              <EcoManualDateEdit />
-              </View>
-          </TouchableOpacity>
-          <ScrollView>
-              <Pressable>
-              {dirs.map(({ label, value }, idx) => {
-                  return (
-                  <View style={{marginBottom: getResponsiveHeight(4)}} key={idx}>
-                      {progress[value].image.length > 0 &&
-                          <View>
-                              <Image
-                              source={{ uri: progress[value].image }}
-                              style={{ width: getResponsiveWidth(358), height: getResponsiveHeight(159), borderRadius: 7 }}
-                              />
-                              <View
-                              style={{
-                                  flexDirection: 'row',
-                                  justifyContent: 'space-between',
-                                  alignItems: 'center',
-                                  marginBottom: getResponsiveHeight(40),
-                                  marginTop: getResponsiveHeight(8),
-                              }}
-                              >
-                              <Text style={{ ...styles.directionText }}>{label}</Text>
-                              <TouchableOpacity onPress={() => parseManualPic(value)}>
-                                  <Text style={{ color: '#98c93c', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(14) }}>
-                                  Replace
-                                  </Text>
-                              </TouchableOpacity>
-                              </View>
-                          </View>
-                      }
-                      {progress[value].image.length === 0 &&
-                          <TouchableOpacity onPress={() => parseManualPic(value)}>
-                              <View style={{ ...styles.manualPhotoSelect, marginBottom: getResponsiveHeight(16) }}>
-                              <Text style={{ color: '#F1F1F1', fontSize:getResponsiveHeight(14.5), fontFamily: 'Poppins-Regular' }}>{label}</Text>
-                              <View>
-                                  <EcoCirclePlus />
-                              </View>
-                              </View>
-                          </TouchableOpacity>
-                      }
-                  </View>
-                  );
-              })}
-              {files.length > 0 &&
-                  <View style={{ height: getResponsiveHeight(108) }}></View>
-              }
-              </Pressable>
-          </ScrollView>
+            <TouchableOpacity
+                style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(20), alignSelf: 'flex-start' }}
+                onPress={() => setShowDatePicker(true)}
+            >
+                {manualDate.length ?
+                <Text style={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}>{manualDate}</Text>
+                : <Text style={{ ...styles.emptyDateText }}>Select a Date</Text>}
+                <View style={{ marginLeft: getResponsiveWidth(10) }}>
+                <EcoManualDateEdit />
+                </View>
+            </TouchableOpacity>
+            <TouchableOpacity
+                style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(20), alignSelf: 'flex-start' }}
+                onPress={() => setShowDirPicker(true)}
+            >
+                <Text style={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}>{dirs.find(i => i.value === singlePhotoDir).label}</Text>
+                <View style={{ marginLeft: getResponsiveWidth(10) }}>
+                <EcoManualDateEdit />
+                </View>
+            </TouchableOpacity>
+          </View>
+            <View style={{marginBottom: getResponsiveHeight(4)}}>
+                {Object.keys(progress).some(i => progress[i].image.length > 0) &&
+                    <View>
+                        <Image
+                        source={{ uri: progress[returnDir().value].image }}
+                        style={{ width: getResponsiveWidth(358), height: getResponsiveHeight(159), borderRadius: 7 }}
+                        />
+                        <View
+                        style={{
+                            flexDirection: 'row',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            marginBottom: getResponsiveHeight(40),
+                            marginTop: getResponsiveHeight(8),
+                        }}
+                        >
+                        <Text style={{ ...styles.directionText }}>{returnDir().label}</Text>
+                        <TouchableOpacity onPress={() => parseManualPic(returnDir().value)}>
+                            <Text style={{ color: '#98c93c', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(14) }}>
+                            Replace
+                            </Text>
+                        </TouchableOpacity>
+                        </View>
+                    </View>
+                }
+                {!Object.keys(progress).some(i => progress[i].image.length > 0) &&
+                    <TouchableOpacity onPress={() => parseManualPic(returnDir().value)}>
+                        <View style={{ ...styles.manualPhotoSelect, marginBottom: getResponsiveHeight(16) }}>
+                        <Text style={{ color: '#F1F1F1', fontSize:getResponsiveHeight(14.5), fontFamily: 'Poppins-Regular' }}>{returnDir().label}</Text>
+                        <View>
+                            <EcoCirclePlus />
+                        </View>
+                        </View>
+                    </TouchableOpacity>
+                }
+            </View>
           </View>
           {files.length > 0 && !showDatePicker &&
               <TwoButtonGradient
@@ -207,6 +225,17 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
               </Animated.View>
           }
       </View>
+        {
+        showDirPicker && 
+        <Picker
+            selected={singlePhotoDir}
+            set={handleChangeSinglePhotoDir}
+            items={dirs}
+            toggler={setShowDirPicker}
+            name='Choose a Direction'
+        />
+        }
+    </>
   )
 }
 

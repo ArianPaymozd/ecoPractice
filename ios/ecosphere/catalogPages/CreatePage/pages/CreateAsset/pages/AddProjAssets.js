@@ -38,6 +38,7 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
 
 
     handleCreateAsset,
+    handleCreateOneOffStation,
 
 
 
@@ -215,7 +216,7 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
           />
           <TouchableOpacity
             onPress={() => {
-              setEcosnapPhotoNum(1);
+              handleCreateOneOffStation(1);
             }}
             style={{
               width: getResponsiveWidth(358),
