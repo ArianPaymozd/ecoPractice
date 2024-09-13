@@ -235,7 +235,7 @@ const MapUI = ({useMapHelpers}) => {
             <Text style={{ ...styles.headerText }}>Map</Text>
           </View>
         }
-        <TouchableOpacity
+        {!selectedStation && <TouchableOpacity
           style={{
             position: 'absolute',
             top: getResponsiveHeight(78),
@@ -244,7 +244,7 @@ const MapUI = ({useMapHelpers}) => {
           onPress={() => setShowInfo(true)}
         >
           <EcoInfo width={getResponsiveWidth(22)} height={getResponsiveHeight(22)}/>
-        </TouchableOpacity>
+        </TouchableOpacity>}
 
         {selectedStation && 
           <View

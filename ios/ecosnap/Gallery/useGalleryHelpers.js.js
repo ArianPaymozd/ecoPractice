@@ -72,6 +72,8 @@ const useGalleryHelpers = () => {
   const [stationInputWidth, setStationInputWidth] = useState(null);
   const [canceling, setCanceling] = useState(false);
   const [showLightbox, setShowLightbox] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState(null);
+  const [showMore, setShowMore] = useState(0);
 
 
 
@@ -154,9 +156,15 @@ const useGalleryHelpers = () => {
   }, [dropdown1, dropdown2, directionDropdown, photoStationDropdown]);
 
   useEffect(() => {
-    setImg1(curImages.find((image) => image.date === date1 && image.dir === dir));
-    setImg2(date2.length ? curImages.find((image) => image.date === date2 && image.dir === dir) :{});
+    if (date1.length) handleSetDate1(date1);
+    if (date2.length) handleSetDate2(date2);
   }, [dir, JSON.stringify(curStation)]);
+
+  useEffect(() => {
+    if (curStation.numDirections === 1) {
+      setDir(curImages[0].dir);
+    }
+  }, [JSON.stringify(curStation), JSON.stringify(curImages)]);
   
 
   useEffect(() => {
@@ -592,6 +600,8 @@ const styles = StyleSheet.create({
     stationInputWidth, setStationInputWidth,
     canceling, setCanceling,
     showLightbox, setShowLightbox,
+    lightboxImage, setLightboxImage,
+    showMore, setShowMore,
 
 
     dirMap,

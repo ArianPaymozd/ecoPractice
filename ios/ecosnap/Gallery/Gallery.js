@@ -9,6 +9,7 @@ import GalleryStatic from './pages/GalleryStatic';
 import { View } from 'react-native';
 import SingleGallery from './pages/SingleGallery';
 import SingleGalleryEdit from './pages/SingleGalleryEdit';
+import Lightbox from './popups/Lightbox';
 
 const Gallery = () => {
   const { 
@@ -35,6 +36,7 @@ const Gallery = () => {
     directionDropdown, setDirectionDropdown,
     photoStationDropdown, setPhotoStationDropdown,
     editing,
+    showLightbox,
 
 
 
@@ -50,10 +52,10 @@ const Gallery = () => {
 
   return (
     <>
-      {editing && curStation.numDirections > 1 && <GalleryStatic useGalleryHelpers={helpers} />}
-      {editing && curStation.numDirections === 1 && <SingleGalleryEdit useGalleryHelpers={helpers} />}
-      {!editing && curStation.numDirections > 1 && <GalleryStatic useGalleryHelpers={helpers} />}
-      {!editing && curStation.numDirections === 1 && <SingleGallery useGalleryHelpers={helpers} />}
+      {editing && curStation.oneOff !== true && <GalleryEdit useGalleryHelpers={helpers} />}
+      {editing && curStation.oneOff === true && <SingleGalleryEdit useGalleryHelpers={helpers} />}
+      {!editing && curStation.oneOff !== true && <GalleryStatic useGalleryHelpers={helpers} />}
+      {!editing && curStation.oneOff === true && <SingleGallery useGalleryHelpers={helpers} />}
       {dropdown1 &&
         <Picker
           selected={date1}
@@ -92,6 +94,7 @@ const Gallery = () => {
           name='Change Cardinal Direction'
         />
       }
+      {showLightbox && <Lightbox useGalleryHelpers={helpers} />}
     </>
   );
 };

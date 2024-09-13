@@ -28,6 +28,7 @@ const SingleGallery = ({useGalleryHelpers}) => {
     curStation,
     curImages, 
     setLeaving, 
+    setShowMainNav
   } = useGlobalState();
 
   const {
@@ -50,7 +51,8 @@ const SingleGallery = ({useGalleryHelpers}) => {
     setDropdown2,
     setDirectionDropdown,
     setPhotoStationDropdown,
-    showLightbox,
+    setShowLightbox, showLightbox,
+    lightboxImage, setLightboxImage,
 
 
     dirMap,
@@ -68,7 +70,6 @@ const SingleGallery = ({useGalleryHelpers}) => {
 
   return (
     <>
-      {showLightbox && <Lightbox />}
       <KeyboardAvoidingView
         behavior={'height'}
         style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#222222' }}
@@ -147,17 +148,23 @@ const SingleGallery = ({useGalleryHelpers}) => {
               </TouchableOpacity>
               {img1 && date1 &&
                 <View>
-                  <Pressable>
+                  <Pressable
+                    onPress={() => {
+                      setShowLightbox(true);
+                      setLightboxImage(img1);
+                      setShowMainNav(false)
+                    }}
+                  >
                     <ImageLoader
                       style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7 }}
                       img={img1.imageLink}
                     />
+                    {img1.caption &&
+                      <Text style={{ ...styles.captionText, marginTop: getResponsiveHeight(12) }}>
+                        {img1.caption}
+                      </Text>
+                    }
                   </Pressable>
-                  {img1.caption &&
-                    <Text style={{ ...styles.captionText, marginTop: getResponsiveHeight(12) }}>
-                      {img1.caption}
-                    </Text>
-                  }
                 </View>
               }
               {(!img1 || !date1) && <View
