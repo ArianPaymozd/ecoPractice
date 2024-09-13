@@ -87,6 +87,7 @@ const useUploadHelpers = () => {
   const [uploadNumber, setUploadNumber] = useState(8);
   const [singlePhotoDir, setSinglePhotoDir] = useState("N");
   const [showDirPicker, setShowDirPicker] = useState(false);
+  const [showNameOneOff, setShowNameOneOff] = useState(false);
   const [location, setLocation] = useState({
     longitude: 0,
     latitude: 0,
@@ -883,14 +884,13 @@ const useUploadHelpers = () => {
       if (!isDrone) return;
       
     }
-    setFiles(result.assets);
     for (const file of result.assets) {
       await parseImage(file, imageObjectRef.current);
     }
     for (const file of result.assets) {
-      const data = await findDirection(file, stationObjectRef.current, imageObjectRef.current, isDrone);
-
+      await findDirection(file, stationObjectRef.current, imageObjectRef.current, isDrone);
     }
+    setFiles(result.assets);
   };
 
 
@@ -1001,7 +1001,14 @@ const useUploadHelpers = () => {
         }),
       });
     }
-    await getStations(false, uploadProjectID);
+    if (selectedStation.oneOff === true) {
+      setBuffering(false);
+      setShowBufferProgress(true);
+      setBufferProgress(0);
+      setShowNameOneOff(true);
+      return
+    }
+    await getStations(uploadProjectID, false);
     setShowMainNav(true);
     setBuffering(false);
     setShowBufferProgress(true);
@@ -1133,6 +1140,28 @@ const useUploadHelpers = () => {
       setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
       setClearPopupState(true);
     }
+  }
+
+  const handleNameOneOff = async (rename = true) => {
+    if (rename) {
+      await fetch(`${Config.ECOSNAP_SERVER}/api/station/rename`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify({
+          stationID: selectedStation.stationID,
+          newName: newStationName,
+        }),
+      });
+    }
+    await getStations(selectedStation.stationID, false);
+    setShowMainNav(true);
+    setShowNameOneOff(false);
+    setOmnibarSelectionState('gallery');
+    setPopupMsgState({ message: `Success: Photos uploaded`, success: true });
+    setClearPopupState(true);
   }
 
 
@@ -1313,6 +1342,7 @@ const styles = StyleSheet.create({
       uploadNumber, setUploadNumber,
       singlePhotoDir, setSinglePhotoDir,
       showDirPicker, setShowDirPicker,
+      showNameOneOff, setShowNameOneOff,
 
 
 
@@ -1353,6 +1383,7 @@ const styles = StyleSheet.create({
       __takePicture,
       handleChangeSinglePhotoDir,
       handleCreateOneOffStation,
+      handleNameOneOff,
 
 
       styles

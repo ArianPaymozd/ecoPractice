@@ -75,6 +75,7 @@ const useProjectHelpers = () => {
   const [expantionMap, setExpantionMap] = useState('');
   const [searchFocusState, setSearchFocusState] = useState(true);
   const [showArchive, setShowArchive] = useState(false);
+  const [stationState, setStationState] = useState('stations');
       
   
       
@@ -665,6 +666,7 @@ const useProjectHelpers = () => {
     expantionMap, setExpantionMap,
     searchFocusState, setSearchFocusState,
     showArchive, setShowArchive,
+    stationState, setStationState,
 
 
 

@@ -67,6 +67,12 @@ export function ContextProvider({ children }) {
 
   const refreshGestureRef = useRef(Gesture.Pan())
 
+  const appMap = {
+    0: "ecoSphere",
+    1: "ecoSnap",
+    2: "ecoDocs",
+  }
+
   let deviceHeight = Dimensions.get('screen').height - (Dimensions.get('screen').height -( Dimensions.get('window').height + StatusBar.currentHeight));
   let deviceWidth = Dimensions.get('screen').width;
 
@@ -89,6 +95,12 @@ export function ContextProvider({ children }) {
     const time = `${month}/${date}/${year}`;
     return time;
   }
+
+  useEffect(() => {
+    if (appState === 0) return
+    setPopupMsgState({ message: `Switched app to ${appMap[appState]}`, success: true });
+    setClearPopupState(true);
+  }, [appState])
 
   useEffect(() => {
     const navBar = Dimensions.get('screen').height -( Dimensions.get('window').height + StatusBar.currentHeight)
@@ -325,7 +337,7 @@ export function ContextProvider({ children }) {
     try {
       let deleted = false
       for (const org of orgs) {
-        const requestsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/merge/org-requests`, {
+        const requestsData = await fetch(`${Config.ECOSPHERE_SERVER}/api/merge/org-requests`, {
           method: 'POST',
           headers: {
             Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,

@@ -21,6 +21,7 @@ import StationList from './pages/StationList';
 import CreatingStation from './popups/CreatingStation';
 import UploadOptions from './pages/UploadOptions';
 import SinglePhotoManual from './pages/SinglePhotoManual';
+import NameOneOff from './popups/NameOneOff';
 
 const Upload = () => {
   const {
@@ -31,6 +32,7 @@ const Upload = () => {
     setUploadProjectID,
     setShowMainNav,
     openingShowed,
+    setLeaving,
   } = useGlobalState();
 
   const {
@@ -61,6 +63,7 @@ const Upload = () => {
     location,
     manualStationObj,
     manualImageObj,
+    showNameOneOff, setShowNameOneOff,
 
 
     animatedSliderStyles,
@@ -121,8 +124,7 @@ const Upload = () => {
                     style={{ width: getResponsiveWidth(30) }}
                     onPress={() => {
                       if (!selectedStationImages.length && openingShowed) {
-                        setOmnibarSelectionState('open');
-                        setShowMainNav(false);
+                        setLeaving(true)
                       } else {
                         if (files.length) {
                           setChanging(true);
@@ -213,7 +215,7 @@ const Upload = () => {
                       Auto
                     </Text>
                   </TouchableOpacity>
-                  {selectedStation.numDirections !== 1 || uploadState === "manual" && <TouchableOpacity
+                  {(selectedStation.numDirections > 1 || uploadState === "manual") && <TouchableOpacity
                     onLayout={(e) => {
                       findSliderOptionLayout(e.nativeEvent.layout, 'manual');
                     }}
@@ -242,6 +244,7 @@ const Upload = () => {
       {!uploadProjectID.length && <StationList useUploadHelpers={helpers} />}
       {showUploadOptions && <UploadOptions useUploadHelpers={helpers} />}
       {creatingStation && <CreatingStation useUploadHelpers={helpers} />}
+      {showNameOneOff && <NameOneOff useUploadHelpers={helpers} />}
     </>
   );
 };

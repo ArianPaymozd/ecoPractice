@@ -11,11 +11,13 @@ import EcoBackArrow from '../assets/icons/EcoBackArrow.svg';
 import EcoCenterMap from '../assets/icons/EcoCenterMap.svg';
 import EcoWarn from '../assets/icons/EcoWarn.svg';
 import EcoUndo from '../assets/icons/EcoUndo.svg';
+import EcoInfo from '../assets/icons/EcoInfo.svg';
 import EcoSnapEmptyPic from '../assets/icons/EcoSnapEmptyPic.svg';
 import { Input } from '@rneui/base';
 import SlideUp from '../../universalComponents/SlideUp';
 import UnplacedList from './popups/UnplacedList';
 import Deselecting from './popups/Deselecting';
+import PinInfo from './popups/PinInfo';
 
 
 const MapUI = ({useMapHelpers}) => {
@@ -50,6 +52,7 @@ const MapUI = ({useMapHelpers}) => {
     showSelectionPopUp, setShowSelectionPopUp,
     searchValue, setSearchValue,
     deselecting, setDeselecting,
+    showInfo, setShowInfo,
 
 
 
@@ -232,6 +235,17 @@ const MapUI = ({useMapHelpers}) => {
             <Text style={{ ...styles.headerText }}>Map</Text>
           </View>
         }
+        <TouchableOpacity
+          style={{
+            position: 'absolute',
+            top: getResponsiveHeight(78),
+            right: getResponsiveWidth(16),
+          }}
+          onPress={() => setShowInfo(true)}
+        >
+          <EcoInfo width={getResponsiveWidth(22)} height={getResponsiveHeight(22)}/>
+        </TouchableOpacity>
+
         {selectedStation && 
           <View
             style={{
@@ -405,6 +419,10 @@ const MapUI = ({useMapHelpers}) => {
       {deselecting && (
         <Deselecting useMapHelpers={useMapHelpers} />
       )}
+      {
+        showInfo &&
+        <PinInfo useMapHelpers={useMapHelpers} />
+      }
     </>
   );
 };

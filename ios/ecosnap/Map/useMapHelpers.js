@@ -54,6 +54,7 @@ const useMapHelpers = () => {
   const [showSelectionPopUp, setShowSelectionPopUp] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const [deselecting, setDeselecting] = useState(false);
+  const [showInfo, setShowInfo] = useState(false);
   
   
   
@@ -246,6 +247,7 @@ const useMapHelpers = () => {
     showSelectionPopUp, setShowSelectionPopUp,
     searchValue, setSearchValue,
     deselecting, setDeselecting,
+    showInfo, setShowInfo,
 
 
 

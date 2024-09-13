@@ -8,6 +8,7 @@ import GalleryEdit from './pages/GalleryEdit';
 import GalleryStatic from './pages/GalleryStatic';
 import { View } from 'react-native';
 import SingleGallery from './pages/SingleGallery';
+import SingleGalleryEdit from './pages/SingleGalleryEdit';
 
 const Gallery = () => {
   const { 
@@ -49,7 +50,8 @@ const Gallery = () => {
 
   return (
     <>
-      {editing && <GalleryEdit useGalleryHelpers={helpers} />}
+      {editing && curStation.numDirections > 1 && <GalleryStatic useGalleryHelpers={helpers} />}
+      {editing && curStation.numDirections === 1 && <SingleGalleryEdit useGalleryHelpers={helpers} />}
       {!editing && curStation.numDirections > 1 && <GalleryStatic useGalleryHelpers={helpers} />}
       {!editing && curStation.numDirections === 1 && <SingleGallery useGalleryHelpers={helpers} />}
       {dropdown1 &&

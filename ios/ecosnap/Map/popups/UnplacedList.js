@@ -6,6 +6,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 
 import EcoBackArrow from '../../assets/icons/EcoBackArrow.svg';
 import EcoSnapEmptyPic from '../../assets/icons/EcoSnapEmptyPic.svg';
+import EcoWarning from "../../assets/icons/EcoWarning.svg";
 import SlideUp from '../../../universalComponents/SlideUp';
 
 
@@ -55,10 +56,8 @@ const UnplacedList = ({useMapHelpers}) => {
           >
             <EcoBackArrow />
           </TouchableOpacity>
-          <Text style={{ ...styles.headerText, fontSize: getResponsiveHeight(18) }}>Unspecified Photo Stations ({unplaced.length})</Text>
-        </View>
-        <View style={{ marginLeft: getResponsiveWidth(27) }}>
-          <Text style={{ ...styles.subtitle, marginTop: getResponsiveHeight(12) }}>Select a photo station to add a location to.</Text>
+          <Text style={{ ...styles.headerText, fontSize: getResponsiveHeight(18), marginRight: getResponsiveWidth(10) }}>Location Needed ({unplaced.length})</Text>
+          <EcoWarning width={getResponsiveWidth(19)} height={getResponsiveHeight(19)} />
         </View>
         <View
           style={{
@@ -78,10 +77,10 @@ const UnplacedList = ({useMapHelpers}) => {
                   style={{ flexDirection: 'row', marginBottom: getResponsiveHeight(44), justifyContent: 'space-between' }}
                 >
                   <View style={{ flexDirection: 'row' }}>
-                    {selectedStationImages > 0 ?
+                    {images.some(i => i.stationID === station.stationID) ?
                       <Image
                         style={{ height: getResponsiveHeight(84), width: getResponsiveWidth(171), borderRadius: 7 }}
-                        source={{ uri: images.find(i => i.stationID === station.stationID && i.dir === "N") }}
+                        source={{ uri: images.find(i => i.stationID === station.stationID && station.oneOff ? i.imageLink : i.dir === "N").imageLink }}
                       />
                     : <View
                         style={{
@@ -111,6 +110,15 @@ const UnplacedList = ({useMapHelpers}) => {
                       <Text style={{ fontSize: getResponsiveHeight(12), fontFamily: 'Poppins-Italic', color: '#fea91d' }}>
                         Missing Location
                       </Text>
+                    </View>
+                    <View
+                      style={{
+                        position: 'absolute',
+                        top: getResponsiveHeight(8),
+                        left: getResponsiveWidth(141),
+                      }}
+                    >
+                      <EcoWarning width={getResponsiveWidth(22)} height={getResponsiveHeight(22)} />
                     </View>
                   </View>
 

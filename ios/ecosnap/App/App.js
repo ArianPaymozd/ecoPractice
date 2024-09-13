@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
 import MainNav from '../MainNav/MainNav';
 import { useGlobalState } from '../Context';
 import RefreshContainer from '../../universalComponents/RefreshContainer';
@@ -20,7 +20,8 @@ const App =  gestureHandlerRootHOC(() => {
 
 
   return (
-    <>
+    <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+      <>
       {omnibarSelectionState !== "map" && 
         <RefreshContainer onRefresh={handleRefresh}>
           <View style={{ width: deviceWidth, height: deviceHeight }}>
@@ -35,7 +36,8 @@ const App =  gestureHandlerRootHOC(() => {
             <MainNav />
           </View>
       }
-    </>
+      </>
+    </TouchableWithoutFeedback>
   );
 })
 

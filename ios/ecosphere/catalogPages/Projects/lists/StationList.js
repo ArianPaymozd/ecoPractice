@@ -6,6 +6,7 @@ import Fuse from 'fuse.js';
 import Project from '../../../components/Project';
 import SubProject from '../../../components/SubProject';
 import { useUniversalState } from '../../../../Context';
+import OneOffStation from '../components/OneOffStation';
 
 
 const StationList = ({useProjectHelpers}) => {
@@ -57,6 +58,7 @@ const StationList = ({useProjectHelpers}) => {
     stationSearch, setStationSearch,
     expantionMap, setExpantionMap,
     searchFocusState, setSearchFocusState,
+    stationState, setStationState,
 
 
 
@@ -90,7 +92,7 @@ const StationList = ({useProjectHelpers}) => {
 
 
   return filteredStations
-    .filter((project) => showAsset(project))
+    .filter((project) => showAsset(project) && stationState === "stations" ? project.oneOff !== true : project.oneOff === true)
     .map((station, idx) => {
       let displayDate = '';
       const stationImages = images.filter((image) => image.stationID === station.stationID);
@@ -105,7 +107,7 @@ const StationList = ({useProjectHelpers}) => {
       }
       return (
         <View key={idx} style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth }}>
-          <SubProject
+          {stationState === "stations" && <SubProject
             showMore={true}
             key={idx}
             subProjectID={station.stationID}
@@ -116,7 +118,19 @@ const StationList = ({useProjectHelpers}) => {
             date={displayDate}
             creator={station.name}
             app='ecosnap'
-          />
+          />}
+          {stationState === "single" && <OneOffStation
+            showMore={true}
+            key={idx}
+            subProjectID={station.stationID}
+            idx={idx}
+            subProjectName={station.stationName}
+            projectName={projects.filter((project) => project.projectID === projectID)[0].projectName}
+            info={`(${station.stationLat}), (${station.stationLng})`}
+            date={displayDate}
+            creator={station.name}
+            app='ecosnap'
+          />}
         </View>
       );
     });
