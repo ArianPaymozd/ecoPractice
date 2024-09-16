@@ -5,6 +5,9 @@ import { useGlobalState } from '../Context';
 import { Image, Text, TouchableOpacity, View, StyleSheet, Pressable, Keyboard, Platform } from 'react-native';
 import GreyPin from '../assets/images/pin-grey.svg';
 import RedPin from '../assets/images/pin-red.svg';
+import BluePin from '../assets/images/pin-blue.svg';
+import GreenPin from '../assets/images/pin-green.svg';
+import EcoWarning from '../assets/icons/EcoWarning.svg';
 import { gridArea } from '../../layoutHelpers';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -55,6 +58,7 @@ const MapComponent = () => {
     showSelectionPopUp, setShowSelectionPopUp,
     searchValue, setSearchValue,
     deselecting, setDeselecting,
+    showInfo, setShowInfo,
 
 
 
@@ -129,34 +133,10 @@ const MapComponent = () => {
               >
                 {selectedStation && selectedStation.stationID === station.stationID ?
                   <View style={{ alignItems: 'center' }}>
-                    <Text
-                      numberOfLines={1}
-                      style={{
-                        maxWidth: getResponsiveWidth(75),
-                        marginBottom: getResponsiveHeight(8),
-                        fontSize: getResponsiveHeight(18),
-                        color: 'black',
-                        fontFamily: 'Poppins-SemiBold',
-                      }}
-                    >
-                      {station.stationName}
-                    </Text>
-                    <RedPin width={getResponsiveWidth(28)} height={getResponsiveHeight(51)} />
+                    <GreenPin width={getResponsiveWidth(28)} height={getResponsiveHeight(51)} />
                   </View>
                 : <View style={{ alignItems: 'center' }}>
-                    <Text
-                      numberOfLines={1}
-                      style={{
-                        maxWidth: getResponsiveWidth(75),
-                        marginBottom: getResponsiveHeight(4),
-                        fontSize: getResponsiveHeight(12),
-                        color: 'black',
-                        fontFamily: 'Poppins-Medium',
-                      }}
-                    >
-                      {station.stationName}
-                    </Text>
-                    <RedPin width={getResponsiveWidth(16)} height={getResponsiveHeight(30)} />
+                    {station.oneOff === true ? <BluePin width={getResponsiveWidth(16)} height={getResponsiveHeight(30)} /> : <RedPin width={getResponsiveWidth(16)} height={getResponsiveHeight(30)} />}
                   </View>
                 }
               </Marker>
@@ -209,21 +189,9 @@ const MapComponent = () => {
               title={null}
               draggable={selectedStation !== null}
             >
-              {(selectedStation && selectedStation.stationID === station.stationID) || showSelectionPopUp ?
+              {(selectedStation && selectedStation.stationID === station.stationID) ?
                 <View style={{ alignItems: 'center' }}>
-                  <Text
-                    numberOfLines={1}
-                    style={{
-                      maxWidth: getResponsiveWidth(75),
-                      marginBottom: getResponsiveHeight(8),
-                      fontSize: getResponsiveHeight(18),
-                      color: 'black',
-                      fontFamily: 'Poppins-SemiBold',
-                    }}
-                  >
-                    {unplaced.length}
-                  </Text>
-                  <GreyPin width={getResponsiveWidth(28)} height={getResponsiveHeight(51)} />
+                  <GreenPin width={getResponsiveWidth(28)} height={getResponsiveHeight(51)} />
                 </View>
               : <View style={{ alignItems: 'center' }}>
                   <Text
@@ -236,7 +204,7 @@ const MapComponent = () => {
                       fontFamily: 'Poppins-Medium',
                     }}
                   >
-                    {station.stationName}
+                    <EcoWarning width={getResponsiveWidth(28)} height={getResponsiveHeight(28)} />
                   </Text>
                   <GreyPin width={getResponsiveWidth(16)} height={getResponsiveHeight(30)} />
                 </View>

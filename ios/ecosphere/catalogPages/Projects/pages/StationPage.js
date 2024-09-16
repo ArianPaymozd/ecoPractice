@@ -37,6 +37,7 @@ const StationPage = ({useProjectHelpers}) => {
     setListView,
     setProjectStations,
     setShowAddAssetState, 
+    projectDocs
   } = useGlobalState();
   const {
     orgs,
@@ -53,7 +54,10 @@ const StationPage = ({useProjectHelpers}) => {
     getResponsiveHeight,
     userEmail,
     stationData,
-    permissions
+    permissions,
+    timeConverter,  
+    setAppState,
+    setDocID
   } = useUniversalState();
 
   const {
@@ -67,6 +71,7 @@ const StationPage = ({useProjectHelpers}) => {
     stationSearch, setStationSearch,
     expantionMap, setExpantionMap,
     searchFocusState, setSearchFocusState,
+    stationState, setStationState,
 
 
 
@@ -81,6 +86,7 @@ const StationPage = ({useProjectHelpers}) => {
 
 
     renderProjects,
+    showAsset,
 
 
 
@@ -101,7 +107,10 @@ const StationPage = ({useProjectHelpers}) => {
   return (
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 7, backgroundColor: '#1e1e1e' }}>
       {!searching &&
-        <View style={{ ...gridArea(844, 9, [87, 1, 844, 8]) }}>
+        <View style={{ 
+          marginTop: getResponsiveHeight(88),
+          paddingHorizontal: getResponsiveWidth(16),
+         }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <TouchableOpacity onPress={() => setSelectedApp('')}>
               <EcoBack />
@@ -126,24 +135,10 @@ const StationPage = ({useProjectHelpers}) => {
             </View>
           </View>
           <View style={{ marginTop: getResponsiveHeight(30) }}>
-            <Text style={{ ...styles.header2 }}>Photo Stations</Text>
-          </View>
-          <View style={{ marginTop: getResponsiveHeight(8) }}>
-            <Text numberOfLines={1} style={{ ...styles.appNameText, width: getResponsiveWidth(358) }}>
-              {selectedApp.length >= 4 &&
-                selectedApp.slice(0, 3) + selectedApp.charAt(3).toUpperCase() + selectedApp.slice(4)
-              }
-              {selectedApp.length < 4 && 
-                selectedApp
-              }
-              {' '}-{' '}
-              {filtered.find((project) => project.projectID === projectID) &&
-                filtered.filter((project) => project.projectID === projectID)[0].projectName
-              }
-            </Text>
+            <Text style={{ ...styles.header2 }}>{filtered.find((project) => project.projectID === projectID).projectName}</Text>
           </View>
           {permissions[`${projectID}_create`] &&
-            <View style={{ marginTop: getResponsiveHeight(36) }}>
+            <View style={{ marginTop: getResponsiveHeight(8) }}>
               <TouchableOpacity
                 onPress={() => {
                   setBuffering(true);
@@ -160,8 +155,66 @@ const StationPage = ({useProjectHelpers}) => {
           }
         </View>
       }
-      <View style={{ ...gridArea(844, 9, [!searching ? 286 : 170, 1, 844, 8]) }}>
-        <ScrollView style={{ height: getResponsiveHeight(626) }}>
+      <Text
+        style={{
+          fontSize: getResponsiveHeight(12.5),
+          fontFamily: 'Poppins-Regular',
+          color: '#EDEDED',
+          marginTop: getResponsiveHeight(24),
+          marginLeft: getResponsiveWidth(16),
+        }}
+      >
+        Manage access rights by accessing project details.
+      </Text>
+      <View
+        style={{
+          marginTop: getResponsiveHeight(40),
+          alignItems: 'center',
+          justifyContent: 'space-evenly',
+          flexDirection: 'row',
+        }}
+      >
+        <TouchableOpacity
+          style={{
+            borderBottomWidth: stationState === "stations" ? 1.75 : 0,
+            borderColor: '#F1F1F1',
+            paddingHorizontal: getResponsiveWidth(5),
+            paddingBottom: getResponsiveHeight(4),
+          }}
+          onPress={() => setStationState('stations')}
+        >
+          <Text
+            style={{
+              fontFamily: stationState === "stations" ? "Poppins-Bold" : 'Poppins-Medium',
+              color: stationState === "stations" ? "#F1F1F1" : '#CCCCCC',
+              fontSize: getResponsiveHeight(15),
+            }}
+          >
+            Photo Stations
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={{
+            borderBottomWidth: stationState === "single" ? 1.75 : 0,
+            borderColor: '#F1F1F1',
+            paddingHorizontal: getResponsiveWidth(5),
+            paddingBottom: getResponsiveHeight(4),
+          }}
+          onPress={() => setStationState('single')}
+        >
+          <Text
+            style={{
+              fontFamily: stationState === "single" ? "Poppins-Bold" : 'Poppins-Medium',
+              color: stationState === "single" ? "#F1F1F1" : '#CCCCCC',
+              fontSize: getResponsiveHeight(15),
+            }}
+          >
+            Single Shots
+          </Text>
+        </TouchableOpacity>
+      </View>
+      <View style={{ marginTop: getResponsiveHeight(20), paddingHorizontal: getResponsiveWidth(16) }}>
+        <ScrollView style={{ height: getResponsiveHeight(420) }}>
           <Pressable>
             <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>
               <StationList useProjectHelpers={useProjectHelpers} />

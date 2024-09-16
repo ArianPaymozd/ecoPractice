@@ -241,7 +241,7 @@ const Syncing = () => {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       },
       body: JSON.stringify({
-        projectID: passedProjectID,
+        projectID: uploadProjectID,
       }),
     });
     const stationsJson = await data.json();
@@ -253,7 +253,8 @@ const Syncing = () => {
         station.stationID,
         station.stationName,
         station.projectName,
-        station.creator
+        station.creator,
+        station.numDirections,
       );
     }
   };

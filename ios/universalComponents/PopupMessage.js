@@ -21,7 +21,7 @@ const PopupMessage = () => {
 
   return (
     <>
-      {popupMsgState.message ?
+      {popupMsgState.success !== null ?
         <View
           style={{
             ...gridArea(844, 9, Keyboard.isVisible() ? [448, 1, 496, 8] : [642, 1, 690, 8]),

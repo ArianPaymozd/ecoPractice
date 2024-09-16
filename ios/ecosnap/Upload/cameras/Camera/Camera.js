@@ -26,8 +26,11 @@ export default function GuidedCamera({ useUploadHelpers }) {
   } = useGlobalState()
 
   const {
+    selectedStation,
+    selectedStationImages,
     startCamera,
     changing, setChanging,
+    uploadNumber,
     files,
     setNextUploadState,
     manualStationObj,
@@ -51,6 +54,18 @@ export default function GuidedCamera({ useUploadHelpers }) {
   const {
     isLocked, setIsLocked
   } = helpers;
+
+  const getAlignment = () => {
+    if (selectedStation.numDirections === 1) {
+      let alignmentIndex = 0
+      if (selectedStation.numDirections === 1) {
+        alignmentIndex = Object.keys(alignmentMap[8]).find(i => alignmentMap[8][i].value === selectedStationImages[0].dir)
+      }
+      return alignmentMap[8][alignmentIndex]
+    } else {
+      return alignmentMap[selectedStation.numDirections][files.length]
+    }
+  }
 
 
 
@@ -159,13 +174,13 @@ export default function GuidedCamera({ useUploadHelpers }) {
               }}
             >
               <Text style={{ color: '#F1F1F1', fontSize: getResponsiveHeight(15), fontFamily: 'Poppins-Medium', marginBottom: getResponsiveHeight(8) }}>
-                {files.length}/8
+                {files.length}/{selectedStation.numDirections}
               </Text>
               <EcoCameraModeAlbum />
             </View>
             <TouchableOpacity
               onPress={() => __takePicture()}
-              disabled={!(files.length < 8 && Math.abs(alignmentMap[files.length].bearing - getDeviceDirection(true)) <= 5)}
+              disabled={!(files.length < selectedStation.numDirections && Math.abs(getAlignment().bearing - getDeviceDirection(true)) <= 5)}
               style={{
                 borderWidth: 4,
                 borderColor: '#F1F1F1',
@@ -176,11 +191,11 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 borderRadius: 50,
                 zIndex: 10,
                 backgroundColor:
-                  (files.length < 8 && (Math.abs(alignmentMap[files.length].bearing - getDeviceDirection(true)) <= 5)) ? '#F1F1F1' : 'gray',
+                  (files.length < selectedStation.numDirections && (Math.abs(getAlignment().bearing - getDeviceDirection(true)) <= 5)) ? '#F1F1F1' : 'gray',
               }}
             />
 
-            {files.length === 8 &&
+            {files.length === selectedStation.numDirections &&
               <TouchableOpacity
                 style={{
                   position: 'absolute',

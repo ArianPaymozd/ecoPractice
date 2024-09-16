@@ -10,7 +10,7 @@ import EcoDownArrow from '../../assets/icons/EcoDownArrow.svg';
 import SlideUp from '../../../universalComponents/SlideUp';
 
 const Filter = ({useExportHelpers}) => {
-  const { setShowMainNav } = useGlobalState();
+  const { setShowMainNav, dirInfo, } = useGlobalState();
   const {
     stationData,
     deviceWidth,
@@ -24,6 +24,7 @@ const Filter = ({useExportHelpers}) => {
     selectedDate,
     selectedDirs,
     selectedStations, setSelectedStations,
+    maxNum,
 
 
 
@@ -167,7 +168,8 @@ const Filter = ({useExportHelpers}) => {
           )}
 
           <View style={{ height: getResponsiveHeight(130), flexWrap: 'wrap', flexDirection: 'row' }}>
-            {directions.map((dir, idx) => {
+            {dirInfo[maxNum].map((i, idx) => {
+              const dir = i.value;
               return (
                 <TouchableOpacity
                   key={idx}
@@ -199,7 +201,7 @@ const Filter = ({useExportHelpers}) => {
           </View>
         </View>
       }
-      {filterState !== 'dir' && 
+      {filterState !== 'dir' && maxNum !== 1 && 
         <View>
           <TouchableOpacity
             onPress={() => openDir()}

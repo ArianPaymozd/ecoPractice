@@ -30,6 +30,26 @@ export function ContextProvider({ children }) {
   const stationIDRef = useRef(null);
   stationIDRef.current = stationID;
 
+
+  const dirInfo = {
+    8: [
+      { label: 'North', value: 'N' },
+      { label: 'Northeast', value: 'NE' },
+      { label: 'East', value: 'E' },
+      { label: 'Southeast', value: 'SE' },
+      { label: 'South', value: 'S' },
+      { label: 'Southwest', value: 'SW' },
+      { label: 'West', value: 'W' },
+      { label: 'Northwest', value: 'NW' },
+    ],
+    4: [
+      { label: 'North', value: 'N' },
+      { label: 'East', value: 'E' },
+      { label: 'South', value: 'S' },
+      { label: 'West', value: 'W' },
+    ],  
+  }
+
   const getStations = async (passedStationID = stationID, setDate = true) => {
     const {stations, images} = await updateStations(projectID);
     if (passedStationID.length > 0) {
@@ -86,6 +106,7 @@ export function ContextProvider({ children }) {
         setDate2,
         setCurStation,
         setStationData,
+        dirInfo,
       }}
     >
       {children}

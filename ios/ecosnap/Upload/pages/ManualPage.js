@@ -37,6 +37,8 @@ const ManualPage = ({useUploadHelpers}) => {
     } = useUniversalState();
   
     const {
+        selectedStation,
+        uploadNumber,
         setClearing,
         showDatePicker, setShowDatePicker,
         manualDate, setManualDate,
@@ -47,6 +49,7 @@ const ManualPage = ({useUploadHelpers}) => {
   
   
         dirs,
+        uploadNumberInfo,
         parseManualPic,
         handleImgUpload,
         setDate,
@@ -77,7 +80,7 @@ const ManualPage = ({useUploadHelpers}) => {
             </TouchableOpacity>
             <ScrollView>
                 <Pressable>
-                {dirs.map(({ label, value }, idx) => {
+                {uploadNumberInfo[selectedStation.numDirections].map(({ label, value }, idx) => {
                     return (
                     <View style={{marginBottom: getResponsiveHeight(4)}} key={idx}>
                         {progress[value].image.length > 0 &&
@@ -126,11 +129,11 @@ const ManualPage = ({useUploadHelpers}) => {
             {files.length > 0 && !showDatePicker &&
                 <TwoButtonGradient
                     height={getResponsiveHeight(108)}
-                    rightBackground={files.length === 8 && manualDate.length ? '#98c93c' : '#5e5e5e'}
-                    rightDisabled={files.length !== 8 || !manualDate.length}
+                    rightBackground={files.length === selectedStation.numDirections && manualDate.length ? '#98c93c' : '#5e5e5e'}
+                    rightDisabled={files.length !== selectedStation.numDirections || !manualDate.length}
                     leftText='Clear All'
                     rightText='Upload'
-                    rightColor={files.length === 8 && manualDate.length ? '#f1f1f1' : '#ABABAB'}
+                    rightColor={files.length === selectedStation.numDirections && manualDate.length ? '#f1f1f1' : '#ABABAB'}
                     leftHandler={() => setClearing(true)}
                     rightHandler={() => handleImgUpload(manualImageObj, manualStationObj, 'manual', false)}
                 />

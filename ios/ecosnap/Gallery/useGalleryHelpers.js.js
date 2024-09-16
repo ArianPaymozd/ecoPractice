@@ -72,6 +72,8 @@ const useGalleryHelpers = () => {
   const [stationInputWidth, setStationInputWidth] = useState(null);
   const [canceling, setCanceling] = useState(false);
   const [showLightbox, setShowLightbox] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState(null);
+  const [showMore, setShowMore] = useState(0);
 
 
 
@@ -154,10 +156,33 @@ const useGalleryHelpers = () => {
   }, [dropdown1, dropdown2, directionDropdown, photoStationDropdown]);
 
   useEffect(() => {
-    setImg1(curImages.find((image) => image.date === date1 && image.dir === dir));
-    setImg2(date2.length ? curImages.find((image) => image.date === date2 && image.dir === dir) :{});
-  }, [dir]);
+    if (date1.length) handleSetDate1(date1);
+    if (date2.length) handleSetDate2(date2);
+  }, [dir, JSON.stringify(curStation)]);
 
+  useEffect(() => {
+    if (curStation.numDirections === 1) {
+      setDir(curImages[0].dir);
+    }
+  }, [JSON.stringify(curStation), JSON.stringify(curImages)]);
+  
+
+  useEffect(() => {
+    if (curStation.numDirections === 1) {
+      let cur = {
+        date: 0
+      }
+      curImages.forEach((image) => {
+        const date = parseInt(image.date.split('-').join(''));
+        if (date > cur.date) {
+          cur = image;
+        }
+      })
+      console.log("CURRENT", cur)
+      setImg1(cur);
+      return
+    }
+  }, [JSON.stringify(curStation), JSON.stringify(curImages)]);  
 
 
 
@@ -225,9 +250,9 @@ const useGalleryHelpers = () => {
 // HANDLERS
 
   const handleSetDate1 = (date) => {
-    const img = curImages.find((image) => image.date === date && image.dir === dir);
-    setImg1(img);
+    const img = curStation.numDirections > 1 ? curImages.find((image) => image.date === date && image.dir === dir) : curImages.find((image) => image.date === date);
     if (img) {
+      setImg1(img);
       setNewImage1({ uri: img.imageLink });
 
       if (img.caption) {
@@ -575,6 +600,8 @@ const styles = StyleSheet.create({
     stationInputWidth, setStationInputWidth,
     canceling, setCanceling,
     showLightbox, setShowLightbox,
+    lightboxImage, setLightboxImage,
+    showMore, setShowMore,
 
 
     dirMap,

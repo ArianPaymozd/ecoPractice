@@ -28,6 +28,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
     curStation,
     curImages, 
     setLeaving, 
+    setShowMainNav
   } = useGlobalState();
 
   const {
@@ -50,7 +51,9 @@ const GalleryStatic = ({useGalleryHelpers}) => {
     setDropdown2,
     setDirectionDropdown,
     setPhotoStationDropdown,
-    showLightbox,
+    setShowLightbox, showLightbox,
+    lightboxImage, setLightboxImage,
+    showMore, setShowMore,
 
 
     dirMap,
@@ -68,7 +71,6 @@ const GalleryStatic = ({useGalleryHelpers}) => {
 
   return (
     <>
-      {showLightbox && <Lightbox />}
       <KeyboardAvoidingView
         behavior={'height'}
         style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#222222' }}
@@ -133,7 +135,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
         >
           <TouchableOpacity
             style={{ flexDirection: 'row', alignItems: 'center', }}
-            onPress={() => setDirectionDropdown(true)}
+            onPress={() => curStation.numDirections !== 1 && setDirectionDropdown(true)}
           >
             <Text 
               style={{ 
@@ -143,11 +145,11 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                 height: getResponsiveHeight(25),
               }}
             >
-              {dirMap.filter((i) => i.value === dir)[0].label}
+              {dirMap.find((i) => i.value === dir).label}
             </Text>
-            <View style={{ marginLeft: getResponsiveWidth(10), marginTop: getResponsiveHeight(4) }}>
+            {curStation.numDirections !== 1 && <View style={{ marginLeft: getResponsiveWidth(10), marginTop: getResponsiveHeight(4) }}>
               <EcoSnapDropDownArrow />
-            </View>
+            </View>}
           </TouchableOpacity>
         </View>
         <View
@@ -172,16 +174,69 @@ const GalleryStatic = ({useGalleryHelpers}) => {
               </TouchableOpacity>
               {img1 && date1 &&
                 <View>
-                  <Pressable>
+                  <Pressable
+                    onPress={() => {
+                      setShowLightbox(true);
+                      setLightboxImage(img1);
+                      setShowMainNav(false)
+                    }}
+                  >
                     <ImageLoader
                       style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7 }}
                       img={img1.imageLink}
                     />
                   </Pressable>
-                  {img1.caption &&
-                    <Text style={{ ...styles.captionText, marginTop: getResponsiveHeight(12) }}>
-                      {img1.caption}
+                  <Text style={{ ...styles.captionText, marginTop: getResponsiveHeight(12), position: !img1.caption && showMore === 1 ? "absolute" : "relative", opacity: !img1.caption && showMore === 1 ? 0 : 1 }}>
+                    {img1.caption?.length > 0 && img1.caption}{showMore !== 1 && <Text onPress={() => {setShowMore(1)}} style={{color: "#A9A9A9", fontFamily: "Poppins-Medium", fontSize: getResponsiveHeight(12)}}>{" "}...more</Text>}
+                  </Text>
+                  {showMore === 1 && <View
+                    style={{
+                      marginTop: getResponsiveHeight(24),
+                      width: deviceWidth,
+                    }}
+                  >
+                    <Text
+                      style={{
+                        fontFamily: 'Poppins-Regular',
+                        fontSize: getResponsiveHeight(13),
+                        color: '#CCCCCC',
+                      }}
+                    >
+                      File Name: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.stationName}</Text>
                     </Text>
+                    <Text
+                      style={{
+                        fontFamily: 'Poppins-Regular',
+                        fontSize: getResponsiveHeight(13),
+                        color: '#CCCCCC',
+                        marginTop: getResponsiveHeight(8),
+                      }}
+                    >
+                      Date: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{date1}</Text>
+                    </Text>
+                    <Text
+                      style={{
+                        fontFamily: 'Poppins-Regular',
+                        fontSize: getResponsiveHeight(13),
+                        color: '#CCCCCC',
+                        marginTop: getResponsiveHeight(8),
+                      }}
+                    >
+                      Longitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.oneOff === true ? curStation.stationLng : img1?.imgLng?.toFixed(6)}</Text>
+                    </Text>
+                    <Text
+                      style={{
+                        fontFamily: 'Poppins-Regular',
+                        fontSize: getResponsiveHeight(13),
+                        color: '#CCCCCC',
+                        marginTop: getResponsiveHeight(8),
+                        marginBottom: getResponsiveHeight(8),
+                      }}
+                    >
+                      Latitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.oneOff === true ? curStation.stationLat : img1?.imgLat?.toFixed(6)}</Text>
+                    </Text>
+                    <TouchableOpacity onPress={() => {setShowMore(0)}}><Text style={{color: "#A9A9A9", fontFamily: "Poppins-Medium", fontSize: getResponsiveHeight(12)}}>...less</Text></TouchableOpacity>
+                  </View>
                   }
                 </View>
               }
@@ -212,14 +267,69 @@ const GalleryStatic = ({useGalleryHelpers}) => {
               </View>
               {img2 && date2 &&
                 <View>
-                  <ImageLoader
-                    style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7 }}
-                    img={img2.imageLink}
-                  />
-                  {img2.caption &&
-                    <Text style={{ ...styles.captionText, marginTop: getResponsiveHeight(12) }}>
-                      {img2.caption}
+                  <Pressable
+                    onPress={() => {
+                      setShowLightbox(true);
+                      setLightboxImage(img1);
+                      setShowMainNav(false)
+                    }}
+                  >
+                    <ImageLoader
+                      style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7 }}
+                      img={img2.imageLink}
+                    />
+                  </Pressable>
+                  <Text style={{ ...styles.captionText, marginTop: getResponsiveHeight(12), position: !img1.caption && showMore === 2 ? "absolute" : "relative", opacity: !img1.caption && showMore === 2 ? 0 : 1 }}>
+                    {img2.caption?.length > 0 && img2.caption}{showMore !== 2 && <Text onPress={() => {setShowMore(2)}} style={{color: "#A9A9A9", fontFamily: "Poppins-Medium", fontSize: getResponsiveHeight(12)}}>{" "}...more</Text>}
+                  </Text>
+                  {showMore === 2 && <View
+                    style={{
+                      marginTop: getResponsiveHeight(24),
+                      width: deviceWidth,
+                    }}
+                  >
+                    <Text
+                      style={{
+                        fontFamily: 'Poppins-Regular',
+                        fontSize: getResponsiveHeight(13),
+                        color: '#CCCCCC',
+                      }}
+                    >
+                      File Name: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.stationName}</Text>
                     </Text>
+                    <Text
+                      style={{
+                        fontFamily: 'Poppins-Regular',
+                        fontSize: getResponsiveHeight(13),
+                        color: '#CCCCCC',
+                        marginTop: getResponsiveHeight(8),
+                      }}
+                    >
+                      Date: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{date2}</Text>
+                    </Text>
+                    <Text
+                      style={{
+                        fontFamily: 'Poppins-Regular',
+                        fontSize: getResponsiveHeight(13),
+                        color: '#CCCCCC',
+                        marginTop: getResponsiveHeight(8),
+                      }}
+                    >
+                      Longitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.oneOff === true ? curStation.stationLng : img2?.imgLng?.toFixed(6)}</Text>
+                    </Text>
+                    <Text
+                      style={{
+                        fontFamily: 'Poppins-Regular',
+                        fontSize: getResponsiveHeight(13),
+                        color: '#CCCCCC',
+                        marginTop: getResponsiveHeight(8),
+                        marginBottom: getResponsiveHeight(8),
+                      }}
+                    >
+                      Latitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.oneOff === true ? curStation.stationLat : img2?.imgLat?.toFixed(6)}</Text>
+                    </Text>
+                    <TouchableOpacity onPress={() => {setShowMore(0)}}><Text style={{color: "#A9A9A9", fontFamily: "Poppins-Medium", fontSize: getResponsiveHeight(12)}}>...less</Text></TouchableOpacity>
+                  </View>
                   }
                 </View>
               }

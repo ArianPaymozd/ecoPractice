@@ -7,6 +7,9 @@ import useGalleryHelpers from './useGalleryHelpers.js.js';
 import GalleryEdit from './pages/GalleryEdit';
 import GalleryStatic from './pages/GalleryStatic';
 import { View } from 'react-native';
+import SingleGallery from './pages/SingleGallery';
+import SingleGalleryEdit from './pages/SingleGalleryEdit';
+import Lightbox from './popups/Lightbox';
 
 const Gallery = () => {
   const { 
@@ -14,6 +17,8 @@ const Gallery = () => {
     setDate1, 
     date2, 
     setDate2, 
+    dirInfo,
+    curStation,
   } = useGlobalState();
 
   const {
@@ -31,6 +36,7 @@ const Gallery = () => {
     directionDropdown, setDirectionDropdown,
     photoStationDropdown, setPhotoStationDropdown,
     editing,
+    showLightbox,
 
 
 
@@ -46,8 +52,10 @@ const Gallery = () => {
 
   return (
     <>
-      {editing && <GalleryEdit useGalleryHelpers={helpers} />}
-      {!editing && <GalleryStatic useGalleryHelpers={helpers} />}
+      {editing && curStation.oneOff !== true && <GalleryEdit useGalleryHelpers={helpers} />}
+      {editing && curStation.oneOff === true && <SingleGalleryEdit useGalleryHelpers={helpers} />}
+      {!editing && curStation.oneOff !== true && <GalleryStatic useGalleryHelpers={helpers} />}
+      {!editing && curStation.oneOff === true && <SingleGallery useGalleryHelpers={helpers} />}
       {dropdown1 &&
         <Picker
           selected={date1}
@@ -81,11 +89,12 @@ const Gallery = () => {
         <Picker
           selected={dir}
           set={setDir}
-          items={dirMap}
+          items={dirInfo[curStation.numDirections]}
           toggler={setDirectionDropdown}
           name='Change Cardinal Direction'
         />
       }
+      {showLightbox && <Lightbox useGalleryHelpers={helpers} />}
     </>
   );
 };

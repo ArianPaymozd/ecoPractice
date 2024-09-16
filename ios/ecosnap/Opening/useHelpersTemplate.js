@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useUniversalState } from "../../Context";
 import { useGlobalState } from "../Context";
 
@@ -21,6 +22,7 @@ const useOpeningHelpers = () => {
 
 
 // STATE VALUES
+const [loadState, setLoadState] = useState(0);
 
 
 
@@ -43,19 +45,19 @@ const useOpeningHelpers = () => {
 
 
 // useEffects
+useEffect(() => {
+  setUploadState("auto");
+  setUploadProjectID(stationID);
+  setSelectUploadStation(false);
+  setShowMainNav(false);
+  setOmnibarSelectionState('upload');
+}, [])
 
 
 
 
 
 // FUNCTIONS  
-  const setPage = (uploadState) => {
-    setUploadState(uploadState);
-    setUploadProjectID(stationID);
-    setSelectUploadStation(false);
-    setOmnibarSelectionState('upload');
-    setShowMainNav(false);
-  };
   
 
 
@@ -69,7 +71,7 @@ const useOpeningHelpers = () => {
 
 
     return {
-      setPage
+      loadState
     }
 }
 
