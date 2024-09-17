@@ -61,6 +61,7 @@ const SingleGallery = ({useGalleryHelpers}) => {
 
     startEditing,
     getPixelsFromRow,
+    returnCoords,
 
 
 
@@ -220,7 +221,7 @@ const SingleGallery = ({useGalleryHelpers}) => {
               marginTop: getResponsiveHeight(8),
             }}
           >
-            Longitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.oneOff === true ? curStation.stationLng : img1?.imgLng?.toFixed(6)}</Text>
+            Longitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{returnCoords(img1).lat}</Text>
           </Text>
           <Text
             style={{
@@ -230,7 +231,7 @@ const SingleGallery = ({useGalleryHelpers}) => {
               marginTop: getResponsiveHeight(8),
             }}
           >
-            Latitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.oneOff === true ? curStation.stationLat : img1?.imgLat?.toFixed(6)}</Text>
+            Latitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{returnCoords(img1).lng}</Text>
           </Text>
         </View>
       </KeyboardAvoidingView>

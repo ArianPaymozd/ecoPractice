@@ -45,6 +45,7 @@ const useARHelpers = (useUploadHelpers) => {
   // REFS
   const navigatorRef = useRef(null);
   const mapRef = useRef(null);
+  const posRef = useRef(null);
   
   
   
@@ -128,6 +129,7 @@ const useARHelpers = (useUploadHelpers) => {
       }
       const avgLat = latWeightedSum / (latLngQueue.length - 1);
       const avgLng = lngWeightedSum / (latLngQueue.length - 1);
+      transformGpsToAR([avgLat, avgLng]);
 
       setUserPos([avgLat, avgLng]);
       setPositionGathered(true);
@@ -161,7 +163,7 @@ const useARHelpers = (useUploadHelpers) => {
     return subscription;
   };
 
-  const transformGpsToAR = () => {
+  const transformGpsToAR = (userPos) => {
     const latObj = selectedStation.stationLat;
     const longObj = selectedStation.stationLng;
     const latMobile = userPos[0];
@@ -218,6 +220,7 @@ const useARHelpers = (useUploadHelpers) => {
 
       navigatorRef,
       mapRef,
+      posRef,
 
 
 

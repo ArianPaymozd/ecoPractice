@@ -242,6 +242,26 @@ const useGalleryHelpers = () => {
     const oneRow = deviceHeight / 844;
     return Math.round(oneRow * rows);
   };
+
+  const returnCoords = (img) => {
+    if (curStation.oneoff === true) {
+      if (curStation.stationLat + curStation.stationLng === 0) {
+        console.log("UNDEFINED")
+        return { lat: "Undefined", lng: "Undefined" };
+      } else {
+        return { lat: curStation.stationLat, lng: curStation.stationLng };
+      }
+    } else {
+      if (!img || !img.imgLat || !img.imgLng || img.imgLat + img.imgLng === 0) {
+        if (curStation.stationLat + curStation.stationLng !== 0) {
+          return { lat: curStation.stationLat, lng: curStation.stationLng };
+        }
+        return { lat: "Undefined", lng: "Undefined" };
+      } else {
+        return { lat: img.imgLat, lng: img.imgLng };
+      }
+    }
+  }
   
 
 
@@ -257,6 +277,8 @@ const useGalleryHelpers = () => {
 
       if (img.caption) {
         setNewCaption1(img.caption);
+      } else {
+        setNewCaption1('');
       }
     }
     setDate1(date);
@@ -270,6 +292,8 @@ const useGalleryHelpers = () => {
 
       if (img.caption) {
         setNewCaption2(img.caption);
+      } else {
+        setNewCaption2('');
       }
     }
     setDate2(date);
@@ -617,6 +641,7 @@ const styles = StyleSheet.create({
     stopEditing,
     madeEdits,
     getPixelsFromRow,
+    returnCoords,
 
 
 

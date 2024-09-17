@@ -257,6 +257,8 @@ const useMergeAssetHelpers = (toggler) => {
         (project.archived === undefined 
         || !project.archived) 
         &&  permissions[`${project.projectID}_view`]
+        && modalAsset.numDirections === project.numDirections
+        && (modalAsset.oneOff === true ? project.oneOff === true : project.oneOff === false)
       )
       .map((station, idx) => {
         let displayDate = '';

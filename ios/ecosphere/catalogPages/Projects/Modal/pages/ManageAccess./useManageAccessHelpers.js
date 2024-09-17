@@ -166,8 +166,8 @@ const useManageAccessHelpers = () => {
         projectID: modalProjectID,
       }),
     });
-    await fillUsers();
     setDeleting(false);
+    await fillUsers();
     setSelectedMember({});
   };
 

@@ -258,7 +258,7 @@ const Rename = ({useModalHelpers}) => {
         }}
       >
         <TouchableOpacity
-          onPress={() => setEditing(false)}
+          onPress={() => {setEditing(false); setNewClient(''); setNewName(''); setNewNumber('')}}
           style={{
             ...styles.modalButton,
             height: getResponsiveHeight(47),

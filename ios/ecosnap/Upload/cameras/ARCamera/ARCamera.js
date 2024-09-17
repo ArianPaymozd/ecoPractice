@@ -51,6 +51,7 @@ export default ARCamera = ({useUploadHelpers}) => {
 
     navigatorRef,
     mapRef,
+    posRef,
 
 
 
@@ -67,7 +68,7 @@ export default ARCamera = ({useUploadHelpers}) => {
     return (
       <ViroARScene ref={navigatorRef} onTrackingUpdated={onInitialized}>
         <ViroFlexView
-          position={[pos[0], 1, pos[2]]}
+          position={[pos[0], 0, pos[2]]}
           backgroundColor='black'
           transformBehaviors={['billboard']}
           width={1}

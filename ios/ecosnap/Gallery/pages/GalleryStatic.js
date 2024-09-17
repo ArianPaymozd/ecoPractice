@@ -62,6 +62,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
 
     startEditing,
     getPixelsFromRow,
+    returnCoords,
 
 
 
@@ -222,7 +223,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                         marginTop: getResponsiveHeight(8),
                       }}
                     >
-                      Longitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.oneOff === true ? curStation.stationLng : img1?.imgLng?.toFixed(6)}</Text>
+                      Longitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{returnCoords(img1).lng}</Text>
                     </Text>
                     <Text
                       style={{
@@ -233,7 +234,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                         marginBottom: getResponsiveHeight(8),
                       }}
                     >
-                      Latitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.oneOff === true ? curStation.stationLat : img1?.imgLat?.toFixed(6)}</Text>
+                      Latitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{returnCoords(img1).lat}</Text>
                     </Text>
                     <TouchableOpacity onPress={() => {setShowMore(0)}}><Text style={{color: "#A9A9A9", fontFamily: "Poppins-Medium", fontSize: getResponsiveHeight(12)}}>...less</Text></TouchableOpacity>
                   </View>
@@ -315,7 +316,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                         marginTop: getResponsiveHeight(8),
                       }}
                     >
-                      Longitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.oneOff === true ? curStation.stationLng : img2?.imgLng?.toFixed(6)}</Text>
+                      Longitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{returnCoords(img2).lng}</Text>
                     </Text>
                     <Text
                       style={{
@@ -326,7 +327,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                         marginBottom: getResponsiveHeight(8),
                       }}
                     >
-                      Latitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.oneOff === true ? curStation.stationLat : img2?.imgLat?.toFixed(6)}</Text>
+                      Latitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{returnCoords(img2).lat}</Text>
                     </Text>
                     <TouchableOpacity onPress={() => {setShowMore(0)}}><Text style={{color: "#A9A9A9", fontFamily: "Poppins-Medium", fontSize: getResponsiveHeight(12)}}>...less</Text></TouchableOpacity>
                   </View>

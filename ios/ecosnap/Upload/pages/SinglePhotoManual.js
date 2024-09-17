@@ -82,7 +82,6 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
             style={{
                 width: "100%",
                 flexDirection: 'row',
-                justifyContent: 'space-between',
                 alignItems: 'center',
             }}
           >
@@ -97,15 +96,15 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
                 <EcoManualDateEdit />
                 </View>
             </TouchableOpacity>
-            <TouchableOpacity
-                style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(20), alignSelf: 'flex-start' }}
+            {selectedStation.oneOff !== true && <TouchableOpacity
+                style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(20), alignSelf: 'flex-start', position: "absolute", right: 0 }}
                 onPress={() => setShowDirPicker(true)}
             >
                 <Text style={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}>{dirs.find(i => i.value === singlePhotoDir).label}</Text>
                 <View style={{ marginLeft: getResponsiveWidth(10) }}>
                 <EcoManualDateEdit />
                 </View>
-            </TouchableOpacity>
+            </TouchableOpacity>}
           </View>
             <View style={{marginBottom: getResponsiveHeight(4)}}>
                 {Object.keys(progress).some(i => progress[i].image.length > 0) &&

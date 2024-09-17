@@ -22,6 +22,7 @@ import CreatingStation from './popups/CreatingStation';
 import UploadOptions from './pages/UploadOptions';
 import SinglePhotoManual from './pages/SinglePhotoManual';
 import NameOneOff from './popups/NameOneOff';
+import MissingInfo from './popups/MissingInfo';
 
 const Upload = () => {
   const {
@@ -64,6 +65,7 @@ const Upload = () => {
     manualStationObj,
     manualImageObj,
     showNameOneOff, setShowNameOneOff,
+    showMissingInfoPopup, setShowMissingInfoPopup,
 
 
     animatedSliderStyles,
@@ -85,7 +87,7 @@ const Upload = () => {
   const renderPage = () => {
     switch (uploadState) {
       case 'auto':
-        return <AutoPage useUploadHelpers={helpers} />;
+        return selectedStation && selectedStation.numDirections !== undefined ? <AutoPage useUploadHelpers={helpers} /> : null;
       case 'manual':
         return selectedStation.numDirections > 1 ? <ManualPage useUploadHelpers={helpers} /> : <SinglePhotoManual useUploadHelpers={helpers} />;
     }
@@ -245,6 +247,7 @@ const Upload = () => {
       {showUploadOptions && <UploadOptions useUploadHelpers={helpers} />}
       {creatingStation && <CreatingStation useUploadHelpers={helpers} />}
       {showNameOneOff && <NameOneOff useUploadHelpers={helpers} />}
+      {showMissingInfoPopup && <MissingInfo useUploadHelpers={helpers} />}
     </>
   );
 };

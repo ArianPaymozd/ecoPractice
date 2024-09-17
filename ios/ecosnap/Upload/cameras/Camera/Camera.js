@@ -124,6 +124,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
               borderRadius: 50,
               justifyContent: 'center',
               alignItems: 'center',
+              zIndex: 2,
             }}
             onPress={() => {
               setNextUploadState('auto');
@@ -138,19 +139,25 @@ export default function GuidedCamera({ useUploadHelpers }) {
           </TouchableOpacity>
           <View
             style={{
-              height: getResponsiveHeight(60),
-              position: 'absolute',
-              top: getResponsiveHeight(20),
-              left: deviceWidth / 2 - getResponsiveWidth(182.5),
-              paddingHorizontal: getResponsiveWidth(24),
-              paddingVertical: getResponsiveHeight(12),
-              backgroundColor: 'rgba(30,30,30,0.75)',
-              borderRadius: 999,
+              marginTop: getResponsiveHeight(20),
+              width: "100%",
+              justifyContent: 'center',
+              alignItems: 'center',
             }}
           >
-            <Text style={{ textAlign: 'center', color: 'white', fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Medium' }}>
-              {displayText()}
-            </Text>
+            <View
+              style={{
+                height: getResponsiveHeight(60),
+                paddingHorizontal: getResponsiveWidth(24),
+                paddingVertical: getResponsiveHeight(12),
+                backgroundColor: 'rgba(30,30,30,0.75)',
+                borderRadius: 999,
+              }}
+            >
+              <Text style={{ textAlign: 'center', color: 'white', fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Medium' }}>
+                {displayText()}
+              </Text>
+            </View>
           </View>
           <View
             style={{
@@ -180,7 +187,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
             </View>
             <TouchableOpacity
               onPress={() => __takePicture()}
-              disabled={!(files.length < selectedStation.numDirections && Math.abs(getAlignment().bearing - getDeviceDirection(true)) <= 5)}
+              disabled={selectedStationImages.length > 0 && !(files.length < selectedStation.numDirections && Math.abs(getAlignment().bearing - getDeviceDirection(true)) <= 5)}
               style={{
                 borderWidth: 4,
                 borderColor: '#F1F1F1',
@@ -191,7 +198,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 borderRadius: 50,
                 zIndex: 10,
                 backgroundColor:
-                  (files.length < selectedStation.numDirections && (Math.abs(getAlignment().bearing - getDeviceDirection(true)) <= 5)) ? '#F1F1F1' : 'gray',
+                  (selectedStationImages.length > 0 && files.length < selectedStation.numDirections && (Math.abs(getAlignment().bearing - getDeviceDirection(true)) <= 5)) ? '#F1F1F1' : 'gray',
               }}
             />
 

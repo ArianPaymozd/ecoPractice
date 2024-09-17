@@ -29,6 +29,8 @@ const Lightbox = ({useGalleryHelpers}) => {
     showLightbox, setShowLightbox,
     lightboxImage, setLightboxImage,
 
+    returnCoords,
+
 
 
     dirMap,
@@ -209,7 +211,7 @@ const Lightbox = ({useGalleryHelpers}) => {
                 marginTop: getResponsiveHeight(8),
               }}
             >
-              Longitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.oneOff === true ? curStation.stationLng : lightboxImage?.imgLng?.toFixed(6)}</Text>
+              Longitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{returnCoords(lightboxImage).lng}</Text>
             </Text>
             <Text
               style={{
@@ -219,7 +221,7 @@ const Lightbox = ({useGalleryHelpers}) => {
                 marginTop: getResponsiveHeight(8),
               }}
             >
-              Latitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{curStation.oneOff === true ? curStation.stationLat : lightboxImage?.imgLat?.toFixed(6)}</Text>
+              Latitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{returnCoords(lightboxImage).lat}</Text>
             </Text>
           </Animated.View>
         </View>

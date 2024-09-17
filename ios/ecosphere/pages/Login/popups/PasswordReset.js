@@ -103,6 +103,7 @@ const PasswordReset = ({ useLoginHelpers }) => {
                   onPress={() => {
                     setSent(false)
                     setResetingPassword(false);
+                    setEmail('');
                   }}
                 >
                   <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(16) }}>Return</Text>

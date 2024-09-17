@@ -209,7 +209,7 @@ const StationPage = ({useProjectHelpers}) => {
               fontSize: getResponsiveHeight(15),
             }}
           >
-            Single Shots
+            One-Offs
           </Text>
         </TouchableOpacity>
       </View>

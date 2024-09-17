@@ -88,6 +88,7 @@ const useUploadHelpers = () => {
   const [singlePhotoDir, setSinglePhotoDir] = useState("N");
   const [showDirPicker, setShowDirPicker] = useState(false);
   const [showNameOneOff, setShowNameOneOff] = useState(false);
+  const [showMissingInfoPopup, setShowMissingInfoPopup] = useState(false);
   const [location, setLocation] = useState({
     longitude: 0,
     latitude: 0,
@@ -218,6 +219,10 @@ const useUploadHelpers = () => {
     DeviceMotion.setUpdateInterval(1000);
   };
 
+  useEffect(() => {
+    setDir(singlePhotoDir)
+  }, [singlePhotoDir]);
+
 
   useEffect(() => {
     if (initialSlideTouch !== null && slideTouch !== null) {
@@ -249,7 +254,6 @@ const useUploadHelpers = () => {
       uploadState === 'auto' &&
       images.filter((image) => image.stationID === uploadProjectID).length === 0
     ) {
-      handleAutoSelect();
     }
     if (!uploadState.length) {
       setUploadState('auto');
@@ -679,6 +683,9 @@ const useUploadHelpers = () => {
     if (files.length >= selectedStation.numDirections) return "You're all set! Select Upload to finish.";
     let alignmentIndex = 0
     if (selectedStation.numDirections === 1) {
+      if (selectedStationImages.length === 0) {
+        return "Snap a photo!";
+      }
       alignmentIndex = Object.keys(alignmentMap[8]).find(i => alignmentMap[8][i].value === selectedStationImages[0].dir)
     }
     const info = selectedStation.numDirections > 1 ? alignmentMap[selectedStation.numDirections][files.length] : alignmentMap[8][alignmentIndex];
@@ -856,11 +863,11 @@ const useUploadHelpers = () => {
     }
 
 
-
     if (selectedStation.numDirections === 1) {
       const dir = selectedStationImages.length ? selectedStationImages[0].dir : 'N';
       const needed = [result.assets[0].exif.DateTimeOriginal, result.assets[0].exif.GPSImgDirection, result.assets[0].exif.GPSLatitude, result.assets[0].exif.GPSLongitude, result.assets[0].exif.GPSLatitudeRef, result.assets[0].exif.GPSLongitudeRef];
       if (needed.includes(undefined) || needed.includes(null)) {
+        console.log(needed)
         let date = ""
         if (result.assets[0].exif.DateTimeOriginal && result.assets[0].exif.DateTimeOriginal !== undefined) {
           const dateA = result.assets[0].exif.DateTimeOriginal;
@@ -872,6 +879,7 @@ const useUploadHelpers = () => {
         }
         setSinglePhotoDir(dir);
         await parseManualPic(dir, true, result.assets[0], date);
+        setShowMissingInfoPopup(true);
         setUploadState('manual');
         return
       }
@@ -890,6 +898,7 @@ const useUploadHelpers = () => {
     for (const file of result.assets) {
       await findDirection(file, stationObjectRef.current, imageObjectRef.current, isDrone);
     }
+    // for (const )
     setFiles(result.assets);
   };
 
@@ -1343,6 +1352,7 @@ const styles = StyleSheet.create({
       singlePhotoDir, setSinglePhotoDir,
       showDirPicker, setShowDirPicker,
       showNameOneOff, setShowNameOneOff,
+      showMissingInfoPopup, setShowMissingInfoPopup,
 
 
 

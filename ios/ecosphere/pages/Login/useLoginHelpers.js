@@ -200,7 +200,6 @@ const useLoginHelpers = () => {
       }),
     });
     if (sentData.ok) {
-      setEmail('');
       setSent(true);
     } else {
       setPopupMsgState({ message: `Error: Invalid Email`, success: false });

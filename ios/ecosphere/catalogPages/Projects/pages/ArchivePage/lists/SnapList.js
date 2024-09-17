@@ -91,7 +91,7 @@ const SnapList = ({useArchiveHelpers}) => {
                   fontFamily: "Poppins-SemiBold",
                 }}
               >
-                Photo Station
+                {station.oneOff === true ? "Individual Photo" : "Photo Station"}
               </Text>
               <Text
                 style={{
