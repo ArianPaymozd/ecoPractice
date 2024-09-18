@@ -1173,6 +1173,19 @@ const useUploadHelpers = () => {
     setClearPopupState(true);
   }
 
+  const handleDeleteOneOff = async () => {
+    await fetch(`${Config.ECOSNAP_SERVER}/api/station/delete`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        stationID: selectedStation.stationID,
+      }),
+    });
+  }
+
 
 
 
@@ -1394,6 +1407,7 @@ const styles = StyleSheet.create({
       handleChangeSinglePhotoDir,
       handleCreateOneOffStation,
       handleNameOneOff,
+      handleDeleteOneOff,
 
 
       styles

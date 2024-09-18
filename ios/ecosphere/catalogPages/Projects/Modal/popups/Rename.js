@@ -150,6 +150,8 @@ const Rename = ({useModalHelpers}) => {
         onChangeText={setNewName}
         placeholderTextColor={styles.placeholderInputText.color}
         placeholderStyle={styles.placeholderInputText.fontFamily}
+        onFocus={() => {if (newName === selected.projectName) setNewName('')}}
+        onBlur={() => {if (newName.length === 0) setNewName(selected.projectName)}}
       />
       {renameProjectError && 
         <View
@@ -196,6 +198,8 @@ const Rename = ({useModalHelpers}) => {
         onChangeText={setNewClient}
         placeholderTextColor={styles.placeholderInputText.color}
         placeholderStyle={styles.placeholderInputText.fontFamily}
+        onFocus={() => {if (newClient === selected.projectClient) setNewClient('')}}
+        onBlur={() => {if (newClient.length === 0) setNewClient(selected.projectClient)}}
       />
       <Text
         style={{
@@ -226,6 +230,8 @@ const Rename = ({useModalHelpers}) => {
         onChangeText={setNewNumber}
         placeholderTextColor={styles.placeholderInputText.color}
         placeholderStyle={styles.placeholderInputText.fontFamily}
+        onFocus={() => {if (newNumber === selected.projectNumber) setNewNumber('')}}
+        onBlur={() => {if (newNumber.length === 0) setNewNumber(selected.projectNumber)}}
       />
       {newProjectNumberError && 
         <View

@@ -279,6 +279,7 @@ const useAlertHelpers = () => {
       const expiration =
         (
           image.imageLink &&
+          image.imageLink !== undefined &&
           image.imageLink.length
         ) ?
           parseInt(image.imageLink.split('Expires=')[1].split('&')[0])
@@ -290,13 +291,7 @@ const useAlertHelpers = () => {
             'Content-Type': 'application/json',
             Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
           },
-          body: JSON.stringify({
-            stationID: station.stationID,
-            date: image.date,
-            dir: image.dir,
-            image: image.imageLink,
-            projectID: station.projectID,
-          }),
+          body: JSON.stringify(image),
         });
         renewed = true;
       }

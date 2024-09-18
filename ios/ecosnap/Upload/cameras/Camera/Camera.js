@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, StatusBar } from 'react-native';
-import { Camera } from 'expo-camera';
+import { Camera, CameraView } from 'expo-camera';
 import Compass from './Compass';
 import { useUniversalState } from '../../../../Context';
 
@@ -50,10 +50,6 @@ export default function GuidedCamera({ useUploadHelpers }) {
     styles
   } = useUploadHelpers
 
-  const helpers = useCameraHelpers(camera);
-  const {
-    isLocked, setIsLocked
-  } = helpers;
 
   const getAlignment = () => {
     if (selectedStation.numDirections === 1) {
@@ -64,6 +60,18 @@ export default function GuidedCamera({ useUploadHelpers }) {
       return alignmentMap[8][alignmentIndex]
     } else {
       return alignmentMap[selectedStation.numDirections][files.length]
+    }
+  }
+
+  const disableCamera = () => {
+    if (selectedStation.numDirections === 1) {
+      if (selectedStationImages.length === 0) {
+        return false
+      } else {
+        return !(files.length < selectedStation.numDirections && Math.abs(getAlignment().bearing - getDeviceDirection(true)) <= 5)
+      }
+    } else {
+      return !(files.length < selectedStation.numDirections && Math.abs(getAlignment().bearing - getDeviceDirection(true)) <= 5)
     }
   }
 
@@ -85,32 +93,31 @@ export default function GuidedCamera({ useUploadHelpers }) {
             }}
           >
             <Camera
-              type={Camera.Constants.Type.back}
-              responsiveOrientationWhenOrientationLocked={isLocked}
+              responsiveOrientationWhenOrientationLocked={true}
+              onCameraReady={() => {
+                console.log('Camera ready')
+              } }
               flashMode={'off'}
-              style={isLocked ? { 
-                width: deviceHeight,
-                height: deviceWidth - navBarHeight - StatusBar.currentHeight,
-                transformOrigin: 'center',
-                transform: [{rotate: '270deg'}],
-              } : {
-                width: deviceWidth - navBarHeight - StatusBar.currentHeight,
-                height: deviceHeight,
+              mute={true}
+              facing='back'
+              style={{
+                width: deviceWidth,
+                height: deviceHeight - navBarHeight - StatusBar.currentHeight,
               }}
               ref={camera}
-            >
-            </Camera>
+            />
 
           </View>
         )}
         {startCamera && <View
           style={{
-            width: deviceWidth - navBarHeight - StatusBar.currentHeight,
-            height: deviceHeight,
+            width: deviceHeight - navBarHeight - StatusBar.currentHeight,
+            height: deviceWidth,
             position: 'absolute',
-            left: 0,
-            top: 0,
-            zIndex: 30
+            transform: [{rotate: '-270deg'}],
+            left: getResponsiveWidth(-227),
+            top: getResponsiveHeight(227),
+            zIndex: 30,
           }}
         >
           <TouchableOpacity
@@ -164,7 +171,8 @@ export default function GuidedCamera({ useUploadHelpers }) {
               position: 'absolute',
               zIndex: 2,
               right: 0,
-              height: deviceHeight,
+              top: 0,
+              height: deviceWidth,
               width: getResponsiveWidth(90),
               backgroundColor: 'rgba(30,30,30,0.9)',
               flexDirection: 'column',
@@ -187,7 +195,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
             </View>
             <TouchableOpacity
               onPress={() => __takePicture()}
-              disabled={selectedStationImages.length > 0 && !(files.length < selectedStation.numDirections && Math.abs(getAlignment().bearing - getDeviceDirection(true)) <= 5)}
+              disabled={disableCamera()}
               style={{
                 borderWidth: 4,
                 borderColor: '#F1F1F1',
@@ -198,7 +206,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 borderRadius: 50,
                 zIndex: 10,
                 backgroundColor:
-                  (selectedStationImages.length > 0 && files.length < selectedStation.numDirections && (Math.abs(getAlignment().bearing - getDeviceDirection(true)) <= 5)) ? '#F1F1F1' : 'gray',
+                  !disableCamera() ? '#F1F1F1' : 'gray',
               }}
             />
 
@@ -229,10 +237,10 @@ export default function GuidedCamera({ useUploadHelpers }) {
             start={[0, 0]}
             end={[0, 1]}
             colors={['rgba(34, 34, 34, 0)', 'rgba(30, 30, 30, 1)']}
-            style={{ position: 'absolute', height: getResponsiveHeight(66), width: deviceWidth, bottom: 0 }}
+            style={{ position: 'absolute', height: getResponsiveHeight(66), width: deviceWidth, bottom: 0, width: "100%" }}
           />
-          <View style={{ position: 'absolute', bottom: getResponsiveHeight(40), left: 0 }}>
-            <Compass bearing={-Math.round(getDeviceDirection(true)) * 13 + deviceWidth / 2} />
+          <View style={{ position: 'absolute', bottom: getResponsiveHeight(20), left: 0 }}>
+            <Compass bearing={-Math.round(getDeviceDirection(true)) * 13 + deviceHeight / 2} />
           </View>
         </View>
         }

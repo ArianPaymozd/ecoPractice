@@ -158,7 +158,11 @@ const useModalHelpers = (useCatalogHelpers) => {
     if (isModalVisible) {
       switch (app) {
         case 'ecosphere':
-          setSelected(projects.find((proj) => proj.projectID === modalProjectID));
+          const proj = projects.find((proj) => proj.projectID === modalProjectID);
+          setSelected(proj);
+          setNewName(proj.projectName);
+          setNewClient(proj.projectClient);
+          setNewNumber(proj.projectNumber);
           break;
         case 'ecoscan':
           setSelected(projectAAs.filter((aa) => aa.aaID === modalProjectID)[0]);
@@ -276,7 +280,7 @@ const useModalHelpers = (useCatalogHelpers) => {
 
   const handleEditProject = async () => {
     try {
-      if (newName.length) {
+      if (newName !== selected.projectName) {
         if (!isConnected) {
           setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);
@@ -329,7 +333,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           }),
         });
       }
-      if (newClient.length) {
+      if (newClient !== selected.projectClient) {
         if (!isConnected) {
           setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);
@@ -368,7 +372,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           }),
         });
       }
-      if (newNumber.length) {
+      if (parseInt(newNumber) !== parseInt(selected.projectNumber)) {
         if (!isConnected) {
           setPopupMsgState({ message: 'Changes saved locally', success: true });
           setClearPopupState(true);
@@ -414,7 +418,7 @@ const useModalHelpers = (useCatalogHelpers) => {
     } catch (error) {
       setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
       setClearPopupState(true);
-      throw new Error('Network response was not ok');
+      throw new Error(error);
     }
   }
 
@@ -422,13 +426,13 @@ const useModalHelpers = (useCatalogHelpers) => {
     switch (app) {
       case 'ecosphere':
         let duplicate = false;
-        if (projects.some((proj) => proj.projectName === newName)) {
+        if (projects.some((proj) => proj.projectName === newName) && newName !== selected.projectName) {
           setRenameProjectError(true);
           duplicate = true
         } else {
           setRenameProjectError(false);
         }
-        if (projects.some((proj) => proj.projectNumber === newNumber)) {
+        if (projects.some((proj) => proj.projectNumber === newNumber && newNumber !== selected.projectNumber)) {
           setNewProjectNumberError(true);
           duplicate = true
         } else {

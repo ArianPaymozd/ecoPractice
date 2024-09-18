@@ -9,7 +9,7 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
-  const { stationData, setStationData, images, setImages, updateStations, deviceHeight, deviceWidth } = useUniversalState();
+  const { stationData, setStationData, setStationID, images, setImages, updateStations, deviceHeight, deviceWidth } = useUniversalState();
   const [leaving, setLeaving] = useState(false);
   const [curStation, setCurStation] = useState({});
   const [curImages, setCurImages] = useState([]);
@@ -55,6 +55,7 @@ export function ContextProvider({ children }) {
     if (passedStationID.length > 0) {
       const cur = stations.find((station) => station.stationID === passedStationID);
       const curImgs = images.filter((image) => image.stationID === passedStationID);
+      setStationID(passedStationID);
       setCurStation(cur);
       setCurImages(curImgs);
       if (setDate && curImgs.length) setDate1(curImgs[0].date);
