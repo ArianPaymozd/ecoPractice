@@ -23,6 +23,7 @@ import UploadOptions from './pages/UploadOptions';
 import SinglePhotoManual from './pages/SinglePhotoManual';
 import NameOneOff from './popups/NameOneOff';
 import MissingInfo from './popups/MissingInfo';
+import MissingDirection from './popups/MissingDirection';
 
 const Upload = () => {
   const {
@@ -34,6 +35,7 @@ const Upload = () => {
     setShowMainNav,
     openingShowed,
     setLeaving,
+    getStations
   } = useGlobalState();
 
   const {
@@ -66,6 +68,7 @@ const Upload = () => {
     manualImageObj,
     showNameOneOff, setShowNameOneOff,
     showMissingInfoPopup, setShowMissingInfoPopup,
+    showMissingDirectionPopup, setShowMissingDirectionPopup,
 
 
     animatedSliderStyles,
@@ -77,6 +80,7 @@ const Upload = () => {
     clearPhotos,
     parseManualPic,
     handleImgUpload,
+    handleDeleteOneOff,
 
 
     styles
@@ -124,10 +128,14 @@ const Upload = () => {
                 >
                   <TouchableOpacity
                     style={{ width: getResponsiveWidth(30) }}
-                    onPress={() => {
+                    onPress={async () => {
                       if (!selectedStationImages.length && openingShowed) {
                         setLeaving(true)
                       } else {
+                        if (selectedStation?.oneOff === true) {
+                          await handleDeleteOneOff()
+                          await getStations()
+                        }
                         if (files.length) {
                           setChanging(true);
                           setNextUploadState('projects');
@@ -168,8 +176,8 @@ const Upload = () => {
                 >
                   <Animated.View
                     style={[
-                      sliderOptions.auto && {
-                        height: sliderOptions.auto.height,
+                      (sliderOptions.auto || sliderOptions.manual) && {
+                        height: sliderOptions.auto ? sliderOptions.auto.height : sliderOptions.manual.height,
                         width: getResponsiveWidth(100),
                         position: 'absolute',
                         top: 0,
@@ -180,7 +188,7 @@ const Upload = () => {
                       animatedSliderStyles,
                     ]}
                   ></Animated.View>
-                  <TouchableOpacity
+                  {selectedStation.manual !== true && <TouchableOpacity
                     onLayout={(e) => {
                       findSliderOptionLayout(e.nativeEvent.layout, 'camera');
                     }}
@@ -199,8 +207,8 @@ const Upload = () => {
                     <Text style={uploadState === 'camera' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
                       Camera
                     </Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
+                  </TouchableOpacity>}
+                  {selectedStation.manual !== true && <TouchableOpacity
                     onLayout={(e) => {
                       findSliderOptionLayout(e.nativeEvent.layout, 'auto');
                     }}
@@ -216,8 +224,12 @@ const Upload = () => {
                     <Text style={uploadState === 'auto' ? styles.uploadChoiceSelect : styles.uploadChoiceUnselect}>
                       Auto
                     </Text>
-                  </TouchableOpacity>
-                  {(selectedStation.numDirections > 1 || uploadState === "manual") && <TouchableOpacity
+                  </TouchableOpacity>}
+                  {(
+                    selectedStation.numDirections > 1 ||
+                    uploadState === "manual"
+                  ) 
+                  && <TouchableOpacity
                     onLayout={(e) => {
                       findSliderOptionLayout(e.nativeEvent.layout, 'manual');
                     }}
@@ -248,6 +260,7 @@ const Upload = () => {
       {creatingStation && <CreatingStation useUploadHelpers={helpers} />}
       {showNameOneOff && <NameOneOff useUploadHelpers={helpers} />}
       {showMissingInfoPopup && <MissingInfo useUploadHelpers={helpers} />}
+      {showMissingDirectionPopup && <MissingDirection useUploadHelpers={helpers} />}
     </>
   );
 };

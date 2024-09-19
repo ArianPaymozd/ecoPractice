@@ -49,6 +49,7 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
       manualImageObj,
       singlePhotoDir, setSinglePhotoDir,
       showDirPicker, setShowDirPicker,
+      setShowNameOneOff,
 
 
       dirs,
@@ -96,21 +97,12 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
                 <EcoManualDateEdit />
                 </View>
             </TouchableOpacity>
-            {selectedStation.oneOff !== true && <TouchableOpacity
-                style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(20), alignSelf: 'flex-start', position: "absolute", right: 0 }}
-                onPress={() => setShowDirPicker(true)}
-            >
-                <Text style={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}>{dirs.find(i => i.value === singlePhotoDir).label}</Text>
-                <View style={{ marginLeft: getResponsiveWidth(10) }}>
-                <EcoManualDateEdit />
-                </View>
-            </TouchableOpacity>}
           </View>
             <View style={{marginBottom: getResponsiveHeight(4)}}>
                 {Object.keys(progress).some(i => progress[i].image.length > 0) &&
                     <View>
                         <Image
-                        source={{ uri: progress[returnDir().value].image }}
+                        source={{ uri: progress[returnDir()?.value]?.image }}
                         style={{ width: getResponsiveWidth(358), height: getResponsiveHeight(159), borderRadius: 7 }}
                         />
                         <View
@@ -122,7 +114,6 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
                             marginTop: getResponsiveHeight(8),
                         }}
                         >
-                        <Text style={{ ...styles.directionText }}>{returnDir().label}</Text>
                         <TouchableOpacity onPress={() => parseManualPic(returnDir().value)}>
                             <Text style={{ color: '#98c93c', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(14) }}>
                             Replace
@@ -152,7 +143,9 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
                   rightText='Upload'
                   rightColor={files.length === selectedStation.numDirections && manualDate.length ? '#f1f1f1' : '#ABABAB'}
                   leftHandler={() => setClearing(true)}
-                  rightHandler={() => handleImgUpload(manualImageObj, manualStationObj, 'manual', false)}
+                  rightHandler={() => {selectedStation.oneOff === true
+                    ? setShowNameOneOff(true)
+                    : handleImgUpload(manualImageObj, manualStationObj, 'manual', false)}}
               />
           }
           {showDatePicker &&

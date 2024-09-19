@@ -35,6 +35,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
     setNextUploadState,
     manualStationObj,
     manualImageObj,
+    showNameOneOff, setShowNameOneOff,
 
 
     alignmentMap,
@@ -53,11 +54,16 @@ export default function GuidedCamera({ useUploadHelpers }) {
 
   const getAlignment = () => {
     if (selectedStation.numDirections === 1) {
-      let alignmentIndex = 0
-      if (selectedStation.numDirections === 1) {
-        alignmentIndex = Object.keys(alignmentMap[8]).find(i => alignmentMap[8][i].value === selectedStationImages[0].dir)
+      let found = {}
+      let lowestDate = Infinity
+      for (const img of selectedStationImages) {
+        const dateNum = parseInt(img.date.split("-").join(""))
+        if (dateNum < lowestDate) {
+          lowestDate = dateNum
+          found = img
+        }
       }
-      return alignmentMap[8][alignmentIndex]
+      return {bearing: found.bearingAngle}
     } else {
       return alignmentMap[selectedStation.numDirections][files.length]
     }
@@ -126,7 +132,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
               width: getResponsiveHeight(44),
               position: 'absolute',
               top: getResponsiveHeight(32),
-              left: getResponsiveWidth(22),
+              left: getResponsiveWidth(32),
               backgroundColor: 'rgba(30,30,30,0.75)',
               borderRadius: 50,
               justifyContent: 'center',
@@ -218,7 +224,11 @@ export default function GuidedCamera({ useUploadHelpers }) {
                   flexDirection: 'column',
                   alignItems: 'center',
                 }}
-                onPress={() => handleImgUpload(manualImageObj, manualStationObj, 'camera', true)}
+                onPress={() => {
+                  selectedStation.oneOff === true 
+                  ? setShowNameOneOff(true)
+                  : handleImgUpload(manualImageObj, manualStationObj, 'camera', true)
+                }}
               >
                 <Text
                   style={{

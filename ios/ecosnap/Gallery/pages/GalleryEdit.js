@@ -121,7 +121,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
           </View>
         </View>
         <View style={{ marginTop: getResponsiveHeight(28), marginHorizontal: getResponsiveWidth(16), ...styles.line }}></View>
-        <View
+        {curStation.numDirections !== 1 && <View
           style={
             {  marginTop: getResponsiveHeight(24), marginHorizontal: getResponsiveWidth(16), zIndex: 9, width: 'fit-content' }
           }
@@ -144,7 +144,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
               <EcoSnapDropDownArrow />
             </View>
           </TouchableOpacity>
-        </View>
+        </View>}
         <View
           style={
             { marginTop: getResponsiveHeight(36), paddingHorizontal: getResponsiveWidth(16), zIndex: 100 }

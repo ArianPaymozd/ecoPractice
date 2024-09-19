@@ -101,6 +101,7 @@ const useARHelpers = (useUploadHelpers) => {
   };
 
   const getUserPosition = async () => {
+    await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP)
     setShowBufferProgress(true);
     setBuffering(true);
     const bufferInterval = setInterval(() => {
@@ -191,7 +192,6 @@ const useARHelpers = (useUploadHelpers) => {
   // HANDLERS
 
   const handleConfirmStation = async () => {
-    await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_RIGHT)
     if (Platform.OS === 'ios') {
       setCameraState('pam');
     } else {

@@ -1,5 +1,6 @@
 import { Text, TextInput, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../Context"
+import { useGlobalState } from "../../Context"
 
 const NameOneOff = ({useUploadHelpers}) => {
   const {
@@ -9,14 +10,39 @@ const NameOneOff = ({useUploadHelpers}) => {
     getResponsiveWidth,
   } = useUniversalState()
 
-  const helpers = useUploadHelpers
+  const {
+    uploadState,
+  } = useGlobalState()
+
   const {
     newStationName, setNewStationName,
+    manualImageObj,
+    manualStationObj,
+    imageObjectRef,
+    stationObjectRef, 
+    showNameOneOff, setShowNameOneOff,
 
 
 
     handleNameOneOff,
-  } = helpers
+    handleImgUpload,
+    clearPhotos,
+  } = useUploadHelpers
+
+  const handleUpload = async () => {
+    await handleNameOneOff(true);
+    switch (uploadState) {
+      case 'auto':
+        await handleImgUpload(imageObjectRef.current, stationObjectRef.current, 'auto', true)
+        break;
+      case 'manual':
+        await handleImgUpload(manualImageObj, manualStationObj, 'manual', false)
+        break;
+      case 'camera':
+        await handleImgUpload(manualImageObj, manualStationObj, 'camera', true)
+        break;
+    }
+  }
 
 
   return (
@@ -28,7 +54,7 @@ const NameOneOff = ({useUploadHelpers}) => {
         top: 0,
         left: 0,
         backgroundColor: "black",
-        zIndex: 30,
+        zIndex: 35,
         justifyContent: 'center',
         alignItems: 'center',
       }}
@@ -107,7 +133,10 @@ const NameOneOff = ({useUploadHelpers}) => {
               borderWidth: 1.5,
               borderRadius: 29,
             }}
-            onPress={() => handleNameOneOff(false)}
+            onPress={() => {
+              clearPhotos();
+              setShowNameOneOff(false);
+            }}
           >
             <Text
               style={{
@@ -116,7 +145,7 @@ const NameOneOff = ({useUploadHelpers}) => {
                 color: '#F1F1F1',
               }}
             >
-              Cancel
+              Back
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -130,7 +159,9 @@ const NameOneOff = ({useUploadHelpers}) => {
               backgroundColor: !newStationName.length ? '#3f3f3f' : '#76b1cc',
             }}
             disabled={!newStationName.length}
-            onPress={() => handleNameOneOff(true)}
+            onPress={() => {
+              handleUpload();
+            }}
           >
             <Text
               style={{

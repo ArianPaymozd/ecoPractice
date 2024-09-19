@@ -129,7 +129,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
           </View>
         </View>
         <View style={{ marginTop: getResponsiveHeight(18), marginHorizontal: getResponsiveWidth(16), ...styles.line }}></View>
-        <View
+        {curStation.numDirections !== 1 && <View
           style={
             { marginTop: getResponsiveHeight(24), paddingHorizontal: getResponsiveWidth(16) }
           }
@@ -152,7 +152,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
               <EcoSnapDropDownArrow />
             </View>}
           </TouchableOpacity>
-        </View>
+        </View>}
         <View
           style={{
             marginTop: getResponsiveHeight(36),

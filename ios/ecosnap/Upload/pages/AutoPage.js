@@ -35,6 +35,7 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
       files,
       stationObjectRef,
       imageObjectRef,
+      showNameOneOff, setShowNameOneOff,
   
 
       dirs,
@@ -118,7 +119,11 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
               leftText={'Clear All'}
               rightText={'Upload'}
               leftHandler={() => setClearing(true)}
-              rightHandler={() => handleImgUpload(imageObjectRef.current, stationObjectRef.current, 'auto', true)}
+              rightHandler={() => {
+                selectedStation.oneOff === true 
+                ? setShowNameOneOff(true)
+                : handleImgUpload(imageObjectRef.current, stationObjectRef.current, 'auto', true)}
+              }
             />
           }
         </View>

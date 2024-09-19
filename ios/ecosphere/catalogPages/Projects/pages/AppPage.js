@@ -148,7 +148,7 @@ const AppPage = ({useProjectHelpers}) => {
         }}
       >
         <AppPageItem
-          locked={false}
+          locked={true}
           app='ecodocs'
           appName='ecoDocs'
           assetObj={projectDocs}

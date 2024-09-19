@@ -5,6 +5,7 @@ import { useUniversalState } from "../../../Context";
 const MissingInfo = ({useUploadHelpers}) => {
   const {
     showMissingInfoPopup, setShowMissingInfoPopup,
+    selectedStation,
   } = useUploadHelpers
 
   const {
@@ -15,7 +16,7 @@ const MissingInfo = ({useUploadHelpers}) => {
   return (
     <View
       style={{
-        height: getResponsiveHeight(92),
+        height: getResponsiveHeight(selectedStation.numDirections !== 1 ? 112 : 92),
         width: getResponsiveWidth(358),
         position: 'absolute',
         top: getResponsiveHeight(708),
@@ -28,19 +29,21 @@ const MissingInfo = ({useUploadHelpers}) => {
       }}
     >
       <Text
-        numberOfLines={3}
+        numberOfLines={selectedStation.numDirections !== 1 ? 4 : 3}
         style={{
           ...styles.popupText,
-          height: getResponsiveHeight(60),
+          height: getResponsiveHeight(selectedStation.numDirections !== 1 ? 80 : 60),
           width: getResponsiveWidth(288),
           fontSize: getResponsiveHeight(13),
         }}
       >
-        You’re missing some info! Help keep your photo information accurate by filling out the information above.
+        {selectedStation.numDirections !== 1 
+        ? "You’re missing some info! Reupload your photos and help keep your photo information accurate by filling out the information above."
+        : "Bearing angle not detected. Proceed to upload photo without bearing angle or go back and retry."}
       </Text>
       <TouchableOpacity
         style={{
-          marginTop: getResponsiveHeight(18),
+          marginTop: getResponsiveHeight(selectedStation.numDirections !== 1 ? 28 : 18),
           marginLeft: getResponsiveWidth(16),
         }}
         onPress={() => {

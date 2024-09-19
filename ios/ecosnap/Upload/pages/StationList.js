@@ -11,6 +11,8 @@ import { gridArea } from '../../../layoutHelpers';
 
 import EcoForwardArrow from '../../assets/icons/EcoForwardArrow.svg';
 import EcoLeave from '../../assets/icons/EcoLeave.svg';
+import EcoManualStation from '../../assets/icons/EcoManualStation.svg';
+import EcoAutoStation from '../../assets/icons/EcoAutoStation.svg';
 import { ScrollView } from 'react-native-gesture-handler';
   
 
@@ -73,7 +75,6 @@ const StationList = ({useUploadHelpers}) => {
                     {stationData
                         .filter((i) => (!i.archived || i.archived === undefined) && i.oneOff !== true)
                         .map((station, idx) => {
-                            console.log(station.oneOff)
                         return (
                             <TouchableOpacity
                             key={idx}
@@ -84,33 +85,39 @@ const StationList = ({useUploadHelpers}) => {
                                 setShowMainNav(false);
                             }}
                             >
-                            <View
-                                style={{
-                                flexDirection: 'row',
-                                justifyContent: 'space-between',
-                                alignItems: 'center',
-                                height: getResponsiveHeight(51),
-                                backgroundColor: 'rgba(90,90,90,0.4)',
-                                borderRadius: 9,
-                                marginBottom: getResponsiveHeight(16),
-                                }}
-                            >
-                                <Text
-                                numberOfLines={1}
-                                style={{
-                                    fontFamily: 'Poppins-SemiBold',
-                                    color: '#F1F1F1',
-                                    fontSize: getResponsiveHeight(15),
-                                    marginLeft: getResponsiveWidth(16),
-                                    maxWidth: getResponsiveWidth(303),
-                                }}
+                                <View
+                                    style={{
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    height: getResponsiveHeight(51),
+                                    backgroundColor: 'rgba(90,90,90,0.4)',
+                                    borderRadius: 9,
+                                    marginBottom: getResponsiveHeight(16),
+                                    }}
                                 >
-                                {station.stationName}
-                                </Text>
-                                <View style={{ marginRight: getResponsiveWidth(18) }}>
-                                <EcoForwardArrow />
+                                    <View
+                                        style={{
+                                            marginLeft: getResponsiveWidth(16),
+                                        }}
+                                    >
+                                        {station.manual === true ? <EcoManualStation /> : <EcoAutoStation />}
+                                    </View>
+                                    <Text
+                                        numberOfLines={1}
+                                        style={{
+                                            fontFamily: 'Poppins-SemiBold',
+                                            color: '#F1F1F1',
+                                            fontSize: getResponsiveHeight(15),
+                                            width: getResponsiveWidth(282),
+                                            marginLeft: getResponsiveWidth(19),
+                                        }}
+                                    >
+                                        {station.stationName}
+                                    </Text>
+                                    <View style={{ marginRight: getResponsiveWidth(18) }}>
+                                        <EcoForwardArrow />
+                                    </View>
                                 </View>
-                            </View>
                             </TouchableOpacity>
                         );
                     })}
