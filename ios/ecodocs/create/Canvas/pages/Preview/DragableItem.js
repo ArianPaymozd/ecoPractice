@@ -4,8 +4,9 @@ import TextComponent from "../../../../consume/elements/TextComponent"
 import SingleLineInput from "../../../../consume/elements/SingleLineInput"
 import { useUniversalState } from "../../../../../Context"
 import EcoDragBurger from "../../../../assets/icons/EcoDragBurger.svg"
+import { memo } from "react"
 
-const DragableItem = ({element, useCanvasHelpers, usePreviewHelpers}) => {
+const DragableItem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
 
   const {
     getResponsiveHeight,
@@ -91,6 +92,6 @@ const DragableItem = ({element, useCanvasHelpers, usePreviewHelpers}) => {
         </Animated.View>
     </>
   )
-}
+})
 
 export default DragableItem;

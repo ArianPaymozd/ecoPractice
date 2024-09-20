@@ -28,7 +28,8 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   const [initialIndex, setInitialIndex] = useState(null)
   const [initialOrder, setInitialOrder] = useState(null)
   const [lastIndex, setLastIndex] = useState(null)
-  const [moving, setMoving] = useState([])
+  const [moving, setMoving] = useState(false)
+  const [display, setDisplay] = useState(previewElements)
 
   
   
@@ -53,7 +54,6 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   .minDistance(1)
   .onStart(() => {
     dragY.value = 0
-    setMoving(true)
   })
   .onUpdate((event) => {
     const {translationY} = event
@@ -67,27 +67,30 @@ const usePreviewHelpers = (useCanvasHelpers) => {
 
       return {...item, index: newIndex}
     })
-    if (JSON.stringify(newElements) === JSON.stringify(previewElements)) return
+    if (compare(newElements, previewElements)) return
     setLastIndex(index)
     setPreviewElements(newElements)
   })
   .onEnd(() => {
-    setMoving(false)
-    if (!selectedElement) return
-    for (const element of previewElements) {
-      const ordered = previewElements.sort((a, b) => a.index - b.index)
-      const index = ordered.findIndex(el => el.elementID === element.elementID)
-      const top = ordered.slice(0, index).reduce((acc, el) => acc + elementInfo[el.elementID].height, 0)
-      setElementInfo((prev) => ({
-        ...prev,
-        [element.elementID]: {
-          ...elementInfo[element.elementID],
-          y: top
-        }
-      }))
-    }
-    setSelectedElement(null)
     dragY.value = 0
+    if (!selectedElement) return
+    const newElements = {}
+      const ordered = previewElements.sort((a, b) => a.index - b.index)
+    for (const i in ordered) {
+      const element = ordered[i]
+      const top = ordered.slice(0, i).reduce((acc, el, idx) => acc + elementInfo[el.elementID].height + (idx + 1 * getResponsiveHeight(4)), getResponsiveHeight(4))
+      newElements[element.elementID] = {
+        ...elementInfo[element.elementID],
+        y: top
+      }
+    }
+    const difference = newElements[selectedElement.elementID].y - elementInfo[selectedElement.elementID].y
+    dragY.value = difference
+    setElementInfo(newElements)
+    setTimeout(() => {
+      setSelectedElement(null)
+    }, 1000)
+    
   }).runOnJS(true)
   
   
@@ -95,9 +98,8 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   
   
   // useEffects
-  useEffect(() => {
-    console.log(moving)
-  }, [moving])
+
+
 
 
   
@@ -109,6 +111,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
 
   const sortedIndex = (value) => {
     const elements = Object.keys(elementInfo).map((key) => key === selectedElement.elementID ? {...elementInfo[key], y: value + getResponsiveHeight(4)} : elementInfo[key]).sort((a, b) => a.y - b.y)
+    console.log(elements.length, elements)
     const index = elements.findIndex((item) => item.elementID === selectedElement.elementID)
     return index
   }
@@ -126,6 +129,13 @@ const usePreviewHelpers = (useCanvasHelpers) => {
     return elements;
   };
 
+  const compare = (newElements, oldElements) => {
+    for (const i in newElements) {
+      if (newElements[i].index !== oldElements[i].index) return false
+    }
+    return true;
+  };
+
 
 
 
@@ -137,10 +147,10 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   
   // HANDLERS
   const handleSelectElement = (element, dragType) => {
+    setSelectedElement(element)
     setDragType(dragType)
     setInitialIndex(element.index)
     setInitialOrder(previewElements)
-    setSelectedElement(element)
   }
   
   
@@ -150,6 +160,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
         selectedElement, setSelectedElement,
         elementInfo, setElementInfo,
         moving, setMoving,
+        display, setDisplay,
 
 
 
