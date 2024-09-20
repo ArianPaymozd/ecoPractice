@@ -37,6 +37,7 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 	const {
 		setShowPreviewMode,
 		previewElements, setPreviewElements,
+		moving, setMoving,
 
 
 		styles,

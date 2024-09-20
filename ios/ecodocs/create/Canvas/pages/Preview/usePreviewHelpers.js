@@ -28,7 +28,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   const [initialIndex, setInitialIndex] = useState(null)
   const [initialOrder, setInitialOrder] = useState(null)
   const [lastIndex, setLastIndex] = useState(null)
-  const [newPreview, preview] = useState([])
+  const [moving, setMoving] = useState([])
 
   
   
@@ -53,6 +53,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   .minDistance(1)
   .onStart(() => {
     dragY.value = 0
+    setMoving(true)
   })
   .onUpdate((event) => {
     const {translationY} = event
@@ -71,6 +72,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
     setPreviewElements(newElements)
   })
   .onEnd(() => {
+    setMoving(false)
     if (!selectedElement) return
     for (const element of previewElements) {
       const ordered = previewElements.sort((a, b) => a.index - b.index)
@@ -93,6 +95,9 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   
   
   // useEffects
+  useEffect(() => {
+    console.log(moving)
+  }, [moving])
 
 
   
@@ -109,7 +114,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   }
 
   const moveItem = (elements, currentIndex, prevIndex) => {
-    var element = elements[prevIndex];
+    const element = elements[prevIndex];
     elements.splice(prevIndex, 1);
     elements.splice(currentIndex, 0, element);
     return elements;
@@ -144,6 +149,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
       return {
         selectedElement, setSelectedElement,
         elementInfo, setElementInfo,
+        moving, setMoving,
 
 
 

@@ -40,9 +40,10 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
   const getTop = () => {
     const ordered = previewElements.sort((a, b) => a.index - b.index)
     const index = ordered.findIndex(el => el.elementID === element.elementID)
-    const top = ordered.slice(0, index).reduce((acc, el) => acc + elementInfo[el.elementID].height, 0)
+    const top = ordered.slice(0, index).reduce((acc, el, idx) => acc + elementInfo[el.elementID].height + (idx + 1 * 4), 4)
     return top
   }
+  
 
   
 
