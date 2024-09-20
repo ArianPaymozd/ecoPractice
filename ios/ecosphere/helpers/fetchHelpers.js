@@ -261,18 +261,19 @@ export const getStations = async (projectID) => {
 };
 
 export const getDocs = async (orgCode) => {
-  const formsData = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get`, {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-    },
-    body: JSON.stringify({
-      orgCode: orgCode,
-    }),
-  });
-  const forms = await formsData.json();
-  return forms;
+  // const formsData = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get`, {
+  //   method: 'POST',
+  //   headers: {
+  //     'content-type': 'application/json',
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //   },
+  //   body: JSON.stringify({
+  //     orgCode: orgCode,
+  //   }),
+  // });
+  // const forms = await formsData.json();
+  // return forms;
+  return []
 };
 
 // UPDATE

@@ -28,6 +28,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   const [initialIndex, setInitialIndex] = useState(null)
   const [initialOrder, setInitialOrder] = useState(null)
   const [lastIndex, setLastIndex] = useState(null)
+  const [newPreview, preview] = useState([])
 
   
   

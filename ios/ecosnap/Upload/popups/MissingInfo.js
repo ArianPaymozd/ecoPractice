@@ -37,7 +37,7 @@ const MissingInfo = ({useUploadHelpers}) => {
           fontSize: getResponsiveHeight(13),
         }}
       >
-        {selectedStation.numDirections !== 1 
+        {selectedStation.numDirections > 1 || selectedStation.oneOff === true
         ? "You’re missing some info! Reupload your photos and help keep your photo information accurate by filling out the information above."
         : "Bearing angle not detected. Proceed to upload photo without bearing angle or go back and retry."}
       </Text>

@@ -44,6 +44,7 @@ const useCanvasHelpers = () => {
   const [areaSize, setAreaSize] = useState({width: 0, height: 0})
   const [selectedText, setSelectedText] = useState({})
   const [previewElements, setPreviewElements] = useState(null)
+  const [newPreview, setNewPreview] = useState([])
   
   
   
@@ -551,6 +552,7 @@ const useCanvasHelpers = () => {
       areaSize, setAreaSize,
       selectedText, setSelectedText,
       previewElements, setPreviewElements,
+      newPreview, setNewPreview,
 
 
 

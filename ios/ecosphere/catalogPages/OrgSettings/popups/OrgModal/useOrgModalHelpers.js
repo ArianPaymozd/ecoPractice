@@ -292,6 +292,8 @@ const useOrgModalHelpers = (toggler) => {
       }),
     });
     setDeleting(false);
+    setPopupMsgState({ message: `Success: ${org.orgName} has been deleted`, success: true });
+    setClearPopupState(true);
     const lastOrg = await fillOrgInfo();
     await fillRoleInfo(lastOrg);
     toggler(false);

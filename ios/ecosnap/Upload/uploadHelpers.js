@@ -909,7 +909,7 @@ const useUploadHelpers = () => {
         }
         setSinglePhotoDir(dir);
         await parseManualPic(dir, true, result.assets[0], date);
-        if (selectedStationImages.length === 0) {
+        if (selectedStationImages.length === 0 && selectedStation.oneOff !== true) {
           setShowMissingDirectionPopup(true);
         } else {
           setShowMissingInfoPopup(true);
@@ -1085,7 +1085,7 @@ const useUploadHelpers = () => {
         }),
       });
     }
-    await getStations(uploadProjectID, false);
+    await getStations(uploadProjectID, true);
     setShowMainNav(true);
     setBuffering(false);
     setShowBufferProgress(true);
