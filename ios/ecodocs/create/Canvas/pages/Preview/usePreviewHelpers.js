@@ -30,8 +30,20 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   const [lastIndex, setLastIndex] = useState(null)
   const [moving, setMoving] = useState(false)
   const [display, setDisplay] = useState(previewElements)
+  const [blocks, setBlocks] = useState([])
+  const [invalid, setInvalid] = useState(false)
+  const [invalidIDX, setInvalidIDX] = useState(null)
+  const [displaySeperators, setDisplaySeperators] = useState(
+    previewElements.filter((e) => e.elementType === "text").map(e => {
+      return {
+        elementID: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+        elementType: "seperator",
+        index: e.index,
+      }
+    })
+  )
 
-  
+  // if theres a visible seperator above a thing add the height to getTop in animatedItem, mark the visible ones by linking the seperator to teh text element and marking it as used, i think i can use a sharedValue
   
   
   // REFS
@@ -53,6 +65,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   const drag = Gesture.Pan()
   .minDistance(1)
   .onStart(() => {
+    setMoving(true)
     dragY.value = 0
   })
   .onUpdate((event) => {
@@ -61,21 +74,31 @@ const usePreviewHelpers = (useCanvasHelpers) => {
     dragY.value = translationY
     const currentY = elementInfo[selectedElement.elementID].y + translationY
     const index = sortedIndex(currentY)
-    const newElementsOrder = dragType === "move" ? moveItem([...previewElements], index, lastIndex ? lastIndex : 0) : switchItem([...initialOrder], index)
+    const newElementsOrder = dragType === "move" ? moveItem([...previewElements], index, lastIndex) : switchItem([...initialOrder], index)
     const newElements = previewElements.map((item) => {
       const newIndex = newElementsOrder.findIndex((element) => element.elementID === item.elementID)
 
       return {...item, index: newIndex}
     })
+    const [newInvalid, invalidIndex] = isInvalid(newElements)
+    if (newInvalid !== invalid) {
+      setInvalid(newInvalid)
+      setInvalidIDX(invalidIndex)
+    }
     if (compare(newElements, previewElements)) return
     setLastIndex(index)
     setPreviewElements(newElements)
   })
   .onEnd(() => {
-    dragY.value = 0
     if (!selectedElement) return
+    const usedElements = invalid ? initialOrder : previewElements
+    if (invalid) {
+      setPreviewElements(initialOrder)
+      setInvalid(false)
+      setInvalidIDX(null)
+    }
     const newElements = {}
-      const ordered = previewElements.sort((a, b) => a.index - b.index)
+    const ordered = usedElements.sort((a, b) => a.index - b.index)
     for (const i in ordered) {
       const element = ordered[i]
       const top = ordered.slice(0, i).reduce((acc, el, idx) => acc + elementInfo[el.elementID].height + (idx + 1 * getResponsiveHeight(4)), getResponsiveHeight(4))
@@ -84,22 +107,30 @@ const usePreviewHelpers = (useCanvasHelpers) => {
         y: top
       }
     }
-    const difference = newElements[selectedElement.elementID].y - elementInfo[selectedElement.elementID].y
-    dragY.value = difference
+    setLastIndex(null)
     setElementInfo(newElements)
-    setTimeout(() => {
-      setSelectedElement(null)
-    }, 1000)
+    setSelectedElement(null)
+    dragY.value = 0
     
   }).runOnJS(true)
+
+  const isInvalid = (elements) => {
+    let index = null
+    return [elements.some((e, idx) => {
+      if (e.elementType === "singleLineText" && (idx === 0 || elements[idx - 1].elementType === "seperator")) {
+        index = idx
+        return true
+      } else {
+        return false
+      }
+    }), index]
+  }
   
   
   
   
   
   // useEffects
-
-
 
 
   
@@ -111,7 +142,6 @@ const usePreviewHelpers = (useCanvasHelpers) => {
 
   const sortedIndex = (value) => {
     const elements = Object.keys(elementInfo).map((key) => key === selectedElement.elementID ? {...elementInfo[key], y: value + getResponsiveHeight(4)} : elementInfo[key]).sort((a, b) => a.y - b.y)
-    console.log(elements.length, elements)
     const index = elements.findIndex((item) => item.elementID === selectedElement.elementID)
     return index
   }
@@ -130,8 +160,10 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   };
 
   const compare = (newElements, oldElements) => {
-    for (const i in newElements) {
-      if (newElements[i].index !== oldElements[i].index) return false
+    for (const i of newElements) {
+      if (i.index !== oldElements.find(e => e.elementID === i.elementID).index) {
+        return false
+      }
     }
     return true;
   };
@@ -147,6 +179,8 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   
   // HANDLERS
   const handleSelectElement = (element, dragType) => {
+    dragY.value = 0
+    setLastIndex(previewElements.findIndex(i => i.elementID === element.elementID))
     setSelectedElement(element)
     setDragType(dragType)
     setInitialIndex(element.index)
@@ -161,6 +195,10 @@ const usePreviewHelpers = (useCanvasHelpers) => {
         elementInfo, setElementInfo,
         moving, setMoving,
         display, setDisplay,
+        blocks, setBlocks,
+        invalid, setInvalid,
+        invalidIDX, setInvalidIDX,
+        displaySeperators, setDisplaySeperators,
 
 
 

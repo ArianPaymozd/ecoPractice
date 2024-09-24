@@ -28,6 +28,8 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 	const {
 		selectedElement, setSelectedElement,
 		display, setDisplay,	
+		blocks, setBlocks,
+		displaySeperators, setDisplaySeperators,
 
 
 		drag,
@@ -116,11 +118,17 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 					{
 						 display && display.flatMap((element, idx) => {
 							
-								return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+							return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
 							
 						})
 					}
-					{/* {selectedElement && <DragableItem element={selectedElement} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} />} */}
+					{/* {
+						 displaySeperators && displaySeperators.flatMap((element, idx) => {
+							
+							return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+							
+						})
+					} */}
 					</Pressable>
 				</GestureDetector>
 			</ScrollView>

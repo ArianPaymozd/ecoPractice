@@ -5,6 +5,7 @@ import SingleLineInput from "../../../../consume/elements/SingleLineInput"
 import { useUniversalState } from "../../../../../Context"
 import EcoDragBurger from "../../../../assets/icons/EcoDragBurger.svg"
 import { memo, useEffect } from "react"
+import Seperator from "./Seperator"
 
 const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
 
@@ -16,6 +17,8 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
 	const {
 		selectedElement, setSelectedElement,
     elementInfo, setElementInfo,  
+    invalid, setInvalid,
+    invalidIDX, setInvalidIDX,
 
 
     dragY,
@@ -37,11 +40,19 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
 		styles,
 	} = useCanvasHelpers
 
+  const isSelected = () => {
+    if (selectedElement && selectedElement.elementID === element.elementID) {
+      return true
+    } else {
+      return false
+    }
+  }
+
   const getTop = () => {
     if (!elementInfo[element.elementID]) return 0
     const ordered = previewElements.sort((a, b) => a.index - b.index)
     const index = ordered.findIndex(el => el.elementID === element.elementID)
-    const top = ordered.slice(0, index).reduce((acc, el, idx) => acc + elementInfo[el.elementID].height + (idx + 1 * getResponsiveHeight(4)), getResponsiveHeight(4))
+    const top = ordered.slice(0, index).reduce((acc, el, idx) => acc + elementInfo[el.elementID]?.height + (idx + 1 * getResponsiveHeight(4)), getResponsiveHeight(4))
     return top
   }
 
@@ -50,25 +61,22 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
   }
 
   const top = useSharedValue(getTop())
+  const isSelectedValue = useSharedValue(false)
 
-  const dragStyles = useAnimatedStyle(() => ({
-    zIndex: 10,
-    transform: [
-      {translateY: withSpring(dragY.value, {overshootClamping: true})},
-      {scaleY: 1.1}
-    ]
-  }))
   const moveStyles = useAnimatedStyle(() => ({
     top: withTiming(top.value),
     transform: [
-      {translateY: withSpring(0, {overshootClamping: true})},
+      {translateY: withSpring(isSelectedValue.value ? dragY.value : 0, {overshootClamping: true})},
       {scaleY: 1}
     ]
   }))
 
   useEffect(() => {
+    isSelectedValue.value = isSelected()
+    if (isSelected()) return
     top.value = getTop()
-  }, [JSON.stringify(previewElements), JSON.stringify(elementInfo)])
+  }, [JSON.stringify(previewElements), JSON.stringify(elementInfo), JSON.stringify(selectedElement)])
+
 
   
   
@@ -80,15 +88,15 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
       style={[
         {
           position: elementInfo[element.elementID] ? "absolute" : "relative",
+          zIndex: isSelected() ? 20 : 1,
           width: "100%",
           marginTop: getResponsiveHeight(elementInfo[element.elementID] ? 0 : 4),
           transform: [
             {translateY: 0},
             {scaleY: 1}
           ],
-          zIndex: 1,
         }, 
-        (selectedElement && selectedElement.elementID === element.elementID) ? dragStyles : moveStyles,
+        moveStyles,
       ]}
       onLayout={(event) => {
         if (selectedElement) return
@@ -113,7 +121,7 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
           width: getResponsiveWidth(324),
           height: "100%",
           zIndex: 10,
-          borderColor: "#3D97DB",
+          borderColor: invalid && invalidIDX === getPreviewElement().index ? "red" : "#3D97DB",
           borderWidth: 1,
           borderRadius: 4,
         }}
@@ -135,6 +143,7 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
       </TouchableOpacity>
       {element.elementType === "text" && <TextComponent element={element} />}
       {element.elementType === "singleLineText" && <SingleLineInput element={element} />}
+      {element.elementType === "seperator" && <Seperator element={element} />}
     </Animated.View>
   )
 })
