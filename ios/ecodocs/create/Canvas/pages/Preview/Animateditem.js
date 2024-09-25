@@ -19,6 +19,8 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
     elementInfo, setElementInfo,  
     invalid, setInvalid,
     invalidIDX, setInvalidIDX,
+    seperatorInfo, setSeperatorInfo,
+    shownSeperators, setShownSeperators,
 
 
     dragY,
@@ -49,10 +51,59 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
   }
 
   const getTop = () => {
-    if (!elementInfo[element.elementID]) return 0
+    if (!elementInfo[element.elementID]) {
+      return 0
+    }
     const ordered = previewElements.sort((a, b) => a.index - b.index)
     const index = ordered.findIndex(el => el.elementID === element.elementID)
-    const top = ordered.slice(0, index).reduce((acc, el, idx) => acc + elementInfo[el.elementID]?.height + (idx + 1 * getResponsiveHeight(4)), getResponsiveHeight(4))
+    // const beforeSeperators = ordered
+    // .slice(0, index)
+    // .reduce((acc, el, idx) => 
+    //   acc 
+    //   + elementInfo[`SEPERATOR_${el.elementID}`] ? elementInfo[`SEPERATOR_${el.elementID}`].height : 0 
+    //   + elementInfo[`SEPERATOR_${el.elementID}`] && elementInfo[`SEPERATOR_${el.elementID}`].height > 0 ? (idx + 1 * getResponsiveHeight(4)) : 0
+    //   ,getResponsiveHeight(4)
+    // )
+    // console.log("BEFORE SEPERATORS", beforeSeperators)
+    // const top = ordered
+    // .slice(0, index)
+    // .reduce((acc, el, idx) => 
+    //   acc 
+    //   + elementInfo[el.elementID]?.height 
+    //   + (idx + 1 * getResponsiveHeight(4)) 
+    //   ,getResponsiveHeight(4)
+    // )
+    const top = ordered
+    .slice(0, index + 1)
+    .reduce((acc, el, idx) => {
+      if (idx === index) {
+        if (shownSeperators[el.elementID]) {
+          return acc + getResponsiveHeight(92)
+        }
+        return acc
+      } else {
+        return acc
+        + elementInfo[el.elementID].height
+        + (idx + 1 * getResponsiveHeight(4))
+        + (shownSeperators[el.elementID] ? getResponsiveHeight(92) : 0)
+      }
+    }, getResponsiveHeight(4))
+
+    // let top = getResponsiveHeight(4)
+    // for (let i = 0; i <= index; i++) {
+    //   if (i === index) {
+    //     if (seperatorInfo[ordered[i].elementID]) {
+    //       top += seperatorInfo[ordered[i].elementID].height
+    //     }
+    //     continue
+    //   }
+    //   if (!elementInfo[ordered[i].elementID]) continue
+    //   top += elementInfo[ordered[i].elementID].height 
+    //   top += (i + 1 * getResponsiveHeight(4))
+    //   if (seperatorInfo[ordered[i].elementID]) {
+    //     top += seperatorInfo[ordered[i].elementID].height
+    //   }
+    // }
     return top
   }
 
@@ -75,7 +126,7 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
     isSelectedValue.value = isSelected()
     if (isSelected()) return
     top.value = getTop()
-  }, [JSON.stringify(previewElements), JSON.stringify(elementInfo), JSON.stringify(selectedElement)])
+  }, [JSON.stringify(previewElements), JSON.stringify(elementInfo), JSON.stringify(selectedElement), JSON.stringify(shownSeperators)])
 
 
   
@@ -127,7 +178,7 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
         }}
       />
       <TouchableOpacity
-        onPressIn={() => handleSelectElement(element, "move")}
+        onPressIn={() => handleSelectElement(getPreviewElement(), "move")}
         style={{
           position: "absolute",
           top: 0,

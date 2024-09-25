@@ -363,24 +363,6 @@ const useCanvasHelpers = () => {
 
     const handleOpenPreview = () => {
       const newElements = orderElements()
-      let sepArray = []
-      // for (const i in newElements) {
-      //   const e = newElements[i]
-      //   const prevE = newElements[i - 1]
-      //   if (prevE === undefined || (e.elementType === "text" && prevE.elementType !== "seperator")) {
-      //     const seperator = {
-      //       elementID: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
-      //       elementType: "seperator"
-      //     }
-      //     sepArray.push(seperator)
-      //     newElements.splice(i, 0, seperator)
-      //   }
-      // }
-  
-      // for (const i in newElements) {
-      //   const e = newElements[i]
-      //   e.index = i
-      // }
       setPreviewElements(newElements)
       setShowPreviewMode(true)
     }

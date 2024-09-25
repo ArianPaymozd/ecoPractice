@@ -12,6 +12,7 @@ import { GestureDetector, GestureHandlerRootView } from "react-native-gesture-ha
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import Animateditem from "./Animateditem";
 import DragableItem from "./DragableItem";
+import Seperator from "./Seperator";
 
 const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 	const {
@@ -122,13 +123,13 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 							
 						})
 					}
-					{/* {
+					{
 						 displaySeperators && displaySeperators.flatMap((element, idx) => {
 							
-							return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+							return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
 							
 						})
-					} */}
+					}
 					</Pressable>
 				</GestureDetector>
 			</ScrollView>

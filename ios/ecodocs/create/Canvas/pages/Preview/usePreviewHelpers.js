@@ -24,6 +24,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   // STATE VALUES
   const [selectedElement, setSelectedElement] = useState(null)
   const [elementInfo, setElementInfo] = useState({})
+  const [seperatorInfo, setSeperatorInfo] = useState({})
   const [dragType, setDragType] = useState(null)
   const [initialIndex, setInitialIndex] = useState(null)
   const [initialOrder, setInitialOrder] = useState(null)
@@ -33,10 +34,11 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   const [blocks, setBlocks] = useState([])
   const [invalid, setInvalid] = useState(false)
   const [invalidIDX, setInvalidIDX] = useState(null)
+  const [shownSeperators, setShownSeperators] = useState({})
   const [displaySeperators, setDisplaySeperators] = useState(
     previewElements.filter((e) => e.elementType === "text").map(e => {
       return {
-        elementID: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+        elementID: e.elementID,
         elementType: "seperator",
         index: e.index,
       }
@@ -86,6 +88,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
       setInvalidIDX(invalidIndex)
     }
     if (compare(newElements, previewElements)) return
+    findSeperators(newElementsOrder)
     setLastIndex(index)
     setPreviewElements(newElements)
   })
@@ -99,9 +102,24 @@ const usePreviewHelpers = (useCanvasHelpers) => {
     }
     const newElements = {}
     const ordered = usedElements.sort((a, b) => a.index - b.index)
-    for (const i in ordered) {
+    for (let i in ordered) {
+      i = parseInt(i)
       const element = ordered[i]
-      const top = ordered.slice(0, i).reduce((acc, el, idx) => acc + elementInfo[el.elementID].height + (idx + 1 * getResponsiveHeight(4)), getResponsiveHeight(4))
+      const top = ordered
+      .slice(0, i + 1)
+      .reduce((acc, el, idx) => {
+        if (idx === i) {
+          if (shownSeperators[el.elementID]) {
+            return acc + getResponsiveHeight(92)
+          }
+          return acc
+        } else {
+          return acc
+          + elementInfo[el.elementID].height
+          + (i + 1 * getResponsiveHeight(4))
+          + (shownSeperators[el.elementID] ? getResponsiveHeight(92) : 0)
+        }
+      }, getResponsiveHeight(4))
       newElements[element.elementID] = {
         ...elementInfo[element.elementID],
         y: top
@@ -114,23 +132,21 @@ const usePreviewHelpers = (useCanvasHelpers) => {
     
   }).runOnJS(true)
 
-  const isInvalid = (elements) => {
-    let index = null
-    return [elements.some((e, idx) => {
-      if (e.elementType === "singleLineText" && (idx === 0 || elements[idx - 1].elementType === "seperator")) {
-        index = idx
-        return true
-      } else {
-        return false
-      }
-    }), index]
-  }
   
   
   
   
   
   // useEffects
+
+  // useEffect(() => {
+  //   console.log("elementInfo", elementInfo)
+  // }, [JSON.stringify(elementInfo)])
+
+
+  // useEffect(() => {
+  //   console.log("SEPERATORS", seperatorInfo)
+  // }, [JSON.stringify(seperatorInfo)])
 
 
   
@@ -141,7 +157,14 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   // FUNCTIONS
 
   const sortedIndex = (value) => {
-    const elements = Object.keys(elementInfo).map((key) => key === selectedElement.elementID ? {...elementInfo[key], y: value + getResponsiveHeight(4)} : elementInfo[key]).sort((a, b) => a.y - b.y)
+    const elements = Object.keys(elementInfo)
+    .filter(key => !key.startsWith(`SEPERATOR_`))
+    .map((key) => 
+      key === selectedElement.elementID 
+      ? {...elementInfo[key], y: value + getResponsiveHeight(4)} 
+      : elementInfo[key]
+    )
+    .sort((a, b) => a.y - b.y)
     const index = elements.findIndex((item) => item.elementID === selectedElement.elementID)
     return index
   }
@@ -168,6 +191,39 @@ const usePreviewHelpers = (useCanvasHelpers) => {
     return true;
   };
 
+  const isInvalid = (elements) => {
+    let index = null
+    return [elements.some((e, idx) => {
+      if (e.elementType === "singleLineText" && (idx === 0 || elements[idx - 1].elementType === "seperator")) {
+        index = idx
+        return true
+      } else {
+        return false
+      }
+    }), index]
+  }
+
+  const findSeperators = (elements) => {
+    for (let i in elements) {
+      i = parseInt(i)
+      const e = elements[(i)]
+      if (e.elementType === "text") {
+        if (elements[(i) + 1] && elements[(i) + 1]?.elementType === "singleLineText" && i !== 0) {
+          setShownSeperators(prev => ({
+            ...prev,
+            [e.elementID]: true
+          }))
+        } else {
+          setShownSeperators(prev => ({
+            ...prev,
+            [e.elementID]: false
+          }))
+
+        }
+      }
+
+    }
+  }
 
 
 
@@ -199,6 +255,8 @@ const usePreviewHelpers = (useCanvasHelpers) => {
         invalid, setInvalid,
         invalidIDX, setInvalidIDX,
         displaySeperators, setDisplaySeperators,
+        shownSeperators, setShownSeperators,
+        seperatorInfo, setSeperatorInfo,
 
 
 
