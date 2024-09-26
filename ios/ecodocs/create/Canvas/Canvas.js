@@ -266,7 +266,7 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => handleAddElement("singleLineText")
+            onPress={() => handleAddElement("text")
             // onPress={() => setShowComponentsSlideup(true)
             }
           >

@@ -22,6 +22,7 @@ const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => 
     invalidIDX, setInvalidIDX,
     shownSeperators, setShownSeperators,
     seperatorInfo, setSeperatorInfo,
+    seperatorUpdate,
 
 
     dragY,
@@ -33,6 +34,8 @@ const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => 
     selectedHeight,
 
 		handleSelectElement,
+    handleBlockUp,
+    handleBlockDown,
 	} = usePreviewHelpers
 
 	const {
@@ -56,7 +59,7 @@ const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => 
       return 0
     }
     const ordered = previewElements.sort((a, b) => a.index - b.index)
-    const index = ordered.findIndex(el => el.elementID === element.elementID)
+    const index = parseInt(getPreviewElement().index)
     // const beforeSeperators = ordered
     // .slice(0, index)
     // .reduce((acc, el, idx) => 
@@ -83,6 +86,7 @@ const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => 
         return acc
         + elementInfo[el.elementID].height
         + (idx + 1 * getResponsiveHeight(4))
+        + (shownSeperators[el.elementID] ? getResponsiveHeight(92) : 0)
       }
     }, getResponsiveHeight(4))
     return top + getResponsiveHeight(18)
@@ -97,17 +101,12 @@ const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => 
 
   const moveStyles = useAnimatedStyle(() => ({
     top: withTiming(top.value),
-    transform: [
-      {translateY: withSpring(isSelectedValue.value ? dragY.value : 0, {overshootClamping: true})},
-      {scaleY: 1}
-    ]
   }))
 
   useEffect(() => {
-    isSelectedValue.value = isSelected()
-    if (isSelected()) return
     top.value = getTop()
-  }, [JSON.stringify(previewElements), JSON.stringify(elementInfo), JSON.stringify(selectedElement)])
+    
+  }, [seperatorUpdate])
 
 
   
@@ -134,7 +133,11 @@ const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => 
         moveStyles,
       ]}
     >
-      <EcoSeparatorArrow height={getResponsiveHeight(10)} width={getResponsiveWidth(17)} />
+      <TouchableOpacity
+        onPress={() => {handleBlockDown(getPreviewElement())}}
+      >
+        <EcoSeparatorArrow height={getResponsiveHeight(10)} width={getResponsiveWidth(17)} />
+      </TouchableOpacity>
       <View 
         style={{
           height: 2,
@@ -143,13 +146,14 @@ const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => 
           marginVertical: getResponsiveHeight(16),
         }}
       />
-      <View
+      <TouchableOpacity
         style={{
           transform: [{rotate: "180deg"}],
         }}
+        onPress={() => {handleBlockUp(getPreviewElement())}}
       >
-      <EcoSeparatorArrow height={getResponsiveHeight(10)} width={getResponsiveWidth(17)} />
-      </View>
+        <EcoSeparatorArrow height={getResponsiveHeight(10)} width={getResponsiveWidth(17)} />
+      </TouchableOpacity>
     </Animated.View>
   )
 })

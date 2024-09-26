@@ -31,10 +31,11 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   const [lastIndex, setLastIndex] = useState(null)
   const [moving, setMoving] = useState(false)
   const [display, setDisplay] = useState(previewElements)
-  const [blocks, setBlocks] = useState([])
+  const [blocks, setBlocks] = useState({})
   const [invalid, setInvalid] = useState(false)
   const [invalidIDX, setInvalidIDX] = useState(null)
   const [shownSeperators, setShownSeperators] = useState({})
+  const [seperatorUpdate, setSeperatorUpdate] = useState(0)
   const [displaySeperators, setDisplaySeperators] = useState(
     previewElements.filter((e) => e.elementType === "text").map(e => {
       return {
@@ -88,9 +89,10 @@ const usePreviewHelpers = (useCanvasHelpers) => {
       setInvalidIDX(invalidIndex)
     }
     if (compare(newElements, previewElements)) return
-    findSeperators(newElementsOrder)
+    findSeperators(newElements.sort((a, b) => a.index - b.index))
     setLastIndex(index)
     setPreviewElements(newElements)
+    setSeperatorUpdate(prev => prev + 1)
   })
   .onEnd(() => {
     if (!selectedElement) return
@@ -128,6 +130,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
     setLastIndex(null)
     setElementInfo(newElements)
     setSelectedElement(null)
+    setSeperatorUpdate(prev => prev + 1)
     dragY.value = 0
     
   }).runOnJS(true)
@@ -144,9 +147,11 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   // }, [JSON.stringify(elementInfo)])
 
 
-  // useEffect(() => {
-  //   console.log("SEPERATORS", seperatorInfo)
-  // }, [JSON.stringify(seperatorInfo)])
+  useEffect(() => {
+    findSeperators(display.sort((a, b) => a.index - b.index))
+    setSeperatorUpdate(prev => prev + 1)
+  }, [JSON.stringify(display)])
+
 
 
   
@@ -156,12 +161,42 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   
   // FUNCTIONS
 
+  const getElementInfo = () => {
+    const newElementInfo = {}
+    const sortedElements = previewElements.sort((a, b) => a.index - b.index)
+    for (let i in sortedElements) {
+      i = parseInt(i)
+      const element = sortedElements[i]
+      const top = sortedElements
+      .slice(0, i + 1)
+      .reduce((acc, el, idx) => {
+        if (idx === i) {
+          if (shownSeperators[el.elementID]) {
+            return acc + getResponsiveHeight(92)
+          }
+          return acc
+        } else {
+          return acc
+          + elementInfo[el.elementID].height
+          + (i + 1 * getResponsiveHeight(4))
+          + (shownSeperators[el.elementID] ? getResponsiveHeight(92) : 0)
+        }
+      }, getResponsiveHeight(4))
+      newElementInfo[element.elementID] = {
+        ...elementInfo[element.elementID],
+        y: top,
+        text: element.text
+      }
+    }
+    return newElementInfo
+  }
+
   const sortedIndex = (value) => {
+    const elementInfo = getElementInfo()
     const elements = Object.keys(elementInfo)
-    .filter(key => !key.startsWith(`SEPERATOR_`))
     .map((key) => 
       key === selectedElement.elementID 
-      ? {...elementInfo[key], y: value + getResponsiveHeight(4)} 
+      ? {...elementInfo[key], y: value - getResponsiveHeight(4)} 
       : elementInfo[key]
     )
     .sort((a, b) => a.y - b.y)
@@ -204,25 +239,48 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   }
 
   const findSeperators = (elements) => {
+    const newShown = {}
+    const newBlocks = {}
+    let sorted = []
     for (let i in elements) {
       i = parseInt(i)
-      const e = elements[(i)]
+      const e = elements[i]
       if (e.elementType === "text") {
         if (elements[(i) + 1] && elements[(i) + 1]?.elementType === "singleLineText" && i !== 0) {
-          setShownSeperators(prev => ({
-            ...prev,
-            [e.elementID]: true
-          }))
-        } else {
-          setShownSeperators(prev => ({
-            ...prev,
-            [e.elementID]: false
-          }))
-
+          sorted.push(e)
+          newShown[e.elementID] = true
+        } else if (elements[(i) - 1] && elements[(i) - 1]?.elementType === "singleLineText") {
+          sorted.push(e)
+          newShown[e.elementID] = true
         }
       }
-
     }
+    sorted = sorted.sort((a, b) => a.index - b.index)
+    for (let i in sorted) {
+      i = parseInt(i)
+      const e = sorted[i]
+      let bS = 0
+      let aE = 0
+      if (i === 0) {
+        aE = sorted[i + 1] ? sorted[i + 1].index : elements.length
+        newBlocks[e.elementID] = {
+          bS: bS,
+          aE: aE,
+          index: e.index
+        }
+      } else {
+        bS = sorted[i - 1].index
+        aE = sorted[i + 1] ? sorted[i + 1].index : elements.length
+        newBlocks[e.elementID] = {
+          bS: bS,
+          aE: aE,
+          index: e.index
+        }
+      }
+    }
+    setShownSeperators(newShown)
+    setBlocks(newBlocks)
+    return newShown
   }
 
 
@@ -242,6 +300,99 @@ const usePreviewHelpers = (useCanvasHelpers) => {
     setInitialIndex(element.index)
     setInitialOrder(previewElements)
   }
+
+  const handleBlockUp = (element) => {
+    const info = blocks[element.elementID]
+    const after = previewElements.slice(info.index, info.aE)
+    let newElements = [...previewElements]
+    for (let i = info.index; i < info.aE; i++) {
+      newElements[i] = "DELETE"
+    }
+    newElements.splice(info.bS , 0, ...after)
+    newElements = newElements.filter(e => e !== "DELETE")
+    
+    
+    const sortedElements = newElements.map((item, idx) => {
+      return {...item, index: idx}
+    })
+    
+    const newElementInfo = {}
+
+    const newShown = findSeperators(sortedElements)
+    for (let i in sortedElements) {
+      i = parseInt(i)
+      const element = sortedElements[i]
+      const top = sortedElements
+      .slice(0, i + 1)
+      .reduce((acc, el, idx) => {
+        if (idx === i) {
+          if (newShown[el.elementID]) {
+            return acc + getResponsiveHeight(92)
+          }
+          return acc
+        } else {
+          return acc
+          + elementInfo[el.elementID].height
+          + (i + 1 * getResponsiveHeight(4))
+          + (newShown[el.elementID] ? getResponsiveHeight(92) : 0)
+        }
+      }, getResponsiveHeight(4))
+      newElementInfo[element.elementID] = {
+        ...elementInfo[element.elementID],
+        y: top
+      }
+    }
+    setElementInfo(newElementInfo)
+    setPreviewElements(sortedElements)
+    setSeperatorUpdate(prev => prev + 1)
+  }
+
+  const handleBlockDown = (element) => {
+    const info = blocks[element.elementID]
+    const before = previewElements.slice(info.bS, info.index)
+    let newElements = [...previewElements]
+    for (let i = info.bS; i < info.index; i++) {
+      newElements[i] = "DELETE"
+    }
+    newElements.splice(info.aE , 0, ...before)
+    newElements = newElements.filter(e => e !== "DELETE")
+    
+    
+    const newElementInfo = {}
+
+    const sortedElements = newElements.map((item, idx) => {
+      return {...item, index: idx}
+    })
+    
+
+    const newShown = findSeperators(sortedElements)
+    for (let i in sortedElements) {
+      i = parseInt(i)
+      const element = sortedElements[i]
+      const top = sortedElements
+      .slice(0, i + 1)
+      .reduce((acc, el, idx) => {
+        if (idx === i) {
+          if (newShown[el.elementID]) {
+            return acc + getResponsiveHeight(92)
+          }
+          return acc
+        } else {
+          return acc
+          + elementInfo[el.elementID].height
+          + (i + 1 * getResponsiveHeight(4))
+          + (newShown[el.elementID] ? getResponsiveHeight(92) : 0)
+        }
+      }, getResponsiveHeight(4))
+      newElementInfo[element.elementID] = {
+        ...elementInfo[element.elementID],
+        y: top
+      }
+    }
+    setElementInfo(newElementInfo)
+    setPreviewElements(sortedElements)
+    setSeperatorUpdate(prev => prev + 1)
+  }
   
   
   
@@ -257,6 +408,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
         displaySeperators, setDisplaySeperators,
         shownSeperators, setShownSeperators,
         seperatorInfo, setSeperatorInfo,
+        seperatorUpdate, setSeperatorUpdate,
 
 
 
@@ -267,6 +419,8 @@ const usePreviewHelpers = (useCanvasHelpers) => {
 
 
         handleSelectElement,
+        handleBlockUp,
+        handleBlockDown,
       }
   }
   
