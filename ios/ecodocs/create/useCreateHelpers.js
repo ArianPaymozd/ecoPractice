@@ -1,8 +1,13 @@
 import { useState } from "react";
+import { useGlobalState } from "../Context";
+import { useEffect } from "react";
 
 const useCreateHelpers = () => {
 
 // CONTEXT VALUES
+const {
+  setPopulateModal,
+} = useGlobalState();
 
 
 
@@ -31,6 +36,12 @@ const [showCanvas, setShowCanvas] = useState(false)
 
 
 // useEffects
+
+useEffect(() => {
+  if (!showModal) {
+    setPopulateModal(false)
+  }
+}, [showModal])
 
 
 

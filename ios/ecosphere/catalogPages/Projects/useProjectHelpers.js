@@ -76,6 +76,7 @@ const useProjectHelpers = () => {
   const [searchFocusState, setSearchFocusState] = useState(true);
   const [showArchive, setShowArchive] = useState(false);
   const [stationState, setStationState] = useState('stations');
+  const [docState, setDocState] = useState("forms")
       
   
       
@@ -667,6 +668,7 @@ const useProjectHelpers = () => {
     searchFocusState, setSearchFocusState,
     showArchive, setShowArchive,
     stationState, setStationState,
+    docState, setDocState,
 
 
 

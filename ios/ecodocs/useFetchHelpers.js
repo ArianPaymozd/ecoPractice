@@ -289,7 +289,6 @@ const useFetchHelpers = () => {
   }
 
   const getSurveys = async() => {
-    console.log("projectID", projectID)
     const data = await fetch(`${Config.ECODOCS_SERVER}/api/surveys/get`, {
       method: 'POST',
       headers: {

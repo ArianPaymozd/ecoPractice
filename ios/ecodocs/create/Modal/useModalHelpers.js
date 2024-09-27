@@ -21,6 +21,8 @@ const useModalHelpers = () => {
 
   const {
     docInfo,
+    elements,
+    populateModal, setPopulateModal,
   } = useGlobalState();
 
   const {
@@ -54,7 +56,7 @@ const useModalHelpers = () => {
   const [showExport, setShowExport] = useState(false)
   const [showPreview, setShowPreview] = useState(false) 
   const [showUpload, setShowUpload] = useState(false)
-  const [showAssignDocument, setShowAssignDocument] = useState(false)
+  const [showAssignDocument, setShowAssignDocument] = useState(populateModal)
   const [assignmentStatus, setAssignmentStatus] = useState('completed')
   const [showShareTemplate, setShowShareTemplate] = useState(false)
   const [showTags, setShowTags] = useState(false)
@@ -130,6 +132,7 @@ const useModalHelpers = () => {
       userEmail: role.email,
       userName: role.name,
       versionID: docInfo.currentVersion,
+      elements, elements,
     }
     console.log(newSurvey)
     await createSurvey(newSurvey)

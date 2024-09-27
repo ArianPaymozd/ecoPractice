@@ -2,6 +2,8 @@ import React, { useContext, useEffect, useState } from 'react';
 import { checkOrg, getAAs, getDocs, getFolders } from './helpers/fetchHelpers';
 import { Dimensions } from 'react-native';
 import { useUniversalState } from '../Context';
+import Config from '../Config';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const GlobalContext = React.createContext();
 
@@ -23,7 +25,8 @@ export function ContextProvider({ children }) {
     setOrgCode,
     projects,
     updateStations,
-    setForms
+    setForms,
+    setSurveys
   } = useUniversalState();
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
@@ -38,6 +41,7 @@ export function ContextProvider({ children }) {
   const [projectStations, setProjectStations] = useState([]);
   const [filteredStations, setFilteredStations] = useState([]);
   const [projectDocs, setProjectDocs] = useState([]);
+  const [projectSurveys, setProjectSurveys] = useState([]);
   const [filteredDocs, setFilteredDocs] = useState([]);
   const [selectedApp, setSelectedApp] = useState('');
   const [showAddAssetState, setShowAddAssetState] = useState('');
@@ -87,8 +91,22 @@ export function ContextProvider({ children }) {
   const getProjectDocs = async (passedProjectID = projectID) => {
     const docs = await getDocs(orgCode);
     const projectDocs = docs.filter((doc) => doc.projectID === passedProjectID && doc.orgCode === orgCode);
-    console.log('PROJECT DOCS', projectDocs);
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/surveys/get`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify(
+        {
+          projectID: passedProjectID,
+        }
+      ),
+    });
+    const surveysJson = await data.json()
+    console.log(surveysJson)
     setProjectDocs(projectDocs);
+    setProjectSurveys(surveysJson)
     setForms(docs);
     setFilteredDocs(projectDocs);
   };
@@ -148,6 +166,8 @@ export function ContextProvider({ children }) {
         assigned,
         showLicensePage,
         showStripe,
+        projectSurveys, 
+        setProjectSurveys,
         setShowStripe,
         setShowLicensePage,
         setAssigned,

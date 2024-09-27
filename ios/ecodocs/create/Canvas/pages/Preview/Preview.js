@@ -24,7 +24,7 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
     setClearPopupState,
 	} = useUniversalState()
 
-	const helpers = usePreviewHelpers(useCanvasHelpers)
+	const helpers = usePreviewHelpers({useCanvasHelpers, useCreateHelpers})
 
 	const {
 		selectedElement, setSelectedElement,
@@ -35,6 +35,12 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 
 		drag,
 
+
+
+
+		handleRedo,
+		handleUndo,
+		handleSubmit,
 
 	} = helpers
 
@@ -81,20 +87,32 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 					flexDirection: 'row',
 					alignItems: 'center',
 				}}>
-					<TouchableOpacity style={{marginRight: getResponsiveWidth(24)}}>
+					<TouchableOpacity 
+						style={{marginRight: getResponsiveWidth(24)}}
+						onPress={() => handleUndo()}
+					>
 						<EcoUndo />
 					</TouchableOpacity>
 
-					<TouchableOpacity style={{marginRight: getResponsiveWidth(24)}}>
+					<TouchableOpacity 
+						style={{marginRight: getResponsiveWidth(24)}}
+						onPress={() => handleRedo()}
+					>
 						<EcoRedo />
 					</TouchableOpacity>
 
-					<TouchableOpacity style={{marginRight: getResponsiveWidth(24)}}>
-						<EcoSave />
-					</TouchableOpacity>
-
-					<TouchableOpacity onPress={() => setShowModal(true)}>
-						<EcoMore />
+					<TouchableOpacity 
+						onPress={() => handleSubmit()}
+					>
+						<Text
+							style={{
+								fontFanmily: 'Poppins-SemiBold',	
+								fontSize: getResponsiveHeight(15),
+								color: "#93DDFF",
+							}}
+						>
+							Next
+						</Text>
 					</TouchableOpacity>
 				</View>
 			</View>

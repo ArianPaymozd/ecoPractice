@@ -5,8 +5,10 @@ import { useAnimatedProps, useAnimatedStyle, useSharedValue, withSpring } from "
 import TextComponent from "../../../../consume/elements/TextComponent"
 import SingleLineInput from "../../../../consume/elements/SingleLineInput"
 import { useUniversalState } from "../../../../../Context"
+import useFetchHelpers from "../../../../useFetchHelpers"
+import { useGlobalState } from "../../../../Context"
 
-const usePreviewHelpers = (useCanvasHelpers) => {
+const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
 
   // CONTEXT VALUES
   const {
@@ -15,8 +17,25 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   } = useUniversalState()
 
   const {
+    docInfo,
+    setPopulateModal,
+    setDocInfo,
+    setElements,
+  } = useGlobalState()
+
+  const {
     previewElements, setPreviewElements,
   } = useCanvasHelpers
+
+  const {
+    setShowModal,
+  } = useCreateHelpers
+
+
+  const {
+    createVersion,
+    getTemplate,
+  } = useFetchHelpers()
   
   
   
@@ -36,6 +55,8 @@ const usePreviewHelpers = (useCanvasHelpers) => {
   const [invalidIDX, setInvalidIDX] = useState(null)
   const [shownSeperators, setShownSeperators] = useState({})
   const [seperatorUpdate, setSeperatorUpdate] = useState(0)
+  const [actionArray, setActionArray] = useState([])
+  const [actionIndex, setActionIndex] = useState(0)
   const [displaySeperators, setDisplaySeperators] = useState(
     previewElements.filter((e) => e.elementType === "text").map(e => {
       return {
@@ -127,6 +148,17 @@ const usePreviewHelpers = (useCanvasHelpers) => {
         y: top
       }
     }
+    const [oldSeperators, oldBlocks] = findSeperators(usedElements, false)
+    setActionIndex(prev => prev + 1)
+    let newArray = actionIndex >= actionArray.length ? [...actionArray] : actionArray.slice(0, actionIndex)
+    const newAction = {
+      elements: initialOrder,
+      elementInfo: elementInfo,
+      seperatorInfo: oldSeperators,
+      blocks: oldBlocks,
+    }
+    newArray.push(newAction)
+    setActionArray(newArray)
     setLastIndex(null)
     setElementInfo(newElements)
     setSelectedElement(null)
@@ -238,7 +270,7 @@ const usePreviewHelpers = (useCanvasHelpers) => {
     }), index]
   }
 
-  const findSeperators = (elements) => {
+  const findSeperators = (elements, set = true) => {
     const newShown = {}
     const newBlocks = {}
     let sorted = []
@@ -278,9 +310,11 @@ const usePreviewHelpers = (useCanvasHelpers) => {
         }
       }
     }
-    setShownSeperators(newShown)
-    setBlocks(newBlocks)
-    return newShown
+    if (set) {
+      setShownSeperators(newShown)
+      setBlocks(newBlocks)
+    }
+    return [newShown, newBlocks]
   }
 
 
@@ -318,7 +352,17 @@ const usePreviewHelpers = (useCanvasHelpers) => {
     
     const newElementInfo = {}
 
-    const newShown = findSeperators(sortedElements)
+    setActionIndex(prev => prev + 1)
+    let newArray = actionIndex >= actionArray.length ? [...actionArray] : actionArray.slice(0, actionIndex)
+    const newAction = {
+      elements: previewElements,
+      elementInfo: elementInfo,
+      seperatorInfo: shownSeperators,
+      blocks: blocks,
+    }
+    newArray.push(newAction)
+    setActionArray(newArray)
+    const [newShown, newBlocks] = findSeperators(sortedElements)
     for (let i in sortedElements) {
       i = parseInt(i)
       const element = sortedElements[i]
@@ -359,13 +403,23 @@ const usePreviewHelpers = (useCanvasHelpers) => {
     
     
     const newElementInfo = {}
+    setActionIndex(prev => prev + 1)
+    let newArray = actionIndex >= actionArray.length ? [...actionArray] : actionArray.slice(0, actionIndex)
+    const newAction = {
+      elements: previewElements,
+      elementInfo: elementInfo,
+      seperatorInfo: shownSeperators,
+      blocks: blocks,
+    }
+    newArray.push(newAction)
+    setActionArray(newArray)
 
     const sortedElements = newElements.map((item, idx) => {
       return {...item, index: idx}
     })
     
 
-    const newShown = findSeperators(sortedElements)
+    const [newShown, newBlocks] = findSeperators(sortedElements)
     for (let i in sortedElements) {
       i = parseInt(i)
       const element = sortedElements[i]
@@ -392,6 +446,55 @@ const usePreviewHelpers = (useCanvasHelpers) => {
     setElementInfo(newElementInfo)
     setPreviewElements(sortedElements)
     setSeperatorUpdate(prev => prev + 1)
+  }
+
+
+  const handleUndo = () => {
+    if (actionIndex === actionArray.length) {
+      const newAction = {
+        elements: previewElements,
+        elementInfo: elementInfo,
+        seperatorInfo: shownSeperators,
+        blocks: blocks,
+      }
+      setActionArray(prev => [...prev, newAction])
+    }
+    if (actionIndex === 0) return
+    const newActionIndex = actionIndex - 1
+    const newAction = actionArray[newActionIndex]
+    console.log(newActionIndex, actionIndex)
+    setActionIndex(newActionIndex)
+    setPreviewElements(newAction.elements)
+    setElementInfo(newAction.elementInfo)
+    setShownSeperators(newAction.seperatorInfo)
+    setBlocks(newAction.blocks)
+    setSeperatorUpdate(prev => prev + 1)
+  }
+
+  const handleRedo = () => {
+    if (actionIndex === actionArray.length) return
+    if (actionIndex === actionArray.length - 1) {
+      setActionIndex(actionIndex + 1)
+      return
+
+    }
+    const newActionIndex = actionIndex + 1
+    const newAction = actionArray[newActionIndex]
+    setActionIndex(newActionIndex)
+    setPreviewElements(newAction.elements)
+    setElementInfo(newAction.elementInfo)
+    setShownSeperators(newAction.seperatorInfo)
+    setBlocks(newAction.blocks)
+    setSeperatorUpdate(prev => prev + 1)
+  }
+
+  const handleSubmit = async () => {
+    await createVersion(docInfo.formID, previewElements)
+    const {template, elements} = await getTemplate(docID)
+    setElements(elements)
+    setDocInfo(template)
+    setPopulateModal(true)
+    setShowModal(true)
   }
   
   
@@ -421,6 +524,9 @@ const usePreviewHelpers = (useCanvasHelpers) => {
         handleSelectElement,
         handleBlockUp,
         handleBlockDown,
+        handleRedo,
+        handleUndo,
+        handleSubmit,
       }
   }
   

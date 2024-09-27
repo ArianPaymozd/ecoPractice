@@ -22,6 +22,7 @@ export function ContextProvider({ children }) {
   const [showLeaving, setShowLeaving] = useState(false);
   const [docInfo, setDocInfo] =  useState({});
   const [elements, setElements] = useState([]);
+  const [populateModal, setPopulateModal] = useState(false)
 
 
   const handleFavoriteTemplate = async (formID, status) => {
@@ -38,6 +39,7 @@ export function ContextProvider({ children }) {
   }, [JSON.stringify(forms)]);
 
 
+
   return (
     <GlobalContext.Provider
       value={{
@@ -45,6 +47,7 @@ export function ContextProvider({ children }) {
         showLeaving, setShowLeaving,
         docInfo, setDocInfo,
         elements, setElements,
+        populateModal, setPopulateModal,
 
         
 
