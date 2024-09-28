@@ -1,8 +1,31 @@
 import { useState } from "react"
+import { useGlobalState } from "../Context"
+import useFetchHelpers from "../useFetchHelpers"
+import { useUniversalState } from "../../Context"
 
 const useConsumeHelpers = () => {
 
   // CONTEXT VALUES
+  const {
+    userEmail
+  } = useUniversalState()
+  
+
+  const {
+    showLoading, setShowLoading,
+    setForms,
+    setDocInfo,
+    setElements,
+    elements,
+    surveyInfo, setSurveyInfo,
+    surveyElements, setSurveyElements,
+    setUserState,
+  } = useGlobalState()
+
+  const {
+    saveSurvey,
+    getSurvey,
+  } = useFetchHelpers()
   
   
   
@@ -10,7 +33,6 @@ const useConsumeHelpers = () => {
   // STATE VALUES
   const [showDaysRemaining, setShowDaysRemaining] = useState(true)
   const [showForm, setShowForm] = useState(false)
-  const [elements, setElements] = useState([])
   
   
   
@@ -45,6 +67,23 @@ const useConsumeHelpers = () => {
   
   
   // HANDLERS
+
+  const handleEditInput = (value, elementID) => {
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        element.answer = value
+      }
+      return element
+    })
+    setSurveyElements(newElements)
+  }
+
+  const handleSave = async () => {
+    await saveSurvey(surveyElements)
+    const {survey, elements} = await getSurvey(surveyInfo.formID, surveyInfo.versionID, userEmail)
+    setSurveyInfo(survey)
+    setSurveyElements(elements)
+  }
   
   
   
@@ -52,7 +91,11 @@ const useConsumeHelpers = () => {
       return {
         showDaysRemaining, setShowDaysRemaining,
         showForm, setShowForm,
-        elements, setElements
+
+
+
+        handleEditInput,
+        handleSave,
       }
   }
   

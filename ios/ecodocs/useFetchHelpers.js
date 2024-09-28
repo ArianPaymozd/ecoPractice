@@ -270,7 +270,7 @@ const useFetchHelpers = () => {
     });
   }
 
-  const getSurvey = async(formID, versionID) => {
+  const getSurvey = async(formID, versionID, userEmail) => {
     const data = await fetch(`${Config.ECODOCS_SERVER}/api/survey/get`, {
       method: 'POST',
       headers: {
@@ -280,7 +280,8 @@ const useFetchHelpers = () => {
       body: JSON.stringify(
         {
           formID: formID,
-          versionID: versionID
+          versionID: versionID,
+          userEmail: userEmail
         }
       ),
     });
@@ -303,6 +304,19 @@ const useFetchHelpers = () => {
     });
     const surveysJson = await data.json()
     return surveysJson
+  }
+
+  const saveSurvey = async(elements) => {
+    await fetch(`${Config.ECODOCS_SERVER}/api/surveys/save`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        elements: elements
+      }),
+    });
   }
 
   const updateSurvey = async(formID, versionID, key, value) => {
@@ -446,6 +460,7 @@ const useFetchHelpers = () => {
     createSurvey,
     getSurvey,
     getSurveys,
+    saveSurvey,
     updateSurvey,
     deleteSurvey,
     copySurvey,

@@ -8,7 +8,7 @@ const Consume = () => {
   const {
     showDaysRemaining, setShowDaysRemaining,
     showForm, setShowForm,
-    elements, setElements
+    elements, setElements,
   } = helpers
   return (
     <>

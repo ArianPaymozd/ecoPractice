@@ -490,7 +490,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
 
   const handleSubmit = async () => {
     await createVersion(docInfo.formID, previewElements)
-    const {template, elements} = await getTemplate(docID)
+    const {template, elements} = await getTemplate(docInfo.formID)
     setElements(elements)
     setDocInfo(template)
     setPopulateModal(true)

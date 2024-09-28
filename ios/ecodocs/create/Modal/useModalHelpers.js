@@ -132,7 +132,7 @@ const useModalHelpers = () => {
       userEmail: role.email,
       userName: role.name,
       versionID: docInfo.currentVersion,
-      elements, elements,
+      elements: elements,
     }
     console.log(newSurvey)
     await createSurvey(newSurvey)

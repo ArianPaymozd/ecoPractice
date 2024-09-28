@@ -22,7 +22,10 @@ export function ContextProvider({ children }) {
   const [showLeaving, setShowLeaving] = useState(false);
   const [docInfo, setDocInfo] =  useState({});
   const [elements, setElements] = useState([]);
+  const [surveyInfo, setSurveyInfo] = useState({});
+  const [surveyElements, setSurveyElements] = useState([]);
   const [populateModal, setPopulateModal] = useState(false)
+  const [userState, setUserState] = useState(0)
 
 
   const handleFavoriteTemplate = async (formID, status) => {
@@ -48,6 +51,9 @@ export function ContextProvider({ children }) {
         docInfo, setDocInfo,
         elements, setElements,
         populateModal, setPopulateModal,
+        surveyInfo, setSurveyInfo,
+        surveyElements, setSurveyElements,
+        userState, setUserState,
 
         
 
