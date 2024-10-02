@@ -45,6 +45,10 @@ const useCanvasHelpers = () => {
   const [selectedText, setSelectedText] = useState({})
   const [previewElements, setPreviewElements] = useState(null)
   const [newPreview, setNewPreview] = useState([])
+  const [cellAdjustment, setCellAdjustment] = useState(null)
+  const [selectedCell, setSelectedCell] = useState(null)
+  const [editingTable, setEditingTable] = useState(false)
+  const [tableElements, setTableElements] = useState([])
   
   
   
@@ -97,7 +101,27 @@ const useCanvasHelpers = () => {
       height: 40,
       width: 200,
       rotation: 0,
-      linkID: elements.find(element => element.elementType === "text").elementID,
+    },
+    table: {
+      elementType: "table",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 200,
+      width: 300,
+      rotation: 0,
+      columns: 5,
+      rows: 5,
+      row_0_height: 40,
+      column_0_width: 60,
+      row_1_height: 40,
+      column_1_width: 60,
+      row_2_height: 40,
+      column_2_width: 60,
+      row_3_height: 40,
+      column_3_width: 60,
+      row_4_height: 40,
+      column_4_width: 60,
     }
   }
   
@@ -116,6 +140,10 @@ const useCanvasHelpers = () => {
   const zoomY = useSharedValue(0);
   const dragX = useSharedValue (0);
   const dragY = useSharedValue(0);
+  const cellSelectHeight = useSharedValue(0)
+  const cellSelectWidth = useSharedValue(0)
+  const cellSelectTop = useSharedValue(0)
+  const cellSelectLeft = useSharedValue(0)
 
 
   const zoomStyles = useAnimatedStyle(() => ({
@@ -134,6 +162,13 @@ const useCanvasHelpers = () => {
     height: resizeHeight.value,
     width: resizeWidth.value,
   }));
+
+  const cellStyles = useAnimatedStyle(() => ({
+    height: cellSelectHeight.value,
+    width: cellSelectWidth.value,
+    top: cellSelectTop.value,
+    left: cellSelectLeft.value,
+  }))
 
 
 
@@ -186,8 +221,29 @@ const useCanvasHelpers = () => {
     }
   })
   .onEnd(() => {
+    panStart.value = {x: zoomX.value, y: zoomY.value}
     zooming.value = false
   })
+
+
+  const cellResize = Gesture.Pan()
+    .minDistance(1)
+    .onStart((event) => {
+    })
+    .onUpdate((event) => {
+      const {translationX, translationY} = event
+      if (cellAdjustment) {
+        adjustCell(translationX, translationY)
+      }
+      
+    })
+    .onEnd(() => {
+      if (!cellAdjustment) return
+      handleDropElement()
+
+    })
+    .runOnJS(true);
+
   
     
   const drag = Gesture.Pan()
@@ -201,7 +257,7 @@ const useCanvasHelpers = () => {
       }
       resizeHeight.value = selected.height
       resizeWidth.value = selected.width
-      if (adjustingDimensions) return
+      if (adjustingDimensions || cellAdjustment) return
       for (const range of used) {
         if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
           const element = elements.find(doc => doc.elementID === range.id)
@@ -214,60 +270,19 @@ const useCanvasHelpers = () => {
     })
     .onUpdate((event) => {
       const {translationX, translationY} = event
-      if (!selected) {
+      if (zooming.value) return 
+      if (!moving && !adjustingDimensions && !cellAdjustment) {
         if (zooming.value) return 
         zoomX.value = (translationX / scale.value) + panStart.value.x
         zoomY.value = (translationY / scale.value) + panStart.value.y
         return
       }
       if (adjustingDimensions) {
-        let newWidth = selected.width - translationX
-        let newHeight = selected.height - translationY
-        let newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, newWidth, newHeight)
-        switch (adjustingDimensions) {
-          case "TL":
-            if (newHeight >= 0) {
-              dragY.value = translationY
-              resizeHeight.value = newHeight
-            }
-            if (newWidth >= 0) {
-              dragX.value = translationX
-              resizeWidth.value = newWidth
-            }
-            break;
-          case "TR":
-            newWidth = selected.width + translationX
-            if (newHeight >= 0) {
-              dragY.value = translationY
-              resizeHeight.value = newHeight
-            }
-            if (newWidth >= 0) {
-              resizeWidth.value = newWidth
-            }
-            break;
-          case "BL":
-            newHeight = selected.height + translationY
-            if (newHeight >= 0) {
-              resizeHeight.value = newHeight
-            }
-            if (newWidth >= 0) {
-              dragX.value = translationX
-              resizeWidth.value = newWidth
-            }
-            newInvalid = isInvalid(selected.x + translationX, selected.y, newWidth, newHeight)
-            break;
-          case "BR":
-            newWidth = selected.width + translationX
-            newHeight = selected.height + translationY
-            if (newHeight >= 0) {
-              resizeHeight.value = newHeight
-            }
-            if (newWidth >= 0) {
-              resizeWidth.value = newWidth
-            }
-            newInvalid = isInvalid(selected.x, selected.y, newWidth, newHeight)
-        }
-        if (newInvalid !== invalid) setInvalid(newInvalid)
+        adjustElementHeight(translationX, translationY)
+      }
+
+      if (cellAdjustment) {
+        adjustCell(translationX, translationY)
       }
       if (!moving) return
       dragX.value = translationX
@@ -276,13 +291,16 @@ const useCanvasHelpers = () => {
       if (newInvalid !== invalid) setInvalid(newInvalid)
     })
     .onEnd(() => {
-      if (!moving && !adjustingDimensions) return
+      if (!moving && !adjustingDimensions && !cellAdjustment) {
+        panStart.value = {x: zoomX.value, y: zoomY.value}
+        return
+      }
       if (!selected) return
       handleDropElement()
     })
     .runOnJS(true);
 
-    const gestures = Gesture.Simultaneous(drag, zoom)
+    const gestures = Gesture.Simultaneous(editingTable ? cellResize : drag, zoom)
   
   
   
@@ -328,6 +346,19 @@ const useCanvasHelpers = () => {
     return newElements;
   }
 
+  const resizeTable = (translationX, translationY) => {
+    const newElements = [...elements]
+    const newTable = {...selected}
+    for (let i = 0; i < newTable.rows; i++) {
+      newTable[`row_${i}_height`] = newTable[`row_${i}_height`] + (translationY / newTable.rows)
+    }
+    for (let i = 0; i < newTable.columns; i++) {
+      newTable[`column_${i}_width`] = newTable[`column_${i}_width`] + (translationX / newTable.columns)
+    }
+    newElements.splice(newElements.findIndex(doc => doc.elementID === selected.elementID), 1, newTable)
+    setElements(newElements)
+  }
+
   const isInvalid = (x, y, width, height) => {
     const maxX = x + width
     const maxY = y + height
@@ -354,6 +385,124 @@ const useCanvasHelpers = () => {
 
   function clamp(val, min, max) {
     return Math.min(Math.max(val, min), max);
+  }
+
+
+  const adjustCell = (translationX, translationY) => {
+    translationX = (translationX / scale.value)
+    translationY = (translationY / scale.value)
+    let newHeight = selected.height + translationY
+    let newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, newHeight)
+    const newElements = [...elements]
+    const newTable = {...selected}
+    switch (cellAdjustment.type) {
+      case "row":
+        if (newTable[`row_${cellAdjustment.index - 1}_height`] + translationY >= 10) {
+          resizeHeight.value = newHeight
+          newTable[`row_${cellAdjustment.index - 1}_height`] += translationY
+          cellSelectHeight.value = newTable[`row_${cellAdjustment.index - 1}_height`]
+          newElements.splice(newElements.findIndex(doc => doc.elementID === selected.elementID), 1, newTable)
+          setElements(newElements)
+        }
+        break;
+      case "column":
+        if (newTable[`column_${cellAdjustment.index - 1}_width`] + translationX >= 10 && newTable[`column_${cellAdjustment.index}_width`] - translationX >= 10) {
+          newTable[`column_${cellAdjustment.index - 1}_width`] += translationX
+          newTable[`column_${cellAdjustment.index}_width`] -= translationX
+          cellSelectWidth.value = newTable[`column_${cellAdjustment.index - 1}_width`]
+          newElements.splice(newElements.findIndex(doc => doc.elementID === selected.elementID), 1, newTable)
+          setElements(newElements)
+        }
+        break;
+    }
+    if (newInvalid !== invalid) setInvalid(newInvalid)
+  }
+
+  const adjustElementHeight = (translationX, translationY) => {
+    translationX = (translationX / scale.value)
+    translationY = (translationY / scale.value)
+    let newWidth = selected.width - translationX
+    let newHeight = selected.height - translationY
+    let newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, newWidth, newHeight)
+
+    switch (adjustingDimensions) {
+      case "T":
+        if (newHeight >= 0) {
+          dragY.value = translationY
+          resizeHeight.value = newHeight
+        }
+        resizeTable(0, -translationY)
+        break;
+      case "B":
+        if (newHeight >= 0) {
+          resizeHeight.value = selected.height + translationY
+        }
+        resizeTable(0, translationY)
+        break;
+      case "L":
+        if (newHeight >= 0) {
+          dragX.value = translationX
+          resizeWidth.value = newWidth
+        }
+        resizeTable(-translationX, 0)
+        break;
+      case "R":
+        if (newWidth >= 0) {
+          resizeWidth.value = selected.width + translationX
+        }
+
+        resizeTable(translationX, 0)
+        break;
+
+
+
+      case "TL":
+        if (newHeight >= 0) {
+          dragY.value = translationY
+          resizeHeight.value = newHeight
+        }
+        if (newWidth >= 0) {
+          dragX.value = translationX
+          resizeWidth.value = newWidth
+        }
+        resizeTable(-translationX, -translationY)
+        break;
+      case "TR":
+        newWidth = selected.width + translationX
+        if (newHeight >= 0) {
+          dragY.value = translationY
+          resizeHeight.value = newHeight
+        }
+        if (newWidth >= 0) {
+          resizeWidth.value = newWidth
+        }
+        resizeTable(translationX, -translationY)
+        break;
+      case "BL":
+        newHeight = selected.height + translationY
+        if (newHeight >= 0) {
+          resizeHeight.value = newHeight
+        }
+        if (newWidth >= 0) {
+          dragX.value = translationX
+          resizeWidth.value = newWidth
+        }
+        resizeTable(-translationX, translationY)
+        newInvalid = isInvalid(selected.x + translationX, selected.y, newWidth, newHeight)
+        break;
+      case "BR":
+        newWidth = selected.width + translationX
+        newHeight = selected.height + translationY
+        if (newHeight >= 0) {
+          resizeHeight.value = newHeight
+        }
+        if (newWidth >= 0) {
+          resizeWidth.value = newWidth
+        }
+        resizeTable(translationX, translationY)
+        newInvalid = isInvalid(selected.x, selected.y, newWidth, newHeight)
+    }
+    if (newInvalid !== invalid) setInvalid(newInvalid)
   }
 
   
@@ -408,7 +557,7 @@ const useCanvasHelpers = () => {
         setAdjustingDimensions(null)
         return
       }
-      const newElement = {...selected}
+      const newElement = selected.elementType === "table" ? {...elements.find(i => i.elementID === selected.elementID)} : {...selected}
       let x = selected.x + dragX.value
       let y = selected.y + dragY.value
       const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
@@ -432,6 +581,13 @@ const useCanvasHelpers = () => {
         resizeHeight.value = 0
         resizeWidth.value = 0
         setAdjustingDimensions(null)
+      }
+      if (cellAdjustment) {
+        newElement.width = resizeWidth.value
+        newElement.height = resizeHeight.value
+        resizeHeight.value = 0
+        resizeWidth.value = 0
+        setCellAdjustment(null)
       }
       newDocInfo.push(newElement)
       setSelected(newElement)
@@ -508,6 +664,28 @@ const useCanvasHelpers = () => {
       setTimeout(() => {setSelected(element)}, [100])
     }
 
+    const handleSelectCell = (i, j) => {
+      let top = 0
+      let left = 0
+      for (let k = 0; k < i; k++) {
+        top += selected[`row_${k}_height`]
+      }
+      for (let k = 0; k < j; k++) {
+        left += selected[`column_${k}_width`]
+      }
+
+
+      cellSelectHeight.value = selected[`row_${i}_height`]
+      cellSelectWidth.value = selected[`column_${j}_width`]
+      cellSelectTop.value = top
+      cellSelectLeft.value = left
+
+      setSelectedCell({
+        row: i,
+        column: j
+      })
+    }
+
 
 
 
@@ -553,6 +731,9 @@ const useCanvasHelpers = () => {
       selectedText, setSelectedText,
       previewElements, setPreviewElements,
       newPreview, setNewPreview,
+      cellAdjustment, setCellAdjustment,
+      selectedCell, setSelectedCell,
+      editingTable, setEditingTable,
 
 
 
@@ -568,12 +749,14 @@ const useCanvasHelpers = () => {
       elementSelection,
       dragStyles,
       zoomStyles,
+      cellStyles,
 
 
 
       drag,
       zoom,
       gestures,
+      cellResize,
 
 
 
@@ -586,6 +769,7 @@ const useCanvasHelpers = () => {
       handleEditElement,
       handleSelectElement,
       handleOpenPreview,
+      handleSelectCell,
 
 
 

@@ -10,11 +10,63 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
   } = useUniversalState()
 
   const {
+    invalid,
     adjustingDimensions, setAdjustingDimensions,
   } = useCanvasHelpers
 
   return (
     <>
+      <TouchableOpacity
+        style={{
+          position: "absolute",
+          left: getResponsiveWidth(0),
+          top: getResponsiveHeight(0),
+          height: 4,
+          width: "100%",
+          backgroundColor: invalid ? "red" : "blue",
+          zIndex: 1,
+        }}
+        onPressIn={() => setAdjustingDimensions("T")}
+      />
+      <TouchableOpacity
+        style={{
+          position: "absolute",
+          left: getResponsiveWidth(0),
+          bottom: getResponsiveHeight(0),
+          height: 4,
+          width: "100%",
+          backgroundColor: invalid ? "red" : "blue",
+          zIndex: 1,
+        }}
+        onPressIn={() => setAdjustingDimensions("B")}
+      />
+      <TouchableOpacity
+        style={{
+          position: "absolute",
+          left: getResponsiveWidth(0),
+          top: getResponsiveHeight(0),
+          width: 4,
+          height: "100%",
+          backgroundColor: invalid ? "red" : "blue",
+          zIndex: 1,
+        }}
+        onPressIn={() => setAdjustingDimensions("L")}
+      />
+      <TouchableOpacity
+        style={{
+          position: "absolute",
+          right: getResponsiveWidth(0),
+          top: getResponsiveHeight(0),
+          width: 4,
+          height: "100%",
+          backgroundColor: invalid ? "red" : "blue",
+          zIndex: 1,
+        }}
+        onPressIn={() => setAdjustingDimensions("R")}
+      />
+
+
+
       <TouchableOpacity
         style={{
           position: "absolute",

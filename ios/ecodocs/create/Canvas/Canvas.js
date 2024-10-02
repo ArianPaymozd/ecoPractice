@@ -18,6 +18,8 @@ import Preview from "./pages/Preview/Preview"
 import Home from "./pages/Home"
 import TextTools from "./tools/TextTools"
 import TextInputComponent from "./elements/TextInput"
+import TableComponent from "./elements/Table"
+import TableTools from "./tools/TableTools"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -49,6 +51,7 @@ const Canvas = ({useCreateHelpers}) => {
     moving, setMoving,
     selected, setSelected,
     areaSize, setAreaSize,
+    editingTable,
 
 
 
@@ -70,6 +73,7 @@ const Canvas = ({useCreateHelpers}) => {
 
     drag,
     gestures,
+    cellResize,
 
 
 
@@ -244,6 +248,15 @@ const Canvas = ({useCreateHelpers}) => {
                       />
                     )
                   }
+                  if (element.elementType === "table") {
+                    return (
+                      <TableComponent
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
                 })
               }
             </Animated.View>
@@ -266,7 +279,7 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => handleAddElement("text")
+            onPress={() => handleAddElement("table")
             // onPress={() => setShowComponentsSlideup(true)
             }
           >
@@ -288,6 +301,9 @@ const Canvas = ({useCreateHelpers}) => {
       }
       {
         selected && selected.elementType === "text" && <TextTools useCanvasHelpers={helpers}/> 
+      }
+      {
+        selected && selected.elementType === "table" && <TableTools useCanvasHelpers={helpers}/> 
       }
     </>
   )

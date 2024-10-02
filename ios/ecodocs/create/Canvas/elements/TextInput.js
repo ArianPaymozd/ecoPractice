@@ -34,10 +34,8 @@ const TextInputComponent = ({element, index, useCanvasHelpers}) => {
               height: element.height,
               width: element.width,
               position: "absolute",
-              borderColor: invalid ? "red" : "blue",
               top: element.y,
               left: element.x,
-              borderWidth: 1,
             }, dragStyles]}
           >
           <Animated.View 
