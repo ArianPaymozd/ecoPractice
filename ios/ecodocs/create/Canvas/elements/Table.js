@@ -18,6 +18,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     cellAdjustment, setCellAdjustment,
     editingTable,
     selectedCell, setSelectedCell,
+    adjustingDimensions, setAdjustingDimensions,
 
 
 
@@ -95,6 +96,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     for (let i = 0; i < selectedCell.column; i++) {
       left += element[`column_${i}_width`]
     }
+
     return (
       <>
         <Animated.View
@@ -103,36 +105,38 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
             borderColor: "#76B1CC",
             borderWidth: 2,
           }, cellStyles]}>
-            <TouchableOpacity
-              style={{
-                position: "absolute",
-                left: getResponsiveWidth(-9),
-                top: getResponsiveHeight(-9),
-                height: getResponsiveHeight(18),
-                width: getResponsiveWidth(18),
-                backgroundColor: "#F1F1F1",
-                borderColor: "#CCCCCC",
-                borderWidth: 1,
-                zIndex: 1,
-                borderRadius: 50
-              }}
-              onPressIn={() => setAdjustingDimensions("TL")}
-            />
-            <TouchableOpacity
-              style={{
-                position: "absolute",
-                right: getResponsiveWidth(-9),
-                bottom: getResponsiveHeight(-9),
-                height: getResponsiveHeight(18),
-                width: getResponsiveWidth(18),
-                backgroundColor: "#F1F1F1",
-                borderColor: "#CCCCCC",
-                borderWidth: 1,
-                zIndex: 1,
-                borderRadius: 50
-              }}
-              onPressIn={() => setAdjustingDimensions("BR")}
-            />
+            {adjustingDimensions === null && <>
+              <TouchableOpacity
+                style={{
+                  position: "absolute",
+                  left: getResponsiveWidth(-9),
+                  top: getResponsiveHeight(-9),
+                  height: getResponsiveHeight(18),
+                  width: getResponsiveWidth(18),
+                  backgroundColor: "#F1F1F1",
+                  borderColor: "#CCCCCC",
+                  borderWidth: 1,
+                  zIndex: 1,
+                  borderRadius: 50
+                }}
+                onPressIn={() => setAdjustingDimensions("TL")}
+              />
+              <TouchableOpacity
+                style={{
+                  position: "absolute",
+                  right: getResponsiveWidth(-9),
+                  bottom: getResponsiveHeight(-9),
+                  height: getResponsiveHeight(18),
+                  width: getResponsiveWidth(18),
+                  backgroundColor: "#F1F1F1",
+                  borderColor: "#CCCCCC",
+                  borderWidth: 1,
+                  zIndex: 1,
+                  borderRadius: 50
+                }}
+                onPressIn={() => setAdjustingDimensions("BR")}
+              />
+            </>}
           </Animated.View>
           <TouchableOpacity 
             style={{

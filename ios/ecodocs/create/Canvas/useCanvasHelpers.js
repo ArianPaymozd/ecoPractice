@@ -140,10 +140,18 @@ const useCanvasHelpers = () => {
   const zoomY = useSharedValue(0);
   const dragX = useSharedValue (0);
   const dragY = useSharedValue(0);
+  const cellStartHeight = useSharedValue(0)
+  const cellStartWidth = useSharedValue(0)
   const cellSelectHeight = useSharedValue(0)
   const cellSelectWidth = useSharedValue(0)
   const cellSelectTop = useSharedValue(0)
   const cellSelectLeft = useSharedValue(0)
+  const cellSelect = useSharedValue({
+    topRow: 0,
+    bottomRow: 0,
+    leftColumn: 0,
+    rightColumn: 0
+  })
 
 
   const zoomStyles = useAnimatedStyle(() => ({
@@ -231,15 +239,24 @@ const useCanvasHelpers = () => {
     .onStart((event) => {
     })
     .onUpdate((event) => {
-      const {translationX, translationY} = event
+      const {translationX, translationY, x, y} = event
       if (cellAdjustment) {
         adjustCell(translationX, translationY)
+      }
+      if (adjustingDimensions) {
+        adjustCellSelection(x - getResponsiveWidth(16), y, cellSelectLeft.value + selected.x, cellSelectTop.value + selected.y)
       }
       
     })
     .onEnd(() => {
-      if (!cellAdjustment) return
-      handleDropElement()
+      if (cellAdjustment) {
+        handleDropElement()
+      }  
+      if (adjustingDimensions) {
+        cellStartHeight.value = cellSelectHeight.value
+        cellStartWidth.value = cellSelectWidth.value
+        setAdjustingDimensions(null)
+      }
 
     })
     .runOnJS(true);
@@ -383,16 +400,12 @@ const useCanvasHelpers = () => {
     return false
   }
 
-  function clamp(val, min, max) {
-    return Math.min(Math.max(val, min), max);
-  }
 
 
   const adjustCell = (translationX, translationY) => {
     translationX = (translationX / scale.value)
     translationY = (translationY / scale.value)
     let newHeight = selected.height + translationY
-    let newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, newHeight)
     const newElements = [...elements]
     const newTable = {...selected}
     switch (cellAdjustment.type) {
@@ -400,7 +413,7 @@ const useCanvasHelpers = () => {
         if (newTable[`row_${cellAdjustment.index - 1}_height`] + translationY >= 10) {
           resizeHeight.value = newHeight
           newTable[`row_${cellAdjustment.index - 1}_height`] += translationY
-          cellSelectHeight.value = newTable[`row_${cellAdjustment.index - 1}_height`]
+          cellSelectHeight.value = cellStartHeight.value + translationY
           newElements.splice(newElements.findIndex(doc => doc.elementID === selected.elementID), 1, newTable)
           setElements(newElements)
         }
@@ -409,13 +422,14 @@ const useCanvasHelpers = () => {
         if (newTable[`column_${cellAdjustment.index - 1}_width`] + translationX >= 10 && newTable[`column_${cellAdjustment.index}_width`] - translationX >= 10) {
           newTable[`column_${cellAdjustment.index - 1}_width`] += translationX
           newTable[`column_${cellAdjustment.index}_width`] -= translationX
-          cellSelectWidth.value = newTable[`column_${cellAdjustment.index - 1}_width`]
+          if (cellAdjustment.index - 1 === cellSelect.value.rightColumn) {
+            cellSelectWidth.value = cellStartWidth.value + translationX
+          }
           newElements.splice(newElements.findIndex(doc => doc.elementID === selected.elementID), 1, newTable)
           setElements(newElements)
         }
         break;
     }
-    if (newInvalid !== invalid) setInvalid(newInvalid)
   }
 
   const adjustElementHeight = (translationX, translationY) => {
@@ -503,6 +517,88 @@ const useCanvasHelpers = () => {
         newInvalid = isInvalid(selected.x, selected.y, newWidth, newHeight)
     }
     if (newInvalid !== invalid) setInvalid(newInvalid)
+  }
+
+
+  const adjustCellSelection = (x, y, boxX, boxY) => {
+    const {topRow, bottomRow, leftColumn, rightColumn} = cellSelect.value
+    const growThreshUp = boxY
+    const growThreshDown = boxY + cellSelectHeight.value
+    const growThreshLeft = boxX
+    const growThreshRight = boxX + cellSelectWidth.value
+    let shrinkThreshUp = {
+      start: (boxY + cellSelectHeight.value) - selected[`row_${[bottomRow]}_height`],
+      end: (boxY + cellSelectHeight.value) - selected[`row_${[bottomRow]}_height`]  - selected[`row_${[bottomRow - 1]}_height`]
+    }
+    let shrinkThreshDown = {
+      start: boxY + selected[`row_${[topRow]}_height`],
+      end: boxY + selected[`row_${[topRow]}_height`]  + selected[`row_${[topRow + 1]}_height`]
+    }
+    let shrinkThreshLeft = {
+      start: (boxX + cellSelectWidth.value) - selected[`column_${[rightColumn]}_width`],
+      end: (boxX + cellSelectWidth.value) - selected[`column_${[rightColumn]}_width`]  - selected[`column_${[rightColumn - 1]}_width`]
+    }
+    let shrinkThreshRight = {
+      start: boxX + selected[`column_${[leftColumn]}_width`],
+      end: boxX + selected[`column_${[leftColumn]}_width`] + selected[`column_${[leftColumn + 1]}_width`]
+    }
+
+    if (bottomRow === selectedCell.row) {
+      shrinkThreshUp = null
+    }
+    if (topRow === selectedCell.row) {
+      shrinkThreshDown = null
+    }
+    if (leftColumn === selectedCell.column) {
+      shrinkThreshRight = null
+    }
+    if (rightColumn === selectedCell.column) {
+      shrinkThreshLeft = null
+    }
+    
+
+    if (y < growThreshUp && topRow > 0) {
+      cellSelect.value.topRow -= 1 
+      cellSelectHeight.value += selected[`row_${topRow - 1}_height`]
+      cellSelectTop.value -= selected[`row_${topRow - 1}_height`]
+    }
+    if (y > growThreshDown && bottomRow < selected.rows - 1) {
+      cellSelect.value.bottomRow += 1
+      cellSelectHeight.value += selected[`row_${bottomRow + 1}_height`]
+    }
+    if (shrinkThreshDown && y > shrinkThreshDown.start && y < shrinkThreshDown.end) {
+      cellSelect.value.topRow += 1 
+      cellSelectHeight.value -= selected[`row_${topRow}_height`]
+      cellSelectTop.value += selected[`row_${topRow}_height`]
+    }
+    if (shrinkThreshUp && y < shrinkThreshUp.start && y > shrinkThreshUp.end) {
+      cellSelect.value.bottomRow -= 1 
+      cellSelectHeight.value -= selected[`row_${bottomRow}_height`]
+    }
+
+
+
+    if (x < growThreshLeft && leftColumn > 0) {
+      cellSelect.value.leftColumn -= 1 
+      cellSelectWidth.value += selected[`column_${leftColumn - 1}_width`]
+      cellSelectLeft.value -= selected[`column_${leftColumn - 1}_width`]
+    }
+    if (x > growThreshRight && rightColumn < selected.columns - 1) {
+      cellSelect.value.rightColumn += 1
+      cellSelectWidth.value += selected[`column_${rightColumn + 1}_width`]
+    }
+    if (shrinkThreshRight && x > shrinkThreshRight.start && x < shrinkThreshRight.end) {
+      cellSelect.value.leftColumn += 1 
+      cellSelectWidth.value -= selected[`column_${leftColumn}_width`]
+      cellSelectLeft.value += selected[`column_${leftColumn}_width`]
+    }
+    if (shrinkThreshLeft && x < shrinkThreshLeft.start && x > shrinkThreshLeft.end) {
+      console.log("shrink")
+      cellSelect.value.rightColumn -= 1
+      cellSelectWidth.value -= selected[`column_${rightColumn}_width`]
+    } else {
+      console.log("shringThreshold", shrinkThreshLeft)
+    }
   }
 
   
@@ -674,12 +770,18 @@ const useCanvasHelpers = () => {
         left += selected[`column_${k}_width`]
       }
 
-
+      cellStartHeight.value = selected[`row_${i}_height`]
+      cellStartWidth.value = selected[`column_${j}_width`]
       cellSelectHeight.value = selected[`row_${i}_height`]
       cellSelectWidth.value = selected[`column_${j}_width`]
       cellSelectTop.value = top
       cellSelectLeft.value = left
-
+      cellSelect.value = {
+        topRow: i,
+        bottomRow: i,
+        leftColumn: j,
+        rightColumn: j
+      }
       setSelectedCell({
         row: i,
         column: j
