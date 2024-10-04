@@ -19,6 +19,11 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     editingTable,
     selectedCell, setSelectedCell,
     adjustingDimensions, setAdjustingDimensions,
+    tableElements, setTableElements,
+
+
+
+    cellInfo,
 
 
 
@@ -37,34 +42,73 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
   }
 
   const returnCells = () => {
-    const rows = []
-    let cells = []
-    for (let i = 0; i < element.rows; i++) {
-      for (let j = 0; j < element.columns; j++) {
-        cells.push(<TouchableOpacity
+    const usedInfo = editingTable ? cellInfo.value : tableElements
+    const cells = usedInfo.map((cell, idx) => {
+      let top = 0
+      let left = 0
+      let height = 0
+      let width = 0
+
+      for (let i = 0; i < cell.rowStart; i++) {
+        top += element[`row_${i}_height`]
+      }
+      for (let i = 0; i < cell.columnStart; i++) {
+        left += element[`column_${i}_width`]
+      }
+      for (let i = cell.rowStart; i <= cell.rowEnd; i++) {
+        height += element[`row_${i}_height`]
+      }
+      for (let i = cell.columnStart; i <= cell.columnEnd; i++) {
+        width += element[`column_${i}_width`]
+      }
+      cell.top = top
+      cell.left = left
+      cell.height = height
+      cell.width = width
+      return (
+        <TouchableOpacity
           disabled={!editingTable}
-          key={i + j}
+          key={idx}
           style={{
-            height: element[`row_${i}_height`],
-            width: element[`column_${j}_width`],
+            position: "absolute",
+            top: top,
+            left: left,
+            height: height,
+            width: width,
             borderColor: "black",
             borderWidth: .5,
           }}
-          onPress={() => handleSelectCell(i, j)}
-        />)
-      }
-      rows.push(cells)
-      cells = []
-    }
-    return rows.map((row, index) => {
-      return <View
-        style={{
-          flexDirection: "row",
-        }}
-      >
-        {row}
-      </View>
+          onPress={() => handleSelectCell(cell)}
+        />
+      )
     })
+    return cells
+    // for (let i = 0; i < element.rows; i++) {
+    //   for (let j = 0; j < element.columns; j++) {
+    //     cells.push(<TouchableOpacity
+    //       disabled={!editingTable}
+    //       key={i + j}
+    //       style={{
+    //         height: element[`row_${i}_height`],
+    //         width: element[`column_${j}_width`],
+    //         borderColor: "black",
+    //         borderWidth: .5,
+    //       }}
+    //       onPress={() => handleSelectCell(i, j)}
+    //     />)
+    //   }
+    //   rows.push(cells)
+    //   cells = []
+    // }
+    // return rows.map((row, index) => {
+    //   return <View
+    //     style={{
+    //       flexDirection: "row",
+    //     }}
+    //   >
+    //     {row}
+    //   </View>
+    // })
   }
 
   const getTotalDimensions = () => {

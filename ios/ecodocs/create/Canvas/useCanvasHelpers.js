@@ -130,6 +130,8 @@ const useCanvasHelpers = () => {
   
   
   // ANIMATIONs
+  const curCell = useSharedValue(null)
+  const cellInfo = useSharedValue([])
   const zoomDifference = useSharedValue({x: 0, y: 0})
   const zoomStart = useSharedValue({x: 0, y: 0})
   const panStart = useSharedValue({x: 0, y: 0})
@@ -520,85 +522,131 @@ const useCanvasHelpers = () => {
   }
 
 
+  const expandCell = (info, tR, bR, lC, rC) => {
+    const expandUp = info.filter((c) => {
+      return c.rowEnd >= tR && c.rowStart < tR
+      && (
+        (c.columnEnd >= lC && c.columnEnd <= rC)
+        || (c.columnStart <= rC && c.columnStart >= lC)
+      )
+    })
+    const expandDown = cellInfo.value.filter((c) => {
+      return c.rowStart <= bR && c.rowEnd > bR
+      && (
+        (c.columnEnd >= lC && c.columnEnd <= rC)
+        || (c.columnStart <= rC && c.columnStart >= lC)
+      )
+    })
+    const expandLeft = cellInfo.value.filter((c) => {
+      return c.columnEnd >= lC && c.columnStart < lC
+      && (
+        (c.rowEnd >= tR && c.rowEnd <= bR)
+        || (c.rowStart <= bR && c.rowStart >= tR)
+      )
+    })
+    const expandRight = cellInfo.value.filter((c) => {
+      return c.columnStart <= rC && c.columnEnd > rC
+      && (
+        (c.rowEnd >= tR && c.rowEnd <= bR)
+        || (c.rowStart <= bR && c.rowStart >= tR)
+      )
+    })
+    for (const e of expandUp) {
+      tR = e.rowStart
+      if (e.columnStart < lC) lC = e.columnStart
+      if (e.columnEnd > rC) rC = e.columnEnd
+      return expandCell(info, tR, bR, lC, rC)
+    }
+    for (const e of expandDown) {
+      bR = e.rowEnd
+      if (e.columnStart < lC) lC = e.columnStart
+      if (e.columnEnd > rC) rC = e.columnEnd
+      return expandCell(info, tR, bR, lC, rC)
+    }
+    for (const e of expandLeft) {
+      lC = e.columnStart
+      if (e.rowStart < tR) tR = e.rowStart
+      if (e.rowEnd > bR) bR = e.rowEnd
+      return expandCell(info, tR, bR, lC, rC)
+    }
+    for (const e of expandRight) {
+      rC = e.columnEnd
+      if (e.rowStart < tR) tR = e.rowStart
+      if (e.rowEnd > bR) bR = e.rowEnd
+      return expandCell(info, tR, bR, lC, rC)
+    }
+    return {tR, bR, lC, rC}
+  }
+
+
   const adjustCellSelection = (x, y, boxX, boxY) => {
-    const {topRow, bottomRow, leftColumn, rightColumn} = cellSelect.value
-    const growThreshUp = boxY
-    const growThreshDown = boxY + cellSelectHeight.value
-    const growThreshLeft = boxX
-    const growThreshRight = boxX + cellSelectWidth.value
-    let shrinkThreshUp = {
-      start: (boxY + cellSelectHeight.value) - selected[`row_${[bottomRow]}_height`],
-      end: (boxY + cellSelectHeight.value) - selected[`row_${[bottomRow]}_height`]  - selected[`row_${[bottomRow - 1]}_height`]
+    let topRow = cellSelect.value.topRow
+    let bottomRow = cellSelect.value.bottomRow
+    let leftColumn = cellSelect.value.leftColumn
+    let rightColumn = cellSelect.value.rightColumn
+    const realX = x - selected.x
+    const realY = y - selected.y
+    let top = 0
+    let left = 0
+    let row = 0
+    let column = 0
+    for (let i = 0; i < selected.rows; i++) {
+      top += selected[`row_${i}_height`]
+      if (realY < top) {
+        row = i
+        break
+      }
     }
-    let shrinkThreshDown = {
-      start: boxY + selected[`row_${[topRow]}_height`],
-      end: boxY + selected[`row_${[topRow]}_height`]  + selected[`row_${[topRow + 1]}_height`]
+    for (let i = 0; i < selected.columns; i++) {
+      left += selected[`column_${i}_width`]
+      if (realX < left) {
+        column = i
+        break
+      }
     }
-    let shrinkThreshLeft = {
-      start: (boxX + cellSelectWidth.value) - selected[`column_${[rightColumn]}_width`],
-      end: (boxX + cellSelectWidth.value) - selected[`column_${[rightColumn]}_width`]  - selected[`column_${[rightColumn - 1]}_width`]
+    const cell = cellInfo.value.find(cell => {
+      return cell.rowStart <= row
+      && cell.rowEnd >= row
+      && cell.columnStart <= column
+      && cell.columnEnd >= column
+    })
+    const growUp = cell.rowEnd < topRow 
+    const growDown = cell.rowStart > bottomRow
+    const growLeft = cell.columnEnd < leftColumn
+    const growRight = cell.columnStart > rightColumn
+    if (growUp) {
+      topRow = cell.rowStart
     }
-    let shrinkThreshRight = {
-      start: boxX + selected[`column_${[leftColumn]}_width`],
-      end: boxX + selected[`column_${[leftColumn]}_width`] + selected[`column_${[leftColumn + 1]}_width`]
+    if (growLeft) {
+      leftColumn = cell.columnStart
     }
-
-    if (bottomRow === selectedCell.row) {
-      shrinkThreshUp = null
+    if (growDown) {
+      bottomRow = cell.rowEnd
+    }if (growRight) {
+      rightColumn = cell.columnEnd
     }
-    if (topRow === selectedCell.row) {
-      shrinkThreshDown = null
+    const {tR, bR, lC, rC} = expandCell([...tableElements], topRow, bottomRow, leftColumn, rightColumn)
+    cellSelect.value = {topRow: tR, bottomRow: bR, leftColumn: lC, rightColumn: rC}
+    const topLeft = cellInfo.value.find(cell => {
+      return cell.rowStart === tR
+      && cell.columnStart === lC
+    })
+    const bottomRight = cellInfo.value.find(cell => {
+      return cell.rowEnd === bR
+      && cell.columnEnd === rC
+    })
+    cellSelectTop.value = topLeft?.top
+    cellSelectLeft.value = topLeft?.left
+    let height = 0
+    let width = 0
+    for (let i = tR; i <= bR; i++) {
+      height += selected[`row_${i}_height`]
     }
-    if (leftColumn === selectedCell.column) {
-      shrinkThreshRight = null
+    for (let i = lC; i <= rC; i++) {
+      width += selected[`column_${i}_width`]
     }
-    if (rightColumn === selectedCell.column) {
-      shrinkThreshLeft = null
-    }
-    
-
-    if (y < growThreshUp && topRow > 0) {
-      cellSelect.value.topRow -= 1 
-      cellSelectHeight.value += selected[`row_${topRow - 1}_height`]
-      cellSelectTop.value -= selected[`row_${topRow - 1}_height`]
-    }
-    if (y > growThreshDown && bottomRow < selected.rows - 1) {
-      cellSelect.value.bottomRow += 1
-      cellSelectHeight.value += selected[`row_${bottomRow + 1}_height`]
-    }
-    if (shrinkThreshDown && y > shrinkThreshDown.start && y < shrinkThreshDown.end) {
-      cellSelect.value.topRow += 1 
-      cellSelectHeight.value -= selected[`row_${topRow}_height`]
-      cellSelectTop.value += selected[`row_${topRow}_height`]
-    }
-    if (shrinkThreshUp && y < shrinkThreshUp.start && y > shrinkThreshUp.end) {
-      cellSelect.value.bottomRow -= 1 
-      cellSelectHeight.value -= selected[`row_${bottomRow}_height`]
-    }
-
-
-
-    if (x < growThreshLeft && leftColumn > 0) {
-      cellSelect.value.leftColumn -= 1 
-      cellSelectWidth.value += selected[`column_${leftColumn - 1}_width`]
-      cellSelectLeft.value -= selected[`column_${leftColumn - 1}_width`]
-    }
-    if (x > growThreshRight && rightColumn < selected.columns - 1) {
-      cellSelect.value.rightColumn += 1
-      cellSelectWidth.value += selected[`column_${rightColumn + 1}_width`]
-    }
-    if (shrinkThreshRight && x > shrinkThreshRight.start && x < shrinkThreshRight.end) {
-      cellSelect.value.leftColumn += 1 
-      cellSelectWidth.value -= selected[`column_${leftColumn}_width`]
-      cellSelectLeft.value += selected[`column_${leftColumn}_width`]
-    }
-    if (shrinkThreshLeft && x < shrinkThreshLeft.start && x > shrinkThreshLeft.end) {
-      console.log("shrink")
-      cellSelect.value.rightColumn -= 1
-      cellSelectWidth.value -= selected[`column_${rightColumn}_width`]
-    } else {
-      console.log("shringThreshold", shrinkThreshLeft)
-    }
+    cellSelectHeight.value = height
+    cellSelectWidth.value = width
   }
 
   
@@ -620,21 +668,16 @@ const useCanvasHelpers = () => {
       const middleY = (canvasHeight / 2) - (element.height / 2)
       element.x = middleX
       element.y = middleY
-      if (elementType === "singleLineText") {
-        const linked = elements.find(element => element.elementType === "text")
-        element.linkID = linked.elementID
-        const newElements = [...elements]
-        newElements.push(element)
-        newElements.map(doc => {
-          if (doc.elementID === linked.elementID) {
-            doc.linkID = element.elementID
+      if (elementType === "table") {
+        const cells = []
+        for (let i = 0; i < element.rows; i++) {
+          for (let j = 0; j < element.columns; j++) {
+            cells.push({rowStart: i, columnStart: j, rowEnd: i, columnEnd: j})
           }
-          return doc
-        })
-        setElements(newElements)
-      } else {
-        setElements(prev => ([...prev, element])) 
+        }
+        setTableElements(cells)
       }
+      setElements(prev => ([...prev, element])) 
       const range = {id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height}
   
       setUsed(prev => ([...prev, range]))
@@ -757,35 +800,49 @@ const useCanvasHelpers = () => {
       setSelected({elementType: element.elementType})
       resizeHeight.value = element.height
       resizeWidth.value = element.width
+      cellInfo.value = tableElements
       setTimeout(() => {setSelected(element)}, [100])
     }
 
-    const handleSelectCell = (i, j) => {
-      let top = 0
-      let left = 0
-      for (let k = 0; k < i; k++) {
-        top += selected[`row_${k}_height`]
-      }
-      for (let k = 0; k < j; k++) {
-        left += selected[`column_${k}_width`]
-      }
+    const handleSelectCell = (cell) => {
+      curCell.value = cell
 
-      cellStartHeight.value = selected[`row_${i}_height`]
-      cellStartWidth.value = selected[`column_${j}_width`]
-      cellSelectHeight.value = selected[`row_${i}_height`]
-      cellSelectWidth.value = selected[`column_${j}_width`]
-      cellSelectTop.value = top
-      cellSelectLeft.value = left
+      cellStartHeight.value = cell.height
+      cellStartWidth.value = cell.width
+      cellSelectHeight.value = cell.height
+      cellSelectWidth.value = cell.width
+      cellSelectTop.value = cell.top
+      cellSelectLeft.value = cell.left
       cellSelect.value = {
-        topRow: i,
-        bottomRow: i,
-        leftColumn: j,
-        rightColumn: j
+        topRow: cell.rowStart,
+        bottomRow: cell.rowEnd,
+        leftColumn: cell.columnStart,
+        rightColumn: cell.columnEnd
       }
-      setSelectedCell({
-        row: i,
-        column: j
-      })
+      setSelectedCell(cell)
+    }
+
+    const handleMergeCells = () => {
+      const cells = [...tableElements].sort((a, b) => (a.rowStart * selected.columns + a.columnStart) - (b.rowStart * selected.columns + b.columnStart))
+      for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
+        for (let j = cellSelect.value.leftColumn; j <= cellSelect.value.rightColumn; j++) {
+          const cell = cells[i * selected.columns + j]
+          if (i === cellSelect.value.topRow && j === cellSelect.value.leftColumn) {
+            cells[i * selected.columns + j] = {
+              ...cell,
+              rowEnd: cellSelect.value.bottomRow,
+              columnEnd: cellSelect.value.rightColumn,
+              height: cellSelectHeight.value,
+              width: cellSelectWidth.value
+
+            }
+            continue
+          }
+          cells[i * selected.columns + j] = null
+        }
+      }
+      setTableElements(cells.filter(doc => doc !== null))
+      cellInfo.value = cells.filter(doc => doc !== null)
     }
 
 
@@ -836,12 +893,14 @@ const useCanvasHelpers = () => {
       cellAdjustment, setCellAdjustment,
       selectedCell, setSelectedCell,
       editingTable, setEditingTable,
+      tableElements, setTableElements,
 
 
 
 
       dragX,
       dragY,
+      cellInfo,
 
 
 
@@ -872,6 +931,7 @@ const useCanvasHelpers = () => {
       handleSelectElement,
       handleOpenPreview,
       handleSelectCell,
+      handleMergeCells,
 
 
 

@@ -34,6 +34,7 @@ const TableTools = ({useCanvasHelpers}) => {
 
 
     handleEditElement,
+    handleMergeCells, 
   } = useCanvasHelpers 
   const keyboardHeight = useKeyboard()
 
@@ -73,6 +74,23 @@ const TableTools = ({useCanvasHelpers}) => {
                 fontWeight: "bold",
               }}
             >Edit</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={{
+              height: getResponsiveHeight(80),
+              marginLeft: getResponsiveWidth(24),
+            }}
+            onPress={() => {
+              handleMergeCells()
+            }}
+          >
+            <Text
+              style={{
+                color: "white",
+                fontSize: 16,
+                fontWeight: "bold",
+              }}
+            >Merge</Text>
           </TouchableOpacity>
         </Pressable>
       </ScrollView>
