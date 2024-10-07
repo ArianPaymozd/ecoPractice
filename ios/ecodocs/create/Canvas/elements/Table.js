@@ -1,9 +1,10 @@
 import { Dimensions, Text, TouchableOpacity, View } from "react-native"
 import { TextInput } from "react-native-gesture-handler"
-import Animated from "react-native-reanimated"
+import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated"
 import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
+import Cell from "./Cell"
 
 const TableComponent = ({element, index, useCanvasHelpers}) => {
   const {
@@ -24,12 +25,17 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
 
 
     cellInfo,
+    curCell,
+    tableData,
+    resizeHeight,
 
 
 
 
     dragStyles,
     cellStyles,
+    cellWidthAdjuster,
+    cellHeightAdjuster,
 
 
     handleEditElement,
@@ -42,44 +48,10 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
   }
 
   const returnCells = () => {
-    const usedInfo = editingTable ? cellInfo.value : tableElements
+    const usedInfo = tableElements
     const cells = usedInfo.map((cell, idx) => {
-      let top = 0
-      let left = 0
-      let height = 0
-      let width = 0
-
-      for (let i = 0; i < cell.rowStart; i++) {
-        top += element[`row_${i}_height`]
-      }
-      for (let i = 0; i < cell.columnStart; i++) {
-        left += element[`column_${i}_width`]
-      }
-      for (let i = cell.rowStart; i <= cell.rowEnd; i++) {
-        height += element[`row_${i}_height`]
-      }
-      for (let i = cell.columnStart; i <= cell.columnEnd; i++) {
-        width += element[`column_${i}_width`]
-      }
-      cell.top = top
-      cell.left = left
-      cell.height = height
-      cell.width = width
       return (
-        <TouchableOpacity
-          disabled={!editingTable}
-          key={idx}
-          style={{
-            position: "absolute",
-            top: top,
-            left: left,
-            height: height,
-            width: width,
-            borderColor: "black",
-            borderWidth: .5,
-          }}
-          onPress={() => handleSelectCell(cell)}
-        />
+        <Cell element={element} cell={cell} useCanvasHelpers={useCanvasHelpers} idx={idx} />
       )
     })
     return cells
@@ -182,44 +154,60 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
               />
             </>}
           </Animated.View>
-          <TouchableOpacity 
-            style={{
+          <Animated.View 
+            style={[{
               position: "absolute",
               width: element[`column_${selectedCell.column}_width`],
               height: getResponsiveHeight(12),
               top: -getResponsiveHeight(24),
               left: left,
               backgroundColor: "#76B1CC",
-            }}
-            onPressIn={() => {
-              setCellAdjustment({
-                type: "column",
-                index: selectedCell.column + 1,
-              })
-            }}
-          />
-          <TouchableOpacity 
-            style={{
+            }, cellWidthAdjuster]}
+          >
+            <TouchableOpacity 
+              style={{
+                width: "100%",
+                height: "100%",
+                backgroundColor: "black"
+              }}
+              onPressIn={() => {
+                setCellAdjustment("column")
+              }}
+            />
+          </Animated.View>
+          <Animated.View 
+            style={[{
               position: "absolute",
               height: element[`row_${selectedCell.row}_height`],
               width: getResponsiveHeight(12),
               left: -getResponsiveHeight(24),
               top: top,
               backgroundColor: "#76B1CC",
-            }}
-            onPressIn={() => {
-              setCellAdjustment({
-                type: "row",
-                index: selectedCell.row + 1,
-              })
-            }}
-          />
+            }, cellHeightAdjuster]}
+          >
+            <TouchableOpacity 
+              style={{
+                width: "100%",
+                height: "100%",
+                backgroundColor: "black"
+              }}
+              onPressIn={() => {
+                setCellAdjustment("row")
+              }}
+            />
+          </Animated.View>
         </>
       )
   }
   
+  const tableHeight = useDerivedValue(() => {
+    return selected && selected.elementID === element.elementID && editingTable ? resizeHeight.value : element.height
+  })
+  const tableStyles = useAnimatedStyle(() => ({
+    height: tableHeight.value,
+  }))
 
-
+  const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
   return (
     <>
@@ -239,11 +227,11 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
               returnCells()
             }
           </Animated.View> : 
-          <TouchableOpacity
+          <AnimatedTouchableOpacity
             onPress={() => {handleSelectElement(element)}}
             disabled={editingTable}
             key={index}
-            style={{
+            style={[{
               height: getTotalDimensions().height,
               width: element.width,
               position: "absolute",
@@ -251,7 +239,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
               borderWidth: 1,
               top: element.y,
               left: element.x,
-            }}
+            }, tableStyles]}
           >
             {
               returnCells()
@@ -259,7 +247,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
             {
               returnAdjuster()
             }
-          </TouchableOpacity>
+          </AnimatedTouchableOpacity>
       }
     </>
   )
