@@ -16,6 +16,7 @@ const {
 const [showModal, setShowModal] = useState(false)
 const [showTemplatePage, setShowTemplatePage] = useState(false)
 const [showCanvas, setShowCanvas] = useState(false)
+const [showDocs, setShowDocs] = useState(false)
 
 
 
@@ -61,7 +62,8 @@ useEffect(() => {
     return {
       showModal, setShowModal,
       showTemplatePage, setShowTemplatePage,
-      showCanvas, setShowCanvas
+      showCanvas, setShowCanvas,
+      showDocs, setShowDocs,
     }
 }
 

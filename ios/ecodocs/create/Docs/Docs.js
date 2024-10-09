@@ -1,0 +1,232 @@
+import { Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native"
+import EcoLeave from '../../assets/icons/EcoLeave.svg'
+import EcoSearch from '../../assets/icons/EcoSearch.svg'
+import EcoArrowV2 from '../../assets/icons/EcoArrowV2.svg'
+import EcoFilter from '../../assets/icons/EcoFilter.svg'
+import EcoMore from '../../assets/icons/EcoMore.svg'
+import useDocHelpers from "./useDocsHelpers"
+import { useUniversalState } from "../../../Context"
+
+const Docs = ({useCreateHelpers}) => {
+  const {
+    deviceHeight,
+    deviceWidth,
+    getResponsiveHeight,
+    getResponsiveWidth,
+    forms,
+  } = useUniversalState()
+
+  const helpers = useDocHelpers(useCreateHelpers)
+  const {
+    showFilterTags, setShowFilterTags,
+
+  } = helpers
+
+  return (
+    <View
+      style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: deviceWidth,
+        height: deviceHeight,
+        backgroundColor: "#1E1E1E",
+      }}
+    >
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          marginTop: getResponsiveHeight(64),
+          paddingHorizontal: getResponsiveWidth(16),
+        }}
+      >
+        <EcoLeave />
+        <View
+          style={{
+            marginLeft: getResponsiveWidth(23),
+            position: "relative",
+            backgroundColor: '#0D0D0D',
+            borderRadius: 4,
+            borderColor: '#686868',
+            borderWidth: 1.5,
+          }}
+        >
+          <TextInput 
+            style={{
+              width: getResponsiveWidth(315),
+              height: getResponsiveHeight(40),
+              paddingLeft: getResponsiveWidth(40),
+              color: '#F1F1F1',
+            }}
+            placeholderTextColor="#7C7C7C"
+            placeholder="Search"
+          />
+          <EcoSearch 
+            style={{
+              position: 'absolute',
+              left: getResponsiveWidth(15),
+              top: getResponsiveHeight(11),
+            }}
+          />
+        </View>
+      </View>
+
+      <View
+        style={{
+          marginTop: getResponsiveHeight(32),
+          alignItems: 'center',
+          flexDirection: 'row',
+          paddingHorizontal: getResponsiveWidth(16),
+        }}
+      >
+        <Text
+          style={{
+            fontFamily: 'Poppins-SemiBold',
+            color: '#CCCCCC',
+            fontSize: getResponsiveHeight(14),
+          }}
+        >
+          Last Modified
+        </Text>
+        <EcoArrowV2 
+          style={{
+            marginLeft: getResponsiveWidth(8),
+          }}
+        />
+        <TouchableOpacity
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginLeft: getResponsiveWidth(187),
+          }}
+        >
+          <EcoFilter />
+          <Text
+            style={{
+              fontFamily: 'Poppins-SemiBold',
+              color: '#76B1CC',
+              fontSize: getResponsiveHeight(14),
+              marginLeft: getResponsiveWidth(8),
+            }}
+          >
+            Filter
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      <ScrollView
+        style={{
+          height: getResponsiveHeight(661),
+          width: deviceWidth,
+          marginTop: getResponsiveHeight(16),
+        }}
+      >
+        <Pressable
+          style={{
+            flexWrap: 'wrap',
+            flexDirection: 'row',
+          }}
+        >
+          {
+            forms.map((form, index) => {
+              return (
+                <View
+                  key={index}
+                  style={{
+                    width: getResponsiveWidth(171),
+                    marginLeft: getResponsiveWidth(16),
+                    marginBottom: getResponsiveHeight(37),
+                  }}
+                >
+                  <View 
+                    style={{
+                      width: getResponsiveWidth(171),
+                      height: getResponsiveHeight(221),
+                      backgroundColor: '#FFFFFF',
+                    }}
+                  />
+                  <View
+                    style={{
+                      marginTop: getResponsiveHeight(12),
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <Text
+                      style={{
+                        fontFamily: 'Poppins-SemiBold',
+                        color: '#F1F1F1',
+                        fontSize: getResponsiveHeight(12),
+                      }}
+                    >
+                      {form.formName}
+                    </Text>
+                    <TouchableOpacity
+                      style={{
+                        position: 'absolute',
+                        top: 0,
+                        right: 0,
+                      }}
+                    >
+                      <EcoMore 
+                        width={getResponsiveWidth(4)}
+                        height={getResponsiveHeight(13)}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                  <ScrollView
+                    style={{
+                      marginTop: getResponsiveHeight(12),
+                      height: getResponsiveHeight(28),
+                    }}
+                  >
+                    <Pressable
+                      style={{
+                        flexWrap: 'wrap',
+                        flexDirection: 'row',
+                      }}
+                    >
+                      {
+                        ["tag", "tag", "tag", "tag", ].map((item, index) => {
+                          return (
+                            <View
+                              key={index}
+                              style={{
+                                height: getResponsiveHeight(20),
+                                width: getResponsiveWidth(60),
+                                backgroundColor: '#42738A',
+                                marginRight: getResponsiveWidth(8),
+                                marginBottom: getResponsiveHeight(8),
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                borderRadius: 10.5,
+                              }}
+                            >
+                              <Text
+                                style={{
+                                  fontFamily: 'Poppins-SemiBold',
+                                  color: '#F1F1F1',
+                                  fontSize: getResponsiveHeight(9),
+                                }}
+                              >
+                                {item}
+                              </Text>
+                            </View>
+                          )
+                        })
+                      }
+                    </Pressable>
+                  </ScrollView>
+                </View>
+              )
+            })
+          }
+        </Pressable>
+
+      </ScrollView>
+    </View>
+  )
+}
+
+export default Docs

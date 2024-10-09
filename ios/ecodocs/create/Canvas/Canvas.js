@@ -39,6 +39,7 @@ const Canvas = ({useCreateHelpers}) => {
   
   const {
     setShowModal,
+    setShowDocs
   } = useCreateHelpers
 
   const helpers = useCanvasHelpers()
@@ -110,7 +111,7 @@ const Canvas = ({useCreateHelpers}) => {
             paddingHorizontal: getResponsiveWidth(16),
           }}
         >
-          <TouchableOpacity onPress={() => setShowLeaving(true)}>
+          <TouchableOpacity onPress={() => setShowDocs(true)}>
             <EcoLeave />
           </TouchableOpacity>
           <TouchableOpacity
