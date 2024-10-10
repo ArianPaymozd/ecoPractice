@@ -14,6 +14,7 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
     surveyInfo, setSurveyInfo,
     surveyElements, setSurveyElements,
     setUserState,
+    setTags
   } = useGlobalState()
   const {
     docID, setDocID,
@@ -26,10 +27,12 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
     getTemplates,
     getSurveys,
     getSurvey,
+    getProjectTags,
   } = useFetchHelpers()
   const {
     showTemplatePage, setShowTemplatePage,
-    shoeCanvas, setShowCanvas
+    shoeCanvas, setShowCanvas,
+    setModalDocID,
   } = useCreateHelpers
   
   
@@ -81,10 +84,13 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
       }, 250) 
       const surveys = await getSurveys(projectID)
       setSurveys(surveys)
+      const tags = await getProjectTags()
+      setTags(tags)
       if (docID.length) {
         const {template, elements} = await getTemplate(docID)
         setElements(elements)
         setDocInfo(template)
+        setModalDocID(docID)
         const foundSurvey = surveys.find(i => i.formID === docID && i.userEmail === userEmail)
         if (foundSurvey && foundSurvey !== undefined) {
           setSurveyInfo(foundSurvey)

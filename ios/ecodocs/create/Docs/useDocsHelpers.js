@@ -4,6 +4,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { useGlobalState } from "../../Context";
 import { useUniversalState } from "../../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
+import Fuse from 'fuse.js';
 
 const useDocHelpers = (useCreateHelpers) => {
 
@@ -15,12 +16,15 @@ const useDocHelpers = (useCreateHelpers) => {
     setClearPopupState,
   } = useUniversalState()
   const {
-    docInfo, setDocInfo
+    docInfo, setDocInfo,
+    tags
   } = useGlobalState()
 
   const {
     setShowCanvas,
     setShowTemplatePage,
+    setModalDocID,
+    setShowModal
   } = useCreateHelpers
 
   const {
@@ -33,7 +37,11 @@ const useDocHelpers = (useCreateHelpers) => {
   
   
   // STATE VALUES
+  const [displayForms, setDisplayForms] = useState(forms.sort((a, b) => b.lastModified - a.lastModified))
   const [showFilterTags, setShowFilterTags] = useState(false)
+  const [filterTags, setFilterTags] = useState([])
+  const [filterTagName, setFilterTagName] = useState('')
+  const [docSearchValue, setDocSearchValue] = useState('')
 
   
   
@@ -43,6 +51,13 @@ const useDocHelpers = (useCreateHelpers) => {
   
   
   // CONSTANTS
+  const fuseDoc = new Fuse(
+    forms.filter((project) => project.archived !== true),
+    {
+      keys: ["formName"],
+    }
+  );
+
   
   
   
@@ -55,6 +70,7 @@ const useDocHelpers = (useCreateHelpers) => {
   
   
   // useEffects
+
   
   
   
@@ -68,11 +84,62 @@ const useDocHelpers = (useCreateHelpers) => {
   
   // HANDLERS
 
+  const handleDocSearch = (name) => {
+    setDocSearchValue(name)
+    const result = name.length > 0 ? fuseDoc.search(name) : forms;
+    const newDisplay = [];
+    for (const i of result) {
+      const item = name.length > 0 ? i : { item: i };
+      const formTags = tags.find(i => i.formID === item.item.formID)?.tags || []
+      if (filterTags.every(tag => formTags.includes(tag))) {
+        newDisplay.push(item.item)
+      }
+    }
+    setDisplayForms(newDisplay.sort((a, b) => b.lastModified - a.lastModified));
+  };
+
+  const handleShowModal = async (formID) => {
+    setDocInfo({})
+    setModalDocID(formID)
+    setShowModal(true)
+  }
+
+  const handleEditFilterTags = (type, tag = filterTagName) => {
+    const newTags = type === 'add' ? [...filterTags, filterTagName] : filterTags.filter(t => t !== tag)
+    if (filterTags.includes(tag) && type === "add") {
+      setPopupMsgState({ message: `Tag already exists.`, success: false });
+      setClearPopupState(true);
+    } else if (tag.length <= 0 && type === "add") {
+        setPopupMsgState({ message: `Please enter a tag.`, success: false });
+        setClearPopupState(true);
+    } else {
+      setFilterTags(newTags)
+      const newDisplay = []
+      for (const form of forms) {
+        const formTags = tags.find(i => i.formID === form.formID)?.tags || []
+        if (newTags.every(tag => formTags.includes(tag))) {
+          newDisplay.push(form)
+        }
+      }
+      setDisplayForms(newDisplay.sort((a, b) => b.lastModified - a.lastModified))
+    }
+  }
+
   
   
   
       return {
+        displayForms, setDisplayForms,
+        filterTags, setFilterTags,
+        filterTagName, setFilterTagName,
         showFilterTags, setShowFilterTags,
+        docSearchValue, setDocSearchValue,
+
+
+
+        handleShowModal,
+        handleEditFilterTags,
+        handleDocSearch,
       }
   }
   

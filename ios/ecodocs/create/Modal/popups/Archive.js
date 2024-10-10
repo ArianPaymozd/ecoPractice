@@ -18,6 +18,9 @@ const Archive = ({useModalHelpers, useCreateHelpers}) => {
     setShowArchive,
 
 
+    handleArchive,
+
+
     styles,
   } = useModalHelpers
 
@@ -93,7 +96,7 @@ const Archive = ({useModalHelpers, useCreateHelpers}) => {
           </TouchableOpacity>
 
           <TouchableOpacity 
-          onPress={() =>{}}
+          onPress={() =>{handleArchive()}}
           style={{
             ...styles.fillButton,
             width: getResponsiveWidth(155),

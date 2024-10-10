@@ -407,6 +407,23 @@ const useFetchHelpers = () => {
     return tagsJson
   }
 
+  const getProjectTags = async() => {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/tags/get-project`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify(
+        {
+          projectID: projectID,
+        }
+      )
+    });
+    const tagsJson = await data.json()
+    return tagsJson
+  }
+
   const getFormsByTag = async(tag) => {
     const data = await fetch(`${Config.ECODOCS_SERVER}/api/tags/get-forms`, {
       method: 'POST',
@@ -466,6 +483,7 @@ const useFetchHelpers = () => {
     copySurvey,
     createTag,
     getTags,
+    getProjectTags,
     getFormsByTag,
     deleteTag
   }

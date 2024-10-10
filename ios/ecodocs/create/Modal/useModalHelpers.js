@@ -1,4 +1,4 @@
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import { StyleSheet } from "react-native"
 import { useGlobalState } from "../../Context"
 import { useUniversalState } from '../../../Context';
@@ -6,7 +6,7 @@ import { useUniversalState } from '../../../Context';
 import * as DocumentPicker from 'expo-document-picker';
 import useFetchHelpers from "../../useFetchHelpers";
 
-const useModalHelpers = () => {
+const useModalHelpers = (useCreateHelpers) => {
 
   // CONTEXT VALUES
   const {
@@ -16,6 +16,7 @@ const useModalHelpers = () => {
     userEmail,
     firstName,
     lastName,
+    surveys,
     setSurveys
   } = useUniversalState();
 
@@ -23,33 +24,55 @@ const useModalHelpers = () => {
     docInfo,
     elements,
     populateModal, setPopulateModal,
+    handleFavoriteTemplate,
+    tags, setTags,
   } = useGlobalState();
 
   const {
     updateForm,
     createSurvey,
     getSurveys,
+    getTemplate,
+    getTags,
+    getProjectTags,
+    getTemplates,
+    createTag,
+    deleteTag,
   } = useFetchHelpers()
+
+  const {
+    modalDocID,
+    setShowModal
+  } = useCreateHelpers
   
   
   
   
   // STATE VALUES
-  const [inDocument, setInDocument] = useState(true)
-  const [showFindAndReplace, setShowFindAndReplace] = useState(false)
-  const [findText, setFindText] = useState('')
-  const [replacingText, setReplacingText] = useState('')
-  const [showPageSetup, setShowPageSetup] = useState(false)
+  const [modalDoc, setModalDoc] = useState({})
+  const [modalElements, setModalElements] = useState([])
+  const [tagList, setTagList] = useState([])
   const [orientation, setOrientation] = useState('vertical')
-  const [showPaperSize, setShowPaperSize] = useState(false)
-  const [showMargins, setShowMargins] = useState(false)
-  const [showCustomMargins, setShowCustomMargins] = useState(false)
+  const [paperSize, setPaperSize] = useState('Letter (8.5 x 11 in)')
   const [customMargins, setCustomMargins] = useState([
     {label: 'Top', value: null},
     {label: 'Bottom', value: null},
     {label: 'Left', value: null},
     {label: 'Right', value: null},
   ])
+  const [versions, setVersions] = useState(null)
+  const [shared, setShared] = useState('No One')
+  const [margins, setMargins] = useState("Default")
+  const [exportList, setExportList] = useState([])
+
+
+  const [showFindAndReplace, setShowFindAndReplace] = useState(false)
+  const [findText, setFindText] = useState('')
+  const [replacingText, setReplacingText] = useState('')
+  const [showPageSetup, setShowPageSetup] = useState(false)
+  const [showPaperSize, setShowPaperSize] = useState(false)
+  const [showMargins, setShowMargins] = useState(false)
+  const [showCustomMargins, setShowCustomMargins] = useState(false)
   const [showClearAll, setShowClearAll] = useState(false)
   const [showVersionControl, setShowVersionControl] = useState(false)
   const [docVersionDates, setDocVersionDates] = useState('newest')
@@ -57,21 +80,14 @@ const useModalHelpers = () => {
   const [showPreview, setShowPreview] = useState(false) 
   const [showUpload, setShowUpload] = useState(false)
   const [showAssignDocument, setShowAssignDocument] = useState(populateModal)
-  const [assignmentStatus, setAssignmentStatus] = useState('completed')
   const [showShareTemplate, setShowShareTemplate] = useState(false)
   const [showTags, setShowTags] = useState(false)
   const [showRename, setShowRename] = useState(false)
   const [showArchive, setShowArchive] = useState(false)
-  const [shared, setShared] = useState('No One')
-  const [paperSize, setPaperSize] = useState('Letter (8.5 x 11 in)')
-  const [margins, setMargins] = useState("Default")
-  const [versions, setVersions] = useState(null)
   const [newDocument, setNewDocument] = useState(null)
-  const [exportList, setExportList] = useState([])
   const [exportSelected, setExportSelected] = useState(false)
   const [renamedDoc, setRenamedDoc] = useState('')
   const [showClearTagsPopup, setShowClearTagsPopup] = useState(false)
-  const [tagList, setTagList] = useState([])
   const [newTagName, setNewTagName] = useState('')
   const hiddenTextInputRef = useRef(null);
 
@@ -85,10 +101,10 @@ const useModalHelpers = () => {
   
   // CONSTANTS
   const sharedWith = [
-    {label: 'Everyone (Organization & Global)', value: 'Everyone'},
-    {label: 'Global', value: 'Global'},
-    {label: 'Organization', value: 'Organization'},
-    {label: 'No One', value: 'No One'}
+    {label: 'Everyone (Organization & Global)', value: 3},
+    {label: 'Global', value: 2},
+    {label: 'Organization', value: 1},
+    {label: 'No One', value: 0}
   ]
 
   const paperSizes = [
@@ -113,30 +129,63 @@ const useModalHelpers = () => {
   
   
   // useEffects
+  useEffect(() => {
+    fillModal()
+  }, [])
   
   
   
   
   
   // FUNCTIONS
+  const fillModal = async () => {
+    if (modalDocID.length) {
+      const doc = forms.find(form => form.formID === modalDocID)
+      setModalDoc(doc)
+      console.log(doc)
+      setShared(doc.shared)
+      if (elements.length) {
+        setModalElements(elements)
+      } else {
+        const {elements} = await getTemplate(modalDocID)
+        setModalElements(elements)
+      }
+      const tags = await getTags(modalDocID)
+      setTagList(tags.tags)
+    }
+  }
     
   
   
   
   
   // HANDLERS
+  const handleShare = async (value) => {
+    await updateForm(modalDoc.formID, 'shared', value)
+    const docs = await getTemplates()
+    const doc = docs.find(doc => doc.formID === modalDoc.formID)
+    setForms(docs)
+    setModalDoc(doc)
+    setShared(doc.shared)
+    setShowShareTemplate(false)
+  }
+
+  const handleFavorite = async (formID, status) => {
+    const docs = await handleFavoriteTemplate(formID, status)
+    const doc = docs.find(doc => doc.formID === modalDoc.formID)
+    setModalDoc(doc)
+  }
   const handleCreateSurvey = async (role) => {
     const newSurvey = {
-      projectID: docInfo.projectID,
-      formID: docInfo.formID,
+      projectID: modalDoc.projectID,
+      formID: modalDoc.formID,
       userEmail: role.email,
       userName: role.name,
-      versionID: docInfo.currentVersion,
-      elements: elements,
+      versionID: modalDoc.currentVersion,
+      elements: modalElements,
     }
-    console.log(newSurvey)
     await createSurvey(newSurvey)
-    const newSurveys = await getSurveys(docInfo.projectID)
+    const newSurveys = await getSurveys(modalDoc.projectID)
     setSurveys(newSurveys)
   }
   const handleSelectDocument = async() => {
@@ -145,16 +194,22 @@ const useModalHelpers = () => {
   }
 
   const handleArchive = async() => {
-    await updateForm(formID, 'archived', true)
+    await updateForm(modalDoc.formID, 'archived', true)
+    const templates = await getTemplates()
+    setForms(templates)
+    setShowArchive(false)
+    setShowModal(false)
   }
 
-  const handleRemoveTag = (tag) => {
-    let newTagList = tagList
-    newTagList = newTagList.filter((item) => item !== tag)
-    setTagList(newTagList) 
+  const handleRemoveTag = async (tag) => {
+    await deleteTag(modalDoc.formID, tag)
+    const newTags = await getProjectTags()
+    setTags(newTags)
+    const newTagList = newTags.find((i) => i.formID === modalDoc.formID)
+    setTagList(newTagList.tags)
    }
 
-  const handleAddTag = (newTagName) => {
+  const handleAddTag = async (newTagName) => {
     if (tagList.includes(newTagName)) {
       setPopupMsgState({ message: `Tag already exists.`, success: false });
       setClearPopupState(true);
@@ -162,10 +217,23 @@ const useModalHelpers = () => {
       setPopupMsgState({ message: `Please enter a tag.`, success: false });
       setClearPopupState(true);
   } else {
-      setTagList([...tagList, newTagName])
+      await createTag(modalDoc.formID, newTagName)
+      const newTags = await getProjectTags()
+      setTags(newTags)
+      const newTagList = newTags.find((i) => i.formID === modalDoc.formID)
+      setTagList(newTagList.tags)
       setNewTagName('')
   }
 }
+
+  const handleRename = async () => {
+    await updateForm(modalDoc.formID, 'formName', renamedDoc)
+    const templates = await getTemplates()
+    setForms(templates)
+    const doc = templates.find(doc => doc.formID === modalDoc.formID)
+    setModalDoc(doc)
+    setShowRename(false)
+  }
 
   const handleAddExport = (doc) => {
     let newExportList = exportList
@@ -196,7 +264,7 @@ const useModalHelpers = () => {
 
     for (const margin of tempArray) {
       // if (margin.value !== docInfo[`margin${margin.label}`]) {
-        updateForm(docInfo.formID, `margin${margin.label}`, margin.value);
+        updateForm(modalDoc.formID, `margin${margin.label}`, margin.value);
         // }
       }
 
@@ -215,15 +283,15 @@ const useModalHelpers = () => {
     let tempArray = customMargins;
 
     for (const margin of tempArray) {
-      margin.value = docInfo[`margin${margin.label}`] ? docInfo[`margin${margin.label}`] : null;
+      margin.value = modalDoc[`margin${margin.label}`] ? modalDoc[`margin${margin.label}`] : null;
     }
   }
 
 
   const scrollViewRef = useRef(null);
 
-  const addTagAndScroll = (handleAddTag, newTagName) => {
-    handleAddTag(newTagName);
+  const addTagAndScroll = async (handleAddTag, newTagName) => {
+    await handleAddTag(newTagName);
     setTimeout(() => {
       scrollViewRef.current?.scrollToEnd({ animated: true });
     }, 100); 
@@ -317,7 +385,8 @@ const useModalHelpers = () => {
   
   
       return {
-        inDocument, setInDocument,
+        modalDoc, setModalDoc,
+        modalElements, setModalElements,
         showClearAll, setShowClearAll,
         showFindAndReplace, setShowFindAndReplace,
         findText, setFindText,
@@ -332,7 +401,6 @@ const useModalHelpers = () => {
         showPreview, setShowPreview,
         showUpload, setShowUpload,
         showAssignDocument, setShowAssignDocument,
-        assignmentStatus, setAssignmentStatus,
         showShareTemplate, setShowShareTemplate,
         showTags, setShowTags,
         showRename, setShowRename,
@@ -369,6 +437,9 @@ const useModalHelpers = () => {
         handleAddExport,
         handleRemoveExport,
         handleCreateSurvey,
+        handleFavorite,
+        handleShare,
+        handleRename,
 
 
 

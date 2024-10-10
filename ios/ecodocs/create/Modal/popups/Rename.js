@@ -25,6 +25,10 @@ const Rename = ({useModalHelpers}) => {
     renamedDoc, setRenamedDoc,
 
 
+
+    handleRename,
+
+
     styles,
   } = useModalHelpers
 
@@ -109,7 +113,7 @@ const Rename = ({useModalHelpers}) => {
             
             <TouchableOpacity 
               numberOfLines={1}
-              onPress={ () => {}}
+              onPress={ () => {handleRename()}}
               style={{
                 ...styles.fillButton,
                 width: getResponsiveWidth(155),

@@ -22,6 +22,7 @@ export function ContextProvider({ children }) {
   const [showLeaving, setShowLeaving] = useState(false);
   const [docInfo, setDocInfo] =  useState({});
   const [elements, setElements] = useState([]);
+  const [tags, setTags] = useState([]);
   const [surveyInfo, setSurveyInfo] = useState({});
   const [surveyElements, setSurveyElements] = useState([]);
   const [populateModal, setPopulateModal] = useState(false)
@@ -32,6 +33,7 @@ export function ContextProvider({ children }) {
     await updateForm(formID, 'favorite', !status)
     const templates = await getTemplates()
     setForms(templates)
+    return templates
   }
 
   useEffect(() => {
@@ -54,6 +56,7 @@ export function ContextProvider({ children }) {
         surveyInfo, setSurveyInfo,
         surveyElements, setSurveyElements,
         userState, setUserState,
+        tags, setTags,
 
         
 

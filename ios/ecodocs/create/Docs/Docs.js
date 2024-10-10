@@ -6,6 +6,8 @@ import EcoFilter from '../../assets/icons/EcoFilter.svg'
 import EcoMore from '../../assets/icons/EcoMore.svg'
 import useDocHelpers from "./useDocsHelpers"
 import { useUniversalState } from "../../../Context"
+import FilterTags from "./popups/FilterTags"
+import { useGlobalState } from "../../Context"
 
 const Docs = ({useCreateHelpers}) => {
   const {
@@ -14,13 +16,31 @@ const Docs = ({useCreateHelpers}) => {
     getResponsiveHeight,
     getResponsiveWidth,
     forms,
+    userEmail,
+    projectID
   } = useUniversalState()
+
+  const {
+    setShowLeaving,
+    tags
+  } = useGlobalState()
 
   const helpers = useDocHelpers(useCreateHelpers)
   const {
+    displayForms,
+    filterTags,
     showFilterTags, setShowFilterTags,
+    docSearchValue, setDocSearchValue,
+
+
+
+    handleShowModal,
+    handleDocSearch
 
   } = helpers
+  const {
+    setShowModal,
+  } = useCreateHelpers
 
   return (
     <View
@@ -41,7 +61,12 @@ const Docs = ({useCreateHelpers}) => {
           paddingHorizontal: getResponsiveWidth(16),
         }}
       >
-        <EcoLeave />
+        <TouchableOpacity
+          onPress={() => setShowLeaving(true)}
+        >
+          <EcoLeave />
+        </TouchableOpacity>
+        
         <View
           style={{
             marginLeft: getResponsiveWidth(23),
@@ -59,6 +84,8 @@ const Docs = ({useCreateHelpers}) => {
               paddingLeft: getResponsiveWidth(40),
               color: '#F1F1F1',
             }}
+            value={docSearchValue}
+            onChangeText={handleDocSearch}
             placeholderTextColor="#7C7C7C"
             placeholder="Search"
           />
@@ -100,6 +127,7 @@ const Docs = ({useCreateHelpers}) => {
             alignItems: 'center',
             marginLeft: getResponsiveWidth(187),
           }}
+          onPress={() => setShowFilterTags(true)}
         >
           <EcoFilter />
           <Text
@@ -129,7 +157,12 @@ const Docs = ({useCreateHelpers}) => {
           }}
         >
           {
-            forms.map((form, index) => {
+            displayForms.filter(i => 
+                (((i.shared === 0 || !i.shared) && i.userEmail === userEmail)
+                || i.shared < 0)
+                && i.archived !== true
+                && i.projectID === projectID
+              ).map((form, index) => {
               return (
                 <View
                   key={index}
@@ -168,6 +201,7 @@ const Docs = ({useCreateHelpers}) => {
                         top: 0,
                         right: 0,
                       }}
+                      onPress={() => handleShowModal(form.formID)}
                     >
                       <EcoMore 
                         width={getResponsiveWidth(4)}
@@ -188,7 +222,7 @@ const Docs = ({useCreateHelpers}) => {
                       }}
                     >
                       {
-                        ["tag", "tag", "tag", "tag", ].map((item, index) => {
+                        tags.find(i => i.formID === form.formID).tags.map((item, index) => {
                           return (
                             <View
                               key={index}
@@ -225,6 +259,11 @@ const Docs = ({useCreateHelpers}) => {
         </Pressable>
 
       </ScrollView>
+      {
+        showFilterTags && (
+          <FilterTags useDocsHelpers={helpers} />
+        )
+      }
     </View>
   )
 }
