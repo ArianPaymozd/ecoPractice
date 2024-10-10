@@ -16,7 +16,7 @@ const MissingInfo = ({useUploadHelpers}) => {
   return (
     <View
       style={{
-        height: getResponsiveHeight(selectedStation.numDirections !== 1 ? 112 : 92),
+        height: getResponsiveHeight(selectedStation.numDirections > 1 || selectedStation.oneOff === true ? 112 : 92),
         width: getResponsiveWidth(358),
         position: 'absolute',
         top: getResponsiveHeight(708),
@@ -29,10 +29,10 @@ const MissingInfo = ({useUploadHelpers}) => {
       }}
     >
       <Text
-        numberOfLines={selectedStation.numDirections !== 1 ? 4 : 3}
+        numberOfLines={selectedStation.numDirections > 1 || selectedStation.oneOff === true ? 4 : 3}
         style={{
           ...styles.popupText,
-          height: getResponsiveHeight(selectedStation.numDirections !== 1 ? 80 : 60),
+          height: getResponsiveHeight(selectedStation.numDirections > 1 || selectedStation.oneOff === true ? 80 : 60),
           width: getResponsiveWidth(288),
           fontSize: getResponsiveHeight(13),
         }}
@@ -43,7 +43,7 @@ const MissingInfo = ({useUploadHelpers}) => {
       </Text>
       <TouchableOpacity
         style={{
-          marginTop: getResponsiveHeight(selectedStation.numDirections !== 1 ? 28 : 18),
+          marginTop: getResponsiveHeight(selectedStation.numDirections > 1 || selectedStation.oneOff === true ? 28 : 18),
           marginLeft: getResponsiveWidth(16),
         }}
         onPress={() => {
