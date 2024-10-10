@@ -21,6 +21,7 @@ const Assign = ({useModalHelpers}) => {
    } = useGlobalState()
   
   const {
+    modalDoc,
     setShowAssignDocument,
     assignmentStatus, setAssignmentStatus,
 
@@ -97,7 +98,7 @@ const Assign = ({useModalHelpers}) => {
       </View>
 
       {roles.map((role, index) => {
-        const survey = surveys.find(survey => survey.userEmail === role.email && survey.formID === docInfo.formID && survey.versionID === docInfo.currentVersion)
+        const survey = surveys.find(survey => survey.userEmail === role.email && survey.formID === modalDoc.formID && survey.versionID === modalDoc.currentVersion)
         return <View style={{      
           borderBottomWidth: 1,
           borderBottomColor: 'rgba(204,204,204,0.24)',

@@ -45,6 +45,10 @@ const useCanvasHelpers = () => {
   const [selectedText, setSelectedText] = useState({})
   const [previewElements, setPreviewElements] = useState(null)
   const [newPreview, setNewPreview] = useState([])
+  const [cellAdjustment, setCellAdjustment] = useState(null)
+  const [selectedCell, setSelectedCell] = useState(null)
+  const [editingTable, setEditingTable] = useState(false)
+  const [tableElements, setTableElements] = useState([])
   
   
   
@@ -97,7 +101,29 @@ const useCanvasHelpers = () => {
       height: 40,
       width: 200,
       rotation: 0,
-      linkID: elements.find(element => element.elementType === "text").elementID,
+    },
+    table: {
+      elementType: "table",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 280,
+      width: 300,
+      rotation: 0,
+      columns: 5,
+      rows: 7,
+      row_0_height: 40,
+      column_0_width: 60,
+      row_1_height: 40,
+      column_1_width: 60,
+      row_2_height: 40,
+      column_2_width: 60,
+      row_3_height: 40,
+      column_3_width: 60,
+      row_4_height: 40,
+      column_4_width: 60,
+      row_5_height: 40,
+      row_6_height: 40,
     }
   }
   
@@ -106,6 +132,8 @@ const useCanvasHelpers = () => {
   
   
   // ANIMATIONs
+  const curCell = useSharedValue(null)
+  const cellInfo = useSharedValue([])
   const zoomDifference = useSharedValue({x: 0, y: 0})
   const zoomStart = useSharedValue({x: 0, y: 0})
   const panStart = useSharedValue({x: 0, y: 0})
@@ -116,6 +144,19 @@ const useCanvasHelpers = () => {
   const zoomY = useSharedValue(0);
   const dragX = useSharedValue (0);
   const dragY = useSharedValue(0);
+  const tableData = useSharedValue({})
+  const cellStartHeight = useSharedValue(0)
+  const cellStartWidth = useSharedValue(0)
+  const cellSelectHeight = useSharedValue(0)
+  const cellSelectWidth = useSharedValue(0)
+  const cellSelectTop = useSharedValue(0)
+  const cellSelectLeft = useSharedValue(0)
+  const cellSelect = useSharedValue({
+    topRow: 0,
+    bottomRow: 0,
+    leftColumn: 0,
+    rightColumn: 0
+  })
 
 
   const zoomStyles = useAnimatedStyle(() => ({
@@ -134,6 +175,24 @@ const useCanvasHelpers = () => {
     height: resizeHeight.value,
     width: resizeWidth.value,
   }));
+
+  const cellStyles = useAnimatedStyle(() => ({
+    height: cellSelectHeight.value,
+    width: cellSelectWidth.value,
+    top: cellSelectTop.value,
+    left: cellSelectLeft.value,
+  }))
+
+  const cellWidthAdjuster = useAnimatedStyle(() => ({
+    left: cellSelectLeft.value,
+    width: cellSelectWidth.value,
+  }))
+
+  const cellHeightAdjuster = useAnimatedStyle(() => ({
+    top: cellSelectTop.value,
+    height: cellSelectHeight.value,
+  }))
+
 
 
 
@@ -186,8 +245,38 @@ const useCanvasHelpers = () => {
     }
   })
   .onEnd(() => {
+    panStart.value = {x: zoomX.value, y: zoomY.value}
     zooming.value = false
   })
+
+
+  const cellResize = Gesture.Pan()
+    .minDistance(1)
+    .onStart((event) => {
+    })
+    .onUpdate((event) => {
+      const {translationX, translationY, x, y} = event
+      if (cellAdjustment) {
+        adjustCell(translationX, translationY)
+      }
+      if (adjustingDimensions) {
+        adjustCellSelection(x - getResponsiveWidth(16), y, cellSelectLeft.value + selected.x, cellSelectTop.value + selected.y)
+      }
+      
+    })
+    .onEnd(() => {
+      if (cellAdjustment) {
+        handleDropElement()
+      }  
+      if (adjustingDimensions) {
+        cellStartHeight.value = cellSelectHeight.value
+        cellStartWidth.value = cellSelectWidth.value
+        setAdjustingDimensions(null)
+      }
+
+    })
+    .runOnJS(true);
+
   
     
   const drag = Gesture.Pan()
@@ -201,7 +290,7 @@ const useCanvasHelpers = () => {
       }
       resizeHeight.value = selected.height
       resizeWidth.value = selected.width
-      if (adjustingDimensions) return
+      if (adjustingDimensions || cellAdjustment) return
       for (const range of used) {
         if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
           const element = elements.find(doc => doc.elementID === range.id)
@@ -214,60 +303,19 @@ const useCanvasHelpers = () => {
     })
     .onUpdate((event) => {
       const {translationX, translationY} = event
-      if (!selected) {
+      if (zooming.value) return 
+      if (!moving && !adjustingDimensions && !cellAdjustment) {
         if (zooming.value) return 
         zoomX.value = (translationX / scale.value) + panStart.value.x
         zoomY.value = (translationY / scale.value) + panStart.value.y
         return
       }
       if (adjustingDimensions) {
-        let newWidth = selected.width - translationX
-        let newHeight = selected.height - translationY
-        let newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, newWidth, newHeight)
-        switch (adjustingDimensions) {
-          case "TL":
-            if (newHeight >= 0) {
-              dragY.value = translationY
-              resizeHeight.value = newHeight
-            }
-            if (newWidth >= 0) {
-              dragX.value = translationX
-              resizeWidth.value = newWidth
-            }
-            break;
-          case "TR":
-            newWidth = selected.width + translationX
-            if (newHeight >= 0) {
-              dragY.value = translationY
-              resizeHeight.value = newHeight
-            }
-            if (newWidth >= 0) {
-              resizeWidth.value = newWidth
-            }
-            break;
-          case "BL":
-            newHeight = selected.height + translationY
-            if (newHeight >= 0) {
-              resizeHeight.value = newHeight
-            }
-            if (newWidth >= 0) {
-              dragX.value = translationX
-              resizeWidth.value = newWidth
-            }
-            newInvalid = isInvalid(selected.x + translationX, selected.y, newWidth, newHeight)
-            break;
-          case "BR":
-            newWidth = selected.width + translationX
-            newHeight = selected.height + translationY
-            if (newHeight >= 0) {
-              resizeHeight.value = newHeight
-            }
-            if (newWidth >= 0) {
-              resizeWidth.value = newWidth
-            }
-            newInvalid = isInvalid(selected.x, selected.y, newWidth, newHeight)
-        }
-        if (newInvalid !== invalid) setInvalid(newInvalid)
+        adjustElementHeight(translationX, translationY)
+      }
+
+      if (cellAdjustment) {
+        adjustCell(translationX, translationY)
       }
       if (!moving) return
       dragX.value = translationX
@@ -276,13 +324,16 @@ const useCanvasHelpers = () => {
       if (newInvalid !== invalid) setInvalid(newInvalid)
     })
     .onEnd(() => {
-      if (!moving && !adjustingDimensions) return
+      if (!moving && !adjustingDimensions && !cellAdjustment) {
+        panStart.value = {x: zoomX.value, y: zoomY.value}
+        return
+      }
       if (!selected) return
       handleDropElement()
     })
     .runOnJS(true);
 
-    const gestures = Gesture.Simultaneous(drag, zoom)
+    const gestures = Gesture.Simultaneous(editingTable ? cellResize : drag, zoom)
   
   
   
@@ -328,6 +379,17 @@ const useCanvasHelpers = () => {
     return newElements;
   }
 
+  const resizeTable = (translationX, translationY) => {
+    const newTable = {...selected}
+    for (let i = 0; i < newTable.rows; i++) {
+      newTable[`row_${i}_height`] = newTable[`row_${i}_height`] + (translationY / newTable.rows)
+    }
+    for (let i = 0; i < newTable.columns; i++) {
+      newTable[`column_${i}_width`] = newTable[`column_${i}_width`] + (translationX / newTable.columns)
+    }
+    tableData.value = newTable
+  }
+
   const isInvalid = (x, y, width, height) => {
     const maxX = x + width
     const maxY = y + height
@@ -352,8 +414,438 @@ const useCanvasHelpers = () => {
     return false
   }
 
-  function clamp(val, min, max) {
-    return Math.min(Math.max(val, min), max);
+
+
+  const adjustCell = (translationX, translationY) => {
+    translationX = (translationX / scale.value)
+    translationY = (translationY / scale.value)
+    let newHeight = selected.height + translationY
+    const newElements = [...elements]
+    const newTable = {...selected}
+    
+    switch (cellAdjustment) {
+      case "row":
+        if (newTable[`row_${cellSelect.value.bottomRow}_height`] + translationY >= 10) {
+          resizeHeight.value = newHeight
+          newTable[`row_${cellSelect.value.bottomRow}_height`] += translationY
+          let height = 0
+          for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
+            height += selected[`row_${i}_height`]
+          }
+          cellSelectHeight.value = height + translationY
+          cellInfo.value = cellInfo.value.map((cell, idx) => {
+            if (cell.rowEnd === cellSelect.value.bottomRow) {
+              cell.height = tableElements[idx].height + translationY
+            }
+            if (cell.rowStart === cellSelect.value.bottomRow + 1) {
+              cell.top = tableElements[idx].top + translationY
+            }
+            return cell
+          })
+          tableData.value = newTable
+          resizeHeight.value = tableData.value.height + translationY
+          // setElements(newElements)
+        }
+        break;
+      case "column":
+        console.log(newTable[`column_${cellSelect.value.rightColumn}_width` + translationX], newTable[`column_${cellSelect.value.rightColumn + 1}_width` - translationX])
+        if (newTable[`column_${cellSelect.value.rightColumn}_width`] + translationX >= 10 && newTable[`column_${cellSelect.value.rightColumn + 1}_width`] - translationX >= 10) {
+          
+          newTable[`column_${cellSelect.value.rightColumn}_width`] += translationX
+          newTable[`column_${cellSelect.value.rightColumn + 1}_width`] -= translationX
+          let width = 0
+          for (let i = cellSelect.value.leftColumn; i <= cellSelect.value.rightColumn; i++) {
+            width += selected[`column_${i}_width`]
+          }
+          cellSelectWidth.value = width + translationX
+          cellInfo.value = cellInfo.value.map((cell, idx) => {
+            if (cell.columnEnd === cellSelect.value.rightColumn) {
+              cell.height = tableElements[idx].width + translationX
+            }
+            if (cell.columnStart === cellSelect.value.rightColumn + 1) {
+              cell.height = tableElements[idx].width - translationX
+              cell.left = tableElements[idx].left + translationX
+            }
+            return cell
+          })
+          tableData.value = newTable
+
+        }
+        break;
+      default:
+        console.log("cellAdjustment")
+    }
+  }
+
+  const adjustElementHeight = (translationX, translationY) => {
+    translationX = (translationX / scale.value)
+    translationY = (translationY / scale.value)
+    let newWidth = selected.width - translationX
+    let newHeight = selected.height - translationY
+    let newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, newWidth, newHeight)
+
+    switch (adjustingDimensions) {
+      case "T":
+        if (newHeight >= 0) {
+          dragY.value = translationY
+          resizeHeight.value = newHeight
+        }
+        resizeTable(0, -translationY)
+        break;
+      case "B":
+        if (newHeight >= 0) {
+          resizeHeight.value = selected.height + translationY
+        }
+        resizeTable(0, translationY)
+        break;
+      case "L":
+        if (newHeight >= 0) {
+          dragX.value = translationX
+          resizeWidth.value = newWidth
+        }
+        resizeTable(-translationX, 0)
+        break;
+      case "R":
+        if (newWidth >= 0) {
+          resizeWidth.value = selected.width + translationX
+        }
+
+        resizeTable(translationX, 0)
+        break;
+
+
+
+      case "TL":
+        if (newHeight >= 0) {
+          dragY.value = translationY
+          resizeHeight.value = newHeight
+        }
+        if (newWidth >= 0) {
+          dragX.value = translationX
+          resizeWidth.value = newWidth
+        }
+        resizeTable(-translationX, -translationY)
+        break;
+      case "TR":
+        newWidth = selected.width + translationX
+        if (newHeight >= 0) {
+          dragY.value = translationY
+          resizeHeight.value = newHeight
+        }
+        if (newWidth >= 0) {
+          resizeWidth.value = newWidth
+        }
+        resizeTable(translationX, -translationY)
+        break;
+      case "BL":
+        newHeight = selected.height + translationY
+        if (newHeight >= 0) {
+          resizeHeight.value = newHeight
+        }
+        if (newWidth >= 0) {
+          dragX.value = translationX
+          resizeWidth.value = newWidth
+        }
+        resizeTable(-translationX, translationY)
+        newInvalid = isInvalid(selected.x + translationX, selected.y, newWidth, newHeight)
+        break;
+      case "BR":
+        newWidth = selected.width + translationX
+        newHeight = selected.height + translationY
+        if (newHeight >= 0) {
+          resizeHeight.value = newHeight
+        }
+        if (newWidth >= 0) {
+          resizeWidth.value = newWidth
+        }
+        resizeTable(translationX, translationY)
+        newInvalid = isInvalid(selected.x, selected.y, newWidth, newHeight)
+    }
+    if (newInvalid !== invalid) setInvalid(newInvalid)
+  }
+
+
+  const expandCell = (info, tR, bR, lC, rC) => {
+    const expandUp = info.filter((c) => {
+      return c.rowEnd >= tR && c.rowStart < tR
+      && (
+        (c.columnEnd >= lC && c.columnEnd <= rC)
+        || (c.columnStart <= rC && c.columnStart >= lC)
+      )
+    })
+    const expandDown = cellInfo.value.filter((c) => {
+      return c.rowStart <= bR && c.rowEnd > bR
+      && (
+        (c.columnEnd >= lC && c.columnEnd <= rC)
+        || (c.columnStart <= rC && c.columnStart >= lC)
+      )
+    })
+    const expandLeft = cellInfo.value.filter((c) => {
+      return c.columnEnd >= lC && c.columnStart < lC
+      && (
+        (c.rowEnd >= tR && c.rowEnd <= bR)
+        || (c.rowStart <= bR && c.rowStart >= tR)
+      )
+    })
+    const expandRight = cellInfo.value.filter((c) => {
+      return c.columnStart <= rC && c.columnEnd > rC
+      && (
+        (c.rowEnd >= tR && c.rowEnd <= bR)
+        || (c.rowStart <= bR && c.rowStart >= tR)
+      )
+    })
+    for (const e of expandUp) {
+      tR = e.rowStart
+      if (e.columnStart < lC) lC = e.columnStart
+      if (e.columnEnd > rC) rC = e.columnEnd
+      return expandCell(info, tR, bR, lC, rC)
+    }
+    for (const e of expandDown) {
+      bR = e.rowEnd
+      if (e.columnStart < lC) lC = e.columnStart
+      if (e.columnEnd > rC) rC = e.columnEnd
+      return expandCell(info, tR, bR, lC, rC)
+    }
+    for (const e of expandLeft) {
+      lC = e.columnStart
+      if (e.rowStart < tR) tR = e.rowStart
+      if (e.rowEnd > bR) bR = e.rowEnd
+      return expandCell(info, tR, bR, lC, rC)
+    }
+    for (const e of expandRight) {
+      rC = e.columnEnd
+      if (e.rowStart < tR) tR = e.rowStart
+      if (e.rowEnd > bR) bR = e.rowEnd
+      return expandCell(info, tR, bR, lC, rC)
+    }
+    return {tR, bR, lC, rC}
+  }
+
+
+  const adjustCellSelection = (x, y, boxX, boxY) => {
+    let topRow = cellSelect.value.topRow
+    let bottomRow = cellSelect.value.bottomRow
+    let leftColumn = cellSelect.value.leftColumn
+    let rightColumn = cellSelect.value.rightColumn
+    const realX = x - selected.x
+    const realY = y - selected.y
+    let top = 0
+    let left = 0
+    let row = 0
+    let column = 0
+    for (let i = 0; i < selected.rows; i++) {
+      top += selected[`row_${i}_height`]
+      if (realY < top) {
+        row = i
+        break
+      }
+    }
+    for (let i = 0; i < selected.columns; i++) {
+      left += selected[`column_${i}_width`]
+      if (realX < left) {
+        column = i
+        break
+      }
+    }
+    const cell = cellInfo.value.find(cell => {
+      return cell.rowStart <= row
+      && cell.rowEnd >= row
+      && cell.columnStart <= column
+      && cell.columnEnd >= column
+    })
+    const growUp = cell.rowEnd < topRow 
+    const growDown = cell.rowStart > bottomRow
+    const growLeft = cell.columnEnd < leftColumn
+    const growRight = cell.columnStart > rightColumn
+    if (growUp) {
+      topRow = cell.rowStart
+    }
+    if (growLeft) {
+      leftColumn = cell.columnStart
+    }
+    if (growDown) {
+      bottomRow = cell.rowEnd
+    }if (growRight) {
+      rightColumn = cell.columnEnd
+    }
+    if (growUp || growDown || growLeft || growRight) {
+      const {tR, bR, lC, rC} = expandCell([...tableElements], topRow, bottomRow, leftColumn, rightColumn)
+      cellSelect.value = {topRow: tR, bottomRow: bR, leftColumn: lC, rightColumn: rC}
+      const topLeft = cellInfo.value.find(cell => {
+        return cell.rowStart === tR
+        && cell.columnStart === lC
+      })
+      const bottomRight = cellInfo.value.find(cell => {
+        return cell.rowEnd === bR
+        && cell.columnEnd === rC
+      })
+      cellSelectTop.value = topLeft?.top
+      cellSelectLeft.value = topLeft?.left
+      let height = 0
+      let width = 0
+      for (let i = tR; i <= bR; i++) {
+        height += selected[`row_${i}_height`]
+      }
+      for (let i = lC; i <= rC; i++) {
+        width += selected[`column_${i}_width`]
+      }
+      cellSelectHeight.value = height
+      cellSelectWidth.value = width
+      return
+    }
+    
+    const cS = curCell.value
+    if (row > topRow && row <= bottomRow && cS.rowStart >= row) {
+      let shrinkDown = true
+      for (const i in cellInfo.value) {
+        const cell = cellInfo.value[i]
+        if (cell.rowStart > bottomRow || cell.rowEnd < row || cell.columnStart > rightColumn || cell.columnEnd < leftColumn) continue
+        if (cell.rowStart < row && cell.rowStart !== cell.rowEnd) {
+          // console.log(i)
+          shrinkDown = false
+          break
+        }
+      }
+      if (shrinkDown) {
+        let heightDifference = 0
+        for (let i = topRow; i < row; i++) {
+          heightDifference += selected[`row_${i}_height`]
+        }
+        if (cS.rowEnd < row) {
+          let nextCur = cellInfo.value.find(cell => cell.rowStart === row && cell.columnStart === cS.columnStart)
+          if (nextCur !== undefined) {
+            curCell.value = nextCur
+          } else {
+            const potential = cellInfo.value.filter(cell => cell.rowStart === row)
+            let difference = Infinity
+            let closest = null
+            for (const cell of potential) {
+              const diff = Math.abs(cell.columnStart - cS.columnStart)
+              if (diff < difference) {
+                difference = diff
+                closest = cell
+              }
+            }
+            curCell.value = closest
+          }
+        }
+        cellSelect.value.topRow = row
+        cellSelectTop.value = cellSelectTop.value + heightDifference
+        cellSelectHeight.value = cellSelectHeight.value - heightDifference
+      }
+    }
+    if (row < bottomRow && row >= topRow && cS.rowEnd <= row) {
+      let shrinkUp = true
+      for (const i in cellInfo.value) {
+        const cell = cellInfo.value[i]
+        if (cell.rowStart > row || cell.rowEnd < topRow || cell.columnStart > rightColumn || cell.columnEnd < leftColumn) continue
+        if (cell.rowEnd > row && cell.rowStart !== cell.rowEnd) {
+          shrinkUp = false
+          break
+        }
+      }
+      if (shrinkUp) {
+        let heightDifference = 0
+        for (let i = row; i < bottomRow; i++) {
+          heightDifference += selected[`row_${i}_height`]
+        }
+        if (cS.rowStart > row) {
+          let nextCur = cellInfo.value.find(cell => cell.rowStart === row && cell.columnStart === cS.columnStart)
+          if (nextCur !== undefined) {
+            curCell.value = nextCur
+          } else {
+            const potential = cellInfo.value.filter(cell => cell.rowStart === row)
+            let difference = Infinity
+            let closest = null
+            for (const cell of potential) {
+              const diff = Math.abs(cell.columnStart - cS.columnStart)
+              if (diff < difference) {
+                difference = diff
+                closest = cell
+              }
+            }
+            curCell.value = closest
+          }
+        }
+        cellSelect.value.bottomRow = row
+        cellSelectHeight.value = cellSelectHeight.value - heightDifference
+      }
+    }
+    if (column > leftColumn && column <= rightColumn && cS.columnStart >= column) {
+      let shrinkRight = true
+      for (const i in cellInfo.value) {
+        const cell = cellInfo.value[i]
+        if (cell.rowStart > bottomRow || cell.rowEnd < topRow || cell.columnStart > rightColumn || cell.columnEnd < column) continue
+        if (cell.columnStart < column && cell.columnStart !== cell.columnEnd) {
+          shrinkRight = false
+          break
+        }
+      }
+      if (shrinkRight) {
+        let widthDifference = 0
+        for (let i = leftColumn; i < column; i++) {
+          widthDifference += selected[`column_${i}_width`]
+        }
+        if (cS.columnEnd < column) {
+          let nextCur = cellInfo.value.find(cell => cell.columnStart === column && cell.rowStart === cS.rowStart)
+          if (nextCur !== undefined) {
+            curCell.value = nextCur
+          } else {
+            const potential = cellInfo.value.filter(cell => cell.columnStart === column)
+            let difference = Infinity
+            let closest = null
+            for (const cell of potential) {
+              const diff = Math.abs(cell.rowStart - cS.rowStart)
+              if (diff < difference) {
+                difference = diff
+                closest = cell
+              }
+            }
+            curCell.value = closest
+          }
+        }
+        cellSelect.value.leftColumn = column
+        cellSelectLeft.value = cellSelectLeft.value + widthDifference
+        cellSelectWidth.value = cellSelectWidth.value - widthDifference
+      }
+    }
+    if (column < rightColumn && column >= leftColumn && cS.columnEnd <= column) {
+      let shrinkLeft = true
+      for (const i in cellInfo.value) {
+        const cell = cellInfo.value[i]
+        if (cell.rowStart > bottomRow || cell.rowEnd < topRow || cell.columnStart > column || cell.columnEnd < leftColumn) continue
+        if (cell.columnEnd > column && cell.columnStart !== cell.columnEnd) {
+          shrinkLeft = false
+          break
+        }
+      }
+      if (shrinkLeft) {
+        let widthDifference = 0
+        for (let i = column; i < rightColumn; i++) {
+          widthDifference += selected[`column_${i}_width`]
+        }
+        if (cS.columnStart > column) {
+          let nextCur = cellInfo.value.find(cell => cell.columnStart === column && cell.rowStart === cS.rowStart)
+          if (nextCur !== undefined) {
+            curCell.value = nextCur
+          } else {
+            const potential = cellInfo.value.filter(cell => cell.columnStart === column)
+            let difference = Infinity
+            let closest = null
+            for (const cell of potential) {
+              const diff = Math.abs(cell.rowStart - cS.rowStart)
+              if (diff < difference) {
+                difference = diff
+                closest = cell
+              }
+            }
+            curCell.value = closest
+          }
+        }
+        cellSelect.value.rightColumn = column
+        cellSelectWidth.value = cellSelectWidth.value - widthDifference
+      }
+    }
   }
 
   
@@ -375,21 +867,16 @@ const useCanvasHelpers = () => {
       const middleY = (canvasHeight / 2) - (element.height / 2)
       element.x = middleX
       element.y = middleY
-      if (elementType === "singleLineText") {
-        const linked = elements.find(element => element.elementType === "text")
-        element.linkID = linked.elementID
-        const newElements = [...elements]
-        newElements.push(element)
-        newElements.map(doc => {
-          if (doc.elementID === linked.elementID) {
-            doc.linkID = element.elementID
+      if (elementType === "table") {
+        const cells = []
+        for (let i = 0; i < element.rows; i++) {
+          for (let j = 0; j < element.columns; j++) {
+            cells.push({rowStart: i, columnStart: j, rowEnd: i, columnEnd: j})
           }
-          return doc
-        })
-        setElements(newElements)
-      } else {
-        setElements(prev => ([...prev, element])) 
+        }
+        setTableElements(cells)
       }
+      setElements(prev => ([...prev, element])) 
       const range = {id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height}
   
       setUsed(prev => ([...prev, range]))
@@ -408,7 +895,7 @@ const useCanvasHelpers = () => {
         setAdjustingDimensions(null)
         return
       }
-      const newElement = {...selected}
+      const newElement = selected.elementType === "table" ? tableData.value : {...selected}
       let x = selected.x + dragX.value
       let y = selected.y + dragY.value
       const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
@@ -431,7 +918,39 @@ const useCanvasHelpers = () => {
         newElement.height = resizeHeight.value
         resizeHeight.value = 0
         resizeWidth.value = 0
+        if (newElement.elementType === "table") {
+          const newTableCells = [...tableElements].map(cell => {
+            let top = 0
+            let left = 0
+            let height = 0
+            let width = 0
+            for (let i = 0; i < cell.rowStart; i++) {
+              top += selected[`row_${i}_height`]
+            }
+            for (let i = 0; i < cell.columnStart; i++) {
+              left += selected[`column_${i}_width`]
+            }
+            for (let i = cell.rowStart; i <= cell.rowEnd; i++) {
+              height += selected[`row_${i}_height`]
+            }
+            for (let i = cell.columnStart; i <= cell.columnEnd; i++) {
+              width += selected[`column_${i}_width`]
+            }
+            return {...cell, top, left, height, width}
+          })
+          setTableElements(newTableCells)
+          cellInfo.value = newTableCells
+        }
         setAdjustingDimensions(null)
+      }
+      if (cellAdjustment) {
+        newElement.width = resizeWidth.value
+        newElement.height = resizeHeight.value
+        resizeHeight.value = 0
+        resizeWidth.value = 0
+        setTableElements(cellInfo.value)
+
+        setCellAdjustment(null)
       }
       newDocInfo.push(newElement)
       setSelected(newElement)
@@ -503,9 +1022,59 @@ const useCanvasHelpers = () => {
 
     const handleSelectElement = (element) => {
       setSelected({elementType: element.elementType})
+      if (element.elementType === "table") {
+        tableData.value = element
+      }
       resizeHeight.value = element.height
       resizeWidth.value = element.width
+      cellInfo.value = tableElements
       setTimeout(() => {setSelected(element)}, [100])
+    }
+
+    const handleSelectCell = (cell) => {
+      curCell.value = cell
+      console.log(cell)
+
+      cellStartHeight.value = cell.height
+      cellStartWidth.value = cell.width
+      cellSelectHeight.value = cell.height
+      cellSelectWidth.value = cell.width
+      cellSelectTop.value = cell.top
+      cellSelectLeft.value = cell.left
+      cellSelect.value = {
+        topRow: cell.rowStart,
+        bottomRow: cell.rowEnd,
+        leftColumn: cell.columnStart,
+        rightColumn: cell.columnEnd
+      }
+      setSelectedCell(cell)
+    }
+
+    const handleMergeCells = () => {
+      const cells = []
+      for (const cell of tableElements) {
+        if (cell.rowStart > cellSelect.value.bottomRow || cell.rowEnd < cellSelect.value.topRow || cell.columnStart > cellSelect.value.rightColumn || cell.columnEnd < cellSelect.value.leftColumn) {
+          cells.push(cell)
+        } else {
+          if (cell.rowStart === cellSelect.value.topRow && cell.columnStart === cellSelect.value.leftColumn) {
+            cells.push({
+              ...cell,
+              rowStart: cellSelect.value.topRow,
+              rowEnd: cellSelect.value.bottomRow,
+              columnStart: cellSelect.value.leftColumn,
+              columnEnd: cellSelect.value.rightColumn,
+              top: cellSelectTop.value,
+              left: cellSelectLeft.value,
+              height: cellSelectHeight.value,
+              width: cellSelectWidth.value
+            })
+          } else {
+            console.log(cell.rowStart, cell.columnStart, "ASDASD")
+          }
+        }
+      }
+      setTableElements(cells)
+      cellInfo.value = cells
     }
 
 
@@ -553,12 +1122,21 @@ const useCanvasHelpers = () => {
       selectedText, setSelectedText,
       previewElements, setPreviewElements,
       newPreview, setNewPreview,
+      cellAdjustment, setCellAdjustment,
+      selectedCell, setSelectedCell,
+      editingTable, setEditingTable,
+      tableElements, setTableElements,
+      
 
 
 
 
       dragX,
       dragY,
+      cellInfo,
+      curCell,
+      tableData,
+      resizeHeight,
 
 
 
@@ -568,12 +1146,16 @@ const useCanvasHelpers = () => {
       elementSelection,
       dragStyles,
       zoomStyles,
+      cellStyles,
+      cellWidthAdjuster,
+      cellHeightAdjuster,
 
 
 
       drag,
       zoom,
       gestures,
+      cellResize,
 
 
 
@@ -586,6 +1168,8 @@ const useCanvasHelpers = () => {
       handleEditElement,
       handleSelectElement,
       handleOpenPreview,
+      handleSelectCell,
+      handleMergeCells,
 
 
 

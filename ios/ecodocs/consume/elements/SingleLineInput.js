@@ -1,7 +1,14 @@
-import { Text, View } from "react-native"
+import { Text, TextInput, View } from "react-native"
 import HighlightableText from "../../create/Canvas/tools/HighlightableText"
+import { useUniversalState } from "../../../Context"
 
-const SingleLineInput = ({element}) => {
+const SingleLineInput = ({element, handler}) => {
+  const {
+    deviceHeight,
+    deviceWidth,
+    getResponsiveWidth,
+    getResponsiveHeight,
+  } = useUniversalState()
   return (
     <View
       style={{
@@ -9,20 +16,17 @@ const SingleLineInput = ({element}) => {
         backgroundColor: "#f1f1f1",
       }}
     >
-      <HighlightableText
+      <TextInput
+        multiline={false}
+        value={element.answer}
+        onChangeText={(value) => handler(value, element.elementID)}
+        placeholder="Enter Response Here"
         style={{
-          fontFamily: element.font,
-          fontSize: element.fontSize,
-          color: element.color,
           width: "100%",
-          fontWeight: element.bold ? "bold" : "normal",
-          fontStyle: element.italic ? "italic" : "normal",
-          textDecorationLine: element.underline ? "underline" : "none",
+          borderBottomWidth: 1,
+          borderColor: "rgba(200, 200, 200, 0.8)",
+          paddingVertical: getResponsiveHeight(12),
         }}
-        setSelectedText={() => {}}
-        handler={(value) => handleEditElement(element.elementID, "text", value)}
-        text={""}
-        terms={[]}
       />
     </View>
   )

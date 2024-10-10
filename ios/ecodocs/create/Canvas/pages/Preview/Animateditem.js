@@ -1,10 +1,11 @@
 import { TouchableOpacity, View } from "react-native"
-import Animated, { StretchInY, StretchOutY, useAnimatedStyle, withSpring } from "react-native-reanimated"
+import Animated, { StretchInY, StretchOutY, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated"
 import TextComponent from "../../../../consume/elements/TextComponent"
 import SingleLineInput from "../../../../consume/elements/SingleLineInput"
 import { useUniversalState } from "../../../../../Context"
 import EcoDragBurger from "../../../../assets/icons/EcoDragBurger.svg"
-import { memo } from "react"
+import { memo, useEffect } from "react"
+import Seperator from "./Seperator"
 
 const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
 
@@ -16,6 +17,10 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
 	const {
 		selectedElement, setSelectedElement,
     elementInfo, setElementInfo,  
+    invalid, setInvalid,
+    invalidIDX, setInvalidIDX,
+    seperatorInfo, setSeperatorInfo,
+    shownSeperators, setShownSeperators,
 
 
     dragY,
@@ -37,24 +42,113 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
 		styles,
 	} = useCanvasHelpers
 
+  const isSelected = () => {
+    if (selectedElement && selectedElement.elementID === element.elementID) {
+      return true
+    } else {
+      return false
+    }
+  }
+
   const getTop = () => {
+    if (!elementInfo[element.elementID]) {
+      return 0
+    }
     const ordered = previewElements.sort((a, b) => a.index - b.index)
     const index = ordered.findIndex(el => el.elementID === element.elementID)
-    const top = ordered.slice(0, index).reduce((acc, el) => acc + elementInfo[el.elementID].height, 0)
+    // const beforeSeperators = ordered
+    // .slice(0, index)
+    // .reduce((acc, el, idx) => 
+    //   acc 
+    //   + elementInfo[`SEPERATOR_${el.elementID}`] ? elementInfo[`SEPERATOR_${el.elementID}`].height : 0 
+    //   + elementInfo[`SEPERATOR_${el.elementID}`] && elementInfo[`SEPERATOR_${el.elementID}`].height > 0 ? (idx + 1 * getResponsiveHeight(4)) : 0
+    //   ,getResponsiveHeight(4)
+    // )
+    // console.log("BEFORE SEPERATORS", beforeSeperators)
+    // const top = ordered
+    // .slice(0, index)
+    // .reduce((acc, el, idx) => 
+    //   acc 
+    //   + elementInfo[el.elementID]?.height 
+    //   + (idx + 1 * getResponsiveHeight(4)) 
+    //   ,getResponsiveHeight(4)
+    // )
+    const top = ordered
+    .slice(0, index + 1)
+    .reduce((acc, el, idx) => {
+      if (idx === index) {
+        if (shownSeperators[el.elementID]) {
+          return acc + getResponsiveHeight(92)
+        }
+        return acc
+      } else {
+        return acc
+        + elementInfo[el.elementID].height
+        + (idx + 1 * getResponsiveHeight(4))
+        + (shownSeperators[el.elementID] ? getResponsiveHeight(92) : 0)
+      }
+    }, getResponsiveHeight(4))
+
+    // let top = getResponsiveHeight(4)
+    // for (let i = 0; i <= index; i++) {
+    //   if (i === index) {
+    //     if (seperatorInfo[ordered[i].elementID]) {
+    //       top += seperatorInfo[ordered[i].elementID].height
+    //     }
+    //     continue
+    //   }
+    //   if (!elementInfo[ordered[i].elementID]) continue
+    //   top += elementInfo[ordered[i].elementID].height 
+    //   top += (i + 1 * getResponsiveHeight(4))
+    //   if (seperatorInfo[ordered[i].elementID]) {
+    //     top += seperatorInfo[ordered[i].elementID].height
+    //   }
+    // }
     return top
   }
 
+  const getPreviewElement = () => {
+    return previewElements.find(el => el.elementID === element.elementID)
+  }
+
+  const top = useSharedValue(getTop())
+  const isSelectedValue = useSharedValue(false)
+
+  const moveStyles = useAnimatedStyle(() => ({
+    top: withTiming(top.value),
+    transform: [
+      {translateY: withSpring(isSelectedValue.value ? dragY.value : 0, {overshootClamping: true})},
+      {scaleY: 1}
+    ]
+  }))
+
+  useEffect(() => {
+    isSelectedValue.value = isSelected()
+    if (isSelected()) return
+    top.value = getTop()
+  }, [JSON.stringify(previewElements), JSON.stringify(elementInfo), JSON.stringify(selectedElement), JSON.stringify(shownSeperators)])
+
+
+  
+  
   
 
   return (
-    <View
+    <Animated.View
       key={element.elementID}
-      style={{
-        position: elementInfo[element.elementID] ? "absolute" : "relative",
-        top: elementInfo[element.elementID] ? getTop() : 0,
-        width: "100%",
-        marginBottom: getResponsiveHeight(4),
-      }}
+      style={[
+        {
+          position: elementInfo[element.elementID] ? "absolute" : "relative",
+          zIndex: isSelected() ? 20 : 1,
+          width: "100%",
+          marginTop: getResponsiveHeight(elementInfo[element.elementID] ? 0 : 4),
+          transform: [
+            {translateY: 0},
+            {scaleY: 1}
+          ],
+        }, 
+        moveStyles,
+      ]}
       onLayout={(event) => {
         if (selectedElement) return
         const {height, y} = event.nativeEvent.layout
@@ -70,7 +164,7 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
       }}
     >
       <TouchableOpacity 
-        onPressIn={() => handleSelectElement(element, "switch")}
+        onPressIn={() => handleSelectElement(getPreviewElement(), "switch")}
         style={{
           position: "absolute",
           top: 0,
@@ -78,13 +172,13 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
           width: getResponsiveWidth(324),
           height: "100%",
           zIndex: 10,
-          borderColor: "#3D97DB",
+          borderColor: invalid && invalidIDX === getPreviewElement().index ? "red" : "#3D97DB",
           borderWidth: 1,
           borderRadius: 4,
         }}
       />
       <TouchableOpacity
-        onPressIn={() => handleSelectElement(element, "move")}
+        onPressIn={() => handleSelectElement(getPreviewElement(), "move")}
         style={{
           position: "absolute",
           top: 0,
@@ -100,7 +194,8 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
       </TouchableOpacity>
       {element.elementType === "text" && <TextComponent element={element} />}
       {element.elementType === "singleLineText" && <SingleLineInput element={element} />}
-    </View>
+      {element.elementType === "seperator" && <Seperator element={element} />}
+    </Animated.View>
   )
 })
 

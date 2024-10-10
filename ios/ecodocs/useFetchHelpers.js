@@ -270,7 +270,7 @@ const useFetchHelpers = () => {
     });
   }
 
-  const getSurvey = async(formID, versionID) => {
+  const getSurvey = async(formID, versionID, userEmail) => {
     const data = await fetch(`${Config.ECODOCS_SERVER}/api/survey/get`, {
       method: 'POST',
       headers: {
@@ -280,7 +280,8 @@ const useFetchHelpers = () => {
       body: JSON.stringify(
         {
           formID: formID,
-          versionID: versionID
+          versionID: versionID,
+          userEmail: userEmail
         }
       ),
     });
@@ -289,7 +290,6 @@ const useFetchHelpers = () => {
   }
 
   const getSurveys = async() => {
-    console.log("projectID", projectID)
     const data = await fetch(`${Config.ECODOCS_SERVER}/api/surveys/get`, {
       method: 'POST',
       headers: {
@@ -304,6 +304,19 @@ const useFetchHelpers = () => {
     });
     const surveysJson = await data.json()
     return surveysJson
+  }
+
+  const saveSurvey = async(elements) => {
+    await fetch(`${Config.ECODOCS_SERVER}/api/surveys/save`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        elements: elements
+      }),
+    });
   }
 
   const updateSurvey = async(formID, versionID, key, value) => {
@@ -394,6 +407,23 @@ const useFetchHelpers = () => {
     return tagsJson
   }
 
+  const getProjectTags = async() => {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/tags/get-project`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify(
+        {
+          projectID: projectID,
+        }
+      )
+    });
+    const tagsJson = await data.json()
+    return tagsJson
+  }
+
   const getFormsByTag = async(tag) => {
     const data = await fetch(`${Config.ECODOCS_SERVER}/api/tags/get-forms`, {
       method: 'POST',
@@ -447,11 +477,13 @@ const useFetchHelpers = () => {
     createSurvey,
     getSurvey,
     getSurveys,
+    saveSurvey,
     updateSurvey,
     deleteSurvey,
     copySurvey,
     createTag,
     getTags,
+    getProjectTags,
     getFormsByTag,
     deleteTag
   }

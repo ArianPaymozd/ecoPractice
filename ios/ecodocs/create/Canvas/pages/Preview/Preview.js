@@ -12,6 +12,7 @@ import { GestureDetector, GestureHandlerRootView } from "react-native-gesture-ha
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import Animateditem from "./Animateditem";
 import DragableItem from "./DragableItem";
+import Seperator from "./Seperator";
 
 const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 	const {
@@ -23,20 +24,30 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
     setClearPopupState,
 	} = useUniversalState()
 
-	const helpers = usePreviewHelpers(useCanvasHelpers)
+	const helpers = usePreviewHelpers({useCanvasHelpers, useCreateHelpers})
 
 	const {
 		selectedElement, setSelectedElement,
+		display, setDisplay,	
+		blocks, setBlocks,
+		displaySeperators, setDisplaySeperators,
 
 
 		drag,
 
+
+
+
+		handleRedo,
+		handleUndo,
+		handleSubmit,
 
 	} = helpers
 
 	const {
 		setShowPreviewMode,
 		previewElements, setPreviewElements,
+		moving, setMoving,
 
 
 		styles,
@@ -76,20 +87,32 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 					flexDirection: 'row',
 					alignItems: 'center',
 				}}>
-					<TouchableOpacity style={{marginRight: getResponsiveWidth(24)}}>
+					<TouchableOpacity 
+						style={{marginRight: getResponsiveWidth(24)}}
+						onPress={() => handleUndo()}
+					>
 						<EcoUndo />
 					</TouchableOpacity>
 
-					<TouchableOpacity style={{marginRight: getResponsiveWidth(24)}}>
+					<TouchableOpacity 
+						style={{marginRight: getResponsiveWidth(24)}}
+						onPress={() => handleRedo()}
+					>
 						<EcoRedo />
 					</TouchableOpacity>
 
-					<TouchableOpacity style={{marginRight: getResponsiveWidth(24)}}>
-						<EcoSave />
-					</TouchableOpacity>
-
-					<TouchableOpacity onPress={() => setShowModal(true)}>
-						<EcoMore />
+					<TouchableOpacity 
+						onPress={() => handleSubmit()}
+					>
+						<Text
+							style={{
+								fontFanmily: 'Poppins-SemiBold',	
+								fontSize: getResponsiveHeight(15),
+								color: "#93DDFF",
+							}}
+						>
+							Next
+						</Text>
 					</TouchableOpacity>
 				</View>
 			</View>
@@ -112,15 +135,19 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 				<GestureDetector gesture={drag}>
 					<Pressable>
 					{
-						 previewElements && previewElements.flatMap((element, idx) => {
-							if (selectedElement && selectedElement.elementID === element.elementID) {
-								return []
-							} else {
-								return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
-							}
+						 display && display.flatMap((element, idx) => {
+							
+							return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+							
 						})
 					}
-					{selectedElement && <DragableItem element={selectedElement} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} />}
+					{
+						 displaySeperators && displaySeperators.flatMap((element, idx) => {
+							
+							return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+							
+						})
+					}
 					</Pressable>
 				</GestureDetector>
 			</ScrollView>

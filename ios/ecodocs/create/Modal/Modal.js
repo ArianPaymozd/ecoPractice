@@ -39,17 +39,17 @@ const Modal = ({useCreateHelpers}) => {
   } = useUniversalState()
   const {
     docInfo,
-    handleFavoriteDocument,
   } = useGlobalState()
 
   const {
-    setShowModal
+    setShowModal,
+    showDocs,
   } = useCreateHelpers
 
-  const helpers = useModalHelpers()
+  const helpers = useModalHelpers(useCreateHelpers)
 
   const {
-    inDocument, setInDocument,
+    modalDoc,
     showClearAll, setShowClearAll,
     showFindAndReplace, setShowFindAndReplace,
     showPageSetup, setShowPageSetup,
@@ -65,6 +65,7 @@ const Modal = ({useCreateHelpers}) => {
     showClearTagsPopup, setShowClearTagsPopup,
 
     handleSelectDocument,
+    handleFavorite,
 
     styles,
   } = helpers
@@ -80,14 +81,14 @@ const Modal = ({useCreateHelpers}) => {
             fontSize: getResponsiveHeight(16), 
             ...styles.modalText, 
             marginTop: getResponsiveHeight(28)}}>
-              {docInfo.formName}
+              {modalDoc.formName}
           </Text>
 
           <Text style={{
             marginTop: getResponsiveHeight(12), 
             fontSize: getResponsiveHeight(13), 
             ...styles.subtext}}>
-              Last modified: {timeConverter(docInfo.lastModified / 1000)}
+              Last modified: {timeConverter(modalDoc.lastModified / 1000)}
           </Text>
 
           <View style={{
@@ -95,7 +96,7 @@ const Modal = ({useCreateHelpers}) => {
             borderBottomWidth: getResponsiveWidth(1),
             marginTop: getResponsiveHeight(16)}}></View>
 
-          {inDocument &&  
+          {!showDocs &&  
             <View>
               <TouchableOpacity
                 onPress={() => setShowClearAll(true)}
@@ -160,11 +161,11 @@ const Modal = ({useCreateHelpers}) => {
           }
 
           <TouchableOpacity 
-            onPress={() => handleFavoriteDocument()} 
+            onPress={() => handleFavorite(modalDoc.formID, modalDoc.favorite)} 
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(20), alignItems: 'center'}}>
             <EcoFav 
-              stroke={docInfo.favorite === true ? '#FDCC0D' : '#c4c4c4'}
-              fill={docInfo.favorite === true ? '#FDCC0D' : '#1e1e1e'}
+              stroke={modalDoc.favorite === true ? '#FDCC0D' : '#c4c4c4'}
+              fill={modalDoc.favorite === true ? '#FDCC0D' : '#1e1e1e'}
               strokeWidth={1.5} />
             <Text style={{
               marginLeft: getResponsiveWidth(22),
@@ -173,7 +174,7 @@ const Modal = ({useCreateHelpers}) => {
             </Text>
           </TouchableOpacity>
           
-          <TouchableOpacity 
+          {!showDocs && <><TouchableOpacity 
             onPress={() => handleSelectDocument()}
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
             <EcoUpload 
@@ -201,7 +202,7 @@ const Modal = ({useCreateHelpers}) => {
               }}>
                 Version Control
             </Text>
-          </TouchableOpacity>
+          </TouchableOpacity></>}
 
           <View style={{
             borderBottomColor: 'rgba(204,204,204,0.35)', 

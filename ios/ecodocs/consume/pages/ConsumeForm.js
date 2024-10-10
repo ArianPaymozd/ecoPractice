@@ -1,13 +1,38 @@
-import { Text, View } from "react-native"
+import { Pressable, ScrollView, Text, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../Context"
+import EcoLeave from "../../assets/icons/EcoLeave.svg"
+import EcoSaveBlue from "../../assets/icons/EcoSaveBlue.svg"
+import { useGlobalState } from "../../Context"
+import TextComponent from "../elements/TextComponent"
+import SingleLineInput from "../elements/SingleLineInput"
 
-const ConsumeForm = () => {
+const ConsumeForm = ({useConsumeHelpers}) => {
   const {
     deviceHeight,
     deviceWidth,
     getResponsiveWidth,
     getResponsiveHeight,
   } = useUniversalState()
+
+  const {
+    docInfo,
+    surveyInfo, setSurveyInfo,
+    surveyElements, setSurveyElements,
+    elements,
+
+
+
+    
+  } = useGlobalState()
+
+  const {
+    handleEditInput,
+    handleSave,
+  } = useConsumeHelpers
+
+
+
+
   return (
     <View
       style={{
@@ -16,20 +41,81 @@ const ConsumeForm = () => {
         position: "absolute",
         top: 0,
         left: 0,
-        justifyContent: "center",
-        alignItems: "center",
         backgroundColor: "#1E1E1E",
       }}
     >
-      <Text
+      <View
         style={{
-          fontSize: 24,
-          fontWeight: 'Poppins-Bold',
-          color: 'white',
+          flexDirection: "row",
+          alignItems: "center",
+          marginTop: getResponsiveHeight(70),
+          paddingHorizontal: getResponsiveWidth(16),
         }}
       >
-        COMSUME FORM
+        <TouchableOpacity>
+          <EcoLeave
+            width={getResponsiveWidth(22)}
+            height={getResponsiveHeight(22)}
+          />
+        </TouchableOpacity>
+        <Text
+          style={{
+            fontFamily: "Poppins-SemiBold",
+            color: "#f1f1f1",
+            fontSize: getResponsiveHeight(18),
+            marginLeft: getResponsiveWidth(20),
+          }}
+        >
+          {docInfo.formName}
+        </Text>
+      </View>
+      <TouchableOpacity
+        style={{
+          position: "absolute",
+          right: getResponsiveWidth(17),
+          top: getResponsiveHeight(70)
+        }}
+        onPress={() => handleSave()}
+      >
+        <EcoSaveBlue
+          width={getResponsiveWidth(22)}
+          height={getResponsiveHeight(22)}
+        />
+      </TouchableOpacity>
+      <Text
+        style={{
+          fontFamily: "Poppins-Medium",
+          color: "#CCCCCC",
+          fontSize: getResponsiveHeight(12),
+          marginLeft: getResponsiveWidth(55),
+          marginTop: getResponsiveHeight(8),
+        }}
+      >
+        Due: 07/12/23 (3 days remaining) 
       </Text>
+      <ScrollView
+        style={{
+          width: deviceWidth,
+          height: getResponsiveHeight(709),
+          backgroundColor: "#F1F1F1",
+          marginTop: getResponsiveHeight(16),
+          paddingHorizontal: getResponsiveWidth(16),
+        }}
+      >
+        <Pressable>
+          {
+            surveyElements.sort((a, b) => a.index - b.index).map((element, index) => {
+              const elementInfo = elements.find(e => e.elementID === element.elementID)
+              return (
+                <View>
+                  {element.elementType === "text" && <TextComponent element={elementInfo} />}
+                  {element.elementType === "singleLineText" && <SingleLineInput element={element} handler={handleEditInput} />}
+                </View>
+              )
+            })
+          }
+        </Pressable>
+      </ScrollView>
     </View>
   )
 }

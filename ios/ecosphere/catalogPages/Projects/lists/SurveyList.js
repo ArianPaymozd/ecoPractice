@@ -1,0 +1,164 @@
+import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from 'react-native';
+import { useGlobalState } from '../../../Context';
+import { gridArea } from '../../../../layoutHelpers';
+import { useEffect, useState } from 'react';
+import Fuse from 'fuse.js';
+import Project from '../../../components/Project';
+import SubProject from '../../../components/SubProject';
+import { useUniversalState } from '../../../../Context';
+import OneOffStation from '../components/OneOffStation';
+
+
+const SurveyList = ({useProjectHelpers}) => {
+  const {
+    setFilteredAAs,
+    filteredAAs,
+    filteredStations,
+    setFilteredStations,
+    projectStations,
+    setShowCreatePage,
+    selectedApp,
+    setSelectedApp,
+    searching,
+    setSearching,
+    isModalVisible,
+    setIsModalVisible,
+    setModalProjectID,
+    setPopulateCreatePage,
+    setShowMainNav,
+    listView,
+    setListView,
+    setProjectStations,
+    setShowAddAssetState, 
+    projectDocs,
+    projectSurveys,
+  } = useGlobalState();
+  const {
+    orgs,
+    orgCode,
+    projects,
+    filtered,
+    setFiltered,
+    deviceWidth,
+    deviceHeight,
+    projectID,
+    setProjectID,
+    setBuffering,
+    getResponsiveWidth,
+    getResponsiveHeight,
+    userEmail,
+    stationData,
+    permissions,
+    timeConverter,  
+    setAppState,
+    setDocID
+  } = useUniversalState();
+
+  const {
+    openDropdown, setOpenDropdown,
+    sortState, setSortState,
+    aaSortState, setAASortState,
+    sortedAAs, setSortedAAs,
+    sortedProjects, setSortedProjects,
+    renderedProjects, setRenderedProjects,
+    projectSearch, setProjectSearch,
+    stationSearch, setStationSearch,
+    expantionMap, setExpantionMap,
+    searchFocusState, setSearchFocusState,
+
+
+
+    fuseOptions,
+    fuseProject,
+    fuseStation,
+    projectHeight,
+    projectWidth,
+    projectVerticalMargin,
+
+
+
+
+    renderProjects,
+    showAsset,
+
+
+
+
+    handleProjectSearch,
+    handleStationSearch,
+    handleSort,
+    handleAASort,
+    handleToggleDropdown,
+
+
+
+    
+    styles,
+  } = useProjectHelpers;
+
+
+  return projectSurveys.filter((project) => showAsset(project)).map((survey, idx) => {
+    const doc = projectDocs.find(i => i.formID === survey.formID)
+    return (
+      <TouchableOpacity
+        key={idx}
+        onPress={() => {setDocID(doc.formID); setAppState(2)}}
+        style={{
+          width: getResponsiveWidth(358),
+          height: getResponsiveHeight(150),
+          backgroundColor: "rgba(90, 90, 90,0.62)",
+          marginBottom: getResponsiveHeight(12),
+          borderRadius: 7,
+          padding: getResponsiveHeight(16),
+          flexDirection: 'row',
+        }}
+      >
+        <View 
+          style={{
+            width: getResponsiveWidth(91),
+            height: getResponsiveHeight(111),
+            backgroundColor: '#F1F1F1',
+          }}
+        />
+        <View
+          style={{
+            marginLeft: getResponsiveWidth(16),
+          }}
+        >
+          <Text
+            style={{
+              fontFamily: 'Poppins-SemiBold',
+              color: '#f1f1f1',
+              fontSize: getResponsiveHeight(15),
+            }}
+          >
+            {doc.formName}
+          </Text>
+          <Text
+            style={{
+              fontFamily: 'Poppins-Medium',
+              color: '#CCCCCC',
+              fontSize: getResponsiveHeight(12),
+              marginTop: getResponsiveHeight(8),
+            }}
+          >
+            Version #: {survey.versionNumber}
+          </Text>
+          <Text
+            style={{
+              fontFamily: 'Poppins-SemiBold',
+              color: '#f1f1f1',
+              fontSize: getResponsiveHeight(12),
+              marginTop: getResponsiveHeight(50),
+            }}
+          >
+            Due: {timeConverter(doc.lastModified / 1000)}
+          </Text>
+        </View>
+      </TouchableOpacity>
+    );
+  })
+};
+
+
+export default SurveyList;

@@ -18,6 +18,8 @@ import Preview from "./pages/Preview/Preview"
 import Home from "./pages/Home"
 import TextTools from "./tools/TextTools"
 import TextInputComponent from "./elements/TextInput"
+import TableComponent from "./elements/Table"
+import TableTools from "./tools/TableTools"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -37,6 +39,7 @@ const Canvas = ({useCreateHelpers}) => {
   
   const {
     setShowModal,
+    setShowDocs
   } = useCreateHelpers
 
   const helpers = useCanvasHelpers()
@@ -49,6 +52,7 @@ const Canvas = ({useCreateHelpers}) => {
     moving, setMoving,
     selected, setSelected,
     areaSize, setAreaSize,
+    editingTable,
 
 
 
@@ -70,6 +74,7 @@ const Canvas = ({useCreateHelpers}) => {
 
     drag,
     gestures,
+    cellResize,
 
 
 
@@ -106,7 +111,7 @@ const Canvas = ({useCreateHelpers}) => {
             paddingHorizontal: getResponsiveWidth(16),
           }}
         >
-          <TouchableOpacity onPress={() => setShowLeaving(true)}>
+          <TouchableOpacity onPress={() => setShowDocs(true)}>
             <EcoLeave />
           </TouchableOpacity>
           <TouchableOpacity
@@ -244,6 +249,15 @@ const Canvas = ({useCreateHelpers}) => {
                       />
                     )
                   }
+                  if (element.elementType === "table") {
+                    return (
+                      <TableComponent
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
                 })
               }
             </Animated.View>
@@ -266,7 +280,7 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => handleAddElement("singleLineText")
+            onPress={() => handleAddElement("table")
             // onPress={() => setShowComponentsSlideup(true)
             }
           >
@@ -288,6 +302,9 @@ const Canvas = ({useCreateHelpers}) => {
       }
       {
         selected && selected.elementType === "text" && <TextTools useCanvasHelpers={helpers}/> 
+      }
+      {
+        selected && selected.elementType === "table" && <TableTools useCanvasHelpers={helpers}/> 
       }
     </>
   )

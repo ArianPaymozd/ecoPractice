@@ -5,12 +5,16 @@ const Share = ({useModalHelpers}) => {
     setShowShareTemplate,
     shared, setShared,
     sharedWith,
+
+
+
+    handleShare,
   } = useModalHelpers
 
   return (
     <Picker 
       selected={shared}
-      set={setShared}
+      set={handleShare}
       items={sharedWith}
       toggler={setShowShareTemplate}
       name='Share with...'

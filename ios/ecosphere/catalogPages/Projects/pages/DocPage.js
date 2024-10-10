@@ -15,6 +15,8 @@ import EcoSearchBackArrow from '../../../assets/icons/EcoSearchBackArrow.svg';
 import EcoBack from '../../../assets/icons/EcoBack.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import StationList from '../lists/StationList';
+import FormList from '../lists/FormList';
+import SurveyList from '../lists/SurveyList';
 
 const DocPage = ({useProjectHelpers}) => {
   const {
@@ -71,6 +73,7 @@ const DocPage = ({useProjectHelpers}) => {
     stationSearch, setStationSearch,
     expantionMap, setExpantionMap,
     searchFocusState, setSearchFocusState,
+    docState, setDocState,
 
 
 
@@ -187,27 +190,36 @@ const DocPage = ({useProjectHelpers}) => {
       >
         <TouchableOpacity
           style={{
-            borderBottomWidth: 1.75,
+            borderBottomWidth: docState === "forms" ? 1.75 : 0,
             borderColor: '#F1F1F1',
             paddingHorizontal: getResponsiveWidth(5),
             paddingBottom: getResponsiveHeight(4),
           }}
+          onPress={() => setDocState("forms")}
         >
           <Text
             style={{
-              fontFamily: 'Poppins-Bold',
-              color: '#F1F1F1',
+              fontFamily: docState === "forms" ? 'Poppins-Bold' : 'Poppins-Medium',
+              color: docState === "forms" ? '#F1F1F1' : '#CCCCCC',
               fontSize: getResponsiveHeight(15),
             }}
           >
             Forms
           </Text>
         </TouchableOpacity>
-        <TouchableOpacity>
+        <TouchableOpacity
+          style={{
+            borderBottomWidth: docState === "surveys" ? 1.75 : 0,
+            borderColor: '#F1F1F1',
+            paddingHorizontal: getResponsiveWidth(5),
+            paddingBottom: getResponsiveHeight(4),
+          }}
+          onPress={() => setDocState("surveys")}
+        >
           <Text
             style={{
-              fontFamily: 'Poppins-Medium',
-              color: '#CCCCCC',
+              fontFamily: docState === "forms" ? 'Poppins-Bold' : 'Poppins-Medium',
+              color: docState === "surveys" ? '#F1F1F1' : '#CCCCCC',
               fontSize: getResponsiveHeight(15),
             }}
           >
@@ -220,66 +232,10 @@ const DocPage = ({useProjectHelpers}) => {
           <Pressable>
             <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>
               {
-                projectDocs.filter((project) => showAsset(project)).map((doc, idx) => {
-                  return (
-                    <TouchableOpacity
-                      key={idx}
-                      onPress={() => {setDocID(doc.formID); setAppState(2)}}
-                      style={{
-                        width: getResponsiveWidth(358),
-                        height: getResponsiveHeight(150),
-                        backgroundColor: "rgba(90, 90, 90,0.62)",
-                        marginBottom: getResponsiveHeight(12),
-                        borderRadius: 7,
-                        padding: getResponsiveHeight(16),
-                        flexDirection: 'row',
-                      }}
-                    >
-                      <View 
-                        style={{
-                          width: getResponsiveWidth(91),
-                          height: getResponsiveHeight(111),
-                          backgroundColor: '#F1F1F1',
-                        }}
-                      />
-                      <View
-                        style={{
-                          marginLeft: getResponsiveWidth(16),
-                        }}
-                      >
-                        <Text
-                          style={{
-                            fontFamily: 'Poppins-SemiBold',
-                            color: '#f1f1f1',
-                            fontSize: getResponsiveHeight(15),
-                          }}
-                        >
-                          {doc.formName}
-                        </Text>
-                        <Text
-                          style={{
-                            fontFamily: 'Poppins-Medium',
-                            color: '#CCCCCC',
-                            fontSize: getResponsiveHeight(12),
-                            marginTop: getResponsiveHeight(8),
-                          }}
-                        >
-                          Created by {doc.userName}
-                        </Text>
-                        <Text
-                          style={{
-                            fontFamily: 'Poppins-SemiBold',
-                            color: '#f1f1f1',
-                            fontSize: getResponsiveHeight(12),
-                            marginTop: getResponsiveHeight(50),
-                          }}
-                        >
-                          Last Updated: {timeConverter(doc.lastModified / 1000)}
-                        </Text>
-                      </View>
-                    </TouchableOpacity>
-                  );
-                })
+                docState === "forms" && <FormList useProjectHelpers={useProjectHelpers}/>
+              }
+              {
+                docState === "surveys" && <SurveyList useProjectHelpers={useProjectHelpers}/>
               }
             </View>
           </Pressable>

@@ -1,5 +1,6 @@
 import { useUniversalState } from "../Context";
 import { ContextProvider, useGlobalState } from "./Context";
+import RenderApp from "./RenderApp";
 import Consume from "./consume/Consume";
 import Create from "./create/Create";
 
@@ -10,12 +11,7 @@ const Ecodocs = () => {
 
   return (
     <ContextProvider>
-      {
-        userRole.role < 2 && <Create />
-      }
-      {
-        userRole.role === 2 && <Consume />
-      }
+      <RenderApp />
     </ContextProvider>
   );
 }

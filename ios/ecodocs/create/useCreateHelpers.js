@@ -1,8 +1,13 @@
 import { useState } from "react";
+import { useGlobalState } from "../Context";
+import { useEffect } from "react";
 
 const useCreateHelpers = () => {
 
 // CONTEXT VALUES
+const {
+  setPopulateModal,
+} = useGlobalState();
 
 
 
@@ -11,6 +16,8 @@ const useCreateHelpers = () => {
 const [showModal, setShowModal] = useState(false)
 const [showTemplatePage, setShowTemplatePage] = useState(false)
 const [showCanvas, setShowCanvas] = useState(false)
+const [showDocs, setShowDocs] = useState(false)
+const [modalDocID, setModalDocID] = useState(null)
 
 
 
@@ -32,6 +39,12 @@ const [showCanvas, setShowCanvas] = useState(false)
 
 // useEffects
 
+useEffect(() => {
+  if (!showModal) {
+    setPopulateModal(false)
+  }
+}, [showModal])
+
 
 
 
@@ -50,7 +63,9 @@ const [showCanvas, setShowCanvas] = useState(false)
     return {
       showModal, setShowModal,
       showTemplatePage, setShowTemplatePage,
-      showCanvas, setShowCanvas
+      showCanvas, setShowCanvas,
+      showDocs, setShowDocs,
+      modalDocID, setModalDocID,
     }
 }
 
