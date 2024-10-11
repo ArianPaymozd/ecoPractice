@@ -27,7 +27,7 @@ const Tags = ({useModalHelpers}) => {
 
   const {
     setShowTags,
-    setShowClearPopup,
+    setShowClearTagsPopup,
     newTagName, setNewTagName,
     tagList,
 
@@ -85,7 +85,7 @@ const Tags = ({useModalHelpers}) => {
           </View>
 
           <TouchableOpacity
-            onPress={() => setShowClearPopup(true)}>
+            onPress={() => setShowClearTagsPopup(true)}>
             <Text
               style={{
                 fontSize: getResponsiveWidth(16),

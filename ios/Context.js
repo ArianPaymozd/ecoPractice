@@ -87,13 +87,25 @@ export function ContextProvider({ children }) {
   };
 
 
-  function timeConverter(UNIX_timestamp) {
-    const a = new Date(UNIX_timestamp * 1000);
-    const year = a.getFullYear();
-    const month = a.getMonth() + 1;
-    const date = a.getDate();
-    const time = `${month}/${date}/${year}`;
-    return time;
+  function timeConverter(timestamp) {
+    const date = new Date(timestamp*1000);
+
+    // Extract date components
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1; // Month is zero-based, so we add 1
+    const day = date.getDate();
+
+    // Extract time components
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+    const seconds = date.getSeconds();
+
+    // Format the date and time as needed
+    const formattedDate = `${month}/${day}/${year}`;
+    const formattedTime = `${hours > 12 ? hours - 12 : hours}:${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds} ${hours >= 12 ? 'PM' : 'AM'}`;
+
+    // Return formatted date and time
+    return { date: formattedDate, time: formattedTime };
   }
 
   useEffect(() => {

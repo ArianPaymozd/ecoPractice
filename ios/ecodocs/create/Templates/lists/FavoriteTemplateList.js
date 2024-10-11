@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity, View } from "react-native"
+import { Image, Text, TouchableOpacity, View } from "react-native"
 import EcoStarFilled from "../../../assets/icons/EcoStarFilled.svg"
 import EcoStarEmpty from "../../../assets/icons/EcoStarEmpty.svg"
 import { useUniversalState } from "../../../../Context"
@@ -52,13 +52,26 @@ const FavoriteTemplateList = ({useTemplateHelpers}) => {
               setShowConfirmTemplate(true)
             }}
           >
-            <View
-              style={{
-                height: getResponsiveHeight(221),
-                width: getResponsiveWidth(171),
-                backgroundColor: '#F1F1F1',
-              }}
-            />
+            {
+              doc.image &&
+              <Image
+                source={{ uri: doc.image }}
+                style={{
+                  height: getResponsiveHeight(221),
+                  width: getResponsiveWidth(171),
+                }}
+              />
+            }
+            {
+              !doc.image &&
+              <View
+                style={{
+                  height: getResponsiveHeight(221),
+                  width: getResponsiveWidth(171),
+                  backgroundColor: '#F1F1F1',
+                }}
+              />
+            }
             <Text
               style={{
                 color: '#EDEDED',

@@ -66,6 +66,22 @@ const useFetchHelpers = () => {
     const {form, elements} = await data.json()
     return {template: form, elements: elements}
   }
+
+  const getFormVersion = async (formID, version) => {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get-version`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        formID: formID,
+        versionID: version,
+      }),
+    });
+    const {form, elements} = await data.json()
+    return {template: form, elements: elements}
+  }
   
   const createForm = async(newDocName) => {
     const form = {
@@ -201,21 +217,35 @@ const useFetchHelpers = () => {
 
   // VERSIONS
   
-  const createVersion = async(formID, elements) => {
-    await fetch(`${Config.ECODOCS_SERVER}/api/versions/create`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
+  const createVersion = async(formID, elements, uri) => {
+
+    let formData = new FormData();
+    let localUri = uri;
+    let filename = localUri.split('/').pop();
+
+    // Infer the type of the image
+    let match = /\.(\w+)$/.exec(filename);
+    let type = match ? `image/${match[1]}` : 'image';
+
+    formData.append('image', { uri: localUri, name: filename, type });
+    formData.append(
+      'data',
+      JSON.stringify({
         version: {
           formID: formID,
           userEmail: userEmail,
           userName: `${firstName} ${lastName}`,
         },
         elements: elements
-      }),
+      })
+    );
+    await fetch(`${Config.ECODOCS_SERVER}/api/versions/create`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: formData
     });
   }
 
@@ -464,6 +494,7 @@ const useFetchHelpers = () => {
     uploadDoc,
     getTemplates,
     getTemplate,
+    getFormVersion,
     createForm,
     updateForm,
     deleteForm,

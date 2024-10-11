@@ -8,6 +8,7 @@ import useDocHelpers from "./useDocsHelpers"
 import { useUniversalState } from "../../../Context"
 import FilterTags from "./popups/FilterTags"
 import { useGlobalState } from "../../Context"
+import { Image } from "react-native"
 
 const Docs = ({useCreateHelpers}) => {
   const {
@@ -172,13 +173,26 @@ const Docs = ({useCreateHelpers}) => {
                     marginBottom: getResponsiveHeight(37),
                   }}
                 >
-                  <View 
-                    style={{
-                      width: getResponsiveWidth(171),
-                      height: getResponsiveHeight(221),
-                      backgroundColor: '#FFFFFF',
-                    }}
-                  />
+                  {
+                    form.image &&
+                    <Image
+                      source={{ uri: form.image }}
+                      style={{
+                        height: getResponsiveHeight(221),
+                        width: getResponsiveWidth(171),
+                      }}
+                    />
+                  }
+                  {
+                    !form.image &&
+                    <View
+                      style={{
+                        height: getResponsiveHeight(221),
+                        width: getResponsiveWidth(171),
+                        backgroundColor: '#F1F1F1',
+                      }}
+                    />
+                  }
                   <View
                     style={{
                       marginTop: getResponsiveHeight(12),

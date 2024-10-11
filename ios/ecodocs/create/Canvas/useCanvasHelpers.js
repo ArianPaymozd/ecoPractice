@@ -6,8 +6,9 @@ import { RollInRight, useAnimatedStyle, useSharedValue } from 'react-native-rean
 import { Gesture } from "react-native-gesture-handler";
 import { useGlobalState } from "../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
+import { captureRef } from 'react-native-view-shot';
 
-const useCanvasHelpers = () => {
+const useCanvasHelpers = (useCreateHelpers) => {
 
   // CONTEXT VALUES
   const {
@@ -15,16 +16,25 @@ const useCanvasHelpers = () => {
     deviceWidth,
     getResponsiveHeight,
     getResponsiveWidth,
+    setForms,
   } = useUniversalState()
 
   const {
     docInfo, setDocInfo,
-    elements, setElements
+    elements, setElements,
+    setVersions,
   } = useGlobalState()
 
   const {
-    createVersion
+    createVersion,
+    getTemplates,
+    getVersions,
   } = useFetchHelpers()
+
+  const {
+    setShowDocs,
+    setShowCanvas,
+  } = useCreateHelpers
   
   
   
@@ -58,6 +68,7 @@ const useCanvasHelpers = () => {
   const resizeWidth = useSharedValue(0)
   const moveHistory = useRef([])
   const moveIndex = useRef(0)
+  const screenshotRef = useRef(null)
   
   
   
@@ -967,8 +978,18 @@ const useCanvasHelpers = () => {
     }
   
     const handleSave = async () => {
-      const newElements = orderElements()
-      await createVersion(docInfo.formID, newElements)
+      setSelected(null)
+      setTimeout(async () => {
+        const newElements = orderElements()
+        const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
+        await createVersion(docInfo.formID, newElements, uri)
+        const docs = await getTemplates()
+        const doc = docs.find(doc => doc.formID === docInfo.formID)
+        const versions = await getVersions(docInfo.formID)
+        setVersions(versions)
+        setDocInfo(doc)
+        setForms(docs)
+      }, [500])
     }
 
     const handleUndo = () => {
@@ -1077,6 +1098,14 @@ const useCanvasHelpers = () => {
       cellInfo.value = cells
     }
 
+    const handleLeaveCanvas = () => {
+      setDocInfo({})
+      setElements([])
+      setVersions([])
+      setShowDocs(true)
+      setShowCanvas(false)
+    }
+
 
 
 
@@ -1137,6 +1166,7 @@ const useCanvasHelpers = () => {
       curCell,
       tableData,
       resizeHeight,
+      screenshotRef,
 
 
 
@@ -1170,6 +1200,7 @@ const useCanvasHelpers = () => {
       handleOpenPreview,
       handleSelectCell,
       handleMergeCells,
+      handleLeaveCanvas,
 
 
 

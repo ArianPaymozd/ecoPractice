@@ -14,7 +14,8 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
     surveyInfo, setSurveyInfo,
     surveyElements, setSurveyElements,
     setUserState,
-    setTags
+    setTags,
+    setVersions
   } = useGlobalState()
   const {
     docID, setDocID,
@@ -28,6 +29,7 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
     getSurveys,
     getSurvey,
     getProjectTags,
+    getVersions
   } = useFetchHelpers()
   const {
     showTemplatePage, setShowTemplatePage,
@@ -87,6 +89,9 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
       const tags = await getProjectTags()
       setTags(tags)
       if (docID.length) {
+        const versions = await getVersions(docID)
+        console.log("VERSIONS", versions)
+        setVersions(versions)
         const {template, elements} = await getTemplate(docID)
         setElements(elements)
         setDocInfo(template)

@@ -17,15 +17,18 @@ const useModalHelpers = (useCreateHelpers) => {
     firstName,
     lastName,
     surveys,
-    setSurveys
+    setSurveys,
+    timeConverter,
   } = useUniversalState();
 
   const {
-    docInfo,
-    elements,
+    docInfo, setDocInfo,
+    elements, setElements,
     populateModal, setPopulateModal,
     handleFavoriteTemplate,
     tags, setTags,
+    versions, setVersions,
+
   } = useGlobalState();
 
   const {
@@ -38,11 +41,14 @@ const useModalHelpers = (useCreateHelpers) => {
     getTemplates,
     createTag,
     deleteTag,
+    getVersions,
+    getFormVersion,
   } = useFetchHelpers()
 
   const {
     modalDocID,
-    setShowModal
+    setShowModal,
+    setShowCanvas
   } = useCreateHelpers
   
   
@@ -51,6 +57,7 @@ const useModalHelpers = (useCreateHelpers) => {
   // STATE VALUES
   const [modalDoc, setModalDoc] = useState({})
   const [modalElements, setModalElements] = useState([])
+  const [modalVersions, setModalVersions] = useState({})
   const [tagList, setTagList] = useState([])
   const [orientation, setOrientation] = useState('vertical')
   const [paperSize, setPaperSize] = useState('Letter (8.5 x 11 in)')
@@ -60,7 +67,6 @@ const useModalHelpers = (useCreateHelpers) => {
     {label: 'Left', value: null},
     {label: 'Right', value: null},
   ])
-  const [versions, setVersions] = useState(null)
   const [shared, setShared] = useState('No One')
   const [margins, setMargins] = useState("Default")
   const [exportList, setExportList] = useState([])
@@ -89,6 +95,8 @@ const useModalHelpers = (useCreateHelpers) => {
   const [renamedDoc, setRenamedDoc] = useState('')
   const [showClearTagsPopup, setShowClearTagsPopup] = useState(false)
   const [newTagName, setNewTagName] = useState('')
+  const [previewVersion, setPreviewVersion] = useState(null)
+  const [showPreviewVersion, setShowPreviewVersion] = useState(false)
   const hiddenTextInputRef = useRef(null);
 
   
@@ -150,6 +158,17 @@ const useModalHelpers = (useCreateHelpers) => {
         const {elements} = await getTemplate(modalDocID)
         setModalElements(elements)
       }
+      const curVersions = versions.length ? versions : await getVersions(modalDocID)
+      const organizedVersions = {}
+      for (const version of curVersions) {
+        let date = timeConverter(version.createdOn).date
+        if (organizedVersions[date]) {
+          organizedVersions[date].push(version)
+        } else {
+          organizedVersions[date] = [version]
+        }
+      }
+      setModalVersions(organizedVersions)
       const tags = await getTags(modalDocID)
       setTagList(tags.tags)
     }
@@ -297,6 +316,14 @@ const useModalHelpers = (useCreateHelpers) => {
     }, 100); 
   };
 
+  const handleLoadVersion = async () => {
+    const {elements, template} = await getFormVersion(modalDocID, previewVersion.versionID)
+    console.log("ELEMENTS", previewVersion.versionID, elements)
+    setElements(elements)
+    setDocInfo(template)
+    setShowModal(false)
+  }
+
 
 
   const styles = StyleSheet.create({
@@ -385,6 +412,7 @@ const useModalHelpers = (useCreateHelpers) => {
   
   
       return {
+        modalVersions, setModalVersions,
         modalDoc, setModalDoc,
         modalElements, setModalElements,
         showClearAll, setShowClearAll,
@@ -408,7 +436,6 @@ const useModalHelpers = (useCreateHelpers) => {
         shared, setShared,
         paperSize, setPaperSize,
         margins, setMargins,
-        versions, setVersions,
         exportList, setExportList,
         exportSelected, setExportSelected,
         renamedDoc, setRenamedDoc,
@@ -418,6 +445,8 @@ const useModalHelpers = (useCreateHelpers) => {
         hiddenTextInputRef,
         showCustomMargins, setShowCustomMargins,
         customMargins, setCustomMargins,
+        previewVersion, setPreviewVersion,
+        showPreviewVersion, setShowPreviewVersion,
         
 
         sharedWith,
@@ -440,6 +469,7 @@ const useModalHelpers = (useCreateHelpers) => {
         handleFavorite,
         handleShare,
         handleRename,
+        handleLoadVersion,
 
 
 

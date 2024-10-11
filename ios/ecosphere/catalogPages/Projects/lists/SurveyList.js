@@ -152,7 +152,7 @@ const SurveyList = ({useProjectHelpers}) => {
               marginTop: getResponsiveHeight(50),
             }}
           >
-            Due: {timeConverter(doc.lastModified / 1000)}
+            Due: {timeConverter(doc.lastModified / 1000).date}
           </Text>
         </View>
       </TouchableOpacity>

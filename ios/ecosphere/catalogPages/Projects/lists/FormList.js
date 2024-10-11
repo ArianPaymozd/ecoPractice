@@ -150,7 +150,7 @@ const FormList = ({useProjectHelpers}) => {
               marginTop: getResponsiveHeight(50),
             }}
           >
-            Last Updated: {timeConverter(doc.lastModified / 1000)}
+            Last Updated: {timeConverter(doc.lastModified / 1000).date}
           </Text>
         </View>
       </TouchableOpacity>

@@ -20,6 +20,7 @@ import TextTools from "./tools/TextTools"
 import TextInputComponent from "./elements/TextInput"
 import TableComponent from "./elements/Table"
 import TableTools from "./tools/TableTools"
+import ViewShot from "react-native-view-shot"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -42,7 +43,7 @@ const Canvas = ({useCreateHelpers}) => {
     setShowDocs
   } = useCreateHelpers
 
-  const helpers = useCanvasHelpers()
+  const helpers = useCanvasHelpers(useCreateHelpers)
 
   const { 
     showComponentsSlideup, setShowComponentsSlideup,
@@ -53,6 +54,10 @@ const Canvas = ({useCreateHelpers}) => {
     selected, setSelected,
     areaSize, setAreaSize,
     editingTable,
+
+
+
+    screenshotRef,
 
 
 
@@ -82,6 +87,7 @@ const Canvas = ({useCreateHelpers}) => {
     handleAddElement,
     handleDropElement,
     handleOpenPreview,
+    handleLeaveCanvas,
 
 
 
@@ -111,7 +117,7 @@ const Canvas = ({useCreateHelpers}) => {
             paddingHorizontal: getResponsiveWidth(16),
           }}
         >
-          <TouchableOpacity onPress={() => setShowDocs(true)}>
+          <TouchableOpacity onPress={() => handleLeaveCanvas()}>
             <EcoLeave />
           </TouchableOpacity>
           <TouchableOpacity
@@ -206,6 +212,7 @@ const Canvas = ({useCreateHelpers}) => {
           </View>
         <GestureDetector gesture={gestures}>
           <View
+            ref={screenshotRef}
             style={{
               height: getResponsiveHeight(436),
               width: "100%",

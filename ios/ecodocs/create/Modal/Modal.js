@@ -29,6 +29,7 @@ import EcoClearAll from '../../assets/icons/EcoClearAll.svg'
 import EcoBlankTemplate from '../../assets/icons/EcoBlankTemplate.svg'
 
 import { useGlobalState } from "../../Context";
+import VersionPreview from "./pages/VersionPreview";
 
 
 const Modal = ({useCreateHelpers}) => {
@@ -63,6 +64,8 @@ const Modal = ({useCreateHelpers}) => {
     showArchive, setShowArchive,
     isFavorite, setIsFavorite,
     showClearTagsPopup, setShowClearTagsPopup,
+    previewVersion, setPreviewVersion,
+    showPreviewVersion, setShowPreviewVersion,
 
     handleSelectDocument,
     handleFavorite,
@@ -88,7 +91,7 @@ const Modal = ({useCreateHelpers}) => {
             marginTop: getResponsiveHeight(12), 
             fontSize: getResponsiveHeight(13), 
             ...styles.subtext}}>
-              Last modified: {timeConverter(modalDoc.lastModified / 1000)}
+              Last modified: {timeConverter(modalDoc.lastModified / 1000).date}
           </Text>
 
           <View style={{
@@ -334,6 +337,9 @@ const Modal = ({useCreateHelpers}) => {
       }
       {
         showArchive && <Archive useModalHelpers={helpers}/>
+      }
+      {
+        showPreviewVersion && <VersionPreview useModalHelpers={helpers}/>
       }
     </>
   )
