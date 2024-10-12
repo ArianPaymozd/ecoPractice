@@ -18,6 +18,10 @@ const TemplateList = ({useTemplateHelpers}) => {
     setShowTemplateList,
     orgTemplates,
     templateListState, setTemplateListState,
+    templateSearchValue, setTemplateSearchValue,
+
+
+    handleDocSearch
   } = useTemplateHelpers
   
 
@@ -60,6 +64,8 @@ const TemplateList = ({useTemplateHelpers}) => {
             borderWidth: 1,
             borderRadius: 4,
           }}
+          value={templateSearchValue}
+          onChangeText={handleDocSearch}
           placeholder='Search'
           placeholderTextColor='#7C7C7C'
         />

@@ -64,6 +64,7 @@ export function ContextProvider({ children }) {
   const [transferRequests, setTransferRequests] = useState([]);
   const [forms, setForms] = useState([]);
   const [surveys, setSurveys] = useState([]);
+  const [docUserState, setDocUserState] = useState("creator");
 
   const refreshGestureRef = useRef(Gesture.Pan())
 
@@ -474,6 +475,8 @@ const useKeyboard = () => {
         docID,
         forms,
         surveys,
+        docUserState,
+        setDocUserState,
         setSurveys,
         setForms,
         setDocID,

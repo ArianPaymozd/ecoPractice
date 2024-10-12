@@ -1,10 +1,13 @@
-import { Text, Touchable, TouchableOpacity, View } from "react-native"
+import { Pressable, Text, Touchable, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
 
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
 import EcoEdit from '../../../assets/icons/EcoEdit.svg';
 import EcoCheck from '../../../assets/icons/EcoCheck.svg';
 import { useGlobalState } from "../../../Context";
+import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from "react-native-reanimated";
+import CalendarPicker from "react-native-calendar-picker";
+import SlideUp from "../../../../universalComponents/SlideUp";
 
 const Assign = ({useModalHelpers}) => {
   const {
@@ -14,6 +17,7 @@ const Assign = ({useModalHelpers}) => {
     getResponsiveHeight,
     roles,
     surveys,
+    timeConverter,
   } = useUniversalState()
 
   const {
@@ -23,11 +27,14 @@ const Assign = ({useModalHelpers}) => {
   const {
     modalDoc,
     setShowAssignDocument,
-    assignmentStatus, setAssignmentStatus,
+    assignmentStatus, setAssignmentStatus,  
+    showDatePicker, setShowDatePicker,
+    assignDueDate, setAssignDueDate,
 
 
 
     handleCreateSurvey,
+    handleSetSurveyDate,
 
 
     styles,
@@ -74,14 +81,16 @@ const Assign = ({useModalHelpers}) => {
           marginTop: getResponsiveHeight(12),
           alignItems: 'center',
           paddingHorizontal: getResponsiveWidth(16),
-        }}>
+        }}
+        onPress={() => setShowDatePicker(true)}
+      >
 
         <Text style={{
           ...styles.subtext,
           marginRight: getResponsiveWidth(8),
           fontSize: getResponsiveHeight(13),
         }}>
-          Edit Due Date
+          {assignDueDate ? timeConverter(assignDueDate).date : "Edit Due Date"}
         </Text>
         
         <EcoEdit 
@@ -149,10 +158,10 @@ const Assign = ({useModalHelpers}) => {
                       fontSize: getResponsiveHeight(12.5),
                       ...styles.subtext,
                     }}>
-                      Date completed: [DATE]
+                      Date completed: {timeConverter(survey.completedOn).date}
                     </Text>
                     
-                    <TouchableOpacity>
+                    {/* <TouchableOpacity>
                       <Text style={{
                         marginTop: getResponsiveHeight(12),
                         fontSize: getResponsiveHeight(12.5), 
@@ -161,13 +170,13 @@ const Assign = ({useModalHelpers}) => {
                       }}>
                         Preview Response
                       </Text>
-                    </TouchableOpacity>
+                    </TouchableOpacity> */}
                   </>
                 }
               </View>
             </View>
   
-            { survey !== undefined &&
+            { survey !== undefined && !survey.completed &&
               <TouchableOpacity>
                 <Text style={{
                   fontSize: getResponsiveHeight(13),
@@ -218,6 +227,74 @@ const Assign = ({useModalHelpers}) => {
         </View>
       })}
 
+      {showDatePicker &&
+        <SlideUp toggler={() => setShowDatePicker(false)}>
+              <View 
+                style={{
+                  marginTop: getResponsiveHeight(20),
+                }}
+              />
+              <CalendarPicker
+                  onDateChange={handleSetSurveyDate}
+                  textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}
+                  selectedDayStyle={{ backgroundColor: '#76b1cc' }}
+                  selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}
+                  monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}
+                  yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}
+                  todayBackgroundColor='#1e1e1e'
+                  todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}
+              />
+              <View
+                  style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  paddingHorizontal: getResponsiveWidth(16),
+                  zIndex: 40,
+                  marginTop: getResponsiveHeight(28),
+                  }}
+              >
+              <TouchableOpacity 
+                onPress={() => {setAssignDueDate(null); setShowDatePicker(false)}}
+                style={{
+                  ...styles.cancelButton,
+                  width: getResponsiveWidth(171),
+                  paddingVertical: getResponsiveHeight(10),
+                }}
+              >
+                <Text style={{
+                  ...styles.headerText, 
+                  fontSize: getResponsiveHeight(13),
+                  fontFamily: 'Poppins-Bold',
+                }}>
+                  Cancel
+                </Text>
+              </TouchableOpacity>
+              
+              <TouchableOpacity 
+                numberOfLines={1}
+                onPress={ () => {setShowDatePicker(false)}}
+                style={{
+                  ...styles.fillButton,
+                  width: getResponsiveWidth(171),
+                  paddingVertical: getResponsiveHeight(10),
+                  backgroundColor: '#76b1cc',
+                }}>
+                <Text style={{
+                ...styles.headerText, 
+                fontSize: getResponsiveHeight(13),
+                fontFamily: 'Poppins-Bold',
+              }}>
+                  Confirm
+                </Text>
+              </TouchableOpacity>
+              </View>
+              <View 
+                style={{
+                  marginTop: getResponsiveHeight(56),
+                }}
+              />
+        </SlideUp>
+      }
     </View>
   )
 }

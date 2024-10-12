@@ -15,8 +15,13 @@ const ClearTags = ({useModalHelpers}) => {
   } = useUniversalState()
 
   const {
+    modalDoc,
     setShowClearTagsPopup,
     setTagList,
+
+
+
+    handleClearTags,
 
 
 
@@ -59,13 +64,14 @@ const ClearTags = ({useModalHelpers}) => {
             fontSize: getResponsiveHeight(13),
             marginBottom: getResponsiveHeight(52),
           }}>
-            Are you sure you want to clear all your tags from? 
+            Are you sure you want to clear all your tags from {" "}
             <Text style={{
               ...styles.headerText, 
               fontSize: getResponsiveHeight(13),
             }}>
-              [PROJECT NAME]
+              {modalDoc.formName}
             </Text>
+            ?
           </Text>
 
         <View style={{
@@ -88,10 +94,7 @@ const ClearTags = ({useModalHelpers}) => {
           </TouchableOpacity>
           <TouchableOpacity 
             onPress={() => {
-              setTagList([]); 
-              setShowClearTagsPopup(false);
-              setPopupMsgState({ message: `Tags cleared!`, success: true });
-              setClearPopupState(true);
+              handleClearTags()
             }}
             style={{
               ...styles.fillButton,

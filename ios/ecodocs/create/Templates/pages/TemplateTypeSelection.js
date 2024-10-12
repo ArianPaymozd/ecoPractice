@@ -62,7 +62,7 @@ const TemplateTypeSelection = ({useTemplateHelpers, ContextProvider}) => {
         alignItems: 'center',
       }}>
         <TouchableOpacity
-          onPress={() => setShowTemplateList(true)}
+          onPress={() => setShowDocUpload(true)}
           // onPress={() => handleSelectDocument()}
           style={{
             ...styles.whiteBorder,

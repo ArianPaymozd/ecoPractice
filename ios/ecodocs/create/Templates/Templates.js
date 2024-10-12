@@ -5,6 +5,7 @@ import DocUpload from "./pages/DocUpload"
 import TemplateList from "./pages/TemplateList"
 import BlankTemplate from "./popups/BlankTemplate"
 import ConfirmTemplate from "./pages/ConfirmTemplate"
+import Docs from "./pages/Docs/Docs"
 
 const Templates = ({useCreateHelpers}) => {
 
@@ -17,10 +18,17 @@ const Templates = ({useCreateHelpers}) => {
     showConfirmTemplate, setShowConfirmTemplate,
   } = helpers
 
+  const {
+    showDocs, setShowDocs,
+  } = useCreateHelpers
+
   return (
     <>
       {
         showTypeSelection && <TemplateTypeSelection useTemplateHelpers={helpers} />
+      }
+      {
+        showDocs && <Docs useTemplateHelpers={helpers} useCreateHelpers={useCreateHelpers} />
       }
       {
         showDocUpload && <DocUpload useTemplateHelpers={helpers} />

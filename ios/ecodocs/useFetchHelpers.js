@@ -349,6 +349,21 @@ const useFetchHelpers = () => {
     });
   }
 
+  const completeSurvey = async(formID, versionID, userEmail) => {
+    await fetch(`${Config.ECODOCS_SERVER}/api/surveys/complete`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        formID: formID,
+        versionID: versionID,
+        userEmail: userEmail
+      }),
+    });
+  }
+
   const updateSurvey = async(formID, versionID, key, value) => {
     await fetch(`${Config.ECODOCS_SERVER}/api/surveys/update`, {
       method: 'POST',
@@ -510,6 +525,7 @@ const useFetchHelpers = () => {
     getSurveys,
     saveSurvey,
     updateSurvey,
+    completeSurvey,
     deleteSurvey,
     copySurvey,
     createTag,

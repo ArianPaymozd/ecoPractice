@@ -25,6 +25,7 @@ const useConsumeHelpers = () => {
   const {
     saveSurvey,
     getSurvey,
+    completeSurvey,
   } = useFetchHelpers()
   
   
@@ -80,6 +81,16 @@ const useConsumeHelpers = () => {
 
   const handleSave = async () => {
     await saveSurvey(surveyElements)
+    let completed = true
+    surveyElements.forEach((element) => {
+      console.log(element)
+      if (element.elementType === "singleLineText" && (!element.answer || element.answer === "" || element.answer === undefined)) {
+        completed = false
+      }
+    })
+    if (completed) {
+      await completeSurvey(surveyInfo.formID, surveyInfo.versionID, userEmail)
+    }
     const {survey, elements} = await getSurvey(surveyInfo.formID, surveyInfo.versionID, userEmail)
     setSurveyInfo(survey)
     setSurveyElements(elements)

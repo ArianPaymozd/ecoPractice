@@ -287,7 +287,7 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => handleAddElement("table")
+            onPress={() => handleAddElement("singleLineText")
             // onPress={() => setShowComponentsSlideup(true)
             }
           >

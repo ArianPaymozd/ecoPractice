@@ -30,6 +30,8 @@ import EcoBlankTemplate from '../../assets/icons/EcoBlankTemplate.svg'
 
 import { useGlobalState } from "../../Context";
 import VersionPreview from "./pages/VersionPreview";
+import LoadVersion from "./popups/LoadVersion";
+import Overwrite from "./popups/Overwrite";
 
 
 const Modal = ({useCreateHelpers}) => {
@@ -66,6 +68,8 @@ const Modal = ({useCreateHelpers}) => {
     showClearTagsPopup, setShowClearTagsPopup,
     previewVersion, setPreviewVersion,
     showPreviewVersion, setShowPreviewVersion,
+    showLoadVersion, setShowLoadVersion,
+    showOverwrite, setShowOverwrite,
 
     handleSelectDocument,
     handleFavorite,
@@ -178,7 +182,7 @@ const Modal = ({useCreateHelpers}) => {
           </TouchableOpacity>
           
           {!showDocs && <><TouchableOpacity 
-            onPress={() => handleSelectDocument()}
+            onPress={() => setShowOverwrite(true)}
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
             <EcoUpload 
               width={getResponsiveWidth(18)} 
@@ -340,6 +344,12 @@ const Modal = ({useCreateHelpers}) => {
       }
       {
         showPreviewVersion && <VersionPreview useModalHelpers={helpers}/>
+      }
+      {
+        showLoadVersion && <LoadVersion useModalHelpers={helpers}/>
+      }
+      {
+        showOverwrite && <Overwrite useModalHelpers={helpers}/>
       }
     </>
   )

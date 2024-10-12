@@ -1,10 +1,10 @@
 import React from "react"
-import EcoArrow from "../../../assets/icons/EcoArrow.svg"
-import EcoPlusGray from "../../../assets/icons/EcoPlusGray.svg"
-import EcoDeleteTick from "../../../assets/icons/EcoDeleteTick.svg"
-import SlideUp from "../../../../universalComponents/SlideUp"
+import EcoArrow from "../../../../../assets/icons/EcoArrow.svg"
+import EcoPlusGray from "../../../../../assets/icons/EcoPlusGray.svg"
+import EcoDeleteTick from "../../../../../assets/icons/EcoDeleteTick.svg"
 import { Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native"
-import { useUniversalState } from "../../../../Context"
+import { useUniversalState } from "../../../../../../Context"
+import SlideUp from "../../../../../../universalComponents/SlideUp"
 
 
 const FilterTags = ({useDocsHelpers}) => {

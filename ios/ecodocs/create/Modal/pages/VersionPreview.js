@@ -25,6 +25,7 @@ const VersionPreview = ({useModalHelpers}) => {
     modalVersions, setModalVersions,
     previewVersion, setPreviewVersion,
     showPreviewVersion, setShowPreviewVersion,
+    showLoadVersion, setShowLoadVersion,
 
 
 
@@ -89,7 +90,7 @@ const VersionPreview = ({useModalHelpers}) => {
           right: getResponsiveWidth(16),
           top: getResponsiveHeight(73),
         }}
-        onPress={() => handleLoadVersion()}
+        onPress={() => setShowLoadVersion(true)}
       >
         <Text
           style={{

@@ -2,6 +2,7 @@ import { useUniversalState } from "../Context";
 import { useGlobalState } from "./Context";
 import Consume from "./consume/Consume";
 import Create from "./create/Create";
+import Leaving from "./global/Leaving";
 
 const RenderApp = () => {
   const {
@@ -10,6 +11,7 @@ const RenderApp = () => {
 
   const {
     userState, setUserState,
+    showLeaving
   } = useGlobalState();
 
   return (
@@ -19,6 +21,9 @@ const RenderApp = () => {
       }
       {
         userState === 1 && <Consume />
+      }
+      {
+        showLeaving && <Leaving />
       }
     </>
   );

@@ -15,6 +15,7 @@ const Archive = ({useModalHelpers, useCreateHelpers}) => {
   } = useGlobalState()
 
   const {
+    modalDoc,
     setShowArchive,
 
 
@@ -66,7 +67,7 @@ const Archive = ({useModalHelpers, useCreateHelpers}) => {
           <Text style={{
             fontFamily: 'Poppins-SemiBold',
           }}>
-            {docInfo.formName}
+            {modalDoc.formName}
           </Text>
           
           ? This action will move your document into EcoSphere{`’`}s archive. 
