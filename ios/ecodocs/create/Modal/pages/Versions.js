@@ -27,6 +27,11 @@ const Versions = ({useModalHelpers}) => {
     showPreviewVersion, setShowPreviewVersion,
 
 
+
+    handleLoadVersion,
+
+
+    
     styles,
   } = useModalHelpers
 
@@ -56,8 +61,8 @@ const Versions = ({useModalHelpers}) => {
         <Text
           style={{
             ...styles.headerText,
-            fontSize: getResponsiveHeight(20),
-            marginLeft: getResponsiveWidth(20),
+            fontSize: getResponsiveHeight(18),
+            marginLeft: getResponsiveWidth(16),
           }}
         >
           Version Control
@@ -67,31 +72,37 @@ const Versions = ({useModalHelpers}) => {
       <Text style={{
         ...styles.description,
         fontSize: getResponsiveHeight(13),
-        marginLeft: getResponsiveWidth(28),
+        marginLeft: getResponsiveWidth(27),
         marginTop: getResponsiveHeight(8),
+        color: '#cccccc',
+        marginBottom: getResponsiveHeight(52),
       }}>
         Last Updated:{' '}
         <Text style={{
           fontFamily: 'Poppins-Medium',
+          color: '#f1f1f1',
         }}>
           {timeConverter(docInfo.lastModified / 1000).date}
         </Text>
       </Text>
       <ScrollView
         style={{
-          height: getResponsiveHeight(661),
+          height: getResponsiveHeight(660),
         }}
       >
         <Pressable>
 
-        
         {
-          Object.keys(modalVersions).sort((a, b) => 
-            parseInt(b.split('/').join('')) - parseInt(a.split('/').join(''))
-          ).map((date, index) => {
+          Object.keys(modalVersions).sort((a, b) => {
+            const aInt = parseInt(a.split('/').join(''));
+            const bInt = parseInt(b.split('/').join(''));
+        
+            return docVersionDates === 'newest' ? bInt - aInt : aInt - bInt;
+            // parseInt(b.split('/').join('')) - parseInt(a.split('/').join(''))
+          }).map((date, index) => {
             return (
               <View style={{
-                marginTop: getResponsiveHeight(52),
+                marginBottom: getResponsiveHeight(56),
               }}>
                 <View style={{
                   flexDirection: 'row',
@@ -137,9 +148,9 @@ const Versions = ({useModalHelpers}) => {
                   }
                 </View>
                 {
-                  modalVersions[date].sort((a, b) => 
+                  modalVersions[date].sort((a, b) => {
                     parseInt(timeConverter(b.createdOn).time.split(':').join('')) - parseInt(timeConverter(a.createdOn).time.split(':').join(''))
-                  ).map((version, index) => {
+                  }).map((version, index) => {
                     return (
                       <View style={{
                         flexDirection: 'row',
@@ -160,21 +171,22 @@ const Versions = ({useModalHelpers}) => {
                           flexDirection: 'row',
                           alignItems: 'center',
                         }}>
-                          <TouchableOpacity>
+                          <TouchableOpacity                 
+                            onPress={() => {
+                              setPreviewVersion(version)
+                              setShowPreviewVersion(true)
+                            }}>
                             <EcoEye />
                           </TouchableOpacity>
       
                           <TouchableOpacity
-                            onPress={() => {
-                              setPreviewVersion(version)
-                              setShowPreviewVersion(true)
-                            }}
+                            onPress={() => handleLoadVersion()}
                           >
                             <Text style={{
                               fontSize: getResponsiveHeight(14),
                               color: '#93ddff',
                               fontFamily: 'Poppins-SemiBold',
-                              marginLeft: getResponsiveWidth(20),
+                              marginLeft: getResponsiveWidth(16),
                             }}>
                               Load
                             </Text>

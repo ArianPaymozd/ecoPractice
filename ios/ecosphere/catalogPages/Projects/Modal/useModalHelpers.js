@@ -62,6 +62,7 @@ const useModalHelpers = (useCatalogHelpers) => {
     setIsModalVisible,
     setShowMainNav,
     selectedApp,
+    projectDocs,
   } = useGlobalState();
 
   const {
@@ -171,6 +172,9 @@ const useModalHelpers = (useCatalogHelpers) => {
           setSelected(projectStations.find((station) => station.stationID === modalProjectID));
           setSelectedImages(images.filter((image) => image.stationID === modalProjectID));
           break;
+        case 'ecodocs':
+          setSelected(projectDocs.find((doc) => doc.formID === modalProjectID));
+
       }
     }
   }, [modalProjectID, JSON.stringify(projects), isModalVisible]);
@@ -188,14 +192,18 @@ const useModalHelpers = (useCatalogHelpers) => {
         return selected.aaName;
       case 'ecosnap':
         return selected.stationName;
+      case 'ecodocs':
+        return selected.formName;
     }
   };
 
   const getSubtitle = () => {
     if (app === 'ecosphere') {
       return selected.projectNumber;
-    } else {
+    } else if (app === 'ecosnap') {
       return selected.name ? selected.name : projects.filter((proj) => proj.projectID === projectID)[0].projectName;
+    } else if (app === 'ecodocs') {
+      return selected.userName;
     }
   };
 
