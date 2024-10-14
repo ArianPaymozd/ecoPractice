@@ -136,25 +136,25 @@ const DocPage = ({useProjectHelpers}) => {
               </TouchableOpacity>
             </View>
           </View>
-          <View style={{ marginTop: getResponsiveHeight(30) }}>
+          {/* <View style={{ marginTop: getResponsiveHeight(30) }}>
             <Text style={{ ...styles.header2 }}>Documents</Text>
-          </View>
-          <View style={{ marginTop: getResponsiveHeight(8) }}>
-            <Text numberOfLines={1} style={{ ...styles.appNameText, width: getResponsiveWidth(358) }}>
-              {selectedApp.length >= 4 &&
+          </View> */}
+          <View style={{ marginTop: getResponsiveHeight(24) }}>
+            <Text numberOfLines={1} style={{ ...styles.header2, width: getResponsiveWidth(358) }}>
+              {/* {selectedApp.length >= 4 &&
                 selectedApp.slice(0, 3) + selectedApp.charAt(3).toUpperCase() + selectedApp.slice(4)
               }
               {selectedApp.length < 4 && 
                 selectedApp
               }
-              {' '}-{' '}
+              {' '}-{' '} */}
               {filtered.find((project) => project.projectID === projectID) &&
                 filtered.filter((project) => project.projectID === projectID)[0].projectName
               }
             </Text>
           </View>
           {permissions[`${projectID}_create`] &&
-            <View style={{ marginTop: getResponsiveHeight(24) }}>
+            <View style={{ marginTop: getResponsiveHeight(8) }}>
               <TouchableOpacity
                 onPress={() => {
                   setDocID('');
@@ -182,7 +182,7 @@ const DocPage = ({useProjectHelpers}) => {
       </Text>
       <View
         style={{
-          marginTop: getResponsiveHeight(40),
+          marginTop: getResponsiveHeight(32),
           alignItems: 'center',
           justifyContent: 'space-evenly',
           flexDirection: 'row',
@@ -192,16 +192,16 @@ const DocPage = ({useProjectHelpers}) => {
           style={{
             borderBottomWidth: docState === "forms" ? 1.75 : 0,
             borderColor: '#F1F1F1',
-            paddingHorizontal: getResponsiveWidth(5),
+            paddingHorizontal: getResponsiveWidth(8),
             paddingBottom: getResponsiveHeight(4),
           }}
           onPress={() => setDocState("forms")}
         >
           <Text
             style={{
-              fontFamily: docState === "forms" ? 'Poppins-Bold' : 'Poppins-Medium',
+              fontFamily: docState === "forms" ? 'Poppins-Bold' : 'Poppins-Regular',
               color: docState === "forms" ? '#F1F1F1' : '#CCCCCC',
-              fontSize: getResponsiveHeight(15),
+              fontSize: getResponsiveHeight(14),
             }}
           >
             Forms
@@ -211,23 +211,42 @@ const DocPage = ({useProjectHelpers}) => {
           style={{
             borderBottomWidth: docState === "surveys" ? 1.75 : 0,
             borderColor: '#F1F1F1',
-            paddingHorizontal: getResponsiveWidth(5),
+            paddingHorizontal: getResponsiveWidth(8),
             paddingBottom: getResponsiveHeight(4),
           }}
           onPress={() => setDocState("surveys")}
         >
           <Text
             style={{
-              fontFamily: docState === "forms" ? 'Poppins-Bold' : 'Poppins-Medium',
+              fontFamily: docState === "surveys" ? 'Poppins-Bold' : 'Poppins-Regular',
               color: docState === "surveys" ? '#F1F1F1' : '#CCCCCC',
-              fontSize: getResponsiveHeight(15),
+              fontSize: getResponsiveHeight(14),
             }}
           >
             Surveys
           </Text>
         </TouchableOpacity>
+        <TouchableOpacity
+          style={{
+            borderBottomWidth: docState === "responses" ? 1.75 : 0,
+            borderColor: '#F1F1F1',
+            paddingHorizontal: getResponsiveWidth(8),
+            paddingBottom: getResponsiveHeight(4),
+          }}
+          onPress={() => setDocState("responses")}
+        >
+          <Text
+            style={{
+              fontFamily: docState === "responses" ? 'Poppins-Bold' : 'Poppins-Regular',
+              color: docState === "responses" ? '#F1F1F1' : '#CCCCCC',
+              fontSize: getResponsiveHeight(14),
+            }}
+          >
+            Responses
+          </Text>
+        </TouchableOpacity>
       </View>
-      <View style={{ marginTop: getResponsiveHeight(20), paddingHorizontal: getResponsiveWidth(16) }}>
+      <View style={{ marginTop: getResponsiveHeight(28), paddingHorizontal: getResponsiveWidth(16) }}>
         <ScrollView style={{ height: getResponsiveHeight(420) }}>
           <Pressable>
             <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>

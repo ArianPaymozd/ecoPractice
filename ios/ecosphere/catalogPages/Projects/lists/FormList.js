@@ -124,33 +124,62 @@ const FormList = ({useProjectHelpers}) => {
         <View
           style={{
             marginLeft: getResponsiveWidth(16),
+            justifyContent: 'space-between',
           }}
         >
-          <Text
-            style={{
-              fontFamily: 'Poppins-SemiBold',
-              color: '#f1f1f1',
-              fontSize: getResponsiveHeight(15),
-            }}
-          >
-            {doc.formName}
-          </Text>
+          <View>
+            <View style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              width: getResponsiveWidth(221),
+            }}>
+              <Text
+                numberOfLines={2}
+                style={{
+                  fontFamily: 'Poppins-Medium',
+                  color: '#f1f1f1',
+                  fontSize: getResponsiveHeight(13.5),
+                  maxWidth: getResponsiveWidth(197),
+                }}
+              >
+                {doc.formName}
+              </Text>
+              
+              {
+                permissions[`${projectID}_edit`] && (
+                  <TouchableOpacity
+                    onPress={() => {
+                      setIsModalVisible(true);
+                      setModalProjectID(doc.formID);
+                      setShowMainNav(false);
+                    }}
+                    style={{ 
+                      ...styles.projectMoreBtn, 
+                      width: getResponsiveWidth(30), 
+                      justifyContent: 'center', 
+                      alignItems: 'flex-end'
+                    }}
+                  >
+                    <EcoMore />
+                  </TouchableOpacity>
+              )}
+            </View>
+            <Text
+              style={{
+                fontFamily: 'Poppins-Medium',
+                color: '#CCCCCC',
+                fontSize: getResponsiveHeight(11),
+                marginTop: getResponsiveHeight(8),
+              }}
+            >
+              Created by {doc.userName}
+            </Text>
+          </View>
           <Text
             style={{
               fontFamily: 'Poppins-Medium',
-              color: '#CCCCCC',
-              fontSize: getResponsiveHeight(12),
-              marginTop: getResponsiveHeight(8),
-            }}
-          >
-            Created by {doc.userName}
-          </Text>
-          <Text
-            style={{
-              fontFamily: 'Poppins-SemiBold',
               color: '#f1f1f1',
               fontSize: getResponsiveHeight(12),
-              marginTop: getResponsiveHeight(50),
             }}
           >
             Last Updated: {timeConverter(doc.lastModified / 1000).date}
