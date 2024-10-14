@@ -53,56 +53,58 @@ const VersionPreview = ({useModalHelpers}) => {
         flexDirection: 'row',
         alignItems: 'center',
         marginTop: getResponsiveHeight(76),
+        justifyContent: 'space-between',
       }}>
-        <TouchableOpacity onPress={() => {setShowPreviewVersion(false); setPreviewVersion(null)}}>
-          <EcoBackArrow />
-        </TouchableOpacity>
+        <View style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+        }}>
+          <TouchableOpacity onPress={() => {setShowPreviewVersion(false); setPreviewVersion(null)}}>
+            <EcoBackArrow />
+          </TouchableOpacity>
+          <Text
+            style={{
+              ...styles.headerText,
+              fontSize: getResponsiveHeight(18),
+              marginLeft: getResponsiveWidth(16),
+            }}
+          >
+            Version Preview
+          </Text>
+        </View>
+
+        <TouchableOpacity
+          onPress={() => handleLoadVersion()}
+        >
         <Text
           style={{
-            ...styles.headerText,
-            fontSize: getResponsiveHeight(20),
-            marginLeft: getResponsiveWidth(20),
+            fontSize: getResponsiveHeight(14),
+            color: '#93ddff',
+            fontFamily: 'Poppins-SemiBold',
           }}
         >
-          Version Preview
+          Load
         </Text>
+      </TouchableOpacity>
       </View>
 
       <Text style={{
         ...styles.description,
+        color: '#cccccc',
         fontSize: getResponsiveHeight(13),
-        marginLeft: getResponsiveWidth(28),
+        marginLeft: getResponsiveWidth(27),
         marginTop: getResponsiveHeight(8),
       }}>
         Last Updated:{' '}
         <Text style={{
           fontFamily: 'Poppins-Medium',
+          color: '#f1f1f1'
         }}>
           {timeConverter(previewVersion.createdOn).date}
           {" "}
           ({timeConverter(previewVersion.createdOn).time} PDT)
         </Text>
       </Text>
-      <TouchableOpacity
-        style={{
-          position: 'absolute',
-          right: getResponsiveWidth(16),
-          top: getResponsiveHeight(73),
-        }}
-        onPress={() => handleLoadVersion()}
-      >
-        <Text
-          style={{
-            fontFamily: 'Poppins-Medium',
-            fontSize: getResponsiveHeight(14),
-            marginLeft: getResponsiveWidth(28),
-            marginTop: getResponsiveHeight(8),
-            color: '#76B1CC',
-          }}
-        >
-          Load
-        </Text>
-      </TouchableOpacity>
 
       {
         previewVersion.image &&

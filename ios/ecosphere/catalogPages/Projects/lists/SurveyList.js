@@ -123,37 +123,61 @@ const SurveyList = ({useProjectHelpers}) => {
         <View
           style={{
             marginLeft: getResponsiveWidth(16),
+            justifyContent: 'space-between',
           }}
         >
-          <Text
-            style={{
-              fontFamily: 'Poppins-SemiBold',
-              color: '#f1f1f1',
-              fontSize: getResponsiveHeight(15),
-            }}
-          >
-            {doc.formName}
-          </Text>
-          <Text
-            style={{
+          <View>
+            <Text
+              numberOfLines={2}
+              style={{
+                fontFamily: 'Poppins-Medium',
+                color: '#f1f1f1',
+                fontSize: getResponsiveHeight(13.5),
+                maxWidth: getResponsiveWidth(217),
+              }}
+            >
+              {doc.formName}
+            </Text>
+            {/* <Text
+              style={{
+                fontFamily: 'Poppins-Medium',
+                color: '#CCCCCC',
+                fontSize: getResponsiveHeight(12),
+                marginTop: getResponsiveHeight(8),
+              }}
+            >
+              Version #: {survey.versionNumber}
+            </Text> */}
+            <Text
+              style={{
+                fontFamily: 'Poppins-Medium',
+                color: '#CCCCCC',
+                fontSize: getResponsiveHeight(11),
+                marginTop: getResponsiveHeight(8),
+              }}
+            >
+              Created by {doc.userName}
+            </Text>
+          </View>
+          <View>
+            <Text
+              style={{
+                fontFamily: 'Poppins-SemiBold',
+                color: '#f1f1f1',
+                fontSize: getResponsiveHeight(12),
+              }}
+            >
+              Due: {timeConverter(doc.lastModified / 1000).date}
+            </Text>
+            <Text style={{
               fontFamily: 'Poppins-Medium',
               color: '#CCCCCC',
-              fontSize: getResponsiveHeight(12),
-              marginTop: getResponsiveHeight(8),
-            }}
-          >
-            Version #: {survey.versionNumber}
-          </Text>
-          <Text
-            style={{
-              fontFamily: 'Poppins-SemiBold',
-              color: '#f1f1f1',
-              fontSize: getResponsiveHeight(12),
-              marginTop: getResponsiveHeight(50),
-            }}
-          >
-            Due: {timeConverter(doc.lastModified / 1000).date}
-          </Text>
+              fontSize: getResponsiveHeight(11),
+              marginTop: getResponsiveHeight(4),
+            }}>
+              Progress:
+            </Text>
+          </View>
         </View>
       </TouchableOpacity>
     );

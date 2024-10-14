@@ -555,7 +555,7 @@ const useProjectHelpers = () => {
     },
     header2: {
       color: '#F1F1F1',
-      fontSize: getResponsiveHeight(20),
+      fontSize: getResponsiveHeight(18),
       fontFamily: 'Poppins-SemiBold',
     },
     appName: {
