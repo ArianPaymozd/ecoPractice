@@ -4,6 +4,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { useGlobalState } from "../../Context";
 import { useUniversalState } from "../../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
+import Fuse from 'fuse.js';
 
 const useTemplateHelpers = (useCreateHelpers) => {
 
@@ -33,6 +34,7 @@ const useTemplateHelpers = (useCreateHelpers) => {
   
   
   // STATE VALUES
+  const [displayForms, setDisplayForms] = useState(forms.sort((a, b) => b.lastModified - a.lastModified))
   const [showTypeSelection, setShowTypeSelection] = useState(true)
   const [showDocUpload, setShowDocUpload] = useState(false)
   const [showTemplateList, setShowTemplateList] = useState(false)
@@ -57,6 +59,14 @@ const useTemplateHelpers = (useCreateHelpers) => {
   
   
   // CONSTANTS
+  const fuseTemplate = new Fuse(
+    forms.filter((project) => project.archived !== true),
+    {
+      keys: ["formName"],
+    }
+  );
+
+
   
   
   
@@ -73,18 +83,20 @@ const useTemplateHelpers = (useCreateHelpers) => {
     let favorites = []
     let org = []
     let global = []
-    for (const form of forms) {
+    for (const form of forms.filter((project) => project.archived !== true)) {
       if (selectedTemplate && form.formID === selectedTemplate.formID) {
         setSelectedTemplate(form)
       }
       if (form.favorite) {
         favorites.push(form)
       }
-      if (form.orgCode === orgCode) {
+      if (form.shared <= 1 || form.shared === 3) {
         org.push(form)
-      } else {
+      }
+      if (form.shared === 2 || form.shared === 3) {
         global.push(form)
       }
+
     }
     setFavoriteTemplates(favorites)
     setOrgTemplates(org)
@@ -102,6 +114,31 @@ const useTemplateHelpers = (useCreateHelpers) => {
   
   
   // HANDLERS
+    const handleDocSearch = (value) => {
+      setTemplateSearchValue(value)
+      const result = value.length > 0 ? fuseTemplate.search(value) : forms;
+      const filtered = result.filter(i => {
+        const item = value.length > 0 ? i.item : i;
+        if (templateListState === 'favorites') {
+          return item.favorite
+        } else if (templateListState === 'org') {
+          return item.shared <= 1 || item.shared === 3
+        } else if (templateListState === 'global') {
+          return item.shared === 2 || item.shared === 3
+        }
+      })
+      const res = filtered.map(i => value.length > 0 ? i.item : i)
+      if (templateListState === 'favorites') {
+        setFavoriteTemplates(res)
+      }
+      if (templateListState === 'org') {
+        setOrgTemplates(res)
+      }
+      if (templateListState === 'global') {
+        setGlobalTemplates(res)
+      }
+    }
+
     const handleSelectDocument = async() => {
       const doc = await DocumentPicker.getDocumentAsync()
       setNewDocInfo(doc)
@@ -180,12 +217,15 @@ const useTemplateHelpers = (useCreateHelpers) => {
         orgTemplates, setOrgTemplates,
         globalTemplates, setGlobalTemplates,
         selectedTemplate, setSelectedTemplate,
+        displayForms, setDisplayForms,
+        templateSearchValue, setTemplateSearchValue,
 
 
 
         handleSelectDocument,
         handleCreateDoc,
         handleSelectTemplate,
+        handleDocSearch,
 
 
         styles,

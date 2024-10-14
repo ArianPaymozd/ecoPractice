@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from "react-native"
 import EcoDaysRemaining from "../../assets/icons/EcoDaysRemaining.svg"
 import EcoLeave from "../../assets/icons/EcoLeave.svg"
 import { useUniversalState } from "../../../Context"
+import { useGlobalState } from "../../Context"
 
 const DaysRemaining = ({useConsumeHelpers}) => {
   const {
@@ -11,6 +12,10 @@ const DaysRemaining = ({useConsumeHelpers}) => {
     getResponsiveHeight,
     setAppState,
   } = useUniversalState()
+
+  const {
+    surveyInfo, setSurveyInfo,
+  } = useGlobalState()
 
   const {
     showDaysRemaining, setShowDaysRemaining,
@@ -56,7 +61,7 @@ const DaysRemaining = ({useConsumeHelpers}) => {
             color: '#EDEDED',
           }}
         >
-          You have <Text style={{fontFamily: 'Poppins-SemiBold',}}>3 days</Text> left to complete this form.       
+          You have <Text style={{fontFamily: 'Poppins-SemiBold',}}>{Math.floor((surveyInfo.dueOn - (Date.now() / 1000)) / 86400)} days</Text> left to complete this form.       
         </Text>
         <Text
           style={{

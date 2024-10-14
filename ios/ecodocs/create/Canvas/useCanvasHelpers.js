@@ -34,6 +34,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const {
     setShowDocs,
     setShowCanvas,
+    setShowTemplatePage
   } = useCreateHelpers
   
   
@@ -1103,6 +1104,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setElements([])
       setVersions([])
       setShowDocs(true)
+      setShowTemplatePage(true)
       setShowCanvas(false)
     }
 

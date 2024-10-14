@@ -51,7 +51,8 @@ const SurveyList = ({useProjectHelpers}) => {
     permissions,
     timeConverter,  
     setAppState,
-    setDocID
+    setDocID,
+    setDocUserState,
   } = useUniversalState();
 
   const {
@@ -102,7 +103,7 @@ const SurveyList = ({useProjectHelpers}) => {
     return (
       <TouchableOpacity
         key={idx}
-        onPress={() => {setDocID(doc.formID); setAppState(2)}}
+        onPress={() => {setDocID(doc.formID); setDocUserState("consumer"); setAppState(2)}}
         style={{
           width: getResponsiveWidth(358),
           height: getResponsiveHeight(150),

@@ -97,6 +97,10 @@ const useModalHelpers = (useCreateHelpers) => {
   const [newTagName, setNewTagName] = useState('')
   const [previewVersion, setPreviewVersion] = useState(null)
   const [showPreviewVersion, setShowPreviewVersion] = useState(false)
+  const [showLoadVersion, setShowLoadVersion] = useState(false) 
+  const [showDatePicker, setShowDatePicker] = useState(false)
+  const [assignDueDate, setAssignDueDate] = useState(null)
+  const [showOverwrite, setShowOverwrite] = useState(false)
   const hiddenTextInputRef = useRef(null);
 
   
@@ -202,6 +206,7 @@ const useModalHelpers = (useCreateHelpers) => {
       userName: role.name,
       versionID: modalDoc.currentVersion,
       elements: modalElements,
+      dueOn: assignDueDate,
     }
     await createSurvey(newSurvey)
     const newSurveys = await getSurveys(modalDoc.projectID)
@@ -218,6 +223,19 @@ const useModalHelpers = (useCreateHelpers) => {
     setForms(templates)
     setShowArchive(false)
     setShowModal(false)
+  }
+
+  const handleClearTags = async () => {
+    for (const tag of tagList) {
+      await deleteTag(modalDoc.formID, tag)
+    }
+    const newTags = await getProjectTags()
+    setTags(newTags)
+    const newTagList = newTags.find((i) => i.formID === modalDoc.formID)
+    setTagList(newTagList.tags)
+    setShowClearTagsPopup(false);
+    setPopupMsgState({ message: `Tags cleared!`, success: true });
+    setClearPopupState(true);
   }
 
   const handleRemoveTag = async (tag) => {
@@ -322,6 +340,11 @@ const useModalHelpers = (useCreateHelpers) => {
     setElements(elements)
     setDocInfo(template)
     setShowModal(false)
+  }
+
+  const handleSetSurveyDate = (date) => {
+    let timestamp = (new Date(date).getTime() / 1000) + 43199
+    setAssignDueDate(timestamp)
   }
 
 
@@ -447,6 +470,10 @@ const useModalHelpers = (useCreateHelpers) => {
         customMargins, setCustomMargins,
         previewVersion, setPreviewVersion,
         showPreviewVersion, setShowPreviewVersion,
+        showLoadVersion, setShowLoadVersion,
+        showDatePicker, setShowDatePicker,
+        assignDueDate, setAssignDueDate,
+        showOverwrite, setShowOverwrite,
         
 
         sharedWith,
@@ -470,6 +497,8 @@ const useModalHelpers = (useCreateHelpers) => {
         handleShare,
         handleRename,
         handleLoadVersion,
+        handleSetSurveyDate,
+        handleClearTags,
 
 
 

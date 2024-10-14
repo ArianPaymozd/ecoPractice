@@ -51,7 +51,9 @@ const FormList = ({useProjectHelpers}) => {
     permissions,
     timeConverter,  
     setAppState,
-    setDocID
+    setDocID,
+    docUserState,
+    setDocUserState,
   } = useUniversalState();
 
   const {
@@ -101,7 +103,7 @@ const FormList = ({useProjectHelpers}) => {
     return (
       <TouchableOpacity
         key={idx}
-        onPress={() => {setDocID(doc.formID); setAppState(2)}}
+        onPress={() => {setDocID(doc.formID); setDocUserState("creator"); setAppState(2)}}
         style={{
           width: getResponsiveWidth(358),
           height: getResponsiveHeight(150),
@@ -183,6 +185,19 @@ const FormList = ({useProjectHelpers}) => {
             Last Updated: {timeConverter(doc.lastModified / 1000).date}
           </Text>
         </View>
+          {
+            permissions[`${projectID}_edit`] && (
+              <TouchableOpacity
+                onPress={() => {
+                  setIsModalVisible(true);
+                  setModalProjectID(doc.formID);
+                  setShowMainNav(false);
+                }}
+                style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center' }}
+              >
+                <EcoMore />
+              </TouchableOpacity>
+          )}
       </TouchableOpacity>
     );
   })

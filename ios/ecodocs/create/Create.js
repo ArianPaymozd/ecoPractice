@@ -6,7 +6,6 @@ import Templates from "./Templates/Templates"
 import { useGlobalState } from "../Context"
 import InitialLoading from "./InitialLoading/InitalLoading"
 import Leaving from "../global/Leaving"
-import Docs from "./Docs/Docs"
 
 const Create = () => {
   const {
@@ -35,12 +34,6 @@ const Create = () => {
       }
       {
         showModal && <Modal useCreateHelpers={helpers} />
-      }
-      {
-        showDocs && <Docs useCreateHelpers={helpers} />
-      }
-      {
-        showLeaving && <Leaving />
       }
     </>
   )

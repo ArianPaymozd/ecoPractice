@@ -12,6 +12,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
     deviceWidth,
     getResponsiveWidth,
     getResponsiveHeight,
+    timeConverter,
   } = useUniversalState()
 
   const {
@@ -19,6 +20,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
     surveyInfo, setSurveyInfo,
     surveyElements, setSurveyElements,
     elements,
+    setShowLeaving,
 
 
 
@@ -52,7 +54,9 @@ const ConsumeForm = ({useConsumeHelpers}) => {
           paddingHorizontal: getResponsiveWidth(16),
         }}
       >
-        <TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => setShowLeaving(true)}
+        >
           <EcoLeave
             width={getResponsiveWidth(22)}
             height={getResponsiveHeight(22)}
@@ -91,7 +95,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
           marginTop: getResponsiveHeight(8),
         }}
       >
-        Due: 07/12/23 (3 days remaining) 
+        Due: {timeConverter(surveyInfo.dueOn).date} ({Math.floor((surveyInfo.dueOn - (Date.now() / 1000)) / 86400)} days remaining) 
       </Text>
       <ScrollView
         style={{

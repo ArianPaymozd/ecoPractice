@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import * as DocumentPicker from 'expo-document-picker';
-import { useGlobalState } from "../../Context";
-import { useUniversalState } from "../../../Context";
-import useFetchHelpers from "../../useFetchHelpers";
+import { useGlobalState } from "../../../../Context";
+import { useUniversalState } from "../../../../../Context";
+import useFetchHelpers from "../../../../useFetchHelpers";
 import Fuse from 'fuse.js';
 
 const useDocHelpers = (useCreateHelpers) => {
@@ -39,9 +39,11 @@ const useDocHelpers = (useCreateHelpers) => {
   // STATE VALUES
   const [displayForms, setDisplayForms] = useState(forms.sort((a, b) => b.lastModified - a.lastModified))
   const [showFilterTags, setShowFilterTags] = useState(false)
+  const [showCreateDoc, setShowCreateDoc] = useState(false)
   const [filterTags, setFilterTags] = useState([])
   const [filterTagName, setFilterTagName] = useState('')
   const [docSearchValue, setDocSearchValue] = useState('')
+  const [sortState, setSortState] = useState('lastModified')
 
   
   
@@ -57,6 +59,11 @@ const useDocHelpers = (useCreateHelpers) => {
       keys: ["formName"],
     }
   );
+
+  const sorts = {
+    lastModified: (a, b) => b.lastModified - a.lastModified,
+    oldest: (a, b) => a.lastModified - b.lastModified,
+  }
 
   
   
@@ -134,6 +141,12 @@ const useDocHelpers = (useCreateHelpers) => {
         filterTagName, setFilterTagName,
         showFilterTags, setShowFilterTags,
         docSearchValue, setDocSearchValue,
+        sortState, setSortState,
+        showCreateDoc, setShowCreateDoc,
+
+
+
+        sorts,
 
 
 

@@ -1,16 +1,18 @@
 import { Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native"
-import EcoLeave from '../../assets/icons/EcoLeave.svg'
-import EcoSearch from '../../assets/icons/EcoSearch.svg'
-import EcoArrowV2 from '../../assets/icons/EcoArrowV2.svg'
-import EcoFilter from '../../assets/icons/EcoFilter.svg'
-import EcoMore from '../../assets/icons/EcoMore.svg'
+import EcoLeave from '../../../../assets/icons/EcoLeave.svg'
+import EcoSearch from '../../../../assets/icons/EcoSearch.svg'
+import EcoArrowV2 from '../../../../assets/icons/EcoArrowV2.svg'
+import EcoFilter from '../../../../assets/icons/EcoFilter.svg'
+import EcoMore from '../../../../assets/icons/EcoMore.svg'
+import EcoPlus from '../../../../assets/icons/EcoPlus.svg'
 import useDocHelpers from "./useDocsHelpers"
-import { useUniversalState } from "../../../Context"
 import FilterTags from "./popups/FilterTags"
-import { useGlobalState } from "../../Context"
 import { Image } from "react-native"
+import { useUniversalState } from "../../../../../Context"
+import { useGlobalState } from "../../../../Context"
+import CreateDoc from "./pages/CreateDoc"
 
-const Docs = ({useCreateHelpers}) => {
+const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
   const {
     deviceHeight,
     deviceWidth,
@@ -32,6 +34,12 @@ const Docs = ({useCreateHelpers}) => {
     filterTags,
     showFilterTags, setShowFilterTags,
     docSearchValue, setDocSearchValue,
+    sortState, setSortState,
+    showCreateDoc, setShowCreateDoc,
+
+
+
+    sorts,
 
 
 
@@ -104,29 +112,37 @@ const Docs = ({useCreateHelpers}) => {
         style={{
           marginTop: getResponsiveHeight(32),
           alignItems: 'center',
+          justifyContent: 'space-between',
           flexDirection: 'row',
           paddingHorizontal: getResponsiveWidth(16),
         }}
       >
-        <Text
-          style={{
-            fontFamily: 'Poppins-SemiBold',
-            color: '#CCCCCC',
-            fontSize: getResponsiveHeight(14),
-          }}
-        >
-          Last Modified
-        </Text>
-        <EcoArrowV2 
-          style={{
-            marginLeft: getResponsiveWidth(8),
-          }}
-        />
         <TouchableOpacity
           style={{
             flexDirection: 'row',
             alignItems: 'center',
-            marginLeft: getResponsiveWidth(187),
+          }}
+          onPress={() => setSortState(sortState === "lastModified" ? "oldest" : "lastModified")}
+        >
+          <Text
+            style={{
+              fontFamily: 'Poppins-SemiBold',
+              color: '#CCCCCC',
+              fontSize: getResponsiveHeight(14),
+            }}
+          >
+            {sortState === "lastModified" ? "Last Modified" : "Oldest"}
+          </Text>
+          <EcoArrowV2 
+            style={{
+              marginLeft: getResponsiveWidth(8),
+            }}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
           }}
           onPress={() => setShowFilterTags(true)}
         >
@@ -163,7 +179,7 @@ const Docs = ({useCreateHelpers}) => {
                 || i.shared < 0)
                 && i.archived !== true
                 && i.projectID === projectID
-              ).map((form, index) => {
+              ).sort(sorts[sortState]).map((form, index) => {
               return (
                 <View
                   key={index}
@@ -273,9 +289,33 @@ const Docs = ({useCreateHelpers}) => {
         </Pressable>
 
       </ScrollView>
+      <TouchableOpacity
+        style={{
+          position: 'absolute',
+          top: getResponsiveHeight(710),
+          right: getResponsiveWidth(16),
+          width: getResponsiveHeight(58),
+          height: getResponsiveHeight(58),
+          backgroundColor: '#515151',
+          justifyContent: 'center',
+          alignItems: 'center',
+          borderRadius: 50,
+        }}
+        onPress={() => setShowCreateDoc(true)}
+      >
+        <EcoPlus
+          width={getResponsiveWidth(21)}
+          height={getResponsiveHeight(21)}
+        /> 
+      </TouchableOpacity>
       {
         showFilterTags && (
           <FilterTags useDocsHelpers={helpers} />
+        )
+      }
+      {
+        showCreateDoc && (
+          <CreateDoc useTemplateHelpers={useTemplateHelpers} useDocsHelpers={helpers} />
         )
       }
     </View>
