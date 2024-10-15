@@ -21,6 +21,7 @@ import TextInputComponent from "./elements/TextInput"
 import TableComponent from "./elements/Table"
 import TableTools from "./tools/TableTools"
 import ViewShot from "react-native-view-shot"
+import HorizontalLine from "./elements/HorizontalLine"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -265,6 +266,15 @@ const Canvas = ({useCreateHelpers}) => {
                       />
                     )
                   }
+                  if (element.elementType === "horizontalLine") {
+                    return (
+                      <HorizontalLine
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
                 })
               }
             </Animated.View>
@@ -287,7 +297,7 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => handleAddElement("text")
+            onPress={() => handleAddElement("horizontalLine")
             // onPress={() => setShowComponentsSlideup(true)
             }
           >
