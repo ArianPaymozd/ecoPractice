@@ -15,6 +15,7 @@ const GlobalTemplateList = ({useTemplateHelpers}) => {
 
   const {
     handleFavoriteTemplate,
+    mostUsedTags
   } = useGlobalState()
 
   const {
@@ -23,6 +24,10 @@ const GlobalTemplateList = ({useTemplateHelpers}) => {
     orgTemplates, setOrgTemplates,
     globalTemplates, setGlobalTemplates,
     selectedTemplate, setSelectedTemplate,
+
+
+
+    handleSelectCatagory,
 
 
 
@@ -67,66 +72,99 @@ const GlobalTemplateList = ({useTemplateHelpers}) => {
           />
         </TouchableOpacity>
       </View> */}
-      {globalTemplates.map((doc, index) => {
+      {Object.keys(globalTemplates).map((tag, index) => {
         return (
-          <TouchableOpacity
-            key={index}
-            style={{
-              height: getResponsiveHeight(247),
-              width: getResponsiveWidth(171),
-              marginBottom: getResponsiveHeight(32),
-            }}
-            onPress={() => {
-              setSelectedTemplate(doc)
-              setShowConfirmTemplate(true)
-            }}
-          >
-            {
-              doc.image &&
-              <Image
-                source={{ uri: doc.image }}
-                style={{
-                  height: getResponsiveHeight(221),
-                  width: getResponsiveWidth(171),
-                }}
-              />
-            }
-            {
-              !doc.image &&
-              <View
-                style={{
-                  height: getResponsiveHeight(221),
-                  width: getResponsiveWidth(171),
-                  backgroundColor: '#F1F1F1',
-                }}
-              />
-            }
-            <Text
-              style={{
-                color: '#EDEDED',
-                fontSize: getResponsiveWidth(12),
-                marginTop: getResponsiveHeight(8),
-                fontFamily: 'Poppins-Medium',
-              }}
-            >
-              {doc.formName}
-            </Text>
+          <>
             <TouchableOpacity
+              onPress={() => handleSelectCatagory(tag)}
               style={{
-                position: "absolute",
-                top: getResponsiveHeight(10),
-                left: getResponsiveWidth(10),
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                width: "100%",
+                marginBottom: getResponsiveHeight(8),
               }}
-              onPress={() => handleFavoriteTemplate(doc.formID, doc.favorite)}
             >
-              {doc.favorite &&
-                <EcoStarFilled height={getResponsiveHeight(23)} width={getResponsiveWidth(24)} />
-              }
-              {!doc.favorite && 
-                <EcoStarEmpty height={getResponsiveHeight(23)} width={getResponsiveWidth(24)} />
-              }
+              <Text
+                style={{
+                  color: '#F1F1F1',
+                  fontSize: getResponsiveWidth(14),
+                  fontFamily: 'Poppins-Medium',
+                }}
+              >
+                {tag}
+              </Text>
+              <EcoBackArrow 
+                style={{
+                  transform: [{ rotate: '180deg' }],
+                }}
+              />
             </TouchableOpacity>
-          </TouchableOpacity>
+            {globalTemplates[tag]
+            .slice(0, globalTemplates[tag].length > 2 ? 2 : globalTemplates[tag].length)
+            .map((doc, index) => {
+              return (
+                <TouchableOpacity
+                  key={index}
+                  style={{
+                    height: getResponsiveHeight(247),
+                    width: getResponsiveWidth(171),
+                    marginBottom: getResponsiveHeight(32),
+                  }}
+                  onPress={() => {
+                    setSelectedTemplate(doc)
+                    setShowConfirmTemplate(true)
+                  }}
+                >
+                  {
+                    doc.image &&
+                    <Image
+                      source={{ uri: doc.image }}
+                      style={{
+                        height: getResponsiveHeight(221),
+                        width: getResponsiveWidth(171),
+                      }}
+                    />
+                  }
+                  {
+                    !doc.image &&
+                    <View
+                      style={{
+                        height: getResponsiveHeight(221),
+                        width: getResponsiveWidth(171),
+                        backgroundColor: '#F1F1F1',
+                      }}
+                    />
+                  }
+                  <Text
+                    style={{
+                      color: '#EDEDED',
+                      fontSize: getResponsiveWidth(12),
+                      marginTop: getResponsiveHeight(8),
+                      fontFamily: 'Poppins-Medium',
+                    }}
+                  >
+                    {doc.formName}
+                  </Text>
+                  <TouchableOpacity
+                    style={{
+                      position: "absolute",
+                      top: getResponsiveHeight(10),
+                      left: getResponsiveWidth(10),
+                    }}
+                    onPress={() => handleFavoriteTemplate(doc.formID, doc.favorite)}
+                  >
+                    {doc.favorite &&
+                      <EcoStarFilled height={getResponsiveHeight(23)} width={getResponsiveWidth(24)} />
+                    }
+                    {!doc.favorite && 
+                      <EcoStarEmpty height={getResponsiveHeight(23)} width={getResponsiveWidth(24)} />
+                    }
+                  </TouchableOpacity>
+                </TouchableOpacity>
+              )
+            })}
+          </>
         )
       })}
     </View>

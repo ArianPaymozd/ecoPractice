@@ -486,6 +486,18 @@ const useFetchHelpers = () => {
     return formsJson
   }
 
+  const getMostUsedTags = async() => {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/tags/get-most-used`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      }
+    });
+    const tagsJson = await data.json()
+    return tagsJson
+  }
+
   const deleteTag = async(formID, tag) => {
     await fetch(`${Config.ECODOCS_SERVER}/api/tags/delete`, {
       method: 'POST',
@@ -531,6 +543,7 @@ const useFetchHelpers = () => {
     createTag,
     getTags,
     getProjectTags,
+    getMostUsedTags,
     getFormsByTag,
     deleteTag
   }
