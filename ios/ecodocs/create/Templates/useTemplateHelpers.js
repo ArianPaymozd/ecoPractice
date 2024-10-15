@@ -16,7 +16,9 @@ const useTemplateHelpers = (useCreateHelpers) => {
     setClearPopupState,
   } = useUniversalState()
   const {
-    docInfo, setDocInfo
+    docInfo, setDocInfo,
+    mostUsedTags, setMostUsedTags,
+    tags,
   } = useGlobalState()
 
   const {
@@ -48,6 +50,8 @@ const useTemplateHelpers = (useCreateHelpers) => {
   const [selectedTemplate, setSelectedTemplate] = useState(null)
   const [searchingTemplates, setSearchingTemplates] = useState(false)
   const [templateSearchValue, setTemplateSearchValue] = useState('')
+  const [showCatagoryPage, setShowCatagoryPage] = useState(false)
+  const [selectedCatagory, setSelectedCatagory] = useState(null)
   const [newDocName, setNewDocName] = useState('')
   const [newDocInfo, setNewDocInfo] = useState(null)
 
@@ -82,7 +86,13 @@ const useTemplateHelpers = (useCreateHelpers) => {
   useEffect(() => {
     let favorites = []
     let org = []
-    let global = []
+    console.log(mostUsedTags)
+    let global = {
+      [mostUsedTags[0].tag]: [],
+      [mostUsedTags[1].tag]: [],
+      [mostUsedTags[2].tag]: [],
+      "other": []
+    }
     for (const form of forms.filter((project) => project.archived !== true)) {
       if (selectedTemplate && form.formID === selectedTemplate.formID) {
         setSelectedTemplate(form)
@@ -94,7 +104,23 @@ const useTemplateHelpers = (useCreateHelpers) => {
         org.push(form)
       }
       if (form.shared === 2 || form.shared === 3) {
-        global.push(form)
+        const formTags = tags.find(i => i.formID === form.formID).tags
+        let addedToOther = false
+        for (const tag of formTags) {
+          if (tag === mostUsedTags[0].tag) {
+            global[mostUsedTags[0].tag].push(form)
+          }
+          if (tag === mostUsedTags[1].tag) {
+            global[mostUsedTags[1].tag].push(form)
+          }
+          if (tag === mostUsedTags[2].tag) {
+            global[mostUsedTags[2].tag].push(form)
+            addedToOther = true
+          }
+          if (tag !== mostUsedTags[0].tag && tag !== mostUsedTags[1].tag && tag !== mostUsedTags[2].tag && !addedToOther) {
+            global["other"].push(form)
+          }
+        }
       }
 
     }
@@ -135,7 +161,32 @@ const useTemplateHelpers = (useCreateHelpers) => {
         setOrgTemplates(res)
       }
       if (templateListState === 'global') {
-        setGlobalTemplates(res)
+        const newGlobal = {
+          [mostUsedTags[0].tag]: [],
+          [mostUsedTags[1].tag]: [],
+          [mostUsedTags[2].tag]: [],
+          "other": []
+        }
+        for (const form of res) {
+          const formTags = tags.find(i => i.formID === form.formID).tags
+          let addedToOther = false
+          for (const tag of formTags) {
+            if (tag === mostUsedTags[0].tag) {
+              newGlobal[mostUsedTags[0].tag].push(form)
+            }
+            if (tag === mostUsedTags[1].tag) {
+              newGlobal[mostUsedTags[1].tag].push(form)
+            }
+            if (tag === mostUsedTags[2].tag) {
+              newGlobal[mostUsedTags[2].tag].push(form)
+              addedToOther = true
+            }
+            if (tag !== mostUsedTags[0].tag && tag !== mostUsedTags[1].tag && tag !== mostUsedTags[2].tag && !addedToOther) {
+              newGlobal["other"].push(form)
+            }
+          }
+        }
+        setGlobalTemplates(newGlobal)
       }
     }
 
@@ -157,6 +208,11 @@ const useTemplateHelpers = (useCreateHelpers) => {
       setDocInfo(template)
       setShowCanvas(true)
       setShowTemplatePage(false)
+    }
+
+    const handleSelectCatagory = (catagory) => {
+      setSelectedCatagory(catagory)
+      setShowCatagoryPage(true)
     }
 
 
@@ -219,6 +275,9 @@ const useTemplateHelpers = (useCreateHelpers) => {
         selectedTemplate, setSelectedTemplate,
         displayForms, setDisplayForms,
         templateSearchValue, setTemplateSearchValue,
+        searchingTemplates, setSearchingTemplates,
+        showCatagoryPage, setShowCatagoryPage,
+        selectedCatagory, setSelectedCatagory,
 
 
 
@@ -226,6 +285,7 @@ const useTemplateHelpers = (useCreateHelpers) => {
         handleCreateDoc,
         handleSelectTemplate,
         handleDocSearch,
+        handleSelectCatagory,
 
 
         styles,

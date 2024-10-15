@@ -13,6 +13,7 @@ import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import Animateditem from "./Animateditem";
 import DragableItem from "./DragableItem";
 import Seperator from "./Seperator";
+import StaticItem from "./StaticItem";
 
 const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 	const {
@@ -31,6 +32,7 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 		display, setDisplay,	
 		blocks, setBlocks,
 		displaySeperators, setDisplaySeperators,
+		isStatic, setIsStatic,
 
 
 		drag,
@@ -132,24 +134,39 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 				height: getResponsiveHeight(666),
 				paddingHorizontal: getResponsiveWidth(16),
 			}}>
-				<GestureDetector gesture={drag}>
-					<Pressable>
-					{
-						 display && display.flatMap((element, idx) => {
-							
-							return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
-							
-						})
-					}
-					{
-						 displaySeperators && displaySeperators.flatMap((element, idx) => {
-							
-							return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
-							
-						})
-					}
-					</Pressable>
-				</GestureDetector>
+				{
+					!isStatic && 
+					<GestureDetector gesture={drag}>
+						<Pressable>
+						{
+							display && display.flatMap((element, idx) => {
+								
+								return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+								
+							})
+						}
+						{
+							displaySeperators && displaySeperators.flatMap((element, idx) => {
+								
+								return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+								
+							})
+						}
+						</Pressable>
+					</GestureDetector>
+				}
+				{
+					isStatic && 
+						<Pressable>
+						{
+							display && display.flatMap((element, idx) => {
+								
+								return [<StaticItem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+								
+							})
+						}
+						</Pressable>
+				}
 			</ScrollView>
 
 			<View style={{

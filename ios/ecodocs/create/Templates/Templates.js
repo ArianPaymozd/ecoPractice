@@ -6,6 +6,7 @@ import TemplateList from "./pages/TemplateList"
 import BlankTemplate from "./popups/BlankTemplate"
 import ConfirmTemplate from "./pages/ConfirmTemplate"
 import Docs from "./pages/Docs/Docs"
+import CatagoryPage from "./pages/CatagoryPage"
 
 const Templates = ({useCreateHelpers}) => {
 
@@ -16,6 +17,7 @@ const Templates = ({useCreateHelpers}) => {
     showTemplateList, setShowTemplateList,
     showBlankTemplate, setShowBlankTemplate,
     showConfirmTemplate, setShowConfirmTemplate,
+    showCatagoryPage, setShowCatagoryPage,
   } = helpers
 
   const {
@@ -41,6 +43,9 @@ const Templates = ({useCreateHelpers}) => {
       }
       {
         showConfirmTemplate && <ConfirmTemplate useTemplateHelpers={helpers} />
+      }
+      {
+        showCatagoryPage && <CatagoryPage useTemplateHelpers={helpers} />
       }
     </>
   )

@@ -136,7 +136,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       column_4_width: 60,
       row_5_height: 40,
       row_6_height: 40,
-    }
+    },
+
   }
   
   
