@@ -17,6 +17,7 @@ import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import StationList from '../lists/StationList';
 import FormList from '../lists/FormList';
 import SurveyList from '../lists/SurveyList';
+import ResponseList from '../lists/ResponseList';
 
 const DocPage = ({useProjectHelpers}) => {
   const {
@@ -255,6 +256,9 @@ const DocPage = ({useProjectHelpers}) => {
               }
               {
                 docState === "surveys" && <SurveyList useProjectHelpers={useProjectHelpers}/>
+              }
+              {
+                docState === "responses" && <ResponseList useProjectHelpers={useProjectHelpers}/>
               }
             </View>
           </Pressable>

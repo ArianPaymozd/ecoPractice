@@ -89,7 +89,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
           <TextInput 
             style={{
               width: getResponsiveWidth(315),
-              height: getResponsiveHeight(40),
+              height: getResponsiveHeight(34),
               paddingLeft: getResponsiveWidth(40),
               color: '#F1F1F1',
             }}
@@ -101,8 +101,8 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
           <EcoSearch 
             style={{
               position: 'absolute',
-              left: getResponsiveWidth(15),
-              top: getResponsiveHeight(11),
+              left: getResponsiveWidth(11),
+              top: getResponsiveHeight(8),
             }}
           />
         </View>
@@ -126,7 +126,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
         >
           <Text
             style={{
-              fontFamily: 'Poppins-SemiBold',
+              fontFamily: 'Poppins-Medium',
               color: '#CCCCCC',
               fontSize: getResponsiveHeight(14),
             }}
@@ -136,6 +136,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
           <EcoArrowV2 
             style={{
               marginLeft: getResponsiveWidth(8),
+              transform: sortState === 'lastModified' ? [{ rotate: '180deg' }] : [{ rotate: '0deg' }]
             }}
           />
         </TouchableOpacity>
@@ -146,11 +147,13 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
           }}
           onPress={() => setShowFilterTags(true)}
         >
-          <EcoFilter />
+          <EcoFilter 
+            stroke='#93DDFF'
+          />
           <Text
             style={{
-              fontFamily: 'Poppins-SemiBold',
-              color: '#76B1CC',
+              fontFamily: 'Poppins-Medium',
+              color: '#93DDFF',
               fontSize: getResponsiveHeight(14),
               marginLeft: getResponsiveWidth(8),
             }}
@@ -214,13 +217,14 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
                       marginTop: getResponsiveHeight(12),
                       flexDirection: 'row',
                       alignItems: 'center',
+                      justifyContent: 'space-between',
                     }}
                   >
                     <Text
                       style={{
                         fontFamily: 'Poppins-SemiBold',
                         color: '#F1F1F1',
-                        fontSize: getResponsiveHeight(12),
+                        fontSize: getResponsiveHeight(12.5),
                       }}
                     >
                       {form.formName}
@@ -229,12 +233,12 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
                       style={{
                         position: 'absolute',
                         top: 0,
-                        right: 0,
+                        right: 0,       
                       }}
                       onPress={() => handleShowModal(form.formID)}
                     >
                       <EcoMore 
-                        width={getResponsiveWidth(4)}
+                        width={getResponsiveWidth(16)}
                         height={getResponsiveHeight(13)}
                       />
                     </TouchableOpacity>
@@ -271,7 +275,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
                                 style={{
                                   fontFamily: 'Poppins-SemiBold',
                                   color: '#F1F1F1',
-                                  fontSize: getResponsiveHeight(9),
+                                  fontSize: getResponsiveHeight(10),
                                 }}
                               >
                                 {item}

@@ -155,7 +155,8 @@ const FormList = ({useProjectHelpers}) => {
                     }}
                     style={{ 
                       ...styles.projectMoreBtn, 
-                      width: getResponsiveWidth(30), 
+                      width: getResponsiveWidth(40), 
+                      height: getResponsiveHeight(20),
                       justifyContent: 'center', 
                       alignItems: 'flex-end'
                     }}
@@ -165,11 +166,13 @@ const FormList = ({useProjectHelpers}) => {
               )}
             </View>
             <Text
+              numberOfLines={1}
               style={{
                 fontFamily: 'Poppins-Medium',
                 color: '#CCCCCC',
                 fontSize: getResponsiveHeight(11),
                 marginTop: getResponsiveHeight(8),
+                maxWidth: getResponsiveWidth(217),
               }}
             >
               Created by {doc.userName}
@@ -185,7 +188,7 @@ const FormList = ({useProjectHelpers}) => {
             Last Updated: {timeConverter(doc.lastModified / 1000).date}
           </Text>
         </View>
-          {
+          {/* {
             permissions[`${projectID}_edit`] && (
               <TouchableOpacity
                 onPress={() => {
@@ -197,7 +200,7 @@ const FormList = ({useProjectHelpers}) => {
               >
                 <EcoMore />
               </TouchableOpacity>
-          )}
+          )} */}
       </TouchableOpacity>
     );
   })
