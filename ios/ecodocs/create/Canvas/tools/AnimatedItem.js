@@ -5,7 +5,7 @@ import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
 
-const TextComponent = ({element, index, useCanvasHelpers, children}) => {
+const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
 
   const { 
     invalid,
@@ -39,7 +39,7 @@ const TextComponent = ({element, index, useCanvasHelpers, children}) => {
             }, dragStyles]}
           >
             <DimentionAdjusters useCanvasHelpers={useCanvasHelpers} />
-            {...children}
+            {children}
           </Animated.View> : 
           <TouchableOpacity
             onPress={() => {handleSelectElement(element)}}
@@ -48,17 +48,15 @@ const TextComponent = ({element, index, useCanvasHelpers, children}) => {
               height: element.height,
               width: element.width,
               position: "absolute",
-              borderColor: "black",
-              borderWidth: 1,
               top: element.y,
               left: element.x,
             }}
           >
-            {...children}
+            {children}
           </TouchableOpacity>
       }
     </>
   )
 }
 
-export default TextComponent
+export default AnimatedItem

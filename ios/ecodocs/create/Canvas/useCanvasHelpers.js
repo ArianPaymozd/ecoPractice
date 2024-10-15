@@ -137,7 +137,15 @@ const useCanvasHelpers = (useCreateHelpers) => {
       row_5_height: 40,
       row_6_height: 40,
     },
-
+    horizontalLine: {
+      elementType: "horizontalLine",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 24,
+      width: 200,
+      rotation: 0,
+    },
   }
   
   
