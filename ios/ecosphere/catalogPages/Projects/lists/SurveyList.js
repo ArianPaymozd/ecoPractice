@@ -150,11 +150,13 @@ const SurveyList = ({useProjectHelpers}) => {
               Version #: {survey.versionNumber}
             </Text> */}
             <Text
+              numberOfLines={1}
               style={{
                 fontFamily: 'Poppins-Medium',
                 color: '#CCCCCC',
                 fontSize: getResponsiveHeight(11),
                 marginTop: getResponsiveHeight(8),
+                maxWidth: getResponsiveWidth(217),
               }}
             >
               Created by {doc.userName}

@@ -1,5 +1,5 @@
 import React from "react"
-import EcoArrow from "../../../../../assets/icons/EcoArrow.svg"
+import EcoCheck from "../../../../../assets/icons/EcoCheck.svg"
 import EcoPlusGray from "../../../../../assets/icons/EcoPlusGray.svg"
 import EcoDeleteTick from "../../../../../assets/icons/EcoDeleteTick.svg"
 import { Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native"
@@ -14,7 +14,7 @@ const FilterTags = ({useDocsHelpers}) => {
   } = useUniversalState()
 
   const {
-    filterTags,
+    filterTags, setFilterTags,
     filterTagName, setFilterTagName,
     showFilterTags, setShowFilterTags,
 
@@ -24,30 +24,56 @@ const FilterTags = ({useDocsHelpers}) => {
   } = useDocsHelpers
 
   return (
-    <SlideUp toggler={() => setShowFilterTags(false)} padding={true}>
+    <SlideUp toggler={() => 
+      setShowFilterTags(false)} 
+      padding={true} 
+      avoid={true} 
+      offset={-50}
+    >
       <View
         style={{
           width: "100%",
           marginTop: getResponsiveHeight(25),
           flexDirection: 'row',
           alignItems: 'center',
+          justifyContent: 'space-between',
         }}
       >
-        <Text
+        <View style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+        }}>
+          <TouchableOpacity 
+          onPress={() => setShowFilterTags(false)}
           style={{
-            color: '#F1F1F1',
-            fontSize: getResponsiveHeight(17),
-            fontFamily: 'Poppins-SemiBold',
-          }}
+            marginRight: getResponsiveWidth(16),
+          }}>
+            <EcoCheck 
+              stroke='#76B1CC'
+            />
+          </TouchableOpacity>
+          <Text
+            style={{
+              color: '#F1F1F1',
+              fontSize: getResponsiveHeight(16),
+              fontFamily: 'Poppins-SemiBold',
+            }}
+          >
+            Filter Tags
+          </Text>
+        </View>
+        <TouchableOpacity
+          onPress={() => setFilterTags([])}
         >
-          Filter Tags
-        </Text>
-        <EcoArrow
-          style={{
-            marginLeft: getResponsiveWidth(248),
-            transform: [{rotate: '-90deg'}],
-          }}
-        />
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(15),
+              fontFamily: 'Poppins-SemiBold',
+              color: '#76B1CC',
+            }}>
+            Clear
+          </Text>
+        </TouchableOpacity>
       </View>
       <View 
         style={{
@@ -143,8 +169,12 @@ const FilterTags = ({useDocsHelpers}) => {
           }
         </Pressable>
 
+        {filterTags.length === 0 ? 
+          <View style={{marginBottom: getResponsiveHeight(56)}}></View>
+        : <View style={{marginBottom: getResponsiveHeight(76)}}></View>}
+
       </ScrollView>
-      <TouchableOpacity
+      {/* <TouchableOpacity
         style={{
           marginTop: getResponsiveHeight(20),
           marginBottom: getResponsiveHeight(36),
@@ -165,7 +195,7 @@ const FilterTags = ({useDocsHelpers}) => {
         >
           Add tags
         </Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
     </SlideUp>
   )
 }

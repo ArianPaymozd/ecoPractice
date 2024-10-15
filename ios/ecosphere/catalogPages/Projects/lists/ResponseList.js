@@ -3,34 +3,100 @@ import { useGlobalState } from '../../../Context';
 import { useUniversalState } from '../../../../Context';
 
 const ResponseList = ({useProjectHelpers}) => {
-    const {
-      setIsModalVisible,
-      setModalProjectID,
-      setShowMainNav,
-      projectDocs
-    } = useGlobalState();
-    const {
-      projectID,
-      getResponsiveWidth,
-      getResponsiveHeight,
-      permissions,
-      timeConverter,  
-      setAppState,
-      setDocID
-    } = useUniversalState();
+  const {
+    setFilteredAAs,
+    filteredAAs,
+    filteredStations,
+    setFilteredStations,
+    projectStations,
+    setShowCreatePage,
+    selectedApp,
+    setSelectedApp,
+    searching,
+    setSearching,
+    isModalVisible,
+    setIsModalVisible,
+    setModalProjectID,
+    setPopulateCreatePage,
+    setShowMainNav,
+    listView,
+    setListView,
+    setProjectStations,
+    setShowAddAssetState, 
+    projectDocs,
+    projectSurveys,
+  } = useGlobalState();
+  const {
+    orgs,
+    orgCode,
+    projects,
+    filtered,
+    setFiltered,
+    deviceWidth,
+    deviceHeight,
+    projectID,
+    setProjectID,
+    setBuffering,
+    getResponsiveWidth,
+    getResponsiveHeight,
+    userEmail,
+    stationData,
+    permissions,
+    timeConverter,  
+    setAppState,
+    setDocID,
+    setDocUserState,
+  } = useUniversalState();
+
+  const {
+    openDropdown, setOpenDropdown,
+    sortState, setSortState,
+    aaSortState, setAASortState,
+    sortedAAs, setSortedAAs,
+    sortedProjects, setSortedProjects,
+    renderedProjects, setRenderedProjects,
+    projectSearch, setProjectSearch,
+    stationSearch, setStationSearch,
+    expantionMap, setExpantionMap,
+    searchFocusState, setSearchFocusState,
+
+
+
+    fuseOptions,
+    fuseProject,
+    fuseStation,
+    projectHeight,
+    projectWidth,
+    projectVerticalMargin,
+
+
+
+
+    renderProjects,
+    showAsset,
+
+
+
+
+    handleProjectSearch,
+    handleStationSearch,
+    handleSort,
+    handleAASort,
+    handleToggleDropdown,
+
+
+
+    
+    styles,
+  } = useProjectHelpers;
+
   
-    const {
-      showAsset,
-  
-      styles,
-    } = useProjectHelpers;
-  
-  
-    return projectDocs.filter((project) => showAsset(project)).map((doc, idx) => {
+    return projectSurveys.filter((project) => showAsset(project) && project.completed === true).map((survey, idx) => {
+      const doc = projectDocs.find(i => i.formID === survey.formID)
       return (
         <TouchableOpacity
           key={idx}
-          onPress={() => {setDocID(doc.formID); setAppState(2)}}
+          onPress={() => {setDocID(doc.formID); setDocUserState("consumer"); setAppState(2)}}
           style={{
             width: getResponsiveWidth(358),
             height: getResponsiveHeight(150),
@@ -55,43 +121,42 @@ const ResponseList = ({useProjectHelpers}) => {
             }}
           >
             <View>
-							<Text
-								numberOfLines={2}
-								style={{
-									fontFamily: 'Poppins-Medium',
-									color: '#f1f1f1',
-									fontSize: getResponsiveHeight(13.5),
-									maxWidth: getResponsiveWidth(197),
-								}}
-							>
-								{doc.formName}
-							</Text>
-							<Text
-							style={{
-								fontFamily: 'Poppins-Medium',
-								color: '#CCCCCC',
-								fontSize: getResponsiveHeight(11),
-								marginTop: getResponsiveHeight(4),
-							}}
-							>
-									Submitted by {doc.userName}
-							</Text>
+              <Text
+                numberOfLines={2}
+                style={{
+                  fontFamily: 'Poppins-Medium',
+                  color: '#f1f1f1',
+                  fontSize: getResponsiveHeight(13.5),
+                  maxWidth: getResponsiveWidth(217),
+                }}
+              >
+                {doc.formName}
+              </Text>
+              <Text
+                numberOfLines={1}
+                style={{
+                  fontFamily: 'Poppins-Medium',
+                  color: '#CCCCCC',
+                  fontSize: getResponsiveHeight(11),
+                  marginTop: getResponsiveHeight(8),
+                  maxWidth: getResponsiveWidth(217),
+                }}
+              >
+                Submitted by {doc.userName}
+              </Text>
             </View>
-            <Text
-              style={{
-                fontFamily: 'Poppins-Medium',
-                color: '#f1f1f1',
+              <Text style={{
+                fontFamily: 'Poppins-SemiBold',
+                color: '#7DA632',
                 fontSize: getResponsiveHeight(12),
-              }}
-            >
-              Last Updated: {timeConverter(doc.lastModified / 1000).date}
-            </Text>
+              }}>
+                Submitted on: 
+              </Text>
           </View>
         </TouchableOpacity>
       );
     })
   };
-  
   
   export default ResponseList;
   
