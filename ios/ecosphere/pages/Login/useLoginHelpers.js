@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Linking from 'expo-linking';
@@ -6,7 +6,7 @@ import * as Linking from 'expo-linking';
 import { useGlobalState } from '../../Context';
 import { useUniversalState } from '../../../Context';
 
-import { checkOrg } from '../../helpers/fetchHelpers';
+import { checkOrg, loginUserFetch } from '../../helpers/fetchHelpers';
 import { loginUser } from '../../helpers/loginHelpers';
 
 
@@ -32,7 +32,7 @@ const useLoginHelpers = () => {
     setShowJoinOrg,
     setInviteOrgCode,
     setInviteOrgName,
-    userEmail,
+    userEmail: um,
     setUserEmail,
     setFirstName,
     setLastName,
@@ -43,7 +43,8 @@ const useLoginHelpers = () => {
     setPopupMsgState, 
     setClearPopupState,
     getResponsiveHeight,
-    getResponsiveWidth
+    getResponsiveWidth,
+    orgs
   } = useUniversalState();
 
   const {
@@ -85,6 +86,17 @@ const useLoginHelpers = () => {
       
       
   // useEffects
+  useEffect(() => {
+    Linking.getInitialURL().then((url) => {
+      if (url) handleDeepLink({ url, orgs });
+    });
+    const unsubscribe = Linking.addEventListener('url', handleDeepLink);
+
+    return () => {
+      unsubscribe.remove();
+    } 
+
+  }, []);
       
       
       
@@ -103,7 +115,71 @@ const useLoginHelpers = () => {
       
       
   // HANDLERS
-  const handleLogin = async () => {
+  async function handleDeepLink(event,) {
+    let { queryParams } = Linking.parse(event.url);
+    const { o, oN, u, otp } = queryParams;
+
+    try {
+      await AsyncStorage.clear();
+    } catch (err) {
+      console.log('storage clear');
+    }
+    setBuffering(true);
+    const data = await loginUserFetch({
+      userEmail: u,
+      OTP: otp,
+    });
+    let authData = null
+    if (!data.ok) {
+      const res = await data.json();
+      setShowError(true);
+      setErrorMessage(res.message);
+    } else {
+      setShowError(false);
+      authData = await data.json();
+    }
+    if (authData === null) {
+      setPassword('');
+      setBuffering(false);
+      setShowError(true);
+      setErrorMessage('Login failed. Please try again.');
+      return;
+    }
+    if (authData.user.disabled) {
+      setAccountDisabled(true);
+      setBuffering(false);
+      return;
+    } else {
+      if (authData.auth) {
+        await AsyncStorage.setItem('token', JSON.stringify(authData.token));
+        setFirstName(authData.user.firstName);
+        setLastName(authData.user.lastName);
+
+        await fillOrgInfo(u);
+        await fillPermissionInfo(u);
+        await fillRoleInfo(authData.user.lastOrg);
+
+        setUserEmail(u);
+        setInviteOrgName(oN);
+        setInviteOrgCode(o);
+        setShowJoinOrg(true);
+        if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
+        setAuthState(authData.auth);
+        if (false) {
+          setBuffering(false);
+          return;
+        }
+        if (false) {
+          setPageState(2);
+        } else {
+          setPageState(3);
+        }
+      }
+    }
+    setBuffering(false);
+  }
+
+  const handleLogin = async (userEmail = um, p = password) => {
     try {
       await AsyncStorage.clear();
     } catch (err) {
@@ -113,7 +189,7 @@ const useLoginHelpers = () => {
     const authData = await loginUser(
       {
         userEmail: userEmail,
-        password: password,
+        password: p,
       },
       setShowError,
       setErrorMessage
@@ -134,23 +210,12 @@ const useLoginHelpers = () => {
         await AsyncStorage.setItem('token', JSON.stringify(authData.token));
         setFirstName(authData.user.firstName);
         setLastName(authData.user.lastName);
-        async function handleDeepLink(event, orgs) {
-          let { queryParams } = Linking.parse(event.url);
-          const { o, oN, u } = queryParams;
-          if (u !== userEmail || orgs.some((org) => org.orgCode === o)) return;
-          setInviteOrgName(oN);
-          setInviteOrgCode(o);
-          setShowJoinOrg(true);
-        }
 
         await fillOrgInfo(userEmail);
         await fillPermissionInfo(userEmail);
         await fillRoleInfo(authData.user.lastOrg);
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
         setAuthState(authData.auth);
-        Linking.getInitialURL().then((url) => {
-          if (url) handleDeepLink({ url, orgs });
-        });
         if (false) {
           setBuffering(false);
           return;
@@ -174,7 +239,7 @@ const useLoginHelpers = () => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          userEmail: userEmail.toLowerCase(),
+          userEmail: um.toLowerCase(),
           password: password,
           status: false,
         }),

@@ -219,7 +219,7 @@ const OrgModal = ({ toggler }) => {
                     <EcoMembersList />
                   </View>
                   <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}>
-                    Members List
+                    Manage Members
                   </Text>
                 </Pressable>
                 {userRole.role < 2 &&

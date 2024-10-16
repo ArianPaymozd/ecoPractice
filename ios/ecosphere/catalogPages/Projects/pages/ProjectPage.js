@@ -52,7 +52,8 @@ const ProjectPage = ({useProjectHelpers}) => {
     getResponsiveHeight, 
     userEmail,
     stationData,
-    isConnected
+    isConnected,
+    userRole
   } = useUniversalState();
 
   const {
@@ -109,7 +110,7 @@ const ProjectPage = ({useProjectHelpers}) => {
         <View
           style={{ ...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 5 }}
         >
-          {isConnected && <TouchableOpacity
+          {isConnected && userRole.role < 2 && <TouchableOpacity
             onPress={() => {
               setShowArchive(true)
               setShowMainNav(false)

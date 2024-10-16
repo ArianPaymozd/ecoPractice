@@ -155,7 +155,7 @@ const RoleControl = ({ useOrgModalHelpers }) => {
               fontSize: getResponsiveHeight(14),
             }}
           >
-            Regular Member
+            General Member
           </Text>
           <Text
             style={{

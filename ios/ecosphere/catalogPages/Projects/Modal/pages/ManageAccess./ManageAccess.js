@@ -80,65 +80,6 @@ const ManageAccess = ({ toggler }) => {
           Manage Access
         </Text>
       </View>
-      <View
-        style={{
-          backgroundColor: '#0D0D0D',
-          height: getResponsiveHeight(40),
-          borderRadius: 4.5,
-          borderWidth: 1.25,
-          borderColor: searchFocusState ? '#3886C7' : '#696969',
-          marginTop: getResponsiveHeight(32),
-          alignItems: 'center',
-          flexDirection: 'row',
-          paddingLeft: getResponsiveWidth(5),
-          marginHorizontal: getResponsiveWidth(16),
-        }}
-      >
-        <View
-          style={{
-            width: getResponsiveWidth(36),
-            alignItems: 'flex-end',
-            justifyContent: 'center',
-            marginRight: getResponsiveWidth(9),
-          }}
-        >
-          {searching &&
-            <TouchableOpacity
-              style={{ marginRight: getResponsiveWidth(8) }}
-              onPress={() => {
-                setSearching(false);
-                setSearchFocusState(false);
-                Keyboard.dismiss();
-              }}
-            >
-              <EcoBack height={getResponsiveHeight(19)} />
-            </TouchableOpacity>
-          }
-          {!searching && 
-            <EcoSearch height={getResponsiveHeight(19)} />
-          }
-        </View>
-        <TextInput
-          placeholder='Add people'
-          style={{
-            height: getResponsiveHeight(358),
-            width: getResponsiveWidth(276),
-            color: '#f1f1f1',
-            fontFamily: 'Poppins-Regular',
-            fontSize: getResponsiveHeight(14),
-          }}
-          onBlur={() => {
-            setSearchFocusState(false);
-          }}
-          onFocus={() => {
-            setSearchFocusState(true);
-            setSearching(true);
-          }}
-          placeholderTextColor={'#7C7C7C'}
-          onChangeText={handleMemberSearch}
-          value={search}
-        />
-      </View>
       <UserList useManageAccessHelpers={helpers} />
       {showMemberControl && 
         <MemberControl useManageAccessHelpers={helpers} />

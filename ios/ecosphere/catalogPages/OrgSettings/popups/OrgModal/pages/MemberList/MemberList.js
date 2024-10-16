@@ -218,6 +218,7 @@ const MemberList = ({ useOrgModalHelpers }) => {
               </Text>
               {filteredUsers
                 .filter((user) => user.role === 1)
+                .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
                 .map((user, i) => {
                   return (
                     <View
@@ -285,10 +286,11 @@ const MemberList = ({ useOrgModalHelpers }) => {
                   marginTop: getResponsiveHeight(48),
                 }}
               >
-                MEMBERS - {filteredUsers.filter((user) => user.role === 2).length}
+                GENERAL MEMBERS - {filteredUsers.filter((user) => user.role === 2).length}
               </Text>
               {filteredUsers
                 .filter((user) => user.role === 2)
+                .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
                 .map((user, i) => {
                   return (
                     <View

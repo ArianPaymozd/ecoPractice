@@ -35,76 +35,19 @@ const UserList = ({ useManageAccessHelpers }) => {
 
   const {
     assigned, setAssigned,
-    unassigned, setUnassigned,
-    filtered, setFiltered,
-    searching, setSearching,
-    search, setSearch,
-    searchFocusState, setSearchFocusState,
     selectedMember, setSelectedMember,
     showMemberControl, setShowMemberControl,
     deleting, setDeleting,
 
 
-
-
-    fuseOptions,
-    fuseMembers,
-
-
-
-
-    handleMemberSearch,
-    handleUpdatePermissions,
-    handleRemove,
-    handleAdd,
   } = useManageAccessHelpers;
 
 
   return (
     <ScrollView style={{ marginTop: getResponsiveHeight(44), height: getResponsiveHeight(575) }}>
-      {searching &&
-        filtered.filter(i => i.email !== userEmail).map((user, idx) => {
-          return (
-            <View
-              style={{
-                paddingVertical: getResponsiveHeight(16),
-                borderBottomWidth: 1,
-                borderColor: 'rgba(204, 204, 204, 0.24)',
-                paddingHorizontal: getResponsiveWidth(16),
-              }}
-            >
-              <Text style={{ fontSize: getResponsiveHeight(14), color: '#F1F1F1', fontFamily: 'Poppins-Medium' }}>
-                {user.name}
-              </Text>
-              <Text
-                style={{
-                  fontSize: getResponsiveHeight(12),
-                  color: '#CCCCCC',
-                  fontFamily: 'Poppins-Medium',
-                  marginTop: getResponsiveHeight(4),
-                }}
-              >
-                {user.email}
-              </Text>
-              <TouchableOpacity
-                onPress={() => handleAdd(user.email, user.name)}
-                style={{
-                  position: 'absolute',
-                  right: getResponsiveWidth(16),
-                  top: getResponsiveHeight(27),
-                  width: getResponsiveWidth(22),
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
-              >
-                <EcoGiveAccess height={getResponsiveHeight(22)} width={getResponsiveWidth(22)} />
-              </TouchableOpacity>
-            </View>
-          );
-        })
-      }
-      {!searching && 
-        assigned.map((user, idx) => {
+      {assigned
+        .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
+        .map((user, idx) => {
           return (
             <View
               style={{
@@ -143,7 +86,7 @@ const UserList = ({ useManageAccessHelpers }) => {
                   right: getResponsiveWidth(17),
                   top: getResponsiveHeight(27),
                   width: getResponsiveWidth(64),
-                  justifyContent: user.email === userEmail ? 'flex-end' : 'flex-start',
+                  justifyContent: 'flex-end',
                   alignItems: 'center',
                   flexDirection: 'row',
                 }}
@@ -153,17 +96,10 @@ const UserList = ({ useManageAccessHelpers }) => {
                     setShowMemberControl(true);
                     setSelectedMember(user);
                   }}
-                  style={{ marginRight: getResponsiveWidth(user.email === userEmail ? 0 : 20) }}
+                  style={{ marginRight: getResponsiveWidth(0) }}
                 >
                   <EcoManageSettings height={getResponsiveHeight(23)} width={getResponsiveWidth(23)} />
                 </TouchableOpacity>
-                {user.email !== userEmail && <TouchableOpacity
-                  onPress={() => {
-                    setDeleting(true), setSelectedMember(user);
-                  }}
-                >
-                  <EcoRemove height={getResponsiveHeight(23)} width={getResponsiveWidth(23)} />
-                </TouchableOpacity>}
               </View>
             </View>
           );

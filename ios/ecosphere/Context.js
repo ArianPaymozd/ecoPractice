@@ -1,9 +1,10 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { checkOrg, getAAs, getDocs, getFolders } from './helpers/fetchHelpers';
+import { checkOrg, getAAs, getDocs, getFolders, getProjects, updateLastOrg } from './helpers/fetchHelpers';
 import { Dimensions } from 'react-native';
 import { useUniversalState } from '../Context';
 import Config from '../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import useInfoHelpers from '../useFetchHelpers';
 
 const GlobalContext = React.createContext();
 
@@ -26,8 +27,19 @@ export function ContextProvider({ children }) {
     projects,
     updateStations,
     setForms,
-    setSurveys
+    setSurveys,
+    isConnected,
+    setProjects, 
+    setFiltered, 
+    setPermissions,
+    inviteOrgCode,
   } = useUniversalState();
+  const {
+    fillOrgInfo,
+    fillPermissionInfo,
+    fillRoleInfo,
+  } = useInfoHelpers()
+
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -129,10 +141,32 @@ export function ContextProvider({ children }) {
     }
   }, [orgCode, JSON.stringify(orgs)]);
 
+  const handleOrgJoined = async () => {
+
+    await updateLastOrg(userEmail, inviteOrgCode);
+    await fillOrgInfo();
+    await fillRoleInfo(inviteOrgCode);
+    if (isConnected) {
+      await getOrgFolders(inviteOrgCode);
+      const projectsArr = await getProjects(inviteOrgCode);
+      setProjects(projectsArr);
+      setFiltered(projectsArr);
+      await fillPermissionInfo();
+    } else {
+      if (await AsyncStorage.getItem('offlineData')) {
+        const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;
+        const offlinePermissions = JSON.parse(await AsyncStorage.getItem('offlineData')).permissions;
+        setPermissions(offlinePermissions);
+        setProjects(projectsArr);
+        setFiltered(projectsArr);
+      }
+    }
+    setOrgJoined(false);
+  }
+
   useEffect(() => {
     if (orgJoined) {
-      setOrgJoined(false);
-      checkOrg(setLogo, userEmail, setOrgCode, setOrgs, setHasRequest, false, orgCode);
+      handleOrgJoined();
     }
   }, [orgJoined]);
 

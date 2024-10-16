@@ -233,7 +233,9 @@ const Licenses = ({useOrgSettingshelpers}) => {
       }}
     >
       <Pressable>
-        {filteredUsers.map((user, idx) => {
+        {filteredUsers
+        .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
+        .map((user, idx) => {
           return (
             <Pressable onPress={async () => await handleCheckUser(user)} style={{ marginBottom: getResponsiveHeight(16) }}>
               <View

@@ -478,7 +478,7 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
       await updateLastOrg(userEmail, orgCode);
       await fillOrgInfo()
       await fillPermissionInfo()
-      await fillRoleInfo()
+      await fillRoleInfo(orgCode)
       setPopupMsgState({ message: `Switch to ${orgs.find((i) => i.orgCode === orgCode).orgName}`, success: true });
       setClearPopupState(true);
     } catch (error) {
