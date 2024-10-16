@@ -146,6 +146,20 @@ const useCanvasHelpers = (useCreateHelpers) => {
       width: 200,
       rotation: 0,
     },
+    checkBox: {
+      elementType: "checkBox",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 122,
+      width: 104,
+      rotation: 0,
+      layout: "column",
+      check_0_label: "",
+      check_0_value: false,
+      check_1_label: "",
+      check_1_value: false,
+    },
   }
   
   
@@ -1117,7 +1131,16 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setShowCanvas(false)
     }
 
-
+    const handleCheckBox = (key, value, elementID) => {
+      const newElements = [...elements].map(doc => {
+        if (doc.elementID === elementID) {
+          doc[key] = value
+        }
+        return doc
+        
+      })
+      setElements(newElements)
+    }
 
 
     const styles = StyleSheet.create({
@@ -1212,6 +1235,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       handleSelectCell,
       handleMergeCells,
       handleLeaveCanvas,
+      handleCheckBox,
 
 
 
