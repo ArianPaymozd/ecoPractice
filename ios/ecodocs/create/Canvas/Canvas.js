@@ -22,6 +22,7 @@ import TableComponent from "./elements/Table"
 import TableTools from "./tools/TableTools"
 import ViewShot from "react-native-view-shot"
 import HorizontalLine from "./elements/HorizontalLine"
+import Checkbox from "./elements/Checkbox"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -275,6 +276,15 @@ const Canvas = ({useCreateHelpers}) => {
                       />
                     )
                   }
+                  if (element.elementType === "checkBox") {
+                    return (
+                      <Checkbox
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
                 })
               }
             </Animated.View>
@@ -297,7 +307,7 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => handleAddElement("horizontalLine")
+            onPress={() => handleAddElement("checkBox")
             // onPress={() => setShowComponentsSlideup(true)
             }
           >
@@ -323,6 +333,7 @@ const Canvas = ({useCreateHelpers}) => {
       {
         selected && selected.elementType === "table" && <TableTools useCanvasHelpers={helpers}/> 
       }
+      
     </>
   )
 }
