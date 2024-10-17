@@ -123,7 +123,12 @@ const Licenses = ({useOrgSettingshelpers}) => {
         >
           <EcoBack />
         </TouchableOpacity>
-        <Text style={{ ...styles.header }}>{selectedApp}</Text>
+        <Text style={{ 
+          ...styles.header, 
+          fontSize: getResponsiveHeight(18),
+        }}>
+          {selectedApp}
+        </Text>
       </View>
       <TouchableOpacity
         onPress={() => {
@@ -133,7 +138,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
       >
         <Text
           style={{
-            fontSize: getResponsiveHeight(15),
+            fontSize: getResponsiveHeight(14),
             fontFamily: 'Poppins-SemiBold',
             color: '#93ddff',
           }}
@@ -145,7 +150,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
 
     <View
       style={{
-        ...gridArea(844, 9, [126, 1, 144, 8]),
+        ...gridArea(844, 9, [120, 1, 144, 8]),
         flexDirection: 'row',
       }}
     >
@@ -163,7 +168,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
 
     <View
       style={{
-        ...gridArea(844, 9, [184, 1, 224, 8]),
+        ...gridArea(844, 9, [166, 1, 204, 8]),
         ...styles.searchBarView,
         borderColor: searchFocusState ? '#3886C7' : '#696969',
         flexDirection: 'row',
@@ -204,32 +209,52 @@ const Licenses = ({useOrgSettingshelpers}) => {
     </View>
     <View
       style={{
-        ...gridArea(844, 9, [260, 1, 283, 8]),
+        ...gridArea(844, 9, [238, 1, 290, 8]),
         flexDirection: 'row',
         justifyContent: 'space-between',
-        alignItems: 'center',
       }}
     >
-      <View style={{ flexDirection: 'row' }}>
-        <Text style={{ ...styles.quantityText }}>Quantity: </Text>
-        <Text style={{ ...styles.quantityNumberText }}>{org[`licenses_total_${selectedApp}`]}</Text>
+      <View style={{
+        flexDirection: 'column',
+        alignItems: 'flex-start',
+      }}>
+        <View style={{ flexDirection: 'row' }}>
+          <Text style={{ ...styles.quantityText }}>Quantity: </Text>
+          <Text style={{ ...styles.quantityNumberText }}>{org[`licenses_total_${selectedApp}`]}</Text>
+        </View>
+        <View style={{ 
+          flexDirection: 'row', 
+          marginTop: getResponsiveHeight(8),
+        }}>
+          <Text style={{ ...styles.quantityText }}>Remaining: </Text>
+          {assignedUsers && (
+            <Text style={{ ...styles.quantityNumberText }}>
+              {org[`licenses_available_${selectedApp}`]}
+            </Text>
+          )}
+        </View>
       </View>
-      <View style={{ flexDirection: 'row' }}>
-        <Text style={{ ...styles.quantityText }}>Remaining: </Text>
-        {assignedUsers && (
-          <Text style={{ ...styles.quantityNumberText }}>
-            {org[`licenses_available_${selectedApp}`]}
-          </Text>
-        )}
-      </View>
+      <TouchableOpacity 
+      
+      style={{
+        alignItems: 'center',
+        marginTop: getResponsiveHeight(13),
+      }}>
+        <Text style={{
+          fontSize: getResponsiveHeight(14),
+          fontFamily: 'Poppins-SemiBold',
+          color: '#93ddff',
+        }}>
+          Assign All
+        </Text>
+      </TouchableOpacity>
     </View>
     <ScrollView
       style={{
         position: 'absolute',
         height: getPixelsFromRow(380),
-        top: getPixelsFromRow(299),
-        width: getResponsiveWidth(358),
-        left: getResponsiveWidth(16),
+        top: getPixelsFromRow(310),
+        width: getResponsiveWidth(390),
       }}
     >
       <Pressable>
@@ -241,22 +266,31 @@ const Licenses = ({useOrgSettingshelpers}) => {
               <View
                 key={idx}
                 style={{
-                  borderWidth: 1,
-                  borderColor: 'rgba(204, 204, 204, 0.55)',
-                  backgroundColor: '#2A2A2A',
-                  borderRadius: 9,
+                  borderTopWidth: 1,
+                  borderColor: 'rgba(204, 204, 204, 0.24)',
                   display: 'flex',
                   flexDirection: 'row',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  // height: getPixelsFromRow(51),
-                  paddingVertical: getResponsiveHeight(15),
-                  paddingHorizontal: getResponsiveWidth(18),
+                  paddingVertical: getResponsiveHeight(16),
                 }}
               >
-                <Text numberOfLines={1} style={{ ...styles.userNameText, maxWidth: getResponsiveWidth(279) }}>
-                  {user.name}
-                </Text>
+                <View style={{
+                  flexDirection: 'column',
+                  paddingHorizontal: getResponsiveWidth(16),
+                }}>
+                  <Text numberOfLines={1} style={{ ...styles.userNameText, maxWidth: getResponsiveWidth(279) }}>
+                    {user.name}
+                  </Text>
+                  <Text style={{
+                    fontSize: getResponsiveHeight(12),
+                    fontFamily: 'Poppins-Medium',
+                    color: '#cccccc',
+                    marginTop: getResponsiveHeight(4),
+                  }}>
+                    {user.role}
+                  </Text>
+                </View>
                 {selectedApp.length > 0 && user[`assignedUser_${selectedApp}`] &&
                   <View
                     style={{
@@ -267,6 +301,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
                       borderRadius: 50,
                       justifyContent: 'center',
                       alignItems: 'center',
+                      right: getResponsiveWidth(16),
                     }}
                   >
                     <EcoBlueCheck width={getResponsiveWidth(14)} />
@@ -280,6 +315,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
                       height: getResponsiveHeight(23),
                       width: getResponsiveWidth(23),
                       borderRadius: 50,
+                      right: getResponsiveWidth(16),
                     }}
                   />
                 }

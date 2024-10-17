@@ -405,7 +405,7 @@ const useOrgSettingshelpers = () => {
     },
     quantityText: {
       fontFamily: 'Poppins-Regular',
-      fontSize: getResponsiveHeight(15),
+      fontSize: getResponsiveHeight(13.5),
       color: '#CCCCCC',
     },
     quantityNumberText: {

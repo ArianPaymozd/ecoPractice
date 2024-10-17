@@ -143,9 +143,9 @@ const OrgModal = ({ toggler }) => {
           padding={true}
         >
           <>
-            {inviting &&
+            {/* {inviting &&
               <Inviting useOrgModalHelpers={helpers} />
-            }
+            } */}
             {!inviting && 
               <>
                 <View
@@ -306,6 +306,10 @@ const OrgModal = ({ toggler }) => {
       }
       {confirmingTransfer &&
         <ConfirmingTransfer useOrgModalHelpers={helpers} />
+      }
+      {
+        inviting &&
+        <Inviting useOrgModalHelpers={helpers} />
       }
     </KeyboardAvoidingView>
   );

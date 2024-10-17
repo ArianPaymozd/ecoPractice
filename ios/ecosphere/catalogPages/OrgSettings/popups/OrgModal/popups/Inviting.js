@@ -8,6 +8,7 @@ import {
   StyleSheet,
   Platform,
   KeyboardAvoidingView,
+  Touchable,
 } from 'react-native';
 import { useGlobalState } from '../../../../../Context';
 import { checkOrg } from '../../../../../helpers/fetchHelpers';
@@ -23,6 +24,7 @@ import EcoError from '../../../../../assets/icons/EcoError.svg';
 import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import EcoSearch from '../../../../../assets/icons/EcoSearch.svg';
 import EcoClearAll from '../../../../../../assets/EcoClearAll.svg';
+import EcoDropDownArrow from '../../../../../assets/icons/EcoDropDownArrow.svg';
 import EcoMore from '../../../../../assets/icons/EcoMore.svg';
 import EcoManage from '../../../../../assets/icons/EcoManage.svg';
 import EcoKick from '../../../../../assets/icons/EcoKick.svg';
@@ -106,10 +108,26 @@ const Inviting = ({ useOrgModalHelpers }) => {
 
   return (
     <>
-      <View style={{ marginTop: getResponsiveHeight(30) }}>
-        <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16), color: '#F1F1F1' }}>
+      <View style={{ 
+        paddingVertical: getResponsiveHeight(24),
+        paddingHorizontal: getResponsiveWidth(16),
+        backgroundColor: '#1E1E1E',
+      }}>
+        <Text style={{ 
+          fontFamily: 'Poppins-SemiBold', 
+          fontSize: getResponsiveHeight(16), 
+          color: '#F1F1F1' 
+        }}>
           Organization Invite
         </Text>
+        <TouchableOpacity
+          style={{
+            flexDirection: 'row',
+          }}>
+          <Text>
+
+          </Text>
+        </TouchableOpacity>
         <TextInput
           numberOfLines={1}
           style={{

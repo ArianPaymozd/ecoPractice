@@ -76,7 +76,7 @@ const ManageAccess = ({ toggler }) => {
         <TouchableOpacity onPress={() => toggler(false)} style={{ width: getResponsiveWidth(27) }}>
           <EcoBack />
         </TouchableOpacity>
-        <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(20) }}>
+        <Text style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(18) }}>
           Manage Access
         </Text>
       </View>
