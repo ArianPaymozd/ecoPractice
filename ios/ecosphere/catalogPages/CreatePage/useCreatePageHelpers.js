@@ -375,6 +375,8 @@ const useCreatePageHelpers = () => {
           orgCode: orgCode,
           projectClient: newClient,
           projectNumber: newNumber,
+          creator: `${firstName} ${lastName}`,
+          creatorEmail: userEmail,
         };
         const action = {
           action: 'create-project',
@@ -413,7 +415,9 @@ const useCreatePageHelpers = () => {
           orgCode,
           newClient,
           newNumber,
-          selectedFolder
+          selectedFolder,
+          `${firstName} ${lastName}`,
+          userEmail
         );
         await fillPermissionInfo()
         closePage();
