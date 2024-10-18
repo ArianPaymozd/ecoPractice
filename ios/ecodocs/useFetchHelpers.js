@@ -514,6 +514,40 @@ const useFetchHelpers = () => {
     });
   }
 
+  const updateShowCanvasDelete = async (value) => {
+    const res = await fetch(`${Config.ECOSPHERE_SERVER}/api/user/update-attribute`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify(
+        {
+          userEmail: userEmail,
+          value: value,
+          key: 'show_canvas_delete'
+        }
+      ),
+    });
+    const userJson = await res.json()
+    console.log("HERE", userJson)
+  }
+
+  const getShowPages = async () => {
+    const data = await fetch(`${Config.ECOSPHERE_SERVER}/api/user/get-shown`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        userEmail: userEmail
+      })
+    });
+    const userJson = await data.json()
+    return userJson
+  }
+
 
 
 
@@ -545,7 +579,9 @@ const useFetchHelpers = () => {
     getProjectTags,
     getMostUsedTags,
     getFormsByTag,
-    deleteTag
+    deleteTag,
+    updateShowCanvasDelete,
+    getShowPages,
   }
 }
 

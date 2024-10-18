@@ -4,13 +4,24 @@ import Animated from "react-native-reanimated"
 import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
+import EcoTrashCan from "../../../assets/icons/EcoTrashCan.svg"
+import { useGlobalState } from "../../../Context"
 
 const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
+  const {
+    getResponsiveHeight,
+    getResponsiveWidth,
+  } = useUniversalState()
+
+  const {
+    shownPages
+  } = useGlobalState()
 
   const { 
     invalid,
     selected, setSelected,
     selectedText, setSelectedText,
+    showDeleteComponent, setShowDeleteComponent,
 
 
 
@@ -20,6 +31,7 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
 
     handleEditElement,
     handleSelectElement,
+    handleDeleteElement,
   } = useCanvasHelpers
   
 
@@ -39,6 +51,22 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
             }, dragStyles]}
           >
             <DimentionAdjusters useCanvasHelpers={useCanvasHelpers} />
+            <TouchableOpacity
+              onPress={() => {shownPages['show_canvas_delete'] ? handleDeleteElement() : setShowDeleteComponent(true)}}
+              style={{
+                height: getResponsiveHeight(41),
+                width: getResponsiveHeight(41),
+                position: "absolute",
+                top: getResponsiveHeight(-49),
+                left: (element.width / 2) - getResponsiveHeight(20.5),
+                backgroundColor: "#1E1E1E",
+                borderRadius: 50,
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <EcoTrashCan height={getResponsiveHeight(18)} width={getResponsiveWidth(16)} />
+            </TouchableOpacity>
             {children}
           </Animated.View> : 
           <TouchableOpacity

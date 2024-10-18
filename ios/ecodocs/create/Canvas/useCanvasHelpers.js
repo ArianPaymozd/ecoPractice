@@ -23,12 +23,15 @@ const useCanvasHelpers = (useCreateHelpers) => {
     docInfo, setDocInfo,
     elements, setElements,
     setVersions,
+    shownPages, setShownPages,
   } = useGlobalState()
 
   const {
     createVersion,
     getTemplates,
     getVersions,
+    updateShowCanvasDelete,
+    getShowPages
   } = useFetchHelpers()
 
   const {
@@ -60,6 +63,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [selectedCell, setSelectedCell] = useState(null)
   const [editingTable, setEditingTable] = useState(false)
   const [tableElements, setTableElements] = useState([])
+  const [showDeleteComponent, setShowDeleteComponent] = useState(false)
   
   
   
@@ -1000,6 +1004,23 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setElements(newDocInfo)
       setMoving(false)
     }
+
+    const handleDeleteElement = () => {
+      const newElements = elements.filter(doc => doc.elementID !== selected.elementID)
+      const newUsed = used.filter(range => range.id !== selected.elementID)
+      setUsed(newUsed)
+      setElements(newElements)
+      setSelected(null)
+      setShowDeleteComponent(false)
+    }
+
+    const handleShowDeleteElement = async () => {
+      const status = shownPages['show_canvas_delete'] === true
+      await updateShowCanvasDelete(!status)
+      const newShown = await getShowPages()
+      console.log(newShown, status)
+      setShownPages(newShown)
+    }
   
     const handleSave = async () => {
       setSelected(null)
@@ -1189,6 +1210,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       selectedCell, setSelectedCell,
       editingTable, setEditingTable,
       tableElements, setTableElements,
+      showDeleteComponent, setShowDeleteComponent,
       
 
 
@@ -1236,6 +1258,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       handleMergeCells,
       handleLeaveCanvas,
       handleCheckBox,
+      handleDeleteElement,
+      handleShowDeleteElement,
 
 
 

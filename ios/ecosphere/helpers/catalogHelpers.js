@@ -64,7 +64,9 @@ export const handleCreateProject = async (
   orgCode,
   newClient,
   newNumber,
-  folder
+  folder,
+  creator,
+  creatorEmail
 ) => {
   falsyObject.projectName = newProjectName;
   falsyObject.folder = folder;
@@ -72,6 +74,8 @@ export const handleCreateProject = async (
   falsyObject.orgCode = orgCode;
   falsyObject.projectClient = newClient;
   falsyObject.projectNumber = newNumber;
+  falsyObject.creator = creator;
+  falsyObject.creatorEmail = creatorEmail;
 
   try {
     await createProject(falsyObject, orgCode);

@@ -28,6 +28,7 @@ export function ContextProvider({ children }) {
   const [surveyElements, setSurveyElements] = useState([]);
   const [populateModal, setPopulateModal] = useState(false)
   const [mostUsedTags, setMostUsedTags] = useState(false)
+  const [shownPages, setShownPages] = useState({})
   const [userState, setUserState] = useState(0)
 
 
@@ -61,6 +62,7 @@ export function ContextProvider({ children }) {
         tags, setTags,
         versions, setVersions,
         mostUsedTags, setMostUsedTags,
+        shownPages, setShownPages,
 
         
 
