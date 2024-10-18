@@ -3,8 +3,8 @@ import { useUniversalState } from "../../../Context"
 import EcoLeave from "../../assets/icons/EcoLeave.svg"
 import EcoSaveBlue from "../../assets/icons/EcoSaveBlue.svg"
 import { useGlobalState } from "../../Context"
-import TextComponent from "../elements/TextComponent"
-import SingleLineInput from "../elements/SingleLineInput"
+import TextComponent from "../../global/elements/TextComponent"
+import SingleLineInput from "../../global/elements/SingleLineInput"
 
 const ConsumeForm = ({useConsumeHelpers}) => {
   const {

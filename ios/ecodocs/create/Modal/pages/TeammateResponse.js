@@ -61,6 +61,7 @@ const TeammateResponse = ({useModalHelpers}) => {
 				fontSize: getResponsiveHeight(12),
 				fontFamily: 'Poppins-Regular',
 				marginTop: getResponsiveHeight(8),
+				marginLeft: getResponsiveWidth(16),
 				paddingBottom: getResponsiveHeight(16),
 			}}>
 				Completed by: {responseInfo.userName}
@@ -78,14 +79,14 @@ const TeammateResponse = ({useModalHelpers}) => {
 								<View style={{
 									marginTop: getResponsiveHeight(60),
 								}}>
-									{element}
 								</View>
 							);
 						})
 					}
 				</Pressable>
 			</ScrollView>
-			{/* <View style={{marginTop: getResponsiveHeight(32)}}/> */}
 		</View>
 	)
 }
+
+export default TeammateResponse

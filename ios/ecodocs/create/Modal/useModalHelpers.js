@@ -202,8 +202,8 @@ const useModalHelpers = (useCreateHelpers) => {
     setModalDoc(doc)
   }
 
-  const handleExportPreview = async (survey) => {
-    const {survey, elements} = await getSurvey(survey.formID, survey.versionID, survey.userEmail)
+  const handleExportPreview = async (s) => {
+    const {survey, elements} = await getSurvey(s.formID, s.versionID, s.userEmail)
     setResponseElements(elements.sort((a, b) => a.index - b.index))
     setShowTeammateResponse(true)
     setResponseInfo(survey)

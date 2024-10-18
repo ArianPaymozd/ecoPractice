@@ -160,6 +160,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       height: 200,
       width: 24,
       rotation: 0,
+      elementName: "Vertical Line"
     },
     checkBox: {
       elementType: "checkBox",
@@ -929,11 +930,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
       }
       setElements(prev => ([...prev, element])) 
       const range = {id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height}
-      setSelected(element)
       setUsed(prev => ([...prev, range]))
       moveHistory.current = [...moveHistory.current.slice(0, moveIndex.current), {...element, move: "add"}]
       moveIndex.current = moveHistory.current.length
       setShowComponentsSlideup(false)
+      if (elementType !== "table") setSelected(element)
     }
 
     const handleDropElement = () => {

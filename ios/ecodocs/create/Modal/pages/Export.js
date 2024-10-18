@@ -13,10 +13,12 @@ const Export = ({useModalHelpers}) => {
     getResponsiveWidth,
     getResponsiveHeight,
     surveys,
+    timeConverter,
   } = useUniversalState()
 
   const {
     surveyElements,
+    docInfo,
   } = useGlobalState()
 
   const {
@@ -141,7 +143,7 @@ const Export = ({useModalHelpers}) => {
                 fontSize: getResponsiveHeight(12),
                 ...styles.subtext,
               }}>
-                Date completed: {survey.completedOn}
+                Date completed: {timeConverter(survey.completedOn).date}
               </Text>
               
               <TouchableOpacity

@@ -5,8 +5,8 @@ import EcoUndo from '../../../../assets/icons/EcoUndo.svg'
 import EcoRedo from '../../../../assets/icons/EcoRedo.svg'
 import EcoSave from '../../../../assets/icons/EcoSave.svg'
 import EcoMore from '../../../../assets/icons/EcoMore.svg'
-import TextComponent from "../../../../consume/elements/TextComponent";
-import SingleLineInput from "../../../../consume/elements/SingleLineInput";
+import TextComponent from "../../../../global/elements/TextComponent";
+import SingleLineInput from "../../../../global/elements/SingleLineInput";
 import usePreviewHelpers from "./usePreviewHelpers";
 import { GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";

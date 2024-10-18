@@ -122,6 +122,17 @@ const Components = ({useCanvasHelpers}) => {
           />
       )
     }
+    if (element.elementType === "verticalLine") {
+      return (
+          <View
+            style={{
+              width: 2,
+              height: getResponsiveHeight(139),
+              backgroundColor: 'rgba(200,200,200,0.8)',
+            }}
+          />
+      )
+    }
     if (element.elementType === "checkBox") {
       return (
         <View

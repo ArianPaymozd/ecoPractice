@@ -4,13 +4,18 @@ import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanim
 import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
+import EcoTrashCan from "../../../assets/icons/EcoTrashCan.svg"
 import Cell from "./Cell"
+import { useGlobalState } from "../../../Context"
 
 const TableComponent = ({element, index, useCanvasHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
   } = useUniversalState()
+  const {
+    shownPages
+  } = useGlobalState()
 
   const { 
     invalid,
@@ -41,6 +46,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     handleEditElement,
     handleSelectElement,
     handleSelectCell,
+    handleDeleteElement,
   } = useCanvasHelpers
 
   const isSelectedCell = (i, j) => {
@@ -223,6 +229,22 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
             }, dragStyles]}
           >
             <DimentionAdjusters useCanvasHelpers={useCanvasHelpers} />
+            <TouchableOpacity
+              onPress={() => {shownPages['show_canvas_delete'] ? handleDeleteElement() : setShowDeleteComponent(true)}}
+              style={{
+                height: getResponsiveHeight(41),
+                width: getResponsiveHeight(41),
+                position: "absolute",
+                top: getResponsiveHeight(-49),
+                left: (element.width / 2) - getResponsiveHeight(20.5),
+                backgroundColor: "#1E1E1E",
+                borderRadius: 50,
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <EcoTrashCan height={getResponsiveHeight(18)} width={getResponsiveWidth(16)} />
+            </TouchableOpacity>
             {
               returnCells()
             }
