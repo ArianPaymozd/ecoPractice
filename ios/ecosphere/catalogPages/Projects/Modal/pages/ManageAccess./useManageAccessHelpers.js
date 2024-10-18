@@ -29,7 +29,8 @@ const useManageAccessHelpers = () => {
     getResponsiveHeight, 
     getResponsiveWidth, 
     setProjects, 
-    projects 
+    projects, 
+    roles,
   } = useUniversalState();
 
   const {
@@ -89,7 +90,14 @@ const useManageAccessHelpers = () => {
         projectID: modalProjectID,
       }),
     });
-    const assignedUsers = await data.json();
+    const dataJson = await data.json();
+    const assignedUsers = dataJson.map((i) => {
+      const role = roles.find((j) => j.email === i.email);
+      return {
+        ...i,
+        role: role.role,
+      }
+    });
     setAssigned(assignedUsers);
     if (selectedMember) {
       setSelectedMember(assignedUsers.find((i) => i.email === selectedMember.email));

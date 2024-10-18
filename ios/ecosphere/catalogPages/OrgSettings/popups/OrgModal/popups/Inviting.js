@@ -33,6 +33,8 @@ import Config from '../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import MemberList from '../pages/MemberList/MemberList';
+import InviteRole from './InviteRole';
+import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 const Inviting = ({ useOrgModalHelpers }) => {
   const { 
@@ -72,6 +74,8 @@ const Inviting = ({ useOrgModalHelpers }) => {
     users, setUsers,
     selectedMember, setSelectedMember,
     userSearch, setUserSearch,
+    showInviteRole, setShowInviteRole,
+    inviteRole, setInviteRole,
 
 
 
@@ -107,47 +111,77 @@ const Inviting = ({ useOrgModalHelpers }) => {
   } = useOrgModalHelpers;
 
   return (
-    <>
-      <View style={{ 
-        paddingVertical: getResponsiveHeight(24),
-        paddingHorizontal: getResponsiveWidth(16),
-        backgroundColor: '#1E1E1E',
+    <View style={{
+      justifyContent: 'center',
+      zIndex: 15, 
+      flex: 1,
+      paddingHorizontal: getResponsiveWidth(16),
+    }}>
+    <View style={{
+      paddingVertical: getResponsiveHeight(24),
+      paddingHorizontal: getResponsiveWidth(16),
+      backgroundColor: '#1E1E1E',
+      borderRadius: 7, 
+    }}>
+      <Text style={{ 
+        fontFamily: 'Poppins-SemiBold', 
+        fontSize: getResponsiveHeight(16), 
+        color: '#F1F1F1' 
       }}>
-        <Text style={{ 
-          fontFamily: 'Poppins-SemiBold', 
-          fontSize: getResponsiveHeight(16), 
-          color: '#F1F1F1' 
+        Organization Invite
+      </Text>
+      <TouchableOpacity
+        onPress={() => setShowInviteRole(true)}
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          marginTop: getResponsiveHeight(16),
         }}>
-          Organization Invite
-        </Text>
-        <TouchableOpacity
-          style={{
-            flexDirection: 'row',
-          }}>
-          <Text>
-
-          </Text>
-        </TouchableOpacity>
-        <TextInput
-          numberOfLines={1}
-          style={{
+          <Text style={{
+            fontFamily: 'Poppins-Italic', 
+            fontSize: getResponsiveHeight(13),
             color: '#f1f1f1',
-            borderWidth: 1,
-            borderColor: 'rgba(204, 204, 204, 0.6)',
-            borderRadius: 9,
-            paddingHorizontal: getResponsiveWidth(23),
-            paddingVertical: getResponsiveHeight(15),
-            marginTop: getResponsiveHeight(32),
-            height: getResponsiveHeight(51),
-            ...styles.inputText,
-          }}
-          value={inviteRecipient}
-          onChangeText={handleSetRecipient}
-          placeholderTextColor={passedStyles.placeholderInputText.color}
-          placeholderStyle={passedStyles.placeholderInputText.fontFamily}
-          placeholder='Enter email address'
-        />
-      </View>
+            marginRight: inviteRole ? getResponsiveWidth(4) : getResponsiveWidth(8),
+          }}>
+              {!inviteRole && <Text> Select Role * </Text>}
+              {inviteRole === 1 && <Text> Administrator </Text>}
+              {inviteRole === 2 && <Text> General Member </Text>}
+              
+          </Text>
+        {!inviteRole ? 
+          <EcoDropDownArrow 
+            stroke='#f1f1f1'
+          /> :
+          <EcoBlueCheck 
+            width={14}
+            height={10}
+          />
+        }
+      </TouchableOpacity>
+      <Text style={{
+        fontFamily: 'Poppins-Medium', 
+        fontSize: getResponsiveHeight(12.5),  
+        color: '#ededed', 
+        marginTop: getResponsiveHeight(40),
+      }}>
+        Email Address
+      </Text>
+      <TextInput
+        numberOfLines={1}
+        style={{
+          color: '#f1f1f1',
+          borderBottomWidth: 1.5,
+          borderColor: orgInviteErrMsg.length > 0 ? '#CF6679' : '#717171',
+          marginTop: getResponsiveHeight(16),
+          ...styles.inputText,
+          paddingBottom: getResponsiveHeight(12),
+        }}
+        value={inviteRecipient}
+        onChangeText={handleSetRecipient}
+        placeholderTextColor={passedStyles.placeholderInputText.color}
+        placeholderStyle={passedStyles.placeholderInputText.fontFamily}
+        placeholder='Enter email address'
+      />
       {orgInviteErrMsg.length > 0 &&
         <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: getResponsiveHeight(8) }}>
           <EcoError />
@@ -165,11 +199,9 @@ const Inviting = ({ useOrgModalHelpers }) => {
       }
       <View
         style={{
-          width: getResponsiveWidth(358),
           flexDirection: 'row',
           justifyContent: 'space-between',
-          marginTop: getResponsiveHeight(56),
-          marginBottom: getResponsiveHeight(36),
+          marginTop: getResponsiveHeight(52),
         }}
       >
         <TouchableOpacity
@@ -179,18 +211,20 @@ const Inviting = ({ useOrgModalHelpers }) => {
             setOrgInviteErrMsg('');
           }}
           style={{
-            height: getResponsiveHeight(46),
-            width: getResponsiveWidth(171),
+            height: getResponsiveHeight(41),
+            width: getResponsiveWidth(155),
             borderRadius: 29,
-            backgroundColor: '#3F3F3F',
             justifyContent: 'center',
             alignItems: 'center',
+            borderColor: '#5d5d5d',
+            borderWidth: 1.5,
           }}
         >
           <Text
             style={{
-              ...styles.popupHeaderText,
-              fontSize: getResponsiveHeight(16),
+              fontSize: getResponsiveHeight(14),
+              fontFamily: 'Poppins-Bold', 
+              color: '#f1f1f1'
             }}
           >
             Cancel
@@ -200,8 +234,8 @@ const Inviting = ({ useOrgModalHelpers }) => {
           onPress={() => handleInvite()}
           disabled={!inviteRecipient.length}
           style={{
-            height: getResponsiveHeight(46),
-            width: getResponsiveWidth(171),
+            height: getResponsiveHeight(41),
+            width: getResponsiveWidth(155),
             borderRadius: 29,
             backgroundColor: inviteRecipient.length ? '#76B1CC' : '#3F3F3F',
             justifyContent: 'center',
@@ -210,16 +244,21 @@ const Inviting = ({ useOrgModalHelpers }) => {
         >
           <Text
             style={{
-              ...styles.popupHeaderText,
+              fontSize: getResponsiveHeight(14),
+              fontFamily: 'Poppins-Bold', 
               color: inviteRecipient.length ? '#f1f1f1' : '#818181',
-              fontSize: getResponsiveHeight(16),
             }}
           >
             Invite
           </Text>
         </TouchableOpacity>
       </View>
-    </>
+    </View>
+    {
+      showInviteRole &&
+        <InviteRole useOrgModalHelpers={useOrgModalHelpers} />
+    }
+    </View>
   );
 };
 

@@ -84,6 +84,7 @@ const useOrgModalHelpers = (toggler) => {
   const [showMemberControl, setShowMemberControl] = useState(false);
   const [showRoleControl, setShowRoleControl] = useState(false);
   const [inviteRecipient, setInviteRecipient] = useState('');
+  const [inviteRole, setInviteRole] = useState(0);
   const [orgInviteErrMsg, setOrgInviteErrMsg] = useState('');
   const [searchFocusState, setSearchFocusState] = useState(false);
   const [filteredUsers, setFilteredUsers] = useState([]);
@@ -92,6 +93,8 @@ const useOrgModalHelpers = (toggler) => {
   const [selectedRequester, setSelectedRequester] = useState(null);
   const [showForceTransfer, setShowForceTransfer] = useState(false);
   const [confirmingTransfer, setConfirmingTransfer] = useState(false);
+  const [showInviteRole, setShowInviteRole] = useState(false);
+
       
   
       
@@ -731,6 +734,8 @@ const useOrgModalHelpers = (toggler) => {
     renaming, setRenaming,
     newOrgName, setNewOrgName,
     confirmingTransfer, setConfirmingTransfer,
+    showInviteRole, setShowInviteRole,
+    inviteRole, setInviteRole,
 
 
 

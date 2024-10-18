@@ -281,19 +281,19 @@ const MemberControl = ({ useManageAccessHelpers }) => {
             }}>
               <Text
                 style={{
-                  color: '#rgba(204,204,204,0.8)',
-                  fontFamily: 'Poppins-Regular',
+                  color: selectedMember.role === 2 ? '#rgba(204,204,204,0.8)' : '#f1f1f1',
+                  fontFamily: selectedMember[`${modalProjectID}_delete`] ? 'Poppins-SemiBold' : 'Poppins-Regular',
                   fontSize: getResponsiveHeight(14),
                   marginRight: getResponsiveWidth(12),
                 }}
               >
                 Can Delete Assets
               </Text>
-              <EcoLocked />
+              {selectedMember.role === 2 ? <EcoLocked /> : <View/>}
             </View>
             <Text
               style={{
-                color: '#rgba(204,204,204,0.8)',
+                color: selectedMember.role === 2 ? '#rgba(204,204,204,0.8)' : '#f1f1f1',
                 fontFamily: 'Poppins-Italic',
                 fontSize: getResponsiveHeight(12),
                 marginTop: getResponsiveHeight(8),
@@ -303,30 +303,57 @@ const MemberControl = ({ useManageAccessHelpers }) => {
               Available to Owners/Admins only
             </Text>
           </View>
-          <View
-            style={{
-              height: getResponsiveHeight(16),
-              width: getResponsiveWidth(28),
-              backgroundColor: userRole.role === 0 ? '#678333' : '#1E1E1E',
-              borderWidth: userRole.role === 0 ? 0 : 2,
-              borderColor: '#F1F1F1',
-              borderRadius: 25,
-              justifyContent: 'center',
-              alignItems: userRole.role === 0 ? 'flex-end' : 'flex-start',
-              paddingHorizontal: getResponsiveWidth(2),
-            }}
-          >
+          {selectedMember.role === 2 ?
             <View
               style={{
-                height: getResponsiveHeight(8),
-                width: getResponsiveWidth(8),
-                backgroundColor: userRole.role === 0 ? '#afafaf' : '#1E1E1E',
-                borderWidth: 2,
-                borderColor: userRole.role === 0 ? '#afafaf' : '#F1F1F1',
+                height: getResponsiveHeight(16),
+                width: getResponsiveWidth(28),
+                backgroundColor: '#1E1E1E',
+                borderWidth: 1.5,
+                borderColor: '#afafaf',
                 borderRadius: 25,
+                justifyContent: 'center',
+                alignItems: 'flex-start',
+                paddingHorizontal: getResponsiveWidth(2),
               }}
-            />
-          </View>
+            >
+              <View
+                style={{
+                  height: getResponsiveHeight(8),
+                  width: getResponsiveWidth(8),
+                  backgroundColor: '#1E1E1E',
+                  borderWidth: 1.5,
+                  borderColor: '#afafaf',
+                  borderRadius: 25,
+                }}
+              />
+            </View> :
+            <TouchableOpacity
+              onPress={() => handleUpdatePermissions(selectedMember.email, 'delete', !selectedMember[`${modalProjectID}_delete`])}
+              style={{
+                height: getResponsiveHeight(16),
+                width: getResponsiveWidth(28),
+                backgroundColor: selectedMember[`${modalProjectID}_delete`] ? '#7da632' : '#1E1E1E',
+                borderWidth: selectedMember[`${modalProjectID}_delete`] ? 0 : 2,
+                borderColor: '#F1F1F1',
+                borderRadius: 25,
+                justifyContent: 'center',
+                alignItems: selectedMember[`${modalProjectID}_delete`] ? 'flex-end' : 'flex-start',
+                paddingHorizontal: getResponsiveWidth(2),
+              }}
+            >
+              <View
+                style={{
+                  height: getResponsiveHeight(8),
+                  width: getResponsiveWidth(8),
+                  backgroundColor: selectedMember[`${modalProjectID}_delete`] ? '#f1f1f1' : '#1E1E1E',
+                  borderWidth: 2,
+                  borderColor: '#F1F1F1',
+                  borderRadius: 25,
+                }}
+              />
+            </TouchableOpacity>
+          }
         </View>
         <View
           style={{

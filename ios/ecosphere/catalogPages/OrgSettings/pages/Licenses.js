@@ -69,12 +69,14 @@ const Licenses = ({useOrgSettingshelpers}) => {
     quantity, setQuantity,
     showModal, setShowModal,
     showNewOrg, setShowNewOrg,
+    assignedAll, setAssignedAll,
 
 
 
     fuseOptions,
     fuseProject,
     buttonDimentions,
+    roleMap,
 
 
 
@@ -90,6 +92,8 @@ const Licenses = ({useOrgSettingshelpers}) => {
     handleOrgSwitch,
     handleCheckUser,
     handleCreateOrg,
+    handleAssignAllLicenses,
+    handleUnassignAllLicenses,
 
 
 
@@ -234,20 +238,36 @@ const Licenses = ({useOrgSettingshelpers}) => {
           )}
         </View>
       </View>
-      <TouchableOpacity 
-      
-      style={{
-        alignItems: 'center',
-        marginTop: getResponsiveHeight(13),
-      }}>
+      {!assignedAll ?
+        <TouchableOpacity 
+          onPress={() => {handleAssignAllLicenses(); setAssignedAll(true)}}
+          style={{
+            alignItems: 'center',
+            marginTop: getResponsiveHeight(13),
+          }}>
+          <Text style={{
+            fontSize: getResponsiveHeight(14),
+            fontFamily: 'Poppins-SemiBold',
+            color: '#93ddff',
+          }}>
+            {filteredUsers.length > org[`licenses_total_${selectedApp}`] ? 'Assign Remaining' : 'Assign All' }
+          </Text>
+        </TouchableOpacity> :
+        <TouchableOpacity 
+        onPress={() => {handleUnassignAllLicenses(); setAssignedAll(false)}}
+        style={{
+          alignItems: 'center',
+          marginTop: getResponsiveHeight(13),
+        }}>
         <Text style={{
           fontSize: getResponsiveHeight(14),
           fontFamily: 'Poppins-SemiBold',
           color: '#93ddff',
         }}>
-          Assign All
+          Unassign All
         </Text>
       </TouchableOpacity>
+      } 
     </View>
     <ScrollView
       style={{
@@ -272,7 +292,7 @@ const Licenses = ({useOrgSettingshelpers}) => {
                   flexDirection: 'row',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  paddingVertical: getResponsiveHeight(16),
+                  paddingTop: getResponsiveHeight(16),
                 }}
               >
                 <View style={{
@@ -282,14 +302,14 @@ const Licenses = ({useOrgSettingshelpers}) => {
                   <Text numberOfLines={1} style={{ ...styles.userNameText, maxWidth: getResponsiveWidth(279) }}>
                     {user.name}
                   </Text>
-                  <Text style={{
-                    fontSize: getResponsiveHeight(12),
-                    fontFamily: 'Poppins-Medium',
-                    color: '#cccccc',
-                    marginTop: getResponsiveHeight(4),
-                  }}>
-                    {user.role}
-                  </Text>
+                    <Text style={{
+                      fontSize: getResponsiveHeight(12),
+                      fontFamily: 'Poppins-Medium',
+                      color: '#cccccc',
+                      marginTop: getResponsiveHeight(4),
+                    }}>
+                      {roleMap[user.role]}
+                    </Text>
                 </View>
                 {selectedApp.length > 0 && user[`assignedUser_${selectedApp}`] &&
                   <View

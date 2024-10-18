@@ -91,6 +91,7 @@ const useOrgSettingshelpers = () => {
   const [showNewOrg, setShowNewOrg] = useState(false);
   const [requestIndex, setRequestIndex] = useState(0);
   const [showTransferRequests, setShowTransferRequests] = useState(false);
+  const [assignedAll, setAssignedAll] = useState(false);
       
   
       
@@ -112,7 +113,7 @@ const useOrgSettingshelpers = () => {
     height: getResponsiveHeight(48),
   };
       
-      
+  const roleMap = {0: "Owner", 1: "Administrator", 2: "General Member"}
       
       
       
@@ -246,6 +247,55 @@ const useOrgSettingshelpers = () => {
     }
   };
 
+  const handleUnassignAllLicenses = async () => {
+    const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
+    
+    for (let i = 0; i < filteredUsers.length; i++) {
+      const user = filteredUsers[i];
+      if (user[`assignedUser_${selectedApp}`]) {
+       await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            customerID: customerID,
+            user: user,
+            app: selectedApp,
+          }),
+        });
+      }
+    }
+    await fillOrgInfo();
+    await fillRoleInfo();
+  }
+
+  const handleAssignAllLicenses = async () => {
+    let count = 0;
+    const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
+    
+    for (let i = 0; i < filteredUsers.length && org[`licenses_available_${selectedApp}`] > count; i++) {
+      const user = filteredUsers[i];
+      if (!user[`assignedUser_${selectedApp}`]) {
+       await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/org/distribute`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            customerID: customerID,
+            user: user,
+            app: selectedApp,
+          }),
+        });
+        count++;
+      }
+    }
+    await fillOrgInfo();
+    await fillRoleInfo();
+  }
 
   const handleCheckUser = async (user) => {
     const customerID = JSON.parse(await AsyncStorage.getItem('customerID'));
@@ -505,12 +555,14 @@ const useOrgSettingshelpers = () => {
       showNewOrg, setShowNewOrg,
       requestIndex, setRequestIndex,
       showTransferRequests, setShowTransferRequests,
+      assignedAll, setAssignedAll,
 
 
 
       fuseOptions,
       fuseProject,
       buttonDimentions,
+      roleMap,
 
 
 
@@ -525,11 +577,13 @@ const useOrgSettingshelpers = () => {
 
       handleUserSearch,
       handleOrgSwitch,
+      handleAssignAllLicenses,
       handleCheckUser,
       handleCreateOrg,
       handleRemoveSub,
       handleAcceptRequest,
       handleDenyRequest,
+      handleUnassignAllLicenses,
 
 
 
