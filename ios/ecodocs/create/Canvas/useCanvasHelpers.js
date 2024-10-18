@@ -103,7 +103,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       width: 200,
       rotation: 0,
       linkID: null,
-      font: "Arial",
+      font: "Inter",
       color: "black",
       text: "",
       fontSize: 12,
@@ -151,6 +151,15 @@ const useCanvasHelpers = (useCreateHelpers) => {
       width: 200,
       rotation: 0,
       elementName: "Horizontal Line"
+    },
+    verticalLine: {
+      elementType: "verticalLine",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 200,
+      width: 24,
+      rotation: 0,
     },
     checkBox: {
       elementType: "checkBox",

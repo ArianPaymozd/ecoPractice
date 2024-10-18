@@ -43,6 +43,7 @@ const useModalHelpers = (useCreateHelpers) => {
     deleteTag,
     getVersions,
     getFormVersion,
+    getSurvey,
   } = useFetchHelpers()
 
   const {
@@ -70,8 +71,7 @@ const useModalHelpers = (useCreateHelpers) => {
   const [shared, setShared] = useState('No One')
   const [margins, setMargins] = useState("Default")
   const [exportList, setExportList] = useState([])
-
-
+  const [showTeammateResponse, setShowTeammateResponse] = useState(false)
   const [showFindAndReplace, setShowFindAndReplace] = useState(false)
   const [findText, setFindText] = useState('')
   const [replacingText, setReplacingText] = useState('')
@@ -101,6 +101,8 @@ const useModalHelpers = (useCreateHelpers) => {
   const [showDatePicker, setShowDatePicker] = useState(false)
   const [assignDueDate, setAssignDueDate] = useState(null)
   const [showOverwrite, setShowOverwrite] = useState(false)
+  const [responseElements, setResponseElements] = useState([])
+  const [responseInfo, setResponseInfo] = useState({})
   const hiddenTextInputRef = useRef(null);
 
   
@@ -112,6 +114,7 @@ const useModalHelpers = (useCreateHelpers) => {
   
   
   // CONSTANTS
+
   const sharedWith = [
     {label: 'Everyone (Organization & Global)', value: 3},
     {label: 'Global', value: 2},
@@ -198,6 +201,14 @@ const useModalHelpers = (useCreateHelpers) => {
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
     setModalDoc(doc)
   }
+
+  const handleExportPreview = async (survey) => {
+    const {survey, elements} = await getSurvey(survey.formID, survey.versionID, survey.userEmail)
+    setResponseElements(elements.sort((a, b) => a.index - b.index))
+    setShowTeammateResponse(true)
+    setResponseInfo(survey)
+  }
+
   const handleCreateSurvey = async (role) => {
     const newSurvey = {
       projectID: modalDoc.projectID,
@@ -216,6 +227,7 @@ const useModalHelpers = (useCreateHelpers) => {
     const doc = await DocumentPicker.getDocumentAsync()
     setNewDocument(doc)
   }
+  
 
   const handleArchive = async() => {
     await updateForm(modalDoc.formID, 'archived', true)
@@ -474,6 +486,9 @@ const useModalHelpers = (useCreateHelpers) => {
         showDatePicker, setShowDatePicker,
         assignDueDate, setAssignDueDate,
         showOverwrite, setShowOverwrite,
+        showTeammateResponse, setShowTeammateResponse,
+        responseElements, setResponseElements,
+        responseInfo, setResponseInfo,
         
 
         sharedWith,
@@ -499,6 +514,7 @@ const useModalHelpers = (useCreateHelpers) => {
         handleLoadVersion,
         handleSetSurveyDate,
         handleClearTags,
+        handleExportPreview,
 
 
 

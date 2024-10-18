@@ -6,6 +6,7 @@ import FindAndReplace from "./popups/FindAndReplace"
 import PageSetup from "./popups/PageSetup"
 import Versions from "./pages/Versions"
 import Export from "./pages/Export"
+import TeammateResponse from "./pages/TeammateResponse"
 import Upload from "./pages/Upload"
 import Assign from "./pages/Assign"
 import Share from "./popups/Share"
@@ -70,6 +71,7 @@ const Modal = ({useCreateHelpers}) => {
     showPreviewVersion, setShowPreviewVersion,
     showLoadVersion, setShowLoadVersion,
     showOverwrite, setShowOverwrite,
+    showTeammateResponse, setShowTeammateResponse,
 
     handleSelectDocument,
     handleFavorite,
@@ -350,6 +352,9 @@ const Modal = ({useCreateHelpers}) => {
       }
       {
         showOverwrite && <Overwrite useModalHelpers={helpers}/>
+      }
+      {
+        showTeammateResponse && <TeammateResponse useModalHelpers={helpers}/>
       }
     </>
   )
