@@ -9,7 +9,7 @@ import SubProject from '../../../components/SubProject';
 import { useUniversalState } from '../../../../Context';
 
 import EcoRow from '../../../assets/icons/EcoRow.svg';
-import EcoTrashcan from '../../../assets/icons/EcoRecycleBin.svg';
+import EcoArchive from '../../../assets/icons/EcoArchive.svg';
 import EcoGrid from '../../../assets/icons/EcoGrid.svg';
 import EcoSearch from '../../../assets/icons/EcoSearch.svg';
 import EcoSearchBackArrow from '../../../assets/icons/EcoSearchBackArrow.svg';
@@ -116,7 +116,7 @@ const ProjectPage = ({useProjectHelpers}) => {
               setShowMainNav(false)
             }}
           >
-            <EcoTrashcan />
+            <EcoArchive />
           </TouchableOpacity>}
           <TouchableOpacity 
             style={{ marginLeft: getResponsiveWidth(20) }}
