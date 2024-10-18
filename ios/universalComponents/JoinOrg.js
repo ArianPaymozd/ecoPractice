@@ -17,17 +17,20 @@ const JoinOrg = () => {
     setPopupMsgState,
     setClearPopupState,
     setOrgJoined,
+    inviteRole,
+    setInviteRole,
   } = useUniversalState();
   if (!showJoinOrg) return;
 
   const handleJoinOrg = async () => {
     try {
-      await joinOrg(userEmail, inviteOrgCode, 2);
+      await joinOrg(userEmail, inviteOrgCode, inviteRole);
       setOrgJoined(true);
       setShowJoinOrg(false);
       setPopupMsgState({ message: `Success: You have joined ${inviteOrgName}`, success: true });
       setClearPopupState(true);
       setInviteOrgCode(null);
+      setInviteRole(null);
       setInviteOrgName('');
     } catch (error) {
       setPopupMsgState({ message: `Error: Failed to join ${inviteOrgName}, please try again`, success: false });

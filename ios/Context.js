@@ -46,6 +46,7 @@ export function ContextProvider({ children }) {
   const [showJoinOrg, setShowJoinOrg] = useState(false);
   const [inviteOrgCode, setInviteOrgCode] = useState(null);
   const [inviteOrgName, setInviteOrgName] = useState('');
+  const [inviteRole, setInviteRole] = useState(null);
   const [orgJoined, setOrgJoined] = useState(false);
   const [orgCode, setOrgCode] = useState('');
   const [orgName, setOrgName] = useState('');
@@ -156,12 +157,13 @@ export function ContextProvider({ children }) {
       let { path, queryParams } = Linking.parse(event.url);
       // path: the path of the url
       // queryParams: an object containing the query parameters
-      const { o, oN, u } = queryParams;
+      const { o, oN, u, r } = queryParams;
       if (!authState || !orgs.length || orgs.some((org) => org.orgCode === o)) return;
       if (u !== userEmailRef.current) return;
       setInviteOrgName(oN);
       setInviteOrgCode(o);
       setShowJoinOrg(true);
+      setInviteRole(parseInt(r));
     }
 
     // Listen for incoming links
@@ -476,6 +478,8 @@ const useKeyboard = () => {
         forms,
         surveys,
         docUserState,
+        inviteRole,
+        setInviteRole,
         setDocUserState,
         setSurveys,
         setForms,

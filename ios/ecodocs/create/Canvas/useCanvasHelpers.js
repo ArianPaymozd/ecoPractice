@@ -107,7 +107,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       color: "black",
       text: "",
       fontSize: 12,
-      highlighted: []
+      highlighted: [],
+      elementName: "Text"
     },
     singleLineText: {
       elementType: "singleLineText",
@@ -117,18 +118,19 @@ const useCanvasHelpers = (useCreateHelpers) => {
       height: 40,
       width: 200,
       rotation: 0,
+      elementName: "Single-line Input"
     },
     table: {
       elementType: "table",
       formID: docInfo.formID,
       x: 0,
       y: 0,
-      height: 280,
+      height: 180,
       width: 300,
       rotation: 0,
       columns: 5,
-      rows: 7,
-      row_0_height: 40,
+      rows: 5,
+      row_0_height: 20,
       column_0_width: 60,
       row_1_height: 40,
       column_1_width: 60,
@@ -138,8 +140,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       column_3_width: 60,
       row_4_height: 40,
       column_4_width: 60,
-      row_5_height: 40,
-      row_6_height: 40,
+      elementName: "Table"
     },
     horizontalLine: {
       elementType: "horizontalLine",
@@ -149,6 +150,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       height: 24,
       width: 200,
       rotation: 0,
+      elementName: "Horizontal Line"
     },
     verticalLine: {
       elementType: "verticalLine",
@@ -172,6 +174,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       check_0_value: false,
       check_1_label: "",
       check_1_value: false,
+      elementName: "Checkbox"
     },
   }
   
@@ -757,7 +760,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       if (shrinkDown) {
         let heightDifference = 0
         for (let i = topRow; i < row; i++) {
-          heightDifference += selected[`row_${i}_height`]
+          heightDifference += tableData.value[`row_${i}_height`]
         }
         if (cS.rowEnd < row) {
           let nextCur = cellInfo.value.find(cell => cell.rowStart === row && cell.columnStart === cS.columnStart)
@@ -795,7 +798,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       if (shrinkUp) {
         let heightDifference = 0
         for (let i = row; i < bottomRow; i++) {
-          heightDifference += selected[`row_${i}_height`]
+          heightDifference += tableData.value[`row_${i}_height`]
         }
         if (cS.rowStart > row) {
           let nextCur = cellInfo.value.find(cell => cell.rowStart === row && cell.columnStart === cS.columnStart)
@@ -832,7 +835,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       if (shrinkRight) {
         let widthDifference = 0
         for (let i = leftColumn; i < column; i++) {
-          widthDifference += selected[`column_${i}_width`]
+          widthDifference += tableData.value[`column_${i}_width`]
         }
         if (cS.columnEnd < column) {
           let nextCur = cellInfo.value.find(cell => cell.columnStart === column && cell.rowStart === cS.rowStart)
@@ -870,7 +873,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       if (shrinkLeft) {
         let widthDifference = 0
         for (let i = column; i < rightColumn; i++) {
-          widthDifference += selected[`column_${i}_width`]
+          widthDifference += tableData.value[`column_${i}_width`]
         }
         if (cS.columnStart > column) {
           let nextCur = cellInfo.value.find(cell => cell.columnStart === column && cell.rowStart === cS.rowStart)
@@ -926,10 +929,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
       }
       setElements(prev => ([...prev, element])) 
       const range = {id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height}
-  
+      setSelected(element)
       setUsed(prev => ([...prev, range]))
       moveHistory.current = [...moveHistory.current.slice(0, moveIndex.current), {...element, move: "add"}]
       moveIndex.current = moveHistory.current.length
+      setShowComponentsSlideup(false)
     }
 
     const handleDropElement = () => {
@@ -1220,6 +1224,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
       editingTable, setEditingTable,
       tableElements, setTableElements,
       showDeleteComponent, setShowDeleteComponent,
+
+
+
+      elementTypes,
       
 
 
