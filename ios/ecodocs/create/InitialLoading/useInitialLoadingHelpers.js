@@ -16,6 +16,7 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
     setTags,
     setVersions,
     mostUsedTags, setMostUsedTags,
+    setShownPages
   } = useGlobalState()
   const {
     docID, setDocID,
@@ -33,6 +34,7 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
     getProjectTags,
     getVersions,
     getMostUsedTags,
+    getShowPages 
   } = useFetchHelpers()
   const {
     showTemplatePage, setShowTemplatePage,
@@ -92,6 +94,8 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
       const mostUsed = await getMostUsedTags()
       setMostUsedTags(mostUsed)
       const tags = await getProjectTags()
+      const shownPages = await getShowPages()
+      setShownPages(shownPages)
       setTags(tags)
       if (docID.length) {
         const versions = await getVersions(docID)

@@ -23,6 +23,7 @@ import TableTools from "./tools/TableTools"
 import ViewShot from "react-native-view-shot"
 import HorizontalLine from "./elements/HorizontalLine"
 import Checkbox from "./elements/Checkbox"
+import DeleteComponent from "./popups/DeleteComponent"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -55,6 +56,7 @@ const Canvas = ({useCreateHelpers}) => {
     moving, setMoving,
     selected, setSelected,
     areaSize, setAreaSize,
+    showDeleteComponent, setShowDeleteComponent,
     editingTable,
 
 
@@ -333,7 +335,9 @@ const Canvas = ({useCreateHelpers}) => {
       {
         selected && selected.elementType === "table" && <TableTools useCanvasHelpers={helpers}/> 
       }
-      
+      {
+        showDeleteComponent && <DeleteComponent useCanvasHelpers={helpers}/>
+      }
     </>
   )
 }
