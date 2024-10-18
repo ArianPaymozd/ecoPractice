@@ -1,5 +1,6 @@
 import { Text, Touchable, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
+import { useGlobalState } from "../../../Context"
 import { LinearGradient } from 'expo-linear-gradient';
 
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
@@ -11,18 +12,25 @@ const Export = ({useModalHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    surveys,
   } = useUniversalState()
+
+  const {
+    surveyElements,
+  } = useGlobalState()
 
   const {
     setShowExport,
     exportList, setExportList,
     exportSelected, setExportSelected,
     setShowPreview,
+    showTeammateResponse, setShowTeammateResponse,
 
 
 
     handleAddExport,
     handleRemoveExport,
+    handleExportPreview,
 
 
 
@@ -59,7 +67,7 @@ const Export = ({useModalHelpers}) => {
         <Text
           style={{
             ...styles.headerText,
-            fontSize: getResponsiveHeight(20),
+            fontSize: getResponsiveHeight(18),
             marginLeft: getResponsiveWidth(20),
           }}
         >
@@ -78,123 +86,130 @@ const Export = ({useModalHelpers}) => {
       </Text>
 
       <View style={{      
-        paddingBottom: getResponsiveHeight(44),
+        paddingBottom: getResponsiveHeight(40),
         borderBottomWidth: 1,
         borderBottomColor: 'rgba(204,204,204,0.24)',}}>
       </View>
 
+      {
+        surveys.filter((survey) => survey.completed === true && survey.formID === docInfo.formID).map((survey, index) => (
 
-      <View style={{
-        flexDirection: 'row',
-        // alignItems: 'flex-start',
-        paddingVertical: getResponsiveHeight(16),
-        paddingHorizontal: getResponsiveWidth(16),
-        justifyContent: 'space-between',
-        borderBottomWidth: 1,
-        borderBottomColor: 'rgba(204,204,204,0.24)',
-      }}>
         <View style={{
           flexDirection: 'row',
+          // alignItems: 'flex-start',
+          paddingVertical: getResponsiveHeight(16),
+          paddingHorizontal: getResponsiveWidth(16),
+          justifyContent: 'space-between',
+          borderBottomWidth: 1,
+          borderBottomColor: 'rgba(204,204,204,0.24)',
         }}>
           <View style={{
-            marginRight: getResponsiveWidth(12),
-            justifyContent: 'flex-start',
+            flexDirection: 'row',
           }}>
             <View style={{
-              borderRadius: 9999,
-              width: getResponsiveWidth(36),
-              height: getResponsiveHeight(36),
-              backgroundColor: 'white',
-              borderColor: exportSelected ? '#76B1CC' : '#cccccc',
-              borderWidth: exportSelected ? 2.25 : 0,
+              marginRight: getResponsiveWidth(12),
+              justifyContent: 'flex-start',
             }}>
-            </View>
-
-          </View>
-
-          <View style={{
-            flexDirection: 'column',
-            alignItems: 'flex-start',
-          }}>
-            <Text style={{
-              ...styles.modalText,
-              fontSize: getResponsiveHeight(13),  
-            }}
-            numberOfLines={1}
-            maxwidth={getResponsiveWidth(229)}
-            >
-              [NAME]
-            </Text>
-
-            <Text style={{
-              marginTop: getResponsiveHeight(4),
-              fontSize: getResponsiveHeight(12.5),
-              ...styles.subtext,
-            }}>
-              Date completed: [DATE]
-            </Text>
-            
-            <TouchableOpacity>
-              <Text style={{
-                marginTop: getResponsiveHeight(12),
-                fontSize: getResponsiveHeight(12.5), 
-                color: '#93ddff',
-                fontFamily: 'Poppins-Medium',
+              <View style={{
+                borderRadius: 9999,
+                width: getResponsiveWidth(36),
+                height: getResponsiveHeight(36),
+                backgroundColor: 'white',
+                borderColor: exportSelected ? '#76B1CC' : '#cccccc',
+                borderWidth: exportSelected ? 2.25 : 0,
               }}>
-                Preview Response
-              </Text>
-            </TouchableOpacity>
-
-          </View>
-        </View>
-        
-        {!exportSelected ?
-          <View style={{
-            justifyContent: 'center',
-          }}>
-            <TouchableOpacity 
-              onPress={() => {
-                setExportSelected(true);
-                // handleAddExport();
-              }}
-              style={{
-                borderWidth: 1.75,
-                borderColor: '#cccccc',
-                borderRadius: 2,
-                width: getResponsiveWidth(21),
-                height: getResponsiveHeight(21),
-              }}
-            /> 
+              </View>
+  
             </View>
-          :
-          <View style={{
-            justifyContent: 'center',
-          }}>
-            <TouchableOpacity 
-              onPress={() => {
-                setExportSelected(false);
-                // handleRemoveExport();
+  
+            <View style={{
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+            }}>
+              <Text style={{
+                ...styles.modalText,
+                fontSize: getResponsiveHeight(13),  
               }}
-              style={{
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: 2,
-                width: getResponsiveWidth(21),
-                height: getResponsiveHeight(21),
-                backgroundColor: '#76B1CC',
-              }}
-            >
-              <EcoCheck 
-                stroke='#f1f1f1'
-                strokeWidth={2}
-                width={getResponsiveWidth(14)}
-                height={getResponsiveHeight(10)}
-              />
-            </TouchableOpacity>
+              numberOfLines={1}
+              maxwidth={getResponsiveWidth(229)}
+              >
+                {survey.userName}
+              </Text>
+  
+              <Text style={{
+                marginTop: getResponsiveHeight(8),
+                fontSize: getResponsiveHeight(12),
+                ...styles.subtext,
+              }}>
+                Date completed: {survey.completedOn}
+              </Text>
+              
+              <TouchableOpacity
+                onPress={() => 
+                  handleExportPreview(survey)
+                }
+              >
+                <Text style={{
+                  marginTop: getResponsiveHeight(20),
+                  fontSize: getResponsiveHeight(12.5), 
+                  color: '#93ddff',
+                  fontFamily: 'Poppins-SemiBold',
+                }}>
+                  Preview Response
+                </Text>
+              </TouchableOpacity>
+  
+            </View>
           </View>
-        }
-
-      </View>
+          
+          {!exportSelected ?
+            <View style={{
+              justifyContent: 'center',
+            }}>
+              <TouchableOpacity 
+                onPress={() => {
+                  setExportSelected(true);
+                  handleAddExport(survey);
+                }}
+                style={{
+                  borderWidth: 1.75,
+                  borderColor: '#cccccc',
+                  borderRadius: 2,
+                  width: getResponsiveWidth(21),
+                  height: getResponsiveHeight(21),
+                }}
+              /> 
+              </View>
+            :
+            <View style={{
+              justifyContent: 'center',
+            }}>
+              <TouchableOpacity 
+                onPress={() => {
+                  setExportSelected(false);
+                  handleRemoveExport(survey);    
+                }}
+                style={{
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: 2,
+                  width: getResponsiveWidth(21),
+                  height: getResponsiveHeight(21),
+                  backgroundColor: '#76B1CC',
+                }}
+              >
+                <EcoCheck 
+                  stroke='#f1f1f1'
+                  strokeWidth={2}
+                  width={getResponsiveWidth(14)}
+                  height={getResponsiveHeight(10)}
+                />
+              </TouchableOpacity>
+            </View>
+          }
+        </View>
+      ))
+      }
 
       <View 
         style={{

@@ -22,6 +22,7 @@ import TableComponent from "./elements/Table"
 import TableTools from "./tools/TableTools"
 import ViewShot from "react-native-view-shot"
 import HorizontalLine from "./elements/HorizontalLine"
+import VerticalLine from "./elements/VerticalLine"
 import Checkbox from "./elements/Checkbox"
 import DeleteComponent from "./popups/DeleteComponent"
 
@@ -278,6 +279,15 @@ const Canvas = ({useCreateHelpers}) => {
                       />
                     )
                   }
+                  if (element.elementType === "verticalLine") {
+                    return (
+                      <VerticalLine
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
                   if (element.elementType === "checkBox") {
                     return (
                       <Checkbox
@@ -309,7 +319,7 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => handleAddElement("checkBox")
+            onPress={() => handleAddElement("singleLineText")
             // onPress={() => setShowComponentsSlideup(true)
             }
           >
