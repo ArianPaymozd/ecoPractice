@@ -309,7 +309,7 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => handleAddElement("checkBox")
+            onPress={() => setShowComponentsSlideup(true)
             // onPress={() => setShowComponentsSlideup(true)
             }
           >

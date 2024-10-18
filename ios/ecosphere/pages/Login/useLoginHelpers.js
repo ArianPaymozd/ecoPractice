@@ -44,7 +44,8 @@ const useLoginHelpers = () => {
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
-    orgs
+    orgs,
+    setInviteRole,
   } = useUniversalState();
 
   const {
@@ -117,7 +118,7 @@ const useLoginHelpers = () => {
   // HANDLERS
   async function handleDeepLink(event,) {
     let { queryParams } = Linking.parse(event.url);
-    const { o, oN, u, otp } = queryParams;
+    const { o, oN, u, otp, r } = queryParams;
 
     try {
       await AsyncStorage.clear();
@@ -162,6 +163,7 @@ const useLoginHelpers = () => {
         setUserEmail(u);
         setInviteOrgName(oN);
         setInviteOrgCode(o);
+        setInviteRole(parseInt(r));
         setShowJoinOrg(true);
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
         setAuthState(authData.auth);

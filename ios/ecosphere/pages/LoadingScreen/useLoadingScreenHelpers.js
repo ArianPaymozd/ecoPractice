@@ -32,6 +32,7 @@ const useLoadingScreenHelpers = () => {
     setLogo,
     isConnected,
     orgs,
+    setInviteRole
   } = useUniversalState();
 
   const {
@@ -111,10 +112,11 @@ const useLoadingScreenHelpers = () => {
         await fillPermissionInfo(matchToken.userEmail);
         async function handleDeepLink(event, orgs) {
           let { queryParams } = Linking.parse(event.url);
-          const { o, oN, u } = queryParams;
+          const { o, oN, u, otp, r } = queryParams;
           if (u !== userEmail || orgs.some((org) => org.orgCode === o)) return;
           setInviteOrgName(oN);
           setInviteOrgCode(o);
+          setInviteRole(parseInt(r));
           setShowJoinOrg(true);
         }
         setUserEmail(matchToken.userEmail);

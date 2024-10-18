@@ -207,6 +207,7 @@ const Inviting = ({ useOrgModalHelpers }) => {
         <TouchableOpacity
           onPress={() => {
             setInviting(false);
+            setInviteRole(null);
             setInviteRecipient('');
             setOrgInviteErrMsg('');
           }}

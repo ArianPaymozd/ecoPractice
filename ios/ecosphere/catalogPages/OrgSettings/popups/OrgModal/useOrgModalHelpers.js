@@ -84,7 +84,7 @@ const useOrgModalHelpers = (toggler) => {
   const [showMemberControl, setShowMemberControl] = useState(false);
   const [showRoleControl, setShowRoleControl] = useState(false);
   const [inviteRecipient, setInviteRecipient] = useState('');
-  const [inviteRole, setInviteRole] = useState(0);
+  const [inviteRole, setInviteRole] = useState(null);
   const [orgInviteErrMsg, setOrgInviteErrMsg] = useState('');
   const [searchFocusState, setSearchFocusState] = useState(false);
   const [filteredUsers, setFilteredUsers] = useState([]);
@@ -193,6 +193,7 @@ const useOrgModalHelpers = (toggler) => {
         orgCode: orgCode,
         admin: userEmail,
         userEmail: inviteRecipient,
+        role: inviteRole,
       }),
     });
     if (res.ok) {

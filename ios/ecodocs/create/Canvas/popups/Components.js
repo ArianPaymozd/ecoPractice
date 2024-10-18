@@ -1,10 +1,15 @@
-import { TextInput, TouchableOpacity, View, Text, ScrollView } from "react-native"
+import { TextInput, TouchableOpacity, View, Text, ScrollView, Pressable } from "react-native"
 import SlideUp from "../../../../universalComponents/SlideUp"
 import EcoBackArrow from "../../../../assets/EcoBackArrow.svg"
 import EcoSearch from "../../../assets/icons/EcoSearch.svg"
 import { useUniversalState } from "../../../../Context"
 import { fonts } from "@rneui/base"
 import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
+import TextComponent from "../elements/Text"
+import TextInputComponent from "../elements/TextInput"
+import TableComponent from "../elements/Table"
+import HorizontalLine from "../elements/HorizontalLine"
+import Checkbox from "../elements/Checkbox"
 
 
 const Components = ({useCanvasHelpers}) => {
@@ -21,8 +26,174 @@ const Components = ({useCanvasHelpers}) => {
 
 
 
+    elementTypes,
+
+
+
     styles,
+    handleAddElement,
   } = useCanvasHelpers
+
+  const returnElement = (element) => {
+    if (element.elementType === "text") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(66.15),
+            backgroundColor: '#F1F1F1',
+            borderRadius: 4,
+            padding: getResponsiveHeight(10),
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(11),
+              fontFamily: 'Poppins-Regular',
+              color: '#000000',
+            }}
+          >
+            Text
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "singleLineText") {
+      return (
+          <View
+            style={{
+              width: getResponsiveWidth(139),
+              height: getResponsiveHeight(25),
+              borderRadius: 4,
+              borderBottomWidth: 1.25,
+              borderColor: 'rgba(200,200,200,0.8)',
+            }}
+          >
+            <Text
+              style={{
+                fontSize: getResponsiveHeight(11),
+                fontFamily: 'Poppins-Regular',
+                color: '#F1F1F1',
+              }}
+            >
+              Text
+            </Text>
+          </View>
+      )
+    }
+    if (element.elementType === "table") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(75),
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+          }}
+        >
+          {
+            Array(6).fill(0).map((_, i) => {
+              return (
+                <View
+                  style={{
+                    width: getResponsiveWidth(69),
+                    height: getResponsiveHeight(25),
+                    borderColor: '#F1F1F1',
+                    borderTopWidth: i > 1 ? .5 : 1.2,
+                    borderBottomWidth: i < 4 ? .5 : 1.2,
+                    borderRightWidth: i % 2 === 0 ? .5 : 1.2,
+                    borderLeftWidth: i % 2 === 1 ? .5 : 1.2,
+                  }}
+                />
+              )
+            })
+          }
+        </View>
+      )
+    }
+    if (element.elementType === "horizontalLine") {
+      return (
+          <View
+            style={{
+              width: getResponsiveWidth(139),
+              height: 2,
+              backgroundColor: 'rgba(200,200,200,0.8)',
+            }}
+          />
+      )
+    }
+    if (element.elementType === "checkBox") {
+      return (
+        <View
+          style={{
+            height: getResponsiveHeight(90),
+            width: getResponsiveWidth(100),
+            borderRadius: 4,
+            borderWidth: 1.25,
+            borderColor: 'rgba(200,200,200,0.8)',
+            padding: getResponsiveHeight(10),
+            alignItems: 'center',
+          }}
+        >
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              width: getResponsiveWidth(55),
+            }}
+          >
+            <Text
+              style={{
+                fontSize: getResponsiveHeight(11),
+                fontFamily: 'Poppins-Regular',
+                color: '#F1F1F1',
+              }}
+            >
+              Text
+            </Text>
+            <View 
+              style={{
+                height: getResponsiveHeight(20),
+                width: getResponsiveHeight(20),
+                borderRadius: 4,
+                borderWidth: 1.25,
+                borderColor: 'rgba(200,200,200,0.8)',
+              }}
+            />
+          </View>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              width: getResponsiveWidth(55),
+              marginTop: getResponsiveHeight(16),
+            }}
+          >
+            <Text
+              style={{
+                fontSize: getResponsiveHeight(11),
+                fontFamily: 'Poppins-Regular',
+                color: '#F1F1F1',
+              }}
+            >
+              Text
+            </Text>
+            <View 
+              style={{
+                height: getResponsiveHeight(20),
+                width: getResponsiveHeight(20),
+                borderRadius: 4,
+                borderWidth: 1.25,
+                borderColor: 'rgba(200,200,200,0.8)',
+              }}
+            />
+          </View>
+        </View>
+      )
+    }
+  }
 
   return (
     <SlideUp toggler={() => setShowComponentsSlideup(false)} zIndex={25}>
@@ -141,16 +312,55 @@ const Components = ({useCanvasHelpers}) => {
         </View>
 
         <ScrollView style={{
-          height: getResponsiveHeight(633),
+          height: getResponsiveHeight(620),
           marginTop: getResponsiveHeight(28),
+          marginBottom: getResponsiveHeight(13),
         }}>
-          <Text style={{
-            ...styles.grayText,
-            fontSize: getResponsiveHeight(12),
-            marginBottom: getResponsiveHeight(8),
-          }}>
-            COMPONENT CATEGORY
-          </Text>
+          <Pressable
+            style={{
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+            }}
+          >
+            {Object.keys(elementTypes).map((key, index) => {
+              const element = elementTypes[key]
+              return (
+                <TouchableOpacity
+                  style={{
+                    height: getResponsiveHeight(197),
+                    width: getResponsiveWidth(171),
+                    marginTop: getResponsiveHeight(index > 1 ? 48 : 0),
+                  }}
+                  onPress={() => handleAddElement(element.elementType)}
+                >
+                  <Text
+                    style={{
+                      fontFamily: 'Poppins-Medium',
+                      fontSize: getResponsiveHeight(12),
+                      color: '#CCCCCC',
+                    }}
+                  >
+                    {element.elementName}
+                  </Text>
+                  <View
+                    style={{
+                      height: getResponsiveHeight(171),
+                      width: getResponsiveWidth(171),
+                      backgroundColor: '#363636',
+                      marginTop: getResponsiveHeight(8),
+                      borderRadius: 8,
+                      position: 'relative',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                    }}
+                  >
+                    {returnElement(element)}
+                  </View>
+                </TouchableOpacity>
+              )
+            })}
+          </Pressable>
         </ScrollView>
       </View>
 
