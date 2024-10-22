@@ -33,6 +33,7 @@ const Export = ({useModalHelpers}) => {
     handleAddExport,
     handleRemoveExport,
     handleExportPreview,
+    handleExport,
 
 
 
@@ -230,12 +231,14 @@ const Export = ({useModalHelpers}) => {
         >
           <TouchableOpacity 
             disabled = {exportList.length <= 0}
+            onPress={() => handleExport()}
             style={{
               ...styles.fillButton,
               backgroundColor: exportList.length <= 0 ? '#3f3f3f' : '#76B1CC',
               width: getResponsiveWidth(358),
               paddingVertical: getResponsiveHeight(13),
-            }}>
+            }}
+          >
             <Text style={{
               ...styles.headerText, 
               color: exportList.length <= 0 ? '#727272' : '#f1f1f1',

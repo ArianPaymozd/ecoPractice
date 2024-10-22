@@ -1,4 +1,4 @@
-import { ScrollView, Text, TouchableOpacity, View, } from 'react-native';
+import { Image, ScrollView, Text, TouchableOpacity, View, } from 'react-native';
 import { useGlobalState } from '../../../Context';
 import { useUniversalState } from '../../../../Context';
 
@@ -107,19 +107,26 @@ const ResponseList = ({useProjectHelpers}) => {
             flexDirection: 'row',
           }}
         >
-          <View 
+          {!doc.image && <View 
             style={{
               width: getResponsiveWidth(91),
               height: getResponsiveHeight(111),
               backgroundColor: '#F1F1F1',
             }}
-          />
-          <View
-            style={{
-              marginLeft: getResponsiveWidth(16),
-              justifyContent: 'space-between',
-            }}
-          >
+          />}
+            {doc.image && <Image
+              style={{
+                width: getResponsiveWidth(91),
+                height: getResponsiveHeight(111),
+              }}
+              source={{uri: doc.image}}
+            />}
+            <View
+              style={{
+                marginLeft: getResponsiveWidth(16),
+                justifyContent: 'space-between',
+              }}
+            >
             <View>
               <Text
                 numberOfLines={2}
@@ -150,7 +157,7 @@ const ResponseList = ({useProjectHelpers}) => {
                 color: '#7DA632',
                 fontSize: getResponsiveHeight(12),
               }}>
-                Submitted on: 
+                Submitted on: {timeConverter(survey.completedOn).date}
               </Text>
           </View>
         </TouchableOpacity>

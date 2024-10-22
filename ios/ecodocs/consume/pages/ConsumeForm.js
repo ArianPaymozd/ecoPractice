@@ -5,6 +5,7 @@ import EcoSaveBlue from "../../assets/icons/EcoSaveBlue.svg"
 import { useGlobalState } from "../../Context"
 import TextComponent from "../../global/elements/TextComponent"
 import SingleLineInput from "../../global/elements/SingleLineInput"
+import Checkbox from "../../global/elements/Checkbox"
 
 const ConsumeForm = ({useConsumeHelpers}) => {
   const {
@@ -114,6 +115,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                 <View>
                   {element.elementType === "text" && <TextComponent element={elementInfo} />}
                   {element.elementType === "singleLineText" && <SingleLineInput element={element} handler={handleEditInput} />}
+                  {element.elementType === "checkBox" && <Checkbox element={element} handler={handleEditInput} />}
                 </View>
               )
             })

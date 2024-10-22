@@ -7,6 +7,7 @@ import SingleLineInput from "../../../../global/elements/SingleLineInput"
 import { useUniversalState } from "../../../../../Context"
 import useFetchHelpers from "../../../../useFetchHelpers"
 import { useGlobalState } from "../../../../Context"
+import { captureRef } from 'react-native-view-shot';
 
 const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
 
@@ -25,6 +26,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
 
   const {
     previewElements, setPreviewElements,
+    screenshotRef,
   } = useCanvasHelpers
 
   const {
@@ -77,6 +79,10 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   
   
   // CONSTANTS
+  const inputs = {
+    singleLineText: true,
+    checkBox: true,
+  }
   
   
   
@@ -262,7 +268,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const isInvalid = (elements) => {
     let index = null
     return [elements.some((e, idx) => {
-      if (e.elementType === "singleLineText" && (idx === 0 || elements[idx - 1].elementType === "seperator")) {
+      if (inputs[e.elementType] === true && (idx === 0 || elements[idx - 1].elementType === "seperator")) {
         index = idx
         return true
       } else {
@@ -279,10 +285,10 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       i = parseInt(i)
       const e = elements[i]
       if (e.elementType === "text") {
-        if (elements[(i) + 1] && elements[(i) + 1]?.elementType === "singleLineText" && i !== 0) {
+        if (elements[(i) + 1] && inputs[elements[(i) + 1]?.elementType] === true && i !== 0) {
           sorted.push(e)
           newShown[e.elementID] = true
-        } else if (elements[(i) - 1] && elements[(i) - 1]?.elementType === "singleLineText") {
+        } else if (elements[(i) - 1] && inputs[elements[(i) - 1]?.elementType] === true) {
           sorted.push(e)
           newShown[e.elementID] = true
         }
@@ -490,7 +496,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   }
 
   const handleSubmit = async () => {
-    await createVersion(docInfo.formID, previewElements)
+    const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
+    await createVersion(docInfo.formID, previewElements, uri)
     const {template, elements} = await getTemplate(docInfo.formID)
     setElements(elements)
     setDocInfo(template)

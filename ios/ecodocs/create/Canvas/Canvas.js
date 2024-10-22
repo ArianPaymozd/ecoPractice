@@ -25,6 +25,7 @@ import HorizontalLine from "./elements/HorizontalLine"
 import VerticalLine from "./elements/VerticalLine"
 import Checkbox from "./elements/Checkbox"
 import DeleteComponent from "./popups/DeleteComponent"
+import MultiLineTextInput from "./elements/MultiLineTextInput.js"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -291,6 +292,15 @@ const Canvas = ({useCreateHelpers}) => {
                   if (element.elementType === "checkBox") {
                     return (
                       <Checkbox
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "multiLineText") {
+                    return (
+                      <MultiLineTextInput
                         index={index}
                         element={element}
                         useCanvasHelpers={helpers}

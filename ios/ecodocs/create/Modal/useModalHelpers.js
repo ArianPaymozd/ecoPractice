@@ -5,6 +5,8 @@ import { useUniversalState } from '../../../Context';
 // import { useFetchHelpers } from '.././useFetchHelpers';
 import * as DocumentPicker from 'expo-document-picker';
 import useFetchHelpers from "../../useFetchHelpers";
+import * as Print from 'expo-print';
+import { shareAsync } from 'expo-sharing';
 
 const useModalHelpers = (useCreateHelpers) => {
 
@@ -19,6 +21,8 @@ const useModalHelpers = (useCreateHelpers) => {
     surveys,
     setSurveys,
     timeConverter,
+    getResponsiveHeight,
+    getResponsiveWidth,
   } = useUniversalState();
 
   const {
@@ -358,6 +362,68 @@ const useModalHelpers = (useCreateHelpers) => {
     let timestamp = (new Date(date).getTime() / 1000) + 43199
     setAssignDueDate(timestamp)
   }
+  const returnExportElements = (elements, surveyElements) => {
+    return elements.map((element) => {
+      const surveyElement = surveyElements.find((i) => i.elementID === element.elementID)
+      return `<div
+        style="
+          position: absolute;
+          border: 1px solid black;
+          width: ${element.width}px;
+          height: ${element.height}px;
+          top: ${element.y}px;
+          left: ${element.x}px;
+        "
+      >
+        <p>${element.elementType}</p>
+      </div>`
+    }).join("")
+  }
+
+  const handleExport = async () => {
+    const canvasWidth = getResponsiveWidth(358)
+    const canvasHeight = getResponsiveHeight(463)
+    for (const response of exportList) {
+      const {elements, template} = await getFormVersion(modalDocID, response.versionID)
+      const {survey, elements: surveyElements} = await getSurvey(response.formID, response.versionID, response.userEmail)
+      const html = `
+        <html>
+          <head>
+            <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+            <style>
+              .page {
+                width: 10000px;
+                height: 10000px;
+                background-color: coral;
+                position: absolute;
+                top: 0px;
+                left: 0px;
+              }
+            </style>
+          </head>
+          <body>
+            <div style="width: 99%; height: 99%; position: absolute; top: 0px; left: 0px; border: 1px solid pink;">
+              ${returnExportElements(elements, surveyElements)}
+            </div>
+          </body>
+        </html
+      `;
+      console.log(html)
+      const { uri } = await Print.printToFileAsync({
+        html: html,
+        width: 403,
+        height: 524,
+        margins: {
+          left: 0,
+          top: 0,
+          right: 0,
+          bottom: 0,
+        },
+      });
+      await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
+    }
+  }
 
 
 
@@ -515,6 +581,7 @@ const useModalHelpers = (useCreateHelpers) => {
         handleSetSurveyDate,
         handleClearTags,
         handleExportPreview,
+        handleExport,
 
 
 

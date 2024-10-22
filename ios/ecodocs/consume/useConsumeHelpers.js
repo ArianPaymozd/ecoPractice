@@ -79,6 +79,10 @@ const useConsumeHelpers = () => {
     setSurveyElements(newElements)
   }
 
+  const handleEditCheck = (value, elementID) => {
+
+  }
+
   const handleSave = async () => {
     await saveSurvey(surveyElements)
     let completed = true

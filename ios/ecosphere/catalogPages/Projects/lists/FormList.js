@@ -1,4 +1,4 @@
-import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from 'react-native';
+import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable, Image } from 'react-native';
 import { useGlobalState } from '../../../Context';
 import { gridArea } from '../../../../layoutHelpers';
 import { useEffect, useState } from 'react';
@@ -114,13 +114,20 @@ const FormList = ({useProjectHelpers}) => {
           flexDirection: 'row',
         }}
       >
-        <View 
+        {!doc.image && <View 
           style={{
             width: getResponsiveWidth(91),
             height: getResponsiveHeight(111),
             backgroundColor: '#F1F1F1',
           }}
-        />
+        />}
+        {doc.image && <Image
+          style={{
+            width: getResponsiveWidth(91),
+            height: getResponsiveHeight(111),
+          }}
+          source={{uri: doc.image}}
+        />}
         <View
           style={{
             marginLeft: getResponsiveWidth(16),

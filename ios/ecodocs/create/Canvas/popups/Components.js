@@ -133,6 +133,29 @@ const Components = ({useCanvasHelpers}) => {
           />
       )
     }
+    if (element.elementType === "multiLineText") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(66.15),
+            backgroundColor: '#F1F1F1',
+            borderRadius: 4,
+            padding: getResponsiveHeight(10),
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(11),
+              fontFamily: 'Poppins-Regular',
+              color: '#000000',
+            }}
+          >
+            Label
+          </Text>
+        </View>
+      )
+    }
     if (element.elementType === "checkBox") {
       return (
         <View

@@ -6,6 +6,7 @@ import { useUniversalState } from "../../../../../Context"
 import EcoDragBurger from "../../../../assets/icons/EcoDragBurger.svg"
 import { memo, useEffect } from "react"
 import Seperator from "./Seperator"
+import Checkbox from "../../../../global/elements/Checkbox"
 
 const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
 
@@ -165,6 +166,7 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
     >
       {element.elementType === "text" && <TextComponent element={element} />}
       {element.elementType === "singleLineText" && <SingleLineInput element={element} />}
+      {element.elementType === "checkBox" && <Checkbox element={element} />}
       {element.elementType === "seperator" && <Seperator element={element} />}
     </View>
   )

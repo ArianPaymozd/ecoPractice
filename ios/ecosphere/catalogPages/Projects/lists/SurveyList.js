@@ -1,4 +1,4 @@
-import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from 'react-native';
+import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable, Image } from 'react-native';
 import { useGlobalState } from '../../../Context';
 import { gridArea } from '../../../../layoutHelpers';
 import { useEffect, useState } from 'react';
@@ -114,13 +114,20 @@ const SurveyList = ({useProjectHelpers}) => {
           flexDirection: 'row',
         }}
       >
-        <View 
+        {!doc.image && <View 
           style={{
             width: getResponsiveWidth(91),
             height: getResponsiveHeight(111),
             backgroundColor: '#F1F1F1',
           }}
-        />
+        />}
+        {doc.image && <Image
+          style={{
+            width: getResponsiveWidth(91),
+            height: getResponsiveHeight(111),
+          }}
+          source={{uri: doc.image}}
+        />}
         <View
           style={{
             marginLeft: getResponsiveWidth(16),
@@ -163,23 +170,62 @@ const SurveyList = ({useProjectHelpers}) => {
             </Text>
           </View>
           <View>
-            <Text
-              style={{
-                fontFamily: 'Poppins-SemiBold',
-                color: '#f1f1f1',
-                fontSize: getResponsiveHeight(12),
-              }}
-            >
-              Due: {timeConverter(doc.lastModified / 1000).date}
-            </Text>
-            <Text style={{
-              fontFamily: 'Poppins-Medium',
-              color: '#CCCCCC',
-              fontSize: getResponsiveHeight(11),
-              marginTop: getResponsiveHeight(4),
-            }}>
-              Progress:
-            </Text>
+            {
+              Date.now() / 1000 < survey.dueOn && survey.completed !== true && 
+                <Text
+                style={{
+                  fontFamily: 'Poppins-SemiBold',
+                  color: '#f1f1f1',
+                  fontSize: getResponsiveHeight(12),
+                }}
+              >
+                Due: {timeConverter(survey.dueOn).date}
+              </Text>
+            }
+            {
+              Date.now() / 1000 > survey.dueOn && 
+                <Text
+                style={{
+                  fontFamily: 'Poppins-Bold',
+                  color: '#CF6679',
+                  fontSize: getResponsiveHeight(12),
+                }}
+              >
+                Past Due: {timeConverter(survey.dueOn).date}
+              </Text>
+            }
+            {
+              Date.now() / 1000 < survey.dueOn && survey.completed === true && 
+                <Text
+                style={{
+                  fontFamily: 'Poppins-SemiBold',
+                  color: '#7DA632',
+                  fontSize: getResponsiveHeight(12),
+                }}
+              >
+                Submitted: {timeConverter(survey.completedOn).date}
+              </Text>
+            }
+            {survey.completed !== true && 
+              <Text style={{
+                fontFamily: 'Poppins-Medium',
+                color: '#CCCCCC',
+                fontSize: getResponsiveHeight(11),
+                marginTop: getResponsiveHeight(4),
+              }}>
+                Progress:
+              </Text>
+            }
+            {survey.completed === true && 
+              <Text style={{
+                fontFamily: 'Poppins-Bold',
+                color: '#CCCCCC',
+                fontSize: getResponsiveHeight(11),
+                marginTop: getResponsiveHeight(4),
+              }}>
+                Can be edited until: {timeConverter(survey.dueOn).date}
+              </Text>
+            }
           </View>
         </View>
       </TouchableOpacity>

@@ -120,6 +120,16 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Single-line Input"
     },
+    multiLineText: {
+      elementType: "multiLineText",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 100,
+      width: 200,
+      rotation: 0,
+      elementName: "Multi-line Input"
+    },
     table: {
       elementType: "table",
       formID: docInfo.formID,
@@ -1225,6 +1235,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
       editingTable, setEditingTable,
       tableElements, setTableElements,
       showDeleteComponent, setShowDeleteComponent,
+
+
+
+      screenshotRef,
 
 
 
