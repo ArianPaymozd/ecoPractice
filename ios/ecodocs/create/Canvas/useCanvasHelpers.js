@@ -120,6 +120,26 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Single-line Input"
     },
+    radio: {
+      elementType: "radio",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 40,
+      width: 200,
+      rotation: 0,
+      elementName: "Radio"
+    },
+    image: {
+      elementType: "image",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 40,
+      width: 200,
+      rotation: 0,
+      elementName: "Image"
+    },
     multiLineText: {
       elementType: "multiLineText",
       formID: docInfo.formID,

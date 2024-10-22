@@ -122,6 +122,28 @@ const Components = ({useCanvasHelpers}) => {
           />
       )
     }
+    if (element.elementType === "radio") {
+      return (
+          <View
+            style={{
+              width: getResponsiveWidth(139),
+              height: 2,
+              backgroundColor: 'rgba(200,200,200,0.8)',
+            }}
+          />
+      )
+    }
+    if (element.elementType === "image") {
+      return (
+          <View
+            style={{
+              width: getResponsiveWidth(139),
+              height: 2,
+              backgroundColor: 'rgba(200,200,200,0.8)',
+            }}
+          />
+      )
+    }
     if (element.elementType === "verticalLine") {
       return (
           <View

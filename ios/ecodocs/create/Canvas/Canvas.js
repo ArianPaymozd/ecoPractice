@@ -307,6 +307,24 @@ const Canvas = ({useCreateHelpers}) => {
                       />
                     )
                   }
+                  if (element.elementType === "radio") {
+                    return (
+                      <Checkbox
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "image") {
+                    return (
+                      <MultiLineTextInput
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
                 })
               }
             </Animated.View>
