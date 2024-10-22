@@ -26,6 +26,7 @@ import VerticalLine from "./elements/VerticalLine"
 import Checkbox from "./elements/Checkbox"
 import DeleteComponent from "./popups/DeleteComponent"
 import MultiLineTextInput from "./elements/MultiLineTextInput.js"
+import ImageComponent from "./elements/Image"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -318,7 +319,7 @@ const Canvas = ({useCreateHelpers}) => {
                   }
                   if (element.elementType === "image") {
                     return (
-                      <MultiLineTextInput
+                      <ImageComponent
                         index={index}
                         element={element}
                         useCanvasHelpers={helpers}

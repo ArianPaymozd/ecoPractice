@@ -1,87 +1,70 @@
-const Radio = ({selected, element}) => {
+import { Dimensions, Text, TouchableOpacity, View } from "react-native"
+import { TextInput } from "react-native-gesture-handler"
+import Animated from "react-native-reanimated"
+import { useUniversalState } from "../../../../Context"
+import DimentionAdjusters from "../tools/DimentionAdjusters"
+import HighlightableText from "../tools/HighlightableText"
+import AnimatedItem from "../tools/AnimatedItem"
+import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
+
+const Radio = ({element, index, useCanvasHelpers}) => {
+
+	const {
+		getResponsiveWidth,
+	} = useUniversalState()
+
+  const { 
+    invalid,
+    selected, setSelected,
+    selectedText, setSelectedText,
+
+
+
+
+    dragStyles,
+
+
+    handleEditElement,
+    handleSelectElement,
+  } = useCanvasHelpers
+  
+
+
+
   return (
     <>
-      <GestureDetector gesture={drag}>
-        <View
-          style={{
-            height: canvasHeight,
-            width: canvasWidth,
-            backgroundColor: "white",
-            justifyContent: "center",
-            alignItems: "center",
-            position: "relative",
-            transform: [{scale: 1}]
-          }}
-        >
-          {
-            selected && selected.elementID === element.elementID ?  <Animated.View
-                key={index}
-                style={[{
-                  height: element.height,
-                  width: element.width,
-                  backgroundColor: "black",
-                  position: "absolute",
-                  borderColor: invalid ? "red" : "blue",
-                  top: element.y,
-                  left: element.x,
-                  borderWidth: 1,
-                }, dragStyles]}
-              >
-                <View
-                  style={{
-                    height: element.height,
-                    width: element.width,
-                    borderRadius: 50,
-                    padding: 1,
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
-                  {element.radio && <View
-                    style={{
-                      height: element.height - 2,
-                      width: element.width - 2,
-                      borderRadius: 50,
-                      backgroundColor: "blue",
-                    }}
-                  />}
-                </View>
-              </Animated.View> : 
-              <View
-                key={index}
-                style={{
-                  height: element.height,
-                  width: element.width,
-                  backgroundColor: "black",
-                  position: "absolute",
-                  borderColor: invalid ? "red" : "blue",
-                  top: element.y,
-                  left: element.x,
-                }}
-              >
-                <View
-                  style={{
-                    height: element.height,
-                    width: element.width,
-                    borderRadius: 50,
-                    padding: 1,
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
-                  {element.radio && <View
-                    style={{
-                      height: element.height - 2,
-                      width: element.width - 2,
-                      borderRadius: 50,
-                      backgroundColor: "blue",
-                    }}
-                  />}
-                </View>
-              </View>
-          }
-        </View>
-      </GestureDetector>
+			<AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
+      {
+					Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_label")).map((key, i) => {
+						const idx = key.split("_")[1]
+						const value = element[`radio_${idx}_value`]
+
+						return (
+							<View style={{
+								flexDirection: "row",
+								alignItems: "center",
+							}}>
+								<View 
+								style={{
+									height: getResponsiveHeight(26),
+									width: getResponsiveHeight(26),
+									borderWidth: 1.75,
+									borderColor: "#c6c6c6",
+									borderRadius: 4,
+									marginRight: getResponsiveWidth(12),
+									justifyContent: "center",
+									alignItems: "center",
+								}}/>
+								<TextInput
+									value={element[key]}
+									onChangeText={(e) => handleCheckBox(key, e, element.elementID)}
+									placeholder={`Option ${parseInt(idx) + 1}`}
+								/>
+							</View>
+						)
+					})
+				}
+			</AnimatedItem>
     </>
   )
 }

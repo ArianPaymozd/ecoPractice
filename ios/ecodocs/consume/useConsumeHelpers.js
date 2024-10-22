@@ -20,12 +20,15 @@ const useConsumeHelpers = () => {
     surveyInfo, setSurveyInfo,
     surveyElements, setSurveyElements,
     setUserState,
+    shownPages, setShownPages,
   } = useGlobalState()
 
   const {
     saveSurvey,
     getSurvey,
     completeSurvey,
+    getShowPages,
+    updateShowSubmitResponse,
   } = useFetchHelpers()
   
   
@@ -34,6 +37,7 @@ const useConsumeHelpers = () => {
   // STATE VALUES
   const [showDaysRemaining, setShowDaysRemaining] = useState(true)
   const [showForm, setShowForm] = useState(false)
+  const [showSubmitResponse, setShowSubmitResponse] = useState(false)
   
   
   
@@ -84,7 +88,6 @@ const useConsumeHelpers = () => {
   }
 
   const handleSave = async () => {
-    await saveSurvey(surveyElements)
     let completed = true
     surveyElements.forEach((element) => {
       console.log(element)
@@ -93,11 +96,25 @@ const useConsumeHelpers = () => {
       }
     })
     if (completed) {
+      if (!showSubmitResponse && !shownPages["show_send_response"]) {
+        console.log("HELLOOO")
+        setShowSubmitResponse(true)
+        return
+      }
       await completeSurvey(surveyInfo.formID, surveyInfo.versionID, userEmail)
+      setShowSubmitResponse(false)
     }
+    await saveSurvey(surveyElements)
     const {survey, elements} = await getSurvey(surveyInfo.formID, surveyInfo.versionID, userEmail)
     setSurveyInfo(survey)
     setSurveyElements(elements)
+  }
+
+  const handleShowSubmitResponse = async () => {
+    const status = shownPages['show_submit_response'] === true
+    await updateShowSubmitResponse(!status)
+    const newShown = await getShowPages()
+    setShownPages(newShown)
   }
   
   
@@ -106,11 +123,13 @@ const useConsumeHelpers = () => {
       return {
         showDaysRemaining, setShowDaysRemaining,
         showForm, setShowForm,
+        showSubmitResponse, setShowSubmitResponse,
 
 
 
         handleEditInput,
         handleSave,
+        handleShowSubmitResponse,
       }
   }
   
