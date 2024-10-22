@@ -41,16 +41,18 @@ const Components = ({useCanvasHelpers}) => {
           style={{
             width: getResponsiveWidth(139),
             height: getResponsiveHeight(66.15),
-            backgroundColor: '#F1F1F1',
-            borderRadius: 4,
-            padding: getResponsiveHeight(10),
+            // backgroundColor: '#F1F1F1',
+            // borderRadius: 4,
+            // padding: getResponsiveHeight(10),
+            justifyContent: 'center',
+            alignItems: 'center',
           }}
         >
           <Text
             style={{
-              fontSize: getResponsiveHeight(11),
-              fontFamily: 'Poppins-Regular',
-              color: '#000000',
+              fontSize: getResponsiveHeight(20),
+              fontFamily: 'Arial',
+              color: 'white',
             }}
           >
             Text
@@ -71,14 +73,52 @@ const Components = ({useCanvasHelpers}) => {
           >
             <Text
               style={{
-                fontSize: getResponsiveHeight(11),
-                fontFamily: 'Poppins-Regular',
+                fontSize: getResponsiveHeight(12),
+                fontFamily: 'Arial',
                 color: '#F1F1F1',
               }}
             >
               Text
             </Text>
           </View>
+      )
+    }
+    if (element.elementType === "longitudeLatitude") {
+      return (
+        <View style={{
+          alignItems: 'center',
+          flexDirection: 'row',
+        }}>
+          <View style={{
+            width: getResponsiveWidth(67),
+            borderBottomColor: 'white',
+            borderBottomWidth: 1,
+            marginRight: getResponsiveWidth(8),
+          }}>
+            <Text style={{
+              fontSize: getResponsiveHeight(11),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              paddingBottom: getResponsiveHeight(8),
+            }}>
+              Longitude
+            </Text>
+          </View>
+          <View style={{
+            width: getResponsiveWidth(67),
+            borderBottomColor: 'white',
+            borderBottomWidth: 1,
+          }}>
+            <Text style={{
+              fontSize: getResponsiveHeight(11),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              paddingBottom: getResponsiveHeight(8),
+            }}>
+              Latitude
+            </Text>
+          </View>
+        </View>
       )
     }
     if (element.elementType === "table") {
@@ -169,7 +209,7 @@ const Components = ({useCanvasHelpers}) => {
           <Text
             style={{
               fontSize: getResponsiveHeight(11),
-              fontFamily: 'Poppins-Regular',
+              fontFamily: 'Arial',
               color: '#000000',
             }}
           >
@@ -202,7 +242,7 @@ const Components = ({useCanvasHelpers}) => {
             <Text
               style={{
                 fontSize: getResponsiveHeight(11),
-                fontFamily: 'Poppins-Regular',
+                fontFamily: 'Arial',
                 color: '#F1F1F1',
               }}
             >
@@ -230,7 +270,7 @@ const Components = ({useCanvasHelpers}) => {
             <Text
               style={{
                 fontSize: getResponsiveHeight(11),
-                fontFamily: 'Poppins-Regular',
+                fontFamily: 'Arial',
                 color: '#F1F1F1',
               }}
             >

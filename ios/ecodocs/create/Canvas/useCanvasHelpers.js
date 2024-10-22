@@ -207,6 +207,16 @@ const useCanvasHelpers = (useCreateHelpers) => {
       check_1_value: false,
       elementName: "Checkbox"
     },
+    longitudeLatitude:{
+      elementType: "longitudeLatitude",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 29,
+      width: 304,
+      rotation: 0,
+      elementName: "Longitude/Latitude",
+    }
   }
   
   

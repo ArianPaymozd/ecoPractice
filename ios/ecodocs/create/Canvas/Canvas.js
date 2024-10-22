@@ -22,6 +22,7 @@ import TableComponent from "./elements/Table"
 import TableTools from "./tools/TableTools"
 import ViewShot from "react-native-view-shot"
 import HorizontalLine from "./elements/HorizontalLine"
+import LongitudeLatitude from "./elements/LongitudeLatitude"
 import VerticalLine from "./elements/VerticalLine"
 import Checkbox from "./elements/Checkbox"
 import DeleteComponent from "./popups/DeleteComponent"
@@ -319,6 +320,15 @@ const Canvas = ({useCreateHelpers}) => {
                   if (element.elementType === "image") {
                     return (
                       <MultiLineTextInput
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === 'longitudeLatitude') {
+                    return (
+                      <LongitudeLatitude
                         index={index}
                         element={element}
                         useCanvasHelpers={helpers}
