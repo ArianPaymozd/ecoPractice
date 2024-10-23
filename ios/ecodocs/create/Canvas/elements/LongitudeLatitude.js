@@ -4,6 +4,7 @@ import Animated from "react-native-reanimated"
 import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
+import AnimatedItem from "../tools/AnimatedItem"
 
 const LongitudeLatitude = ({element, index, useCanvasHelpers}) => {
 
@@ -27,125 +28,50 @@ const LongitudeLatitude = ({element, index, useCanvasHelpers}) => {
 
   return (
     <>
-      {
-        selected && selected.elementID === element.elementID ?  
-        <Animated.View
-            key={index}
-            style={[{
-              height: element.height,
-              width: element.width,
-              position: "absolute",
-              top: element.y,
-              left: element.x,
-            }, dragStyles]}
-          >
-          <Animated.View 
-            style={[{width: dragStyles.width}, {
-              position: "absolute",
-              bottom: 4,
-              left: 0,
-              width: "44%",
-              marginLeft: 12,
-              height: 1.25,
-              zIndex: 1,
-              backgroundColor: "#c8c8c8",
-            }]}
-          >
-            <Text style={{
-              position: "absolute",
-              bottom: 12,
-              left: 0,
-              fontSize: 13,
-              color: "#c8c8c8",
-            }}>
-              Longtitude
-            </Text>
-          </Animated.View>
-          <Animated.View 
-            style={[{width: dragStyles.width}, {
-              position: "absolute",
-              bottom: 4,
-              left: 132,
-              width: "44%",
-              marginLeft: 16,
-              marginRight: 12,
-              height: 1.25,
-              zIndex: 1,
-              backgroundColor: "#c8c8c8",
-            }]}
-          >
-            <Text style={{
-              position: "absolute",
-              bottom: 12,
-              left: 0,
-              fontSize: 13,
-              color: "#c8c8c8",
-            }}>
-              Latitude
-            </Text>
-          </Animated.View>
-            <DimentionAdjusters useCanvasHelpers={useCanvasHelpers} />
-          </Animated.View> : 
-          <TouchableOpacity
-            onPress={() => {handleSelectElement(element)}}
-            key={index}
+      <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
+        <View style={{
+          paddingHorizontal: 12,
+					height: element.height,
+					width: element.width,
+          alignItems: "center",
+          flexDirection: "row",
+          justifyContent: 'space-between'
+        }}>
+          <View 
             style={{
-              height: element.height,
-              width: element.width,
-              position: "absolute",
-              // borderColor: "black",
-              // borderWidth: 1,
-              top: element.y,
-              left: element.x,
+              borderBottomColor: "#c8c8c8",
+              borderBottomWidth: 1.25,
+              width: "48%",
             }}
           >
-          <Animated.View 
-            style={[{width: dragStyles.width}, {
-              position: "absolute",
-              bottom: 4,
-              left: 0,
-              width: "44%",
-              marginLeft: 12,
-              height: 1.25,
-              zIndex: 1,
-              backgroundColor: "#c8c8c8",
-            }]}
-          >
             <Text style={{
-              position: "absolute",
-              bottom: 12,
-              left: 0,
               fontSize: 13,
+              fontStyle: "italic",
               color: "#c8c8c8",
+              paddingBottom: 12,
             }}>
-              Longtitude
+              Longitude
             </Text>
-          </Animated.View>
-          <Animated.View 
-            style={[{width: dragStyles.width}, {
-              position: "absolute",
-              bottom: 4,
-              left: 132,
-              width: "44%",
-              marginLeft: 16,
-              marginRight: 12,
-              height: 1.25,
-              zIndex: 1,
-              backgroundColor: "#c8c8c8",
-            }]}
+          </View>
+          <View
+            style={{
+              borderBottomColor: "#c8c8c8",
+              borderBottomWidth: 1.25,
+              width: "48%",
+            }}
           >
             <Text style={{
-              position: "absolute",
-              bottom: 12,
-              left: 0,
               fontSize: 13,
+              fontStyle: "italic",
               color: "#c8c8c8",
+              paddingBottom: 12,
             }}>
               Latitude
             </Text>
-          </Animated.View>
-          </TouchableOpacity>
-      }
+          </View>
+        </View>
+          {/* <DimentionAdjusters useCanvasHelpers={useCanvasHelpers} /> */}
+        </AnimatedItem> 
     </>
   )
 }
