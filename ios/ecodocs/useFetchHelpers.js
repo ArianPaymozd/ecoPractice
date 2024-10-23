@@ -530,7 +530,24 @@ const useFetchHelpers = () => {
       ),
     });
     const userJson = await res.json()
-    console.log("HERE", userJson)
+  }
+
+  const updateShowSubmitResponse = async (value) => {
+    const res = await fetch(`${Config.ECOSPHERE_SERVER}/api/user/update-attribute`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify(
+        {
+          userEmail: userEmail,
+          value: value,
+          key: 'show_submit_response'
+        }
+      ),
+    });
+    const userJson = await res.json()
   }
 
   const getShowPages = async () => {
@@ -581,6 +598,7 @@ const useFetchHelpers = () => {
     getFormsByTag,
     deleteTag,
     updateShowCanvasDelete,
+    updateShowSubmitResponse,
     getShowPages,
   }
 }

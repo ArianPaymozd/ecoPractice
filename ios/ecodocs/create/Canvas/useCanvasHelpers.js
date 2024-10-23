@@ -7,6 +7,7 @@ import { Gesture } from "react-native-gesture-handler";
 import { useGlobalState } from "../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
 import { captureRef } from 'react-native-view-shot';
+import * as ImagePicker from 'expo-image-picker';
 
 const useCanvasHelpers = (useCreateHelpers) => {
 
@@ -128,6 +129,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
       height: 40,
       width: 200,
       rotation: 0,
+      radio_0_label: "",
+      radio_0_value: false,
+      radio_1_label: "",
+      radio_1_value: false,
       elementName: "Radio"
     },
     image: {
@@ -138,6 +143,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       height: 178,
       width: 318,
       rotation: 0,
+      uri: "",
       elementName: "Image"
     },
     multiLineText: {
@@ -206,6 +212,16 @@ const useCanvasHelpers = (useCreateHelpers) => {
       check_1_label: "",
       check_1_value: false,
       elementName: "Checkbox"
+    },
+    drawing: {
+      elementType: "drawing",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 100,
+      width: 200,
+      rotation: 0,
+      elementName: "Drawing"
     },
     longitudeLatitude:{
       elementType: "longitudeLatitude",
@@ -297,7 +313,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Address"
     },
-
   }
   
   
@@ -1026,6 +1041,30 @@ const useCanvasHelpers = (useCreateHelpers) => {
   
   // HANDLERS
 
+    const handleSelectImage = async (elementID) => {
+      await ImagePicker.requestMediaLibraryPermissionsAsync()
+      const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
+      if (!allowed.granted) return
+      let result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        quality: 1,
+        exif: true,
+        allowsMultipleSelection: false,
+      });
+      const larger = result.assets[0].width > result.assets[0].height ? result.assets[0].width : result.assets[0].height
+      const scale = 300 / larger
+      const newElements = [...elements].map(doc => {
+        if (doc.elementID === elementID) {
+          console.log(result)
+          doc.uri = result.assets[0].uri
+          doc.width = result.assets[0].width * scale
+          doc.height = result.assets[0].height * scale
+        }
+        return doc
+      })
+      setElements(newElements)
+    }
+
     const handleOpenPreview = () => {
       const newElements = orderElements()
       setPreviewElements(newElements)
@@ -1403,6 +1442,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       handleCheckBox,
       handleDeleteElement,
       handleShowDeleteElement,
+      handleSelectImage,
 
 
 
