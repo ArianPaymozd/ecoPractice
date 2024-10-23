@@ -1,0 +1,62 @@
+import { Dimensions, Text, TouchableOpacity, View } from "react-native"
+import { TextInput } from "react-native-gesture-handler"
+import Animated from "react-native-reanimated"
+import { useUniversalState } from "../../../../Context"
+import DimentionAdjusters from "../tools/DimentionAdjusters"
+import HighlightableText from "../tools/HighlightableText"
+import AnimatedItem from "../tools/AnimatedItem"
+import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
+import EcoDraw from "../../../assets/icons/EcoDraw.svg"
+
+const Drawing = ({element, index, useCanvasHelpers}) => {
+
+	const {
+		getResponsiveWidth,
+    getResponsiveHeight,
+	} = useUniversalState()
+
+  const { 
+    invalid,
+    selected, setSelected,
+    selectedText, setSelectedText,
+
+
+
+
+    dragStyles,
+
+
+    handleEditElement,
+    handleSelectElement,
+  } = useCanvasHelpers
+  
+
+
+
+  return (
+    <>
+			<AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
+				<View style={{
+					justifyContent: "center",
+					alignItems: "center",
+					height: element.height,
+					width: element.width,
+					paddingHorizontal: getResponsiveWidth(12),
+				}}>
+          <EcoDraw />
+        <Text
+          style={{
+            color: "#A5A5A5",
+            fontSize: getResponsiveHeight(13),
+            fontFamily: "Poppins-SemiBold",
+          }}
+        >
+          Draw
+        </Text>
+				</View>
+			</AnimatedItem>
+    </>
+  )
+}
+
+export default Drawing

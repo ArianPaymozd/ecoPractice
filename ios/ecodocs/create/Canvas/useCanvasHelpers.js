@@ -213,6 +213,17 @@ const useCanvasHelpers = (useCreateHelpers) => {
       check_1_value: false,
       elementName: "Checkbox"
     },
+    drawing: {
+      elementType: "drawing",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 100,
+      width: 200,
+      rotation: 0,
+      elementName: "Drawing"
+    },
+
   }
   
   

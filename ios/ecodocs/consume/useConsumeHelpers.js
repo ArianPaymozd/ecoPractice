@@ -38,6 +38,8 @@ const useConsumeHelpers = () => {
   const [showDaysRemaining, setShowDaysRemaining] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [showSubmitResponse, setShowSubmitResponse] = useState(false)
+  const [showDrawPage, setShowDrawPage] = useState(false)
+  const [drawID, setDrawID] = useState(null)
   
   
   
@@ -116,6 +118,11 @@ const useConsumeHelpers = () => {
     const newShown = await getShowPages()
     setShownPages(newShown)
   }
+
+  const handleOpenDrawing = (elementID) => {
+    setDrawID(elementID)
+    setShowDrawPage(true)
+  }
   
   
   
@@ -124,12 +131,15 @@ const useConsumeHelpers = () => {
         showDaysRemaining, setShowDaysRemaining,
         showForm, setShowForm,
         showSubmitResponse, setShowSubmitResponse,
+        showDrawPage, setShowDrawPage,
+        drawID, setDrawID,
 
 
 
         handleEditInput,
         handleSave,
         handleShowSubmitResponse,
+        handleOpenDrawing,
       }
   }
   

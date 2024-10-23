@@ -27,6 +27,7 @@ import Checkbox from "./elements/Checkbox"
 import DeleteComponent from "./popups/DeleteComponent"
 import MultiLineTextInput from "./elements/MultiLineTextInput.js"
 import ImageComponent from "./elements/Image"
+import Drawing from "./elements/Drawing"
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -320,6 +321,15 @@ const Canvas = ({useCreateHelpers}) => {
                   if (element.elementType === "image") {
                     return (
                       <ImageComponent
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "drawing") {
+                    return (
+                      <Drawing
                         index={index}
                         element={element}
                         useCanvasHelpers={helpers}

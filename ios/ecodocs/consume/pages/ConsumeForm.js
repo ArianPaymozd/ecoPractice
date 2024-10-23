@@ -6,6 +6,7 @@ import { useGlobalState } from "../../Context"
 import TextComponent from "../../global/elements/TextComponent"
 import SingleLineInput from "../../global/elements/SingleLineInput"
 import Checkbox from "../../global/elements/Checkbox"
+import Drawing from "../../global/elements/Drawing"
 
 const ConsumeForm = ({useConsumeHelpers}) => {
   const {
@@ -29,8 +30,13 @@ const ConsumeForm = ({useConsumeHelpers}) => {
   } = useGlobalState()
 
   const {
+    showDrawPage, setShowDrawPage,
+
+
+
     handleEditInput,
     handleSave,
+    handleOpenDrawing,
   } = useConsumeHelpers
 
 
@@ -116,6 +122,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                   {element.elementType === "text" && <TextComponent element={elementInfo} />}
                   {element.elementType === "singleLineText" && <SingleLineInput element={element} handler={handleEditInput} />}
                   {element.elementType === "checkBox" && <Checkbox element={element} handler={handleEditInput} />}
+                  {element.elementType === "drawing" && <Drawing element={element} handler={() => handleOpenDrawing(element.elementID)} />}
                 </View>
               )
             })

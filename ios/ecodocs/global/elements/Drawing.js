@@ -1,0 +1,60 @@
+import { Text, TextInput, Touchable, TouchableOpacity, View } from "react-native"
+import HighlightableText from "../../create/Canvas/tools/HighlightableText"
+import { useUniversalState } from "../../../Context"
+import EcoDraw from '../../assets/icons/EcoDraw.svg'
+import { Path, Svg } from "react-native-svg"
+
+const Drawing = ({element, handler}) => {
+  const {
+    deviceHeight,
+    deviceWidth,
+    getResponsiveWidth,
+    getResponsiveHeight,
+  } = useUniversalState()
+  return (
+    <TouchableOpacity
+      onPress={() => handler(element.elementID)}
+      style={{
+        width: getResponsiveWidth(360),
+        height: getResponsiveHeight(390),
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundColor: "#FFFFFF",
+      }}
+    >
+      {!element.paths?.length &&
+        <>
+          <EcoDraw />
+          <Text
+            style={{
+              color: "#A5A5A5",
+              fontSize: getResponsiveHeight(13),
+              fontFamily: "Poppins-SemiBold",
+            }}
+          >
+            Tap to Draw
+          </Text>
+        </>
+      }
+      {element.paths?.length > 0 &&
+        <Svg height={getResponsiveHeight(390)} width={getResponsiveWidth(358)}>
+          {
+            element.paths.map((item, index) => (
+              <Path
+                key={`path-${index}`}
+                d={item.path}
+                stroke={item.color}
+                fill={'transparent'}
+                strokeWidth={item.width}
+                strokeLinejoin={'round'}
+                strokeLinecap={'round'}
+              />
+            ))
+          }
+        </Svg>
+      }
+    </TouchableOpacity>
+  )
+}
+
+export default Drawing

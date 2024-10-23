@@ -7,6 +7,7 @@ import EcoDragBurger from "../../../../assets/icons/EcoDragBurger.svg"
 import { memo, useEffect } from "react"
 import Seperator from "./Seperator"
 import Checkbox from "../../../../global/elements/Checkbox"
+import Drawing from "../../../../global/elements/Drawing"
 
 const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
 
@@ -196,6 +197,7 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
       {element.elementType === "text" && <TextComponent element={element} />}
       {element.elementType === "singleLineText" && <SingleLineInput element={element} />}
       {element.elementType === "checkBox" && <Checkbox element={element} />}
+      {element.elementType === "drawing" && <Drawing element={element} />}
       {element.elementType === "seperator" && <Seperator element={element} />}
     </Animated.View>
   )

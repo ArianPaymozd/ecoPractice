@@ -3,6 +3,7 @@ import useConsumeHelpers from "./useConsumeHelpers"
 import DaysRemaining from "./pages/DaysRemaining"
 import ConsumeForm from "./pages/ConsumeForm"
 import SubmitResponse from "./popups/SubmitResponse"
+import DrawPage from "./pages/DrawPage/DrawPage"
 
 const Consume = () => {
   const helpers = useConsumeHelpers()
@@ -11,6 +12,7 @@ const Consume = () => {
     showForm, setShowForm,
     elements, setElements,
     showSubmitResponse, setShowSubmitResponse,
+    showDrawPage, setShowDrawPage,
   } = helpers
   return (
     <>
@@ -22,6 +24,9 @@ const Consume = () => {
       }
       {
         showSubmitResponse && <SubmitResponse useConsumeHelpers={helpers} />
+      }
+      {
+        showDrawPage && <DrawPage useConsumeHelpers={helpers} />
       }
     </>
   )
