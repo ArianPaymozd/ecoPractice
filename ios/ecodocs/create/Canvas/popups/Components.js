@@ -2,6 +2,7 @@ import { TextInput, TouchableOpacity, View, Text, ScrollView, Pressable } from "
 import SlideUp from "../../../../universalComponents/SlideUp"
 import EcoBackArrow from "../../../../assets/EcoBackArrow.svg"
 import EcoSearch from "../../../assets/icons/EcoSearch.svg"
+import EcoPin from "../../../assets/icons/EcoPin.svg"
 import { useUniversalState } from "../../../../Context"
 import { fonts } from "@rneui/base"
 import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
@@ -41,16 +42,18 @@ const Components = ({useCanvasHelpers}) => {
           style={{
             width: getResponsiveWidth(139),
             height: getResponsiveHeight(66.15),
-            backgroundColor: '#F1F1F1',
-            borderRadius: 4,
-            padding: getResponsiveHeight(10),
+            // backgroundColor: '#F1F1F1',
+            // borderRadius: 4,
+            // padding: getResponsiveHeight(10),
+            justifyContent: 'center',
+            alignItems: 'center',
           }}
         >
           <Text
             style={{
-              fontSize: getResponsiveHeight(11),
-              fontFamily: 'Poppins-Regular',
-              color: '#000000',
+              fontSize: getResponsiveHeight(20),
+              fontFamily: 'Arial',
+              color: 'white',
             }}
           >
             Text
@@ -71,14 +74,54 @@ const Components = ({useCanvasHelpers}) => {
           >
             <Text
               style={{
-                fontSize: getResponsiveHeight(11),
-                fontFamily: 'Poppins-Regular',
+                fontSize: getResponsiveHeight(12),
+                fontFamily: 'Arial',
                 color: '#F1F1F1',
               }}
             >
               Text
             </Text>
           </View>
+      )
+    }
+    if (element.elementType === "longitudeLatitude") {
+      return (
+        <View style={{
+          alignItems: 'center',
+          flexDirection: 'row',
+        }}>
+          <View style={{
+            width: getResponsiveWidth(67),
+            borderBottomColor: 'white',
+            borderBottomWidth: 1,
+            marginRight: getResponsiveWidth(8),
+          }}>
+            <Text style={{
+              fontSize: getResponsiveHeight(11),
+              fontFamily: 'Arial',
+              fontStyle: 'italic',
+              color: '#F1F1F1',
+              paddingBottom: getResponsiveHeight(8),
+            }}>
+              Longitude
+            </Text>
+          </View>
+          <View style={{
+            width: getResponsiveWidth(67),
+            borderBottomColor: 'white',
+            borderBottomWidth: 1,
+          }}>
+            <Text style={{
+              fontSize: getResponsiveHeight(11),
+              fontFamily: 'Arial',
+              fontStyle: 'italic',
+              color: '#F1F1F1',
+              paddingBottom: getResponsiveHeight(8),
+            }}>
+              Latitude
+            </Text>
+          </View>
+        </View>
       )
     }
     if (element.elementType === "table") {
@@ -144,6 +187,198 @@ const Components = ({useCanvasHelpers}) => {
           />
       )
     }
+    if (element.elementType === "timestamp") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(25),
+            borderBottomWidth: 1.25,
+            borderColor: 'rgba(200,200,200,0.8)',
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(12),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              fontStyle: 'italic',
+            }}
+          >
+            HH:MM:SS AM/PM
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "date") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(25),
+            borderBottomWidth: 1.25,
+            borderColor: 'rgba(200,200,200,0.8)',
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(12),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              fontStyle: 'italic',
+            }}
+          >
+            MM/DD/YYYY
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "temperature") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(25),
+            borderBottomWidth: 1.25,
+            borderColor: 'rgba(200,200,200,0.8)',
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(12),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              fontStyle: 'italic',
+            }}
+          >
+            F°
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "precipitation") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(25),
+            borderBottomWidth: 1.25,
+            borderColor: 'rgba(200,200,200,0.8)',
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(12),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              fontStyle: 'italic',
+            }}
+          >
+            Precipitation %
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "windSpeed") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(25),
+            borderBottomWidth: 1.25,
+            borderColor: 'rgba(200,200,200,0.8)',
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(12),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              fontStyle: 'italic',
+            }}
+          >
+            Wind MPH
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "windDirection") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(25),
+            borderBottomWidth: 1.25,
+            borderColor: 'rgba(200,200,200,0.8)',
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(12),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              fontStyle: 'italic',
+            }}
+          >
+            Wind Direction
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "address") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(25),
+            borderBottomWidth: 1.25,
+            borderColor: 'rgba(200,200,200,0.8)',
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(12),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              fontStyle: 'italic',
+            }}
+            numberOfLines={1}
+          >
+            Street, City, State, Zip, Country
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "map") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(100),
+            borderWidth: 2.25,
+            borderColor: 'rgba(200,200,200,0.8)',
+            borderStyle: 'dashed',
+            borderRadius: 6, 
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <EcoPin 
+            height={getResponsiveHeight(21)}
+          />
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(12),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              marginTop: getResponsiveHeight(12),
+            }}
+          >
+            Upload Map
+          </Text>
+        </View>
+      )
+    }
     if (element.elementType === "verticalLine") {
       return (
           <View
@@ -169,7 +404,7 @@ const Components = ({useCanvasHelpers}) => {
           <Text
             style={{
               fontSize: getResponsiveHeight(11),
-              fontFamily: 'Poppins-Regular',
+              fontFamily: 'Arial',
               color: '#000000',
             }}
           >
@@ -202,7 +437,7 @@ const Components = ({useCanvasHelpers}) => {
             <Text
               style={{
                 fontSize: getResponsiveHeight(11),
-                fontFamily: 'Poppins-Regular',
+                fontFamily: 'Arial',
                 color: '#F1F1F1',
               }}
             >
@@ -230,7 +465,7 @@ const Components = ({useCanvasHelpers}) => {
             <Text
               style={{
                 fontSize: getResponsiveHeight(11),
-                fontFamily: 'Poppins-Regular',
+                fontFamily: 'Arial',
                 color: '#F1F1F1',
               }}
             >

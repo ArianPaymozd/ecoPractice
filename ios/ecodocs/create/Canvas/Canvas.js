@@ -22,6 +22,15 @@ import TableComponent from "./elements/Table"
 import TableTools from "./tools/TableTools"
 import ViewShot from "react-native-view-shot"
 import HorizontalLine from "./elements/HorizontalLine"
+import Timestamp from "./elements/Timestamp"
+import Address from "./elements/Address"
+import Precipitation from "./elements/Precipitation"
+import Temperature from "./elements/Temperature"
+import WindSpeed from "./elements/WindSpeed"
+import WindDirection from "./elements/WindDirection"
+import Map from "./elements/Map"
+import Date from "./elements/Date"
+import LongitudeLatitude from "./elements/LongitudeLatitude"
 import VerticalLine from "./elements/VerticalLine"
 import Checkbox from "./elements/Checkbox"
 import DeleteComponent from "./popups/DeleteComponent"
@@ -330,6 +339,87 @@ const Canvas = ({useCreateHelpers}) => {
                   if (element.elementType === "drawing") {
                     return (
                       <Drawing
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "timestamp") {
+                    return (
+                      <Timestamp 
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "temperature") {
+                    return (
+                      <Temperature 
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "date") {
+                    return (
+                      <Date
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    ) 
+                  }
+                  if (element.elementType === "precipitation") {
+                    return (
+                      <Precipitation
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    ) 
+                  }
+                  if (element.elementType === "map") {
+                    return (
+                      <Map
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    ) 
+                  }
+                  if (element.elementType === "windSpeed") {
+                    return (
+                      <WindSpeed
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    ) 
+                  }
+                  if (element.elementType === "windDirection") {
+                    return (
+                      <WindDirection
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    ) 
+                  }
+                  if (element.elementType === "address") {
+                    return (
+                      <Address
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    ) 
+                  }
+                  if (element.elementType === 'longitudeLatitude') {
+                    return (
+                      <LongitudeLatitude
                         index={index}
                         element={element}
                         useCanvasHelpers={helpers}

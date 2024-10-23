@@ -116,7 +116,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       formID: docInfo.formID,
       x: 0,
       y: 0,
-      height: 40,
+      height: 56,
       width: 200,
       rotation: 0,
       elementName: "Single-line Input"
@@ -140,8 +140,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       formID: docInfo.formID,
       x: 0,
       y: 0,
-      height: 40,
-      width: 200,
+      height: 178,
+      width: 318,
       rotation: 0,
       uri: "",
       elementName: "Image"
@@ -223,7 +223,96 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Drawing"
     },
-
+    longitudeLatitude:{
+      elementType: "longitudeLatitude",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 53,
+      width: 304,
+      rotation: 0,
+      elementName: "Longitude/Latitude",
+    },
+    timestamp: {
+      elementType: "timestamp",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 56,
+      width: 200,
+      rotation: 0,
+      elementName: "Timestamp"
+    },
+    date: {
+      elementType: "date",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 56,
+      width: 200,
+      rotation: 0,
+      elementName: "Date"
+    },
+    temperature: {
+      elementType: "temperature",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 56,
+      width: 200,
+      rotation: 0,
+      elementName: "Temperature"
+    },
+    precipitation: {
+      elementType: "precipitation",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 56,
+      width: 200,
+      rotation: 0,
+      elementName: "Precipitation"
+    },
+    windSpeed: {
+      elementType: "windSpeed",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 56,
+      width: 200,
+      rotation: 0,
+      elementName: "WindSpeed"
+    },
+    windDirection: {
+      elementType: "windDirection",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 56,
+      width: 200,
+      rotation: 0,
+      elementName: "WindDirection"
+    },
+    map: {
+      elementType: "map",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 178,
+      width: 294,
+      rotation: 0,
+      elementName: "Map"
+    },
+    address: {
+      elementType: "address",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 56,
+      width: 294,
+      rotation: 0,
+      elementName: "Address"
+    },
   }
   
   

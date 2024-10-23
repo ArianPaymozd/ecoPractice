@@ -21,9 +21,9 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
           position: "absolute",
           left: getResponsiveWidth(0),
           top: getResponsiveHeight(0),
-          height: 4,
+          height: 2.5,
           width: "100%",
-          backgroundColor: invalid ? "red" : "blue",
+          backgroundColor: invalid ? "red" : "#3D97DB",
           zIndex: 1,
         }}
         onPressIn={() => setAdjustingDimensions("T")}
@@ -33,9 +33,9 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
           position: "absolute",
           left: getResponsiveWidth(0),
           bottom: getResponsiveHeight(0),
-          height: 4,
+          height: 2.5,
           width: "100%",
-          backgroundColor: invalid ? "red" : "blue",
+          backgroundColor: invalid ? "red" : "#3D97DB",
           zIndex: 1,
         }}
         onPressIn={() => setAdjustingDimensions("B")}
@@ -45,9 +45,9 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
           position: "absolute",
           left: getResponsiveWidth(0),
           top: getResponsiveHeight(0),
-          width: 4,
+          width: 2.5,
           height: "100%",
-          backgroundColor: invalid ? "red" : "blue",
+          backgroundColor: invalid ? "red" : "#3D97DB",
           zIndex: 1,
         }}
         onPressIn={() => setAdjustingDimensions("L")}
@@ -57,9 +57,9 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
           position: "absolute",
           right: getResponsiveWidth(0),
           top: getResponsiveHeight(0),
-          width: 4,
+          width: 2.5,
           height: "100%",
-          backgroundColor: invalid ? "red" : "blue",
+          backgroundColor: invalid ? "red" : "#3D97DB",
           zIndex: 1,
         }}
         onPressIn={() => setAdjustingDimensions("R")}
