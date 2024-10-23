@@ -1,0 +1,72 @@
+import { Dimensions, Text, TouchableOpacity, View } from "react-native"
+import { TextInput } from "react-native-gesture-handler"
+import Animated from "react-native-reanimated"
+import { useUniversalState } from "../../../../Context"
+import EcoPin from "../../../assets/icons/EcoPin.svg"
+import DimentionAdjusters from "../tools/DimentionAdjusters"
+import HighlightableText from "../tools/HighlightableText"
+import AnimatedItem from "../tools/AnimatedItem"
+import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
+
+const Map = ({element, index, useCanvasHelpers}) => {
+
+	const {
+		getResponsiveWidth,
+	} = useUniversalState()
+
+  const { 
+    invalid,
+    selected, setSelected,
+    selectedText, setSelectedText,
+
+
+
+
+    dragStyles,
+
+
+    handleEditElement,
+    handleSelectElement,
+  } = useCanvasHelpers
+  
+
+
+
+  return (
+		<>
+      <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
+        <View style={{
+          paddingHorizontal: 12,
+					height: element.height,
+					width: element.width,
+					justifyContent: 'center',
+        }}>
+					<View style={{
+						borderColor: "#a5a5a5",
+						borderWidth: 2.5,
+						borderRadius: 6, 
+						borderStyle: "dashed",
+						height: element.height - 24,
+						width: element.width - 24,
+						alignItems: "center",
+						flexDirection: "column",
+						justifyContent: 'center',
+					}}>
+						<EcoPin />
+						<Text style={{
+							fontSize: 13,
+							color: "#a5a5a5",
+							paddingBottom: 12,
+							marginTop: 16,
+						}}>
+							Upload map
+						</Text>
+					</View>
+        </View>
+          {/* <DimentionAdjusters useCanvasHelpers={useCanvasHelpers} /> */}
+        </AnimatedItem> 
+    </>
+  )
+}
+
+export default Map
