@@ -35,7 +35,7 @@ const Address = ({element, index, useCanvasHelpers}) => {
 		<>
       <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
         <View style={{
-          paddingHorizontal: 12,
+          paddingHorizontal: getResponsiveWidth(12),
 					height: element.height,
 					width: element.width,
           alignItems: "center",

@@ -3,6 +3,8 @@ import SlideUp from "../../../../universalComponents/SlideUp"
 import EcoBackArrow from "../../../../assets/EcoBackArrow.svg"
 import EcoSearch from "../../../assets/icons/EcoSearch.svg"
 import EcoPin from "../../../assets/icons/EcoPin.svg"
+import EcoPaintBrush from "../../../assets/icons/EcoPaintBrush.svg"
+import EcoSlider1 from "../../../assets/icons/EcoSlider1.svg"
 import { useUniversalState } from "../../../../Context"
 import { fonts } from "@rneui/base"
 import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
@@ -77,11 +79,259 @@ const Components = ({useCanvasHelpers}) => {
                 fontSize: getResponsiveHeight(12),
                 fontFamily: 'Arial',
                 color: '#F1F1F1',
+                fontStyle: 'italic',
               }}
             >
               Text
             </Text>
           </View>
+      )
+    }
+    if (element.elementType === "multiLineText") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(66.15),
+            backgroundColor: '#F1F1F1',
+            borderRadius: 4,
+            padding: getResponsiveHeight(10),
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(11),
+              fontFamily: 'Arial',
+              color: '#000000',
+            }}
+          >
+            Label
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "radio") {
+      return (
+          <View
+            style={{
+              flexDirection: 'column',
+            }}
+          >
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}>
+              <View style={{
+                borderRadius: 999, 
+                borderWidth: 1.5, 
+                borderColor: '#c6c6c6',
+                height: getResponsiveHeight(24),
+                width: getResponsiveHeight(24),
+              }}/>
+              <Text style={{
+                fontSize: getResponsiveHeight(14),
+                fontFamily: 'Arial',
+                color: 'white',
+                marginLeft: getResponsiveWidth(8),
+              }}>
+                Label
+              </Text>
+            </View>
+
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginTop: getResponsiveHeight(20),
+            }}>
+              <View style={{
+                borderRadius: 999, 
+                borderWidth: 1.5, 
+                borderColor: '#c6c6c6',
+                height: getResponsiveHeight(24),
+                width: getResponsiveHeight(24),
+              }}/>
+              <Text style={{
+                fontSize: getResponsiveHeight(14),
+                fontFamily: 'Arial',
+                color: 'white',
+                marginLeft: getResponsiveWidth(8),
+              }}>
+                Label
+              </Text>
+            </View>
+          </View>
+      )
+    }
+    if (element.elementType === "checkBox") {
+      return (
+        <View
+        style={{
+          flexDirection: 'column',
+        }}
+      >
+        <View style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}>
+          <View style={{
+            borderRadius: 3.5, 
+            borderWidth: 1.5, 
+            borderColor: '#c6c6c6',
+            height: getResponsiveHeight(22),
+            width: getResponsiveHeight(22),
+          }}/>
+          <Text style={{
+            fontSize: getResponsiveHeight(14),
+            fontFamily: 'Arial',
+            color: 'white',
+            marginLeft: getResponsiveWidth(8),
+          }}>
+            Label
+          </Text>
+        </View>
+
+        <View style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+          marginTop: getResponsiveHeight(20),
+        }}>
+          <View style={{
+            borderRadius: 3.5, 
+            borderWidth: 1.5, 
+            borderColor: '#c6c6c6',
+            height: getResponsiveHeight(22),
+            width: getResponsiveHeight(22),
+          }}/>
+          <Text style={{
+            fontSize: getResponsiveHeight(14),
+            fontFamily: 'Arial',
+            color: 'white',
+            marginLeft: getResponsiveWidth(8),
+          }}>
+            Label
+          </Text>
+        </View>
+      </View>
+      )
+    }
+    if (element.elementType === "verticalLine") {
+      return (
+          <View
+            style={{
+              width: 2,
+              height: getResponsiveHeight(139),
+              backgroundColor: 'rgba(200,200,200,0.8)',
+            }}
+          />
+      )
+    }
+    if (element.elementType === "horizontalLine") {
+      return (
+          <View
+            style={{
+              width: getResponsiveWidth(139),
+              height: 2,
+              backgroundColor: 'rgba(200,200,200,0.8)',
+            }}
+          />
+      )
+    }
+    if (element.elementType === "image") {
+      return (
+          <View
+            style={{
+              width: getResponsiveWidth(139),
+              height: 2,
+              backgroundColor: 'rgba(200,200,200,0.8)',
+            }}
+          />
+      )
+    }
+    if (element.elementType === 'drawing' ) {
+      return (
+        <View style={{
+          width: getResponsiveWidth(100),
+          backgroundColor: 'white',
+          height: getResponsiveHeight(128),
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
+          <EcoPaintBrush 
+            stroke = {'#000000'}
+            height={getResponsiveHeight(40)}
+          />
+        </View>
+      )
+    }
+    if (element.elementType === "map") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(100),
+            borderWidth: 2.25,
+            borderColor: 'rgba(200,200,200,0.8)',
+            borderStyle: 'dashed',
+            borderRadius: 6, 
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <EcoPin 
+            height={getResponsiveHeight(21)}
+          />
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(12),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              marginTop: getResponsiveHeight(12),
+            }}
+          >
+            Upload Map
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "table") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(75),
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+          }}
+        >
+          {
+            Array(6).fill(0).map((_, i) => {
+              return (
+                <View
+                  style={{
+                    width: getResponsiveWidth(69),
+                    height: getResponsiveHeight(25),
+                    borderColor: '#F1F1F1',
+                    borderTopWidth: i > 1 ? .5 : 1.2,
+                    borderBottomWidth: i < 4 ? .5 : 1.2,
+                    borderRightWidth: i % 2 === 0 ? .5 : 1.2,
+                    borderLeftWidth: i % 2 === 1 ? .5 : 1.2,
+                  }}
+                />
+              )
+            })
+          }
+        </View>
+      )
+    }
+    if (element.elementType === "slider") {
+      return (
+          <EcoSlider1
+            height={getResponsiveHeight(15)}
+          />
       )
     }
     if (element.elementType === "longitudeLatitude") {
@@ -122,69 +372,6 @@ const Components = ({useCanvasHelpers}) => {
             </Text>
           </View>
         </View>
-      )
-    }
-    if (element.elementType === "table") {
-      return (
-        <View
-          style={{
-            width: getResponsiveWidth(139),
-            height: getResponsiveHeight(75),
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-          }}
-        >
-          {
-            Array(6).fill(0).map((_, i) => {
-              return (
-                <View
-                  style={{
-                    width: getResponsiveWidth(69),
-                    height: getResponsiveHeight(25),
-                    borderColor: '#F1F1F1',
-                    borderTopWidth: i > 1 ? .5 : 1.2,
-                    borderBottomWidth: i < 4 ? .5 : 1.2,
-                    borderRightWidth: i % 2 === 0 ? .5 : 1.2,
-                    borderLeftWidth: i % 2 === 1 ? .5 : 1.2,
-                  }}
-                />
-              )
-            })
-          }
-        </View>
-      )
-    }
-    if (element.elementType === "horizontalLine") {
-      return (
-          <View
-            style={{
-              width: getResponsiveWidth(139),
-              height: 2,
-              backgroundColor: 'rgba(200,200,200,0.8)',
-            }}
-          />
-      )
-    }
-    if (element.elementType === "radio") {
-      return (
-          <View
-            style={{
-              width: getResponsiveWidth(139),
-              height: 2,
-              backgroundColor: 'rgba(200,200,200,0.8)',
-            }}
-          />
-      )
-    }
-    if (element.elementType === "image") {
-      return (
-          <View
-            style={{
-              width: getResponsiveWidth(139),
-              height: 2,
-              backgroundColor: 'rgba(200,200,200,0.8)',
-            }}
-          />
       )
     }
     if (element.elementType === "timestamp") {
@@ -349,138 +536,27 @@ const Components = ({useCanvasHelpers}) => {
         </View>
       )
     }
-    if (element.elementType === "map") {
+    if (element.elementType === "signature") {
       return (
         <View
           style={{
             width: getResponsiveWidth(139),
-            height: getResponsiveHeight(100),
-            borderWidth: 2.25,
+            height: getResponsiveHeight(25),
+            borderBottomWidth: 1.25,
             borderColor: 'rgba(200,200,200,0.8)',
-            borderStyle: 'dashed',
-            borderRadius: 6, 
-            alignItems: 'center',
-            justifyContent: 'center',
           }}
         >
-          <EcoPin 
-            height={getResponsiveHeight(21)}
-          />
           <Text
             style={{
               fontSize: getResponsiveHeight(12),
               fontFamily: 'Arial',
               color: '#F1F1F1',
-              marginTop: getResponsiveHeight(12),
+              fontStyle: 'italic',
             }}
+            numberOfLines={1}
           >
-            Upload Map
+            Sign here
           </Text>
-        </View>
-      )
-    }
-    if (element.elementType === "verticalLine") {
-      return (
-          <View
-            style={{
-              width: 2,
-              height: getResponsiveHeight(139),
-              backgroundColor: 'rgba(200,200,200,0.8)',
-            }}
-          />
-      )
-    }
-    if (element.elementType === "multiLineText") {
-      return (
-        <View
-          style={{
-            width: getResponsiveWidth(139),
-            height: getResponsiveHeight(66.15),
-            backgroundColor: '#F1F1F1',
-            borderRadius: 4,
-            padding: getResponsiveHeight(10),
-          }}
-        >
-          <Text
-            style={{
-              fontSize: getResponsiveHeight(11),
-              fontFamily: 'Arial',
-              color: '#000000',
-            }}
-          >
-            Label
-          </Text>
-        </View>
-      )
-    }
-    if (element.elementType === "checkBox") {
-      return (
-        <View
-          style={{
-            height: getResponsiveHeight(90),
-            width: getResponsiveWidth(100),
-            borderRadius: 4,
-            borderWidth: 1.25,
-            borderColor: 'rgba(200,200,200,0.8)',
-            padding: getResponsiveHeight(10),
-            alignItems: 'center',
-          }}
-        >
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              width: getResponsiveWidth(55),
-            }}
-          >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(11),
-                fontFamily: 'Arial',
-                color: '#F1F1F1',
-              }}
-            >
-              Text
-            </Text>
-            <View 
-              style={{
-                height: getResponsiveHeight(20),
-                width: getResponsiveHeight(20),
-                borderRadius: 4,
-                borderWidth: 1.25,
-                borderColor: 'rgba(200,200,200,0.8)',
-              }}
-            />
-          </View>
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              width: getResponsiveWidth(55),
-              marginTop: getResponsiveHeight(16),
-            }}
-          >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(11),
-                fontFamily: 'Arial',
-                color: '#F1F1F1',
-              }}
-            >
-              Text
-            </Text>
-            <View 
-              style={{
-                height: getResponsiveHeight(20),
-                width: getResponsiveHeight(20),
-                borderRadius: 4,
-                borderWidth: 1.25,
-                borderColor: 'rgba(200,200,200,0.8)',
-              }}
-            />
-          </View>
         </View>
       )
     }

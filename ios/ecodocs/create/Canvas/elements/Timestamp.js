@@ -11,6 +11,7 @@ const Timestamp = ({element, index, useCanvasHelpers}) => {
 
 	const {
 		getResponsiveWidth,
+    getResponsiveHeight,
 	} = useUniversalState()
 
   const { 
@@ -35,7 +36,7 @@ const Timestamp = ({element, index, useCanvasHelpers}) => {
 		<>
       <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
         <View style={{
-          paddingHorizontal: 12,
+          paddingHorizontal: getResponsiveWidth(12),
 					height: element.height,
 					width: element.width,
           alignItems: "center",
@@ -50,10 +51,10 @@ const Timestamp = ({element, index, useCanvasHelpers}) => {
             }}
           >
             <Text style={{
-              fontSize: 13,
+              fontSize: getResponsiveHeight(13),
               fontStyle: "italic",
               color: "#c8c8c8",
-              paddingBottom: 12,
+              paddingBottom: getResponsiveHeight(12),
             }}>
               HH:MM:SS AM/PM
             </Text>

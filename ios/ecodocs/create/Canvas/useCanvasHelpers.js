@@ -313,6 +313,27 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Address"
     },
+    signature: {
+      elementType: "signature",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 56,
+      width: 294,
+      rotation: 0,
+      elementName: "Signature"
+    },
+    slider: {
+      elementType: "slider",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 49,
+      width: 297,
+      rotation: 0,
+      elementName: "Slider",
+      maxValue: 10,
+    },
   }
   
   

@@ -104,7 +104,7 @@ const useTemplateHelpers = (useCreateHelpers) => {
         org.push(form)
       }
       if (form.shared === 2 || form.shared === 3) {
-        const formTags = tags.find(i => i.formID === form.formID).tags
+        const formTags = tags.find(i => i.formID === form.formID) === undefined ? [] : tags.find(i => i.formID === form.formID).tags
         let addedToOther = false
         for (const tag of formTags) {
           if (tag === mostUsedTags[0].tag) {

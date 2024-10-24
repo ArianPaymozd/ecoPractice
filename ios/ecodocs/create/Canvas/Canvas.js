@@ -23,6 +23,8 @@ import TableTools from "./tools/TableTools"
 import ViewShot from "react-native-view-shot"
 import HorizontalLine from "./elements/HorizontalLine"
 import Timestamp from "./elements/Timestamp"
+import Signature from "./elements/Signature"
+import Slider from "./elements/Slider"
 import Address from "./elements/Address"
 import Precipitation from "./elements/Precipitation"
 import Temperature from "./elements/Temperature"
@@ -276,6 +278,24 @@ const Canvas = ({useCreateHelpers}) => {
                   if (element.elementType === "table") {
                     return (
                       <TableComponent
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "slider") {
+                    return (
+                      <Slider
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "signature") {
+                    return (
+                      <Signature
                         index={index}
                         element={element}
                         useCanvasHelpers={helpers}

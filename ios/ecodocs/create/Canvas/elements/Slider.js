@@ -6,8 +6,9 @@ import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
 import AnimatedItem from "../tools/AnimatedItem"
 import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
+import EcoSlider from "../../../assets/icons/EcoSlider.svg"
 
-const WindDirection = ({element, index, useCanvasHelpers}) => {
+const Slider = ({element, index, useCanvasHelpers}) => {
 
 	const {
 		getResponsiveWidth,
@@ -35,19 +36,12 @@ const WindDirection = ({element, index, useCanvasHelpers}) => {
 		<>
       <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
         <View style={{
-          paddingHorizontal: 12,
+          paddingHorizontal: getResponsiveWidth(12),
 					height: element.height,
 					width: element.width,
           alignItems: "center",
-          flexDirection: "row",
         }}>
-          <View 
-            style={{
-              borderBottomColor: "#c8c8c8",
-              borderBottomWidth: 1.25,
-              width: "100%",
-            }}
-          />
+					<EcoSlider />
         </View>
           {/* <DimentionAdjusters useCanvasHelpers={useCanvasHelpers} /> */}
         </AnimatedItem> 
@@ -55,4 +49,4 @@ const WindDirection = ({element, index, useCanvasHelpers}) => {
   )
 }
 
-export default WindDirection
+export default Slider
