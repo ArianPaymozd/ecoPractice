@@ -89,6 +89,17 @@ const useConsumeHelpers = () => {
 
   }
 
+  const handleSliderValue = (elementID, value, position) => {
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        element.answer = value
+        element.position = position
+      }
+      return element
+    })
+    setSurveyElements(newElements)
+  }
+
   const handleSave = async () => {
     let completed = true
     surveyElements.forEach((element) => {
@@ -140,6 +151,7 @@ const useConsumeHelpers = () => {
         handleSave,
         handleShowSubmitResponse,
         handleOpenDrawing,
+        handleSliderValue,
       }
   }
   

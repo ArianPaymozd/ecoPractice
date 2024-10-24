@@ -7,6 +7,7 @@ import TextComponent from "../../global/elements/TextComponent"
 import SingleLineInput from "../../global/elements/SingleLineInput"
 import Checkbox from "../../global/elements/Checkbox"
 import Drawing from "../../global/elements/Drawing"
+import Slider from "../../global/elements/Slider/Slider"
 
 const ConsumeForm = ({useConsumeHelpers}) => {
   const {
@@ -37,6 +38,8 @@ const ConsumeForm = ({useConsumeHelpers}) => {
     handleEditInput,
     handleSave,
     handleOpenDrawing,
+    handleSliderValue, 
+
   } = useConsumeHelpers
 
 
@@ -123,6 +126,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                   {element.elementType === "singleLineText" && <SingleLineInput element={element} handler={handleEditInput} />}
                   {element.elementType === "checkBox" && <Checkbox element={element} handler={handleEditInput} />}
                   {element.elementType === "drawing" && <Drawing element={element} handler={() => handleOpenDrawing(element.elementID)} />}
+                  {element.elementType === "slider" && <Slider element={element} handler={handleSliderValue}/>}
                 </View>
               )
             })

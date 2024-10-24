@@ -12,6 +12,7 @@ const Map = ({element, index, useCanvasHelpers}) => {
 
 	const {
 		getResponsiveWidth,
+		getResponsiveHeight,
 	} = useUniversalState()
 
   const { 
@@ -36,7 +37,7 @@ const Map = ({element, index, useCanvasHelpers}) => {
 		<>
       <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
         <View style={{
-          paddingHorizontal: 12,
+          paddingHorizontal: getResponsiveWidth(12),
 					height: element.height,
 					width: element.width,
 					justifyContent: 'center',
@@ -54,10 +55,10 @@ const Map = ({element, index, useCanvasHelpers}) => {
 					}}>
 						<EcoPin />
 						<Text style={{
-							fontSize: 13,
+							fontSize: getResponsiveHeight(13),
 							color: "#a5a5a5",
-							paddingBottom: 12,
-							marginTop: 16,
+							paddingBottom: getResponsiveHeight(12),
+							marginTop: getResponsiveHeight(16),
 						}}>
 							Upload map
 						</Text>
