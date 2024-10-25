@@ -38,8 +38,8 @@ const useDrawHelpers = (useConsumeHelpers) => {
   // STATE VALUES
   const [used, setUsed] = useState([])
   const [paths, setPaths] = useState([])
-  const [drawColor, setDrawColor] = useState("#CCCCCC")
-  const [drawWidth, setDrawWidth] = useState(2)
+  const [drawColor, setDrawColor] = useState("#2A2A2A")
+  const [drawWidth, setDrawWidth] = useState(4)
   const [actionState, setActionState] = useState(0)
   const [selectedClipArt, setSelectedClipArt] = useState(null)
   const [curPath, setCurPath] = useState({
@@ -47,6 +47,8 @@ const useDrawHelpers = (useConsumeHelpers) => {
   })
   const [drawState, setDrawState] = useState('draw')
   const [adjustingDimensions, setAdjustingDimensions] = useState(false)
+  const [showColorPicker, setShowColorPicker] = useState(false)
+  const [showWidthPicker, setShowWidthPicker] = useState(false)
 
   
   
@@ -64,6 +66,8 @@ const useDrawHelpers = (useConsumeHelpers) => {
   
   
   // ANIMATIONs
+  const rotating = useSharedValue(false)
+  const rotateStart = useSharedValue({x: 0, y: 0})
   const rotation = useSharedValue(0)
   const top = useSharedValue(0)
   const left = useSharedValue(0)
@@ -77,7 +81,6 @@ const useDrawHelpers = (useConsumeHelpers) => {
       {translateY: top.value},
       {rotate: `${rotation.value}deg`},
     ],
-    height: height.value,
     width: width.value,
   }))
 
@@ -94,15 +97,19 @@ const useDrawHelpers = (useConsumeHelpers) => {
   .onStart((event) => {
     startDraw(event)
     startMove(event)
+    startRotate(event)
   })
   .onUpdate((event) => {
     updateDraw(event)
     updateMove(event)
-    adjustElementHeight(event.translationX, event.translationY)
+    updateSize(event)
+    updateRotate(event)
   })
   .onEnd((event) => {
     endDraw()
     endMove(event)
+    endSize()
+    endRotate()
   })
   .runOnJS(true);
   
@@ -169,18 +176,16 @@ const useDrawHelpers = (useConsumeHelpers) => {
 
 
   const startMove = (event) => {
-    if (drawState === "draw") return
+    if (drawState === "draw" || adjustingDimensions !== null) return
     const {x, y, translationX, translationY} = event
     const range = used.find(i => i.id === selectedClipArt.id)
-    console.log(x, y, range)
     if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
-      console.log("TRUEEEE")
-      moving.value = true
+      // moving.value = true
     }
   }
 
   const updateMove = (event) => {
-    if (drawState === "draw") return
+    if (drawState === "draw" || adjustingDimensions !== null) return
     const {translationX, translationY} = event
     if (moving.value) {
       top.value = translationY
@@ -190,12 +195,13 @@ const useDrawHelpers = (useConsumeHelpers) => {
   }
   const endMove = (event) => {
     const {translationX, translationY} = event
-    if (drawState === "draw") return
+    if (drawState === "draw" || adjustingDimensions !== null || !moving.value) return
     moving.value = false
     const newLeft = selectedClipArt.left + translationX
     const newTop = selectedClipArt.top + translationY
+    const newHeight = width.value * (50 / 40)
     const rangeIDX = used.findIndex(i => i.id == selectedClipArt.id)
-    const newRange = {id: used[rangeIDX].id, xMin: newLeft, xMax: newLeft + width.value, yMin: newTop, yMax: newTop + height.value}
+    const newRange = {id: used[rangeIDX].id, xMin: newLeft, xMax: newLeft + width.value, yMin: newTop, yMax: newTop + newHeight}
     const newUsed = [...used]
     newUsed.splice(rangeIDX, 1, newRange)
     const newClipArt = {...selectedClipArt, left: newLeft, top: newTop}
@@ -203,82 +209,128 @@ const useDrawHelpers = (useConsumeHelpers) => {
     const newPaths = [...paths]
     newPaths.splice(clipArtIDX, 1, newClipArt)
     setPaths(newPaths)
-    // setSelectedClipArt(prev => ({...prev, left: newLeft, top: newTop}))
+    top.value = 0
+    left.value = 0
+    setSelectedClipArt(prev => ({...prev, left: newLeft, top: newTop}))
     setUsed(newUsed)
   }
+
+  const updateSizeTL = (event) => {
+    if (adjustingDimensions !== "TL") return
+    const {translationX, translationY, velocityX, velocityY} = event
+    const moveBy = -(translationX + translationY) / 2
+    const newWidth = selectedClipArt.width + moveBy
+    if (newWidth <= 0) return
+    width.value = newWidth
+    top.value = - (moveBy / 2)
+    left.value = - (moveBy / 2)
+  }
+
+  const updateSizeTR = (event) => {
+    if (adjustingDimensions !== "TR") return
+    const {translationX, translationY, velocityX, velocityY} = event
+    const moveBy = (-translationX + translationY) / 2
+    const newWidth = selectedClipArt.width - moveBy
+    if (newWidth <= 0) return
+    width.value = newWidth
+    top.value = (moveBy / 2)
+    left.value = (moveBy / 2)
+  }
+
+
+  const updateSizeBL = (event) => {
+    if (adjustingDimensions !== "BL") return
+    const {translationX, translationY, velocityX, velocityY} = event
+    const moveBy = (translationX - translationY) / 2
+    const newWidth = selectedClipArt.width - moveBy
+    if (newWidth <= 0) return
+    width.value = newWidth
+    top.value = (moveBy / 2)
+    left.value = (moveBy / 2)
+  }
+
+
+  const updateSizeBR = (event) => {
+    if (adjustingDimensions !== "BR") return
+    const {translationX, translationY, velocityX, velocityY} = event
+    const moveBy = (translationX + translationY) / 2
+    const newWidth = selectedClipArt.width + moveBy
+    if (newWidth <= 0) return
+    width.value = newWidth
+    top.value = - (moveBy / 2)
+    left.value = - (moveBy / 2)
+  }
+
+
     
 
-  const adjustElementHeight = (translationX, translationY) => {
+  const updateSize = (event) => {
     if (adjustingDimensions === null) return
-    const newHeight = selectedClipArt.height - translationY
-    switch (adjustingDimensions) {
-      case "T":
-        if (newHeight >= 0) {
-          top.value = translationY
-          height.value = newHeight
-        }
-        break;
-      case "B":
-        // if (newHeight >= 0) {
-        //   resizeHeight.value = selected.height + translationY
-        // }
-        break;
-      case "L":
-        // if (newHeight >= 0) {
-        //   dragX.value = translationX
-        //   resizeWidth.value = newWidth
-        // }
-        break;
-      case "R":
-        // if (newWidth >= 0) {
-        //   resizeWidth.value = selected.width + translationX
-        // }
+    // const followX = Math.abs(translationX) > Math.abs(translationY)
+    // const widthRatio = 40 / 50
+    // const heightRatio = 50 / 40
+    // const widthScale = translationY * heightRatio
+    // const newWidthLeft = selectedClipArt.width - translationX
+    // const newWidthRight = selectedClipArt.width + translationX
+    updateSizeTL(event)
+    updateSizeTR(event)
+    updateSizeBL(event)
+    updateSizeBR(event)
+  }
 
-        break;
+  const endSize = () => {
+    if (drawState === "draw" || adjustingDimensions === null) return
+    const newTop = selectedClipArt.top + top.value
+    const newLeft = selectedClipArt.left + left.value
+    const newHeight = width.value * (50 / 40)
+    const newClipArt = {...selectedClipArt, height: height.value, width: width.value, top: newTop, left: newLeft}
+    const clipArtIDX = paths.findIndex(i => i.id === selectedClipArt.id)
+    const newPaths = [...paths]
+    newPaths.splice(clipArtIDX, 1, newClipArt)
+    const rangeIDX = used.findIndex(i => i.id == selectedClipArt.id)
+    const newRange = {id: used[rangeIDX].id, xMin: newLeft, xMax: newLeft + width.value, yMin: newTop, yMax: newTop + newHeight}
+    const newUsed = [...used]
+    newUsed.splice(rangeIDX, 1, newRange)
+    setUsed(newUsed)
+    setPaths(newPaths)
+    setSelectedClipArt(prev => ({...prev, height: newHeight, width: width.value, top: newTop, left: newLeft}))
+    top.value = 0
+    left.value = 0
+    setAdjustingDimensions(null)
+  }
 
 
+  const startRotate = (event) => {
+    const {x, y,} = event
+    rotateStart.value = {x: x, y: y}
+  }
 
-      case "TL":
-        // if (newHeight >= 0) {
-        //   dragY.value = translationY
-        //   resizeHeight.value = newHeight
-        // }
-        // if (newWidth >= 0) {
-        //   dragX.value = translationX
-        //   resizeWidth.value = newWidth
-        // }
-        break;
-      case "TR":
-        // newWidth = selected.width + translationX
-        // if (newHeight >= 0) {
-        //   dragY.value = translationY
-        //   resizeHeight.value = newHeight
-        // }
-        // if (newWidth >= 0) {
-        //   resizeWidth.value = newWidth
-        // }
-        break;
-      case "BL":
-        // newHeight = selected.height + translationY
-        // if (newHeight >= 0) {
-        //   resizeHeight.value = newHeight
-        // }
-        // if (newWidth >= 0) {
-        //   dragX.value = translationX
-        //   resizeWidth.value = newWidth
-        // }
-        break;
-      case "BR":
-        // newWidth = selected.width + translationX
-        // newHeight = selected.height + translationY
-        // if (newHeight >= 0) {
-        //   resizeHeight.value = newHeight
-        // }
-        // if (newWidth >= 0) {
-        //   resizeWidth.value = newWidth
-        // }
-        break;
+
+  const updateRotate = (event) => { 
+    if (!rotating.value) return
+    const height = selectedClipArt.width * (50 / 40)
+    const startPoint = {x: selectedClipArt.left + (selectedClipArt.width / 2), y: selectedClipArt.top - getResponsiveHeight(-45)} 
+    const center = {x: selectedClipArt.left + (selectedClipArt.width / 2), y: selectedClipArt.top + (height / 2)}
+    const {x, y} = event
+    const angle1 = Math.atan2(startPoint.y - center.y, startPoint.x - center.x);
+    const angle2 = Math.atan2(y - center.y, x - center.x);
+    let angle = angle2 - angle1;
+    if (angle < 0) {
+      angle += 2 * Math.PI;
     }
+    const angleInDegrees = angle * (180 / Math.PI)
+    rotation.value = angleInDegrees
+  }
+
+  const endRotate = () => {
+    if (!rotating.value) return
+    rotating.value = false
+    const newClipArt = {...selectedClipArt, rotation: rotation.value}
+    const clipArtIDX = paths.findIndex(i => i.id === selectedClipArt.id)
+    const newPaths = [...paths]
+    newPaths.splice(clipArtIDX, 1, newClipArt)
+    setPaths(newPaths)
+    setSelectedClipArt(prev => ({...prev, rotation: rotation.value}))
   }
   
   
@@ -299,12 +351,10 @@ const useDrawHelpers = (useConsumeHelpers) => {
   }
 
   const handleSelectClipart = (clipart) => {
-    height.value = clipart.height
     width.value = clipart.width
     rotation.value = clipart.rotation
     top.value = 0
     left.value = 0
-    console.log(clipart)
     setDrawState(clipart.type)
     setSelectedClipArt(clipart)
   }
@@ -320,7 +370,10 @@ const useDrawHelpers = (useConsumeHelpers) => {
     }
   }
 
-  const handleAddArrow = () => {
+  const handleAddArrow = async() => {
+    const weatherData = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${32.7157}&longitude=${-117.1647}&current=temperature_2m&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timeformat=unixtime&timezone=America%2FLos_Angeles`)
+    const weather = await weatherData.json()
+    console.log(weather.current.temperature_2m)
     const left = 200
     const top =  200
     const id = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
@@ -350,6 +403,13 @@ const useDrawHelpers = (useConsumeHelpers) => {
         selectedClipArt, setSelectedClipArt,
         drawState, setDrawState,
         adjustingDimensions, setAdjustingDimensions,
+        showColorPicker, setShowColorPicker,
+        showWidthPicker, setShowWidthPicker,
+
+
+
+        moving,
+        rotating,
 
 
 
