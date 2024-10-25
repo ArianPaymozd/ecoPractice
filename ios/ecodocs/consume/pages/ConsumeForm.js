@@ -8,6 +8,14 @@ import SingleLineInput from "../../global/elements/SingleLineInput"
 import Checkbox from "../../global/elements/Checkbox"
 import Drawing from "../../global/elements/Drawing"
 import Slider from "../../global/elements/Slider/Slider"
+import LongitudeLatitude from "../../global/elements/LongitudeLatitude"
+import Timestamp from "../../global/elements/Timestamp"
+import MMDDYYY from "../../global/elements/Date"
+import Temperature from "../../global/elements/Temperature"
+import WindSpeed from "../../global/elements/WindSpeed"
+import WindDirection from "../../global/elements/WindDirection"
+import Precipitation from "../../global/elements/Precipitation"
+
 
 const ConsumeForm = ({useConsumeHelpers}) => {
   const {
@@ -39,6 +47,13 @@ const ConsumeForm = ({useConsumeHelpers}) => {
     handleSave,
     handleOpenDrawing,
     handleSliderValue, 
+    handleGetLocation,
+    handleTimestamp,
+    handleDate,
+    handleTemperature,
+    handleWindSpeed,
+    handleWindDirection,
+    handlePrecipitation,
 
   } = useConsumeHelpers
 
@@ -116,17 +131,27 @@ const ConsumeForm = ({useConsumeHelpers}) => {
           paddingHorizontal: getResponsiveWidth(16),
         }}
       >
+        <View style={{paddingBottom: getResponsiveHeight(20)}}/>
         <Pressable>
           {
             surveyElements.sort((a, b) => a.index - b.index).map((element, index) => {
               const elementInfo = elements.find(e => e.elementID === element.elementID)
               return (
-                <View>
+                <View style={{
+                  paddingBottom: getResponsiveHeight(60),
+                }}>
                   {element.elementType === "text" && <TextComponent element={elementInfo} />}
                   {element.elementType === "singleLineText" && <SingleLineInput element={element} handler={handleEditInput} />}
                   {element.elementType === "checkBox" && <Checkbox element={element} handler={handleEditInput} />}
                   {element.elementType === "drawing" && <Drawing element={element} handler={() => handleOpenDrawing(element.elementID)} />}
                   {element.elementType === "slider" && <Slider element={element} handler={handleSliderValue}/>}
+                  {element.elementType === "longitudeLatitude" && <LongitudeLatitude element={element} handler={handleGetLocation}/>}
+                  {element.elementType === "timestamp" && <Timestamp element={element} handler={handleTimestamp}/>}
+                  {element.elementType === "date" && <MMDDYYY element={element} handler={handleDate}/>}
+                  {element.elementType === 'temperature' && <Temperature element={element} handler={handleTemperature}/>}
+                  {element.elementType === 'windSpeed' && <WindSpeed element={element} handler={handleWindSpeed}/>}
+                  {element.elementType === 'windDirection' && <WindDirection element={element} handler={handleWindDirection}/>}
+                  {element.elementType === 'precipitation' && <Precipitation element={element} handler={handlePrecipitation}/>}
                 </View>
               )
             })
