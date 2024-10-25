@@ -14,7 +14,7 @@ const Precipitation = ({element, handler}) => {
   } = useUniversalState()
 	
 	return (
-		!element['answer_precipitation'] ? (
+		!element['answer_precipitation'] && element['answer_precipitation'] !== 0 ? (
 			<Pressable
 				onPress={() => handler(element.elementID)}
 				style={{

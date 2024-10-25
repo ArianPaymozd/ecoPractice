@@ -140,18 +140,17 @@ const useConsumeHelpers = () => {
     let location = await Location.getCurrentPositionAsync({accuracy: 6});
     const { latitude, longitude } = location.coords;
     
-    const weatherData = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=44.8851&lon=-93.21441&appid=2a5cad7d078ad99afc73f22ca3acb6bd`)
+    const weatherData = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=imperial&appid=2a5cad7d078ad99afc73f22ca3acb6bd`)
     const weather = await weatherData.json()
-    console.log(weather)
+    // console.log(weather)
 
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        {weather?.rain?.['1h'] ? element['answer_precipitation'] = weather.rain['1h'] * 0.03937
-        : element['answer_precipitation'] = 0
-      }
+        {element['answer_precipitation'] = weather?.rain?.['1h'] ? weather.rain['1h'] * 0.03937 : 0}
       }
       return element
     })
+    console.log(newElements)
     setSurveyElements(newElements)
     setPopupMsgState({ message: `Precipitation updated.`, success: true });
     setClearPopupState(true);
