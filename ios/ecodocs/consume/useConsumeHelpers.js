@@ -2,12 +2,15 @@ import { useState } from "react"
 import { useGlobalState } from "../Context"
 import useFetchHelpers from "../useFetchHelpers"
 import { useUniversalState } from "../../Context"
+import * as Location from 'expo-location';
 
 const useConsumeHelpers = () => {
 
   // CONTEXT VALUES
   const {
-    userEmail
+    userEmail,
+    setPopupMsgState,
+    setClearPopupState,
   } = useUniversalState()
   
 
@@ -40,6 +43,7 @@ const useConsumeHelpers = () => {
   const [showSubmitResponse, setShowSubmitResponse] = useState(false)
   const [showDrawPage, setShowDrawPage] = useState(false)
   const [drawID, setDrawID] = useState(null)
+  const [isClear, setIsClear] = useState(false)
   
   
   
@@ -87,6 +91,153 @@ const useConsumeHelpers = () => {
 
   const handleEditCheck = (value, elementID) => {
 
+  }
+
+  const handleGetLocation = async (elementID) => {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    if (!status) return
+    let location = await Location.getCurrentPositionAsync({accuracy: 6});
+
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        element['answer_lat'] = location.coords.latitude
+        element['answer_long'] = location.coords.longitude
+      }
+      return element
+    })
+    setSurveyElements(newElements)
+    setPopupMsgState({ message: `Longitude/Latitude updated.`, success: true });
+    setClearPopupState(true);
+
+  }
+
+  const handleTemperature = async (elementID) => {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    if (!status) return
+
+    let location = await Location.getCurrentPositionAsync({accuracy: 6});
+    const { latitude, longitude } = location.coords;
+    
+    const weatherData = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=imperial&appid=2a5cad7d078ad99afc73f22ca3acb6bd`)
+    const weather = await weatherData.json()
+
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        element['answer_temp'] = weather.main.temp
+      }
+      return element
+    })
+    setSurveyElements(newElements)
+    setPopupMsgState({ message: `Temperature updated.`, success: true });
+    setClearPopupState(true);
+
+  }
+
+  const handlePrecipitation = async (elementID) => {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    if (!status) return
+
+    let location = await Location.getCurrentPositionAsync({accuracy: 6});
+    const { latitude, longitude } = location.coords;
+    
+    const weatherData = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=imperial&appid=2a5cad7d078ad99afc73f22ca3acb6bd`)
+    const weather = await weatherData.json()
+    // console.log(weather)
+
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        {element['answer_precipitation'] = weather?.rain?.['1h'] ? weather.rain['1h'] * 0.03937 : 0}
+      }
+      return element
+    })
+    console.log(newElements)
+    setSurveyElements(newElements)
+    setPopupMsgState({ message: `Precipitation updated.`, success: true });
+    setClearPopupState(true);
+  }
+
+  const handleWindSpeed = async (elementID) => {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    if (!status) return
+
+    let location = await Location.getCurrentPositionAsync({accuracy: 6});
+    const { latitude, longitude } = location.coords;
+    
+    const weatherData = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=imperial&appid=2a5cad7d078ad99afc73f22ca3acb6bd`)
+    const weather = await weatherData.json()
+
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        element['answer_windspeed'] = weather.wind.speed
+      }
+      return element
+    })
+    setSurveyElements(newElements)
+    setPopupMsgState({ message: `Wind speed updated.`, success: true });
+    setClearPopupState(true);
+
+  }
+
+  const handleWindDirection= async (elementID) => {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    if (!status) return
+
+    let location = await Location.getCurrentPositionAsync({accuracy: 6});
+    const { latitude, longitude } = location.coords;
+    
+    const weatherData = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=imperial&appid=2a5cad7d078ad99afc73f22ca3acb6bd`)
+    const weather = await weatherData.json()
+    const direction = degreesToCardinal(weather.wind.deg)
+
+
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        element['answer_winddirection'] = direction
+      }
+      return element
+    })
+    setSurveyElements(newElements)
+    setPopupMsgState({ message: `Wind direction updated.`, success: true });
+    setClearPopupState(true);
+
+  }
+
+  const degreesToCardinal = (degrees) => {
+    const directions = [
+      "N", "NNE", "NE", "ENE",
+      "E", "ESE", "SE", "SSE",
+      "S", "SSW", "SW", "WSW",
+      "W", "WNW", "NW", "NNW"
+    ];
+    degrees = degrees % 360;
+    const index = Math.floor((degrees + 11.25) / 22.5) % 16;
+    return directions[index];
+  }
+
+  const handleTimestamp = (elementID) => {
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        element[`answer_timestamp`] = 
+          `${new Date().getHours()}:${new Date().getMinutes()}:${new Date().getSeconds()}`;
+      }
+      return element
+    })
+    setSurveyElements(newElements)
+    setPopupMsgState({ message: `Timestamp updated.`, success: true });
+    setClearPopupState(true);
+  }
+
+  const handleDate = (elementID) => {
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        element[`answer_date`] = 
+          `${new Date().getMonth() + 1}/${new Date().getDate()}/${new Date().getFullYear()}`;
+      }
+      return element
+    })
+    setSurveyElements(newElements)
+    setPopupMsgState({ message: `Date updated.`, success: true });
+    setClearPopupState(true);
   }
 
   const handleSliderValue = (elementID, value, position) => {
@@ -152,6 +303,13 @@ const useConsumeHelpers = () => {
         handleShowSubmitResponse,
         handleOpenDrawing,
         handleSliderValue,
+        handleGetLocation,
+        handleTimestamp,
+        handleDate,
+        handleTemperature,
+        handleWindSpeed,
+        handleWindDirection,
+        handlePrecipitation,
       }
   }
   
