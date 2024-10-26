@@ -1,10 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useUniversalState } from "../Context";
 import Config from "../Config";
-import { useGlobalState } from "./Context";
 
-const useFetchHelpers = () => {
-
+export const createFetchHelpers = (context) => {
   const {
     orgCode,
     projectID,
@@ -14,12 +12,7 @@ const useFetchHelpers = () => {
     lastName,
   } = useUniversalState();
 
-
-
-
-
   // FORMS
-
   const uploadDoc = async (doc) => {
     await fetch(`${Config.ECODOCS_SERVER}/api/forms/upload`, {
       method: 'POST',
@@ -602,5 +595,10 @@ const useFetchHelpers = () => {
     getShowPages,
   }
 }
+
+const useFetchHelpers = () => {
+  const universalState = useUniversalState();
+  return createFetchHelpers(universalState);
+};
 
 export default useFetchHelpers;
