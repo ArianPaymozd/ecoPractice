@@ -266,12 +266,6 @@ const useDrawHelpers = (useConsumeHelpers) => {
 
   const updateSize = (event) => {
     if (adjustingDimensions === null) return
-    // const followX = Math.abs(translationX) > Math.abs(translationY)
-    // const widthRatio = 40 / 50
-    // const heightRatio = 50 / 40
-    // const widthScale = translationY * heightRatio
-    // const newWidthLeft = selectedClipArt.width - translationX
-    // const newWidthRight = selectedClipArt.width + translationX
     updateSizeTL(event)
     updateSizeTR(event)
     updateSizeBL(event)

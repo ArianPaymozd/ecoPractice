@@ -17,7 +17,10 @@ const useDocHelpers = (useCreateHelpers) => {
   } = useUniversalState()
   const {
     docInfo, setDocInfo,
-    tags
+    tags,
+    setElements,
+    setVersions,
+    setShowDocs,
   } = useGlobalState()
 
   const {
@@ -28,9 +31,8 @@ const useDocHelpers = (useCreateHelpers) => {
   } = useCreateHelpers
 
   const {
-    createForm,
-    getTemplates,
-    updateForm
+    getVersions,
+    getTemplate
   } = useFetchHelpers()
   
   
@@ -132,6 +134,20 @@ const useDocHelpers = (useCreateHelpers) => {
     }
   }
 
+  const handleSelectDoc = async (formID) => {
+    const versions = await getVersions(formID)
+    setVersions(versions)
+    const {template, elements} = await getTemplate(formID)
+    setElements(elements)
+    setDocInfo(template)
+    setModalDocID(formID)
+    setShowCanvas(true)
+    setShowLoading(false)
+    setShowCanvas(true)
+    setShowTemplatePage(false)
+    setShowDocs(false)
+  }
+
   
   
   
@@ -153,6 +169,7 @@ const useDocHelpers = (useCreateHelpers) => {
         handleShowModal,
         handleEditFilterTags,
         handleDocSearch,
+        handleSelectDoc,
       }
   }
   

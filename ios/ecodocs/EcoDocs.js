@@ -1,3 +1,4 @@
+import { TouchableWithoutFeedback } from "react-native";
 import { useUniversalState } from "../Context";
 import { ContextProvider, useGlobalState } from "./Context";
 import RenderApp from "./RenderApp";
@@ -11,7 +12,9 @@ const Ecodocs = () => {
 
   return (
     <ContextProvider>
-      <RenderApp />
+      <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+        <RenderApp />
+      </TouchableWithoutFeedback>
     </ContextProvider>
   );
 }

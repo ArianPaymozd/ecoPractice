@@ -65,7 +65,12 @@ const useModalHelpers = (useCreateHelpers) => {
   const [modalVersions, setModalVersions] = useState({})
   const [tagList, setTagList] = useState([])
   const [orientation, setOrientation] = useState('vertical')
-  const [paperSize, setPaperSize] = useState('Letter (8.5 x 11 in)')
+  const paperSizes = [
+    {label: 'Letter (8.5 x 11 in)', value: 0, height: 792, width: 612},
+    {label: 'Legal (8.5 x 14 in)', value: 1, height: 1008, width: 612},
+    {label: 'A4 (8.27 x 11.69 in)', value: 2, height: 841, width: 595},
+  ]
+  const [paperSize, setPaperSize] = useState(docInfo.width ? paperSizes.find(size => size.height === docInfo.height && size.width === docInfo.width).value : 0)
   const [customMargins, setCustomMargins] = useState([
     {label: 'Top', value: null},
     {label: 'Bottom', value: null},
@@ -126,11 +131,6 @@ const useModalHelpers = (useCreateHelpers) => {
     {label: 'No One', value: 0}
   ]
 
-  const paperSizes = [
-    {label: 'Letter (8.5 x 11 in)', value: 'Letter (8.5 x 11 in)'},
-    {label: 'Legal (8.5 x 14 in)', value: 'Legal (8.5 x 14 in)'},
-    {label: 'A4 (8.27 x 11.69 in)', value: 'A4 (8.27 x 11.69 in)'},
-  ]
 
 
   const marginOptions = [
@@ -190,6 +190,19 @@ const useModalHelpers = (useCreateHelpers) => {
   
   
   // HANDLERS
+  const handleSetPaperSize = async (size) => {
+    const info = paperSizes.find(paper => paper.value === size)
+    await updateForm(modalDoc.formID, 'width', info.width)
+    await updateForm(modalDoc.formID, 'height', info.height)
+    const docs = await getTemplates()
+    const doc = docs.find(doc => doc.formID === modalDoc.formID)
+    setDocInfo(doc)
+    setForms(docs)
+    setModalDoc(doc)
+    setPaperSize(size)
+  }
+
+
   const handleShare = async (value) => {
     await updateForm(modalDoc.formID, 'shared', value)
     const docs = await getTemplates()
@@ -582,6 +595,7 @@ const useModalHelpers = (useCreateHelpers) => {
         handleClearTags,
         handleExportPreview,
         handleExport,
+        handleSetPaperSize,
 
 
 

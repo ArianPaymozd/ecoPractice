@@ -1,4 +1,4 @@
-import { Dimensions, Text, TouchableOpacity, View } from "react-native"
+import { Dimensions, Pressable, Text, TouchableOpacity, View } from "react-native"
 import { TextInput } from "react-native-gesture-handler"
 import Animated from "react-native-reanimated"
 import { useUniversalState } from "../../../../Context"
@@ -22,6 +22,7 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
     selected, setSelected,
     selectedText, setSelectedText,
     showDeleteComponent, setShowDeleteComponent,
+    setMoving,
 
 
 
@@ -35,12 +36,13 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
   } = useCanvasHelpers
   
 
-
+  const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
 
   return (
     <>
       {
-        selected && selected.elementID === element.elementID ?  <Animated.View
+        selected && selected.elementID === element.elementID ?  <AnimatedPressable
+            onPressIn={() => {setMoving(true)}}
             key={index}
             style={[{
               height: element.height,
@@ -68,7 +70,7 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
               <EcoTrashCan height={getResponsiveHeight(18)} width={getResponsiveWidth(16)} />
             </TouchableOpacity>
             {children}
-          </Animated.View> : 
+          </AnimatedPressable> : 
           <TouchableOpacity
             onPress={() => {handleSelectElement(element)}}
             key={index}

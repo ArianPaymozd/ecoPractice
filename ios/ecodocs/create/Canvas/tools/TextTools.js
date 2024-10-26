@@ -12,6 +12,7 @@ import EcoCenterAlign from "../../../assets/icons/EcoCenterAlign.svg"
 import EcoRightAlign from "../../../assets/icons/EcoRightAlign.svg"
 import EcoBlockAlign from "../../../assets/icons/EcoBlockAlign.svg"
 import EcoBack from "../../../../assets/EcoBackArrow.svg"
+import EcoEdit from "../../../assets/icons/EcoEdit.svg"
 
 
 
@@ -28,6 +29,7 @@ const TextTools = ({useCanvasHelpers}) => {
     selected,
     showTextOptions, setShowTextOptions,
     selectedText, setSelectedText,
+    focused, setFocused,
 
 
 
@@ -38,6 +40,22 @@ const TextTools = ({useCanvasHelpers}) => {
 
   return (
     <>
+      {!focused && <TouchableOpacity
+        style={{
+          position: "absolute",
+          right: getResponsiveWidth(16),
+          bottom: getResponsiveHeight(91),
+          height: getResponsiveHeight(40),
+          width: getResponsiveWidth(40),
+          backgroundColor: "#2A2A2A",
+          borderRadius: 50,
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+        onPress={() => setFocused(true)}
+      >
+        <EcoEdit height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+      </TouchableOpacity>}
       <ScrollView
         style={{
           position: "absolute",

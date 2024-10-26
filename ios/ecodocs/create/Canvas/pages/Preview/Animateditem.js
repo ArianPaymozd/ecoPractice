@@ -8,6 +8,13 @@ import { memo, useEffect } from "react"
 import Seperator from "./Seperator"
 import Checkbox from "../../../../global/elements/Checkbox"
 import Drawing from "../../../../global/elements/Drawing"
+import Date from "../../../../global/elements/Date"
+import LongitudeLatitude from "../../../../global/elements/LongitudeLatitude"
+import Timestamp from "../../../../global/elements/Timestamp"
+import Temperature from "../../../../global/elements/Temperature"
+import Precipitation from "../../../../global/elements/Precipitation"
+import WindSpeed from "../../../../global/elements/WindSpeed"
+import WindDirection from "../../../../global/elements/WindDirection"
 
 const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
 
@@ -198,6 +205,13 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
       {element.elementType === "singleLineText" && <SingleLineInput element={element} />}
       {element.elementType === "checkBox" && <Checkbox element={element} />}
       {element.elementType === "drawing" && <Drawing element={element} />}
+      {element.elementType === "date" && <Date element={element} />}
+      {element.elementType === "longitudeLatitude" && <LongitudeLatitude element={element} />}
+      {element.elementType === "timestamp" && <Timestamp element={element} />}
+      {element.elementType === "temperature" && <Temperature element={element} />}
+      {element.elementType === "precipitation" && <Precipitation element={element} />}
+      {element.elementType === "windSpeed" && <WindSpeed element={element} />}
+      {element.elementType === "windDirection" && <WindDirection element={element} />}
       {element.elementType === "seperator" && <Seperator element={element} />}
     </Animated.View>
   )

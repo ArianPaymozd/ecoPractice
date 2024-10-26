@@ -51,7 +51,6 @@ export default function App() {
   return (
     <ContextProvider>
       <StatusBar translucent={true} />
-      <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
         <View style={styles.container}>
           <JoinOrg />
           <RenderApp />
@@ -60,7 +59,6 @@ export default function App() {
           <OfflineMessage />
           <Syncing />
         </View>
-      </TouchableWithoutFeedback>
     </ContextProvider>
   );
 }
