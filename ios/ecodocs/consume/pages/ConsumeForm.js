@@ -15,6 +15,8 @@ import Temperature from "../../global/elements/Temperature"
 import WindSpeed from "../../global/elements/WindSpeed"
 import WindDirection from "../../global/elements/WindDirection"
 import Precipitation from "../../global/elements/Precipitation"
+import Address from "../../global/elements/Address"
+import Map from "../../global/elements/Map"
 
 
 const ConsumeForm = ({useConsumeHelpers}) => {
@@ -54,6 +56,8 @@ const ConsumeForm = ({useConsumeHelpers}) => {
     handleWindSpeed,
     handleWindDirection,
     handlePrecipitation,
+    handleAddress,
+    handleMapUpload,
 
   } = useConsumeHelpers
 
@@ -152,6 +156,8 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                   {element.elementType === 'windSpeed' && <WindSpeed element={element} handler={handleWindSpeed}/>}
                   {element.elementType === 'windDirection' && <WindDirection element={element} handler={handleWindDirection}/>}
                   {element.elementType === 'precipitation' && <Precipitation element={element} handler={handlePrecipitation}/>}
+                  {element.elementType === 'address' && <Address element={element} handler={handleAddress}/>}
+                  {element.elementType === 'map' && <Map element={element} handler={handleMapUpload}/>}
                 </View>
               )
             })

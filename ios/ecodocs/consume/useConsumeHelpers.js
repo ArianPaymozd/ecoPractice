@@ -4,6 +4,7 @@ import useFetchHelpers from "../useFetchHelpers"
 import { useUniversalState } from "../../Context"
 import * as Location from 'expo-location';
 
+
 const useConsumeHelpers = () => {
 
   // CONTEXT VALUES
@@ -109,6 +110,41 @@ const useConsumeHelpers = () => {
     setPopupMsgState({ message: `Longitude/Latitude updated.`, success: true });
     setClearPopupState(true);
 
+  }
+
+  const handleMapUpload = async (elementID, file) => {
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        element.image = file
+      }
+      console.log('hi', element)
+      return element
+    })
+    setSurveyElements(newElements)
+    setPopupMsgState({ message: `Map updated.`, success: true });
+    setClearPopupState(true);
+  }
+
+  const handleAddress = async (elementID) => {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    if (!status) return
+    let location = await Location.getCurrentPositionAsync({accuracy: 6});
+
+    const { latitude, longitude } = location.coords;
+    let addresses = await Location.reverseGeocodeAsync({ latitude, longitude });
+
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        element['answer_address'] = 
+          `${addresses[0].name}, ${addresses[0].city}, ${addresses[0].region}, ${addresses[0].postalCode}, ${addresses[0].country}`  
+      }
+      return element
+    })
+
+    console.log(newElements)
+    setSurveyElements(newElements)
+    setPopupMsgState({ message: `Address updated.`, success: true });
+    setClearPopupState(true);
   }
 
   const handleTemperature = async (elementID) => {
@@ -310,6 +346,8 @@ const useConsumeHelpers = () => {
         handleWindSpeed,
         handleWindDirection,
         handlePrecipitation,
+        handleAddress,
+        handleMapUpload,
       }
   }
   
