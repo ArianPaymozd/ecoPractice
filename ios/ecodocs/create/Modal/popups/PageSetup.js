@@ -57,6 +57,10 @@ const PageSetup = ({useModalHelpers}) => {
 
 
 
+    handleSetPaperSize,
+
+
+
     styles,
   } = useModalHelpers
 
@@ -206,7 +210,7 @@ const PageSetup = ({useModalHelpers}) => {
                 ...styles.grayText, 
                 fontSize: getResponsiveHeight(13),
             }}>
-              {paperSize}
+              {paperSizes[paperSize].name}
             </Text>
           </View>
 
@@ -256,7 +260,7 @@ const PageSetup = ({useModalHelpers}) => {
           <View style={{height: deviceHeight, width: deviceWidth}}>
             <Picker
               selected={paperSize}
-              set={setPaperSize}
+              set={handleSetPaperSize}
               items={paperSizes}
               toggler={setShowPaperSize}
               name='Paper Size'

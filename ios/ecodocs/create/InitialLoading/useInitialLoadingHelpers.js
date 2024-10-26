@@ -25,6 +25,7 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
     userEmail,
     docUserState,
     setForms,
+    docsSurveyVersion
   } = useUniversalState()
   const {
     getTemplate,
@@ -104,7 +105,7 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
         setElements(elements)
         setDocInfo(template)
         setModalDocID(docID)
-        const foundSurvey = surveys.find(i => i.formID === docID && i.userEmail === userEmail)
+        const foundSurvey = surveys.find(i => i.formID === docID && i.userEmail === userEmail && i.versionID === docsSurveyVersion)
         if (foundSurvey && foundSurvey !== undefined && docUserState === "consumer") {
           setSurveyInfo(foundSurvey)
           const {survey, elements} = await getSurvey(docID, foundSurvey.versionID, userEmail)

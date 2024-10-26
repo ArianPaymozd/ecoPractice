@@ -1,8 +1,9 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { useGlobalState } from "../Context"
 import useFetchHelpers from "../useFetchHelpers"
 import { useUniversalState } from "../../Context"
 import * as Location from 'expo-location';
+import MapView from "react-native-maps";
 
 
 const useConsumeHelpers = () => {
@@ -50,11 +51,27 @@ const useConsumeHelpers = () => {
   
   
   // REFS
+  const mapRef = useRef(null)
   
   
   
   
   // CONSTANTS
+  const inputs = {
+    singleLineText: true,
+    checkBox: true,
+    radio: true,
+    multiLineText: true,
+    table: true,
+    drawing: true,
+    longitudeLatitude: true,
+    timestamp: true,
+    date: true,
+    tempertaure: true,
+    precipitation: true,
+    windSpeed: true,
+    windDirection: true,
+  }
   
   
   
@@ -290,8 +307,11 @@ const useConsumeHelpers = () => {
   const handleSave = async () => {
     let completed = true
     surveyElements.forEach((element) => {
-      console.log(element)
-      if (element.elementType === "singleLineText" && (!element.answer || element.answer === "" || element.answer === undefined)) {
+      const notComplete = Object.keys(element)
+      .filter(key => key.includes("answer") || key.includes("value"))
+      .some(key => element[key] === null || element[key] === "" || element[key] === undefined)
+      if (inputs[element.elementType] === true && notComplete) {
+        console.log(element)
         completed = false
       }
     })

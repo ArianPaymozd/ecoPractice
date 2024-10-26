@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { useUniversalState } from "../../../../Context";
+import { Keyboard } from "react-native";
 
-const HighlightableText = ({input = true, style, handler, highlight, text, setSelectedText, terms=[], differentColor=[]}) => {
+const HighlightableText = ({input = true, style, handler, highlight, text, setSelectedText, terms=[], differentColor=[], focused, height}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
   } = useUniversalState();
   const [lines, setLines] = useState([]);
   const [charWidths, setCharWidths] = useState({});
+  const inputRef = useRef(null);
   const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 ".split("");
 
   const returnColoredText = (text) => {
@@ -25,6 +27,14 @@ const HighlightableText = ({input = true, style, handler, highlight, text, setSe
       return [char]
     })
   }
+
+  useEffect(() => {
+    if (focused) {
+      inputRef.current.focus();
+    } else {
+      inputRef?.current?.blur();
+    }
+  }, [focused]);
 
 
   return (
@@ -67,11 +77,14 @@ const HighlightableText = ({input = true, style, handler, highlight, text, setSe
       style={{...style, marginTop: getResponsiveHeight(5), position: 'relative', zIndex: 2}}
     >{returnColoredText(text)}</Text>
     {input && <TextInput
+      ref={inputRef}
       textAlign={style.textAlign}
       multiline={true}
+      maxLength={height > lines.reduce((acc, item) => acc + item.height, 0) ? 1000 : text.length}
       style={{...style, color: "rgba(0,0,0,0)", position: "absolute", top: 0, left: 0, zIndex: 4}}
       value={text}
       onChangeText={handler}
+      onSubmitEditing={Keyboard.dismiss}
       onSelectionChange={(event) => {
         const {start, end} = event.nativeEvent.selection;
         const selected = text.slice(start, end);

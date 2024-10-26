@@ -82,6 +82,17 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const inputs = {
     singleLineText: true,
     checkBox: true,
+    radio: true,
+    multiLineText: true,
+    table: true,
+    drawing: true,
+    longitudeLatitude: true,
+    timestamp: true,
+    date: true,
+    tempertaure: true,
+    precipitation: true,
+    windSpeed: true,
+    windDirection: true,
   }
   
   

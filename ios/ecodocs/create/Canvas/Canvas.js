@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity, View } from "react-native"
+import { Pressable, Text, TouchableOpacity, View } from "react-native"
 import useCanvasHelpers from "./useCanvasHelpers"
 import { GestureDetector, GestureHandlerRootView, TextInput } from "react-native-gesture-handler"
 import { useUniversalState } from "../../../Context"
@@ -54,6 +54,7 @@ const Canvas = ({useCreateHelpers}) => {
   const {
     elements,
     setShowLeaving,
+    docInfo,
   } = useGlobalState()
   
   const {
@@ -107,6 +108,7 @@ const Canvas = ({useCreateHelpers}) => {
     handleDropElement,
     handleOpenPreview,
     handleLeaveCanvas,
+    handleUnselectElement,
 
 
 
@@ -230,7 +232,8 @@ const Canvas = ({useCreateHelpers}) => {
             </TouchableOpacity>
           </View>
         <GestureDetector gesture={gestures}>
-          <View
+          <Pressable
+            onLongPress={() => handleUnselectElement()}
             ref={screenshotRef}
             style={{
               height: getResponsiveHeight(436),
@@ -247,8 +250,8 @@ const Canvas = ({useCreateHelpers}) => {
           >
             <Animated.View
               style={[{
-                height: canvasHeight,
-                width: canvasWidth,
+                height: docInfo.height,
+                width: docInfo.width,
                 backgroundColor: "white",
                 justifyContent: "center",
                 alignItems: "center",
@@ -449,7 +452,7 @@ const Canvas = ({useCreateHelpers}) => {
                 })
               }
             </Animated.View>
-          </View>
+          </Pressable>
         </GestureDetector>
         <View
           style={{

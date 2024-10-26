@@ -44,7 +44,8 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
 
 
     handleShowModal,
-    handleDocSearch
+    handleDocSearch,
+    handleSelectDoc,
 
   } = helpers
   const {
@@ -184,7 +185,8 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
                 && i.projectID === projectID
               ).sort(sorts[sortState]).map((form, index) => {
               return (
-                <View
+                <TouchableOpacity
+                  onPress={() => handleSelectDoc(form.formID)}
                   key={index}
                   style={{
                     width: getResponsiveWidth(171),
@@ -286,7 +288,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
                       }
                     </Pressable>
                   </ScrollView>
-                </View>
+                </TouchableOpacity>
               )
             })
           }

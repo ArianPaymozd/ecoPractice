@@ -4,6 +4,7 @@ import Animated from "react-native-reanimated"
 import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
+import AnimatedItem from "../tools/AnimatedItem"
 
 const TextInputComponent = ({element, index, useCanvasHelpers}) => {
 
@@ -26,60 +27,42 @@ const TextInputComponent = ({element, index, useCanvasHelpers}) => {
 
 
   return (
-    <>
-      {
-        selected && selected.elementID === element.elementID ?  <Animated.View
-            key={index}
-            style={[{
-              height: element.height,
-              width: element.width,
-              position: "absolute",
-              top: element.y,
-              left: element.x,
-            }, dragStyles]}
-          >
-          <Animated.View 
-            style={[{width: dragStyles.width}, {
-              position: "absolute",
-              bottom: 4,
-              left: 0,
-              width: "100%",
-              marginLeft: 3,
-              height: 2,
-              zIndex: 1,
-              backgroundColor: "black",
-            }]}
-          />
-            <DimentionAdjusters useCanvasHelpers={useCanvasHelpers} />
-          </Animated.View> : 
-          <TouchableOpacity
-            onPress={() => {handleSelectElement(element)}}
-            key={index}
-            style={{
-              height: element.height,
-              width: element.width,
-              position: "absolute",
-              borderColor: "black",
-              borderWidth: 1,
-              top: element.y,
-              left: element.x,
-            }}
-          >
-          <View 
-            style={{
-              position: "absolute",
-              bottom: 4,
-              left: 0,
-              width: element.width - 8,
-              marginLeft: 3,
-              height: 2,
-              zIndex: 1,
-              backgroundColor: "black",
-            }}
-          />
-          </TouchableOpacity>
-      }
-    </>
+    <AnimatedItem
+      element={element}
+      index={index}
+      useCanvasHelpers={useCanvasHelpers}
+      key={index}
+      style={[{
+        height: element.height,
+        width: element.width,
+        position: "absolute",
+        top: element.y,
+        left: element.x,
+      }, dragStyles]}
+    >
+      {selected && selected.elementID === element.elementID ? <Animated.View 
+        style={[{width: dragStyles.width}, {
+          position: "absolute",
+          bottom: 4,
+          left: 0,
+          width: "100%",
+          marginLeft: 3,
+          height: 2,
+          backgroundColor: "black",
+        }]}
+      /> : <View 
+        style={{
+          position: "absolute",
+          bottom: 4,
+          left: 0,
+          width: element.width - 8,
+          marginLeft: 3,
+          height: 2,
+          zIndex: 1,
+          backgroundColor: "black",
+        }}
+      />}
+    </AnimatedItem>
   )
 }
 

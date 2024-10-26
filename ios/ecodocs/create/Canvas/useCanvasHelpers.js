@@ -65,6 +65,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [editingTable, setEditingTable] = useState(false)
   const [tableElements, setTableElements] = useState([])
   const [showDeleteComponent, setShowDeleteComponent] = useState(false)
+  const [focused, setFocused] = useState(false)
   
   
   
@@ -80,8 +81,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
   
   
   // CONSTANTS
-  const canvasWidth = getResponsiveWidth(358)
-  const canvasHeight = getResponsiveHeight(463)
 
   const elementSelection = [
     {
@@ -499,21 +498,22 @@ const useCanvasHelpers = (useCreateHelpers) => {
       }
       resizeHeight.value = selected.height
       resizeWidth.value = selected.width
-      if (adjustingDimensions || cellAdjustment) return
-      for (const range of used) {
-        if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
-          const element = elements.find(doc => doc.elementID === range.id)
-          dragX.value = translationX
-          dragY.value = translationY
-          setSelected(element)
-          setMoving(true)
-        }
-      }
+      if (adjustingDimensions || cellAdjustment || selected.elementType !== "text") return
+      const proportionX = x + zoomX.value
+      const proportionY = y + zoomY.value
+      // for (const range of used) {
+      //   if (proportionX >= range.xMin && proportionX <= range.xMax && proportionY >= range.yMin && proportionY <= range.yMax) {
+      //     const element = elements.find(doc => doc.elementID === range.id)
+      //     dragX.value = translationX
+      //     dragY.value = translationY
+      //     setMoving(true)
+      //   }
+      // }
     })
     .onUpdate((event) => {
       const {translationX, translationY} = event
       if (zooming.value) return 
-      if (!moving && !adjustingDimensions && !cellAdjustment) {
+      if (!moving && !adjustingDimensions && !cellAdjustment && !selected) {
         if (zooming.value) return 
         zoomX.value = (translationX / scale.value) + panStart.value.x
         zoomY.value = (translationY / scale.value) + panStart.value.y
@@ -1096,8 +1096,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const handleAddElement = (elementType) => {
       const element = elementTypes[elementType]
       element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
-      const middleX = (canvasWidth / 2) - (element.width / 2)
-      const middleY = (canvasHeight / 2) - (element.height / 2)
+      const middleX = (docInfo.width / 2) - (element.width / 2)
+      const middleY = (docInfo.height / 2) - (element.height / 2)
       element.x = middleX
       element.y = middleY
       if (elementType === "table") {
@@ -1311,6 +1311,16 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setSelectedCell(cell)
     }
 
+    const handleUnselectElement = () => {
+      setSelected(null)
+      setAdjustingDimensions(null)
+      setMoving(false)
+      setCellAdjustment(null)
+      setInvalid(false)
+      resizeHeight.value = 0
+      resizeWidth.value = 0
+    }
+
     const handleMergeCells = () => {
       const cells = []
       for (const cell of tableElements) {
@@ -1406,6 +1416,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       editingTable, setEditingTable,
       tableElements, setTableElements,
       showDeleteComponent, setShowDeleteComponent,
+      focused, setFocused,
+      setMoving,
 
 
 
@@ -1430,8 +1442,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
 
-      canvasHeight,
-      canvasWidth,
       elementSelection,
       dragStyles,
       zoomStyles,
@@ -1464,6 +1474,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       handleDeleteElement,
       handleShowDeleteElement,
       handleSelectImage,
+      handleUnselectElement,
 
 
 
