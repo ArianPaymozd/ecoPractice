@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useUniversalState } from '../Context';
-import useFetchHelpers from './useFetchHelpers';
+import { createFetchHelpers } from './useFetchHelpers';
 
 const GlobalContext = React.createContext();
 
@@ -13,10 +13,6 @@ export function ContextProvider({ children }) {
     setForms,
     forms,
   } = useUniversalState();
-  const {
-    updateForm,
-    getTemplates,
-  } = useFetchHelpers();
   
   const [showLoading, setShowLoading] = useState(true);
   const [showLeaving, setShowLeaving] = useState(false);
@@ -31,10 +27,14 @@ export function ContextProvider({ children }) {
   const [shownPages, setShownPages] = useState({})
   const [userState, setUserState] = useState(0)
 
+  const fetchHelpers = createFetchHelpers({
+    setForms,
+    forms
+  });
 
   const handleFavoriteTemplate = async (formID, status) => {
-    await updateForm(formID, 'favorite', !status)
-    const templates = await getTemplates()
+    await fetchHelpers.updateForm(formID, 'favorite', !status)
+    const templates = await fetchHelpers.getTemplates()
     setForms(templates)
     return templates
   }
@@ -45,8 +45,6 @@ export function ContextProvider({ children }) {
       setDocInfo(form)
     }
   }, [JSON.stringify(forms)]);
-
-
 
   return (
     <GlobalContext.Provider
@@ -63,10 +61,8 @@ export function ContextProvider({ children }) {
         versions, setVersions,
         mostUsedTags, setMostUsedTags,
         shownPages, setShownPages,
-
-        
-
         handleFavoriteTemplate,
+        ...fetchHelpers,
       }}
     >
       {children}
