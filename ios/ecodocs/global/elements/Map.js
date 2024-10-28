@@ -90,7 +90,6 @@ const Map = ({element, handler}) => {
 		) : (
       <>
       <View>
-        {console.log(element.image.uri)}
        <Image 
           source={{ uri: element.image.uri}} 
           style={{
@@ -98,14 +97,24 @@ const Map = ({element, handler}) => {
             height: getResponsiveHeight(201),
           }}
         />
-        <TouchableOpacity
-					onPress={() => getMapScreenshot()}
-					style={{
-						marginLeft: getResponsiveWidth(12),
-					}}
-				>
-					<EcoRetry />
-				</TouchableOpacity>
+        <View style={{
+          marginTop: getResponsiveHeight(16),
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexDirection: 'row', 
+        }}>
+          <Text>
+            {curMapCoord[0]}, {curMapCoord[1]}
+          </Text>
+          <TouchableOpacity
+            onPress={() => getMapScreenshot()}
+            style={{
+              marginLeft: getResponsiveWidth(12),
+            }}
+          >
+            <EcoRetry />
+          </TouchableOpacity>
+        </View>
       </View>
       </>
 		)}

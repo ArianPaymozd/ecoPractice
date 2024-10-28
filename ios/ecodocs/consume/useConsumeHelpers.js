@@ -132,14 +132,17 @@ const useConsumeHelpers = () => {
   const handleMapUpload = async (elementID, file) => {
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        element.image = file
+        element.image = { uri: file }
       }
-      console.log('hi', element)
       return element
     })
     setSurveyElements(newElements)
     setPopupMsgState({ message: `Map updated.`, success: true });
     setClearPopupState(true);
+  }
+
+  const handleWildlifeSearch = async (elementID) => {
+
   }
 
   const handleAddress = async (elementID) => {
@@ -368,6 +371,7 @@ const useConsumeHelpers = () => {
         handlePrecipitation,
         handleAddress,
         handleMapUpload,
+        handleWildlifeSearch,
       }
   }
   

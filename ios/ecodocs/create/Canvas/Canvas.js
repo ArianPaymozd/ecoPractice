@@ -39,6 +39,9 @@ import DeleteComponent from "./popups/DeleteComponent"
 import MultiLineTextInput from "./elements/MultiLineTextInput.js"
 import ImageComponent from "./elements/Image"
 import Drawing from "./elements/Drawing"
+import WildlifeSearch from "./elements/WildlifeSearch"
+import PlantSearch from "./elements/PlantSearch"
+
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -281,6 +284,24 @@ const Canvas = ({useCreateHelpers}) => {
                   if (element.elementType === "table") {
                     return (
                       <TableComponent
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "wildlifeSearch") {
+                    return (
+                      <WildlifeSearch
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "plantSearch") {
+                    return (
+                      <PlantSearch
                         index={index}
                         element={element}
                         useCanvasHelpers={helpers}

@@ -93,19 +93,22 @@ const Components = ({useCanvasHelpers}) => {
           style={{
             width: getResponsiveWidth(139),
             height: getResponsiveHeight(66.15),
-            backgroundColor: '#F1F1F1',
+            backgroundColor: '#363636',
             borderRadius: 4,
             padding: getResponsiveHeight(10),
+            borderColor: '#c8c8c8',
+            borderWidth: 1
           }}
         >
           <Text
             style={{
               fontSize: getResponsiveHeight(11),
               fontFamily: 'Arial',
-              color: '#000000',
+              color: '#f1f1f1',
+              fontStyle: 'italic',
             }}
           >
-            Label
+            Text
           </Text>
         </View>
       )
@@ -485,6 +488,58 @@ const Components = ({useCanvasHelpers}) => {
             }}
           >
             Wind MPH
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "wildlifeSearch") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(76),
+            backgroundColor: '#363636',
+            borderRadius: 4,
+            padding: getResponsiveHeight(10),
+            borderColor: '#c8c8c8',
+            borderWidth: 1
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(11.5),
+              fontFamily: 'Arial',
+              color: '#f1f1f1',
+              fontStyle: 'italic',
+            }}
+          >
+            Wildlife search
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "plantSearch") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(76),
+            backgroundColor: '#363636',
+            borderRadius: 4,
+            padding: getResponsiveHeight(10),
+            borderColor: '#c8c8c8',
+            borderWidth: 1
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(11.5),
+              fontFamily: 'Arial',
+              color: '#f1f1f1',
+              fontStyle: 'italic',
+            }}
+          >
+          Plant search
           </Text>
         </View>
       )
