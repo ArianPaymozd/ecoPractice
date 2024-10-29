@@ -20,13 +20,13 @@ const useDocHelpers = (useCreateHelpers) => {
     tags,
     setElements,
     setVersions,
-    setShowDocs,
   } = useGlobalState()
 
   const {
     setShowCanvas,
     setShowTemplatePage,
     setModalDocID,
+    setShowDocs,
     setShowModal
   } = useCreateHelpers
 
@@ -141,8 +141,6 @@ const useDocHelpers = (useCreateHelpers) => {
     setElements(elements)
     setDocInfo(template)
     setModalDocID(formID)
-    setShowCanvas(true)
-    setShowLoading(false)
     setShowCanvas(true)
     setShowTemplatePage(false)
     setShowDocs(false)

@@ -64,13 +64,13 @@ const useModalHelpers = (useCreateHelpers) => {
   const [modalElements, setModalElements] = useState([])
   const [modalVersions, setModalVersions] = useState({})
   const [tagList, setTagList] = useState([])
-  const [orientation, setOrientation] = useState('vertical')
+  const [orientation, setOrientation] = useState(docInfo.height > docInfo.width ? 'portrait' : 'landscape')
   const paperSizes = [
     {label: 'Letter (8.5 x 11 in)', value: 0, height: 792, width: 612},
     {label: 'Legal (8.5 x 14 in)', value: 1, height: 1008, width: 612},
     {label: 'A4 (8.27 x 11.69 in)', value: 2, height: 841, width: 595},
   ]
-  const [paperSize, setPaperSize] = useState(docInfo.width ? paperSizes.find(size => size.height === docInfo.height && size.width === docInfo.width).value : 0)
+  const [paperSize, setPaperSize] = useState(docInfo.width ? paperSizes.find(size => (size.height === docInfo.height || size.height === docInfo.width) && (size.width === docInfo.width || size.width === docInfo.height)).value : 0)
   const [customMargins, setCustomMargins] = useState([
     {label: 'Top', value: null},
     {label: 'Bottom', value: null},
@@ -190,6 +190,21 @@ const useModalHelpers = (useCreateHelpers) => {
   
   
   // HANDLERS
+  const handleChangeOrientation = async (orientation) => {
+    const greater = docInfo.width > docInfo.height ? docInfo.width : docInfo.height
+    const lesser = docInfo.width < docInfo.height ? docInfo.width : docInfo.height
+    const newWidth = orientation === 'landscape' ? greater : lesser
+    const newHeight = orientation === 'portrait' ? greater : lesser
+    await updateForm(modalDoc.formID, 'width', newWidth)
+    await updateForm(modalDoc.formID, 'height', newHeight)
+    const docs = await getTemplates()
+    const doc = docs.find(doc => doc.formID === modalDoc.formID)
+    setDocInfo(doc)
+    setForms(docs)
+    setModalDoc(doc)
+    setOrientation(orientation)
+  }
+  
   const handleSetPaperSize = async (size) => {
     const info = paperSizes.find(paper => paper.value === size)
     await updateForm(modalDoc.formID, 'width', info.width)
@@ -596,6 +611,7 @@ const useModalHelpers = (useCreateHelpers) => {
         handleExportPreview,
         handleExport,
         handleSetPaperSize,
+        handleChangeOrientation,
 
 
 

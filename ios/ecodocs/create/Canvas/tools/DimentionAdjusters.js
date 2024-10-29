@@ -1,5 +1,6 @@
 import { TouchableOpacity } from "react-native"
 import { useUniversalState } from "../../../../Context"
+import Animated, { useAnimatedStyle, withSpring } from "react-native-reanimated"
 
 const DimentionAdjusters = ({useCanvasHelpers}) => {
   const {
@@ -14,61 +15,62 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
     adjustingDimensions, setAdjustingDimensions,
   } = useCanvasHelpers
 
+  const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity)
+  const borderStyle = useAnimatedStyle(() => ({
+    backgroundColor: invalid.value ? "red" : "#3D97DB"
+  }))
+
   return (
     <>
-      <TouchableOpacity
-        style={{
+      <AnimatedTouchable
+        style={[{
           position: "absolute",
           left: getResponsiveWidth(0),
           top: getResponsiveHeight(0),
           height: 2.5,
           width: "100%",
-          backgroundColor: invalid ? "red" : "#3D97DB",
           zIndex: 1,
-        }}
+        }, borderStyle]}
         onPressIn={() => setAdjustingDimensions("T")}
       />
-      <TouchableOpacity
-        style={{
+      <AnimatedTouchable
+        style={[{
           position: "absolute",
           left: getResponsiveWidth(0),
           bottom: getResponsiveHeight(0),
           height: 2.5,
           width: "100%",
-          backgroundColor: invalid ? "red" : "#3D97DB",
           zIndex: 1,
-        }}
+        }, borderStyle]}
         onPressIn={() => setAdjustingDimensions("B")}
       />
-      <TouchableOpacity
-        style={{
+      <AnimatedTouchable
+        style={[{
           position: "absolute",
           left: getResponsiveWidth(0),
           top: getResponsiveHeight(0),
           width: 2.5,
           height: "100%",
-          backgroundColor: invalid ? "red" : "#3D97DB",
           zIndex: 1,
-        }}
+        }, borderStyle]}
         onPressIn={() => setAdjustingDimensions("L")}
       />
-      <TouchableOpacity
-        style={{
+      <AnimatedTouchable
+        style={[{
           position: "absolute",
           right: getResponsiveWidth(0),
           top: getResponsiveHeight(0),
           width: 2.5,
           height: "100%",
-          backgroundColor: invalid ? "red" : "#3D97DB",
           zIndex: 1,
-        }}
+        }, borderStyle]}
         onPressIn={() => setAdjustingDimensions("R")}
       />
 
 
 
-      <TouchableOpacity
-        style={{
+      <AnimatedTouchable
+        style={[{
           position: "absolute",
           left: getResponsiveWidth(-9),
           top: getResponsiveHeight(-9),
@@ -79,11 +81,11 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
           borderWidth: 1,
           zIndex: 1,
           borderRadius: 50
-        }}
+        }]}
         onPressIn={() => setAdjustingDimensions("TL")}
       />
-      <TouchableOpacity
-        style={{
+      <AnimatedTouchable
+        style={[{
           position: "absolute",
           right: getResponsiveWidth(-9),
           top: getResponsiveHeight(-9),
@@ -94,11 +96,11 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
           borderWidth: 1,
           zIndex: 1,
           borderRadius: 50
-        }}
+        }]}
         onPressIn={() => setAdjustingDimensions("TR")}
       />
-      <TouchableOpacity
-        style={{
+      <AnimatedTouchable
+        style={[{
           position: "absolute",
           left: getResponsiveWidth(-9),
           bottom: getResponsiveHeight(-9),
@@ -109,11 +111,11 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
           borderWidth: 1,
           zIndex: 1,
           borderRadius: 50
-        }}
+        }]}
         onPressIn={() => setAdjustingDimensions("BL")}
       />
-      <TouchableOpacity
-        style={{
+      <AnimatedTouchable
+        style={[{
           position: "absolute",
           right: getResponsiveWidth(-9),
           bottom: getResponsiveHeight(-9),
@@ -124,7 +126,7 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
           borderWidth: 1,
           zIndex: 1,
           borderRadius: 50
-        }}
+        }]}
         onPressIn={() => setAdjustingDimensions("BR")}
       />
     </>

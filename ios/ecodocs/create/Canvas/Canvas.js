@@ -99,7 +99,6 @@ const Canvas = ({useCreateHelpers}) => {
 
     drag,
     gestures,
-    cellResize,
 
 
 
@@ -239,7 +238,6 @@ const Canvas = ({useCreateHelpers}) => {
               height: getResponsiveHeight(436),
               width: "100%",
               marginTop: getResponsiveHeight(12),
-              paddingHorizontal: getResponsiveWidth(16),
               overflow: "hidden",
             }} 
             onLayout={(event) => {
