@@ -58,6 +58,7 @@ const PageSetup = ({useModalHelpers}) => {
 
 
     handleSetPaperSize,
+    handleChangeOrientation,
 
 
 
@@ -126,12 +127,10 @@ const PageSetup = ({useModalHelpers}) => {
             }}>
               <TouchableOpacity
                 onPress={() => {
-                  setOrientation('vertical');  
-                  setPopupMsgState({ message: `Page orientation changed.`, success: true });
-                  setClearPopupState(true);
+                  handleChangeOrientation('portrait');
                 }}
               >
-                {orientation === 'vertical' ?
+                {orientation === 'portrait' ?
                   <View 
                     style={{
                       backgroundColor: '#404040',
@@ -160,12 +159,10 @@ const PageSetup = ({useModalHelpers}) => {
 
               <TouchableOpacity 
                 onPress={() => {
-                setOrientation('horizontal');         
-                setPopupMsgState({ message: `Page orientation changed.`, success: true });
-                setClearPopupState(true);
+                handleChangeOrientation('landscape');
               }}
               >
-                {orientation === 'horizontal' ?
+                {orientation === 'landscape' ?
                   <View 
                     style={{
                       backgroundColor: '#404040',

@@ -1,5 +1,5 @@
 import { Dimensions, Text, TouchableOpacity, View } from "react-native"
-import { TextInput } from "react-native-gesture-handler"
+import { GestureDetector, TextInput } from "react-native-gesture-handler"
 import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated"
 import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
@@ -26,6 +26,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     selectedCell, setSelectedCell,
     adjustingDimensions, setAdjustingDimensions,
     tableElements, setTableElements,
+    selectingCells, setSelectingCells,
 
 
 
@@ -41,6 +42,9 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     cellStyles,
     cellWidthAdjuster,
     cellHeightAdjuster,
+
+
+    cellSelectGesture,
 
 
     handleEditElement,
@@ -127,7 +131,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
             borderColor: "#76B1CC",
             borderWidth: 2,
           }, cellStyles]}>
-            {adjustingDimensions === null && <>
+            <>
               <TouchableOpacity
                 style={{
                   position: "absolute",
@@ -139,9 +143,9 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                   borderColor: "#CCCCCC",
                   borderWidth: 1,
                   zIndex: 1,
-                  borderRadius: 50
+                  borderRadius: 50,
                 }}
-                onPressIn={() => setAdjustingDimensions("TL")}
+                onPressIn={() => setSelectingCells(true)}
               />
               <TouchableOpacity
                 style={{
@@ -154,11 +158,11 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                   borderColor: "#CCCCCC",
                   borderWidth: 1,
                   zIndex: 1,
-                  borderRadius: 50
+                  borderRadius: 50,
                 }}
-                onPressIn={() => setAdjustingDimensions("BR")}
+                onPressIn={() => setSelectingCells(true)}
               />
-            </>}
+            </>
           </Animated.View>
           <Animated.View 
             style={[{
@@ -263,12 +267,16 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
               left: element.x,
             }, tableStyles]}
           >
-            {
-              returnCells()
-            }
-            {
-              returnAdjuster()
-            }
+            <GestureDetector gesture={cellSelectGesture}>
+              <View>
+                {
+                  returnCells()
+                }
+                {
+                  returnAdjuster()
+                }
+              </View>
+            </GestureDetector>
           </AnimatedTouchableOpacity>
       }
     </>
