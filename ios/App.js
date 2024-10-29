@@ -45,20 +45,20 @@ export default function App() {
   }, []);
 
   if (!fontLoaded) {
-    return <View />; // Return loading screen or a spinner here maybe?
+    return <View />;
   }
 
   return (
     <ContextProvider>
       <StatusBar translucent={true} />
-        <View style={styles.container}>
-          <JoinOrg />
-          <RenderApp />
-          <BufferScreen />
-          <PopupMessage />
-          <OfflineMessage />
-          <Syncing />
-        </View>
+      <View style={styles.container}>
+        <JoinOrg />
+        <RenderApp />
+        <BufferScreen />
+        <PopupMessage />
+        <OfflineMessage />
+        <Syncing />
+      </View>
     </ContextProvider>
   );
 }
