@@ -143,6 +143,17 @@ const useCanvasHelpers = (useCreateHelpers) => {
       width: 318,
       rotation: 0,
       uri: "",
+      elementName: "Add your own photo"
+    },
+    consumerImage: {
+      elementType: "consumerImage",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 178,
+      width: 318,
+      rotation: 0,
+      uri: "",
       elementName: "Image"
     },
     multiLineText: {
