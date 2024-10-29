@@ -1,66 +1,12 @@
-import { Pressable, FlatList, Text, CheckBox, TextInput, TouchableOpacity, View } from "react-native";
+import { FlatList, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { useUniversalState } from "../../../../Context";
 import EcoSearch from "../../../assets/icons/EcoSearch.svg";
-import EcoCheckWhite from "../../../assets/icons/EcoCheckWhite.svg";
 import EcoRightArrow from "../../../../assets/EcoRightArrow.svg";
 import EcoBackArrow from "../../../../assets/EcoBackArrow.svg";
-
-const tempList = ['Avalon', 'Bartelomeo', 'Chungus',];
-
-const WildlifePlantItem = ({ item, getResponsiveHeight, getResponsiveWidth }) => {
-  return (
-    <View
-      style={{
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        height: getResponsiveHeight(52),
-        borderBottomColor: 'rgba(204, 204, 204, 0.24)',
-        borderBottomWidth: 1,
-      }}
-    >
-      <Text 
-        style={{ 
-          color: '#F1F1F1', 
-          fontSize: 14.5, 
-          fontFamily: 'Poppins-Regular',
-          marginLeft: 16, 
-          alignSelf: 'center' 
-        }}
-      >
-        {item}
-      </Text>
-      <TouchableOpacity
-        // onPress={onPress}
-        style={{
-          height: 20,
-          width: 20,
-          borderWidth: 1,
-          borderColor: 'rgba(204, 204, 204, 0.55)',
-          borderRadius: 4,
-          alignItems: 'center',
-          alignSelf: 'center',
-          justifyContent: 'center',
-          marginRight: 16,
-        }}
-      >
-        {true && (
-          <View
-            style={{
-              height: 20,
-              width: 20,
-              borderRadius: 4,
-              backgroundColor: '#76B1CC',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <EcoCheckWhite height={14} width={14} />
-          </View>
-        )}
-      </TouchableOpacity>
-    </View>
-  );
-};
+import React, { useState, useMemo } from "react";
+import SelectedWildlifePlant from "./SelectedWildlifePlant";
+import { WildlifePlantItem, tempList } from "./WildlifePlantItem";
+import Fuse from 'fuse.js';
 
 const WildlifePlantSearch = () => {
   const {
@@ -69,6 +15,26 @@ const WildlifePlantSearch = () => {
     getResponsiveWidth,
     getResponsiveHeight,
   } = useUniversalState();
+
+  const [checkedItems, setCheckedItems] = useState({});
+  const [showSelected, setShowSelected] = useState(false);
+  const [searchText, setSearchText] = useState('');
+
+  const fuse = useMemo(() => new Fuse(tempList), []);
+
+  const filteredList = useMemo(() => {
+    if (!searchText) return tempList;
+    return fuse.search(searchText).map(result => result.item);
+  }, [searchText, fuse]);
+
+  const handleCheckboxPress = (item) => {
+    setCheckedItems((prev) => ({
+      ...prev,
+      [item]: !prev[item],
+    }));
+  };
+
+  const selectedCount = Object.values(checkedItems).filter(value => value === true).length;
 
   return (
     <>
@@ -92,7 +58,7 @@ const WildlifePlantSearch = () => {
           }}
         >
           <TouchableOpacity
-            onPress={() => setShowTemplateList(false)}
+            onPress={() => setShowSelected(false)}
           >
             <EcoBackArrow height={getResponsiveHeight(16)} width={getResponsiveWidth(12)} />
           </TouchableOpacity>
@@ -110,8 +76,8 @@ const WildlifePlantSearch = () => {
               borderWidth: 1,
               borderRadius: 4,
             }}
-            // value={templateSearchValue}
-            // onChangeText={handleDocSearch}
+            value={searchText}
+            onChangeText={setSearchText}
             placeholder='Search'
             placeholderTextColor='#7C7C7C'
           />
@@ -125,7 +91,8 @@ const WildlifePlantSearch = () => {
             <EcoSearch height={getResponsiveHeight(18)} width={getResponsiveWidth(54)} />
           </View>
         </View>
-        <View
+        <TouchableOpacity
+          onPress={() => setShowSelected(true)}
           style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
@@ -136,22 +103,24 @@ const WildlifePlantSearch = () => {
         >
           <Text 
             style={{ 
-              color: '#F1F1F1', 
+              color: selectedCount > 0 ? '#97DBF8' : '#F1F1F1', 
               fontSize: 14.5, 
               fontFamily: 'Poppins-Medium',
             }}
           >
-            Selected (0)
+            Selected ({selectedCount})
           </Text>
           <EcoRightArrow height={getResponsiveHeight(16)} width={getResponsiveWidth(12)} />
-        </View>
+        </TouchableOpacity>
         <FlatList
-          data={tempList}
+          data={filteredList}
           renderItem={({ item }) => (
             <WildlifePlantItem 
               item={item}
               getResponsiveHeight={getResponsiveHeight}
               getResponsiveWidth={getResponsiveWidth}
+              checked={checkedItems[item]}
+              onPress={() => handleCheckboxPress(item)}
             />
           )}
           keyExtractor={(item) => item}
@@ -161,6 +130,14 @@ const WildlifePlantSearch = () => {
           }}
         />
       </View>
+      {showSelected && (
+        <SelectedWildlifePlant 
+          onClose={() => setShowSelected(false)} 
+          checkedItems={checkedItems}
+          handleCheckboxPress={handleCheckboxPress}
+          selectedCount={selectedCount}
+        />
+      )}
     </>
   );
 };
