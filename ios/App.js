@@ -10,6 +10,7 @@ import PopupMessage from './universalComponents/PopupMessage';
 import Syncing from './universalComponents/Syncing';
 import OfflineMessage from './universalComponents/OfflineMessage';
 import {StatusBar} from 'expo-status-bar'
+import WildlifePlantSearch from './ecodocs/consume/pages/WildlifePlantSearch/WildlifePlantSearch';
 
 Text.defaultProps = Text.defaultProps || {};
 Text.defaultProps.allowFontScaling = false;
@@ -51,14 +52,15 @@ export default function App() {
   return (
     <ContextProvider>
       <StatusBar translucent={true} />
-        <View style={styles.container}>
-          <JoinOrg />
-          <RenderApp />
-          <BufferScreen />
-          <PopupMessage />
-          <OfflineMessage />
-          <Syncing />
-        </View>
+      <View style={styles.container}>
+        <WildlifePlantSearch />
+        {/* <JoinOrg />
+        <RenderApp />
+        <BufferScreen />
+        <PopupMessage />
+        <OfflineMessage />
+        <Syncing /> */}
+      </View>
     </ContextProvider>
   );
 }
