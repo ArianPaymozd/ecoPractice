@@ -5,8 +5,7 @@ import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
 import AnimatedItem from "../tools/AnimatedItem"
-import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
-import EcoPlus from "../../../assets/icons/EcoPlus.svg"
+import EcoMissingImage from "../../../assets/icons/EcoMissingImage.svg"
 
 const ImageComponent = ({element, index, useCanvasHelpers}) => {
 
@@ -37,6 +36,7 @@ const ImageComponent = ({element, index, useCanvasHelpers}) => {
   return (
     <>
 			<AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
+        {console.log('image.js', element)}
 				{
           !element.uri?.length && 
           <View
@@ -47,7 +47,8 @@ const ImageComponent = ({element, index, useCanvasHelpers}) => {
               alignItems: 'center',
             }}
           >
-            <TouchableOpacity
+            <EcoMissingImage />
+            {/* <TouchableOpacity
               style={{
                 backgroundColor: "#76B1CC",
                 width: "30%",
@@ -64,7 +65,7 @@ const ImageComponent = ({element, index, useCanvasHelpers}) => {
                 width={getResponsiveWidth(22)} 
                 height={getResponsiveHeight(22)}
               />
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
         }
         {

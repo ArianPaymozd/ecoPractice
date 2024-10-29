@@ -20,6 +20,8 @@ const Drawing = ({element, handler}) => {
         justifyContent: "center",
         alignItems: "center",
         backgroundColor: "#FFFFFF",
+        borderColor: '#c8c8c8',
+        borderWidth: 0.25,
       }}
     >
       {!element.paths?.length &&

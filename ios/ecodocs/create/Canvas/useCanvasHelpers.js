@@ -143,6 +143,17 @@ const useCanvasHelpers = (useCreateHelpers) => {
       width: 318,
       rotation: 0,
       uri: "",
+      elementName: "Add your own photo"
+    },
+    consumerImage: {
+      elementType: "consumerImage",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 178,
+      width: 318,
+      rotation: 0,
+      uri: "",
       elementName: "Image"
     },
     multiLineText: {
@@ -222,6 +233,26 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Drawing"
     },
+    wildlifeSearch: {
+      elementType: "wildlifeSearch",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 109,
+      width: 294,
+      rotation: 0,
+      elementName: "Wildlife Search"
+    },
+    plantSearch: {
+      elementType: "plantSearch",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 109,
+      width: 294,
+      rotation: 0,
+      elementName: "Plant Search"
+    },
     longitudeLatitude:{
       elementType: "longitudeLatitude",
       formID: docInfo.formID,
@@ -280,7 +311,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       height: 56,
       width: 200,
       rotation: 0,
-      elementName: "WindSpeed"
+      elementName: "Wind Speed"
     },
     windDirection: {
       elementType: "windDirection",
@@ -290,7 +321,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       height: 56,
       width: 200,
       rotation: 0,
-      elementName: "WindDirection"
+      elementName: "Wind Direction"
     },
     map: {
       elementType: "map",

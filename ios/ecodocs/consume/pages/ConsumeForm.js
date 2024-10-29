@@ -17,6 +17,10 @@ import WindDirection from "../../global/elements/WindDirection"
 import Precipitation from "../../global/elements/Precipitation"
 import Address from "../../global/elements/Address"
 import Map from "../../global/elements/Map"
+import WildlifeSearch from "../../global/elements/WildlifeSearch"
+import PlantSearch from "../../global/elements/PlantSearch"
+import Signature from "../../global/elements/Signature"
+import ConsumerImage from "../../global/elements/ConsumerImage"
 
 
 const ConsumeForm = ({useConsumeHelpers}) => {
@@ -58,6 +62,9 @@ const ConsumeForm = ({useConsumeHelpers}) => {
     handlePrecipitation,
     handleAddress,
     handleMapUpload,
+    handleWildlifeSearch,
+    handleSignature,
+    handleImageUpload,
 
   } = useConsumeHelpers
 
@@ -158,6 +165,10 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                   {element.elementType === 'precipitation' && <Precipitation element={element} handler={handlePrecipitation}/>}
                   {element.elementType === 'address' && <Address element={element} handler={handleAddress}/>}
                   {element.elementType === 'map' && <Map element={element} handler={handleMapUpload}/>}
+                  {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} handler={handleWildlifeSearch}/>}
+                  {element.elementType === 'plantSearch' && <PlantSearch element={element} handler={handleWildlifeSearch}/>}
+                  {element.elementType === 'signature' && <Signature element={element} handler={handleSignature}/>}
+                  {element.elementType === 'consumerImage' && <ConsumerImage element={element} handler={handleImageUpload}/>}
                 </View>
               )
             })

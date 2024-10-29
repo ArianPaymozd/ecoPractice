@@ -3,7 +3,7 @@ import { useGlobalState } from "../Context"
 import useFetchHelpers from "../useFetchHelpers"
 import { useUniversalState } from "../../Context"
 import * as Location from 'expo-location';
-import MapView from "react-native-maps";
+import * as ImagePicker from 'expo-image-picker';
 
 
 const useConsumeHelpers = () => {
@@ -132,14 +132,17 @@ const useConsumeHelpers = () => {
   const handleMapUpload = async (elementID, file) => {
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        element.image = file
+        element.image = { uri: file }
       }
-      console.log('hi', element)
       return element
     })
     setSurveyElements(newElements)
     setPopupMsgState({ message: `Map updated.`, success: true });
     setClearPopupState(true);
+  }
+
+  const handleWildlifeSearch = async (elementID) => {
+
   }
 
   const handleAddress = async (elementID) => {
@@ -342,6 +345,38 @@ const useConsumeHelpers = () => {
     setShowDrawPage(true)
   }
   
+  const handleImageUpload = async (elementID, mode) => {
+    let result;
+    
+    if (mode === 'camera') {
+      const perms = await ImagePicker.requestMediaLibraryPermissionsAsync()
+      const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
+      if (!perms.granted || !allowed.granted) return
+      result = await ImagePicker.launchCameraAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        allowsEditing: true,
+        quality: 1,
+      });
+    } else {
+      const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
+      if (!allowed.granted) return
+      result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        allowsEditing: true,
+        quality: 1,
+        allowsMultipleSelection: false,
+      });
+    }
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        element[`answer_consumerImage`] = result['assets'][0]['uri']
+      }
+      return element
+    })
+    setSurveyElements(newElements)
+    setPopupMsgState({ message: `Image uploaded.`, success: true });
+    setClearPopupState(true);
+  }
   
   
   
@@ -368,6 +403,8 @@ const useConsumeHelpers = () => {
         handlePrecipitation,
         handleAddress,
         handleMapUpload,
+        handleWildlifeSearch,
+        handleImageUpload,
       }
   }
   

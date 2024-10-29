@@ -3,6 +3,8 @@ import SlideUp from "../../../../universalComponents/SlideUp"
 import EcoBackArrow from "../../../../assets/EcoBackArrow.svg"
 import EcoSearch from "../../../assets/icons/EcoSearch.svg"
 import EcoPin from "../../../assets/icons/EcoPin.svg"
+import EcoImageUpload from "../../../assets/icons/EcoImageUpload.svg"
+import EcoEmptyPic from "../../../assets/icons/EcoEmptyPic.svg"
 import EcoPaintBrush from "../../../assets/icons/EcoPaintBrush.svg"
 import EcoSlider1 from "../../../assets/icons/EcoSlider1.svg"
 import { useUniversalState } from "../../../../Context"
@@ -93,19 +95,22 @@ const Components = ({useCanvasHelpers}) => {
           style={{
             width: getResponsiveWidth(139),
             height: getResponsiveHeight(66.15),
-            backgroundColor: '#F1F1F1',
+            backgroundColor: '#363636',
             borderRadius: 4,
             padding: getResponsiveHeight(10),
+            borderColor: '#c8c8c8',
+            borderWidth: 1
           }}
         >
           <Text
             style={{
               fontSize: getResponsiveHeight(11),
               fontFamily: 'Arial',
-              color: '#000000',
+              color: '#f1f1f1',
+              fontStyle: 'italic',
             }}
           >
-            Label
+            Text
           </Text>
         </View>
       )
@@ -242,13 +247,52 @@ const Components = ({useCanvasHelpers}) => {
     }
     if (element.elementType === "image") {
       return (
-          <View
-            style={{
-              width: getResponsiveWidth(139),
-              height: 2,
-              backgroundColor: 'rgba(200,200,200,0.8)',
-            }}
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(80),
+            borderWidth: 1,
+            borderColor: 'rgba(200,200,200,0.5)',
+            borderRadius: 3, 
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <EcoEmptyPic 
+            height={getResponsiveHeight(20)}
+            fill={'#cccccc'}
           />
+        </View>
+      )
+    }
+    if (element.elementType === "consumerImage") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(100),
+            borderWidth: 1.75,
+            borderColor: 'rgba(200,200,200,0.8)',
+            borderStyle: 'dashed',
+            borderRadius: 5, 
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <EcoImageUpload 
+            height={getResponsiveHeight(20)}
+          />
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(12),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              marginTop: getResponsiveHeight(12),
+            }}
+          >
+            Upload Image
+          </Text>
+        </View>
       )
     }
     if (element.elementType === 'drawing' ) {
@@ -485,6 +529,58 @@ const Components = ({useCanvasHelpers}) => {
             }}
           >
             Wind MPH
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "wildlifeSearch") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(76),
+            backgroundColor: '#363636',
+            borderRadius: 4,
+            padding: getResponsiveHeight(10),
+            borderColor: '#c8c8c8',
+            borderWidth: 1
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(11.5),
+              fontFamily: 'Arial',
+              color: '#f1f1f1',
+              fontStyle: 'italic',
+            }}
+          >
+            Wildlife search
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "plantSearch") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(76),
+            backgroundColor: '#363636',
+            borderRadius: 4,
+            padding: getResponsiveHeight(10),
+            borderColor: '#c8c8c8',
+            borderWidth: 1
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(11.5),
+              fontFamily: 'Arial',
+              color: '#f1f1f1',
+              fontStyle: 'italic',
+            }}
+          >
+          Plant search
           </Text>
         </View>
       )

@@ -42,6 +42,9 @@ const Drawing = ({element, index, useCanvasHelpers}) => {
 					height: element.height,
 					width: element.width,
 					paddingHorizontal: getResponsiveWidth(12),
+          borderRadius: 5, 
+					borderWidth: 1.5, 
+					borderColor: "#c8c8c8",
 				}}>
           <EcoDraw />
         <Text

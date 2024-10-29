@@ -38,7 +38,11 @@ import Checkbox from "./elements/Checkbox"
 import DeleteComponent from "./popups/DeleteComponent"
 import MultiLineTextInput from "./elements/MultiLineTextInput.js"
 import ImageComponent from "./elements/Image"
+import ConsumerImage from "./elements/ConsumerImage"
 import Drawing from "./elements/Drawing"
+import WildlifeSearch from "./elements/WildlifeSearch"
+import PlantSearch from "./elements/PlantSearch"
+
 
 const Canvas = ({useCreateHelpers}) => {
   const {
@@ -287,6 +291,24 @@ const Canvas = ({useCreateHelpers}) => {
                       />
                     )
                   }
+                  if (element.elementType === "wildlifeSearch") {
+                    return (
+                      <WildlifeSearch
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "plantSearch") {
+                    return (
+                      <PlantSearch
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
                   if (element.elementType === "slider") {
                     return (
                       <Slider
@@ -353,6 +375,15 @@ const Canvas = ({useCreateHelpers}) => {
                   if (element.elementType === "image") {
                     return (
                       <ImageComponent
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "consumerImage") {
+                    return (
+                      <ConsumerImage
                         index={index}
                         element={element}
                         useCanvasHelpers={helpers}
