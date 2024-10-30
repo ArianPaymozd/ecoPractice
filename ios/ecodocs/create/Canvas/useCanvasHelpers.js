@@ -67,14 +67,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [showDeleteComponent, setShowDeleteComponent] = useState(false)
   const [focused, setFocused] = useState(false)
   const [selectingCells, setSelectingCells] = useState(false)
-  
   const [editingCheckbox, setEditingCheckbox] = useState(false)
-  const [checkboxData, setCheckboxData] = useState({
-    title: '',
-    options: {option1: '', option2: ''}
-  })
-  const [optionCount, setOptionCount] = useState(2);
-  
   
   
   
@@ -1257,51 +1250,33 @@ const useCanvasHelpers = (useCreateHelpers) => {
   
   // HANDLERS
 
-    const handleCheckboxTitleChange = (e) => {
-      setCheckboxData({
-        ...checkboxData,
-        title: e.target.value
-      });
-    };
-
-    const handleCheckboxOptionChange = (e, optionNumber) => {
-      setCheckboxData({
-        ...checkboxData,
-        options: {
-          ...checkboxData.options,
-          [`option${optionNumber}`]: e.target.value
+    const handleCheckBox = (key, value, elementID) => {
+      const newElements = [...elements].map(element => {
+        if (element.elementID === elementID) {
+          element[key] = value
         }
-      });
-    };
+        return element
+      })
+      console.log("TEST", newElements)
+      setElements(newElements)
+    }
 
     const handleAddCheckboxOption = () => {
-      const newOptionNumber = optionCount + 1;
-      setOptionCount(newOptionNumber);
-      setCheckboxData({
-        ...checkboxData,
-        options: {
-          ...checkboxData.options,
-          [`option${newOptionNumber}`]: ''
-        }
+      const newCount = Object.keys(elements).filter(key => key.startsWith('check_') && key.endsWith('_label')).length + 1;
+      setElements({
+        ...elements,
+        [`check_${newCount}_label`]: '',
+        [`check_${newCount}_value`]: false,
       });
     };
 
-    const handleRemoveCheckboxOption = (optionNumber) => {
-      const newOptions = { ...checkboxData.options };
-      delete newOptions[`option${optionNumber}`];
+    const handleRemoveCheckboxOption = (idx) => {
+      const newElements = [...elements]
 
-      const renumberedOptions = {};
-      let counter = 1;
-      Object.values(newOptions).forEach(value => {
-        renumberedOptions[`option${counter}`] = value;
-        counter++;
-      });
+      delete newElements[`check_${idx}_label`];
+      delete newElements[`check_${idx}_value`];
   
-      setCheckboxData({
-        ...checkboxData,
-        options: renumberedOptions
-      });
-      setOptionCount(counter - 1);
+      setElements(newElements)
     };
 
     const handleSelectImage = async (elementID) => {
@@ -1371,6 +1346,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
     const handleDeleteElement = () => {
+      console.log(elements)
       const newElements = elements.filter(doc => doc.elementID !== selected.elementID)
       const newUsed = used.filter(range => range.id !== selected.elementID)
       setUsed(newUsed)
@@ -1536,17 +1512,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setShowCanvas(false)
     }
 
-    const handleCheckBox = (key, value, elementID) => {
-      const newElements = [...elements].map(doc => {
-        if (doc.elementID === elementID) {
-          doc[key] = value
-        }
-        return doc
-        
-      })
-      setElements(newElements)
-    }
-
 
     const styles = StyleSheet.create({
       semiBold: {
@@ -1598,9 +1563,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       selectingCells, setSelectingCells,
       focused, setFocused,
       editingCheckbox, setEditingCheckbox,
-      checkboxData, setCheckboxData,
       setMoving,
-      optionCount, setOptionCount,
 
 
 
@@ -1660,8 +1623,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       handleShowDeleteElement,
       handleSelectImage,
       handleUnselectElement,
-      handleCheckboxTitleChange,
-      handleCheckboxOptionChange,
       handleAddCheckboxOption,
       handleRemoveCheckboxOption,
 

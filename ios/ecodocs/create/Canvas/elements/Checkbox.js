@@ -58,11 +58,18 @@ const Checkbox = ({element, index, useCanvasHelpers}) => {
 									justifyContent: "center",
 									alignItems: "center",
 								}}/>
-								<TextInput
+								{/* <TextInput
 									value={element[key]}
 									onChangeText={(e) => handleCheckBox(key, e, element.elementID)}
 									placeholder={`Option ${parseInt(idx) + 1}`}
-								/>
+								/> */}
+								<Text style={{
+									fontSize: getResponsiveHeight(16),
+									fontFamily: "Inter",
+									color: 'black',
+								}}>
+									{element[`check_${idx}_label`]}
+								</Text>
 							</View>
 						)
 					})

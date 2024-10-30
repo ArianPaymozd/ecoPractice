@@ -1,6 +1,6 @@
 import * as Linking from 'expo-linking';
 import * as FileSystem from 'expo-file-system';
-import JSZip from 'jszip';
+// import JSZip from 'jszip';
 import { useGlobalState } from '../../Context';
 import { checkOrg, checkToken } from '../../helpers/fetchHelpers';
 import { useEffect } from 'react';
@@ -100,8 +100,8 @@ const useLoadingScreenHelpers = () => {
 
       const blob = await response.blob();
       
-      // Create a new JSZip instance
-      const zip = new JSZip();
+      // // Create a new JSZip instance
+      // const zip = new JSZip();
       
       // Load the zip file
       const zipContents = await zip.loadAsync(blob);
