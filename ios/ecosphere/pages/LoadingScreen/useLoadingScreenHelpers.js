@@ -119,9 +119,9 @@ const useLoadingScreenHelpers = () => {
       // Parse the text content as JSON to get the array
       const array = JSON.parse(textContent);
       
-      console.log('Wildlife/Plant data array:', array);
-      
-      // Store the array in FileSystlePath, JSOem.documentDirectory
+      console.log('Wildlife/Plant data array:', array.slice(0, 200));    
+
+      // Write array to a JSON file in the document directory
       const filePath = FileSystem.documentDirectory + 'wildlifePlantData.json';
       await FileSystem.writeAsStringAsync(fiN.stringify(array));
       
