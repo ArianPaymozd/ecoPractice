@@ -27,6 +27,9 @@ const FindAndReplace = ({useModalHelpers}) => {
     findText, setFindText,
 
 
+    handleReplaceText,
+
+
     styles,
   } = useModalHelpers
 
@@ -51,7 +54,12 @@ const FindAndReplace = ({useModalHelpers}) => {
       }}>
         <TouchableOpacity
           onPress={() => setShowFindAndReplace(false)}
-          style={{ marginTop: getResponsiveHeight(76) }}
+          style={{ 
+            marginTop: getResponsiveHeight(76),
+            backgroundColor: '#1E1E1E',  
+            width: getResponsiveHeight(32),
+            height: getResponsiveHeight(32),
+          }}
         >
           <EcoX />
         </TouchableOpacity>
@@ -73,13 +81,13 @@ const FindAndReplace = ({useModalHelpers}) => {
               onChangeText={setFindText}
               style={{
                 ...styles.findReplaceBox, 
-                width: getResponsiveWidth(282),
+                width: getResponsiveWidth(358),
                 paddingVertical: getResponsiveHeight(8),
                 paddingHorizontal: getResponsiveWidth(12),
               }}
               numberOfLines={1}
             />
-            <TouchableOpacity 
+            {/* <TouchableOpacity 
               width={getResponsiveWidth(6)} 
               height={getResponsiveHeight(12)}
               style={{ 
@@ -97,7 +105,7 @@ const FindAndReplace = ({useModalHelpers}) => {
               style={{ transform: [{ rotate: '90deg' }] }}
               >
               <EcoBackArrow />
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
           <View style={{
             marginTop: getResponsiveHeight(12),
@@ -119,13 +127,16 @@ const FindAndReplace = ({useModalHelpers}) => {
               }}
               numberOfLines={1}
             />
-            <TouchableOpacity style={{
-              ...styles.findReplaceBox,
-              borderRadius: 4,
-              paddingVertical: getResponsiveHeight(8),
-              width: getResponsiveWidth(93),
-              alignItems: 'center',
-            }}>
+            <TouchableOpacity 
+              style={{
+                ...styles.findReplaceBox,
+                borderRadius: 4,
+                paddingVertical: getResponsiveHeight(8),
+                width: getResponsiveWidth(158),
+                alignItems: 'center',
+              }}
+              onPress={() => handleReplaceText()}
+            >
               <Text style={{
                 fontFamily: 'Inter-Regular',
                 fontSize: getResponsiveHeight(14),
@@ -134,23 +145,6 @@ const FindAndReplace = ({useModalHelpers}) => {
                 Replace
               </Text>
             </TouchableOpacity>
-
-            <TouchableOpacity style={{
-              ...styles.findReplaceBox,
-              borderRadius: 4,
-              paddingVertical: getResponsiveHeight(8),
-              width: getResponsiveWidth(57),
-              alignItems: 'center',
-            }}>
-              <Text style={{
-                fontFamily: 'Inter-Regular',
-                fontSize: getResponsiveHeight(14),
-                color: '#ededed',
-              }}>
-                All
-              </Text>
-            </TouchableOpacity>
-
           </View>
         </View>
       </SlideUp>

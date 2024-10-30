@@ -53,6 +53,7 @@ const useModalHelpers = (useCreateHelpers) => {
   const {
     modalDocID,
     setShowModal,
+    showDocs, setShowDocs,
     setShowCanvas
   } = useCreateHelpers
   
@@ -78,7 +79,13 @@ const useModalHelpers = (useCreateHelpers) => {
     {label: 'Right', value: null},
   ])
   const [shared, setShared] = useState('No One')
-  const [margins, setMargins] = useState("Default")
+  const marginOptions = [
+    {label: 'Default', value: 'Default', top: 72, bottom: 72, left: 72, right: 72},
+    {label: 'Narrow', value: 'Narrow', top: 36, bottom: 36, left: 36, right: 36},
+    {label: 'Wide', value: 'Wide', top: 72, bottom: 72, left: 144, right: 144},
+    {label: 'Custom', value: 'Custom'},
+  ]
+  const [margins, setMargins] = useState(null)
   const [exportList, setExportList] = useState([])
   const [showTeammateResponse, setShowTeammateResponse] = useState(false)
   const [showFindAndReplace, setShowFindAndReplace] = useState(false)
@@ -133,12 +140,6 @@ const useModalHelpers = (useCreateHelpers) => {
 
 
 
-  const marginOptions = [
-    {label: 'Default', value: 'Default'},
-    {label: 'Narrow', value: 'Narrow'},
-    {label: 'Wide', value: 'Wide'},
-    {label: 'Custom', value: 'Custom'},
-  ]
 
   
   // ANIMATIONs
@@ -182,6 +183,18 @@ const useModalHelpers = (useCreateHelpers) => {
       setModalVersions(organizedVersions)
       const tags = await getTags(modalDocID)
       setTagList(tags.tags)
+      const foundMargin = marginOptions.find(option => option.top === doc.marginTop && option.bottom === doc.marginBottom && option.left === doc.marginLeft && option.right === doc.marginRight)
+      if (foundMargin) {
+        setMargins(foundMargin.value)
+      } else {
+        setMargins('Custom')
+        setCustomMargins([
+          {label: 'Top', value: doc.marginTop / 72},
+          {label: 'Bottom', value: doc.marginBottom / 72},
+          {label: 'Left', value: doc.marginLeft / 72},
+          {label: 'Right', value: doc.marginRight / 72},
+        ])
+      }
     }
   }
     
@@ -328,6 +341,20 @@ const useModalHelpers = (useCreateHelpers) => {
     setExportList(newExportList)
   }
 
+  const handleUpdateMargins = async (value) => {
+    const margin = marginOptions.find(option => option.value === value)
+    await updateForm(modalDoc.formID, 'marginTop', margin.top)
+    await updateForm(modalDoc.formID, 'marginBottom', margin.bottom)
+    await updateForm(modalDoc.formID, 'marginLeft', margin.left)
+    await updateForm(modalDoc.formID, 'marginRight', margin.right)
+    const docs = await getTemplates()
+    const doc = docs.find(doc => doc.formID === modalDoc.formID)
+    setDocInfo(doc)
+    setForms(docs)
+    setModalDoc(doc)
+    setMargins(value)
+  }
+
   const updateCustomMargins = () => {
     let tempArray = customMargins;
 
@@ -368,6 +395,17 @@ const useModalHelpers = (useCreateHelpers) => {
     }
   }
 
+  const handleUpdateCustomMargins = async () => {
+    await updateForm(modalDoc.formID, 'marginTop', parseInt(customMargins[0].value) * 72)
+    await updateForm(modalDoc.formID, 'marginBottom', parseInt(customMargins[1].value) * 72)
+    await updateForm(modalDoc.formID, 'marginLeft', parseInt(customMargins[2].value) * 72)
+    await updateForm(modalDoc.formID, 'marginRight', parseInt(customMargins[3].value) * 72)
+    const docs = await getTemplates()
+    const doc = docs.find(doc => doc.formID === modalDoc.formID)
+    setDocInfo(doc)
+    setForms(docs)
+    setModalDoc(doc)
+  }
 
   const scrollViewRef = useRef(null);
 
@@ -383,13 +421,37 @@ const useModalHelpers = (useCreateHelpers) => {
     console.log("ELEMENTS", previewVersion.versionID, elements)
     setElements(elements)
     setDocInfo(template)
+    if (showDocs) {
+      setShowCanvas(true)
+      setShowDocs(false)
+    }
     setShowModal(false)
+  }
+
+  const handleReplaceText = async () => {
+    if (!findText.length) return
+    let newElements = [...elements].map((element) => {
+      const labels = Object.keys(element).filter((key) => key.includes('text') || key.includes('label'))
+      for (const label of labels) {
+        if (element[label].includes(findText)) {
+          element = {
+            ...element,
+            [label]: element[label].replace(findText, replacingText)
+          }
+        }
+      }
+      console.log(element)
+      return element
+    })
+    setElements(newElements)
+    setModalElements(newElements)
   }
 
   const handleSetSurveyDate = (date) => {
     let timestamp = (new Date(date).getTime() / 1000) + 43199
     setAssignDueDate(timestamp)
   }
+
   const returnExportElements = (elements, surveyElements) => {
     return elements.map((element) => {
       const surveyElement = surveyElements.find((i) => i.elementID === element.elementID)
@@ -612,6 +674,9 @@ const useModalHelpers = (useCreateHelpers) => {
         handleExport,
         handleSetPaperSize,
         handleChangeOrientation,
+        handleUpdateMargins,
+        handleUpdateCustomMargins,
+        handleReplaceText,
 
 
 

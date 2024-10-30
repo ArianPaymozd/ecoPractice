@@ -59,6 +59,8 @@ const PageSetup = ({useModalHelpers}) => {
 
     handleSetPaperSize,
     handleChangeOrientation,
+    handleUpdateMargins,
+    handleUpdateCustomMargins,
 
 
 
@@ -299,7 +301,7 @@ const PageSetup = ({useModalHelpers}) => {
                   </View>
                   
                   <TouchableOpacity 
-                    onPress={() => setMargins('Default')}
+                    onPress={() => handleUpdateMargins('Default')}
                     style={{flexDirection: 'row', marginTop: getResponsiveHeight(20)}}>
                     {margins==='Default' ?  (
                       <View style={{padding: getResponsiveHeight(3.5)}}>
@@ -377,7 +379,7 @@ const PageSetup = ({useModalHelpers}) => {
                   </TouchableOpacity>
 
                   <TouchableOpacity 
-                    onPress={() => setMargins('Narrow')}
+                    onPress={() => handleUpdateMargins('Narrow')}
                     style={{flexDirection: 'row', marginTop: getResponsiveHeight(44)}}>
                     {margins==='Narrow' ?  (
                       <View style={{padding: getResponsiveHeight(3.5)}}>
@@ -455,7 +457,7 @@ const PageSetup = ({useModalHelpers}) => {
                   </TouchableOpacity>
 
                   <TouchableOpacity 
-                    onPress={() => setMargins('Wide')}
+                    onPress={() => handleUpdateMargins('Wide')}
                     style={{flexDirection: 'row', marginTop: getResponsiveHeight(44)}}>
                     {margins==='Wide' ?  (
                       <View style={{padding: getResponsiveHeight(3.5)}}>
@@ -663,7 +665,7 @@ const PageSetup = ({useModalHelpers}) => {
 
               <TouchableOpacity 
                 onPress={() => {
-                  updateCustomMargins();
+                  handleUpdateCustomMargins();
                   setShowCustomMargins(false);
                 }}>
                 <Text style={{

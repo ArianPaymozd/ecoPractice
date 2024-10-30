@@ -81,7 +81,7 @@ const Modal = ({useCreateHelpers}) => {
 
   return (
     <>
-      <SlideUp toggler={() => setShowModal(false)} zIndex={30}>
+      {!showFindAndReplace && <SlideUp toggler={() => setShowModal(false)} zIndex={30}>
         <View 
           style={{
             paddingHorizontal: getResponsiveWidth(16),
@@ -97,7 +97,7 @@ const Modal = ({useCreateHelpers}) => {
             marginTop: getResponsiveHeight(12), 
             fontSize: getResponsiveHeight(13), 
             ...styles.subtext}}>
-              Last modified: {timeConverter(modalDoc.lastModified / 1000).date}
+              Last modified: {timeConverter(modalDoc.lastModified).date}
           </Text>
 
           <View style={{
@@ -183,7 +183,8 @@ const Modal = ({useCreateHelpers}) => {
             </Text>
           </TouchableOpacity>
           
-          {!showDocs && <><TouchableOpacity 
+          <>
+          <TouchableOpacity 
             onPress={() => setShowOverwrite(true)}
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
             <EcoUpload 
@@ -200,6 +201,7 @@ const Modal = ({useCreateHelpers}) => {
             </Text>
           </TouchableOpacity>
 
+          </>
           <TouchableOpacity 
             onPress={() => setShowVersionControl(true)}
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
@@ -211,8 +213,7 @@ const Modal = ({useCreateHelpers}) => {
               }}>
                 Version Control
             </Text>
-          </TouchableOpacity></>}
-
+          </TouchableOpacity>
           <View style={{
             borderBottomColor: 'rgba(204,204,204,0.35)', 
             borderBottomWidth: getResponsiveWidth(1),
@@ -307,7 +308,7 @@ const Modal = ({useCreateHelpers}) => {
           </TouchableOpacity>
 
         </View>
-      </SlideUp>
+      </SlideUp>}
       {
         showClearAll && <ClearAll useModalHelpers={helpers} useCreateHelpers={useCreateHelpers}/>
       }

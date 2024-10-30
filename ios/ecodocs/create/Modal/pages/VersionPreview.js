@@ -75,7 +75,7 @@ const VersionPreview = ({useModalHelpers}) => {
         </View>
 
         <TouchableOpacity
-          onPress={() => handleLoadVersion()}
+          onPress={() => setShowLoadVersion(true)}
         >
         <Text
           style={{
@@ -106,26 +106,6 @@ const VersionPreview = ({useModalHelpers}) => {
           ({timeConverter(previewVersion.createdOn).time} PDT)
         </Text>
       </Text>
-      <TouchableOpacity
-        style={{
-          position: 'absolute',
-          right: getResponsiveWidth(16),
-          top: getResponsiveHeight(73),
-        }}
-        onPress={() => setShowLoadVersion(true)}
-      >
-        <Text
-          style={{
-            fontFamily: 'Poppins-Medium',
-            fontSize: getResponsiveHeight(14),
-            marginLeft: getResponsiveWidth(28),
-            marginTop: getResponsiveHeight(8),
-            color: '#76B1CC',
-          }}
-        >
-          Load
-        </Text>
-      </TouchableOpacity>
 
       {
         previewVersion.image &&

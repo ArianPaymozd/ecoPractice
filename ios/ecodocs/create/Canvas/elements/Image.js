@@ -1,4 +1,4 @@
-import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native"
+import { Dimensions, Image, Text, Touchable, TouchableOpacity, View } from "react-native"
 import { TextInput } from "react-native-gesture-handler"
 import Animated from "react-native-reanimated"
 import { useUniversalState } from "../../../../Context"
@@ -36,10 +36,10 @@ const ImageComponent = ({element, index, useCanvasHelpers}) => {
   return (
     <>
 			<AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
-        {console.log('image.js', element)}
 				{
-          !element.uri?.length && 
-          <View
+          element.image === null && 
+          <TouchableOpacity
+            onPress={() => handleSelectImage(element.elementID)}
             style={{
               width: "100%",
               height: "100%",
@@ -66,17 +66,19 @@ const ImageComponent = ({element, index, useCanvasHelpers}) => {
                 height={getResponsiveHeight(22)}
               />
             </TouchableOpacity> */}
-          </View>
+          </TouchableOpacity>
         }
         {
-          element.uri?.length > 0 && 
-          <Image
-            source={{uri: element.uri}}
-            style={{
-              width: "100%",
-              height: "100%",
-            }}
-          />
+          element.image !== null && 
+          <View>
+            <Image
+              source={{uri: typeof element.image === "string" ? element.image : element.image.uri}}
+              style={{
+                width: "100%",
+                height: "100%",
+              }}
+            />
+          </View>
         }
 			</AnimatedItem>
     </>

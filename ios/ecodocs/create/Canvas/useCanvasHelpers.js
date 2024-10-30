@@ -32,7 +32,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     getTemplates,
     getVersions,
     updateShowCanvasDelete,
-    getShowPages
+    getShowPages,
+    updateELementImage,
   } = useFetchHelpers()
 
   const {
@@ -142,7 +143,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       height: 178,
       width: 318,
       rotation: 0,
-      uri: "",
+      image: null,
       elementName: "Add your own photo"
     },
     consumerImage: {
@@ -153,7 +154,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       height: 178,
       width: 318,
       rotation: 0,
-      uri: "",
+      image: null,
       elementName: "Image"
     },
     multiLineText: {
@@ -374,6 +375,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
   // ANIMATIONs
 
   //values
+  const hitMarginV = useSharedValue(null)
+  const hitMarginH = useSharedValue(null)
   const invalid = useSharedValue(false)
   const curCell = useSharedValue(null)
   const cellInfo = useSharedValue([])
@@ -410,6 +413,26 @@ const useCanvasHelpers = (useCreateHelpers) => {
     ],
   }))
 
+  const horizontalMarginStyles = useAnimatedStyle(() => ({
+    position: 'absolute',
+    width: docInfo.width,
+    height: 3,
+    top: hitMarginH.value === "T" ? docInfo.marginTop : docInfo.height - docInfo.marginBottom,
+    left: 0,
+    opacity: hitMarginH.value === "T" || hitMarginH.value === "B" ? .2 : 0,
+    backgroundColor: "#007AFF"
+  }))
+
+  const verticalMarginStyles = useAnimatedStyle(() => ({
+    position: 'absolute',
+    width: 3,
+    height: docInfo.height,
+    top: 0,
+    left: hitMarginV.value === "L" ? docInfo.marginLeft : docInfo.width - docInfo.marginRight,
+    opacity: hitMarginV.value === "L" || hitMarginV.value === "R" ? .2 : 0,
+    backgroundColor: "#007AFF"
+  }))
+
   const dragStyles = useAnimatedStyle(() => ({
     transform: [
       { translateX: dragX.value },
@@ -441,8 +464,25 @@ const useCanvasHelpers = (useCreateHelpers) => {
     'worklet';
     const maxX = x + width
     const maxY = y + height
+    if (x <= docInfo.marginLeft) {
+      hitMarginV.value = "L"
+    }
+    if (maxX >= docInfo.width - docInfo.marginRight) {
+      hitMarginV.value = "R"
+    }
+    if (y <= docInfo.marginTop) {
+      hitMarginH.value = "T"
+    }
+    if (maxY >= docInfo.height - docInfo.marginBottom) {
+      hitMarginH.value = "B"
+    }
+    if (x < docInfo.marginLeft || maxX > docInfo.width - docInfo.marginRight || y < docInfo.marginTop || maxY > docInfo.height - docInfo.marginBottom) return false
+    hitMarginV.value = null
+    hitMarginH.value = null
     for (const range of used) {
       if (range.id === selected.elementID) continue
+      
+
       if (maxX >= range.xMin && maxX <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
 
       if (x >= range.xMin && x <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
@@ -479,9 +519,31 @@ const useCanvasHelpers = (useCreateHelpers) => {
     translationX = (translationX / scale.value)
     translationY = (translationY / scale.value)
     if (!moving) return
-    dragX.value = translationX
-    dragY.value = translationY
     const newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, selected.height)
+    if (!hitMarginV.value) {
+      dragX.value = translationX
+    } else {
+      if (hitMarginV.value === "R") {
+        const desiredX = (docInfo.width - docInfo.marginRight) - selected.width
+        dragX.value = desiredX - selected.x
+      }
+      if (hitMarginV.value === "L") {
+        const desiredX = docInfo.marginLeft
+        dragX.value = desiredX - selected.x
+      }
+    }
+    if (!hitMarginH.value) {
+      dragY.value = translationY
+    } else {
+      if (hitMarginH.value === "T") {
+        const desiredY = docInfo.marginTop
+        dragY.value = desiredY - selected.y
+      }
+      if (hitMarginH.value === "B") {
+        const desiredY = (docInfo.height - docInfo.marginBottom) - selected.height
+        dragY.value = desiredY - selected.y
+      }
+    }
     if (newInvalid !== invalid.value) invalid.value = newInvalid
   }
 
@@ -497,7 +559,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       runOnJS(setMoving)(false)
       return
     }
-    const newElement = selected.elementType === "table" ? tableData.value : {...selected}
+    const newElement = {...selected}
     let x = selected.x + dragX.value
     let y = selected.y + dragY.value
     newElement.x = x
@@ -509,6 +571,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
       newUsed = [...newUsed, range]
     }
+    hitMarginV.value = null
+    hitMarginH.value = null
     runOnJS(setUsed)(newUsed)
     runOnJS(setSelected)(newElement)
     runOnJS(placeElement)(newDocInfo)
@@ -598,12 +662,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (!adjustingDimensions) return
     translationX = (translationX / scale.value)
     translationY = (translationY / scale.value)
+    const newInvalid = isInvalid(selected.x + dragX.value, selected.y + dragY.value, resizeWidth.value, resizeHeight.value)
+    invalid.value = newInvalid
     updateTop(translationY)
     updateBottom(translationY)
     updateRight(translationX)
     updateLeft(translationX)
-    const newInvalid = isInvalid(selected.x + dragX.value, selected.y + dragY.value, resizeWidth.value, resizeHeight.value)
-    invalid.value = newInvalid
     resizeTable()
   }
 
@@ -638,6 +702,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
       newUsed = [...newUsed, range]
     }
+    hitMarginV.value = null
+    hitMarginH.value = null
     runOnJS(setUsed)(newUsed)
     runOnJS(placeElement)(newDocInfo)
     runOnJS(setSelected)(newElement)
@@ -1198,14 +1264,19 @@ const useCanvasHelpers = (useCreateHelpers) => {
       const scale = 300 / larger
       const newElements = [...elements].map(doc => {
         if (doc.elementID === elementID) {
-          console.log(result)
-          doc.uri = result.assets[0].uri
-          doc.width = result.assets[0].width * scale
-          doc.height = result.assets[0].height * scale
+          doc = {
+            ...doc,
+            image: result.assets[0],
+            width: result.assets[0].width * scale,
+            height: result.assets[0].height * scale,
+          }
         }
         return doc
       })
+      resizeHeight.value = result.assets[0].height * scale
+      resizeWidth.value = result.assets[0].width * scale
       setElements(newElements)
+      setSelected(newElements.find(doc => doc.elementID === elementID))
     }
 
     const handleOpenPreview = () => {
@@ -1237,7 +1308,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
       moveHistory.current = [...moveHistory.current.slice(0, moveIndex.current), {...element, move: "add"}]
       moveIndex.current = moveHistory.current.length
       setShowComponentsSlideup(false)
-      if (elementType !== "table") setSelected(element)
+      if (elementType !== "table") {
+        setSelected(element)
+        resizeHeight.value = element.height
+        resizeWidth.value = element.width
+      }
     }
 
 
@@ -1264,6 +1339,15 @@ const useCanvasHelpers = (useCreateHelpers) => {
         const newElements = orderElements()
         const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
         await createVersion(docInfo.formID, newElements, uri)
+        const newImages = newElements.filter(doc => doc.image !== null && typeof doc.image === "object").map(doc => {
+          return {
+            image: doc.image.uri,
+            element: doc
+          }
+        })
+        for (const image of newImages) {
+          await updateELementImage(image.element, image.image)
+        }
         const docs = await getTemplates()
         const doc = docs.find(doc => doc.formID === docInfo.formID)
         const versions = await getVersions(docInfo.formID)
@@ -1490,6 +1574,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       cellStyles,
       cellWidthAdjuster,
       cellHeightAdjuster,
+      verticalMarginStyles,
+      horizontalMarginStyles,
 
 
 

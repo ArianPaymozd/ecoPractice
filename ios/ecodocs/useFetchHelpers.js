@@ -189,6 +189,32 @@ export const createFetchHelpers = (context) => {
     });
   }
 
+  const updateELementImage = async(element, uri) => {
+    let formData = new FormData();
+    let localUri = uri;
+    let filename = localUri.split('/').pop();
+
+    // Infer the type of the image
+    let match = /\.(\w+)$/.exec(filename);
+    let type = match ? `image/${match[1]}` : 'image';
+
+    formData.append('image', { uri: localUri, name: filename, type });
+    formData.append(
+      'data',
+      JSON.stringify({
+        element: element,
+      })
+    );
+    await fetch(`${Config.ECODOCS_SERVER}/api/elements/image`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: formData
+    });
+  }
+
   const deleteElement = async(elementID, versionID) => {
     await fetch(`${Config.ECODOCS_SERVER}/api/elements/delete`, {
       method: 'POST',
@@ -219,7 +245,12 @@ export const createFetchHelpers = (context) => {
     // Infer the type of the image
     let match = /\.(\w+)$/.exec(filename);
     let type = match ? `image/${match[1]}` : 'image';
-
+    const newElements = elements.map(element => {
+      if (element.image !== null && typeof element.image === 'object') {
+        delete element.image.uri
+      }
+      return element
+    })
     formData.append('image', { uri: localUri, name: filename, type });
     formData.append(
       'data',
@@ -229,7 +260,7 @@ export const createFetchHelpers = (context) => {
           userEmail: userEmail,
           userName: `${firstName} ${lastName}`,
         },
-        elements: elements
+        elements: newElements
       })
     );
     await fetch(`${Config.ECODOCS_SERVER}/api/versions/create`, {
@@ -572,6 +603,7 @@ export const createFetchHelpers = (context) => {
     createElements,
     getElements,
     updateElement,
+    updateELementImage,
     deleteElement,
     createVersion,
     getVersions,
