@@ -67,6 +67,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [focused, setFocused] = useState(false)
   const [selectingCells, setSelectingCells] = useState(false)
   
+  const [editingCheckbox, setEditingCheckbox] = useState(false)
+  const [checkboxData, setCheckboxData] = useState({
+    title: '',
+    options: {option1: '', option2: ''}
+  })
+  const [optionCount, setOptionCount] = useState(2);
+  
   
   
   
@@ -1184,6 +1191,53 @@ const useCanvasHelpers = (useCreateHelpers) => {
   
   // HANDLERS
 
+    const handleCheckboxTitleChange = (e) => {
+      setCheckboxData({
+        ...checkboxData,
+        title: e.target.value
+      });
+    };
+
+    const handleCheckboxOptionChange = (e, optionNumber) => {
+      setCheckboxData({
+        ...checkboxData,
+        options: {
+          ...checkboxData.options,
+          [`option${optionNumber}`]: e.target.value
+        }
+      });
+    };
+
+    const handleAddCheckboxOption = () => {
+      const newOptionNumber = optionCount + 1;
+      setOptionCount(newOptionNumber);
+      setCheckboxData({
+        ...checkboxData,
+        options: {
+          ...checkboxData.options,
+          [`option${newOptionNumber}`]: ''
+        }
+      });
+    };
+
+    const handleRemoveCheckboxOption = (optionNumber) => {
+      const newOptions = { ...checkboxData.options };
+      delete newOptions[`option${optionNumber}`];
+
+      const renumberedOptions = {};
+      let counter = 1;
+      Object.values(newOptions).forEach(value => {
+        renumberedOptions[`option${counter}`] = value;
+        counter++;
+      });
+  
+      setCheckboxData({
+        ...checkboxData,
+        options: renumberedOptions
+      });
+      setOptionCount(counter - 1);
+    };
+
     const handleSelectImage = async (elementID) => {
       await ImagePicker.requestMediaLibraryPermissionsAsync()
       const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
@@ -1459,7 +1513,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
       showDeleteComponent, setShowDeleteComponent,
       selectingCells, setSelectingCells,
       focused, setFocused,
+      editingCheckbox, setEditingCheckbox,
+      checkboxData, setCheckboxData,
       setMoving,
+      optionCount, setOptionCount,
 
 
 
@@ -1517,6 +1574,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
       handleShowDeleteElement,
       handleSelectImage,
       handleUnselectElement,
+      handleCheckboxTitleChange,
+      handleCheckboxOptionChange,
+      handleAddCheckboxOption,
+      handleRemoveCheckboxOption,
 
 
 
