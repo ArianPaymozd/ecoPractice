@@ -218,6 +218,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       width: 104,
       rotation: 0,
       layout: "column",
+      check_title: "",
       check_0_label: "",
       check_0_value: false,
       check_1_label: "",
@@ -1259,24 +1260,40 @@ const useCanvasHelpers = (useCreateHelpers) => {
       })
       console.log("TEST", newElements)
       setElements(newElements)
+      if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
     }
 
-    const handleAddCheckboxOption = () => {
+    const handleAddCheckboxOption = (elementID) => {
       const newCount = Object.keys(elements).filter(key => key.startsWith('check_') && key.endsWith('_label')).length + 1;
-      setElements({
-        ...elements,
-        [`check_${newCount}_label`]: '',
-        [`check_${newCount}_value`]: false,
-      });
+      
+      const newElements = [...elements].map(element => {
+        if (element.elementID === selected.elementID) {
+          return {
+            ...element,
+            [`check_${newCount}_label`]: '',
+            [`check_${newCount}_value`]: false,
+          };
+        }
+        return element
+      })
+      
+      setElements(newElements);
+      setSelected(newElements.find(doc => doc.elementID === selected.elementID))
+      console.log('test')
     };
 
-    const handleRemoveCheckboxOption = (idx) => {
-      const newElements = [...elements]
+    const handleRemoveCheckboxOption = (idx, elementID) => {
 
-      delete newElements[`check_${idx}_label`];
-      delete newElements[`check_${idx}_value`];
+      const newElements = [...elements].map(element => {
+        if (element.elementID === selected.elementID) {
+          delete newElements[`check_${idx}_label`];
+          delete newElements[`check_${idx}_value`];
+        }
+        return element
+      })
   
       setElements(newElements)
+      setSelected(newElements.find(doc => doc.elementID === selected.elementID))
     };
 
     const handleSelectImage = async (elementID) => {

@@ -26,10 +26,6 @@ const CheckboxTools = ({useCanvasHelpers}) => {
     useKeyboard
   } = useUniversalState()
 
-  const {
-    elements, setElements,
-
-  } = useGlobalState()
 
   const {
     selected, setSelected,
@@ -140,19 +136,19 @@ const CheckboxTools = ({useCanvasHelpers}) => {
                 maxHeight: 9 * getResponsiveHeight(62) + getResponsiveHeight(156),
               }}>
 							<Pressable>
-								<TextInput
-									style={{
-										color: '#f1f1f1',
-										fontSize: getResponsiveHeight(16),
-										paddingBottom: getResponsiveHeight(16),
-									}}
-									placeholder='Title'
-									placeholderTextColor='rgba(204,204,204,0.7)'
-									value={elements[0]['checkbox_title']}
-									onChange={(e) => handleCheckBox('checkbox_title', e, elements[0].elementID)}
-									numberOfLines={1}
-								/>
-								{Object.keys(elements).filter(key => key.startsWith('check_') && key.endsWith('_label')).map((element, index) => {
+                <TextInput
+                  style={{
+                    color: '#f1f1f1',
+                    fontSize: getResponsiveHeight(16),
+                    paddingBottom: getResponsiveHeight(16),
+                  }}
+                  placeholder='Title'
+                  placeholderTextColor='rgba(204,204,204,0.7)'
+                  value={selected['check_title']}
+                  onChangeText={(e) => handleCheckBox('check_title', e, selected.elementID)}
+                  numberOfLines={1}
+                />
+								{Object.keys(selected).filter(key => key.startsWith('check_') && key.endsWith('_label')).map((element, index) => {
 									const count = index
 									return (
 										<View style={{
@@ -164,7 +160,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 											
 										}}>
 											<TouchableOpacity
-												onPress={() => handleRemoveCheckboxOption(count)}
+												onPress={() => handleRemoveCheckboxOption(count, selected.elementID)}
 												style={{
 													marginRight: getResponsiveWidth(16),
 												}}
@@ -182,8 +178,8 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 												}}
 												placeholder="Empty"
 												placeholderTextColor='rgba(204,204,204,0.7)'
-												value={element[`check_${count}_label`]}
-												onChange={(e) => handleCheckBox(element, e, element.elementID)}
+												value={selected[`check_${count}_label`]}
+												onChangeText={(text) => handleCheckBox(`check_${count}_label`, text, selected.elementID)}
 												numberOfLines={1}
 											/>
 										</View>
@@ -241,7 +237,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
           }}
         >
 				<TouchableOpacity
-					onPress={() => handleAddCheckboxOption()}
+					onPress={() => handleAddCheckboxOption(selected.elementID)}
 				>
 					<EcoAddOption 
 						height={getResponsiveHeight(21)} 
