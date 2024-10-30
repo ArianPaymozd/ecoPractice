@@ -11,6 +11,7 @@ import { Image } from "react-native"
 import { useUniversalState } from "../../../../../Context"
 import { useGlobalState } from "../../../../Context"
 import CreateDoc from "./pages/CreateDoc"
+import ExpandedTag from "./pages/ExpandedTag"
 
 const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
   const {
@@ -36,6 +37,8 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
     docSearchValue, setDocSearchValue,
     sortState, setSortState,
     showCreateDoc, setShowCreateDoc,
+    showExpandedTag, setShowExpandedTag,
+
 
 
 
@@ -46,6 +49,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
     handleShowModal,
     handleDocSearch,
     handleSelectDoc,
+    handleExpandTag,
 
   } = helpers
   const {
@@ -260,7 +264,8 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
                       {
                         tags.find(i => i.formID === form.formID).tags.map((item, index) => {
                           return (
-                            <View
+                            <TouchableOpacity
+                              onPress={() => handleExpandTag(item)}
                               key={index}
                               style={{
                                 height: getResponsiveHeight(20),
@@ -282,7 +287,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
                               >
                                 {item}
                               </Text>
-                            </View>
+                            </TouchableOpacity>
                           )
                         })
                       }
@@ -322,6 +327,11 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
       {
         showCreateDoc && (
           <CreateDoc useTemplateHelpers={useTemplateHelpers} useDocsHelpers={helpers} />
+        )
+      }
+      {
+        showExpandedTag && (
+          <ExpandedTag useDocsHelpers={helpers} />
         )
       }
     </View>

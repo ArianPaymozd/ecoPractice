@@ -40,12 +40,15 @@ const useDocHelpers = (useCreateHelpers) => {
   
   // STATE VALUES
   const [displayForms, setDisplayForms] = useState(forms.sort((a, b) => b.lastModified - a.lastModified))
+  const [tagForms, setTagForms] = useState(null)
   const [showFilterTags, setShowFilterTags] = useState(false)
   const [showCreateDoc, setShowCreateDoc] = useState(false)
   const [filterTags, setFilterTags] = useState([])
   const [filterTagName, setFilterTagName] = useState('')
   const [docSearchValue, setDocSearchValue] = useState('')
   const [sortState, setSortState] = useState('lastModified')
+  const [expandedTag, setExpandedTag] = useState(null)
+  const [showExpandedTag, setShowExpandedTag] = useState(false)
 
   
   
@@ -92,6 +95,12 @@ const useDocHelpers = (useCreateHelpers) => {
   
   
   // HANDLERS
+  const handleExpandTag = (tag) => {
+    const newTagForms = forms.filter(i => tags.find(t => t.formID === i.formID)?.tags.includes(tag))
+    setTagForms(newTagForms)
+    setExpandedTag(tag)
+    setShowExpandedTag(true)
+  }
 
   const handleDocSearch = (name) => {
     setDocSearchValue(name)
@@ -157,6 +166,9 @@ const useDocHelpers = (useCreateHelpers) => {
         docSearchValue, setDocSearchValue,
         sortState, setSortState,
         showCreateDoc, setShowCreateDoc,
+        tagForms, setTagForms,
+        expandedTag, setExpandedTag,
+        showExpandedTag, setShowExpandedTag,
 
 
 
@@ -168,6 +180,7 @@ const useDocHelpers = (useCreateHelpers) => {
         handleEditFilterTags,
         handleDocSearch,
         handleSelectDoc,
+        handleExpandTag,
       }
   }
   

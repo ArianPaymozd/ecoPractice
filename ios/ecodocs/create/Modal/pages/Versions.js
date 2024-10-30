@@ -25,6 +25,8 @@ const Versions = ({useModalHelpers}) => {
     modalVersions, setModalVersions,
     previewVersion, setPreviewVersion,
     showPreviewVersion, setShowPreviewVersion,
+    modalDoc,
+    setShowLoadVersion,
 
 
 
@@ -82,7 +84,7 @@ const Versions = ({useModalHelpers}) => {
           fontFamily: 'Poppins-Medium',
           color: '#f1f1f1',
         }}>
-          {timeConverter(docInfo.lastModified / 1000).date}
+          {timeConverter(modalDoc.lastModified).date}
         </Text>
       </Text>
       <ScrollView
@@ -180,7 +182,10 @@ const Versions = ({useModalHelpers}) => {
                           </TouchableOpacity>
       
                           <TouchableOpacity
-                            onPress={() => handleLoadVersion()}
+                            onPress={() => {
+                              setPreviewVersion(version)
+                              setShowLoadVersion(true)
+                            }}
                           >
                             <Text style={{
                               fontSize: getResponsiveHeight(14),

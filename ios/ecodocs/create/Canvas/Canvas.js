@@ -98,6 +98,8 @@ const Canvas = ({useCreateHelpers}) => {
     elementSelection,
     dragStyles,
     zoomStyles,
+    verticalMarginStyles,
+    horizontalMarginStyles,
 
 
 
@@ -238,7 +240,6 @@ const Canvas = ({useCreateHelpers}) => {
         <GestureDetector gesture={gestures}>
           <Pressable
             onLongPress={() => handleUnselectElement()}
-            ref={screenshotRef}
             style={{
               height: getResponsiveHeight(436),
               width: "100%",
@@ -252,6 +253,7 @@ const Canvas = ({useCreateHelpers}) => {
             }
           >
             <Animated.View
+              ref={screenshotRef}
               style={[{
                 height: docInfo.height,
                 width: docInfo.width,
@@ -261,6 +263,8 @@ const Canvas = ({useCreateHelpers}) => {
                 position: "relative",
               }, zoomStyles]}
             >
+              <Animated.View style={[verticalMarginStyles]} />
+              <Animated.View style={[horizontalMarginStyles]} />
               {
                 elements.map((element, index) => {
                   if (element.elementType === "text") {

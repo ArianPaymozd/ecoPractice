@@ -192,7 +192,7 @@ const FormList = ({useProjectHelpers}) => {
               fontSize: getResponsiveHeight(12),
             }}
           >
-            Last Updated: {timeConverter(doc.lastModified / 1000).date}
+            Last Updated: {timeConverter(doc.lastModified).date}
           </Text>
         </View>
           {/* {
