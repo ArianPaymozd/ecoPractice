@@ -89,6 +89,32 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 					flexDirection: 'row',
 					alignItems: 'center',
 				}}>
+					<TouchableOpacity
+						onPress={() => setIsStatic(!isStatic)}
+						style={{
+							borderRadius: 50,
+							width: getResponsiveWidth(28),
+							height: getResponsiveHeight(16),
+							marginRight: getResponsiveWidth(24),
+							paddingHorizontal: getResponsiveWidth(2),
+							justifyContent: 'center',
+							alignItems: isStatic ? 'flex-start' : 'flex-end',
+							borderWidth: 2,
+							borderColor: isStatic ? '#F1F1F1' : '#76B1CC',
+							backgroundColor: isStatic ? 'transparent' : '#76B1CC',
+						}}
+					>
+						<View 
+							style={{
+								height: getResponsiveHeight(8),
+								width: getResponsiveWidth(8),
+								borderRadius: 50,
+								borderWidth: 2,
+								borderColor: "#F1F1F1",
+								backgroundColor: isStatic ? 'transparent' : '#F1F1F1',
+							}}
+						/>
+					</TouchableOpacity>
 					<TouchableOpacity 
 						style={{marginRight: getResponsiveWidth(24)}}
 						onPress={() => handleUndo()}
@@ -126,7 +152,10 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 				marginBottom: getResponsiveHeight(16),
 				paddingHorizontal: getResponsiveWidth(16),
 			}}>
-				This is what your teammates will see. Drag and drop questions to rearrange them. 
+				{isStatic
+					? "This is what your teammates will see. Double check that questions and answers are ordered correctly. Toggle option above to rearrange and reorder questions."
+					: "Double check that questions and answers are paired correctly. Drag, drop, or reorder questions/answers to rearrange them. Toggle option above."
+				}
 			</Text>
 
 			<ScrollView style={{
@@ -169,21 +198,23 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 				}
 			</ScrollView>
 
-			<View style={{
-				backgroundColor: '#1e1e1e',
-				borderTopRightRadius: 10,
-				borderTopLeftRadius: 10,
-				paddingHorizontal: getResponsiveWidth(16),
-			}}>
-				<Text style={{
-					...styles.italic,
-					fontSize: getResponsiveHeight(13.5),
-					marginBottom: getResponsiveHeight(28),
-					marginTop: getResponsiveHeight(12),
+			{isStatic && (
+				<View style={{
+					backgroundColor: '#1e1e1e',
+					borderTopRightRadius: 10,
+					borderTopLeftRadius: 10,
+					paddingHorizontal: getResponsiveWidth(16),
 				}}>
-					Preview Mode
-				</Text>
-			</View>
+					<Text style={{
+						...styles.italic,
+						fontSize: getResponsiveHeight(13.5),
+						marginBottom: getResponsiveHeight(28),
+						marginTop: getResponsiveHeight(12),
+					}}>
+						Preview Mode
+					</Text>
+				</View>
+			)}
 
 		</GestureHandlerRootView>
 	)

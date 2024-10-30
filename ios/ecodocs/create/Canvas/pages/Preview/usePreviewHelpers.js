@@ -59,7 +59,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const [seperatorUpdate, setSeperatorUpdate] = useState(0)
   const [actionArray, setActionArray] = useState([])
   const [actionIndex, setActionIndex] = useState(0)
-  const [isStatic, setIsStatic] = useState(false)
+  const [isStatic, setIsStatic] = useState(true)
   const [displaySeperators, setDisplaySeperators] = useState(
     previewElements.filter((e) => e.elementType === "text").map(e => {
       return {
