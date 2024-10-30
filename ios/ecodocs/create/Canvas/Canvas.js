@@ -20,6 +20,7 @@ import TextTools from "./tools/TextTools"
 import TextInputComponent from "./elements/TextInput"
 import TableComponent from "./elements/Table"
 import TableTools from "./tools/TableTools"
+import CheckboxTools from "./tools/CheckboxTools"
 import ViewShot from "react-native-view-shot"
 import HorizontalLine from "./elements/HorizontalLine"
 import Timestamp from "./elements/Timestamp"
@@ -525,6 +526,9 @@ const Canvas = ({useCreateHelpers}) => {
       }
       {
         selected && selected.elementType === "table" && <TableTools useCanvasHelpers={helpers}/> 
+      }
+      {
+        selected && selected.elementType === 'checkBox' && <CheckboxTools useCanvasHelpers={helpers}/>
       }
       {
         showDeleteComponent && <DeleteComponent useCanvasHelpers={helpers}/>
