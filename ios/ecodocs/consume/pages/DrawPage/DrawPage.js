@@ -8,6 +8,15 @@ import EcoTriangle from "../../../assets/icons/EcoTriangle.svg"
 import EcoLargeArrow from "../../../assets/icons/EcoLargeArrow.svg"
 import EcoHorizontalLine from "../../../assets/icons/EcoHorizontalLine.svg"
 import Arrow from "./clipart/Arrow.svg"
+import Circle from "./clipart/Circle.svg"
+import Diamond from "./clipart/Diamond.svg"
+import Flower from "./clipart/Flower.svg"
+import Plant from "./clipart/Plant.svg"
+import Rock from "./clipart/Rock.svg"
+import Square from "./clipart/Square.svg"
+import Tree from "./clipart/Tree.svg"
+import Triangle from "./clipart/Triangle.svg"
+import Line from "./clipart/Line.svg"
 import EcoTextIcon from "../../../assets/icons/EcoTextIcon.svg"
 import { useGlobalState } from "../../../Context"
 import useDrawHelpers from "./useDrawHelpers"
@@ -18,6 +27,9 @@ import React from "react"
 import DimentionAdjusters from "./DimensionAdjusters"
 import ColorPicker, { HueSlider, Panel1, Preview, PreviewText } from "reanimated-color-picker"
 import SlideUp from "../../../../universalComponents/SlideUp"
+import ColorPickerSlideup from "./popups/ColorPickerSlideup"
+import ArtPicker from "./popups/ArtPicker"
+import ShapePicker from "./popups/ShapePicker"
 
 const DrawPage = ({useConsumeHelpers}) => {
   const {
@@ -51,12 +63,14 @@ const DrawPage = ({useConsumeHelpers}) => {
     paths, setPaths,
     curPath, setCurPath,
     actionState,
-    drawState,
+    drawState, setDrawState,
     selectedClipArt,
     drawColor, setDrawColor,
     showColorPicker, setShowColorPicker,
     showWidthPicker, setShowWidthPicker,
     drawWidth, setDrawWidth,
+    showArtPicker, setShowArtPicker,
+    showShapePicker, setShowShapePicker,
 
 
     moving,
@@ -73,7 +87,7 @@ const DrawPage = ({useConsumeHelpers}) => {
     handleFinishDrawing,
     handleUndo,
     handleRedo,
-    handleAddArrow,
+    handleAddClipart,
     handleSelectClipart,
   } = helpers
 
@@ -191,9 +205,146 @@ const DrawPage = ({useConsumeHelpers}) => {
                   }, clipArtStyle]}
                 >
                   <DimentionAdjusters useDrawHelpers={helpers} />
-                  <Arrow height={"100%"} width={"100%"} />
+                  <Arrow height={"100%"} width={"100%"} stroke={"black"} />
                 </AnimatedTouchableOpacity>
               }
+              {drawState === "circle" && 
+                <AnimatedTouchableOpacity
+                  onPressIn={() => moving.value = true}
+                  style={[{
+                    position: "absolute",
+                    top: selectedClipArt.top,
+                    left: selectedClipArt.left,
+                    aspectRatio: 50/50,
+                    zIndex: 100,
+                  }, clipArtStyle]}
+                >
+                  <DimentionAdjusters useDrawHelpers={helpers} />
+                  <Circle height={"100%"} width={"100%"} stroke={"black"} />
+                </AnimatedTouchableOpacity>
+              }
+              {drawState === "diamond" && 
+                <AnimatedTouchableOpacity
+                  onPressIn={() => moving.value = true}
+                  style={[{
+                    position: "absolute",
+                    top: selectedClipArt.top,
+                    left: selectedClipArt.left,
+                    aspectRatio: 50/50,
+                    zIndex: 100,
+                  }, clipArtStyle]}
+                >
+                  <DimentionAdjusters useDrawHelpers={helpers} />
+                  <Diamond height={"100%"} width={"100%"} stroke={"black"} />
+                </AnimatedTouchableOpacity>
+              }
+              {drawState === "flower" && 
+                <AnimatedTouchableOpacity
+                  onPressIn={() => moving.value = true}
+                  style={[{
+                    position: "absolute",
+                    top: selectedClipArt.top,
+                    left: selectedClipArt.left,
+                    aspectRatio: 40/53,
+                    zIndex: 100,
+                  }, clipArtStyle]}
+                >
+                  <DimentionAdjusters useDrawHelpers={helpers} />
+                  <Flower height={"100%"} width={"100%"} stroke={"black"} />
+                </AnimatedTouchableOpacity>
+              }
+              {drawState === "plant" && 
+                <AnimatedTouchableOpacity
+                  onPressIn={() => moving.value = true}
+                  style={[{
+                    position: "absolute",
+                    top: selectedClipArt.top,
+                    left: selectedClipArt.left,
+                    aspectRatio: 60/47,
+                    zIndex: 100,
+                  }, clipArtStyle]}
+                >
+                  <DimentionAdjusters useDrawHelpers={helpers} />
+                  <Plant height={"100%"} width={"100%"} stroke={"black"} />
+                </AnimatedTouchableOpacity>
+              }
+              {drawState === "rock" && 
+                <AnimatedTouchableOpacity
+                  onPressIn={() => moving.value = true}
+                  style={[{
+                    position: "absolute",
+                    top: selectedClipArt.top,
+                    left: selectedClipArt.left,
+                    aspectRatio: 72/45,
+                    zIndex: 100,
+                  }, clipArtStyle]}
+                >
+                  <DimentionAdjusters useDrawHelpers={helpers} />
+                  <Rock height={"100%"} width={"100%"} stroke={"black"} />
+                </AnimatedTouchableOpacity>
+              }
+              {drawState === "square" && 
+                <AnimatedTouchableOpacity
+                  onPressIn={() => moving.value = true}
+                  style={[{
+                    position: "absolute",
+                    top: selectedClipArt.top,
+                    left: selectedClipArt.left,
+                    aspectRatio: 50/50,
+                    zIndex: 100,
+                  }, clipArtStyle]}
+                >
+                  <DimentionAdjusters useDrawHelpers={helpers} />
+                  <Square height={"100%"} width={"100%"} stroke={"black"} />
+                </AnimatedTouchableOpacity>
+              }
+              {drawState === "tree" && 
+                <AnimatedTouchableOpacity
+                  onPressIn={() => moving.value = true}
+                  style={[{
+                    position: "absolute",
+                    top: selectedClipArt.top,
+                    left: selectedClipArt.left,
+                    aspectRatio: 50/50,
+                    zIndex: 100,
+                  }, clipArtStyle]}
+                >
+                  <DimentionAdjusters useDrawHelpers={helpers} />
+                  <Tree height={"100%"} width={"100%"} stroke={"black"} />
+                </AnimatedTouchableOpacity>
+              }
+              {drawState === "triangle" && 
+                <AnimatedTouchableOpacity
+                  onPressIn={() => moving.value = true}
+                  style={[{
+                    position: "absolute",
+                    top: selectedClipArt.top,
+                    left: selectedClipArt.left,
+                    aspectRatio: 46/40,
+                    zIndex: 100,
+                  }, clipArtStyle]}
+                >
+                  <DimentionAdjusters useDrawHelpers={helpers} />
+                  <Triangle height={"100%"} width={"100%"} stroke={"black"} />
+                </AnimatedTouchableOpacity>
+              }
+              {drawState === "line" && 
+                <AnimatedTouchableOpacity
+                  onPressIn={() => moving.value = true}
+                  style={[{
+                    position: "absolute",
+                    top: selectedClipArt.top,
+                    left: selectedClipArt.left,
+                    aspectRatio: 233/1,
+                    zIndex: 100,
+                    paddingVertical: getResponsiveWidth(10),
+                  }, clipArtStyle]}
+                >
+                  <DimentionAdjusters useDrawHelpers={helpers} />
+                  <Line height={"100%"} width={"100%"} stroke={"black"} />
+                </AnimatedTouchableOpacity>
+              }
+
               {paths.length > 0 &&
                 paths.slice(0, actionState).filter(i => i.type === "arrow").map((item, index) => {
                   if (selectedClipArt?.id === item.id) return
@@ -215,6 +366,241 @@ const DrawPage = ({useConsumeHelpers}) => {
                     <Arrow
                       height={"100%"}
                       width={"100%"}
+                      stroke={"black"}
+                    />
+                  </TouchableOpacity>
+                )})
+              }
+              {paths.length > 0 &&
+                paths.slice(0, actionState).filter(i => i.type === "circle").map((item, index) => {
+                  if (selectedClipArt?.id === item.id) return
+                  return(
+                  <TouchableOpacity
+                    key={`circle-${index}`}
+                    onPress={() => handleSelectClipart(item)}
+                    style={{
+                      position: "absolute",
+                      top: item.top,
+                      left: item.left,
+                      zIndex: item.index,
+                      aspectRatio: 50/50,
+                      width: item.width,
+                      transform: [{rotate: `${item.rotation}deg`}],
+                    }}
+                  >
+                    
+                    <Circle
+                      height={"100%"}
+                      width={"100%"}
+                      stroke={"black"}
+                    />
+                  </TouchableOpacity>
+                )})
+              }
+              {paths.length > 0 &&
+                paths.slice(0, actionState).filter(i => i.type === "diamond").map((item, index) => {
+                  if (selectedClipArt?.id === item.id) return
+                  return(
+                  <TouchableOpacity
+                    key={`diamond-${index}`}
+                    onPress={() => handleSelectClipart(item)}
+                    style={{
+                      position: "absolute",
+                      top: item.top,
+                      left: item.left,
+                      zIndex: item.index,
+                      aspectRatio: 50/50,
+                      width: item.width,
+                      transform: [{rotate: `${item.rotation}deg`}],
+                    }}
+                  >
+                    
+                    <Diamond
+                      height={"100%"}
+                      width={"100%"}
+                      stroke={"black"}
+                    />
+                  </TouchableOpacity>
+                )})
+              }
+              {paths.length > 0 &&
+                paths.slice(0, actionState).filter(i => i.type === "flower").map((item, index) => {
+                  if (selectedClipArt?.id === item.id) return
+                  return(
+                  <TouchableOpacity
+                    key={`flower-${index}`}
+                    onPress={() => handleSelectClipart(item)}
+                    style={{
+                      position: "absolute",
+                      top: item.top,
+                      left: item.left,
+                      zIndex: item.index,
+                      aspectRatio: 40/53,
+                      width: item.width,
+                      transform: [{rotate: `${item.rotation}deg`}],
+                    }}
+                  >
+                    
+                    <Flower
+                      height={"100%"}
+                      width={"100%"}
+                      stroke={"black"}
+                    />
+                  </TouchableOpacity>
+                )})
+              }
+              {paths.length > 0 &&
+                paths.slice(0, actionState).filter(i => i.type === "plant").map((item, index) => {
+                  if (selectedClipArt?.id === item.id) return
+                  return(
+                  <TouchableOpacity
+                    key={`plant-${index}`}
+                    onPress={() => handleSelectClipart(item)}
+                    style={{
+                      position: "absolute",
+                      top: item.top,
+                      left: item.left,
+                      zIndex: item.index,
+                      aspectRatio: 60/47,
+                      width: item.width,
+                      transform: [{rotate: `${item.rotation}deg`}],
+                    }}
+                  >
+                    
+                    <Plant
+                      height={"100%"}
+                      width={"100%"}
+                      stroke={"black"}
+                    />
+                  </TouchableOpacity>
+                )})
+              }
+              {paths.length > 0 &&
+                paths.slice(0, actionState).filter(i => i.type === "rock").map((item, index) => {
+                  if (selectedClipArt?.id === item.id) return
+                  return(
+                  <TouchableOpacity
+                    key={`rock-${index}`}
+                    onPress={() => handleSelectClipart(item)}
+                    style={{
+                      position: "absolute",
+                      top: item.top,
+                      left: item.left,
+                      zIndex: item.index,
+                      aspectRatio: 72/45,
+                      width: item.width,
+                      transform: [{rotate: `${item.rotation}deg`}],
+                    }}
+                  >
+                    
+                    <Rock
+                      height={"100%"}
+                      width={"100%"}
+                      stroke={"black"}
+                    />
+                  </TouchableOpacity>
+                )})
+              }
+              {paths.length > 0 &&
+                paths.slice(0, actionState).filter(i => i.type === "square").map((item, index) => {
+                  if (selectedClipArt?.id === item.id) return
+                  return(
+                  <TouchableOpacity
+                    key={`square-${index}`}
+                    onPress={() => handleSelectClipart(item)}
+                    style={{
+                      position: "absolute",
+                      top: item.top,
+                      left: item.left,
+                      zIndex: item.index,
+                      aspectRatio: 50/50,
+                      width: item.width,
+                      transform: [{rotate: `${item.rotation}deg`}],
+                    }}
+                  >
+                    
+                    <Square
+                      height={"100%"}
+                      width={"100%"}
+                      stroke={"black"}
+                    />
+                  </TouchableOpacity>
+                )})
+              }
+              {paths.length > 0 &&
+                paths.slice(0, actionState).filter(i => i.type === "tree").map((item, index) => {
+                  if (selectedClipArt?.id === item.id) return
+                  return(
+                  <TouchableOpacity
+                    key={`tree-${index}`}
+                    onPress={() => handleSelectClipart(item)}
+                    style={{
+                      position: "absolute",
+                      top: item.top,
+                      left: item.left,
+                      zIndex: item.index,
+                      aspectRatio: 50/50,
+                      width: item.width,
+                      transform: [{rotate: `${item.rotation}deg`}],
+                    }}
+                  >
+                    
+                    <Tree
+                      height={"100%"}
+                      width={"100%"}
+                      stroke={"black"}
+                    />
+                  </TouchableOpacity>
+                )})
+              }
+              {paths.length > 0 &&
+                paths.slice(0, actionState).filter(i => i.type === "triangle").map((item, index) => {
+                  if (selectedClipArt?.id === item.id) return
+                  return(
+                  <TouchableOpacity
+                    key={`triangle-${index}`}
+                    onPress={() => handleSelectClipart(item)}
+                    style={{
+                      position: "absolute",
+                      top: item.top,
+                      left: item.left,
+                      zIndex: item.index,
+                      aspectRatio: 46/40,
+                      width: item.width,
+                      transform: [{rotate: `${item.rotation}deg`}],
+                    }}
+                  >
+                    
+                    <Triangle
+                      height={"100%"}
+                      width={"100%"}
+                      stroke={"black"}
+                    />
+                  </TouchableOpacity>
+                )})
+              }
+              {paths.length > 0 &&
+                paths.slice(0, actionState).filter(i => i.type === "line").map((item, index) => {
+                  if (selectedClipArt?.id === item.id) return
+                  return(
+                  <TouchableOpacity
+                    key={`line-${index}`}
+                    onPress={() => handleSelectClipart(item)}
+                    style={{
+                      position: "absolute",
+                      top: item.top,
+                      left: item.left,
+                      zIndex: item.index,
+                      aspectRatio: 233/1,
+                      width: item.width,
+                      transform: [{rotate: `${item.rotation}deg`}],
+                    }}
+                  >
+                    
+                    <Line
+                      height={"100%"}
+                      width={"100%"}
+                      stroke={"black"}
                     />
                   </TouchableOpacity>
                 )})
@@ -259,7 +645,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                       borderRadius: 50,
                     }}
                     onPress={() => {
-                      setDrawWidth(item)
+                      setDrawWidth(item);
                     }}
                   />
                 )
@@ -294,7 +680,10 @@ const DrawPage = ({useConsumeHelpers}) => {
             style={{
               marginLeft: getResponsiveWidth(28),
             }}
-            onPress={() => setShowWidthPicker(!showWidthPicker)}
+            onPress={() => {
+              setShowWidthPicker(!showWidthPicker);
+              setDrawState("draw");
+            }}
           >
             <EcoPaintBrush
               width={getResponsiveHeight(23)}
@@ -305,6 +694,7 @@ const DrawPage = ({useConsumeHelpers}) => {
             style={{
               marginLeft: getResponsiveWidth(28),
             }}
+            onPress={() => setShowShapePicker(true)}
           >
             <EcoTriangle
               width={getResponsiveHeight(22)}
@@ -315,7 +705,7 @@ const DrawPage = ({useConsumeHelpers}) => {
             style={{
               marginLeft: getResponsiveWidth(28),
             }}
-            onPress={() => handleAddArrow()}
+            onPress={() => setShowArtPicker(true)}
           >
             <EcoLargeArrow
               width={getResponsiveHeight(22)}
@@ -326,6 +716,7 @@ const DrawPage = ({useConsumeHelpers}) => {
             style={{
               marginLeft: getResponsiveWidth(28),
             }}
+            onPress={() => handleAddClipart("line")}
           >
             <EcoHorizontalLine
               width={getResponsiveHeight(22)}
@@ -344,120 +735,15 @@ const DrawPage = ({useConsumeHelpers}) => {
           </TouchableOpacity>
         </View>
       </GestureHandlerRootView>
-      {showColorPicker && <SlideUp toggler={() => setShowColorPicker(false)}>
-        <TouchableOpacity
-          style={{
-            position: "absolute",
-            height: getResponsiveHeight(15),
-            width: getResponsiveWidth(20),
-            top: getResponsiveHeight(36),
-            right: getResponsiveWidth(24),
-            zIndex: 10000,
-          }}
-          onPress={() => setShowColorPicker(false)}
-        >
-          <EcoCheck 
-            stroke={"#93DDFF"}
-            height={"100%"}
-            width={"100%"}
-          />
-        </TouchableOpacity>
-        <ColorPicker
-          value={drawColor}
-          onComplete={({ hex }) => {
-            setDrawColor(hex)
-          }}
-          style={{
-            width: deviceWidth,
-            height: getResponsiveHeight(376),
-            backgroundColor: "#2A2A2A",
-            borderTopLeftRadius: 10,
-            borderTopRightRadius: 10,
-          }}
-        >
-        <Preview
-          hideInitialColor={true}
-          hideText={true}
-          style={{
-            height: getResponsiveHeight(27),
-            width: getResponsiveHeight(27),
-            backgroundColor: "#2A2A2A",
-            marginLeft: getResponsiveWidth(300),
-            position: "absolute",
-            top: getResponsiveHeight(30),
-            left: getResponsiveWidth(-280),
-            borderRadius: 5,
-          }}
-        />
-        <PreviewText 
-          style={{
-            position: "absolute",
-            height: getResponsiveHeight(35),
-            width: getResponsiveWidth(251),
-            top: getResponsiveHeight(26),
-            left: getResponsiveWidth(67),
-            backgroundColor: "#0D0D0D",
-            borderRadius: 3,
-            color: "#F1F1F1",
-            fontSize: getResponsiveHeight(12),
-            fontFamily: "Poppins-Medium",
-            fontSize: getResponsiveHeight(14),
-          }}
-        />
-        <Panel1
-          thumbShape="hollow"
-          thumbColor="none"
-          thumbSize={getResponsiveHeight(20)}
-          thumbStyle={{
-            borderWidth: 0,
-            backgroundColor: "rgba(0,0,0,0)",
-          }}
-          thumbInnerStyle={{
-            borderRadius: 50,
-            borderColor: "#F1F1F1",
-            borderWidth: 4,
-            width: getResponsiveHeight(20),
-            height: getResponsiveHeight(20),
-            backgroundColor: "transparent",
-          }}
-          style={{
-            height: getResponsiveHeight(235),
-            width: getResponsiveWidth(236),
-            backgroundColor: "#2A2A2A",
-            position: "absolute",
-            top: getResponsiveHeight(97),
-            left: getResponsiveWidth(40),
-          }}
-        />
-        <HueSlider 
-          vertical={true}
-          thumbShape="hollow"
-          thumbColor="none"
-          thumbSize={getResponsiveHeight(31)}
-          thumbStyle={{
-            borderWidth: 0,
-            backgroundColor: "rgba(0,0,0,0)",
-          }}
-          thumbInnerStyle={{
-            borderRadius: 50,
-            borderColor: "#F1F1F1",
-            borderWidth: 5,
-            width: getResponsiveHeight(31),
-            height: getResponsiveHeight(31),
-            backgroundColor: "transparent",
-          }}
-          style={{
-            height: getResponsiveHeight(230),
-            width: getResponsiveWidth(44),
-            backgroundColor: "#2A2A2A",
-            position: "absolute",
-            top: getResponsiveHeight(-135),
-            left: getResponsiveWidth(316),
-            borderRadius: 50,
-          }}
-        />
-        </ColorPicker>
-      </SlideUp>}
+      {showColorPicker && 
+        <ColorPickerSlideup useDrawHelpers={helpers} />
+      }
+      {showArtPicker && 
+        <ArtPicker useDrawHelpers={helpers} />
+      }
+      {showShapePicker && 
+        <ShapePicker useDrawHelpers={helpers} />
+      }
     </>
   )
 }
