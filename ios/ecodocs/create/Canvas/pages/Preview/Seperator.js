@@ -6,6 +6,7 @@ import { useUniversalState } from "../../../../../Context"
 import EcoDragBurger from "../../../../assets/icons/EcoDragBurger.svg"
 import EcoSeparatorArrow from "../../../../assets/icons/EcoSeparatorArrow.svg"
 import { memo, useEffect } from "react"
+import { useGlobalState } from "../../../../Context"
 
 const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
 
@@ -14,6 +15,10 @@ const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => 
     getResponsiveWidth,
     deviceWidth
   } = useUniversalState()
+
+  const {
+    previewElements,
+  } = useGlobalState()
 
 	const {
 		selectedElement, setSelectedElement,
@@ -39,8 +44,6 @@ const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => 
 	} = usePreviewHelpers
 
 	const {
-		setShowPreviewMode,
-		previewElements, setPreviewElements,
 
 
 		styles,

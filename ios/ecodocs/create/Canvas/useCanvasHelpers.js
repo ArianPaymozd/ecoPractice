@@ -25,6 +25,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     elements, setElements,
     setVersions,
     shownPages, setShownPages,
+    showPreviewMode, setShowPreviewMode,
+    previewElements, setPreviewElements,
   } = useGlobalState()
 
   const {
@@ -47,7 +49,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
   // STATE VALUES
   const [showComponentsSlideup, setShowComponentsSlideup] = useState(false)
   const [showPageSlideup, setShowPageSlideup] = useState(false)
-  const [showPreviewMode, setShowPreviewMode] = useState(false)
   const [showFilter, setShowFilter] = useState(false)
   const [docDateOrder, setDocDateOrder] = useState("asc")
   const [pageTab, setPageTab] = useState(null)
@@ -58,7 +59,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [adjustingDimensions, setAdjustingDimensions] = useState(null)
   const [areaSize, setAreaSize] = useState({width: 0, height: 0})
   const [selectedText, setSelectedText] = useState({})
-  const [previewElements, setPreviewElements] = useState(null)
   const [newPreview, setNewPreview] = useState([])
   const [cellAdjustment, setCellAdjustment] = useState(null)
   const [selectedCell, setSelectedCell] = useState(null)
@@ -1231,7 +1231,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   
   // FUNCTIONS
   const orderElements = () => {
-    const newElements = elements.sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).filter(doc => doc.elementType !== "singleLineText" || doc.elementType !== "text")
+    const newElements = [...elements].sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).filter(doc => doc.elementType !== "singleLineText" || doc.elementType !== "text")
     for (const i in newElements) {
       newElements[i].index = i
     }
@@ -1543,7 +1543,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     return {
       showComponentsSlideup, setShowComponentsSlideup,
       showPageSlideup, setShowPageSlideup,
-      showPreviewMode, setShowPreviewMode,
       docDateOrder, setDocDateOrder,
       pageTab, setPageTab,
       invalid,
@@ -1553,7 +1552,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       adjustingDimensions, setAdjustingDimensions,
       areaSize, setAreaSize,
       selectedText, setSelectedText,
-      previewElements, setPreviewElements,
       newPreview, setNewPreview,
       cellAdjustment, setCellAdjustment,
       selectedCell, setSelectedCell,

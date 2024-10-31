@@ -192,7 +192,13 @@ const useDrawHelpers = (useConsumeHelpers) => {
   
   
   // useEffects
-  
+  useEffect(() => {
+    const element = surveyElements.find(i => i.elementID === drawID)
+    if (element && element.paths && element.paths.length > 0) {
+      console.log("ELEMENT", element.paths)
+      setPaths(element.paths)
+    }
+  }, [])
   
   
   

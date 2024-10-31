@@ -22,15 +22,20 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     setPopulateModal,
     setDocInfo,
     setElements,
+    previewElements, setPreviewElements,
+    cameFromModal, setCameFromModal,
+    setShowPreviewMode,
   } = useGlobalState()
 
   const {
-    previewElements, setPreviewElements,
     screenshotRef,
+    handleLeaveCanvas,
   } = useCanvasHelpers
 
   const {
     setShowModal,
+    setShowDocs,
+    setShowTemplatePage,
   } = useCreateHelpers
 
 
@@ -516,6 +521,15 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     setShowModal(true)
   }
   
+  const handleBack = () => {
+    if (cameFromModal) {
+      setCameFromModal(false)
+      setShowPreviewMode(false)
+      handleLeaveCanvas()
+    } else {
+      setShowPreviewMode(false)
+    }
+  }
   
   
   
@@ -547,6 +561,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
         handleRedo,
         handleUndo,
         handleSubmit,
+        handleBack,
       }
   }
   

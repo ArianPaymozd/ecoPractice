@@ -75,6 +75,7 @@ const Modal = ({useCreateHelpers}) => {
 
     handleSelectDocument,
     handleFavorite,
+    handleOpenAssign,
 
     styles,
   } = helpers
@@ -220,7 +221,7 @@ const Modal = ({useCreateHelpers}) => {
             marginTop: getResponsiveHeight(20)}}></View>
 
           <TouchableOpacity 
-            onPress={() => setShowAssignDocument(true)}
+            onPress={() => handleOpenAssign()}
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(20), alignItems: 'center'}}>
             <EcoAssign />
             <Text 

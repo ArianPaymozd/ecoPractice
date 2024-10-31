@@ -26,6 +26,10 @@ export function ContextProvider({ children }) {
   const [mostUsedTags, setMostUsedTags] = useState(false)
   const [shownPages, setShownPages] = useState({})
   const [userState, setUserState] = useState(0)
+  const [showPreviewMode, setShowPreviewMode] = useState(false)
+  const [fromModal, setFromModal] = useState(false)
+  const [previewElements, setPreviewElements] = useState(null)
+  const [cameFromModal, setCameFromModal] = useState(false)
 
   const fetchHelpers = createFetchHelpers({
     setForms,
@@ -61,6 +65,10 @@ export function ContextProvider({ children }) {
         versions, setVersions,
         mostUsedTags, setMostUsedTags,
         shownPages, setShownPages,
+        showPreviewMode, setShowPreviewMode,
+        fromModal, setFromModal,
+        previewElements, setPreviewElements,
+        cameFromModal, setCameFromModal,
         handleFavoriteTemplate,
         ...fetchHelpers,
       }}

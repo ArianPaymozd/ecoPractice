@@ -54,7 +54,8 @@ const DrawPage = ({useConsumeHelpers}) => {
 
   const {
     handleEditInput,
-    handleSave
+    handleSave,
+    drawID
   } = useConsumeHelpers
 
   const helpers = useDrawHelpers(useConsumeHelpers)
@@ -90,6 +91,7 @@ const DrawPage = ({useConsumeHelpers}) => {
     handleAddClipart,
     handleSelectClipart,
   } = helpers
+  const drawElement = surveyElements.find(i => i.elementID === drawID)
 
   const AnimatedTouchableOpacity = Animated.createAnimatedComponent(Pressable)
   return (
@@ -162,7 +164,7 @@ const DrawPage = ({useConsumeHelpers}) => {
             <View
               style={{
                 width: getResponsiveWidth(358),
-                height: getResponsiveHeight(463),
+                height: getResponsiveHeight(drawElement.type === "drawing" ? 463 : 100),
                 backgroundColor: "#F1F1F1",
                 marginTop: getResponsiveHeight(16),
                 marginLeft: getResponsiveWidth(16),
@@ -690,7 +692,8 @@ const DrawPage = ({useConsumeHelpers}) => {
               height={getResponsiveHeight(23)}
             />
           </TouchableOpacity>
-          <TouchableOpacity
+          {drawElement.type === "drawing" &&
+          <><TouchableOpacity
             style={{
               marginLeft: getResponsiveWidth(28),
             }}
@@ -732,7 +735,7 @@ const DrawPage = ({useConsumeHelpers}) => {
               width={getResponsiveHeight(19)}
               height={getResponsiveHeight(19)}
             />
-          </TouchableOpacity>
+          </TouchableOpacity></>}
         </View>
       </GestureHandlerRootView>
       {showColorPicker && 
