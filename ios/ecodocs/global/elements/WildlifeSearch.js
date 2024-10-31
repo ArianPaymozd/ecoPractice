@@ -12,6 +12,8 @@ const WildlifeSearch = ({ element, handler, onPress, checkedItems }) => {
 		getResponsiveHeight,
 	} = useUniversalState()
 
+	const hasSelectedItems = checkedItems && Object.values(checkedItems).some(value => value === true)
+
 	return (
 		<TouchableOpacity 
 			onPress={onPress}
@@ -28,13 +30,13 @@ const WildlifeSearch = ({ element, handler, onPress, checkedItems }) => {
 			<Text
 				style={{
 					fontStyle: 'italic',
-					color: checkedItems && Object.keys(checkedItems).length > 0 ? '#000000' : '#CCCCCC',
+					color: hasSelectedItems ? '#000000' : '#CCCCCC',
 					fontSize: 15,
 					fontFamily: 'Poppins-SemiBold'
 				}}
 			>
-				{checkedItems && Object.keys(checkedItems).length > 0 
-					? Object.keys(checkedItems).join(', ')
+				{hasSelectedItems
+					? Object.keys(checkedItems).filter(key => checkedItems[key]).join(', ')
 					: "Add scientific names of wildlife species"
 				}
 			</Text>

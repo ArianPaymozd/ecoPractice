@@ -22,7 +22,7 @@ const SelectedWildlifePlant = ({ onClose, checkedItems, handleCheckboxPress, sel
         top: 0,
         left: 0,
         backgroundColor: "#1E1E1E",
-        zIndex: 1,
+        zIndex: 1001,
       }}
     >
       <View
