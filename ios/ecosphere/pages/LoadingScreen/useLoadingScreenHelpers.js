@@ -100,7 +100,7 @@ const useLoadingScreenHelpers = () => {
 
       const blob = await response.blob();
       
-      // Create a new JSZip instance
+      // // Create a new JSZip instance
       const zip = new JSZip();
       
       // Load the zip file

@@ -13,6 +13,7 @@ import EcoRedo from "../../../assets/icons/EcoRedo.svg"
 import EcoAddOption from "../../../assets/icons/EcoAddOption.svg"
 import EcoDeleteTick from "../../../assets/icons/EcoDeleteTick.svg"
 import EcoBack from "../../../../assets/EcoBackArrow.svg"
+import { useGlobalState } from "../../../Context"
 
 
 
@@ -24,6 +25,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
     getResponsiveWidth,
     useKeyboard
   } = useUniversalState()
+
 
   const {
     selected, setSelected,
@@ -38,10 +40,9 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 
 
     handleEditElement,
-		handleCheckboxTitleChange,
-		handleCheckboxOptionChange,
 		handleAddCheckboxOption,
 		handleRemoveCheckboxOption,
+    handleCheckBox,
 
   } = useCanvasHelpers 
   const keyboardHeight = useKeyboard()
@@ -102,7 +103,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 									stroke='#76b1cc'
 								/>
 							</TouchableOpacity>
-							<View style={{
+							{/* <View style={{
 								flexDirection: 'row',
 							}}>
 								<TouchableOpacity>
@@ -120,47 +121,34 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 								}}>
 									<EcoTrashCan />
 								</TouchableOpacity>
-							</View>
+							</View> */}
 						</View>
 					</View>
 					<SlideUp 
 						zIndex={35} 
-						avoid={true} 
-						offset={-50}
+						avoid={true}
+            offset={-20}
 						toggler={() => setEditingCheckbox(false)}
 					>
 						<ScrollView 
-						style={{
-							paddingHorizontal: getResponsiveWidth(16),
-							paddingTop: getResponsiveHeight(24),
-							maxHeight: 8 * getResponsiveHeight(62) + getResponsiveHeight(156),
-						}}>
+              style={{
+                paddingHorizontal: getResponsiveWidth(16),
+                maxHeight: 4 * getResponsiveHeight(62) + getResponsiveHeight(156),
+              }}>
 							<Pressable>
-								<TextInput
-									style={{
-										color: '#f1f1f1',
-										fontSize: getResponsiveHeight(16),
-										paddingBottom: getResponsiveHeight(16),
-									}}
-									placeholder='Title'
-									placeholderTextColor='rgba(204,204,204,0.6)'
-									value={checkboxData.title}
-									onChange={handleCheckboxTitleChange}
-									numberOfLines={1}
-								/>
-								{Object.keys(checkboxData.options).map((optionKey, index) => {
-									const count = 1 + index
+								{Object.keys(selected).filter(key => key.startsWith('check_') && key.endsWith('_label')).map((element, index) => {
+									const count = element.split('_')[1]
 									return (
 										<View style={{
 											flexDirection: 'row',
 											alignItems: 'center',
 											paddingVertical: getResponsiveHeight(20),
 											borderColor: '#5a5a5a',
-											borderTopWidth: 1,
+											borderBottomWidth: 1,
 											
 										}}>
 											<TouchableOpacity
-												onPress={() => handleRemoveCheckboxOption(count)}
+												onPress={() => handleRemoveCheckboxOption(count, selected.elementID)}
 												style={{
 													marginRight: getResponsiveWidth(16),
 												}}
@@ -176,10 +164,10 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 													color: '#f1f1f1',
 													fontSize: getResponsiveHeight(16),
 												}}
-												placeholder="Empty"
-												placeholderTextColor='rgba(204,204,204,0.6)'
-												value={checkboxData.options[optionKey]}
-												onChange={(e) => handleCheckboxOptionChange(e, count)}
+												placeholder={`Option ${parseInt(count) + 1}`}
+												placeholderTextColor='rgba(204,204,204,0.7)'
+												value={selected[`check_${count}_label`]}
+												onChangeText={(text) => handleCheckBox(`check_${count}_label`, text, selected.elementID)}
 												numberOfLines={1}
 											/>
 										</View>
@@ -187,14 +175,14 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 										}
 									)
 								}
+                <View
+                  style={{
+                    backgroundColor: '#1e1e1e',
+                    marginBottom: getResponsiveHeight(110),
+                  }}
+                />
 							</Pressable>
 						</ScrollView>
-						<View
-							style={{
-								backgroundColor: '#1e1e1e',
-								marginBottom: getResponsiveHeight(80),
-							}}
-						/>
 					</SlideUp>
 
 			{!focused && <TouchableOpacity
@@ -237,7 +225,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
           }}
         >
 				<TouchableOpacity
-					onPress={() => handleAddCheckboxOption()}
+					onPress={() => handleAddCheckboxOption(selected.elementID)}
 				>
 					<EcoAddOption 
 						height={getResponsiveHeight(21)} 
@@ -256,7 +244,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
         />
 
         <TouchableOpacity
-          onPress={() => setShowTextOptions(true)}
+          onPress={() => {setShowTextOptions(true)}}
         >
           <EcoTextOptions height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
         </TouchableOpacity>
