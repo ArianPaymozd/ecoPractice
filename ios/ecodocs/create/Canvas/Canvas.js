@@ -21,6 +21,7 @@ import TextInputComponent from "./elements/TextInput"
 import TableComponent from "./elements/Table"
 import TableTools from "./tools/TableTools"
 import CheckboxTools from "./tools/CheckboxTools"
+import RadioTools from "./tools/RadioTools"
 import ViewShot from "react-native-view-shot"
 import HorizontalLine from "./elements/HorizontalLine"
 import Timestamp from "./elements/Timestamp"
@@ -33,6 +34,7 @@ import WindSpeed from "./elements/WindSpeed"
 import WindDirection from "./elements/WindDirection"
 import Map from "./elements/Map"
 import Date from "./elements/Date"
+import Radio from "./elements/Radio"
 import LongitudeLatitude from "./elements/LongitudeLatitude"
 import VerticalLine from "./elements/VerticalLine"
 import Checkbox from "./elements/Checkbox"
@@ -368,7 +370,7 @@ const Canvas = ({useCreateHelpers}) => {
                   }
                   if (element.elementType === "radio") {
                     return (
-                      <Checkbox
+                      <Radio
                         index={index}
                         element={element}
                         useCanvasHelpers={helpers}
@@ -535,8 +537,12 @@ const Canvas = ({useCreateHelpers}) => {
         selected && selected.elementType === 'checkBox' && <CheckboxTools useCanvasHelpers={helpers}/>
       }
       {
+        selected && selected.elementType === 'radio' && <RadioTools useCanvasHelpers={helpers}/>
+      }
+      {
         showDeleteComponent && <DeleteComponent useCanvasHelpers={helpers}/>
       }
+      
     </>
   )
 }

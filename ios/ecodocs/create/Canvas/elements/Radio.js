@@ -6,11 +6,13 @@ import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
 import AnimatedItem from "../tools/AnimatedItem"
 import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
+import EcoCheck from "../../../assets/icons/EcoCheck"
 
 const Radio = ({element, index, useCanvasHelpers}) => {
 
 	const {
 		getResponsiveWidth,
+		getResponsiveHeight,
 	} = useUniversalState()
 
   const { 
@@ -26,6 +28,7 @@ const Radio = ({element, index, useCanvasHelpers}) => {
 
     handleEditElement,
     handleSelectElement,
+		handleCheckBox,
   } = useCanvasHelpers
   
 
@@ -34,15 +37,16 @@ const Radio = ({element, index, useCanvasHelpers}) => {
   return (
     <>
 			<AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
-      {
-					Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_label")).map((key, i) => {
+				{
+					Object.keys(selected).filter(key => key.startsWith("radio_") && key.endsWith("_label")).map((key, i) => {
 						const idx = key.split("_")[1]
-						const value = element[`radio_${idx}_value`]
+						const value = selected[`radio_${idx}_label`]
 
 						return (
 							<View style={{
 								flexDirection: "row",
 								alignItems: "center",
+								marginBottom: getResponsiveHeight(12),
 							}}>
 								<View 
 								style={{
@@ -50,16 +54,23 @@ const Radio = ({element, index, useCanvasHelpers}) => {
 									width: getResponsiveHeight(26),
 									borderWidth: 1.75,
 									borderColor: "#c6c6c6",
-									borderRadius: 4,
+									borderRadius: 9999,
 									marginRight: getResponsiveWidth(12),
 									justifyContent: "center",
 									alignItems: "center",
 								}}/>
-								<TextInput
+								{/* <TextInput
 									value={element[key]}
 									onChangeText={(e) => handleCheckBox(key, e, element.elementID)}
 									placeholder={`Option ${parseInt(idx) + 1}`}
-								/>
+								/> */}
+								<Text style={{
+									fontSize: getResponsiveHeight(16),
+									fontFamily: "Inter",
+									color: 'black',
+								}}>
+									{value === '' ? `Option ${parseInt(idx) + 1}` : value}
+								</Text>
 							</View>
 						)
 					})

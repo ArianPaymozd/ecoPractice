@@ -68,6 +68,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [focused, setFocused] = useState(false)
   const [selectingCells, setSelectingCells] = useState(false)
   const [editingCheckbox, setEditingCheckbox] = useState(false)
+  const [editingRadio, setEditingRadio] = useState(false) 
   
   
   
@@ -218,7 +219,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       width: 104,
       rotation: 0,
       layout: "column",
-      check_title: "",
       check_0_label: "",
       check_0_value: false,
       check_1_label: "",
@@ -1254,7 +1254,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const handleCheckBox = (key, value, elementID) => {
       const newElements = [...elements].map(element => {
         if (element.elementID === elementID) {
-          element[key] = value
+          return {
+            ...element,
+            [key]: value
+          };
         }
         return element
       })
@@ -1264,13 +1267,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
 
     const handleAddCheckboxOption = (elementID) => {
-      const newCount = Object.keys(elements).filter(key => key.startsWith('check_') && key.endsWith('_label')).length + 1;
+      const newCount = Object.keys(selected).filter(key => key.startsWith('check_') && key.endsWith('_label')).length;
       
       const newElements = [...elements].map(element => {
         if (element.elementID === selected.elementID) {
           return {
             ...element,
-            [`check_${newCount}_label`]: '',
+            [`check_${newCount}_label`]: ``,
             [`check_${newCount}_value`]: false,
           };
         }
@@ -1279,19 +1282,76 @@ const useCanvasHelpers = (useCreateHelpers) => {
       
       setElements(newElements);
       setSelected(newElements.find(doc => doc.elementID === selected.elementID))
-      console.log('test')
     };
 
     const handleRemoveCheckboxOption = (idx, elementID) => {
 
+      const newElement = {
+        ...selected
+      }
+      delete newElement[`check_${idx}_label`]
+      delete newElement[`check_${idx}_value`]
+
+      Object.keys(newElement).filter(key => key.startsWith('check') && key.endsWith('label')).forEach((key, index) => {
+        const keyVal = key.split('_')[1]
+        const tempLabel = newElement[key]
+        const tempValue = newElement[`check_${keyVal}_value`]
+        delete newElement[key]
+        delete newElement[`check_${keyVal}_value`]
+        newElement[`check_${index}_label`] = tempLabel
+        newElement[`check_${index}_value`] = tempValue
+      })
       const newElements = [...elements].map(element => {
         if (element.elementID === selected.elementID) {
-          delete newElements[`check_${idx}_label`];
-          delete newElements[`check_${idx}_value`];
+          return newElement
         }
         return element
       })
-  
+      setElements(newElements)
+      setSelected(newElements.find(doc => doc.elementID === selected.elementID))
+    };
+
+    const handleAddRadioOption = (elementID) => {
+      const newCount = Object.keys(selected).filter(key => key.startsWith('radio_') && key.endsWith('_label')).length;
+      
+      const newElements = [...elements].map(element => {
+        if (element.elementID === selected.elementID) {
+          return {
+            ...element,
+            [`radio_${newCount}_label`]: ``,
+            [`radio_${newCount}_value`]: false,
+          };
+        }
+        return element
+      })
+      
+      setElements(newElements);
+      setSelected(newElements.find(doc => doc.elementID === selected.elementID))
+    };
+
+    const handleRemoveRadioOption = (idx, elementID) => {
+
+      const newElement = {
+        ...selected
+      }
+      delete newElement[`radio_${idx}_label`]
+      delete newElement[`radio_${idx}_value`]
+
+      Object.keys(newElement).filter(key => key.startsWith('radio') && key.endsWith('label')).forEach((key, index) => {
+        const keyVal = key.split('_')[1]
+        const tempLabel = newElement[key]
+        const tempValue = newElement[`radio_${keyVal}_value`]
+        delete newElement[key]
+        delete newElement[`radio_${keyVal}_value`]
+        newElement[`radio_${index}_label`] = tempLabel
+        newElement[`radio_${index}_value`] = tempValue
+      })
+      const newElements = [...elements].map(element => {
+        if (element.elementID === selected.elementID) {
+          return newElement
+        }
+        return element
+      })
       setElements(newElements)
       setSelected(newElements.find(doc => doc.elementID === selected.elementID))
     };
@@ -1581,6 +1641,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       focused, setFocused,
       editingCheckbox, setEditingCheckbox,
       setMoving,
+      editingRadio, setEditingRadio,
 
 
 
@@ -1642,6 +1703,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       handleUnselectElement,
       handleAddCheckboxOption,
       handleRemoveCheckboxOption,
+      handleRemoveRadioOption,
+      handleAddRadioOption,
 
 
 

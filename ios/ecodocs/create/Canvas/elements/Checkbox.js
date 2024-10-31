@@ -38,14 +38,15 @@ const Checkbox = ({element, index, useCanvasHelpers}) => {
     <>
 			<AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
 				{
-					Object.keys(element).filter(key => key.startsWith("check_") && key.endsWith("_label")).map((key, i) => {
+					Object.keys(selected).filter(key => key.startsWith("check_") && key.endsWith("_label")).map((key, i) => {
 						const idx = key.split("_")[1]
-						const value = element[`check_${idx}_value`]
+						const value = selected[`check_${idx}_label`]
 
 						return (
 							<View style={{
 								flexDirection: "row",
 								alignItems: "center",
+								marginBottom: getResponsiveHeight(12),
 							}}>
 								<View 
 								style={{
@@ -68,7 +69,7 @@ const Checkbox = ({element, index, useCanvasHelpers}) => {
 									fontFamily: "Inter",
 									color: 'black',
 								}}>
-									{element[`check_${idx}_label`]}
+									{value === '' ? `Option ${parseInt(idx) + 1}` : value}
 								</Text>
 							</View>
 						)

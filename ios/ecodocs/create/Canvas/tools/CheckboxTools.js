@@ -103,7 +103,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 									stroke='#76b1cc'
 								/>
 							</TouchableOpacity>
-							<View style={{
+							{/* <View style={{
 								flexDirection: 'row',
 							}}>
 								<TouchableOpacity>
@@ -121,42 +121,30 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 								}}>
 									<EcoTrashCan />
 								</TouchableOpacity>
-							</View>
+							</View> */}
 						</View>
 					</View>
 					<SlideUp 
 						zIndex={35} 
-						avoid={true} 
+						avoid={true}
+            offset={-20}
 						toggler={() => setEditingCheckbox(false)}
 					>
 						<ScrollView 
               style={{
                 paddingHorizontal: getResponsiveWidth(16),
-                paddingTop: getResponsiveHeight(24),
-                maxHeight: 9 * getResponsiveHeight(62) + getResponsiveHeight(156),
+                maxHeight: 4 * getResponsiveHeight(62) + getResponsiveHeight(156),
               }}>
 							<Pressable>
-                <TextInput
-                  style={{
-                    color: '#f1f1f1',
-                    fontSize: getResponsiveHeight(16),
-                    paddingBottom: getResponsiveHeight(16),
-                  }}
-                  placeholder='Title'
-                  placeholderTextColor='rgba(204,204,204,0.7)'
-                  value={selected['check_title']}
-                  onChangeText={(e) => handleCheckBox('check_title', e, selected.elementID)}
-                  numberOfLines={1}
-                />
 								{Object.keys(selected).filter(key => key.startsWith('check_') && key.endsWith('_label')).map((element, index) => {
-									const count = index
+									const count = element.split('_')[1]
 									return (
 										<View style={{
 											flexDirection: 'row',
 											alignItems: 'center',
 											paddingVertical: getResponsiveHeight(20),
 											borderColor: '#5a5a5a',
-											borderTopWidth: 1,
+											borderBottomWidth: 1,
 											
 										}}>
 											<TouchableOpacity
@@ -176,7 +164,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 													color: '#f1f1f1',
 													fontSize: getResponsiveHeight(16),
 												}}
-												placeholder="Empty"
+												placeholder={`Option ${parseInt(count) + 1}`}
 												placeholderTextColor='rgba(204,204,204,0.7)'
 												value={selected[`check_${count}_label`]}
 												onChangeText={(text) => handleCheckBox(`check_${count}_label`, text, selected.elementID)}
