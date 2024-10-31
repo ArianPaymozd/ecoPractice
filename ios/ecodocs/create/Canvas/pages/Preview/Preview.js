@@ -14,6 +14,7 @@ import Animateditem from "./Animateditem";
 import DragableItem from "./DragableItem";
 import Seperator from "./Seperator";
 import StaticItem from "./StaticItem";
+import { useGlobalState } from "../../../../Context";
 
 const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 	const {
@@ -24,6 +25,11 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 		setPopupMsgState,
     setClearPopupState,
 	} = useUniversalState()
+
+	const {
+		setShowPreviewMode,
+		cameFromModal,
+	} = useGlobalState()
 
 	const helpers = usePreviewHelpers({useCanvasHelpers, useCreateHelpers})
 
@@ -43,12 +49,10 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 		handleRedo,
 		handleUndo,
 		handleSubmit,
-
+		handleBack,
 	} = helpers
 
 	const {
-		setShowPreviewMode,
-		previewElements, setPreviewElements,
 		moving, setMoving,
 
 
@@ -81,7 +85,7 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 				paddingHorizontal: getResponsiveWidth(16),
 			}}>
 				<TouchableOpacity
-					onPress={() => setShowPreviewMode(false)}>
+					onPress={() => handleBack()}>
 					<EcoX />
 				</TouchableOpacity>
 

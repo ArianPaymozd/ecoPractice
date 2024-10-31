@@ -15,6 +15,7 @@ import Temperature from "../../../../global/elements/Temperature"
 import Precipitation from "../../../../global/elements/Precipitation"
 import WindSpeed from "../../../../global/elements/WindSpeed"
 import WindDirection from "../../../../global/elements/WindDirection"
+import { useGlobalState } from "../../../../Context"
 
 const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
 
@@ -43,9 +44,11 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
 		handleSelectElement,
 	} = usePreviewHelpers
 
+  const {
+    previewElements, setPreviewElements,
+  } = useGlobalState()
+
 	const {
-		setShowPreviewMode,
-		previewElements, setPreviewElements,
 
 
 		styles,

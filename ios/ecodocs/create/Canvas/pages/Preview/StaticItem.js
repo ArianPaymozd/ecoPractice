@@ -15,6 +15,7 @@ import Temperature from "../../../../global/elements/Temperature"
 import Precipitation from "../../../../global/elements/Precipitation"
 import WindSpeed from "../../../../global/elements/WindSpeed"
 import WindDirection from "../../../../global/elements/WindDirection"
+import { useGlobalState } from "../../../../Context"
 
 const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
 
@@ -22,6 +23,10 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
     getResponsiveHeight,
     getResponsiveWidth,
   } = useUniversalState()
+
+  const {
+    previewElements,
+  } = useGlobalState()
 
 	const {
 		selectedElement, setSelectedElement,
@@ -44,8 +49,6 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
 	} = usePreviewHelpers
 
 	const {
-		setShowPreviewMode,
-		previewElements, setPreviewElements,
 
 
 		styles,

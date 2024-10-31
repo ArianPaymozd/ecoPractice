@@ -39,7 +39,7 @@ const Signature = ({element, handler}) => {
         </>
       }
       {element.paths?.length > 0 &&
-        <Svg height={getResponsiveHeight(390)} width={getResponsiveWidth(358)}>
+        <Svg height={getResponsiveHeight(100)} width={getResponsiveWidth(358)}>
           {
             element.paths.map((item, index) => (
               <Path

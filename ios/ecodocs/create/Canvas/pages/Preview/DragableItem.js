@@ -31,8 +31,6 @@ const DragableItem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
 	} = usePreviewHelpers
 
 	const {
-		setShowPreviewMode,
-		previewElements, setPreviewElements,
 
 
 		styles,

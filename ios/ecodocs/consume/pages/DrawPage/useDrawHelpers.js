@@ -49,6 +49,8 @@ const useDrawHelpers = (useConsumeHelpers) => {
   const [adjustingDimensions, setAdjustingDimensions] = useState(false)
   const [showColorPicker, setShowColorPicker] = useState(false)
   const [showWidthPicker, setShowWidthPicker] = useState(false)
+  const [showArtPicker, setShowArtPicker] = useState(false)
+  const [showShapePicker, setShowShapePicker] = useState(false)
 
   
   
@@ -58,7 +60,79 @@ const useDrawHelpers = (useConsumeHelpers) => {
   
   
   // CONSTANTS
+  const art = {
+    triangle: {
+      width: 46,
+      height: 40,
+      top: 0,
+      left: 0,
+      type: 'triangle',
+    },
+    square: {
+      width: 40,
+      height: 40,
+      top: 0,
+      left: 0,
+      type: 'square',
+    },
+    circle: {
+      width: 40,
+      height: 40,
+      top: 0,
+      left: 0,
+      type: 'circle',
+    },
+    diamond: {
+      width: 40,
+      height: 40,
+      top: 0,
+      left: 0,
+      type: 'diamond',
+    },
+    arrow: {
+      width: 41,
+      height: 51,
+      top: 0,
+      left: 0,
+      type: 'arrow',
+    },
+    tree: {
+      width: 60,
+      height: 60,
+      top: 0,
+      left: 0,
+      type: 'tree',
+    },
+    plant: {
+      width: 60,
+      height: 47,
+      top: 0,
+      left: 0,
+      type: 'plant',
+    },
+    flower: {
+      width: 40,
+      height: 53,
+      top: 0,
+      left: 0,
+      type: 'flower',
+    },
+    rock: {
+      width: 72,
+      height: 45,
+      top: 0,
+      left: 0,
+      type: 'rock',
+    },
+    line: {
+      width: 233,
+      height: 1,
+      top: 0,
+      left: 0,
+      type: 'line',
+    },
 
+  }
 
   
   
@@ -118,7 +192,13 @@ const useDrawHelpers = (useConsumeHelpers) => {
   
   
   // useEffects
-  
+  useEffect(() => {
+    const element = surveyElements.find(i => i.elementID === drawID)
+    if (element && element.paths && element.paths.length > 0) {
+      console.log("ELEMENT", element.paths)
+      setPaths(element.paths)
+    }
+  }, [])
   
   
   
@@ -199,7 +279,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
     moving.value = false
     const newLeft = selectedClipArt.left + translationX
     const newTop = selectedClipArt.top + translationY
-    const newHeight = width.value * (50 / 40)
+    const newHeight = width.value * (art[selectedClipArt.type].height / art[selectedClipArt.type].width)
     const rangeIDX = used.findIndex(i => i.id == selectedClipArt.id)
     const newRange = {id: used[rangeIDX].id, xMin: newLeft, xMax: newLeft + width.value, yMin: newTop, yMax: newTop + newHeight}
     const newUsed = [...used]
@@ -276,7 +356,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
     if (drawState === "draw" || adjustingDimensions === null) return
     const newTop = selectedClipArt.top + top.value
     const newLeft = selectedClipArt.left + left.value
-    const newHeight = width.value * (50 / 40)
+    const newHeight = width.value * (art[selectedClipArt.type].height / art[selectedClipArt.type].width)
     const newClipArt = {...selectedClipArt, height: height.value, width: width.value, top: newTop, left: newLeft}
     const clipArtIDX = paths.findIndex(i => i.id === selectedClipArt.id)
     const newPaths = [...paths]
@@ -302,7 +382,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
 
   const updateRotate = (event) => { 
     if (!rotating.value) return
-    const height = selectedClipArt.width * (50 / 40)
+    const height = selectedClipArt.width * (art[selectedClipArt.type].height / art[selectedClipArt.type].width)
     const startPoint = {x: selectedClipArt.left + (selectedClipArt.width / 2), y: selectedClipArt.top - getResponsiveHeight(-45)} 
     const center = {x: selectedClipArt.left + (selectedClipArt.width / 2), y: selectedClipArt.top + (height / 2)}
     const {x, y} = event
@@ -364,26 +444,20 @@ const useDrawHelpers = (useConsumeHelpers) => {
     }
   }
 
-  const handleAddArrow = async() => {
-    const weatherData = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${32.7157}&longitude=${-117.1647}&current=temperature_2m&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timeformat=unixtime&timezone=America%2FLos_Angeles`)
-    const weather = await weatherData.json()
-    console.log(weather.current.temperature_2m)
+  const handleAddClipart = async(type) => {
     const left = 200
     const top =  200
     const id = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
-    const newPath = {
-      color: drawColor,
-      height: 50,
-      width: 40,
-      top: left,
-      left: top,
-      type: 'arrow',
-      id: id
-    }
-    const range = {id: id, xMin: left, xMax: left + 40, yMin: top, yMax: top + 50}
+    const newPath = art[type]
+    newPath.id = id
+    newPath.top = top
+    newPath.left = left
+    const range = {id: id, xMin: left, xMax: left + art[type].width, yMin: top, yMax: top + art[type].height}
     setUsed(prev => ([...prev, range]))
     setPaths(prev => ([...prev, newPath]))
     setActionState(prev => {return (prev + 1)})
+    setShowShapePicker(false)
+    setShowArtPicker(false)
   }
   
   
@@ -399,6 +473,8 @@ const useDrawHelpers = (useConsumeHelpers) => {
         adjustingDimensions, setAdjustingDimensions,
         showColorPicker, setShowColorPicker,
         showWidthPicker, setShowWidthPicker,
+        showArtPicker, setShowArtPicker,
+        showShapePicker, setShowShapePicker,
 
 
 
@@ -418,7 +494,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
         handleFinishDrawing,
         handleUndo,
         handleRedo,
-        handleAddArrow,
+        handleAddClipart,
         handleSelectClipart,
       }
   }

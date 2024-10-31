@@ -32,7 +32,9 @@ const useModalHelpers = (useCreateHelpers) => {
     handleFavoriteTemplate,
     tags, setTags,
     versions, setVersions,
-
+    setShowPreviewMode,
+    setPreviewElements,
+    setCameFromModal,
   } = useGlobalState();
 
   const {
@@ -54,7 +56,7 @@ const useModalHelpers = (useCreateHelpers) => {
     modalDocID,
     setShowModal,
     showDocs, setShowDocs,
-    setShowCanvas
+    setShowCanvas,
   } = useCreateHelpers
   
   
@@ -203,6 +205,21 @@ const useModalHelpers = (useCreateHelpers) => {
   
   
   // HANDLERS
+  const handleOpenAssign = async () => {
+    setCameFromModal(true)
+    const versions = await getVersions(modalDoc.formID)
+    setVersions(versions)
+    const {template, elements} = await getTemplate(modalDoc.formID)
+    setElements(elements)
+    setPreviewElements(elements)
+    setDocInfo(template)
+
+    setShowPreviewMode(true)
+    setShowCanvas(true)
+    setShowDocs(false)
+    setShowModal(false)
+  }
+
   const handleChangeOrientation = async (orientation) => {
     const greater = docInfo.width > docInfo.height ? docInfo.width : docInfo.height
     const lesser = docInfo.width < docInfo.height ? docInfo.width : docInfo.height
@@ -677,6 +694,7 @@ const useModalHelpers = (useCreateHelpers) => {
         handleUpdateMargins,
         handleUpdateCustomMargins,
         handleReplaceText,
+        handleOpenAssign,
 
 
 

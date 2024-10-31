@@ -62,6 +62,7 @@ const Canvas = ({useCreateHelpers}) => {
     elements,
     setShowLeaving,
     docInfo,
+    showPreviewMode, setShowPreviewMode,
   } = useGlobalState()
   
   const {
@@ -74,7 +75,6 @@ const Canvas = ({useCreateHelpers}) => {
   const { 
     showComponentsSlideup, setShowComponentsSlideup,
     showPageSlideup, setShowPageSlideup,
-    showPreviewMode, setShowPreviewMode,
     invalid, setInvalid,
     moving, setMoving,
     selected, setSelected,

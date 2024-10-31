@@ -167,7 +167,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                   {element.elementType === 'map' && <Map element={element} handler={handleMapUpload}/>}
                   {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} handler={handleWildlifeSearch}/>}
                   {element.elementType === 'plantSearch' && <PlantSearch element={element} handler={handleWildlifeSearch}/>}
-                  {element.elementType === 'signature' && <Signature element={element} handler={handleSignature}/>}
+                  {element.elementType === 'signature' && <Signature element={element} handler={() => handleOpenDrawing(element.elementID)}/>}
                   {element.elementType === 'consumerImage' && <ConsumerImage element={element} handler={handleImageUpload}/>}
                 </View>
               )
