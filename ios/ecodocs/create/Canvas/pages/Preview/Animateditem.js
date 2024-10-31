@@ -15,6 +15,7 @@ import Temperature from "../../../../global/elements/Temperature"
 import Precipitation from "../../../../global/elements/Precipitation"
 import WindSpeed from "../../../../global/elements/WindSpeed"
 import WindDirection from "../../../../global/elements/WindDirection"
+import WildlifeSearch from "../../../../global/elements/WildlifeSearch"
 
 const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
 
@@ -212,6 +213,7 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
       {element.elementType === "precipitation" && <Precipitation element={element} />}
       {element.elementType === "windSpeed" && <WindSpeed element={element} />}
       {element.elementType === "windDirection" && <WindDirection element={element} />}
+      {element.elementType === "wildlifeSearch" && <WildlifeSearch element={element} />}
       {element.elementType === "seperator" && <Seperator element={element} />}
     </Animated.View>
   )

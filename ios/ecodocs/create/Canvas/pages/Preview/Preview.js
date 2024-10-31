@@ -134,7 +134,7 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 					>
 						<Text
 							style={{
-								fontFanmily: 'Poppins-SemiBold',	
+								fontFamily: 'Poppins-SemiBold',	
 								fontSize: getResponsiveHeight(15),
 								color: "#93DDFF",
 							}}
