@@ -5,48 +5,35 @@ import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
 import EcoEdit from '../../assets/icons/EcoEdit.svg'
 
 
-const WildlifeSearch = ({element, handler}) => {
-  const {
-    deviceHeight,
-    deviceWidth,
-    getResponsiveWidth,
-    getResponsiveHeight,
-  } = useUniversalState()
-	
+const WildlifeSearch = ({ element, handler }) => {
+	const {
+		deviceHeight,
+		deviceWidth,
+		getResponsiveWidth,
+		getResponsiveHeight,
+	} = useUniversalState()
+
 	return (
-		!element['answer_wildlifeSearch'] ? (
-			<Pressable
-				onPress={() => handler(element.elementID)}
+		<View style={{
+			flexDirection: 'row',
+			width: "100%",
+			height: getResponsiveHeight(125),
+			borderWidth: 1.5,
+			borderColor: '#c8c8c8',
+			borderRadius: 9,
+			padding: 16,
+		}}>
+			<Text
 				style={{
-					paddingVertical: getResponsiveHeight(12),
-					paddingHorizontal: getResponsiveWidth(16),
-					borderRadius: 7, 
-					borderWidth: 1.25, 
-					borderColor: "#c8c8c8",
-					height: getResponsiveHeight(112),
-					width: element.width,
+					fontStyle: 'italic',
+					color: '#CCCCCC',
+					fontSize: 15,
+					fontFamily: 'Poppins-SemiBold'
 				}}
 			>
-				<Text
-					style={{
-						fontSize: getResponsiveHeight(14),
-						fontStyle: "italic",
-						color: "#717171",
-					}}
-				>
-					Search wildlife...
-				</Text>
-			</Pressable>
-		) : (
-			<View style={{
-				flexDirection: 'row',
-				alignItems: 'center',
-			}}>
-				<Text>
-					Results
-				</Text>
-			</View>
-		)
+				Add scientific names of wildlife species
+			</Text>
+		</View>
 	)
 }
 
