@@ -8,7 +8,7 @@ import SelectedWildlifePlant from "./SelectedWildlifePlant";
 import { WildlifePlantItem, tempList } from "./WildlifePlantItem";
 import Fuse from 'fuse.js';
 
-const WildlifePlantSearch = () => {
+const WildlifePlantSearch = ({ onClose }) => {
   const {
     deviceWidth,
     deviceHeight,
@@ -46,6 +46,7 @@ const WildlifePlantSearch = () => {
           top: 0,
           left: 0,
           backgroundColor: "#1E1E1E",
+          zIndex: 100000,
         }}
       >
         <View
@@ -58,7 +59,7 @@ const WildlifePlantSearch = () => {
           }}
         >
           <TouchableOpacity
-            onPress={() => setShowSelected(false)}
+            onPress={onClose}
           >
             <EcoBackArrow height={getResponsiveHeight(16)} width={getResponsiveWidth(12)} />
           </TouchableOpacity>

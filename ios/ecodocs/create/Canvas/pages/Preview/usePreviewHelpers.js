@@ -46,8 +46,9 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   
   
   
-  
+
   // STATE VALUES
+  const [showWildlifeSearch, setShowWildlifeSearch] = useState(false)
   const [selectedElement, setSelectedElement] = useState(null)
   const [elementInfo, setElementInfo] = useState({})
   const [seperatorInfo, setSeperatorInfo] = useState({})
@@ -532,37 +533,34 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   }
   
   
-  
-      return {
-        selectedElement, setSelectedElement,
-        elementInfo, setElementInfo,
-        moving, setMoving,
-        display, setDisplay,
-        blocks, setBlocks,
-        invalid, setInvalid,
-        invalidIDX, setInvalidIDX,
-        displaySeperators, setDisplaySeperators,
-        shownSeperators, setShownSeperators,
-        seperatorInfo, setSeperatorInfo,
-        seperatorUpdate, setSeperatorUpdate,
-        isStatic, setIsStatic,
 
+  return {
+    showWildlifeSearch, setShowWildlifeSearch,
+    selectedElement, setSelectedElement,
+    elementInfo, setElementInfo,
+    moving, setMoving,
+    display, setDisplay,
+    blocks, setBlocks,
+    invalid, setInvalid,
+    invalidIDX, setInvalidIDX,
+    displaySeperators, setDisplaySeperators,
+    shownSeperators, setShownSeperators,
+    seperatorInfo, setSeperatorInfo,
+    seperatorUpdate, setSeperatorUpdate,
+    isStatic, setIsStatic,
 
+    drag,
+    selectedHeight,
+    dragY,
 
-        drag,
-        selectedHeight,
-        dragY,
-
-
-
-        handleSelectElement,
-        handleBlockUp,
-        handleBlockDown,
-        handleRedo,
-        handleUndo,
-        handleSubmit,
-        handleBack,
-      }
+    handleSelectElement,
+    handleBlockUp,
+    handleBlockDown,
+    handleRedo,
+    handleUndo,
+    handleSubmit,
+    handleBack,
   }
-  
-  export default usePreviewHelpers;
+}
+
+export default usePreviewHelpers;

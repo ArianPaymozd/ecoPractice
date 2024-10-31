@@ -36,6 +36,7 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
     invalidIDX, setInvalidIDX,
     seperatorInfo, setSeperatorInfo,
     shownSeperators, setShownSeperators,
+    setShowWildlifeSearch,
 
 
     dragY,
@@ -187,7 +188,7 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
     {element.elementType === "precipitation" && <Precipitation element={element} />}
     {element.elementType === "windSpeed" && <WindSpeed element={element} />}
     {element.elementType === "windDirection" && <WindDirection element={element} />}
-    {element.elementType === "wildlifeSearch" && <WildlifeSearch element={element} />}
+    {element.elementType === "wildlifeSearch" && <WildlifeSearch element={element} onPress={() => setShowWildlifeSearch(true)} />}
     {element.elementType === "seperator" && <Seperator element={element} />}
     </View>
   )

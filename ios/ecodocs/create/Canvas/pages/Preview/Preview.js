@@ -15,6 +15,7 @@ import DragableItem from "./DragableItem";
 import Seperator from "./Seperator";
 import StaticItem from "./StaticItem";
 import { useGlobalState } from "../../../../Context";
+import WildlifePlantSearch from "../../../../consume/pages/WildlifePlantSearch/WildlifePlantSearch";
 
 const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 	const {
@@ -23,7 +24,7 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 		getResponsiveHeight,
 		getResponsiveWidth,
 		setPopupMsgState,
-    setClearPopupState,
+        setClearPopupState,
 	} = useUniversalState()
 
 	const {
@@ -39,13 +40,8 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 		blocks, setBlocks,
 		displaySeperators, setDisplaySeperators,
 		isStatic, setIsStatic,
-
-
+		showWildlifeSearch, setShowWildlifeSearch,
 		drag,
-
-
-
-
 		handleRedo,
 		handleUndo,
 		handleSubmit,
@@ -54,8 +50,6 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 
 	const {
 		moving, setMoving,
-
-
 		styles,
 	} = useCanvasHelpers
 
@@ -173,16 +167,17 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 						<Pressable>
 						{
 							display && display.flatMap((element, idx) => {
-								
-								return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
-								
+								return [<Animateditem 
+									element={element} 
+									useCanvasHelpers={useCanvasHelpers} 
+									usePreviewHelpers={helpers} 
+									idx={idx}
+								/>]
 							})
 						}
 						{
 							displaySeperators && displaySeperators.flatMap((element, idx) => {
-								
 								return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
-								
 							})
 						}
 						</Pressable>
@@ -193,9 +188,7 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 						<Pressable>
 						{
 							display && display.flatMap((element, idx) => {
-								
 								return [<StaticItem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
-								
 							})
 						}
 						</Pressable>
@@ -218,6 +211,11 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 						Preview Mode
 					</Text>
 				</View>
+			)}
+
+      {showWildlifeSearch && (
+      // {true && (
+				<WildlifePlantSearch onClose={() => setShowWildlifeSearch(false)} />
 			)}
 
 		</GestureHandlerRootView>

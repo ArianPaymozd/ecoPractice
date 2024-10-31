@@ -4,8 +4,7 @@ import { useUniversalState } from "../../../Context"
 import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
 import EcoEdit from '../../assets/icons/EcoEdit.svg'
 
-
-const WildlifeSearch = ({ element, handler }) => {
+const WildlifeSearch = ({ element, handler, onPress }) => {
 	const {
 		deviceHeight,
 		deviceWidth,
@@ -14,15 +13,18 @@ const WildlifeSearch = ({ element, handler }) => {
 	} = useUniversalState()
 
 	return (
-		<View style={{
-			flexDirection: 'row',
-			width: "100%",
-			height: getResponsiveHeight(125),
-			borderWidth: 1.5,
-			borderColor: '#c8c8c8',
-			borderRadius: 9,
-			padding: 16,
-		}}>
+		<TouchableOpacity 
+			onPress={onPress}
+			style={{
+				flexDirection: 'row',
+				width: "100%",
+				height: getResponsiveHeight(125),
+				borderWidth: 1.5,
+				borderColor: '#c8c8c8',
+				borderRadius: 9,
+				padding: 16,
+			}}
+		>
 			<Text
 				style={{
 					fontStyle: 'italic',
@@ -33,7 +35,7 @@ const WildlifeSearch = ({ element, handler }) => {
 			>
 				Add scientific names of wildlife species
 			</Text>
-		</View>
+		</TouchableOpacity>
 	)
 }
 
