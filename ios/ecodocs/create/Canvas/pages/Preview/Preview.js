@@ -41,6 +41,8 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 		displaySeperators, setDisplaySeperators,
 		isStatic, setIsStatic,
 		showWildlifeSearch, setShowWildlifeSearch,
+		checkedItems,
+		handleCheckboxPress,
 		drag,
 		handleRedo,
 		handleUndo,
@@ -167,12 +169,7 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 						<Pressable>
 						{
 							display && display.flatMap((element, idx) => {
-								return [<Animateditem 
-									element={element} 
-									useCanvasHelpers={useCanvasHelpers} 
-									usePreviewHelpers={helpers} 
-									idx={idx}
-								/>]
+								return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
 							})
 						}
 						{
@@ -214,8 +211,11 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 			)}
 
       {showWildlifeSearch && (
-      // {true && (
-				<WildlifePlantSearch onClose={() => setShowWildlifeSearch(false)} />
+				<WildlifePlantSearch 
+					onClose={() => setShowWildlifeSearch(false)} 
+					checkedItems={checkedItems}
+					handleCheckboxPress={handleCheckboxPress}
+				/>
 			)}
 
 		</GestureHandlerRootView>

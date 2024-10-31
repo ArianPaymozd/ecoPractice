@@ -29,32 +29,28 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
     previewElements,
   } = useGlobalState()
 
-	const {
-		selectedElement, setSelectedElement,
+  const {
+    selectedElement, setSelectedElement,
     elementInfo, setElementInfo,  
     invalid, setInvalid,
     invalidIDX, setInvalidIDX,
     seperatorInfo, setSeperatorInfo,
     shownSeperators, setShownSeperators,
     setShowWildlifeSearch,
-
+    checkedItems,
 
     dragY,
 
-
-		currentIndex,
-
+    currentIndex,
 
     selectedHeight,
 
-		handleSelectElement,
-	} = usePreviewHelpers
+    handleSelectElement,
+  } = usePreviewHelpers
 
-	const {
-
-
-		styles,
-	} = useCanvasHelpers
+  const {
+    styles,
+  } = useCanvasHelpers
 
   const isSelected = () => {
     if (selectedElement && selectedElement.elementID === element.elementID) {
@@ -142,11 +138,6 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
     top.value = getTop()
   }, [JSON.stringify(previewElements), JSON.stringify(elementInfo), JSON.stringify(selectedElement), JSON.stringify(shownSeperators)])
 
-
-  
-  
-  
-
   return (
     <View
       key={element.elementID}
@@ -188,7 +179,7 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
     {element.elementType === "precipitation" && <Precipitation element={element} />}
     {element.elementType === "windSpeed" && <WindSpeed element={element} />}
     {element.elementType === "windDirection" && <WindDirection element={element} />}
-    {element.elementType === "wildlifeSearch" && <WildlifeSearch element={element} onPress={() => setShowWildlifeSearch(true)} />}
+    {element.elementType === "wildlifeSearch" && <WildlifeSearch element={element} onPress={() => setShowWildlifeSearch(true)} checkedItems={checkedItems} />}
     {element.elementType === "seperator" && <Seperator element={element} />}
     </View>
   )

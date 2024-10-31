@@ -66,6 +66,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const [actionArray, setActionArray] = useState([])
   const [actionIndex, setActionIndex] = useState(0)
   const [isStatic, setIsStatic] = useState(true)
+  const [checkedItems, setCheckedItems] = useState({})
   const [displaySeperators, setDisplaySeperators] = useState(
     previewElements.filter((e) => e.elementType === "text").map(e => {
       return {
@@ -341,6 +342,13 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     return [newShown, newBlocks]
   }
 
+  const handleCheckboxPress = (item) => {
+    setCheckedItems((prev) => ({
+      ...prev,
+      [item]: !prev[item],
+    }));
+  };
+
 
 
 
@@ -548,6 +556,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     seperatorInfo, setSeperatorInfo,
     seperatorUpdate, setSeperatorUpdate,
     isStatic, setIsStatic,
+    checkedItems,
+    handleCheckboxPress,
 
     drag,
     selectedHeight,

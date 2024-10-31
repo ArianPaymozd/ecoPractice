@@ -8,7 +8,7 @@ import SelectedWildlifePlant from "./SelectedWildlifePlant";
 import { WildlifePlantItem, tempList } from "./WildlifePlantItem";
 import Fuse from 'fuse.js';
 
-const WildlifePlantSearch = ({ onClose }) => {
+const WildlifePlantSearch = ({ onClose, checkedItems, handleCheckboxPress }) => {
   const {
     deviceWidth,
     deviceHeight,
@@ -16,7 +16,6 @@ const WildlifePlantSearch = ({ onClose }) => {
     getResponsiveHeight,
   } = useUniversalState();
 
-  const [checkedItems, setCheckedItems] = useState({});
   const [showSelected, setShowSelected] = useState(false);
   const [searchText, setSearchText] = useState('');
 
@@ -26,13 +25,6 @@ const WildlifePlantSearch = ({ onClose }) => {
     if (!searchText) return tempList;
     return fuse.search(searchText).map(result => result.item);
   }, [searchText, fuse]);
-
-  const handleCheckboxPress = (item) => {
-    setCheckedItems((prev) => ({
-      ...prev,
-      [item]: !prev[item],
-    }));
-  };
 
   const selectedCount = Object.values(checkedItems).filter(value => value === true).length;
 
@@ -46,7 +38,7 @@ const WildlifePlantSearch = ({ onClose }) => {
           top: 0,
           left: 0,
           backgroundColor: "#1E1E1E",
-          zIndex: 100000,
+          zIndex: 1000,
         }}
       >
         <View

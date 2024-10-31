@@ -4,7 +4,7 @@ import { useUniversalState } from "../../../Context"
 import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
 import EcoEdit from '../../assets/icons/EcoEdit.svg'
 
-const WildlifeSearch = ({ element, handler, onPress }) => {
+const WildlifeSearch = ({ element, handler, onPress, checkedItems }) => {
 	const {
 		deviceHeight,
 		deviceWidth,
@@ -28,12 +28,15 @@ const WildlifeSearch = ({ element, handler, onPress }) => {
 			<Text
 				style={{
 					fontStyle: 'italic',
-					color: '#CCCCCC',
+					color: checkedItems && Object.keys(checkedItems).length > 0 ? '#000000' : '#CCCCCC',
 					fontSize: 15,
 					fontFamily: 'Poppins-SemiBold'
 				}}
 			>
-				Add scientific names of wildlife species
+				{checkedItems && Object.keys(checkedItems).length > 0 
+					? Object.keys(checkedItems).join(', ')
+					: "Add scientific names of wildlife species"
+				}
 			</Text>
 		</TouchableOpacity>
 	)
