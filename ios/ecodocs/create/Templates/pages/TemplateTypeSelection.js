@@ -61,7 +61,7 @@ const TemplateTypeSelection = ({useTemplateHelpers, ContextProvider}) => {
         marginTop: getResponsiveHeight(186),
         alignItems: 'center',
       }}>
-        <TouchableOpacity
+        {/* <TouchableOpacity
           onPress={() => setShowDocUpload(true)}
           // onPress={() => handleSelectDocument()}
           style={{
@@ -82,7 +82,7 @@ const TemplateTypeSelection = ({useTemplateHelpers, ContextProvider}) => {
           }}>
             Parse Existing Document
           </Text>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <TouchableOpacity
           onPress={() => setShowTemplateList(true)}
           style={{
