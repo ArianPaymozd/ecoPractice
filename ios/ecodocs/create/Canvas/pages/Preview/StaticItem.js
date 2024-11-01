@@ -25,7 +25,7 @@ import Signature from "../../../../global/elements/Signature"
 import ConsumerImage from "../../../../global/elements/ConsumerImage"
 import MultiLineTextInput from "../../../../global/elements/MultiLineTextInput"
 
-const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
+const StaticItem = memo(({ element, idx, useCanvasHelpers, usePreviewHelpers }) => {
 
   const {
     getResponsiveHeight,
@@ -38,7 +38,7 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
 
   const {
     selectedElement, setSelectedElement,
-    elementInfo, setElementInfo,  
+    elementInfo, setElementInfo,
     invalid, setInvalid,
     invalidIDX, setInvalidIDX,
     seperatorInfo, setSeperatorInfo,
@@ -91,20 +91,20 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
     //   ,getResponsiveHeight(4)
     // )
     const top = ordered
-    .slice(0, index + 1)
-    .reduce((acc, el, idx) => {
-      if (idx === index) {
-        if (shownSeperators[el.elementID]) {
-          return acc + getResponsiveHeight(92)
+      .slice(0, index + 1)
+      .reduce((acc, el, idx) => {
+        if (idx === index) {
+          if (shownSeperators[el.elementID]) {
+            return acc + getResponsiveHeight(92)
+          }
+          return acc
+        } else {
+          return acc
+            + elementInfo[el.elementID].height
+            + (idx + 1 * getResponsiveHeight(4))
+            + (shownSeperators[el.elementID] ? getResponsiveHeight(92) : 0)
         }
-        return acc
-      } else {
-        return acc
-        + elementInfo[el.elementID].height
-        + (idx + 1 * getResponsiveHeight(4))
-        + (shownSeperators[el.elementID] ? getResponsiveHeight(92) : 0)
-      }
-    }, getResponsiveHeight(4))
+      }, getResponsiveHeight(4))
 
     // let top = getResponsiveHeight(4)
     // for (let i = 0; i <= index; i++) {
@@ -134,8 +134,8 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
   const moveStyles = useAnimatedStyle(() => ({
     top: withTiming(top.value),
     transform: [
-      {translateY: withSpring(isSelectedValue.value ? dragY.value : 0, {overshootClamping: true})},
-      {scaleY: 1}
+      { translateY: withSpring(isSelectedValue.value ? dragY.value : 0, { overshootClamping: true }) },
+      { scaleY: 1 }
     ]
   }))
 
@@ -155,15 +155,15 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
           width: "100%",
           marginTop: getResponsiveHeight(elementInfo[element.elementID] ? 0 : 4),
           transform: [
-            {translateY: 0},
-            {scaleY: 1}
+            { translateY: 0 },
+            { scaleY: 1 }
           ],
           top: getTop(),
-        }, 
+        },
       ]}
       onLayout={(event) => {
         if (selectedElement) return
-        const {height, y} = event.nativeEvent.layout
+        const { height, y } = event.nativeEvent.layout
         if (elementInfo[element.elementID]) return
         setElementInfo(prev => ({
           ...prev,
@@ -175,24 +175,24 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
         }))
       }}
     >
-    {element.elementType === "text" && <TextComponent element={elementInfo} />}
-    {element.elementType === "singleLineText" && <SingleLineInput element={element}  />}
-    {element.elementType === "checkBox" && <Checkbox element={element}  />}
-    {element.elementType === "drawing" && <Drawing element={element}  />}
-    {element.elementType === "slider" && <Slider element={element} />}
-    {element.elementType === "longitudeLatitude" && <LongitudeLatitude element={element} />}
-    {element.elementType === "timestamp" && <Timestamp element={element} />}
-    {element.elementType === "date" && <MMDDYYY element={element} />}
-    {element.elementType === 'temperature' && <Temperature element={element} />}
-    {element.elementType === 'windSpeed' && <WindSpeed element={element} />}
-    {element.elementType === 'windDirection' && <WindDirection element={element} />}
-    {element.elementType === 'precipitation' && <Precipitation element={element} />}
-    {element.elementType === 'address' && <Address element={element} />}
-    {element.elementType === 'map' && <Map element={element} />}
-    {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} />}
-    {element.elementType === 'plantSearch' && <PlantSearch element={element} />}
-    {element.elementType === 'signature' && <Signature element={element} />}
-    {element.elementType === 'consumerImage' && <ConsumerImage element={element} />}
+      {element.elementType === "text" && <TextComponent element={elementInfo} />}
+      {element.elementType === "singleLineText" && <SingleLineInput element={element} />}
+      {element.elementType === "checkBox" && <Checkbox element={element} />}
+      {element.elementType === "drawing" && <Drawing element={element} />}
+      {element.elementType === "slider" && <Slider element={element} />}
+      {element.elementType === "longitudeLatitude" && <LongitudeLatitude element={element} />}
+      {element.elementType === "timestamp" && <Timestamp element={element} />}
+      {element.elementType === "date" && <MMDDYYY element={element} />}
+      {element.elementType === 'temperature' && <Temperature element={element} />}
+      {element.elementType === 'windSpeed' && <WindSpeed element={element} />}
+      {element.elementType === 'windDirection' && <WindDirection element={element} />}
+      {element.elementType === 'precipitation' && <Precipitation element={element} />}
+      {element.elementType === 'address' && <Address element={element} />}
+      {element.elementType === 'map' && <Map element={element} />}
+      {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} checkedItems={checkedItems} onPress={() => {setShowWildlifeSearch(true)}} />}
+      {element.elementType === 'plantSearch' && <PlantSearch element={element} />}
+      {element.elementType === 'signature' && <Signature element={element} />}
+      {element.elementType === 'consumerImage' && <ConsumerImage element={element} />}
       {element.elementType === 'multiLineText' && <MultiLineTextInput element={element} />}
     </View>
   )

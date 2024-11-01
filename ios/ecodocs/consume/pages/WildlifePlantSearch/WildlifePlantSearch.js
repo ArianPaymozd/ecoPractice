@@ -3,10 +3,10 @@ import { useUniversalState } from "../../../../Context";
 import EcoSearch from "../../../assets/icons/EcoSearch.svg";
 import EcoRightArrow from "../../../../assets/EcoRightArrow.svg";
 import EcoBackArrow from "../../../../assets/EcoBackArrow.svg";
-import React, { useState, useMemo } from "react";
+import React, { useState, useEffect } from "react";
 import SelectedWildlifePlant from "./SelectedWildlifePlant";
-import { WildlifePlantItem, tempList } from "./WildlifePlantItem";
-import Fuse from 'fuse.js';
+import { WildlifePlantItem } from "./WildlifePlantItem";
+import { loadWildlifeData, searchWildlife } from "./WildlifeDataManager";
 
 const WildlifePlantSearch = ({ onClose, checkedItems, handleCheckboxPress }) => {
   const {
@@ -18,13 +18,21 @@ const WildlifePlantSearch = ({ onClose, checkedItems, handleCheckboxPress }) => 
 
   const [showSelected, setShowSelected] = useState(false);
   const [searchText, setSearchText] = useState('');
+  const [wildlifeList, setWildlifeList] = useState([]);
+  const [filteredList, setFilteredList] = useState([]);
 
-  const fuse = useMemo(() => new Fuse(tempList), []);
+  useEffect(() => {
+    const initializeData = async () => {
+      const data = await loadWildlifeData();
+      setWildlifeList(data);
+      setFilteredList(data);
+    };
+    initializeData();
+  }, []);
 
-  const filteredList = useMemo(() => {
-    if (!searchText) return tempList;
-    return fuse.search(searchText).map(result => result.item);
-  }, [searchText, fuse]);
+  useEffect(() => {
+    setFilteredList(searchText ? searchWildlife(searchText) : wildlifeList);
+  }, [searchText, wildlifeList]);
 
   const selectedCount = Object.values(checkedItems).filter(value => value === true).length;
 
@@ -55,7 +63,7 @@ const WildlifePlantSearch = ({ onClose, checkedItems, handleCheckboxPress }) => 
           >
             <EcoBackArrow height={getResponsiveHeight(16)} width={getResponsiveWidth(12)} />
           </TouchableOpacity>
-          <TextInput 
+          <TextInput
             style={{
               width: getResponsiveWidth(334),
               height: getResponsiveHeight(40),
@@ -94,10 +102,10 @@ const WildlifePlantSearch = ({ onClose, checkedItems, handleCheckboxPress }) => 
             marginHorizontal: getResponsiveWidth(16),
           }}
         >
-          <Text 
-            style={{ 
-              color: selectedCount > 0 ? '#97DBF8' : '#F1F1F1', 
-              fontSize: 14.5, 
+          <Text
+            style={{
+              color: selectedCount > 0 ? '#97DBF8' : '#F1F1F1',
+              fontSize: 14.5,
               fontFamily: 'Poppins-Medium',
             }}
           >
@@ -108,7 +116,7 @@ const WildlifePlantSearch = ({ onClose, checkedItems, handleCheckboxPress }) => 
         <FlatList
           data={filteredList}
           renderItem={({ item }) => (
-            <WildlifePlantItem 
+            <WildlifePlantItem
               item={item}
               getResponsiveHeight={getResponsiveHeight}
               getResponsiveWidth={getResponsiveWidth}
@@ -124,8 +132,8 @@ const WildlifePlantSearch = ({ onClose, checkedItems, handleCheckboxPress }) => 
         />
       </View>
       {showSelected && (
-        <SelectedWildlifePlant 
-          onClose={() => setShowSelected(false)} 
+        <SelectedWildlifePlant
+          onClose={() => setShowSelected(false)}
           checkedItems={checkedItems}
           handleCheckboxPress={handleCheckboxPress}
           selectedCount={selectedCount}
