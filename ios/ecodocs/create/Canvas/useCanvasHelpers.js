@@ -45,9 +45,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setShowCanvas,
     setShowTemplatePage
   } = useCreateHelpers
-  
-  
-  
+
+
+
   // STATE VALUES
   const [showComponentsSlideup, setShowComponentsSlideup] = useState(false)
   const [showPageSlideup, setShowPageSlideup] = useState(false)
@@ -59,7 +59,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [selected, setSelected] = useState(null)
   const [showTextOptions, setShowTextOptions] = useState(false)
   const [adjustingDimensions, setAdjustingDimensions] = useState(null)
-  const [areaSize, setAreaSize] = useState({width: 0, height: 0})
+  const [areaSize, setAreaSize] = useState({ width: 0, height: 0 })
   const [selectedText, setSelectedText] = useState({})
   const [newPreview, setNewPreview] = useState([])
   const [cellAdjustment, setCellAdjustment] = useState(null)
@@ -70,22 +70,22 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [focused, setFocused] = useState(false)
   const [selectingCells, setSelectingCells] = useState(false)
   const [editingCheckbox, setEditingCheckbox] = useState(false)
-  const [editingRadio, setEditingRadio] = useState(false) 
+  const [editingRadio, setEditingRadio] = useState(false)
   const [showEditTable, setShowEditTable] = useState(false)
   const [showLeaveDoc, setShowLeaveDoc] = useState(false)
-  
-  
-  
+
+
+
   // REFS
   const resizeHeight = useSharedValue(0)
   const resizeWidth = useSharedValue(0)
   const moveHistory = useRef([])
   const moveIndex = useRef(0)
   const screenshotRef = useRef(null)
-  
-  
-  
-  
+
+
+
+
   // CONSTANTS
 
   const elementSelection = [
@@ -393,10 +393,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
   
   const initialScale = docInfo.width > docInfo.height ? getResponsiveWidth(358) / docInfo.width : getResponsiveHeight(403) / docInfo.height
-  
-  
-  
-  
+
+
+
+
   // ANIMATIONs
 
   //values
@@ -405,15 +405,15 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const invalid = useSharedValue(false)
   const curCell = useSharedValue(null)
   const cellInfo = useSharedValue([])
-  const zoomDifference = useSharedValue({x: 0, y: 0})
-  const zoomStart = useSharedValue({x: 0, y: 0})
-  const panStart = useSharedValue({x: 0, y: 0})
+  const zoomDifference = useSharedValue({ x: 0, y: 0 })
+  const zoomStart = useSharedValue({ x: 0, y: 0 })
+  const panStart = useSharedValue({ x: 0, y: 0 })
   const startScale = useSharedValue(0);
-  const zooming = useSharedValue(false) 
+  const zooming = useSharedValue(false)
   const scale = useSharedValue(initialScale);
   const zoomX = useSharedValue(0);
   const zoomY = useSharedValue(-(getResponsiveHeight(436) * initialScale));
-  const dragX = useSharedValue (0);
+  const dragX = useSharedValue(0);
   const dragY = useSharedValue(0);
   const tableData = useSharedValue({})
   const cellStartHeight = useSharedValue(0)
@@ -506,7 +506,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     hitMarginH.value = null
     for (const range of used) {
       if (range.id === selected.elementID) continue
-      
+
 
       if (maxX >= range.xMin && maxX <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
 
@@ -519,7 +519,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       if (maxX >= range.xMin && maxX <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
 
       if (x >= range.xMin && x <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
-      
+
       if (x <= range.xMin && maxX >= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
 
       if (x <= range.xMin && maxX >= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
@@ -578,13 +578,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (invalid.value) {
       dragX.value = 0
       dragY.value = 0
-      resizeHeight.value = selected.height 
+      resizeHeight.value = selected.height
       resizeWidth.value = selected.width
       invalid.value = false
       runOnJS(setMoving)(false)
       return
     }
-    const newElement = {...selected}
+    const newElement = { ...selected }
     let x = selected.x + dragX.value
     let y = selected.y + dragY.value
     newElement.x = x
@@ -593,7 +593,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     newDocInfo.push(newElement)
     let newUsed = []
     for (const doc of newDocInfo) {
-      const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
+      const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
       newUsed = [...newUsed, range]
     }
     hitMarginV.value = null
@@ -608,7 +608,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     'worklet';
     const heightDifference = resizeHeight.value - selected.height
     const widthDifference = resizeWidth.value - selected.width
-    const newTable = {...selected}
+    const newTable = { ...selected }
     for (let i = 0; i < newTable.rows; i++) {
       const newHeight = newTable[`row_${i}_height`] + (heightDifference / newTable.rows)
       if (newHeight < 0) continue
@@ -641,12 +641,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
       for (let i = cell.columnStart; i <= cell.columnEnd; i++) {
         width += newElement[`column_${i}_width`]
       }
-      return {...cell, top, left, height, width}
+      return { ...cell, top, left, height, width }
     })
     runOnJS(setTableElements)(newTableCells)
     cellInfo.value = newTableCells
   }
-  
+
   const updateTop = (translationY) => {
     'worklet';
     if (!adjustingDimensions.includes("T")) return
@@ -702,13 +702,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (invalid.value) {
       dragX.value = 0
       dragY.value = 0
-      resizeHeight.value = selected.height 
+      resizeHeight.value = selected.height
       resizeWidth.value = selected.width
       if (selected.elementType === "table") tableData.value = selected
       invalid.value = false
       return
     }
-    const newElement = selected.elementType === "table" ? tableData.value : {...selected}
+    const newElement = selected.elementType === "table" ? tableData.value : { ...selected }
     let x = selected.x + dragX.value
     let y = selected.y + dragY.value
     const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
@@ -724,7 +724,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     endResizeTable(newElement)
     let newUsed = []
     for (const doc of newDocInfo) {
-      const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
+      const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
       newUsed = [...newUsed, range]
     }
     hitMarginV.value = null
@@ -740,7 +740,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const startPan = () => {
     'worklet';
     if (moving || adjustingDimensions || cellAdjustment || zooming.value) return
-    panStart.value = {x: zoomX.value, y: zoomY.value}
+    panStart.value = { x: zoomX.value, y: zoomY.value }
   }
 
   const updatePan = (translationX, translationY) => {
@@ -757,7 +757,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     'worklet';
     if (cellAdjustment !== "row") return
     let newHeight = selected.height + translationY
-    const newTable = {...selected}
+    const newTable = { ...selected }
     if (newTable[`row_${cellSelect.value.bottomRow}_height`] + translationY < 10) return
     resizeHeight.value = newHeight
     newTable[`row_${cellSelect.value.bottomRow}_height`] += translationY
@@ -785,9 +785,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const updateColumnSize = (translationX) => {
     'worklet';
     if (cellAdjustment !== "column") return
-    const newTable = {...selected}
+    const newTable = { ...selected }
     if (
-      newTable[`column_${cellSelect.value.rightColumn}_width`] + translationX < 10 
+      newTable[`column_${cellSelect.value.rightColumn}_width`] + translationX < 10
       || newTable[`column_${cellSelect.value.rightColumn + 1}_width`] - translationX < 10
     ) return
     newTable[`column_${cellSelect.value.rightColumn}_width`] += translationX
@@ -825,7 +825,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (invalid.value) {
       dragX.value = 0
       dragY.value = 0
-      resizeHeight.value = selected.height 
+      resizeHeight.value = selected.height
       resizeWidth.value = selected.width
       invalid.value = false
       tableData.value = selected
@@ -843,7 +843,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     newDocInfo.push(newElement)
     let newUsed = []
     for (const doc of newDocInfo) {
-      const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
+      const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
       newUsed = [...newUsed, range]
     }
     runOnJS(placeElement)(newDocInfo)
@@ -858,31 +858,31 @@ const useCanvasHelpers = (useCreateHelpers) => {
     'worklet';
     const expandUp = info.filter((c) => {
       return c.rowEnd >= tR && c.rowStart < tR
-      && (
-        (c.columnEnd >= lC && c.columnEnd <= rC)
-        || (c.columnStart <= rC && c.columnStart >= lC)
-      )
+        && (
+          (c.columnEnd >= lC && c.columnEnd <= rC)
+          || (c.columnStart <= rC && c.columnStart >= lC)
+        )
     })
     const expandDown = cellInfo.value.filter((c) => {
       return c.rowStart <= bR && c.rowEnd > bR
-      && (
-        (c.columnEnd >= lC && c.columnEnd <= rC)
-        || (c.columnStart <= rC && c.columnStart >= lC)
-      )
+        && (
+          (c.columnEnd >= lC && c.columnEnd <= rC)
+          || (c.columnStart <= rC && c.columnStart >= lC)
+        )
     })
     const expandLeft = cellInfo.value.filter((c) => {
       return c.columnEnd >= lC && c.columnStart < lC
-      && (
-        (c.rowEnd >= tR && c.rowEnd <= bR)
-        || (c.rowStart <= bR && c.rowStart >= tR)
-      )
+        && (
+          (c.rowEnd >= tR && c.rowEnd <= bR)
+          || (c.rowStart <= bR && c.rowStart >= tR)
+        )
     })
     const expandRight = cellInfo.value.filter((c) => {
       return c.columnStart <= rC && c.columnEnd > rC
-      && (
-        (c.rowEnd >= tR && c.rowEnd <= bR)
-        || (c.rowStart <= bR && c.rowStart >= tR)
-      )
+        && (
+          (c.rowEnd >= tR && c.rowEnd <= bR)
+          || (c.rowStart <= bR && c.rowStart >= tR)
+        )
     })
     for (const e of expandUp) {
       tR = e.rowStart
@@ -908,7 +908,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       if (e.rowEnd > bR) bR = e.rowEnd
       return expandCell(info, tR, bR, lC, rC)
     }
-    return {tR, bR, lC, rC}
+    return { tR, bR, lC, rC }
   }
 
 
@@ -942,11 +942,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
     const cell = cellInfo.value.find(cell => {
       return cell.rowStart <= row
-      && cell.rowEnd >= row
-      && cell.columnStart <= column
-      && cell.columnEnd >= column
+        && cell.rowEnd >= row
+        && cell.columnStart <= column
+        && cell.columnEnd >= column
     })
-    const growUp = cell.rowEnd < topRow 
+    const growUp = cell.rowEnd < topRow
     const growDown = cell.rowStart > bottomRow
     const growLeft = cell.columnEnd < leftColumn
     const growRight = cell.columnStart > rightColumn
@@ -958,19 +958,19 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
     if (growDown) {
       bottomRow = cell.rowEnd
-    }if (growRight) {
+    } if (growRight) {
       rightColumn = cell.columnEnd
     }
     if (growUp || growDown || growLeft || growRight) {
-      const {tR, bR, lC, rC} = expandCell([...tableElements], topRow, bottomRow, leftColumn, rightColumn)
-      cellSelect.value = {topRow: tR, bottomRow: bR, leftColumn: lC, rightColumn: rC}
+      const { tR, bR, lC, rC } = expandCell([...tableElements], topRow, bottomRow, leftColumn, rightColumn)
+      cellSelect.value = { topRow: tR, bottomRow: bR, leftColumn: lC, rightColumn: rC }
       const topLeft = cellInfo.value.find(cell => {
         return cell.rowStart === tR
-        && cell.columnStart === lC
+          && cell.columnStart === lC
       })
       const bottomRight = cellInfo.value.find(cell => {
         return cell.rowEnd === bR
-        && cell.columnEnd === rC
+          && cell.columnEnd === rC
       })
       cellSelectTop.value = topLeft?.top
       cellSelectLeft.value = topLeft?.left
@@ -986,7 +986,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       cellSelectWidth.value = width
       return
     }
-    
+
     const cS = curCell.value
     if (row > topRow && row <= bottomRow && cS.rowStart >= row) {
       let shrinkDown = true
@@ -1142,77 +1142,53 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const zoom = Gesture.Pinch()
-  .onStart((event) => {
-    zooming.value = true
-    const middleX = areaSize.width / 2
-    const middleY = areaSize.height / 2
-    startScale.value = scale.value;
-    zoomDifference.value = {x: middleX - event.focalX, y: middleY - event.focalY}
-    zoomStart.value = {x: zoomX.value, y: zoomY.value}
-  })
-  .onUpdate((event) => {
-    const {velocity} = event
-    scale.value = startScale.value * event.scale
-    if (velocity > 0) {
-      if (Math.abs(zoomX.value - zoomStart.value.x) < Math.abs(zoomDifference.value.x)) {  
-        if (zoomDifference.value.x > 0) {
-          zoomX.value = zoomX.value + (5 / scale.value)
-        } else {
-          zoomX.value = zoomX.value - (5 / scale.value)
-        }
-      }
-      if (Math.abs(zoomY.value - zoomStart.value.y) < Math.abs(zoomDifference.value.y)) {
-        if (zoomDifference.value.y > 0) {
-          zoomY.value = zoomY.value + (5 / scale.value)
-        } else {
-          zoomY.value = zoomY.value - (5 / scale.value)
-        }
-      }
-    } else {
-      if (zoomX.value > 0) {
-        zoomX.value = zoomX.value - (5 / scale.value)
-      }
-      if (zoomY.value > 0) {
-        zoomY.value = zoomY.value - (5 / scale.value)
-      }
-      if (zoomX.value < 0) {
-        zoomX.value = zoomX.value + (5 / scale.value)
-      }
-      if (zoomY.value < 0) {
-        zoomY.value = zoomY.value + (5 / scale.value)
-      }
-    }
-  })
-  .onEnd(() => {
-    panStart.value = {x: zoomX.value, y: zoomY.value}
-    zooming.value = false
-  })
+    .onStart((event) => {
+      zooming.value = true
+      const middleX = areaSize.width / 2
+      const middleY = areaSize.height / 2
+      startScale.value = scale.value;
+      zoomDifference.value = { x: middleX - event.focalX, y: middleY - event.focalY }
+      zoomStart.value = { x: zoomX.value, y: zoomY.value }
+    })
+    .onUpdate((event) => {
+      scale.value = startScale.value * event.scale
+
+      const focusX = event.focalX - (areaSize.width / 2)
+      const focusY = event.focalY - (areaSize.height / 2)
+
+      zoomX.value = zoomStart.value.x + (focusX / scale.value)
+      zoomY.value = zoomStart.value.y + (focusY / scale.value)
+    })
+    .onEnd(() => {
+      panStart.value = { x: zoomX.value, y: zoomY.value }
+      zooming.value = false
+    })
 
   const cellSelectGesture = Gesture.Pan()
-  .minDistance(1)
-  .onStart(() => {})
-  .onUpdate((event) => {
-    const {x, y} = event
-    adjustCellSelection(x, y, cellSelectLeft.value + selected.x, cellSelectTop.value + selected.y)
-  })
-  .onEnd(() => {
-    if (selectingCells) {
-      cellStartHeight.value = cellSelectHeight.value
-      cellStartWidth.value = cellSelectWidth.value
-      runOnJS(setSelectingCells)(false)
-    }
-  })
+    .minDistance(1)
+    .onStart(() => { })
+    .onUpdate((event) => {
+      const { x, y } = event
+      adjustCellSelection(x, y, cellSelectLeft.value + selected.x, cellSelectTop.value + selected.y)
+    })
+    .onEnd(() => {
+      if (selectingCells) {
+        cellStartHeight.value = cellSelectHeight.value
+        cellStartWidth.value = cellSelectWidth.value
+        runOnJS(setSelectingCells)(false)
+      }
+    })
 
-  
-    
+
+
   const drag = Gesture.Pan()
     .minDistance(1)
     .onStart(() => {
       startPan()
     })
     .onUpdate((event) => {
-      const {translationX, translationY} = event
-      if (zooming.value) return 
+      const { translationX, translationY } = event
+      if (zooming.value) return
       updatePan(translationX, translationY)
       updateMove(translationX, translationY)
       updateSize(translationX, translationY)
@@ -1225,18 +1201,18 @@ const useCanvasHelpers = (useCreateHelpers) => {
       endCellResize()
     })
 
-    const gestures = Gesture.Simultaneous(drag, zoom)
-  
-  
-  
-  
-  
+  const gestures = Gesture.Simultaneous(drag, zoom)
+
+
+
+
+
   // useEffects
   useEffect(() => {
     let newUsed = []
     for (const element of elements) {
       if (selected && element.elementID === selected.elementID) continue
-      const range = {id: element.elementID, xMin: element.x, xMax: element.x + element.width, yMin: element.y, yMax: element.y + element.height}
+      const range = { id: element.elementID, xMin: element.x, xMax: element.x + element.width, yMin: element.y, yMax: element.y + element.height }
       newUsed = [...newUsed, range]
     }
     setUsed(newUsed)
@@ -1248,12 +1224,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setPreviewElements(null)
     }
   }, [JSON.stringify(showPreviewMode)])
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
   // FUNCTIONS
   const orderElements = () => {
     const newElements = [...elements].sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).filter(doc => doc.elementType !== "singleLineText" || doc.elementType !== "text")
@@ -1270,18 +1246,135 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
 
-  
-  
-  
+
+
+
   // HANDLERS
 
-    const handleCheckBox = (key, value, elementID) => {
-      const newElements = [...elements].map(element => {
-        if (element.elementID === elementID) {
-          return {
-            ...element,
-            [key]: value
-          };
+  const handleCheckBox = (key, value, elementID) => {
+    const newElements = [...elements].map(element => {
+      if (element.elementID === elementID) {
+        return {
+          ...element,
+          [key]: value
+        };
+      }
+      return element
+    })
+    console.log("TEST", newElements)
+    setElements(newElements)
+    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
+  }
+
+  const handleAddCheckboxOption = (elementID) => {
+    const newCount = Object.keys(selected).filter(key => key.startsWith('check_') && key.endsWith('_label')).length;
+
+    const newElements = [...elements].map(element => {
+      if (element.elementID === selected.elementID) {
+        return {
+          ...element,
+          [`check_${newCount}_label`]: ``,
+          [`check_${newCount}_value`]: false,
+        };
+      }
+      return element
+    })
+
+    setElements(newElements);
+    setSelected(newElements.find(doc => doc.elementID === selected.elementID))
+  };
+
+  const handleRemoveCheckboxOption = (idx, elementID) => {
+
+    const newElement = {
+      ...selected
+    }
+    delete newElement[`check_${idx}_label`]
+    delete newElement[`check_${idx}_value`]
+
+    Object.keys(newElement).filter(key => key.startsWith('check') && key.endsWith('label')).forEach((key, index) => {
+      const keyVal = key.split('_')[1]
+      const tempLabel = newElement[key]
+      const tempValue = newElement[`check_${keyVal}_value`]
+      delete newElement[key]
+      delete newElement[`check_${keyVal}_value`]
+      newElement[`check_${index}_label`] = tempLabel
+      newElement[`check_${index}_value`] = tempValue
+    })
+    const newElements = [...elements].map(element => {
+      if (element.elementID === selected.elementID) {
+        return newElement
+      }
+      return element
+    })
+    setElements(newElements)
+    setSelected(newElements.find(doc => doc.elementID === selected.elementID))
+  };
+
+  const handleAddRadioOption = (elementID) => {
+    const newCount = Object.keys(selected).filter(key => key.startsWith('radio_') && key.endsWith('_label')).length;
+
+    const newElements = [...elements].map(element => {
+      if (element.elementID === selected.elementID) {
+        return {
+          ...element,
+          [`radio_${newCount}_label`]: ``,
+          [`radio_${newCount}_value`]: false,
+        };
+      }
+      return element
+    })
+
+    setElements(newElements);
+    setSelected(newElements.find(doc => doc.elementID === selected.elementID))
+  };
+
+  const handleRemoveRadioOption = (idx, elementID) => {
+
+    const newElement = {
+      ...selected
+    }
+    delete newElement[`radio_${idx}_label`]
+    delete newElement[`radio_${idx}_value`]
+
+    Object.keys(newElement).filter(key => key.startsWith('radio') && key.endsWith('label')).forEach((key, index) => {
+      const keyVal = key.split('_')[1]
+      const tempLabel = newElement[key]
+      const tempValue = newElement[`radio_${keyVal}_value`]
+      delete newElement[key]
+      delete newElement[`radio_${keyVal}_value`]
+      newElement[`radio_${index}_label`] = tempLabel
+      newElement[`radio_${index}_value`] = tempValue
+    })
+    const newElements = [...elements].map(element => {
+      if (element.elementID === selected.elementID) {
+        return newElement
+      }
+      return element
+    })
+    setElements(newElements)
+    setSelected(newElements.find(doc => doc.elementID === selected.elementID))
+  };
+
+  const handleSelectImage = async (elementID) => {
+    await ImagePicker.requestMediaLibraryPermissionsAsync()
+    const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
+    if (!allowed.granted) return
+    let result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      quality: 1,
+      exif: true,
+      allowsMultipleSelection: false,
+    });
+    const larger = result.assets[0].width > result.assets[0].height ? result.assets[0].width : result.assets[0].height
+    const scale = 300 / larger
+    const newElements = [...elements].map(doc => {
+      if (doc.elementID === elementID) {
+        doc = {
+          ...doc,
+          image: result.assets[0],
+          width: result.assets[0].width * scale,
+          height: result.assets[0].height * scale,
         }
         return element
       })
@@ -1313,8 +1406,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
       const newElement = {
         ...elements.find(doc => doc.elementID === elementID)
       }
-      delete newElement[`check_${idx}_label`]
-      delete newElement[`check_${idx}_value`]
+      return doc
+    })
+    resizeHeight.value = result.assets[0].height * scale
+    resizeWidth.value = result.assets[0].width * scale
+    setElements(newElements)
+    setSelected(newElements.find(doc => doc.elementID === elementID))
+  }
 
       Object.keys(newElement).filter(key => key.startsWith('check') && key.endsWith('label')).forEach((key, index) => {
         const keyVal = key.split('_')[1]
@@ -1614,7 +1712,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
         }
       }
       setTableElements(cells)
-      cellInfo.value = cells
     }
 
     const handleEditTable = (rows, columns) => {
@@ -1820,5 +1917,361 @@ const useCanvasHelpers = (useCreateHelpers) => {
       styles,
     }
   }
-  
-  export default useCanvasHelpers;
+
+
+  const handleDeleteElement = () => {
+    console.log(elements)
+    const newElements = elements.filter(doc => doc.elementID !== selected.elementID)
+    const newUsed = used.filter(range => range.id !== selected.elementID)
+    setUsed(newUsed)
+    setElements(newElements)
+    setSelected(null)
+    setShowDeleteComponent(false)
+  }
+
+  const handleShowDeleteElement = async () => {
+    const status = shownPages['show_canvas_delete'] === true
+    await updateShowCanvasDelete(!status)
+    const newShown = await getShowPages()
+    console.log(newShown, status)
+    setShownPages(newShown)
+  }
+
+  const handleSave = async () => {
+    setSelected(null)
+    setTimeout(async () => {
+      const newElements = orderElements()
+      const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
+      await createVersion(docInfo.formID, newElements, uri)
+      const newImages = newElements.filter(doc => doc.image !== null && typeof doc.image === "object").map(doc => {
+        return {
+          image: doc.image.uri,
+          element: doc
+        }
+      })
+      for (const image of newImages) {
+        await updateELementImage(image.element, image.image)
+      }
+      const docs = await getTemplates()
+      const doc = docs.find(doc => doc.formID === docInfo.formID)
+      const versions = await getVersions(docInfo.formID)
+      setVersions(versions)
+      setDocInfo(doc)
+      setForms(docs)
+    }, [500])
+    setPopupMsgState({ message: `Template saved!`, success: true });
+    setClearPopupState(true);
+  }
+
+  const handleUndo = () => {
+    if (moveIndex.current === 0) return
+    const pevState = moveHistory.current[moveIndex.current - 1]
+    if (moveIndex.current >= moveHistory.current.length) {
+      const element = elements.find(doc => doc.elementID === pevState.elementID)
+      moveHistory.current = [...moveHistory.current, element]
+    }
+    const newElements = elements.filter(doc => doc.elementID !== pevState.elementID)
+    if (moveHistory.current[moveIndex.current - 1].move !== "add") {
+      newElements.push(pevState)
+    }
+    moveIndex.current = moveIndex.current - 1
+    let newUsed = []
+    for (const doc of newElements) {
+      const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
+      newUsed = [...newUsed, range]
+    }
+    setUsed(newUsed)
+    setElements(newElements)
+  }
+
+  const handleRedo = () => {
+    if (moveIndex.current + 1 >= moveHistory.current.length) return
+    const nextState = moveHistory.current[moveIndex.current + 1]
+    const newElements = elements.filter(doc => doc.elementID !== nextState.elementID)
+    newElements.push(nextState)
+    moveIndex.current = moveIndex.current + 1
+    let newUsed = []
+    for (const doc of newElements) {
+      const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
+      newUsed = [...newUsed, range]
+    }
+    setUsed(newUsed)
+    setElements(newElements)
+
+  }
+
+
+
+  const handleEditElement = (elementID, key, value) => {
+    const newElements = [...elements]
+    setElements(newElements.map(doc => {
+      if (doc.elementID == elementID) {
+        doc[key] = value
+      }
+      return doc
+    }))
+  }
+
+  const handleSelectElement = (element) => {
+    setSelected({ elementType: element.elementType })
+    if (element.elementType === "table") {
+      tableData.value = element
+    }
+    resizeHeight.value = element.height
+    resizeWidth.value = element.width
+    cellInfo.value = tableElements
+    setTimeout(() => { setSelected(element) }, [100])
+  }
+
+  const handleSelectCell = (cell) => {
+    curCell.value = cell
+    console.log(cell)
+
+    cellStartHeight.value = cell.height
+    cellStartWidth.value = cell.width
+    cellSelectHeight.value = cell.height
+    cellSelectWidth.value = cell.width
+    cellSelectTop.value = cell.top
+    cellSelectLeft.value = cell.left
+    cellSelect.value = {
+      topRow: cell.rowStart,
+      bottomRow: cell.rowEnd,
+      leftColumn: cell.columnStart,
+      rightColumn: cell.columnEnd
+    }
+    setSelectedCell(cell)
+  }
+
+  const handleUnselectElement = () => {
+    setSelected(null)
+    setAdjustingDimensions(null)
+    setMoving(false)
+    setCellAdjustment(null)
+    invalid.value = false
+    resizeHeight.value = 0
+    resizeWidth.value = 0
+  }
+
+  const handleMergeCells = () => {
+    const cells = []
+    for (const cell of tableElements) {
+      if (cell.rowStart > cellSelect.value.bottomRow || cell.rowEnd < cellSelect.value.topRow || cell.columnStart > cellSelect.value.rightColumn || cell.columnEnd < cellSelect.value.leftColumn) {
+        cells.push(cell)
+      } else {
+        if (cell.rowStart === cellSelect.value.topRow && cell.columnStart === cellSelect.value.leftColumn) {
+          cells.push({
+            ...cell,
+            rowStart: cellSelect.value.topRow,
+            rowEnd: cellSelect.value.bottomRow,
+            columnStart: cellSelect.value.leftColumn,
+            columnEnd: cellSelect.value.rightColumn,
+            top: cellSelectTop.value,
+            left: cellSelectLeft.value,
+            height: cellSelectHeight.value,
+            width: cellSelectWidth.value
+          })
+        } else {
+          console.log(cell.rowStart, cell.columnStart, "ASDASD")
+        }
+      }
+    }
+    setTableElements(cells)
+    cellInfo.value = cells
+  }
+
+  const handleEditTable = (rows, columns) => {
+    if (selected.rows === rows && selected.columns === columns) return
+    const newTable = { ...selected }
+    const newCells = [...tableElements]
+    let height = selected.height
+    let width = selected.width
+    if (rows > selected.rows) {
+      for (let i = selected.rows; i < rows; i++) {
+        newTable[`row_${i}_height`] = 40
+        height += 40
+        for (let j = 0; j < columns; j++) {
+          newCells.push({
+            rowStart: i,
+            rowEnd: i,
+            columnStart: j,
+            columnEnd: j,
+          })
+        }
+      }
+    } else {
+      for (let i = rows; i < selected.rows; i++) {
+        delete newTable[`row_${i}_height`]
+      }
+    }
+    if (columns > selected.columns) {
+      for (let i = selected.columns; i < columns; i++) {
+        width += 40
+        newTable[`column_${i}_width`] = 40
+        for (let j = 0; j < rows; j++) {
+          newCells.push({
+            rowStart: j,
+            rowEnd: j,
+            columnStart: i,
+            columnEnd: i,
+          })
+        }
+      }
+    } else {
+      for (let i = columns; i < selected.columns; i++) {
+        delete newTable[`column_${i}_width`]
+      }
+    }
+    newTable.rows = rows
+    newTable.columns = columns
+    newTable.height = height
+    newTable.width = width
+    resizeHeight.value = height
+    resizeWidth.value = width
+    setElements(elements.map(doc => {
+      if (doc.elementID === selected.elementID) {
+        return newTable
+      }
+      return doc
+    }))
+    setSelected(newTable)
+    tableData.value = newTable
+    setTableElements(newCells)
+    cellInfo.value = newCells
+  }
+
+  const handleLeaveCanvas = () => {
+    setDocInfo({})
+    setElements([])
+    setVersions([])
+    setShowLeaveDoc(false)
+    setShowDocs(true)
+    setShowTemplatePage(true)
+    setShowCanvas(false)
+  }
+
+
+  const styles = StyleSheet.create({
+    semiBold: {
+      fontFamily: 'Poppins-SemiBold',
+      color: '#f1f1f1'
+    },
+
+    grayText: {
+      color: '#cccccc',
+      fontFamily: 'Poppins-Medium'
+    },
+
+    regular: {
+      fontFamily: 'Poppins-Regular',
+      color: '#f1f1f1',
+    },
+
+    italic: {
+      fontFamily: 'Poppins-Italic',
+      color: '#f1f1f1',
+    },
+
+
+  })
+
+
+
+
+  return {
+    showComponentsSlideup, setShowComponentsSlideup,
+    showPageSlideup, setShowPageSlideup,
+    docDateOrder, setDocDateOrder,
+    pageTab, setPageTab,
+    invalid,
+    moving, setMoving,
+    selected, setSelected,
+    showTextOptions, setShowTextOptions,
+    adjustingDimensions, setAdjustingDimensions,
+    areaSize, setAreaSize,
+    selectedText, setSelectedText,
+    newPreview, setNewPreview,
+    cellAdjustment, setCellAdjustment,
+    selectedCell, setSelectedCell,
+    editingTable, setEditingTable,
+    tableElements, setTableElements,
+    showDeleteComponent, setShowDeleteComponent,
+    selectingCells, setSelectingCells,
+    focused, setFocused,
+    editingCheckbox, setEditingCheckbox,
+    setMoving,
+    editingRadio, setEditingRadio,
+    showEditTable, setShowEditTable,
+    showLeaveDoc, setShowLeaveDoc,
+
+
+
+    screenshotRef,
+
+
+
+    elementTypes,
+
+
+
+
+
+    dragX,
+    dragY,
+    cellInfo,
+    curCell,
+    tableData,
+    resizeHeight,
+    screenshotRef,
+
+
+
+
+    elementSelection,
+    dragStyles,
+    zoomStyles,
+    cellStyles,
+    cellWidthAdjuster,
+    cellHeightAdjuster,
+    verticalMarginStyles,
+    horizontalMarginStyles,
+
+
+
+    drag,
+    zoom,
+    gestures,
+    cellSelectGesture,
+
+
+
+
+    handleAddElement,
+    // handleDropElement,
+    handleSave,
+    handleUndo,
+    handleRedo,
+    handleEditElement,
+    handleSelectElement,
+    handleOpenPreview,
+    handleSelectCell,
+    handleMergeCells,
+    handleLeaveCanvas,
+    handleCheckBox,
+    handleDeleteElement,
+    handleShowDeleteElement,
+    handleSelectImage,
+    handleUnselectElement,
+    handleAddCheckboxOption,
+    handleRemoveCheckboxOption,
+    handleRemoveRadioOption,
+    handleAddRadioOption,
+    handleEditTable,
+
+
+
+
+    styles,
+  }
+}
+
+export default useCanvasHelpers;
