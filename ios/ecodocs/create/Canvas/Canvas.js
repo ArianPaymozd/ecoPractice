@@ -253,6 +253,7 @@ const Canvas = ({useCreateHelpers}) => {
               width: "100%",
               marginTop: getResponsiveHeight(12),
               overflow: "hidden",
+              alignItems: "center", // Add this to center horizontally
             }} 
             onLayout={(event) => {
                 const {width, height} = event.nativeEvent.layout;
