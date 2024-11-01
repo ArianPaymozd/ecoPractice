@@ -560,32 +560,32 @@ const Components = ({useCanvasHelpers}) => {
         </View>
       )
     }
-    if (element.elementType === "plantSearch") {
-      return (
-        <View
-          style={{
-            width: getResponsiveWidth(139),
-            height: getResponsiveHeight(76),
-            backgroundColor: '#363636',
-            borderRadius: 4,
-            padding: getResponsiveHeight(10),
-            borderColor: '#c8c8c8',
-            borderWidth: 1
-          }}
-        >
-          <Text
-            style={{
-              fontSize: getResponsiveHeight(11.5),
-              fontFamily: 'Arial',
-              color: '#f1f1f1',
-              fontStyle: 'italic',
-            }}
-          >
-          Plant search
-          </Text>
-        </View>
-      )
-    }
+    // if (element.elementType === "plantSearch") {
+    //   return (
+    //     <View
+    //       style={{
+    //         width: getResponsiveWidth(139),
+    //         height: getResponsiveHeight(76),
+    //         backgroundColor: '#363636',
+    //         borderRadius: 4,
+    //         padding: getResponsiveHeight(10),
+    //         borderColor: '#c8c8c8',
+    //         borderWidth: 1
+    //       }}
+    //     >
+    //       <Text
+    //         style={{
+    //           fontSize: getResponsiveHeight(11.5),
+    //           fontFamily: 'Arial',
+    //           color: '#f1f1f1',
+    //           fontStyle: 'italic',
+    //         }}
+    //       >
+    //       Plant search
+    //       </Text>
+    //     </View>
+    //   )
+    // }
     if (element.elementType === "windDirection") {
       return (
         <View
@@ -734,7 +734,7 @@ const Components = ({useCanvasHelpers}) => {
           </View>
         </View>
 
-        <View style={{
+        {/* <View style={{
           marginTop: getResponsiveHeight(28),
           flexDirection: 'row',
           alignItems: 'center',
@@ -777,7 +777,7 @@ const Components = ({useCanvasHelpers}) => {
               Page
             </Text>
           </TouchableOpacity>
-        </View>
+        </View> */}
 
         <ScrollView style={{
           height: getResponsiveHeight(620),
