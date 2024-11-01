@@ -185,7 +185,7 @@ const Modal = ({useCreateHelpers}) => {
           </TouchableOpacity>
           
           <>
-          <TouchableOpacity 
+          {/* <TouchableOpacity 
             onPress={() => setShowOverwrite(true)}
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
             <EcoUpload 
@@ -200,7 +200,7 @@ const Modal = ({useCreateHelpers}) => {
               }}>
                 Upload Document
             </Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
 
           </>
           <TouchableOpacity 

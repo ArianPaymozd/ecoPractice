@@ -6,6 +6,7 @@ import { useUniversalState } from "../../../../../Context"
 import EcoDragBurger from "../../../../assets/icons/EcoDragBurger.svg"
 import { memo, useEffect } from "react"
 import Seperator from "./Seperator"
+import Radio from "../../../../global/elements/Radio"
 import Checkbox from "../../../../global/elements/Checkbox"
 import Drawing from "../../../../global/elements/Drawing"
 import Date from "../../../../global/elements/Date"
@@ -20,10 +21,11 @@ import { useGlobalState } from "../../../../Context"
 import Slider from "../../../../global/elements/Slider/Slider"
 import Address from "../../../../global/elements/Address"
 import Map from "../../../../global/elements/Map"
-import PlantSearch from "../../../../global/elements/PlantSearch"
+// import PlantSearch from "../../../../global/elements/PlantSearch"
 import Signature from "../../../../global/elements/Signature"
 import ConsumerImage from "../../../../global/elements/ConsumerImage"
 import MultiLineTextInput from "../../../../global/elements/MultiLineTextInput"
+import ImageComponent from "../../../../global/elements/Image"
 
 const StaticItem = memo(({ element, idx, useCanvasHelpers, usePreviewHelpers }) => {
 
@@ -190,10 +192,11 @@ const StaticItem = memo(({ element, idx, useCanvasHelpers, usePreviewHelpers }) 
       {element.elementType === 'address' && <Address element={element} />}
       {element.elementType === 'map' && <Map element={element} />}
       {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} checkedItems={checkedItems} onPress={() => {setShowWildlifeSearch(true)}} />}
-      {element.elementType === 'plantSearch' && <PlantSearch element={element} />}
+      {/* {element.elementType === 'plantSearch' && <PlantSearch element={element} />} */}
       {element.elementType === 'signature' && <Signature element={element} />}
       {element.elementType === 'consumerImage' && <ConsumerImage element={element} />}
       {element.elementType === 'multiLineText' && <MultiLineTextInput element={element} />}
+
     </View>
   )
 })
