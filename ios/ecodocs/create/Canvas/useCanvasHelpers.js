@@ -249,16 +249,16 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Wildlife Search"
     },
-    plantSearch: {
-      elementType: "plantSearch",
-      formID: docInfo.formID,
-      x: 0,
-      y: 0,
-      height: 109,
-      width: 294,
-      rotation: 0,
-      elementName: "Plant Search"
-    },
+    // plantSearch: {
+    //   elementType: "plantSearch",
+    //   formID: docInfo.formID,
+    //   x: 0,
+    //   y: 0,
+    //   height: 109,
+    //   width: 294,
+    //   rotation: 0,
+    //   elementName: "Plant Search"
+    // },
     longitudeLatitude:{
       elementType: "longitudeLatitude",
       formID: docInfo.formID,
