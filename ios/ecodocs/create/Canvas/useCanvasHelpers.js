@@ -391,7 +391,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const startScale = useSharedValue(0);
   const zooming = useSharedValue(false) 
   const scale = useSharedValue(initialScale);
-  const zoomX = useSharedValue(-(deviceWidth - (initialScale * docInfo.width)) - getResponsiveWidth(16));
+  const zoomX = useSharedValue(0);
   const zoomY = useSharedValue(-(getResponsiveHeight(436) * initialScale));
   const dragX = useSharedValue (0);
   const dragY = useSharedValue(0);
