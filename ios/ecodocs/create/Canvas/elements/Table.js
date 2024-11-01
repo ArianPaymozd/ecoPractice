@@ -1,4 +1,4 @@
-import { Dimensions, Text, TouchableOpacity, View } from "react-native"
+import { Dimensions, Pressable, Text, TouchableOpacity, View } from "react-native"
 import { GestureDetector, TextInput } from "react-native-gesture-handler"
 import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated"
 import { useUniversalState } from "../../../../Context"
@@ -14,7 +14,8 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     getResponsiveWidth,
   } = useUniversalState()
   const {
-    shownPages
+    shownPages,
+    elements
   } = useGlobalState()
 
   const { 
@@ -27,6 +28,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     adjustingDimensions, setAdjustingDimensions,
     tableElements, setTableElements,
     selectingCells, setSelectingCells,
+    setMoving,
 
 
 
@@ -60,37 +62,12 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
   const returnCells = () => {
     const usedInfo = tableElements
     const cells = usedInfo.map((cell, idx) => {
+      const cellElement = elements.find(el => el.cellID === cell.id)
       return (
-        <Cell element={element} cell={cell} useCanvasHelpers={useCanvasHelpers} idx={idx} />
+        <Cell element={element} cell={cell} useCanvasHelpers={useCanvasHelpers} idx={idx} cellElement={cellElement || {}} />
       )
     })
     return cells
-    // for (let i = 0; i < element.rows; i++) {
-    //   for (let j = 0; j < element.columns; j++) {
-    //     cells.push(<TouchableOpacity
-    //       disabled={!editingTable}
-    //       key={i + j}
-    //       style={{
-    //         height: element[`row_${i}_height`],
-    //         width: element[`column_${j}_width`],
-    //         borderColor: "black",
-    //         borderWidth: .5,
-    //       }}
-    //       onPress={() => handleSelectCell(i, j)}
-    //     />)
-    //   }
-    //   rows.push(cells)
-    //   cells = []
-    // }
-    // return rows.map((row, index) => {
-    //   return <View
-    //     style={{
-    //       flexDirection: "row",
-    //     }}
-    //   >
-    //     {row}
-    //   </View>
-    // })
   }
 
   const getTotalDimensions = () => {
@@ -112,7 +89,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
 
 
   const returnAdjuster = () => {
-    if (!selectedCell) return null
+    if (!selectedCell || !selected) return null
     let top = 0
     let left = 0
     for (let i = 0; i < selectedCell.row; i++) {
@@ -218,11 +195,12 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
   }))
 
   const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
+  const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
 
   return (
     <>
       {
-        selected && selected.elementID === element.elementID && !editingTable ?  <Animated.View
+        selected && selected.elementID === element.elementID && !editingTable ?  <AnimatedPressable
             key={index}
             style={[{
               height: element.height,
@@ -231,6 +209,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
               top: element.y,
               left: element.x,
             }, dragStyles]}
+            onPressIn={(() => setMoving(true))}
           >
             <DimentionAdjusters useCanvasHelpers={useCanvasHelpers} />
             <TouchableOpacity
@@ -252,7 +231,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
             {
               returnCells()
             }
-          </Animated.View> : 
+          </AnimatedPressable> : 
           <AnimatedTouchableOpacity
             onPress={() => {handleSelectElement(element)}}
             disabled={editingTable}

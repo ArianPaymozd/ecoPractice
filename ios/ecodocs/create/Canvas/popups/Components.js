@@ -28,6 +28,7 @@ const Components = ({useCanvasHelpers}) => {
   const {
     setShowComponentsSlideup,
     setShowPageSlideup,
+    editingTable,
 
 
 
@@ -342,36 +343,36 @@ const Components = ({useCanvasHelpers}) => {
         </View>
       )
     }
-    if (element.elementType === "table") {
-      return (
-        <View
-          style={{
-            width: getResponsiveWidth(139),
-            height: getResponsiveHeight(75),
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-          }}
-        >
-          {
-            Array(6).fill(0).map((_, i) => {
-              return (
-                <View
-                  style={{
-                    width: getResponsiveWidth(69),
-                    height: getResponsiveHeight(25),
-                    borderColor: '#F1F1F1',
-                    borderTopWidth: i > 1 ? .5 : 1.2,
-                    borderBottomWidth: i < 4 ? .5 : 1.2,
-                    borderRightWidth: i % 2 === 0 ? .5 : 1.2,
-                    borderLeftWidth: i % 2 === 1 ? .5 : 1.2,
-                  }}
-                />
-              )
-            })
-          }
-        </View>
-      )
-    }
+    // if (element.elementType === "table") {
+    //   return (
+    //     <View
+    //       style={{
+    //         width: getResponsiveWidth(139),
+    //         height: getResponsiveHeight(75),
+    //         flexDirection: 'row',
+    //         flexWrap: 'wrap',
+    //       }}
+    //     >
+    //       {
+    //         Array(6).fill(0).map((_, i) => {
+    //           return (
+    //             <View
+    //               style={{
+    //                 width: getResponsiveWidth(69),
+    //                 height: getResponsiveHeight(25),
+    //                 borderColor: '#F1F1F1',
+    //                 borderTopWidth: i > 1 ? .5 : 1.2,
+    //                 borderBottomWidth: i < 4 ? .5 : 1.2,
+    //                 borderRightWidth: i % 2 === 0 ? .5 : 1.2,
+    //                 borderLeftWidth: i % 2 === 1 ? .5 : 1.2,
+    //               }}
+    //             />
+    //           )
+    //         })
+    //       }
+    //     </View>
+    //   )
+    // }
     if (element.elementType === "slider") {
       return (
           <EcoSlider1
@@ -668,27 +669,6 @@ const Components = ({useCanvasHelpers}) => {
       <View style={{
         paddingHorizontal: getResponsiveWidth(16),
       }}>
-        {/* <TouchableOpacity
-        >
-          <EcoBackArrow height={getResponsiveHeight(16)} width={getResponsiveWidth(12)} />
-        </TouchableOpacity>
-        <TextInput 
-          style={{
-            width: getResponsiveWidth(358),
-            height: getResponsiveHeight(40),
-            marginLeft: getResponsiveWidth(16),
-            paddingLeft: getResponsiveWidth(38),
-            fontSize: getResponsiveHeight(14),
-            fontFamily: 'Lato-Regular',
-            backgroundColor: '#0D0D0D',
-            color: '#F1F1F1',
-            borderColor: '#686868',
-            borderWidth: 1,
-            borderRadius: 4,
-          }}
-          placeholder='Search'
-          placeholderTextColor='#7C7C7C'
-        /> */}
         <View
           style={{
             // position: 'relative',
