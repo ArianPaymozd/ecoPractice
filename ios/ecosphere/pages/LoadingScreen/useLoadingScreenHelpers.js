@@ -1,6 +1,5 @@
 import * as Linking from 'expo-linking';
 import * as FileSystem from 'expo-file-system';
-import JSZip from 'jszip';
 import { useGlobalState } from '../../Context';
 import { checkOrg, checkToken } from '../../helpers/fetchHelpers';
 import { useEffect } from 'react';
