@@ -28,6 +28,7 @@ const Components = ({useCanvasHelpers}) => {
   const {
     setShowComponentsSlideup,
     setShowPageSlideup,
+    editingTable,
 
 
 
@@ -342,36 +343,36 @@ const Components = ({useCanvasHelpers}) => {
         </View>
       )
     }
-    if (element.elementType === "table") {
-      return (
-        <View
-          style={{
-            width: getResponsiveWidth(139),
-            height: getResponsiveHeight(75),
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-          }}
-        >
-          {
-            Array(6).fill(0).map((_, i) => {
-              return (
-                <View
-                  style={{
-                    width: getResponsiveWidth(69),
-                    height: getResponsiveHeight(25),
-                    borderColor: '#F1F1F1',
-                    borderTopWidth: i > 1 ? .5 : 1.2,
-                    borderBottomWidth: i < 4 ? .5 : 1.2,
-                    borderRightWidth: i % 2 === 0 ? .5 : 1.2,
-                    borderLeftWidth: i % 2 === 1 ? .5 : 1.2,
-                  }}
-                />
-              )
-            })
-          }
-        </View>
-      )
-    }
+    // if (element.elementType === "table") {
+    //   return (
+    //     <View
+    //       style={{
+    //         width: getResponsiveWidth(139),
+    //         height: getResponsiveHeight(75),
+    //         flexDirection: 'row',
+    //         flexWrap: 'wrap',
+    //       }}
+    //     >
+    //       {
+    //         Array(6).fill(0).map((_, i) => {
+    //           return (
+    //             <View
+    //               style={{
+    //                 width: getResponsiveWidth(69),
+    //                 height: getResponsiveHeight(25),
+    //                 borderColor: '#F1F1F1',
+    //                 borderTopWidth: i > 1 ? .5 : 1.2,
+    //                 borderBottomWidth: i < 4 ? .5 : 1.2,
+    //                 borderRightWidth: i % 2 === 0 ? .5 : 1.2,
+    //                 borderLeftWidth: i % 2 === 1 ? .5 : 1.2,
+    //               }}
+    //             />
+    //           )
+    //         })
+    //       }
+    //     </View>
+    //   )
+    // }
     if (element.elementType === "slider") {
       return (
           <EcoSlider1
@@ -560,32 +561,32 @@ const Components = ({useCanvasHelpers}) => {
         </View>
       )
     }
-    if (element.elementType === "plantSearch") {
-      return (
-        <View
-          style={{
-            width: getResponsiveWidth(139),
-            height: getResponsiveHeight(76),
-            backgroundColor: '#363636',
-            borderRadius: 4,
-            padding: getResponsiveHeight(10),
-            borderColor: '#c8c8c8',
-            borderWidth: 1
-          }}
-        >
-          <Text
-            style={{
-              fontSize: getResponsiveHeight(11.5),
-              fontFamily: 'Arial',
-              color: '#f1f1f1',
-              fontStyle: 'italic',
-            }}
-          >
-          Plant search
-          </Text>
-        </View>
-      )
-    }
+    // if (element.elementType === "plantSearch") {
+    //   return (
+    //     <View
+    //       style={{
+    //         width: getResponsiveWidth(139),
+    //         height: getResponsiveHeight(76),
+    //         backgroundColor: '#363636',
+    //         borderRadius: 4,
+    //         padding: getResponsiveHeight(10),
+    //         borderColor: '#c8c8c8',
+    //         borderWidth: 1
+    //       }}
+    //     >
+    //       <Text
+    //         style={{
+    //           fontSize: getResponsiveHeight(11.5),
+    //           fontFamily: 'Arial',
+    //           color: '#f1f1f1',
+    //           fontStyle: 'italic',
+    //         }}
+    //       >
+    //       Plant search
+    //       </Text>
+    //     </View>
+    //   )
+    // }
     if (element.elementType === "windDirection") {
       return (
         <View
@@ -668,27 +669,6 @@ const Components = ({useCanvasHelpers}) => {
       <View style={{
         paddingHorizontal: getResponsiveWidth(16),
       }}>
-        {/* <TouchableOpacity
-        >
-          <EcoBackArrow height={getResponsiveHeight(16)} width={getResponsiveWidth(12)} />
-        </TouchableOpacity>
-        <TextInput 
-          style={{
-            width: getResponsiveWidth(358),
-            height: getResponsiveHeight(40),
-            marginLeft: getResponsiveWidth(16),
-            paddingLeft: getResponsiveWidth(38),
-            fontSize: getResponsiveHeight(14),
-            fontFamily: 'Lato-Regular',
-            backgroundColor: '#0D0D0D',
-            color: '#F1F1F1',
-            borderColor: '#686868',
-            borderWidth: 1,
-            borderRadius: 4,
-          }}
-          placeholder='Search'
-          placeholderTextColor='#7C7C7C'
-        /> */}
         <View
           style={{
             // position: 'relative',
@@ -734,7 +714,7 @@ const Components = ({useCanvasHelpers}) => {
           </View>
         </View>
 
-        <View style={{
+        {/* <View style={{
           marginTop: getResponsiveHeight(28),
           flexDirection: 'row',
           alignItems: 'center',
@@ -777,7 +757,7 @@ const Components = ({useCanvasHelpers}) => {
               Page
             </Text>
           </TouchableOpacity>
-        </View>
+        </View> */}
 
         <ScrollView style={{
           height: getResponsiveHeight(620),

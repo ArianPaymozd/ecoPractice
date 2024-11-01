@@ -172,28 +172,28 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Multi-line Input"
     },
-    table: {
-      elementType: "table",
-      formID: docInfo.formID,
-      x: 0,
-      y: 0,
-      height: 200,
-      width: 300,
-      rotation: 0,
-      columns: 5,
-      rows: 5,
-      row_0_height: 40,
-      column_0_width: 60,
-      row_1_height: 40,
-      column_1_width: 60,
-      row_2_height: 40,
-      column_2_width: 60,
-      row_3_height: 40,
-      column_3_width: 60,
-      row_4_height: 40,
-      column_4_width: 60,
-      elementName: "Table"
-    },
+    // table: {
+    //   elementType: "table",
+    //   formID: docInfo.formID,
+    //   x: 0,
+    //   y: 0,
+    //   height: 200,
+    //   width: 300,
+    //   rotation: 0,
+    //   columns: 5,
+    //   rows: 5,
+    //   row_0_height: 40,
+    //   column_0_width: 60,
+    //   row_1_height: 40,
+    //   column_1_width: 60,
+    //   row_2_height: 40,
+    //   column_2_width: 60,
+    //   row_3_height: 40,
+    //   column_3_width: 60,
+    //   row_4_height: 40,
+    //   column_4_width: 60,
+    //   elementName: "Table"
+    // },
     horizontalLine: {
       elementType: "horizontalLine",
       formID: docInfo.formID,
@@ -249,17 +249,17 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Wildlife Search"
     },
-    plantSearch: {
-      elementType: "plantSearch",
-      formID: docInfo.formID,
-      x: 0,
-      y: 0,
-      height: 109,
-      width: 294,
-      rotation: 0,
-      elementName: "Plant Search"
-    },
-    longitudeLatitude: {
+    // plantSearch: {
+    //   elementType: "plantSearch",
+    //   formID: docInfo.formID,
+    //   x: 0,
+    //   y: 0,
+    //   height: 109,
+    //   width: 294,
+    //   rotation: 0,
+    //   elementName: "Plant Search"
+    // },
+    longitudeLatitude:{
       elementType: "longitudeLatitude",
       formID: docInfo.formID,
       x: 0,
@@ -372,6 +372,26 @@ const useCanvasHelpers = (useCreateHelpers) => {
     },
   }
 
+  const tableOptions = {
+    text: true,
+    singleLineText: true,
+    checkBox: true,
+    slider: true,
+    longitudeLatitude: true,
+    timestamp: true,
+    date: true,
+    temperature: true,
+    windSpeed: true,
+    windDirection: true,
+    precipitation: true,
+    address: true,
+    map: true,
+    wildlifeSearch: true,
+    plantSearch: true,
+    signature: true,
+    consumerImage: true,
+  }
+  
   const initialScale = docInfo.width > docInfo.height ? getResponsiveWidth(358) / docInfo.width : getResponsiveHeight(403) / docInfo.height
 
 
@@ -391,7 +411,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const startScale = useSharedValue(0);
   const zooming = useSharedValue(false)
   const scale = useSharedValue(initialScale);
-  const zoomX = useSharedValue(-(deviceWidth - (initialScale * docInfo.width)) - getResponsiveWidth(16));
+  const zoomX = useSharedValue(0);
   const zoomY = useSharedValue(-(getResponsiveHeight(436) * initialScale));
   const dragX = useSharedValue(0);
   const dragY = useSharedValue(0);
@@ -1356,6 +1376,35 @@ const useCanvasHelpers = (useCreateHelpers) => {
           width: result.assets[0].width * scale,
           height: result.assets[0].height * scale,
         }
+        return element
+      })
+      console.log("TEST", newElements)
+      setElements(newElements)
+      if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
+    }
+
+    const handleAddCheckboxOption = (elementID = selected.elementID) => {
+      const newCount = Object.keys(selected).filter(key => key.startsWith('check_') && key.endsWith('_label')).length;
+      
+      const newElements = [...elements].map(element => {
+        if (element.elementID === elementID) {
+          return {
+            ...element,
+            [`check_${newCount}_label`]: ``,
+            [`check_${newCount}_value`]: false,
+          };
+        }
+        return element
+      })
+      
+      setElements(newElements);
+      setSelected(newElements.find(doc => doc.elementID === elementID))
+    };
+
+    const handleRemoveCheckboxOption = (idx, elementID = selected.elementID) => {
+
+      const newElement = {
+        ...elements.find(doc => doc.elementID === elementID)
       }
       return doc
     })
@@ -1365,39 +1414,507 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setSelected(newElements.find(doc => doc.elementID === elementID))
   }
 
-  const handleOpenPreview = () => {
-    const newElements = orderElements()
-    setPreviewElements(newElements)
-    setShowPreviewMode(true)
-  }
+      Object.keys(newElement).filter(key => key.startsWith('check') && key.endsWith('label')).forEach((key, index) => {
+        const keyVal = key.split('_')[1]
+        const tempLabel = newElement[key]
+        const tempValue = newElement[`check_${keyVal}_value`]
+        delete newElement[key]
+        delete newElement[`check_${keyVal}_value`]
+        newElement[`check_${index}_label`] = tempLabel
+        newElement[`check_${index}_value`] = tempValue
+      })
+      const newElements = [...elements].map(element => {
+        if (element.elementID === elementID) {
+          return newElement
+        }
+        return element
+      })
+      setElements(newElements)
+      setSelected(newElements.find(doc => doc.elementID === elementID))
+    };
+
+    const handleAddRadioOption = (elementID = selected.elementID) => {
+      const newCount = Object.keys(selected).filter(key => key.startsWith('radio_') && key.endsWith('_label')).length;
+      
+      const newElements = [...elements].map(element => {
+        if (element.elementID === elementID) {
+          return {
+            ...element,
+            [`radio_${newCount}_label`]: ``,
+            [`radio_${newCount}_value`]: false,
+          };
+        }
+        return element
+      })
+      
+      setElements(newElements);
+      setSelected(newElements.find(doc => doc.elementID === elementID))
+    };
+
+    const handleRemoveRadioOption = (idx, elementID = selected.elementID) => {
+
+      const newElement = {
+        ...elements.find(doc => doc.elementID === elementID)
+      }
+      delete newElement[`radio_${idx}_label`]
+      delete newElement[`radio_${idx}_value`]
+
+      Object.keys(newElement).filter(key => key.startsWith('radio') && key.endsWith('label')).forEach((key, index) => {
+        const keyVal = key.split('_')[1]
+        const tempLabel = newElement[key]
+        const tempValue = newElement[`radio_${keyVal}_value`]
+        delete newElement[key]
+        delete newElement[`radio_${keyVal}_value`]
+        newElement[`radio_${index}_label`] = tempLabel
+        newElement[`radio_${index}_value`] = tempValue
+      })
+      const newElements = [...elements].map(element => {
+        if (element.elementID === elementID) {
+          return newElement
+        }
+        return element
+      })
+      setElements(newElements)
+      setSelected(newElements.find(doc => doc.elementID === elementID))
+    };
+
+    const handleSelectImage = async (elementID) => {
+      await ImagePicker.requestMediaLibraryPermissionsAsync()
+      const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
+      if (!allowed.granted) return
+      let result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        quality: 1,
+        exif: true,
+        allowsMultipleSelection: false,
+      });
+      const larger = result.assets[0].width > result.assets[0].height ? result.assets[0].width : result.assets[0].height
+      const scale = 300 / larger
+      const newElements = [...elements].map(doc => {
+        if (doc.elementID === elementID) {
+          doc = {
+            ...doc,
+            image: result.assets[0],
+            width: result.assets[0].width * scale,
+            height: result.assets[0].height * scale,
+          }
+        }
+        return doc
+      })
+      resizeHeight.value = result.assets[0].height * scale
+      resizeWidth.value = result.assets[0].width * scale
+      setElements(newElements)
+      setSelected(newElements.find(doc => doc.elementID === elementID))
+    }
+
+    const handleOpenPreview = () => {
+      const newElements = orderElements()
+      setPreviewElements(newElements.filter(i => !i.cellID || i.cellID === undefined))
+      setShowPreviewMode(true)
+    }
 
 
-  const handleAddElement = (elementType) => {
-    const element = elementTypes[elementType]
-    element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
-    const middleX = (docInfo.width / 2) - (element.width / 2)
-    const middleY = (docInfo.height / 2) - (element.height / 2)
-    element.x = middleX
-    element.y = middleY
-    if (elementType === "table") {
+    const handleAddElement = (elementType) => {
+      const element = elementTypes[elementType]
+      element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
+      const middleX = (docInfo.width / 2) - (element.width / 2)
+      const middleY = (docInfo.height / 2) - (element.height / 2)
+      element.x = middleX
+      element.y = middleY
+      if (elementType === "table" && !editingTable) {
+        const cells = []
+        for (let i = 0; i < element.rows; i++) {
+          for (let j = 0; j < element.columns; j++) {
+            cells.push({rowStart: i, columnStart: j, rowEnd: i, columnEnd: j, id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')})
+          }
+        }
+        setTableElements(cells)
+      }
+      if (editingTable) {
+        const selectedCellInfo = tableElements.find(cell => cell.id === selectedCell.id)
+        element.cellID = selectedCellInfo.id
+        element.x = 0
+        element.y = 0
+        element.width = "100%"
+        element.height = "100%"
+      }
+      console.log(element)
+      setElements(prev => ([...prev, element])) 
+      const range = {id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height}
+      !editingTable && setUsed(prev => ([...prev, range]))
+      moveHistory.current = [...moveHistory.current.slice(0, moveIndex.current), {...element, move: "add"}]
+      moveIndex.current = moveHistory.current.length
+      setShowComponentsSlideup(false)
+      if (elementType !== "table" && !editingTable) {
+        setSelected(element)
+        resizeHeight.value = element.height
+        resizeWidth.value = element.width
+      }
+    }
+
+
+    const handleDeleteElement = () => {
+      console.log(elements)
+      const newElements = elements.filter(doc => doc.elementID !== selected.elementID)
+      const newUsed = used.filter(range => range.id !== selected.elementID)
+      setUsed(newUsed)
+      setElements(newElements)
+      setSelected(null)
+      setShowDeleteComponent(false)
+    }
+
+    const handleShowDeleteElement = async () => {
+      const status = shownPages['show_canvas_delete'] === true
+      await updateShowCanvasDelete(!status)
+      const newShown = await getShowPages()
+      console.log(newShown, status)
+      setShownPages(newShown)
+    }
+  
+    const handleSave = async () => {
+      setSelected(null)
+      setTimeout(async () => {
+        const newElements = orderElements()
+        const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
+        await createVersion(docInfo.formID, newElements, uri)
+        const newImages = newElements.filter(doc => doc.image !== null && typeof doc.image === "object").map(doc => {
+          return {
+            image: doc.image.uri,
+            element: doc
+          }
+        })
+        for (const image of newImages) {
+          await updateELementImage(image.element, image.image)
+        }
+        const docs = await getTemplates()
+        const doc = docs.find(doc => doc.formID === docInfo.formID)
+        const versions = await getVersions(docInfo.formID)
+        setVersions(versions)
+        setDocInfo(doc)
+        setForms(docs)
+      }, [500])
+      setPopupMsgState({ message: `Template saved!`, success: true });
+      setClearPopupState(true);
+    }
+
+    const handleUndo = () => {
+      if (moveIndex.current === 0) return
+      const pevState = moveHistory.current[moveIndex.current - 1]
+      if (moveIndex.current >= moveHistory.current.length) {
+        const element = elements.find(doc => doc.elementID === pevState.elementID)
+        moveHistory.current = [...moveHistory.current, element]
+      }
+      const newElements = elements.filter(doc => doc.elementID !== pevState.elementID)
+      if (moveHistory.current[moveIndex.current - 1].move !== "add") {
+        newElements.push(pevState)
+      }
+      moveIndex.current = moveIndex.current - 1
+      let newUsed = []
+      for (const doc of newElements) {
+        const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
+        newUsed = [...newUsed, range]
+      }
+      setUsed(newUsed)
+      setElements(newElements)
+    }
+
+    const handleRedo = () => {
+      if (moveIndex.current + 1 >= moveHistory.current.length) return
+      const nextState = moveHistory.current[moveIndex.current + 1]
+      const newElements = elements.filter(doc => doc.elementID !== nextState.elementID)
+      newElements.push(nextState)
+      moveIndex.current = moveIndex.current + 1
+      let newUsed = []
+      for (const doc of newElements) {
+        const range = {id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height}
+        newUsed = [...newUsed, range]
+      }
+      setUsed(newUsed)
+      setElements(newElements)
+
+    }
+
+
+
+    const handleEditElement = (elementID, key, value) => {
+      const newElements = [...elements]
+      setElements(newElements.map(doc => {
+        if (doc.elementID == elementID) {
+          doc[key] = value
+        }
+        return doc
+      }))
+    }
+
+    const handleSelectElement = (element) => {
+      setSelected({elementType: element.elementType})
+      if (element.elementType === "table") {
+        tableData.value = element
+      }
+      resizeHeight.value = element.height
+      resizeWidth.value = element.width
+      cellInfo.value = tableElements
+      setTimeout(() => {setSelected(element)}, [100])
+    }
+
+    const handleSelectCell = (cell) => {
+      curCell.value = cell
+      console.log(cell)
+
+      cellStartHeight.value = cell.height
+      cellStartWidth.value = cell.width
+      cellSelectHeight.value = cell.height
+      cellSelectWidth.value = cell.width
+      cellSelectTop.value = cell.top
+      cellSelectLeft.value = cell.left
+      cellSelect.value = {
+        topRow: cell.rowStart,
+        bottomRow: cell.rowEnd,
+        leftColumn: cell.columnStart,
+        rightColumn: cell.columnEnd
+      }
+      setSelectedCell(cell)
+    }
+
+    const handleUnselectElement = () => {
+      setSelected(null)
+      setAdjustingDimensions(null)
+      setMoving(false)
+      setCellAdjustment(null)
+      invalid.value = false
+      resizeHeight.value = 0
+      resizeWidth.value = 0
+    }
+
+    const handleMergeCells = () => {
       const cells = []
-      for (let i = 0; i < element.rows; i++) {
-        for (let j = 0; j < element.columns; j++) {
-          cells.push({ rowStart: i, columnStart: j, rowEnd: i, columnEnd: j })
+      const newElements = [...tableElements]
+      for (const cell of tableElements) {
+        if (cell.rowStart > cellSelect.value.bottomRow || cell.rowEnd < cellSelect.value.topRow || cell.columnStart > cellSelect.value.rightColumn || cell.columnEnd < cellSelect.value.leftColumn) {
+          cells.push(cell)
+        } else {
+          if (cell.id === selectedCell.id) {
+            cells.push({
+              ...cell,
+              rowStart: cellSelect.value.topRow,
+              rowEnd: cellSelect.value.bottomRow,
+              columnStart: cellSelect.value.leftColumn,
+              columnEnd: cellSelect.value.rightColumn,
+              top: cellSelectTop.value,
+              left: cellSelectLeft.value,
+              height: cellSelectHeight.value,
+              width: cellSelectWidth.value
+            })
+          } else {
+
+            console.log(cell.rowStart, cell.columnStart, "ASDASD")
+          }
         }
       }
       setTableElements(cells)
     }
-    setElements(prev => ([...prev, element]))
-    const range = { id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height }
-    setUsed(prev => ([...prev, range]))
-    moveHistory.current = [...moveHistory.current.slice(0, moveIndex.current), { ...element, move: "add" }]
-    moveIndex.current = moveHistory.current.length
-    setShowComponentsSlideup(false)
-    if (elementType !== "table") {
-      setSelected(element)
-      resizeHeight.value = element.height
-      resizeWidth.value = element.width
+
+    const handleEditTable = (rows, columns) => {
+      if (selected.rows === rows && selected.columns === columns) return
+      const newTable = {...selected}
+      const newCells = [...tableElements]
+      let height = selected.height
+      let width = selected.width
+      if (rows > selected.rows) {
+        for (let i = selected.rows; i < rows; i++) {
+          newTable[`row_${i}_height`] = 40
+          height += 40
+          for (let j = 0; j < columns; j++) {
+            newCells.push({
+              rowStart: i, 
+              rowEnd: i, 
+              columnStart: j, 
+              columnEnd: j,
+              id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
+            })
+          }
+        }
+      } else {
+        for (let i = rows; i < selected.rows; i++) {
+          delete newTable[`row_${i}_height`]
+        }
+      }
+      if (columns > selected.columns) {
+        for (let i = selected.columns; i < columns; i++) {
+          width += 40
+          newTable[`column_${i}_width`] = 40
+          for (let j = 0; j < rows; j++) {
+            newCells.push({
+              rowStart: j, 
+              rowEnd: j, 
+              columnStart: i, 
+              columnEnd: i,
+              id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
+            })
+          }
+        }
+      } else {
+        for (let i = columns; i < selected.columns; i++) {
+          delete newTable[`column_${i}_width`]
+        }
+      }
+      newTable.rows = rows
+      newTable.columns = columns
+      newTable.height = height
+      newTable.width = width
+      resizeHeight.value = height
+      resizeWidth.value = width
+      setElements(elements.map(doc => {
+        if (doc.elementID === selected.elementID) {
+          return newTable
+        }
+        return doc
+      }))
+      setSelected(newTable)
+      tableData.value = newTable
+      setTableElements(newCells)
+      cellInfo.value = newCells
+    }
+
+    const handleLeaveCanvas = () => {
+      setDocInfo({})
+      setElements([])
+      setVersions([])
+      setShowLeaveDoc(false)
+      setShowDocs(true)
+      setShowTemplatePage(true)
+      setShowCanvas(false)
+    }
+
+
+
+
+    const styles = StyleSheet.create({
+      semiBold: {
+        fontFamily: 'Poppins-SemiBold',
+        color: '#f1f1f1'
+      },
+      
+      grayText: {
+        color: '#cccccc',
+        fontFamily: 'Poppins-Medium'
+      },
+
+      regular: {
+        fontFamily: 'Poppins-Regular',
+        color: '#f1f1f1',
+      },
+
+      italic: {
+        fontFamily: 'Poppins-Italic',
+        color: '#f1f1f1',
+      },
+
+
+    })
+
+  
+  
+  
+    return {
+      showComponentsSlideup, setShowComponentsSlideup,
+      showPageSlideup, setShowPageSlideup,
+      docDateOrder, setDocDateOrder,
+      pageTab, setPageTab,
+      invalid,
+      moving, setMoving,
+      selected, setSelected,
+      showTextOptions, setShowTextOptions,
+      adjustingDimensions, setAdjustingDimensions,
+      areaSize, setAreaSize,
+      selectedText, setSelectedText,
+      newPreview, setNewPreview,
+      cellAdjustment, setCellAdjustment,
+      selectedCell, setSelectedCell,
+      editingTable, setEditingTable,
+      tableElements, setTableElements,
+      showDeleteComponent, setShowDeleteComponent,
+      selectingCells, setSelectingCells,
+      focused, setFocused,
+      editingCheckbox, setEditingCheckbox,
+      setMoving,
+      editingRadio, setEditingRadio,
+      showEditTable, setShowEditTable,
+      showLeaveDoc, setShowLeaveDoc,
+
+
+
+      tableOptions,
+
+
+
+      screenshotRef,
+
+
+
+      elementTypes,
+      
+
+
+
+
+      dragX,
+      dragY,
+      cellInfo,
+      curCell,
+      tableData,
+      resizeHeight,
+      screenshotRef,
+
+
+
+
+      elementSelection,
+      dragStyles,
+      zoomStyles,
+      cellStyles,
+      cellWidthAdjuster,
+      cellHeightAdjuster,
+      verticalMarginStyles,
+      horizontalMarginStyles,
+
+
+
+      cellSelect,
+      drag,
+      zoom,
+      gestures,
+      cellSelectGesture,
+
+
+
+
+      handleAddElement,
+      // handleDropElement,
+      handleSave,
+      handleUndo,
+      handleRedo,
+      handleEditElement,
+      handleSelectElement,
+      handleOpenPreview,
+      handleSelectCell,
+      handleMergeCells,
+      handleLeaveCanvas,
+      handleCheckBox,
+      handleDeleteElement,
+      handleShowDeleteElement,
+      handleSelectImage,
+      handleUnselectElement,
+      handleAddCheckboxOption,
+      handleRemoveCheckboxOption,
+      handleRemoveRadioOption,
+      handleAddRadioOption,
+      handleEditTable,
+
+
+
+
+      styles,
     }
   }
 

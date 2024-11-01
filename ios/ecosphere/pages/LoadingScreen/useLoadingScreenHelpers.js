@@ -1,5 +1,4 @@
 import * as Linking from 'expo-linking';
-import * as FileSystem from 'expo-file-system';
 import { useGlobalState } from '../../Context';
 import { checkOrg, checkToken } from '../../helpers/fetchHelpers';
 import { useEffect } from 'react';
@@ -83,57 +82,6 @@ const useLoadingScreenHelpers = () => {
     return userToken;
   };
         
-  const getWildlifePlantZip = async () => {
-    try {
-      const response = await fetch(`${Config.ECODOCS_SERVER}/api/wildlife`, {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/zip',
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        },
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const blob = await response.blob();
-      
-      // // Create a new JSZip instance
-      const zip = new JSZip();
-      
-      // Load the zip file
-      const zipContents = await zip.loadAsync(blob);
-      
-      // Find the .txt file in the zip
-      const txtFile = Object.values(zipContents.files).find(file => file.name.endsWith('.txt'));
-      
-      if (!txtFile) {
-        throw new Error('No .txt file found in the zip');
-      }
-      
-      // Extract and read the .txt file as text
-      const textContent = await txtFile.async('text');
-      
-      // Parse the text content as JSON to get the array
-      const array = JSON.parse(textContent);
-      
-      console.log('Wildlife/Plant data array:', array.slice(0, 200));    
-
-      // Write array to a JSON file in the document directory
-      const filePath = FileSystem.documentDirectory + 'wildlifePlantData.json';
-      await FileSystem.writeAsStringAsync(fiN.stringify(array));
-      
-      console.log('Wildlife/Plant data stored at:', filePath);
-      
-    } catch (error) {
-      console.error('Error fetching wildlife zip:', error);
-      throw error;
-    }
-  }
-      
-      
-      
   // HANDLERS
   const handleLoad = async () => {
     AsyncStorage.getAllKeys((err, keys) => {

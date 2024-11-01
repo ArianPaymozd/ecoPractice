@@ -211,7 +211,7 @@ const useModalHelpers = (useCreateHelpers) => {
     setVersions(versions)
     const {template, elements} = await getTemplate(modalDoc.formID)
     setElements(elements)
-    setPreviewElements(elements)
+    setPreviewElements(elements.filter(i => !i.cellID || i.cellID === undefined))
     setDocInfo(template)
 
     setShowPreviewMode(true)

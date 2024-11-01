@@ -23,6 +23,8 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
     selectedText, setSelectedText,
     showDeleteComponent, setShowDeleteComponent,
     setMoving,
+    editingTable,
+    selectedCell,
 
 
 
@@ -41,7 +43,7 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
   return (
     <>
       {
-        selected && selected.elementID === element.elementID ?  <AnimatedPressable
+        selected && selected.elementID === element.elementID && (!selected.cellID || selected.cellID === undefined) ?  <AnimatedPressable
             onPressIn={() => {setMoving(true)}}
             key={index}
             style={[{
@@ -74,6 +76,7 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
           <TouchableOpacity
             onPress={() => {handleSelectElement(element)}}
             key={index}
+            disabled={editingTable && selectedCell.id !== element.cellID}
             style={{
               height: element.height,
               width: element.width,

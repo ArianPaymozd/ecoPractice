@@ -46,7 +46,7 @@ import ImageComponent from "./elements/Image"
 import ConsumerImage from "./elements/ConsumerImage"
 import Drawing from "./elements/Drawing"
 import WildlifeSearch from "./elements/WildlifeSearch"
-import PlantSearch from "./elements/PlantSearch"
+// import PlantSearch from "./elements/PlantSearch"
 
 
 const Canvas = ({useCreateHelpers}) => {
@@ -253,6 +253,7 @@ const Canvas = ({useCreateHelpers}) => {
               width: "100%",
               marginTop: getResponsiveHeight(12),
               overflow: "hidden",
+              alignItems: "center", // Add this to center horizontally
             }} 
             onLayout={(event) => {
                 const {width, height} = event.nativeEvent.layout;
@@ -274,7 +275,7 @@ const Canvas = ({useCreateHelpers}) => {
               <Animated.View style={[verticalMarginStyles]} />
               <Animated.View style={[horizontalMarginStyles]} />
               {
-                elements.map((element, index) => {
+                elements.filter(i => !i.cellID || i.cellID === undefined).map((element, index) => {
                   if (element.elementType === "text") {
                     return (
                       <TextComponent
@@ -311,15 +312,15 @@ const Canvas = ({useCreateHelpers}) => {
                       />
                     )
                   }
-                  if (element.elementType === "plantSearch") {
-                    return (
-                      <PlantSearch
-                        index={index}
-                        element={element}
-                        useCanvasHelpers={helpers}
-                      />
-                    )
-                  }
+                  // if (element.elementType === "plantSearch") {
+                  //   return (
+                  //     <PlantSearch
+                  //       index={index}
+                  //       element={element}
+                  //       useCanvasHelpers={helpers}
+                  //     />
+                  //   )
+                  // }
                   if (element.elementType === "slider") {
                     return (
                       <Slider
@@ -504,7 +505,7 @@ const Canvas = ({useCreateHelpers}) => {
             width: "100%",
           }}
         >
-          <TouchableOpacity
+          {!selected && <TouchableOpacity
             style={{
               backgroundColor: "#76B1CC",
               height: getResponsiveHeight(62),
@@ -521,7 +522,7 @@ const Canvas = ({useCreateHelpers}) => {
               width={getResponsiveWidth(22)} 
               height={getResponsiveHeight(22)}
             />
-          </TouchableOpacity>
+          </TouchableOpacity>}
         </View>
       </GestureHandlerRootView>
       {

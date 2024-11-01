@@ -10,8 +10,8 @@ import Radio from "../../global/elements/Radio"
 import Drawing from "../../global/elements/Drawing"
 import Slider from "../../global/elements/Slider/Slider"
 import LongitudeLatitude from "../../global/elements/LongitudeLatitude"
+import ImageComponent from "../../global/elements/Image"
 import Timestamp from "../../global/elements/Timestamp"
-import MMDDYYY from "../../global/elements/Date"
 import Temperature from "../../global/elements/Temperature"
 import WindSpeed from "../../global/elements/WindSpeed"
 import WindDirection from "../../global/elements/WindDirection"
@@ -19,10 +19,11 @@ import Precipitation from "../../global/elements/Precipitation"
 import Address from "../../global/elements/Address"
 import Map from "../../global/elements/Map"
 import WildlifeSearch from "../../global/elements/WildlifeSearch"
-import PlantSearch from "../../global/elements/PlantSearch"
+// import PlantSearch from "../../global/elements/PlantSearch"
 import Signature from "../../global/elements/Signature"
 import ConsumerImage from "../../global/elements/ConsumerImage"
 import MultiLineTextInput from "../../global/elements/MultiLineTextInput"
+import Date from "../../global/elements/Date"
 
 
 const ConsumeForm = ({useConsumeHelpers}) => {
@@ -149,7 +150,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
         <View style={{paddingBottom: getResponsiveHeight(20)}}/>
         <Pressable>
           {
-            surveyElements.sort((a, b) => a.index - b.index).map((element, index) => {
+            surveyElements.filter(i => !i.cellID || i.cellID === undefined).sort((a, b) => a.index - b.index).map((element, index) => {
               const elementInfo = elements.find(e => e.elementID === element.elementID)
               return (
                 <View style={{
@@ -163,7 +164,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                   {element.elementType === "slider" && <Slider element={element} handler={handleSliderValue}/>}
                   {element.elementType === "longitudeLatitude" && <LongitudeLatitude element={element} handler={handleGetLocation}/>}
                   {element.elementType === "timestamp" && <Timestamp element={element} handler={handleTimestamp}/>}
-                  {element.elementType === "date" && <MMDDYYY element={element} handler={handleDate}/>}
+                  {element.elementType === "date" && <Date element={element} handler={handleDate}/>}
                   {element.elementType === 'temperature' && <Temperature element={element} handler={handleTemperature}/>}
                   {element.elementType === 'windSpeed' && <WindSpeed element={element} handler={handleWindSpeed}/>}
                   {element.elementType === 'windDirection' && <WindDirection element={element} handler={handleWindDirection}/>}
@@ -171,10 +172,11 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                   {element.elementType === 'address' && <Address element={element} handler={handleAddress}/>}
                   {element.elementType === 'map' && <Map element={element} handler={handleMapUpload}/>}
                   {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} handler={handleWildlifeSearch}/>}
-                  {element.elementType === 'plantSearch' && <PlantSearch element={element} handler={handleWildlifeSearch}/>}
+                  {/* {element.elementType === 'plantSearch' && <PlantSearch element={element} handler={handleWildlifeSearch}/>} */}
                   {element.elementType === 'signature' && <Signature element={element} handler={() => handleOpenDrawing(element.elementID)}/>}
                   {element.elementType === 'consumerImage' && <ConsumerImage element={element} handler={handleImageUpload}/>}
                   {element.elementType === 'multiLineText' && <MultiLineTextInput element={element} handler={handleEditInput}/>}
+                  {element.elementType === 'image' && <ImageComponent element={element} />}
                 </View>
               )
             })
