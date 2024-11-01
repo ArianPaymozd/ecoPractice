@@ -45,8 +45,8 @@ const Radio = ({element, index, useCanvasHelpers}) => {
 					}}
 				>
 				{
-					Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_label")).map((key, i) => {
-						const idx = key.split("_")[1]
+					Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_label")).map((label, i) => {
+						const idx = label.split("_")[1]
 						const value = element[`radio_${idx}_label`]
 
 						return (

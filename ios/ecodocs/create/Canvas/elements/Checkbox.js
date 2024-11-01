@@ -45,8 +45,8 @@ const Checkbox = ({element, index, useCanvasHelpers}) => {
 					}}
 				>
 				{
-					Object.keys(element).filter(key => key.startsWith("check_") && key.endsWith("_label")).map((key, i) => {
-						const idx = key.split("_")[1]
+					Object.keys(element).filter(key => key.startsWith("check_") && key.endsWith("_label")).map((label, i) => {
+						const idx = label.split("_")[1]
 						const value = element[`check_${idx}_label`]
 
 						return (

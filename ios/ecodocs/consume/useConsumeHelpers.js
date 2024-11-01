@@ -46,6 +46,7 @@ const useConsumeHelpers = () => {
   const [showDrawPage, setShowDrawPage] = useState(false)
   const [drawID, setDrawID] = useState(null)
   const [isClear, setIsClear] = useState(false)
+  const [isChecked, setIsChecked] = useState(false)
   
   
   
@@ -96,6 +97,37 @@ const useConsumeHelpers = () => {
   
   
   // HANDLERS
+
+  const handleCheckbox = (value, elementID, idx) => {
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        if (value) {
+          element[`check_${idx}_value`] = false
+        } else {
+          element[`check_${idx}_value`] = true
+        }
+      }
+      return element
+    })
+    setSurveyElements(newElements)
+  }
+
+  const handleRadio = (elementID, idx) => {
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === elementID) {
+        Object.keys(element)
+          .filter(key => key.startsWith("radio_") && key.endsWith("_label"))
+          .map((key) => {
+            const i = key.split("_")[1];
+            element[`radio_${i}_value`] = i === idx;
+          });
+      }
+      return element
+    })
+    
+    console.log(newElements)
+    setSurveyElements(newElements)
+  }
 
   const handleEditInput = (value, elementID) => {
     const newElements = [...surveyElements].map((element) => {
@@ -161,7 +193,6 @@ const useConsumeHelpers = () => {
       return element
     })
 
-    console.log(newElements)
     setSurveyElements(newElements)
     setPopupMsgState({ message: `Address updated.`, success: true });
     setClearPopupState(true);
@@ -386,6 +417,7 @@ const useConsumeHelpers = () => {
         showSubmitResponse, setShowSubmitResponse,
         showDrawPage, setShowDrawPage,
         drawID, setDrawID,
+        isChecked, setIsChecked,
 
 
 
@@ -405,6 +437,8 @@ const useConsumeHelpers = () => {
         handleMapUpload,
         handleWildlifeSearch,
         handleImageUpload,
+        handleCheckbox,
+        handleRadio,
       }
   }
   

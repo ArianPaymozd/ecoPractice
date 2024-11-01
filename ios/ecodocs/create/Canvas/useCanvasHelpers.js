@@ -18,6 +18,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     getResponsiveHeight,
     getResponsiveWidth,
     setForms,
+    setPopupMsgState,
+    setClearPopupState,
   } = useUniversalState()
 
   const {
@@ -70,6 +72,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [editingCheckbox, setEditingCheckbox] = useState(false)
   const [editingRadio, setEditingRadio] = useState(false) 
   const [showEditTable, setShowEditTable] = useState(false)
+  const [showLeaveDoc, setShowLeaveDoc] = useState(false)
   
   
   
@@ -1463,6 +1466,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
         setDocInfo(doc)
         setForms(docs)
       }, [500])
+      setPopupMsgState({ message: `Template saved!`, success: true });
+      setClearPopupState(true);
     }
 
     const handleUndo = () => {
@@ -1645,6 +1650,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setDocInfo({})
       setElements([])
       setVersions([])
+      setShowLeaveDoc(false)
       setShowDocs(true)
       setShowTemplatePage(true)
       setShowCanvas(false)
@@ -1702,6 +1708,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setMoving,
       editingRadio, setEditingRadio,
       showEditTable, setShowEditTable,
+      showLeaveDoc, setShowLeaveDoc,
 
 
 
