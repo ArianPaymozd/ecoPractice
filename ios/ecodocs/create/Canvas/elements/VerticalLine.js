@@ -37,8 +37,9 @@ const VerticalLine = ({element, index, useCanvasHelpers}) => {
 				<View style={{
 					justifyContent: "center",
 					alignItems: "center",
-					height: element.height,
-					width: element.width,
+					height: "100%",
+					width: "100%",
+					overflow: "hidden",
 					paddingVertical: getResponsiveWidth(12),
 				}}>
 					<View style={{

@@ -37,6 +37,13 @@ const Radio = ({element, index, useCanvasHelpers}) => {
   return (
     <>
 			<AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
+				<View
+					style={{
+						height: "100%",
+						width: "100%",
+						overflow: "hidden",
+					}}
+				>
 				{
 					Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_label")).map((label, i) => {
 						const idx = label.split("_")[1]
@@ -75,6 +82,7 @@ const Radio = ({element, index, useCanvasHelpers}) => {
 						)
 					})
 				}
+				</View>
 			</AnimatedItem>
     </>
   )

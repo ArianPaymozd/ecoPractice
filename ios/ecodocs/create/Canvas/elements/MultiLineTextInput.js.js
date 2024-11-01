@@ -30,8 +30,11 @@ const MultiLineTextInput = ({element, index, useCanvasHelpers}) => {
     <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
       <View 
         style={{
-          height: element.height,
-          width: element.width,
+					height: "95%",
+					width: "100%",
+          overflow: "hidden",
+          borderBottomWidth: 1.25,
+          borderBottomColor: "#c8c8c8",
         }}
       />
     </AnimatedItem>

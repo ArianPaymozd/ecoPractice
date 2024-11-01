@@ -38,8 +38,9 @@ const Map = ({element, index, useCanvasHelpers}) => {
       <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
         <View style={{
           paddingHorizontal: getResponsiveWidth(12),
-					height: element.height,
-					width: element.width,
+					height: "100%",
+					width: "100%",
+          overflow: "hidden",
 					justifyContent: 'center',
         }}>
 					<View style={{
@@ -47,8 +48,8 @@ const Map = ({element, index, useCanvasHelpers}) => {
 						borderWidth: 2.5,
 						borderRadius: 6, 
 						borderStyle: "dashed",
-						height: element.height - 24,
-						width: element.width - 24,
+						height: "85%",
+						width: "100%",
 						alignItems: "center",
 						flexDirection: "column",
 						justifyContent: 'center',
