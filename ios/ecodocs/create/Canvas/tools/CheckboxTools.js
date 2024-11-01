@@ -136,7 +136,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
                 maxHeight: 4 * getResponsiveHeight(62) + getResponsiveHeight(156),
               }}>
 							<Pressable>
-								{Object.keys(selected).filter(key => key.startsWith('check_') && key.endsWith('_label')).map((element, index) => {
+								{ Object.keys(selected).filter(key => key.startsWith('check_') && key.endsWith('_label')).map((element, index) => {
 									const count = element.split('_')[1]
 									return (
 										<View style={{

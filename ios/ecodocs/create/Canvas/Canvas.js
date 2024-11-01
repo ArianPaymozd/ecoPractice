@@ -4,6 +4,7 @@ import { GestureDetector, GestureHandlerRootView, TextInput } from "react-native
 import { useUniversalState } from "../../../Context"
 import Animated from "react-native-reanimated"
 import EcoLeave from '../../assets/icons/EcoLeave.svg'
+import EcoArrow from '../../assets/icons/EcoArrow.svg'
 import EcoUndo from '../../assets/icons/EcoUndo.svg'
 import EcoRedo from '../../assets/icons/EcoRedo.svg'
 import EcoComment from '../../assets/icons/EcoComment.svg'
@@ -12,6 +13,7 @@ import EcoMore from '../../assets/icons/EcoMore.svg'
 import EcoPlus from '../../assets/icons/EcoPlus.svg'
 import { useGlobalState } from "../../Context"
 import Components from "./popups/Components"
+import LeaveDoc from "./popups/LeaveDoc"
 import TextComponent from "./elements/Text"
 import Page from "./popups/Page"
 import Preview from "./pages/Preview/Preview"
@@ -81,6 +83,7 @@ const Canvas = ({useCreateHelpers}) => {
     areaSize, setAreaSize,
     showDeleteComponent, setShowDeleteComponent,
     editingTable,
+    showLeaveDoc, setShowLeaveDoc,
 
 
 
@@ -144,50 +147,53 @@ const Canvas = ({useCreateHelpers}) => {
             alignItems: 'center',
             marginTop: getResponsiveHeight(75),
             paddingHorizontal: getResponsiveWidth(16),
+            justifyContent: 'space-between',
           }}
         >
-          <TouchableOpacity onPress={() => handleLeaveCanvas()}>
-            <EcoLeave />
+          <TouchableOpacity onPress={() => setShowLeaveDoc(true)}>
+            <EcoArrow />
           </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              marginLeft: getResponsiveWidth(165),
-            }}
-            onPress={() => handleUndo()}
-          >
-            <EcoUndo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              marginLeft: getResponsiveWidth(24),
-            }}
-            onPress={() => handleRedo()}
-          >
-            <EcoRedo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              marginLeft: getResponsiveWidth(24),
-            }}
-          >
-            <EcoComment width={getResponsiveWidth(18)} height={getResponsiveHeight(18)}/>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              marginLeft: getResponsiveWidth(24),
-            }}
-            onPress={() => handleSave()}
-          >
-            <EcoSave width={getResponsiveWidth(18)} height={getResponsiveHeight(18)}/>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              marginLeft: getResponsiveWidth(24),
-            }}
-            onPress={() => setShowModal(true)}
-          >
-            <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(22)}/>
-          </TouchableOpacity>
+          <View style={{
+            alignItems: 'center',
+            flexDirection: 'row',
+          }}>
+            <TouchableOpacity
+              onPress={() => handleUndo()}
+            >
+              <EcoUndo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+              onPress={() => handleRedo()}
+            >
+              <EcoRedo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
+            </TouchableOpacity>
+            {/* <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+            >
+              <EcoComment width={getResponsiveWidth(18)} height={getResponsiveHeight(18)}/>
+            </TouchableOpacity> */}
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+              onPress={() => handleSave()}
+            >
+              <EcoSave width={getResponsiveWidth(18)} height={getResponsiveHeight(18)}/>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+              onPress={() => setShowModal(true)}
+            >
+              <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(22)}/>
+            </TouchableOpacity>
+          </View>
         </View>
         <View
           style={{
@@ -520,6 +526,9 @@ const Canvas = ({useCreateHelpers}) => {
       </GestureHandlerRootView>
       {
         showComponentsSlideup && <Components useCanvasHelpers={helpers}/>
+      }
+      {
+        showLeaveDoc && <LeaveDoc useCanvasHelpers={helpers}/>
       }
       {
         showPageSlideup && <Page useCanvasHelpers={helpers}/>
