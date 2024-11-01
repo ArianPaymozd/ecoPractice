@@ -1,6 +1,7 @@
 import { Text, TextInput, TouchableOpacity, View } from "react-native"
 import HighlightableText from "../../create/Canvas/tools/HighlightableText"
 import { useUniversalState } from "../../../Context"
+import EcoCheck from "../../assets/icons/EcoCheck.svg"
 
 const Checkbox = ({element, handler}) => {
   const {
@@ -25,19 +26,42 @@ const Checkbox = ({element, handler}) => {
             <View style={{
               flexDirection: "row",
               alignItems: "center",
+              marginBottom: getResponsiveHeight(12),
             }}>
-              <TouchableOpacity 
-              onPress={() => handler(value, element.elementID)}
-              style={{
-                height: getResponsiveHeight(26),
-                width: getResponsiveHeight(26),
-                borderWidth: 1.75,
-                borderColor: "#c6c6c6",
-                borderRadius: 4,
-                marginRight: getResponsiveWidth(12),
-                justifyContent: "center",
-                alignItems: "center",
-              }}/>
+              {!value ?
+                <TouchableOpacity 
+                  onPress={() => handler(value, element.elementID, idx)}
+                  style={{
+                    height: getResponsiveHeight(26),
+                    width: getResponsiveHeight(26),
+                    borderWidth: 1.75,
+                    borderColor: "#c6c6c6",
+                    borderRadius: 4,
+                    marginRight: getResponsiveWidth(12),
+                    justifyContent: "center",
+                    alignItems: "center",
+                }}/> :
+                <TouchableOpacity 
+                  onPress={() => handler(value, element.elementID, idx)}
+                  style={{
+                    height: getResponsiveHeight(26),
+                    width: getResponsiveHeight(26),
+                    borderWidth: 1.75,
+                    borderColor: "#76B1CC",
+                    borderRadius: 4,
+                    marginRight: getResponsiveWidth(12),
+                    justifyContent: "center",
+                    alignItems: "center",
+                    backgroundColor: '#76B1CC'
+                }}>
+                  <EcoCheck
+                    width={getResponsiveHeight(15)}
+                    height={getResponsiveHeight(15)}
+                    stroke="#ffffff"
+                    strokeWidth={1.5}
+                  />
+                </TouchableOpacity>
+              }
               <Text>
                 {element[key]}
               </Text>

@@ -30,7 +30,10 @@ const Page = ({useCanvasHelpers}) => {
 	
 
 	return (
-		<SlideUp>
+		<SlideUp
+		toggler={() => setShowPageSlideup(false)} 
+		zIndex={25}
+		>
 			<View style={{
 				marginTop: getResponsiveHeight(20),
 				paddingHorizontal: getResponsiveWidth(16),

@@ -55,7 +55,7 @@ const Components = ({useCanvasHelpers}) => {
         >
           <Text
             style={{
-              fontSize: getResponsiveHeight(20),
+              fontSize: getResponsiveHeight(19.5),
               fontFamily: 'Arial',
               color: 'white',
             }}
@@ -98,7 +98,7 @@ const Components = ({useCanvasHelpers}) => {
             backgroundColor: '#363636',
             borderRadius: 4,
             padding: getResponsiveHeight(10),
-            borderColor: '#c8c8c8',
+            borderColor: '#c6c6c6',
             borderWidth: 1
           }}
         >
@@ -252,7 +252,7 @@ const Components = ({useCanvasHelpers}) => {
             width: getResponsiveWidth(139),
             height: getResponsiveHeight(80),
             borderWidth: 1,
-            borderColor: 'rgba(200,200,200,0.5)',
+            borderColor: '#c6c6c6',
             borderRadius: 3, 
             alignItems: 'center',
             justifyContent: 'center',
@@ -284,10 +284,10 @@ const Components = ({useCanvasHelpers}) => {
           />
           <Text
             style={{
-              fontSize: getResponsiveHeight(12),
+              fontSize: getResponsiveHeight(11),
               fontFamily: 'Arial',
               color: '#F1F1F1',
-              marginTop: getResponsiveHeight(12),
+              marginTop: getResponsiveHeight(16),
             }}
           >
             Upload Image
@@ -305,8 +305,9 @@ const Components = ({useCanvasHelpers}) => {
           alignItems: 'center',
         }}>
           <EcoPaintBrush 
-            stroke = {'#000000'}
-            height={getResponsiveHeight(40)}
+            stroke = '#000000'
+            fill = '#000000'
+            height={getResponsiveHeight(48)}
           />
         </View>
       )
@@ -659,7 +660,11 @@ const Components = ({useCanvasHelpers}) => {
   }
 
   return (
-    <SlideUp toggler={() => setShowComponentsSlideup(false)} zIndex={25}>
+    <SlideUp 
+      toggler={() => setShowComponentsSlideup(false)} 
+      zIndex={25}
+      offset={-400}
+    >
       <View style={{
         paddingHorizontal: getResponsiveWidth(16),
       }}>

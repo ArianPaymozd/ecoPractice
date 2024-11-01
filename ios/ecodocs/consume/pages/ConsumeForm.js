@@ -6,6 +6,7 @@ import { useGlobalState } from "../../Context"
 import TextComponent from "../../global/elements/TextComponent"
 import SingleLineInput from "../../global/elements/SingleLineInput"
 import Checkbox from "../../global/elements/Checkbox"
+import Radio from "../../global/elements/Radio"
 import Drawing from "../../global/elements/Drawing"
 import Slider from "../../global/elements/Slider/Slider"
 import LongitudeLatitude from "../../global/elements/LongitudeLatitude"
@@ -65,6 +66,8 @@ const ConsumeForm = ({useConsumeHelpers}) => {
     handleWildlifeSearch,
     handleSignature,
     handleImageUpload,
+    handleCheckbox,
+    handleRadio,
 
   } = useConsumeHelpers
 
@@ -153,7 +156,8 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                 }}>
                   {element.elementType === "text" && <TextComponent element={elementInfo} />}
                   {element.elementType === "singleLineText" && <SingleLineInput element={element} handler={handleEditInput} />}
-                  {element.elementType === "checkBox" && <Checkbox element={element} handler={handleEditInput} />}
+                  {element.elementType === "checkBox" && <Checkbox element={element} handler={handleCheckbox} />}
+                  {element.elementType === "radio" && <Radio element={element} handler={handleRadio} />}
                   {element.elementType === "drawing" && <Drawing element={element} handler={() => handleOpenDrawing(element.elementID)} />}
                   {element.elementType === "slider" && <Slider element={element} handler={handleSliderValue}/>}
                   {element.elementType === "longitudeLatitude" && <LongitudeLatitude element={element} handler={handleGetLocation}/>}
