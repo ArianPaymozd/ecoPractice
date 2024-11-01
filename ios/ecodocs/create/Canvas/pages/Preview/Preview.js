@@ -17,14 +17,14 @@ import StaticItem from "./StaticItem";
 import { useGlobalState } from "../../../../Context";
 import WildlifePlantSearch from "../../../../consume/pages/WildlifePlantSearch/WildlifePlantSearch";
 
-const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
+const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 	const {
 		deviceHeight,
 		deviceWidth,
 		getResponsiveHeight,
 		getResponsiveWidth,
 		setPopupMsgState,
-        setClearPopupState,
+		setClearPopupState,
 	} = useUniversalState()
 
 	const {
@@ -32,11 +32,11 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 		cameFromModal,
 	} = useGlobalState()
 
-	const helpers = usePreviewHelpers({useCanvasHelpers, useCreateHelpers})
+	const helpers = usePreviewHelpers({ useCanvasHelpers, useCreateHelpers })
 
 	const {
 		selectedElement, setSelectedElement,
-		display, setDisplay,	
+		display, setDisplay,
 		blocks, setBlocks,
 		displaySeperators, setDisplaySeperators,
 		isStatic, setIsStatic,
@@ -104,7 +104,7 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 							backgroundColor: isStatic ? 'transparent' : '#76B1CC',
 						}}
 					>
-						<View 
+						<View
 							style={{
 								height: getResponsiveHeight(8),
 								width: getResponsiveWidth(8),
@@ -115,26 +115,26 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 							}}
 						/>
 					</TouchableOpacity>
-					<TouchableOpacity 
-						style={{marginRight: getResponsiveWidth(24)}}
+					<TouchableOpacity
+						style={{ marginRight: getResponsiveWidth(24) }}
 						onPress={() => handleUndo()}
 					>
 						<EcoUndo />
 					</TouchableOpacity>
 
-					<TouchableOpacity 
-						style={{marginRight: getResponsiveWidth(24)}}
+					<TouchableOpacity
+						style={{ marginRight: getResponsiveWidth(24) }}
 						onPress={() => handleRedo()}
 					>
 						<EcoRedo />
 					</TouchableOpacity>
 
-					<TouchableOpacity 
+					<TouchableOpacity
 						onPress={() => handleSubmit()}
 					>
 						<Text
 							style={{
-								fontFamily: 'Poppins-SemiBold',	
+								fontFamily: 'Poppins-SemiBold',
 								fontSize: getResponsiveHeight(15),
 								color: "#93DDFF",
 							}}
@@ -159,36 +159,36 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 			</Text>
 
 			<ScrollView style={{
-				backgroundColor: '#f1f1f1', 
+				backgroundColor: '#f1f1f1',
 				height: getResponsiveHeight(666),
 				paddingHorizontal: getResponsiveWidth(16),
 			}}>
 				{
-					!isStatic && 
+					!isStatic &&
 					<GestureDetector gesture={drag}>
 						<Pressable>
-						{
-							display && display.flatMap((element, idx) => {
-								return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
-							})
-						}
-						{
-							displaySeperators && displaySeperators.flatMap((element, idx) => {
-								return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
-							})
-						}
+							{
+								display && display.flatMap((element, idx) => {
+									return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+								})
+							}
+							{
+								displaySeperators && displaySeperators.flatMap((element, idx) => {
+									return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+								})
+							}
 						</Pressable>
 					</GestureDetector>
 				}
 				{
-					isStatic && 
-						<Pressable>
+					isStatic &&
+					<Pressable>
 						{
 							display && display.flatMap((element, idx) => {
 								return [<StaticItem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
 							})
 						}
-						</Pressable>
+					</Pressable>
 				}
 			</ScrollView>
 
@@ -210,9 +210,9 @@ const Preview = ({useCanvasHelpers, useCreateHelpers}) => {
 				</View>
 			)}
 
-      {showWildlifeSearch && (
-				<WildlifePlantSearch 
-					onClose={() => setShowWildlifeSearch(false)} 
+			{showWildlifeSearch && (
+				<WildlifePlantSearch
+					onClose={() => setShowWildlifeSearch(false)}
 					checkedItems={checkedItems}
 					handleCheckboxPress={handleCheckboxPress}
 				/>

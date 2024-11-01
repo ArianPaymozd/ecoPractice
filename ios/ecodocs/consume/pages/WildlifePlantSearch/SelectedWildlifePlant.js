@@ -1,7 +1,9 @@
 import { FlatList, Text, TouchableOpacity, View } from "react-native";
 import { useUniversalState } from "../../../../Context";
 import EcoBackArrow from "../../../../assets/EcoBackArrow.svg";
-import { WildlifePlantItem, tempList } from "./WildlifePlantItem";
+import { WildlifePlantItem } from "./WildlifePlantItem";
+import { loadWildlifeData } from "./WildlifeDataManager";
+import { useEffect, useState } from "react";
 
 const SelectedWildlifePlant = ({ onClose, checkedItems, handleCheckboxPress, selectedCount }) => {
   const {
@@ -11,7 +13,17 @@ const SelectedWildlifePlant = ({ onClose, checkedItems, handleCheckboxPress, sel
     getResponsiveHeight,
   } = useUniversalState();
 
-  const checkedList = tempList.filter(item => checkedItems[item]);
+  const [wildlifeData, setWildlifeData] = useState([]);
+
+  useEffect(() => {
+    const initializeData = async () => {
+      const data = await loadWildlifeData();
+      setWildlifeData(data);
+    };
+    initializeData();
+  }, []);
+
+  const checkedList = wildlifeData.filter(item => checkedItems[item]);
 
   return (
     <View
@@ -40,10 +52,10 @@ const SelectedWildlifePlant = ({ onClose, checkedItems, handleCheckboxPress, sel
           <EcoBackArrow height={getResponsiveHeight(16)} width={getResponsiveWidth(12)} />
         </TouchableOpacity>
         <Text
-          style={{ 
+          style={{
             color: '#F1F1F1',
             marginLeft: getResponsiveWidth(20),
-            fontSize: 16, 
+            fontSize: 16,
             fontFamily: 'Poppins-SemiBold',
           }}
         >
@@ -53,7 +65,7 @@ const SelectedWildlifePlant = ({ onClose, checkedItems, handleCheckboxPress, sel
       <FlatList
         data={checkedList}
         renderItem={({ item }) => (
-          <WildlifePlantItem 
+          <WildlifePlantItem
             item={item}
             getResponsiveHeight={getResponsiveHeight}
             getResponsiveWidth={getResponsiveWidth}

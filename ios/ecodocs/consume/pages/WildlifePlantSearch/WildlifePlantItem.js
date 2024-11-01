@@ -2,8 +2,6 @@ import React from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import EcoCheckWhite from "../../../assets/icons/EcoCheckWhite.svg";
 
-export const tempList = ['Luffy', 'Bartolomeo', 'Chungus'];
-
 export const WildlifePlantItem = ({ item, getResponsiveHeight, getResponsiveWidth, checked, onPress }) => {
   return (
     <View
