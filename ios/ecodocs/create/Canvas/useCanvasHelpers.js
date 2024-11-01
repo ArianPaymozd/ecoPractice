@@ -172,28 +172,28 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Multi-line Input"
     },
-    table: {
-      elementType: "table",
-      formID: docInfo.formID,
-      x: 0,
-      y: 0,
-      height: 200,
-      width: 300,
-      rotation: 0,
-      columns: 5,
-      rows: 5,
-      row_0_height: 40,
-      column_0_width: 60,
-      row_1_height: 40,
-      column_1_width: 60,
-      row_2_height: 40,
-      column_2_width: 60,
-      row_3_height: 40,
-      column_3_width: 60,
-      row_4_height: 40,
-      column_4_width: 60,
-      elementName: "Table"
-    },
+    // table: {
+    //   elementType: "table",
+    //   formID: docInfo.formID,
+    //   x: 0,
+    //   y: 0,
+    //   height: 200,
+    //   width: 300,
+    //   rotation: 0,
+    //   columns: 5,
+    //   rows: 5,
+    //   row_0_height: 40,
+    //   column_0_width: 60,
+    //   row_1_height: 40,
+    //   column_1_width: 60,
+    //   row_2_height: 40,
+    //   column_2_width: 60,
+    //   row_3_height: 40,
+    //   column_3_width: 60,
+    //   row_4_height: 40,
+    //   column_4_width: 60,
+    //   elementName: "Table"
+    // },
     horizontalLine: {
       elementType: "horizontalLine",
       formID: docInfo.formID,
@@ -370,6 +370,26 @@ const useCanvasHelpers = (useCreateHelpers) => {
       elementName: "Slider",
       maxValue: 10,
     },
+  }
+
+  const tableOptions = {
+    text: true,
+    singleLineText: true,
+    checkBox: true,
+    slider: true,
+    longitudeLatitude: true,
+    timestamp: true,
+    date: true,
+    temperature: true,
+    windSpeed: true,
+    windDirection: true,
+    precipitation: true,
+    address: true,
+    map: true,
+    wildlifeSearch: true,
+    plantSearch: true,
+    signature: true,
+    consumerImage: true,
   }
   
   const initialScale = docInfo.width > docInfo.height ? getResponsiveWidth(358) / docInfo.width : getResponsiveHeight(403) / docInfo.height
@@ -1270,11 +1290,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
       if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
     }
 
-    const handleAddCheckboxOption = (elementID) => {
+    const handleAddCheckboxOption = (elementID = selected.elementID) => {
       const newCount = Object.keys(selected).filter(key => key.startsWith('check_') && key.endsWith('_label')).length;
       
       const newElements = [...elements].map(element => {
-        if (element.elementID === selected.elementID) {
+        if (element.elementID === elementID) {
           return {
             ...element,
             [`check_${newCount}_label`]: ``,
@@ -1285,13 +1305,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
       })
       
       setElements(newElements);
-      setSelected(newElements.find(doc => doc.elementID === selected.elementID))
+      setSelected(newElements.find(doc => doc.elementID === elementID))
     };
 
-    const handleRemoveCheckboxOption = (idx, elementID) => {
+    const handleRemoveCheckboxOption = (idx, elementID = selected.elementID) => {
 
       const newElement = {
-        ...selected
+        ...elements.find(doc => doc.elementID === elementID)
       }
       delete newElement[`check_${idx}_label`]
       delete newElement[`check_${idx}_value`]
@@ -1306,20 +1326,20 @@ const useCanvasHelpers = (useCreateHelpers) => {
         newElement[`check_${index}_value`] = tempValue
       })
       const newElements = [...elements].map(element => {
-        if (element.elementID === selected.elementID) {
+        if (element.elementID === elementID) {
           return newElement
         }
         return element
       })
       setElements(newElements)
-      setSelected(newElements.find(doc => doc.elementID === selected.elementID))
+      setSelected(newElements.find(doc => doc.elementID === elementID))
     };
 
-    const handleAddRadioOption = (elementID) => {
+    const handleAddRadioOption = (elementID = selected.elementID) => {
       const newCount = Object.keys(selected).filter(key => key.startsWith('radio_') && key.endsWith('_label')).length;
       
       const newElements = [...elements].map(element => {
-        if (element.elementID === selected.elementID) {
+        if (element.elementID === elementID) {
           return {
             ...element,
             [`radio_${newCount}_label`]: ``,
@@ -1330,13 +1350,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
       })
       
       setElements(newElements);
-      setSelected(newElements.find(doc => doc.elementID === selected.elementID))
+      setSelected(newElements.find(doc => doc.elementID === elementID))
     };
 
-    const handleRemoveRadioOption = (idx, elementID) => {
+    const handleRemoveRadioOption = (idx, elementID = selected.elementID) => {
 
       const newElement = {
-        ...selected
+        ...elements.find(doc => doc.elementID === elementID)
       }
       delete newElement[`radio_${idx}_label`]
       delete newElement[`radio_${idx}_value`]
@@ -1351,13 +1371,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
         newElement[`radio_${index}_value`] = tempValue
       })
       const newElements = [...elements].map(element => {
-        if (element.elementID === selected.elementID) {
+        if (element.elementID === elementID) {
           return newElement
         }
         return element
       })
       setElements(newElements)
-      setSelected(newElements.find(doc => doc.elementID === selected.elementID))
+      setSelected(newElements.find(doc => doc.elementID === elementID))
     };
 
     const handleSelectImage = async (elementID) => {
@@ -1391,7 +1411,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
     const handleOpenPreview = () => {
       const newElements = orderElements()
-      setPreviewElements(newElements)
+      setPreviewElements(newElements.filter(i => !i.cellID || i.cellID === undefined))
       setShowPreviewMode(true)
     }
 
@@ -1403,22 +1423,31 @@ const useCanvasHelpers = (useCreateHelpers) => {
       const middleY = (docInfo.height / 2) - (element.height / 2)
       element.x = middleX
       element.y = middleY
-      if (elementType === "table") {
+      if (elementType === "table" && !editingTable) {
         const cells = []
         for (let i = 0; i < element.rows; i++) {
           for (let j = 0; j < element.columns; j++) {
-            cells.push({rowStart: i, columnStart: j, rowEnd: i, columnEnd: j})
+            cells.push({rowStart: i, columnStart: j, rowEnd: i, columnEnd: j, id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')})
           }
         }
         setTableElements(cells)
       }
+      if (editingTable) {
+        const selectedCellInfo = tableElements.find(cell => cell.id === selectedCell.id)
+        element.cellID = selectedCellInfo.id
+        element.x = 0
+        element.y = 0
+        element.width = "100%"
+        element.height = "100%"
+      }
+      console.log(element)
       setElements(prev => ([...prev, element])) 
       const range = {id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height}
-      setUsed(prev => ([...prev, range]))
+      !editingTable && setUsed(prev => ([...prev, range]))
       moveHistory.current = [...moveHistory.current.slice(0, moveIndex.current), {...element, move: "add"}]
       moveIndex.current = moveHistory.current.length
       setShowComponentsSlideup(false)
-      if (elementType !== "table") {
+      if (elementType !== "table" && !editingTable) {
         setSelected(element)
         resizeHeight.value = element.height
         resizeWidth.value = element.width
@@ -1561,11 +1590,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
     const handleMergeCells = () => {
       const cells = []
+      const newElements = [...tableElements]
       for (const cell of tableElements) {
         if (cell.rowStart > cellSelect.value.bottomRow || cell.rowEnd < cellSelect.value.topRow || cell.columnStart > cellSelect.value.rightColumn || cell.columnEnd < cellSelect.value.leftColumn) {
           cells.push(cell)
         } else {
-          if (cell.rowStart === cellSelect.value.topRow && cell.columnStart === cellSelect.value.leftColumn) {
+          if (cell.id === selectedCell.id) {
             cells.push({
               ...cell,
               rowStart: cellSelect.value.topRow,
@@ -1578,6 +1608,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
               width: cellSelectWidth.value
             })
           } else {
+
             console.log(cell.rowStart, cell.columnStart, "ASDASD")
           }
         }
@@ -1602,6 +1633,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
               rowEnd: i, 
               columnStart: j, 
               columnEnd: j,
+              id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
             })
           }
         }
@@ -1620,6 +1652,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
               rowEnd: j, 
               columnStart: i, 
               columnEnd: i,
+              id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
             })
           }
         }
@@ -1655,6 +1688,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setShowTemplatePage(true)
       setShowCanvas(false)
     }
+
+
 
 
     const styles = StyleSheet.create({
@@ -1712,6 +1747,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
 
+      tableOptions,
+
+
+
       screenshotRef,
 
 
@@ -1744,6 +1783,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
 
+      cellSelect,
       drag,
       zoom,
       gestures,
