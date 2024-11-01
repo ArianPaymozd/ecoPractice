@@ -46,7 +46,7 @@ import ImageComponent from "./elements/Image"
 import ConsumerImage from "./elements/ConsumerImage"
 import Drawing from "./elements/Drawing"
 import WildlifeSearch from "./elements/WildlifeSearch"
-import PlantSearch from "./elements/PlantSearch"
+// import PlantSearch from "./elements/PlantSearch"
 
 
 const Canvas = ({useCreateHelpers}) => {
@@ -311,15 +311,15 @@ const Canvas = ({useCreateHelpers}) => {
                       />
                     )
                   }
-                  if (element.elementType === "plantSearch") {
-                    return (
-                      <PlantSearch
-                        index={index}
-                        element={element}
-                        useCanvasHelpers={helpers}
-                      />
-                    )
-                  }
+                  // if (element.elementType === "plantSearch") {
+                  //   return (
+                  //     <PlantSearch
+                  //       index={index}
+                  //       element={element}
+                  //       useCanvasHelpers={helpers}
+                  //     />
+                  //   )
+                  // }
                   if (element.elementType === "slider") {
                     return (
                       <Slider

@@ -101,9 +101,12 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     address: true,
     map: true,
     wildlifeSearch: true,
-    plantSearch: true,
+    // plantSearch: true,
     signature: true,
     consumerImage: true,
+    radio: true,
+    multiLineText: true,
+    image: true,
   }
   
   
