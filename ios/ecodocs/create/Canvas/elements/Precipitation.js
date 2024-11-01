@@ -37,8 +37,9 @@ const Precipitation = ({element, index, useCanvasHelpers}) => {
       <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
         <View style={{
           paddingHorizontal: getResponsiveWidth(12),
-					height: element.height,
-					width: element.width,
+					height: "100%",
+					width: "100%",
+          overflow: "hidden",
           alignItems: "center",
           flexDirection: "row",
           justifyContent: 'space-between'

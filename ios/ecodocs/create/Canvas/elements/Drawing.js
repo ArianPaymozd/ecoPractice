@@ -39,8 +39,9 @@ const Drawing = ({element, index, useCanvasHelpers}) => {
 				<View style={{
 					justifyContent: "center",
 					alignItems: "center",
-					height: element.height,
-					width: element.width,
+					height: "100%",
+					width: "100%",
+          overflow: "hidden",
 					paddingHorizontal: getResponsiveWidth(12),
           borderRadius: 5, 
 					borderWidth: 1.5, 

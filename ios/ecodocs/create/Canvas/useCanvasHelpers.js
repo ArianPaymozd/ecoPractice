@@ -69,6 +69,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [selectingCells, setSelectingCells] = useState(false)
   const [editingCheckbox, setEditingCheckbox] = useState(false)
   const [editingRadio, setEditingRadio] = useState(false) 
+  const [showEditTable, setShowEditTable] = useState(false)
   
   
   
@@ -1580,6 +1581,66 @@ const useCanvasHelpers = (useCreateHelpers) => {
       cellInfo.value = cells
     }
 
+    const handleEditTable = (rows, columns) => {
+      if (selected.rows === rows && selected.columns === columns) return
+      const newTable = {...selected}
+      const newCells = [...tableElements]
+      let height = selected.height
+      let width = selected.width
+      if (rows > selected.rows) {
+        for (let i = selected.rows; i < rows; i++) {
+          newTable[`row_${i}_height`] = 40
+          height += 40
+          for (let j = 0; j < columns; j++) {
+            newCells.push({
+              rowStart: i, 
+              rowEnd: i, 
+              columnStart: j, 
+              columnEnd: j,
+            })
+          }
+        }
+      } else {
+        for (let i = rows; i < selected.rows; i++) {
+          delete newTable[`row_${i}_height`]
+        }
+      }
+      if (columns > selected.columns) {
+        for (let i = selected.columns; i < columns; i++) {
+          width += 40
+          newTable[`column_${i}_width`] = 40
+          for (let j = 0; j < rows; j++) {
+            newCells.push({
+              rowStart: j, 
+              rowEnd: j, 
+              columnStart: i, 
+              columnEnd: i,
+            })
+          }
+        }
+      } else {
+        for (let i = columns; i < selected.columns; i++) {
+          delete newTable[`column_${i}_width`]
+        }
+      }
+      newTable.rows = rows
+      newTable.columns = columns
+      newTable.height = height
+      newTable.width = width
+      resizeHeight.value = height
+      resizeWidth.value = width
+      setElements(elements.map(doc => {
+        if (doc.elementID === selected.elementID) {
+          return newTable
+        }
+        return doc
+      }))
+      setSelected(newTable)
+      tableData.value = newTable
+      setTableElements(newCells)
+      cellInfo.value = newCells
+    }
+
     const handleLeaveCanvas = () => {
       setDocInfo({})
       setElements([])
@@ -1640,6 +1701,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       editingCheckbox, setEditingCheckbox,
       setMoving,
       editingRadio, setEditingRadio,
+      showEditTable, setShowEditTable,
 
 
 
@@ -1703,6 +1765,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       handleRemoveCheckboxOption,
       handleRemoveRadioOption,
       handleAddRadioOption,
+      handleEditTable,
 
 
 

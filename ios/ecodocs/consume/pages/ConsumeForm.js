@@ -21,6 +21,7 @@ import WildlifeSearch from "../../global/elements/WildlifeSearch"
 import PlantSearch from "../../global/elements/PlantSearch"
 import Signature from "../../global/elements/Signature"
 import ConsumerImage from "../../global/elements/ConsumerImage"
+import MultiLineTextInput from "../../global/elements/MultiLineTextInput"
 
 
 const ConsumeForm = ({useConsumeHelpers}) => {
@@ -169,6 +170,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                   {element.elementType === 'plantSearch' && <PlantSearch element={element} handler={handleWildlifeSearch}/>}
                   {element.elementType === 'signature' && <Signature element={element} handler={() => handleOpenDrawing(element.elementID)}/>}
                   {element.elementType === 'consumerImage' && <ConsumerImage element={element} handler={handleImageUpload}/>}
+                  {element.elementType === 'multiLineText' && <MultiLineTextInput element={element} handler={handleEditInput}/>}
                 </View>
               )
             })

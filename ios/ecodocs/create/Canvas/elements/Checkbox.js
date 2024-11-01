@@ -37,10 +37,17 @@ const Checkbox = ({element, index, useCanvasHelpers}) => {
   return (
     <>
 			<AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
+				<View
+					style={{
+						height: "100%",
+						width: "100%",
+						overflow: "hidden",
+					}}
+				>
 				{
-					Object.keys(selected).filter(key => key.startsWith("check_") && key.endsWith("_label")).map((key, i) => {
+					Object.keys(element).filter(key => key.startsWith("check_") && key.endsWith("_label")).map((key, i) => {
 						const idx = key.split("_")[1]
-						const value = selected[`check_${idx}_label`]
+						const value = element[`check_${idx}_label`]
 
 						return (
 							<View style={{
@@ -75,6 +82,7 @@ const Checkbox = ({element, index, useCanvasHelpers}) => {
 						)
 					})
 				}
+				</View>
 			</AnimatedItem>
     </>
   )

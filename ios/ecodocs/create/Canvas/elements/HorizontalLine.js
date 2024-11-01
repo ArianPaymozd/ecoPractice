@@ -37,8 +37,8 @@ const HorizontalLine = ({element, index, useCanvasHelpers}) => {
 				<View style={{
 					justifyContent: "center",
 					alignItems: "center",
-					height: element.height,
-					width: element.width,
+					height: "100%",
+					width: "100%",
 					paddingHorizontal: getResponsiveWidth(12),
 				}}>
 					<View style={{

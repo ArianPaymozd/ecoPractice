@@ -321,7 +321,6 @@ const useConsumeHelpers = () => {
     })
     if (completed) {
       if (!showSubmitResponse && !shownPages["show_send_response"]) {
-        console.log("HELLOOO")
         setShowSubmitResponse(true)
         return
       }

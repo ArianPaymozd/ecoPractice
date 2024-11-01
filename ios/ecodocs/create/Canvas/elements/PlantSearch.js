@@ -38,8 +38,9 @@ const PlantSearch = ({element, index, useCanvasHelpers}) => {
         <View style={{
           paddingHorizontal: getResponsiveWidth(12),
 					paddingVertical: getResponsiveHeight(12),
-					height: element.height,
-					width: element.width,
+					height: "100%",
+					width: "100%",
+          overflow: "hidden",
           flexDirection: "row",
 					borderRadius: 7, 
 					borderWidth: 1, 

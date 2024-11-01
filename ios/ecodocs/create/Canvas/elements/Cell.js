@@ -51,6 +51,7 @@ const Cell = ({element, cell, useCanvasHelpers, idx}) => {
         for (let i = 0; i < cell.rowStart; i++) {
           res += usedData[`row_${i}_height`]
         }
+        console.log("top", res)
         return res
       })
       const left = useDerivedValue(() => {
@@ -59,6 +60,7 @@ const Cell = ({element, cell, useCanvasHelpers, idx}) => {
         for (let i = 0; i < cell.columnStart; i++) {
           res += usedData[`column_${i}_width`]
         }
+        console.log("left", res)
         return res
       })
       const height = useDerivedValue(() => {
@@ -67,6 +69,7 @@ const Cell = ({element, cell, useCanvasHelpers, idx}) => {
         for (let i = cell.rowStart; i <= cell.rowEnd; i++) {
           res += usedData[`row_${i}_height`]
         }
+        console.log("height", res)
         return res
       })
       const width = useDerivedValue(() => {
@@ -75,13 +78,14 @@ const Cell = ({element, cell, useCanvasHelpers, idx}) => {
         for (let i = cell.columnStart; i <= cell.columnEnd; i++) {
           res += usedData[`column_${i}_width`]
         } 
+        console.log("width", res)
         return res
       })          
       const style = useAnimatedStyle(() => ({
-        height: height.value,
-        width: width.value,
-        top: top.value,
-        left: left.value,
+        height: isNaN(height.value) ? 0 : height.value,
+        width: isNaN(width.value) ? 0 : width.value,
+        top: isNaN(top.value) ? 0 : top.value,
+        left: isNaN(left.value) ? 0 : left.value,
         borderColor: curCell.value?.rowStart === cell.rowStart && curCell.value?.columnStart === cell.columnStart ? "blue" : "black",
       }))
 
