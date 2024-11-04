@@ -14,6 +14,7 @@ import EcoAddOption from "../../../assets/icons/EcoAddOption.svg"
 import EcoDeleteTick from "../../../assets/icons/EcoDeleteTick.svg"
 import EcoBack from "../../../../assets/EcoBackArrow.svg"
 import { useGlobalState } from "../../../Context"
+import { useState } from "react"
 
 
 
@@ -40,10 +41,10 @@ const RadioTools = ({useCanvasHelpers}) => {
     handleEditElement,
     handleRemoveRadioOption,
     handleAddRadioOption,
-    handleCheckBox,
 
   } = useCanvasHelpers 
   const keyboardHeight = useKeyboard()
+  const [focusedItem, setFocusedItem] = useState(null)
 
   return (
     <>
@@ -134,8 +135,14 @@ const RadioTools = ({useCanvasHelpers}) => {
                 maxHeight: 4 * getResponsiveHeight(62) + getResponsiveHeight(156),
               }}>
 							<Pressable>
-								{Object.keys(selected).filter(key => key.startsWith('radio_') && key.endsWith('_label')).map((element, index) => {
+              { Object.keys(selected).filter(key => key.startsWith('radio_') && key.endsWith('_label')).map((element, index) => {
 									const count = element.split('_')[1]
+                  const label = selected[`radio_${count}_label`]
+                  const bold = selected[`radio_${count}_bold`]
+                  const italic = selected[`radio_${count}_italic`]
+                  const underline = selected[`radio_${count}_underline`]
+                  const font = selected[`radio_${count}_font`]
+                  const size = selected[`radio_${count}_size`]
 									return (
 										<View style={{
 											flexDirection: 'row',
@@ -161,12 +168,18 @@ const RadioTools = ({useCanvasHelpers}) => {
 												style={{
 													color: '#f1f1f1',
 													fontSize: getResponsiveHeight(16),
+                          fontFamily: font,
+                          fontSize: size,
+                          fontWeight: bold ? "bold" : "normal",
+                          fontStyle: italic ? "italic" : "normal",
+                          textDecorationLine: underline ? "underline" : "none",
 												}}
 												placeholder={`Option ${parseInt(count) + 1}`}
 												placeholderTextColor='rgba(204,204,204,0.7)'
-												value={selected[`radio_${count}_label`]}
-												onChangeText={(text) => handleCheckBox(`radio_${count}_label`, text, selected.elementID)}
+												value={label}
+												onChangeText={(text) => handleEditElement(`radio_${count}_label`, text, selected.elementID)}
 												numberOfLines={1}
+                        onFocus={() => setFocusedItem(count)}
 											/>
 										</View>
 									)
@@ -230,46 +243,50 @@ const RadioTools = ({useCanvasHelpers}) => {
 						width={getResponsiveWidth(21)} 
 					/>
 				</TouchableOpacity>
+        {focusedItem &&
+          <>
+            <View 
+              style={{
+                height: getResponsiveHeight(25),
+                width: 1,
+                backgroundColor: "#818181",
+                marginLeft: getResponsiveWidth(16),
+                marginRight: getResponsiveWidth(16),
+              }}
+            />
 
-				<View 
-          style={{
-            height: getResponsiveHeight(25),
-            width: 1,
-            backgroundColor: "#818181",
-            marginLeft: getResponsiveWidth(16),
-						marginRight: getResponsiveWidth(16),
-          }}
-        />
-
-        <TouchableOpacity
-          onPress={() => {setShowTextOptions(true)}}
-        >
-          <EcoTextOptions height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            marginLeft: getResponsiveWidth(24),
-          }}
-          onPress={() => handleEditElement(selected.elementID, "bold", selected.bold ? false : true)}
-        >
-          <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            marginLeft: getResponsiveWidth(24),
-          }}
-          onPress={() => handleEditElement(selected.elementID, "italic", selected.italic ? false : true)}
-        >
-          <EcoItalics height={getResponsiveHeight(14)} width={getResponsiveWidth(12)} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            marginLeft: getResponsiveWidth(24),
-          }}
-          onPress={() => handleEditElement(selected.elementID, "underline", selected.underline ? false : true)}
-        >
-          <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(12)} />
-        </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {setShowTextOptions(true)}}
+            >
+              <EcoTextOptions height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+              onPress={() => handleEditElement(`radio_${focusedItem}_bold`, selected[`radio_${focusedItem}_bold`] ? false : true, selected.elementID)}
+            >
+              <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+              onPress={() => handleEditElement(`radio_${focusedItem}_italic`, selected[`radio_${focusedItem}_italic`] ? false : true, selected.elementID)}
+            >
+              <EcoItalics height={getResponsiveHeight(14)} width={getResponsiveWidth(12)} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+              onPress={() => handleEditElement(`radio_${focusedItem}_underline`, selected[`radio_${focusedItem}_underline`] ? false : true, selected.elementID)}
+            >
+              <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(12)} />
+            </TouchableOpacity>
+          
+          </>
+        }
         </Pressable>
       </ScrollView>
       {
@@ -277,7 +294,7 @@ const RadioTools = ({useCanvasHelpers}) => {
         <View
           style={{
             position: "absolute",
-            bottom: 0,
+            bottom: keyboardHeight,
             left: 0,
             width: getResponsiveWidth(390),
             height: getResponsiveHeight(224),
@@ -309,7 +326,7 @@ const RadioTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
-              onPress={() => handleEditElement(selected.elementID, "bold", selected.bold ? false : true)}
+              onPress={() => handleEditElement(`radio_${focusedItem}_bold`, selected[`radio_${focusedItem}_bold`] ? false : true, selected.elementID)}
             >
               <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -317,7 +334,7 @@ const RadioTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
-              onPress={() => handleEditElement(selected.elementID, "italic", selected.italic ? false : true)}
+              onPress={() => handleEditElement(`radio_${focusedItem}_italic`, selected[`radio_${focusedItem}_italic`] ? false : true, selected.elementID)}
             >
               <EcoItalics height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -325,7 +342,7 @@ const RadioTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
-              onPress={() => handleEditElement(selected.elementID, "underline", selected.underline ? false : true)}
+              onPress={() => handleEditElement(`radio_${focusedItem}_underline`, selected[`radio_${focusedItem}_underline`] ? false : true, selected.elementID)}
             >
               <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -362,7 +379,7 @@ const RadioTools = ({useCanvasHelpers}) => {
                   fontSize: getResponsiveHeight(15),
                 }}
               >
-                {selected.font}
+                {selected[`radio_${focusedItem}_font`] || "Arial"}
               </Text>
               <View
                 style={{
@@ -404,7 +421,7 @@ const RadioTools = ({useCanvasHelpers}) => {
                   marginLeft: getResponsiveWidth(8),
                   transform: [{ rotate: "270deg" }]
                 }}
-                onPress={() => handleEditElement(selected.elementID, "fontSize", selected.fontSize - 1)}
+                onPress={() => handleEditElement(`radio_${focusedItem}_size`, selected[`radio_${focusedItem}_size`] - 1, selected.elementID)}
               >
                 <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
               </TouchableOpacity>
@@ -416,14 +433,14 @@ const RadioTools = ({useCanvasHelpers}) => {
                   marginLeft: getResponsiveWidth(24),
                 }}
               >
-                {selected.fontSize || 0}
+                {selected[`radio_${focusedItem}_size`]}
               </Text>
               <TouchableOpacity
                 style={{
                   marginLeft: getResponsiveWidth(24),
                   transform: [{ rotate: "90deg" }]
                 }}
-                onPress={() => handleEditElement(selected.elementID, "fontSize", selected.fontSize + 1)}
+                onPress={() => handleEditElement(`radio_${focusedItem}_size`, selected[`radio_${focusedItem}_size`] + 1, selected.elementID)}
               >
                 <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
               </TouchableOpacity>

@@ -118,7 +118,6 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
 
 
   const returnElement = () => {
-    console.log(cellElement)
     if (cellElement.elementType === "text") {
       return (
         <TextComponent

@@ -343,36 +343,36 @@ const Components = ({useCanvasHelpers}) => {
         </View>
       )
     }
-    // if (element.elementType === "table") {
-    //   return (
-    //     <View
-    //       style={{
-    //         width: getResponsiveWidth(139),
-    //         height: getResponsiveHeight(75),
-    //         flexDirection: 'row',
-    //         flexWrap: 'wrap',
-    //       }}
-    //     >
-    //       {
-    //         Array(6).fill(0).map((_, i) => {
-    //           return (
-    //             <View
-    //               style={{
-    //                 width: getResponsiveWidth(69),
-    //                 height: getResponsiveHeight(25),
-    //                 borderColor: '#F1F1F1',
-    //                 borderTopWidth: i > 1 ? .5 : 1.2,
-    //                 borderBottomWidth: i < 4 ? .5 : 1.2,
-    //                 borderRightWidth: i % 2 === 0 ? .5 : 1.2,
-    //                 borderLeftWidth: i % 2 === 1 ? .5 : 1.2,
-    //               }}
-    //             />
-    //           )
-    //         })
-    //       }
-    //     </View>
-    //   )
-    // }
+    if (element.elementType === "table") {
+      return (
+        <View
+          style={{
+            width: getResponsiveWidth(139),
+            height: getResponsiveHeight(75),
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+          }}
+        >
+          {
+            Array(6).fill(0).map((_, i) => {
+              return (
+                <View
+                  style={{
+                    width: getResponsiveWidth(69),
+                    height: getResponsiveHeight(25),
+                    borderColor: '#F1F1F1',
+                    borderTopWidth: i > 1 ? .5 : 1.2,
+                    borderBottomWidth: i < 4 ? .5 : 1.2,
+                    borderRightWidth: i % 2 === 0 ? .5 : 1.2,
+                    borderLeftWidth: i % 2 === 1 ? .5 : 1.2,
+                  }}
+                />
+              )
+            })
+          }
+        </View>
+      )
+    }
     if (element.elementType === "slider") {
       return (
           <EcoSlider1

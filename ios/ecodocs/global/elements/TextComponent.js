@@ -21,7 +21,7 @@ const TextComponent = ({element}) => {
           textDecorationLine: element.underline ? "underline" : "none",
         }}
         setSelectedText={() => {}}
-        handler={(value) => handleEditElement(element.elementID, "text", value)}
+        handler={(value) => handleEditElement( "text", value, element.elementID)}
         text={element.text}
         terms={element.highlighted}
       />

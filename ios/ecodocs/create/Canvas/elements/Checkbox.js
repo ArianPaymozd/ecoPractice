@@ -28,7 +28,6 @@ const Checkbox = ({element, index, useCanvasHelpers}) => {
 
     handleEditElement,
     handleSelectElement,
-		handleCheckBox,
   } = useCanvasHelpers
   
 
@@ -48,6 +47,11 @@ const Checkbox = ({element, index, useCanvasHelpers}) => {
 					Object.keys(element).filter(key => key.startsWith("check_") && key.endsWith("_label")).map((label, i) => {
 						const idx = label.split("_")[1]
 						const value = element[`check_${idx}_label`]
+						const bold = element[`check_${idx}_bold`]
+						const italic = element[`check_${idx}_italic`]
+						const underline = element[`check_${idx}_underline`]
+						const font = element[`check_${idx}_font`]
+						const size = element[`check_${idx}_size`]
 
 						return (
 							<View style={{
@@ -73,7 +77,11 @@ const Checkbox = ({element, index, useCanvasHelpers}) => {
 								/> */}
 								<Text style={{
 									fontSize: getResponsiveHeight(16),
-									fontFamily: "Inter",
+									fontFamily: font,
+									fontSize: size,
+									fontWeight: bold ? "bold" : "normal",
+									fontStyle: italic ? "italic" : "normal",
+									textDecorationLine: underline ? "underline" : "none",
 									color: 'black',
 								}}>
 									{value === '' ? `Option ${parseInt(idx) + 1}` : value}
