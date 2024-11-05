@@ -48,9 +48,9 @@ export default function App() {
     return null;
   }
 
-  if (fontError) {
-    console.error('Error loading fonts:', fontError);
-  }
+  // if (fontError) {
+  //   console.error('Error loading fonts:', fontError);
+  // }
 
   return (
     <ContextProvider>
