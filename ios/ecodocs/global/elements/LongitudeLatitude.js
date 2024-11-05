@@ -54,7 +54,7 @@ const LongitudeLatitude = ({element, handler}) => {
 						fontFamily: 'Inter',
 						paddingBottom: getResponsiveHeight(12),
 					}}>
-						{element['answer_long']}
+						{element.answer[1]}
 					</Text>
 				</View>
 
@@ -69,7 +69,7 @@ const LongitudeLatitude = ({element, handler}) => {
 						fontFamily: 'Inter',
 						paddingBottom: getResponsiveHeight(12),
 					}}>
-						{element['answer_lat']}
+						{element.answer[0]}
 					</Text>
 				</View>
 				

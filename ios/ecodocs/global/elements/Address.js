@@ -14,7 +14,7 @@ const Address = ({element, handler}) => {
   } = useUniversalState()
 	
 	return (
-		!element['answer_address'] ? (
+		!element.answer ? (
 			<Pressable
 				onPress={() => handler(element.elementID)}
 				style={{
@@ -47,7 +47,16 @@ const Address = ({element, handler}) => {
 					borderBottomWidth: 1.25,
 					width: '90%',
 				}}>
-
+					<Text
+						style={{
+							color: 'black',
+							fontSize: getResponsiveHeight(15),
+							fontFamily: 'Inter',
+							paddingBottom: getResponsiveHeight(12),
+						}}
+					>
+						{element.answer}
+					</Text>
 				</View>
 				
 				<TouchableOpacity

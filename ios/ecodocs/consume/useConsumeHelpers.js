@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { useRef, useState, useEffect } from "react"
 import { useGlobalState } from "../Context"
 import useFetchHelpers from "../useFetchHelpers"
 import { useUniversalState } from "../../Context"
@@ -47,6 +47,7 @@ const useConsumeHelpers = () => {
   const [drawID, setDrawID] = useState(null)
   const [isClear, setIsClear] = useState(false)
   const [isChecked, setIsChecked] = useState(false)
+  const [answeredQuestions, setAnsweredQuestions] = useState(0)  
   
   
   
@@ -68,13 +69,15 @@ const useConsumeHelpers = () => {
     longitudeLatitude: true,
     timestamp: true,
     date: true,
-    tempertaure: true,
+    temperature: true,
     precipitation: true,
     windSpeed: true,
     windDirection: true,
+    address: true,
+    map: true,
+    slider: true,
   }
-  
-  
+
   
   
   
@@ -85,7 +88,32 @@ const useConsumeHelpers = () => {
   
   
   // useEffects
-  
+  useEffect(() => {
+    let count = 0
+
+    surveyElements.forEach((element) => {
+      if (element.elementType === 'radio') {
+        Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_value")).map((key) => {
+          if (element[key] === true) count++
+          return
+        })
+      }
+
+      if (element.elementType === 'checkBox') {
+        const checkboxKeys = Object.keys(element).filter(key => key.startsWith("check_") && key.endsWith("_value"))
+        const check = checkboxKeys.some(key => element[key] === true)
+
+        if (check) count++
+      }
+
+      Object.keys(element).filter(key => key === "answer").map((key) => {
+        count++
+      }) 
+    })
+
+    setAnsweredQuestions(count)
+
+  }, [surveyElements]);
   
   
   
@@ -139,10 +167,6 @@ const useConsumeHelpers = () => {
     setSurveyElements(newElements)
   }
 
-  const handleEditCheck = (value, elementID) => {
-
-  }
-
   const handleGetLocation = async (elementID) => {
     let { status } = await Location.requestForegroundPermissionsAsync();
     if (!status) return
@@ -150,8 +174,7 @@ const useConsumeHelpers = () => {
 
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        element['answer_lat'] = location.coords.latitude
-        element['answer_long'] = location.coords.longitude
+        element.answer = [location.coords.latitude, location.coords.longitude]
       }
       return element
     })
@@ -173,10 +196,6 @@ const useConsumeHelpers = () => {
     setClearPopupState(true);
   }
 
-  const handleWildlifeSearch = async (elementID) => {
-
-  }
-
   const handleAddress = async (elementID) => {
     let { status } = await Location.requestForegroundPermissionsAsync();
     if (!status) return
@@ -187,7 +206,7 @@ const useConsumeHelpers = () => {
 
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        element['answer_address'] = 
+        element.answer = 
           `${addresses[0].name}, ${addresses[0].city}, ${addresses[0].region}, ${addresses[0].postalCode}, ${addresses[0].country}`  
       }
       return element
@@ -210,7 +229,7 @@ const useConsumeHelpers = () => {
 
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        element['answer_temp'] = weather.main.temp
+        element.answer = weather.main.temp
       }
       return element
     })
@@ -233,7 +252,7 @@ const useConsumeHelpers = () => {
 
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        {element['answer_precipitation'] = weather?.rain?.['1h'] ? weather.rain['1h'] * 0.03937 : 0}
+        {element.answer = weather?.rain?.['1h'] ? weather.rain['1h'] * 0.03937 : 0}
       }
       return element
     })
@@ -255,7 +274,7 @@ const useConsumeHelpers = () => {
 
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        element['answer_windspeed'] = weather.wind.speed
+        element.answer = weather.wind.speed
       }
       return element
     })
@@ -279,7 +298,7 @@ const useConsumeHelpers = () => {
 
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        element['answer_winddirection'] = direction
+        element.answer = direction
       }
       return element
     })
@@ -304,7 +323,7 @@ const useConsumeHelpers = () => {
   const handleTimestamp = (elementID) => {
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        element[`answer_timestamp`] = 
+        element.answer = 
           `${new Date().getHours()}:${new Date().getMinutes()}:${new Date().getSeconds()}`;
       }
       return element
@@ -317,7 +336,7 @@ const useConsumeHelpers = () => {
   const handleDate = (elementID) => {
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        element[`answer_date`] = 
+        element.answer = 
           `${new Date().getMonth() + 1}/${new Date().getDate()}/${new Date().getFullYear()}`;
       }
       return element
@@ -418,6 +437,7 @@ const useConsumeHelpers = () => {
         showDrawPage, setShowDrawPage,
         drawID, setDrawID,
         isChecked, setIsChecked,
+        answeredQuestions, setAnsweredQuestions,
 
 
 
@@ -435,7 +455,6 @@ const useConsumeHelpers = () => {
         handlePrecipitation,
         handleAddress,
         handleMapUpload,
-        handleWildlifeSearch,
         handleImageUpload,
         handleCheckbox,
         handleRadio,

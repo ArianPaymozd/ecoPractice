@@ -14,7 +14,7 @@ const Temperature = ({element, handler}) => {
   } = useUniversalState()
 	
 	return (
-		!element['answer_temp'] ? (
+		!element.answer ? (
 			<Pressable
 				onPress={() => handler(element.elementID)}
 				style={{
@@ -53,7 +53,7 @@ const Temperature = ({element, handler}) => {
 						fontFamily: 'Inter',
 						paddingBottom: getResponsiveHeight(12),
 					}}>
-						{element['answer_temp']} °F
+						{element.answer} °F
 					</Text>
 				</View>
 				

@@ -14,7 +14,7 @@ const Precipitation = ({element, handler}) => {
   } = useUniversalState()
 	
 	return (
-		!element['answer_precipitation'] && element['answer_precipitation'] !== 0 ? (
+		!element.answer && element.answer !== 0 ? (
 			<Pressable
 				onPress={() => handler(element.elementID)}
 				style={{
@@ -47,7 +47,7 @@ const Precipitation = ({element, handler}) => {
 					borderBottomWidth: 1.25,
 					width: '50%',
 				}}>
-					{element['answer_precipitation'] === 0 ? (
+					{element.answer === 0 ? (
 						<Text style={{
 							color: 'black',
 							fontSize: getResponsiveHeight(15),
@@ -65,7 +65,7 @@ const Precipitation = ({element, handler}) => {
 							fontFamily: 'Inter',
 							paddingBottom: getResponsiveHeight(12),
 						}}>
-							{element['answer_precipitation']} in
+							{element.answer} in
 						</Text>
 						)
 					}

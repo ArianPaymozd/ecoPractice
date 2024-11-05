@@ -14,7 +14,7 @@ const WindDirection = ({element, handler}) => {
   } = useUniversalState()
 	
 	return (
-		!element['answer_winddirection'] ? (
+		!element.answer ? (
 			<Pressable
 				onPress={() => handler(element.elementID)}
 				style={{
@@ -53,7 +53,7 @@ const WindDirection = ({element, handler}) => {
 						fontFamily: 'Inter',
 						paddingBottom: getResponsiveHeight(12),
 					}}>
-						{element['answer_winddirection']} 
+						{element.answer} 
 					</Text>
 				</View>
 				
