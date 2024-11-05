@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import { Keyboard, StyleSheet, Text, TouchableWithoutFeedback, View, TextInput } from 'react-native';
 import * as ScreenOrientation from 'expo-screen-orientation';
-import * as Font from 'expo-font';
+import { useFonts } from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
 import JoinOrg from './universalComponents/JoinOrg';
 import { ContextProvider } from './Context';
 import RenderApp from './RenderApp';
@@ -17,41 +18,44 @@ Text.defaultProps.allowFontScaling = false;
 TextInput.defaultProps = TextInput.defaultProps || {};
 TextInput.defaultProps.allowFontScaling = false;
 
+// Prevent the splash screen from auto-hiding
+SplashScreen.preventAutoHideAsync();
+
 export default function App() {
-  const [fontLoaded, setFontLoaded] = useState(false);
+  const [fontsLoaded, fontError] = useFonts({
+    'Poppins-Regular': require('./assets/fonts/Poppins-Regular.ttf'),
+    'Poppins-Medium': require('./assets/fonts/Poppins-Medium.ttf'),
+    'Poppins-SemiBold': require('./assets/fonts/Poppins-SemiBold.ttf'),
+    'Poppins-Bold': require('./assets/fonts/Poppins-Bold.ttf'),
+    'Poppins-Italic': require('./assets/fonts/Poppins-Italic.ttf'),
+    'Lato-Regular': require('./assets/fonts/Lato-Regular.ttf'),
+  });
 
   useEffect(() => {
     async function changeScreenOrientation() {
       await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP);
     }
-
     changeScreenOrientation();
   }, []);
 
-  useEffect(() => {
-    async function loadFonts() {
-      await Font.loadAsync({
-        'Poppins-Regular': require('./assets/fonts/Poppins-Regular.ttf'),
-        'Poppins-Medium': require('./assets/fonts/Poppins-Medium.ttf'),
-        'Poppins-SemiBold': require('./assets/fonts/Poppins-SemiBold.ttf'),
-        'Poppins-Bold': require('./assets/fonts/Poppins-Bold.ttf'),
-        'Poppins-Italic': require('./assets/fonts/Poppins-Italic.ttf'),
-        'Lato-Regular': require('./assets/fonts/Lato-Regular.ttf'),
-      });
-      setFontLoaded(true);
+  const onLayoutRootView = useCallback(async () => {
+    if (fontsLoaded || fontError) {
+      await SplashScreen.hideAsync();
     }
+  }, [fontsLoaded, fontError]);
 
-    loadFonts();
-  }, []);
+  if (!fontsLoaded && !fontError) {
+    return null;
+  }
 
-  if (!fontLoaded) {
-    return <View />;
+  if (fontError) {
+    console.error('Error loading fonts:', fontError);
   }
 
   return (
     <ContextProvider>
       <StatusBar translucent={true} />
-      <View style={styles.container}>
+      <View style={styles.container} onLayout={onLayoutRootView}>
         <JoinOrg />
         <RenderApp />
         <BufferScreen />
