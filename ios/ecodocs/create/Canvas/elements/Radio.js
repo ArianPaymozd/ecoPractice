@@ -28,7 +28,6 @@ const Radio = ({element, index, useCanvasHelpers}) => {
 
     handleEditElement,
     handleSelectElement,
-		handleCheckBox,
   } = useCanvasHelpers
   
 
@@ -48,6 +47,11 @@ const Radio = ({element, index, useCanvasHelpers}) => {
 					Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_label")).map((label, i) => {
 						const idx = label.split("_")[1]
 						const value = element[`radio_${idx}_label`]
+						const bold = element[`radio_${idx}_bold`]
+						const italic = element[`radio_${idx}_italic`]
+						const underline = element[`radio_${idx}_underline`]
+						const font = element[`radio_${idx}_font`]
+						const size = element[`radio_${idx}_size`]
 
 						return (
 							<View style={{
@@ -73,7 +77,11 @@ const Radio = ({element, index, useCanvasHelpers}) => {
 								/> */}
 								<Text style={{
 									fontSize: getResponsiveHeight(16),
-									fontFamily: "Inter",
+									fontFamily: font,
+									fontSize: size,
+									fontWeight: bold ? 'bold' : 'normal',
+									fontStyle: italic ? 'italic' : 'normal',
+									textDecorationLine: underline ? 'underline' : 'none',
 									color: 'black',
 								}}>
 									{value === '' ? `Option ${parseInt(idx) + 1}` : value}

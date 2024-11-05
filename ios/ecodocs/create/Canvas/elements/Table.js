@@ -155,7 +155,6 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
               style={{
                 width: "100%",
                 height: "100%",
-                backgroundColor: "black"
               }}
               onPressIn={() => {
                 setCellAdjustment("column")
@@ -176,7 +175,6 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
               style={{
                 width: "100%",
                 height: "100%",
-                backgroundColor: "black"
               }}
               onPressIn={() => {
                 setCellAdjustment("row")

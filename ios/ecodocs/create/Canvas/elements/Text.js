@@ -59,7 +59,7 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
           textDecorationLine: element.underline ? "underline" : "none",
         }}
         setSelectedText={setSelectedText}
-        handler={(value) => handleEditElement(element.elementID, "text", value)}
+        handler={(value) => handleEditElement("text", value, element.elementID)}
         text={element.text}
         highlight={true}
         terms={element.highlighted}

@@ -109,7 +109,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       width: 200,
       rotation: 0,
       linkID: null,
-      font: "Inter",
+      font: "Arial",
       color: "black",
       text: "",
       fontSize: 12,
@@ -131,12 +131,22 @@ const useCanvasHelpers = (useCreateHelpers) => {
       formID: docInfo.formID,
       x: 0,
       y: 0,
-      height: 40,
+      height: 122,
       width: 200,
       rotation: 0,
       radio_0_label: "",
       radio_0_value: false,
+      radio_0_font: "Arial",
+      radio_0_size: 12,
+      radio_0_underline: false,
+      radio_0_bold: false,
+      radio_0_italic: false,
+      radio_1_font: "Arial",
+      radio_1_size: 12,
+      radio_1_underline: false,
+      radio_1_bold: false,
       radio_1_label: "",
+      radio_1_italic: false,
       radio_1_value: false,
       elementName: "Radio"
     },
@@ -172,28 +182,28 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Multi-line Input"
     },
-    // table: {
-    //   elementType: "table",
-    //   formID: docInfo.formID,
-    //   x: 0,
-    //   y: 0,
-    //   height: 200,
-    //   width: 300,
-    //   rotation: 0,
-    //   columns: 5,
-    //   rows: 5,
-    //   row_0_height: 40,
-    //   column_0_width: 60,
-    //   row_1_height: 40,
-    //   column_1_width: 60,
-    //   row_2_height: 40,
-    //   column_2_width: 60,
-    //   row_3_height: 40,
-    //   column_3_width: 60,
-    //   row_4_height: 40,
-    //   column_4_width: 60,
-    //   elementName: "Table"
-    // },
+    table: {
+      elementType: "table",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 200,
+      width: 300,
+      rotation: 0,
+      columns: 5,
+      rows: 5,
+      row_0_height: 40,
+      column_0_width: 60,
+      row_1_height: 40,
+      column_1_width: 60,
+      row_2_height: 40,
+      column_2_width: 60,
+      row_3_height: 40,
+      column_3_width: 60,
+      row_4_height: 40,
+      column_4_width: 60,
+      elementName: "Table"
+    },
     horizontalLine: {
       elementType: "horizontalLine",
       formID: docInfo.formID,
@@ -225,7 +235,17 @@ const useCanvasHelpers = (useCreateHelpers) => {
       layout: "column",
       check_0_label: "",
       check_0_value: false,
+      check_0_font: "Arial",
+      check_0_size: 12,
+      check_0_underline: false,
+      check_0_bold: false,
+      check_0_italic: false,
+      check_1_font: "Arial",
+      check_1_size: 12,
+      check_1_underline: false,
+      check_1_bold: false,
       check_1_label: "",
+      check_1_italic: false,
       check_1_value: false,
       elementName: "Checkbox"
     },
@@ -854,8 +874,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     runOnJS(setMoving)(false)
   }
 
-  const expandCell = (info, tR, bR, lC, rC) => {
-    'worklet';
+  function expandCell(info, tR, bR, lC, rC) {
+    "worklet";
     const expandUp = info.filter((c) => {
       return c.rowEnd >= tR && c.rowStart < tR
         && (
@@ -1252,7 +1272,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   // HANDLERS
 
-  const handleCheckBox = (key, value, elementID) => {
+  const handleEditElement = (key, value, elementID) => {
     const newElements = [...elements].map(element => {
       if (element.elementID === elementID) {
         return {
@@ -1262,13 +1282,14 @@ const useCanvasHelpers = (useCreateHelpers) => {
       }
       return element
     })
-    console.log("TEST", newElements)
     setElements(newElements)
     if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
   }
 
   const handleAddCheckboxOption = (elementID = selected.elementID) => {
-    const newCount = Object.keys(selected).filter(key => key.startsWith('check_') && key.endsWith('_label')).length;
+    const selectedElement = elements.find(doc => doc.elementID === elementID)
+    const newCount = Object.keys(selectedElement).filter(key => key.startsWith('check_') && key.endsWith('_label')).length;
+    console.log(selectedElement, newCount)
 
     const newElements = [...elements].map(element => {
       if (element.elementID === elementID) {
@@ -1276,13 +1297,18 @@ const useCanvasHelpers = (useCreateHelpers) => {
           ...element,
           [`check_${newCount}_label`]: ``,
           [`check_${newCount}_value`]: false,
+          [`check_${newCount}_bold`]: false,
+          [`check_${newCount}_italic`]: false,
+          [`check_${newCount}_underline`]: false,
+          [`check_${newCount}_font`]: "Arial",
+          [`check_${newCount}_size`]: 12,
         };
       }
       return element
     })
 
     setElements(newElements);
-    setSelected(newElements.find(doc => doc.elementID === elementID))
+    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
   };
 
   const handleRemoveCheckboxOption = (idx, elementID = selected.elementID) => {
@@ -1292,15 +1318,36 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
     delete newElement[`check_${idx}_label`]
     delete newElement[`check_${idx}_value`]
+    delete newElement[`check_${idx}_bold`]
+    delete newElement[`check_${idx}_italic`]
+    delete newElement[`check_${idx}_underline`]
+    delete newElement[`check_${idx}_font`]
+    delete newElement[`check_${idx}_size`]
 
     Object.keys(newElement).filter(key => key.startsWith('check') && key.endsWith('label')).forEach((key, index) => {
       const keyVal = key.split('_')[1]
       const tempLabel = newElement[key]
       const tempValue = newElement[`check_${keyVal}_value`]
-      delete newElement[key]
+      const tempBold = newElement[`check_${keyVal}_bold`]
+      const tempItalic = newElement[`check_${keyVal}_italic`]
+      const tempUnderline = newElement[`check_${keyVal}_underline`]
+      const tempFont = newElement[`check_${keyVal}_font`]
+      const tempSize = newElement[`check_${keyVal}_size`]
+
+      delete newElement[`check_${keyVal}_label`]
       delete newElement[`check_${keyVal}_value`]
+      delete newElement[`check_${keyVal}_bold`]
+      delete newElement[`check_${keyVal}_italic`]
+      delete newElement[`check_${keyVal}_underline`]
+      delete newElement[`check_${keyVal}_font`]
+      delete newElement[`check_${keyVal}_size`]
       newElement[`check_${index}_label`] = tempLabel
       newElement[`check_${index}_value`] = tempValue
+      newElement[`check_${index}_bold`] = tempBold
+      newElement[`check_${index}_italic`] = tempItalic
+      newElement[`check_${index}_underline`] = tempUnderline
+      newElement[`check_${index}_font`] = tempFont
+      newElement[`check_${index}_size`] = tempSize
     })
     const newElements = [...elements].map(element => {
       if (element.elementID === elementID) {
@@ -1309,11 +1356,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
       return element
     })
     setElements(newElements)
-    setSelected(newElements.find(doc => doc.elementID === elementID))
+    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
   };
 
   const handleAddRadioOption = (elementID = selected.elementID) => {
-    const newCount = Object.keys(selected).filter(key => key.startsWith('radio_') && key.endsWith('_label')).length;
+    const selectedElement = elements.find(doc => doc.elementID === elementID)
+    const newCount = Object.keys(selectedElement).filter(key => key.startsWith('radio_') && key.endsWith('_label')).length;
 
     const newElements = [...elements].map(element => {
       if (element.elementID === elementID) {
@@ -1321,13 +1369,18 @@ const useCanvasHelpers = (useCreateHelpers) => {
           ...element,
           [`radio_${newCount}_label`]: ``,
           [`radio_${newCount}_value`]: false,
+          [`radio_${newCount}_bold`]: false,
+          [`radio_${newCount}_italic`]: false,
+          [`radio_${newCount}_underline`]: false,
+          [`radio_${newCount}_font`]: "Arial",
+          [`radio_${newCount}_size`]: 12,
         };
       }
       return element
     })
 
     setElements(newElements);
-    setSelected(newElements.find(doc => doc.elementID === elementID))
+    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
   };
 
   const handleRemoveRadioOption = (idx, elementID = selected.elementID) => {
@@ -1337,15 +1390,37 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
     delete newElement[`radio_${idx}_label`]
     delete newElement[`radio_${idx}_value`]
+    delete newElement[`radio_${idx}_bold`]
+    delete newElement[`radio_${idx}_italic`]
+    delete newElement[`radio_${idx}_underline`]
+    delete newElement[`radio_${idx}_font`]
+    delete newElement[`radio_${idx}_size`]
 
     Object.keys(newElement).filter(key => key.startsWith('radio') && key.endsWith('label')).forEach((key, index) => {
       const keyVal = key.split('_')[1]
       const tempLabel = newElement[key]
       const tempValue = newElement[`radio_${keyVal}_value`]
+      const tempBold = newElement[`radio_${keyVal}_bold`]
+      const tempItalic = newElement[`radio_${keyVal}_italic`]
+      const tempUnderline = newElement[`radio_${keyVal}_underline`]
+      const tempFont = newElement[`radio_${keyVal}_font`]
+      const tempSize = newElement[`radio_${keyVal}_size`]
+
       delete newElement[key]
       delete newElement[`radio_${keyVal}_value`]
+      delete newElement[`radio_${keyVal}_bold`]
+      delete newElement[`radio_${keyVal}_italic`]
+      delete newElement[`radio_${keyVal}_underline`]
+      delete newElement[`radio_${keyVal}_font`]
+      delete newElement[`radio_${keyVal}_size`]
+
       newElement[`radio_${index}_label`] = tempLabel
       newElement[`radio_${index}_value`] = tempValue
+      newElement[`radio_${index}_bold`] = tempBold
+      newElement[`radio_${index}_italic`] = tempItalic
+      newElement[`radio_${index}_underline`] = tempUnderline
+      newElement[`radio_${index}_font`] = tempFont
+      newElement[`radio_${index}_size`] = tempSize
     })
     const newElements = [...elements].map(element => {
       if (element.elementID === elementID) {
@@ -1354,7 +1429,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       return element
     })
     setElements(newElements)
-    setSelected(newElements.find(doc => doc.elementID === elementID))
+    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
   };
 
   const handleSelectImage = async (elementID) => {
@@ -1515,15 +1590,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
 
-  const handleEditElement = (elementID, key, value) => {
-    const newElements = [...elements]
-    setElements(newElements.map(doc => {
-      if (doc.elementID == elementID) {
-        doc[key] = value
-      }
-      return doc
-    }))
-  }
 
   const handleSelectElement = (element) => {
     setSelected({ elementType: element.elementType })
@@ -1780,7 +1846,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     handleSelectCell,
     handleMergeCells,
     handleLeaveCanvas,
-    handleCheckBox,
     handleDeleteElement,
     handleShowDeleteElement,
     handleSelectImage,
