@@ -14,7 +14,7 @@ const Date = ({element, handler}) => {
   } = useUniversalState()
 	
 	return (
-		!element['answer_date'] ? (
+		!element.answer ? (
 			<Pressable
 				onPress={() => handler(element.elementID)}
 				style={{
@@ -53,7 +53,7 @@ const Date = ({element, handler}) => {
 						fontFamily: 'Inter',
 						paddingBottom: getResponsiveHeight(12),
 					}}>
-						{element['answer_date']}
+						{element.answer}
 					</Text>
 				</View>
 				

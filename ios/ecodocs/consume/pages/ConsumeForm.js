@@ -49,6 +49,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
 
   const {
     showDrawPage, setShowDrawPage,
+    answeredQuestions, setAnsweredQuestions,
 
 
 
@@ -136,7 +137,15 @@ const ConsumeForm = ({useConsumeHelpers}) => {
           marginTop: getResponsiveHeight(8),
         }}
       >
-        Due: {timeConverter(surveyInfo.dueOn).date} ({Math.floor((surveyInfo.dueOn - (Date.now() / 1000)) / 86400)} days remaining) 
+        Due: {timeConverter(surveyInfo.dueOn).date}{' '}
+        {console.log(surveyElements)}
+          {/* ({Math.floor((surveyInfo.dueOn - (Date.now() / 1000)) / 86400)} days remaining)  */}
+        <Text style={{
+          color: '#FBBB51',
+          fontFamily: 'Poppins-SemiBold'
+        }}>
+          ({answeredQuestions} out of {surveyElements.length} questions completed)
+        </Text>
       </Text>
       <ScrollView
         style={{

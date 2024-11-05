@@ -101,34 +101,46 @@ const SurveyList = ({useProjectHelpers}) => {
 
   return projectSurveys.filter((project) => showAsset(project)).map((survey, idx) => {
     const doc = projectDocs.find(i => i.formID === survey.formID)
+    
     return (
-      <TouchableOpacity
-        key={idx}
-        onPress={() => {setDocID(doc.formID); setDocUserState("consumer"); setAppState(2); setDocsSurveyVersion(survey.versionID)}}
-        style={{
-          width: getResponsiveWidth(358),
-          height: getResponsiveHeight(150),
-          backgroundColor: "rgba(90, 90, 90,0.62)",
-          marginBottom: getResponsiveHeight(12),
-          borderRadius: 7,
-          padding: getResponsiveHeight(16),
-          flexDirection: 'row',
+      Date.now() / 1000 > survey.dueOn ? (
+        <View
+          style={{
+            width: getResponsiveWidth(358),
+            height: getResponsiveHeight(150),
+            backgroundColor: "rgba(90, 90, 90,0.32)",
+            marginBottom: getResponsiveHeight(12),
+            borderRadius: 7,
+            padding: getResponsiveHeight(16),
+            flexDirection: 'row',
         }}
       >
         {!doc.image && <View 
           style={{
             width: getResponsiveWidth(91),
             height: getResponsiveHeight(111),
-            backgroundColor: '#F1F1F1',
+            backgroundColor: '#848484',
           }}
         />}
-        {doc.image && <Image
-          style={{
-            width: getResponsiveWidth(91),
-            height: getResponsiveHeight(111),
-          }}
-          source={{uri: doc.image}}
-        />}
+        {doc.image && 
+          <>
+            <Image
+              style={{
+                width: getResponsiveWidth(91),
+                height: getResponsiveHeight(111),
+              }}
+              source={{uri: doc.image}}
+            />
+            <View style={{
+              backgroundColor: "rgba(90, 90, 90, 0.32)",
+              width: getResponsiveWidth(91),
+              height: getResponsiveHeight(111),
+              position: "absolute",
+              left: 16,
+              top: 16,
+            }}/>
+          </>
+        }
         <View
           style={{
             marginLeft: getResponsiveWidth(16),
@@ -140,28 +152,18 @@ const SurveyList = ({useProjectHelpers}) => {
               numberOfLines={2}
               style={{
                 fontFamily: 'Poppins-Medium',
-                color: '#f1f1f1',
+                color: '#848484',
                 fontSize: getResponsiveHeight(13.5),
                 maxWidth: getResponsiveWidth(217),
               }}
             >
               {doc.formName}
             </Text>
-            {/* <Text
-              style={{
-                fontFamily: 'Poppins-Medium',
-                color: '#CCCCCC',
-                fontSize: getResponsiveHeight(12),
-                marginTop: getResponsiveHeight(8),
-              }}
-            >
-              Version #: {survey.versionNumber}
-            </Text> */}
             <Text
               numberOfLines={1}
               style={{
                 fontFamily: 'Poppins-Medium',
-                color: '#CCCCCC',
+                color: '#848484',
                 fontSize: getResponsiveHeight(11),
                 marginTop: getResponsiveHeight(8),
                 maxWidth: getResponsiveWidth(217),
@@ -170,66 +172,159 @@ const SurveyList = ({useProjectHelpers}) => {
               Created by {doc.userName}
             </Text>
           </View>
-          <View>
-            {
-              Date.now() / 1000 < survey.dueOn && survey.completed !== true && 
-                <Text
-                style={{
-                  fontFamily: 'Poppins-SemiBold',
-                  color: '#f1f1f1',
-                  fontSize: getResponsiveHeight(12),
-                }}
-              >
-                Due: {timeConverter(survey.dueOn).date}
-              </Text>
-            }
-            {
-              Date.now() / 1000 > survey.dueOn && 
-                <Text
-                style={{
-                  fontFamily: 'Poppins-Bold',
-                  color: '#CF6679',
-                  fontSize: getResponsiveHeight(12),
-                }}
-              >
-                Past Due: {timeConverter(survey.dueOn).date}
-              </Text>
-            }
-            {
-              Date.now() / 1000 < survey.dueOn && survey.completed === true && 
-                <Text
-                style={{
-                  fontFamily: 'Poppins-SemiBold',
-                  color: '#7DA632',
-                  fontSize: getResponsiveHeight(12),
-                }}
-              >
-                Submitted: {timeConverter(survey.completedOn).date}
-              </Text>
-            }
+          <View> 
+            <Text
+              style={{
+                fontFamily: 'Poppins-Bold',
+                color: '#CF6679',
+                fontSize: getResponsiveHeight(12),
+              }}
+            >
+              Past Due: {timeConverter(survey.dueOn).date}
+            </Text>
             {survey.completed !== true && 
               <Text style={{
                 fontFamily: 'Poppins-Medium',
-                color: '#CCCCCC',
+                color: '#848484',
                 fontSize: getResponsiveHeight(11),
                 marginTop: getResponsiveHeight(4),
               }}>
                 Progress:
               </Text>
             }
-            {survey.completed === true && 
-              <Text style={{
-                fontFamily: 'Poppins-Bold',
-                color: '#CCCCCC',
-                fontSize: getResponsiveHeight(11),
-                marginTop: getResponsiveHeight(4),
-              }}>
-                Can be edited until: {timeConverter(survey.dueOn).date}
-              </Text>
-            }
           </View>
         </View>
-      </TouchableOpacity>
+      </View>
+      ) : (
+        <TouchableOpacity
+          key={idx}
+          onPress={() => {setDocID(doc.formID); setDocUserState("consumer"); setAppState(2); setDocsSurveyVersion(survey.versionID)}}
+          style={{
+            width: getResponsiveWidth(358),
+            height: getResponsiveHeight(150),
+            backgroundColor: "rgba(90, 90, 90,0.62)",
+            marginBottom: getResponsiveHeight(12),
+            borderRadius: 7,
+            padding: getResponsiveHeight(16),
+            flexDirection: 'row',
+          }}
+        >
+          {!doc.image && <View 
+            style={{
+              width: getResponsiveWidth(91),
+              height: getResponsiveHeight(111),
+              backgroundColor: '#F1F1F1',
+            }}
+          />}
+          {doc.image && <Image
+            style={{
+              width: getResponsiveWidth(91),
+              height: getResponsiveHeight(111),
+            }}
+            source={{uri: doc.image}}
+          />}
+          <View
+            style={{
+              marginLeft: getResponsiveWidth(16),
+              justifyContent: 'space-between',
+            }}
+          >
+            <View>
+              <Text
+                numberOfLines={2}
+                style={{
+                  fontFamily: 'Poppins-Medium',
+                  color: '#f1f1f1',
+                  fontSize: getResponsiveHeight(13.5),
+                  maxWidth: getResponsiveWidth(217),
+                }}
+              >
+                {doc.formName}
+              </Text>
+              {/* <Text
+                style={{
+                  fontFamily: 'Poppins-Medium',
+                  color: '#CCCCCC',
+                  fontSize: getResponsiveHeight(12),
+                  marginTop: getResponsiveHeight(8),
+                }}
+              >
+                Version #: {survey.versionNumber}
+              </Text> */}
+              <Text
+                numberOfLines={1}
+                style={{
+                  fontFamily: 'Poppins-Medium',
+                  color: '#CCCCCC',
+                  fontSize: getResponsiveHeight(11),
+                  marginTop: getResponsiveHeight(8),
+                  maxWidth: getResponsiveWidth(217),
+                }}
+              >
+                Created by {doc.userName}
+              </Text>
+            </View>
+            <View>
+              {
+                Date.now() / 1000 < survey.dueOn && survey.completed !== true && 
+                  <Text
+                  style={{
+                    fontFamily: 'Poppins-SemiBold',
+                    color: '#f1f1f1',
+                    fontSize: getResponsiveHeight(12),
+                  }}
+                >
+                  Due: {timeConverter(survey.dueOn).date}
+                </Text>
+              }
+              {
+                Date.now() / 1000 > survey.dueOn && 
+                  <Text
+                  style={{
+                    fontFamily: 'Poppins-Bold',
+                    color: '#CF6679',
+                    fontSize: getResponsiveHeight(12),
+                  }}
+                >
+                  Past Due: {timeConverter(survey.dueOn).date}
+                </Text>
+              }
+              {
+                Date.now() / 1000 < survey.dueOn && survey.completed === true && 
+                  <Text
+                  style={{
+                    fontFamily: 'Poppins-SemiBold',
+                    color: '#7DA632',
+                    fontSize: getResponsiveHeight(12),
+                  }}
+                >
+                  Submitted: {timeConverter(survey.completedOn).date}
+                </Text>
+              }
+              {survey.completed !== true && 
+                <Text style={{
+                  fontFamily: 'Poppins-Medium',
+                  color: '#CCCCCC',
+                  fontSize: getResponsiveHeight(11),
+                  marginTop: getResponsiveHeight(4),
+                }}>
+                  Progress:
+                </Text>
+              }
+              {survey.completed === true && 
+                <Text style={{
+                  fontFamily: 'Poppins-Italic',
+                  color: '#CCCCCC',
+                  fontSize: getResponsiveHeight(11),
+                  marginTop: getResponsiveHeight(4),
+                }}>
+                  * Can be edited until: {timeConverter(survey.dueOn).date}
+                </Text>
+              }
+            </View>
+          </View>
+        </TouchableOpacity>
+      )
     );
   })
 };

@@ -14,7 +14,7 @@ const WindSpeed = ({element, handler}) => {
   } = useUniversalState()
 	
 	return (
-		!element['answer_windspeed'] ? (
+		!element.answer ? (
 			<Pressable
 				onPress={() => handler(element.elementID)}
 				style={{
@@ -53,7 +53,7 @@ const WindSpeed = ({element, handler}) => {
 						fontFamily: 'Inter',
 						paddingBottom: getResponsiveHeight(12),
 					}}>
-						{element['answer_windspeed']} 
+						{element.answer} 
 						<Text style={{
 							fontStyle: 'italic',
 						}}>
