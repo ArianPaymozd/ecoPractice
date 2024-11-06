@@ -239,6 +239,7 @@ const ProjectPage = ({useProjectHelpers}) => {
       }
       <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, !searching ? 618 : 844, 8]) }}>
         <ScrollView
+          showsVerticalScrollIndicator={false}
           stickyHeaderIndices={expantionMap.length ? [0] : null}
           style={{ height: getResponsiveHeight(612), position: 'absolute', marginTop: getResponsiveHeight(40), top: !searching ? getResponsiveHeight(140) : getResponsiveHeight(20) }}
         >

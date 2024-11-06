@@ -29,7 +29,13 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
   
   return listView ?
       <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>
-        <View style={{ ...styles.project, paddingHorizontal: getResponsiveWidth(16), width: getResponsiveWidth(358) }}>
+        <View 
+          style={{ 
+            ...styles.project, 
+            paddingHorizontal: getResponsiveWidth(16), 
+            width: '98%'
+          }}
+        >
           <View>
             <View
               style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: getResponsiveHeight(16) }}

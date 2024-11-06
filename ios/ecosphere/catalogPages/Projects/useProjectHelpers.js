@@ -170,7 +170,6 @@ const useProjectHelpers = () => {
               marginVertical: projectVerticalMargin,
               height: projectHeight,
               width: projectWidth,
-              marginHorizontal: getResponsiveWidth(5),
             }}
           >
             <Project
@@ -191,7 +190,7 @@ const useProjectHelpers = () => {
           : 'Non-Favorites'
         : group[0][sortMap[sortState]];
       result.push(
-        <>
+        <View key={`group-${idx}`}>
           {!expantionMap.length ?
             <View
               key={`${idx}label`}
@@ -239,7 +238,7 @@ const useProjectHelpers = () => {
               : null}
             </View>
           : null}
-        </>
+        </View>
       );
       const expandedHeight =
         listView ?
@@ -248,19 +247,18 @@ const useProjectHelpers = () => {
       const collapsedHeight =
         listView ? (projectHeight + projectTotalVerticalMargin) * 10 : (projectHeight + projectTotalVerticalMargin) * 5;
       result.push(
-        <View
-          key={result.length}
-          style={{
-            overflow: 'hidden',
-            width: getResponsiveWidth(362),
-            marginBottom: listView ? getResponsiveHeight(44) : getResponsiveHeight(44),
-            height: expantionMap === label || expandable.length < 10 ? expandedHeight : collapsedHeight,
-            flexWrap: 'wrap',
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-          }}
-        >
-          {expandable}
+          <View
+            key={`expandable-${idx}`}
+            style={{
+              overflow: 'hidden',
+              marginBottom: listView ? getResponsiveHeight(44) : getResponsiveHeight(44),
+              height: expantionMap === label || expandable.length < 10 ? expandedHeight : collapsedHeight,
+              flexWrap: 'wrap',
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+            }}
+          >
+            {expandable}
         </View>
       );
     }
@@ -478,7 +476,7 @@ const useProjectHelpers = () => {
             }
             if (a.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.aaName = 'No Name';
             if (b.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.aaName = 'No Name';
-            return 0;
+              return 0;
           });
           break;
         case 'biologist':
