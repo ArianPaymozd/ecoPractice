@@ -5,6 +5,7 @@ import EcoItalics from "../../../../../assets/icons/EcoItalics.svg"
 import EcoUnderline from "../../../../../assets/icons/EcoUnderline.svg"
 import EcoAddOption from '../../../../../assets/icons/EcoAddOption.svg'
 import EcoDeleteTick from "../../../../../assets/icons/EcoDeleteTick.svg"
+import EcoBack from "../../../../../../assets/EcoBackArrow.svg"
 import { useEffect, useState } from "react"
 import { useUniversalState } from "../../../../../../Context"
 import { useGlobalState } from "../../../../../Context"
@@ -59,6 +60,7 @@ const CheckTools = ({useCanvasHelpers, useTableToolHelpers}) => {
 
     keyboardHeight,
   } = useTableToolHelpers
+  const [focusedItem, setFocusedItem] = useState(null)
   
 
   return (
@@ -77,6 +79,12 @@ const CheckTools = ({useCanvasHelpers, useTableToolHelpers}) => {
           <Pressable>
             { Object.keys(selectedElement).filter(key => key.startsWith('check_') && key.endsWith('_label')).map((element, index) => {
               const count = element.split('_')[1]
+              const label = selectedElement[`check_${count}_label`]
+              const bold = selectedElement[`check_${count}_bold`]
+              const italic = selectedElement[`check_${count}_italic`]
+              const underline = selectedElement[`check_${count}_underline`]
+              const font = selectedElement[`check_${count}_font`]
+              const size = selectedElement[`check_${count}_size`]
               return (
                 <View style={{
                   flexDirection: 'row',
@@ -102,12 +110,18 @@ const CheckTools = ({useCanvasHelpers, useTableToolHelpers}) => {
                     style={{
                       color: '#f1f1f1',
                       fontSize: getResponsiveHeight(16),
+                      fontFamily: font,
+                      fontSize: size,
+                      fontWeight: bold ? "bold" : "normal",
+                      fontStyle: italic ? "italic" : "normal",
+                      textDecorationLine: underline ? "underline" : "none",
                     }}
                     placeholder={`Option ${parseInt(count) + 1}`}
                     placeholderTextColor='rgba(204,204,204,0.7)'
-                    value={selectedElement[`check_${count}_label`]}
+                    value={label}
                     onChangeText={(text) => handleEditElement(`check_${count}_label`, text, selectedElement.elementID)}
                     numberOfLines={1}
+                    onFocus={() => setFocusedItem(count)}
                   />
                 </View>
               )
@@ -165,37 +179,201 @@ const CheckTools = ({useCanvasHelpers, useTableToolHelpers}) => {
           }}
         />
 
-        <TouchableOpacity
-          onPress={() => {setShowTextOptions(true)}}
-        >
-          <EcoTextOptions height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            marginLeft: getResponsiveWidth(24),
-          }}
-          onPress={() => handleEditElement(selectedElement.elementID, "bold", selected.bold ? false : true)}
-        >
-          <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            marginLeft: getResponsiveWidth(24),
-          }}
-          onPress={() => handleEditElement(selectedElement.elementID, "italic", selected.italic ? false : true)}
-        >
-          <EcoItalics height={getResponsiveHeight(14)} width={getResponsiveWidth(12)} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            marginLeft: getResponsiveWidth(24),
-          }}
-          onPress={() => handleEditElement(selectedElement.elementID, "underline", selected.underline ? false : true)}
-        >
-          <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(12)} />
-        </TouchableOpacity>
+{focusedItem &&
+          <>
+            <TouchableOpacity
+              onPress={() => {setShowTextOptions(true)}}
+            >
+              <EcoTextOptions height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+              onPress={() => handleEditElement(`check_${focusedItem}_bold`, selectedElement[`check_${focusedItem}_bold`] ? false : true, selectedElement.elementID)}
+            >
+              <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+              onPress={() => handleEditElement(`check_${focusedItem}_italic`, selectedElement[`check_${focusedItem}_italic`] ? false : true, selectedElement.elementID)}
+            >
+              <EcoItalics height={getResponsiveHeight(14)} width={getResponsiveWidth(12)} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+              onPress={() => handleEditElement(`check_${focusedItem}_underline`, selectedElement[`check_${focusedItem}_underline`] ? false : true, selectedElement.elementID)}
+            >
+              <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(12)} />
+            </TouchableOpacity>
+          
+          </>
+        }
         </Pressable>
       </ScrollView>
+      {
+        showTextOptions && 
+        <View
+          style={{
+            position: "absolute",
+            bottom: keyboardHeight,
+            left: 0,
+            width: getResponsiveWidth(390),
+            height: getResponsiveHeight(224),
+            backgroundColor: "#2A2A2A",
+            zIndex: 20,
+            paddingTop: getResponsiveHeight(28),
+            paddingHorizontal: getResponsiveWidth(16),
+          }}
+					zIndex={40}
+        >
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              borderBottomColor: "rgba(204, 204, 204, 0.55)",
+              borderBottomWidth: 1,
+              paddingBottom: getResponsiveHeight(25),
+            }}
+          >
+            <TouchableOpacity
+              onPress={() => setShowTextOptions(false)}
+              style={{
+                marginLeft: getResponsiveWidth(8),
+              }}
+            >
+              <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(48),
+              }}
+              onPress={() => handleEditElement(`check_${focusedItem}_bold`, selectedElement[`check_${focusedItem}_bold`] ? false : true, selectedElement.elementID)}
+            >
+              <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(48),
+              }}
+              onPress={() => handleEditElement(`check_${focusedItem}_italic`, selectedElement[`check_${focusedItem}_italic`] ? false : true, selectedElement.elementID)}
+            >
+              <EcoItalics height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(48),
+              }}
+              onPress={() => handleEditElement(`check_${focusedItem}_underline`, selectedElement[`check_${focusedItem}_underline`] ? false : true, selectedElement.elementID)}
+            >
+              <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
+            </TouchableOpacity>
+          </View>
+          <View
+            style={{
+              height: getResponsiveHeight(55),
+              borderBottomColor: "rgba(204, 204, 204, 0.55)",
+              borderBottomWidth: 1,
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <Text
+              style={{
+                color: "#FFFFFF",
+                fontFamily: "Poppins-Regular",
+                fontSize: getResponsiveHeight(15),
+              }}
+            >
+              Font
+            </Text>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+              }}
+            >
+              <Text
+                style={{
+                  color: "#FFFFFF",
+                  fontFamily: "Poppins-Medium",
+                  fontSize: getResponsiveHeight(15),
+                }}
+              >
+                {selectedElement[`check_${focusedItem}_font`] || "Arial"}
+              </Text>
+              <View
+                style={{
+                  marginLeft: getResponsiveWidth(20),
+                  transform: [{ rotate: "180deg" }]
+                }}
+              >
+                <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+              </View>
+            </View>
+          </View>
+          <View
+            style={{
+              height: getResponsiveHeight(55),
+              borderBottomColor: "rgba(204, 204, 204, 0.55)",
+              borderBottomWidth: 1,
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <Text
+              style={{
+                color: "#FFFFFF",
+                fontFamily: "Poppins-Regular",
+                fontSize: getResponsiveHeight(15),
+              }}
+            >
+              Size
+            </Text>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+              }}
+            >
+              <TouchableOpacity
+                style={{
+                  marginLeft: getResponsiveWidth(8),
+                  transform: [{ rotate: "270deg" }]
+                }}
+                onPress={() => handleEditElement(`check_${focusedItem}_size`, selectedElement[`check_${focusedItem}_size`] - 1, selectedElement.elementID)}
+              >
+                <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+              </TouchableOpacity>
+              <Text
+                style={{
+                  color: "#FFFFFF",
+                  fontFamily: "Poppins-Medium",
+                  fontSize: getResponsiveHeight(15),
+                  marginLeft: getResponsiveWidth(24),
+                }}
+              >
+                {selectedElement[`check_${focusedItem}_size`]}
+              </Text>
+              <TouchableOpacity
+                style={{
+                  marginLeft: getResponsiveWidth(24),
+                  transform: [{ rotate: "90deg" }]
+                }}
+                onPress={() => handleEditElement(`check_${focusedItem}_size`, selectedElement[`check_${focusedItem}_size`] + 1, selectedElement.elementID)}
+              >
+                <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      }
       </>
     
   )

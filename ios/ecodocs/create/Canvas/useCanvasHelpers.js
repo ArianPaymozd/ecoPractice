@@ -410,6 +410,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     plantSearch: true,
     signature: true,
     consumerImage: true,
+    radio: true
   }
 
   const initialScale = docInfo.width > docInfo.height ? getResponsiveWidth(358) / docInfo.width : getResponsiveHeight(403) / docInfo.height
@@ -1810,7 +1811,15 @@ const useCanvasHelpers = (useCreateHelpers) => {
     curCell,
     tableData,
     resizeHeight,
+    resizeWidth,
     screenshotRef,
+    cellSelect,
+    cellSelectTop,
+    cellSelectLeft,
+    cellSelectHeight,
+    cellSelectWidth,
+    cellStartHeight,
+    cellStartWidth,
 
 
 
