@@ -17,6 +17,10 @@ import EcoCheck from "../../../../assets/icons/EcoCheck.svg"
 import EcoAddOption from '../../../../assets/icons/EcoAddOption.svg'
 import EcoDeleteTick from "../../../../assets/icons/EcoDeleteTick.svg"
 import EcoMerge from "../../../../assets/icons/EcoMerge.svg"
+import EcoAddRowTop from "../../../../assets/icons/EcoAddRowTop.svg"
+import EcoAddRowBottom from "../../../../assets/icons/EcoAddRowBottom.svg"
+import EcoAddRowLeft from "../../../../assets/icons/EcoAddRowLeft.svg"
+import EcoAddRowRight from "../../../../assets/icons/EcoAddRowRight.svg"
 import { useEffect, useState } from "react"
 import { useUniversalState } from "../../../../../Context"
 import { useGlobalState } from "../../../../Context"
@@ -76,49 +80,54 @@ const TableTools = ({useCanvasHelpers}) => {
     showCheckTools, setShowCheckTools,
     showRadioTools, setShowRadioTools,
     selectedElement, setSelectedElement,
+    showAlignmentTools, setShowAlignmentTools,
 
 
 
     keyboardHeight,
+
+
+
+    handleAlignment,
+    handleAddSingle
   } = helpers
   
 
   return (
     <>
       {
-        !editingTable && (
-          <View
+        !editingTable && 
+        <View
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            width: deviceHeight,
+            height: getResponsiveHeight(146),
+            backgroundColor: "#1E1E1E",
+            borderTopWidth: 1,
+            borderColor: 'rgba(204, 204, 204, 0.55)',
+          }}
+        >
+          <TouchableOpacity
             style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              width: deviceHeight,
-              height: getResponsiveHeight(146),
-              backgroundColor: "#1E1E1E",
-              borderTopWidth: 1,
-              borderColor: 'rgba(204, 204, 204, 0.55)',
+              backgroundColor: 'rgba(204, 204, 204, 0.31)',
+              height: getResponsiveHeight(62),
+              width: getResponsiveHeight(62),
+              justifyContent: "center",
+              alignItems: 'center',
+              borderRadius: 50,
+              marginLeft: getResponsiveWidth(164),
+              marginTop: getResponsiveHeight(21),
             }}
+            onPress={() => setEditingTable(true)}
           >
-            <TouchableOpacity
-              style={{
-                backgroundColor: 'rgba(204, 204, 204, 0.31)',
-                height: getResponsiveHeight(62),
-                width: getResponsiveHeight(62),
-                justifyContent: "center",
-                alignItems: 'center',
-                borderRadius: 50,
-                marginLeft: getResponsiveWidth(164),
-                marginTop: getResponsiveHeight(21),
-              }}
-              onPress={() => setEditingTable(true)}
-            >
-              <EcoEdit 
-                height={getResponsiveHeight(24)}
-                width={getResponsiveHeight(24)}
-              />
-            </TouchableOpacity>
-          </View>
-        )
+            <EcoEdit 
+              height={getResponsiveHeight(24)}
+              width={getResponsiveHeight(24)}
+            />
+          </TouchableOpacity>
+        </View>
       }
       {editingTable &&
         <View
@@ -157,131 +166,303 @@ const TableTools = ({useCanvasHelpers}) => {
           </View>
         </View>
       }
-      {editingTable && <ScrollView
-        style={{
-          position: "absolute",
-          bottom: keyboardHeight,
-          left: 0,
-          width: getResponsiveWidth(390),
-          height: getResponsiveHeight(81),
-          backgroundColor: "#2A2A2A",
-          zIndex: 20,
-          paddingTop: getResponsiveHeight(20),
-        }}
-        keyboardShouldPersistTaps={'always'}
-        horizontal={true}
-      >
-        <Pressable
-          style={{
-            flexDirection: "row",
-            paddingHorizontal: getResponsiveWidth(24),
-          }}
-        >
-        {!selectedCell && <TouchableOpacity
-          onPress={() => setShowEditTable(true)}
-        >
-          <EcoEditTable height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
-        </TouchableOpacity>}
-        {selectedCell && <TouchableOpacity
-          onPress={() => setShowComponentsSlideup(true)}
-        >
-          <EcoAddOption height={getResponsiveHeight(18)} width={getResponsiveHeight(18)} />
-        </TouchableOpacity>}
-        {selectedCell && 
-        selectedCell.rowStart !== cellSelect.value.topRow && <TouchableOpacity
-          style={{
-            marginLeft: getResponsiveWidth(24),
-          }}
-          onPress={() => handleMergeCells()}
-        >
-          <EcoMerge height={getResponsiveHeight(18)} width={getResponsiveHeight(18)} />
-        </TouchableOpacity>}
-        <View 
-          style={{
-            height: getResponsiveHeight(25),
-            width: 1,
-            backgroundColor: "#818181",
-            marginLeft: getResponsiveWidth(16),
-            marginRight: getResponsiveWidth(16),
-          }}
-        />
-        {selectedElement && selectedElement.elementType === "text" && <><TouchableOpacity
-          onPress={() => setShowTextOptions(true)}
-        >
-          <EcoTextOptions height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            marginLeft: getResponsiveWidth(24),
-          }}
-          onPress={() => handleEditElement(selectedElement.elementID, "bold", selected.bold ? false : true)}
-        >
-          <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            marginLeft: getResponsiveWidth(24),
-          }}
-          onPress={() => handleEditElement(selectedElement.elementID, "italic", selected.italic ? false : true)}
-        >
-          <EcoItalics height={getResponsiveHeight(14)} width={getResponsiveWidth(12)} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            marginLeft: getResponsiveWidth(24),
-          }}
-          onPress={() => handleEditElement(selectedElement.elementID, "underline", selected.underline ? false : true)}
-        >
-          <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(12)} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            marginLeft: getResponsiveWidth(24),
-          }}
-        >
-          <EcoAnnotate height={getResponsiveHeight(17)} width={getResponsiveWidth(17)} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            marginLeft: getResponsiveWidth(24),
-          }}
-          onPress={() => handleEditElement(selectedElement.elementID, "highlighted", selected.highlighted ? [...selected.highlighted, selectedText] : [selectedText])}
-        >
-          <EcoHighlight height={getResponsiveHeight(14)} width={getResponsiveWidth(14)} />
-        </TouchableOpacity></>
-        }
-        {selectedElement && selectedElement.elementType === "checkBox" && 
-          <TouchableOpacity
-            onPress={() => setShowCheckTools(true)}
+      {editingTable && 
+        <>
+          <View
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              height: getResponsiveHeight(81),
+              width: getResponsiveWidth(390),
+              backgroundColor: "#2A2A2A",
+            }}
+          />
+          <ScrollView
+            style={{
+              position: "absolute",
+              bottom: keyboardHeight,
+              left: 0,
+              width: getResponsiveWidth(390),
+              height: getResponsiveHeight(132),
+              zIndex: 20,
+              overflow: "visible",
+            }}
+            keyboardShouldPersistTaps={'always'}
+            horizontal={true}
+            maintainVisibleContentPosition={0}
           >
-            <EcoEdit height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
-          </TouchableOpacity>
-        }
-        {selectedElement && selectedElement.elementType === "radio" && 
-          <TouchableOpacity
-            onPress={() => setShowRadioTools(true)}
-          >
-            <EcoEdit height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
-          </TouchableOpacity>
-        }
-        <View 
-          style={{
-            height: getResponsiveHeight(25),
-            width: 1,
-            backgroundColor: "#818181",
-            marginLeft: getResponsiveWidth(16),
-          }}
-        />
-        <TouchableOpacity
-          style={{
-            marginLeft: getResponsiveWidth(24),
-          }}
-          onPress={() => handleEditElement(selectedElement.elementID, "textAlignment", "left")}
-        >
-          <EcoLeftAlign height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
-        </TouchableOpacity>
-        </Pressable>
-      </ScrollView>}
+            <Pressable
+              style={{
+                position: "absolute",
+                bottom: 0,
+                left: 0,
+                height: getResponsiveHeight(81),
+                paddingTop: getResponsiveHeight(20),
+                paddingHorizontal: getResponsiveHeight(20),
+                zIndex: 20,
+                overflow: "visible",
+                flexDirection: "row",
+              }}
+            >
+              {!selectedCell && 
+                <TouchableOpacity
+                  onPress={() => setShowEditTable(true)}
+                >
+                  <EcoEditTable height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
+                </TouchableOpacity>
+              }
+              {selectedCell && 
+                <TouchableOpacity
+                  onPress={() => setShowComponentsSlideup(true)}
+                >
+                  <EcoAddOption height={getResponsiveHeight(18)} width={getResponsiveHeight(18)} />
+                </TouchableOpacity>
+              }
+              {selectedCell && 
+              selectedCell.rowStart !== cellSelect.value.topRow && 
+                <TouchableOpacity
+                  style={{
+                    marginLeft: getResponsiveWidth(24),
+                  }}
+                  onPress={() => handleMergeCells()}
+                >
+                  <EcoMerge height={getResponsiveHeight(18)} width={getResponsiveHeight(18)} />
+                </TouchableOpacity>
+              }
+              {selectedElement && 
+              selectedElement.elementType === "text" && 
+                <>
+                  <View 
+                    style={{
+                      height: getResponsiveHeight(25),
+                      width: 1,
+                      backgroundColor: "#818181",
+                      marginLeft: getResponsiveWidth(16),
+                      marginRight: getResponsiveWidth(16),
+                    }}
+                  />
+                  <TouchableOpacity
+                    onPress={() => setShowTextOptions(true)}
+                  >
+                    <EcoTextOptions height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={{
+                      marginLeft: getResponsiveWidth(24),
+                    }}
+                    onPress={() => handleEditElement(selectedElement.elementID, "bold", selected.bold ? false : true)}
+                  >
+                    <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={{
+                      marginLeft: getResponsiveWidth(24),
+                    }}
+                    onPress={() => handleEditElement(selectedElement.elementID, "italic", selected.italic ? false : true)}
+                  >
+                    <EcoItalics height={getResponsiveHeight(14)} width={getResponsiveWidth(12)} />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={{
+                      marginLeft: getResponsiveWidth(24),
+                    }}
+                    onPress={() => handleEditElement(selectedElement.elementID, "underline", selected.underline ? false : true)}
+                  >
+                    <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(12)} />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={{
+                      marginLeft: getResponsiveWidth(24),
+                    }}
+                  >
+                    <EcoAnnotate height={getResponsiveHeight(17)} width={getResponsiveWidth(17)} />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={{
+                      marginLeft: getResponsiveWidth(24),
+                    }}
+                    onPress={() => handleEditElement(selectedElement.elementID, "highlighted", selected.highlighted ? [...selected.highlighted, selectedText] : [selectedText])}
+                  >
+                    <EcoHighlight height={getResponsiveHeight(14)} width={getResponsiveWidth(14)} />
+                  </TouchableOpacity>
+                </>
+              }
+              {selectedElement && 
+              (
+                selectedElement.elementType === "checkBox" || 
+                selectedElement.elementType === "radio"
+              ) &&
+                <View 
+                  style={{
+                    height: getResponsiveHeight(25),
+                    width: 1,
+                    backgroundColor: "#818181",
+                    marginLeft: getResponsiveWidth(16),
+                    marginRight: getResponsiveWidth(16),
+                  }}
+                />
+              }
+              {selectedElement && 
+              selectedElement.elementType === "checkBox" && 
+                <TouchableOpacity
+                  onPress={() => setShowCheckTools(true)}
+                >
+                  <EcoEdit height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+                </TouchableOpacity>
+              }
+              {selectedElement && 
+              selectedElement.elementType === "radio" && 
+                <TouchableOpacity
+                  onPress={() => setShowRadioTools(true)}
+                >
+                  <EcoEdit height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+                </TouchableOpacity>
+              }
+              <View 
+                style={{
+                  height: getResponsiveHeight(25),
+                  width: 1,
+                  backgroundColor: "#818181",
+                  marginLeft: getResponsiveWidth(16),
+                }}
+              />
+              {/* <TouchableOpacity
+                style={{
+                  marginLeft: getResponsiveWidth(24),
+                }}
+                onPress={() => setShowAlignmentTools(true)}
+              >
+                <EcoLeftAlign height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
+                {showAlignmentTools && 
+                  <View
+                    style={{
+                      position: "absolute",
+                      top: getResponsiveHeight(-64),
+                      left: getResponsiveWidth(-54),
+                      width: getResponsiveWidth(123),
+                      height: getResponsiveHeight(35),
+                      backgroundColor: "#3C3C3C",
+                      borderRadius: 5,
+                      flexDirection: "row",
+                      justifyContent: "space-evenly",
+                      alignItems: "center",
+                      zIndex: 10,
+                    }}
+                  >
+                    <TouchableOpacity
+                      onPress={() => handleAlignment("left")}
+                    >
+                      <EcoLeftAlign 
+                        height={getResponsiveHeight(15)} 
+                        width={getResponsiveWidth(17)} 
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => handleAlignment("center")}
+                    >
+                      <EcoCenterAlign 
+                        height={getResponsiveHeight(15)} 
+                        width={getResponsiveWidth(17)} 
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => handleAlignment("right")}
+                    >
+                      <EcoRightAlign 
+                        height={getResponsiveHeight(15)} 
+                        width={getResponsiveWidth(17)} 
+                      />
+                    </TouchableOpacity>
+
+                    <View 
+                      style={{
+                        position: "absolute",
+                        bottom: getResponsiveHeight(-8),
+                        left: (getResponsiveWidth(123) / 2) - getResponsiveWidth(8),
+                        height: getResponsiveHeight(16),
+                        width: getResponsiveHeight(16),
+                        backgroundColor: "#3C3C3C",
+                        borderRadius: 50
+                      }}
+                    />
+                  </View>
+                }
+              </TouchableOpacity> */}
+              <TouchableOpacity
+                style={{
+                  marginLeft: getResponsiveWidth(24),
+                }}
+                onPress={() => setShowAlignmentTools(true)}
+              >
+                <EcoAddRowTop height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
+                {showAlignmentTools && 
+                  <View
+                    style={{
+                      position: "absolute",
+                      top: getResponsiveHeight(-64),
+                      left: getResponsiveWidth(-107),
+                      width: getResponsiveWidth(158),
+                      height: getResponsiveHeight(35),
+                      backgroundColor: "#3C3C3C",
+                      borderRadius: 5,
+                      flexDirection: "row",
+                      justifyContent: "space-evenly",
+                      alignItems: "center",
+                      zIndex: 10,
+                    }}
+                  >
+                    <TouchableOpacity
+                      onPress={() => handleAddSingle("top")}
+                    >
+                      <EcoAddRowTop 
+                        height={getResponsiveHeight(15)} 
+                        width={getResponsiveWidth(17)} 
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => handleAddSingle("bottom")}
+                    >
+                      <EcoAddRowBottom 
+                        height={getResponsiveHeight(15)} 
+                        width={getResponsiveWidth(17)} 
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => handleAddSingle("left")}
+                    >
+                      <EcoAddRowLeft 
+                        height={getResponsiveHeight(15)} 
+                        width={getResponsiveWidth(17)} 
+                      />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => handleAddSingle("right")}
+                    >
+                      <EcoAddRowRight 
+                        height={getResponsiveHeight(15)} 
+                        width={getResponsiveWidth(17)} 
+                      />
+                    </TouchableOpacity>
+
+                    <View 
+                      style={{
+                        position: "absolute",
+                        bottom: getResponsiveHeight(-8),
+                        left: getResponsiveWidth(106),
+                        height: getResponsiveHeight(16),
+                        width: getResponsiveHeight(16),
+                        backgroundColor: "#3C3C3C",
+                        borderRadius: 50
+                      }}
+                    />
+                  </View>
+                }
+              </TouchableOpacity>
+            </Pressable>
+          </ScrollView>
+        </>
+      }
       {showEditTable && 
         <EditTable useCanvasHelpers={useCanvasHelpers} useTableToolHelpers={helpers}/>
       }

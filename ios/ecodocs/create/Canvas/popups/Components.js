@@ -29,6 +29,10 @@ const Components = ({useCanvasHelpers}) => {
     setShowComponentsSlideup,
     setShowPageSlideup,
     editingTable,
+    selected,
+
+
+    tableOptions,
 
 
 
@@ -47,9 +51,6 @@ const Components = ({useCanvasHelpers}) => {
           style={{
             width: getResponsiveWidth(139),
             height: getResponsiveHeight(66.15),
-            // backgroundColor: '#F1F1F1',
-            // borderRadius: 4,
-            // padding: getResponsiveHeight(10),
             justifyContent: 'center',
             alignItems: 'center',
           }}
@@ -772,6 +773,7 @@ const Components = ({useCanvasHelpers}) => {
             }}
           >
             {Object.keys(elementTypes).map((key, index) => {
+              if (selected && selected.elementType === "table" && !tableOptions[key]) return
               const element = elementTypes[key]
               return (
                 <TouchableOpacity
