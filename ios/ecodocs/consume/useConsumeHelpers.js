@@ -76,7 +76,6 @@ const useConsumeHelpers = () => {
     address: true,
     map: true,
     slider: true,
-    consumerImage: true
   }
 
   
@@ -94,11 +93,10 @@ const useConsumeHelpers = () => {
 
     surveyElements.forEach((element) => {
       if (element.elementType === 'radio') {
-        const radioKeys = Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_value"))
-        const radioChecked = radioKeys.some(key => element[key] === true)
-
-        if (radioChecked) count++
-        return
+        Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_value")).map((key) => {
+          if (element[key] === true) count++
+          return
+        })
       }
 
       if (element.elementType === 'checkBox') {
@@ -106,16 +104,6 @@ const useConsumeHelpers = () => {
         const check = checkboxKeys.some(key => element[key] === true)
 
         if (check) count++
-        return
-      }
-      if (element.elementType === 'map' || element.elementType === 'consumerImage') {
-        if (element.image) count++
-        return
-      }
-      if (element.elementType === 'drawing' || element.elementType === 'signiture') {
-        if (element.paths && element.paths.length > 0) count++
-        return
-
       }
 
       Object.keys(element).filter(key => key === "answer").map((key) => {
