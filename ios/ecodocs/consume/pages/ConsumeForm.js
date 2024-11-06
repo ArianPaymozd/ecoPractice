@@ -2,6 +2,7 @@ import { Pressable, ScrollView, Text, TouchableOpacity, View } from "react-nativ
 import { useUniversalState } from "../../../Context"
 import EcoLeave from "../../assets/icons/EcoLeave.svg"
 import EcoSaveBlue from "../../assets/icons/EcoSaveBlue.svg"
+import EcoCheck from "../../assets/icons/EcoCheck.svg"
 import { useGlobalState } from "../../Context"
 import TextComponent from "../../global/elements/TextComponent"
 import SingleLineInput from "../../global/elements/SingleLineInput"
@@ -115,28 +116,45 @@ const ConsumeForm = ({useConsumeHelpers}) => {
           {docInfo.formName}
         </Text>
       </View>
-      <TouchableOpacity
+      { answeredQuestions !== surveyElements.length ?
+        <TouchableOpacity
+          style={{
+            position: "absolute",
+            right: getResponsiveWidth(17),
+            top: getResponsiveHeight(70)
+          }}
+          onPress={() => handleSave()}
+        >
+          <EcoSaveBlue
+            width={getResponsiveWidth(22)}
+            height={getResponsiveHeight(22)}
+          />
+        </TouchableOpacity>
+        :
+        <TouchableOpacity
         style={{
           position: "absolute",
           right: getResponsiveWidth(17),
           top: getResponsiveHeight(70)
         }}
         onPress={() => handleSave()}
-      >
-        <EcoSaveBlue
-          width={getResponsiveWidth(22)}
-          height={getResponsiveHeight(22)}
-        />
-      </TouchableOpacity>
-      <Text
-        style={{
-          fontFamily: "Poppins-Medium",
-          color: "#CCCCCC",
-          fontSize: getResponsiveHeight(12),
-          marginLeft: getResponsiveWidth(55),
-          marginTop: getResponsiveHeight(8),
-        }}
-      >
+        >
+          <EcoCheck
+            width={getResponsiveWidth(22)}
+            height={getResponsiveHeight(22)}
+            stroke='#76B1CC'
+          />
+        </TouchableOpacity>
+      }
+        <Text
+          style={{
+            fontFamily: "Poppins-Medium",
+            color: "#CCCCCC",
+            fontSize: getResponsiveHeight(12),
+            marginLeft: getResponsiveWidth(55),
+            marginTop: getResponsiveHeight(8),
+          }}
+        >
         Due: {timeConverter(surveyInfo.dueOn).date}{' '}
         {console.log(surveyElements)}
           {/* ({Math.floor((surveyInfo.dueOn - (Date.now() / 1000)) / 86400)} days remaining)  */}
