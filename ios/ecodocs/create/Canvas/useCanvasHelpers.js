@@ -1526,30 +1526,36 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setShownPages(newShown)
   }
 
-  const handleSave = async () => {
-    setSelected(null)
-    setTimeout(async () => {
-      const newElements = orderElements()
-      const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
-      await createVersion(docInfo.formID, newElements, uri)
-      const newImages = newElements.filter(doc => doc.image !== null && typeof doc.image === "object").map(doc => {
-        return {
-          image: doc.image.uri,
-          element: doc
+  const handleSave = async (leave = false) => {
+    try {
+      handleUnselectElement()
+      setTimeout(async () => {
+        const newElements = orderElements()
+        const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
+        await createVersion(docInfo.formID, newElements, uri)
+        const newImages = newElements.filter(doc => doc.image !== null && typeof doc.image === "object").map(doc => {
+          return {
+            image: doc.image.uri,
+            element: doc
+          }
+        })
+        for (const image of newImages) {
+          await updateELementImage(image.element, image.image)
         }
-      })
-      for (const image of newImages) {
-        await updateELementImage(image.element, image.image)
-      }
-      const docs = await getTemplates()
-      const doc = docs.find(doc => doc.formID === docInfo.formID)
-      const versions = await getVersions(docInfo.formID)
-      setVersions(versions)
-      setDocInfo(doc)
-      setForms(docs)
-    }, [500])
-    setPopupMsgState({ message: `Template saved!`, success: true });
-    setClearPopupState(true);
+        const docs = await getTemplates()
+        const doc = docs.find(doc => doc.formID === docInfo.formID)
+        const versions = await getVersions(docInfo.formID)
+        setVersions(versions)
+        setDocInfo(doc)
+        setForms(docs)
+        if (leave) handleLeaveCanvas()
+      }, 500)
+      setPopupMsgState({ message: `Template saved!`, success: true });
+      setClearPopupState(true);
+    } catch (err) {
+      console.log(err)
+      throw new Error(err)
+    }
   }
 
   const handleUndo = () => {
@@ -1600,7 +1606,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     resizeHeight.value = element.height
     resizeWidth.value = element.width
     cellInfo.value = tableElements
-    setTimeout(() => { setSelected(element) }, [100])
+    setTimeout(() => { setSelected(element) }, 100)
   }
 
   const handleSelectCell = (cell) => {
