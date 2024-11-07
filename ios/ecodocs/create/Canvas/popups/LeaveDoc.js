@@ -115,7 +115,7 @@ import {
                 justifyContent: 'center',
                 alignItems: 'center'
               }}
-              onPress={() => {handleSave(); handleLeaveCanvas()}}
+              onPress={() => {handleSave(true)}}
             >
               <Text
                 style={{

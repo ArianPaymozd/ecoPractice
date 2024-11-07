@@ -6,7 +6,6 @@ import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
 import TextComponent from "./Text"
 import TextInputComponent from "./TextInput"
-import TableComponent from "./Table"
 import HorizontalLine from "./HorizontalLine"
 import Timestamp from "./Timestamp"
 import Signature from "./Signature"
@@ -130,15 +129,6 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
     if (cellElement.elementType === "singleLineText") {
       return (
         <TextInputComponent
-          index={idx}
-          element={cellElement}
-          useCanvasHelpers={useCanvasHelpers}
-        />
-      )
-    }
-    if (cellElement.elementType === "table") {
-      return (
-        <TableComponent
           index={idx}
           element={cellElement}
           useCanvasHelpers={useCanvasHelpers}
