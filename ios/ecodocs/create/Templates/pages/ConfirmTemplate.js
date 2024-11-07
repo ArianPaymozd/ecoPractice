@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity, View } from "react-native"
+import { Text, TouchableOpacity, View, Image } from "react-native"
 import { useUniversalState } from "../../../../Context"
 import EcoStarFilled from "../../../assets/icons/EcoStarFilled.svg"
 import EcoStarEmpty from "../../../assets/icons/EcoStarEmpty.svg"
@@ -83,14 +83,15 @@ const ConfirmTemplate = ({useTemplateHelpers}) => {
         </TouchableOpacity>
       </View>
 
-      <View 
+      <Image
+        source={{ uri: selectedTemplate.image }}
         style={{
-          marginTop: getResponsiveHeight(72),
-          width: getResponsiveWidth(358),
           height: getResponsiveHeight(463),
-          backgroundColor: '#F1F1F1',
+          width: getResponsiveWidth(358),
+          marginTop: getResponsiveHeight(72),
         }}
       />
+
       <TouchableOpacity
         style={{
           width: getResponsiveWidth(358),

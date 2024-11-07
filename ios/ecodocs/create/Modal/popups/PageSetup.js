@@ -209,7 +209,7 @@ const PageSetup = ({useModalHelpers}) => {
                 ...styles.grayText, 
                 fontSize: getResponsiveHeight(13),
             }}>
-              {paperSizes[paperSize].name}
+              {paperSizes[paperSize].label}
             </Text>
           </View>
 
@@ -458,7 +458,11 @@ const PageSetup = ({useModalHelpers}) => {
 
                   <TouchableOpacity 
                     onPress={() => handleUpdateMargins('Wide')}
-                    style={{flexDirection: 'row', marginTop: getResponsiveHeight(44)}}>
+                    style={{
+                      flexDirection: 'row', 
+                      marginTop: getResponsiveHeight(44),
+                      marginBottom: getResponsiveHeight(52)
+                    }}>
                     {margins==='Wide' ?  (
                       <View style={{padding: getResponsiveHeight(3.5)}}>
                         <View style={{borderWidth: 3.5, borderColor: '#007aff'}}>
@@ -535,7 +539,7 @@ const PageSetup = ({useModalHelpers}) => {
                   </TouchableOpacity>
 
 
-                  <TouchableOpacity 
+                  {/* <TouchableOpacity 
                     onPress={() => {
                       setMargins('Custom'); 
                       hiddenTextInputRef.current.focus(); 
@@ -630,7 +634,7 @@ const PageSetup = ({useModalHelpers}) => {
                       ref={hiddenTextInputRef}
                       style={{ height: 0, width: 0, position: 'absolute', top: -1000 }}
                     />
-                  </TouchableOpacity>
+                  </TouchableOpacity> */}
 
               </View>
             </SlideUp>
