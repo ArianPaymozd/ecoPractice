@@ -178,6 +178,7 @@ const useConsumeHelpers = () => {
       }
       return element
     })
+    console.log(newElements)
     setSurveyElements(newElements)
     setPopupMsgState({ message: `Longitude/Latitude updated.`, success: true });
     setClearPopupState(true);
@@ -248,7 +249,6 @@ const useConsumeHelpers = () => {
     
     const weatherData = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=imperial&appid=2a5cad7d078ad99afc73f22ca3acb6bd`)
     const weather = await weatherData.json()
-    // console.log(weather)
 
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {

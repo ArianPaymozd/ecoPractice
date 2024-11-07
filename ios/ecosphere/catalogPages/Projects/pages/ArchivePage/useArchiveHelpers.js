@@ -30,6 +30,7 @@ const useArchiveHelpers = (useCatalogHelpers) => {
   const [restoringProject, setRestoringProject] = useState(false);
   const [deletingProject, setDeletingProject] = useState(false);
   const [snapItems, setSnapItems] = useState({});
+  const [docItems, setDocItems] = useState({});
   const [archiveState, setArchiveState] = useState("ecoSphere");
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedSnapItem, setSelectedSnapItem] = useState(null);
@@ -234,6 +235,10 @@ const useArchiveHelpers = (useCatalogHelpers) => {
     setSnapItems(newSnapItems);
   }
 
+  const handleGetDocsInfo = async () => {
+
+  }
+
   const handleFillList = async (app) => {
     if (app === 'ecoSphere') {
       await fillProjects()
@@ -242,6 +247,10 @@ const useArchiveHelpers = (useCatalogHelpers) => {
     if (app === 'ecoSnap') {
       await handleGetSnapInfo()
       setArchiveState("ecoSnap");
+    }
+    if (app === 'ecoDocs') {
+      await handleGetDocsInfo()
+      setArchiveState("ecoDocs");
     }
   }
 
@@ -263,6 +272,7 @@ const useArchiveHelpers = (useCatalogHelpers) => {
     deletingSnapItem, setDeletingSnapItem,
     restoringSnapItem, setRestoringSnapItem,
     showImagePreview, setShowImagePreview,
+    docItems, setDocItems,
 
 
 

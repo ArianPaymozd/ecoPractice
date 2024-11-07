@@ -110,7 +110,18 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
             marginRight: getResponsiveWidth(10),
           }}
         >
-          {archiveState === "ecoSphere" ? "Projects" : "Photo Stations, Sets, Individual Photos"}
+          {/* {
+            archiveState === "ecoSphere" ? "Projects" 
+            : archiveState === 'ecoSnap' ? "Photo Stations, Sets, Individual Photos" 
+            : "Templates"
+          } */}
+
+          {
+            archiveState === "ecoSphere" ? "EcoSphere" 
+            : archiveState === 'ecoSnap' ? "EcoSnap" 
+            : "EcoDocs"
+          }
+
         </Text>
         <EcoDropDownArrow height={getResponsiveHeight(8)} width={getResponsiveWidth(14)}/>
       </TouchableOpacity>
@@ -123,7 +134,9 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
           fontFamily: "Poppins-Regular",
         }}
       >
-        Projects are permanently deleted after 30 days.
+        {archiveState === "ecoSphere" ? "Projects " : archiveState === "ecoSnap" ? "Photo stations, sets, and individual photos " : "Templates "}
+        
+        are permanently deleted after 30 days.
       </Text>
       <View 
         style={{
@@ -136,7 +149,9 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
       <ScrollView>
         <Pressable>
           {
-            archiveState === "ecoSphere" ? <ProjectList useArchiveHelpers={helpers} /> : <SnapList useArchiveHelpers={helpers} />
+            archiveState === "ecoSphere" ? <ProjectList useArchiveHelpers={helpers} /> 
+            : archiveState === 'ecoSnap' ? <SnapList useArchiveHelpers={helpers} /> 
+            : <></>
           }
         </Pressable>
       </ScrollView>
@@ -170,7 +185,8 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
             name='Select items to view'
             items={[
               { label: 'Projects', value: 'ecoSphere' },
-              { label: 'Photo Stations, Sets, Individual Photos', value: 'ecoSnap' },
+              { label: 'EcoSnap - Photo Stations, Sets, Individual Photos', value: 'ecoSnap' },
+              { label: 'EcoDocs - Templates', value: 'ecoDocs' },
             ]}
           />
       }

@@ -443,6 +443,8 @@ const useModalHelpers = (useCreateHelpers) => {
       setShowDocs(false)
     }
     setShowModal(false)
+    setPopupMsgState({ message: `Version loaded!`, success: true });
+    setClearPopupState(true);
   }
 
   const handleReplaceText = async () => {
