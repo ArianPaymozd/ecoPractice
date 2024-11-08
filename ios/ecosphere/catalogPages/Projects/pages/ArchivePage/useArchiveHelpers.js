@@ -34,6 +34,7 @@ const useArchiveHelpers = (useCatalogHelpers) => {
   const [archiveState, setArchiveState] = useState("ecoSphere");
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedSnapItem, setSelectedSnapItem] = useState(null);
+  const [selectedDocItem, setSelectedDocItem] = useState(null);
   const [showSnapOptions, setShowSnapOptions] = useState(false);
   const [deletingSnapItem, setDeletingSnapItem] = useState(false);
   const [restoringSnapItem, setRestoringSnapItem] = useState(false);
@@ -99,10 +100,10 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       await fillProjects()
       setRestoringProject(false);
       setShowProjectOptions(false);
-      setPopupMsgState({ message: `${selectedProject.projectName} has been restored`, success: true });
+      setPopupMsgState({ message: `${selectedProject.projectName} has been restored!`, success: true });
       setClearPopupState(true);
     } else {
-      setPopupMsgState({ message: `Failed to restore ${selectedProject.projectName}`, success: false });
+      setPopupMsgState({ message: `Failed to restore ${selectedProject.projectName}.`, success: false });
       setClearPopupState(true);
     }
   }
@@ -134,10 +135,10 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       await fillProjects()
       setDeletingProject(false);
       setShowProjectOptions(false);
-      setPopupMsgState({ message: `${selectedProject.projectName} has been deleted`, success: true });
+      setPopupMsgState({ message: `${selectedProject.projectName} has been deleted!`, success: true });
       setClearPopupState(true);
     } else {
-      setPopupMsgState({ message: `Failed to delete ${selectedProject.projectName}`, success: false });
+      setPopupMsgState({ message: `Failed to delete ${selectedProject.projectName}.`, success: false });
       setClearPopupState(true);
     }
   }
@@ -173,10 +174,10 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       await handleGetSnapInfo()
       setRestoringSnapItem(false);
       setShowSnapOptions(false);
-      setPopupMsgState({ message: `${selectedSnapItem.type} has been restored`, success: true });
+      setPopupMsgState({ message: `${selectedSnapItem.type} has been restored!`, success: true });
       setClearPopupState(true);
     } else {
-      setPopupMsgState({ message: `Failed to restore ${selectedSnapItem.type}`, success: false });
+      setPopupMsgState({ message: `Failed to restore ${selectedSnapItem.type}.`, success: false });
       setClearPopupState(true);
     }
   }
@@ -236,7 +237,42 @@ const useArchiveHelpers = (useCatalogHelpers) => {
   }
 
   const handleGetDocsInfo = async () => {
+    const projectIDs = projects.filter(project => project.archived !== true).map((project) => project.projectID);
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get-archived`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        projectIDs: projectIDs,
+      }),
+    });
+    const newDocItems = await data.json();
+    setDocItems(newDocItems);
+  }
 
+  const handleRestoreDocItem = async () => {
+    const projectIDs = projects.filter(project => project.archived !== true).map((project) => project.projectID);
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get-archived`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        projectIDs: projectIDs,
+        archived: false,
+      }),
+    });
+
+    if (data.ok) {
+      setPopupMsgState({ message: `${selectedSnapItem.type} has been restored!`, success: true });
+      setClearPopupState(true);
+    } else {
+      setPopupMsgState({ message: `Failed to restore `, success: false });
+      setClearPopupState(true);
+    }
   }
 
   const handleFillList = async (app) => {
@@ -273,6 +309,7 @@ const useArchiveHelpers = (useCatalogHelpers) => {
     restoringSnapItem, setRestoringSnapItem,
     showImagePreview, setShowImagePreview,
     docItems, setDocItems,
+    selectedDocItem, setSelectedDocItem,
 
 
 
