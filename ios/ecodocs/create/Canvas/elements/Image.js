@@ -18,6 +18,7 @@ const ImageComponent = ({element, index, useCanvasHelpers}) => {
     invalid,
     selected, setSelected,
     selectedText, setSelectedText,
+    setMoving,
 
 
 
@@ -40,6 +41,8 @@ const ImageComponent = ({element, index, useCanvasHelpers}) => {
           element.image === null && 
           <TouchableOpacity
             onPress={() => handleSelectImage(element.elementID)}
+            onPressIn={() => setMoving(true)}
+            onPressOut={() => setMoving(false)}
             style={{
               width: "100%",
               height: "100%",

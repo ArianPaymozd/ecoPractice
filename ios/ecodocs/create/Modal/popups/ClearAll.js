@@ -79,7 +79,8 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
               ...styles.cancelButton, 
               width: getResponsiveWidth(155),
               paddingVertical: getResponsiveHeight(10),
-            }}>
+            }}
+          >
             <Text style={{
               ...styles.buttonText,
               fontSize: getResponsiveHeight(13),
@@ -99,7 +100,8 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
               ...styles.fillButton,
               width: getResponsiveWidth(155),
               paddingVertical: getResponsiveHeight(10),
-            }}>
+            }}
+          >
             <Text style={{
               ...styles.buttonText,
               fontSize: getResponsiveHeight(13),
@@ -107,12 +109,10 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
               Clear All
             </Text>                                                                        
           </TouchableOpacity>                                                           
-        </View>   
-
+        </View>
       </View>
     </View>
   )
-
 }
 
 export default ClearAll;

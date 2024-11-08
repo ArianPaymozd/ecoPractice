@@ -1247,6 +1247,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
   }, [JSON.stringify(showPreviewMode)])
 
+  useEffect(() => {
+    if (elements.length === 0) {
+      handleUnselectElement()
+      setUsed([])
+    }
+  }, [JSON.stringify(elements)])
+
 
 
 
@@ -1445,6 +1452,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     });
     const larger = result.assets[0].width > result.assets[0].height ? result.assets[0].width : result.assets[0].height
     const scale = 300 / larger
+    console.log(result.assets[0])
     const newElements = [...elements].map(doc => {
       if (doc.elementID === elementID) {
         doc = {
