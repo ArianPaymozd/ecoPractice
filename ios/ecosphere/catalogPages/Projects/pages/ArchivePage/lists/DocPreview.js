@@ -1,4 +1,4 @@
-import { Pressable, Text, TouchableOpacity, View } from "react-native";
+import { Pressable, Text, TouchableOpacity, View, Image } from "react-native";
 import { useUniversalState } from "../../../../../../Context";
 import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import EcoMore from '../../../../../assets/icons/EcoMore.svg';
@@ -59,10 +59,10 @@ const DocPreview = ({useArchiveHelpers}) => {
     >
       <TouchableOpacity
         style={{
-          justifyContent: "center",
+          justifyContent: "flex-start",
           alignItems: "center",
-          width: getResponsiveWidth(32),
-          height: getResponsiveHeight(17),
+          width: getResponsiveWidth(40),
+          height: getResponsiveHeight(40),
           position: "absolute",
           right: getResponsiveWidth(2),
           top: getResponsiveHeight(89),
@@ -85,25 +85,25 @@ const DocPreview = ({useArchiveHelpers}) => {
           style={{
             marginRight: getResponsiveWidth(20),
           }}
-          onPress={() => {setShowImagePreview(false)}}
+          onPress={() => {setShowDocPreview(false)}}
         >
           <EcoBack height={getResponsiveHeight(18)} width={getResponsiveWidth(11)}/>
         </TouchableOpacity>
         <Text
           style={{
-            fontSize: getResponsiveHeight(21),
+            fontSize: getResponsiveHeight(18),
             color: "#F1F1F1",
             fontFamily: "Poppins-SemiBold",
           }}
         >
-          {selectedSnapItem.stationName}
+          {selectedDocItem.formName}
         </Text>
       </View>
       <Text
         style={{
           marginLeft: getResponsiveWidth(16),
           marginTop: getResponsiveHeight(36),
-          fontSize: getResponsiveHeight(14),
+          fontSize: getResponsiveHeight(13),
           color: "#EDEDED",
           fontFamily: "Poppins-Regular",
         }}
@@ -115,7 +115,7 @@ const DocPreview = ({useArchiveHelpers}) => {
           height: 1,
           backgroundColor: "#CCCCCC",
           opacity: 0.24,
-          marginTop: getResponsiveHeight(24),
+          marginTop: getResponsiveHeight(20),
         }}
       />
       <View
@@ -124,30 +124,23 @@ const DocPreview = ({useArchiveHelpers}) => {
           marginTop: getResponsiveHeight(24),
         }}
       >
-        <Text
-          style={{
-            marginTop: getResponsiveHeight(8),
-            fontSize: getResponsiveHeight(14),
-            color: '#CCCCCC',
-            fontFamily: 'Poppins-Regular',
-          }}
-        >
-          Photo Date: <Text style={{color: "#EDEDED", fontFamily: "Poppins-Medium"}}>{selectedSnapItem.date}</Text>
-        </Text>
-        <Text
-          style={{
-            marginTop: getResponsiveHeight(16),
-            fontSize: getResponsiveHeight(14),
-            color: '#CCCCCC',
-            fontFamily: 'Poppins-Regular',
-          }}
-        >
-          Direction: <Text style={{color: "#EDEDED", fontFamily: "Poppins-Medium"}}>{dirs.find(i => i.value === selectedSnapItem.dir).label}</Text>
-        </Text>
-        <ImageLoader
-          style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7, marginTop: getResponsiveHeight(28) }}
-          img={selectedSnapItem.imageLink}
-        />
+				{!selectedDocItem.image && <View 
+					style={{
+						width: getResponsiveWidth(358),
+						height: getResponsiveHeight(463),
+						backgroundColor: '#F1F1F1',
+						marginRight: getResponsiveWidth(16),
+					}}
+				/>}
+
+				{selectedDocItem.image && <Image
+					style={{
+						width: getResponsiveWidth(358),
+						height: getResponsiveHeight(463),
+						marginRight: getResponsiveWidth(16),
+					}}
+					source={{uri: selectedDocItem.image}}
+				/>}
       </View>
     </View>
   );
