@@ -112,8 +112,8 @@ const DocList = ({useArchiveHelpers}) => {
 										setShowDocOptions(true);
 									}}
 									style={{
-										width: getResponsiveWidth(32),
-										height: getResponsiveHeight(17),
+										width: getResponsiveWidth(40),
+										height: getResponsiveHeight(40),
 										alignItems: 'flex-end',
 									}}
 								>
@@ -123,7 +123,7 @@ const DocList = ({useArchiveHelpers}) => {
 								<TouchableOpacity
 									style={{
 										alignItems: "flex-end",
-										width: getResponsiveWidth(32),
+										width: getResponsiveWidth(40),
 										height: getResponsiveHeight(17),
 									}}
 									onPress={() => {

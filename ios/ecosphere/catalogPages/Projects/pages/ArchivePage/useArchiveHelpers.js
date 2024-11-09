@@ -272,8 +272,8 @@ const useArchiveHelpers = (useCatalogHelpers) => {
 
     if (data.ok) {
       await handleGetDocsInfo()
-
       setRestoringDocItem(false);
+      setShowDocOptions(false);
       setPopupMsgState({ message: `${selectedDocItem.formName} has been restored!`, success: true });
       setClearPopupState(true);
     } else {
@@ -299,8 +299,8 @@ const useArchiveHelpers = (useCatalogHelpers) => {
     if (data.ok) {
       await handleDeleteAssociatedRequests(selectedDocItem.formID);
       await handleGetDocsInfo()
-      
       setDeletingAllDocItems(false);
+      setShowDocOptions(false);
       setPopupMsgState({ message: `Forms cleared.`, success: true });
       setClearPopupState(true);
     } else {
@@ -324,8 +324,8 @@ const useArchiveHelpers = (useCatalogHelpers) => {
     if (data.ok) {
       await handleDeleteAssociatedRequests(selectedDocItem.formID);
       await handleGetDocsInfo()
-      
       setDeletingDocItem(false);
+      setShowDocOptions(false);
       setPopupMsgState({ message: `${selectedDocItem.formName} has been deleted`, success: true });
       setClearPopupState(true);
     } else {

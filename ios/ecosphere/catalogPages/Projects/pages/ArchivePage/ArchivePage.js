@@ -13,6 +13,7 @@ import Picker from "../../../../../universalComponents/Picker";
 import ProjectList from "./lists/ProjectList";
 import SnapList from "./lists/SnapList";
 import DocList from "./lists/DocList";
+import DocPreview from "./lists/DocPreview";
 import SnapOptions from "./popups/Options/SnapOptions";
 import SnapRestore from "./popups/Restore/SnapRestore";
 import SnapDelete from "./popups/Delete/SnapDelete";
@@ -56,6 +57,7 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
     deletingDocItem, setDeletingDocItem,
     deletingAllDocItems, setDeletingAllDocItems,
     showDocOptions, setShowDocOptions,
+    showDocPreview, setShowDocPreview,
 
 
 
@@ -194,6 +196,9 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
       }
       {
         deletingDocItem && <DocDelete useArchiveHelpers={helpers} />
+      }
+      {
+        showDocPreview && <DocPreview useArchiveHelpers={helpers} />
       }
       {
         showDropdown && 
