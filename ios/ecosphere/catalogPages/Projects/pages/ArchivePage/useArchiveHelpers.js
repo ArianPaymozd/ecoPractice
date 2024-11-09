@@ -35,10 +35,15 @@ const useArchiveHelpers = (useCatalogHelpers) => {
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedSnapItem, setSelectedSnapItem] = useState(null);
   const [selectedDocItem, setSelectedDocItem] = useState(null);
+  const [restoringDocItem, setRestoringDocItem] = useState(false);
+  const [deletingDocItem, setDeletingDocItem] = useState(false);
+  const [deletingAllDocItems, setDeletingAllDocItems] = useState(false);
   const [showSnapOptions, setShowSnapOptions] = useState(false);
+  const [showDocOptions, setShowDocOptions] = useState(false);
   const [deletingSnapItem, setDeletingSnapItem] = useState(false);
   const [restoringSnapItem, setRestoringSnapItem] = useState(false);
   const [showImagePreview, setShowImagePreview] = useState(false);
+  const [showDocPreview, setShowDocPreview] = useState(false);
       
   
       
@@ -253,24 +258,78 @@ const useArchiveHelpers = (useCatalogHelpers) => {
   }
 
   const handleRestoreDocItem = async () => {
-    const projectIDs = projects.filter(project => project.archived !== true).map((project) => project.projectID);
-    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get-archived`, {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        projectIDs: projectIDs,
-        archived: false,
+        formID: selectedDocItem.formID,
+        status: false,
       }),
     });
 
     if (data.ok) {
-      setPopupMsgState({ message: `${selectedSnapItem.type} has been restored!`, success: true });
+      await handleGetDocsInfo()
+
+      setRestoringDocItem(false);
+      setPopupMsgState({ message: `${selectedDocItem.formName} has been restored!`, success: true });
       setClearPopupState(true);
     } else {
-      setPopupMsgState({ message: `Failed to restore `, success: false });
+      setPopupMsgState({ message: `Failed to restore ${selectedDocItem.formName}`, success: false });
+      setClearPopupState(true);
+    }
+  }
+
+  const handleDeleteAllDocItems = async () => {
+    const projectIDs = projects.filter(project => project.archived !== true).map((project) => project.projectID);
+
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/delete-all`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        projectID: projectIDs,
+      }),
+    });
+
+    if (data.ok) {
+      await handleDeleteAssociatedRequests(selectedDocItem.formID);
+      await handleGetDocsInfo()
+      
+      setDeletingAllDocItems(false);
+      setPopupMsgState({ message: `Forms cleared.`, success: true });
+      setClearPopupState(true);
+    } else {
+      setPopupMsgState({ message: `Failed to delete forms.`, success: false });
+      setClearPopupState(true);
+    }
+  }
+
+  const handleDeleteDocItem = async () => {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/delete`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        formID: selectedDocItem.formID,
+      }),
+    });
+
+    if (data.ok) {
+      await handleDeleteAssociatedRequests(selectedDocItem.formID);
+      await handleGetDocsInfo()
+      
+      setDeletingDocItem(false);
+      setPopupMsgState({ message: `${selectedDocItem.formName} has been deleted`, success: true });
+      setClearPopupState(true);
+    } else {
+      setPopupMsgState({ message: `Failed to delete ${selectedDocItem.formName}.`, success: false });
       setClearPopupState(true);
     }
   }
@@ -310,6 +369,11 @@ const useArchiveHelpers = (useCatalogHelpers) => {
     showImagePreview, setShowImagePreview,
     docItems, setDocItems,
     selectedDocItem, setSelectedDocItem,
+    restoringDocItem, setRestoringDocItem,
+    deletingDocItem, setDeletingDocItem,
+    deletingAllDocItems, setDeletingAllDocItems,
+    showDocOptions, setShowDocOptions,
+    showDocPreview, setShowDocPreview,
 
 
 
@@ -321,7 +385,11 @@ const useArchiveHelpers = (useCatalogHelpers) => {
     handleDeleteProject,
     handleRestoreSnapItem,
     handleDeleteSnapItem,
-    handleFillList
+    handleFillList,
+    handleDeleteDocItem,
+    handleRestoreDocItem,
+    handleDeleteAllDocItems,
+
   }
 }
       
