@@ -12,9 +12,13 @@ import ProjectDelete from "./popups/Delete/ProjectDelete";
 import Picker from "../../../../../universalComponents/Picker";
 import ProjectList from "./lists/ProjectList";
 import SnapList from "./lists/SnapList";
+import DocList from "./lists/DocList";
 import SnapOptions from "./popups/Options/SnapOptions";
 import SnapRestore from "./popups/Restore/SnapRestore";
 import SnapDelete from "./popups/Delete/SnapDelete";
+import DocDelete from "./popups/Delete/DocDelete";
+import DocOptions from "./popups/Options/DocOptions";
+import DocRestore from "./popups/Restore/DocRestore";
 import { useGlobalState } from "../../../../Context";
 import ImagePreview from "./lists/ImagePreview";
 
@@ -46,6 +50,12 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
     deletingSnapItem, setDeletingSnapItem,
     restoringSnapItem, setRestoringSnapItem,
     showImagePreview, setShowImagePreview,
+    docItems, setDocItems,
+    selectedDocItem, setSelectedDocItem,
+    restoringDocItem, setRestoringDocItem,
+    deletingDocItem, setDeletingDocItem,
+    deletingAllDocItems, setDeletingAllDocItems,
+    showDocOptions, setShowDocOptions,
 
 
 
@@ -151,7 +161,7 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
           {
             archiveState === "ecoSphere" ? <ProjectList useArchiveHelpers={helpers} /> 
             : archiveState === 'ecoSnap' ? <SnapList useArchiveHelpers={helpers} /> 
-            : <></>
+            : <DocList useArchiveHelpers={helpers} />
           }
         </Pressable>
       </ScrollView>
@@ -175,6 +185,15 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
       }
       {
         showImagePreview && <ImagePreview useArchiveHelpers={helpers} />
+      }
+      {
+        showDocOptions && <DocOptions useArchiveHelpers={helpers} />
+      }
+      {
+        restoringDocItem && <DocRestore useArchiveHelpers={helpers} />
+      }
+      {
+        deletingDocItem && <DocDelete useArchiveHelpers={helpers} />
       }
       {
         showDropdown && 
