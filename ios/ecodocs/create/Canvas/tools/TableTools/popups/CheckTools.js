@@ -45,6 +45,7 @@ const CheckTools = ({useCanvasHelpers, useTableToolHelpers}) => {
 
 
     handleEditElement,
+    handleEditElementText,
     handleAddCheckboxOption,
     handleRemoveCheckboxOption,
     handleRemoveRadioOption,
@@ -119,7 +120,7 @@ const CheckTools = ({useCanvasHelpers, useTableToolHelpers}) => {
                     placeholder={`Option ${parseInt(count) + 1}`}
                     placeholderTextColor='rgba(204,204,204,0.7)'
                     value={label}
-                    onChangeText={(text) => handleEditElement(`check_${count}_label`, text, selectedElement.elementID)}
+                    onChangeText={(text) => handleEditElementText(`check_${count}_label`, text, selectedElement.elementID)}
                     numberOfLines={1}
                     onFocus={() => setFocusedItem(count)}
                   />

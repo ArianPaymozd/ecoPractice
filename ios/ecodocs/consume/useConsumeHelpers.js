@@ -77,6 +77,7 @@ const useConsumeHelpers = () => {
     map: true,
     slider: true,
   }
+  const [totalQuestions, setTotalQuestions] = useState(surveyElements.filter(element => inputs[element.elementType]).length)
 
   
   
@@ -359,16 +360,7 @@ const useConsumeHelpers = () => {
   }
 
   const handleSave = async () => {
-    let completed = true
-    surveyElements.forEach((element) => {
-      const notComplete = Object.keys(element)
-      .filter(key => key.includes("answer") || key.includes("value"))
-      .some(key => element[key] === null || element[key] === "" || element[key] === undefined)
-      if (inputs[element.elementType] === true && notComplete) {
-        console.log(element)
-        completed = false
-      }
-    })
+    let completed = answeredQuestions === totalQuestions
     if (completed) {
       if (!showSubmitResponse && !shownPages["show_send_response"]) {
         setShowSubmitResponse(true)
@@ -438,6 +430,7 @@ const useConsumeHelpers = () => {
         drawID, setDrawID,
         isChecked, setIsChecked,
         answeredQuestions, setAnsweredQuestions,
+        totalQuestions, setTotalQuestions,
 
 
 

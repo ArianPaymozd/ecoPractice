@@ -41,6 +41,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 
 
     handleEditElement,
+    handleEditElementText,
 		handleAddCheckboxOption,
 		handleRemoveCheckboxOption,
 
@@ -179,7 +180,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 												placeholder={`Option ${parseInt(count) + 1}`}
 												placeholderTextColor='rgba(204,204,204,0.7)'
 												value={label}
-												onChangeText={(text) => handleEditElement(`check_${count}_label`, text, selected.elementID)}
+												onChangeText={(text) => handleEditElementText(`check_${count}_label`, text, selected.elementID)}
 												numberOfLines={1}
                         onFocus={() => setFocusedItem(count)}
 											/>

@@ -34,6 +34,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
     getResponsiveWidth,
     getResponsiveHeight,
     timeConverter,
+    userEmail,
   } = useUniversalState()
 
   const {
@@ -51,6 +52,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
   const {
     showDrawPage, setShowDrawPage,
     answeredQuestions, setAnsweredQuestions,
+    totalQuestions, setTotalQuestions,
 
 
 
@@ -116,7 +118,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
           {docInfo.formName}
         </Text>
       </View>
-      { answeredQuestions !== surveyElements.length ?
+      { answeredQuestions !== totalQuestions ?
         <TouchableOpacity
           style={{
             position: "absolute",
@@ -162,7 +164,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
           color: '#FBBB51',
           fontFamily: 'Poppins-SemiBold'
         }}>
-          ({answeredQuestions} out of {surveyElements.length} questions completed)
+          ({answeredQuestions} out of {totalQuestions} questions completed)
         </Text>
       </Text>
       <ScrollView
@@ -182,6 +184,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
               return (
                 <View style={{
                   paddingBottom: getResponsiveHeight(60),
+                  pointerEvents: surveyInfo.userEmail === userEmail ? 'auto' : 'none',
                 }}>
                   {element.elementType === "text" && <TextComponent element={elementInfo} />}
                   {element.elementType === "singleLineText" && <SingleLineInput element={element} handler={handleEditInput} />}

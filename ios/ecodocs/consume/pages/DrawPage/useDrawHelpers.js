@@ -197,6 +197,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
     if (element && element.paths && element.paths.length > 0) {
       console.log("ELEMENT", element.paths)
       setPaths(element.paths)
+      setActionState(element.paths.length)
     }
   }, [])
   

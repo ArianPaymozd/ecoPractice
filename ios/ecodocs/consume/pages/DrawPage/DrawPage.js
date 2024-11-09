@@ -164,7 +164,7 @@ const DrawPage = ({useConsumeHelpers}) => {
             <View
               style={{
                 width: getResponsiveWidth(358),
-                height: getResponsiveHeight(drawElement.type === "drawing" ? 463 : 100),
+                height: getResponsiveHeight(drawElement.type !== "signiture" ? 463 : 100),
                 backgroundColor: "#F1F1F1",
                 marginTop: getResponsiveHeight(16),
                 marginLeft: getResponsiveWidth(16),
