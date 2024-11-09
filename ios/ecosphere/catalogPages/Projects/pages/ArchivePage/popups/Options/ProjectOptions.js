@@ -18,7 +18,7 @@ const ProjectOptions = ({useArchiveHelpers}) => {
 
   } = useArchiveHelpers
   return (
-    <SlideUp padding={true} toggler={() => {setShowProjectOptions(false)}} zIndex={15}>
+    <SlideUp padding={true} toggler={() => {setShowProjectOptions(false)}} zIndex={40}>
       <Text
         style={{
           marginTop: getResponsiveHeight(27),

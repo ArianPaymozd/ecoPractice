@@ -79,8 +79,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
   // REFS
   const resizeHeight = useSharedValue(0)
   const resizeWidth = useSharedValue(0)
+  const undo = useRef([])
+  const redo = useRef([])
   const moveHistory = useRef([])
   const moveIndex = useRef(0)
+  const lastTextEditTime = useRef(null)
+  const textEditValue = useRef("")
   const screenshotRef = useRef(null)
 
 
@@ -1269,6 +1273,26 @@ const useCanvasHelpers = (useCreateHelpers) => {
     return newElements;
   }
 
+  const addAction = (action, elementID, key, value) => {
+    if (action.startsWith("typing")) {
+      if (lastTextEditTime.current === null || new Date() - lastTextEditTime.current < 500) {
+        lastTextEditTime.current = new Date()
+        textEditValue.current = `${textEditValue.current}${value[value.length - 1]}`
+        return
+      } else {
+        const newAction = {
+          action: action,
+          elementID: elementID,
+          key: key,
+          value: textEditValue.current
+        }
+        textEditValue.current = ""
+        lastTextEditTime.current = null
+        undo.current = [...undo.current, newAction]
+      }
+    }
+  }
+
 
 
 
@@ -1290,6 +1314,22 @@ const useCanvasHelpers = (useCreateHelpers) => {
       }
       return element
     })
+    setElements(newElements)
+    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
+  }
+
+  const handleEditElementText = (key, value, elementID) => {
+    const prevValue = elements.find(doc => doc.elementID === elementID)[key]
+    const newElements = [...elements].map(element => {
+      if (element.elementID === elementID) {
+        return {
+          ...element,
+          [key]: value
+        };
+      }
+      return element
+    })
+    addAction("typing", elementID, key, value)
     setElements(newElements)
     if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
   }
@@ -1567,6 +1607,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleUndo = () => {
+    // if (undo.current.length === 0) return
+    // const lastAction = undo.current.pop()
+    // if (lastAction.action === "typing") {
+    //   if (selected && selected.elementID === lastAction.elementID) setSelected(newElements.find(doc => doc.elementID === lastAction.elementID))
+    // }
     if (moveIndex.current === 0) return
     const pevState = moveHistory.current[moveIndex.current - 1]
     if (moveIndex.current >= moveHistory.current.length) {
@@ -1576,6 +1621,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const newElements = elements.filter(doc => doc.elementID !== pevState.elementID)
     if (moveHistory.current[moveIndex.current - 1].move !== "add") {
       newElements.push(pevState)
+    } else {
+      if (pevState.elementID === selected.elementID) handleUnselectElement()
     }
     moveIndex.current = moveIndex.current - 1
     let newUsed = []
@@ -1864,6 +1911,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     handleUndo,
     handleRedo,
     handleEditElement,
+    handleEditElementText,
     handleSelectElement,
     handleOpenPreview,
     handleSelectCell,

@@ -51,12 +51,12 @@ const FindAndReplace = ({useModalHelpers}) => {
       <View style={{
         paddingHorizontal: getResponsiveWidth(16),
         zIndex: 25,
+        backgroundColor: '#1E1E1E',  
       }}>
         <TouchableOpacity
           onPress={() => setShowFindAndReplace(false)}
           style={{ 
             marginTop: getResponsiveHeight(76),
-            backgroundColor: '#1E1E1E',  
             width: getResponsiveHeight(32),
             height: getResponsiveHeight(32),
           }}

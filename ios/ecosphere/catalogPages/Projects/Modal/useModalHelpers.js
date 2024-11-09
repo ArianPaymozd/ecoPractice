@@ -63,6 +63,7 @@ const useModalHelpers = (useCatalogHelpers) => {
     setShowMainNav,
     selectedApp,
     projectDocs,
+    getProjectDocs,
   } = useGlobalState();
 
   const {
@@ -455,6 +456,29 @@ const useModalHelpers = (useCatalogHelpers) => {
         await editAA(modalProjectID, newName);
         await getProjectAAs(projectID);
         break;
+      case 'ecodocs':
+        if (projectDocs.some((form) => form.formName === newAssetName)) {
+          setRenameStationError(true);
+          return;
+        }
+        await fetch(`${Config.ECODOCS_SERVER}/api/forms/update`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          },
+          body: JSON.stringify(
+            {
+              formID: modalProjectID,
+              key: "formName",
+              value: newAssetName,
+            }
+          ),
+        });
+        await getProjectDocs(projectID);
+        setRenameStationError(false);
+        handleCloseModal();
+        break;
       case 'ecosnap':
         if (stationData.some((station) => station.stationName === newAssetName)) {
           setRenameStationError(true);
@@ -547,6 +571,22 @@ const useModalHelpers = (useCatalogHelpers) => {
         });
         await handleDeleteAA(index);
         setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
+        setClearPopupState(true);
+        break;
+      case 'ecodocs':
+        await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
+          method: 'POST',
+          headers: {
+            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            formID: modalProjectID,
+            status: true,
+          }),
+        })
+        await getProjectDocs(projectID);
+        setPopupMsgState({ message: `Success: asset archived`, success: true });
         setClearPopupState(true);
         break;
       case 'ecosnap':

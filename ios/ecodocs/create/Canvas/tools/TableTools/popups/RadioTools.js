@@ -45,6 +45,7 @@ const RadioTools = ({useCanvasHelpers, useTableToolHelpers}) => {
 
 
     handleEditElement,
+    handleEditElementText,
     handleRemoveRadioOption,
     handleAddRadioOption,
     handleEditTable,
@@ -117,7 +118,7 @@ const RadioTools = ({useCanvasHelpers, useTableToolHelpers}) => {
                     placeholder={`Option ${parseInt(count) + 1}`}
                     placeholderTextColor='rgba(204,204,204,0.7)'
                     value={label}
-                    onChangeText={(text) => handleEditElement(`radio_${count}_label`, text, selectedElement.elementID)}
+                    onChangeText={(text) => handleEditElementText(`radio_${count}_label`, text, selectedElement.elementID)}
                     numberOfLines={1}
                     onFocus={() => setFocusedItem(count)}
                   />

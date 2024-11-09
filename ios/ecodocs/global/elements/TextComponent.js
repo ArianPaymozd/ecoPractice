@@ -22,7 +22,7 @@ const TextComponent = ({element}) => {
         }}
         setSelectedText={() => {}}
         handler={(value) => handleEditElement( "text", value, element.elementID)}
-        text={element.text}
+        text={element.text ? element.text : ""}
         terms={element.highlighted}
       />
     </View>

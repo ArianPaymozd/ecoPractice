@@ -26,7 +26,9 @@ export function ContextProvider({ children }) {
     setOrgCode,
     projects,
     updateStations,
+    forms,
     setForms,
+    surveys,
     setSurveys,
     isConnected,
     setProjects, 
@@ -116,7 +118,6 @@ export function ContextProvider({ children }) {
       ),
     });
     const surveysJson = await data.json()
-    console.log(surveysJson)
     setProjectDocs(projectDocs);
     setProjectSurveys(surveysJson)
     setForms(docs);
@@ -140,6 +141,18 @@ export function ContextProvider({ children }) {
       org && org.assigned && setAssigned(org.assigned);
     }
   }, [orgCode, JSON.stringify(orgs)]);
+
+
+  useEffect(() => {
+    if (forms && forms.length && projectID) {
+      const newProjectDocs = forms.filter((doc) => doc.projectID === projectID);
+      setProjectDocs(newProjectDocs);
+    }
+    if (surveys && surveys.length && projectID) {
+      const newProjectDocs = surveys.filter((doc) => doc.projectID === projectID);
+      setProjectSurveys(newProjectDocs);
+    }
+  }, [JSON.stringify(forms), JSON.stringify(surveys)]);
 
   const handleOrgJoined = async () => {
 

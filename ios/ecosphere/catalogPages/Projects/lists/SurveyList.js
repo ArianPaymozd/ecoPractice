@@ -99,7 +99,7 @@ const SurveyList = ({useProjectHelpers}) => {
   } = useProjectHelpers;
 
 
-  return projectSurveys.filter((project) => showAsset(project)).map((survey, idx) => {
+  return projectSurveys.filter((project) => project.archived !== true).map((survey, idx) => {
     const doc = projectDocs.find(i => i.formID === survey.formID)
     
     return (
@@ -198,7 +198,7 @@ const SurveyList = ({useProjectHelpers}) => {
       ) : (
         <TouchableOpacity
           key={idx}
-          onPress={() => {setDocID(doc.formID); setDocUserState("consumer"); setAppState(2); setDocsSurveyVersion(survey.versionID)}}
+          onPress={() => {setDocID(doc.formID); setDocUserState("consumer"); setAppState(2); setDocsSurveyVersion(survey.surveyID)}}
           style={{
             width: getResponsiveWidth(358),
             height: getResponsiveHeight(150),

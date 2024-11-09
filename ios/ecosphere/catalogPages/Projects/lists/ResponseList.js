@@ -97,7 +97,7 @@ const ResponseList = ({useProjectHelpers}) => {
       return (
         <TouchableOpacity
           key={idx}
-          onPress={() => {setDocID(doc.formID); setDocUserState("consumer"); setAppState(2); setDocsSurveyVersion(survey.versionID)}}
+          onPress={() => {setDocID(doc.formID); setDocUserState("consumer"); setAppState(2); setDocsSurveyVersion(survey.surveyID)}}
           style={{
             width: getResponsiveWidth(358),
             height: getResponsiveHeight(150),
