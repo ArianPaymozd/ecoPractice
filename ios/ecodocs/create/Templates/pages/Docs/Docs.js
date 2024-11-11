@@ -184,7 +184,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
           {
             displayForms.filter(i => 
                 (((i.shared === 0 || !i.shared) && i.userEmail === userEmail)
-                || i.shared === 3)
+                || i.shared > 0)
                 && i.archived !== true
                 && i.projectID === projectID
               ).sort(sorts[sortState]).map((form, index) => {

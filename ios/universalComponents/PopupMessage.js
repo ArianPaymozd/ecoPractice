@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { View, Text, StyleSheet, Keyboard } from 'react-native';
-import { gridArea } from '../layoutHelpers/';
+import { gridArea } from '../layoutHelpers';
 import { useUniversalState } from '../Context';
 
 const PopupMessage = () => {

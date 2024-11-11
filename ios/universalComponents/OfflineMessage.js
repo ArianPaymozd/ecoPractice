@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { gridArea } from '../layoutHelpers/';
+import { gridArea } from '../layoutHelpers';
 import { useUniversalState } from '../Context';
 import EcoCloseOffline from '../assets/EcoCloseOffline.svg';
 
