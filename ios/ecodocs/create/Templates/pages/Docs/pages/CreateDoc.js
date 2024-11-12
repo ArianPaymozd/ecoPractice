@@ -37,7 +37,7 @@ const CreateDoc = ({useTemplateHelpers, useDocsHelpers}) => {
       }}
       onPress={() => setShowCreateDoc(false)}
     >
-      <TouchableOpacity
+      {/* <TouchableOpacity
         style={{
           position: 'absolute',
           top: getResponsiveHeight(645),
@@ -65,7 +65,7 @@ const CreateDoc = ({useTemplateHelpers, useDocsHelpers}) => {
         >
           Upload Existing Document
         </Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
       <TouchableOpacity
         style={{
           position: 'absolute',

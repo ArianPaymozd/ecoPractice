@@ -57,47 +57,54 @@ const DocPreview = ({useArchiveHelpers}) => {
         zIndex: 10,
       }}
     >
-      <TouchableOpacity
-        style={{
-          justifyContent: "flex-start",
-          alignItems: "center",
-          width: getResponsiveWidth(40),
-          height: getResponsiveHeight(40),
-          position: "absolute",
-          right: getResponsiveWidth(2),
-          top: getResponsiveHeight(89),
-        }}
-        onPress={() => {
-          setShowDocOptions(true);
-        }}
-      >
-        <EcoMore />
-      </TouchableOpacity>
       <View
         style={{
           flexDirection: "row",
           alignItems: "center",
           marginLeft: getResponsiveWidth(16),
           marginTop: getResponsiveHeight(84),
+          justifyContent: "space-between",
         }}
       >
+        <View style={{
+          flexDirection: "row",
+          alignItems: "center",
+        }}>
+          <TouchableOpacity
+            style={{
+              marginRight: getResponsiveWidth(20),
+            }}
+            onPress={() => {setShowDocPreview(false)}}
+          >
+            <EcoBack height={getResponsiveHeight(18)} width={getResponsiveWidth(11)}/>
+          </TouchableOpacity>
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(18),
+              color: "#F1F1F1",
+              fontFamily: "Poppins-SemiBold",
+            }}
+          >
+            {selectedDocItem.formName}
+          </Text>
+        </View>
+
         <TouchableOpacity
           style={{
-            marginRight: getResponsiveWidth(20),
+            width: getResponsiveWidth(40),
+            height: getResponsiveHeight(40),
+            // position: "absolute",
+            // right: getResponsiveWidth(2),
+            // top: getResponsiveHeight(89),
+            justifyContent: "center",
+            alignItems: "center",
           }}
-          onPress={() => {setShowDocPreview(false)}}
-        >
-          <EcoBack height={getResponsiveHeight(18)} width={getResponsiveWidth(11)}/>
-        </TouchableOpacity>
-        <Text
-          style={{
-            fontSize: getResponsiveHeight(18),
-            color: "#F1F1F1",
-            fontFamily: "Poppins-SemiBold",
+          onPress={() => {
+            setShowDocOptions(true);
           }}
         >
-          {selectedDocItem.formName}
-        </Text>
+        <EcoMore />
+      </TouchableOpacity>
       </View>
       <Text
         style={{
