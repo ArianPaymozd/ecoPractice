@@ -12,24 +12,27 @@ const useTemplateHelpers = (useCreateHelpers) => {
   const {
     orgCode,
     forms, setForms,
-    setPopupMsgState,
-    setClearPopupState,
   } = useUniversalState()
   const {
     docInfo, setDocInfo,
     mostUsedTags, setMostUsedTags,
     tags,
+    setElements,
+    setVersions,
   } = useGlobalState()
 
   const {
     setShowCanvas,
     setShowTemplatePage,
+    setModalDocID,
   } = useCreateHelpers
 
   const {
     createForm,
     getTemplates,
-    updateForm
+    useTemplate,
+    getTemplate,
+    getVersions,
   } = useFetchHelpers()
   
   
@@ -197,15 +200,32 @@ const useTemplateHelpers = (useCreateHelpers) => {
     }
 
     const handleCreateDoc = async () => {
-      await createForm(newDocName)
+      const newID = await createForm(newDocName)
       const templates = await getTemplates()
+      const versions = await getVersions(newID)
+      const {template, elements} = await getTemplate(newID)
+      setVersions(versions)
+      setForms(templates)
+      setElements(elements)
+      setDocInfo(template)
+      setModalDocID(newID)
+      setShowCanvas(true)
+      setShowTemplatePage(false)
       setForms(templates)
       setShowBlankTemplate(false)
     }
 
 
-    const handleSelectTemplate = (template) => {
+    const handleSelectTemplate = async (chosen) => {
+      const newID = await useTemplate(chosen.formID)
+      const templates = await getTemplates()
+      const versions = await getVersions(newID)
+      const {template, elements} = await getTemplate(newID)
+      setVersions(versions)
+      setForms(templates)
+      setElements(elements)
       setDocInfo(template)
+      setModalDocID(newID)
       setShowCanvas(true)
       setShowTemplatePage(false)
     }

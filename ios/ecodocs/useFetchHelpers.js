@@ -89,7 +89,7 @@ export const createFetchHelpers = (context) => {
       projectName: projects.find(project => project.projectID === projectID).projectName,
     }
 
-    await fetch(`${Config.ECODOCS_SERVER}/api/forms/create`, {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/create`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -97,6 +97,8 @@ export const createFetchHelpers = (context) => {
       },
       body: JSON.stringify(form),
     });
+    const newID = await data.json()
+    return newID
   }
 
   const updateForm = async(formID, key, value) => {
@@ -114,6 +116,29 @@ export const createFetchHelpers = (context) => {
         }
       ),
     });
+  }
+
+
+  const useTemplate = async(formID) => {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/use-template`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify(
+        {
+          formID: formID,
+          userEmail: userEmail,
+          userName: `${firstName} ${lastName}`,
+          orgCode: orgCode,
+          projectID: projectID,
+          projectName: projects.find(project => project.projectID === projectID).projectName,
+        }
+      ),
+    });
+    const newID = await data.json()
+    return newID
   }
 
   const deleteForm = async(formID) => {
@@ -597,17 +622,25 @@ export const createFetchHelpers = (context) => {
     getTemplates,
     getTemplate,
     getFormVersion,
+
+
     createForm,
     updateForm,
     deleteForm,
+
+
     createElements,
     getElements,
     updateElement,
     updateELementImage,
     deleteElement,
+
+
     createVersion,
     getVersions,
     deleteVersion,
+
+
     createSurvey,
     getSurvey,
     getSurveys,
@@ -616,14 +649,19 @@ export const createFetchHelpers = (context) => {
     completeSurvey,
     deleteSurvey,
     copySurvey,
+
+
     createTag,
     getTags,
     getProjectTags,
     getMostUsedTags,
     getFormsByTag,
     deleteTag,
+
+
     updateShowCanvasDelete,
     updateShowSubmitResponse,
+    useTemplate,
     getShowPages,
   }
 }
