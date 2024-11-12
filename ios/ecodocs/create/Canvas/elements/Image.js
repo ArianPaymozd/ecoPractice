@@ -48,6 +48,9 @@ const ImageComponent = ({element, index, useCanvasHelpers}) => {
               height: "100%",
               justifyContent: 'center',
               alignItems: 'center',
+              borderColor: '#a5a5a5',
+              borderWidth: 1, 
+              borderRadius: 7
             }}
           >
             <EcoMissingImage />

@@ -15,13 +15,19 @@ const ImageComponent = ({element}) => {
 	
 	return (
 		<View>
-			<Image 
-				source={{ uri: element.image.uri }} 
-				style={{
-					width: getResponsiveWidth(358),
-					height: getResponsiveHeight(168),
-				}}
-			/>
+			{element.image === null &&
+				<View />
+			}
+			 
+			{element.image !== null &&
+				<Image 
+					source={{ uri: element.image.uri }} 
+					style={{
+						width: getResponsiveWidth(358),
+						height: getResponsiveHeight(168),
+					}}
+				/>
+			}
 		</View>
 	)
 }
