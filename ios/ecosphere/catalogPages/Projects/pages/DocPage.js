@@ -119,14 +119,14 @@ const DocPage = ({useProjectHelpers}) => {
               <EcoBack />
             </TouchableOpacity>
             <View style={{ alignItems: 'center', flexDirection: 'row' }}>
-              <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+              {/* <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
                 {!listView &&
                   <EcoRow />
                 }
                 {listView &&
                   <EcoGrid />
                 }
-              </TouchableOpacity>
+              </TouchableOpacity> */}
               <TouchableOpacity
                 style={{ marginLeft: getResponsiveWidth(20) }}
                 onPress={() => {

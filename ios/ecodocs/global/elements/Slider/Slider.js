@@ -42,6 +42,7 @@ const Slider = ({element, handler}) => {
 					justifyContent: 'center',
 					alignItems: 'center',
 					height: '100%',
+					flexDirection: 'row',
 				}}>
 					<View 
 						style={{
@@ -50,9 +51,9 @@ const Slider = ({element, handler}) => {
 							height: 1,
 						}}
 					/>
-					{Array(11).fill(0).map((value, idx) => {
-						const tickWidth = getResponsiveWidth(358) / 10
-						return (
+					{Array(10).fill(0).map((value, idx) => {
+						const tickWidth = getResponsiveWidth(358) / 9
+						return (						
 							<View
 								style={{
 									position: 'absolute',
@@ -76,6 +77,22 @@ const Slider = ({element, handler}) => {
 							left: sliderStart,
 						}, dragStyles]}
 					/>
+					{Array(10).fill(0).map((value, idx) => {
+						const tickWidth = getResponsiveWidth(353) / 9
+						return (						
+							<Text style={{
+								position: 'absolute',
+								top: 44,
+								left: tickWidth * idx,
+								fontSize: getResponsiveHeight(13),
+								color: 'black',
+								fontFamily: 'Poppins-Regular'
+							}}>
+								{idx + 1}
+							</Text>
+						)
+					})
+					}
 				</View>
 			</GestureDetector>	
     </GestureHandlerRootView>

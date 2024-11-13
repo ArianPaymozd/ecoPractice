@@ -13,7 +13,7 @@ const useSliderHelpers = (element, handler) => {
   
   // STATE VALUES
 	const [sliding, setSliding] = useState(false)
-  const [sliderStart, setSliderStart] = useState(element.position === undefined ? (getResponsiveWidth(358)/2) - getResponsiveWidth(10) : element.position)
+  const [sliderStart, setSliderStart] = useState(element.position === undefined ? (getResponsiveWidth(358)/2) - getResponsiveWidth(28) : element.position)
   
   
   // REFS

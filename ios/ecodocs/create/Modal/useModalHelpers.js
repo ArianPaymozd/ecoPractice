@@ -164,7 +164,7 @@ const useModalHelpers = (useCreateHelpers) => {
     if (modalDocID.length) {
       const doc = forms.find(form => form.formID === modalDocID)
       setModalDoc(doc)
-      console.log(doc)
+      //console.log(doc)
       setShared(doc.shared)
       if (elements.length) {
         setModalElements(elements)
@@ -536,6 +536,16 @@ const useModalHelpers = (useCreateHelpers) => {
     }
   }
 
+  const handleLeaveCanvas = () => {
+    setDocInfo({})
+    setElements([])
+    setVersions([])
+    setShowModal(false)
+    setShowDocs(true)
+    setShowTemplatePage(true)
+    setShowCanvas(false)
+  }
+
 
 
   const styles = StyleSheet.create({
@@ -699,6 +709,7 @@ const useModalHelpers = (useCreateHelpers) => {
     handleUpdateCustomMargins,
     handleReplaceText,
     handleOpenAssign,
+    handleLeaveCanvas,
 
 
 

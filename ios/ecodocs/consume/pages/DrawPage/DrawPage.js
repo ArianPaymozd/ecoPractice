@@ -91,6 +91,7 @@ const DrawPage = ({useConsumeHelpers}) => {
     handleAddClipart,
     handleSelectClipart,
   } = helpers
+
   const drawElement = surveyElements.find(i => i.elementID === drawID)
 
   const AnimatedTouchableOpacity = Animated.createAnimatedComponent(Pressable)
@@ -146,7 +147,7 @@ const DrawPage = ({useConsumeHelpers}) => {
             height={getResponsiveHeight(22)}
           />
         </TouchableOpacity>
-        <Text
+        {/* <Text
           style={{
             fontFamily: "Poppins-Medium",
             color: "#CCCCCC",
@@ -156,7 +157,7 @@ const DrawPage = ({useConsumeHelpers}) => {
           }}
         >
           Draw a picture of the trees you see:
-        </Text>
+        </Text> */}
 
           <GestureDetector 
             gesture={draw}
@@ -164,13 +165,15 @@ const DrawPage = ({useConsumeHelpers}) => {
             <View
               style={{
                 width: getResponsiveWidth(358),
-                height: getResponsiveHeight(drawElement.type !== "signiture" ? 463 : 100),
+                height: getResponsiveHeight(drawElement.elementType !== "signature" ? 463 : 100),
                 backgroundColor: "#F1F1F1",
-                marginTop: getResponsiveHeight(16),
+                marginTop: getResponsiveHeight(280),
                 marginLeft: getResponsiveWidth(16),
+                justifyContent: "center",
+                alignItems: "center",
               }}
             >
-              <Svg height={getResponsiveHeight(463)} width={getResponsiveWidth(358)}>
+              <Svg height={getResponsiveHeight(drawElement.elementType !== "signature" ? 463 : 100)} width={getResponsiveWidth(358)}>
                 {drawState === "draw" && <Path
                   d={curPath.path.join('')}
                   stroke={curPath.color}
@@ -692,7 +695,7 @@ const DrawPage = ({useConsumeHelpers}) => {
               height={getResponsiveHeight(23)}
             />
           </TouchableOpacity>
-          {drawElement.type === "drawing" &&
+          {drawElement.elementType === "drawing" &&
           <><TouchableOpacity
             style={{
               marginLeft: getResponsiveWidth(28),

@@ -93,7 +93,6 @@ const Versions = ({useModalHelpers}) => {
         }}
       >
         <Pressable>
-
         {
           Object.keys(modalVersions).sort((a, b) => {
             const aInt = parseInt(a.split('/').join(''));
