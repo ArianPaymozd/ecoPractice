@@ -15,6 +15,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
+    setForms
   } = useUniversalState()
 
   const {
@@ -25,6 +26,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     previewElements, setPreviewElements,
     cameFromModal, setCameFromModal,
     setShowPreviewMode,
+    setVersions,
   } = useGlobalState()
 
   const {
@@ -42,6 +44,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const {
     createVersion,
     getTemplate,
+    getTemplates,
+    getVersions,
   } = useFetchHelpers()
   
   
@@ -531,6 +535,10 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
     await createVersion(docInfo.formID, previewElements, uri)
     const {template, elements} = await getTemplate(docInfo.formID)
+    const docs = await getTemplates()
+    const versions = await getVersions(docInfo.formID)
+    setVersions(versions)
+    setForms(docs)
     setElements(elements)
     setDocInfo(template)
     setPopulateModal(true)

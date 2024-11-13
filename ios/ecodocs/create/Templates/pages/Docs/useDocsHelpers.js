@@ -101,7 +101,7 @@ const useDocHelpers = (useCreateHelpers) => {
   
   // HANDLERS
   const handleExpandTag = (tag) => {
-    const newTagForms = forms.filter(i => tags.find(t => t.formID === i.formID)?.tags.includes(tag))
+    const newTagForms = forms.filter(i => tags.find(t => t && t.formID === i.formID)?.tags.includes(tag))
     setTagForms(newTagForms)
     setExpandedTag(tag)
     setShowExpandedTag(true)
@@ -113,7 +113,7 @@ const useDocHelpers = (useCreateHelpers) => {
     const newDisplay = [];
     for (const i of result) {
       const item = name.length > 0 ? i : { item: i };
-      const formTags = tags.find(i => i.formID === item.item.formID)?.tags || []
+      const formTags = tags.find(i => i && i.formID === item.item.formID)?.tags || []
       if (filterTags.every(tag => formTags.includes(tag))) {
         newDisplay.push(item.item)
       }
@@ -139,13 +139,14 @@ const useDocHelpers = (useCreateHelpers) => {
       setFilterTags(newTags)
       const newDisplay = []
       for (const form of forms) {
-        const formTags = tags.find(i => i.formID === form.formID)?.tags || []
+        const formTags = tags.find(i => i && i.formID === form.formID)?.tags || []
         if (newTags.every(tag => formTags.includes(tag))) {
           newDisplay.push(form)
         }
       }
       setDisplayForms(newDisplay.sort((a, b) => b.lastModified - a.lastModified))
     }
+    setFilterTagName('')
   }
 
   const handleSelectDoc = async (formID) => {

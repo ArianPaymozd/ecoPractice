@@ -16,7 +16,7 @@ const useTemplateHelpers = (useCreateHelpers) => {
   const {
     docInfo, setDocInfo,
     mostUsedTags, setMostUsedTags,
-    tags,
+    tags, setTags,
     setElements,
     setVersions,
   } = useGlobalState()
@@ -33,6 +33,7 @@ const useTemplateHelpers = (useCreateHelpers) => {
     useTemplate,
     getTemplate,
     getVersions,
+    getProjectTags  
   } = useFetchHelpers()
   
   
@@ -107,7 +108,9 @@ const useTemplateHelpers = (useCreateHelpers) => {
         org.push(form)
       }
       if (form.shared === 2 || form.shared === 3) {
-        const formTags = tags.find(i => i.formID === form.formID) === undefined ? [] : tags.find(i => i.formID === form.formID).tags
+        console.log("FORM", tags)
+
+        const formTags = tags.find(i => i && i.formID === form.formID) === undefined ? [] : tags.find(i => i.formID === form.formID).tags
         let addedToOther = false
         for (const tag of formTags) {
           if (tag === mostUsedTags[0].tag) {
@@ -123,6 +126,9 @@ const useTemplateHelpers = (useCreateHelpers) => {
           if (tag !== mostUsedTags[0].tag && tag !== mostUsedTags[1].tag && tag !== mostUsedTags[2].tag && !addedToOther) {
             global["other"].push(form)
           }
+        }
+        if (formTags.length === 0) {
+          global["other"].push(form)
         }
       }
 
@@ -204,6 +210,8 @@ const useTemplateHelpers = (useCreateHelpers) => {
       const templates = await getTemplates()
       const versions = await getVersions(newID)
       const {template, elements} = await getTemplate(newID)
+      const tags = await getProjectTags()
+      setTags(tags)
       setVersions(versions)
       setForms(templates)
       setElements(elements)
@@ -221,6 +229,8 @@ const useTemplateHelpers = (useCreateHelpers) => {
       const templates = await getTemplates()
       const versions = await getVersions(newID)
       const {template, elements} = await getTemplate(newID)
+      const tags = await getProjectTags()
+      setTags(tags)
       setVersions(versions)
       setForms(templates)
       setElements(elements)

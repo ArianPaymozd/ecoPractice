@@ -76,7 +76,7 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
           <TouchableOpacity
             onPress={() => {handleSelectElement(element)}}
             key={index}
-            disabled={editingTable && selectedCell.id !== element.cellID}
+            disabled={editingTable && selectedCell && selectedCell.id !== element.cellID}
             style={{
               height: element.height,
               width: element.width,
