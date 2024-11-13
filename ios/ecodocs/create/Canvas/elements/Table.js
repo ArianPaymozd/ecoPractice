@@ -232,7 +232,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
           </AnimatedPressable> : 
           <AnimatedTouchableOpacity
             onPress={() => {handleSelectElement(element)}}
-            disabled={editingTable}
+            // disabled={editingTable}
             key={index}
             style={[{
               height: getTotalDimensions().height,
@@ -244,7 +244,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
               left: element.x,
             }, tableStyles]}
           >
-            <GestureDetector gesture={cellSelectGesture}>
+            {/* <GestureDetector gesture={cellSelectGesture}> */}
               <View>
                 {
                   returnCells()
@@ -253,7 +253,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                   returnAdjuster()
                 }
               </View>
-            </GestureDetector>
+            {/* </GestureDetector> */}
           </AnimatedTouchableOpacity>
       }
     </>
