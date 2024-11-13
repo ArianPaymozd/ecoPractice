@@ -262,7 +262,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
                       }}
                     >
                       {
-                        tags.find(i => i.formID === form.formID).tags.map((item, index) => {
+                        tags.find(i => i && i.formID === form.formID).tags.map((item, index) => {
                           return (
                             <TouchableOpacity
                               onPress={() => handleExpandTag(item)}

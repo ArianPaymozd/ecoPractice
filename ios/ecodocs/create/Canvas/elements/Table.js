@@ -64,7 +64,8 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     const cells = usedInfo.map((cell, idx) => {
       const cellElement = elements.find(el => el.cellID === cell.id)
       return (
-        <Cell element={element} cell={cell} useCanvasHelpers={useCanvasHelpers} idx={idx} cellElement={cellElement || {}} />
+        <></>
+        // <Cell element={element} cell={cell} useCanvasHelpers={useCanvasHelpers} idx={idx} cellElement={cellElement || {}} />
       )
     })
     return cells
