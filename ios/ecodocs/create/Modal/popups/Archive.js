@@ -20,6 +20,7 @@ const Archive = ({useModalHelpers, useCreateHelpers}) => {
 
 
     handleArchive,
+    handleLeaveCanvas,
 
 
     styles,
@@ -97,7 +98,7 @@ const Archive = ({useModalHelpers, useCreateHelpers}) => {
           </TouchableOpacity>
 
           <TouchableOpacity 
-          onPress={() =>{handleArchive()}}
+          onPress={() =>{{handleArchive(); handleLeaveCanvas()}}}
           style={{
             ...styles.fillButton,
             width: getResponsiveWidth(155),

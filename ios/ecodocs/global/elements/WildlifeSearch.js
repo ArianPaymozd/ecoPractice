@@ -21,18 +21,18 @@ const WildlifeSearch = ({ element, handler, onPress, checkedItems }) => {
 				flexDirection: 'row',
 				width: "100%",
 				height: getResponsiveHeight(125),
-				borderWidth: 1.5,
+				borderWidth: 1.25,
 				borderColor: '#c8c8c8',
-				borderRadius: 9,
-				padding: 16,
+				borderRadius: 7,
+				padding: getResponsiveHeight(16),
 			}}
 		>
 			<Text
 				style={{
 					fontStyle: 'italic',
-					color: hasSelectedItems ? '#000000' : '#CCCCCC',
-					fontSize: 15,
-					fontFamily: 'Poppins-SemiBold'
+					color: hasSelectedItems ? '#000000' : '#a5a5a5',
+					fontSize: getResponsiveHeight(14),
+					fontFamily: 'Poppins-Italic'
 				}}
 			>
 				{hasSelectedItems

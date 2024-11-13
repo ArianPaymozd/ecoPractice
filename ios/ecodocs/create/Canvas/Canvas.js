@@ -244,7 +244,7 @@ const Canvas = ({useCreateHelpers}) => {
                 />
               </View>
             </TouchableOpacity>
-          </View>
+        </View>
         <GestureDetector gesture={gestures}>
           <Pressable
             onLongPress={() => handleUnselectElement()}
@@ -254,6 +254,9 @@ const Canvas = ({useCreateHelpers}) => {
               marginTop: getResponsiveHeight(12),
               overflow: "hidden",
               alignItems: "center",
+              //backgroundColor: 'red',
+              justifyContent: 'center',
+              paddingTop: getResponsiveHeight(226),
             }} 
             onLayout={(event) => {
                 const {width, height} = event.nativeEvent.layout;
@@ -270,6 +273,7 @@ const Canvas = ({useCreateHelpers}) => {
                 justifyContent: "center",
                 alignItems: "center",
                 position: "relative",
+                paddingHorizontal: getResponsiveWidth(16),
               }, zoomStyles]}
             >
               <Animated.View style={[verticalMarginStyles]} />

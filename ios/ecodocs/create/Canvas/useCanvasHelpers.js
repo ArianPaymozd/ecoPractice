@@ -20,6 +20,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setForms,
     setPopupMsgState,
     setClearPopupState,
+    timeConverter,
   } = useUniversalState()
 
   const {
@@ -43,7 +44,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const {
     setShowDocs,
     setShowCanvas,
-    setShowTemplatePage
+    setShowTemplatePage,
   } = useCreateHelpers
 
 
@@ -1593,11 +1594,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
         const docs = await getTemplates()
         const doc = docs.find(doc => doc.formID === docInfo.formID)
         const versions = await getVersions(docInfo.formID)
+        //doc['lastModified'] = Date.now()/1000
         setVersions(versions)
         setDocInfo(doc)
         setForms(docs)
         if (leave) handleLeaveCanvas()
       }, 500)
+      //setLastModified(`${new Date().getMonth() + 1}/${new Date().getDate()}/${new Date().getFullYear()}`)
       setPopupMsgState({ message: `Template saved!`, success: true });
       setClearPopupState(true);
     } catch (err) {

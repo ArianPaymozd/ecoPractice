@@ -98,7 +98,10 @@ const Modal = ({useCreateHelpers}) => {
             marginTop: getResponsiveHeight(12), 
             fontSize: getResponsiveHeight(13), 
             ...styles.subtext}}>
+              {/* Last modified: {timeConverter(modalDoc.lastModified).date} */}
+
               Last modified: {timeConverter(modalDoc.lastModified).date}
+              
           </Text>
 
           <View style={{

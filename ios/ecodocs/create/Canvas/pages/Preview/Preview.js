@@ -182,6 +182,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 				backgroundColor: '#f1f1f1',
 				height: getResponsiveHeight(666),
 				paddingHorizontal: getResponsiveWidth(16),
+				paddingTop: getResponsiveHeight(16),
 			}}>
 				{
 					!isStatic &&
