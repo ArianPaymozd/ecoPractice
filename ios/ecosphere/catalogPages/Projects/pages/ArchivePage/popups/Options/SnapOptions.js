@@ -122,7 +122,7 @@ const SnapOptions = ({useArchiveHelpers}) => {
           flexDirection: 'row',
           alignItems: 'center',
         }}
-        onPress={() => setDeletingSnapItem(true)}
+        onPress={() => {setShowSnapOptions(false); setDeletingSnapItem(true)}}
       >
         <EcoTrashcan height={getResponsiveHeight(18)} />
         <Text

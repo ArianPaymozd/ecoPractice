@@ -94,7 +94,7 @@ const DocOptions = ({useArchiveHelpers}) => {
           flexDirection: 'row',
           alignItems: 'center',
         }}
-        onPress={() => setDeletingDocItem(true)}
+        onPress={() => {setShowDocOptions(false); setDeletingDocItem(true)}}
       >
         <EcoTrashcan height={getResponsiveHeight(18)} />
         <Text

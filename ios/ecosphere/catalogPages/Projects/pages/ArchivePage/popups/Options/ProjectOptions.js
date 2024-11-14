@@ -73,7 +73,7 @@ const ProjectOptions = ({useArchiveHelpers}) => {
           flexDirection: 'row',
           alignItems: 'center',
         }}
-        onPress={() => setDeletingProject(true)}
+        onPress={() => {setShowProjectOptions(false); setDeletingProject(true)}}
       >
         <EcoTrashcan height={getResponsiveHeight(18)} />
         <Text
