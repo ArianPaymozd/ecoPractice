@@ -182,7 +182,9 @@ const Modal = ({useCatalogHelpers}) => {
                 permissions[`${projectID}_merge`]
                 && selectedImages
                 && selectedImages.length > 0 
-                && (
+                && !selected.oneOff
+                &&
+                (
                   <Pressable
                     style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                     onPress={() => setMerging(true)}
