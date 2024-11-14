@@ -58,7 +58,7 @@ const Modal = ({useCatalogHelpers}) => {
     getResponsiveWidth,
     isConnected,
     permissions,
-    userRole
+    userRole,
   } = useUniversalState();
 
   const helpers = useModalHelpers(useCatalogHelpers)
@@ -278,7 +278,12 @@ const Modal = ({useCatalogHelpers}) => {
                   </Pressable>
                 )}
               <Pressable
-                style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
+                style={{ 
+                  flexDirection: 'row', 
+                  marginTop: getResponsiveHeight(28), 
+                  alignItems: 'center',
+                  marginBottom: permissions[`${projectID}_delete`] === false ? getResponsiveHeight(30) : 0,
+                }}
                 onPress={() => {
                   if (app === 'ecosphere') {
                     setEditing(true);
@@ -288,7 +293,10 @@ const Modal = ({useCatalogHelpers}) => {
                 }}
                 disabled={!isConnected}
               >
-                <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
+                <View style={{ 
+                  width: getResponsiveWidth(40), 
+                  justifyContent: 'center', 
+                }}>
                   {isConnected &&
                     <EcoUserProfileEdit />
                   }
@@ -337,26 +345,52 @@ const Modal = ({useCatalogHelpers}) => {
                   </Text>
                 </Pressable>
               }
-              <Pressable
-                style={{
-                  flexDirection: 'row',
-                  marginTop: getResponsiveHeight(28),
-                  alignItems: 'center',
-                  marginBottom: getResponsiveHeight(30),
-                }}
-                onPress={() => {
-                  setDeleting(true);
-                }}
-              >
-                <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
-                  <EcoTrashcan />
-                </View>
-                <Text
-                  style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}
+              {app === 'ecosnap' 
+                && permissions[`${projectID}_delete`]
+                &&
+                <Pressable
+                  style={{
+                    flexDirection: 'row',
+                    marginTop: getResponsiveHeight(28),
+                    alignItems: 'center',
+                    marginBottom: getResponsiveHeight(30),
+                  }}
+                  onPress={() => {
+                    setDeleting(true);
+                  }}
                 >
-                  Archive
-                </Text>
-              </Pressable>
+                  <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
+                    <EcoTrashcan />
+                  </View>
+                  <Text
+                    style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}
+                  >
+                    Archive
+                  </Text>
+                </Pressable>
+              }
+              {app === 'ecosphere' &&
+                <Pressable
+                  style={{
+                    flexDirection: 'row',
+                    marginTop: getResponsiveHeight(28),
+                    alignItems: 'center',
+                    marginBottom: getResponsiveHeight(30),
+                  }}
+                  onPress={() => {
+                    setDeleting(true);
+                  }}
+                >
+                  <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
+                    <EcoTrashcan />
+                  </View>
+                  <Text
+                    style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}
+                  >
+                    Archive
+                  </Text>
+                </Pressable>
+              }
             </>
           }
         </View>

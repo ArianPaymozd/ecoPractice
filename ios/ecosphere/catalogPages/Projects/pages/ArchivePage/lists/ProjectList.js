@@ -23,7 +23,8 @@ const ProjectList = ({useArchiveHelpers}) => {
 
 
 
-    handleFillList
+    handleFillList,
+    handleDeleteProject,
 
   } = useArchiveHelpers;
 
@@ -76,7 +77,9 @@ const ProjectList = ({useArchiveHelpers}) => {
                   fontFamily: "Poppins-Italic",
                 }}
               >
-                28 days remaining
+
+                {Math.floor(30 - (Date.now()/1000 - project.archivedAt) / 86400)} days remaining
+                
               </Text>
             </View>
           )
