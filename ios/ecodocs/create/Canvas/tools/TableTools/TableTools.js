@@ -190,7 +190,6 @@ const TableTools = ({useCanvasHelpers}) => {
             }}
             keyboardShouldPersistTaps={'always'}
             horizontal={true}
-            maintainVisibleContentPosition={0}
           >
             <Pressable
               style={{
@@ -327,68 +326,6 @@ const TableTools = ({useCanvasHelpers}) => {
                   marginLeft: getResponsiveWidth(16),
                 }}
               />
-              {/* <TouchableOpacity
-                style={{
-                  marginLeft: getResponsiveWidth(24),
-                }}
-                onPress={() => setShowAlignmentTools(true)}
-              >
-                <EcoLeftAlign height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
-                {showAlignmentTools && 
-                  <View
-                    style={{
-                      position: "absolute",
-                      top: getResponsiveHeight(-64),
-                      left: getResponsiveWidth(-54),
-                      width: getResponsiveWidth(123),
-                      height: getResponsiveHeight(35),
-                      backgroundColor: "#3C3C3C",
-                      borderRadius: 5,
-                      flexDirection: "row",
-                      justifyContent: "space-evenly",
-                      alignItems: "center",
-                      zIndex: 10,
-                    }}
-                  >
-                    <TouchableOpacity
-                      onPress={() => handleAlignment("left")}
-                    >
-                      <EcoLeftAlign 
-                        height={getResponsiveHeight(15)} 
-                        width={getResponsiveWidth(17)} 
-                      />
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      onPress={() => handleAlignment("center")}
-                    >
-                      <EcoCenterAlign 
-                        height={getResponsiveHeight(15)} 
-                        width={getResponsiveWidth(17)} 
-                      />
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      onPress={() => handleAlignment("right")}
-                    >
-                      <EcoRightAlign 
-                        height={getResponsiveHeight(15)} 
-                        width={getResponsiveWidth(17)} 
-                      />
-                    </TouchableOpacity>
-
-                    <View 
-                      style={{
-                        position: "absolute",
-                        bottom: getResponsiveHeight(-8),
-                        left: (getResponsiveWidth(123) / 2) - getResponsiveWidth(8),
-                        height: getResponsiveHeight(16),
-                        width: getResponsiveHeight(16),
-                        backgroundColor: "#3C3C3C",
-                        borderRadius: 50
-                      }}
-                    />
-                  </View>
-                }
-              </TouchableOpacity> */}
               <TouchableOpacity
                 style={{
                   marginLeft: getResponsiveWidth(24),
