@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Config from "../../../../../Config";
 import { useUniversalState } from "../../../../../Context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -77,13 +77,11 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       
       
   // useEffects
-      
+
       
       
       
   // FUNCTIONS
-        
-      
       
       
       
@@ -374,6 +372,7 @@ const useArchiveHelpers = (useCatalogHelpers) => {
     deletingAllDocItems, setDeletingAllDocItems,
     showDocOptions, setShowDocOptions,
     showDocPreview, setShowDocPreview,
+    daysRemaining, setDaysRemaining,
 
 
 
