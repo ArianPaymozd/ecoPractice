@@ -236,7 +236,7 @@ const Modal = ({useCreateHelpers}) => {
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity 
+          {/* <TouchableOpacity 
             onPress={() => setShowExport(true)}
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
             <EcoExport />
@@ -247,7 +247,7 @@ const Modal = ({useCreateHelpers}) => {
               }}>
                 Export Teammate Response
             </Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
 
           <TouchableOpacity 
             onPress={() => setShowShareTemplate(true)}
