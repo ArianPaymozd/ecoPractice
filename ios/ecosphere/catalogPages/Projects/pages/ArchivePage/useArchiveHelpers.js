@@ -372,7 +372,6 @@ const useArchiveHelpers = (useCatalogHelpers) => {
     deletingAllDocItems, setDeletingAllDocItems,
     showDocOptions, setShowDocOptions,
     showDocPreview, setShowDocPreview,
-    daysRemaining, setDaysRemaining,
 
 
 
