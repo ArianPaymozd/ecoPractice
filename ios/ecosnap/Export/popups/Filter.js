@@ -239,12 +239,12 @@ const Filter = ({useExportHelpers}) => {
             style={{
               width: deviceWidth,
               height:
-                (stationData.length > 15 ? Math.ceil(15 / 3) * getResponsiveHeight(52) : Math.ceil(stationData.length / 3) * getResponsiveHeight(52)) +
+                (stationData.length > 15 ? Math.ceil(15 / 3) * getResponsiveHeight(52) : Math.ceil(stationData.length / 3) * getResponsiveHeight(34)) +
                 getResponsiveHeight(20),
             }}
           >
             {selectedStations.length > 0 && 
-              <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: getResponsiveHeight(13) }}>
+              <Text style={{ ...styles.italicText, color: '#cccccc', fontSize: getResponsiveHeight(13), marginBottom: getResponsiveHeight(12) }}>
                 Selected:{' '}
                 {selectedStations.map((id, idx) => {
                   const station = stationData.find((i) => i.stationID === id);
@@ -293,7 +293,7 @@ const Filter = ({useExportHelpers}) => {
                 </View>
               </TouchableOpacity>
               {stationData
-                .filter((i) => i.archived !== true)
+                .filter((i) => i.archived !== true && i.stationName.length > 0)
                 .map((station, idx) => {
                   return (
                     <TouchableOpacity
