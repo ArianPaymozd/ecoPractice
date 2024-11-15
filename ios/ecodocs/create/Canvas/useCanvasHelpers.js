@@ -82,10 +82,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const resizeWidth = useSharedValue(0)
   const undo = useRef([])
   const redo = useRef([])
-  const moveHistory = useRef([])
-  const moveIndex = useRef(0)
   const lastTextEditTime = useRef(null)
-  const textEditValue = useRef("")
   const screenshotRef = useRef(null)
 
 
@@ -187,28 +184,28 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Multi-line Input"
     },
-    table: {
-      elementType: "table",
-      formID: docInfo.formID,
-      x: 0,
-      y: 0,
-      height: 200,
-      width: 300,
-      rotation: 0,
-      columns: 5,
-      rows: 5,
-      row_0_height: 40,
-      column_0_width: 60,
-      row_1_height: 40,
-      column_1_width: 60,
-      row_2_height: 40,
-      column_2_width: 60,
-      row_3_height: 40,
-      column_3_width: 60,
-      row_4_height: 40,
-      column_4_width: 60,
-      elementName: "Table"
-    },
+    // table: {
+    //   elementType: "table",
+    //   formID: docInfo.formID,
+    //   x: 0,
+    //   y: 0,
+    //   height: 200,
+    //   width: 300,
+    //   rotation: 0,
+    //   columns: 5,
+    //   rows: 5,
+    //   row_0_height: 40,
+    //   column_0_width: 60,
+    //   row_1_height: 40,
+    //   column_1_width: 60,
+    //   row_2_height: 40,
+    //   column_2_width: 60,
+    //   row_3_height: 40,
+    //   column_3_width: 60,
+    //   row_4_height: 40,
+    //   column_4_width: 60,
+    //   elementName: "Table"
+    // },
     horizontalLine: {
       elementType: "horizontalLine",
       formID: docInfo.formID,
@@ -511,6 +508,36 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }))
 
   //functions
+  const addAction = (action, value) => {
+    if (action === "typing") {
+      if (lastTextEditTime.current === null || new Date() - lastTextEditTime.current < 500) {
+        if (lastTextEditTime.current === null) {
+          const newAction = {
+            action: action,
+            value: value,
+          }
+          undo.current.push(newAction)
+        }
+        lastTextEditTime.current = new Date()
+        return
+      } else {
+        const newAction = {
+          action: action,
+          value: value,
+        }
+        lastTextEditTime.current = null
+        undo.current.push(newAction)
+      }
+    } else {
+      const newAction = {
+        action: action,
+        value: value,
+      }
+      undo.current.push(newAction)
+    }
+    if (redo.current.length > 0) redo.current = []
+  }
+
   const isInvalid = (x, y, width, height) => {
     'worklet';
     const maxX = x + width
@@ -556,8 +583,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const placeElement = (newDocInfo) => {
-    moveHistory.current = [...moveHistory.current.slice(0, moveIndex.current), selected]
-    moveIndex.current = moveHistory.current.length
     dragX.value = 0
     dragY.value = 0
     setElements(newDocInfo)
@@ -610,6 +635,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       runOnJS(setMoving)(false)
       return
     }
+    runOnJS(addAction)(`edit`, selected)
     const newElement = { ...selected }
     let x = selected.x + dragX.value
     let y = selected.y + dragY.value
@@ -734,7 +760,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
       invalid.value = false
       return
     }
+
     const newElement = selected.elementType === "table" ? tableData.value : { ...selected }
+    runOnJS(addAction)(`edit`, newElement)
     let x = selected.x + dragX.value
     let y = selected.y + dragY.value
     const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
@@ -863,7 +891,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
       cellSelectHeight.value = height
       return
     }
+
     const newElement = tableData.value
+    runOnJS(addAction)(`edit`, newElement)
     const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
     newElement.height = resizeHeight.value
     newDocInfo.push(newElement)
@@ -1274,26 +1304,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     return newElements;
   }
 
-  const addAction = (action, elementID, key, value) => {
-    if (action.startsWith("typing")) {
-      if (lastTextEditTime.current === null || new Date() - lastTextEditTime.current < 500) {
-        lastTextEditTime.current = new Date()
-        textEditValue.current = `${textEditValue.current}${value[value.length - 1]}`
-        return
-      } else {
-        const newAction = {
-          action: action,
-          elementID: elementID,
-          key: key,
-          value: textEditValue.current
-        }
-        textEditValue.current = ""
-        lastTextEditTime.current = null
-        undo.current = [...undo.current, newAction]
-      }
-    }
-  }
-
 
 
 
@@ -1306,6 +1316,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
   // HANDLERS
 
   const handleEditElement = (key, value, elementID) => {
+    const prevValue = elements.find(doc => doc.elementID === elementID)
+    addAction(`edit`, prevValue)
     const newElements = [...elements].map(element => {
       if (element.elementID === elementID) {
         return {
@@ -1320,7 +1332,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleEditElementText = (key, value, elementID) => {
-    const prevValue = elements.find(doc => doc.elementID === elementID)[key]
+    const prevValue = elements.find(doc => doc.elementID === elementID)
+    addAction(`typing`, prevValue)
     const newElements = [...elements].map(element => {
       if (element.elementID === elementID) {
         return {
@@ -1330,13 +1343,14 @@ const useCanvasHelpers = (useCreateHelpers) => {
       }
       return element
     })
-    addAction("typing", elementID, key, value)
     setElements(newElements)
     if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
   }
 
   const handleAddCheckboxOption = (elementID = selected.elementID) => {
     const selectedElement = elements.find(doc => doc.elementID === elementID)
+    addAction(`edit`, selectedElement)
+
     const newCount = Object.keys(selectedElement).filter(key => key.startsWith('check_') && key.endsWith('_label')).length;
     console.log(selectedElement, newCount)
 
@@ -1365,6 +1379,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const newElement = {
       ...elements.find(doc => doc.elementID === elementID)
     }
+    addAction(`edit`, newElement)
     delete newElement[`check_${idx}_label`]
     delete newElement[`check_${idx}_value`]
     delete newElement[`check_${idx}_bold`]
@@ -1410,6 +1425,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const handleAddRadioOption = (elementID = selected.elementID) => {
     const selectedElement = elements.find(doc => doc.elementID === elementID)
+    addAction(`edit`, selectedElement)
     const newCount = Object.keys(selectedElement).filter(key => key.startsWith('radio_') && key.endsWith('_label')).length;
 
     const newElements = [...elements].map(element => {
@@ -1437,6 +1453,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const newElement = {
       ...elements.find(doc => doc.elementID === elementID)
     }
+    addAction(`edit`, newElement)
     delete newElement[`radio_${idx}_label`]
     delete newElement[`radio_${idx}_value`]
     delete newElement[`radio_${idx}_bold`]
@@ -1482,6 +1499,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
   };
 
   const handleSelectImage = async (elementID) => {
+    const prevValue = elements.find(doc => doc.elementID === elementID)
+    addAction(`edit`, prevValue)
     await ImagePicker.requestMediaLibraryPermissionsAsync()
     const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
     if (!allowed.granted) return
@@ -1542,12 +1561,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
       element.width = "100%"
       element.height = "100%"
     }
-    console.log(element)
+    addAction(`add`, element)
     setElements(prev => ([...prev, element]))
     const range = { id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height }
     !editingTable && setUsed(prev => ([...prev, range]))
-    moveHistory.current = [...moveHistory.current.slice(0, moveIndex.current), { ...element, move: "add" }]
-    moveIndex.current = moveHistory.current.length
     setShowComponentsSlideup(false)
     if (elementType !== "table" && !editingTable) {
       setSelected(element)
@@ -1558,7 +1575,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
   const handleDeleteElement = () => {
-    console.log(elements)
+    addAction(`delete`, selected)
     const newElements = elements.filter(doc => doc.elementID !== selected.elementID)
     const newUsed = used.filter(range => range.id !== selected.elementID)
     setUsed(newUsed)
@@ -1610,46 +1627,85 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleUndo = () => {
-    // if (undo.current.length === 0) return
-    // const lastAction = undo.current.pop()
-    // if (lastAction.action === "typing") {
-    //   if (selected && selected.elementID === lastAction.elementID) setSelected(newElements.find(doc => doc.elementID === lastAction.elementID))
-    // }
-    if (moveIndex.current === 0) return
-    const pevState = moveHistory.current[moveIndex.current - 1]
-    if (moveIndex.current >= moveHistory.current.length) {
-      const element = elements.find(doc => doc.elementID === pevState.elementID)
-      moveHistory.current = [...moveHistory.current, element]
+    if (undo.current.length === 0) return
+    const lastAction = undo.current.pop()
+    const curElement = lastAction.action !== "delete" ? elements.find(doc => doc.elementID === lastAction.value.elementID) : lastAction.value
+    const newAction = {
+      action: lastAction.action,
+      value: curElement,
     }
-    const newElements = elements.filter(doc => doc.elementID !== pevState.elementID)
-    if (moveHistory.current[moveIndex.current - 1].move !== "add") {
-      newElements.push(pevState)
-    } else {
-      if (pevState.elementID === selected.elementID) handleUnselectElement()
-    }
-    moveIndex.current = moveIndex.current - 1
-    let newUsed = []
-    for (const doc of newElements) {
-      const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
-      newUsed = [...newUsed, range]
-    }
-    setUsed(newUsed)
+    redo.current = [...redo.current, newAction]
+    const newElements = lastAction.action !== "add" ? elements.map(doc => {
+      if (doc.elementID === lastAction.value.elementID) {
+        return lastAction.value
+      }
+      return doc
+    }) : elements.filter(doc => doc.elementID !== lastAction.value.elementID)
+    if (lastAction.action === "delete") newElements.push(lastAction.value)
     setElements(newElements)
+    if (selected && selected.elementID === lastAction.value.elementID && lastAction.action !== "add") {
+      setSelected(lastAction.value)
+      resizeHeight.value = lastAction.value.height
+      resizeWidth.value = lastAction.value.width
+    }
+
+
+    // if (moveIndex.current === 0) return
+    // const pevState = moveHistory.current[moveIndex.current - 1]
+    // if (moveIndex.current >= moveHistory.current.length) {
+    //   const element = elements.find(doc => doc.elementID === pevState.elementID)
+    //   moveHistory.current = [...moveHistory.current, element]
+    // }
+    // const newElements = elements.filter(doc => doc.elementID !== pevState.elementID)
+    // if (moveHistory.current[moveIndex.current - 1].move !== "add") {
+    //   newElements.push(pevState)
+    // } else {
+    //   if (pevState.elementID === selected.elementID) handleUnselectElement()
+    // }
+    // moveIndex.current = moveIndex.current - 1
+    // let newUsed = []
+    // for (const doc of newElements) {
+    //   const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
+    //   newUsed = [...newUsed, range]
+    // }
+    // setUsed(newUsed)
+    // setElements(newElements)
   }
 
   const handleRedo = () => {
-    if (moveIndex.current + 1 >= moveHistory.current.length) return
-    const nextState = moveHistory.current[moveIndex.current + 1]
-    const newElements = elements.filter(doc => doc.elementID !== nextState.elementID)
-    newElements.push(nextState)
-    moveIndex.current = moveIndex.current + 1
-    let newUsed = []
-    for (const doc of newElements) {
-      const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
-      newUsed = [...newUsed, range]
+    if (redo.current.length === 0) return
+    const lastAction = redo.current.pop()
+    const curElement = lastAction.action !== "add" ? elements.find(doc => doc.elementID === lastAction.value.elementID) : lastAction.value
+    const newAction = {
+      action: lastAction.action,
+      value: curElement,
     }
-    setUsed(newUsed)
+    undo.current = [...undo.current, newAction]
+    const newElements = lastAction.action !== "delete" ? elements.map(doc => {
+      if (doc.elementID === lastAction.value.elementID) {
+        return lastAction.value
+      }
+      return doc
+    }) : elements.filter(doc => doc.elementID !== lastAction.value.elementID)
+    if (lastAction.action === "add") newElements.push(lastAction.value)
     setElements(newElements)
+    if (selected && selected.elementID === lastAction.value.elementID) {
+      setSelected(lastAction.value)
+      resizeHeight.value = lastAction.value.height
+      resizeWidth.value = lastAction.value.width
+    }
+    // if (moveIndex.current + 1 >= moveHistory.current.length) return
+    // const nextState = moveHistory.current[moveIndex.current + 1]
+    // const newElements = elements.filter(doc => doc.elementID !== nextState.elementID)
+    // newElements.push(nextState)
+    // moveIndex.current = moveIndex.current + 1
+    // let newUsed = []
+    // for (const doc of newElements) {
+    //   const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
+    //   newUsed = [...newUsed, range]
+    // }
+    // setUsed(newUsed)
+    // setElements(newElements)
 
   }
 
@@ -1726,6 +1782,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleEditTable = (rows, columns) => {
+    addAction(`edit`, selected)
     if (selected.rows === rows && selected.columns === columns) return
     const newTable = { ...selected }
     const newCells = [...tableElements]
