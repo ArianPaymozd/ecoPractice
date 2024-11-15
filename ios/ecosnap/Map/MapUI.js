@@ -1,3 +1,4 @@
+import 'react-native-get-random-values';
 import React from 'react';
 import { useUniversalState } from '../../Context';
 import { useGlobalState } from '../Context';

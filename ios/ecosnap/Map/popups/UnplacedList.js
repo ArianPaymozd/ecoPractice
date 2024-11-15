@@ -56,7 +56,7 @@ const UnplacedList = ({useMapHelpers}) => {
           >
             <EcoBackArrow />
           </TouchableOpacity>
-          <Text style={{ ...styles.headerText, fontSize: getResponsiveHeight(18), marginRight: getResponsiveWidth(10) }}>Location Needed ({unplaced.length})</Text>
+          <Text style={{ ...styles.headerText, fontSize: getResponsiveHeight(16.5), marginRight: getResponsiveWidth(10) }}>Location Needed ({unplaced.length})</Text>
           <EcoWarning width={getResponsiveWidth(19)} height={getResponsiveHeight(19)} />
         </View>
         <View
@@ -67,7 +67,7 @@ const UnplacedList = ({useMapHelpers}) => {
             marginTop: getResponsiveHeight(20),
           }}
         ></View>
-        <ScrollView style={{ height: getResponsiveHeight(128), marginBottom: getResponsiveHeight(24) }}>
+        <ScrollView style={{ height: getResponsiveHeight(300), marginBottom: getResponsiveHeight(24) }}>
           <Pressable>
             {unplaced.map((station, idx) => {
               return (
