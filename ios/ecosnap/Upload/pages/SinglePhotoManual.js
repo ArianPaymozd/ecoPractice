@@ -66,7 +66,7 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
 
   const returnDir = () => {
     const dir = Object.keys(progress).find(i => progress[i].image.length > 0)
-    if (dir === undefined) return {value: "", label: ""}
+    if (dir === undefined) return {value: "N", label: ""}
     return dirs.find(i => i.value === dir)
   }
 
