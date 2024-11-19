@@ -115,7 +115,7 @@ const DocPreview = ({useArchiveHelpers}) => {
           fontFamily: "Poppins-Regular",
         }}
       >
-        7 days remaining
+        {Math.floor(30 - (Date.now()/1000 - selectedDocItem.archivedAt) / 86400)} days remaining
       </Text>
       <View 
         style={{

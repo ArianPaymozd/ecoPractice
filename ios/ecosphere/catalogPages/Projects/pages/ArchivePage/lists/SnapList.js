@@ -101,7 +101,7 @@ const SnapList = ({useArchiveHelpers}) => {
                   fontFamily: "Poppins-Italic",
                 }}
               >
-                28 days remaining
+                {Math.floor(30 - (Date.now()/1000 - station.archivedAt) / 86400)} days remaining
               </Text>
             </View>
           )
@@ -192,7 +192,7 @@ const SnapList = ({useArchiveHelpers}) => {
                   fontFamily: "Poppins-Italic",
                 }}
               >
-                28 days remaining
+                {Math.floor(30 - (Date.now()/1000 - image.archivedAt) / 86400)} days remaining
               </Text>
             </View>
           )

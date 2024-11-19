@@ -84,7 +84,7 @@ const DocRestore = ({useArchiveHelpers}) => {
               alignItems: 'center',
               justifyContent: 'center',
             }}
-            onPress={() => setRestoringDocItem(false)}
+            onPress={() => {setRestoringDocItem(false);setShowDocOptions(true)}}
           >
             <Text
               style={{

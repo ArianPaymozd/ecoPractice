@@ -39,7 +39,7 @@ const SnapOptions = ({useArchiveHelpers}) => {
           fontFamily: 'Poppins-Italic',
         }}
       >
-        28 days remaining
+        {Math.floor(30 - (Date.now()/1000 - selectedSnapItem.archivedAt) / 86400)} days remaining
       </Text>
       <View 
         style={{
@@ -101,7 +101,7 @@ const SnapOptions = ({useArchiveHelpers}) => {
           flexDirection: 'row',
           alignItems: 'center',
         }}
-        onPress={() => setRestoringSnapItem(true)}
+        onPress={() => {setShowSnapOptions(false); setRestoringSnapItem(true)}}
       >
         <EcoRestore height={getResponsiveHeight(21)} />
         <Text

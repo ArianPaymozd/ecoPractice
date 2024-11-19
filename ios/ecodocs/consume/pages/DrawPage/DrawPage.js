@@ -167,7 +167,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                 width: getResponsiveWidth(358),
                 height: getResponsiveHeight(drawElement.elementType !== "signature" ? 463 : 100),
                 backgroundColor: "#F1F1F1",
-                marginTop: getResponsiveHeight(280),
+                marginTop: getResponsiveHeight(drawElement.elementType === "signature" ? 280: 100),
                 marginLeft: getResponsiveWidth(16),
                 justifyContent: "center",
                 alignItems: "center",
