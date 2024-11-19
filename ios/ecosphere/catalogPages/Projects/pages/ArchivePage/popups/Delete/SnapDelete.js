@@ -14,6 +14,8 @@ const SnapDelete = ({useArchiveHelpers}) => {
     selectedSnapItem,
     setDeletingSnapItem,
     handleDeleteSnapItem,
+    setShowSnapOptions,
+
   } = useArchiveHelpers;
 
   return (
@@ -75,7 +77,7 @@ const SnapDelete = ({useArchiveHelpers}) => {
               alignItems: 'center',
               justifyContent: 'center',
             }}
-            onPress={() => setDeletingSnapItem(false)}
+            onPress={() => {setDeletingSnapItem(false); setShowSnapOptions(true)}}
           >
             <Text
               style={{

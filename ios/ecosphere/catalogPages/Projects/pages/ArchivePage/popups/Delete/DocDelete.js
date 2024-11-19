@@ -85,7 +85,7 @@ const DocDelete = ({useArchiveHelpers}) => {
               alignItems: 'center',
               justifyContent: 'center',
             }}
-            onPress={() => setDeletingDocItem(false)}
+            onPress={() => {setDeletingDocItem(false); setShowDocOptions(true)}}
           >
             <Text
               style={{

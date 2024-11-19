@@ -37,7 +37,7 @@ const ProjectOptions = ({useArchiveHelpers}) => {
           fontFamily: 'Poppins-Italic',
         }}
       >
-        28 days remaining
+        {Math.floor(30 - (Date.now()/1000 - selectedProject.archivedAt) / 86400)} days remaining
       </Text>
       <View 
         style={{
@@ -52,7 +52,7 @@ const ProjectOptions = ({useArchiveHelpers}) => {
           flexDirection: 'row',
           alignItems: 'center',
         }}
-        onPress={() => setRestoringProject(true)}
+        onPress={() => {setShowProjectOptions(false); setRestoringProject(true)}}
       >
         <EcoRestore height={getResponsiveHeight(21)} />
         <Text

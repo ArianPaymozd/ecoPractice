@@ -41,7 +41,7 @@ const DocOptions = ({useArchiveHelpers}) => {
           fontFamily: 'Poppins-Italic',
         }}
       >
-        28 days remaining
+        {Math.floor(30 - (Date.now()/1000 - selectedDocItem.archivedAt) / 86400)} days remaining
       </Text>
       <View 
         style={{
@@ -73,7 +73,7 @@ const DocOptions = ({useArchiveHelpers}) => {
           flexDirection: 'row',
           alignItems: 'center',
         }}
-        onPress={() => setRestoringDocItem(true)}
+        onPress={() => {setShowDocOptions(false); setRestoringDocItem(true)}}
       >
         <EcoRestore height={getResponsiveHeight(21)} />
         <Text

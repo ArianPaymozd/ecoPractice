@@ -57,6 +57,7 @@ const useModalHelpers = (useCreateHelpers) => {
     setShowModal,
     showDocs, setShowDocs,
     setShowCanvas,
+    setShowTemplatePage,
   } = useCreateHelpers
   
   

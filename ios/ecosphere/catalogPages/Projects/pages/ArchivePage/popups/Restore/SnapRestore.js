@@ -14,6 +14,7 @@ const SnapRestore = ({useArchiveHelpers}) => {
     setRestoringSnapItem,
     selectedSnapItem,
     handleRestoreSnapItem,
+    setShowSnapOptions,
 
   } = useArchiveHelpers;
 
@@ -76,7 +77,7 @@ const SnapRestore = ({useArchiveHelpers}) => {
               alignItems: 'center',
               justifyContent: 'center',
             }}
-            onPress={() => setRestoringSnapItem(false)}
+            onPress={() => {setShowSnapOptions(true); setRestoringSnapItem(false)}}
           >
             <Text
               style={{
