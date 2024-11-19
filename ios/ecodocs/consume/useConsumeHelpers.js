@@ -40,8 +40,8 @@ const useConsumeHelpers = () => {
   
   
   // STATE VALUES
-  const [showDaysRemaining, setShowDaysRemaining] = useState(true)
-  const [showForm, setShowForm] = useState(false)
+  const [showDaysRemaining, setShowDaysRemaining] = useState(surveyInfo.completed !== true)
+  const [showForm, setShowForm] = useState(surveyInfo.completed == true)
   const [showSubmitResponse, setShowSubmitResponse] = useState(false)
   const [showDrawPage, setShowDrawPage] = useState(false)
   const [drawID, setDrawID] = useState(null)

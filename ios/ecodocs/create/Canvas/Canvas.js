@@ -88,6 +88,7 @@ const Canvas = ({useCreateHelpers}) => {
 
 
     screenshotRef,
+    undo,
 
 
 
@@ -150,7 +151,7 @@ const Canvas = ({useCreateHelpers}) => {
             justifyContent: 'space-between',
           }}
         >
-          <TouchableOpacity onPress={() => setShowLeaveDoc(true)}>
+          <TouchableOpacity onPress={() => {undo.current.length > 0 ? setShowLeaveDoc(true) : handleLeaveCanvas()}}>
             <EcoArrow />
           </TouchableOpacity>
           <View style={{
@@ -178,6 +179,7 @@ const Canvas = ({useCreateHelpers}) => {
               <EcoComment width={getResponsiveWidth(18)} height={getResponsiveHeight(18)}/>
             </TouchableOpacity> */}
             <TouchableOpacity
+              disabled={undo.current.length === 0}
               style={{
                 marginLeft: getResponsiveWidth(24),
               }}
@@ -247,7 +249,7 @@ const Canvas = ({useCreateHelpers}) => {
         </View>
         <GestureDetector gesture={gestures}>
           <Pressable
-            onLongPress={() => handleUnselectElement()}
+            onPress={() => handleUnselectElement()}
             style={{
               height: getResponsiveHeight(436),
               width: "100%",

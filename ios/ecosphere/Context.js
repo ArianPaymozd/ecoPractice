@@ -56,6 +56,7 @@ export function ContextProvider({ children }) {
   const [filteredStations, setFilteredStations] = useState([]);
   const [projectDocs, setProjectDocs] = useState([]);
   const [projectSurveys, setProjectSurveys] = useState([]);
+  const [filteredSurveys, setFilteredSurveys] = useState([]);
   const [filteredDocs, setFilteredDocs] = useState([]);
   const [selectedApp, setSelectedApp] = useState('');
   const [showAddAssetState, setShowAddAssetState] = useState('');
@@ -122,6 +123,7 @@ export function ContextProvider({ children }) {
     setProjectSurveys(surveysJson)
     setForms(docs);
     setFilteredDocs(projectDocs);
+    setFilteredSurveys(surveysJson);
   };
 
   const getOrgFolders = async (orgCode) => {
@@ -214,6 +216,8 @@ export function ContextProvider({ children }) {
         showLicensePage,
         showStripe,
         projectSurveys, 
+        filteredSurveys,
+        setFilteredSurveys,
         setProjectSurveys,
         setShowStripe,
         setShowLicensePage,

@@ -26,6 +26,10 @@ const useProjectHelpers = () => {
     filteredStations,
     setFilteredStations,
     projectStations,
+    projectDocs,
+    setFilteredDocs,
+    setFilteredSurveys,
+    projectSurveys,
     setShowCreatePage,
     selectedApp,
     setSelectedApp,
@@ -72,6 +76,7 @@ const useProjectHelpers = () => {
   const [renderedProjects, setRenderedProjects] = useState([]);
   const [projectSearch, setProjectSearch] = useState('');
   const [stationSearch, setStationSearch] = useState('');
+  const [docSearch, setDocsSearch] = useState('');
   const [expantionMap, setExpantionMap] = useState('');
   const [searchFocusState, setSearchFocusState] = useState(true);
   const [showArchive, setShowArchive] = useState(false);
@@ -88,7 +93,7 @@ const useProjectHelpers = () => {
       
   // CONSTANTS
   const fuseOptions = {
-    keys: ['projectName', 'aaName', 'stationName'],
+    keys: ['projectName', 'aaName', 'stationName', "formName"],
   };
 
   const fuseProject = new Fuse(
@@ -100,6 +105,11 @@ const useProjectHelpers = () => {
     projectStations.filter((project) => project.archived === undefined || !project.archived),
     fuseOptions
   );
+
+  const fuseDocs = new Fuse(
+    projectDocs.filter((project) => project.archived !== true),
+    fuseOptions
+  )
 
   const projectHeight = listView ? getResponsiveHeight(121) : getResponsiveHeight(154);
   const projectWidth = listView ? getResponsiveHeight(365) : getResponsiveHeight(171);
@@ -289,6 +299,24 @@ const useProjectHelpers = () => {
     }
     setFilteredStations(newFiltered);
     setStationSearch(name);
+  };
+
+
+  const handleDocSearch = (name) => {
+    if (!name.length) {
+      setFilteredDocs(projectDocs.filter((project) => project.archived !== true));
+      setFilteredSurveys(projectSurveys.filter((project) => project.archived !== true));
+      setDocsSearch(name);
+      return;
+    }
+    const result = fuseDocs.search(name);
+    const newFiltered = [];
+    for (const item of result) {
+      newFiltered.push(item.item);
+    }
+    setFilteredDocs(newFiltered);
+    setFilteredSurveys(projectSurveys.filter((project) => project.archived !== true && newFiltered.some(i => i.formID === project.formID)));
+    setDocsSearch(name);
   };
 
   
@@ -667,6 +695,7 @@ const useProjectHelpers = () => {
     showArchive, setShowArchive,
     stationState, setStationState,
     docState, setDocState,
+    docSearch, setDocsSearch,
 
 
 
@@ -691,6 +720,7 @@ const useProjectHelpers = () => {
     handleSort,
     handleAASort,
     handleToggleDropdown,
+    handleDocSearch,
 
 
 

@@ -533,7 +533,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
 
   const handleSubmit = async () => {
     const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
-    await createVersion(docInfo.formID, previewElements, uri)
+    await createVersion(docInfo.formID, previewElements, uri, false)
     const {template, elements} = await getTemplate(docInfo.formID)
     const docs = await getTemplates()
     const versions = await getVersions(docInfo.formID)
@@ -572,12 +572,12 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     seperatorUpdate, setSeperatorUpdate,
     isStatic, setIsStatic,
     checkedItems,
-    handleCheckboxPress,
 
     drag,
     selectedHeight,
     dragY,
 
+    handleCheckboxPress,
     handleSelectElement,
     handleBlockUp,
     handleBlockDown,

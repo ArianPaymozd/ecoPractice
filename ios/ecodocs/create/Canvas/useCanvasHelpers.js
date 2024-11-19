@@ -1593,8 +1593,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleSave = async (leave = false) => {
+    if (!undo.current.length) return
     try {
       handleUnselectElement()
+      undo.current = []
+      redo.current = []
       setTimeout(async () => {
         const newElements = orderElements()
         const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
@@ -1917,6 +1920,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
     screenshotRef,
+    undo,
 
 
 
