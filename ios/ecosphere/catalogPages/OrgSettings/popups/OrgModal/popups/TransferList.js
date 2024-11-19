@@ -127,7 +127,7 @@ const TransferList = ({ useOrgModalHelpers }) => {
         <Text
           style={{
             fontFamily: 'Poppins-SemiBold',
-            fontSize: getResponsiveHeight(18),
+            fontSize: getResponsiveHeight(16.5),
             color: '#F1F1F1'
           }}
         >
@@ -141,14 +141,14 @@ const TransferList = ({ useOrgModalHelpers }) => {
           marginTop: getResponsiveHeight(20),
         }}
       />
-      <ScrollView 
-        style={{
-          height: getResponsiveHeight(roles.length - 1 > 11 ? 740 : (roles.length - 1) * 51),
-          marginTop: getResponsiveHeight(28),
-        }}
-      >
-        {
-          roles.filter(i => i.email !== userEmail).map((requester, index) => {
+      { roles.filter(i => i.email !== userEmail).length > 0 ?
+        <ScrollView 
+          style={{
+            height: getResponsiveHeight(roles.length - 1 > 11 ? 740 : (roles.length - 1) * 51),
+            marginTop: getResponsiveHeight(28),
+          }}
+        >
+          { roles.filter(i => i.email !== userEmail).map((requester, index) => {
             return (
               <TouchableOpacity
                 style={{
@@ -179,9 +179,22 @@ const TransferList = ({ useOrgModalHelpers }) => {
                 }
               </TouchableOpacity>
             )
-          })
+          })}
+        </ScrollView>
+          :
+          <View style={{
+            marginTop: getResponsiveHeight(36),
+            alignItems: 'center',
+          }}>
+            <Text style={{
+              color: '#cccccc',
+              fontFamily: 'Poppins-Italic',
+              fontSize: getResponsiveHeight(14),
+            }}>
+              No members to transfer ownership to...
+            </Text>
+          </View>
         }
-      </ScrollView>
       <View
         style={{
           flexDirection: 'row',
@@ -195,7 +208,7 @@ const TransferList = ({ useOrgModalHelpers }) => {
             borderColor: '#5D5D5D',
             borderWidth: 1,
             borderRadius: 29,
-            height: getResponsiveHeight(48),
+            height: getResponsiveHeight(42),
             width: getResponsiveWidth(171),
             alignItems: 'center',
             justifyContent: 'center',
@@ -206,36 +219,63 @@ const TransferList = ({ useOrgModalHelpers }) => {
             style={{
               fontSize: getResponsiveHeight(14),
               color: '#F1F1F1',
-              fontFamily: 'Poppins-Bold',
+              fontFamily: 'Poppins-SemiBold',
             
             }}
           >
             Cancel
           </Text>
         </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            backgroundColor: '#76B1CC',
-            borderWidth: 1,
-            borderRadius: 29,
-            height: getResponsiveHeight(48),
-            width: getResponsiveWidth(171),
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-          onPress={() => {setConfirmingTransfer(true); setShowTransferList(false); setTransfering(false)}}
-        >
-          <Text
+
+        {roles.filter(i => i.email !== userEmail).length < 1 ?
+          <View
             style={{
-              fontSize: getResponsiveHeight(14),
-              color: '#F1F1F1',
-              fontFamily: 'Poppins-Bold',
-            
+              backgroundColor: '#3f3f3f',
+              borderWidth: 1,
+              borderRadius: 29,
+              height: getResponsiveHeight(42),
+              width: getResponsiveWidth(171),
+              alignItems: 'center',
+              justifyContent: 'center',
             }}
+            onPress={() => {setConfirmingTransfer(true); setShowTransferList(false); setTransfering(false)}}
           >
-            Transfer
-          </Text>
-        </TouchableOpacity>
+            <Text
+              style={{
+                fontSize: getResponsiveHeight(15),
+                color: '#727272',
+                fontFamily: 'Poppins-SemiBold',
+              
+              }}
+            >
+              Transfer
+            </Text>
+          </View>
+        :
+          <TouchableOpacity
+            style={{
+              backgroundColor: '#76B1CC',
+              borderWidth: 1,
+              borderRadius: 29,
+              height: getResponsiveHeight(42),
+              width: getResponsiveWidth(171),
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            onPress={() => {setConfirmingTransfer(true); setShowTransferList(false); setTransfering(false)}}
+          >
+            <Text
+              style={{
+                fontSize: getResponsiveHeight(15),
+                color: '#F1F1F1',
+                fontFamily: 'Poppins-SemiBold',
+              
+              }}
+            >
+              Transfer
+            </Text>
+          </TouchableOpacity>
+        }
       </View>
     </SlideUp>
   );

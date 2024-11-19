@@ -14,6 +14,8 @@ const ProjectDelete = ({useArchiveHelpers}) => {
     selectedProject,
     setDeletingProject,
     handleDeleteProject,
+    setShowProjectOptions,
+
   } = useArchiveHelpers;
 
   return (
@@ -75,7 +77,7 @@ const ProjectDelete = ({useArchiveHelpers}) => {
               alignItems: 'center',
               justifyContent: 'center',
             }}
-            onPress={() => setDeletingProject(false)}
+            onPress={() => {setDeletingProject(false); setShowProjectOptions(true)}}
           >
             <Text
               style={{

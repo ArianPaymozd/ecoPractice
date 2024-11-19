@@ -39,7 +39,7 @@ const DocList = ({useArchiveHelpers}) => {
     <>
       {
 				docItems.map((doc) => {
-					//docitems is an array of archived docs
+					
 					return (
 						<View style={{
 							paddingVertical: getResponsiveHeight(16),
@@ -97,7 +97,7 @@ const DocList = ({useArchiveHelpers}) => {
 										color: '#f1f1f1',
 										marginTop: getResponsiveHeight(32),
 									}}>
-										days remaining
+										{Math.floor(30 - (Date.now()/1000 - doc.archivedAt) / 86400)} days remaining
 									</Text>
 								</View>
 							</View>

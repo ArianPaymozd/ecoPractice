@@ -158,7 +158,6 @@ const ConsumeForm = ({useConsumeHelpers}) => {
           }}
         >
         Due: {timeConverter(surveyInfo.dueOn).date}{' '}
-        {console.log(surveyElements)}
           {/* ({Math.floor((surveyInfo.dueOn - (Date.now() / 1000)) / 86400)} days remaining)  */}
         <Text style={{
           color: '#FBBB51',

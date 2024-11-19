@@ -13,6 +13,8 @@ const ProjectRestore = ({useArchiveHelpers}) => {
   const {
     setRestoringProject,
     handleRestoreProject,
+    setShowProjectOptions,
+
   } = useArchiveHelpers;
 
   return (
@@ -74,7 +76,7 @@ const ProjectRestore = ({useArchiveHelpers}) => {
               alignItems: 'center',
               justifyContent: 'center',
             }}
-            onPress={() => setRestoringProject(false)}
+            onPress={() => {setRestoringProject(false); setShowProjectOptions(true)}}
           >
             <Text
               style={{
