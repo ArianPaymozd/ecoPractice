@@ -261,7 +261,7 @@ export const createFetchHelpers = (context) => {
 
   // VERSIONS
   
-  const createVersion = async(formID, elements, uri) => {
+  const createVersion = async(formID, elements, uri, create = true) => {
 
     let formData = new FormData();
     let localUri = uri;
@@ -285,7 +285,8 @@ export const createFetchHelpers = (context) => {
           userEmail: userEmail,
           userName: `${firstName} ${lastName}`,
         },
-        elements: newElements
+        elements: newElements,
+        create: create
       })
     );
     await fetch(`${Config.ECODOCS_SERVER}/api/versions/create`, {

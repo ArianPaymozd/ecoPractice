@@ -31,7 +31,8 @@ const FormList = ({useProjectHelpers}) => {
     setListView,
     setProjectStations,
     setShowAddAssetState, 
-    projectDocs
+    projectDocs,
+    filteredDocs,
   } = useGlobalState();
   const {
     orgs,
@@ -99,7 +100,7 @@ const FormList = ({useProjectHelpers}) => {
   } = useProjectHelpers;
 
 
-  return projectDocs.filter((project) => showAsset(project)).map((doc, idx) => {
+  return filteredDocs.filter((project) => showAsset(project)).map((doc, idx) => {
     return (
       <TouchableOpacity
         key={idx}

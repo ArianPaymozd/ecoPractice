@@ -40,7 +40,10 @@ const DocPage = ({useProjectHelpers}) => {
     setListView,
     setProjectStations,
     setShowAddAssetState, 
-    projectDocs
+    projectDocs,
+    projectSurveys,
+    setFilteredSurveys,
+    setFilteredDocs,
   } = useGlobalState();
   const {
     orgs,
@@ -75,6 +78,7 @@ const DocPage = ({useProjectHelpers}) => {
     expantionMap, setExpantionMap,
     searchFocusState, setSearchFocusState,
     docState, setDocState,
+    docSearch, setDocsSearch,
 
 
 
@@ -99,6 +103,7 @@ const DocPage = ({useProjectHelpers}) => {
     handleSort,
     handleAASort,
     handleToggleDropdown,
+    handleDocSearch,
 
 
 
@@ -277,8 +282,9 @@ const DocPage = ({useProjectHelpers}) => {
         >
           <Pressable
             onPress={() => {
-              setFilteredStations(projectStations);
-              setStationSearch('');
+              setFilteredDocs(projectDocs);
+              setFilteredSurveys(projectSurveys);
+              setDocsSearch('');
               setSearching(false);
               setShowMainNav(true);
             }}
@@ -294,8 +300,8 @@ const DocPage = ({useProjectHelpers}) => {
             placeholderTextColor={styles.searchBarPlaceholderText.color}
             placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
             style={{ ...styles.searchBar, ...styles.searchBarInputText }}
-            value={stationSearch}
-            onChangeText={handleStationSearch}
+            value={docSearch}
+            onChangeText={handleDocSearch}
           />
           <Pressable
             onPress={() => {

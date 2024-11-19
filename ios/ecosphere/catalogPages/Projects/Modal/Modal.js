@@ -345,8 +345,8 @@ const Modal = ({useCatalogHelpers}) => {
                   </Text>
                 </Pressable>
               }
-              {app === 'ecosnap' 
-                && permissions[`${projectID}_delete`]
+              {
+                permissions[`${projectID}_archive`]
                 &&
                 <Pressable
                   style={{

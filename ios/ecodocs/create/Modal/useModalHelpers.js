@@ -199,6 +199,14 @@ const useModalHelpers = (useCreateHelpers) => {
       }
     }
   }
+
+  const sorter = (array) => {
+    if (docVersionDates === 'newest') {
+      return array.sort((a, b) => b.createdOn - a.createdOn)
+    } else {
+      return array.sort((a, b) => a.createdOn - b.createdOn)
+    }
+  }
     
   
   
@@ -681,6 +689,9 @@ const useModalHelpers = (useCreateHelpers) => {
     sharedWith,
     paperSizes,
     marginOptions,
+
+
+    sorter,
 
 
     handleSelectDocument,
