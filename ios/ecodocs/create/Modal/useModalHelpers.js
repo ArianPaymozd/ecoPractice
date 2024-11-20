@@ -7,6 +7,8 @@ import * as DocumentPicker from 'expo-document-picker';
 import useFetchHelpers from "../../useFetchHelpers";
 import * as Print from 'expo-print';
 import { shareAsync } from 'expo-sharing';
+import Config from '../../../Config';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const useModalHelpers = (useCreateHelpers) => {
 
@@ -306,11 +308,26 @@ const useModalHelpers = (useCreateHelpers) => {
   
 
   const handleArchive = async() => {
+    await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify(
+        {
+          formID: modalDoc.formID,
+          status: true,
+        }
+      ),
+    });
     await updateForm(modalDoc.formID, 'archived', true)
     const templates = await getTemplates()
     setForms(templates)
     setShowArchive(false)
     setShowModal(false)
+    setPopupMsgState({ message: `Template archived.`, success: true });
+    setClearPopupState(true);
   }
 
   const handleClearTags = async () => {

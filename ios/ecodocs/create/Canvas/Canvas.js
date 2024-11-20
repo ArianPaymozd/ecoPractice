@@ -185,7 +185,11 @@ const Canvas = ({useCreateHelpers}) => {
               }}
               onPress={() => handleSave()}
             >
-              <EcoSave width={getResponsiveWidth(18)} height={getResponsiveHeight(18)}/>
+              <EcoSave 
+                width={getResponsiveWidth(18)} 
+                height={getResponsiveHeight(18)}
+                stroke={undo.current.length === 0 ? '#727272' : '#93DDFF'}
+              />
             </TouchableOpacity>
             <TouchableOpacity
               style={{

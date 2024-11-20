@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useUniversalState } from "../../../Context";
 import { StyleSheet } from "react-native"
-
+import Fuse from 'fuse.js';
 import { RollInRight, runOnJS, runOnUI, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { Gesture } from "react-native-gesture-handler";
 import { useGlobalState } from "../../Context";
@@ -21,6 +21,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setPopupMsgState,
     setClearPopupState,
     timeConverter,
+    filtered,
+    setFiltered,
   } = useUniversalState()
 
   const {
@@ -74,6 +76,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [editingRadio, setEditingRadio] = useState(false)
   const [showEditTable, setShowEditTable] = useState(false)
   const [showLeaveDoc, setShowLeaveDoc] = useState(false)
+  const [componentSearch, setComponentSearch] = useState('')
+  const [filteredComponents, setFilteredComponents] = useState([])
 
 
 
@@ -89,6 +93,15 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
   // CONSTANTS
+
+  const fuseOptions = {
+    keys: ['elementType'],
+  };
+
+  const fuseComponents = new Fuse (
+    elementTypes,
+    fuseOptions
+  )
 
   const elementSelection = [
     {
@@ -1315,6 +1328,17 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   // HANDLERS
 
+  const handleComponentSearch = (name) => {
+    const result = fuseComponents.search(name)
+    const filtered = [];
+
+    for (const i of result) {
+      filtered.push(i.elementType)
+    }
+    setFilteredComponents(filtered)
+    setComponentSearch(name)
+  }
+
   const handleEditElement = (key, value, elementID) => {
     const prevValue = elements.find(doc => doc.elementID === elementID)
     addAction(`edit`, prevValue)
@@ -1916,6 +1940,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     editingRadio, setEditingRadio,
     showEditTable, setShowEditTable,
     showLeaveDoc, setShowLeaveDoc,
+    componentSearch, setComponentSearch,
+    filteredComponents, setFilteredComponents,
 
 
 
@@ -1994,6 +2020,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     handleRemoveRadioOption,
     handleAddRadioOption,
     handleEditTable,
+    handleComponentSearch,
 
 
 
