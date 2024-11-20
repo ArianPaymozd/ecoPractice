@@ -586,7 +586,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           }),
         })
         await getProjectDocs(projectID);
-        setPopupMsgState({ message: `Success: asset archived`, success: true });
+        setPopupMsgState({ message: `Asset archived.`, success: true });
         setClearPopupState(true);
         break;
       case 'ecosnap':
