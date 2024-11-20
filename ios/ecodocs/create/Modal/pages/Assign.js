@@ -1,4 +1,4 @@
-import { Pressable, Text, Touchable, TouchableOpacity, View } from "react-native"
+import { Image, Pressable, Text, Touchable, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
 
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
@@ -128,13 +128,22 @@ const Assign = ({useModalHelpers}) => {
                 marginRight: getResponsiveWidth(12),
                 justifyContent: 'flex-start',
               }}>
-                <View style={{
+                {/* <View style={{
                   borderRadius: 9999,
                   width: getResponsiveWidth(36),
                   height: getResponsiveHeight(36),
                   backgroundColor: 'white'
                 }}>
-                </View>
+                </View> */}
+                <Image 
+                  source={{uri: role.pfp}}
+                  style={{
+                    borderRadius: 9999,
+                    width: getResponsiveWidth(36),
+                    height: getResponsiveHeight(36),
+                    backgroundColor: 'white'
+                  }}
+                />
   
               </View>
               <View style={{
@@ -190,11 +199,12 @@ const Assign = ({useModalHelpers}) => {
             { survey === undefined &&
               <TouchableOpacity
                 onPress={() => {handleCreateSurvey(role)}}
+                disabled={assignDueDate === null}
               >
                 <Text style={{
                   fontSize: getResponsiveHeight(13),
                   fontFamily: 'Poppins-SemiBold',
-                  color: '#93ddff'
+                  color: assignDueDate ? '#93ddff' : '#c0c0c0'
                 }}>
                   Assign
                 </Text>

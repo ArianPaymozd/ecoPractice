@@ -1624,6 +1624,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       redo.current = []
       setTimeout(async () => {
         const newElements = orderElements()
+
+        console.log("ELEMENTS", newElements)
         const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
         await createVersion(docInfo.formID, newElements, uri)
         const newImages = newElements.filter(doc => doc.image !== null && typeof doc.image === "object").map(doc => {
@@ -1642,6 +1644,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
         setVersions(versions)
         setDocInfo(doc)
         setForms(docs)
+        undo.current = []
+        redo.current = []
         if (leave) handleLeaveCanvas()
       }, 500)
       //setLastModified(`${new Date().getMonth() + 1}/${new Date().getDate()}/${new Date().getFullYear()}`)

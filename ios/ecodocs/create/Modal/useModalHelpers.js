@@ -170,9 +170,12 @@ const useModalHelpers = (useCreateHelpers) => {
       //console.log(doc)
       setShared(doc.shared)
       if (elements.length) {
+        console.log("FILL ELEMENTS", elements)
         setModalElements(elements)
       } else {
         const {elements} = await getTemplate(modalDocID)
+
+        console.log("FILL ELEMENTS", elements)
         setModalElements(elements)
       }
       const curVersions = versions.length ? versions : await getVersions(modalDocID)
@@ -217,7 +220,7 @@ const useModalHelpers = (useCreateHelpers) => {
   
   // HANDLERS
   const handleOpenAssign = async () => {
-    setCameFromModal(true)
+    if (!docInfo || docInfo.formID !== modalDoc.formID) setCameFromModal(true)
     const versions = await getVersions(modalDoc.formID)
     setVersions(versions)
     const {template, elements} = await getTemplate(modalDoc.formID)

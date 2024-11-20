@@ -121,6 +121,7 @@ export function ContextProvider({ children }) {
     const surveysJson = await data.json()
     setProjectDocs(projectDocs);
     setProjectSurveys(surveysJson)
+    setSurveys(surveysJson);
     setForms(docs);
     setFilteredDocs(projectDocs);
     setFilteredSurveys(surveysJson);

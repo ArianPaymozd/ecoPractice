@@ -13,6 +13,8 @@ const useConsumeHelpers = () => {
     userEmail,
     setPopupMsgState,
     setClearPopupState,
+    setAppState,
+    surveys, setSurveys,
   } = useUniversalState()
   
 
@@ -34,6 +36,7 @@ const useConsumeHelpers = () => {
     completeSurvey,
     getShowPages,
     updateShowSubmitResponse,
+    getSurveys,
   } = useFetchHelpers()
   
   
@@ -362,7 +365,7 @@ const useConsumeHelpers = () => {
   const handleSave = async () => {
     let completed = answeredQuestions === totalQuestions
     if (completed) {
-      if (!showSubmitResponse && !shownPages["show_send_response"]) {
+      if (!showSubmitResponse && shownPages["show_send_response"]) {
         setShowSubmitResponse(true)
         return
       }
@@ -370,6 +373,14 @@ const useConsumeHelpers = () => {
       setShowSubmitResponse(false)
     }
     await saveSurvey(surveyElements)
+    const newSurveys = await getSurveys()
+    setSurveys(newSurveys)
+    if (completed) {
+      setPopupMsgState({ message: `Survey Completed`, success: true });
+      setClearPopupState(true);
+      setAppState(0)
+      return
+    }
     const {survey, elements} = await getSurvey(surveyInfo.formID, surveyInfo.versionID, userEmail)
     setSurveyInfo(survey)
     setSurveyElements(elements)

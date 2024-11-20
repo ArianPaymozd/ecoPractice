@@ -104,11 +104,10 @@ const useTemplateHelpers = (useCreateHelpers) => {
       if (form.favorite) {
         favorites.push(form)
       }
-      if (form.shared <= 1 || form.shared === 3) {
+      if ((form.shared === 1 || form.shared === 3) && form.orgCode === orgCode) {
         org.push(form)
       }
       if (form.shared === 2 || form.shared === 3) {
-        console.log("FORM", tags)
 
         const formTags = tags.find(i => i && i.formID === form.formID) === undefined ? [] : tags.find(i => i.formID === form.formID).tags
         let addedToOther = false

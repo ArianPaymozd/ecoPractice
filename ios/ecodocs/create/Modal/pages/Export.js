@@ -1,4 +1,4 @@
-import { Text, Touchable, TouchableOpacity, View } from "react-native"
+import { Image, Text, Touchable, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../Context"
 import { useGlobalState } from "../../../Context"
 import { LinearGradient } from 'expo-linear-gradient';
@@ -14,6 +14,7 @@ const Export = ({useModalHelpers}) => {
     getResponsiveHeight,
     surveys,
     timeConverter,
+    roles,
   } = useUniversalState()
 
   const {
@@ -95,7 +96,9 @@ const Export = ({useModalHelpers}) => {
       </View>
 
       {
-        surveys.filter((survey) => survey.completed === true && survey.formID === docInfo.formID).map((survey, index) => (
+        surveys.filter((survey) => survey.completed === true && survey.formID === docInfo.formID).map((survey, index) => {
+          const pfp = roles.find((role) => role.email === survey.userEmail).pfp
+        return (
 
         <View style={{
           flexDirection: 'row',
@@ -122,6 +125,17 @@ const Export = ({useModalHelpers}) => {
                 borderWidth: exportSelected ? 2.25 : 0,
               }}>
               </View>
+              <Image
+                source={{uri: pfp}}
+                style={{
+                  borderRadius: 9999,
+                  width: getResponsiveWidth(36),
+                  height: getResponsiveHeight(36),
+                  backgroundColor: 'white',
+                  borderColor: exportSelected ? '#76B1CC' : '#cccccc',
+                  borderWidth: exportSelected ? 2.25 : 0,
+                }}
+              />
   
             </View>
   
@@ -211,7 +225,7 @@ const Export = ({useModalHelpers}) => {
             </View>
           }
         </View>
-      ))
+      )})
       }
 
       <View 

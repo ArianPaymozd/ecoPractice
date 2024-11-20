@@ -369,30 +369,6 @@ const Modal = ({useCatalogHelpers}) => {
                   </Text>
                 </Pressable>
               }
-              {/* {app === 'ecodocs' 
-                && permissions[`${projectID}_delete`]
-                &&
-                <Pressable
-                  style={{
-                    flexDirection: 'row',
-                    marginTop: getResponsiveHeight(28),
-                    alignItems: 'center',
-                    marginBottom: getResponsiveHeight(30),
-                  }}
-                  onPress={() => {
-                    setDeleting(true);
-                  }}
-                >
-                  <View style={{ width: getResponsiveWidth(40), justifyContent: 'center' }}>
-                    <EcoTrashcan />
-                  </View>
-                  <Text
-                    style={{ color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}
-                  >
-                    Archive
-                  </Text>
-                </Pressable>
-              } */}
               {app === 'ecosphere' &&
                 <Pressable
                   style={{
