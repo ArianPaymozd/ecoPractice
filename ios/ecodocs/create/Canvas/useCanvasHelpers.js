@@ -1301,8 +1301,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setUsed([])
     }
   }, [JSON.stringify(elements)])
-
-
+  
 
 
 

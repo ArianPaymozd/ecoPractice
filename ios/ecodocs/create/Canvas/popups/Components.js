@@ -27,11 +27,6 @@ const Components = ({useCanvasHelpers}) => {
   } = useUniversalState()
 
   const {
-    searching,
-    setSearching,
-  } = useGlobalState()
-
-  const {
     setShowComponentsSlideup,
     setShowPageSlideup,
     editingTable,
