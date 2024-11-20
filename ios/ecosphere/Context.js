@@ -150,10 +150,12 @@ export function ContextProvider({ children }) {
     if (forms && forms.length && projectID) {
       const newProjectDocs = forms.filter((doc) => doc.projectID === projectID);
       setProjectDocs(newProjectDocs);
+      setFilteredDocs(newProjectDocs);
     }
     if (surveys && surveys.length && projectID) {
       const newProjectDocs = surveys.filter((doc) => doc.projectID === projectID);
       setProjectSurveys(newProjectDocs);
+      setFilteredSurveys(newProjectDocs);
     }
   }, [JSON.stringify(forms), JSON.stringify(surveys)]);
 

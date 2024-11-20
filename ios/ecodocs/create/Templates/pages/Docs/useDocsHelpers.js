@@ -86,7 +86,7 @@ const useDocHelpers = (useCreateHelpers) => {
     if (filterTags.length === 0) {
       setDisplayForms(forms.sort((a, b) => b.lastModified - a.lastModified))
     }
-  }, [JSON.stringify(filterTags)])
+  }, [JSON.stringify(filterTags), JSON.stringify(forms)])
 
   
   
