@@ -25,6 +25,7 @@ const useModalHelpers = (useCreateHelpers) => {
     timeConverter,
     getResponsiveHeight,
     getResponsiveWidth,
+    projectID,
   } = useUniversalState();
 
   const {
@@ -37,6 +38,7 @@ const useModalHelpers = (useCreateHelpers) => {
     setShowPreviewMode,
     setPreviewElements,
     setCameFromModal,
+    mostUsedTags, setMostUsedTags,
   } = useGlobalState();
 
   const {
@@ -52,6 +54,7 @@ const useModalHelpers = (useCreateHelpers) => {
     getVersions,
     getFormVersion,
     getSurvey,
+    getMostUsedTags,
   } = useFetchHelpers()
 
   const {
@@ -321,11 +324,16 @@ const useModalHelpers = (useCreateHelpers) => {
         }
       ),
     });
-    await updateForm(modalDoc.formID, 'archived', true)
     const templates = await getTemplates()
     setForms(templates)
+    const surveys = await getSurveys(projectID)
+    setSurveys(surveys)
+    const mostUsed = await getMostUsedTags()
+    setMostUsedTags(mostUsed)
     setShowArchive(false)
     setShowModal(false)
+    setShowCanvas(false)
+    setShowDocs(true)
     setPopupMsgState({ message: `Template archived.`, success: true });
     setClearPopupState(true);
   }
