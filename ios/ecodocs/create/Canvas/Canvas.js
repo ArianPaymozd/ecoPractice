@@ -101,7 +101,6 @@ const Canvas = ({useCreateHelpers}) => {
 
     canvasHeight,
     canvasWidth,
-    elementSelection,
     dragStyles,
     zoomStyles,
     verticalMarginStyles,

@@ -779,44 +779,84 @@ const Components = ({useCanvasHelpers}) => {
               justifyContent: 'space-between',
             }}
           >
-            {Object.keys(elementTypes).map((key, index) => {
-              if (selected && selected.elementType === "table" && !tableOptions[key]) return
-              const element = elementTypes[key]
-              return (
-                <TouchableOpacity
-                  style={{
-                    height: getResponsiveHeight(197),
-                    width: getResponsiveWidth(171),
-                    marginTop: getResponsiveHeight(index > 1 ? 48 : 0),
-                  }}
-                  onPress={() => handleAddElement(element.elementType)}
-                >
-                  <Text
+            {componentSearch.length === 0 ?    
+              Object.keys(elementTypes).map((key, index) => {
+                if (selected && selected.elementType === "table" && !tableOptions[key]) return
+                const element = elementTypes[key]
+                return (
+                  <TouchableOpacity
                     style={{
-                      fontFamily: 'Poppins-Medium',
-                      fontSize: getResponsiveHeight(12),
-                      color: '#CCCCCC',
-                    }}
-                  >
-                    {element.elementName}
-                  </Text>
-                  <View
-                    style={{
-                      height: getResponsiveHeight(171),
+                      height: getResponsiveHeight(197),
                       width: getResponsiveWidth(171),
-                      backgroundColor: '#363636',
-                      marginTop: getResponsiveHeight(8),
-                      borderRadius: 8,
-                      position: 'relative',
-                      justifyContent: 'center',
-                      alignItems: 'center',
+                      marginTop: getResponsiveHeight(index > 1 ? 48 : 0),
                     }}
+                    onPress={() => handleAddElement(element.elementType)}
                   >
-                    {returnElement(element)}
-                  </View>
-                </TouchableOpacity>
-              )
-            })}
+                    <Text
+                      style={{
+                        fontFamily: 'Poppins-Medium',
+                        fontSize: getResponsiveHeight(12),
+                        color: '#CCCCCC',
+                      }}
+                    >
+                      {element.elementName}
+                    </Text>
+                    <View
+                      style={{
+                        height: getResponsiveHeight(171),
+                        width: getResponsiveWidth(171),
+                        backgroundColor: '#363636',
+                        marginTop: getResponsiveHeight(8),
+                        borderRadius: 8,
+                        position: 'relative',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                      }}
+                    >
+                      {returnElement(element)}
+                    </View>
+                  </TouchableOpacity>
+                )
+              })
+              :
+              filteredComponents.map((element, index) => {
+                if (selected && selected.elementType === "table" && !tableOptions[element]) return
+                return (
+                  <TouchableOpacity
+                    style={{
+                      height: getResponsiveHeight(197),
+                      width: getResponsiveWidth(171),
+                      marginTop: getResponsiveHeight(index > 1 ? 48 : 0),
+                    }}
+                    onPress={() => handleAddElement(element.elementType)}
+                  >
+                    <Text
+                      style={{
+                        fontFamily: 'Poppins-Medium',
+                        fontSize: getResponsiveHeight(12),
+                        color: '#CCCCCC',
+                      }}
+                    >
+                      {element.elementName}
+                    </Text>
+                    <View
+                      style={{
+                        height: getResponsiveHeight(171),
+                        width: getResponsiveWidth(171),
+                        backgroundColor: '#363636',
+                        marginTop: getResponsiveHeight(8),
+                        borderRadius: 8,
+                        position: 'relative',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                      }}
+                    >
+                      {returnElement(element)}
+                    </View>
+                  </TouchableOpacity>
+                )
+              })
+            }
           </Pressable>
         </ScrollView>
       </View>
