@@ -369,7 +369,7 @@ const Modal = ({useCatalogHelpers}) => {
                   </Text>
                 </Pressable>
               }
-              {app === 'ecodocs' 
+              {/* {app === 'ecodocs' 
                 && permissions[`${projectID}_delete`]
                 &&
                 <Pressable
@@ -392,7 +392,7 @@ const Modal = ({useCatalogHelpers}) => {
                     Archive
                   </Text>
                 </Pressable>
-              }
+              } */}
               {app === 'ecosphere' &&
                 <Pressable
                   style={{

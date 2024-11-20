@@ -15,6 +15,7 @@ import TextInputComponent from "../elements/TextInput"
 import TableComponent from "../elements/Table"
 import HorizontalLine from "../elements/HorizontalLine"
 import Checkbox from "../elements/Checkbox"
+import { useGlobalState } from "../../../Context"
 
 
 const Components = ({useCanvasHelpers}) => {
@@ -26,10 +27,17 @@ const Components = ({useCanvasHelpers}) => {
   } = useUniversalState()
 
   const {
+    searching,
+    setSearching,
+  } = useGlobalState()
+
+  const {
     setShowComponentsSlideup,
     setShowPageSlideup,
     editingTable,
     selected,
+    componentSearch, setComponentSearch,
+    filteredComponents, setFilteredComponents,
 
 
     tableOptions,
@@ -42,6 +50,8 @@ const Components = ({useCanvasHelpers}) => {
 
     styles,
     handleAddElement,
+    handleComponentSearch,
+
   } = useCanvasHelpers
 
   const returnElement = (element) => {
@@ -701,8 +711,10 @@ const Components = ({useCanvasHelpers}) => {
               borderWidth: 1,
               borderRadius: 4,
             }}
-            placeholder='Search'
+            placeholder='Search components'
             placeholderTextColor='#7C7C7C'
+            value={componentSearch}
+            onChangeText={handleComponentSearch}
           />
           <View
             style={{
