@@ -3,7 +3,7 @@ import { Text, TextInput, View } from "react-native";
 import { useUniversalState } from "../../../../Context";
 import { Keyboard } from "react-native";
 
-const HighlightableText = ({input = true, style, handler, highlight, text, setSelectedText, terms=[], differentColor=[], focused, height}) => {
+const HighlightableText = ({input = true, style, handler, highlight, text, setSelectedText, terms=[], differentColor=[], focused, setFocused, height}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
@@ -84,7 +84,7 @@ const HighlightableText = ({input = true, style, handler, highlight, text, setSe
       style={{...style, color: "rgba(0,0,0,0)", position: "absolute", top: 0, left: 0, zIndex: 4}}
       value={text}
       onChangeText={handler}
-      onSubmitEditing={Keyboard.dismiss}
+      onSubmitEditing={() => setFocused(false)}
       onSelectionChange={(event) => {
         const {start, end} = event.nativeEvent.selection;
         const selected = text.slice(start, end);

@@ -35,14 +35,6 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
       index={index}
       useCanvasHelpers={useCanvasHelpers}
     >
-      <View
-        style={{
-          zIndex: 100,
-          position: 'relative',
-          width: "100%",
-          height: "100%",
-        }}
-      >
       <HighlightableText
         height={element.height}
         focused={focused}
@@ -64,8 +56,6 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
         highlight={true}
         terms={element.highlighted}
       />
-
-      </View>
     </AnimatedItem>
   )
 }

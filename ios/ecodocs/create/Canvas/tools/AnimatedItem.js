@@ -1,6 +1,6 @@
 import { Dimensions, Pressable, Text, TouchableOpacity, View } from "react-native"
-import { TextInput } from "react-native-gesture-handler"
-import Animated from "react-native-reanimated"
+import { Gesture, GestureDetector, TextInput } from "react-native-gesture-handler"
+import Animated, { runOnJS } from "react-native-reanimated"
 import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
@@ -36,15 +36,18 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
     handleSelectElement,
     handleDeleteElement,
   } = useCanvasHelpers
-  
 
-  const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
+  const tap = Gesture.Tap()
+  .onBegin(() => {
+    runOnJS(setMoving)(true)
+  })
+
 
   return (
     <>
       {
-        selected && selected.elementID === element.elementID && (!selected.cellID || selected.cellID === undefined) ?  <AnimatedPressable
-            onPressIn={() => {setMoving(true)}}
+        selected && selected.elementID === element.elementID && (!selected.cellID || selected.cellID === undefined) ?  <GestureDetector gesture={tap}>
+          <Animated.View
             key={index}
             style={[{
               height: element.height,
@@ -72,7 +75,8 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
               <EcoTrashCan height={getResponsiveHeight(18)} width={getResponsiveWidth(16)} />
             </TouchableOpacity>
             {children}
-          </AnimatedPressable> : 
+          </Animated.View>
+          </GestureDetector> : 
           <TouchableOpacity
             onPress={() => {handleSelectElement(element)}}
             key={index}

@@ -40,11 +40,11 @@ const TextTools = ({useCanvasHelpers}) => {
 
   return (
     <>
-      {!focused && <TouchableOpacity
+      <TouchableOpacity
         style={{
           position: "absolute",
           right: getResponsiveWidth(16),
-          bottom: getResponsiveHeight(91),
+          bottom: getResponsiveHeight(91) + keyboardHeight,
           height: getResponsiveHeight(40),
           width: getResponsiveWidth(40),
           backgroundColor: "#2A2A2A",
@@ -52,10 +52,10 @@ const TextTools = ({useCanvasHelpers}) => {
           justifyContent: "center",
           alignItems: "center",
         }}
-        onPress={() => setFocused(true)}
+        onPress={() => setFocused(prev => !prev)}
       >
         <EcoEdit height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
-      </TouchableOpacity>}
+      </TouchableOpacity>
       <ScrollView
         style={{
           position: "absolute",

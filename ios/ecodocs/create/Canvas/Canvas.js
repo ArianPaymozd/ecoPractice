@@ -105,6 +105,8 @@ const Canvas = ({useCreateHelpers}) => {
     zoomStyles,
     verticalMarginStyles,
     horizontalMarginStyles,
+    xSnapStyles,
+    ySnapStyles,
 
 
 
@@ -281,6 +283,8 @@ const Canvas = ({useCreateHelpers}) => {
                 paddingHorizontal: getResponsiveWidth(16),
               }, zoomStyles]}
             >
+              <Animated.View style={[xSnapStyles]} />
+              <Animated.View style={[ySnapStyles]} />
               <Animated.View style={[verticalMarginStyles]} />
               <Animated.View style={[horizontalMarginStyles]} />
               {
