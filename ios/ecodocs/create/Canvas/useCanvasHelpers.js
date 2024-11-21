@@ -426,12 +426,22 @@ const useCanvasHelpers = (useCreateHelpers) => {
   // ANIMATIONs
 
   //values
-  const snaping = useSharedValue(null)
-  const snapAxis = useSharedValue(null)
-  const snapX = useSharedValue(null)
-  const snapY = useSharedValue(null)
-  const snapWidth = useSharedValue(null)
-  const snapHeight = useSharedValue(null)
+  const snappingXLeft = useSharedValue(null)
+  const snappingXRight = useSharedValue(null)
+  const snappingYTop = useSharedValue(null)
+  const snappingYBottom = useSharedValue(null)
+  const snapLeftX = useSharedValue(null)
+  const snapLeftY = useSharedValue(null)
+  const snapRightX = useSharedValue(null)
+  const snapRightY = useSharedValue(null)
+  const snapTopX = useSharedValue(null)
+  const snapTopY = useSharedValue(null)
+  const snapBottomX = useSharedValue(null)
+  const snapBottomY = useSharedValue(null)
+  const snapTopWidth = useSharedValue(null)
+  const snapBottomWidth = useSharedValue(null)
+  const snapLeftHeight = useSharedValue(null)
+  const snapRightHeight = useSharedValue(null)
   const hitMarginV = useSharedValue(null)
   const hitMarginH = useSharedValue(null)
   const invalid = useSharedValue(false)
@@ -516,25 +526,47 @@ const useCanvasHelpers = (useCreateHelpers) => {
     height: cellSelectHeight.value,
   }))
 
-  const xSnapStyles = useAnimatedStyle(() => ({
-    height: snapHeight.value,
+  const xSnapLeftStyles = useAnimatedStyle(() => ({
+    height: snapLeftHeight.value,
     width: 2,
     backgroundColor: "#007AFF",
     position: "absolute",
-    top: snapY.value,
-    left: snapX.value,
-    opacity: snapAxis.value === "x" ? 1 : 0,
+    top: snapLeftY.value,
+    left: snapLeftX.value,
+    opacity: snappingXLeft.value ? 1 : 0,
     zIndex: 100
   }))
 
-  const ySnapStyles = useAnimatedStyle(() => ({
-    height: 2,
-    width: snapWidth.value,
+  const xSnapRightStyles = useAnimatedStyle(() => ({
+    height: snapRightHeight.value,
+    width: 2,
     backgroundColor: "#007AFF",
     position: "absolute",
-    top: snapY.value,
-    left: snapX.value,
-    opacity: snapAxis.value === "y" ? 1 : 0,
+    top: snapRightY.value,
+    left: snapRightX.value,
+    opacity: snappingXRight.value ? 1 : 0,
+    zIndex: 100
+  }))
+
+  const ySnapTopStyles = useAnimatedStyle(() => ({
+    height: 2,
+    width: snapTopWidth.value,
+    backgroundColor: "#007AFF",
+    position: "absolute",
+    top: snapTopY.value,
+    left: snapTopX.value,
+    opacity: snappingYTop.value ? 1 : 0,
+    zIndex: 100
+  }))
+
+  const ySnapBottomStyles = useAnimatedStyle(() => ({
+    height: 2,
+    width: snapBottomWidth.value,
+    backgroundColor: "#007AFF",
+    position: "absolute",
+    top: snapBottomY.value,
+    left: snapBottomX.value,
+    opacity: snappingYBottom.value ? 1 : 0,
     zIndex: 100
   }))
 
@@ -573,6 +605,158 @@ const useCanvasHelpers = (useCreateHelpers) => {
     'worklet';
     const maxX = x + width
     const maxY = y + height
+    hitMarginV.value = null
+    hitMarginH.value = null
+    let closestXLeft = null
+    let closestXRight = null
+    let xLeft = null
+    let xRight = null
+    let xLeftDiff = Infinity
+    let xRightDiff = Infinity
+    let closestYTop = null
+    let closestYBottom = null
+    let yTop = null
+    let yBottom = null
+    let yTopDiff = Infinity
+    let yBottomDiff = Infinity
+    for (const range of used) {
+      if (range.id === selected.elementID) continue
+
+      if (Math.abs(x - range.xMin) < xLeftDiff) {
+        xLeftDiff = Math.abs(x - range.xMin)
+        closestXLeft = range
+        xLeft = "L"
+      }
+      if (Math.abs(x - range.xMax) < xLeftDiff) {
+        xLeftDiff = Math.abs(x - range.xMax)
+        closestXLeft = range
+        xLeft = "R"
+      }
+      if (Math.abs(maxX - range.xMax) < xRightDiff) {
+        xRightDiff = Math.abs(maxX - range.xMax)
+        closestXRight = range
+        xRight = "R"
+      }
+      if (Math.abs(maxX - range.xMin) < xRightDiff) {
+        xRightDiff = Math.abs(maxX - range.xMin)
+        closestXRight = range
+        xRight = "L"
+      }
+      if (Math.abs(y - range.yMin) < yTopDiff) {
+        yTopDiff = Math.abs(y - range.yMin)
+        closestYTop = range
+        yTop = "T"
+      }
+      if (Math.abs(y - range.yMax) < yTopDiff) {
+        yTopDiff = Math.abs(y - range.yMax)
+        closestYTop = range
+        yTop = "B"
+      }
+      if (Math.abs(maxY - range.yMax) < yBottomDiff) {
+        yBottomDiff = Math.abs(maxY - range.yMax)
+        closestYBottom = range
+        yBottom = "B"
+      }
+      if (Math.abs(maxY - range.yMin) < yBottomDiff) {
+        yBottomDiff = Math.abs(maxY - range.yMin)
+        closestYBottom = range
+        yBottom = "T"
+      }
+
+      if (xLeftDiff <= 4) {
+        snappingXLeft.value = true
+        if (xLeft === "L") {
+          const newX = closestXLeft.xMin - selected.x
+          dragX.value = newX
+          snapLeftX.value = closestXLeft.xMin
+          snapLeftY.value = closestXLeft.yMin > y ? y : closestXLeft.yMin
+          snapLeftHeight.value = closestXLeft.yMin > y ? Math.abs(closestXLeft.yMax - y) : Math.abs(closestXLeft.yMin - maxY)
+        }
+        if (xLeft === "R") {
+          const newX = closestXLeft.xMax - selected.x
+          dragX.value = newX
+          snapLeftX.value = closestXLeft.xMax
+          snapLeftY.value = closestXLeft.yMin > y ? y : closestXLeft.yMin
+          snapLeftHeight.value = closestXLeft.yMin > y ? Math.abs(closestXLeft.yMax - y) : Math.abs(closestXLeft.yMin - maxY)
+        }
+      }
+      if (xRightDiff <= 4) {
+        snappingXRight.value = true
+        if (xRight === "R") {
+          const newX = closestXRight.xMax - selected.width - selected.x
+          dragX.value = newX
+          snapRightX.value = closestXRight.xMax
+          snapRightY.value = closestXRight.yMin > y ? y : closestXRight.yMin
+          snapRightHeight.value = closestXRight.yMin > y ? Math.abs(closestXRight.yMax - y) : Math.abs(closestXRight.yMin - maxY)
+        }
+        if (xRight === "L") {
+          const newX = closestXRight.xMin - selected.width - selected.x
+          dragX.value = newX
+          snapRightX.value = closestXRight.xMin
+          snapRightY.value = closestXRight.yMin > y ? y : closestXRight.yMin
+          snapRightHeight.value = closestXRight.yMin > y ? Math.abs(closestXRight.yMax - y) : Math.abs(closestXRight.yMin - maxY)
+        }
+      }
+      if (yTopDiff <= 4) {
+        snappingYTop.value = true
+        if (yTop === "T") {
+          const newY = closestYTop.yMin - selected.y
+          dragY.value = newY
+          snapTopY.value = closestYTop.yMin
+          snapTopX.value = closestYTop.xMin > x ? x : closestYTop.xMin
+          snapTopWidth.value = closestYTop.xMin > x ? Math.abs(closestYTop.xMax - x) : Math.abs(closestYTop.xMin - maxX)
+        }
+        if (yTop === "B") {
+          const newY = closestYTop.yMax - selected.y
+          dragY.value = newY
+          snapTopY.value = closestYTop.yMax
+          snapTopX.value = closestYTop.xMin > x ? x : closestYTop.xMin
+          snapTopWidth.value = closestYTop.xMin > x ? Math.abs(closestYTop.xMax - x) : Math.abs(closestYTop.xMin - maxX)
+        }
+      }
+      if (yBottomDiff <= 4) {
+        snappingYBottom.value = true
+        if (yBottom === "B") {
+          const newY = closestYBottom.yMax - selected.height - selected.y
+          dragY.value = newY
+          snapBottomY.value = closestYBottom.yMax
+          snapBottomX.value = closestYBottom.xMin > x ? x : closestYBottom.xMin
+          snapBottomWidth.value = closestYBottom.xMin > x ? Math.abs(closestYBottom.xMax - x) : Math.abs(closestYBottom.xMin - maxX)
+        }
+        if (yBottom === "T") {
+          const newY = closestYBottom.yMin - selected.height - selected.y
+          dragY.value = newY
+          snapBottomY.value = closestYBottom.yMin
+          snapBottomX.value = closestYBottom.xMin > x ? x : closestYBottom.xMin
+          snapBottomWidth.value = closestYBottom.xMin > x ? Math.abs(closestYBottom.xMax - x) : Math.abs(closestYBottom.xMin - maxX)
+        }
+      }
+      if (xLeftDiff > 4) {
+        snappingXLeft.value = null
+        snapLeftX.value = null
+        snapLeftY.value = null
+        snapLeftHeight.value = null
+      }
+      if (xRightDiff > 4) {
+        snappingXRight.value = null
+        snapRightX.value = null
+        snapRightY.value = null
+        snapRightHeight.value = null
+      }
+      if (yTopDiff > 4) {
+        snappingYTop.value = null
+        snapTopX.value = null
+        snapTopY.value = null
+        snapTopWidth.value = null
+      }
+      if (yBottomDiff > 4) {
+        snappingYBottom.value = null
+        snapBottomX.value = null
+        snapBottomY.value = null
+        snapBottomWidth.value = null
+      }
+
+
     if (x <= docInfo.marginLeft) {
       hitMarginV.value = "L"
     }
@@ -585,129 +769,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (maxY >= docInfo.height - docInfo.marginBottom) {
       hitMarginH.value = "B"
     }
+    
     if (x < docInfo.marginLeft || maxX > docInfo.width - docInfo.marginRight || y < docInfo.marginTop || maxY > docInfo.height - docInfo.marginBottom) return false
-    hitMarginV.value = null
-    hitMarginH.value = null
-    let closestX = null
-    let xSide = null
-    let xDiff = Infinity
-    let closestY = null
-    let ySide = null
-    let yDiff = Infinity
-    for (const range of used) {
-      if (range.id === selected.elementID) continue
-
-      if (Math.abs(x - range.xMin) < xDiff) {
-        xDiff = Math.abs(x - range.xMin)
-        closestX = range
-        xSide = "LL"
-      }
-      if (Math.abs(x - range.xMax) < xDiff) {
-        xDiff = Math.abs(x - range.xMax)
-        closestX = range
-        xSide = "LR"
-      }
-      if (Math.abs(maxX - range.xMax) < xDiff) {
-        xDiff = Math.abs(maxX - range.xMax)
-        closestX = range
-        xSide = "RR"
-      }
-      if (Math.abs(maxX - range.xMin) < xDiff) {
-        xDiff = Math.abs(maxX - range.xMin)
-        closestX = range
-        xSide = "RL"
-      }
-      if (Math.abs(y - range.yMin) < yDiff) {
-        yDiff = Math.abs(y - range.yMin)
-        closestY = range
-        ySide = "TT"
-      }
-      if (Math.abs(y - range.yMax) < yDiff) {
-        yDiff = Math.abs(y - range.yMax)
-        closestY = range
-        ySide = "TB"
-      }
-      if (Math.abs(maxY - range.yMax) < yDiff) {
-        yDiff = Math.abs(maxY - range.yMax)
-        closestY = range
-        ySide = "BB"
-      }
-      if (Math.abs(maxY - range.yMin) < yDiff) {
-        yDiff = Math.abs(maxY - range.yMin)
-        closestY = range
-        ySide = "BT"
-      }
-
-      if (xDiff <= 4) {
-        snaping.value = true
-        snapAxis.value = "x"
-        if (xSide === "LL") {
-          const newX = closestX.xMin - selected.x
-          dragX.value = newX
-          snapX.value = closestX.xMin
-          snapY.value = closestX.yMin > y ? y : closestX.yMin
-          snapHeight.value = closestX.yMin > y ? Math.abs(closestX.yMax - y) : Math.abs(closestX.yMin - maxY)
-        }
-        if (xSide === "LR") {
-          const newX = closestX.xMax - selected.x
-          dragX.value = newX
-          snapX.value = closestX.xMax
-          snapY.value = closestX.yMin > y ? y : closestX.yMin
-          snapHeight.value = closestX.yMin > y ? Math.abs(closestX.yMax - y) : Math.abs(closestX.yMin - maxY)
-        }
-        if (xSide === "RR") {
-          const newX = closestX.xMax - selected.width - selected.x
-          dragX.value = newX
-          snapX.value = closestX.xMax
-          snapY.value = closestX.yMin > y ? y : closestX.yMin
-          snapHeight.value = closestX.yMin > y ? Math.abs(closestX.yMax - y) : Math.abs(closestX.yMin - maxY)
-        }
-        if (xSide === "RL") {
-          const newX = closestX.xMin - selected.width - selected.x
-          dragX.value = newX
-          snapX.value = closestX.xMin
-          snapY.value = closestX.yMin > y ? y : closestX.yMin
-          snapHeight.value = closestX.yMin > y ? Math.abs(closestX.yMax - y) : Math.abs(closestX.yMin - maxY)
-        }
-      }
-      if (yDiff <= 4) {
-        snaping.value = true
-        snapAxis.value = "y"
-        if (ySide === "TT") {
-          const newY = closestY.yMin - selected.y
-          dragY.value = newY
-          snapY.value = closestY.yMin
-          snapX.value = closestY.xMin > x ? x : closestY.xMin
-          snapWidth.value = closestY.xMin > x ? Math.abs(closestY.xMax - x) : Math.abs(closestY.xMin - maxX)
-        }
-        if (ySide === "TB") {
-          const newY = closestY.yMax - selected.y
-          dragY.value = newY
-          snapY.value = closestY.yMax
-          snapX.value = closestY.xMin > x ? x : closestY.xMin
-          snapWidth.value = closestY.xMin > x ? Math.abs(closestY.xMax - x) : Math.abs(closestY.xMin - maxX)
-        }
-        if (ySide === "BB") {
-          const newY = closestY.yMax - selected.height - selected.y
-          dragY.value = newY
-          snapY.value = closestY.yMax
-          snapX.value = closestY.xMin > x ? x : closestY.xMin
-          snapWidth.value = closestY.xMin > x ? Math.abs(closestY.xMax - x) : Math.abs(closestY.xMin - maxX)
-        }
-        if (ySide === "BT") {
-          const newY = closestY.yMin - selected.height - selected.y
-          dragY.value = newY
-          snapY.value = closestY.yMin
-          snapX.value = closestY.xMin > x ? x : closestY.xMin
-          snapWidth.value = closestY.xMin > x ? Math.abs(closestY.xMax - x) : Math.abs(closestY.xMin - maxX)
-        }
-      }
-      if (xDiff > 4 && yDiff > 4) {
-        snaping.value = false
-        snapAxis.value = null
-        snapX.value = null
-        snapY.value = null
-      }
 
       if (maxX >= range.xMin && maxX <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
 
@@ -746,10 +809,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (!moving) return
     const newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, selected.height)
     if (newInvalid !== invalid.value) invalid.value = newInvalid
-    if (snaping.value === true) {
-      return
-    }
-    if (!hitMarginV.value) {
+    if (!hitMarginV.value && !snappingXLeft.value && !snappingXRight.value) {
       dragX.value = translationX
     } else {
       if (hitMarginV.value === "R") {
@@ -761,7 +821,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
         dragX.value = desiredX - selected.x
       }
     }
-    if (!hitMarginH.value) {
+    if (!hitMarginH.value && !snappingYTop.value && !snappingYBottom.value) {
+      if (snappingYTop.value || snappingYBottom.value) return
       dragY.value = translationY
     } else {
       if (hitMarginH.value === "T") {
@@ -1908,6 +1969,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (element.elementType === "table") {
       tableData.value = element
     }
+    snappingXLeft.value = null
+    snappingXRight.value = null
+    snappingYTop.value = null
+    snappingYBottom.value = null
     resizeHeight.value = element.height
     resizeWidth.value = element.width
     cellInfo.value = tableElements
@@ -2147,8 +2212,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
     cellHeightAdjuster,
     verticalMarginStyles,
     horizontalMarginStyles,
-    xSnapStyles,
-    ySnapStyles,
+    xSnapLeftStyles,
+    xSnapRightStyles,
+    ySnapTopStyles,
+    ySnapBottomStyles,
 
 
 

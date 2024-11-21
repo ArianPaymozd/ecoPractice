@@ -87,6 +87,7 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
               position: "absolute",
               top: element.y,
               left: element.x,
+              borderWidth: 1
             }}
           >
             {children}
