@@ -55,7 +55,7 @@ const TextInputComponent = ({element, index, useCanvasHelpers}) => {
           position: "absolute",
           bottom: 4,
           left: 0,
-          width: element.width - 8,
+          width: "100%",
           marginLeft: 3,
           height: 2,
           zIndex: 1,
