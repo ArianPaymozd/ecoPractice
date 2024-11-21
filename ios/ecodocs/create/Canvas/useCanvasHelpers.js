@@ -80,7 +80,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [filteredComponents, setFilteredComponents] = useState([])
 
 
-
   // REFS
   const resizeHeight = useSharedValue(0)
   const resizeWidth = useSharedValue(0)
@@ -93,26 +92,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
   // CONSTANTS
-
-  const fuseOptions = {
-    keys: ['elementType'],
-  };
-
-  const fuseComponents = new Fuse (
-    elementTypes,
-    fuseOptions
-  )
-
-  const elementSelection = [
-    {
-      type: "text",
-      x: 0,
-      y: 0,
-      height: 200,
-      width: 200
-    }
-  ]
-
 
   const elementTypes = {
     text: {
@@ -146,7 +125,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       formID: docInfo.formID,
       x: 0,
       y: 0,
-      height: 122,
+      height: 72,
       width: 200,
       rotation: 0,
       radio_0_label: "",
@@ -244,8 +223,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       formID: docInfo.formID,
       x: 0,
       y: 0,
-      height: 122,
-      width: 104,
+      height: 72,
+      width: 200,
       rotation: 0,
       layout: "column",
       check_0_label: "",
@@ -406,6 +385,15 @@ const useCanvasHelpers = (useCreateHelpers) => {
       maxValue: 10,
     },
   }
+
+  const fuseOptions = {
+    keys: ['elementType', 'elementName'],
+  };
+
+  const fuseComponents = new Fuse (
+    Object.values(elementTypes),
+    fuseOptions
+  )
 
   const tableOptions = {
     text: true,
@@ -1328,11 +1316,15 @@ const useCanvasHelpers = (useCreateHelpers) => {
   // HANDLERS
 
   const handleComponentSearch = (name) => {
+    if (name.length === 0) {
+      setComponentSearch('')
+      setFilteredComponents([])
+      return
+    }
     const result = fuseComponents.search(name)
     const filtered = [];
-
     for (const i of result) {
-      filtered.push(i.elementType)
+      filtered.push(i.item)
     }
     setFilteredComponents(filtered)
     setComponentSearch(name)
@@ -1375,7 +1367,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     addAction(`edit`, selectedElement)
 
     const newCount = Object.keys(selectedElement).filter(key => key.startsWith('check_') && key.endsWith('_label')).length;
-    console.log(selectedElement, newCount)
 
     const newElements = [...elements].map(element => {
       if (element.elementID === elementID) {
@@ -1387,17 +1378,20 @@ const useCanvasHelpers = (useCreateHelpers) => {
           [`check_${newCount}_italic`]: false,
           [`check_${newCount}_underline`]: false,
           [`check_${newCount}_font`]: "Arial",
-          [`check_${newCount}_size`]: 12,
+          [`check_${newCount}_size`]: 14,
         };
       }
       return element
     })
 
     setElements(newElements);
+    resizeHeight.value = (36 * newCount) + 36
     if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
   };
 
   const handleRemoveCheckboxOption = (idx, elementID = selected.elementID) => {
+    const selectedElement = elements.find(doc => doc.elementID === elementID)
+    const newCount = Object.keys(selectedElement).filter(key => key.startsWith('check_') && key.endsWith('_label')).length;
 
     const newElement = {
       ...elements.find(doc => doc.elementID === elementID)
@@ -1443,6 +1437,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       return element
     })
     setElements(newElements)
+    resizeHeight.value = (36 * newCount) - 36
     if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
   };
 
@@ -1461,17 +1456,20 @@ const useCanvasHelpers = (useCreateHelpers) => {
           [`radio_${newCount}_italic`]: false,
           [`radio_${newCount}_underline`]: false,
           [`radio_${newCount}_font`]: "Arial",
-          [`radio_${newCount}_size`]: 12,
+          [`radio_${newCount}_size`]: 14,
         };
       }
       return element
     })
 
     setElements(newElements);
+    resizeHeight.value = (36 * newCount) + 36
     if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
   };
 
   const handleRemoveRadioOption = (idx, elementID = selected.elementID) => {
+    const selectedElement = elements.find(doc => doc.elementID === elementID)
+    const newCount = Object.keys(selectedElement).filter(key => key.startsWith('radio_') && key.endsWith('_label')).length;
 
     const newElement = {
       ...elements.find(doc => doc.elementID === elementID)
@@ -1518,6 +1516,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       return element
     })
     setElements(newElements)
+    resizeHeight.value = (36 * newCount) - 36
     if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
   };
 
@@ -1944,6 +1943,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
 
+
     tableOptions,
 
 
@@ -1978,7 +1978,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
 
-    elementSelection,
     dragStyles,
     zoomStyles,
     cellStyles,
