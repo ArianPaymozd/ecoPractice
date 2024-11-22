@@ -122,19 +122,10 @@ const Assign = ({useModalHelpers}) => {
   
             <View style={{
               flexDirection: 'row',
-              alignItems: 'flex-start',
             }}>
               <View style={{
                 marginRight: getResponsiveWidth(12),
-                justifyContent: 'flex-start',
               }}>
-                {/* <View style={{
-                  borderRadius: 9999,
-                  width: getResponsiveWidth(36),
-                  height: getResponsiveHeight(36),
-                  backgroundColor: 'white'
-                }}>
-                </View> */}
                 <Image 
                   source={{uri: role.pfp}}
                   style={{
@@ -148,7 +139,7 @@ const Assign = ({useModalHelpers}) => {
               </View>
               <View style={{
                 flexDirection: 'column',
-                alignItems: 'flex-start',
+                justifyContent: 'center'
               }}>
                 <Text style={{
                   ...styles.modalText,
@@ -161,26 +152,13 @@ const Assign = ({useModalHelpers}) => {
                 </Text>
   
                 {survey !== undefined && survey.completed &&
-                  <>
-                    <Text style={{
-                      marginTop: getResponsiveHeight(4),
-                      fontSize: getResponsiveHeight(12.5),
-                      ...styles.subtext,
-                    }}>
-                      Date completed: {timeConverter(survey.completedOn).date}
-                    </Text>
-                    
-                    {/* <TouchableOpacity>
-                      <Text style={{
-                        marginTop: getResponsiveHeight(12),
-                        fontSize: getResponsiveHeight(12.5), 
-                        color: '#93ddff',
-                        fontFamily: 'Poppins-Medium',
-                      }}>
-                        Preview Response
-                      </Text>
-                    </TouchableOpacity> */}
-                  </>
+                  <Text style={{
+                    marginTop: getResponsiveHeight(4),
+                    fontSize: getResponsiveHeight(12.5),
+                    ...styles.subtext,
+                  }}>
+                    Date completed: {timeConverter(survey.completedOn).date}
+                  </Text>
                 }
               </View>
             </View>

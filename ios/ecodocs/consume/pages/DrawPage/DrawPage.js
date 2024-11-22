@@ -612,134 +612,138 @@ const DrawPage = ({useConsumeHelpers}) => {
               }
             </View>
           </GestureDetector>
-        <View
-          style={{
-            height: getResponsiveHeight(75),
-            width: deviceWidth,
-            position: "absolute",
-            bottom: 0,
-            left: 0,
-            backgroundColor: "#2A2A2A",
-            flexDirection: "row",
-            alignItems: "center",
-          }}
-        >
-          {showWidthPicker && (
-            <View 
-              style={{
-                position: "absolute",
-                height: getResponsiveHeight(40),
-                width: getResponsiveWidth(114),
-                backgroundColor: "#3C3C3C",
-                top: getResponsiveHeight(-48),
-                left: getResponsiveWidth(28),
-                borderRadius: 7,
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-evenly",
-              }}
-            >
-              {[10, 7, 4].map((item, index) => {
-                return (
-                  <TouchableOpacity
-                    key={`width-${index}`}
-                    style={{
-                      height: getResponsiveHeight(item * 2),
-                      width: getResponsiveHeight(item * 2),
-                      backgroundColor: drawWidth === item ? "#F1F1F1" : "#616161",
-                      borderRadius: 50,
-                    }}
-                    onPress={() => {
-                      setDrawWidth(item);
-                    }}
-                  />
-                )
-              })}
+        {drawElement.elementType === "signature" ?
+          <View/>  
+          :
+          <View
+            style={{
+              height: getResponsiveHeight(75),
+              width: deviceWidth,
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              backgroundColor: "#2A2A2A",
+              flexDirection: "row",
+              alignItems: "center",
+            }}
+          >
+            {showWidthPicker && (
               <View 
                 style={{
                   position: "absolute",
-                  height: getResponsiveHeight(16),
-                  width: getResponsiveHeight(16),
-                  borderRadius: 50,
-                  bottom: getResponsiveHeight(-8),
-                  left: "50%",
-                  transform: [{translateX: getResponsiveHeight(-8)}],
+                  height: getResponsiveHeight(40),
+                  width: getResponsiveWidth(114),
                   backgroundColor: "#3C3C3C",
+                  top: getResponsiveHeight(-48),
+                  left: getResponsiveWidth(28),
+                  borderRadius: 7,
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "space-evenly",
                 }}
+              >
+                {[10, 7, 4].map((item, index) => {
+                  return (
+                    <TouchableOpacity
+                      key={`width-${index}`}
+                      style={{
+                        height: getResponsiveHeight(item * 2),
+                        width: getResponsiveHeight(item * 2),
+                        backgroundColor: drawWidth === item ? "#F1F1F1" : "#616161",
+                        borderRadius: 50,
+                      }}
+                      onPress={() => {
+                        setDrawWidth(item);
+                      }}
+                    />
+                  )
+                })}
+                <View 
+                  style={{
+                    position: "absolute",
+                    height: getResponsiveHeight(16),
+                    width: getResponsiveHeight(16),
+                    borderRadius: 50,
+                    bottom: getResponsiveHeight(-8),
+                    left: "50%",
+                    transform: [{translateX: getResponsiveHeight(-8)}],
+                    backgroundColor: "#3C3C3C",
+                  }}
+                />
+              </View>
+            )}
+            <TouchableOpacity
+              style={{
+                height: getResponsiveHeight(24),
+                width: getResponsiveHeight(24),
+                borderRadius: 5,
+                backgroundColor: drawColor,
+                marginLeft: getResponsiveWidth(24),
+                borderWidth: 2,
+                borderColor: "#CCCCCC",
+              }}
+              onPress={() => setShowColorPicker(true)}
+            />
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(28),
+              }}
+              onPress={() => {
+                setShowWidthPicker(!showWidthPicker);
+                setDrawState("draw");
+              }}
+            >
+              <EcoPaintBrush
+                width={getResponsiveHeight(23)}
+                height={getResponsiveHeight(23)}
               />
-            </View>
-          )}
-          <TouchableOpacity
-            style={{
-              height: getResponsiveHeight(24),
-              width: getResponsiveHeight(24),
-              borderRadius: 5,
-              backgroundColor: drawColor,
-              marginLeft: getResponsiveWidth(24),
-              borderWidth: 2,
-              borderColor: "#CCCCCC",
-            }}
-            onPress={() => setShowColorPicker(true)}
-          />
-          <TouchableOpacity
-            style={{
-              marginLeft: getResponsiveWidth(28),
-            }}
-            onPress={() => {
-              setShowWidthPicker(!showWidthPicker);
-              setDrawState("draw");
-            }}
-          >
-            <EcoPaintBrush
-              width={getResponsiveHeight(23)}
-              height={getResponsiveHeight(23)}
-            />
-          </TouchableOpacity>
-          {drawElement.elementType === "drawing" &&
-          <><TouchableOpacity
-            style={{
-              marginLeft: getResponsiveWidth(28),
-            }}
-            onPress={() => setShowShapePicker(true)}
-          >
-            <EcoTriangle
-              width={getResponsiveHeight(22)}
-              height={getResponsiveHeight(22)}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              marginLeft: getResponsiveWidth(28),
-            }}
-            onPress={() => setShowArtPicker(true)}
-          >
-            <EcoLargeArrow
-              width={getResponsiveHeight(22)}
-              height={getResponsiveHeight(22)}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              marginLeft: getResponsiveWidth(28),
-            }}
-            onPress={() => handleAddClipart("line")}
-          >
-            <EcoHorizontalLine
-              width={getResponsiveHeight(22)}
-              height={getResponsiveHeight(22)}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              marginLeft: getResponsiveWidth(28),
-            }}
-          >
-            <EcoTextIcon
-              width={getResponsiveHeight(19)}
-              height={getResponsiveHeight(19)}
-            />
-          </TouchableOpacity></>}
-        </View>
+            </TouchableOpacity>
+            {drawElement.elementType === "drawing" &&
+            <><TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(28),
+              }}
+              onPress={() => setShowShapePicker(true)}
+            >
+              <EcoTriangle
+                width={getResponsiveHeight(22)}
+                height={getResponsiveHeight(22)}
+              />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(28),
+              }}
+              onPress={() => setShowArtPicker(true)}
+            >
+              <EcoLargeArrow
+                width={getResponsiveHeight(22)}
+                height={getResponsiveHeight(22)}
+              />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(28),
+              }}
+              onPress={() => handleAddClipart("line")}
+            >
+              <EcoHorizontalLine
+                width={getResponsiveHeight(22)}
+                height={getResponsiveHeight(22)}
+              />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(28),
+              }}
+            >
+              <EcoTextIcon
+                width={getResponsiveHeight(19)}
+                height={getResponsiveHeight(19)}
+              />
+            </TouchableOpacity></>}
+          </View>
+        }
       </GestureHandlerRootView>
       {showColorPicker && 
         <ColorPickerSlideup useDrawHelpers={helpers} />
