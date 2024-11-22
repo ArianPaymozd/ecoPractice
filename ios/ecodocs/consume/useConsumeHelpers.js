@@ -394,7 +394,6 @@ const useConsumeHelpers = () => {
   }
 
   const handleOpenDrawing = (elementID) => {
-    console.log('se', surveyElements)
     setDrawID(elementID)
     setShowDrawPage(true)
   }
