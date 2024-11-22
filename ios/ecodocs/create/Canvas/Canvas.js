@@ -105,8 +105,10 @@ const Canvas = ({useCreateHelpers}) => {
     zoomStyles,
     verticalMarginStyles,
     horizontalMarginStyles,
-    xSnapStyles,
-    ySnapStyles,
+    xSnapLeftStyles,
+    xSnapRightStyles,
+    ySnapTopStyles,
+    ySnapBottomStyles,
 
 
 
@@ -283,10 +285,12 @@ const Canvas = ({useCreateHelpers}) => {
                 paddingHorizontal: getResponsiveWidth(16),
               }, zoomStyles]}
             >
-              <Animated.View style={[xSnapStyles]} />
-              <Animated.View style={[ySnapStyles]} />
+              {selected && <><Animated.View style={[xSnapLeftStyles]} />
+              <Animated.View style={[xSnapRightStyles]} />
+              <Animated.View style={[ySnapTopStyles]} />
+              <Animated.View style={[ySnapBottomStyles]} />
               <Animated.View style={[verticalMarginStyles]} />
-              <Animated.View style={[horizontalMarginStyles]} />
+              <Animated.View style={[horizontalMarginStyles]} /></>}
               {
                 elements.filter(i => !i.cellID || i.cellID === undefined).map((element, index) => {
                   if (element.elementType === "text") {
