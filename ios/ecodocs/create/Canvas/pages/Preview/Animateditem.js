@@ -214,27 +214,33 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
       >
         <EcoDragBurger />
       </TouchableOpacity>
-      {element.elementType === "text" && <TextComponent element={elementInfo} />}
-      {element.elementType === "singleLineText" && <SingleLineInput element={element}  />}
-      {element.elementType === "image" && <ImageComponent element={element}  />}
-      {element.elementType === "checkBox" && <Checkbox element={element}  />}
-      {element.elementType === "radio" && <Radio element={element}  />}
-      {element.elementType === "drawing" && <Drawing element={element}  />}
-      {element.elementType === "slider" && <Slider element={element} />}
-      {element.elementType === "longitudeLatitude" && <LongitudeLatitude element={element} />}
-      {element.elementType === "timestamp" && <Timestamp element={element} />}
-      {element.elementType === "date" && <Date element={element} />}
-      {element.elementType === 'temperature' && <Temperature element={element} />}
-      {element.elementType === 'windSpeed' && <WindSpeed element={element} />}
-      {element.elementType === 'windDirection' && <WindDirection element={element} />}
-      {element.elementType === 'precipitation' && <Precipitation element={element} />}
-      {element.elementType === 'address' && <Address element={element} />}
-      {element.elementType === 'map' && <Map element={element} />}
-      {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} />}
-      {/* {element.elementType === 'plantSearch' && <PlantSearch element={element} />} */}
-      {element.elementType === 'signature' && <Signature element={element} />}
-      {element.elementType === 'consumerImage' && <ConsumerImage element={element} />}
-      {element.elementType === 'multiLineText' && <MultiLineTextInput element={element} />}
+      <View
+        style={{
+          pointerEvents: "none",
+        }}
+      >
+        {element.elementType === "text" && <TextComponent element={element} />}
+        {element.elementType === "singleLineText" && <SingleLineInput element={element}  />}
+        {element.elementType === "image" && <ImageComponent element={element}  />}
+        {element.elementType === "checkBox" && <Checkbox element={element}  />}
+        {element.elementType === "radio" && <Radio element={element}  />}
+        {element.elementType === "drawing" && <Drawing element={element}  />}
+        {element.elementType === "slider" && <Slider element={element} />}
+        {element.elementType === "longitudeLatitude" && <LongitudeLatitude element={element} />}
+        {element.elementType === "timestamp" && <Timestamp element={element} />}
+        {element.elementType === "date" && <Date element={element} />}
+        {element.elementType === 'temperature' && <Temperature element={element} />}
+        {element.elementType === 'windSpeed' && <WindSpeed element={element} />}
+        {element.elementType === 'windDirection' && <WindDirection element={element} />}
+        {element.elementType === 'precipitation' && <Precipitation element={element} />}
+        {element.elementType === 'address' && <Address element={element} />}
+        {element.elementType === 'map' && <Map element={element} />}
+        {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} />}
+        {/* {element.elementType === 'plantSearch' && <PlantSearch element={element} />} */}
+        {element.elementType === 'signature' && <Signature element={element} />}
+        {element.elementType === 'consumerImage' && <ConsumerImage element={element} />}
+        {element.elementType === 'multiLineText' && <MultiLineTextInput element={element} />}
+      </View>
     </Animated.View>
   )
 })

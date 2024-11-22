@@ -1,4 +1,4 @@
-import { Pressable, Text, TouchableOpacity, View } from "react-native"
+import { Keyboard, Pressable, Text, TouchableOpacity, View } from "react-native"
 import useCanvasHelpers from "./useCanvasHelpers"
 import { GestureDetector, GestureHandlerRootView, TextInput } from "react-native-gesture-handler"
 import { useUniversalState } from "../../../Context"
@@ -256,6 +256,7 @@ const Canvas = ({useCreateHelpers}) => {
         </View>
         <GestureDetector gesture={gestures}>
           <Pressable
+            disabled={Keyboard.isVisible()}
             onPress={() => handleUnselectElement()}
             style={{
               height: getResponsiveHeight(436),

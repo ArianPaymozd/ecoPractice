@@ -177,7 +177,7 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
         }))
       }}
     >
-    {element.elementType === "text" && <TextComponent element={elementInfo} />}
+    {element.elementType === "text" && <TextComponent element={element} />}
     {element.elementType === "singleLineText" && <SingleLineInput element={element}  />}
     {element.elementType === "checkBox" && <Checkbox element={element}  />}
     {element.elementType === "drawing" && <Drawing element={element}  />}
@@ -198,6 +198,16 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
     {element.elementType === 'signature' && <Signature element={element} />}
     {element.elementType === 'consumerImage' && <ConsumerImage element={element} />}
     {element.elementType === 'multiLineText' && <MultiLineTextInput element={element} />}
+    <View 
+      style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        width: "100%",
+        height: "100%",
+        zIndex: 100
+      }}
+    />
     </View>
   )
 })
