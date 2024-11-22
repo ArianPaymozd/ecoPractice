@@ -663,7 +663,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
         yBottom = "T"
       }
 
-      if (xLeftDiff <= 4) {
+      if (xLeftDiff <= 4 && moving) {
         snappingXLeft.value = true
         if (xLeft === "L") {
           const newX = closestXLeft.xMin - selected.x
@@ -680,7 +680,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
           snapLeftHeight.value = closestXLeft.yMin > y ? Math.abs(closestXLeft.yMax - y) : Math.abs(closestXLeft.yMin - maxY)
         }
       }
-      if (xRightDiff <= 4) {
+      if (xRightDiff <= 4 && moving) {
         snappingXRight.value = true
         if (xRight === "R") {
           const newX = closestXRight.xMax - selected.width - selected.x
@@ -697,7 +697,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
           snapRightHeight.value = closestXRight.yMin > y ? Math.abs(closestXRight.yMax - y) : Math.abs(closestXRight.yMin - maxY)
         }
       }
-      if (yTopDiff <= 4) {
+      if (yTopDiff <= 4 && moving) {
         snappingYTop.value = true
         if (yTop === "T") {
           const newY = closestYTop.yMin - selected.y
@@ -714,7 +714,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
           snapTopWidth.value = closestYTop.xMin > x ? Math.abs(closestYTop.xMax - x) : Math.abs(closestYTop.xMin - maxX)
         }
       }
-      if (yBottomDiff <= 4) {
+      if (yBottomDiff <= 4 && moving) {
         snappingYBottom.value = true
         if (yBottom === "B") {
           const newY = closestYBottom.yMax - selected.height - selected.y
@@ -806,7 +806,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     'worklet'
     translationX = (translationX / scale.value)
     translationY = (translationY / scale.value)
-    if (!moving) return
+    if (!moving || adjustingDimensions) return
     const newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, selected.height)
     if (newInvalid !== invalid.value) invalid.value = newInvalid
     if (!hitMarginV.value && !snappingXLeft.value && !snappingXRight.value) {
@@ -839,7 +839,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const endMove = () => {
     'worklet'
-    if (!moving) return
+    if (!moving || adjustingDimensions) return
     if (invalid.value) {
       dragX.value = 0
       dragY.value = 0

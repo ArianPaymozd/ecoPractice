@@ -100,7 +100,11 @@ const FormList = ({useProjectHelpers}) => {
   } = useProjectHelpers;
 
 
-  return filteredDocs.filter((project) => showAsset(project)).map((doc, idx) => {
+  return filteredDocs.filter((form) => showAsset(form)
+  && (
+    ((form.shared === 0 || !form.shared) && form.userEmail === userEmail)
+    || form.shared > 0
+  )).map((doc, idx) => {
     return (
       <TouchableOpacity
         key={idx}

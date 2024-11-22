@@ -100,7 +100,10 @@ const SurveyList = ({useProjectHelpers}) => {
   } = useProjectHelpers;
 
 
-  return filteredSurveys.filter((project) => project.archived !== true).map((survey, idx) => {
+  return filteredSurveys.filter((project) => 
+    project.archived !== true
+    && project.userEmail === userEmail
+  ).map((survey, idx) => {
     // return projectSurveys.filter((project) => showAsset(project)).map((survey, idx) => {
     const doc = projectDocs.find(i => i.formID === survey.formID)
     
