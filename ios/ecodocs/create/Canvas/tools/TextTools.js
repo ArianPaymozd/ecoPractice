@@ -124,7 +124,7 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement(selected.elementID, "highlighted", selected.highlighted ? [...selected.highlighted, selectedText] : [selectedText])}
+          onPress={() => handleEditElement("highlighted", selected.highlighted ? [...selected.highlighted, selectedText] : [selectedText], selected.elementID)}
         >
           <EcoHighlight height={getResponsiveHeight(14)} width={getResponsiveWidth(14)} />
         </TouchableOpacity>

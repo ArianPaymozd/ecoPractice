@@ -232,25 +232,27 @@ const DocPage = ({useProjectHelpers}) => {
             Surveys
           </Text>
         </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            borderBottomWidth: docState === "responses" ? 1.75 : 0,
-            borderColor: '#F1F1F1',
-            paddingHorizontal: getResponsiveWidth(8),
-            paddingBottom: getResponsiveHeight(4),
-          }}
-          onPress={() => setDocState("responses")}
-        >
-          <Text
+        {permissions[`${projectID}_export`] && 
+          <TouchableOpacity
             style={{
-              fontFamily: docState === "responses" ? 'Poppins-Bold' : 'Poppins-Regular',
-              color: docState === "responses" ? '#F1F1F1' : '#CCCCCC',
-              fontSize: getResponsiveHeight(14),
+              borderBottomWidth: docState === "responses" ? 1.75 : 0,
+              borderColor: '#F1F1F1',
+              paddingHorizontal: getResponsiveWidth(8),
+              paddingBottom: getResponsiveHeight(4),
             }}
+            onPress={() => setDocState("responses")}
           >
-            Responses
-          </Text>
-        </TouchableOpacity>
+            <Text
+              style={{
+                fontFamily: docState === "responses" ? 'Poppins-Bold' : 'Poppins-Regular',
+                color: docState === "responses" ? '#F1F1F1' : '#CCCCCC',
+                fontSize: getResponsiveHeight(14),
+              }}
+            >
+              Responses
+            </Text>
+          </TouchableOpacity>
+        }
       </View>
       <View style={{ marginTop: getResponsiveHeight(28), paddingHorizontal: getResponsiveWidth(16) }}>
         <ScrollView style={{ height: getResponsiveHeight(420) }}>

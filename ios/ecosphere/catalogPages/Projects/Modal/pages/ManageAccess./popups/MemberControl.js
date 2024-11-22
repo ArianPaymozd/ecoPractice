@@ -355,6 +355,99 @@ const MemberControl = ({ useManageAccessHelpers }) => {
             </TouchableOpacity>
           }
         </View>
+
+        
+        <View
+          style={{
+            flexDirection: 'row',
+            marginTop: getResponsiveHeight(28),
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
+          <View>
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+            }}>
+              <Text
+                style={{
+                  color: selectedMember.role === 2 ? '#rgba(204,204,204,0.8)' : '#f1f1f1',
+                  fontFamily: selectedMember[`${modalProjectID}_export`] ? 'Poppins-SemiBold' : 'Poppins-Regular',
+                  fontSize: getResponsiveHeight(14),
+                  marginRight: getResponsiveWidth(12),
+                }}
+              >
+                Can Export Assets
+              </Text>
+              {selectedMember.role === 2 ? <EcoLocked /> : <View/>}
+            </View>
+            <Text
+              style={{
+                color: selectedMember.role === 2 ? '#rgba(204,204,204,0.8)' : '#f1f1f1',
+                fontFamily: 'Poppins-Italic',
+                fontSize: getResponsiveHeight(12),
+                marginTop: getResponsiveHeight(8),
+                width: getResponsiveWidth(310),
+              }}
+            >
+              Available to Owners/Admins only
+            </Text>
+          </View>
+          {selectedMember.role === 2 ?
+            <View
+              style={{
+                height: getResponsiveHeight(16),
+                width: getResponsiveWidth(28),
+                backgroundColor: '#1E1E1E',
+                borderWidth: 1.5,
+                borderColor: '#afafaf',
+                borderRadius: 25,
+                justifyContent: 'center',
+                alignItems: 'flex-start',
+                paddingHorizontal: getResponsiveWidth(2),
+              }}
+            >
+              <View
+                style={{
+                  height: getResponsiveHeight(8),
+                  width: getResponsiveWidth(8),
+                  backgroundColor: '#1E1E1E',
+                  borderWidth: 1.5,
+                  borderColor: '#afafaf',
+                  borderRadius: 25,
+                }}
+              />
+            </View> :
+            <TouchableOpacity
+              onPress={() => handleUpdatePermissions(selectedMember.email, 'export', !selectedMember[`${modalProjectID}_export`])}
+              style={{
+                height: getResponsiveHeight(16),
+                width: getResponsiveWidth(28),
+                backgroundColor: selectedMember[`${modalProjectID}_export`] ? '#7da632' : '#1E1E1E',
+                borderWidth: selectedMember[`${modalProjectID}_export`] ? 0 : 2,
+                borderColor: '#F1F1F1',
+                borderRadius: 25,
+                justifyContent: 'center',
+                alignItems: selectedMember[`${modalProjectID}_export`] ? 'flex-end' : 'flex-start',
+                paddingHorizontal: getResponsiveWidth(2),
+              }}
+            >
+              <View
+                style={{
+                  height: getResponsiveHeight(8),
+                  width: getResponsiveWidth(8),
+                  backgroundColor: selectedMember[`${modalProjectID}_export`] ? '#f1f1f1' : '#1E1E1E',
+                  borderWidth: 2,
+                  borderColor: '#F1F1F1',
+                  borderRadius: 25,
+                }}
+              />
+            </TouchableOpacity>
+          }
+        </View>
+
+
         <View
           style={{
             flexDirection: 'row',

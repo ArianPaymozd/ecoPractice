@@ -23,6 +23,7 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
   return (
     <>
       <AnimatedTouchable
+        hitSlop={getResponsiveHeight(10)}
         style={[{
           position: "absolute",
           left: getResponsiveWidth(0),
@@ -34,6 +35,7 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
         onPressIn={() => setAdjustingDimensions("T")}
       />
       <AnimatedTouchable
+        hitSlop={getResponsiveHeight(10)}
         style={[{
           position: "absolute",
           left: getResponsiveWidth(0),
@@ -45,6 +47,7 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
         onPressIn={() => setAdjustingDimensions("B")}
       />
       <AnimatedTouchable
+        hitSlop={getResponsiveHeight(10)}
         style={[{
           position: "absolute",
           left: getResponsiveWidth(0),
@@ -56,6 +59,7 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
         onPressIn={() => setAdjustingDimensions("L")}
       />
       <AnimatedTouchable
+        hitSlop={getResponsiveHeight(10)}
         style={[{
           position: "absolute",
           right: getResponsiveWidth(0),
@@ -70,6 +74,7 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
 
 
       <AnimatedTouchable
+        hitSlop={getResponsiveHeight(10)}
         style={[{
           position: "absolute",
           left: getResponsiveWidth(-9),
@@ -85,6 +90,7 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
         onPressIn={() => setAdjustingDimensions("TL")}
       />
       <AnimatedTouchable
+        hitSlop={getResponsiveHeight(10)}
         style={[{
           position: "absolute",
           right: getResponsiveWidth(-9),
@@ -100,6 +106,7 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
         onPressIn={() => setAdjustingDimensions("TR")}
       />
       <AnimatedTouchable
+        hitSlop={getResponsiveHeight(10)}
         style={[{
           position: "absolute",
           left: getResponsiveWidth(-9),
@@ -115,6 +122,7 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
         onPressIn={() => setAdjustingDimensions("BL")}
       />
       <AnimatedTouchable
+        hitSlop={getResponsiveHeight(10)}
         style={[{
           position: "absolute",
           right: getResponsiveWidth(-9),

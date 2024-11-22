@@ -619,6 +619,22 @@ const useCanvasHelpers = (useCreateHelpers) => {
     let yBottom = null
     let yTopDiff = Infinity
     let yBottomDiff = Infinity
+
+
+    if (x <= docInfo.marginLeft) {
+      hitMarginV.value = "L"
+    }
+    if (maxX >= docInfo.width - docInfo.marginRight) {
+      hitMarginV.value = "R"
+    }
+    if (y <= docInfo.marginTop) {
+      hitMarginH.value = "T"
+    }
+    if (maxY >= docInfo.height - docInfo.marginBottom) {
+      hitMarginH.value = "B"
+    }
+
+    // if (x < docInfo.marginLeft || maxX > docInfo.width - docInfo.marginRight || y < docInfo.marginTop || maxY > docInfo.height - docInfo.marginBottom) return false
     for (const range of used) {
       if (range.id === selected.elementID) continue
 
@@ -756,39 +772,23 @@ const useCanvasHelpers = (useCreateHelpers) => {
         snapBottomWidth.value = null
       }
 
+      if (maxX > range.xMin && maxX < range.xMax && (y > range.yMin && y < range.yMax)) return true
 
-    if (x <= docInfo.marginLeft) {
-      hitMarginV.value = "L"
-    }
-    if (maxX >= docInfo.width - docInfo.marginRight) {
-      hitMarginV.value = "R"
-    }
-    if (y <= docInfo.marginTop) {
-      hitMarginH.value = "T"
-    }
-    if (maxY >= docInfo.height - docInfo.marginBottom) {
-      hitMarginH.value = "B"
-    }
-    
-    if (x < docInfo.marginLeft || maxX > docInfo.width - docInfo.marginRight || y < docInfo.marginTop || maxY > docInfo.height - docInfo.marginBottom) return false
+      if (x > range.xMin && x < range.xMax && (y > range.yMin && y < range.yMax)) return true
 
-      if (maxX >= range.xMin && maxX <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
+      if (maxX > range.xMin && maxX < range.xMax && (maxY > range.yMin && maxY < range.yMax)) return true
 
-      if (x >= range.xMin && x <= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
+      if (x > range.xMin && x < range.xMax && (maxY > range.yMin && maxY < range.yMax)) return true
 
-      if (maxX >= range.xMin && maxX <= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
+      if (maxX > range.xMin && maxX < range.xMax && (y < range.yMin && maxY > range.yMax)) return true
 
-      if (x >= range.xMin && x <= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
+      if (x > range.xMin && x < range.xMax && (y < range.yMin && maxY > range.yMax)) return true
 
-      if (maxX >= range.xMin && maxX <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
+      if (x < range.xMin && maxX > range.xMax && (maxY > range.yMin && maxY < range.yMax)) return true
 
-      if (x >= range.xMin && x <= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
+      if (x < range.xMin && maxX > range.xMax && (y > range.yMin && y < range.yMax)) return true
 
-      if (x <= range.xMin && maxX >= range.xMax && (maxY >= range.yMin && maxY <= range.yMax)) return true
-
-      if (x <= range.xMin && maxX >= range.xMax && (y >= range.yMin && y <= range.yMax)) return true
-
-      if (x <= range.xMin && maxX >= range.xMax && (y <= range.yMin && maxY >= range.yMax)) return true
+      if (x < range.xMin && maxX > range.xMax && (y < range.yMin && maxY > range.yMax)) return true
     }
 
     return false
@@ -1512,7 +1512,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setCanvasWidth(docInfo.width)
     }
   }, [JSON.stringify(docInfo)])
-  
 
 
 
@@ -1570,6 +1569,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleEditElementText = (key, value, elementID) => {
+    console.log("TEXT VALUE", value)
     const prevValue = elements.find(doc => doc.elementID === elementID)
     addAction(`typing`, prevValue)
     const newElements = [...elements].map(element => {
