@@ -135,10 +135,10 @@ export function ContextProvider({ children }) {
       }
     });
 
-    const keyboardShowListener = Keyboard.addListener('keyboardDidShow', () => {
+    const keyboardShowListener = Keyboard.addListener('keyboardWillShow', () => {
       setKeyboardVisible(true);
     });
-    const keyboardHideListener = Keyboard.addListener('keyboardDidHide', () => {
+    const keyboardHideListener = Keyboard.addListener('keyboardWillHide', () => {
       setKeyboardVisible(false);
     });
     return () => {
@@ -388,7 +388,7 @@ export function ContextProvider({ children }) {
   }
 
 
-const useKeyboard = () => {
+const useKeyboard = (respond = true) => {
   const [keyboardHeight, setKeyboardHeight] = useState(0);
 
   useEffect(() => {
@@ -400,8 +400,8 @@ const useKeyboard = () => {
       setKeyboardHeight(0);
     }
 
-    const showSubscription = Keyboard.addListener('keyboardDidShow', onKeyboardDidShow);
-    const hideSubscription = Keyboard.addListener('keyboardDidHide', onKeyboardDidHide);
+    const showSubscription = Keyboard.addListener('keyboardWillShow', onKeyboardDidShow);
+    const hideSubscription = Keyboard.addListener('keyboardWillHide', onKeyboardDidHide);
     return () => {
       showSubscription.remove();
       hideSubscription.remove();

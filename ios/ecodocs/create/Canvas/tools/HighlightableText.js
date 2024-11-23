@@ -43,7 +43,6 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
         value={text}
         onChangeText={handler}
         multiline={true}
-        maxLength={height > 100 ? 1000 : text.length}
         onSubmitEditing={() => setFocused(false)}
         onSelectionChange={(event) => {
           const {start, end} = event.nativeEvent.selection;

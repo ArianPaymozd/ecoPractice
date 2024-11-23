@@ -13,6 +13,8 @@ import EcoRightAlign from "../../../assets/icons/EcoRightAlign.svg"
 import EcoBlockAlign from "../../../assets/icons/EcoBlockAlign.svg"
 import EcoBack from "../../../../assets/EcoBackArrow.svg"
 import EcoEdit from "../../../assets/icons/EcoEdit.svg"
+import Animated, { runOnJS, useAnimatedProps, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated"
+import { useEffect } from "react"
 
 
 
@@ -37,36 +39,46 @@ const TextTools = ({useCanvasHelpers}) => {
     handleEditElement,
   } = useCanvasHelpers 
   const keyboardHeight = useKeyboard()
+  const height = useSharedValue(0)
+  const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity)
+
+  const heightStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: withTiming(-height.value) }]
+  }))
+
+  useEffect(() => {
+    height.value = keyboardHeight
+  }, [keyboardHeight])
 
   return (
     <>
-      <TouchableOpacity
-        style={{
+      <AnimatedTouchable
+        style={[{
           position: "absolute",
           right: getResponsiveWidth(16),
-          bottom: getResponsiveHeight(91) + keyboardHeight,
+          bottom: getResponsiveHeight(91),
           height: getResponsiveHeight(40),
           width: getResponsiveWidth(40),
           backgroundColor: "#2A2A2A",
           borderRadius: 50,
           justifyContent: "center",
           alignItems: "center",
-        }}
+        }, heightStyle]}
         onPress={() => setFocused(prev => !prev)}
       >
         <EcoEdit height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
-      </TouchableOpacity>
-      <ScrollView
-        style={{
+      </AnimatedTouchable>
+      <Animated.ScrollView
+        style={[{
           position: "absolute",
-          bottom: keyboardHeight,
+          bottom: 0,
           left: 0,
           width: getResponsiveWidth(390),
           height: getResponsiveHeight(75),
           backgroundColor: "#2A2A2A",
           zIndex: 20,
           paddingTop: getResponsiveHeight(20),
-        }}
+        }, heightStyle]}
         keyboardShouldPersistTaps={'always'}
         horizontal={true}
       >
@@ -85,7 +97,7 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement(selected.elementID, "bold", selected.bold ? false : true)}
+          onPress={() => handleEditElement("bold", selected.bold ? false : true, selected.elementID)}
         >
           <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
         </TouchableOpacity>
@@ -93,7 +105,7 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement(selected.elementID, "italic", selected.italic ? false : true)}
+          onPress={() => handleEditElement("italic", selected.italic ? false : true, selected.elementID)}
         >
           <EcoItalics height={getResponsiveHeight(14)} width={getResponsiveWidth(12)} />
         </TouchableOpacity>
@@ -101,7 +113,7 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement(selected.elementID, "underline", selected.underline ? false : true)}
+          onPress={() => handleEditElement("underline", selected.underline ? false : true, selected.elementID)}
         >
           <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(12)} />
         </TouchableOpacity>
@@ -140,7 +152,7 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement(selected.elementID, "textAlignment", "left")}
+          onPress={() => handleEditElement("textAlignment", "left", selected.elementID)}
         >
           <EcoLeftAlign height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
         </TouchableOpacity>
@@ -148,7 +160,7 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement(selected.elementID, "textAlignment", "center")}
+          onPress={() => handleEditElement("textAlignment", "center", selected.elementID)}
         >
           <EcoCenterAlign height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
         </TouchableOpacity>
@@ -156,7 +168,7 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement(selected.elementID, "textAlignment", "right")}
+          onPress={() => handleEditElement("textAlignment", "right", selected.elementID)}
         >
           <EcoRightAlign height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
         </TouchableOpacity>
@@ -164,12 +176,12 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement(selected.elementID, "textAlignment", "justify")}
+          onPress={() => handleEditElement("textAlignment", "justify", selected.elementID)}
         >
           <EcoBlockAlign height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
         </TouchableOpacity>
         </Pressable>
-      </ScrollView>
+      </Animated.ScrollView>
       {
         showTextOptions && 
         <View
@@ -206,7 +218,7 @@ const TextTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
-              onPress={() => handleEditElement(selected.elementID, "bold", selected.bold ? false : true)}
+              onPress={() => handleEditElement("bold", selected.bold ? false : true, selected.elementID)}
             >
               <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -214,7 +226,7 @@ const TextTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
-              onPress={() => handleEditElement(selected.elementID, "italic", selected.italic ? false : true)}
+              onPress={() => handleEditElement("italic", selected.italic ? false : true, selected.elementID)}
             >
               <EcoItalics height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -222,7 +234,7 @@ const TextTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
-              onPress={() => handleEditElement(selected.elementID, "underline", selected.underline ? false : true)}
+              onPress={() => handleEditElement("underline", selected.underline ? false : true, selected.elementID)}
             >
               <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -301,7 +313,7 @@ const TextTools = ({useCanvasHelpers}) => {
                   marginLeft: getResponsiveWidth(8),
                   transform: [{ rotate: "270deg" }]
                 }}
-                onPress={() => handleEditElement(selected.elementID, "fontSize", selected.fontSize - 1)}
+                onPress={() => handleEditElement("fontSize", selected.fontSize - 1, selected.elementID)}
               >
                 <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
               </TouchableOpacity>
@@ -320,7 +332,7 @@ const TextTools = ({useCanvasHelpers}) => {
                   marginLeft: getResponsiveWidth(24),
                   transform: [{ rotate: "90deg" }]
                 }}
-                onPress={() => handleEditElement(selected.elementID, "fontSize", selected.fontSize + 1)}
+                onPress={() => handleEditElement("fontSize", selected.fontSize + 1, selected.elementID)}
               >
                 <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
               </TouchableOpacity>
