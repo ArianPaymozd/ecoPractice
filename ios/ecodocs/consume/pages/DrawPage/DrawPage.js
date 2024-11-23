@@ -90,6 +90,7 @@ const DrawPage = ({useConsumeHelpers}) => {
     handleRedo,
     handleAddClipart,
     handleSelectClipart,
+    handleUnselect,
   } = helpers
 
   const drawElement = surveyElements.find(i => i.elementID === drawID)
@@ -162,7 +163,8 @@ const DrawPage = ({useConsumeHelpers}) => {
           <GestureDetector 
             gesture={draw}
           >
-            <View
+            <Pressable
+              onPress={() => handleUnselect()}
               style={{
                 width: getResponsiveWidth(358),
                 height: getResponsiveHeight(drawElement.elementType !== "signature" ? 463 : 100),
@@ -589,6 +591,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                   if (selectedClipArt?.id === item.id) return
                   return(
                   <TouchableOpacity
+                    hitSlop={getResponsiveHeight(10)}
                     key={`line-${index}`}
                     onPress={() => handleSelectClipart(item)}
                     style={{
@@ -610,7 +613,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                   </TouchableOpacity>
                 )})
               }
-            </View>
+            </Pressable>
           </GestureDetector>
         {drawElement.elementType === "signature" ?
           <View/>  

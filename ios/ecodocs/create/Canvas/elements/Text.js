@@ -21,7 +21,7 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
     dragStyles,
 
 
-    handleEditElement,
+    handleEditElementText,
     handleSelectElement,
   } = useCanvasHelpers
   
@@ -39,6 +39,7 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
         height={element.height}
         focused={focused}
         setFocused={setFocused}
+        selected={selected && selected.elementID === element.elementID}
         input={selected && selected.elementID === element.elementID}
         style={{
           fontFamily: element.font,
@@ -51,10 +52,9 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
           textDecorationLine: element.underline ? "underline" : "none",
         }}
         setSelectedText={setSelectedText}
-        handler={(value) => handleEditElement("text", value, element.elementID)}
+        handler={(value) => handleEditElementText("text", value, element.elementID)}
         text={element.text}
-        highlight={true}
-        terms={element.highlighted}
+        highlighted={element.highlighted}
       />
     </AnimatedItem>
   )

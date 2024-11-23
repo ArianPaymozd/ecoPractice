@@ -257,7 +257,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
 
 
   const startMove = (event) => {
-    if (drawState === "draw" || adjustingDimensions !== null) return
+    if (drawState === "draw" || adjustingDimensions !== null || !drawState) return
     const {x, y, translationX, translationY} = event
     const range = used.find(i => i.id === selectedClipArt.id)
     if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
@@ -266,7 +266,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
   }
 
   const updateMove = (event) => {
-    if (drawState === "draw" || adjustingDimensions !== null) return
+    if (drawState === "draw" || adjustingDimensions !== null || !drawState) return
     const {translationX, translationY} = event
     if (moving.value) {
       top.value = translationY
@@ -276,7 +276,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
   }
   const endMove = (event) => {
     const {translationX, translationY} = event
-    if (drawState === "draw" || adjustingDimensions !== null || !moving.value) return
+    if (drawState === "draw" || adjustingDimensions !== null || !moving.value || !drawState) return
     moving.value = false
     const newLeft = selectedClipArt.left + translationX
     const newTop = selectedClipArt.top + translationY
@@ -434,6 +434,17 @@ const useDrawHelpers = (useConsumeHelpers) => {
     setSelectedClipArt(clipart)
   }
 
+  const handleUnselect = () => {  
+    setDrawState(null)
+    setSelectedClipArt(null)
+    rotateStart.value = {x: 0, y: 0}
+    rotation.value = 0
+    top.value = 0
+    left.value = 0
+    height.value = 0
+    width.value = 0
+  }
+
   const handleUndo = () => {
     if (paths.length > 0 && actionState > 0) {
       setActionState(prev => {return (prev - 1)})
@@ -497,6 +508,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
         handleRedo,
         handleAddClipart,
         handleSelectClipart,
+        handleUnselect,
       }
   }
   

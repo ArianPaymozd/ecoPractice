@@ -46,7 +46,7 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
   return (
     <>
       {
-        selected && selected.elementID === element.elementID && (!selected.cellID || selected.cellID === undefined) ?  <GestureDetector gesture={tap}>
+        selected && selected.elementID === element.elementID && (!selected.cellID || selected.cellID === undefined) ?  
           <Animated.View
             key={index}
             style={[{
@@ -58,25 +58,33 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
             }, dragStyles]}
           >
             <DimentionAdjusters useCanvasHelpers={useCanvasHelpers} />
-            <TouchableOpacity
-              onPress={() => {shownPages['show_canvas_delete'] ? handleDeleteElement() : setShowDeleteComponent(true)}}
-              style={{
-                height: getResponsiveHeight(41),
-                width: getResponsiveHeight(41),
-                position: "absolute",
-                top: getResponsiveHeight(-49),
-                left: (element.width / 2) - getResponsiveHeight(20.5),
-                backgroundColor: "#1E1E1E",
-                borderRadius: 50,
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <EcoTrashCan height={getResponsiveHeight(18)} width={getResponsiveWidth(16)} />
-            </TouchableOpacity>
-            {children}
-          </Animated.View>
-          </GestureDetector> : 
+            <GestureDetector gesture={tap}>
+              <View
+                style={{
+                  height: "100%",
+                  width: "100%",
+                }}
+              >
+                <TouchableOpacity
+                  onPress={() => {shownPages['show_canvas_delete'] ? handleDeleteElement() : setShowDeleteComponent(true)}}
+                  style={{
+                    height: getResponsiveHeight(41),
+                    width: getResponsiveHeight(41),
+                    position: "absolute",
+                    top: getResponsiveHeight(-49),
+                    left: (element.width / 2) - getResponsiveHeight(20.5),
+                    backgroundColor: "#1E1E1E",
+                    borderRadius: 50,
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <EcoTrashCan height={getResponsiveHeight(18)} width={getResponsiveWidth(16)} />
+                </TouchableOpacity>
+                {children}
+              </View>
+            </GestureDetector>
+          </Animated.View>: 
           <TouchableOpacity
             onPress={() => {handleSelectElement(element)}}
             key={index}
@@ -87,7 +95,6 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
               position: "absolute",
               top: element.y,
               left: element.x,
-              borderWidth: 1
             }}
           >
             {children}
