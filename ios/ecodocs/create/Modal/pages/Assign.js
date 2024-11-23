@@ -9,7 +9,7 @@ import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from "react-nati
 import CalendarPicker from "react-native-calendar-picker";
 import SlideUp from "../../../../universalComponents/SlideUp";
 
-const Assign = ({useModalHelpers}) => {
+const Assign = ({useModalHelpers, useCreateHelpers}) => {
   const {
     deviceWidth,
     deviceHeight,
@@ -23,6 +23,10 @@ const Assign = ({useModalHelpers}) => {
   const {
     docInfo,
    } = useGlobalState()
+
+  const {
+    setShowModal,
+  } = useCreateHelpers
   
   const {
     modalDoc,
@@ -60,7 +64,7 @@ const Assign = ({useModalHelpers}) => {
         marginTop: getResponsiveHeight(76),
         paddingHorizontal: getResponsiveWidth(16),
       }}>
-        <TouchableOpacity onPress={() => setShowAssignDocument(false)}>
+        <TouchableOpacity onPress={() => {setShowAssignDocument(false); setShowModal(false)}}>
           <EcoBackArrow />
         </TouchableOpacity>
 

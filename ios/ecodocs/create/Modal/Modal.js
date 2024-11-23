@@ -332,7 +332,7 @@ const Modal = ({useCreateHelpers}) => {
         showUpload && <Upload useModalHelpers={helpers} />
       }
       {
-        showAssignDocument && <Assign useModalHelpers={helpers}/>
+        showAssignDocument && <Assign useModalHelpers={helpers} useCreateHelpers={useCreateHelpers}/>
       }
       {
         showShareTemplate && <Share useModalHelpers={helpers}/>

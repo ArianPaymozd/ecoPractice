@@ -367,7 +367,7 @@ const RadioTools = ({useCanvasHelpers}) => {
             >
               Font
             </Text>
-            <View
+            <TouchableOpacity
               style={{
                 flexDirection: "row",
                 alignItems: "center",
@@ -390,7 +390,7 @@ const RadioTools = ({useCanvasHelpers}) => {
               >
                 <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
               </View>
-            </View>
+            </TouchableOpacity>
           </View>
           <View
             style={{
