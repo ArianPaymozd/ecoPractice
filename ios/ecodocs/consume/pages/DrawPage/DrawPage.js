@@ -30,6 +30,7 @@ import SlideUp from "../../../../universalComponents/SlideUp"
 import ColorPickerSlideup from "./popups/ColorPickerSlideup"
 import ArtPicker from "./popups/ArtPicker"
 import ShapePicker from "./popups/ShapePicker"
+import TextClipart from "./clipart/TextClipart"
 
 const DrawPage = ({useConsumeHelpers}) => {
   const {
@@ -200,6 +201,21 @@ const DrawPage = ({useConsumeHelpers}) => {
                 }
 
               </Svg>
+              {drawState === "text" && 
+                <AnimatedTouchableOpacity
+                  onPressIn={() => moving.value = true}
+                  style={[{
+                    position: "absolute",
+                    top: selectedClipArt.top,
+                    left: selectedClipArt.left,
+                    aspectRatio: 40/50,
+                    zIndex: 100,
+                  }, clipArtStyle]}
+                >
+                  <DimentionAdjusters useDrawHelpers={helpers} />
+                  <TextClipart data={selectedClipArt} selected={true}  />
+                </AnimatedTouchableOpacity>
+              }
               {drawState === "arrow" && 
                 <AnimatedTouchableOpacity
                   onPressIn={() => moving.value = true}
@@ -352,6 +368,28 @@ const DrawPage = ({useConsumeHelpers}) => {
                 </AnimatedTouchableOpacity>
               }
 
+              {paths.length > 0 &&
+                paths.slice(0, actionState).filter(i => i.type === "text").map((item, index) => {
+                  if (selectedClipArt?.id === item.id) return
+                  return(
+                  <TouchableOpacity
+                    key={`text-${index}`}
+                    onPress={() => handleSelectClipart(item)}
+                    style={{
+                      position: "absolute",
+                      top: item.top,
+                      left: item.left,
+                      zIndex: item.index,
+                      aspectRatio: 40/50,
+                      width: item.width,
+                      transform: [{rotate: `${item.rotation}deg`}],
+                    }}
+                  >
+                    
+                    <TextClipart data={item} />
+                  </TouchableOpacity>
+                )})
+              }
               {paths.length > 0 &&
                 paths.slice(0, actionState).filter(i => i.type === "arrow").map((item, index) => {
                   if (selectedClipArt?.id === item.id) return
@@ -739,6 +777,7 @@ const DrawPage = ({useConsumeHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(28),
               }}
+              onPress={() => handleAddClipart("text")}
             >
               <EcoTextIcon
                 width={getResponsiveHeight(19)}

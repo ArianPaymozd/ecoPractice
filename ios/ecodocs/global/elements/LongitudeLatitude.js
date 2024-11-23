@@ -14,7 +14,7 @@ const LongitudeLatitude = ({element, handler}) => {
   } = useUniversalState()
 	
 	return (
-		!element.answer ? (
+		!element.answer_lat && !element.answer_lng ? (
 			<Pressable
 				onPress={() => handler(element.elementID)}
 				style={{
@@ -54,7 +54,7 @@ const LongitudeLatitude = ({element, handler}) => {
 						fontFamily: 'Inter',
 						paddingBottom: getResponsiveHeight(12),
 					}}>
-						{element.answer[1]}
+						{element['answer_lat']}
 					</Text>
 				</View>
 
@@ -69,7 +69,7 @@ const LongitudeLatitude = ({element, handler}) => {
 						fontFamily: 'Inter',
 						paddingBottom: getResponsiveHeight(12),
 					}}>
-						{element.answer[0]}
+						{element['answer_lat']}
 					</Text>
 				</View>
 				
