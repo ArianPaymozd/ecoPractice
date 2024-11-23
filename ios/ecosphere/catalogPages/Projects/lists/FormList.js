@@ -102,6 +102,7 @@ const FormList = ({useProjectHelpers}) => {
 
   return filteredDocs.filter((form) => showAsset(form)
   && (
+    console.log(filteredDocs),
     ((form.shared === 0 || !form.shared) && form.userEmail === userEmail)
     || form.shared > 0
   )).map((doc, idx) => {

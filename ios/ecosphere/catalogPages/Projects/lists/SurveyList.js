@@ -194,7 +194,13 @@ const SurveyList = ({useProjectHelpers}) => {
                 fontSize: getResponsiveHeight(11),
                 marginTop: getResponsiveHeight(4),
               }}>
-                Progress:
+                {
+                  survey.answeredQuestions === undefined || survey.totalQuestions === undefined ?
+                  `Not started`
+                  :
+                  `Progress: ${survey.answeredQuestions} of ${survey.totalQuestions}`
+                }
+                {console.log(survey.answeredQuestions, survey.totalQuestions)}
               </Text>
             }
           </View>
@@ -308,12 +314,17 @@ const SurveyList = ({useProjectHelpers}) => {
               }
               {survey.completed !== true && 
                 <Text style={{
-                  fontFamily: 'Poppins-Medium',
+                  fontFamily: survey.answeredQuestions === undefined || survey.totalQuestions === undefined ? 'Poppins-Italic' : 'Poppins-Medium',
                   color: '#CCCCCC',
                   fontSize: getResponsiveHeight(11),
                   marginTop: getResponsiveHeight(4),
                 }}>
-                  Progress:
+                  {
+                    survey.answeredQuestions === undefined || survey.totalQuestions === undefined ?
+                    `Not started`
+                    :
+                    `Progress: ${survey.answeredQuestions} of ${survey.totalQuestions}`
+                  }
                 </Text>
               }
               {survey.completed === true && 

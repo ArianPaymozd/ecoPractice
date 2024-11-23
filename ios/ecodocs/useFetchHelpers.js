@@ -386,7 +386,7 @@ export const createFetchHelpers = (context) => {
     return surveysJson
   }
 
-  const saveSurvey = async(elements) => {
+  const saveSurvey = async(elements, answeredQuestions, totalQuestions) => {
     await fetch(`${Config.ECODOCS_SERVER}/api/surveys/save`, {
       method: 'POST',
       headers: {
@@ -394,7 +394,9 @@ export const createFetchHelpers = (context) => {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       },
       body: JSON.stringify({
-        elements: elements
+        elements: elements,
+        answeredQuestions: answeredQuestions,
+        totalQuestions: totalQuestions
       }),
     });
   }

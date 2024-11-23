@@ -13,6 +13,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
     setShowAddAssetState, 
     setSelectedApp, 
     setPopulateCreatePage,
+    filteredDocs,
   } = useGlobalState();
   
   const { 
@@ -25,6 +26,8 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
     setBuffering,
     permissions,
     setAppState,
+    firstName, 
+    lastName,
   } = useUniversalState();
 
   const styles = StyleSheet.create({
@@ -90,7 +93,12 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                 <Text>
                   Assets:{' '}
                   <Text style={{ fontFamily: 'Poppins-Bold' }}>
-                    {assetObj.filter((project) => project.archived === undefined || !project.archived).length}
+                    {app === 'ecodocs' ?
+                      filteredDocs.filter((form) => (form.archived === undefined || !form.archived) && form.userName === `${firstName} ${lastName}`).length
+                      
+                      :
+                      assetObj.filter((project) => project.archived === undefined || !project.archived).length
+                    }
                   </Text>
                 </Text>
                 {showArrow &&

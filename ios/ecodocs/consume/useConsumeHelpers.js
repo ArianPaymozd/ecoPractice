@@ -372,11 +372,13 @@ const useConsumeHelpers = () => {
       await completeSurvey(surveyInfo.formID, surveyInfo.versionID, userEmail)
       setShowSubmitResponse(false)
     }
-    await saveSurvey(surveyElements)
+    await saveSurvey(surveyElements, answeredQuestions, totalQuestions)
+    setPopupMsgState({ message: `Progress saved!`, success: true });
+    setClearPopupState(true);
     const newSurveys = await getSurveys()
     setSurveys(newSurveys)
     if (completed) {
-      setPopupMsgState({ message: `Survey Completed`, success: true });
+      setPopupMsgState({ message: `Survey completed.`, success: true });
       setClearPopupState(true);
       setAppState(0)
       return
