@@ -736,6 +736,7 @@ const DrawPage = ({useConsumeHelpers}) => {
               />
             </TouchableOpacity>
             <TouchableOpacity
+              
               style={{
                 marginLeft: getResponsiveWidth(28),
               }}

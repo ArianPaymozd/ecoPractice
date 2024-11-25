@@ -34,6 +34,7 @@ const RadioTools = ({useCanvasHelpers}) => {
     selectedText, setSelectedText,
     editingRadio, setEditingRadio,
 		focused, setFocused,
+    showFontOptions, setShowFontOptions,
 
 
 
@@ -44,6 +45,7 @@ const RadioTools = ({useCanvasHelpers}) => {
     handleAddRadioOption,
 
   } = useCanvasHelpers 
+
   const keyboardHeight = useKeyboard()
   const [focusedItem, setFocusedItem] = useState(null)
 
@@ -368,6 +370,7 @@ const RadioTools = ({useCanvasHelpers}) => {
               Font
             </Text>
             <TouchableOpacity
+              onPress={() => {setShowFontOptions(true); setShowTextOptions(false)}}
               style={{
                 flexDirection: "row",
                 alignItems: "center",
@@ -447,6 +450,25 @@ const RadioTools = ({useCanvasHelpers}) => {
               </TouchableOpacity>
             </View>
           </View>
+        </View>
+      }
+      {
+        showFontOptions &&
+        <View
+          style={{
+            position: "absolute",
+            bottom: keyboardHeight,
+            left: 0,
+            width: getResponsiveWidth(390),
+            height: getResponsiveHeight(224),
+            backgroundColor: "#2A2A2A",
+            zIndex: 20,
+            paddingTop: getResponsiveHeight(28),
+            paddingHorizontal: getResponsiveWidth(16),
+          }}
+          zIndex={40}
+        >
+          
         </View>
       }
 				</>

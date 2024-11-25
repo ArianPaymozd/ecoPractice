@@ -80,6 +80,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [filteredComponents, setFilteredComponents] = useState([])
   const [canvasHeight, setCanvasHeight] = useState(docInfo.height)
   const [canvasWidth, setCanvasWidth] = useState(docInfo.width)
+  const [showFontOptions, setShowFontOptions] = useState(false)
 
 
   // REFS
@@ -2167,6 +2168,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     showLeaveDoc, setShowLeaveDoc,
     componentSearch, setComponentSearch,
     filteredComponents, setFilteredComponents,
+    showFontOptions, setShowFontOptions,
 
 
 
