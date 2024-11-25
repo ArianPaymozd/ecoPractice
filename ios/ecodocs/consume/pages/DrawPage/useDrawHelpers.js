@@ -61,6 +61,13 @@ const useDrawHelpers = (useConsumeHelpers) => {
   
   // CONSTANTS
   const art = {
+    text: {
+      width: 100,
+      height: 20,
+      top: 0,
+      left: 0,
+      type: 'text',
+    },
     triangle: {
       width: 46,
       height: 40,
@@ -423,6 +430,10 @@ const useDrawHelpers = (useConsumeHelpers) => {
     setSurveyElements(newElements)
     setDrawID(null)
     setShowDrawPage(false)
+  }
+
+  const handleEditText = (text) => {
+
   }
 
   const handleSelectClipart = (clipart) => {

@@ -96,21 +96,35 @@ const useConsumeHelpers = () => {
     let count = 0
 
     surveyElements.forEach((element) => {
+      let found = false
       if (element.elementType === 'radio') {
         Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_value")).map((key) => {
-          if (element[key] === true) count++
+          if (found) return
+          if (element[key] === true) {
+            found = true
+            count++
+          }
           return
         })
       }
 
       if (element.elementType === 'checkBox') {
+        if (found) return
         const checkboxKeys = Object.keys(element).filter(key => key.startsWith("check_") && key.endsWith("_value"))
         const check = checkboxKeys.some(key => element[key] === true)
 
-        if (check) count++
+        if (check) {
+          found = true
+          count++
+        }
       }
 
-      Object.keys(element).filter(key => key === "answer").map((key) => {
+      Object.keys(element).filter(key => 
+        key.includes("answer")
+        || key === "paths"
+      ).map((key) => {
+        if (found) return
+        found = true
         count++
       }) 
     })
@@ -178,7 +192,8 @@ const useConsumeHelpers = () => {
 
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        element.answer = [location.coords.latitude, location.coords.longitude]
+        element.answer_lat = location.coords.latitude
+        element.answer_lng = location.coords.longitude
       }
       return element
     })
