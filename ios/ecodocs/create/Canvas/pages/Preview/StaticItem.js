@@ -96,15 +96,15 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
     .slice(0, index + 1)
     .reduce((acc, el, idx) => {
       if (idx === index) {
-        if (shownSeperators[el.elementID]) {
-          return acc + getResponsiveHeight(92)
-        }
+        // if (shownSeperators[el.elementID]) {
+        //   return acc + getResponsiveHeight(92)
+        // }
         return acc
       } else {
         return acc
         + elementInfo[el.elementID].height
         + (idx + 1 * getResponsiveHeight(4))
-        + (shownSeperators[el.elementID] ? getResponsiveHeight(92) : 0)
+        + (shownSeperators[el.elementID] ? 0 : 0)
       }
     }, getResponsiveHeight(4))
 
@@ -152,15 +152,14 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
       key={element.elementID}
       style={[
         {
-          position: elementInfo[element.elementID] ? "absolute" : "relative",
+          position: "relative",
           zIndex: 1,
           width: "100%",
           marginTop: getResponsiveHeight(elementInfo[element.elementID] ? 0 : 4),
           transform: [
             {translateY: 0},
             {scaleY: 1}
-          ],
-          top: getTop(),
+          ]
         }, 
       ]}
       onLayout={(event) => {

@@ -68,6 +68,34 @@ const Drawing = ({element, handler}) => {
           </Svg>
 
           {
+            element.paths.filter(i => i.type === "text").map((item, index) => {
+              return(
+              <View
+                key={`text-${index}`}
+                style={{
+                  position: "absolute",
+                  top: item.top,
+                  left: item.left,
+                  zIndex: item.index,
+                  aspectRatio: 40/50,
+                  width: item.width,
+                  transform: [{rotate: `${item.rotation}deg`}],
+                }}
+              >
+                
+                <Text
+                  style={{
+                    width: "100%",
+                    color: "black",
+                  }}
+                >
+                  {item.text}
+                </Text>
+              </View>
+            )})
+          }
+
+          {
             element.paths.filter(i => i.type === "arrow").map((item, index) => {
               return(
               <View

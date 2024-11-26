@@ -36,7 +36,6 @@ const useDrawHelpers = (useConsumeHelpers) => {
   
   
   // STATE VALUES
-  const [used, setUsed] = useState([])
   const [paths, setPaths] = useState([])
   const [drawColor, setDrawColor] = useState("#2A2A2A")
   const [drawWidth, setDrawWidth] = useState(4)
@@ -46,11 +45,12 @@ const useDrawHelpers = (useConsumeHelpers) => {
     path: []
   })
   const [drawState, setDrawState] = useState('draw')
-  const [adjustingDimensions, setAdjustingDimensions] = useState(false)
+  const [adjustingDimensions, setAdjustingDimensions] = useState(null)
   const [showColorPicker, setShowColorPicker] = useState(false)
   const [showWidthPicker, setShowWidthPicker] = useState(false)
   const [showArtPicker, setShowArtPicker] = useState(false)
   const [showShapePicker, setShowShapePicker] = useState(false)
+  const [focused, setFocused] = useState(false)
 
   
   
@@ -218,10 +218,6 @@ const useDrawHelpers = (useConsumeHelpers) => {
     if (actionState < paths.length) {
       setPaths(prev => (prev.slice(0, actionState)))
     }
-    for (const range of used) {
-      if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
-      }
-    }
     const newPoint = `M${x.toFixed(
       0,
     )},${y.toFixed(0)} `;
@@ -265,11 +261,6 @@ const useDrawHelpers = (useConsumeHelpers) => {
 
   const startMove = (event) => {
     if (drawState === "draw" || adjustingDimensions !== null || !drawState) return
-    const {x, y, translationX, translationY} = event
-    const range = used.find(i => i.id === selectedClipArt.id)
-    if (x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) {
-      // moving.value = true
-    }
   }
 
   const updateMove = (event) => {
@@ -288,10 +279,6 @@ const useDrawHelpers = (useConsumeHelpers) => {
     const newLeft = selectedClipArt.left + translationX
     const newTop = selectedClipArt.top + translationY
     const newHeight = width.value * (art[selectedClipArt.type].height / art[selectedClipArt.type].width)
-    const rangeIDX = used.findIndex(i => i.id == selectedClipArt.id)
-    const newRange = {id: used[rangeIDX].id, xMin: newLeft, xMax: newLeft + width.value, yMin: newTop, yMax: newTop + newHeight}
-    const newUsed = [...used]
-    newUsed.splice(rangeIDX, 1, newRange)
     const newClipArt = {...selectedClipArt, left: newLeft, top: newTop}
     const clipArtIDX = paths.findIndex(i => i.id === selectedClipArt.id)
     const newPaths = [...paths]
@@ -300,7 +287,6 @@ const useDrawHelpers = (useConsumeHelpers) => {
     top.value = 0
     left.value = 0
     setSelectedClipArt(prev => ({...prev, left: newLeft, top: newTop}))
-    setUsed(newUsed)
   }
 
   const updateSizeTL = (event) => {
@@ -369,11 +355,6 @@ const useDrawHelpers = (useConsumeHelpers) => {
     const clipArtIDX = paths.findIndex(i => i.id === selectedClipArt.id)
     const newPaths = [...paths]
     newPaths.splice(clipArtIDX, 1, newClipArt)
-    const rangeIDX = used.findIndex(i => i.id == selectedClipArt.id)
-    const newRange = {id: used[rangeIDX].id, xMin: newLeft, xMax: newLeft + width.value, yMin: newTop, yMax: newTop + newHeight}
-    const newUsed = [...used]
-    newUsed.splice(rangeIDX, 1, newRange)
-    setUsed(newUsed)
     setPaths(newPaths)
     setSelectedClipArt(prev => ({...prev, height: newHeight, width: width.value, top: newTop, left: newLeft}))
     top.value = 0
@@ -433,7 +414,12 @@ const useDrawHelpers = (useConsumeHelpers) => {
   }
 
   const handleEditText = (text) => {
-
+    const newClipArt = {...selectedClipArt, text}
+    const clipArtIDX = paths.findIndex(i => i.id === selectedClipArt.id)
+    const newPaths = [...paths]
+    newPaths.splice(clipArtIDX, 1, newClipArt)
+    setPaths(newPaths)
+    setSelectedClipArt(newClipArt)
   }
 
   const handleSelectClipart = (clipart) => {
@@ -475,12 +461,11 @@ const useDrawHelpers = (useConsumeHelpers) => {
     newPath.id = id
     newPath.top = top
     newPath.left = left
-    const range = {id: id, xMin: left, xMax: left + art[type].width, yMin: top, yMax: top + art[type].height}
-    setUsed(prev => ([...prev, range]))
     setPaths(prev => ([...prev, newPath]))
     setActionState(prev => {return (prev + 1)})
     setShowShapePicker(false)
     setShowArtPicker(false)
+    handleSelectClipart(newPath)
   }
   
   
@@ -498,6 +483,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
         showWidthPicker, setShowWidthPicker,
         showArtPicker, setShowArtPicker,
         showShapePicker, setShowShapePicker,
+        focused, setFocused,
 
 
 
@@ -520,6 +506,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
         handleAddClipart,
         handleSelectClipart,
         handleUnselect,
+        handleEditText,
       }
   }
   

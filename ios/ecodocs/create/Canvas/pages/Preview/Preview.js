@@ -211,7 +211,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 						}
 					</Pressable>
 				}
-				<View
+				{!isStatic && <View
 					style={{
 						opacity: 0,
 						position: 'relative',
@@ -242,15 +242,16 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 								{element.elementType === 'signature' && <Signature element={element} />}
 								{element.elementType === 'consumerImage' && <ConsumerImage element={element} />}
 								{element.elementType === 'multiLineText' && <MultiLineTextInput element={element} />}
-								<View 
-									style={{
-										height: getResponsiveHeight(20)
-									}}
-								/>
+
 							</>]
 						})
 					}
-				</View>
+				</View>}
+				<View 
+					style={{
+						height: getResponsiveHeight(20)
+					}}
+				/>
 			</ScrollView>
 
 			{isStatic && (

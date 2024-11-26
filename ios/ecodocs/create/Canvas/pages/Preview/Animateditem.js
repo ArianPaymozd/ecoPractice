@@ -76,7 +76,7 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
     if (!elementInfo[element.elementID]) {
       return 0
     }
-    const ordered = previewElements.sort((a, b) => a.index - b.index)
+    const ordered = [previewElements].sort((a, b) => a.index - b.index)
     const index = ordered.findIndex(el => el.elementID === element.elementID)
     // const beforeSeperators = ordered
     // .slice(0, index)
@@ -171,19 +171,6 @@ const Animateditem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) 
         }, 
         moveStyles,
       ]}
-      onLayout={(event) => {
-        if (selectedElement) return
-        const {height, y} = event.nativeEvent.layout
-        if (elementInfo[element.elementID]) return
-        setElementInfo(prev => ({
-          ...prev,
-          [element.elementID]: {
-            elementID: element.elementID,
-            height,
-            y,
-          }
-        }))
-      }}
     >
       <TouchableOpacity 
         onPressIn={() => handleSelectElement(getPreviewElement(), "switch")}
