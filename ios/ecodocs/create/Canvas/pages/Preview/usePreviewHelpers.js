@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { View } from "react-native"
 import { Gesture } from "react-native-gesture-handler"
-import { useAnimatedProps, useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated"
+import { runOnJS, useAnimatedProps, useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated"
 import TextComponent from "../../../../global/elements/TextComponent"
 import SingleLineInput from "../../../../global/elements/SingleLineInput"
 import { useUniversalState } from "../../../../../Context"
@@ -91,6 +91,10 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const listDisplayRef = useRef(null)
   const initialListRef = useRef(null)
   const curNodeRef = useRef(null)
+  const lastSwitchedRef = useRef(null)
+  const initialNextRef = useRef(null)
+  const initialPrevRef = useRef(null) 
+  const switchState = useRef(0)
   
   
   // CONSTANTS
@@ -133,6 +137,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       this.head = null;
       this.tail = null;
       this.size = 0;
+      this.seperators = []
     }
   
     // Add a node to the end of the list
@@ -213,6 +218,10 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
         current.top = top;
         animatedList.value[current.value.elementID] = top
         top += current.height + getResponsiveHeight(4);
+        if (current.next?.value.elementType === "text") {
+          top += getResponsiveHeight(92)
+          this.seperators.push(current.next)
+        }
         current = current.next;
       }
     }
@@ -273,6 +282,122 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       this.updateTops()
     }
 
+    switchNodes(value1, value2) {
+      if (value1 === value2) return;
+  
+      const node1 = this.find(value1);
+      const node2 = this.find(value2);
+  
+      if (!node1 || !node2) return;
+  
+      const node1Prev = node1.prev;
+      const node1Next = node1.next;
+      const node2Prev = node2.prev;
+      const node2Next = node2.next;
+  
+      if (node1.next === node2) {
+        // node1 and node2 are adjacent, node1 comes before node2
+        node1.next = node2Next;
+        node1.prev = node2;
+        node2.next = node1;
+        node2.prev = node1Prev;
+  
+        if (node1Prev) {
+          node1Prev.next = node2;
+        } else {
+          this.head = node2;
+        }
+  
+        if (node2Next) {
+          node2Next.prev = node1;
+        } else {
+          this.tail = node1;
+        }
+      } else if (node2.next === node1) {
+        // node1 and node2 are adjacent, node2 comes before node1
+        node2.next = node1Next;
+        node2.prev = node1;
+        node1.next = node2;
+        node1.prev = node2Prev;
+  
+        if (node2Prev) {
+          node2Prev.next = node1;
+        } else {
+          this.head = node1;
+        }
+  
+        if (node1Next) {
+          node1Next.prev = node2;
+        } else {
+          this.tail = node2;
+        }
+      } else {
+        // node1 and node2 are not adjacent
+        if (node1Prev) {
+          node1Prev.next = node2;
+        } else {
+          this.head = node2;
+        }
+  
+        if (node1Next) {
+          node1Next.prev = node2;
+        } else {
+          this.tail = node2;
+        }
+  
+        if (node2Prev) {
+          node2Prev.next = node1;
+        } else {
+          this.head = node1;
+        }
+  
+        if (node2Next) {
+          node2Next.prev = node1;
+        } else {
+          this.tail = node1;
+        }
+  
+        node1.next = node2Next;
+        node1.prev = node2Prev;
+        node2.next = node1Next;
+        node2.prev = node1Prev;
+      }
+      this.updateTops()
+    }
+
+
+    switchSections(startValue1, endValue1, startValue2, endValue2) {
+      const startNode1 = this.find(startValue1);
+      const endNode1 = this.find(endValue1);
+      const startNode2 = this.find(startValue2);
+      const endNode2 = this.find(endValue2);
+  
+      if (!startNode1 || !endNode1 || !startNode2 || !endNode2) return;
+  
+      const startNode1Prev = startNode1.prev;
+      const endNode2Next = endNode2.next;
+  
+      // Detach sections
+      if (startNode1Prev) {
+        startNode1Prev.next = startNode2;
+      } else {
+        this.head = startNode2;
+      }
+  
+      if (endNode2Next) {
+        endNode2Next.prev = endNode1;
+      } else {
+        this.tail = endNode1;
+      }
+  
+      // Swap sections
+      startNode2.prev = startNode1Prev;
+      endNode1.next = endNode2Next;
+      startNode1.prev = endNode2;
+      endNode2.next = startNode1;
+      this.updateTops()
+    }
+  
 
     addHeight(id, height) {
       const node = this.find(id);
@@ -287,7 +412,6 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
         result += current.value.elementType + ' -> ';
         current = current.next;
       }
-      console.log(result + 'null');
     }
   }
   
@@ -308,17 +432,22 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const drag = Gesture.Pan()
   .minDistance(1)
   .onStart(() => {
-    setMoving(true)
     dragY.value = 0
   })
   .onUpdate(async (event) => {
     if (animating.value) return
-    const {translationY, velocityY} = event
+    const {translationY} = event
     dragY.value = translationY
     if (!curNodeRef.current) return
     const realY = initialY.value + translationY
-    if (curNodeRef.current.prev && realY <= curNodeRef.current.prev?.top ) moveItem("up", realY)
-    if (curNodeRef.current.next && realY >= curNodeRef.current.next?.top ) moveItem("down", realY)
+    if (dragType === "move") {
+      if (curNodeRef.current.prev && realY <= curNodeRef.current.prev?.top ) moveItem("up", realY)
+      if (curNodeRef.current.next && realY >= curNodeRef.current.next?.top ) moveItem("down", realY)
+    }
+    if (dragType === "switch") {
+      if (curNodeRef.current.prev && realY <= curNodeRef.current.prev?.top ) switchItem("up", realY)
+      if (curNodeRef.current.next && realY >= curNodeRef.current.next?.top ) switchItem("down", realY)
+    }
     // const currentY = elementInfo[selectedElement.elementID].y + translationY
     // const index = sortedIndex(currentY)
     // const newElementsOrder = dragType === "move" ? moveItem(velocityY) : switchItem([...initialOrder], index)
@@ -340,7 +469,9 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   })
   .onEnd(() => {
     curNodeRef.current = null
+    lastSwitchedRef.current = null
     dragY.value = 0
+    switchState.current = 0
     setUpdateTop(prev => prev + 1)
     // if (!selectedElement) return
     // const usedElements = invalid ? initialOrder : previewElements
@@ -484,15 +615,38 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     const newCur = listRef.current.find(curNodeRef.current.value.elementID)
     curNodeRef.current = newCur
     setUpdateTop(prev => prev + 1)
-    console.log("TOPS", newCur)
     animating.value = false
   };
 
-  // const switchItem = (elements, currentIndex) => {
-  //   elements[initialIndex] = elements[currentIndex];
-  //   elements[currentIndex] = selectedElement;
-  //   return elements;
-  // };
+  const switchItem = (dir, y) => {
+    animating.value = true
+    const prevID = curNodeRef.current.prev ? curNodeRef.current.prev.value.elementID : null
+    const nextID = curNodeRef.current.next ? curNodeRef.current.next.value.elementID : null
+    const prevTop = curNodeRef.current.prev ? curNodeRef.current.prev.top : null
+    const nextTop = curNodeRef.current.next ? curNodeRef.current.next.top : null
+    if (
+      lastSwitchedRef.current 
+      && (y <= prevTop || y >= nextTop) 
+      && !(dir === "down" && switchState.current === -1) 
+      && !(dir === "up" && switchState.current === 1)
+    ) {
+      listRef.current.switchNodes(curNodeRef.current.value.elementID, lastSwitchedRef.current)
+    } 
+    if (dir === "up" && y <= prevTop) {
+      lastSwitchedRef.current = prevID
+      listRef.current.switchNodes(curNodeRef.current.value.elementID, prevID)
+      switchState.current -= 1
+    } 
+    if (dir === "down" && y >= nextTop) {
+      lastSwitchedRef.current = nextID
+      listRef.current.switchNodes(curNodeRef.current.value.elementID, nextID)
+      switchState.current += 1
+    }
+    const newCur = listRef.current.find(curNodeRef.current.value.elementID)
+    curNodeRef.current = newCur
+    setUpdateTop(prev => prev + 1)
+    animating.value = false
+  };
 
   // const compare = (newElements, oldElements) => {
   //   for (const i of newElements) {
@@ -583,6 +737,10 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     curNodeRef.current = element
     initialListRef.current = listRef.current
     initialY.value = element.top
+    if (dragType === "switch") {
+      initialNextRef.current = element.next.value.elementID
+      initialPrevRef.current = element.prev.value.elementID
+    }
     // setLastIndex(previewElements.findIndex(i => i.elementID === element.elementID))
     // setSelectedElement(element)
     setDragType(dragType)
@@ -646,61 +804,13 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     setSeperatorUpdate(prev => prev + 1)
   }
 
-  const handleBlockDown = (element) => {
-    const info = blocks[element.elementID]
-    const before = previewElements.slice(info.bS, info.index)
-    let newElements = [...previewElements]
-    for (let i = info.bS; i < info.index; i++) {
-      newElements[i] = "DELETE"
-    }
-    newElements.splice(info.aE , 0, ...before)
-    newElements = newElements.filter(e => e !== "DELETE")
-    
-    
-    const newElementInfo = {}
-    setActionIndex(prev => prev + 1)
-    let newArray = actionIndex >= actionArray.length ? [...actionArray] : actionArray.slice(0, actionIndex)
-    const newAction = {
-      elements: previewElements,
-      elementInfo: elementInfo,
-      seperatorInfo: shownSeperators,
-      blocks: blocks,
-    }
-    newArray.push(newAction)
-    setActionArray(newArray)
-
-    const sortedElements = newElements.map((item, idx) => {
-      return {...item, index: idx}
-    })
-    
-
-    const [newShown, newBlocks] = findSeperators(sortedElements)
-    for (let i in sortedElements) {
-      i = parseInt(i)
-      const element = sortedElements[i]
-      const top = sortedElements
-      .slice(0, i + 1)
-      .reduce((acc, el, idx) => {
-        if (idx === i) {
-          if (newShown[el.elementID]) {
-            return acc + getResponsiveHeight(92)
-          }
-          return acc
-        } else {
-          return acc
-          + elementInfo[el.elementID].height
-          + (i + 1 * getResponsiveHeight(4))
-          + (newShown[el.elementID] ? getResponsiveHeight(92) : 0)
-        }
-      }, getResponsiveHeight(4))
-      newElementInfo[element.elementID] = {
-        ...elementInfo[element.elementID],
-        y: top
-      }
-    }
-    setElementInfo(newElementInfo)
-    setPreviewElements(sortedElements)
-    setSeperatorUpdate(prev => prev + 1)
+  const handleBlockDown = (start, end, start2, end2) => {
+    const s = listRef.current.find(start)
+    const e = listRef.current.find(end)
+    const s2 = listRef.current.find(start2)
+    const e2 = listRef.current.find(end2)
+    listRef.current.switchSections(start, end, start2, end2)
+    setUpdateTop(prev => prev + 1)
   }
 
 

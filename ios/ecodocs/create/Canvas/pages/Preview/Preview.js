@@ -199,11 +199,11 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 									return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
 								})
 							}
-							{/* {
-								displaySeperators && displaySeperators.flatMap((element, idx) => {
-									return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+							{
+								listRef.current && listRef.current.seperators.flatMap((element, idx) => {
+									return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} />]
 								})
-							} */}
+							}
 						</Pressable>
 					</GestureDetector>
 				}

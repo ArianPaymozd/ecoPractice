@@ -5,7 +5,7 @@ import SingleLineInput from "../../../../global/elements/SingleLineInput"
 import { useUniversalState } from "../../../../../Context"
 import EcoDragBurger from "../../../../assets/icons/EcoDragBurger.svg"
 import EcoSeparatorArrow from "../../../../assets/icons/EcoSeparatorArrow.svg"
-import { memo, useEffect } from "react"
+import { memo, useEffect, useState } from "react"
 import { useGlobalState } from "../../../../Context"
 
 const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
@@ -31,6 +31,7 @@ const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => 
 
 
     dragY,
+    listRef,
 
 
 		currentIndex,
@@ -49,95 +50,55 @@ const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => 
 		styles,
 	} = useCanvasHelpers
 
-  const isSelected = () => {
-    if (selectedElement && selectedElement.elementID === element.elementID) {
-      return true
-    } else {
-      return false
-    }
-  }
-
-  const getTop = () => {
-    if (!elementInfo[element.elementID]) {
-      return 0
-    }
-    const ordered = [...previewElements].sort((a, b) => a.index - b.index)
-    const index = parseInt(getPreviewElement().index)
-    // const beforeSeperators = ordered
-    // .slice(0, index)
-    // .reduce((acc, el, idx) => 
-    //   acc 
-    //   + elementInfo[`SEPERATOR_${el.elementID}`] ? elementInfo[`SEPERATOR_${el.elementID}`].height : 0 
-    //   + elementInfo[`SEPERATOR_${el.elementID}`] && elementInfo[`SEPERATOR_${el.elementID}`].height > 0 ? (idx + 1 * getResponsiveHeight(4)) : 0
-    //   ,getResponsiveHeight(4)
-    // )
-    // console.log("BEFORE SEPERATORS", beforeSeperators)
-    // const top = ordered
-    // .slice(0, index)
-    // .reduce((acc, el, idx) => 
-    //   acc 
-    //   + elementInfo[el.elementID]?.height 
-    //   + (idx + 1 * getResponsiveHeight(4)) 
-    //   ,getResponsiveHeight(4)
-    // )
-    const top = ordered
-    .slice(0, index + 1)
-    .reduce((acc, el, idx) => {
-      if (idx === index) {
-        return acc
-      } else {
-        return acc
-        + elementInfo[el.elementID].height
-        + (idx + 1 * getResponsiveHeight(4))
-        + (shownSeperators[el.elementID] ? getResponsiveHeight(92) : 0)
-      }
-    }, getResponsiveHeight(4))
-    return top + getResponsiveHeight(18)
-  }
-
-  const getPreviewElement = () => {
-    return previewElements.find(el => el.elementID === element.elementID)
-  }
-
-  const top = useSharedValue(getTop())
-  const isSelectedValue = useSharedValue(false)
-
-  const moveStyles = useAnimatedStyle(() => ({
-    top: withTiming(top.value),
-  }))
+  const [blocks, setBlocks] = useState({})
 
   useEffect(() => {
-    top.value = getTop()
-    
-  }, [seperatorUpdate])
+    if (!element) return
+    let start = element.prev?.value.elementID
+    let end = element.prev?.value.elementID
+    let start2 = element.value.elementID
+    let end2 = element.next ? element.next.value.elementID : element.value.elementID
+    let cur = element.prev
+    let cur2 = element
+    while (cur.prev && cur.value.elementType !== "text") {
+      start = cur.prev.value.elementID
+      cur = cur.prev
+    }
+    if (cur.value.elementType === "text") {
+      start = cur.value.elementID
+    }
+    while (cur2.next && cur2.next.value.elementType !== "text") {
+      end2 = cur2.next.value.elementID
+      cur2 = cur2.next
+    }
+    setBlocks({
+      start,
+      end,
+      start2,
+      end2,
+    })
+  }, [])
 
-
-  
-  
-  
+  if (element.top <= 0) return null
 
   return (
     <Animated.View
       key={element.elementID}
       style={[
         {
-          position: elementInfo[element.elementID] ? "absolute" : "relative",
+          position: "absolute",
           zIndex: -1,
           width: getResponsiveWidth(359),
           alignItems: 'center',
-          height: getResponsiveHeight(shownSeperators[element.elementID] ? 52 : 0),
-          marginTop: getResponsiveHeight(elementInfo[element.elementID] ? 0 : 4),
-          transform: [
-            {translateY: 0},
-            {scaleY: 1}
-          ],
+          height: getResponsiveHeight(52),
+          top: element.top - getResponsiveHeight(72),
           overflow: "hidden",
-        }, 
-        moveStyles,
+        }
       ]}
     >
       <TouchableOpacity
-        onPress={() => {handleBlockDown(getPreviewElement())}}
+        hitSlop={getResponsiveHeight(10)}
+        onPress={() => {handleBlockDown(blocks.start, blocks.end, blocks.start2, blocks.end2)}}
       >
         <EcoSeparatorArrow height={getResponsiveHeight(10)} width={getResponsiveWidth(17)} />
       </TouchableOpacity>
@@ -153,7 +114,7 @@ const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => 
         style={{
           transform: [{rotate: "180deg"}],
         }}
-        onPress={() => {handleBlockUp(getPreviewElement())}}
+        onPress={() => {handleBlockDown(blocks.start, blocks.end, blocks.start2, blocks.end2)}}
       >
         <EcoSeparatorArrow height={getResponsiveHeight(10)} width={getResponsiveWidth(17)} />
       </TouchableOpacity>

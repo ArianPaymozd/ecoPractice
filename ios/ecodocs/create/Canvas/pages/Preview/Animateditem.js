@@ -73,6 +73,8 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
       return false
     }
   }
+
+
   const isSelectedValue = useSharedValue(false)
 
   // const derrivedTop = useDerivedValue(() => {
@@ -151,6 +153,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
       <View
         style={{
           pointerEvents: "none",
+          position: "relative",
         }}
       >
         {element.elementType === "text" && <TextComponent element={element} />}
@@ -174,6 +177,16 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
         {element.elementType === 'signature' && <Signature element={element} />}
         {element.elementType === 'consumerImage' && <ConsumerImage element={element} />}
         {element.elementType === 'multiLineText' && <MultiLineTextInput element={element} />}
+        <View 
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            zIndex: 100
+          }}
+        />
       </View>
     </Animated.View>
     </>
