@@ -63,7 +63,12 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 		showWildlifeSearch, setShowWildlifeSearch,
 		checkedItems,
 		handleCheckboxPress,
+
+		listRef,
+		listDisplayRef,
 		drag,
+
+
 		handleRedo,
 		handleUndo,
 		handleSubmit,
@@ -188,16 +193,17 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 					!isStatic &&
 					<GestureDetector gesture={drag}>
 						<Pressable>
+							{/* <Animateditem data={listDisplayRef.current.head} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} /> */}
 							{
 								display && display.flatMap((element, idx) => {
 									return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
 								})
 							}
-							{
+							{/* {
 								displaySeperators && displaySeperators.flatMap((element, idx) => {
 									return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
 								})
-							}
+							} */}
 						</Pressable>
 					</GestureDetector>
 				}
@@ -211,7 +217,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 						}
 					</Pressable>
 				}
-				<View
+				{!isStatic && <View
 					style={{
 						opacity: 0,
 						position: 'relative',
@@ -242,15 +248,16 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 								{element.elementType === 'signature' && <Signature element={element} />}
 								{element.elementType === 'consumerImage' && <ConsumerImage element={element} />}
 								{element.elementType === 'multiLineText' && <MultiLineTextInput element={element} />}
-								<View 
-									style={{
-										height: getResponsiveHeight(20)
-									}}
-								/>
+
 							</>]
 						})
 					}
-				</View>
+				</View>}
+				<View 
+					style={{
+						height: getResponsiveHeight(20)
+					}}
+				/>
 			</ScrollView>
 
 			{isStatic && (

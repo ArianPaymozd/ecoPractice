@@ -61,7 +61,7 @@ const Seperator = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => 
     if (!elementInfo[element.elementID]) {
       return 0
     }
-    const ordered = previewElements.sort((a, b) => a.index - b.index)
+    const ordered = [...previewElements].sort((a, b) => a.index - b.index)
     const index = parseInt(getPreviewElement().index)
     // const beforeSeperators = ordered
     // .slice(0, index)

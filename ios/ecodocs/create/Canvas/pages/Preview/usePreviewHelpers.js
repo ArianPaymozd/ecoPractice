@@ -86,7 +86,10 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   
   // REFS
   
-  
+  const listRef = useRef(null)
+  const listDisplayRef = useRef(null)
+  const initialListRef = useRef(null)
+  const curNodeRef = useRef(null)
   
   
   // CONSTANTS
@@ -112,6 +115,181 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     multiLineText: true,
     image: true,
   }
+
+
+  class Node {
+    constructor(value) {
+      this.value = value;
+      this.height = null;
+      this.top = 0;
+      this.next = null;
+      this.prev = null;
+    }
+  }
+  
+  class List {
+    constructor() {
+      this.head = null;
+      this.tail = null;
+      this.size = 0;
+    }
+  
+    // Add a node to the end of the list
+    append(value) {
+      const newNode = new Node(value);
+      if (!this.head) {
+        this.head = newNode;
+        this.tail = newNode;
+      } else {
+        this.tail.next = newNode;
+        newNode.prev = this.tail;
+        this.tail = newNode;
+      }
+      this.size++;
+    }
+  
+    // Add a node to the beginning of the list
+    prepend(value) {
+      const newNode = new Node(value);
+      if (!this.head) {
+        this.head = newNode;
+        this.tail = newNode;
+      } else {
+        newNode.next = this.head;
+        this.head.prev = newNode;
+        this.head = newNode;
+      }
+      this.size++;
+    }
+  
+    // Remove a node by value
+    remove(value) {
+      if (!this.head) return null;
+  
+      if (this.head.value === value) {
+        this.head = this.head.next;
+        if (this.head) {
+          this.head.prev = null;
+        } else {
+          this.tail = null;
+        }
+        this.size--;
+        return;
+      }
+  
+      let current = this.head;
+      while (current && current.value !== value) {
+        current = current.next;
+      }
+  
+      if (current) {
+        if (current.next) {
+          current.next.prev = current.prev;
+        } else {
+          this.tail = current.prev;
+        }
+        if (current.prev) {
+          current.prev.next = current.next;
+        }
+        this.size--;
+      }
+    }
+  
+    // Find a node by value
+    find(id) {
+      let current = this.head;
+      while (current && current.value.elementID !== id) {
+        current = current.next;
+      }
+      return current;
+    }
+
+
+    updateTops() {
+      let current = this.head;
+      let top = 0;
+      while (current) {
+        current.top = top;
+        animatedList.value[current.value.elementID] = top
+        top += current.height + getResponsiveHeight(4);
+        current = current.next;
+      }
+    }
+
+    moveUp(value) {
+      const node = this.find(value);
+      if (!node || !node.prev) return;
+  
+      const prevNode = node.prev;
+      const nextNode = node.next;
+  
+      // Swap node with prevNode
+      node.prev = prevNode.prev;
+      node.next = prevNode;
+      prevNode.prev = node;
+      prevNode.next = nextNode;
+  
+      if (node.prev) {
+        node.prev.next = node;
+      } else {
+        this.head = node;
+      }
+  
+      if (nextNode) {
+        nextNode.prev = prevNode;
+      } else {
+        this.tail = prevNode;
+      }
+      this.updateTops()
+    }
+
+    moveDown(value) {
+      const node = this.find(value);
+      if (!node || !node.next) return;
+  
+      const nextNode = node.next;
+      const prevNode = node.prev;
+      const nextNextNode = nextNode.next;
+  
+      // Swap node with nextNode
+      node.next = nextNextNode;
+      node.prev = nextNode;
+      nextNode.next = node;
+      nextNode.prev = prevNode;
+  
+      if (prevNode) {
+        prevNode.next = nextNode;
+      } else {
+        this.head = nextNode;
+      }
+  
+      if (nextNextNode) {
+        nextNextNode.prev = node;
+      } else {
+        this.tail = node;
+      }
+      this.updateTops()
+    }
+
+
+    addHeight(id, height) {
+      const node = this.find(id);
+      if (!node) return;
+      node.height = height;
+    }
+
+    print() {
+      let current = this.head;
+      let result = '';
+      while (current) {
+        result += current.value.elementType + ' -> ';
+        current = current.next;
+      }
+      console.log(result + 'null');
+    }
+  }
+  
+  // Example usage:
   
   
   
@@ -120,6 +298,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   // ANIMATIONs
   const dragY = useSharedValue(0)
   const selectedHeight = useSharedValue(0)
+  const animatedList = useSharedValue({})
 
 
   const drag = Gesture.Pan()
@@ -129,77 +308,82 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     dragY.value = 0
   })
   .onUpdate((event) => {
-    const {translationY} = event
-    if (!selectedElement) return
+    const {translationY, velocityY} = event
     dragY.value = translationY
-    const currentY = elementInfo[selectedElement.elementID].y + translationY
-    const index = sortedIndex(currentY)
-    const newElementsOrder = dragType === "move" ? moveItem([...previewElements], index, lastIndex) : switchItem([...initialOrder], index)
-    const newElements = previewElements.map((item) => {
-      const newIndex = newElementsOrder.findIndex((element) => element.elementID === item.elementID)
+    const realY = curNodeRef.current.top + translationY
+    if (realY <= curNodeRef.current.prev?.top ) moveItem("up")
+    if (realY >= curNodeRef.current.next?.top ) moveItem("down")
+    animatedList.value = listRef.current
+    // const currentY = elementInfo[selectedElement.elementID].y + translationY
+    // const index = sortedIndex(currentY)
+    // const newElementsOrder = dragType === "move" ? moveItem(velocityY) : switchItem([...initialOrder], index)
+    // const newElements = previewElements.map((item) => {
+    //   const newIndex = newElementsOrder.findIndex((element) => element.elementID === item.elementID)
 
-      return {...item, index: newIndex}
-    })
-    const [newInvalid, invalidIndex] = isInvalid(newElements)
-    if (newInvalid !== invalid) {
-      setInvalid(newInvalid)
-      setInvalidIDX(invalidIndex)
-    }
-    if (compare(newElements, previewElements)) return
-    findSeperators(newElements.sort((a, b) => a.index - b.index))
-    setLastIndex(index)
-    setPreviewElements(newElements)
-    setSeperatorUpdate(prev => prev + 1)
+    //   return {...item, index: newIndex}
+    // })
+    // const [newInvalid, invalidIndex] = isInvalid(newElements)
+    // if (newInvalid !== invalid) {
+    //   setInvalid(newInvalid)
+    //   setInvalidIDX(invalidIndex)
+    // }
+    // if (compare(newElements, previewElements)) return
+    // findSeperators(newElements.sort((a, b) => a.index - b.index))
+    // setLastIndex(index)
+    // setPreviewElements(newElements)
+    // setSeperatorUpdate(prev => prev + 1)
   })
   .onEnd(() => {
-    if (!selectedElement) return
-    const usedElements = invalid ? initialOrder : previewElements
-    if (invalid) {
-      setPreviewElements(initialOrder)
-      setInvalid(false)
-      setInvalidIDX(null)
-    }
-    const newElements = {}
-    const ordered = usedElements.sort((a, b) => a.index - b.index)
-    for (let i in ordered) {
-      i = parseInt(i)
-      const element = ordered[i]
-      const top = ordered
-      .slice(0, i + 1)
-      .reduce((acc, el, idx) => {
-        if (idx === i) {
-          if (shownSeperators[el.elementID]) {
-            return acc + getResponsiveHeight(92)
-          }
-          return acc
-        } else {
-          return acc
-          + elementInfo[el.elementID].height
-          + (i + 1 * getResponsiveHeight(4))
-          + (shownSeperators[el.elementID] ? getResponsiveHeight(92) : 0)
-        }
-      }, getResponsiveHeight(4))
-      newElements[element.elementID] = {
-        ...elementInfo[element.elementID],
-        y: top
-      }
-    }
-    const [oldSeperators, oldBlocks] = findSeperators(usedElements, false)
-    setActionIndex(prev => prev + 1)
-    let newArray = actionIndex >= actionArray.length ? [...actionArray] : actionArray.slice(0, actionIndex)
-    const newAction = {
-      elements: initialOrder,
-      elementInfo: elementInfo,
-      seperatorInfo: oldSeperators,
-      blocks: oldBlocks,
-    }
-    newArray.push(newAction)
-    setActionArray(newArray)
-    setLastIndex(null)
-    setElementInfo(newElements)
-    setSelectedElement(null)
-    setSeperatorUpdate(prev => prev + 1)
+    curNodeRef.current = null
     dragY.value = 0
+    // if (!selectedElement) return
+    // const usedElements = invalid ? initialOrder : previewElements
+    // if (invalid) {
+    //   setPreviewElements(initialOrder)
+    //   setInvalid(false)
+    //   setInvalidIDX(null)
+    // }
+    // const newElements = {}
+    // const ordered = usedElements.sort((a, b) => a.index - b.index)
+    // for (let i in ordered) {
+    //   i = parseInt(i)
+    //   const element = ordered[i]
+    //   const top = ordered
+    //   .slice(0, i + 1)
+    //   .reduce((acc, el, idx) => {
+    //     if (idx === i) {
+    //       if (shownSeperators[el.elementID]) {
+    //         return acc + getResponsiveHeight(92)
+    //       }
+    //       return acc
+    //     } else {
+    //       return acc
+    //       + elementInfo[el.elementID].height
+    //       + (i + 1 * getResponsiveHeight(4))
+    //       + (shownSeperators[el.elementID] ? getResponsiveHeight(92) : 0)
+    //     }
+    //   }, getResponsiveHeight(4))
+    //   newElements[element.elementID] = {
+    //     ...elementInfo[element.elementID],
+    //     y: top
+    //   }
+    // }
+    // const [oldSeperators, oldBlocks] = findSeperators(usedElements, false)
+    // setActionIndex(prev => prev + 1)
+    // let newArray = actionIndex >= actionArray.length ? [...actionArray] : actionArray.slice(0, actionIndex)
+    // const newAction = {
+    //   elements: initialOrder,
+    //   elementInfo: elementInfo,
+    //   seperatorInfo: oldSeperators,
+    //   blocks: oldBlocks,
+    // }
+    // newArray.push(newAction)
+    // setActionArray(newArray)
+    // setLastIndex(null)
+    // setElementInfo(newElements)
+    // setSelectedElement(null)
+    // setSeperatorUpdate(prev => prev + 1)
+    // dragY.value = 0
     
   }).runOnJS(true)
 
@@ -214,11 +398,22 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   //   console.log("elementInfo", elementInfo)
   // }, [JSON.stringify(elementInfo)])
 
+  useEffect(() => {
+    const list = new List()
+    for (let i of previewElements) {
+      list.append(i)
+    }
+    list.print()
+    listRef.current = list  
+    listDisplayRef.current = list
+    setDisplay(previewElements)
+  }, [])
 
   useEffect(() => {
-    findSeperators(display.sort((a, b) => a.index - b.index))
-    setSeperatorUpdate(prev => prev + 1)
-  }, [JSON.stringify(display)])
+    if (listRef.current) {
+      listRef.current.updateTops()
+    }
+  }, [isStatic])
 
 
 
@@ -229,129 +424,131 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   
   // FUNCTIONS
 
-  const getElementInfo = () => {
-    const newElementInfo = {}
-    const sortedElements = previewElements.sort((a, b) => a.index - b.index)
-    for (let i in sortedElements) {
-      i = parseInt(i)
-      const element = sortedElements[i]
-      const top = sortedElements
-      .slice(0, i + 1)
-      .reduce((acc, el, idx) => {
-        if (idx === i) {
-          if (shownSeperators[el.elementID]) {
-            return acc + getResponsiveHeight(92)
-          }
-          return acc
-        } else {
-          return acc
-          + elementInfo[el.elementID].height
-          + (i + 1 * getResponsiveHeight(4))
-          + (shownSeperators[el.elementID] ? getResponsiveHeight(92) : 0)
-        }
-      }, getResponsiveHeight(4))
-      newElementInfo[element.elementID] = {
-        ...elementInfo[element.elementID],
-        y: top,
-        text: element.text
-      }
+  // const getElementInfo = () => {
+  //   const newElementInfo = {}
+  //   const sortedElements = previewElements.sort((a, b) => a.index - b.index)
+  //   for (let i in sortedElements) {
+  //     i = parseInt(i)
+  //     const element = sortedElements[i]
+  //     const top = sortedElements
+  //     .slice(0, i + 1)
+  //     .reduce((acc, el, idx) => {
+  //       if (idx === i) {
+  //         if (shownSeperators[el.elementID]) {
+  //           return acc + getResponsiveHeight(92)
+  //         }
+  //         return acc
+  //       } else {
+  //         return acc
+  //         + elementInfo[el.elementID].height
+  //         + (i + 1 * getResponsiveHeight(4))
+  //         + (shownSeperators[el.elementID] ? getResponsiveHeight(92) : 0)
+  //       }
+  //     }, getResponsiveHeight(4))
+  //     newElementInfo[element.elementID] = {
+  //       ...elementInfo[element.elementID],
+  //       y: top,
+  //       text: element.text
+  //     }
+  //   }
+  //   return newElementInfo
+  // }
+
+  // const sortedIndex = (value) => {
+  //   const elementInfo = getElementInfo()
+  //   const elements = Object.keys(elementInfo)
+  //   .map((key) => 
+  //     key === selectedElement.elementID 
+  //     ? {...elementInfo[key], y: value - getResponsiveHeight(4)} 
+  //     : elementInfo[key]
+  //   )
+  //   .sort((a, b) => a.y - b.y)
+  //   const index = elements.findIndex((item) => item.elementID === selectedElement.elementID)
+  //   return index
+  // }
+
+  const moveItem = (dir) => {
+    if (dir === "up") {
+      listRef.current.moveUp(curNodeRef.current.value.elementID)
+    } else {
+      listRef.current.moveDown(curNodeRef.current.value.elementID)
     }
-    return newElementInfo
-  }
-
-  const sortedIndex = (value) => {
-    const elementInfo = getElementInfo()
-    const elements = Object.keys(elementInfo)
-    .map((key) => 
-      key === selectedElement.elementID 
-      ? {...elementInfo[key], y: value - getResponsiveHeight(4)} 
-      : elementInfo[key]
-    )
-    .sort((a, b) => a.y - b.y)
-    const index = elements.findIndex((item) => item.elementID === selectedElement.elementID)
-    return index
-  }
-
-  const moveItem = (elements, currentIndex, prevIndex) => {
-    const element = elements[prevIndex];
-    elements.splice(prevIndex, 1);
-    elements.splice(currentIndex, 0, element);
-    return elements;
+    curNodeRef.current = listRef.current.find(curNodeRef.current.value.elementID)
   };
 
-  const switchItem = (elements, currentIndex) => {
-    elements[initialIndex] = elements[currentIndex];
-    elements[currentIndex] = selectedElement;
-    return elements;
-  };
+  // const switchItem = (elements, currentIndex) => {
+  //   elements[initialIndex] = elements[currentIndex];
+  //   elements[currentIndex] = selectedElement;
+  //   return elements;
+  // };
 
-  const compare = (newElements, oldElements) => {
-    for (const i of newElements) {
-      if (i.index !== oldElements.find(e => e.elementID === i.elementID).index) {
-        return false
-      }
-    }
-    return true;
-  };
+  // const compare = (newElements, oldElements) => {
+  //   for (const i of newElements) {
+  //     if (i.index !== oldElements.find(e => e.elementID === i.elementID).index) {
+  //       return false
+  //     }
+  //   }
+  //   return true;
+  // };
 
-  const isInvalid = (elements) => {
-    let index = null
-    return [elements.some((e, idx) => {
-      if (inputs[e.elementType] === true && (idx === 0 || elements[idx - 1].elementType === "seperator")) {
-        index = idx
-        return true
-      } else {
-        return false
-      }
-    }), index]
-  }
+  // const isInvalid = (elements) => {
+  //   let index = null
+  //   return [elements.some((e, idx) => {
+  //     if (inputs[e.elementType] === true && (idx === 0 || elements[idx - 1].elementType === "seperator")) {
+  //       index = idx
+  //       return true
+  //     } else {
+  //       return false
+  //     }
+  //   }), index]
+  // }
 
-  const findSeperators = (elements, set = true) => {
-    const newShown = {}
-    const newBlocks = {}
-    let sorted = []
-    for (let i in elements) {
-      i = parseInt(i)
-      const e = elements[i]
-      if (e.elementType === "text") {
-        if (elements[(i) + 1] && inputs[elements[(i) + 1]?.elementType] === true && i !== 0) {
-          sorted.push(e)
-          newShown[e.elementID] = true
-        } else if (elements[(i) - 1] && inputs[elements[(i) - 1]?.elementType] === true) {
-          sorted.push(e)
-          newShown[e.elementID] = true
-        }
-      }
-    }
-    sorted = sorted.sort((a, b) => a.index - b.index)
-    for (let i in sorted) {
-      i = parseInt(i)
-      const e = sorted[i]
-      let bS = 0
-      let aE = 0
-      if (i === 0) {
-        aE = sorted[i + 1] ? sorted[i + 1].index : elements.length
-        newBlocks[e.elementID] = {
-          bS: bS,
-          aE: aE,
-          index: e.index
-        }
-      } else {
-        bS = sorted[i - 1].index
-        aE = sorted[i + 1] ? sorted[i + 1].index : elements.length
-        newBlocks[e.elementID] = {
-          bS: bS,
-          aE: aE,
-          index: e.index
-        }
-      }
-    }
-    if (set) {
-      setShownSeperators(newShown)
-      setBlocks(newBlocks)
-    }
-    return [newShown, newBlocks]
-  }
+  // const findSeperators = (elements, set = true) => {
+  //   const newShown = {}
+  //   const newBlocks = {}
+  //   let sorted = []
+  //   for (let i in elements) {
+  //     i = parseInt(i)
+  //     const e = elements[i]
+  //     if (e.elementType === "text") {
+  //       if (elements[(i) + 1] && inputs[elements[(i) + 1]?.elementType] === true && i !== 0) {
+  //         sorted.push(e)
+  //         newShown[e.elementID] = true
+  //       } else if (elements[(i) - 1] && inputs[elements[(i) - 1]?.elementType] === true) {
+  //         sorted.push(e)
+  //         newShown[e.elementID] = true
+  //       }
+  //     }
+  //   }
+  //   sorted = sorted.sort((a, b) => a.index - b.index)
+  //   for (let i in sorted) {
+  //     i = parseInt(i)
+  //     const e = sorted[i]
+  //     let bS = 0
+  //     let aE = 0
+  //     if (i === 0) {
+  //       aE = sorted[i + 1] ? sorted[i + 1].index : elements.length
+  //       newBlocks[e.elementID] = {
+  //         bS: bS,
+  //         aE: aE,
+  //         index: e.index
+  //       }
+  //     } else {
+  //       bS = sorted[i - 1].index
+  //       aE = sorted[i + 1] ? sorted[i + 1].index : elements.length
+  //       newBlocks[e.elementID] = {
+  //         bS: bS,
+  //         aE: aE,
+  //         index: e.index
+  //       }
+  //     }
+  //   }
+  //   if (set) {
+  //     setShownSeperators(newShown)
+  //     setBlocks(newBlocks)
+  //   }
+  //   return [newShown, newBlocks]
+  // }
 
   const handleCheckboxPress = (item) => {
     setCheckedItems((prev) => ({
@@ -371,11 +568,13 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   // HANDLERS
   const handleSelectElement = (element, dragType) => {
     dragY.value = 0
-    setLastIndex(previewElements.findIndex(i => i.elementID === element.elementID))
-    setSelectedElement(element)
+    curNodeRef.current = element
+    initialListRef.current = listRef.current
+    // setLastIndex(previewElements.findIndex(i => i.elementID === element.elementID))
+    // setSelectedElement(element)
     setDragType(dragType)
-    setInitialIndex(element.index)
-    setInitialOrder(previewElements)
+    // setInitialIndex(element.index)
+    // setInitialOrder(previewElements)
   }
 
   const handleBlockUp = (element) => {
@@ -505,7 +704,6 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     if (actionIndex === 0) return
     const newActionIndex = actionIndex - 1
     const newAction = actionArray[newActionIndex]
-    console.log(newActionIndex, actionIndex)
     setActionIndex(newActionIndex)
     setPreviewElements(newAction.elements)
     setElementInfo(newAction.elementInfo)
@@ -572,6 +770,13 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     seperatorUpdate, setSeperatorUpdate,
     isStatic, setIsStatic,
     checkedItems,
+
+
+    listRef,
+    listDisplayRef,
+    curNodeRef,
+    animatedList,
+
 
     drag,
     selectedHeight,

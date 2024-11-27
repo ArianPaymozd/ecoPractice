@@ -81,6 +81,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [canvasHeight, setCanvasHeight] = useState(docInfo.height)
   const [canvasWidth, setCanvasWidth] = useState(docInfo.width)
   const [showFontOptions, setShowFontOptions] = useState(false)
+  
 
 
   // REFS
@@ -95,6 +96,15 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
   // CONSTANTS
+
+  const nativeFonts = [
+    "Arial",
+    "Helvetica",
+    "Times New Roman",
+    "Trebuchet MS",
+    "Garamond",
+    "Georgia",
+  ]
 
   const elementTypes = {
     text: {
@@ -2183,6 +2193,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
     elementTypes,
+    nativeFonts,
 
 
 

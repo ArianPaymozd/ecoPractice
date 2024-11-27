@@ -1,18 +1,35 @@
-import { TextInput } from "react-native"
+import { useEffect, useRef } from "react";
+import { TextInput, View } from "react-native"
 
-const TextClipart = (data, selected = false, handler = () => {}) => {
+const TextClipart = ({data, selected = false, handler = () => {}, useDrawHelpers}) => {
+  const inputRef = useRef(null);
+  const {
+    focused, setFocused
+  } = useDrawHelpers
+
+
+  useEffect(() => {
+    if (!selected) return
+    if (focused) {
+      inputRef?.current.focus();
+    } else {
+      inputRef?.current?.blur();
+    }
+  }, [focused, selected]);
+
   return (
-    <TextInput 
-      editable = {selected}
-      style={{
-        width: "100%",
-        height: "100%",
-        color: "black",
-        borderWidth: 1
-      }}
-      value = {data.text}
-      onChangeText = {handler}
-    />
+    <View>
+      <TextInput
+        ref={inputRef}
+        editable={selected}
+        style={{
+          width: "100%",
+          color: "black",
+        }}
+        value={data.text}
+        onChangeText={handler}
+      />
+    </View>
   )
 }
 

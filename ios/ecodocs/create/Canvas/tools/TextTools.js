@@ -30,8 +30,13 @@ const TextTools = ({useCanvasHelpers}) => {
   const {
     selected,
     showTextOptions, setShowTextOptions,
+    showFontOptions, setShowFontOptions,
     selectedText, setSelectedText,
     focused, setFocused,
+
+
+
+    nativeFonts,
 
 
 
@@ -239,7 +244,8 @@ const TextTools = ({useCanvasHelpers}) => {
               <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
           </View>
-          <View
+          <TouchableOpacity
+            onPress={() => setShowFontOptions(true)}
             style={{
               height: getResponsiveHeight(55),
               borderBottomColor: "rgba(204, 204, 204, 0.55)",
@@ -282,7 +288,7 @@ const TextTools = ({useCanvasHelpers}) => {
                 <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
               </View>
             </View>
-          </View>
+          </TouchableOpacity>
           <View
             style={{
               height: getResponsiveHeight(55),
@@ -428,6 +434,90 @@ const TextTools = ({useCanvasHelpers}) => {
             </View>
           </View>
         </View>
+      }
+      {
+        showFontOptions && 
+        <SlideUp
+          zIndex={35} 
+          avoid={true}
+          offset={-20}
+          toggler={() => setShowFontOptions(false)}
+        >
+          <View
+            style={{
+              height: getResponsiveHeight(399),
+              width: deviceWidth,
+              backgroundColor: "#1E1E1E",
+              paddingHorizontal: getResponsiveWidth(16),
+              paddingTop: getResponsiveHeight(28),
+            }}
+          >
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                borderBottomColor: "#5A5A5A",
+                borderBottomWidth: 1,
+                paddingBottom: getResponsiveHeight(20),
+              }}
+            >
+              <TouchableOpacity
+                hitSlop={getResponsiveHeight(10)}
+                onPress={() => setShowFontOptions(false)}
+              >
+                <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+              </TouchableOpacity>
+              <Text
+                style={{
+                  color: "#F1F1F1",
+                  fontFamily: "Poppins-SemiBold",
+                  fontSize: getResponsiveHeight(18),
+                  marginLeft: getResponsiveWidth(20),
+                }}
+              >
+                Font
+              </Text>
+            </View>
+            <ScrollView
+              style={{
+                height: getResponsiveHeight(296),
+              }}
+            >
+              {
+                nativeFonts.sort((a, b) => a.toLowerCase() - b.toLowerCase()).map((font, index) => {
+                  return (
+                    <TouchableOpacity
+                      key={index}
+                      onPress={() => handleEditElement("font", font, selected.elementID)}
+                      style={{
+                        flexDirection: "row",
+                        alignItems: "center",
+                        borderBottomColor: "#5A5A5A",
+                        borderBottomWidth: 1,
+                        height: getResponsiveHeight(55),
+                      }}
+                    >
+                      <Text
+                        style={{
+                          color: "#F1F1F1",
+                          fontFamily: font,
+                          fontSize: getResponsiveHeight(15),
+                        }}
+                      >
+                        {font}
+                      </Text>
+                    </TouchableOpacity>
+                  )
+                })
+              }
+              <View 
+                style={{
+                  height: getResponsiveHeight(55),
+                }}
+              />
+            </ScrollView>
+          </View>
+        </SlideUp>
       }
     </>
   )
