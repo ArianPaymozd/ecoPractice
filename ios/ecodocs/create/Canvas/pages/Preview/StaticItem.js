@@ -49,6 +49,7 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
     checkedItems,
 
     dragY,
+    listRef,
 
     currentIndex,
 
@@ -166,14 +167,7 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
         if (selectedElement) return
         const {height, y} = event.nativeEvent.layout
         if (elementInfo[element.elementID]) return
-        setElementInfo(prev => ({
-          ...prev,
-          [element.elementID]: {
-            elementID: element.elementID,
-            height,
-            y,
-          }
-        }))
+        listRef.current.addHeight(element.elementID, height)
       }}
     >
     {element.elementType === "text" && <TextComponent element={element} />}

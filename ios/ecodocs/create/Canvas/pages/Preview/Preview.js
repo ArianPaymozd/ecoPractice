@@ -63,7 +63,12 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 		showWildlifeSearch, setShowWildlifeSearch,
 		checkedItems,
 		handleCheckboxPress,
+
+		listRef,
+		listDisplayRef,
 		drag,
+
+
 		handleRedo,
 		handleUndo,
 		handleSubmit,
@@ -188,16 +193,17 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 					!isStatic &&
 					<GestureDetector gesture={drag}>
 						<Pressable>
+							{/* <Animateditem data={listDisplayRef.current.head} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} /> */}
 							{
 								display && display.flatMap((element, idx) => {
 									return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
 								})
 							}
-							{
+							{/* {
 								displaySeperators && displaySeperators.flatMap((element, idx) => {
 									return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
 								})
-							}
+							} */}
 						</Pressable>
 					</GestureDetector>
 				}
