@@ -40,6 +40,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
     invalidIDX, setInvalidIDX,
     seperatorInfo, setSeperatorInfo,
     shownSeperators, setShownSeperators,
+    updateTop,
 
 
     dragY,
@@ -78,8 +79,10 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
   //   return getTop()
   // })
 
+  const top = useSharedValue(animatedList.value[element.elementID])
+
   const moveStyles = useAnimatedStyle(() => ({
-    top: withTiming(animatedList.value[element.elementID]),
+    top: withTiming(top.value),
     transform: [
       {translateY: withSpring(isSelectedValue.value ? dragY.value : 0, {overshootClamping: true})},
       {scaleY: 1}
@@ -90,8 +93,9 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
 
   useEffect(() => {
     isSelectedValue.value = isSelected()
-    console.log("SELECTED", isSelected())
-  }, [curNodeRef.current?.top])
+    if (isSelected()) return
+    top.value = listRef.current.find(element.elementID).top
+  }, [updateTop, curNodeRef.current?.top])
 
 
   

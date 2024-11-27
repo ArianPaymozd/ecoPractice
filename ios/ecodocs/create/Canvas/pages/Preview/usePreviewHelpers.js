@@ -71,6 +71,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const [actionIndex, setActionIndex] = useState(0)
   const [isStatic, setIsStatic] = useState(true)
   const [checkedItems, setCheckedItems] = useState({})
+  const [updateTop, setUpdateTop] = useState(0)
   const [displaySeperators, setDisplaySeperators] = useState(
     previewElements.filter((e) => e.elementType === "text").map(e => {
       return {
@@ -216,9 +217,10 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       }
     }
 
-    moveUp(value) {
+    moveUp(value, y) {
       const node = this.find(value);
-      if (!node || !node.prev) return;
+      if (!node || !node.prev) return ;
+      if (y > node.prev.top) return ;
   
       const prevNode = node.prev;
       const nextNode = node.next;
@@ -299,6 +301,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const dragY = useSharedValue(0)
   const selectedHeight = useSharedValue(0)
   const animatedList = useSharedValue({})
+  const animating = useSharedValue(false)
+  const initialY = useSharedValue(0)
 
 
   const drag = Gesture.Pan()
@@ -307,13 +311,14 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     setMoving(true)
     dragY.value = 0
   })
-  .onUpdate((event) => {
+  .onUpdate(async (event) => {
+    if (animating.value) return
     const {translationY, velocityY} = event
     dragY.value = translationY
-    const realY = curNodeRef.current.top + translationY
-    if (realY <= curNodeRef.current.prev?.top ) moveItem("up")
-    if (realY >= curNodeRef.current.next?.top ) moveItem("down")
-    animatedList.value = listRef.current
+    if (!curNodeRef.current) return
+    const realY = initialY.value + translationY
+    if (curNodeRef.current.prev && realY <= curNodeRef.current.prev?.top ) moveItem("up", realY)
+    if (curNodeRef.current.next && realY >= curNodeRef.current.next?.top ) moveItem("down", realY)
     // const currentY = elementInfo[selectedElement.elementID].y + translationY
     // const index = sortedIndex(currentY)
     // const newElementsOrder = dragType === "move" ? moveItem(velocityY) : switchItem([...initialOrder], index)
@@ -336,6 +341,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   .onEnd(() => {
     curNodeRef.current = null
     dragY.value = 0
+    setUpdateTop(prev => prev + 1)
     // if (!selectedElement) return
     // const usedElements = invalid ? initialOrder : previewElements
     // if (invalid) {
@@ -467,13 +473,19 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   //   return index
   // }
 
-  const moveItem = (dir) => {
-    if (dir === "up") {
-      listRef.current.moveUp(curNodeRef.current.value.elementID)
-    } else {
-      listRef.current.moveDown(curNodeRef.current.value.elementID)
+  const moveItem = async (dir, y) => {
+    animating.value = true
+    if (dir === "up" && y <= curNodeRef.current.prev.top) {
+      listRef.current.moveUp(curNodeRef.current.value.elementID, y)
+    } 
+    if (dir === "down" && y >= curNodeRef.current.next.top) {
+      listRef.current.moveDown(curNodeRef.current.value.elementID, y)
     }
-    curNodeRef.current = listRef.current.find(curNodeRef.current.value.elementID)
+    const newCur = listRef.current.find(curNodeRef.current.value.elementID)
+    curNodeRef.current = newCur
+    setUpdateTop(prev => prev + 1)
+    console.log("TOPS", newCur)
+    animating.value = false
   };
 
   // const switchItem = (elements, currentIndex) => {
@@ -570,6 +582,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     dragY.value = 0
     curNodeRef.current = element
     initialListRef.current = listRef.current
+    initialY.value = element.top
     // setLastIndex(previewElements.findIndex(i => i.elementID === element.elementID))
     // setSelectedElement(element)
     setDragType(dragType)
@@ -770,6 +783,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     seperatorUpdate, setSeperatorUpdate,
     isStatic, setIsStatic,
     checkedItems,
+    updateTop, setUpdateTop,
 
 
     listRef,
