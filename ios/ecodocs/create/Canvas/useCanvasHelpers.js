@@ -106,6 +106,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
     "Georgia",
   ]
 
+  const nonNativeFonts = [
+    "Calibri",
+    "Roboto",
+    "Aptos",
+  ]
+
   const elementTypes = {
     text: {
       elementType: "text",
@@ -1563,6 +1569,23 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setComponentSearch(name)
   }
 
+  const handleEditNonNativeFontAttribute = (key, value, font, elementID) => {
+    const prevValue = elements.find(doc => doc.elementID === elementID)
+    addAction(`edit`, prevValue)
+    const newElements = [...elements].map(element => {
+      if (element.elementID === elementID) {
+        return {
+          ...element,
+          [key]: value,
+          font: font
+        };
+      }
+      return element
+    })
+    setElements(newElements)
+    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
+  }
+
   const handleEditElement = (key, value, elementID) => {
     const prevValue = elements.find(doc => doc.elementID === elementID)
     addAction(`edit`, prevValue)
@@ -2194,6 +2217,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
     elementTypes,
     nativeFonts,
+    nonNativeFonts,
 
 
 
@@ -2263,6 +2287,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     handleAddRadioOption,
     handleEditTable,
     handleComponentSearch,
+    handleEditNonNativeFontAttribute,
 
 
 

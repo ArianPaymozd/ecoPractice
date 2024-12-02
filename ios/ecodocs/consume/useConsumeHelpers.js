@@ -65,20 +65,24 @@ const useConsumeHelpers = () => {
   const inputs = {
     singleLineText: true,
     checkBox: true,
-    radio: true,
-    multiLineText: true,
-    table: true,
     drawing: true,
+    slider: true,
     longitudeLatitude: true,
     timestamp: true,
     date: true,
     temperature: true,
-    precipitation: true,
     windSpeed: true,
     windDirection: true,
+    precipitation: true,
     address: true,
     map: true,
-    slider: true,
+    wildlifeSearch: true,
+    plantSearch: true,
+    signature: true,
+    consumerImage: true,
+    radio: true,
+    multiLineText: true,
+    image: true,
   }
   const [totalQuestions, setTotalQuestions] = useState(surveyElements.filter(element => inputs[element.elementType]).length)
 
@@ -171,7 +175,6 @@ const useConsumeHelpers = () => {
       return element
     })
     
-    console.log(newElements)
     setSurveyElements(newElements)
   }
 

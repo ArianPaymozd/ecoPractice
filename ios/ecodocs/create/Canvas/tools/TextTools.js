@@ -37,11 +37,13 @@ const TextTools = ({useCanvasHelpers}) => {
 
 
     nativeFonts,
+    nonNativeFonts,
 
 
 
 
     handleEditElement,
+    handleEditNonNativeFontAttribute
   } = useCanvasHelpers 
   const keyboardHeight = useKeyboard()
   const height = useSharedValue(0)
@@ -54,6 +56,29 @@ const TextTools = ({useCanvasHelpers}) => {
   useEffect(() => {
     height.value = keyboardHeight
   }, [keyboardHeight])
+
+
+  const handleChangeFont = (font) => {
+    if (!nonNativeFonts.includes(font)) {
+      handleEditElement("font", font, selected.elementID)
+    } else {
+      if (selected.bold) font += "-Bold"
+      if (selected.italic) font += "-Italic"
+      handleEditElement("font", font, selected.elementID)
+    }
+  }
+
+  const handleChangeTextAttribute = (attribute, value) => {
+    let font = selected.font.split("-")[0]
+    if (!nonNativeFonts.includes(font)) {
+      handleEditElement(attribute, value, selected.elementID)
+    } else {
+      if ((attribute === "bold" && value) || (attribute !== "bold" && selected.bold)) font += "-Bold"
+      if ((attribute === "italic" && value) || (attribute !== "italic" && selected.italic)) font += "-Italic"
+      handleEditNonNativeFontAttribute(attribute, value, font, selected.elementID)
+    }
+  }
+
 
   return (
     <>
@@ -102,7 +127,7 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement("bold", selected.bold ? false : true, selected.elementID)}
+          onPress={() => handleChangeTextAttribute("bold", selected.bold ? false : true)}
         >
           <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
         </TouchableOpacity>
@@ -110,7 +135,7 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement("italic", selected.italic ? false : true, selected.elementID)}
+          onPress={() => handleChangeTextAttribute("italic", selected.italic ? false : true)}
         >
           <EcoItalics height={getResponsiveHeight(14)} width={getResponsiveWidth(12)} />
         </TouchableOpacity>
@@ -130,13 +155,13 @@ const TextTools = ({useCanvasHelpers}) => {
             marginLeft: getResponsiveWidth(16),
           }}
         />
-        <TouchableOpacity
+        {/* <TouchableOpacity
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
         >
           <EcoAnnotate height={getResponsiveHeight(17)} width={getResponsiveWidth(17)} />
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <TouchableOpacity
           style={{
             marginLeft: getResponsiveWidth(24),
@@ -145,15 +170,15 @@ const TextTools = ({useCanvasHelpers}) => {
         >
           <EcoHighlight height={getResponsiveHeight(14)} width={getResponsiveWidth(14)} />
         </TouchableOpacity>
-        <View 
+        {/* <View 
           style={{
             height: getResponsiveHeight(25),
             width: 1,
             backgroundColor: "#818181",
             marginLeft: getResponsiveWidth(16),
           }}
-        />
-        <TouchableOpacity
+        /> */}
+        {/* <TouchableOpacity
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
@@ -184,23 +209,24 @@ const TextTools = ({useCanvasHelpers}) => {
           onPress={() => handleEditElement("textAlignment", "justify", selected.elementID)}
         >
           <EcoBlockAlign height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         </Pressable>
       </Animated.ScrollView>
       {
         showTextOptions && 
-        <View
-          style={{
+        <Animated.View
+          style={[{
             position: "absolute",
             bottom: 0,
             left: 0,
             width: getResponsiveWidth(390),
-            height: getResponsiveHeight(324),
+            // height: getResponsiveHeight(324),
             backgroundColor: "#2A2A2A",
             zIndex: 20,
             paddingTop: getResponsiveHeight(28),
+            paddingBottom: getResponsiveHeight(28),
             paddingHorizontal: getResponsiveWidth(16),
-          }}
+          }, heightStyle]}
         >
           <View
             style={{
@@ -223,7 +249,7 @@ const TextTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
-              onPress={() => handleEditElement("bold", selected.bold ? false : true, selected.elementID)}
+              onPress={() => handleChangeTextAttribute("bold", selected.bold ? false : true)}
             >
               <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -231,7 +257,7 @@ const TextTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
-              onPress={() => handleEditElement("italic", selected.italic ? false : true, selected.elementID)}
+              onPress={() => handleChangeTextAttribute("italic", selected.italic ? false : true)}
             >
               <EcoItalics height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -277,7 +303,7 @@ const TextTools = ({useCanvasHelpers}) => {
                   fontSize: getResponsiveHeight(15),
                 }}
               >
-                {selected.font}
+                {selected.font.split("-")[0]}
               </Text>
               <View
                 style={{
@@ -344,7 +370,7 @@ const TextTools = ({useCanvasHelpers}) => {
               </TouchableOpacity>
             </View>
           </View>
-          <View
+          {/* <View
             style={{
               height: getResponsiveHeight(55),
               borderBottomColor: "rgba(204, 204, 204, 0.55)",
@@ -432,15 +458,15 @@ const TextTools = ({useCanvasHelpers}) => {
                 <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
               </View>
             </View>
-          </View>
-        </View>
+          </View> */}
+        </Animated.View>
       }
       {
         showFontOptions && 
         <SlideUp
           zIndex={35} 
           avoid={true}
-          offset={-20}
+          offset={100}
           toggler={() => setShowFontOptions(false)}
         >
           <View
@@ -484,11 +510,11 @@ const TextTools = ({useCanvasHelpers}) => {
               }}
             >
               {
-                nativeFonts.sort((a, b) => a.toLowerCase() - b.toLowerCase()).map((font, index) => {
+                [...nativeFonts, ...nonNativeFonts].sort((a, b) => a.toLowerCase() - b.toLowerCase()).map((font, index) => {
                   return (
                     <TouchableOpacity
                       key={index}
-                      onPress={() => handleEditElement("font", font, selected.elementID)}
+                      onPress={() => handleChangeFont(font)}
                       style={{
                         flexDirection: "row",
                         alignItems: "center",

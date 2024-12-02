@@ -154,7 +154,12 @@ const Canvas = ({useCreateHelpers}) => {
             justifyContent: 'space-between',
           }}
         >
-          <TouchableOpacity onPress={() => {undo.current.length > 0 ? setShowLeaveDoc(true) : handleLeaveCanvas()}}>
+          <TouchableOpacity 
+            onPress={() => {
+              handleUnselectElement()
+              undo.current.length > 0 ? setShowLeaveDoc(true) : handleLeaveCanvas()
+            }}
+          >
             <EcoArrow />
           </TouchableOpacity>
           <View style={{

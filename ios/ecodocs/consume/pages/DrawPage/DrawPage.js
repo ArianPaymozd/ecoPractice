@@ -129,7 +129,7 @@ const DrawPage = ({useConsumeHelpers}) => {
           backgroundColor: "#1E1E1E",
         }}
       >
-      <AnimatedTouchable
+      {drawElement.elementType === "drawing" && <AnimatedTouchable
         style={[{
           position: "absolute",
           right: getResponsiveWidth(16),
@@ -145,7 +145,7 @@ const DrawPage = ({useConsumeHelpers}) => {
         onPress={() => setFocused(prev => !prev)}
       >
         <EcoEdit height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
-      </AnimatedTouchable>
+      </AnimatedTouchable>}
       <View
         style={{
           flexDirection: "row",
@@ -421,7 +421,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                   <AnimatedItem
                     item={item}
                     key={`line-${index}`}
-                    aspectRatio= {233/1}
+                    aspectRatio= {233/20}
                     useDrawHelpers={helpers}
                   >
                     

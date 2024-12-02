@@ -202,7 +202,6 @@ const useDrawHelpers = (useConsumeHelpers) => {
   useEffect(() => {
     const element = surveyElements.find(i => i.elementID === drawID)
     if (element && element.paths && element.paths.length > 0) {
-      console.log("ELEMENT", element.paths)
       setPaths(element.paths)
       setActionState(element.paths.length)
     }
@@ -269,7 +268,6 @@ const useDrawHelpers = (useConsumeHelpers) => {
     if (moving.value) {
       top.value = translationY
       left.value = translationX
-      console.log(translationX, translationY)
     }
   }
   const endMove = (event) => {

@@ -29,6 +29,18 @@ export default function App() {
     'Poppins-Bold': require('./assets/fonts/Poppins-Bold.ttf'),
     'Poppins-Italic': require('./assets/fonts/Poppins-Italic.ttf'),
     'Lato-Regular': require('./assets/fonts/Lato-Regular.ttf'),
+    'Calibri': require('./assets/fonts/calibri.ttf'),
+    'Calibri-Bold': require('./assets/fonts/calibri-bold.ttf'),
+    'Calibri-Italic': require('./assets/fonts/calibri-italic.ttf'),
+    'Calibri-Bold-Italic': require('./assets/fonts/calibri-bold-italic.ttf'),
+    'Aptos': require('./assets/fonts/aptos-regular.ttf'),
+    'Aptos-Bold': require('./assets/fonts/aptos-bold.ttf'),
+    'Aptos-Italic': require('./assets/fonts/aptos-italic.ttf'),
+    'Aptos-Bold-Italic': require('./assets/fonts/aptos-bold-italic.ttf'),
+    'Roboto': require('./assets/fonts/roboto-mono-regular.ttf'),
+    'Roboto-Bold': require('./assets/fonts/roboto-mono-bold.ttf'),
+    'Roboto-Italic': require('./assets/fonts/roboto-mono-italic.ttf'),
+    'Roboto-Bold-Italic': require('./assets/fonts/roboto-mono-bold-italic.ttf'),
   });
 
   useEffect(() => {
