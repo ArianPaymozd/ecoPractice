@@ -1569,7 +1569,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setComponentSearch(name)
   }
 
-  const handleEditNonNativeFontAttribute = (key, value, font, elementID) => {
+  const handleEditNonNativeFontAttribute = (key, value, font, elementID, fontKey = "font") => {
     const prevValue = elements.find(doc => doc.elementID === elementID)
     addAction(`edit`, prevValue)
     const newElements = [...elements].map(element => {
@@ -1577,7 +1577,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
         return {
           ...element,
           [key]: value,
-          font: font
+          [fontKey]: font
         };
       }
       return element
@@ -1999,6 +1999,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
   const handleSelectElement = (element) => {
+    setShowTextOptions(false)
     setSelected({ elementType: element.elementType })
     if (element.elementType === "table") {
       tableData.value = element
@@ -2037,6 +2038,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setAdjustingDimensions(null)
     setMoving(false)
     setCellAdjustment(null)
+    setShowTextOptions(false)
+    setShowFontOptions(false)
+    setEditingTable(false)
+    setEditingCheckbox(false)
+    setEditingRadio(false)
     invalid.value = false
     resizeHeight.value = 0
     resizeWidth.value = 0

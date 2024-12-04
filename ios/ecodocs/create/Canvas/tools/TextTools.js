@@ -271,7 +271,7 @@ const TextTools = ({useCanvasHelpers}) => {
             </TouchableOpacity>
           </View>
           <TouchableOpacity
-            onPress={() => setShowFontOptions(true)}
+            onPress={() => {setFocused(false); setShowFontOptions(true)}}
             style={{
               height: getResponsiveHeight(55),
               borderBottomColor: "rgba(204, 204, 204, 0.55)",

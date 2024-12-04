@@ -84,6 +84,7 @@ const Canvas = ({useCreateHelpers}) => {
     showDeleteComponent, setShowDeleteComponent,
     editingTable,
     showLeaveDoc, setShowLeaveDoc,
+    focused,
 
 
 
@@ -261,7 +262,7 @@ const Canvas = ({useCreateHelpers}) => {
         </View>
         <GestureDetector gesture={gestures}>
           <Pressable
-            disabled={Keyboard.isVisible()}
+            disabled={focused}
             onPress={() => handleUnselectElement()}
             style={{
               height: getResponsiveHeight(436),

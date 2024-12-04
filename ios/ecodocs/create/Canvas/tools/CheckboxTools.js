@@ -36,6 +36,12 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 		checkboxData, setCheckboxData,
 		optionCount, setOptionCount,
 		focused, setFocused,
+    showFontOptions, setShowFontOptions,
+
+
+
+    nativeFonts,
+    nonNativeFonts,
 
 
 
@@ -44,10 +50,35 @@ const CheckboxTools = ({useCanvasHelpers}) => {
     handleEditElementText,
 		handleAddCheckboxOption,
 		handleRemoveCheckboxOption,
+    handleEditNonNativeFontAttribute,
 
   } = useCanvasHelpers 
   const keyboardHeight = useKeyboard()
   const [focusedItem, setFocusedItem] = useState(null)
+
+
+  const handleChangeFont = (font) => {
+    const key = `check_${focusedItem}_font`
+    if (!nonNativeFonts.includes(font)) {
+      handleEditElement(key, font, selected.elementID)
+    } else {
+      if (selected[`check_${focusedItem}_bold`]) font += "-Bold"
+      if (selected[`check_${focusedItem}_italic`]) font += "-Italic"
+      handleEditElement(key, font, selected.elementID)
+    }
+  }
+
+  const handleChangeTextAttribute = (attribute, value) => {
+    let font = selected[`check_${focusedItem}_font`].split("-")[0]
+    if (!nonNativeFonts.includes(font)) {
+      handleEditElement(attribute, value, selected.elementID)
+    } else {
+      if ((attribute === `check_${focusedItem}_bold` && value) || (attribute !== `check_${focusedItem}_bold` && selected[`check_${focusedItem}_bold`])) font += "-Bold"
+      if ((attribute === `check_${focusedItem}_italic` && value) || (attribute !== `check_${focusedItem}_italic` && selected[`check_${focusedItem}_italic`])) font += "-Italic"
+      handleEditNonNativeFontAttribute(attribute, value, font, selected.elementID, `check_${focusedItem}_font`)
+    }
+  }
+
 
   return (
     <>
@@ -267,7 +298,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(24),
               }}
-              onPress={() => handleEditElement(`check_${focusedItem}_bold`, selected[`check_${focusedItem}_bold`] ? false : true, selected.elementID)}
+              onPress={() => handleChangeTextAttribute(`check_${focusedItem}_bold`, selected[`check_${focusedItem}_bold`] ? false : true)}
             >
               <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -275,7 +306,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(24),
               }}
-              onPress={() => handleEditElement(`check_${focusedItem}_italic`, selected[`check_${focusedItem}_italic`] ? false : true, selected.elementID)}
+              onPress={() => handleChangeTextAttribute(`check_${focusedItem}_italic`, selected[`check_${focusedItem}_italic`] ? false : true)}
             >
               <EcoItalics height={getResponsiveHeight(14)} width={getResponsiveWidth(12)} />
             </TouchableOpacity>
@@ -329,7 +360,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
-              onPress={() => handleEditElement(`check_${focusedItem}_bold`, selected[`check_${focusedItem}_bold`] ? false : true, selected.elementID)}
+              onPress={() => handleChangeTextAttribute(`check_${focusedItem}_bold`, selected[`check_${focusedItem}_bold`] ? false : true)}
             >
               <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -337,7 +368,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
-              onPress={() => handleEditElement(`check_${focusedItem}_italic`, selected[`check_${focusedItem}_italic`] ? false : true, selected.elementID)}
+              onPress={() => handleChangeTextAttribute(`check_${focusedItem}_italic`, selected[`check_${focusedItem}_italic`] ? false : true)}
             >
               <EcoItalics height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -350,7 +381,8 @@ const CheckboxTools = ({useCanvasHelpers}) => {
               <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
           </View>
-          <View
+          <TouchableOpacity
+            onPress={() => setShowFontOptions(true)}
             style={{
               height: getResponsiveHeight(55),
               borderBottomColor: "rgba(204, 204, 204, 0.55)",
@@ -382,7 +414,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
                   fontSize: getResponsiveHeight(15),
                 }}
               >
-                {selected[`check_${focusedItem}_font`] || "Arial"}
+                {selected[`check_${focusedItem}_font`].split("-")[0]}
               </Text>
               <View
                 style={{
@@ -393,7 +425,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
                 <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
               </View>
             </View>
-          </View>
+          </TouchableOpacity>
           <View
             style={{
               height: getResponsiveHeight(55),
@@ -450,6 +482,90 @@ const CheckboxTools = ({useCanvasHelpers}) => {
             </View>
           </View>
         </View>
+      }
+      {
+        showFontOptions && 
+        <SlideUp
+          zIndex={40} 
+          avoid={true}
+          offset={100}
+          toggler={() => setShowFontOptions(false)}
+        >
+          <View
+            style={{
+              height: getResponsiveHeight(399),
+              width: deviceWidth,
+              backgroundColor: "#1E1E1E",
+              paddingHorizontal: getResponsiveWidth(16),
+              paddingTop: getResponsiveHeight(28),
+            }}
+          >
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                borderBottomColor: "#5A5A5A",
+                borderBottomWidth: 1,
+                paddingBottom: getResponsiveHeight(20),
+              }}
+            >
+              <TouchableOpacity
+                hitSlop={getResponsiveHeight(10)}
+                onPress={() => setShowFontOptions(false)}
+              >
+                <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+              </TouchableOpacity>
+              <Text
+                style={{
+                  color: "#F1F1F1",
+                  fontFamily: "Poppins-SemiBold",
+                  fontSize: getResponsiveHeight(18),
+                  marginLeft: getResponsiveWidth(20),
+                }}
+              >
+                Font
+              </Text>
+            </View>
+            <ScrollView
+              style={{
+                height: getResponsiveHeight(296),
+              }}
+            >
+              {
+                [...nativeFonts, ...nonNativeFonts].sort((a, b) => a.toLowerCase() - b.toLowerCase()).map((font, index) => {
+                  return (
+                    <TouchableOpacity
+                      key={index}
+                      onPress={() => handleChangeFont(font)}
+                      style={{
+                        flexDirection: "row",
+                        alignItems: "center",
+                        borderBottomColor: "#5A5A5A",
+                        borderBottomWidth: 1,
+                        height: getResponsiveHeight(55),
+                      }}
+                    >
+                      <Text
+                        style={{
+                          color: "#F1F1F1",
+                          fontFamily: font,
+                          fontSize: getResponsiveHeight(15),
+                        }}
+                      >
+                        {font}
+                      </Text>
+                    </TouchableOpacity>
+                  )
+                })
+              }
+              <View 
+                style={{
+                  height: getResponsiveHeight(55),
+                }}
+              />
+            </ScrollView>
+          </View>
+        </SlideUp>
       }
 				</>
 			}

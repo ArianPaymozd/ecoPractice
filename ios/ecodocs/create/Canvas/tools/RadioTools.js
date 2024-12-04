@@ -37,17 +37,44 @@ const RadioTools = ({useCanvasHelpers}) => {
     showFontOptions, setShowFontOptions,
 
 
+    nativeFonts,
+    nonNativeFonts,
+
+
 
 
     handleEditElement,
     handleEditElementText,
     handleRemoveRadioOption,
     handleAddRadioOption,
+    handleEditNonNativeFontAttribute,
 
   } = useCanvasHelpers 
 
   const keyboardHeight = useKeyboard()
   const [focusedItem, setFocusedItem] = useState(null)
+
+  const handleChangeFont = (font) => {
+    const key = `radio_${focusedItem}_font`
+    if (!nonNativeFonts.includes(font)) {
+      handleEditElement(key, font, selected.elementID)
+    } else {
+      if (selected[`radio_${focusedItem}_bold`]) font += "-Bold"
+      if (selected[`radio_${focusedItem}_italic`]) font += "-Italic"
+      handleEditElement(key, font, selected.elementID)
+    }
+  }
+
+  const handleChangeTextAttribute = (attribute, value) => {
+    let font = selected[`radio_${focusedItem}_font`].split("-")[0]
+    if (!nonNativeFonts.includes(font)) {
+      handleEditElement(attribute, value, selected.elementID)
+    } else {
+      if ((attribute === `radio_${focusedItem}_bold` && value) || (attribute !== `radio_${focusedItem}_bold` && selected[`radio_${focusedItem}_bold`])) font += "-Bold"
+      if ((attribute === `radio_${focusedItem}_italic` && value) || (attribute !== `radio_${focusedItem}_italic` && selected[`radio_${focusedItem}_italic`])) font += "-Italic"
+      handleEditNonNativeFontAttribute(attribute, value, font, selected.elementID, `radio_${focusedItem}_font`)
+    }
+  }
 
   return (
     <>
@@ -267,7 +294,7 @@ const RadioTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(24),
               }}
-              onPress={() => handleEditElement(`radio_${focusedItem}_bold`, selected[`radio_${focusedItem}_bold`] ? false : true, selected.elementID)}
+              onPress={() => handleChangeTextAttribute(`radio_${focusedItem}_bold`, selected[`radio_${focusedItem}_bold`] ? false : true)}
             >
               <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -275,7 +302,7 @@ const RadioTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(24),
               }}
-              onPress={() => handleEditElement(`radio_${focusedItem}_italic`, selected[`radio_${focusedItem}_italic`] ? false : true, selected.elementID)}
+              onPress={() => handleChangeTextAttribute(`radio_${focusedItem}_italic`, selected[`radio_${focusedItem}_italic`] ? false : true)}
             >
               <EcoItalics height={getResponsiveHeight(14)} width={getResponsiveWidth(12)} />
             </TouchableOpacity>
@@ -329,7 +356,7 @@ const RadioTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
-              onPress={() => handleEditElement(`radio_${focusedItem}_bold`, selected[`radio_${focusedItem}_bold`] ? false : true, selected.elementID)}
+              onPress={() => handleChangeTextAttribute(`radio_${focusedItem}_bold`, selected[`radio_${focusedItem}_bold`] ? false : true)}
             >
               <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -337,7 +364,7 @@ const RadioTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(48),
               }}
-              onPress={() => handleEditElement(`radio_${focusedItem}_italic`, selected[`radio_${focusedItem}_italic`] ? false : true, selected.elementID)}
+              onPress={() => handleChangeTextAttribute(`radio_${focusedItem}_italic`, selected[`radio_${focusedItem}_italic`] ? false : true)}
             >
               <EcoItalics height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
             </TouchableOpacity>
@@ -383,7 +410,7 @@ const RadioTools = ({useCanvasHelpers}) => {
                   fontSize: getResponsiveHeight(15),
                 }}
               >
-                {selected[`radio_${focusedItem}_font`] || "Arial"}
+                {selected[`radio_${focusedItem}_font`].split("-")[0]}
               </Text>
               <View
                 style={{
@@ -453,23 +480,88 @@ const RadioTools = ({useCanvasHelpers}) => {
         </View>
       }
       {
-        showFontOptions &&
-        <View
-          style={{
-            position: "absolute",
-            bottom: keyboardHeight,
-            left: 0,
-            width: getResponsiveWidth(390),
-            height: getResponsiveHeight(224),
-            backgroundColor: "#2A2A2A",
-            zIndex: 20,
-            paddingTop: getResponsiveHeight(28),
-            paddingHorizontal: getResponsiveWidth(16),
-          }}
-          zIndex={40}
+        showFontOptions && 
+        <SlideUp
+          zIndex={40} 
+          avoid={true}
+          offset={100}
+          toggler={() => setShowFontOptions(false)}
         >
-          
-        </View>
+          <View
+            style={{
+              height: getResponsiveHeight(399),
+              width: deviceWidth,
+              backgroundColor: "#1E1E1E",
+              paddingHorizontal: getResponsiveWidth(16),
+              paddingTop: getResponsiveHeight(28),
+            }}
+          >
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                borderBottomColor: "#5A5A5A",
+                borderBottomWidth: 1,
+                paddingBottom: getResponsiveHeight(20),
+              }}
+            >
+              <TouchableOpacity
+                hitSlop={getResponsiveHeight(10)}
+                onPress={() => setShowFontOptions(false)}
+              >
+                <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+              </TouchableOpacity>
+              <Text
+                style={{
+                  color: "#F1F1F1",
+                  fontFamily: "Poppins-SemiBold",
+                  fontSize: getResponsiveHeight(18),
+                  marginLeft: getResponsiveWidth(20),
+                }}
+              >
+                Font
+              </Text>
+            </View>
+            <ScrollView
+              style={{
+                height: getResponsiveHeight(296),
+              }}
+            >
+              {
+                [...nativeFonts, ...nonNativeFonts].sort((a, b) => a.toLowerCase() - b.toLowerCase()).map((font, index) => {
+                  return (
+                    <TouchableOpacity
+                      key={index}
+                      onPress={() => handleChangeFont(font)}
+                      style={{
+                        flexDirection: "row",
+                        alignItems: "center",
+                        borderBottomColor: "#5A5A5A",
+                        borderBottomWidth: 1,
+                        height: getResponsiveHeight(55),
+                      }}
+                    >
+                      <Text
+                        style={{
+                          color: "#F1F1F1",
+                          fontFamily: font,
+                          fontSize: getResponsiveHeight(15),
+                        }}
+                      >
+                        {font}
+                      </Text>
+                    </TouchableOpacity>
+                  )
+                })
+              }
+              <View 
+                style={{
+                  height: getResponsiveHeight(55),
+                }}
+              />
+            </ScrollView>
+          </View>
+        </SlideUp>
       }
 				</>
 			}
