@@ -23,7 +23,9 @@ const AppPage = ({useCreatePageHelpers}) => {
     getResponsiveHeight,
     getResponsiveWidth,
     deviceWidth,
-    userRole
+    userRole,
+    setAppState,
+    setDocID
   } = useUniversalState();
 
   const {
@@ -98,24 +100,35 @@ const AppPage = ({useCreatePageHelpers}) => {
           appColor='#BFACE4'
         />
       </View>
-      <View
+      <TouchableOpacity
+        disabled={userRole[`assignedUser_ecoDocs`] !== true}
         style={{
           ...gridArea(844, 9, [250, 1, 473, 8]),
           flexDirection: 'row',
           justifyContent: 'space-between',
           marginTop: getResponsiveHeight(24),
         }}
+        onPress={() => {
+          setDocID('');
+          setAppState(2);
+        }}
       >
-        <AppPageItem
-          showArrow={false}
-          showPlus={false}
-          app='ecodocs'
-          appName='ecoDocs'
-          assetObj={filteredAAs}
-          appColor='#DCC38C'
-          locked={true}
-        />
-      </View>
+        <View
+          style={{
+            pointerEvents: "none",
+          }}
+        >
+          <AppPageItem
+            showArrow={false}
+            showPlus={false}
+            app='ecodocs'
+            appName='ecoDocs'
+            assetObj={filteredAAs}
+            appColor='#DCC38C'
+            locked={userRole[`assignedUser_ecoDocs`] !== true}
+          />
+        </View>
+      </TouchableOpacity>
 
       <LinearGradient
         start={[0, 0]}

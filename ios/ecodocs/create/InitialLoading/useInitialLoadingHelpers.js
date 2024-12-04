@@ -106,11 +106,9 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
         setDocInfo(template)
         setModalDocID(docID)
         const foundSurvey = surveys.find(i => i.surveyID === docsSurveyVersion)
-        console.log("FOUND SURVEY", foundSurvey)
         if (foundSurvey && foundSurvey !== undefined && docUserState === "consumer") {
           setSurveyInfo(foundSurvey)
           const {survey, elements} = await getSurvey(docID, foundSurvey.versionID, foundSurvey.userEmail)
-          console.log("SURVEY", elements)
           setSurveyElements(elements)
           setUserState(1)
           setShowLoading(false)

@@ -22,6 +22,7 @@ import EcoBlueCheck from '../../../../assets/EcoBlueCheck.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import CancelingSub from '../popups/CancelingSub';
 import CanceledSub from '../popups/CanceledSub';
+import { LinearGradient } from 'expo-linear-gradient';
 
 const Licenses = ({useOrgSettingshelpers}) => {
   const {
@@ -272,13 +273,13 @@ const Licenses = ({useOrgSettingshelpers}) => {
     <ScrollView
       style={{
         position: 'absolute',
-        height: getPixelsFromRow(380),
+        height: getPixelsFromRow(532),
         top: getPixelsFromRow(310),
         width: getResponsiveWidth(390),
       }}
     >
       <Pressable>
-        {filteredUsers
+        {[...filteredUsers, ...filteredUsers, ...filteredUsers]
         .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
         .map((user, idx) => {
           return (
@@ -344,6 +345,11 @@ const Licenses = ({useOrgSettingshelpers}) => {
           );
         })}
       </Pressable>
+      <View 
+        style={{
+          height: getResponsiveHeight(64),
+        }}
+      />
     </ScrollView>
     {cancelingSub &&
       <CancelingSub useOrgSettingshelpers={useOrgSettingshelpers} />

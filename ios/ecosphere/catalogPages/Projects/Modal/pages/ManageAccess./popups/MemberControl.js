@@ -357,7 +357,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
         </View>
 
         
-        <View
+        {/* <View
           style={{
             flexDirection: 'row',
             marginTop: getResponsiveHeight(28),
@@ -445,7 +445,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
               />
             </TouchableOpacity>
           }
-        </View>
+        </View> */}
 
 
         <View

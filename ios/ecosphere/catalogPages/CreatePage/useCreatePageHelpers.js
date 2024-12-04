@@ -331,6 +331,7 @@ const useCreatePageHelpers = () => {
     setBuffering(true);
     setSelectedProjectID(projectID);
     await getProjectStations(projectID);
+    await getProjectDocs(projectID);
     setShowAppPage(true);
     setBuffering(false);
   };

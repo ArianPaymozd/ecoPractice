@@ -90,7 +90,6 @@ const useTemplateHelpers = (useCreateHelpers) => {
   useEffect(() => {
     let favorites = []
     let org = []
-    console.log(mostUsedTags)
     let global = {
       [mostUsedTags[0].tag]: [],
       [mostUsedTags[1].tag]: [],
