@@ -448,7 +448,6 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
 
 
   const drag = Gesture.Pan()
-  .minDistance(1)
   .onStart(() => {
     dragY.value = 0
   })
@@ -458,14 +457,14 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     dragY.value = translationY
     if (!curNodeRef.current) return
     const realY = initialY.value + translationY
-    if (dragType === "move") {
+    // if (dragType === "move") {
       if (curNodeRef.current.prev && realY <= curNodeRef.current.prev?.top ) moveItem("up", realY)
       if (curNodeRef.current.next && realY >= curNodeRef.current.next?.top ) moveItem("down", realY)
-    }
-    if (dragType === "switch") {
-      if (curNodeRef.current.prev && realY <= curNodeRef.current.prev?.top ) switchItem("up", realY)
-      if (curNodeRef.current.next && realY >= curNodeRef.current.next?.top ) switchItem("down", realY)
-    }
+    // }
+    // if (dragType === "switch") {
+    //   if (curNodeRef.current.prev && realY <= curNodeRef.current.prev?.top ) switchItem("up", realY)
+    //   if (curNodeRef.current.next && realY >= curNodeRef.current.next?.top ) switchItem("down", realY)
+    // }
     // const currentY = elementInfo[selectedElement.elementID].y + translationY
     // const index = sortedIndex(currentY)
     // const newElementsOrder = dragType === "move" ? moveItem(velocityY) : switchItem([...initialOrder], index)
@@ -756,13 +755,13 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     curNodeRef.current = element
     initialListRef.current = listRef.current
     initialY.value = element.top
-    if (dragType === "switch") {
-      initialNextRef.current = element.next?.value.elementID || null
-      initialPrevRef.current = element.prev?.value.elementID || null
-    }
+    // if (dragType === "switch") {
+    //   initialNextRef.current = element.next?.value.elementID || null
+    //   initialPrevRef.current = element.prev?.value.elementID || null
+    // }
     // setLastIndex(previewElements.findIndex(i => i.elementID === element.elementID))
     // setSelectedElement(element)
-    setDragType(dragType)
+    // setDragType(dragType)
     // setInitialIndex(element.index)
     // setInitialOrder(previewElements)
   }

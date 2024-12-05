@@ -121,7 +121,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
         moveStyles,
       ]}
     >
-      <TouchableOpacity 
+      {/* <TouchableOpacity 
         onPressIn={() => handleSelectElement(listRef.current.find(element.elementID), "switch")}
         style={{
           position: "absolute",
@@ -134,7 +134,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
           borderWidth: 1,
           borderRadius: 4,
         }}
-      />
+      /> */}
       <TouchableOpacity
         onPressIn={() => handleSelectElement(listRef.current.find(element.elementID), "move")}
         style={{

@@ -44,8 +44,8 @@ const useSliderHelpers = (element, handler) => {
 	.onEnd((event) => {
 		if (!sliding) return
 		const { translationX } = event
-		const tickValues = Array(11).fill(0).map((value, idx) => {
-			return getResponsiveWidth((358) / 10) * idx
+		const tickValues = Array(10).fill(0).map((value, idx) => {
+			return getResponsiveWidth((358) / 9) * idx
 		})
 
 		const ballPosition = (translationX + sliderStart) + getResponsiveWidth(10)

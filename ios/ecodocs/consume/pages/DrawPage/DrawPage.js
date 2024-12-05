@@ -206,7 +206,7 @@ const DrawPage = ({useConsumeHelpers}) => {
               onPress={() => handleUnselect()}
               style={{
                 width: getResponsiveWidth(358),
-                height: getResponsiveHeight(drawElement.elementType !== "signature" ? 463 : 100),
+                height: getResponsiveHeight(drawElement.elementType !== "signature" ? 390 : 100),
                 backgroundColor: "#F1F1F1",
                 marginTop: getResponsiveHeight(drawElement.elementType === "signature" ? 280: 100),
                 marginLeft: getResponsiveWidth(16),
@@ -214,7 +214,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                 alignItems: "center",
               }}
             >
-              <Svg height={getResponsiveHeight(drawElement.elementType !== "signature" ? 463 : 100)} width={getResponsiveWidth(358)}>
+              <Svg height={getResponsiveHeight(drawElement.elementType !== "signature" ? 390 : 100)} width={getResponsiveWidth(358)}>
                 {drawState === "draw" && <Path
                   d={curPath.path.join('')}
                   stroke={curPath.color}
