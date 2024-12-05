@@ -64,7 +64,7 @@ const Map = ({element, handler}) => {
         <Marker coordinate={curMapCoord  ? { latitude: curMapCoord[0], longitude: curMapCoord[1] } : { latitude: 0, longitude: 0 }} />
       </MapView>
     </View>
-		{!element.image ? (
+		{!element.answer_image ? (
 			<Pressable
 				onPress={() => getMapScreenshot()}
 				style={{
@@ -91,7 +91,7 @@ const Map = ({element, handler}) => {
       <>
       <View>
        <Image 
-          source={{ uri: element.image.uri}} 
+          source={{uri: typeof element.answer_image === "string" ? element.answer_image : element.answer_image.uri}}
           style={{
             width: getResponsiveWidth(358),
             height: getResponsiveHeight(201),

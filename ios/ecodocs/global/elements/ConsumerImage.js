@@ -37,7 +37,7 @@ const ConsumerImage = ({element, handler}) => {
   };
 	
 	return (
-		!element['answer_consumerImage'] ? (
+		!element.answer_image ? (
 			<Pressable
 				onPress={() => getConsumerImage()}
 				style={{
@@ -72,7 +72,8 @@ const ConsumerImage = ({element, handler}) => {
 				onPress={() => getConsumerImage()}
 			>
 				<Image 
-          source={{ uri: element['answer_consumerImage'] }} 
+          
+          source={{uri: typeof element.answer_image === "string" ? element.answer_image : element.answer_image.uri}}
           style={{
             width: getResponsiveWidth(358),
             height: getResponsiveHeight(201),

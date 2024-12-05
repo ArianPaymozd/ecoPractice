@@ -37,6 +37,7 @@ const useConsumeHelpers = () => {
     getShowPages,
     updateShowSubmitResponse,
     getSurveys,
+    updateSurveyElementImage,
   } = useFetchHelpers()
   
   
@@ -100,6 +101,7 @@ const useConsumeHelpers = () => {
     let count = 0
 
     surveyElements.forEach((element) => {
+      if (element.answer_image) console.log("IMAGE ANSWER", element.answer_image)
       let found = false
       if (element.elementType === 'radio') {
         Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_value")).map((key) => {
@@ -125,7 +127,8 @@ const useConsumeHelpers = () => {
 
       Object.keys(element).filter(key => 
         key.includes("answer")
-        || key === "paths"
+        || (key === "paths" && element[key].length > 0)
+        || (key === "answer_image" && element[key] !== null)
       ).map((key) => {
         if (found) return
         found = true
@@ -209,7 +212,7 @@ const useConsumeHelpers = () => {
   const handleMapUpload = async (elementID, file) => {
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        element.image = { uri: file }
+        element.answer_image = { uri: file }
       }
       return element
     })
@@ -388,6 +391,15 @@ const useConsumeHelpers = () => {
       setShowSubmitResponse(false)
     }
     await saveSurvey(surveyElements, answeredQuestions, totalQuestions)
+    const newImages = surveyElements.filter(doc => doc.answer_image !== null && typeof doc.answer_image === "object").map(doc => {
+      return {
+        image: doc.answer_image.uri,
+        element: doc
+      }
+    })
+    for (const image of newImages) {
+      await updateSurveyElementImage(image.element, image.image)
+    }
     setPopupMsgState({ message: `Progress saved!`, success: true });
     setClearPopupState(true);
     const newSurveys = await getSurveys()
@@ -439,7 +451,7 @@ const useConsumeHelpers = () => {
     }
     const newElements = [...surveyElements].map((element) => {
       if (element.elementID === elementID) {
-        element[`answer_consumerImage`] = result['assets'][0]['uri']
+        element.answer_image = {uri: result.assets[0].uri}
       }
       return element
     })

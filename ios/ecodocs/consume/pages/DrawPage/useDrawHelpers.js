@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { StyleSheet } from "react-native";
 import * as DocumentPicker from 'expo-document-picker';
 import Fuse from 'fuse.js';
@@ -56,6 +56,9 @@ const useDrawHelpers = (useConsumeHelpers) => {
   
   // REFS
   
+  const undo = useRef([])
+  const redo = useRef([])
+  const lastTextEditTime = useRef(null)
   
   
   
@@ -145,7 +148,35 @@ const useDrawHelpers = (useConsumeHelpers) => {
   
   
   
-  
+  const addAction = (action, value) => {
+    if (action === "typing") {
+      if (lastTextEditTime.current === null || new Date() - lastTextEditTime.current < 500) {
+        if (lastTextEditTime.current === null) {
+          const newAction = {
+            action: action,
+            value: value,
+          }
+          undo.current.push(newAction)
+        }
+        lastTextEditTime.current = new Date()
+        return
+      } else {
+        const newAction = {
+          action: action,
+          value: value,
+        }
+        lastTextEditTime.current = null
+        undo.current.push(newAction)
+      }
+    } else {
+      const newAction = {
+        action: action,
+        value: value,
+      }
+      undo.current.push(newAction)
+    }
+    if (redo.current.length > 0) redo.current = []
+  }
   // ANIMATIONs
   const rotating = useSharedValue(false)
   const rotateStart = useSharedValue({x: 0, y: 0})
@@ -214,9 +245,6 @@ const useDrawHelpers = (useConsumeHelpers) => {
   const startDraw = (event) => {
     if (drawState !== "draw") return
     const {x, y, translationX, translationY} = event
-    if (actionState < paths.length) {
-      setPaths(prev => (prev.slice(0, actionState)))
-    }
     const newPoint = `M${x.toFixed(
       0,
     )},${y.toFixed(0)} `;
@@ -224,7 +252,8 @@ const useDrawHelpers = (useConsumeHelpers) => {
       color: drawColor,
       width: drawWidth,
       type: 'draw',
-      path: [newPoint]
+      path: [newPoint],
+      id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
     }
     setCurPath(newPath)
   }
@@ -248,13 +277,10 @@ const useDrawHelpers = (useConsumeHelpers) => {
       ...curPath,
       path: curPath.path.join('')
     }
-    let newPaths = [...paths]
-    let newActionState = actionState + 1
-    newActionState = newActionState > newPaths.length + 1 ? newPaths.length : newActionState
-    newPaths = newActionState < newPaths.length + 1 ? newPaths.splice(newActionState, 0, path) : [...paths, path]
-    setActionState(newActionState)
+    let newPaths = [...paths, path]
     setPaths(newPaths);
     setCurPath({path: []});
+    addAction("add", path)
   }
 
 
@@ -273,6 +299,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
   const endMove = (event) => {
     const {translationX, translationY} = event
     if (drawState === "draw" || adjustingDimensions !== null || !moving.value || !drawState) return
+    addAction("move", selectedClipArt)
     moving.value = false
     const newLeft = selectedClipArt.left + translationX
     const newTop = selectedClipArt.top + translationY
@@ -346,6 +373,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
 
   const endSize = () => {
     if (drawState === "draw" || adjustingDimensions === null) return
+    addAction("resize", selectedClipArt)
     const newTop = selectedClipArt.top + top.value
     const newLeft = selectedClipArt.left + left.value
     const newHeight = width.value * (art[selectedClipArt.type].height / art[selectedClipArt.type].width)
@@ -386,6 +414,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
   const endRotate = () => {
     if (!rotating.value) return
     rotating.value = false
+    addAction("rotate", selectedClipArt)
     const newClipArt = {...selectedClipArt, rotation: rotation.value}
     const clipArtIDX = paths.findIndex(i => i.id === selectedClipArt.id)
     const newPaths = [...paths]
@@ -412,6 +441,8 @@ const useDrawHelpers = (useConsumeHelpers) => {
   }
 
   const handleEditText = (text) => {
+    const prevValue = paths.find(p => p.id === id)
+    addAction(`typing`, prevValue)
     const newClipArt = {...selectedClipArt, text}
     const clipArtIDX = paths.findIndex(i => i.id === selectedClipArt.id)
     const newPaths = [...paths]
@@ -440,14 +471,52 @@ const useDrawHelpers = (useConsumeHelpers) => {
     width.value = 0
   }
 
+
   const handleUndo = () => {
-    if (paths.length > 0 && actionState > 0) {
-      setActionState(prev => {return (prev - 1)})
+    if (undo.current.length === 0) return
+    const lastAction = undo.current.pop()
+    const currPath = lastAction.action !== "delete" ? paths.find(p => p.id === lastAction.value.id) : lastAction.value
+    const newAction = {
+      action: lastAction.action,
+      value: currPath,
+    }
+    redo.current = [...redo.current, newAction]
+    const newPaths = lastAction.action !== "add" ? paths.map(p => {
+      if (p.id === lastAction.value.id) {
+        return lastAction.value
+      }
+      return p
+    }) : paths.filter(p => p.id !== lastAction.value.id)
+    if (lastAction.action === "delete") paths.push(lastAction.value)
+    setPaths(newPaths)
+    if (selectedClipArt && selectedClipArt.id === lastAction.value.id && lastAction.action !== "add") {
+      setSelectedClipArt(lastAction.value)
+      height.value = lastAction.value.height
+      width.value = lastAction.value.width
     }
   }
+
   const handleRedo = () => {
-    if (actionState < paths.length) {
-      setActionState(prev => {return (prev + 1)})
+    if (redo.current.length === 0) return
+    const lastAction = redo.current.pop()
+    const currPath = lastAction.action !== "add" ? paths.find(p => p.id === lastAction.value.id) : lastAction.value
+    const newAction = {
+      action: lastAction.action,
+      value: currPath,
+    }
+    undo.current = [...undo.current, newAction]
+    const newPaths = lastAction.action !== "delete" ? paths.map(p => {
+      if (p.id === lastAction.value.id) {
+        return lastAction.value
+      }
+      return p
+    }) : paths.filter(p => p.id !== lastAction.value.id)
+    if (lastAction.action === "add") newPaths.push(lastAction.value)
+    setPaths(newPaths)
+    if (selectedClipArt && selectedClipArt.id === lastAction.value.id && lastAction.action !== "delete") {
+      setSelectedClipArt(lastAction.value)
+      height.value = lastAction.value.height
+      width.value = lastAction.value.width
     }
   }
 
@@ -460,10 +529,10 @@ const useDrawHelpers = (useConsumeHelpers) => {
     newPath.top = top
     newPath.left = left
     setPaths(prev => ([...prev, newPath]))
-    setActionState(prev => {return (prev + 1)})
     setShowShapePicker(false)
     setShowArtPicker(false)
     handleSelectClipart(newPath)
+    addAction("add", newPath)
   }
   
   

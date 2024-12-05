@@ -319,6 +319,34 @@ export const createFetchHelpers = (context) => {
     return versionsJson
   }
 
+  const updateSurveyElementImage = async(element, uri) => {
+    let formData = new FormData();
+    let localUri = uri;
+    let filename = localUri.split('/').pop();
+
+    // Infer the type of the image
+    let match = /\.(\w+)$/.exec(filename);
+    let type = match ? `image/${match[1]}` : 'image';
+
+    formData.append('image', { uri: localUri, name: filename, type });
+    formData.append(
+      'data',
+      JSON.stringify({
+        element: element,
+        key: 'answer_image'
+      })
+    );
+    await fetch(`${Config.ECODOCS_SERVER}/api/surveys/image`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: formData
+    });
+  }
+
+
   const deleteVersion = async(formID, versionID) => {
     await fetch(`${Config.ECODOCS_SERVER}/api/versions/delete`, {
       method: 'POST',
@@ -648,6 +676,7 @@ export const createFetchHelpers = (context) => {
 
 
     createSurvey,
+    updateSurveyElementImage,
     getSurvey,
     getSurveys,
     saveSurvey,

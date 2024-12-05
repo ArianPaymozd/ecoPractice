@@ -225,7 +225,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                 />}
 
                 {paths.length > 0 &&
-                  paths.slice(0, actionState).filter(i => i.type === "draw").map((item, index) => (
+                  paths.filter(i => i.type === "draw").map((item, index) => (
                     <Path
                       key={`path-${index}`}
                       d={item.path}
@@ -241,7 +241,7 @@ const DrawPage = ({useConsumeHelpers}) => {
               </Svg>
 
               {paths.length > 0 &&
-                paths.slice(0, actionState).filter(i => i.type === "text").map((item, index) => {
+                paths.filter(i => i.type === "text").map((item, index) => {
                   return(
                   <AnimatedItem
                     item={item}
@@ -255,7 +255,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                 )})
               }
               {paths.length > 0 &&
-                paths.slice(0, actionState).filter(i => i.type === "arrow").map((item, index) => {
+                paths.filter(i => i.type === "arrow").map((item, index) => {
                   return(
                   <AnimatedItem
                     item={item}
@@ -273,7 +273,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                 )})
               }
               {paths.length > 0 &&
-                paths.slice(0, actionState).filter(i => i.type === "circle").map((item, index) => {
+                paths.filter(i => i.type === "circle").map((item, index) => {
                   return(
                   <AnimatedItem
                     item={item}
@@ -291,7 +291,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                 )})
               }
               {paths.length > 0 &&
-                paths.slice(0, actionState).filter(i => i.type === "diamond").map((item, index) => {
+                paths.filter(i => i.type === "diamond").map((item, index) => {
                   return(
                   <AnimatedItem
                     item={item}
@@ -309,7 +309,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                 )})
               }
               {paths.length > 0 &&
-                paths.slice(0, actionState).filter(i => i.type === "flower").map((item, index) => {
+                paths.filter(i => i.type === "flower").map((item, index) => {
                   return(
                   <AnimatedItem
                     item={item}
@@ -327,7 +327,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                 )})
               }
               {paths.length > 0 &&
-                paths.slice(0, actionState).filter(i => i.type === "plant").map((item, index) => {
+                paths.filter(i => i.type === "plant").map((item, index) => {
                   return(
                   <AnimatedItem
                     item={item}
@@ -345,7 +345,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                 )})
               }
               {paths.length > 0 &&
-                paths.slice(0, actionState).filter(i => i.type === "rock").map((item, index) => {
+                paths.filter(i => i.type === "rock").map((item, index) => {
                   return(
                   <AnimatedItem
                     item={item}
@@ -363,7 +363,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                 )})
               }
               {paths.length > 0 &&
-                paths.slice(0, actionState).filter(i => i.type === "square").map((item, index) => {
+                paths.filter(i => i.type === "square").map((item, index) => {
                   return(
                   <AnimatedItem
                     item={item}
@@ -380,7 +380,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                 )})
               }
               {paths.length > 0 &&
-                paths.slice(0, actionState).filter(i => i.type === "tree").map((item, index) => {
+                paths.filter(i => i.type === "tree").map((item, index) => {
                   return(
                   <AnimatedItem
                     item={item}
@@ -398,7 +398,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                 )})
               }
               {paths.length > 0 &&
-                paths.slice(0, actionState).filter(i => i.type === "triangle").map((item, index) => {
+                paths.filter(i => i.type === "triangle").map((item, index) => {
                   return(
                   <AnimatedItem
                     item={item}
@@ -416,7 +416,7 @@ const DrawPage = ({useConsumeHelpers}) => {
                 )})
               }
               {paths.length > 0 &&
-                paths.slice(0, actionState).filter(i => i.type === "line").map((item, index) => {
+                paths.filter(i => i.type === "line").map((item, index) => {
                   return(
                   <AnimatedItem
                     item={item}

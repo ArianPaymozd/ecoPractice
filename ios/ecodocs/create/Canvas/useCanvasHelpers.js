@@ -2000,28 +2000,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       resizeHeight.value = lastAction.value.height
       resizeWidth.value = lastAction.value.width
     }
-
-
-    // if (moveIndex.current === 0) return
-    // const pevState = moveHistory.current[moveIndex.current - 1]
-    // if (moveIndex.current >= moveHistory.current.length) {
-    //   const element = elements.find(doc => doc.elementID === pevState.elementID)
-    //   moveHistory.current = [...moveHistory.current, element]
-    // }
-    // const newElements = elements.filter(doc => doc.elementID !== pevState.elementID)
-    // if (moveHistory.current[moveIndex.current - 1].move !== "add") {
-    //   newElements.push(pevState)
-    // } else {
-    //   if (pevState.elementID === selected.elementID) handleUnselectElement()
-    // }
-    // moveIndex.current = moveIndex.current - 1
-    // let newUsed = []
-    // for (const doc of newElements) {
-    //   const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
-    //   newUsed = [...newUsed, range]
-    // }
-    // setUsed(newUsed)
-    // setElements(newElements)
   }
 
   const handleRedo = () => {
@@ -2077,19 +2055,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       resizeHeight.value = lastAction.value.height
       resizeWidth.value = lastAction.value.width
     }
-    // if (moveIndex.current + 1 >= moveHistory.current.length) return
-    // const nextState = moveHistory.current[moveIndex.current + 1]
-    // const newElements = elements.filter(doc => doc.elementID !== nextState.elementID)
-    // newElements.push(nextState)
-    // moveIndex.current = moveIndex.current + 1
-    // let newUsed = []
-    // for (const doc of newElements) {
-    //   const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
-    //   newUsed = [...newUsed, range]
-    // }
-    // setUsed(newUsed)
-    // setElements(newElements)
-
   }
 
 
