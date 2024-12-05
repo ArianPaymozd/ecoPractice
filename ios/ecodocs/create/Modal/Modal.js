@@ -317,7 +317,7 @@ const Modal = ({useCreateHelpers}) => {
         showClearAll && <ClearAll useModalHelpers={helpers} useCreateHelpers={useCreateHelpers}/>
       }
       {
-        showFindAndReplace && <FindAndReplace useModalHelpers={helpers} />
+        showFindAndReplace && <FindAndReplace setShowModal={setShowModal} useModalHelpers={helpers} />
       }
       {
         showPageSetup && <PageSetup useModalHelpers={helpers} />

@@ -13,6 +13,7 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
   const {
     invalid,
     adjustingDimensions, setAdjustingDimensions,
+    selected,
   } = useCanvasHelpers
 
   const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity)
@@ -22,8 +23,8 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
 
   return (
     <>
-      <AnimatedTouchable
-        hitSlop={getResponsiveHeight(10)}
+      <Animated.View
+        // hitSlop={selected.elementType === "horizontalLine" ? 0 : getResponsiveHeight(10)}
         style={[{
           position: "absolute",
           left: getResponsiveWidth(0),
@@ -32,10 +33,10 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
           width: "100%",
           zIndex: 1,
         }, borderStyle]}
-        onPressIn={() => setAdjustingDimensions("T")}
+        // onPressIn={() => setAdjustingDimensions("T")}
       />
-      <AnimatedTouchable
-        hitSlop={getResponsiveHeight(10)}
+      <Animated.View
+        // hitSlop={selected.elementType === "horizontalLine" ? 0 : getResponsiveHeight(10)}
         style={[{
           position: "absolute",
           left: getResponsiveWidth(0),
@@ -44,10 +45,10 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
           width: "100%",
           zIndex: 1,
         }, borderStyle]}
-        onPressIn={() => setAdjustingDimensions("B")}
+        // onPressIn={() => setAdjustingDimensions("B")}
       />
-      <AnimatedTouchable
-        hitSlop={getResponsiveHeight(10)}
+      <Animated.View
+        // hitSlop={selected.elementType === "verticalLine" ? 0 : getResponsiveHeight(10)}
         style={[{
           position: "absolute",
           left: getResponsiveWidth(0),
@@ -56,10 +57,10 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
           height: "100%",
           zIndex: 1,
         }, borderStyle]}
-        onPressIn={() => setAdjustingDimensions("L")}
+        // onPressIn={() => setAdjustingDimensions("L")}
       />
-      <AnimatedTouchable
-        hitSlop={getResponsiveHeight(10)}
+      <Animated.View
+        // hitSlop={selected.elementType === "verticalLine" ? 0 : getResponsiveHeight(10)}
         style={[{
           position: "absolute",
           right: getResponsiveWidth(0),
@@ -68,7 +69,7 @@ const DimentionAdjusters = ({useCanvasHelpers}) => {
           height: "100%",
           zIndex: 1,
         }, borderStyle]}
-        onPressIn={() => setAdjustingDimensions("R")}
+        // onPressIn={() => setAdjustingDimensions("R")}
       />
 
 

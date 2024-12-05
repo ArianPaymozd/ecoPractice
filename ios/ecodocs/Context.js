@@ -30,6 +30,10 @@ export function ContextProvider({ children }) {
   const [fromModal, setFromModal] = useState(false)
   const [previewElements, setPreviewElements] = useState(null)
   const [cameFromModal, setCameFromModal] = useState(false)
+  const [clearElements, setClearElements] = useState(false)
+  const [clearedElements, setClearedElements] = useState(null)
+  const [replaceText, setReplaceText] = useState(false)
+  const [replacedText, setReplacedText] = useState(null)
 
   const fetchHelpers = createFetchHelpers({
     setForms,
@@ -69,6 +73,10 @@ export function ContextProvider({ children }) {
         fromModal, setFromModal,
         previewElements, setPreviewElements,
         cameFromModal, setCameFromModal,
+        clearElements, setClearElements,
+        clearedElements, setClearedElements,
+        replaceText, setReplaceText,
+        replacedText, setReplacedText,
         handleFavoriteTemplate,
         ...fetchHelpers,
       }}

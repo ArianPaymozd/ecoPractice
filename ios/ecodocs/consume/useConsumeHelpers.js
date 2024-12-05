@@ -200,7 +200,6 @@ const useConsumeHelpers = () => {
       }
       return element
     })
-    console.log(newElements)
     setSurveyElements(newElements)
     setPopupMsgState({ message: `Longitude/Latitude updated.`, success: true });
     setClearPopupState(true);
@@ -278,7 +277,6 @@ const useConsumeHelpers = () => {
       }
       return element
     })
-    console.log(newElements)
     setSurveyElements(newElements)
     setPopupMsgState({ message: `Precipitation updated.`, success: true });
     setClearPopupState(true);
@@ -362,7 +360,6 @@ const useConsumeHelpers = () => {
           `${new Date().getMonth() + 1}/${new Date().getDate()}/${new Date().getFullYear()}`;
       }
       return element
-      console.log(surveyElements)
     })
     setSurveyElements(newElements)
     setPopupMsgState({ message: `Date updated.`, success: true });

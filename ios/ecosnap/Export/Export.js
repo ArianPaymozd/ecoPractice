@@ -164,7 +164,6 @@ const Export = () => {
                             image.stationID === station.stationID && (image.archived !== true)
                         )
                         .map((image, imgIDX) => {
-                          console.log(image)
                           if (image.stationID === station.stationID) {
                             return { station: station, image: image, idx: idx, imgIDX: imgIDX };
                           }

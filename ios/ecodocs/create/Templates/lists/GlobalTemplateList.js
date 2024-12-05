@@ -47,7 +47,6 @@ const GlobalTemplateList = ({useTemplateHelpers}) => {
         justifyContent: "space-between"
       }}
     >
-      {console.log(globalTemplates)}
       {/* <View style={{
         flexDirection: 'row',
         alignItems: 'center',

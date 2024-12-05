@@ -10,15 +10,17 @@ import SlideUp from "../../../../universalComponents/SlideUp"
 
 import EcoX from '../../../assets/icons/EcoX.svg';
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
-import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry";
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import { useEffect } from "react";
 
 
-const FindAndReplace = ({useModalHelpers}) => {
+const FindAndReplace = ({useModalHelpers, setShowModal}) => {
   const {
     deviceWidth,
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    useKeyboard,
   } = useUniversalState()
 
   const {
@@ -32,29 +34,28 @@ const FindAndReplace = ({useModalHelpers}) => {
 
     styles,
   } = useModalHelpers
+  const keyboardHeight = useKeyboard()
+  const height = useSharedValue(0)
+
+  const heightStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: withTiming(-height.value) }]
+  }))
+
+  useEffect(() => {
+    height.value = keyboardHeight
+  }, [keyboardHeight])
 
 
   return (
-    <KeyboardAvoidingView
-      style={{
-        height: deviceHeight,
-        width: deviceWidth,
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        // justifyContent: 'center',
-        // alignItems: 'center',
-        // backgroundColor: 'rgba(0,0,0,0.83)',
-        zIndex: 35,
-      }}
-    >
+    <>
       <View style={{
         paddingHorizontal: getResponsiveWidth(16),
         zIndex: 25,
         backgroundColor: '#1E1E1E',  
+        height: getResponsiveHeight(170),
       }}>
         <TouchableOpacity
-          onPress={() => setShowFindAndReplace(false)}
+          onPress={() => setShowModal(false)}
           style={{ 
             marginTop: getResponsiveHeight(76),
             width: getResponsiveHeight(32),
@@ -65,10 +66,12 @@ const FindAndReplace = ({useModalHelpers}) => {
         </TouchableOpacity>
       </View>
 
-      <SlideUp zIndex={25} background={false}  offset={0}>
-        <View style={{
+        <Animated.View style={[{
+          position: 'absolute',
+          bottom: 0,
           paddingHorizontal: getResponsiveWidth(16),
-        }}>
+          backgroundColor: '#1E1E1E', 
+        }, heightStyle]}>
           <View style={{
             marginTop: getResponsiveHeight(16),
             flexDirection: 'row',
@@ -146,9 +149,8 @@ const FindAndReplace = ({useModalHelpers}) => {
               </Text>
             </TouchableOpacity>
           </View>
-        </View>
-      </SlideUp>
-    </KeyboardAvoidingView>
+        </Animated.View>
+    </>
   )
 }
 

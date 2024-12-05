@@ -32,6 +32,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
     shownPages, setShownPages,
     showPreviewMode, setShowPreviewMode,
     previewElements, setPreviewElements,
+    clearElements, setClearElements,
+    clearedElements, setClearedElements,
+    replaceText, setReplaceText,
+    replacedText, setReplacedText,
   } = useGlobalState()
 
   const {
@@ -41,6 +45,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     updateShowCanvasDelete,
     getShowPages,
     updateELementImage,
+    getTemplate,
   } = useFetchHelpers()
 
   const {
@@ -222,7 +227,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       formID: docInfo.formID,
       x: 0,
       y: 0,
-      height: 24,
+      height: 40,
       width: 200,
       rotation: 0,
       elementName: "Horizontal Line"
@@ -233,7 +238,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       x: 0,
       y: 0,
       height: 200,
-      width: 24,
+      width: 40,
       rotation: 0,
       elementName: "Vertical Line"
     },
@@ -896,7 +901,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       const newHeight = newTable[`row_${i}_height`] + (heightDifference / newTable.rows)
       if (newHeight < 0) continue
       newTable[`row_${i}_height`] = newTable[`row_${i}_height`] + (heightDifference / newTable.rows)
-      console.log(newTable[`row_${i}_height`])
     }
     for (let i = 0; i < newTable.columns; i++) {
       newTable[`column_${i}_width`] = newTable[`column_${i}_width`] + (widthDifference / newTable.columns)
@@ -1063,7 +1067,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     tableData.value = newTable
     resizeHeight.value = tableData.value.height + translationY
     const newInvalid = isInvalid(selected.x, selected.y, selected.width, resizeHeight.value)
-    console.log(newInvalid)
     invalid.value = newInvalid
   }
 
@@ -1208,7 +1211,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     let rightColumn = cellSelect.value.rightColumn
     const realX = x
     const realY = y
-    console.log(realX, realY)
     let top = 0
     let left = 0
     let row = 0
@@ -1496,6 +1498,23 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
   // useEffects
+
+  useEffect(() => {
+    if (replaceText) {
+      addAction(`replace`, replacedText)
+      setReplaceText(false)
+      setReplacedText(null)
+    }
+  }, [replaceText])
+
+  useEffect(() => {
+    if (clearElements) {
+      addAction(`clear`, clearedElements)
+      setClearElements(false)
+      setClearedElements(null)
+    }
+  }, [clearElements])
+
   useEffect(() => {
     let newUsed = []
     for (const element of elements) {
@@ -1553,6 +1572,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
   // HANDLERS
+  const handleClearAll = () => {
+    addAction(`clear`, elements)
+    setElements([])
+    setUsed([])
+  }
 
   const handleComponentSearch = (name) => {
     if (name.length === 0) {
@@ -1603,14 +1627,23 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleEditElementText = (key, value, elementID) => {
-    console.log("TEXT VALUE", value)
     const prevValue = elements.find(doc => doc.elementID === elementID)
     addAction(`typing`, prevValue)
+    let newHighlighted = prevValue.highlighted
+      .filter((i) => i.start < value.length)
+      .map((highlight) => {
+      if (highlight.end > value.length) {
+        return { ...highlight, end: value.length }
+      }
+      return highlight
+    })
+
     const newElements = [...elements].map(element => {
       if (element.elementID === elementID) {
         return {
           ...element,
-          [key]: value
+          [key]: value,
+          highlighted: newHighlighted
         };
       }
       return element
@@ -1791,7 +1824,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     });
     const larger = result.assets[0].width > result.assets[0].height ? result.assets[0].width : result.assets[0].height
     const scale = 300 / larger
-    console.log(result.assets[0])
     const newElements = [...elements].map(doc => {
       if (doc.elementID === elementID) {
         doc = {
@@ -1867,7 +1899,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const status = shownPages['show_canvas_delete'] === true
     await updateShowCanvasDelete(!status)
     const newShown = await getShowPages()
-    console.log(newShown, status)
     setShownPages(newShown)
   }
 
@@ -1879,11 +1910,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
       redo.current = []
       setTimeout(async () => {
         const newElements = orderElements()
-
-        console.log("ELEMENTS", newElements)
         const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
-        await createVersion(docInfo.formID, newElements, uri)
-        const newImages = newElements.filter(doc => doc.image !== null && typeof doc.image === "object").map(doc => {
+        const updatedElements = await createVersion(docInfo.formID, newElements, uri)
+        const docs = await getTemplates()
+        const newImages = updatedElements.filter(doc => doc.image !== null && typeof doc.image === "object").map(doc => {
           return {
             image: doc.image.uri,
             element: doc
@@ -1892,12 +1922,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
         for (const image of newImages) {
           await updateELementImage(image.element, image.image)
         }
-        const docs = await getTemplates()
-        const doc = docs.find(doc => doc.formID === docInfo.formID)
+        const {template, elements} = await getTemplate(docInfo.formID)
         const versions = await getVersions(docInfo.formID)
         //doc['lastModified'] = Date.now()/1000
         setVersions(versions)
-        setDocInfo(doc)
+        setElements(elements)
+        setDocInfo(template)
         setForms(docs)
         undo.current = []
         redo.current = []
@@ -1915,6 +1945,42 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const handleUndo = () => {
     if (undo.current.length === 0) return
     const lastAction = undo.current.pop()
+    if (lastAction.action === "clear") {
+      let newUsed = []
+      for (const doc of lastAction.value) {
+        const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
+        newUsed = [...newUsed, range]
+      }
+      const newAction = {
+        action: "clear",
+        value: lastAction.value
+      }
+      redo.current = [...redo.current, newAction]
+      setElements(lastAction.value)
+      setUsed(newUsed)
+      return
+    }
+    if (lastAction.action === "replace") {
+      let newElements = [...elements].map((element) => {
+        const labels = Object.keys(element).filter((key) => key.includes('text') || key.includes('label'))
+        for (const label of labels) {
+          if (element[label].includes(lastAction.value.after)) {
+            element = {
+              ...element,
+              [label]: element[label].replace(lastAction.value.after, lastAction.value.before)
+            }
+          }
+        }
+        return element
+      })
+      const newAction = {
+        action: "replace",
+        value: lastAction.value
+      }
+      redo.current = [...redo.current, newAction]
+      setElements(newElements)
+      return
+    }
     const curElement = lastAction.action !== "delete" ? elements.find(doc => doc.elementID === lastAction.value.elementID) : lastAction.value
     const newAction = {
       action: lastAction.action,
@@ -1961,6 +2027,37 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const handleRedo = () => {
     if (redo.current.length === 0) return
     const lastAction = redo.current.pop()
+    if (lastAction.action === "clear") {
+      const newAction = {
+        action: "clear",
+        value: elements
+      }
+      undo.current = [...undo.current, newAction]
+      setElements([])
+      setUsed([])
+      return
+    }
+    if (lastAction.action === "replace") {
+      let newElements = [...elements].map((element) => {
+        const labels = Object.keys(element).filter((key) => key.includes('text') || key.includes('label'))
+        for (const label of labels) {
+          if (element[label].includes(lastAction.value.before)) {
+            element = {
+              ...element,
+              [label]: element[label].replace(lastAction.value.before, lastAction.value.after)
+            }
+          }
+        }
+        return element
+      })
+      const newAction = {
+        action: "replace",
+        value: lastAction.value
+      }
+      undo.current = [...undo.current, newAction]
+      setElements(newElements)
+      return
+    }
     const curElement = lastAction.action !== "add" ? elements.find(doc => doc.elementID === lastAction.value.elementID) : lastAction.value
     const newAction = {
       action: lastAction.action,
@@ -2016,7 +2113,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const handleSelectCell = (cell) => {
     curCell.value = cell
-    console.log(cell)
 
     cellStartHeight.value = cell.height
     cellStartWidth.value = cell.width
@@ -2067,9 +2163,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
             height: cellSelectHeight.value,
             width: cellSelectWidth.value
           })
-        } else {
-
-          console.log(cell.rowStart, cell.columnStart, "ASDASD")
         }
       }
     }
@@ -2218,6 +2311,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
     screenshotRef,
     undo,
+    redo,
 
 
 
@@ -2294,6 +2388,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     handleEditTable,
     handleComponentSearch,
     handleEditNonNativeFontAttribute,
+    handleClearAll,
 
 
 

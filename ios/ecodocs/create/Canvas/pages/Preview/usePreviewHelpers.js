@@ -72,6 +72,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const [isStatic, setIsStatic] = useState(true)
   const [checkedItems, setCheckedItems] = useState({})
   const [updateTop, setUpdateTop] = useState(0)
+  const [heightsFound, setHeightsFound] = useState(false)
+  const [totalHeight, setTotalHeight] = useState(0)
   const [displaySeperators, setDisplaySeperators] = useState(
     previewElements.filter((e) => e.elementType === "text").map(e => {
       return {
@@ -138,6 +140,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       this.tail = null;
       this.size = 0;
       this.seperators = []
+      this.height = null
     }
   
     // Add a node to the end of the list
@@ -214,16 +217,21 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     updateTops() {
       let current = this.head;
       let top = 0;
+      let height = 0;
       while (current) {
         current.top = top;
+        height += current.height
         animatedList.value[current.value.elementID] = top
         top += current.height + getResponsiveHeight(4);
+        height += getResponsiveHeight(4)
         if (current.next?.value.elementType === "text") {
           top += getResponsiveHeight(92)
+          height += getResponsiveHeight(92)
           this.seperators.push(current.next)
         }
         current = current.next;
       }
+      this.height = height
     }
 
     moveUp(value, y) {
@@ -405,6 +413,16 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       node.height = height;
     }
 
+    getHeights() {
+      let current = this.head;
+      let result = [];
+      while (current) {
+        if (current.height) result.push(current.height)
+        current = current.next;
+      }
+      return result
+    }
+
     print() {
       let current = this.head;
       let result = '';
@@ -547,10 +565,11 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   }, [])
 
   useEffect(() => {
-    if (listRef.current) {
+    if (listRef.current && heightsFound) {
       listRef.current.updateTops()
+      setTotalHeight(listRef.current.height)
     }
-  }, [isStatic])
+  }, [heightsFound])
 
 
 
@@ -738,8 +757,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     initialListRef.current = listRef.current
     initialY.value = element.top
     if (dragType === "switch") {
-      initialNextRef.current = element.next.value.elementID
-      initialPrevRef.current = element.prev.value.elementID
+      initialNextRef.current = element.next?.value.elementID || null
+      initialPrevRef.current = element.prev?.value.elementID || null
     }
     // setLastIndex(previewElements.findIndex(i => i.elementID === element.elementID))
     // setSelectedElement(element)
@@ -894,6 +913,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     isStatic, setIsStatic,
     checkedItems,
     updateTop, setUpdateTop,
+    heightsFound, setHeightsFound,
+    totalHeight, setTotalHeight,
 
 
     listRef,

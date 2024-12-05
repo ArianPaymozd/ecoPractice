@@ -228,6 +228,7 @@ export const createFetchHelpers = (context) => {
       'data',
       JSON.stringify({
         element: element,
+        key: 'image'
       })
     );
     await fetch(`${Config.ECODOCS_SERVER}/api/elements/image`, {
@@ -289,7 +290,7 @@ export const createFetchHelpers = (context) => {
         create: create
       })
     );
-    await fetch(`${Config.ECODOCS_SERVER}/api/versions/create`, {
+    const data = await fetch(`${Config.ECODOCS_SERVER}/api/versions/create`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -297,6 +298,8 @@ export const createFetchHelpers = (context) => {
       },
       body: formData
     });
+    const elementsRes = await data.json()
+    return elementsRes
   }
 
   const getVersions = async(formID) => {

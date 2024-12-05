@@ -69,6 +69,7 @@ const Canvas = ({useCreateHelpers}) => {
   
   const {
     setShowModal,
+    showModal,
     setShowDocs
   } = useCreateHelpers
 
@@ -84,12 +85,13 @@ const Canvas = ({useCreateHelpers}) => {
     showDeleteComponent, setShowDeleteComponent,
     editingTable,
     showLeaveDoc, setShowLeaveDoc,
-    focused,
+    focused, setFocused,
 
 
 
     screenshotRef,
     undo,
+    redo,
 
 
 
@@ -169,6 +171,7 @@ const Canvas = ({useCreateHelpers}) => {
           }}>
             <TouchableOpacity
               onPress={() => handleUndo()}
+              hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
             >
               <EcoUndo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
             </TouchableOpacity>
@@ -177,6 +180,7 @@ const Canvas = ({useCreateHelpers}) => {
                 marginLeft: getResponsiveWidth(24),
               }}
               onPress={() => handleRedo()}
+              hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
             >
               <EcoRedo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
             </TouchableOpacity>
@@ -204,7 +208,10 @@ const Canvas = ({useCreateHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(24),
               }}
-              onPress={() => setShowModal(true)}
+              onPress={() => {
+                setFocused(false);
+                setShowModal(true);
+              }}
             >
               <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(22)}/>
             </TouchableOpacity>
@@ -521,7 +528,7 @@ const Canvas = ({useCreateHelpers}) => {
             </Animated.View>
           </Pressable>
         </GestureDetector>
-        <View
+        {!showModal && <View
           style={{
             alignItems: 'center',
             justifyContent: 'center',
@@ -547,7 +554,7 @@ const Canvas = ({useCreateHelpers}) => {
               height={getResponsiveHeight(22)}
             />
           </TouchableOpacity>}
-        </View>
+        </View>}
       </GestureHandlerRootView>
       {
         showComponentsSlideup && <Components useCanvasHelpers={helpers}/>

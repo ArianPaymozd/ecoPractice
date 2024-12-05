@@ -39,6 +39,8 @@ const useModalHelpers = (useCreateHelpers) => {
     setPreviewElements,
     setCameFromModal,
     mostUsedTags, setMostUsedTags,
+    replaceText, setReplaceText,
+    replacedText, setReplacedText,
   } = useGlobalState();
 
   const {
@@ -173,12 +175,9 @@ const useModalHelpers = (useCreateHelpers) => {
       //console.log(doc)
       setShared(doc.shared)
       if (elements.length) {
-        console.log("FILL ELEMENTS", elements)
         setModalElements(elements)
       } else {
         const {elements} = await getTemplate(modalDocID)
-
-        console.log("FILL ELEMENTS", elements)
         setModalElements(elements)
       }
       const curVersions = versions.length ? versions : await getVersions(modalDocID)
@@ -474,7 +473,6 @@ const useModalHelpers = (useCreateHelpers) => {
 
   const handleLoadVersion = async () => {
     const {elements, template} = await getFormVersion(modalDocID, previewVersion.versionID)
-    console.log("ELEMENTS", previewVersion.versionID, elements)
     setElements(elements)
     setDocInfo(template)
     if (showDocs) {
@@ -498,9 +496,10 @@ const useModalHelpers = (useCreateHelpers) => {
           }
         }
       }
-      console.log(element)
       return element
     })
+    setReplacedText({before: findText, after: replacingText})
+    setReplaceText(true)
     setElements(newElements)
     setModalElements(newElements)
   }
@@ -557,7 +556,6 @@ const useModalHelpers = (useCreateHelpers) => {
           </body>
         </html
       `;
-      console.log(html)
       const { uri } = await Print.printToFileAsync({
         html: html,
         width: 403,

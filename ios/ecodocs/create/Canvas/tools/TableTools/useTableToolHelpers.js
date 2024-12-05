@@ -96,7 +96,6 @@ const useTableToolHelpers = (useCanvasHelpers) => {
         left = "50%"
         break
     }
-    console.log(left)
     const newElements = elements.map(element => {
       if (element.elementID === selectedElement.elementID) {
         return {
@@ -173,7 +172,6 @@ const useTableToolHelpers = (useCanvasHelpers) => {
         }
         return element
       })
-      console.log(newCells.slice(25, 30))
       setSelected(newTable)
       tableData.value = newTable
       resizeWidth.value += columnWidth

@@ -17,6 +17,8 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
 
   const {
     elements, setElements,
+    clearElements, setClearElements,
+    clearedElements, setClearedElements,
   } = useGlobalState()
 
   const {
@@ -90,6 +92,8 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
           </TouchableOpacity>
           <TouchableOpacity 
             onPress={() => {
+              setClearedElements(elements);
+              setClearElements(true);
               setElements([]);
               setShowClearAll(false);
               setShowModal(false);

@@ -200,7 +200,6 @@ const SurveyList = ({useProjectHelpers}) => {
                   :
                   `Progress: ${survey.answeredQuestions} of ${survey.totalQuestions}`
                 }
-                {console.log(survey.answeredQuestions, survey.totalQuestions)}
               </Text>
             }
           </View>
