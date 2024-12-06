@@ -26,6 +26,7 @@ import Map from "../../../../global/elements/Map"
 import Signature from "../../../../global/elements/Signature"
 import ConsumerImage from "../../../../global/elements/ConsumerImage"
 import MultiLineTextInput from "../../../../global/elements/MultiLineTextInput"
+import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
 
 const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
   const {
@@ -141,11 +142,11 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
           position: "absolute",
           top: 0,
           right: 0,
-          height: "100%",
           zIndex: 10,
           justifyContent: "center",
           alignItems: "center",
           paddingLeft: getResponsiveWidth(14),
+          transform: [{translateY: listRef.current.find(element.elementID).height / 2 - 8.5}],
         }}
       >
         <EcoDragBurger />
@@ -154,6 +155,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
         style={{
           pointerEvents: "none",
           position: "relative",
+          width: getResponsiveWidth(342) - 22,
         }}
       >
         {element.elementType === "text" && <TextComponent element={element} />}

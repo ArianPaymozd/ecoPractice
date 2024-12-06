@@ -24,7 +24,7 @@ const PlantSearch = ({element, handler}) => {
 					borderWidth: 1.25, 
 					borderColor: "#c8c8c8",
 					height: getResponsiveHeight(112),
-					width: element.width,
+					width: "100%",
 				}}
 			>
 				<Text
