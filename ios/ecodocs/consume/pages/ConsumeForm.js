@@ -19,12 +19,13 @@ import WindDirection from "../../global/elements/WindDirection"
 import Precipitation from "../../global/elements/Precipitation"
 import Address from "../../global/elements/Address"
 import Map from "../../global/elements/Map"
-import WildlifeSearch from "../../global/elements/WildlifeSearch"
 // import PlantSearch from "../../global/elements/PlantSearch"
 import Signature from "../../global/elements/Signature"
 import ConsumerImage from "../../global/elements/ConsumerImage"
 import MultiLineTextInput from "../../global/elements/MultiLineTextInput"
 import Date from "../../global/elements/Date"
+import WildlifePlantSearch from "../../global/elements/WildlifePlantSearch/WildlifePlantSearch"
+import WildlifeSearch from "../../global/elements/WildlifePlantSearch/WildlifeSearch"
 
 
 const ConsumeForm = ({useConsumeHelpers}) => {
@@ -53,6 +54,8 @@ const ConsumeForm = ({useConsumeHelpers}) => {
     showDrawPage, setShowDrawPage,
     answeredQuestions, setAnsweredQuestions,
     totalQuestions, setTotalQuestions,
+    showWildlifeSearch, setShowWildlifeSearch,
+    checkedItems, setCheckedItems,
 
 
 
@@ -74,7 +77,9 @@ const ConsumeForm = ({useConsumeHelpers}) => {
     handleImageUpload,
     handleCheckbox,
     handleRadio,
-
+    handleCheckboxPress,
+    handleOpenWildlife,
+    handleSaveWildlife,
   } = useConsumeHelpers
 
 
@@ -200,7 +205,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                   {element.elementType === 'precipitation' && <Precipitation element={element} handler={handlePrecipitation}/>}
                   {element.elementType === 'address' && <Address element={element} handler={handleAddress}/>}
                   {element.elementType === 'map' && <Map element={element} handler={handleMapUpload}/>}
-                  {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} handler={handleWildlifeSearch}/>}
+                  {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} onPress={() => handleOpenWildlife(element)} handler={handleWildlifeSearch}/>}
                   {/* {element.elementType === 'plantSearch' && <PlantSearch element={element} handler={handleWildlifeSearch}/>} */}
                   {element.elementType === 'signature' && <Signature element={element} handler={() => handleOpenDrawing(element.elementID)}/>}
                   {element.elementType === 'consumerImage' && <ConsumerImage element={element} handler={handleImageUpload}/>}
@@ -212,6 +217,14 @@ const ConsumeForm = ({useConsumeHelpers}) => {
           }
         </Pressable>
       </ScrollView>
+
+			{showWildlifeSearch && (
+				<WildlifePlantSearch
+					onClose={() => handleSaveWildlife()}
+					checkedItems={checkedItems}
+					handleCheckboxPress={handleCheckboxPress}
+				/>
+			)}
     </View>
   )
 }

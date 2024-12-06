@@ -16,7 +16,6 @@ import Temperature from "../../../../global/elements/Temperature"
 import Precipitation from "../../../../global/elements/Precipitation"
 import WindSpeed from "../../../../global/elements/WindSpeed"
 import WindDirection from "../../../../global/elements/WindDirection"
-import WildlifeSearch from "../../../../global/elements/WildlifeSearch"
 import { useGlobalState } from "../../../../Context"
 import Slider from "../../../../global/elements/Slider/Slider"
 import Address from "../../../../global/elements/Address"
@@ -26,6 +25,7 @@ import Signature from "../../../../global/elements/Signature"
 import ConsumerImage from "../../../../global/elements/ConsumerImage"
 import MultiLineTextInput from "../../../../global/elements/MultiLineTextInput"
 import ImageComponent from "../../../../global/elements/Image"
+import WildlifeSearch from "../../../../global/elements/WildlifePlantSearch/WildlifeSearch"
 
 const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) => {
 
