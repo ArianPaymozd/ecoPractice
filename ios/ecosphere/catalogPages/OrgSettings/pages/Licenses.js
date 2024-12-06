@@ -24,7 +24,7 @@ import CancelingSub from '../popups/CancelingSub';
 import CanceledSub from '../popups/CanceledSub';
 import { LinearGradient } from 'expo-linear-gradient';
 
-const Licenses = ({useOrgSettingshelpers}) => {
+const Licenses = ({ useOrgSettingshelpers }) => {
   const {
     setPageState,
     setHasRequest,
@@ -103,261 +103,261 @@ const Licenses = ({useOrgSettingshelpers}) => {
   } = useOrgSettingshelpers
 
   return (
-  <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e', zIndex: 5 }}>
-    <View
-      style={{
-        ...gridArea(844, 9, [76, 1, 118, 8]),
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-      }}
-    >
+    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e', zIndex: 5 }}>
       <View
         style={{
+          ...gridArea(844, 9, [76, 1, 118, 8]),
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}
+        >
+          <TouchableOpacity
+            onPress={() => {
+              setShowLicensePage(false);
+              setSearchFocusState(false);
+              setShowMainNav(true);
+            }}
+            style={{ width: getResponsiveWidth(37) }}
+          >
+            <EcoBack />
+          </TouchableOpacity>
+          <Text style={{
+            ...styles.header,
+            fontSize: getResponsiveHeight(18),
+          }}>
+            {selectedApp}
+          </Text>
+        </View>
+        <TouchableOpacity
+          onPress={() => {
+            setCancelingSub(true);
+            setShowMainNav(false);
+          }}
+        >
+          <Text
+            style={{
+              fontSize: getResponsiveHeight(14),
+              fontFamily: 'Poppins-SemiBold',
+              color: '#93ddff',
+            }}
+          >
+            Manage
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      <View
+        style={{
+          ...gridArea(844, 9, [120, 1, 144, 8]),
+          flexDirection: 'row',
+        }}
+      >
+        <View style={{ width: getResponsiveWidth(37) }}></View>
+        <Text
+          style={{
+            fontSize: getResponsiveHeight(13),
+            fontFamily: 'Poppins-Italic',
+            color: '#cccccc',
+          }}
+        >
+          Select names below to assign licenses
+        </Text>
+      </View>
+
+      <View
+        style={{
+          ...gridArea(844, 9, [166, 1, 204, 8]),
+          ...styles.searchBarView,
+          borderColor: searchFocusState ? '#3886C7' : '#696969',
           flexDirection: 'row',
           alignItems: 'center',
         }}
       >
-        <TouchableOpacity
-          onPress={() => {
-            setShowLicensePage(false);
-            setSearchFocusState(false);
-            setShowMainNav(true);
-          }}
-          style={{ width: getResponsiveWidth(37) }}
-        >
-          <EcoBack />
-        </TouchableOpacity>
-        <Text style={{ 
-          ...styles.header, 
-          fontSize: getResponsiveHeight(18),
-        }}>
-          {selectedApp}
-        </Text>
-      </View>
-      <TouchableOpacity
-        onPress={() => {
-          setCancelingSub(true);
-          setShowMainNav(false);
-        }}
-      >
-        <Text
-          style={{
-            fontSize: getResponsiveHeight(14),
-            fontFamily: 'Poppins-SemiBold',
-            color: '#93ddff',
-          }}
-        >
-          Manage
-        </Text>
-      </TouchableOpacity>
-    </View>
-
-    <View
-      style={{
-        ...gridArea(844, 9, [120, 1, 144, 8]),
-        flexDirection: 'row',
-      }}
-    >
-      <View style={{ width: getResponsiveWidth(37) }}></View>
-      <Text
-        style={{
-          fontSize: getResponsiveHeight(13),
-          fontFamily: 'Poppins-Italic',
-          color: '#cccccc',
-        }}
-      >
-        Select names below to assign licenses
-      </Text>
-    </View>
-
-    <View
-      style={{
-        ...gridArea(844, 9, [166, 1, 204, 8]),
-        ...styles.searchBarView,
-        borderColor: searchFocusState ? '#3886C7' : '#696969',
-        flexDirection: 'row',
-        alignItems: 'center',
-      }}
-    >
-      <Pressable
-        onPress={() => {
-          setFiltered(projects);
-          setProjectSearch('');
-          setSearching(false);
-          setShowMainNav(true);
-        }}
-        style={{ ...styles.searchButtonPadding }}
-      >
-        <EcoSearch />
-      </Pressable>
-      <TextInput
-        onBlur={() => setSearchFocusState(false)}
-        onFocus={() => setSearchFocusState(true)}
-        placeholder='Search'
-        placeholderTextColor={styles.searchBarPlaceholderText.color}
-        placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
-        style={{ ...styles.searchBar, ...styles.searchBarInputText }}
-        value={userSearch}
-        onChangeText={handleUserSearch}
-      />
-      {userSearch.length > 0 &&
         <Pressable
           onPress={() => {
-            handleUserSearch('');
+            setFiltered(projects);
+            setProjectSearch('');
+            setSearching(false);
+            setShowMainNav(true);
           }}
-          style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
+          style={{ ...styles.searchButtonPadding }}
         >
-          <EcoClearAll />
+          <EcoSearch />
         </Pressable>
-      }
-    </View>
-    <View
-      style={{
-        ...gridArea(844, 9, [238, 1, 290, 8]),
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-      }}
-    >
-      <View style={{
-        flexDirection: 'column',
-        alignItems: 'flex-start',
-      }}>
-        <View style={{ flexDirection: 'row' }}>
-          <Text style={{ ...styles.quantityText }}>Quantity: </Text>
-          <Text style={{ ...styles.quantityNumberText }}>{org[`licenses_total_${selectedApp}`]}</Text>
-        </View>
-        <View style={{ 
-          flexDirection: 'row', 
-          marginTop: getResponsiveHeight(8),
-        }}>
-          <Text style={{ ...styles.quantityText }}>Remaining: </Text>
-          {assignedUsers && (
-            <Text style={{ ...styles.quantityNumberText }}>
-              {org[`licenses_available_${selectedApp}`]}
-            </Text>
-          )}
-        </View>
+        <TextInput
+          onBlur={() => setSearchFocusState(false)}
+          onFocus={() => setSearchFocusState(true)}
+          placeholder='Search'
+          placeholderTextColor={styles.searchBarPlaceholderText.color}
+          placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
+          style={{ ...styles.searchBar, ...styles.searchBarInputText }}
+          value={userSearch}
+          onChangeText={handleUserSearch}
+        />
+        {userSearch.length > 0 &&
+          <Pressable
+            onPress={() => {
+              handleUserSearch('');
+            }}
+            style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
+          >
+            <EcoClearAll />
+          </Pressable>
+        }
       </View>
-      {!assignedAll ?
-        <TouchableOpacity 
-          onPress={() => {handleAssignAllLicenses(); setAssignedAll(true)}}
-          style={{
-            alignItems: 'center',
-            marginTop: getResponsiveHeight(13),
-          }}>
-          <Text style={{
-            fontSize: getResponsiveHeight(14),
-            fontFamily: 'Poppins-SemiBold',
-            color: '#93ddff',
-          }}>
-            {filteredUsers.length > org[`licenses_total_${selectedApp}`] ? 'Assign Remaining' : 'Assign All' }
-          </Text>
-        </TouchableOpacity> :
-        <TouchableOpacity 
-        onPress={() => {handleUnassignAllLicenses(); setAssignedAll(false)}}
+      <View
         style={{
-          alignItems: 'center',
-          marginTop: getResponsiveHeight(13),
+          ...gridArea(844, 9, [238, 1, 290, 8]),
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+        }}
+      >
+        <View style={{
+          flexDirection: 'column',
+          alignItems: 'flex-start',
         }}>
-        <Text style={{
-          fontSize: getResponsiveHeight(14),
-          fontFamily: 'Poppins-SemiBold',
-          color: '#93ddff',
-        }}>
-          Unassign All
-        </Text>
-      </TouchableOpacity>
-      } 
-    </View>
-    <ScrollView
-      style={{
-        position: 'absolute',
-        height: getPixelsFromRow(532),
-        top: getPixelsFromRow(310),
-        width: getResponsiveWidth(390),
-      }}
-    >
-      <Pressable>
-        {[...filteredUsers, ...filteredUsers, ...filteredUsers]
-        .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
-        .map((user, idx) => {
-          return (
-            <Pressable onPress={async () => await handleCheckUser(user)} style={{ marginBottom: getResponsiveHeight(16) }}>
-              <View
-                key={idx}
-                style={{
-                  borderTopWidth: 1,
-                  borderColor: 'rgba(204, 204, 204, 0.24)',
-                  display: 'flex',
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  paddingTop: getResponsiveHeight(16),
-                }}
-              >
-                <View style={{
-                  flexDirection: 'column',
-                  paddingHorizontal: getResponsiveWidth(16),
-                }}>
-                  <Text numberOfLines={1} style={{ ...styles.userNameText, maxWidth: getResponsiveWidth(279) }}>
-                    {user.name}
-                  </Text>
-                    <Text style={{
-                      fontSize: getResponsiveHeight(12),
-                      fontFamily: 'Poppins-Medium',
-                      color: '#cccccc',
-                      marginTop: getResponsiveHeight(4),
-                    }}>
-                      {roleMap[user.role]}
-                    </Text>
-                </View>
-                {selectedApp.length > 0 && user[`assignedUser_${selectedApp}`] &&
+          <View style={{ flexDirection: 'row' }}>
+            <Text style={{ ...styles.quantityText }}>Quantity: </Text>
+            <Text style={{ ...styles.quantityNumberText }}>{org[`licenses_total_${selectedApp}`]}</Text>
+          </View>
+          <View style={{
+            flexDirection: 'row',
+            marginTop: getResponsiveHeight(8),
+          }}>
+            <Text style={{ ...styles.quantityText }}>Remaining: </Text>
+            {assignedUsers && (
+              <Text style={{ ...styles.quantityNumberText }}>
+                {org[`licenses_available_${selectedApp}`]}
+              </Text>
+            )}
+          </View>
+        </View>
+        {!assignedAll ?
+          <TouchableOpacity
+            onPress={() => { handleAssignAllLicenses(); setAssignedAll(true) }}
+            style={{
+              alignItems: 'center',
+              marginTop: getResponsiveHeight(13),
+            }}>
+            <Text style={{
+              fontSize: getResponsiveHeight(14),
+              fontFamily: 'Poppins-SemiBold',
+              color: '#93ddff',
+            }}>
+              {filteredUsers.length > org[`licenses_total_${selectedApp}`] ? 'Assign Remaining' : 'Assign All'}
+            </Text>
+          </TouchableOpacity> :
+          <TouchableOpacity
+            onPress={() => { handleUnassignAllLicenses(); setAssignedAll(false) }}
+            style={{
+              alignItems: 'center',
+              marginTop: getResponsiveHeight(13),
+            }}>
+            <Text style={{
+              fontSize: getResponsiveHeight(14),
+              fontFamily: 'Poppins-SemiBold',
+              color: '#93ddff',
+            }}>
+              Unassign All
+            </Text>
+          </TouchableOpacity>
+        }
+      </View>
+      <ScrollView
+        style={{
+          position: 'absolute',
+          height: getPixelsFromRow(532),
+          top: getPixelsFromRow(310),
+          width: getResponsiveWidth(390),
+        }}
+      >
+        <Pressable>
+          {[...filteredUsers]
+            .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
+            .map((user, idx) => {
+              return (
+                <Pressable onPress={async () => await handleCheckUser(user)} style={{ marginBottom: getResponsiveHeight(16) }}>
                   <View
+                    key={idx}
                     style={{
-                      borderWidth: 1.75,
-                      borderColor: '#93DDFF',
-                      height: getResponsiveHeight(23),
-                      width: getResponsiveWidth(23),
-                      borderRadius: 50,
-                      justifyContent: 'center',
+                      borderTopWidth: 1,
+                      borderColor: 'rgba(204, 204, 204, 0.24)',
+                      display: 'flex',
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
                       alignItems: 'center',
-                      right: getResponsiveWidth(16),
+                      paddingTop: getResponsiveHeight(16),
                     }}
                   >
-                    <EcoBlueCheck width={getResponsiveWidth(14)} />
+                    <View style={{
+                      flexDirection: 'column',
+                      paddingHorizontal: getResponsiveWidth(16),
+                    }}>
+                      <Text numberOfLines={1} style={{ ...styles.userNameText, maxWidth: getResponsiveWidth(279) }}>
+                        {user.name}
+                      </Text>
+                      <Text style={{
+                        fontSize: getResponsiveHeight(12),
+                        fontFamily: 'Poppins-Medium',
+                        color: '#cccccc',
+                        marginTop: getResponsiveHeight(4),
+                      }}>
+                        {roleMap[user.role]}
+                      </Text>
+                    </View>
+                    {selectedApp.length > 0 && user[`assignedUser_${selectedApp}`] &&
+                      <View
+                        style={{
+                          borderWidth: 1.75,
+                          borderColor: '#93DDFF',
+                          height: getResponsiveHeight(23),
+                          width: getResponsiveWidth(23),
+                          borderRadius: 50,
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                          right: getResponsiveWidth(16),
+                        }}
+                      >
+                        <EcoBlueCheck width={getResponsiveWidth(14)} />
+                      </View>
+                    }
+                    {selectedApp.length === 0 || !user[`assignedUser_${selectedApp}`] &&
+                      <View
+                        style={{
+                          borderWidth: 1.75,
+                          borderColor: 'rgba(204, 204, 204, 0.55)',
+                          height: getResponsiveHeight(23),
+                          width: getResponsiveWidth(23),
+                          borderRadius: 50,
+                          right: getResponsiveWidth(16),
+                        }}
+                      />
+                    }
                   </View>
-                }
-                {selectedApp.length === 0 || !user[`assignedUser_${selectedApp}`] && 
-                  <View
-                    style={{
-                      borderWidth: 1.75,
-                      borderColor: 'rgba(204, 204, 204, 0.55)',
-                      height: getResponsiveHeight(23),
-                      width: getResponsiveWidth(23),
-                      borderRadius: 50,
-                      right: getResponsiveWidth(16),
-                    }}
-                  />
-                }
-              </View>
-            </Pressable>
-          );
-        })}
-      </Pressable>
-      <View 
-        style={{
-          height: getResponsiveHeight(64),
-        }}
-      />
-    </ScrollView>
-    {cancelingSub &&
-      <CancelingSub useOrgSettingshelpers={useOrgSettingshelpers} />
-    }
-    {canceledSub &&
-      <CanceledSub useOrgSettingshelpers={useOrgSettingshelpers} />
-    }
-  </View>
+                </Pressable>
+              );
+            })}
+        </Pressable>
+        <View
+          style={{
+            height: getResponsiveHeight(64),
+          }}
+        />
+      </ScrollView>
+      {cancelingSub &&
+        <CancelingSub useOrgSettingshelpers={useOrgSettingshelpers} />
+      }
+      {canceledSub &&
+        <CanceledSub useOrgSettingshelpers={useOrgSettingshelpers} />
+      }
+    </View>
   );
 };
 
