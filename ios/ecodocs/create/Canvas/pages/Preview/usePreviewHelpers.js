@@ -52,7 +52,6 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   
 
   // STATE VALUES
-  const [showWildlifeSearch, setShowWildlifeSearch] = useState(false)
   const [selectedElement, setSelectedElement] = useState(null)
   const [elementInfo, setElementInfo] = useState({})
   const [seperatorInfo, setSeperatorInfo] = useState({})
@@ -97,6 +96,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const initialNextRef = useRef(null)
   const initialPrevRef = useRef(null) 
   const switchState = useRef(0)
+  const undo = useRef([])
+  const redo = useRef([])
   
   
   // CONSTANTS
@@ -143,9 +144,37 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       this.height = null
     }
   
+
+    returnList() {
+      let current = this.head;
+      let result = [];
+      while (current) {
+        result.push(current.value.elementID)
+        current = current.next;
+      }
+      return result
+    }
+
+    reOrderList(order) {
+      const tempHead = this.head
+      this.head = null
+      this.tail = null
+      this.seperators = []
+      this.size = 0
+      for (let i of order) {
+        let current = tempHead
+        while (current && current.value.elementID !== i) {
+          current = current.next;
+        }
+        this.append(current.value, current.height)
+      }
+      this.updateTops()
+    }
+
     // Add a node to the end of the list
-    append(value) {
+    append(value, height = 0) {
       const newNode = new Node(value);
+      newNode.height = height
       if (!this.head) {
         this.head = newNode;
         this.tail = newNode;
@@ -490,6 +519,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     dragY.value = 0
     switchState.current = 0
     setUpdateTop(prev => prev + 1)
+    undo.current.push(initialOrder)
     // if (!selectedElement) return
     // const usedElements = invalid ? initialOrder : previewElements
     // if (invalid) {
@@ -756,6 +786,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     initialListRef.current = listRef.current
     initialY.value = element.top
     setUpdateTop(prev => prev + 1)
+    const order = listRef.current.returnList()
+    setInitialOrder(order)
     // if (dragType === "switch") {
     //   initialNextRef.current = element.next?.value.elementID || null
     //   initialPrevRef.current = element.prev?.value.elementID || null
@@ -834,41 +866,41 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
 
 
   const handleUndo = () => {
-    if (actionIndex === actionArray.length) {
-      const newAction = {
-        elements: previewElements,
-        elementInfo: elementInfo,
-        seperatorInfo: shownSeperators,
-        blocks: blocks,
-      }
-      setActionArray(prev => [...prev, newAction])
-    }
-    if (actionIndex === 0) return
-    const newActionIndex = actionIndex - 1
-    const newAction = actionArray[newActionIndex]
-    setActionIndex(newActionIndex)
-    setPreviewElements(newAction.elements)
-    setElementInfo(newAction.elementInfo)
-    setShownSeperators(newAction.seperatorInfo)
-    setBlocks(newAction.blocks)
-    setSeperatorUpdate(prev => prev + 1)
+    if (undo.current.length === 0) return
+    const order = undo.current.pop()
+    const curOrder = listRef.current.returnList()
+    listRef.current.reOrderList(order)
+    console.log("order", listRef.current.head.value)
+    setUpdateTop(prev => prev + 1)
+    redo.current.push(curOrder)
+    // if (actionIndex === actionArray.length) {
+    //   const newAction = {
+    //     elements: previewElements,
+    //     elementInfo: elementInfo,
+    //     seperatorInfo: shownSeperators,
+    //     blocks: blocks,
+    //   }
+    //   setActionArray(prev => [...prev, newAction])
+    // }
+    // if (actionIndex === 0) return
+    // const newActionIndex = actionIndex - 1
+    // const newAction = actionArray[newActionIndex]
+    // setActionIndex(newActionIndex)
+    // setPreviewElements(newAction.elements)
+    // setElementInfo(newAction.elementInfo)
+    // setShownSeperators(newAction.seperatorInfo)
+    // setBlocks(newAction.blocks)
+    // setSeperatorUpdate(prev => prev + 1)
   }
 
   const handleRedo = () => {
-    if (actionIndex === actionArray.length) return
-    if (actionIndex === actionArray.length - 1) {
-      setActionIndex(actionIndex + 1)
-      return
-
-    }
-    const newActionIndex = actionIndex + 1
-    const newAction = actionArray[newActionIndex]
-    setActionIndex(newActionIndex)
-    setPreviewElements(newAction.elements)
-    setElementInfo(newAction.elementInfo)
-    setShownSeperators(newAction.seperatorInfo)
-    setBlocks(newAction.blocks)
-    setSeperatorUpdate(prev => prev + 1)
+    if (redo.current.length === 0) return
+    const order = redo.current.pop()
+    const curOrder = listRef.current.returnList()
+    listRef.current.reOrderList(order)
+    console.log("order", listRef.current.head.value)
+    setUpdateTop(prev => prev + 1)
+    undo.current.push(curOrder)
   }
 
   const handleSubmit = async () => {
@@ -894,11 +926,11 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       setShowPreviewMode(false)
     }
   }
+
   
   
 
   return {
-    showWildlifeSearch, setShowWildlifeSearch,
     selectedElement, setSelectedElement,
     elementInfo, setElementInfo,
     moving, setMoving,

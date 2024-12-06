@@ -1629,22 +1629,20 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const handleEditElementText = (key, value, elementID) => {
     const prevValue = elements.find(doc => doc.elementID === elementID)
     addAction(`typing`, prevValue)
-    let newHighlighted = prevValue.highlighted
+    let newHighlighted = prevValue.elementType === "text" ? prevValue.highlighted
       .filter((i) => i.start < value.length)
       .map((highlight) => {
       if (highlight.end > value.length) {
         return { ...highlight, end: value.length }
       }
       return highlight
-    })
+    }) : []
 
+    const newElement = {...prevValue, [key]: value}
+    if (newElement.elementType === "text") newElement.highlighted = newHighlighted
     const newElements = [...elements].map(element => {
       if (element.elementID === elementID) {
-        return {
-          ...element,
-          [key]: value,
-          highlighted: newHighlighted
-        };
+        return newElement
       }
       return element
     })

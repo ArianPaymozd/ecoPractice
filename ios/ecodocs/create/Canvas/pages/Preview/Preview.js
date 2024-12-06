@@ -15,27 +15,6 @@ import DragableItem from "./DragableItem";
 import Seperator from "./Seperator";
 import StaticItem from "./StaticItem";
 import { useGlobalState } from "../../../../Context";
-import WildlifePlantSearch from "../../../../consume/pages/WildlifePlantSearch/WildlifePlantSearch";
-
-import Radio from "../../../../global/elements/Radio"
-import Checkbox from "../../../../global/elements/Checkbox"
-import Drawing from "../../../../global/elements/Drawing"
-import Date from "../../../../global/elements/Date"
-import LongitudeLatitude from "../../../../global/elements/LongitudeLatitude"
-import Timestamp from "../../../../global/elements/Timestamp"
-import Temperature from "../../../../global/elements/Temperature"
-import Precipitation from "../../../../global/elements/Precipitation"
-import WindSpeed from "../../../../global/elements/WindSpeed"
-import WindDirection from "../../../../global/elements/WindDirection"
-import WildlifeSearch from "../../../../global/elements/WildlifeSearch"
-import Slider from "../../../../global/elements/Slider/Slider"
-import Address from "../../../../global/elements/Address"
-import Map from "../../../../global/elements/Map"
-// import PlantSearch from "../../../../global/elements/PlantSearch"
-import Signature from "../../../../global/elements/Signature"
-import ConsumerImage from "../../../../global/elements/ConsumerImage"
-import MultiLineTextInput from "../../../../global/elements/MultiLineTextInput"
-import ImageComponent from "../../../../global/elements/Image"
 
 const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 	const {
@@ -60,7 +39,6 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 		blocks, setBlocks,
 		displaySeperators, setDisplaySeperators,
 		isStatic, setIsStatic,
-		showWildlifeSearch, setShowWildlifeSearch,
 		checkedItems,
 		totalHeight,
 		handleCheckboxPress,
@@ -190,6 +168,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 				paddingHorizontal: getResponsiveWidth(16),
 				paddingTop: getResponsiveHeight(16),
 			}}>
+				<Pressable>
 				{
 					!isStatic &&
 					<GestureDetector gesture={drag}>
@@ -231,6 +210,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 						height: getResponsiveHeight(20)
 					}}
 				/>
+				</Pressable>
 			</ScrollView>
 
 			{isStatic && (
@@ -249,14 +229,6 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 						Preview Mode
 					</Text>
 				</View>
-			)}
-
-			{showWildlifeSearch && (
-				<WildlifePlantSearch
-					onClose={() => setShowWildlifeSearch(false)}
-					checkedItems={checkedItems}
-					handleCheckboxPress={handleCheckboxPress}
-				/>
 			)}
 
 		</GestureHandlerRootView>

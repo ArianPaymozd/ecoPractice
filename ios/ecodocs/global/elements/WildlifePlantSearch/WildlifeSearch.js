@@ -1,8 +1,5 @@
 import { Text, TextInput, View, Pressable, TouchableOpacity } from "react-native"
-import HighlightableText from "../../create/Canvas/tools/HighlightableText"
-import { useUniversalState } from "../../../Context"
-import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
-import EcoEdit from '../../assets/icons/EcoEdit.svg'
+import { useUniversalState } from "../../../../Context"
 
 const WildlifeSearch = ({ element, handler, onPress, checkedItems }) => {
 	const {
@@ -35,8 +32,8 @@ const WildlifeSearch = ({ element, handler, onPress, checkedItems }) => {
 					fontFamily: 'Poppins-Italic'
 				}}
 			>
-				{hasSelectedItems
-					? Object.keys(checkedItems).filter(key => checkedItems[key]).join(', ')
+				{element.answer
+					? Object.keys(element.answer).join(', ')
 					: "Add scientific names of wildlife species"
 				}
 			</Text>

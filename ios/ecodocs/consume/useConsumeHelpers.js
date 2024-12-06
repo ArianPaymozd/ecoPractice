@@ -52,6 +52,9 @@ const useConsumeHelpers = () => {
   const [isClear, setIsClear] = useState(false)
   const [isChecked, setIsChecked] = useState(false)
   const [answeredQuestions, setAnsweredQuestions] = useState(0)  
+  const [showWildlifeSearch, setShowWildlifeSearch] = useState(false)
+  const [checkedItems, setCheckedItems] = useState({})
+  const [selectedWildlife, setSelectedWildlife] = useState(null)
   
   
   
@@ -459,6 +462,34 @@ const useConsumeHelpers = () => {
     setPopupMsgState({ message: `Image uploaded.`, success: true });
     setClearPopupState(true);
   }
+
+
+  const handleCheckboxPress = (item) => {
+    setCheckedItems((prev) => ({
+      ...prev,
+      [item]: !prev[item],
+    }));
+  };
+
+  const handleOpenWildlife = (element) => {
+    setCheckedItems(element.answer || {})
+    setSelectedWildlife(element.elementID)
+    setShowWildlifeSearch(true)
+  }
+
+  const handleSaveWildlife = () => {
+    const checked = {}
+    Object.keys(checkedItems).forEach(key => {if (checkedItems[key] === true) checked[key] = true})
+    const newElements = [...surveyElements].map((element) => {
+      if (element.elementID === selectedWildlife) {
+        element.answer = checked
+      }
+      return element
+    })
+    setShowWildlifeSearch(false)
+    setSurveyElements(newElements)
+    setSelectedWildlife(null)
+  }
   
   
   
@@ -471,6 +502,8 @@ const useConsumeHelpers = () => {
         isChecked, setIsChecked,
         answeredQuestions, setAnsweredQuestions,
         totalQuestions, setTotalQuestions,
+        showWildlifeSearch, setShowWildlifeSearch,
+        checkedItems, setCheckedItems,
 
 
 
@@ -491,6 +524,9 @@ const useConsumeHelpers = () => {
         handleImageUpload,
         handleCheckbox,
         handleRadio,
+        handleCheckboxPress,
+        handleOpenWildlife,
+        handleSaveWildlife,
       }
   }
   
