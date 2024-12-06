@@ -20,6 +20,7 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
   }, [focused, selected]);
 
   const returnText = () => {
+    if (!text.length) return <Text style={{color: "rgba(0,0,0,0.3)"}}>Text</Text>
     const result = text.split("").map((char, index) => {
       const highlightMatch = highlighted.find(item => item.start <= index && item.end > index);
       return <Text style={{backgroundColor: highlightMatch?.color, color: "black"}}>{char}</Text>

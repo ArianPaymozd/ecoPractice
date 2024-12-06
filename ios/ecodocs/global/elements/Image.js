@@ -21,7 +21,7 @@ const ImageComponent = ({element}) => {
 			 
 			{element.image !== null &&
 				<Image 
-					source={{ uri: element.image.uri }} 
+					source={{ uri: element.image }} 
 					style={{
 						width: "100%",
 						height: getResponsiveHeight(168),
