@@ -2,7 +2,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 import { useUniversalState } from "../../../../../../../Context";
 
 
-const DocDelete = ({useArchiveHelpers}) => {
+const DocDelete = ({ useArchiveHelpers }) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
@@ -17,10 +17,10 @@ const DocDelete = ({useArchiveHelpers}) => {
     deletingDocItem, setDeletingDocItem,
     deletingAllDocItems, setDeletingAllDocItems,
     showDocOptions, setShowDocOptions,
+    showDocPreview, setShowDocPreview,
 
 
-
-		handleDeleteDocItem,
+    handleDeleteDocItem,
     handleRestoreDocItem,
 
 
@@ -85,14 +85,14 @@ const DocDelete = ({useArchiveHelpers}) => {
               alignItems: 'center',
               justifyContent: 'center',
             }}
-            onPress={() => {setDeletingDocItem(false); setShowDocOptions(true)}}
+            onPress={() => { setDeletingDocItem(false); setShowDocOptions(true) }}
           >
             <Text
               style={{
                 fontSize: getResponsiveHeight(14),
                 color: '#F1F1F1',
                 fontFamily: 'Poppins-Bold',
-              
+
               }}
             >
               Cancel
@@ -108,14 +108,17 @@ const DocDelete = ({useArchiveHelpers}) => {
               alignItems: 'center',
               justifyContent: 'center',
             }}
-            onPress={() => handleDeleteDocItem()}
+            onPress={() => {
+              handleDeleteDocItem();
+              setShowDocPreview(false);
+            }}
           >
             <Text
               style={{
                 fontSize: getResponsiveHeight(14),
                 color: '#F1F1F1',
                 fontFamily: 'Poppins-Bold',
-              
+
               }}
             >
               Delete
