@@ -1917,9 +1917,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
             element: doc
           }
         })
+
         for (const image of newImages) {
           await updateELementImage(image.element, image.image)
         }
+        setPopupMsgState({ message: `${newImages.length} LENGTH`, success: true });
+        setClearPopupState(true);
         const {template, elements} = await getTemplate(docInfo.formID)
         const versions = await getVersions(docInfo.formID)
         //doc['lastModified'] = Date.now()/1000

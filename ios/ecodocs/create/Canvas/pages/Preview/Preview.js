@@ -169,47 +169,47 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 				paddingTop: getResponsiveHeight(16),
 			}}>
 				<Pressable>
-				{
-					!isStatic &&
-					<GestureDetector gesture={drag}>
+					{
+						!isStatic &&
+						<GestureDetector gesture={drag}>
+							<View>
+								{/* <Animateditem data={listDisplayRef.current.head} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} /> */}
+								{
+									display && display.flatMap((element, idx) => {
+										return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+									})
+								}
+								{
+									listRef.current && listRef.current.seperators.flatMap((element, idx) => {
+										return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} />]
+									})
+								}
+							</View>
+						</GestureDetector>
+					}
+					{
+						isStatic &&
 						<Pressable>
-							{/* <Animateditem data={listDisplayRef.current.head} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} /> */}
 							{
 								display && display.flatMap((element, idx) => {
-									return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
-								})
-							}
-							{
-								listRef.current && listRef.current.seperators.flatMap((element, idx) => {
-									return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} />]
+									return [<StaticItem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
 								})
 							}
 						</Pressable>
-					</GestureDetector>
-				}
-				{
-					isStatic &&
-					<Pressable>
-						{
-							display && display.flatMap((element, idx) => {
-								return [<StaticItem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
-							})
-						}
-					</Pressable>
-				}
-				{!isStatic && <View
-					style={{
-						opacity: 0,
-						position: 'relative',
-						zIndex: -1,
-						height: totalHeight,
-					}}
-				/>}
-				<View 
-					style={{
-						height: getResponsiveHeight(20)
-					}}
-				/>
+					}
+					{!isStatic && <View
+						style={{
+							opacity: 0,
+							position: 'relative',
+							zIndex: -1,
+							height: totalHeight,
+						}}
+					/>}
+					<View 
+						style={{
+							height: getResponsiveHeight(20)
+						}}
+					/>
 				</Pressable>
 			</ScrollView>
 

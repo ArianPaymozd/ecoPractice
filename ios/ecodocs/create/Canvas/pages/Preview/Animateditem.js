@@ -1,4 +1,4 @@
-import { TouchableOpacity, View } from "react-native"
+import { Pressable, TouchableOpacity, View } from "react-native"
 import Animated, { StretchInY, StretchOutY, useAnimatedStyle, useDerivedValue, useSharedValue, withSpring, withTiming } from "react-native-reanimated"
 import TextComponent from "../../../../global/elements/TextComponent"
 import SingleLineInput from "../../../../global/elements/SingleLineInput"
@@ -142,7 +142,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
           position: "absolute",
           top: 0,
           right: 0,
-          zIndex: 10,
+          zIndex: 100,
           justifyContent: "center",
           alignItems: "center",
           paddingLeft: getResponsiveWidth(14),
@@ -151,7 +151,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
       >
         <EcoDragBurger />
       </TouchableOpacity>
-      <View
+      <Pressable
         style={{
           pointerEvents: "none",
           position: "relative",
@@ -189,7 +189,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
             zIndex: 100
           }}
         />
-      </View>
+      </Pressable>
     </Animated.View>
     </>
   )

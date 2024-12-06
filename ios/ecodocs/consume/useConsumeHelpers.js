@@ -86,7 +86,6 @@ const useConsumeHelpers = () => {
     consumerImage: true,
     radio: true,
     multiLineText: true,
-    image: true,
   }
   const [totalQuestions, setTotalQuestions] = useState(surveyElements.filter(element => inputs[element.elementType]).length)
 
