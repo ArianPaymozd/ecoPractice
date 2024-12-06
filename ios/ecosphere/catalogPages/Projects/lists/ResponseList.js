@@ -150,7 +150,7 @@ const ResponseList = ({useProjectHelpers}) => {
                   maxWidth: getResponsiveWidth(217),
                 }}
               >
-                Submitted by {doc.userName}
+                Submitted by {survey.userName}
               </Text>
             </View>
               <Text style={{

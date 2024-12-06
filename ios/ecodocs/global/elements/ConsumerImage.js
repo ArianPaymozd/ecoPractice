@@ -45,7 +45,7 @@ const ConsumerImage = ({element, handler}) => {
 					borderWidth: 2.25,
 					borderColor: '#a5a5a5',
 					borderRadius: 3,
-					width: getResponsiveWidth(358),
+					width: "100%",
 					alignItems: 'center',
 					justifyContent: 'center',
 					flexDirection: 'column',

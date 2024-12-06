@@ -101,7 +101,7 @@ const useConsumeHelpers = () => {
     let count = 0
 
     surveyElements.forEach((element) => {
-      if (element.answer_image) console.log("IMAGE ANSWER", element.answer_image)
+      if (element.answer_image) console.log("IMAGE ANSWER", element)
       let found = false
       if (element.elementType === 'radio') {
         Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_value")).map((key) => {

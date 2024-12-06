@@ -1,6 +1,6 @@
 import { Gesture } from "react-native-gesture-handler";
 import { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useUniversalState } from "../../../../Context";
 
 const useSliderHelpers = (element, handler) => {
@@ -13,7 +13,8 @@ const useSliderHelpers = (element, handler) => {
   
   // STATE VALUES
 	const [sliding, setSliding] = useState(false)
-  const [sliderStart, setSliderStart] = useState(element.position === undefined ? (getResponsiveWidth(358)/2) - getResponsiveWidth(28) : element.position)
+	const [width, setWidth] = useState(0)
+  const [sliderStart, setSliderStart] = useState(element.position === undefined ? (width/2) - getResponsiveWidth(28) : element.position)
   
   
   // REFS
@@ -45,7 +46,7 @@ const useSliderHelpers = (element, handler) => {
 		if (!sliding) return
 		const { translationX } = event
 		const tickValues = Array(10).fill(0).map((value, idx) => {
-			return getResponsiveWidth((358) / 9) * idx
+			return width / 9 * idx
 		})
 
 		const ballPosition = (translationX + sliderStart) + getResponsiveWidth(10)
@@ -76,7 +77,10 @@ const useSliderHelpers = (element, handler) => {
   
   // useEffects
   
-  
+  useEffect(() => {
+		if (width === 0) return
+		setSliderStart(element.position === undefined ? (width/2) - getResponsiveWidth(28) : element.position)
+	}, [width])
   
   
   
@@ -96,6 +100,7 @@ const useSliderHelpers = (element, handler) => {
       return {
 				sliding, setSliding,
 				sliderStart, setSliderStart,
+				width, setWidth,
 
 
 				drag,

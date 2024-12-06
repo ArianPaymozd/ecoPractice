@@ -755,6 +755,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     curNodeRef.current = element
     initialListRef.current = listRef.current
     initialY.value = element.top
+    setUpdateTop(prev => prev + 1)
     // if (dragType === "switch") {
     //   initialNextRef.current = element.next?.value.elementID || null
     //   initialPrevRef.current = element.prev?.value.elementID || null

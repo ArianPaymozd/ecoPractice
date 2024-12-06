@@ -19,6 +19,7 @@ const Slider = ({element, handler}) => {
 	const {
 		sliding, setSliding,
 		sliderStart, setSliderStart,
+		width, setWidth,
 
 
 		drag,
@@ -37,30 +38,37 @@ const Slider = ({element, handler}) => {
 			<GestureDetector
 			 gesture={drag}
 			>
-				<View style={{
-					position: 'relative',
-					justifyContent: 'center',
-					alignItems: 'center',
-					height: '100%',
-					flexDirection: 'row',
-				}}>
+				<View 
+					style={{
+						position: 'relative',
+						justifyContent: 'center',
+						height: '100%',
+						flexDirection: 'row',
+					}}
+					onLayout={(event) => {
+						const { width } = event.nativeEvent.layout
+						setWidth(width)
+					}}
+				>
 					<View 
 						style={{
+							position: 'absolute',
+							top: '20%',
 							backgroundColor: 'black',
 							width: '100%',
 							height: 1,
 						}}
 					/>
 					{Array(10).fill(0).map((value, idx) => {
-						const tickWidth = getResponsiveWidth(358) / 9
+						const tickWidth = width / 9
 						return (						
 							<View
 								style={{
 									position: 'absolute',
-									top: 17.5, 
+									top: 0, 
 									left: tickWidth * idx,
 									width: 1,
-									height: '30%',
+									height: '40%',
 									backgroundColor: 'black',
 								}}
 							/>
@@ -78,11 +86,11 @@ const Slider = ({element, handler}) => {
 						}, dragStyles]}
 					/>
 					{Array(10).fill(0).map((value, idx) => {
-						const tickWidth = getResponsiveWidth(353) / 9
+						const tickWidth = (width - getResponsiveWidth(5)) / 9
 						return (						
 							<Text style={{
 								position: 'absolute',
-								top: 44,
+								top: "60%",
 								left: tickWidth * idx,
 								fontSize: getResponsiveHeight(13),
 								color: 'black',

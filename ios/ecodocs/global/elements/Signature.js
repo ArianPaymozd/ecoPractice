@@ -15,7 +15,7 @@ const Signature = ({element, handler}) => {
     <TouchableOpacity
       onPress={() => handler(element.elementID)}
       style={{
-        width: getResponsiveWidth(358),
+        width: "100%",
         height: getResponsiveHeight(100),
         justifyContent: "center",
         alignItems: "center",
