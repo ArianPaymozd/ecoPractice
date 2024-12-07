@@ -2,7 +2,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 import { useUniversalState } from "../../../../../../../Context";
 
 
-const DocRestore = ({useArchiveHelpers}) => {
+const DocRestore = ({ useArchiveHelpers }) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
@@ -17,10 +17,10 @@ const DocRestore = ({useArchiveHelpers}) => {
     deletingDocItem, setDeletingDocItem,
     deletingAllDocItems, setDeletingAllDocItems,
     showDocOptions, setShowDocOptions,
+    showDocPreview, setShowDocPreview,
 
 
-
-		handleDeleteDocItem,
+    handleDeleteDocItem,
     handleRestoreDocItem,
 
   } = useArchiveHelpers;
@@ -84,14 +84,13 @@ const DocRestore = ({useArchiveHelpers}) => {
               alignItems: 'center',
               justifyContent: 'center',
             }}
-            onPress={() => {setRestoringDocItem(false);setShowDocOptions(true)}}
+            onPress={() => { setRestoringDocItem(false); setShowDocOptions(true) }}
           >
             <Text
               style={{
                 fontSize: getResponsiveHeight(14),
                 color: '#F1F1F1',
                 fontFamily: 'Poppins-Bold',
-              
               }}
             >
               Cancel
@@ -107,14 +106,16 @@ const DocRestore = ({useArchiveHelpers}) => {
               alignItems: 'center',
               justifyContent: 'center',
             }}
-            onPress={() => handleRestoreDocItem()}
+            onPress={() => {
+              handleRestoreDocItem();
+              setShowDocPreview(false);
+            }}
           >
             <Text
               style={{
                 fontSize: getResponsiveHeight(14),
                 color: '#F1F1F1',
                 fontFamily: 'Poppins-Bold',
-              
               }}
             >
               Restore
