@@ -25,6 +25,7 @@ const ResponseList = ({useProjectHelpers}) => {
     setShowAddAssetState, 
     projectDocs,
     projectSurveys,
+    filteredSurveys,
   } = useGlobalState();
   const {
     orgs,
@@ -92,8 +93,8 @@ const ResponseList = ({useProjectHelpers}) => {
   } = useProjectHelpers;
 
   
-    return projectSurveys.filter((project) => showAsset(project) && project.completed === true).map((survey, idx) => {
-      const doc = projectDocs.find(i => i.formID === survey.formID)
+    return filteredSurveys.filter((project) => showAsset(project) && project.completed === true).map((survey, idx) => {
+      const doc = projectDocs.find(i => i.formID === survey.formID) || {}
       return (
         <TouchableOpacity
           key={idx}
