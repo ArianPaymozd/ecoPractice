@@ -105,7 +105,8 @@ const SurveyList = ({useProjectHelpers}) => {
     && project.userEmail === userEmail
   ).map((survey, idx) => {
     // return projectSurveys.filter((project) => showAsset(project)).map((survey, idx) => {
-    const doc = projectDocs.find(i => i.formID === survey.formID) || {}
+    const doc = projectDocs.find(i => i.formID === survey.formID)
+    if (!doc || doc === undefined) return null;
     
     return (
       Date.now() / 1000 > survey.dueOn ? (

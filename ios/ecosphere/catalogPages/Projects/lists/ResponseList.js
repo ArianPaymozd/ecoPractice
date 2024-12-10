@@ -94,7 +94,8 @@ const ResponseList = ({useProjectHelpers}) => {
 
   
     return filteredSurveys.filter((project) => showAsset(project) && project.completed === true).map((survey, idx) => {
-      const doc = projectDocs.find(i => i.formID === survey.formID) || {}
+      const doc = projectDocs.find(i => i.formID === survey.formID)
+      if (!doc || doc === undefined) return null;
       return (
         <TouchableOpacity
           key={idx}
