@@ -63,7 +63,7 @@ const Projects = ({useCatalogHelpers}) => {
   const helpers = useProjectHelpers();
 
   const {
-    openDropdown, setOpenDropdown,
+    openDropdown,
     sortState, setSortState,
     aaSortState, setAASortState,
     sortedAAs, setSortedAAs,

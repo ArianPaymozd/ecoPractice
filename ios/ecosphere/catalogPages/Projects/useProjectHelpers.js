@@ -15,6 +15,8 @@ import EcoBack from '../../assets/icons/EcoBack.svg';
 import Picker from '../../../universalComponents/Picker';
 import EcoClearAll from '../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
+import { useDispatch, useSelector } from 'react-redux';
+import { closeDropdownAction, openDropdownAction, selectOpenDropdown } from './projectRenderSlice';
 
 
 const useProjectHelpers = () => {
@@ -64,11 +66,12 @@ const useProjectHelpers = () => {
     images
   } = useUniversalState();
       
+  const dispatch = useDispatch();
       
       
       
   // STATE VALUES
-  const [openDropdown, setOpenDropdown] = useState(false);
+  // const [openDropdown, setOpenDropdown] = useState(false);
   const [sortState, setSortState] = useState('number');
   const [aaSortState, setAASortState] = useState('date');
   const [sortedAAs, setSortedAAs] = useState([]);
@@ -82,9 +85,7 @@ const useProjectHelpers = () => {
   const [showArchive, setShowArchive] = useState(false);
   const [stationState, setStationState] = useState('stations');
   const [docState, setDocState] = useState("forms")
-      
-  
-      
+  const openDropdown = useSelector(selectOpenDropdown);
       
   // REFS
       
@@ -145,6 +146,9 @@ const useProjectHelpers = () => {
       
       
       
+  useEffect(() => {
+    console.log("OPEN DROPDOWN STORE", openDropdown)
+  }, [openDropdown]);
       
   // FUNCTIONS
   const showAsset = (asset) => {
@@ -553,7 +557,11 @@ const useProjectHelpers = () => {
   };
 
   const handleToggleDropdown = (status) => {
-    setOpenDropdown(status);
+    if (status) {
+      dispatch(openDropdownAction());
+    } else {
+      dispatch(closeDropdownAction());
+    }
     setShowMainNav(!status);
   };
 
@@ -682,7 +690,7 @@ const useProjectHelpers = () => {
       
       
   return {
-    openDropdown, setOpenDropdown,
+    openDropdown,
     sortState, setSortState,
     aaSortState, setAASortState,
     sortedAAs, setSortedAAs,

@@ -11,6 +11,8 @@ import PopupMessage from './universalComponents/PopupMessage';
 import Syncing from './universalComponents/Syncing';
 import OfflineMessage from './universalComponents/OfflineMessage';
 import {StatusBar} from 'expo-status-bar'
+import store from './store'
+import { Provider } from 'react-redux'
 
 Text.defaultProps = Text.defaultProps || {};
 Text.defaultProps.allowFontScaling = false;
@@ -65,17 +67,19 @@ export default function App() {
   // }
 
   return (
-    <ContextProvider>
-      <StatusBar translucent={true} />
-      <View style={styles.container} onLayout={onLayoutRootView}>
-        <JoinOrg />
-        <RenderApp />
-        <BufferScreen />
-        <PopupMessage />
-        <OfflineMessage />
-        <Syncing />
-      </View>
-    </ContextProvider>
+    <Provider store={store}>
+      <ContextProvider>
+        <StatusBar translucent={true} />
+        <View style={styles.container} onLayout={onLayoutRootView}>
+          <JoinOrg />
+          <RenderApp />
+          <BufferScreen />
+          <PopupMessage />
+          <OfflineMessage />
+          <Syncing />
+        </View>
+      </ContextProvider>
+    </Provider>
   );
 }
 

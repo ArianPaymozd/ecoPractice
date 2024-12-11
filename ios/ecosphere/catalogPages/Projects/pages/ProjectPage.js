@@ -57,7 +57,7 @@ const ProjectPage = ({useProjectHelpers}) => {
   } = useUniversalState();
 
   const {
-    openDropdown, setOpenDropdown,
+    openDropdown,
     sortState, setSortState,
     aaSortState, setAASortState,
     sortedAAs, setSortedAAs,
