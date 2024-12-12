@@ -2,7 +2,7 @@ import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable 
 import { useGlobalState } from '../../../Context';
 import { ScrollView } from 'react-native-gesture-handler';
 import { gridArea } from '../../../../layoutHelpers';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import Fuse from 'fuse.js';
 import Project from '../../../components/Project';
 import SubProject from '../../../components/SubProject';
@@ -15,6 +15,8 @@ import EcoSearchBackArrow from '../../../assets/icons/EcoSearchBackArrow.svg';
 import EcoBack from '../../../assets/icons/EcoBack.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import StationList from '../lists/StationList';
+import { useDispatch } from 'react-redux';
+import { blurSearch, editStationSearch, focusSearch, replaceStationState } from '../projectRenderSlice';
 
 const StationPage = ({useProjectHelpers}) => {
   const {
@@ -68,10 +70,10 @@ const StationPage = ({useProjectHelpers}) => {
     sortedProjects, setSortedProjects,
     renderedProjects, setRenderedProjects,
     projectSearch, setProjectSearch,
-    stationSearch, setStationSearch,
+    stationSearch,
     expantionMap, setExpantionMap,
     searchFocusState, setSearchFocusState,
-    stationState, setStationState,
+    stationState,
 
 
 
@@ -103,6 +105,7 @@ const StationPage = ({useProjectHelpers}) => {
     styles,
   } = useProjectHelpers;
 
+  const dispatch = useDispatch();
 
   return (
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 7, backgroundColor: '#1e1e1e' }}>
@@ -181,7 +184,7 @@ const StationPage = ({useProjectHelpers}) => {
             paddingHorizontal: getResponsiveWidth(5),
             paddingBottom: getResponsiveHeight(4),
           }}
-          onPress={() => setStationState('stations')}
+          onPress={() => dispatch(replaceStationState("stations"))}
         >
           <Text
             style={{
@@ -200,7 +203,7 @@ const StationPage = ({useProjectHelpers}) => {
             paddingHorizontal: getResponsiveWidth(5),
             paddingBottom: getResponsiveHeight(4),
           }}
-          onPress={() => setStationState('single')}
+          onPress={() => dispatch(replaceStationState("single"))}
         >
           <Text
             style={{
@@ -236,7 +239,7 @@ const StationPage = ({useProjectHelpers}) => {
           <Pressable
             onPress={() => {
               setFilteredStations(projectStations);
-              setStationSearch('');
+              dispatch(editStationSearch(''));
               setSearching(false);
               setShowMainNav(true);
             }}
@@ -246,8 +249,8 @@ const StationPage = ({useProjectHelpers}) => {
           </Pressable>
           <TextInput
             autoFocus={true}
-            onBlur={() => setSearchFocusState(false)}
-            onFocus={() => setSearchFocusState(true)}
+            onBlur={() => dispatch(blurSearch)}
+            onFocus={() => dispatch(focusSearch)}
             placeholder='Search Station'
             placeholderTextColor={styles.searchBarPlaceholderText.color}
             placeholderStyle={styles.searchBarPlaceholderText.fontFamily}

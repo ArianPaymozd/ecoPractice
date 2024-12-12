@@ -46,8 +46,8 @@ const AAList = ({useProjectHelpers}) => {
   } = useUniversalState();
 
   const {
-    openDropdown, setOpenDropdown,
-    sortState, setSortState,
+    openDropdown,
+    sortState,
     aaSortState, setAASortState,
     sortedAAs, setSortedAAs,
     sortedProjects, setSortedProjects,

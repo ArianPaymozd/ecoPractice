@@ -18,6 +18,8 @@ import StationList from '../lists/StationList';
 import FormList from '../lists/FormList';
 import SurveyList from '../lists/SurveyList';
 import ResponseList from '../lists/ResponseList';
+import { useDispatch } from 'react-redux';
+import { blurSearch, editDocsSearch, focusSearch, replaceDocState } from '../projectRenderSlice';
 
 const DocPage = ({useProjectHelpers}) => {
   const {
@@ -76,9 +78,9 @@ const DocPage = ({useProjectHelpers}) => {
     projectSearch, setProjectSearch,
     stationSearch, setStationSearch,
     expantionMap, setExpantionMap,
-    searchFocusState, setSearchFocusState,
-    docState, setDocState,
-    docSearch, setDocsSearch,
+    searchFocusState,
+    docState,
+    docSearch,
 
 
 
@@ -111,6 +113,7 @@ const DocPage = ({useProjectHelpers}) => {
     styles,
   } = useProjectHelpers;
 
+  const dispatch = useDispatch();
 
   return (
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 7, backgroundColor: '#1e1e1e' }}>
@@ -201,7 +204,7 @@ const DocPage = ({useProjectHelpers}) => {
             paddingHorizontal: getResponsiveWidth(8),
             paddingBottom: getResponsiveHeight(4),
           }}
-          onPress={() => setDocState("forms")}
+          onPress={() => dispatch(replaceDocState("forms"))}
         >
           <Text
             style={{
@@ -220,7 +223,7 @@ const DocPage = ({useProjectHelpers}) => {
             paddingHorizontal: getResponsiveWidth(8),
             paddingBottom: getResponsiveHeight(4),
           }}
-          onPress={() => setDocState("surveys")}
+          onPress={() => dispatch(replaceDocState("surveys"))}
         >
           <Text
             style={{
@@ -240,7 +243,7 @@ const DocPage = ({useProjectHelpers}) => {
               paddingHorizontal: getResponsiveWidth(8),
               paddingBottom: getResponsiveHeight(4),
             }}
-            onPress={() => setDocState("responses")}
+            onPress={() => dispatch(replaceDocState("responses"))}
           >
             <Text
               style={{
@@ -286,7 +289,7 @@ const DocPage = ({useProjectHelpers}) => {
             onPress={() => {
               setFilteredDocs(projectDocs);
               setFilteredSurveys(projectSurveys);
-              setDocsSearch('');
+              dispatch(editDocsSearch(''));
               setSearching(false);
               setShowMainNav(true);
             }}
@@ -296,8 +299,8 @@ const DocPage = ({useProjectHelpers}) => {
           </Pressable>
           <TextInput
             autoFocus={true}
-            onBlur={() => setSearchFocusState(false)}
-            onFocus={() => setSearchFocusState(true)}
+            onBlur={() => dispatch(blurSearch)}
+            onFocus={() => dispatch(focusSearch)}
             placeholder='Search Station'
             placeholderTextColor={styles.searchBarPlaceholderText.color}
             placeholderStyle={styles.searchBarPlaceholderText.fontFamily}

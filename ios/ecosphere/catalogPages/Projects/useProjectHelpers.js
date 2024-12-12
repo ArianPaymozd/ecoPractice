@@ -16,7 +16,7 @@ import Picker from '../../../universalComponents/Picker';
 import EcoClearAll from '../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useDispatch, useSelector } from 'react-redux';
-import { closeDropdownAction, openDropdownAction, selectOpenDropdown } from './projectRenderSlice';
+import { replaceSort, choseSort, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState } from './projectRenderSlice';
 
 
 const useProjectHelpers = () => {
@@ -72,21 +72,35 @@ const useProjectHelpers = () => {
       
   // STATE VALUES
   // const [openDropdown, setOpenDropdown] = useState(false);
-  const [sortState, setSortState] = useState('number');
-  const [aaSortState, setAASortState] = useState('date');
-  const [sortedAAs, setSortedAAs] = useState([]);
-  const [sortedProjects, setSortedProjects] = useState([]);
-  const [renderedProjects, setRenderedProjects] = useState([]);
-  const [projectSearch, setProjectSearch] = useState('');
-  const [stationSearch, setStationSearch] = useState('');
-  const [docSearch, setDocsSearch] = useState('');
-  const [expantionMap, setExpantionMap] = useState('');
-  const [searchFocusState, setSearchFocusState] = useState(true);
-  const [showArchive, setShowArchive] = useState(false);
-  const [stationState, setStationState] = useState('stations');
-  const [docState, setDocState] = useState("forms")
+  // const [sortState, setSortState] = useState('number');
+  // const [sortedProjects, setSortedProjects] = useState([]);
+  // const [sortedAAs, setSortedAAs] = useState([]);
+  // const [renderedProjects, setRenderedProjects] = useState([]);
+  // const [expantionMap, setExpantionMap] = useState('');
+  // const [projectSearch, setProjectSearch] = useState('');
+  // const [stationSearch, setStationSearch] = useState('');
+  // const [docSearch, setDocsSearch] = useState('');
+  // const [searchFocusState, setSearchFocusState] = useState(true);
+  // const [showArchive, setShowArchive] = useState(false);
+  // const [stationState, setStationState] = useState('stations');
+  // const [docState, setDocState] = useState("forms")
   const openDropdown = useSelector(selectOpenDropdown);
-      
+  const sortState = useSelector(selectSortState);
+  const sortedProjects = useSelector(selectSortedProjects);
+  const sortedAAs = useSelector(selectSortedAAs)
+  const renderedProjects = useSelector(selectRenderedProjects)
+  const expantionMap = useSelector(selectExpantionMap)
+  const projectSearch = useSelector(selectProjectSearch)
+  const stationSearch = useSelector(selectStationSearch)
+  const docSearch = useSelector(selectDocsSearch)
+  const searchFocusState = useSelector(selectSearchFocusState)
+  const showArchive = useSelector(selectShowArchive)
+  const stationState = useSelector(selectStationState)
+  const docState = useSelector(selectDocState)
+
+
+
+
   // REFS
       
       
@@ -127,16 +141,13 @@ const useProjectHelpers = () => {
       
       
   // useEffects
-  useEffect(() => {
-    renderProjects(sortedProjects, sortState);
-  }, [listView, JSON.stringify(expantionMap)]);
 
   useEffect(() => {
     handleSort(sortState);
   }, [JSON.stringify(filtered), JSON.stringify(permissions)]);
 
   useEffect(() => {
-    handleAASort(aaSortState);
+    handleAASort();
   }, [JSON.stringify(filteredAAs)]);
 
   useEffect(() => {
@@ -144,12 +155,9 @@ const useProjectHelpers = () => {
     setProjectStations(stationData);
   }, [JSON.stringify(stationData)]);
       
-      
-      
-  useEffect(() => {
-    console.log("OPEN DROPDOWN STORE", openDropdown)
-  }, [openDropdown]);
-      
+
+
+
   // FUNCTIONS
   const showAsset = (asset) => {
     let res = true
@@ -162,122 +170,6 @@ const useProjectHelpers = () => {
     return res
   }
   
-  const renderProjects = async (sortedProjects, sortState) => {
-    let result = [];
-    for (const idx in sortedProjects) {
-      const sortMap = {
-        number: 'projectNumber',
-        client: 'projectClient',
-        name: 'projectName',
-        folder: 'folder',
-        favorite: 'favorite',
-      };
-      const group = sortedProjects[idx];
-      const expandable = [];
-      const projectTotalVerticalMargin = projectVerticalMargin * 2;
-
-      group.forEach((project, idx) => {
-        expandable.push(
-          <View
-            key={project.projectID}
-            style={{
-              marginVertical: projectVerticalMargin,
-              height: projectHeight,
-              width: projectWidth,
-            }}
-          >
-            <Project
-              favorite={project.favorite}
-              projObj={project}
-              key={idx}
-              projectName={project.projectName}
-              projectID={project.projectID}
-              showMore={true}
-            />
-          </View>
-        );
-      });
-      const label =
-        sortState === 'favorite' ?
-          idx === "0" ?
-            'Favorites'
-          : 'Non-Favorites'
-        : group[0][sortMap[sortState]];
-      result.push(
-        <View key={`group-${idx}`}>
-          {!expantionMap.length ?
-            <View
-              key={`${idx}label`}
-              style={{
-                marginBottom: getResponsiveHeight(8),
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}
-            >
-              <Text
-                numberOfLines={1}
-                style={{
-                  fontFamily: 'Poppins-Medium',
-                  fontSize: getResponsiveHeight(16),
-                  color: '#f1f1f1',
-                  maxWidth: expandable.length > 10 ? getResponsiveWidth(285) : getResponsiveWidth(358),
-                }}
-              >
-                {sortState === 'name' ? label.toUpperCase()[0] : label}
-              </Text>
-              {expandable.length > 10 ?
-                <TouchableOpacity
-                  onPress={() => {
-                    setExpantionMap(expantionMap === label ? '' : label);
-                    if (sortState === "favorite") {
-                      setFiltered(
-                        expantionMap === label ? projects : (
-                          filtered.filter((project) => project.favorite === (label === "Favorites" ? true : false))
-                        )
-                      );
-                    }else {
-                      setFiltered(
-                        expantionMap === label ? projects : (
-                          filtered.filter((project) => project[sortMap[sortState]] === label)
-                        )
-                      );
-                    }
-                  }}
-                >
-                  <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>
-                    {expantionMap === label ? 'View Less' : 'View All'}
-                  </Text>
-                </TouchableOpacity>
-              : null}
-            </View>
-          : null}
-        </View>
-      );
-      const expandedHeight =
-        listView ?
-          (projectHeight + projectTotalVerticalMargin) * expandable.length
-        : (projectHeight + projectTotalVerticalMargin) * (expandable.length > 1 ? Math.ceil(expandable.length / 2) : 1);
-      const collapsedHeight =
-        listView ? (projectHeight + projectTotalVerticalMargin) * 10 : (projectHeight + projectTotalVerticalMargin) * 5;
-      result.push(
-          <View
-            key={`expandable-${idx}`}
-            style={{
-              overflow: 'hidden',
-              marginBottom: listView ? getResponsiveHeight(44) : getResponsiveHeight(44),
-              height: expantionMap === label || expandable.length < 10 ? expandedHeight : collapsedHeight,
-              flexWrap: 'wrap',
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-            }}
-          >
-            {expandable}
-        </View>
-      );
-    }
-    setRenderedProjects(result);
-  };
         
       
       
@@ -292,7 +184,7 @@ const useProjectHelpers = () => {
       newFiltered.push(item.item);
     }
     setFiltered(newFiltered);
-    setProjectSearch(name);
+    dispatch(editProjectSearch(name));
   };
 
   const handleStationSearch = (name) => {
@@ -302,7 +194,7 @@ const useProjectHelpers = () => {
       newFiltered.push(item.item);
     }
     setFilteredStations(newFiltered);
-    setStationSearch(name);
+    dispatch(editStationSearch(name));
   };
 
 
@@ -310,7 +202,7 @@ const useProjectHelpers = () => {
     if (!name.length) {
       setFilteredDocs(projectDocs.filter((project) => project.archived !== true));
       setFilteredSurveys(projectSurveys.filter((project) => project.archived !== true));
-      setDocsSearch(name);
+      dispatch(editDocsSearch(name));
       return;
     }
     const result = fuseDocs.search(name);
@@ -320,7 +212,7 @@ const useProjectHelpers = () => {
     }
     setFilteredDocs(newFiltered);
     setFilteredSurveys(projectSurveys.filter((project) => project.archived !== true && newFiltered.some(i => i.formID === project.formID)));
-    setDocsSearch(name);
+    dispatch(editDocsSearch(name));
   };
 
   
@@ -335,7 +227,7 @@ const useProjectHelpers = () => {
             permissions[`${project.projectID}_view`] === true
           }
       );
-      setSortState(sort);
+      dispatch(replaceSort(sort));
       switch (sort) {
         case 'name':
           await newList.sort((a, b) => {
@@ -432,124 +324,52 @@ const useProjectHelpers = () => {
         default:
           return;
       }
-      let curValue = [];
-      let newSorted = [];
-      const favorites = [];
-      const nonFavorites = [];
+      dispatch(replaceProjects(newList));
+      const result = {};
       for (const idx in newList) {
+        const project = newList[idx];
         const sortMap = {
           number: 'projectNumber',
           client: 'projectClient',
           name: 'projectName',
           folder: 'folder',
+          favorite: 'favorite',
         };
-        const project = newList[idx];
-        if (sort === 'favorite') {
-          if (newList[idx].favorite === true) {
-            favorites.push(newList[idx]);
-          } else {
-            nonFavorites.push(newList[idx]);
-          }
-          newSorted = [favorites, nonFavorites];
-        } else {
-          if (sort === 'name') {
-            if (!curValue.length) {
-              curValue.push(project);
-            } else if (
-              newList[idx - 1] &&
-              project[sortMap[sort]][0].toLowerCase() === newList[idx - 1][sortMap[sort]][0].toLowerCase()
-            ) {
-              curValue.push(project);
-            } else {
-              newSorted.push(curValue);
-              curValue = [project];
-            }
-          } else {
-            if (!curValue.length) {
-              curValue.push(project);
-            } else if (newList[idx - 1] && project[sortMap[sort]] === newList[idx - 1][sortMap[sort]]) {
-              curValue.push(project);
-            } else {
-              newSorted.push(curValue);
-              curValue = [project];
-            }
-          }
-        }
+  
+        const label =
+          sortState === 'favorite' ?
+            idx === "0" ?
+              'Favorites'
+            : 'Non-Favorites'
+          : project[sortMap[sort]];
+        result[label] = result[label] ? [...result[label], project] : [project];
       }
-      if (curValue.length) {
-        newSorted.push(curValue);
-        curValue = [];
-      }
-      setSortedProjects(newSorted);
-      await renderProjects(newSorted, sort);
+      dispatch(replaceRenderedProjects(result));
     } catch (err) {
       console.error(err);
     }
   };
 
-  const handleAASort = async (sort) => {
+  const handleAASort = async () => {
     try {
       const newList = filteredAAs.filter((project) => project.archived === undefined || !project.archived);
-      setAASortState(sort);
-      switch (sort) {
-        case 'name':
-          await newList.sort((a, b) => {
-            if (!a.aaName) a.aaName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
-            if (!b.aaName) b.aaName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
-            if (a.aaName.toLowerCase() < b.aaName.toLowerCase()) {
-              if (a.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.aaName = 'No Name';
-              if (b.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.aaName = 'No Name';
-              return -1;
-            }
-            if (a.aaName.toLowerCase() > b.aaName.toLowerCase()) {
-              if (a.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.aaName = 'No Name';
-              if (b.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.aaName = 'No Name';
-              return 1;
-            }
-            if (a.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.aaName = 'No Name';
-            if (b.aaName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.aaName = 'No Name';
-              return 0;
-          });
-          break;
-        case 'biologist':
-          await newList.sort((a, b) => {
-            if (!a.leadBiologist) a.leadBiologist = { name: 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz' };
-            if (!b.leadBiologist) b.leadBiologist = { name: 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz' };
-
-            if (a.leadBiologist.name.toLowerCase() < b.leadBiologist.name.toLowerCase()) {
-              if (a.leadBiologist.name === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.leadBiologist.name = 'No Lead Biologist';
-              if (b.leadBiologist.name === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.leadBiologist.name = 'No Lead Biologist';
-              return -1;
-            }
-            if (a.leadBiologist.name.toLowerCase() > b.leadBiologist.name.toLowerCase()) {
-              if (a.leadBiologist.name === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.leadBiologist.name = 'No Lead Biologist';
-              if (b.leadBiologist.name === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.leadBiologist.name = 'No Lead Biologist';
-              return 1;
-            }
-            if (a.leadBiologist.name === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.leadBiologist.name = 'No Lead Biologist';
-            if (b.leadBiologist.name === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.leadBiologist.name = 'No Lead Biologist';
-            return 0;
-          });
-          break;
-        case 'date':
-          await newList.sort((a, b) => {
-            if (!a.date) a.date = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
-            if (!b.date) b.date = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
-            if (a.date < b.date) {
-              if (a.date === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.date = 'No Date';
-              if (b.date === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.date = 'No Date';
-              return -1;
-            }
-            if (a.date > b.date) {
-              return 1;
-            }
-            return 0;
-          });
-          break;
-        default:
-          return;
-      }
-      setSortedAAs(newList);
+      await newList.sort((a, b) => {
+        if (!a.date) a.date = '0';
+        if (!b.date) b.date = '0';
+        a.date = parseInt(a.date.replace(/-/g, ''))
+        b.date = parseInt(b.date.replace(/-/g, ''))
+        console.log("DATES", a.date, b.date)
+        if (a.date < b.date) {
+          if (a.date === 0) a.date = 'No Date';
+          if (b.date === 0) b.date = 'No Date';
+          return -1;
+        }
+        if (a.date > b.date) {
+          return 1;
+        }
+        return 0;
+      });
+      dispatch(replaceAAs(newList));
       setFilteredAAs(newList);
     } catch (err) {
       console.error(err);
@@ -691,19 +511,18 @@ const useProjectHelpers = () => {
       
   return {
     openDropdown,
-    sortState, setSortState,
-    aaSortState, setAASortState,
-    sortedAAs, setSortedAAs,
-    sortedProjects, setSortedProjects,
-    renderedProjects, setRenderedProjects,
-    projectSearch, setProjectSearch,
-    stationSearch, setStationSearch,
-    expantionMap, setExpantionMap,
-    searchFocusState, setSearchFocusState,
-    showArchive, setShowArchive,
-    stationState, setStationState,
-    docState, setDocState,
-    docSearch, setDocsSearch,
+    sortState,
+    sortedAAs,
+    sortedProjects,
+    renderedProjects,
+    projectSearch,
+    stationSearch,
+    expantionMap,
+    searchFocusState,
+    showArchive,
+    stationState,
+    docState,
+    docSearch,
 
 
 
@@ -718,7 +537,6 @@ const useProjectHelpers = () => {
 
 
     showAsset,
-    renderProjects,
 
 
 

@@ -64,7 +64,7 @@ const Projects = ({useCatalogHelpers}) => {
 
   const {
     openDropdown,
-    sortState, setSortState,
+    sortState,
     aaSortState, setAASortState,
     sortedAAs, setSortedAAs,
     sortedProjects, setSortedProjects,

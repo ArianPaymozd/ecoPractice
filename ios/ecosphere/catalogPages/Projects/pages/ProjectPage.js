@@ -15,6 +15,8 @@ import EcoSearch from '../../../assets/icons/EcoSearch.svg';
 import EcoSearchBackArrow from '../../../assets/icons/EcoSearchBackArrow.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
+import { useDispatch } from 'react-redux';
+import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap } from '../projectRenderSlice';
 
 const ProjectPage = ({useProjectHelpers}) => {
   const {
@@ -61,13 +63,13 @@ const ProjectPage = ({useProjectHelpers}) => {
     sortState, setSortState,
     aaSortState, setAASortState,
     sortedAAs, setSortedAAs,
-    sortedProjects, setSortedProjects,
-    renderedProjects, setRenderedProjects,
-    projectSearch, setProjectSearch,
+    projectSearch,
     stationSearch, setStationSearch,
-    expantionMap, setExpantionMap,
-    searchFocusState, setSearchFocusState,
-    showArchive, setShowArchive,
+    expantionMap,
+    searchFocusState,
+    showArchive,
+    sortedProjects,
+    renderedProjects,
 
 
 
@@ -98,6 +100,7 @@ const ProjectPage = ({useProjectHelpers}) => {
     styles,
   } = useProjectHelpers;
 
+  const dispatch = useDispatch();
 
   return (
     <>
@@ -112,7 +115,7 @@ const ProjectPage = ({useProjectHelpers}) => {
         >
           {isConnected && userRole.role < 2 && <TouchableOpacity
             onPress={() => {
-              setShowArchive(true)
+              dispatch(openArchive)
               setShowMainNav(false)
             }}
           >
@@ -133,7 +136,7 @@ const ProjectPage = ({useProjectHelpers}) => {
             style={{ marginLeft: getResponsiveWidth(20) }}
             onPress={() => {
               setFiltered([]);
-              setProjectSearch('');
+              dispatch(editProjectSearch(''));
               setSearching(true);
               setShowMainNav(false);
             }}
@@ -155,7 +158,7 @@ const ProjectPage = ({useProjectHelpers}) => {
           <Pressable
             onPress={() => {
               setFiltered(projects);
-              setProjectSearch('');
+              dispatch(editProjectSearch(''));
               setSearching(false);
               setShowMainNav(true);
             }}
@@ -165,8 +168,8 @@ const ProjectPage = ({useProjectHelpers}) => {
           </Pressable>
           <TextInput
             autoFocus={true}
-            onBlur={() => setSearchFocusState(false)}
-            onFocus={() => setSearchFocusState(true)}
+            onBlur={() => dispatch(blurSearch)}
+            onFocus={() => dispatch(focusSearch)}
             placeholder='Search Project'
             placeholderTextColor={styles.searchBarPlaceholderText.color}
             placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
@@ -267,7 +270,7 @@ const ProjectPage = ({useProjectHelpers}) => {
                 </Text>
                 <TouchableOpacity
                   onPress={() => {
-                    setExpantionMap('');
+                    dispatch(replaceExpantionMap(''));
                     setFiltered(projects);
                   }}
                 >
@@ -277,7 +280,84 @@ const ProjectPage = ({useProjectHelpers}) => {
             </View>
           }
           <Pressable>
-            {renderedProjects}
+            {
+              Object.keys(renderedProjects).map((catagory, index) => {
+                const projectData = renderedProjects[catagory];
+                return (
+                  <View
+                    style={{
+                      width: getResponsiveWidth(358),
+                      marginTop: index === 0 ? 0 : projectVerticalMargin * 2,
+                    }}
+                  >
+                    {!expantionMap.length && <View 
+                      style={{
+                        width: "100%",
+                        flexDirection: 'row',
+                        justifyContent: 'space-between',
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontFamily: 'Poppins-SemiBold',
+                          color: '#f1f1f1',
+                          fontSize: getResponsiveHeight(16),
+                        }}
+                      >
+                        {catagory}
+                      </Text>
+                      {projectData.length > 10 && <TouchableOpacity
+                        onPress={() => {
+                          dispatch(replaceExpantionMap(catagory));
+                          setFiltered(projectData);
+                        }}
+                      >
+                        <Text
+                          style={{
+                            fontFamily: 'Poppins-SemiBold',
+                            color: '#93DDFF',
+                            fontSize: getResponsiveHeight(15),
+                          }}
+                        >
+                          View All
+                        </Text>
+                      </TouchableOpacity>}
+                    </View>}
+                    <View
+                      style={{
+                        flexWrap: 'wrap',
+                        flexDirection: 'row',
+                        width: getResponsiveWidth(358),
+                      }}
+                    >
+                      {
+                        projectData.slice(0, expantionMap.length ? filtered.length : 10).map((project, idx) => {
+                          return (
+                            <View
+                              style={{
+                                height: projectHeight,
+                                width: projectWidth,
+                                marginVertical: projectVerticalMargin,
+                                marginRight: !listView && idx % 2 === 0 ? getResponsiveWidth(14) : 0,
+                              }}
+                            >
+                              <Project
+                                favorite={project.favorite}
+                                projObj={project}
+                                key={idx}
+                                projectName={project.projectName}
+                                projectID={project.projectID}
+                                showMore={true}
+                              />
+                            </View>
+                          )
+                        })
+                      }
+                    </View>
+                  </View>
+                )
+              })
+            }
           </Pressable>
           <View style={{ height: getResponsiveHeight(109) }} />
         </ScrollView>

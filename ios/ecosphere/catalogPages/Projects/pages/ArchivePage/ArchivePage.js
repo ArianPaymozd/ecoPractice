@@ -22,6 +22,8 @@ import DocOptions from "./popups/Options/DocOptions";
 import DocRestore from "./popups/Restore/DocRestore";
 import { useGlobalState } from "../../../../Context";
 import ImagePreview from "./lists/ImagePreview";
+import { useDispatch } from "react-redux";
+import { closeArchive } from "../../projectRenderSlice";
 
 const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
   const {
@@ -65,10 +67,7 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
 
   } = helpers;
 
-  const {
-    setShowArchive
-  } = useProjectHelpers;
-
+  const dispatch = useDispatch();
   
   return (
     <View
@@ -91,7 +90,7 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
           style={{
             marginRight: getResponsiveWidth(20),
           }}
-          onPress={() => {setShowArchive(false); setShowMainNav(true)}}
+          onPress={() => {dispatch(closeArchive); setShowMainNav(true)}}
         >
           <EcoBack height={getResponsiveHeight(18)} width={getResponsiveWidth(11)}/>
         </TouchableOpacity>
