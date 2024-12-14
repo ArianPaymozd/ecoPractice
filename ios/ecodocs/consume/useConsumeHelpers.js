@@ -4,6 +4,8 @@ import useFetchHelpers from "../useFetchHelpers"
 import { useUniversalState } from "../../Context"
 import * as Location from 'expo-location';
 import * as ImagePicker from 'expo-image-picker';
+import { useDispatch } from "react-redux";
+import { editSurveyElement, replaceShownPages, replaceSurveyElements, replaceSurveyInfo } from "../docsDataSlice";
 
 
 const useConsumeHelpers = () => {
@@ -21,13 +23,11 @@ const useConsumeHelpers = () => {
   const {
     showLoading, setShowLoading,
     setForms,
-    setDocInfo,
-    setElements,
     elements,
-    surveyInfo, setSurveyInfo,
-    surveyElements, setSurveyElements,
+    surveyInfo,
+    surveyElements,
     setUserState,
-    shownPages, setShownPages,
+    shownPages,
   } = useGlobalState()
 
   const {
@@ -41,7 +41,7 @@ const useConsumeHelpers = () => {
   } = useFetchHelpers()
   
   
-  
+  const dispatch = useDispatch()
   
   // STATE VALUES
   const [showDaysRemaining, setShowDaysRemaining] = useState(surveyInfo.completed !== true)
@@ -154,17 +154,9 @@ const useConsumeHelpers = () => {
   // HANDLERS
 
   const handleCheckbox = (value, elementID, idx) => {
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        if (value) {
-          element[`check_${idx}_value`] = false
-        } else {
-          element[`check_${idx}_value`] = true
-        }
-      }
-      return element
-    })
-    setSurveyElements(newElements)
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element[`check_${idx}_value`] = !value
+    dispatch(editSurveyElement(element))
   }
 
   const handleRadio = (elementID, idx) => {
@@ -180,45 +172,32 @@ const useConsumeHelpers = () => {
       return element
     })
     
-    setSurveyElements(newElements)
+    dispatch(replaceSurveyElements(newElements))
   }
 
   const handleEditInput = (value, elementID) => {
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        element.answer = value
-      }
-      return element
-    })
-    setSurveyElements(newElements)
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer = value
+    dispatch(editSurveyElement(element))
   }
 
   const handleGetLocation = async (elementID) => {
     let { status } = await Location.requestForegroundPermissionsAsync();
     if (!status) return
     let location = await Location.getCurrentPositionAsync({accuracy: 6});
-
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        element.answer_lat = location.coords.latitude
-        element.answer_lng = location.coords.longitude
-      }
-      return element
-    })
-    setSurveyElements(newElements)
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer_lat = location.coords.latitude
+    element.answer_lng = location.coords.longitude
+    dispatch(editSurveyElement(element))
     setPopupMsgState({ message: `Longitude/Latitude updated.`, success: true });
     setClearPopupState(true);
 
   }
 
   const handleMapUpload = async (elementID, file) => {
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        element.answer_image = { uri: file }
-      }
-      return element
-    })
-    setSurveyElements(newElements)
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer_image = { uri: file }
+    dispatch(editSurveyElement(element))
     setPopupMsgState({ message: `Map updated.`, success: true });
     setClearPopupState(true);
   }
@@ -230,16 +209,9 @@ const useConsumeHelpers = () => {
 
     const { latitude, longitude } = location.coords;
     let addresses = await Location.reverseGeocodeAsync({ latitude, longitude });
-
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        element.answer = 
-          `${addresses[0].name}, ${addresses[0].city}, ${addresses[0].region}, ${addresses[0].postalCode}, ${addresses[0].country}`  
-      }
-      return element
-    })
-
-    setSurveyElements(newElements)
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer = `${addresses[0].name}, ${addresses[0].city}, ${addresses[0].region}, ${addresses[0].postalCode}, ${addresses[0].country}`
+    dispatch(editSurveyElement(element))
     setPopupMsgState({ message: `Address updated.`, success: true });
     setClearPopupState(true);
   }
@@ -253,14 +225,10 @@ const useConsumeHelpers = () => {
     
     const weatherData = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=imperial&appid=2a5cad7d078ad99afc73f22ca3acb6bd`)
     const weather = await weatherData.json()
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer = weather.main.temp
 
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        element.answer = weather.main.temp
-      }
-      return element
-    })
-    setSurveyElements(newElements)
+    dispatch(editSurveyElement(element))
     setPopupMsgState({ message: `Temperature updated.`, success: true });
     setClearPopupState(true);
 
@@ -275,14 +243,9 @@ const useConsumeHelpers = () => {
     
     const weatherData = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=imperial&appid=2a5cad7d078ad99afc73f22ca3acb6bd`)
     const weather = await weatherData.json()
-
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        {element.answer = weather?.rain?.['1h'] ? weather.rain['1h'] * 0.03937 : 0}
-      }
-      return element
-    })
-    setSurveyElements(newElements)
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer = weather?.rain?.['1h'] ? weather.rain['1h'] * 0.03937 : 0
+    dispatch(editSurveyElement(element))
     setPopupMsgState({ message: `Precipitation updated.`, success: true });
     setClearPopupState(true);
   }
@@ -296,14 +259,9 @@ const useConsumeHelpers = () => {
     
     const weatherData = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=imperial&appid=2a5cad7d078ad99afc73f22ca3acb6bd`)
     const weather = await weatherData.json()
-
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        element.answer = weather.wind.speed
-      }
-      return element
-    })
-    setSurveyElements(newElements)
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer = weather.wind.speed
+    dispatch(editSurveyElement(element))
     setPopupMsgState({ message: `Wind speed updated.`, success: true });
     setClearPopupState(true);
 
@@ -319,15 +277,9 @@ const useConsumeHelpers = () => {
     const weatherData = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=imperial&appid=2a5cad7d078ad99afc73f22ca3acb6bd`)
     const weather = await weatherData.json()
     const direction = degreesToCardinal(weather.wind.deg)
-
-
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        element.answer = direction
-      }
-      return element
-    })
-    setSurveyElements(newElements)
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer = direction
+    dispatch(editSurveyElement(element))
     setPopupMsgState({ message: `Wind direction updated.`, success: true });
     setClearPopupState(true);
 
@@ -346,40 +298,26 @@ const useConsumeHelpers = () => {
   }
 
   const handleTimestamp = (elementID) => {
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        element.answer = 
-          `${new Date().getHours()}:${new Date().getMinutes()}:${new Date().getSeconds()}`;
-      }
-      return element
-    })
-    setSurveyElements(newElements)
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer = `${new Date().getHours()}:${new Date().getMinutes()}:${new Date().getSeconds()}`
+    dispatch(editSurveyElement(element))
     setPopupMsgState({ message: `Timestamp updated.`, success: true });
     setClearPopupState(true);
   }
 
   const handleDate = (elementID) => {
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        element.answer = 
-          `${new Date().getMonth() + 1}/${new Date().getDate()}/${new Date().getFullYear()}`;
-      }
-      return element
-    })
-    setSurveyElements(newElements)
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer = `${new Date().getMonth() + 1}/${new Date().getDate()}/${new Date().getFullYear()}`
+    dispatch(editSurveyElement(element))
     setPopupMsgState({ message: `Date updated.`, success: true });
     setClearPopupState(true);
   }
 
   const handleSliderValue = (elementID, value, position) => {
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        element.answer = value
-        element.position = position
-      }
-      return element
-    })
-    setSurveyElements(newElements)
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer = value
+    element.position = position
+    dispatch(editSurveyElement(element))
   }
 
   const handleSave = async () => {
@@ -413,15 +351,15 @@ const useConsumeHelpers = () => {
       return
     }
     const {survey, elements} = await getSurvey(surveyInfo.formID, surveyInfo.versionID, userEmail)
-    setSurveyInfo(survey)
-    setSurveyElements(elements)
+    dispatch(replaceSurveyInfo(survey))
+    dispatch(replaceSurveyElements(elements))
   }
 
   const handleShowSubmitResponse = async () => {
     const status = shownPages['show_submit_response'] === true
     await updateShowSubmitResponse(!status)
     const newShown = await getShowPages()
-    setShownPages(newShown)
+    dispatch(replaceShownPages(newShown))
   }
 
   const handleOpenDrawing = (elementID) => {
@@ -451,13 +389,9 @@ const useConsumeHelpers = () => {
         allowsMultipleSelection: false,
       });
     }
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        element.answer_image = {uri: result.assets[0].uri}
-      }
-      return element
-    })
-    setSurveyElements(newElements)
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer_image = {uri: result.assets[0].uri}
+    dispatch(editSurveyElement(element))
     setPopupMsgState({ message: `Image uploaded.`, success: true });
     setClearPopupState(true);
   }
@@ -479,14 +413,10 @@ const useConsumeHelpers = () => {
   const handleSaveWildlife = () => {
     const checked = {}
     Object.keys(checkedItems).forEach(key => {if (checkedItems[key] === true) checked[key] = true})
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === selectedWildlife) {
-        element.answer = checked
-      }
-      return element
-    })
+    const element = {...surveyElements.find(element => element.elementID === selectedWildlife)}
+    element.answer = checked
+    dispatch(editSurveyElement(element))
     setShowWildlifeSearch(false)
-    setSurveyElements(newElements)
     setSelectedWildlife(null)
   }
   

@@ -8,6 +8,8 @@ import { useGlobalState } from "../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
 import { captureRef } from 'react-native-view-shot';
 import * as ImagePicker from 'expo-image-picker';
+import { useDispatch } from "react-redux";
+import { editElement, replaceClearedElements, replaceDocInfo, replaceElements, replacePreviewElements, replaceShownPages, replaceVersions } from "../../docsDataSlice";
 
 const useCanvasHelpers = (useCreateHelpers) => {
 
@@ -26,14 +28,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
   } = useUniversalState()
 
   const {
-    docInfo, setDocInfo,
-    elements, setElements,
-    setVersions,
-    shownPages, setShownPages,
+    docInfo,
+    elements,
+    shownPages,
     showPreviewMode, setShowPreviewMode,
-    previewElements, setPreviewElements,
     clearElements, setClearElements,
-    clearedElements, setClearedElements,
+    clearedElements,
     replaceText, setReplaceText,
     replacedText, setReplacedText,
   } = useGlobalState()
@@ -54,6 +54,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setShowTemplatePage,
   } = useCreateHelpers
 
+  const dispatch = useDispatch()
 
 
   // STATE VALUES
@@ -819,7 +820,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const placeElement = (newDocInfo) => {
     dragX.value = 0
     dragY.value = 0
-    setElements(newDocInfo)
+    dispatch(replaceElements(newDocInfo))
     setMoving(false)
   }
 
@@ -1511,7 +1512,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (clearElements) {
       addAction(`clear`, clearedElements)
       setClearElements(false)
-      setClearedElements(null)
+      dispatch(replaceClearedElements(null))
     }
   }, [clearElements])
 
@@ -1528,7 +1529,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   useEffect(() => {
     if (!showPreviewMode) {
-      setPreviewElements(null)
+      dispatch(replacePreviewElements([]))
     }
   }, [JSON.stringify(showPreviewMode)])
 
@@ -1574,7 +1575,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   // HANDLERS
   const handleClearAll = () => {
     addAction(`clear`, elements)
-    setElements([])
+    replaceElements(replaceElements([]))
     setUsed([])
   }
 
@@ -1594,36 +1595,20 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleEditNonNativeFontAttribute = (key, value, font, elementID, fontKey = "font") => {
-    const prevValue = elements.find(doc => doc.elementID === elementID)
+    const prevValue = {...elements.find(doc => doc.elementID === elementID)}
     addAction(`edit`, prevValue)
-    const newElements = [...elements].map(element => {
-      if (element.elementID === elementID) {
-        return {
-          ...element,
-          [key]: value,
-          [fontKey]: font
-        };
-      }
-      return element
-    })
-    setElements(newElements)
-    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
+    prevValue[fontKey] = font
+    prevValue[key] = value
+    dispatch(editElement(prevValue))
+    if (selected && selected.elementID === elementID) setSelected(prevValue)
   }
 
   const handleEditElement = (key, value, elementID) => {
-    const prevValue = elements.find(doc => doc.elementID === elementID)
+    const prevValue = {...elements.find(doc => doc.elementID === elementID)}
     addAction(`edit`, prevValue)
-    const newElements = [...elements].map(element => {
-      if (element.elementID === elementID) {
-        return {
-          ...element,
-          [key]: value
-        };
-      }
-      return element
-    })
-    setElements(newElements)
-    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
+    prevValue[key] = value
+    dispatch(editElement(prevValue))
+    if (selected && selected.elementID === elementID) setSelected(prevValue)
   }
 
   const handleEditElementText = (key, value, elementID) => {
@@ -1640,41 +1625,26 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
     const newElement = {...prevValue, [key]: value}
     if (newElement.elementType === "text") newElement.highlighted = newHighlighted
-    const newElements = [...elements].map(element => {
-      if (element.elementID === elementID) {
-        return newElement
-      }
-      return element
-    })
-    setElements(newElements)
-    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
+    dispatch(editElement(newElement))
+    if (selected && selected.elementID === elementID) setSelected(newElement)
   }
 
   const handleAddCheckboxOption = (elementID = selected.elementID) => {
-    const selectedElement = elements.find(doc => doc.elementID === elementID)
+    const selectedElement = {...elements.find(doc => doc.elementID === elementID)}
     addAction(`edit`, selectedElement)
 
     const newCount = Object.keys(selectedElement).filter(key => key.startsWith('check_') && key.endsWith('_label')).length;
-
-    const newElements = [...elements].map(element => {
-      if (element.elementID === elementID) {
-        return {
-          ...element,
-          [`check_${newCount}_label`]: ``,
-          [`check_${newCount}_value`]: false,
-          [`check_${newCount}_bold`]: false,
-          [`check_${newCount}_italic`]: false,
-          [`check_${newCount}_underline`]: false,
-          [`check_${newCount}_font`]: "Arial",
-          [`check_${newCount}_size`]: 14,
-        };
-      }
-      return element
-    })
-
-    setElements(newElements);
+    
+    selectedElement[`check_${newCount}_label`] = ``
+    selectedElement[`check_${newCount}_value`] = false
+    selectedElement[`check_${newCount}_bold`] = false
+    selectedElement[`check_${newCount}_italic`] = false
+    selectedElement[`check_${newCount}_underline`] = false
+    selectedElement[`check_${newCount}_font`] = "Arial"
+    selectedElement[`check_${newCount}_size`] = 14
+    dispatch(editElement(selectedElement))
     resizeHeight.value = (36 * newCount) + 36
-    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
+    if (selected && selected.elementID === elementID) setSelected(selectedElement)
   };
 
   const handleRemoveCheckboxOption = (idx, elementID = selected.elementID) => {
@@ -1718,41 +1688,27 @@ const useCanvasHelpers = (useCreateHelpers) => {
       newElement[`check_${index}_font`] = tempFont
       newElement[`check_${index}_size`] = tempSize
     })
-    const newElements = [...elements].map(element => {
-      if (element.elementID === elementID) {
-        return newElement
-      }
-      return element
-    })
-    setElements(newElements)
+    dispatch(editElement(newElement))
     resizeHeight.value = (36 * newCount) - 36
-    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
+    if (selected && selected.elementID === elementID) setSelected(newElement)
   };
 
   const handleAddRadioOption = (elementID = selected.elementID) => {
-    const selectedElement = elements.find(doc => doc.elementID === elementID)
+    const selectedElement = {...elements.find(doc => doc.elementID === elementID)}
     addAction(`edit`, selectedElement)
     const newCount = Object.keys(selectedElement).filter(key => key.startsWith('radio_') && key.endsWith('_label')).length;
 
-    const newElements = [...elements].map(element => {
-      if (element.elementID === elementID) {
-        return {
-          ...element,
-          [`radio_${newCount}_label`]: ``,
-          [`radio_${newCount}_value`]: false,
-          [`radio_${newCount}_bold`]: false,
-          [`radio_${newCount}_italic`]: false,
-          [`radio_${newCount}_underline`]: false,
-          [`radio_${newCount}_font`]: "Arial",
-          [`radio_${newCount}_size`]: 14,
-        };
-      }
-      return element
-    })
 
-    setElements(newElements);
+    selectedElement[`radio_${newCount}_label`] = ``
+    selectedElement[`radio_${newCount}_value`] = false
+    selectedElement[`radio_${newCount}_bold`] = false
+    selectedElement[`radio_${newCount}_italic`] = false
+    selectedElement[`radio_${newCount}_underline`] = false
+    selectedElement[`radio_${newCount}_font`] = "Arial"
+    selectedElement[`radio_${newCount}_size`] = 14
+    dispatch(editElement(selectedElement))
     resizeHeight.value = (36 * newCount) + 36
-    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
+    if (selected && selected.elementID === elementID) setSelected(selectedElement)
   };
 
   const handleRemoveRadioOption = (idx, elementID = selected.elementID) => {
@@ -1797,19 +1753,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
       newElement[`radio_${index}_font`] = tempFont
       newElement[`radio_${index}_size`] = tempSize
     })
-    const newElements = [...elements].map(element => {
-      if (element.elementID === elementID) {
-        return newElement
-      }
-      return element
-    })
-    setElements(newElements)
+    dispatch(editElement(newElement))
     resizeHeight.value = (36 * newCount) - 36
-    if (selected && selected.elementID === elementID) setSelected(newElements.find(doc => doc.elementID === elementID))
+    if (selected && selected.elementID === elementID) setSelected(newElement)
   };
 
   const handleSelectImage = async (elementID) => {
-    const prevValue = elements.find(doc => doc.elementID === elementID)
+    const prevValue = {...elements.find(doc => doc.elementID === elementID)}
     addAction(`edit`, prevValue)
     await ImagePicker.requestMediaLibraryPermissionsAsync()
     const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
@@ -1822,26 +1772,18 @@ const useCanvasHelpers = (useCreateHelpers) => {
     });
     const larger = result.assets[0].width > result.assets[0].height ? result.assets[0].width : result.assets[0].height
     const scale = 300 / larger
-    const newElements = [...elements].map(doc => {
-      if (doc.elementID === elementID) {
-        doc = {
-          ...doc,
-          image: result.assets[0],
-          width: result.assets[0].width * scale,
-          height: result.assets[0].height * scale,
-        }
-      }
-      return doc
-    })
+    prevValue.image = result.assets[0]
+    prevValue.width = result.assets[0].width * scale
+    prevValue.height = result.assets[0].height * scale
+    dispatch(editElement(prevValue))
     resizeHeight.value = result.assets[0].height * scale
     resizeWidth.value = result.assets[0].width * scale
-    setElements(newElements)
-    setSelected(newElements.find(doc => doc.elementID === elementID))
+    setSelected(prevValue)
   }
 
   const handleOpenPreview = () => {
     const newElements = orderElements()
-    setPreviewElements(newElements.filter(i => !i.cellID || i.cellID === undefined))
+    dispatch(replacePreviewElements(newElements.filter(i => !i.cellID || i.cellID === undefined)))
     setShowPreviewMode(true)
   }
 
@@ -1871,7 +1813,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       element.height = "100%"
     }
     addAction(`add`, element)
-    setElements(prev => ([...prev, element]))
+    dispatch(replaceElements([...elements, element]))
     const range = { id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height }
     !editingTable && setUsed(prev => ([...prev, range]))
     setShowComponentsSlideup(false)
@@ -1888,7 +1830,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const newElements = elements.filter(doc => doc.elementID !== selected.elementID)
     const newUsed = used.filter(range => range.id !== selected.elementID)
     setUsed(newUsed)
-    setElements(newElements)
+    dispatch(replaceElements(newElements))
     setSelected(null)
     setShowDeleteComponent(false)
   }
@@ -1897,7 +1839,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const status = shownPages['show_canvas_delete'] === true
     await updateShowCanvasDelete(!status)
     const newShown = await getShowPages()
-    setShownPages(newShown)
+    dispatch(replaceShownPages(newShown))
   }
 
   const handleSave = async (leave = false) => {
@@ -1926,9 +1868,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
         const {template, elements} = await getTemplate(docInfo.formID)
         const versions = await getVersions(docInfo.formID)
         //doc['lastModified'] = Date.now()/1000
-        setVersions(versions)
-        setElements(elements)
-        setDocInfo(template)
+        dispatch(replaceVersions(versions))
+        dispatch(replaceElements(elements))
+        dispatch(replaceDocInfo(template))
         setForms(docs)
         undo.current = []
         redo.current = []
@@ -1957,7 +1899,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
         value: lastAction.value
       }
       redo.current = [...redo.current, newAction]
-      setElements(lastAction.value)
+      dispatch(replaceElements(lastAction.value))
       setUsed(newUsed)
       return
     }
@@ -1979,7 +1921,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
         value: lastAction.value
       }
       redo.current = [...redo.current, newAction]
-      setElements(newElements)
+      dispatch(replaceElements(newElements))
       return
     }
     const curElement = lastAction.action !== "delete" ? elements.find(doc => doc.elementID === lastAction.value.elementID) : lastAction.value
@@ -1995,7 +1937,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       return doc
     }) : elements.filter(doc => doc.elementID !== lastAction.value.elementID)
     if (lastAction.action === "delete") newElements.push(lastAction.value)
-    setElements(newElements)
+    dispatch(replaceElements(newElements))
     if (selected && selected.elementID === lastAction.value.elementID && lastAction.action !== "add") {
       setSelected(lastAction.value)
       resizeHeight.value = lastAction.value.height
@@ -2012,7 +1954,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
         value: elements
       }
       undo.current = [...undo.current, newAction]
-      setElements([])
+      dispatch(replaceElements([]))
       setUsed([])
       return
     }
@@ -2034,7 +1976,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
         value: lastAction.value
       }
       undo.current = [...undo.current, newAction]
-      setElements(newElements)
+      dispatch(replaceElements(newElements))
       return
     }
     const curElement = lastAction.action !== "add" ? elements.find(doc => doc.elementID === lastAction.value.elementID) : lastAction.value
@@ -2050,7 +1992,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       return doc
     }) : elements.filter(doc => doc.elementID !== lastAction.value.elementID)
     if (lastAction.action === "add") newElements.push(lastAction.value)
-    setElements(newElements)
+    dispatch(replaceElements(newElements))
     if (selected && selected.elementID === lastAction.value.elementID) {
       setSelected(lastAction.value)
       resizeHeight.value = lastAction.value.height
@@ -2187,12 +2129,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     newTable.width = width
     resizeHeight.value = height
     resizeWidth.value = width
-    setElements(elements.map(doc => {
-      if (doc.elementID === selected.elementID) {
-        return newTable
-      }
-      return doc
-    }))
+    dispatch(editElement(newTable))
     setSelected(newTable)
     tableData.value = newTable
     setTableElements(newCells)
@@ -2200,9 +2137,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleLeaveCanvas = () => {
-    setDocInfo({})
-    setElements([])
-    setVersions([])
+    dispatch(replaceDocInfo())
+    dispatch(replaceElements([]))
+    dispatch(replaceVersions([]))
     setShowLeaveDoc(false)
     setShowDocs(true)
     setShowTemplatePage(true)

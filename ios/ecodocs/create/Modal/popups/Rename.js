@@ -17,7 +17,7 @@ const Rename = ({useModalHelpers}) => {
   } = useUniversalState()
 
   const {
-    docInfo, setDocInfo
+    docInfo
   } = useGlobalState()
 
   const {

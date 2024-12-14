@@ -57,10 +57,6 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
 		handleSelectElement,
 	} = usePreviewHelpers
 
-  const {
-    previewElements, setPreviewElements,
-  } = useGlobalState()
-
 	const {
 
 

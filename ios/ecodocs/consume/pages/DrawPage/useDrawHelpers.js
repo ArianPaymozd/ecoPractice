@@ -6,6 +6,8 @@ import { useUniversalState } from "../../../../Context";
 import { useGlobalState } from "../../../Context";
 import { Gesture } from "react-native-gesture-handler";
 import { useAnimatedProps, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
+import { useDispatch } from "react-redux";
+import { editSurveyElement } from "../../../docsDataSlice";
 
 const useDrawHelpers = (useConsumeHelpers) => {
 
@@ -15,15 +17,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
     getResponsiveWidth,
   } = useUniversalState()
   const {
-    showLoading, setShowLoading,
-    setForms,
-    setDocInfo,
-    setElements,
-    elements,
-    surveyInfo, setSurveyInfo,
-    surveyElements, setSurveyElements,
-    setUserState,
-    shownPages, setShownPages,
+    surveyElements,
   } = useGlobalState()
   const {
     setShowDrawPage,
@@ -31,7 +25,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
     setDrawID,
   } = useConsumeHelpers
 
-  
+  const dispatch = useDispatch()
   
   
   
@@ -429,13 +423,9 @@ const useDrawHelpers = (useConsumeHelpers) => {
   // HANDLERS
 
   const handleFinishDrawing = () => {
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === drawID) {
-        element.paths = paths
-      }
-      return element
-    })
-    setSurveyElements(newElements)
+    const element = {...surveyElements.find(element => element.elementID === drawID)}
+    element.paths = paths
+    dispatch(editSurveyElement(element))
     setDrawID(null)
     setShowDrawPage(false)
   }

@@ -22,18 +22,6 @@ const ArtPicker = ({useDrawHelpers}) => {
   } = useUniversalState()
 
   const {
-    docInfo,
-    surveyInfo, setSurveyInfo,
-    surveyElements, setSurveyElements,
-    elements,
-    setShowLeaving,
-
-
-
-    
-  } = useGlobalState()
-
-  const {
     drawColor, setDrawColor,
     showColorPicker, setShowColorPicker,
     showArtPicker, setShowArtPicker,

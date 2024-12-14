@@ -1,6 +1,8 @@
 import { Text, TouchableOpacity, View, StyleSheet } from "react-native"
 import { useUniversalState } from "../../../../Context"
 import { useGlobalState } from "../../../Context"
+import { useDispatch } from "react-redux"
+import { replaceClearedElements, replaceElements } from "../../../docsDataSlice"
 
 const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
   const {
@@ -16,9 +18,8 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
   } = useUniversalState()
 
   const {
-    elements, setElements,
+    elements,
     clearElements, setClearElements,
-    clearedElements, setClearedElements,
   } = useGlobalState()
 
   const {
@@ -31,6 +32,8 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
   const {
     setShowModal
   } = useCreateHelpers
+
+  const dispatch = useDispatch()
 
   return (
     <View
@@ -92,9 +95,9 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
           </TouchableOpacity>
           <TouchableOpacity 
             onPress={() => {
-              setClearedElements(elements);
+              dispatch(replaceClearedElements(elements));
               setClearElements(true);
-              setElements([]);
+              dispatch(replaceElements([]));
               setShowClearAll(false);
               setShowModal(false);
               setPopupMsgState({ message: `Document cleared.`, success: true });

@@ -2,21 +2,16 @@ import { useEffect, useState } from "react";
 import { useGlobalState } from "../../Context";
 import { useUniversalState } from "../../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
+import { useDispatch } from "react-redux";
+import { replaceDocInfo, replaceElements, replaceShownPages, replaceSurveyElements, replaceSurveyInfo, replaceTags, replaceVersions } from "../../docsDataSlice";
 
 const useInitialLoadingHelpers = (useCreateHelpers) => {
 
   // CONTEXT VALUES
   const {
     showLoading, setShowLoading,
-    setDocInfo,
-    setElements,
-    surveyInfo, setSurveyInfo,
-    surveyElements, setSurveyElements,
     setUserState,
-    setTags,
-    setVersions,
     mostUsedTags, setMostUsedTags,
-    setShownPages
   } = useGlobalState()
   const {
     docID, setDocID,
@@ -43,6 +38,7 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
     setModalDocID,
   } = useCreateHelpers
   
+  const dispatch = useDispatch()
   
   
   
@@ -96,20 +92,20 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
       setMostUsedTags(mostUsed)
       const tags = await getProjectTags()
       const shownPages = await getShowPages()
-      setShownPages(shownPages)
-      setTags(tags)
+      dispatch(replaceShownPages(shownPages))
+      dispatch(replaceTags(tags))
       if (docID.length) {
         const versions = await getVersions(docID)
-        setVersions(versions)
+        dispatch(replaceVersions(versions))
         const {template, elements} = await getTemplate(docID)
-        setElements(elements)
-        setDocInfo(template)
+        dispatch(replaceElements(elements))
+        dispatch(replaceDocInfo(template))
         setModalDocID(docID)
         const foundSurvey = surveys.find(i => i.surveyID === docsSurveyVersion)
         if (foundSurvey && foundSurvey !== undefined && docUserState === "consumer") {
-          setSurveyInfo(foundSurvey)
+          dispatch(replaceSurveyInfo(foundSurvey))
           const {survey, elements} = await getSurvey(docID, foundSurvey.versionID, foundSurvey.userEmail)
-          setSurveyElements(elements)
+          dispatch(replaceSurveyElements(elements))
           setUserState(1)
           setShowLoading(false)
           return

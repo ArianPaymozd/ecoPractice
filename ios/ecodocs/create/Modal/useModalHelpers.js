@@ -9,6 +9,8 @@ import * as Print from 'expo-print';
 import { shareAsync } from 'expo-sharing';
 import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useDispatch } from "react-redux";
+import { replaceDocInfo, replaceElements, replacePreviewElements, replaceVersions } from "../../docsDataSlice";
 
 const useModalHelpers = (useCreateHelpers) => {
 
@@ -29,14 +31,12 @@ const useModalHelpers = (useCreateHelpers) => {
   } = useUniversalState();
 
   const {
-    docInfo, setDocInfo,
-    elements, setElements,
+    docInfo,
+    elements,
     populateModal, setPopulateModal,
     handleFavoriteTemplate,
-    tags, setTags,
-    versions, setVersions,
+    versions,
     setShowPreviewMode,
-    setPreviewElements,
     setCameFromModal,
     mostUsedTags, setMostUsedTags,
     replaceText, setReplaceText,
@@ -67,7 +67,7 @@ const useModalHelpers = (useCreateHelpers) => {
     setShowTemplatePage,
   } = useCreateHelpers
   
-  
+  const dispatch = useDispatch()
   
   
   // STATE VALUES
@@ -224,11 +224,11 @@ const useModalHelpers = (useCreateHelpers) => {
   const handleOpenAssign = async () => {
     if (!docInfo || docInfo.formID !== modalDoc.formID) setCameFromModal(true)
     const versions = await getVersions(modalDoc.formID)
-    setVersions(versions)
+    dispatch(replaceVersions(versions))
     const {template, elements} = await getTemplate(modalDoc.formID)
-    setElements(elements)
-    setPreviewElements(elements.filter(i => !i.cellID || i.cellID === undefined))
-    setDocInfo(template)
+    dispatch(replaceElements(elements))
+    dispatch(replacePreviewElements(elements.filter(i => !i.cellID || i.cellID === undefined)))
+    dispatch(replaceDocInfo(template))
 
     setShowPreviewMode(true)
     setShowCanvas(true)
@@ -245,7 +245,7 @@ const useModalHelpers = (useCreateHelpers) => {
     await updateForm(modalDoc.formID, 'height', newHeight)
     const docs = await getTemplates()
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
-    setDocInfo(doc)
+    dispatch(replaceDocInfo(doc))
     setForms(docs)
     setModalDoc(doc)
     setOrientation(orientation)
@@ -257,7 +257,7 @@ const useModalHelpers = (useCreateHelpers) => {
     await updateForm(modalDoc.formID, 'height', info.height)
     const docs = await getTemplates()
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
-    setDocInfo(doc)
+    dispatch(replaceDocInfo(doc))
     setForms(docs)
     setModalDoc(doc)
     setPaperSize(size)
@@ -342,7 +342,7 @@ const useModalHelpers = (useCreateHelpers) => {
       await deleteTag(modalDoc.formID, tag)
     }
     const newTags = await getProjectTags()
-    setTags(newTags)
+    dispatch(replaceTags(newTags))
     const newTagList = newTags.find((i) => i.formID === modalDoc.formID)
     setTagList(newTagList.tags)
     setShowClearTagsPopup(false);
@@ -353,7 +353,7 @@ const useModalHelpers = (useCreateHelpers) => {
   const handleRemoveTag = async (tag) => {
     await deleteTag(modalDoc.formID, tag)
     const newTags = await getProjectTags()
-    setTags(newTags)
+    dispatch(replaceTags(newTags))
     const newTagList = newTags.find((i) => i.formID === modalDoc.formID)
     setTagList(newTagList.tags)
    }
@@ -368,7 +368,7 @@ const useModalHelpers = (useCreateHelpers) => {
   } else {
       await createTag(modalDoc.formID, newTagName)
       const newTags = await getProjectTags()
-      setTags(newTags)
+      dispatch(replaceTags(newTags))
       const newTagList = newTags.find((i) => i.formID === modalDoc.formID)
       setTagList(newTagList.tags)
       setNewTagName('')
@@ -404,7 +404,7 @@ const useModalHelpers = (useCreateHelpers) => {
     await updateForm(modalDoc.formID, 'marginRight', margin.right)
     const docs = await getTemplates()
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
-    setDocInfo(doc)
+    dispatch(replaceDocInfo(doc))
     setForms(docs)
     setModalDoc(doc)
     setMargins(value)
@@ -457,7 +457,7 @@ const useModalHelpers = (useCreateHelpers) => {
     await updateForm(modalDoc.formID, 'marginRight', parseInt(customMargins[3].value) * 72)
     const docs = await getTemplates()
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
-    setDocInfo(doc)
+    dispatch(replaceDocInfo(doc))
     setForms(docs)
     setModalDoc(doc)
   }
@@ -473,8 +473,8 @@ const useModalHelpers = (useCreateHelpers) => {
 
   const handleLoadVersion = async () => {
     const {elements, template} = await getFormVersion(modalDocID, previewVersion.versionID)
-    setElements(elements)
-    setDocInfo(template)
+    dispatch(replaceElements(elements))
+    dispatch(replaceDocInfo(template))
     if (showDocs) {
       setShowCanvas(true)
       setShowDocs(false)
@@ -500,7 +500,7 @@ const useModalHelpers = (useCreateHelpers) => {
     })
     setReplacedText({before: findText, after: replacingText})
     setReplaceText(true)
-    setElements(newElements)
+    dispatch(replaceElements(newElements))
     setModalElements(newElements)
   }
 
@@ -572,9 +572,9 @@ const useModalHelpers = (useCreateHelpers) => {
   }
 
   const handleLeaveCanvas = () => {
-    setDocInfo({})
-    setElements([])
-    setVersions([])
+    dispatch(replaceDocInfo({}))
+    dispatch(replaceElements([]))
+    dispatch(replaceVersions([]))
     setShowModal(false)
     setShowDocs(true)
     setShowTemplatePage(true)

@@ -14,13 +14,12 @@ const DaysRemaining = ({useConsumeHelpers}) => {
   } = useUniversalState()
 
   const {
-    surveyInfo, setSurveyInfo,
+    surveyInfo,
   } = useGlobalState()
 
   const {
     showDaysRemaining, setShowDaysRemaining,
     showForm, setShowForm,
-    elements, setElements
   } = useConsumeHelpers
 
   return (

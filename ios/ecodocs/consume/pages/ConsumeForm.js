@@ -40,8 +40,8 @@ const ConsumeForm = ({useConsumeHelpers}) => {
 
   const {
     docInfo,
-    surveyInfo, setSurveyInfo,
-    surveyElements, setSurveyElements,
+    surveyInfo,
+    surveyElements,
     elements,
     setShowLeaving,
 

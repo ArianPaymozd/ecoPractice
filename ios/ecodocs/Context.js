@@ -1,6 +1,8 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useUniversalState } from '../Context';
 import { createFetchHelpers } from './useFetchHelpers';
+import { useDispatch, useSelector } from 'react-redux';
+import { replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './docsDataSlice';
 
 const GlobalContext = React.createContext();
 
@@ -14,26 +16,38 @@ export function ContextProvider({ children }) {
     forms,
   } = useUniversalState();
   
+  // const [docInfo, setDocInfo] =  useState({});
+  // const [elements, setElements] = useState([]);
+  // const [tags, setTags] = useState([]);
+  // const [versions, setVersions] = useState([])
+  // const [surveyInfo, setSurveyInfo] = useState({});
+  // const [surveyElements, setSurveyElements] = useState([]);
+  // const [shownPages, setShownPages] = useState({})
+  // const [previewElements, setPreviewElements] = useState(null)
+  // const [clearedElements, setClearedElements] = useState(null)
   const [showLoading, setShowLoading] = useState(true);
   const [showLeaving, setShowLeaving] = useState(false);
-  const [docInfo, setDocInfo] =  useState({});
-  const [elements, setElements] = useState([]);
-  const [tags, setTags] = useState([]);
-  const [versions, setVersions] = useState([])
-  const [surveyInfo, setSurveyInfo] = useState({});
-  const [surveyElements, setSurveyElements] = useState([]);
   const [populateModal, setPopulateModal] = useState(false)
   const [mostUsedTags, setMostUsedTags] = useState(false)
-  const [shownPages, setShownPages] = useState({})
   const [userState, setUserState] = useState(0)
   const [showPreviewMode, setShowPreviewMode] = useState(false)
   const [fromModal, setFromModal] = useState(false)
-  const [previewElements, setPreviewElements] = useState(null)
   const [cameFromModal, setCameFromModal] = useState(false)
   const [clearElements, setClearElements] = useState(false)
-  const [clearedElements, setClearedElements] = useState(null)
   const [replaceText, setReplaceText] = useState(false)
   const [replacedText, setReplacedText] = useState(null)
+
+  const dispatch = useDispatch()
+
+  const docInfo = useSelector(selectDocInfo)
+  const surveyInfo = useSelector(selectSurveyInfo)
+  const elements = useSelector(selectElements)
+  const surveyElements = useSelector(selectSurveyElements)
+  const tags = useSelector(selectTags)
+  const versions = useSelector(selectVersions)
+  const shownPages = useSelector(selectShownPages)
+  const previewElements = useSelector(selectPreviewElements)
+  const clearedElements = useSelector(selectClearedElements)
 
   const fetchHelpers = createFetchHelpers({
     setForms,
@@ -48,9 +62,9 @@ export function ContextProvider({ children }) {
   }
 
   useEffect(() => {
-    if (docInfo.docID) {
+    if (docInfo && docInfo.docID) {
       const form = forms.find(form => form.formID === docInfo.docID)
-      setDocInfo(form)
+      dispatch(replaceDocInfo(form))
     }
   }, [JSON.stringify(forms)]);
 
@@ -59,22 +73,22 @@ export function ContextProvider({ children }) {
       value={{
         showLoading, setShowLoading,
         showLeaving, setShowLeaving,
-        docInfo, setDocInfo,
-        elements, setElements,
+        docInfo,
+        elements,
         populateModal, setPopulateModal,
-        surveyInfo, setSurveyInfo,
-        surveyElements, setSurveyElements,
+        surveyInfo,
+        surveyElements,
         userState, setUserState,
-        tags, setTags,
-        versions, setVersions,
+        tags,
+        versions,
         mostUsedTags, setMostUsedTags,
-        shownPages, setShownPages,
+        shownPages,
         showPreviewMode, setShowPreviewMode,
         fromModal, setFromModal,
-        previewElements, setPreviewElements,
+        previewElements,
         cameFromModal, setCameFromModal,
         clearElements, setClearElements,
-        clearedElements, setClearedElements,
+        clearedElements,
         replaceText, setReplaceText,
         replacedText, setReplacedText,
         handleFavoriteTemplate,

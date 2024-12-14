@@ -17,10 +17,6 @@ const LoadVersion = ({useModalHelpers}) => {
   } = useUniversalState()
 
   const {
-    docInfo, setDocInfo
-  } = useGlobalState()
-
-  const {
     setShowRename,
     renamedDoc, setRenamedDoc,
     showLoadVersion, setShowLoadVersion,

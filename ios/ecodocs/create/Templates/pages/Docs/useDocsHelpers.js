@@ -5,6 +5,8 @@ import { useGlobalState } from "../../../../Context";
 import { useUniversalState } from "../../../../../Context";
 import useFetchHelpers from "../../../../useFetchHelpers";
 import Fuse from 'fuse.js';
+import { useDispatch } from "react-redux";
+import { replaceDocInfo, replaceElements, replaceVersions } from "../../../../docsDataSlice";
 
 const useDocHelpers = (useCreateHelpers) => {
 
@@ -16,10 +18,7 @@ const useDocHelpers = (useCreateHelpers) => {
     setClearPopupState,
   } = useUniversalState()
   const {
-    docInfo, setDocInfo,
     tags,
-    setElements,
-    setVersions,
   } = useGlobalState()
 
   const {
@@ -35,7 +34,7 @@ const useDocHelpers = (useCreateHelpers) => {
     getTemplate
   } = useFetchHelpers()
   
-  
+  const dispatch = useDispatch()
   
   
   // STATE VALUES
@@ -122,7 +121,7 @@ const useDocHelpers = (useCreateHelpers) => {
   };
 
   const handleShowModal = async (formID) => {
-    setDocInfo({})
+    dispatch(replaceDocInfo({}))
     setModalDocID(formID)
     setShowModal(true)
   }
@@ -151,10 +150,10 @@ const useDocHelpers = (useCreateHelpers) => {
 
   const handleSelectDoc = async (formID) => {
     const versions = await getVersions(formID)
-    setVersions(versions)
+    dispatch(replaceVersions(versions))
     const {template, elements} = await getTemplate(formID)
-    setElements(elements)
-    setDocInfo(template)
+    dispatch(replaceElements(elements))
+    dispatch(replaceDocInfo(template))
     setModalDocID(formID)
     setShowCanvas(true)
     setShowTemplatePage(false)

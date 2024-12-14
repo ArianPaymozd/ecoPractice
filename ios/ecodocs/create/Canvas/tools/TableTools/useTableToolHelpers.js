@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
 import { useUniversalState } from "../../../../../Context"
 import { useGlobalState } from "../../../../Context"
+import { useDispatch } from "react-redux"
+import { editElement } from "../../../../docsDataSlice"
 
 const useTableToolHelpers = (useCanvasHelpers) => {
 
@@ -10,7 +12,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   } = useUniversalState()
 
   const {
-    elements, setElements
+    elements
   } = useGlobalState()
 
   const {
@@ -32,6 +34,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     cellStartWidth,
   } = useCanvasHelpers 
   
+  const dispatch = useDispatch()
   
   
   
@@ -96,17 +99,11 @@ const useTableToolHelpers = (useCanvasHelpers) => {
         left = "50%"
         break
     }
-    const newElements = elements.map(element => {
-      if (element.elementID === selectedElement.elementID) {
-        return {
-          ...element,
-          x: left,
-          width: "50%",
-        }
-      }
-      return element
-    })
-    setElements(newElements)
+    const element = {...selectedElement}
+    element.x = left
+    element.width = "50%"
+    
+    dispatch(editElement(element))
   }
 
   const handleAddSingle = (direction) => {
@@ -166,16 +163,10 @@ const useTableToolHelpers = (useCanvasHelpers) => {
           id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
         }]
       }
-      const newElements = elements.map(element => {
-        if (element.elementID === selected.elementID) {
-          return newTable
-        }
-        return element
-      })
+      dispatch(editElement(newTable))
       setSelected(newTable)
       tableData.value = newTable
       resizeWidth.value += columnWidth
-      setElements(newElements)
       setTableElements(newCells)
       cellInfo.value = newCells
       cellSelect.value.leftColumn += 1

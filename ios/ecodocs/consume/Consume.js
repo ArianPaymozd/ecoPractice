@@ -10,7 +10,7 @@ const Consume = () => {
   const {
     showDaysRemaining, setShowDaysRemaining,
     showForm, setShowForm,
-    elements, setElements,
+    elements,
     showSubmitResponse, setShowSubmitResponse,
     showDrawPage, setShowDrawPage,
   } = helpers

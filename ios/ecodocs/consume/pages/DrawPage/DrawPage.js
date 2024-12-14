@@ -45,9 +45,7 @@ const DrawPage = ({useConsumeHelpers}) => {
   } = useUniversalState()
 
   const {
-    docInfo,
-    surveyInfo, setSurveyInfo,
-    surveyElements, setSurveyElements,
+    surveyElements,
     elements,
     setShowLeaving,
 

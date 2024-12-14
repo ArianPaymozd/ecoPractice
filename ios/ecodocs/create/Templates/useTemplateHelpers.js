@@ -5,6 +5,8 @@ import { useGlobalState } from "../../Context";
 import { useUniversalState } from "../../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
 import Fuse from 'fuse.js';
+import { useDispatch } from "react-redux";
+import { replaceDocInfo, replaceElements, replaceTags, replaceVersions } from "../../docsDataSlice";
 
 const useTemplateHelpers = (useCreateHelpers) => {
 
@@ -14,11 +16,9 @@ const useTemplateHelpers = (useCreateHelpers) => {
     forms, setForms,
   } = useUniversalState()
   const {
-    docInfo, setDocInfo,
+    docInfo,
     mostUsedTags, setMostUsedTags,
-    tags, setTags,
-    setElements,
-    setVersions,
+    tags,
   } = useGlobalState()
 
   const {
@@ -36,7 +36,7 @@ const useTemplateHelpers = (useCreateHelpers) => {
     getProjectTags  
   } = useFetchHelpers()
   
-  
+  const dispatch = useDispatch()
   
   
   // STATE VALUES
@@ -209,11 +209,11 @@ const useTemplateHelpers = (useCreateHelpers) => {
       const versions = await getVersions(newID)
       const {template, elements} = await getTemplate(newID)
       const tags = await getProjectTags()
-      setTags(tags)
-      setVersions(versions)
+      dispatch(replaceTags(tags))
+      dispatch(replaceVersions(versions))
       setForms(templates)
-      setElements(elements)
-      setDocInfo(template)
+      dispatch(replaceElements(elements))
+      dispatch(replaceDocInfo(template))
       setModalDocID(newID)
       setShowCanvas(true)
       setShowTemplatePage(false)
@@ -228,11 +228,11 @@ const useTemplateHelpers = (useCreateHelpers) => {
       const versions = await getVersions(newID)
       const {template, elements} = await getTemplate(newID)
       const tags = await getProjectTags()
-      setTags(tags)
-      setVersions(versions)
+      dispatch(replaceTags(tags))
+      dispatch(replaceVersions(versions))
       setForms(templates)
-      setElements(elements)
-      setDocInfo(template)
+      dispatch(replaceElements(elements))
+      dispatch(replaceDocInfo(template))
       setModalDocID(newID)
       setShowCanvas(true)
       setShowTemplatePage(false)

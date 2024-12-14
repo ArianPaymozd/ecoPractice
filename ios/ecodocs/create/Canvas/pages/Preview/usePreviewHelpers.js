@@ -8,6 +8,8 @@ import { useUniversalState } from "../../../../../Context"
 import useFetchHelpers from "../../../../useFetchHelpers"
 import { useGlobalState } from "../../../../Context"
 import { captureRef } from 'react-native-view-shot';
+import { useDispatch } from "react-redux"
+import { replaceDocInfo, replaceElements, replacePreviewElements, replaceVersions } from "../../../../docsDataSlice"
 
 const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
 
@@ -21,12 +23,9 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const {
     docInfo,
     setPopulateModal,
-    setDocInfo,
-    setElements,
-    previewElements, setPreviewElements,
+    previewElements,
     cameFromModal, setCameFromModal,
     setShowPreviewMode,
-    setVersions,
   } = useGlobalState()
 
   const {
@@ -83,6 +82,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     })
   )
 
+  const dispatch = useDispatch()
   // if theres a visible seperator above a thing add the height to getTop in animatedItem, mark the visible ones by linking the seperator to teh text element and marking it as used, i think i can use a sharedValue
   
   
@@ -851,7 +851,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       }
     }
     setElementInfo(newElementInfo)
-    setPreviewElements(sortedElements)
+    dispatch(replacePreviewElements(sortedElements))
     setSeperatorUpdate(prev => prev + 1)
   }
 
@@ -909,10 +909,10 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     const {template, elements} = await getTemplate(docInfo.formID)
     const docs = await getTemplates()
     const versions = await getVersions(docInfo.formID)
-    setVersions(versions)
+    dispatch(replaceVersions(versions))
     setForms(docs)
-    setElements(elements)
-    setDocInfo(template)
+    dispatch(replaceElements(elements))
+    dispatch(replaceDocInfo(template))
     setPopulateModal(true)
     setShowModal(true)
   }
