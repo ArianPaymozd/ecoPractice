@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useUniversalState } from '../Context';
 import { createFetchHelpers } from './useFetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
-import { replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './docsDataSlice';
+import { replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './slices/docsDataSlice';
 
 const GlobalContext = React.createContext();
 

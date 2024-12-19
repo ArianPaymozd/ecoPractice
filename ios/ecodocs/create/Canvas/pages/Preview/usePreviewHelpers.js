@@ -9,7 +9,7 @@ import useFetchHelpers from "../../../../useFetchHelpers"
 import { useGlobalState } from "../../../../Context"
 import { captureRef } from 'react-native-view-shot';
 import { useDispatch } from "react-redux"
-import { replaceDocInfo, replaceElements, replacePreviewElements, replaceVersions } from "../../../../docsDataSlice"
+import { replaceDocInfo, replaceElements, replacePreviewElements, replaceVersions } from "../../../../slices/docsDataSlice"
 
 const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
 

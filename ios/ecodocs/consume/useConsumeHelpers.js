@@ -5,7 +5,7 @@ import { useUniversalState } from "../../Context"
 import * as Location from 'expo-location';
 import * as ImagePicker from 'expo-image-picker';
 import { useDispatch } from "react-redux";
-import { editSurveyElement, replaceShownPages, replaceSurveyElements, replaceSurveyInfo } from "../docsDataSlice";
+import { editSurveyElement, replaceShownPages, replaceSurveyElements, replaceSurveyInfo } from "../slices/docsDataSlice";
 
 
 const useConsumeHelpers = () => {

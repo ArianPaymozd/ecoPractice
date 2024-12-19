@@ -2,7 +2,7 @@ import { Text, TouchableOpacity, View, StyleSheet } from "react-native"
 import { useUniversalState } from "../../../../Context"
 import { useGlobalState } from "../../../Context"
 import { useDispatch } from "react-redux"
-import { replaceClearedElements, replaceElements } from "../../../docsDataSlice"
+import { replaceClearedElements, replaceElements } from "../../../slices/docsDataSlice"
 
 const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
   const {

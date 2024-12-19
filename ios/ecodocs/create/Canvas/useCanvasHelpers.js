@@ -9,7 +9,7 @@ import useFetchHelpers from "../../useFetchHelpers";
 import { captureRef } from 'react-native-view-shot';
 import * as ImagePicker from 'expo-image-picker';
 import { useDispatch } from "react-redux";
-import { editElement, replaceClearedElements, replaceDocInfo, replaceElements, replacePreviewElements, replaceShownPages, replaceVersions } from "../../docsDataSlice";
+import { editElement, replaceClearedElements, replaceDocInfo, replaceElements, replacePreviewElements, replaceShownPages, replaceVersions } from "../../slices/docsDataSlice";
 
 const useCanvasHelpers = (useCreateHelpers) => {
 
@@ -201,28 +201,28 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Multi-line Input"
     },
-    // table: {
-    //   elementType: "table",
-    //   formID: docInfo.formID,
-    //   x: 0,
-    //   y: 0,
-    //   height: 200,
-    //   width: 300,
-    //   rotation: 0,
-    //   columns: 5,
-    //   rows: 5,
-    //   row_0_height: 40,
-    //   column_0_width: 60,
-    //   row_1_height: 40,
-    //   column_1_width: 60,
-    //   row_2_height: 40,
-    //   column_2_width: 60,
-    //   row_3_height: 40,
-    //   column_3_width: 60,
-    //   row_4_height: 40,
-    //   column_4_width: 60,
-    //   elementName: "Table"
-    // },
+    table: {
+      elementType: "table",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 200,
+      width: 300,
+      rotation: 0,
+      columns: 5,
+      rows: 5,
+      row_0_height: 40,
+      column_0_width: 60,
+      row_1_height: 40,
+      column_1_width: 60,
+      row_2_height: 40,
+      column_2_width: 60,
+      row_3_height: 40,
+      column_3_width: 60,
+      row_4_height: 40,
+      column_4_width: 60,
+      elementName: "Table"
+    },
     horizontalLine: {
       elementType: "horizontalLine",
       formID: docInfo.formID,
@@ -1550,6 +1550,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
   }, [JSON.stringify(docInfo)])
 
+  useEffect(() => {
+    console.log("SELECTING CELLS", selectingCells)
+  }, [selectingCells])
+
 
 
 
@@ -2082,7 +2086,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     addAction(`edit`, selected)
     if (selected.rows === rows && selected.columns === columns) return
     const newTable = { ...selected }
-    const newCells = [...tableElements]
+    let newCells = [...tableElements]
     let height = selected.height
     let width = selected.width
     if (rows > selected.rows) {
@@ -2100,8 +2104,19 @@ const useCanvasHelpers = (useCreateHelpers) => {
         }
       }
     } else {
+      newCells = newCells.filter(cell => cell.rowStart < rows)
       for (let i = rows; i < selected.rows; i++) {
+        height -= newTable[`row_${i}_height`]
         delete newTable[`row_${i}_height`]
+        newCells = newCells.map(cell => {
+          if (cell.rowEnd > i) {
+            return {
+              ...cell,
+              rowEnd: i
+            }
+          }
+          return cell
+        })
       }
     }
     if (columns > selected.columns) {
@@ -2119,8 +2134,19 @@ const useCanvasHelpers = (useCreateHelpers) => {
         }
       }
     } else {
+      newCells = newCells.filter(cell => cell.columnStart < columns)
       for (let i = columns; i < selected.columns; i++) {
+        width -= newTable[`column_${i}_width`]
         delete newTable[`column_${i}_width`]
+        newCells = newCells.map(cell => {
+          if (cell.columnEnd > i) {
+            return {
+              ...cell,
+              columnEnd: i
+            }
+          }
+          return cell
+        })
       }
     }
     newTable.rows = rows

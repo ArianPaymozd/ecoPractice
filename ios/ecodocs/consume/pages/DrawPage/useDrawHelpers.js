@@ -7,7 +7,7 @@ import { useGlobalState } from "../../../Context";
 import { Gesture } from "react-native-gesture-handler";
 import { useAnimatedProps, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { useDispatch } from "react-redux";
-import { editSurveyElement } from "../../../docsDataSlice";
+import { editSurveyElement } from "../../../slices/docsDataSlice";
 
 const useDrawHelpers = (useConsumeHelpers) => {
 

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { useUniversalState } from "../../../../../Context"
 import { useGlobalState } from "../../../../Context"
 import { useDispatch } from "react-redux"
-import { editElement } from "../../../../docsDataSlice"
+import { editElement } from "../../../../slices/docsDataSlice"
 
 const useTableToolHelpers = (useCanvasHelpers) => {
 

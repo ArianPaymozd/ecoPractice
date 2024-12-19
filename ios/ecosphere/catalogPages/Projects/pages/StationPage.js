@@ -16,7 +16,7 @@ import EcoBack from '../../../assets/icons/EcoBack.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import StationList from '../lists/StationList';
 import { useDispatch } from 'react-redux';
-import { blurSearch, editStationSearch, focusSearch, replaceStationState } from '../projectRenderSlice';
+import { blurSearch, editStationSearch, focusSearch, replaceStationState } from '../../../slices/projectRenderSlice';
 
 const StationPage = ({useProjectHelpers}) => {
   const {

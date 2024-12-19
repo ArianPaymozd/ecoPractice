@@ -6,7 +6,7 @@ import { useUniversalState } from "../../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
 import Fuse from 'fuse.js';
 import { useDispatch } from "react-redux";
-import { replaceDocInfo, replaceElements, replaceTags, replaceVersions } from "../../docsDataSlice";
+import { replaceDocInfo, replaceElements, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
 
 const useTemplateHelpers = (useCreateHelpers) => {
 

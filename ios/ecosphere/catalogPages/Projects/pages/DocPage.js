@@ -19,7 +19,7 @@ import FormList from '../lists/FormList';
 import SurveyList from '../lists/SurveyList';
 import ResponseList from '../lists/ResponseList';
 import { useDispatch } from 'react-redux';
-import { blurSearch, editDocsSearch, focusSearch, replaceDocState } from '../projectRenderSlice';
+import { blurSearch, editDocsSearch, focusSearch, replaceDocState } from '../../../slices/projectRenderSlice';
 
 const DocPage = ({useProjectHelpers}) => {
   const {

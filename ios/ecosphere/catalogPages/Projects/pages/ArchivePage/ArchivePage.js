@@ -23,7 +23,7 @@ import DocRestore from "./popups/Restore/DocRestore";
 import { useGlobalState } from "../../../../Context";
 import ImagePreview from "./lists/ImagePreview";
 import { useDispatch } from "react-redux";
-import { closeArchive } from "../../projectRenderSlice";
+import { closeArchive } from "../../../../slices/projectRenderSlice";
 
 const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
   const {

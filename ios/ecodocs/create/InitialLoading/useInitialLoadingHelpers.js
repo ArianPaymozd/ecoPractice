@@ -3,7 +3,7 @@ import { useGlobalState } from "../../Context";
 import { useUniversalState } from "../../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
 import { useDispatch } from "react-redux";
-import { replaceDocInfo, replaceElements, replaceShownPages, replaceSurveyElements, replaceSurveyInfo, replaceTags, replaceVersions } from "../../docsDataSlice";
+import { replaceDocInfo, replaceElements, replaceShownPages, replaceSurveyElements, replaceSurveyInfo, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
 
 const useInitialLoadingHelpers = (useCreateHelpers) => {
 

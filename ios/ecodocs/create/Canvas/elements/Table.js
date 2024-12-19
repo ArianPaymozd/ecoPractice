@@ -1,6 +1,6 @@
 import { Dimensions, Pressable, Text, TouchableOpacity, View } from "react-native"
-import { GestureDetector, TextInput } from "react-native-gesture-handler"
-import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated"
+import { GestureDetector, Gesture, TextInput } from "react-native-gesture-handler"
+import Animated, { useAnimatedStyle, useDerivedValue, runOnJS } from "react-native-reanimated"
 import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
@@ -54,6 +54,12 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     handleSelectCell,
     handleDeleteElement,
   } = useCanvasHelpers
+
+
+  const tap = Gesture.Tap()
+  .onBegin(() => {
+    runOnJS(setMoving)(true)
+  })
 
   const isSelectedCell = (i, j) => {
     return selectedCell && selectedCell.row === i && selectedCell.column === j
@@ -198,7 +204,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
   return (
     <>
       {
-        selected && selected.elementID === element.elementID && !editingTable ?  <AnimatedPressable
+        selected && selected.elementID === element.elementID && !editingTable ?  <Animated.View
             key={index}
             style={[{
               height: element.height,
@@ -207,29 +213,37 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
               top: element.y,
               left: element.x,
             }, dragStyles]}
-            onPressIn={(() => setMoving(true))}
           >
             <DimentionAdjusters useCanvasHelpers={useCanvasHelpers} />
-            <TouchableOpacity
-              onPress={() => {shownPages['show_canvas_delete'] ? handleDeleteElement() : setShowDeleteComponent(true)}}
-              style={{
-                height: getResponsiveHeight(41),
-                width: getResponsiveHeight(41),
-                position: "absolute",
-                top: getResponsiveHeight(-49),
-                left: (element.width / 2) - getResponsiveHeight(20.5),
-                backgroundColor: "#1E1E1E",
-                borderRadius: 50,
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <EcoTrashCan height={getResponsiveHeight(18)} width={getResponsiveWidth(16)} />
-            </TouchableOpacity>
-            {
-              returnCells()
-            }
-          </AnimatedPressable> : 
+            <GestureDetector gesture={tap}>
+              <View
+                style={{
+                  height: "100%",
+                  width: "100%",
+                }}
+              >
+                <TouchableOpacity
+                  onPress={() => {shownPages['show_canvas_delete'] ? handleDeleteElement() : setShowDeleteComponent(true)}}
+                  style={{
+                    height: getResponsiveHeight(41),
+                    width: getResponsiveHeight(41),
+                    position: "absolute",
+                    top: getResponsiveHeight(-49),
+                    left: (element.width / 2) - getResponsiveHeight(20.5),
+                    backgroundColor: "#1E1E1E",
+                    borderRadius: 50,
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <EcoTrashCan height={getResponsiveHeight(18)} width={getResponsiveWidth(16)} />
+                </TouchableOpacity>
+                {
+                  returnCells()
+                }
+              </View>
+            </GestureDetector>
+          </Animated.View> : 
           <AnimatedTouchableOpacity
             onPress={() => {handleSelectElement(element)}}
             // disabled={editingTable}
@@ -244,7 +258,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
               left: element.x,
             }, tableStyles]}
           >
-            {/* <GestureDetector gesture={cellSelectGesture}> */}
+            <GestureDetector gesture={cellSelectGesture}>
               <View>
                 {
                   returnCells()
@@ -253,7 +267,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                   returnAdjuster()
                 }
               </View>
-            {/* </GestureDetector> */}
+            </GestureDetector>
           </AnimatedTouchableOpacity>
       }
     </>

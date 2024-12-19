@@ -16,7 +16,7 @@ import EcoSearchBackArrow from '../../../assets/icons/EcoSearchBackArrow.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useDispatch } from 'react-redux';
-import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap } from '../projectRenderSlice';
+import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap } from '../../../slices/projectRenderSlice';
 
 const ProjectPage = ({useProjectHelpers}) => {
   const {
