@@ -29,6 +29,7 @@ import EditTable from "./popups/EditTable"
 import CheckTools from "./popups/CheckTools"
 import RadioTools from "./popups/RadioTools"
 import useTableToolHelpers from "./useTableToolHelpers"
+import Animated from "react-native-reanimated"
 
 
 
@@ -53,6 +54,7 @@ const TableTools = ({useCanvasHelpers}) => {
     showEditTable, setShowEditTable,
     selectedCell, setSelectedCell,
     showComponentsSlideup, setShowComponentsSlideup,
+    setFocused,
 
 
 
@@ -71,6 +73,8 @@ const TableTools = ({useCanvasHelpers}) => {
     handleEditTable,
     handleMergeCells
   } = useCanvasHelpers 
+  const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity)
+
 
   const helpers = useTableToolHelpers(useCanvasHelpers)
 
@@ -85,6 +89,7 @@ const TableTools = ({useCanvasHelpers}) => {
 
 
     keyboardHeight,
+    heightStyle,
 
 
 
@@ -168,26 +173,26 @@ const TableTools = ({useCanvasHelpers}) => {
       }
       {editingTable && 
         <>
-          <View
-            style={{
+          <Animated.View
+            style={[{
               position: "absolute",
               bottom: 0,
               left: 0,
               height: getResponsiveHeight(81),
               width: getResponsiveWidth(390),
               backgroundColor: "#2A2A2A",
-            }}
+            }, heightStyle]}
           />
-          <ScrollView
-            style={{
+          <Animated.ScrollView
+            style={[{
               position: "absolute",
-              bottom: keyboardHeight,
+              bottom: 0,
               left: 0,
               width: getResponsiveWidth(390),
               height: getResponsiveHeight(132),
               zIndex: 20,
               overflow: "visible",
-            }}
+            }, heightStyle]}
             keyboardShouldPersistTaps={'always'}
             horizontal={true}
           >
@@ -241,6 +246,11 @@ const TableTools = ({useCanvasHelpers}) => {
                       marginRight: getResponsiveWidth(16),
                     }}
                   />
+                  <TouchableOpacity
+                    onPress={() => setFocused(true)}
+                  >
+                    <EcoEdit height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
+                  </TouchableOpacity>
                   <TouchableOpacity
                     onPress={() => setShowTextOptions(true)}
                   >
@@ -397,7 +407,7 @@ const TableTools = ({useCanvasHelpers}) => {
                 }
               </TouchableOpacity>
             </Pressable>
-          </ScrollView>
+          </Animated.ScrollView>
         </>
       }
       {showEditTable && 

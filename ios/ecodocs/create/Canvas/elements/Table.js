@@ -61,6 +61,13 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     runOnJS(setMoving)(true)
   })
 
+  const select = Gesture.Tap()
+  .onEnd((event) => {
+    runOnJS(handleSelectElement)(element)
+  })
+
+  const tableGestures = Gesture.Simultaneous(cellSelectGesture, select)
+
   const isSelectedCell = (i, j) => {
     return selectedCell && selectedCell.row === i && selectedCell.column === j
   }
@@ -244,7 +251,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
               </View>
             </GestureDetector>
           </Animated.View> : 
-          <AnimatedTouchableOpacity
+          <Animated.View
             onPress={() => {handleSelectElement(element)}}
             // disabled={editingTable}
             key={index}
@@ -258,7 +265,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
               left: element.x,
             }, tableStyles]}
           >
-            <GestureDetector gesture={cellSelectGesture}>
+            <GestureDetector gesture={tableGestures}>
               <View>
                 {
                   returnCells()
@@ -268,7 +275,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                 }
               </View>
             </GestureDetector>
-          </AnimatedTouchableOpacity>
+          </Animated.View>
       }
     </>
   )

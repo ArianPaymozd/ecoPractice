@@ -1,6 +1,6 @@
 import { Dimensions, Text, TouchableOpacity, View } from "react-native"
-import { TextInput } from "react-native-gesture-handler"
-import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated"
+import { Gesture, GestureDetector, TextInput } from "react-native-gesture-handler"
+import Animated, { runOnJS, useAnimatedStyle, useDerivedValue } from "react-native-reanimated"
 import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
@@ -66,6 +66,10 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
   } = useCanvasHelpers
 
 
+  const select = Gesture.Tap()
+  .onStart((event) => {
+    runOnJS(handleSelectCell)(cell)
+  })
   
 
 
@@ -123,6 +127,7 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
           index={idx}
           element={cellElement}
           useCanvasHelpers={useCanvasHelpers}
+          isSelectedCell={selectedCell.id === cell.id}
         />
       )
     }
@@ -327,17 +332,33 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
   }
 
   return (
-    <AnimatedTouchableOpacity
-      disabled={!editingTable}
-      key={idx}
-      style={[{
-        position: "absolute",
-        borderWidth: .5,
-      }, style]}
-      onPress={() => handleSelectCell(cell)}
-    >
-      {returnElement()}
-    </AnimatedTouchableOpacity>
+    <>
+      {editingTable && <GestureDetector gesture={select}>
+        <Animated.View
+          disabled={!editingTable}
+          key={idx}
+          style={[{
+            position: "absolute",
+            borderWidth: .5,
+          }, style]}
+        >
+              {returnElement()}
+        </Animated.View>
+      </GestureDetector>}
+
+      {!editingTable && 
+        <Animated.View
+          disabled={!editingTable}
+          key={idx}
+          style={[{
+            position: "absolute",
+            borderWidth: .5,
+          }, style]}
+        >
+              {returnElement()}
+        </Animated.View>
+      }
+    </>
   )
 }
 

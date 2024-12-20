@@ -3,6 +3,7 @@ import { useUniversalState } from "../../../../../Context"
 import { useGlobalState } from "../../../../Context"
 import { useDispatch } from "react-redux"
 import { editElement } from "../../../../slices/docsDataSlice"
+import { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated"
 
 const useTableToolHelpers = (useCanvasHelpers) => {
 
@@ -45,6 +46,8 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   const [showRadioTools, setShowRadioTools] = useState(false)
   const [showAlignmentTools, setShowAlignmentTools] = useState(false)
   const [selectedElement, setSelectedElement] = useState(null)
+
+
   
   
   
@@ -61,6 +64,10 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   
   
   // ANIMATIONs
+  const height = useSharedValue(0)
+  const heightStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: withTiming(-height.value) }]
+  }))
   
   
   
@@ -76,6 +83,10 @@ const useTableToolHelpers = (useCanvasHelpers) => {
       setSelectedElement(null)
     }
   }, [JSON.stringify(selectedCell), JSON.stringify(elements)])
+
+  useEffect(() => {
+    height.value = keyboardHeight
+  }, [keyboardHeight])
   
   
   
@@ -184,6 +195,10 @@ const useTableToolHelpers = (useCanvasHelpers) => {
         showRadioTools, setShowRadioTools,
         selectedElement, setSelectedElement,
         showAlignmentTools, setShowAlignmentTools,
+
+
+
+        heightStyle,
 
 
 

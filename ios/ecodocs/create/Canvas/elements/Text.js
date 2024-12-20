@@ -6,7 +6,7 @@ import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
 import AnimatedItem from "../tools/AnimatedItem"
 
-const TextComponent = ({element, index, useCanvasHelpers}) => {
+const TextComponent = ({element, index, useCanvasHelpers, isSelectedCell = false}) => {
 
   const { 
     invalid,
@@ -39,8 +39,8 @@ const TextComponent = ({element, index, useCanvasHelpers}) => {
         height={element.height}
         focused={focused}
         setFocused={setFocused}
-        selected={selected && selected.elementID === element.elementID}
-        input={selected && selected.elementID === element.elementID}
+        selected={(selected && selected.elementID === element.elementID) || isSelectedCell}
+        input={(selected && selected.elementID === element.elementID) || isSelectedCell}
         style={{
           fontFamily: element.font,
           fontSize: element.fontSize,
