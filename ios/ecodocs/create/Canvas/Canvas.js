@@ -270,7 +270,7 @@ const Canvas = ({useCreateHelpers}) => {
         <GestureDetector gesture={gestures}>
           <Pressable
             disabled={focused}
-            onPress={() => handleUnselectElement()}
+            onPress={() => !editingTable && handleUnselectElement()}
             style={{
               height: getResponsiveHeight(436),
               width: "100%",

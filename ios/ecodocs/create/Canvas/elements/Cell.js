@@ -339,7 +339,7 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
           key={idx}
           style={[{
             position: "absolute",
-            borderWidth: .5,
+            // borderWidth: .5,
           }, style]}
         >
               {returnElement()}
@@ -352,7 +352,10 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
           key={idx}
           style={[{
             position: "absolute",
-            borderWidth: .5,
+            // borderLeftWidth: cell.bLeft,
+            // borderRightWidth: cell.bRight,
+            // borderTopWidth: cell.bTop,
+            // borderBottomWidth: cell.bBottom,
           }, style]}
         >
               {returnElement()}

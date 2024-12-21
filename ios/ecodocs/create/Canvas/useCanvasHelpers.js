@@ -1803,7 +1803,16 @@ const useCanvasHelpers = (useCreateHelpers) => {
       const cells = []
       for (let i = 0; i < element.rows; i++) {
         for (let j = 0; j < element.columns; j++) {
-          cells.push({ rowStart: i, columnStart: j, rowEnd: i, columnEnd: j, id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('') })
+          cells.push({ 
+            bLeft: .5,
+            bRight: .5,
+            bTop: .5,
+            bBottom: .5,
+            rowStart: i, 
+            columnStart: j, 
+            rowEnd: i, 
+            columnEnd: j, 
+            id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('') })
         }
       }
       setTableElements(cells)

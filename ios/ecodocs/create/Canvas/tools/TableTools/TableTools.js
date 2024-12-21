@@ -224,7 +224,10 @@ const TableTools = ({useCanvasHelpers}) => {
                 </TouchableOpacity>
               }
               {selectedCell && 
-              selectedCell.rowStart !== cellSelect.value.topRow && 
+              (selectedCell.rowStart !== cellSelect.value.topRow
+              || selectedCell.rowEnd !== cellSelect.value.bottomRow
+              || selectedCell.columnStart !== cellSelect.value.leftColumn
+              || selectedCell.columnEnd !== cellSelect.value.rightColumn) && 
                 <TouchableOpacity
                   style={{
                     marginLeft: getResponsiveWidth(24),

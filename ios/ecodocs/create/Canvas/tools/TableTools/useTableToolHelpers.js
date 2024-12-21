@@ -185,6 +185,14 @@ const useTableToolHelpers = (useCanvasHelpers) => {
       cellSelectLeft.value += columnWidth
     }
   }
+
+  const handleRemoveBorder = (direction) => {
+    const options = {
+      // top: tableElements.map(cell = {
+      //   if (cell)
+      // })
+    }
+  }
   
   
   

@@ -83,6 +83,68 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     return cells
   }
 
+  const ReturnBorders = () => {
+    const horizontalBorders = []
+    const verticalBorders = []
+    for (let i = 0; i < tableData.value.rows; i++) {
+      for (let j = 0; j < tableData.value.columns; j++) {
+        const hStyle = useAnimatedStyle(() => ({
+          width: tableData.value[`column_${j}_width`],
+          top: Object.keys(tableData.value).filter(key => key.startsWith("row_")).reduce((acc, key) => {
+            const count = parseInt(key.split("_")[1])
+            if (count < i) {
+              return acc + tableData.value[key]
+            }
+            return acc
+          }, 0),
+          left: Object.keys(tableData.value).filter(key => key.startsWith("column_")).reduce((acc, key) => {
+            const count = parseInt(key.split("_")[1])
+            if (count < j) {
+              return acc + tableData.value[key]
+            }
+            return acc
+          }, 0),
+        }))
+        const vStyle = useAnimatedStyle(() => ({
+          height: tableData.value[`row_${i}_height`],
+          top: Object.keys(tableData.value).filter(key => key.startsWith("row_")).reduce((acc, key) => {
+            const count = parseInt(key.split("_")[1])
+            if (count < i) {
+              return acc + tableData.value[key]
+            }
+            return acc
+          }, 0),
+          left: Object.keys(tableData.value).filter(key => key.startsWith("column_")).reduce((acc, key) => {
+            const count = parseInt(key.split("_")[1])
+            if (count < j) {
+              return acc + tableData.value[key]
+            }
+            return acc
+          }, 0),
+        }))
+        horizontalBorders.push(
+          <Animated.View
+            style={[{
+              position: "absolute",
+              height: 1,
+              backgroundColor: "black",
+            }, hStyle]}
+          />
+        )
+        verticalBorders.push(
+          <Animated.View
+            style={[{
+              position: "absolute",
+              width: 1,
+              backgroundColor: "black",
+            }, vStyle]}
+          />
+        )
+      }
+    }
+    return [...horizontalBorders, ...verticalBorders]
+  }
+
   const getTotalDimensions = () => {
     const totalHeight = Object.keys(element)
     .filter(key => key.startsWith("row_"))
@@ -248,6 +310,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                 {
                   returnCells()
                 }
+                <ReturnBorders />
               </View>
             </GestureDetector>
           </Animated.View> : 
@@ -267,6 +330,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
           >
             <GestureDetector gesture={tableGestures}>
               <View>
+                <ReturnBorders />
                 {
                   returnCells()
                 }
