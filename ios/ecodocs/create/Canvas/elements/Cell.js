@@ -127,7 +127,7 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
           index={idx}
           element={cellElement}
           useCanvasHelpers={useCanvasHelpers}
-          isSelectedCell={selectedCell.id === cell.id}
+          isSelectedCell={selectedCell?.id === cell?.id}
         />
       )
     }
@@ -339,7 +339,6 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
           key={idx}
           style={[{
             position: "absolute",
-            // borderWidth: .5,
           }, style]}
         >
               {returnElement()}
@@ -352,15 +351,10 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
           key={idx}
           style={[{
             position: "absolute",
-            // borderLeftWidth: cell.bLeft,
-            // borderRightWidth: cell.bRight,
-            // borderTopWidth: cell.bTop,
-            // borderBottomWidth: cell.bBottom,
           }, style]}
         >
               {returnElement()}
-        </Animated.View>
-      }
+        </Animated.View>}
     </>
   )
 }

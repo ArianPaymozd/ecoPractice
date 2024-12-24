@@ -255,7 +255,7 @@ const TableTools = ({useCanvasHelpers}) => {
                     }}
                   />
                   <TouchableOpacity
-                    onPress={() => setFocused(true)}
+                    onPress={() => setFocused(prev => !prev)}
                   >
                     <EcoEdit height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
                   </TouchableOpacity>
