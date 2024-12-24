@@ -187,36 +187,64 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   }
 
   const handleRemoveBorder = (direction) => {
-    const options = {
-      // top: tableElements.map(cell = {
-      //   if (cell)
-      // })
-    }
-  }
-  
-  
-  
-      return {
-        columnCount, setColumnCount,
-        rowCount, setRowCount,
-        showCheckTools, setShowCheckTools,
-        showRadioTools, setShowRadioTools,
-        selectedElement, setSelectedElement,
-        showAlignmentTools, setShowAlignmentTools,
-
-
-
-        heightStyle,
-
-
-
-        keyboardHeight,
-
-
-
-        handleAlignment,
-        handleAddSingle,
+    const newTable = { ...selected }
+    if (direction === "top") {
+      const hiddenTop = []
+      for (let i = selectedCell.columnStart; i <= selectedCell.columnEnd; i++) {
+        hiddenTop.push([selectedCell.rowStart, i])
       }
+      newTable.hiddenHorizontalBorders = [...newTable.hiddenHorizontalBorders, ...hiddenTop]
+    }
+    if (direction === "bottom") {
+      const hiddenBottom = []
+      for (let i = selectedCell.columnStart; i <= selectedCell.columnEnd; i++) {
+        hiddenBottom.push([selectedCell.rowEnd + 1, i])
+      }
+      newTable.hiddenHorizontalBorders = [...newTable.hiddenHorizontalBorders, ...hiddenBottom]
+    }
+    if (direction === "left") {
+      const hiddenLeft = []
+      for (let i = selectedCell.rowStart; i <= selectedCell.rowEnd; i++) {
+        hiddenLeft.push([i, selectedCell.columnStart])
+      }
+      newTable.hiddenVerticalBorders = [...newTable.hiddenVerticalBorders, ...hiddenLeft]
+    }
+    if (direction === "right") {
+      const hiddenRight = []
+      for (let i = selectedCell.rowStart; i <= selectedCell.rowEnd; i++) {
+        hiddenRight.push([i, selectedCell.columnEnd + 1])
+      }
+      newTable.hiddenVerticalBorders = [...newTable.hiddenVerticalBorders, ...hiddenRight]
+    }
+    tableData.value = newTable
+    setSelected(newTable)
+    dispatch(editElement(newTable))
   }
   
-  export default useTableToolHelpers;
+  
+  
+  return {
+    columnCount, setColumnCount,
+    rowCount, setRowCount,
+    showCheckTools, setShowCheckTools,
+    showRadioTools, setShowRadioTools,
+    selectedElement, setSelectedElement,
+    showAlignmentTools, setShowAlignmentTools,
+
+
+
+    heightStyle,
+
+
+
+    keyboardHeight,
+
+
+
+    handleAlignment,
+    handleAddSingle,
+    handleRemoveBorder,
+  }
+}
+
+export default useTableToolHelpers;

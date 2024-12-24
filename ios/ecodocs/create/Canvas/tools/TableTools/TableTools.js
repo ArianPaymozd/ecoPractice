@@ -94,8 +94,13 @@ const TableTools = ({useCanvasHelpers}) => {
 
 
     handleAlignment,
-    handleAddSingle
+    handleAddSingle,
+    handleRemoveBorder,
   } = helpers
+
+  const mergeButtonStyle = {
+    
+  }
   
 
   return (
@@ -408,6 +413,74 @@ const TableTools = ({useCanvasHelpers}) => {
                     />
                   </View>
                 }
+              </TouchableOpacity>
+              <View 
+                style={{
+                  height: getResponsiveHeight(25),
+                  width: 1,
+                  backgroundColor: "#818181",
+                  marginLeft: getResponsiveWidth(16),
+                }}
+              />
+              <TouchableOpacity
+                style={{
+                  marginLeft: getResponsiveWidth(24),
+                }}
+                onPress={() => handleRemoveBorder('top')}
+              >
+                <Text
+                  style={{
+                    color: "#F1F1F1",
+                    fontSize: getResponsiveHeight(15),
+                  }}
+                >
+                  T
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={{
+                  marginLeft: getResponsiveWidth(24),
+                }}
+                onPress={() => handleRemoveBorder('bottom')}
+              >
+                <Text
+                  style={{
+                    color: "#F1F1F1",
+                    fontSize: getResponsiveHeight(15),
+                  }}
+                >
+                  B
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={{
+                  marginLeft: getResponsiveWidth(24),
+                }}
+                onPress={() => handleRemoveBorder('left')}
+              >
+                <Text
+                  style={{
+                    color: "#F1F1F1",
+                    fontSize: getResponsiveHeight(15),
+                  }}
+                >
+                  L
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={{
+                  marginLeft: getResponsiveWidth(24),
+                }}
+                onPress={() => handleRemoveBorder('right')}
+              >
+                <Text
+                  style={{
+                    color: "#F1F1F1",
+                    fontSize: getResponsiveHeight(15),
+                  }}
+                >
+                  R
+                </Text>
               </TouchableOpacity>
             </Pressable>
           </Animated.ScrollView>

@@ -122,24 +122,30 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
             return acc
           }, 0),
         }))
-        horizontalBorders.push(
-          <Animated.View
-            style={[{
-              position: "absolute",
-              height: 1,
-              backgroundColor: "black",
-            }, hStyle]}
-          />
-        )
-        verticalBorders.push(
-          <Animated.View
-            style={[{
-              position: "absolute",
-              width: 1,
-              backgroundColor: "black",
-            }, vStyle]}
-          />
-        )
+        const hCell = tableElements.find(cell => cell.rowStart === i && cell.columnStart <= j && cell.columnEnd >= j)
+        const vCell = tableElements.find(cell => cell.columnStart === j && cell.rowStart <= i && cell.rowEnd >= i)
+        if (hCell && hCell !== undefined && !element?.hiddenHorizontalBorders?.some(b => b[0] == i && b[1] == j)) {
+          horizontalBorders.push(
+            <Animated.View
+              style={[{
+                position: "absolute",
+                height: 1,
+                backgroundColor: "black",
+              }, hStyle]}
+            />
+          )
+        }
+        if (vCell && vCell !== undefined && !element?.hiddenVerticalBorders?.some(b => b[0] == i && b[1] == j)) {
+          verticalBorders.push(
+            <Animated.View
+              style={[{
+                position: "absolute",
+                width: 1,
+                backgroundColor: "black",
+              }, vStyle]}
+            />
+          )
+        }
       }
     }
     return [...horizontalBorders, ...verticalBorders]

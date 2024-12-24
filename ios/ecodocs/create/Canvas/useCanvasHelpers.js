@@ -209,6 +209,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       height: 200,
       width: 300,
       rotation: 0,
+      hiddenHorizontalBorders: [],
+      hiddenVerticalBorders: [],
       columns: 5,
       rows: 5,
       row_0_height: 40,
@@ -1804,10 +1806,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       for (let i = 0; i < element.rows; i++) {
         for (let j = 0; j < element.columns; j++) {
           cells.push({ 
-            bLeft: .5,
-            bRight: .5,
-            bTop: .5,
-            bBottom: .5,
+            bTop: true,
+            bRight: true,
             rowStart: i, 
             columnStart: j, 
             rowEnd: i, 
