@@ -220,6 +220,104 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     setSelected(newTable)
     dispatch(editElement(newTable))
   }
+
+  const handleRemoveInnerBorders = () => {
+    const newTable = { ...selected }
+    const hiddenHorizontal = []
+    const hiddenVertical = []
+    for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
+      for (let j = cellSelect.value.leftColumn; j <= cellSelect.value.rightColumn; j++) {
+        if (i !== cellSelect.value.topRow) {
+          hiddenHorizontal.push([i, j])
+        }
+        if (j !== cellSelect.value.leftColumn) {
+          hiddenVertical.push([i, j])
+        }
+      }
+    }
+    newTable.hiddenHorizontalBorders = [...newTable.hiddenHorizontalBorders, ...hiddenHorizontal]
+    newTable.hiddenVerticalBorders = [...newTable.hiddenVerticalBorders, ...hiddenVertical]
+    setSelected(newTable)
+    dispatch(editElement(newTable))
+  }
+
+  const handleRemoveOutsideBorders = () => {
+    const newTable = { ...selected }
+    const hiddenHorizontal = []
+    const hiddenVertical = []
+    for (let i = cellSelect.value.leftColumn; i <= cellSelect.value.rightColumn; i++) {
+      hiddenHorizontal.push([cellSelect.value.topRow, i])
+      hiddenHorizontal.push([cellSelect.value.bottomRow + 1, i])
+    }
+    for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
+      hiddenVertical.push([i, cellSelect.value.leftColumn])
+      hiddenVertical.push([i, cellSelect.value.rightColumn + 1])
+    }
+    newTable.hiddenHorizontalBorders = [...newTable.hiddenHorizontalBorders, ...hiddenHorizontal]
+    newTable.hiddenVerticalBorders = [...newTable.hiddenVerticalBorders, ...hiddenVertical]
+    setSelected(newTable)
+    dispatch(editElement(newTable))
+  }
+  
+  const handleRemoveAllBorders = () => {
+    const newTable = { ...selected }
+    const hiddenHorizontal = []
+    const hiddenVertical = []
+    for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow + 1; i++) {
+      for (let j = cellSelect.value.leftColumn; j <= cellSelect.value.rightColumn + 1; j++) {
+          if (j < cellSelect.value.rightColumn + 1) hiddenHorizontal.push([i, j])
+          if (i < cellSelect.value.bottomRow + 1) hiddenVertical.push([i, j])
+      }
+    }
+    newTable.hiddenHorizontalBorders = [...newTable.hiddenHorizontalBorders, ...hiddenHorizontal]
+    newTable.hiddenVerticalBorders = [...newTable.hiddenVerticalBorders, ...hiddenVertical]
+    setSelected(newTable)
+    dispatch(editElement(newTable))
+  }
+
+  const handleRemoveTopBorder = () => {
+    const newTable = { ...selected }
+    const hiddenTop = []
+    for (let i = cellSelect.value.leftColumn; i <= cellSelect.value.rightColumn; i++) {
+      hiddenTop.push([cellSelect.value.topRow, i])
+    }
+    newTable.hiddenHorizontalBorders = [...newTable.hiddenHorizontalBorders, ...hiddenTop]
+    setSelected(newTable)
+    dispatch(editElement(newTable))
+  }
+
+  const handleRemoveBottomBorder = () => {
+    const newTable = { ...selected }
+    const hiddenBottom = []
+    for (let i = cellSelect.value.leftColumn; i <= cellSelect.value.rightColumn; i++) {
+      hiddenBottom.push([cellSelect.value.bottomRow + 1, i])
+    }
+    newTable.hiddenHorizontalBorders = [...newTable.hiddenHorizontalBorders, ...hiddenBottom]
+    setSelected(newTable)
+    dispatch(editElement(newTable))
+  }
+
+  const handleRemoveLeftBorder = () => {
+    const newTable = { ...selected }
+    const hiddenLeft = []
+    for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
+      hiddenLeft.push([i, cellSelect.value.leftColumn])
+    }
+    newTable.hiddenVerticalBorders = [...newTable.hiddenVerticalBorders, ...hiddenLeft]
+    setSelected(newTable)
+    dispatch(editElement(newTable))
+  }
+
+  const handleRemoveRightBorder = () => {
+    const newTable = { ...selected }
+    const hiddenRight = []
+    for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
+      hiddenRight.push([i, cellSelect.value.rightColumn + 1])
+    }
+    newTable.hiddenVerticalBorders = [...newTable.hiddenVerticalBorders, ...hiddenRight]
+    setSelected(newTable)
+    dispatch(editElement(newTable))
+  }
   
   
   
@@ -244,6 +342,13 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     handleAlignment,
     handleAddSingle,
     handleRemoveBorder,
+    handleRemoveInnerBorders,
+    handleRemoveAllBorders,
+    handleRemoveOutsideBorders,
+    handleRemoveTopBorder,
+    handleRemoveBottomBorder,
+    handleRemoveLeftBorder,
+    handleRemoveRightBorder,
   }
 }
 

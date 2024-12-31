@@ -170,19 +170,19 @@ const TextTools = ({useCanvasHelpers}) => {
         >
           <EcoHighlight height={getResponsiveHeight(14)} width={getResponsiveWidth(14)} />
         </TouchableOpacity>
-        {/* <View 
+        <View 
           style={{
             height: getResponsiveHeight(25),
             width: 1,
             backgroundColor: "#818181",
             marginLeft: getResponsiveWidth(16),
           }}
-        /> */}
-        {/* <TouchableOpacity
+        />
+        <TouchableOpacity
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement("textAlignment", "left", selected.elementID)}
+          onPress={() => handleEditElement("align", "left", selected.elementID)}
         >
           <EcoLeftAlign height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
         </TouchableOpacity>
@@ -190,7 +190,7 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement("textAlignment", "center", selected.elementID)}
+          onPress={() => handleEditElement("align", "center", selected.elementID)}
         >
           <EcoCenterAlign height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
         </TouchableOpacity>
@@ -198,7 +198,7 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement("textAlignment", "right", selected.elementID)}
+          onPress={() => handleEditElement("align", "right", selected.elementID)}
         >
           <EcoRightAlign height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
         </TouchableOpacity>
@@ -206,10 +206,50 @@ const TextTools = ({useCanvasHelpers}) => {
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
-          onPress={() => handleEditElement("textAlignment", "justify", selected.elementID)}
+          onPress={() => handleEditElement("vAlign", "flex-start", selected.elementID)}
         >
-          <EcoBlockAlign height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
-        </TouchableOpacity> */}
+          <Text
+            style={{
+              color: "#FFFFFF",
+              fontFamily: "Poppins-Medium",
+              fontSize: getResponsiveHeight(15),
+            }}
+          >
+            T
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={{
+            marginLeft: getResponsiveWidth(24),
+          }}
+          onPress={() => handleEditElement("vAlign", "center", selected.elementID)}
+        >
+        <Text
+          style={{
+            color: "#FFFFFF",
+            fontFamily: "Poppins-Medium",
+            fontSize: getResponsiveHeight(15),
+          }}
+        >
+          C
+        </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={{
+            marginLeft: getResponsiveWidth(24),
+          }}
+          onPress={() => handleEditElement("vAlign", "flex-end", selected.elementID)}
+        >
+        <Text
+          style={{
+            color: "#FFFFFF",
+            fontFamily: "Poppins-Medium",
+            fontSize: getResponsiveHeight(15),
+          }}
+        >
+          B
+        </Text>
+        </TouchableOpacity>
         </Pressable>
       </Animated.ScrollView>
       {

@@ -130,6 +130,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       linkID: null,
       font: "Arial",
       color: "black",
+      align: "left",
+      vAlign: "flex-start",
       text: "",
       fontSize: 12,
       highlighted: [],

@@ -45,8 +45,8 @@ const TextComponent = ({element, index, useCanvasHelpers, isSelectedCell = false
           fontFamily: element.font,
           fontSize: element.fontSize,
           color: element.color,
+          textAlign: element.align,
           width: "100%",
-          height: "100%",
           fontWeight: element.bold ? "bold" : "normal",
           fontStyle: element.italic ? "italic" : "normal",
           textDecorationLine: element.underline ? "underline" : "none",
@@ -55,6 +55,7 @@ const TextComponent = ({element, index, useCanvasHelpers, isSelectedCell = false
         handler={(value) => handleEditElementText("text", value, element.elementID)}
         text={element.text}
         highlighted={element.highlighted}
+        vAlign={element.vAlign}
       />
     </AnimatedItem>
   )
