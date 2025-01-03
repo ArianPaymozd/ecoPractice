@@ -4,6 +4,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useUniversalState } from '../../Context';
 
 import EcoMore from '../assets/icons/EcoMore.svg';
+import SvgButton from '../../ecoUI/SvgButton';
 
 const SubProject = (props) => {
   const { subProjectName = '', date, app, subProjectID, showMore = false, creator = '' } = props;
@@ -47,12 +48,12 @@ const SubProject = (props) => {
               </Text>
               {showMore &&
                 permissions[`${projectID}_edit`] && (
-                  <TouchableOpacity
+                  <SvgButton
                     onPress={handleButtonClick}
-                    style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center' }}
+                    style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
                   >
                     <EcoMore />
-                  </TouchableOpacity>
+                  </SvgButton>
                 )}
             </View>
             <View style={{ marginTop: lines > 0 ? getResponsiveHeight(24) / lines : getResponsiveHeight(48) }}>
@@ -85,12 +86,12 @@ const SubProject = (props) => {
               </Text>
               {showMore &&
                 permissions[`${projectID}_edit`] && (
-                  <TouchableOpacity
+                  <SvgButton
                     onPress={handleButtonClick}
-                    style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center' }}
+                    style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
                   >
                     <EcoMore />
-                  </TouchableOpacity>
+                  </SvgButton>
                 )}
             </View>
             <View

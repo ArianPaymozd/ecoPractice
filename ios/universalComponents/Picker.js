@@ -6,6 +6,7 @@ import EcoBackArrow from '../assets/EcoBackArrow.svg';
 import EcoBlueCheck from '../assets/EcoBlueCheck.svg';
 import { useEffect, useState } from 'react';
 import SlideUp from './SlideUp';
+import SvgButton from '../ecoUI/SvgButton';
 
 const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
   const [selectedOption, setSelectedOption] = useState(null);
@@ -29,9 +30,9 @@ const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
             marginTop: getResponsiveHeight(28),
             paddingHorizontal: getResponsiveWidth(16),
           }}>
-          <TouchableOpacity onPress={() => toggler(false)} style={{ width: getResponsiveHeight(27), height: getResponsiveHeight(27), justifyContent: 'center' }}>
+          <SvgButton onPress={() => toggler(false)} style={{ width: getResponsiveHeight(27), justifyContent: 'center' }}>
             <EcoBackArrow />
-          </TouchableOpacity>
+          </SvgButton>
           <Text style={{ fontSize: getResponsiveHeight(16), fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>{name}</Text>
         </View>
         <View style={{alignItems: 'center'}}>

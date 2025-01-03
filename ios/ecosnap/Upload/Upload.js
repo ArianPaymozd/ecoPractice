@@ -24,6 +24,7 @@ import SinglePhotoManual from './pages/SinglePhotoManual';
 import NameOneOff from './popups/NameOneOff';
 import MissingInfo from './popups/MissingInfo';
 import MissingDirection from './popups/MissingDirection';
+import SvgButton from '../../ecoUI/SvgButton';
 
 const Upload = () => {
   const {
@@ -126,8 +127,8 @@ const Upload = () => {
                     alignItems: 'center',
                   }}
                 >
-                  <TouchableOpacity
-                    style={{ width: getResponsiveWidth(30) }}
+                  <SvgButton
+                    style={{ marginRight: getResponsiveWidth(15) }}
                     onPress={async () => {
                       if (!selectedStationImages.length && openingShowed) {
                         setLeaving(true)
@@ -149,7 +150,7 @@ const Upload = () => {
                     }}
                   >
                     <EcoBackArrow />
-                  </TouchableOpacity>
+                  </SvgButton>
                   <Text
                     numberOfLines={1}
                     style={{ fontSize: getResponsiveHeight(18), color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', maxWidth: getResponsiveWidth(331) }}
@@ -189,6 +190,7 @@ const Upload = () => {
                     ]}
                   ></Animated.View>
                   {selectedStation.manual !== true && <TouchableOpacity
+                    hitSlop={{ top: 10, bottom: 10 }}
                     onLayout={(e) => {
                       findSliderOptionLayout(e.nativeEvent.layout, 'camera');
                     }}
@@ -209,6 +211,7 @@ const Upload = () => {
                     </Text>
                   </TouchableOpacity>}
                   {selectedStation.manual !== true && <TouchableOpacity
+                    hitSlop={{ top: 10, bottom: 10 }}
                     onLayout={(e) => {
                       findSliderOptionLayout(e.nativeEvent.layout, 'auto');
                     }}
@@ -230,6 +233,7 @@ const Upload = () => {
                     uploadState === "manual"
                   ) 
                   && <TouchableOpacity
+                  hitSlop={{ top: 10, bottom: 10 }}
                     onLayout={(e) => {
                       findSliderOptionLayout(e.nativeEvent.layout, 'manual');
                     }}

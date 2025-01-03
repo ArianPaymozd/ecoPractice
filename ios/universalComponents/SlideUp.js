@@ -64,7 +64,6 @@ const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = t
             justifyContent: 'flex-end',
           }}
         >
-
           {background && <Animated.View
             entering={FadeIn}
             exiting={FadeOut}
