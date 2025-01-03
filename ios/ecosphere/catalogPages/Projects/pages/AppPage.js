@@ -10,6 +10,7 @@ import { useUniversalState } from '../../../../Context';
 
 import EcoMore from '../../../assets/icons/EcoMore.svg';
 import EcoBack from '../../../assets/icons/EcoBack.svg';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const AppPage = ({useProjectHelpers}) => {
   const {
@@ -103,24 +104,26 @@ const AppPage = ({useProjectHelpers}) => {
           alignItems: 'center',
         }}
       >
-        <TouchableOpacity
+        <SvgButton
           onPress={() => {
             setProjectID('');
           }}
-          style={{ width: getResponsiveWidth(40), height: getResponsiveHeight(40), justifyContent: 'center', alignItems: 'flex-start' }}
+          style={{  justifyContent: 'center', alignItems: 'center' }}
+          hitSlop={getResponsiveHeight(15)}
         >
           <EcoBack />
-        </TouchableOpacity>
-        <TouchableOpacity
+        </SvgButton>
+        <SvgButton
           onPress={() => {
             setIsModalVisible(!isModalVisible);
             setModalProjectID(projectID);
             setShowMainNav(false);
           }}
-          style={{ width: getResponsiveWidth(50), height: getResponsiveHeight(50), justifyContent: 'center', alignItems: 'flex-end' }}
+          hitSlop={getResponsiveHeight(15)}
+          style={{ justifyContent: 'center', alignItems: 'center' }}
         >
           <EcoMore />
-        </TouchableOpacity>
+        </SvgButton>
       </View>
       <View style={{ ...gridArea(844, 9, [140, 1, 173, 8]) }}>
         {projectID.length > 0 && filtered.length > 0 &&

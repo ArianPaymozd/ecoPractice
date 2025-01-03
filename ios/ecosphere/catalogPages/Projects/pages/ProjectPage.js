@@ -17,6 +17,7 @@ import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useDispatch } from 'react-redux';
 import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap } from '../../../slices/projectRenderSlice';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const ProjectPage = ({useProjectHelpers}) => {
   const {
@@ -114,25 +115,30 @@ const ProjectPage = ({useProjectHelpers}) => {
           style={{ ...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 5 }}
         >
           {isConnected && userRole.role < 2 && <TouchableOpacity
+          hitSlop={getResponsiveHeight(10)}
             onPress={() => {
-              dispatch(openArchive)
+              dispatch(openArchive())
               setShowMainNav(false)
             }}
           >
-            <EcoArchive />
+            <View>
+              <EcoArchive />
+            </View>
           </TouchableOpacity>}
-          <TouchableOpacity 
+          <SvgButton 
+            hitSlop={getResponsiveHeight(10)}
             style={{ marginLeft: getResponsiveWidth(20) }}
             onPress={() => setListView((prev) => !prev)}
           >
-            {!listView &&
-              <EcoRow />
-            }
-            {listView &&
-              <EcoGrid />
-            }
-          </TouchableOpacity>
-          <TouchableOpacity
+              {!listView &&
+                <EcoRow />
+              }
+              {listView &&
+                <EcoGrid />
+              }
+          </SvgButton>
+          <SvgButton
+            hitSlop={getResponsiveHeight(10)}
             style={{ marginLeft: getResponsiveWidth(20) }}
             onPress={() => {
               setFiltered([]);
@@ -141,8 +147,8 @@ const ProjectPage = ({useProjectHelpers}) => {
               setShowMainNav(false);
             }}
           >
-            <EcoSearch />
-          </TouchableOpacity>
+              <EcoSearch />
+          </SvgButton>
         </View>
       }
       {searching && projectID.length === 0 &&
@@ -196,14 +202,17 @@ const ProjectPage = ({useProjectHelpers}) => {
             zIndex: 5,
           }}
         >
-          <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
-            {!listView &&
-              <EcoRow />
-            }
-            {listView &&
-              <EcoGrid />
-            }
-          </TouchableOpacity>
+          <SvgButton 
+            onPress={() => setListView((prev) => !prev)}
+            hitSlop={getResponsiveHeight(10)}
+          >
+              {!listView &&
+                <EcoRow />
+              }
+              {listView &&
+                <EcoGrid />
+              }
+          </SvgButton>
         </View>
       }
       {!searching &&

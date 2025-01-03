@@ -160,20 +160,18 @@ const FormList = ({useProjectHelpers}) => {
               {
                 permissions[`${projectID}_edit`] && (
                   <TouchableOpacity
+                    hitSlop={getResponsiveHeight(15)}
                     onPress={() => {
                       setIsModalVisible(true);
                       setModalProjectID(doc.formID);
                       setShowMainNav(false);
                     }}
                     style={{ 
-                      ...styles.projectMoreBtn, 
-                      width: getResponsiveWidth(40), 
-                      height: getResponsiveHeight(20),
+                      ...styles.projectMoreBtn,
                       justifyContent: 'center', 
-                      alignItems: 'flex-end'
                     }}
                   >
-                    <EcoMore />
+                    <View><EcoMore /></View>
                   </TouchableOpacity>
               )}
             </View>

@@ -17,6 +17,7 @@ import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import StationList from '../lists/StationList';
 import { useDispatch } from 'react-redux';
 import { blurSearch, editStationSearch, focusSearch, replaceStationState } from '../../../slices/projectRenderSlice';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const StationPage = ({useProjectHelpers}) => {
   const {
@@ -115,26 +116,27 @@ const StationPage = ({useProjectHelpers}) => {
           paddingHorizontal: getResponsiveWidth(16),
          }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <TouchableOpacity onPress={() => setSelectedApp('')}>
+            <SvgButton onPress={() => setSelectedApp('')}>
               <EcoBack />
-            </TouchableOpacity>
+            </SvgButton>
             <View style={{ alignItems: 'center', flexDirection: 'row' }}>
-              <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+              <SvgButton hitSlop={getResponsiveHeight(10)} onPress={() => setListView((prev) => !prev)}>
                 {!listView &&
                   <EcoRow />
                 }
                 {listView &&
                   <EcoGrid />
                 }
-              </TouchableOpacity>
-              <TouchableOpacity
+              </SvgButton>
+              <SvgButton
+                hitSlop={getResponsiveHeight(10)}
                 style={{ marginLeft: getResponsiveWidth(20) }}
                 onPress={() => {
                   setSearching(true), setShowMainNav(false);
                 }}
               >
                 <EcoSearch />
-              </TouchableOpacity>
+              </SvgButton>
             </View>
           </View>
           <View style={{ marginTop: getResponsiveHeight(30) }}>
@@ -143,6 +145,7 @@ const StationPage = ({useProjectHelpers}) => {
           {permissions[`${projectID}_create`] &&
             <View style={{ marginTop: getResponsiveHeight(8) }}>
               <TouchableOpacity
+                hitSlop={{ top: 10, bottom: 10 }}
                 onPress={() => {
                   setBuffering(true);
                   setPopulateCreatePage(true);
@@ -178,6 +181,7 @@ const StationPage = ({useProjectHelpers}) => {
         }}
       >
         <TouchableOpacity
+          hitSlop={{ top: 10, bottom: 10 }}
           style={{
             borderBottomWidth: stationState === "stations" ? 1.75 : 0,
             borderColor: '#F1F1F1',
@@ -197,6 +201,7 @@ const StationPage = ({useProjectHelpers}) => {
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
+          hitSlop={{ top: 10, bottom: 10 }}
           style={{
             borderBottomWidth: stationState === "single" ? 1.75 : 0,
             borderColor: '#F1F1F1',
@@ -277,14 +282,14 @@ const StationPage = ({useProjectHelpers}) => {
             zIndex: 7,
           }}
         >
-          <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+          <SvgButton onPress={() => setListView((prev) => !prev)}>
             {!listView &&
               <EcoRow />
             }
             {listView &&
               <EcoGrid />
             }
-          </TouchableOpacity>
+          </SvgButton>
         </View>
       }
     </View>

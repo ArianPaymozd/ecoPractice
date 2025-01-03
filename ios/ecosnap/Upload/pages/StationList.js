@@ -14,6 +14,7 @@ import EcoLeave from '../../assets/icons/EcoLeave.svg';
 import EcoManualStation from '../../assets/icons/EcoManualStation.svg';
 import EcoAutoStation from '../../assets/icons/EcoAutoStation.svg';
 import { ScrollView } from 'react-native-gesture-handler';
+import SvgButton from '../../../ecoUI/SvgButton';
   
 
 const StationList = ({useUploadHelpers}) => {
@@ -48,9 +49,9 @@ const StationList = ({useUploadHelpers}) => {
         <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
             <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]) }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(68) }}>
-                <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: getResponsiveWidth(39) }}>
-                <EcoLeave />
-                </TouchableOpacity>
+                <SvgButton onPress={() => setLeaving(true)} style={{ marginRight: getResponsiveWidth(19) }}>
+                    <EcoLeave />
+                </SvgButton>
                 <Text style={styles.headerText}>Upload</Text>
             </View>
             <View style={styles.subHeaderContainer}>
@@ -64,7 +65,9 @@ const StationList = ({useUploadHelpers}) => {
             </View>
             {permissions[`${projectID}_create`] && (
                 <View style={{ marginBottom: getResponsiveHeight(28) }}>
-                <TouchableOpacity onPress={() =>  {setShowUploadOptions(true); setShowMainNav(false)}}>
+                <TouchableOpacity
+                hitSlop={{ top: 10, bottom: 10 }}
+                onPress={() =>  {setShowUploadOptions(true); setShowMainNav(false)}}>
                     <Text style={{ color: '#93DDFF', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15.5) }}>New Photo Station +</Text>
                 </TouchableOpacity>
                 </View>

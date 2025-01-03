@@ -90,7 +90,7 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
           style={{
             marginRight: getResponsiveWidth(20),
           }}
-          onPress={() => {dispatch(closeArchive); setShowMainNav(true)}}
+          onPress={() => {dispatch(closeArchive()); setShowMainNav(true)}}
         >
           <EcoBack height={getResponsiveHeight(18)} width={getResponsiveWidth(11)}/>
         </TouchableOpacity>

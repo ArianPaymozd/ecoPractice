@@ -20,6 +20,7 @@ import SurveyList from '../lists/SurveyList';
 import ResponseList from '../lists/ResponseList';
 import { useDispatch } from 'react-redux';
 import { blurSearch, editDocsSearch, focusSearch, replaceDocState } from '../../../slices/projectRenderSlice';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const DocPage = ({useProjectHelpers}) => {
   const {
@@ -123,9 +124,12 @@ const DocPage = ({useProjectHelpers}) => {
           paddingHorizontal: getResponsiveWidth(16),
          }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <TouchableOpacity onPress={() => setSelectedApp('')}>
+            <SvgButton 
+              onPress={() => setSelectedApp('')}
+              hitSlop={getResponsiveHeight(15)}
+            >
               <EcoBack />
-            </TouchableOpacity>
+            </SvgButton>
             <View style={{ alignItems: 'center', flexDirection: 'row' }}>
               {/* <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
                 {!listView &&
@@ -135,14 +139,15 @@ const DocPage = ({useProjectHelpers}) => {
                   <EcoGrid />
                 }
               </TouchableOpacity> */}
-              <TouchableOpacity
+              <SvgButton
+                hitSlop={getResponsiveHeight(15)}
                 style={{ marginLeft: getResponsiveWidth(20) }}
                 onPress={() => {
                   setSearching(true), setShowMainNav(false);
                 }}
               >
                 <EcoSearch />
-              </TouchableOpacity>
+              </SvgButton>
             </View>
           </View>
           {/* <View style={{ marginTop: getResponsiveHeight(30) }}>
@@ -165,6 +170,7 @@ const DocPage = ({useProjectHelpers}) => {
           {permissions[`${projectID}_create`] &&
             <View style={{ marginTop: getResponsiveHeight(8) }}>
               <TouchableOpacity
+              hitSlop={{ top: 10, bottom: 10 }}
                 onPress={() => {
                   setDocID('');
                   setAppState(2);
@@ -198,6 +204,7 @@ const DocPage = ({useProjectHelpers}) => {
         }}
       >
         <TouchableOpacity
+          hitSlop={{ top: 10, bottom: 10 }}
           style={{
             borderBottomWidth: docState === "forms" ? 1.75 : 0,
             borderColor: '#F1F1F1',
@@ -217,6 +224,7 @@ const DocPage = ({useProjectHelpers}) => {
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
+          hitSlop={{ top: 10, bottom: 10 }}
           style={{
             borderBottomWidth: docState === "surveys" ? 1.75 : 0,
             borderColor: '#F1F1F1',
@@ -237,6 +245,7 @@ const DocPage = ({useProjectHelpers}) => {
         </TouchableOpacity>
         {permissions[`${projectID}_export`] && 
           <TouchableOpacity
+            hitSlop={{ top: 10, bottom: 10 }}
             style={{
               borderBottomWidth: docState === "responses" ? 1.75 : 0,
               borderColor: '#F1F1F1',
