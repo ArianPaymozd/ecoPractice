@@ -1,6 +1,7 @@
 import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useUniversalState } from '../Context';
+import * as Device from 'expo-device';
 
 const Popup = ({ title, children }) => {
   const { 
@@ -38,28 +39,24 @@ const Popup = ({ title, children }) => {
         entering={FadeIn}
         exiting={FadeOut}
         style={{
-          width: getResponsiveWidth(358),
+          width: Device.deviceType='TABLET' ? getResponsiveWidth(348) : getResponsiveWidth(358),
           backgroundColor: '#1e1e1e',
-          borderRadius: 7,
+          borderRadius: 5,
           paddingHorizontal: getResponsiveWidth(16),
           flexDirection: 'column',
+          paddingVertical: getResponsiveHeight(24),
         }}
       >
         <Text
           style={{
             color: '#F1F1F1',
-            fontSize: getResponsiveHeight(16),
-            marginTop: getResponsiveHeight(24),
+            fontSize: Device.deviceType='TABLET' ? getResponsiveHeight(17) : getResponsiveHeight(17),
+            fontFamily: 'Poppins-SemiBold',
           }}
         >
           {title}
         </Text>
-        <View
-          style={{
-            marginTop: getResponsiveHeight(16),
-            marginBottom: getResponsiveHeight(24),
-          }}
-        >
+        <View>
           {children}
         </View>
       </Animated.View>
