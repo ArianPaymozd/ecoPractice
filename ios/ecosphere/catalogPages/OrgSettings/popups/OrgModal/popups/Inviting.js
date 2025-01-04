@@ -134,11 +134,13 @@ const Inviting = ({ useOrgModalHelpers }) => {
           Organization Invite
         </Text>
         <TouchableOpacity
+          hitSlop={{top: getResponsiveHeight(10), bottom: getResponsiveHeight(10), right: getResponsiveWidth(10)}}
           onPress={() => {Keyboard.dismiss(); setShowInviteRole(true)}}
           style={{
             flexDirection: 'row',
             alignItems: 'center',
             marginTop: getResponsiveHeight(16),
+            alignSelf: 'flex-start',
           }}>
             <Text style={{
               fontFamily: 'Poppins-Italic', 

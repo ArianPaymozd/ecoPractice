@@ -51,6 +51,7 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
               </Text>
               {showMore && (
                 <TouchableOpacity
+                  hitSlop={{ top: 10, bottom: 10}}
                   onPress={handleButtonClick}
                   style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center', alignItems: 'center' }}
                 >
@@ -84,8 +85,9 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
               </Text>
               {showMore && (
                 <TouchableOpacity
+                  hitSlop={{ top: 10, bottom: 10}}
                   onPress={handleButtonClick}
-                  style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center' }}
+                  style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center', alignItems: 'center' }}
                 >
                   <EcoMore />
                 </TouchableOpacity>

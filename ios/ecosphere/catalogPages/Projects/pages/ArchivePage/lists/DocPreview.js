@@ -4,6 +4,7 @@ import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import EcoMore from '../../../../../assets/icons/EcoMore.svg';
 import { useGlobalState } from "../../../../../Context";
 import ImageLoader from "../../../../../../universalComponents/ImageLoader";
+import SvgButton from "../../../../../../ecoUI/SvgButton";
 
 const DocPreview = ({useArchiveHelpers}) => {
   const {
@@ -70,14 +71,14 @@ const DocPreview = ({useArchiveHelpers}) => {
           flexDirection: "row",
           alignItems: "center",
         }}>
-          <TouchableOpacity
+          <SvgButton
             style={{
               marginRight: getResponsiveWidth(20),
             }}
             onPress={() => {setShowDocPreview(false)}}
           >
             <EcoBack height={getResponsiveHeight(18)} width={getResponsiveWidth(11)}/>
-          </TouchableOpacity>
+          </SvgButton>
           <Text
             style={{
               fontSize: getResponsiveHeight(18),
@@ -89,7 +90,7 @@ const DocPreview = ({useArchiveHelpers}) => {
           </Text>
         </View>
 
-        <TouchableOpacity
+        <SvgButton
           style={{
             width: getResponsiveWidth(40),
             height: getResponsiveHeight(40),
@@ -103,8 +104,8 @@ const DocPreview = ({useArchiveHelpers}) => {
             setShowDocOptions(true);
           }}
         >
-        <EcoMore />
-      </TouchableOpacity>
+          <EcoMore />
+        </SvgButton>
       </View>
       <Text
         style={{

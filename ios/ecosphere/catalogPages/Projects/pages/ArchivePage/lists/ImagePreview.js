@@ -4,6 +4,7 @@ import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import EcoMore from '../../../../../assets/icons/EcoMore.svg';
 import { useGlobalState } from "../../../../../Context";
 import ImageLoader from "../../../../../../universalComponents/ImageLoader";
+import SvgButton from "../../../../../../ecoUI/SvgButton";
 
 const ImagePreview = ({useArchiveHelpers}) => {
   const {
@@ -56,14 +57,13 @@ const ImagePreview = ({useArchiveHelpers}) => {
         zIndex: 10,
       }}
     >
-      <TouchableOpacity
+      <SvgButton
         style={{
           justifyContent: "center",
           alignItems: "center",
-          width: getResponsiveWidth(32),
+          right: getResponsiveWidth(16),
           height: getResponsiveHeight(17),
           position: "absolute",
-          right: getResponsiveWidth(2),
           top: getResponsiveHeight(89),
         }}
         onPress={() => {
@@ -71,7 +71,7 @@ const ImagePreview = ({useArchiveHelpers}) => {
         }}
       >
         <EcoMore />
-      </TouchableOpacity>
+      </SvgButton>
       <View
         style={{
           flexDirection: "row",
@@ -80,14 +80,14 @@ const ImagePreview = ({useArchiveHelpers}) => {
           marginTop: getResponsiveHeight(84),
         }}
       >
-        <TouchableOpacity
+        <SvgButton
           style={{
             marginRight: getResponsiveWidth(20),
           }}
           onPress={() => {setShowImagePreview(false)}}
         >
           <EcoBack height={getResponsiveHeight(18)} width={getResponsiveWidth(11)}/>
-        </TouchableOpacity>
+        </SvgButton>
         <Text
           style={{
             fontSize: getResponsiveHeight(21),

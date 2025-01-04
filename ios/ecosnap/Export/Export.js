@@ -18,6 +18,7 @@ import ImageLoader from '../../universalComponents/ImageLoader';
 import useExportHelpers from './useExportHelper';
 import ExportList from './popups/ExportList';
 import Filter from './popups/Filter';
+import SvgButton from '../../ecoUI/SvgButton';
 
 const Export = () => {
   const { setShowMainNav, setLeaving } = useGlobalState();
@@ -86,21 +87,23 @@ const Export = () => {
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: getResponsiveWidth(39) }}>
+                  <SvgButton onPress={() => setLeaving(true)} style={{ marginRight: getResponsiveWidth(18) }}>
                     <EcoLeave />
-                  </TouchableOpacity>
+                  </SvgButton>
                   <Text style={{ ...styles.headerText }}>Export</Text>
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <TouchableOpacity
+                  <SvgButton
+                    hitSlop={getResponsiveHeight(8)}
                     onPress={() => {
                       print(true);
                     }}
                     style={{ marginRight: getResponsiveWidth(20) }}
                   >
                     <EcoPreview />
-                  </TouchableOpacity>
-                  <TouchableOpacity
+                  </SvgButton>
+                  <SvgButton
+                    hitSlop={getResponsiveHeight(8)}
                     onPress={() => {
                       setShowExportPopup(true);
                       setShowMainNav(false);
@@ -108,7 +111,7 @@ const Export = () => {
                     }}
                   >
                     <EcoDownload />
-                  </TouchableOpacity>
+                  </SvgButton>
                 </View>
               </View>
 
@@ -125,12 +128,13 @@ const Export = () => {
               <View
                 style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: getResponsiveHeight(4) }}
               >
-                <TouchableOpacity onPress={() => handleCheckAll()}>
+                <TouchableOpacity hitSlop={getResponsiveHeight(10)} onPress={() => handleCheckAll()}>
                   <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
                     Select All {exports.length > 1 ? `(${exports.length})` : null}
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
+                  hitSlop={getResponsiveHeight(10)}
                   style={{ flexDirection: 'row', alignItems: 'center' }}
                   onPress={() => {
                     setShowFilter(true);
@@ -305,23 +309,23 @@ const Export = () => {
                   }}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <TouchableOpacity
+                    <SvgButton
                       onPress={() => {
                         setPdfUri('');
                         setShowMainNav(true);
                       }}
-                      style={{ width: getResponsiveWidth(32) }}
+                      style={{ marginRight: getResponsiveWidth(16) }}
                     >
                       <EcoBackArrow />
-                    </TouchableOpacity>
+                    </SvgButton>
                     <Text style={{ ...styles.headerText }}>Preview</Text>
                   </View>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <TouchableOpacity
+                    <SvgButton
                       onPress={async () => await shareAsync(pdfUri, { UTI: '.pdf', mimeType: 'application/pdf' })}
                     >
                       <EcoDownload />
-                    </TouchableOpacity>
+                    </SvgButton>
                   </View>
                 </View>
               </View>

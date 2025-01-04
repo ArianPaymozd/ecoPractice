@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from "react-native";
 import EcoMore from '../../../../../assets/icons/EcoMore.svg';
 import { useUniversalState } from "../../../../../../Context";
+import SvgButton from "../../../../../../ecoUI/SvgButton";
 
 const ProjectList = ({useArchiveHelpers}) => {
   const {
@@ -42,14 +43,13 @@ const ProjectList = ({useArchiveHelpers}) => {
                 borderColor: "rgba(204, 204, 204, 0.24)"
               }}
             >
-              <TouchableOpacity
+              <SvgButton
                 style={{
                   justifyContent: "center",
                   alignItems: "center",
-                  width: getResponsiveWidth(32),
+                  right: getResponsiveWidth(16),
                   height: getResponsiveHeight(17),
                   position: "absolute",
-                  right: 0,
                   top: getResponsiveHeight(20),
                 }}
                 onPress={() => {
@@ -58,7 +58,7 @@ const ProjectList = ({useArchiveHelpers}) => {
                 }}
               >
                 <EcoMore />
-              </TouchableOpacity>
+              </SvgButton>
               <Text
                 style={{
                   fontSize: getResponsiveHeight(15),

@@ -104,6 +104,7 @@ const MemberControlOptions = ({ useOrgModalHelpers }) => {
   return (
     <>
       <Pressable
+        hitSlop={{ top: getResponsiveHeight(15), bottom: getResponsiveHeight(15) }}
         style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
         onPress={() => setShowRoleControl(true)}
       >
@@ -117,6 +118,7 @@ const MemberControlOptions = ({ useOrgModalHelpers }) => {
         </Text>
       </Pressable>
       <Pressable
+        hitSlop={{ top: getResponsiveHeight(15), bottom: getResponsiveHeight(15) }}
         style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
         onPress={() => {
           setKicking(true);

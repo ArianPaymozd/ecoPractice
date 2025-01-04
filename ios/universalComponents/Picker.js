@@ -30,7 +30,7 @@ const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
             marginTop: getResponsiveHeight(28),
             paddingHorizontal: getResponsiveWidth(16),
           }}>
-          <SvgButton onPress={() => toggler(false)} style={{ width: getResponsiveHeight(27), justifyContent: 'center' }}>
+          <SvgButton onPress={() => toggler(false)} style={{ marginRight: getResponsiveHeight(14), justifyContent: 'center' }}>
             <EcoBackArrow />
           </SvgButton>
           <Text style={{ fontSize: getResponsiveHeight(16), fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>{name}</Text>

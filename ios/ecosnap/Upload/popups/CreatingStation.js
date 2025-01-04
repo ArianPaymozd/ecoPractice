@@ -14,6 +14,7 @@ import { gridArea } from '../../../layoutHelpers';
 
 import EcoBackArrow from '../../assets/icons/EcoBackArrow.svg';
 import SlideUp from '../../../universalComponents/SlideUp';
+import SvgButton from '../../../ecoUI/SvgButton';
   
 
 const CreatingStation = ({useUploadHelpers}) => {
@@ -45,9 +46,9 @@ const CreatingStation = ({useUploadHelpers}) => {
             <Pressable onPress={() => {Keyboard.isVisible() && Keyboard.dismiss()}}>
                 <SlideUp toggler={setCreatingStation} padding={true}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-                    <TouchableOpacity onPress={() => {setShowUploadOptions(true); setCreatingStation(false)}}>
+                    <SvgButton onPress={() => {setShowUploadOptions(true); setCreatingStation(false)}}>
                     <EcoBackArrow />
-                    </TouchableOpacity>
+                    </SvgButton>
                     <View style={{ marginLeft: getResponsiveWidth(20) }}>
                     <Text style={{ ...styles.header }}>New Photo Station</Text>
                     </View>

@@ -8,6 +8,7 @@ import EcoBackArrow from '../../assets/icons/EcoBackArrow.svg';
 import EcoDownArrow from '../../assets/icons/EcoDownArrow.svg';
 
 import SlideUp from '../../../universalComponents/SlideUp';
+import SvgButton from '../../../ecoUI/SvgButton';
 
 const Filter = ({useExportHelpers}) => {
   const { setShowMainNav, dirInfo, } = useGlobalState();
@@ -65,16 +66,16 @@ const Filter = ({useExportHelpers}) => {
           paddingHorizontal: getResponsiveWidth(16),
         }}
       >
-        <TouchableOpacity
+        <SvgButton
           onPress={() => {
             restoreFilters();
             setShowFilter(false);
             setShowMainNav(true);
           }}
-          style={{ width: getResponsiveWidth(24) }}
+          style={{ marginRight: getResponsiveWidth(14) }}
         >
           <EcoBackArrow />
-        </TouchableOpacity>
+        </SvgButton>
         <Text style={{ fontSize: getResponsiveHeight(18), fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Filter</Text>
       </View>
       <View style={{ ...styles.line, paddingBottom: getResponsiveHeight(20) }}></View>

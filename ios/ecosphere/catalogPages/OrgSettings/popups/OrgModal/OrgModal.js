@@ -185,6 +185,7 @@ const OrgModal = ({ toggler }) => {
                 </View>
                 {userRole.role < 2 && (
                   <Pressable
+                    hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10) }}
                     style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                     onPress={() => setInviting(true)}
                   >
@@ -198,6 +199,7 @@ const OrgModal = ({ toggler }) => {
                 )}
                 {userRole.role === 0 && 
                   <Pressable
+                    hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10) }}
                     style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}
                     onPress={() => {
                       setRenaming(true);
@@ -212,6 +214,7 @@ const OrgModal = ({ toggler }) => {
                   </Pressable>
                 }
                 <Pressable
+                  hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10) }}
                   style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                   onPress={() => setShowMembers(true)}
                 >
@@ -224,6 +227,7 @@ const OrgModal = ({ toggler }) => {
                 </Pressable>
                 {userRole.role < 2 &&
                   <Pressable
+                    hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10) }}
                     style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
                     onPress={() => {userRole.role === 0 ? setTransfering(true) : setRequesting(true)}}
                   >
@@ -247,6 +251,7 @@ const OrgModal = ({ toggler }) => {
                   }}
                 />
                 <Pressable
+                  hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10) }}
                   style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}
                   onPress={() => {
                     setLeaving(true);
@@ -261,6 +266,7 @@ const OrgModal = ({ toggler }) => {
                 </Pressable>
                 {userRole.role === 0 && 
                   <Pressable
+                    hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10) }}
                     style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}
                     onPress={() => {
                       setDeleting(true);

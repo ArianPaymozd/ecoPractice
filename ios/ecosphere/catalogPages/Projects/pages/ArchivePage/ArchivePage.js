@@ -24,6 +24,7 @@ import { useGlobalState } from "../../../../Context";
 import ImagePreview from "./lists/ImagePreview";
 import { useDispatch } from "react-redux";
 import { closeArchive } from "../../../../slices/projectRenderSlice";
+import SvgButton from "../../../../../ecoUI/SvgButton";
 
 const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
   const {
@@ -86,14 +87,14 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
           marginTop: getResponsiveHeight(82),
         }}
       >
-        <TouchableOpacity
+        <SvgButton
           style={{
             marginRight: getResponsiveWidth(20),
           }}
           onPress={() => {dispatch(closeArchive()); setShowMainNav(true)}}
         >
           <EcoBack height={getResponsiveHeight(18)} width={getResponsiveWidth(11)}/>
-        </TouchableOpacity>
+        </SvgButton>
         <Text
           style={{
             fontSize: getResponsiveHeight(21),
@@ -108,10 +109,12 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
         style={{
           flexDirection: "row",
           alignItems: "center",
+          alignSelf: "flex-start",
           marginLeft: getResponsiveWidth(46),
           marginTop: getResponsiveHeight(9),
         }}
         onPress={() => setShowDropdown(true)}
+        hitSlop={{top: getResponsiveHeight(10), bottom: getResponsiveHeight(10), right: getResponsiveHeight(10)}}
       >
         <Text
           style={{

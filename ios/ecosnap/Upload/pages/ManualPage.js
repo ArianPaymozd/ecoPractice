@@ -68,6 +68,7 @@ const ManualPage = ({useUploadHelpers}) => {
             }}
             >
             <TouchableOpacity
+                hitSlop={{ top: 10, bottom: 10, right: 10 }}
                 style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(20), alignSelf: 'flex-start' }}
                 onPress={() => setShowDatePicker(true)}
             >

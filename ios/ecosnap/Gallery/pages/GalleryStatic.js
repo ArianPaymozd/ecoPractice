@@ -19,6 +19,7 @@ import EcoSnapDropDownArrow from '../../assets/icons/EcoSnapDropDownArrow.svg';
 import ImageLoader from '../../../universalComponents/ImageLoader';
 
 import Lightbox from '../popups/Lightbox';
+import SvgButton from '../../../ecoUI/SvgButton';
 
 
 const GalleryStatic = ({useGalleryHelpers}) => {
@@ -79,9 +80,9 @@ const GalleryStatic = ({useGalleryHelpers}) => {
         <View style={{ marginTop: getResponsiveHeight(68), paddingHorizontal: getResponsiveWidth(16), height: getResponsiveHeight(42) }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <>
-              <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: getResponsiveWidth(39) }}>
+              <SvgButton onPress={() => setLeaving(true)} style={{ marginRight: getResponsiveWidth(19) }}>
                 <EcoLeave />
-              </TouchableOpacity>
+              </SvgButton>
               <Text style={styles.headerText}>Gallery</Text>
             </>
           </View>
@@ -106,6 +107,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
             }}
           >
             <TouchableOpacity
+              hitSlop={{ top: 10, bottom: 10 }}
               style={{ flexDirection: 'row', alignItems: 'center' }}
               onPress={() => setPhotoStationDropdown(true)}
             >
@@ -122,7 +124,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
             {(
               permissions[`${projectID}_edit`]
             ) &&
-              <TouchableOpacity onPress={() => startEditing()}>
+              <TouchableOpacity hitSlop={getResponsiveHeight(10)} onPress={() => startEditing()}>
                 <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93DDFF', fontSize: getResponsiveHeight(16) }}>Edit</Text>
               </TouchableOpacity>
             }
@@ -135,7 +137,8 @@ const GalleryStatic = ({useGalleryHelpers}) => {
           }
         >
           <TouchableOpacity
-            style={{ flexDirection: 'row', alignItems: 'center', }}
+            hitSlop={{ top: 10, bottom: 10 }}
+            style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', }}
             onPress={() => curStation.numDirections !== 1 && setDirectionDropdown(true)}
           >
             <Text 
@@ -163,6 +166,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
           <ScrollView>
             <Pressable>
               <TouchableOpacity
+                hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10) }}
                 style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginBottom: getResponsiveHeight(12) }}
                 onPress={() => setDropdown1(true)}
               >
@@ -236,7 +240,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                     >
                       Latitude: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{returnCoords(img1).lat}</Text>
                     </Text>
-                    <TouchableOpacity onPress={() => {setShowMore(0)}}><Text style={{color: "#A9A9A9", fontFamily: "Poppins-Medium", fontSize: getResponsiveHeight(12)}}>...less</Text></TouchableOpacity>
+                    <TouchableOpacity hitSlop={{top: getResponsiveHeight(10), bottom: getResponsiveHeight(10)}} onPress={() => {setShowMore(0)}}><Text style={{color: "#A9A9A9", fontFamily: "Poppins-Medium", fontSize: getResponsiveHeight(12), alignSelf: 'flex-start',}}>...less</Text></TouchableOpacity>
                   </View>
                   }
                 </View>
@@ -255,6 +259,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
               <View style={{ ...styles.line, marginVertical: getResponsiveHeight(24) }}></View>
               <View style={{ marginBottom: getResponsiveHeight(12) }}>
                 <TouchableOpacity
+                  hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10) }}
                   style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start' }}
                   onPress={() => setDropdown2(true)}
                 >

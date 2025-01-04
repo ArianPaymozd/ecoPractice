@@ -59,6 +59,7 @@ const RequestPage = ({useAlertHelpers}) => {
             </Text>
 
             <TouchableOpacity
+              hitSlop={getResponsiveHeight(10)}
               onPress={() => {
                 setClearing(true);
                 setShowMainNav(false);
@@ -79,6 +80,7 @@ const RequestPage = ({useAlertHelpers}) => {
             }}
           >
             <TouchableOpacity
+              hitSlop={getResponsiveHeight(10)}
               style={{
                 borderBottomWidth: requestState === 'pending' ? 2 : 0,
                 borderColor: '#EDEDED',
@@ -98,6 +100,7 @@ const RequestPage = ({useAlertHelpers}) => {
             </TouchableOpacity>
 
             <TouchableOpacity
+              hitSlop={getResponsiveHeight(10)}
               style={{
                 borderBottomWidth: requestState === 'incoming' ? 2 : 0,
                 borderColor: '#EDEDED',

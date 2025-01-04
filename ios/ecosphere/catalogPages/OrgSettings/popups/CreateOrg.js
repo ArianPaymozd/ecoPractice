@@ -11,6 +11,7 @@ import { useUniversalState } from '../../../../Context';
 import EcoBack from '../../../assets/icons/EcoBack.svg';
 import SlideUp from '../../../../universalComponents/SlideUp';
 import { useGlobalState } from '../../../Context';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const CreateOrg = ({useOrgSettingshelpers}) => {
   const {
@@ -96,7 +97,7 @@ const CreateOrg = ({useOrgSettingshelpers}) => {
       zIndex={10}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-        <TouchableOpacity
+        <SvgButton
           onPress={() => {
             setShowNewOrg(false);
             setShowMainNav(true);
@@ -104,7 +105,7 @@ const CreateOrg = ({useOrgSettingshelpers}) => {
           }}
         >
           <EcoBack />
-        </TouchableOpacity>
+        </SvgButton>
         <View style={{ marginLeft: getResponsiveWidth(20) }}>
           <Text style={{ ...styles.inviteHeader }}>New Organization</Text>
         </View>

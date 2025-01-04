@@ -14,6 +14,7 @@ import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import EcoBlueCheck from '../../../../../../assets/EcoBlueCheck.svg';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import { ScrollView } from 'react-native-gesture-handler';
+import SvgButton from '../../../../../../ecoUI/SvgButton';
 
 const TransferList = ({ useOrgModalHelpers }) => {
   const { 
@@ -113,7 +114,7 @@ const TransferList = ({ useOrgModalHelpers }) => {
           marginTop: getResponsiveHeight(28),
         }}
       >
-        <TouchableOpacity
+        <SvgButton
           style={{
             marginRight: getResponsiveWidth(20)
           }}
@@ -123,7 +124,7 @@ const TransferList = ({ useOrgModalHelpers }) => {
           }}  
         >
           <EcoBack />
-        </TouchableOpacity>
+        </SvgButton>
         <Text
           style={{
             fontFamily: 'Poppins-SemiBold',

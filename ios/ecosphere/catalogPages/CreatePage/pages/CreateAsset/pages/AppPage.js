@@ -11,6 +11,7 @@ import { useUniversalState } from '../../../../../../Context';
 
 import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import AppPageItem from '../../../../../components/AppPageItem';
+import SvgButton from '../../../../../../ecoUI/SvgButton';
 
 const AppPage = ({useCreatePageHelpers}) => {
   const {
@@ -57,14 +58,14 @@ const AppPage = ({useCreatePageHelpers}) => {
         }}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <TouchableOpacity
+          <SvgButton
             onPress={() => {
               setSelectedProjectID('');
               setShowAppPage(false);
             }}
           >
             <EcoBack />
-          </TouchableOpacity>
+          </SvgButton>
           <Text style={{ ...styles.header, marginLeft: getResponsiveWidth(20) }}>Select an app</Text>
         </View>
       </View>
@@ -103,10 +104,11 @@ const AppPage = ({useCreatePageHelpers}) => {
       <TouchableOpacity
         disabled={userRole[`assignedUser_ecoDocs`] !== true}
         style={{
-          ...gridArea(844, 9, [250, 1, 473, 8]),
+          ...gridArea(844, 9, [250, 1, 380, 4]),
           flexDirection: 'row',
           justifyContent: 'space-between',
           marginTop: getResponsiveHeight(24),
+          alignSelf: 'flex-start',
         }}
         onPress={() => {
           setDocID('');

@@ -16,6 +16,7 @@ import EcoCloseX from '../../../assets/icons/EcoCloseX.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
 import EcoDropDownArrow from '../../../assets/icons/EcoDropDownArrow.svg';
 import SlideUp from '../../../../universalComponents/SlideUp';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const CreateProject = ({useCreatePageHelpers}) => {
   const {
@@ -67,13 +68,13 @@ const CreateProject = ({useCreatePageHelpers}) => {
     <>
       <SlideUp padding={true} toggler={() => setShowCreateProject(false)} offset={avoidanceOffset} zIndex={20}>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-          <TouchableOpacity
+          <SvgButton
             onPress={() => {
               closePage();
             }}
           >
             <EcoCloseX />
-          </TouchableOpacity>
+          </SvgButton>
           <View style={{ marginLeft: getResponsiveWidth(20) }}>
             <Text style={{ ...styles.header }}>New Project</Text>
           </View>

@@ -3,6 +3,7 @@ import { useUniversalState } from '../../../../Context';
 import EcoTrashRed from '../../../assets/icons/EcoTrashRed.svg';
 import { useGlobalState } from '../../../Context';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const PendingRequests = ({useAlertHelpers}) => {
   const { 
@@ -101,7 +102,7 @@ const PendingRequests = ({useAlertHelpers}) => {
                 alignItems: 'center',
               }}
             >
-              <TouchableOpacity
+              <SvgButton
                 onPress={() => {
                   setSelectedRequest(request);
                   setShowMainNav(false);
@@ -109,7 +110,7 @@ const PendingRequests = ({useAlertHelpers}) => {
                 }}
               >
                 <EcoTrashRed width={getResponsiveWidth(19)} height={getResponsiveHeight(25)} />
-              </TouchableOpacity>
+              </SvgButton>
             </View>
           </View>
         );

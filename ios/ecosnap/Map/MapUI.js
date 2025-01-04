@@ -19,6 +19,7 @@ import SlideUp from '../../universalComponents/SlideUp';
 import UnplacedList from './popups/UnplacedList';
 import Deselecting from './popups/Deselecting';
 import PinInfo from './popups/PinInfo';
+import SvgButton from '../../ecoUI/SvgButton';
 
 
 const MapUI = ({useMapHelpers}) => {
@@ -225,18 +226,18 @@ const MapUI = ({useMapHelpers}) => {
       <View style={{ ...gridArea(844, 9, [0, 0, 120, 9]), backgroundColor: '#222222' }}>
         {!selectedStation &&
           <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: getResponsiveWidth(16), marginTop: getResponsiveHeight(68) }}>
-            <TouchableOpacity
+            <SvgButton
               onPress={() => {
                 setLeaving(true);
               }}
-              style={{ width: getResponsiveWidth(39) }}
+              style={{ marginRight: getResponsiveWidth(18) }}
             >
               <EcoLeave />
-            </TouchableOpacity>
+            </SvgButton>
             <Text style={{ ...styles.headerText }}>Map</Text>
           </View>
         }
-        {!selectedStation && <TouchableOpacity
+        {!selectedStation && <SvgButton
           style={{
             position: 'absolute',
             top: getResponsiveHeight(78),
@@ -245,7 +246,7 @@ const MapUI = ({useMapHelpers}) => {
           onPress={() => setShowInfo(true)}
         >
           <EcoInfo width={getResponsiveWidth(22)} height={getResponsiveHeight(22)}/>
-        </TouchableOpacity>}
+        </SvgButton>}
 
         {selectedStation && 
           <View
@@ -258,6 +259,7 @@ const MapUI = ({useMapHelpers}) => {
             }}
           >
             <TouchableOpacity
+              hitSlop={getResponsiveHeight(15)}
               onPress={() => {
                 moved ? setDeselecting(true) : deselectMarker();
                 moved && setMoved(false);
@@ -303,7 +305,7 @@ const MapUI = ({useMapHelpers}) => {
             }
 
             {moved &&
-              <TouchableOpacity onPress={() => relocateStation(selectedStation.stationID)}>
+              <TouchableOpacity hitSlop={getResponsiveHeight(10)} onPress={() => relocateStation(selectedStation.stationID)}>
                 <Text style={{ ...styles.saveText }}>Save</Text>
               </TouchableOpacity>
             }
@@ -316,7 +318,8 @@ const MapUI = ({useMapHelpers}) => {
 
       {selectedStation &&
         <View style={{ ...gridArea(844, 9, [680, 7, 844, 8]), alignItems: 'center' }}>
-          <TouchableOpacity
+          <SvgButton
+            hitSlop={getResponsiveHeight(10)}
             onPress={() => zoomToStations()}
             style={{
               backgroundColor: '#2A2A2A',
@@ -327,13 +330,14 @@ const MapUI = ({useMapHelpers}) => {
             }}
           >
             <EcoCenterMap />
-          </TouchableOpacity>
+          </SvgButton>
         </View>
       }
 
       {moved &&
         <View style={{ ...gridArea(844, 9, [614, 7, 844, 8]), alignItems: 'center' }}>
-          <TouchableOpacity
+          <SvgButton
+            hitSlop={getResponsiveHeight(10)}
             onPress={() => {
               mapRef.current.fitToCoordinates([{ latitude: oldLocation.lat, longitude: oldLocation.lng }], {
                 animated: true,
@@ -358,7 +362,7 @@ const MapUI = ({useMapHelpers}) => {
             style={{ backgroundColor: '#2A2A2A', padding: getResponsiveHeight(14), borderRadius: 9999, alignSelf: 'flex-end' }}
           >
             <EcoUndo />
-          </TouchableOpacity>
+          </SvgButton>
         </View>
       }
 

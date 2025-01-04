@@ -7,6 +7,7 @@ import EcoBack from '../../../assets/icons/EcoBack.svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import PreviewImages from '../lists/PreviewImages';
 import Denying from '../popups/Denying';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const PreviewPage = ({useAlertHelpers}) => {
   const { 
@@ -50,7 +51,7 @@ const PreviewPage = ({useAlertHelpers}) => {
             alignItems: 'center',
           }}
         >
-          <TouchableOpacity
+          <SvgButton
             style={{
               width: getResponsiveWidth(30),
             }}
@@ -60,7 +61,7 @@ const PreviewPage = ({useAlertHelpers}) => {
             }}
           >
             <EcoBack width={getResponsiveWidth(10)} height={getResponsiveHeight(17)} />
-          </TouchableOpacity>
+          </SvgButton>
           <Text
             style={{
               color: '#F1F1F1',

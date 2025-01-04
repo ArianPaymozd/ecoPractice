@@ -10,6 +10,7 @@ import { useUniversalState } from '../../../../Context';
 import EcoCloseX from '../../../assets/icons/EcoCloseX.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
 import SlideUp from '../../../../universalComponents/SlideUp';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const CreateFolder = ({useCreatePageHelpers}) => {
 
@@ -49,13 +50,13 @@ const CreateFolder = ({useCreatePageHelpers}) => {
   return (
     <SlideUp toggler={closePage} padding={true} zIndex={20}>
       <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-        <TouchableOpacity
+        <SvgButton
           onPress={() => {
             closePage();
           }}
         >
           <EcoCloseX />
-        </TouchableOpacity>
+        </SvgButton>
         <View style={{ marginLeft: getResponsiveWidth(20) }}>
           <Text style={{ ...styles.header }}>New Folder</Text>
         </View>

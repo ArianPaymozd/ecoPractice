@@ -8,6 +8,7 @@ import EcoBackArrow from '../../assets/icons/EcoBackArrow.svg';
 import EcoSnapEmptyPic from '../../assets/icons/EcoSnapEmptyPic.svg';
 import EcoWarning from "../../assets/icons/EcoWarning.svg";
 import SlideUp from '../../../universalComponents/SlideUp';
+import SvgButton from '../../../ecoUI/SvgButton';
 
 
 const UnplacedList = ({useMapHelpers}) => {
@@ -47,15 +48,15 @@ const UnplacedList = ({useMapHelpers}) => {
         padding={true}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-          <TouchableOpacity
-            style={{ width: getResponsiveWidth(27) }}
+          <SvgButton
+            style={{ marginRight: getResponsiveWidth(14) }}
             onPress={() => {
               setShowSelectionPopUp(false);
               setShowMainNav(true);
             }}
           >
             <EcoBackArrow />
-          </TouchableOpacity>
+          </SvgButton>
           <Text style={{ ...styles.headerText, fontSize: getResponsiveHeight(16.5), marginRight: getResponsiveWidth(10) }}>Location Needed ({unplaced.length})</Text>
           <EcoWarning width={getResponsiveWidth(19)} height={getResponsiveHeight(19)} />
         </View>

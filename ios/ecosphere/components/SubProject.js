@@ -88,7 +88,8 @@ const SubProject = (props) => {
                 permissions[`${projectID}_edit`] && (
                   <SvgButton
                     onPress={handleButtonClick}
-                    style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
+                    hitSlop={{ top: 10, bottom: 10 }}
+                    style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center', alignItems: 'center'}}
                   >
                     <EcoMore />
                   </SvgButton>

@@ -20,6 +20,7 @@ import EcoSearch from '../../../../../assets/icons/EcoSearch.svg';
 import EcoRow from '../../../../../assets/icons/EcoRow.svg';
 import EcoSearchBackArrow from '../../../../../assets/icons/EcoSearchBackArrow.svg';
 import EcoClearAll from '../../../../../../assets/EcoClearAll.svg';
+import SvgButton from '../../../../../../ecoUI/SvgButton';
 
 const ProjectPage = ({useCreatePageHelpers}) => {
   const {
@@ -78,25 +79,26 @@ const ProjectPage = ({useCreatePageHelpers}) => {
               style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(32) }}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <TouchableOpacity
+                <SvgButton
                   onPress={() => {
                     setSelectingAsset(false);
                     setShowCreateAsset(false);
                   }}
                 >
                   <EcoBack />
-                </TouchableOpacity>
+                </SvgButton>
 
                 <Text style={{ ...styles.header, marginLeft: getResponsiveWidth(20) }}>New Asset</Text>
               </View>
 
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
+                <SvgButton hitSlop={getResponsiveHeight(10)} onPress={() => setListView((prev) => !prev)}>
                   {!listView && <EcoRow />}
                   {listView && <EcoGrid />}
-                </TouchableOpacity>
+                </SvgButton>
 
-                <TouchableOpacity
+                <SvgButton
+                  hitSlop={getResponsiveHeight(10)}
                   style={{ marginLeft: getResponsiveWidth(20) }}
                   onPress={() => {
                     setFiltered([]);
@@ -105,7 +107,7 @@ const ProjectPage = ({useCreatePageHelpers}) => {
                   }}
                 >
                   <EcoSearch />
-                </TouchableOpacity>
+                </SvgButton>
               </View>
             </View>
 

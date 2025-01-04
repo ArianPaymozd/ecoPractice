@@ -20,6 +20,7 @@ import EcoSearch from '../../../assets/icons/EcoSearch.svg';
 import EcoBack from '../../../assets/icons/EcoBack.svg';
 import EcoBlueCheck from '../../../../assets/EcoBlueCheck.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const CancelingSub = ({useOrgSettingshelpers}) => {
   const {
@@ -151,29 +152,32 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
               flexDirection: 'row',
             }}
           >
-            <TouchableOpacity
+            <SvgButton
+              hitSlop={{ top: getResponsiveHeight(5), bottom: getResponsiveHeight(5), left: getResponsiveHeight(10), right: getResponsiveHeight(10) }}
               onPress={() => {
                 if (quantity > 0) setQuantity((prev) => prev - 1);
               }}
-              style={{ height: getResponsiveHeight(24), width: getResponsiveWidth(24), justifyContent: 'center' }}
+              style={{ height: getResponsiveHeight(24), justifyContent: 'center' }}
             >
               <EcoSubLicense />
-            </TouchableOpacity>
+            </SvgButton>
             <Text style={{ color: '#1e1e1e', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}>{quantity}</Text>
-            <TouchableOpacity
+            <SvgButton
+              hitSlop={{ top: getResponsiveHeight(5), bottom: getResponsiveHeight(5), left: getResponsiveHeight(10), right: getResponsiveHeight(10) }}
               onPress={() => {
                 if (quantity < org[`licenses_available_${selectedApp}`])
                   setQuantity((prev) => prev + 1);
               }}
-              style={{ height: getResponsiveHeight(24), width: getResponsiveWidth(24), justifyContent: 'center', alignItems: 'flex-end' }}
+              style={{ height: getResponsiveHeight(24), justifyContent: 'center', alignItems: 'flex-end' }}
             >
               <EcoAddLicense />
-            </TouchableOpacity>
+            </SvgButton>
           </View>
         </View>
 
         <View style={{alignItems: 'center'}}>
           <TouchableOpacity
+            hitSlop={getResponsiveHeight(10)}
             onPress={() =>
               setQuantity(org[`licenses_available_${selectedApp}`])
             }

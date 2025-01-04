@@ -127,19 +127,20 @@ const GalleryEdit = ({useGalleryHelpers}) => {
           }
         >
           <TouchableOpacity
-            style={{ flexDirection: 'row', alignItems: 'center' }}
+            hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10), right: getResponsiveHeight(10) }}
+            style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start' }}
             onPress={() => setDirectionDropdown(true)}
           >
-          <Text 
-            style={{ 
-              fontFamily: 'Poppins-SemiBold',
-              fontSize: getResponsiveHeight(19),
-              color: '#f1f1f1',
-              height: getResponsiveHeight(25),
-            }}
-          >
-            {dirMap.filter((i) => i.value === dir)[0].label}
-          </Text>
+            <Text 
+              style={{ 
+                fontFamily: 'Poppins-SemiBold',
+                fontSize: getResponsiveHeight(19),
+                color: '#f1f1f1',
+                height: getResponsiveHeight(25),
+              }}
+            >
+              {dirMap.filter((i) => i.value === dir)[0].label}
+            </Text>
             <View style={{ marginLeft: getResponsiveWidth(10) }}>
               <EcoSnapDropDownArrow />
             </View>
@@ -153,6 +154,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
           <ScrollView style={{height: getResponsiveHeight(Keyboard.isVisible() ? 350 : 700)}}>
             <Pressable>
               <TouchableOpacity
+                hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10), right: getResponsiveHeight(10) }}
                 style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(12), alignSelf: 'flex-start' }}
                 onPress={() => setDropdown1(true)}
               >
@@ -187,7 +189,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 }
               </TouchableOpacity>
               {newImage1 && newImage1 !== undefined &&
-                <TouchableOpacity style={{ alignSelf: 'flex-start' }} onPress={() => handleImageSelect(1)}>
+                <TouchableOpacity hitSlop={{bottom: getResponsiveHeight(10), right: getResponsiveHeight(10)}} style={{ alignSelf: 'flex-start' }} onPress={() => handleImageSelect(1)}>
                   <Text style={{ justifyContent: 'flex-end', ...styles.replaceText, marginTop: getResponsiveHeight(12) }}>Replace</Text>
                 </TouchableOpacity>
               }
@@ -208,6 +210,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 <View style={{ ...styles.line }}></View>
               </View>
               <TouchableOpacity
+                hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10), right: getResponsiveHeight(10) }}
                 style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(12), alignSelf: 'flex-start' }}
                 onPress={() => setDropdown2(true)}
               >
@@ -246,7 +249,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 }
               </TouchableOpacity>
               {date2 && date2.length > 0 && newImage2 && newImage2 !== undefined &&
-                <TouchableOpacity onPress={() => handleImageSelect(2)}>
+                <TouchableOpacity hitSlop={{ bottom: getResponsiveHeight(10), right: getResponsiveHeight(10) }} onPress={() => handleImageSelect(2)} style={{alignSelf: 'flex-start'}}>
                   <Text style={{ justifyContent: 'flex-end', ...styles.replaceText, marginTop: getResponsiveHeight(12) }}>Replace</Text>
                 </TouchableOpacity>
               }

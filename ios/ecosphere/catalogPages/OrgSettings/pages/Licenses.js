@@ -23,6 +23,7 @@ import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import CancelingSub from '../popups/CancelingSub';
 import CanceledSub from '../popups/CanceledSub';
 import { LinearGradient } from 'expo-linear-gradient';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const Licenses = ({ useOrgSettingshelpers }) => {
   const {
@@ -118,16 +119,16 @@ const Licenses = ({ useOrgSettingshelpers }) => {
             alignItems: 'center',
           }}
         >
-          <TouchableOpacity
+          <SvgButton
             onPress={() => {
               setShowLicensePage(false);
               setSearchFocusState(false);
               setShowMainNav(true);
             }}
-            style={{ width: getResponsiveWidth(37) }}
+            style={{ marginRight: getResponsiveWidth(14) }}
           >
             <EcoBack />
-          </TouchableOpacity>
+          </SvgButton>
           <Text style={{
             ...styles.header,
             fontSize: getResponsiveHeight(18),
@@ -136,6 +137,7 @@ const Licenses = ({ useOrgSettingshelpers }) => {
           </Text>
         </View>
         <TouchableOpacity
+          hitSlop={getResponsiveHeight(10)}
           onPress={() => {
             setCancelingSub(true);
             setShowMainNav(false);
@@ -241,6 +243,7 @@ const Licenses = ({ useOrgSettingshelpers }) => {
         </View>
         {!assignedAll ?
           <TouchableOpacity
+            hitSlop={{ top: getResponsiveHeight(10), left: getResponsiveHeight(10), right: getResponsiveHeight(10) }}
             onPress={() => { handleAssignAllLicenses(); setAssignedAll(true) }}
             style={{
               alignItems: 'center',
@@ -255,6 +258,7 @@ const Licenses = ({ useOrgSettingshelpers }) => {
             </Text>
           </TouchableOpacity> :
           <TouchableOpacity
+            hitSlop={{ top: getResponsiveHeight(10), left: getResponsiveHeight(10), right: getResponsiveHeight(10) }}
             onPress={() => { handleUnassignAllLicenses(); setAssignedAll(false) }}
             style={{
               alignItems: 'center',

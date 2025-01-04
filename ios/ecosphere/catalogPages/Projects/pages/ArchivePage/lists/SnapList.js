@@ -46,14 +46,13 @@ const SnapList = ({useArchiveHelpers}) => {
                 borderColor: "rgba(204, 204, 204, 0.24)"
               }}
             >
-              <TouchableOpacity
+              <SvgButton
                 style={{
                   justifyContent: "center",
                   alignItems: "center",
-                  width: getResponsiveWidth(32),
+                  right: getResponsiveWidth(16),
                   height: getResponsiveHeight(17),
                   position: "absolute",
-                  right: 0,
                   top: getResponsiveHeight(20),
                 }}
                 onPress={() => {
@@ -62,7 +61,7 @@ const SnapList = ({useArchiveHelpers}) => {
                 }}
               >
                 <EcoMore />
-              </TouchableOpacity>
+              </SvgButton>
               <Text
                 style={{
                   fontSize: getResponsiveHeight(15),

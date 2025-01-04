@@ -183,7 +183,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
         <View style={{paddingBottom: getResponsiveHeight(20)}}/>
         <Pressable>
           {
-            surveyElements.sort((a, b) => a.index - b.index).map((element, index) => {
+            [...surveyElements].sort((a, b) => a.index - b.index).map((element) => {
               const elementInfo = elements.find(e => e.elementID === element.elementID)
               return (
                 <View style={{

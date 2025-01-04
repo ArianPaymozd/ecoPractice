@@ -13,6 +13,7 @@ import EcoForwardArrow from '../../assets/icons/EcoForwardArrow.svg';
 import EcoLeave from '../../assets/icons/EcoLeave.svg';
 import EcoBackArrow from '../../assets/icons/EcoBackArrow.svg';
 import { ScrollView } from 'react-native-gesture-handler';
+import SvgButton from '../../../ecoUI/SvgButton';
 
 
 const UploadOptions = ({useUploadHelpers}) => {
@@ -61,18 +62,19 @@ const UploadOptions = ({useUploadHelpers}) => {
         paddingHorizontal: getResponsiveWidth(16),
       }}
     >
-      <TouchableOpacity
+      <SvgButton
         onPress={() => {
           setUploadProjectID("")
           setShowUploadOptions(false); 
           setShowMainNav(true)
         }}
         style={{ 
+          alignSelf: "flex-start",
           marginTop: getResponsiveHeight(75),
         }}
       >
         <EcoBackArrow />
-      </TouchableOpacity>
+      </SvgButton>
       <Text
         style={{
           fontSize: getResponsiveHeight(24),

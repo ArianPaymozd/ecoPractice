@@ -431,7 +431,7 @@ const useDrawHelpers = (useConsumeHelpers) => {
   }
 
   const handleEditText = (text) => {
-    const prevValue = paths.find(p => p.id === id)
+    const prevValue = paths.find(p => p.id === selectedClipArt.id)
     addAction(`typing`, prevValue)
     const newClipArt = {...selectedClipArt, text}
     const clipArtIDX = paths.findIndex(i => i.id === selectedClipArt.id)

@@ -20,6 +20,7 @@ import EcoBluePlus from '../../../assets/icons/EcoBluePlus.svg';
 import EcoTransferAlert from '../../../assets/icons/EcoTransferAlert.svg';
 
 import OrgAppItem from '../components/OrgAppItem/OrgAppItem';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const Dashboard = ({useOrgSettingshelpers}) => {
   const {
@@ -104,41 +105,45 @@ const Dashboard = ({useOrgSettingshelpers}) => {
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ ...styles.header }}>Organization</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <TouchableOpacity
+              <SvgButton
+                hitSlop={getResponsiveHeight(8)}
                 onPress={() => {
                   setShowNewOrg(true);
                   setShowMainNav(false);
                 }}
               >
                 <EcoBluePlus width={getResponsiveHeight(21)} height={getResponsiveHeight(21)} />
-              </TouchableOpacity>
+              </SvgButton>
               {transferRequests.length > 0 && userRole.role === 0 && (
-                <TouchableOpacity
+                <SvgButton
+                  hitSlop={getResponsiveHeight(8)}
                   style={{ width: getResponsiveWidth(24), justifyContent: 'flex-end', alignItems: 'flex-end', marginLeft: getResponsiveWidth(16) }}
                   onPress={() => {
                     setShowTransferRequests(true);
                   }}
                 >
                   <EcoTransferAlert width={getResponsiveWidth(24)} height={getResponsiveHeight(28)} />
-                </TouchableOpacity>
+                </SvgButton>
               )}
               {orgs[0].orgCode !== orgCode && (
-                <TouchableOpacity
-                  style={{ width: getResponsiveWidth(24), justifyContent: 'flex-end', alignItems: 'flex-end' }}
+                <SvgButton
+                  hitSlop={getResponsiveHeight(8)}
+                  style={{ marginLeft: getResponsiveWidth(12), justifyContent: 'flex-end', alignItems: 'flex-end' }}
                   onPress={() => {
                     setShowModal(true);
                     setShowMainNav(false);
                   }}
                 >
                   <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(21)} />
-                </TouchableOpacity>
+                </SvgButton>
               )}
             </View>
           </View>
           <View style={{ marginTop: getResponsiveHeight(8) }}>
             <TouchableOpacity
+              hitSlop={getResponsiveHeight(10)}
               onPress={() => setOpenDropdown(true)}
-              style={{ flexDirection: 'row', alignItems: 'center' }}
+              style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start' }}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <Text style={{ ...styles.subText, marginRight: getResponsiveWidth(10), maxWidth: getResponsiveWidth(166) }} numberOfLines={1}>

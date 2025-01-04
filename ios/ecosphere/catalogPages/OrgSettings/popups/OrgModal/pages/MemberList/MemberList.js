@@ -31,6 +31,7 @@ import RoleControl from './popups/RoleControl';
 import Kicking from './popups/Kicking';
 import MemberControlOptions from './popups/MemberControlOptions';
 import MemberControl from './popups/MemberControl';
+import SvgButton from '../../../../../../../ecoUI/SvgButton';
 
 const MemberList = ({ useOrgModalHelpers }) => {
   const { 
@@ -109,17 +110,16 @@ const MemberList = ({ useOrgModalHelpers }) => {
   return (
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e', zIndex: 15 }}>
       <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(90) }}>
-        <TouchableOpacity
+        <SvgButton
           onPress={() => setShowMembers(false)}
           style={{
-            width: getResponsiveWidth(39),
-            marginRight: getResponsiveWidth(4),
+            marginHorizontal: getResponsiveWidth(16),
             justifyContent: 'center',
             alignItems: 'center',
           }}
         >
           <EcoBack height={getResponsiveHeight(14)} />
-        </TouchableOpacity>
+        </SvgButton>
         <Text style={{ fontSize: getResponsiveHeight(22), fontFamily: 'Poppins-SemiBold', color: '#F1F1F1' }}>
           Member List
         </Text>
@@ -253,7 +253,7 @@ const MemberList = ({ useOrgModalHelpers }) => {
                         {user.email}
                       </Text>
                       {userRole.role < 1 && (
-                        <TouchableOpacity
+                        <SvgButton
                           onPress={() => {
                             setShowMemberControl(true);
                             setSelectedMember(user);
@@ -262,13 +262,13 @@ const MemberList = ({ useOrgModalHelpers }) => {
                             position: 'absolute',
                             right: 0,
                             top: getResponsiveHeight(27),
-                            width: getResponsiveWidth(32),
+                            marginRight: getResponsiveWidth(16),
                             justifyContent: 'center',
                             alignItems: 'center',
                           }}
                         >
                           <EcoMore height={getResponsiveHeight(18)} width={getResponsiveWidth(5)} />
-                        </TouchableOpacity>
+                        </SvgButton>
                       )}
                     </View>
                   );
@@ -325,7 +325,7 @@ const MemberList = ({ useOrgModalHelpers }) => {
                         {user.email}
                       </Text>
                       {userRole.role < 2 && (
-                        <TouchableOpacity
+                        <SvgButton
                           onPress={() => {
                             setShowMemberControl(true);
                             setSelectedMember(user);
@@ -334,13 +334,13 @@ const MemberList = ({ useOrgModalHelpers }) => {
                             position: 'absolute',
                             right: 0,
                             top: getResponsiveHeight(27),
-                            width: getResponsiveWidth(32),
+                            marginRight: getResponsiveWidth(16),
                             justifyContent: 'center',
                             alignItems: 'center',
                           }}
                         >
                           <EcoMore height={getResponsiveHeight(18)} width={getResponsiveWidth(5)} />
-                        </TouchableOpacity>
+                        </SvgButton>
                       )}
                     </View>
                   );

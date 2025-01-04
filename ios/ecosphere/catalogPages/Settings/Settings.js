@@ -32,6 +32,7 @@ import SnapGuide from './guides/SnapGuide';
 import TOSPage from './pages/TOSPage';
 import PrivacyPage from './pages/PrivacyPage';
 import Logout from './popups/Logout';
+import SvgButton from '../../../ecoUI/SvgButton';
 
 const Settings = () => {
 
@@ -78,12 +79,12 @@ const Settings = () => {
             </View>
             <View style={{ marginTop: getResponsiveHeight(36) }}>
               <User />
-              <TouchableOpacity
+              <SvgButton
                 onPress={() => setSelectedSetting('profile')}
                 style={{ ...styles.blueIcon, position: 'absolute', right: getResponsiveWidth(20), bottom: getResponsiveHeight(20) }}
               >
                 <EcoUserProfileEdit />
-              </TouchableOpacity>
+              </SvgButton>
             </View>
             <View style={{ marginTop: getResponsiveHeight(48) }}>
               <Text style={{ ...styles.sectionHeader }}>ACCOUNT</Text>
@@ -315,7 +316,7 @@ const Settings = () => {
               </TouchableOpacity>
             </View>
             <View style={{ marginTop: getResponsiveHeight(36), flexDirection: 'row', justifyContent: 'center' }}>
-              <TouchableOpacity onPress={() => setSelectedSetting('logout')}>
+              <TouchableOpacity hitSlop={getResponsiveHeight(10)} onPress={() => setSelectedSetting('logout')}>
                 {/* <TouchableOpacity onPress={() => handleLogout()}> */}
                 <Text style={{ ...styles.redText }}>Logout</Text>
               </TouchableOpacity>

@@ -172,7 +172,7 @@ const SingleGalleryEdit = ({useGalleryHelpers}) => {
                 }
               </TouchableOpacity>
               {newImage1 && newImage1 !== undefined &&
-                <TouchableOpacity style={{ alignSelf: 'flex-start' }} onPress={() => handleImageSelect(1)}>
+                <TouchableOpacity hitSlop={{bottom: getResponsiveHeight(10), right: getResponsiveHeight(10)}} style={{ alignSelf: 'flex-start' }} onPress={() => handleImageSelect(1)}>
                   <Text style={{ justifyContent: 'flex-end', ...styles.replaceText, marginTop: getResponsiveHeight(12) }}>Replace</Text>
                 </TouchableOpacity>
               }

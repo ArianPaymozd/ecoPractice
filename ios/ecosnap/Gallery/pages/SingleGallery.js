@@ -19,6 +19,7 @@ import EcoSnapDropDownArrow from '../../assets/icons/EcoSnapDropDownArrow.svg';
 import ImageLoader from '../../../universalComponents/ImageLoader';
 
 import Lightbox from '../popups/Lightbox';
+import SvgButton from '../../../ecoUI/SvgButton';
 
 
 const SingleGallery = ({useGalleryHelpers}) => {
@@ -78,9 +79,9 @@ const SingleGallery = ({useGalleryHelpers}) => {
         <View style={{ marginTop: getResponsiveHeight(68), paddingHorizontal: getResponsiveWidth(16), height: getResponsiveHeight(42) }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <>
-              <TouchableOpacity onPress={() => setLeaving(true)} style={{ width: getResponsiveWidth(39) }}>
+              <SvgButton onPress={() => setLeaving(true)} style={{ marginRight: getResponsiveWidth(18) }}>
                 <EcoLeave />
-              </TouchableOpacity>
+              </SvgButton>
               <Text style={styles.headerText}>Gallery</Text>
             </>
           </View>
@@ -105,6 +106,7 @@ const SingleGallery = ({useGalleryHelpers}) => {
             }}
           >
             <TouchableOpacity
+              hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10), right: getResponsiveHeight(10) }}
               style={{ flexDirection: 'row', alignItems: 'center' }}
               onPress={() => setPhotoStationDropdown(true)}
             >
@@ -121,7 +123,7 @@ const SingleGallery = ({useGalleryHelpers}) => {
             {(
               permissions[`${projectID}_edit`]
             ) &&
-              <TouchableOpacity onPress={() => startEditing()}>
+              <TouchableOpacity hitSlop={getResponsiveHeight(10)} onPress={() => startEditing()}>
                 <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93DDFF', fontSize: getResponsiveHeight(16) }}>Edit</Text>
               </TouchableOpacity>
             }
@@ -137,6 +139,7 @@ const SingleGallery = ({useGalleryHelpers}) => {
         >
           <View>
               <TouchableOpacity
+                hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10), right: getResponsiveHeight(10) }}
                 style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginBottom: getResponsiveHeight(12) }}
                 onPress={() => setDropdown1(true)}
               >

@@ -6,6 +6,7 @@ import { gridArea } from '../../../../../../layoutHelpers';
 
 import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
+import SvgButton from '../../../../../../ecoUI/SvgButton';
 
 const AddProjAssets = ({useCreatePageHelpers}) => {
   const {
@@ -60,16 +61,17 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
             paddingHorizontal: getResponsiveWidth(16),
           }}
         >
-          <TouchableOpacity
+          <SvgButton
             onPress={() => {
               populateCreatePage ? closePage() : setShowAddAssetState('')
             }}
             style={{ 
               marginTop: getResponsiveHeight(75),
+              alignSelf: "flex-start",
             }}
           >
             <EcoBack />
-          </TouchableOpacity>
+          </SvgButton>
           <Text
             style={{
               fontSize: getResponsiveHeight(24),
@@ -256,9 +258,9 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
 
       <SlideUp toggler={() => (populateCreatePage ? closePage() : setShowAddAssetState(''))} padding={true} zIndex={20}>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-          <TouchableOpacity onPress={() => setEcosnapPhotoNum(null)}>
+          <SvgButton onPress={() => setEcosnapPhotoNum(null)}>
             <EcoBack />
-          </TouchableOpacity>
+          </SvgButton>
           <View style={{ marginLeft: getResponsiveWidth(20) }}>
             <Text style={{ ...styles.header }}>
               New Asset - {showAddAssetState.length >= 4 ? showAddAssetState.slice(0, 3) + showAddAssetState.charAt(3).toUpperCase() + showAddAssetState.slice(4) : showAddAssetState}
