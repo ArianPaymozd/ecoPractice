@@ -12,6 +12,7 @@ import EcoBack from '../../../assets/icons/EcoBack.svg';
 import EcoError from '../../../assets/icons/EcoError.svg';
 
 import SlideUp from '../../../../universalComponents/SlideUp';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const ProfilePage = ({useSettingsHelpers}) => {
 
@@ -58,15 +59,15 @@ const ProfilePage = ({useSettingsHelpers}) => {
       offset={avoidanceOffset}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(32) }}>
-        <View style={{ width: getResponsiveWidth(29) }}>
-          <TouchableOpacity
+        <View style={{ marginRight: getResponsiveWidth(14) }}>
+          <SvgButton
             onPress={() => {
               setSelectedSetting('');
               setNewLogo(null);
             }}
           >
             <EcoBack />
-          </TouchableOpacity>
+          </SvgButton>
         </View>
         <Text style={{ ...styles.header }}>Edit Profile</Text>
       </View>
@@ -109,12 +110,12 @@ const ProfilePage = ({useSettingsHelpers}) => {
               </View>
             }
           </TouchableOpacity>
-          <TouchableOpacity
+          <SvgButton
             style={{ ...styles.blueIcon, position: 'absolute', right: 0, bottom: 0 }}
             onPress={() => handleDocumentSelection()}
           >
             <EcoUPCamera />
-          </TouchableOpacity>
+          </SvgButton>
         </View>
       </View>
       <View style={{ marginTop: getResponsiveHeight(32) }}>

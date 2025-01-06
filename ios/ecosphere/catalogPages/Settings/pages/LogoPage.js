@@ -9,6 +9,7 @@ import { useUniversalState } from '../../../../Context';
 import EcoBack from '../../../assets/icons/EcoBack.svg';
 
 import SlideUp from '../../../../universalComponents/SlideUp';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const LogoPage = ({useSettingsHelpers}) => {
 
@@ -47,20 +48,20 @@ const LogoPage = ({useSettingsHelpers}) => {
         style={{ marginTop: getResponsiveHeight(32), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <TouchableOpacity
-            style={{ width: getResponsiveWidth(29) }}
+          <SvgButton
+            style={{ marginRight: getResponsiveWidth(14) }}
             onPress={() => {
               setSelectedSetting('');
               setNewLogo(null);
             }}
           >
             <EcoBack />
-          </TouchableOpacity>
+          </SvgButton>
           <Text style={{ ...styles.header }}>Organization Logo</Text>
         </View>
         <View>
           {newLogo &&
-            <TouchableOpacity onPress={() => handleUpdateLogo()}>
+            <TouchableOpacity hitSlop={getResponsiveHeight(10)} onPress={() => handleUpdateLogo()}>
               <Text style={{ ...styles.saveText }}>Save</Text>
             </TouchableOpacity>
           }

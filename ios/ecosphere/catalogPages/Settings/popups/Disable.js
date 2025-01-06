@@ -12,6 +12,7 @@ import { useUniversalState } from '../../../../Context';
 import EcoEyeOpen from '../../../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../../../assets/icons/EcoEyeClosed.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const Disable = ({useSettingsHelpers}) => {
 
@@ -69,14 +70,14 @@ const Disable = ({useSettingsHelpers}) => {
             placeholderTextColor={styles.placeInputText.color}
             placeholderStyle={{ ...styles.placeInputText.fontFamily }}
           />
-          <TouchableOpacity onPress={() => setHideConfirmPass((prev) => !prev)}>
+          <SvgButton onPress={() => setHideConfirmPass((prev) => !prev)}>
             {hideConfirmPass &&
               <EcoEyeClosed />
             }
             {!hideConfirmPass && 
               <EcoEyeOpen />
             }
-          </TouchableOpacity>
+          </SvgButton>
         </View>
         {disablePassErrMsgState.length > 0 &&
           <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8) }}>

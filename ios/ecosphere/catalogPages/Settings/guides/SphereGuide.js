@@ -10,6 +10,7 @@ import { useUniversalState } from '../../../../Context';
 import EcoBack from '../../../assets/icons/EcoBack.svg';
 
 import SlideUp from '../../../../universalComponents/SlideUp';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const SphereGuide = ({useSettingsHelpers}) => {
 
@@ -34,14 +35,14 @@ const SphereGuide = ({useSettingsHelpers}) => {
           marginBottom: getResponsiveHeight(26),
         }}
       >
-        <View style={{ width: getResponsiveWidth(29) }}>
-          <TouchableOpacity
+        <View style={{ marginRight: getResponsiveWidth(14) }}>
+          <SvgButton
             onPress={() => {
               setSelectedSetting('');
             }}
           >
             <EcoBack />
-          </TouchableOpacity>
+          </SvgButton>
         </View>
         <Text style={{ ...styles.header }}>ecoSphere Guide</Text>
       </View>
