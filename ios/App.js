@@ -10,6 +10,7 @@ import BufferScreen from './universalComponents/BufferScreen';
 import PopupMessage from './universalComponents/PopupMessage';
 import Syncing from './universalComponents/Syncing';
 import OfflineMessage from './universalComponents/OfflineMessage';
+import Alert from './ecoUI/Alert';
 import {StatusBar} from 'expo-status-bar'
 import store from './store'
 import { Provider } from 'react-redux'
@@ -75,7 +76,7 @@ export default function App() {
           <RenderApp />
           <BufferScreen />
           <PopupMessage />
-          <OfflineMessage />
+          <Alert subtext={'No internet connection. Entering offline mode. Your changes will be saved locally.'} />
           <Syncing />
         </View>
       </ContextProvider>

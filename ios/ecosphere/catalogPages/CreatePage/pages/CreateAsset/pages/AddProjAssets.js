@@ -7,6 +7,7 @@ import { gridArea } from '../../../../../../layoutHelpers';
 import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import SvgButton from '../../../../../../ecoUI/SvgButton';
+import ColoredSnapCard from '../../../../../../ecoUI/ColoredSnapCard';
 
 const AddProjAssets = ({useCreatePageHelpers}) => {
   const {
@@ -102,6 +103,20 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
           >
             * Please note that the option you choose cannot be changed for future uploads to the same file.
           </Text>
+          {/* <TouchableOpacity
+            onPress={() => {
+              setEcosnapPhotoNum(8);         
+            }}
+            style={{
+              marginTop: getResponsiveHeight(32),
+            }}
+          >
+            <ColoredSnapCard 
+              number={8} 
+              subtext={'Covers directions N, E, S, W, NE, SE, SW, NW'}
+              color={'#98C93C'}
+            />
+          </TouchableOpacity> */}
           <TouchableOpacity
             onPress={() => {
               setEcosnapPhotoNum(8);         

@@ -1,8 +1,9 @@
 import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
 import Animated, { FadeIn, FadeInLeft, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useUniversalState } from '../Context';
+import * as Device from 'expo-device';
 
-const Drawer = ({ children, isLeft }) => {
+const Drawer = ({ children, isLeft, width=Device.deviceType==='TABLET' ? 145 : 155 }) => {
   const { 
     deviceHeight, 
     deviceWidth, 

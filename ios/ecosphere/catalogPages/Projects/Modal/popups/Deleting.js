@@ -36,6 +36,7 @@ import CopyAsset from '../pages/CopyAsset/CopyAsset';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../universalComponents/SlideUp';
 import useModalHelpers from '../useModalHelpers';
+import EcoButton from '../../../../../ecoUI/EcoButton';
 
 const Deleting = ({useModalHelpers}) => {
   const {
@@ -140,7 +141,14 @@ const Deleting = ({useModalHelpers}) => {
           <View
             style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}
           >
-            <TouchableOpacity
+            <TouchableOpacity onPress={() => setDeleting(false)}>
+              <EcoButton 
+                subtext={'Cancel'}
+                borderColor='#707070'
+                border={true}
+              />
+            </TouchableOpacity>
+            {/* <TouchableOpacity
               onPress={() => setDeleting(false)}
               style={{
                 ...styles.modalButton,
@@ -153,8 +161,8 @@ const Deleting = ({useModalHelpers}) => {
               <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#f1f1f1' }}>
                 Cancel
               </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
+            </TouchableOpacity> */}
+            {/* <TouchableOpacity
               onPress={async () => {
                 await handleDelete();
               }}
@@ -171,6 +179,14 @@ const Deleting = ({useModalHelpers}) => {
               <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#f1f1f1' }}>
                 Archive
               </Text>
+            </TouchableOpacity> */}
+            <TouchableOpacity onPress={async () => {
+                await handleDelete();
+              }}>
+              <EcoButton 
+                subtext={'Archive'}
+                color={'#cf6679'}
+              />
             </TouchableOpacity>
           </View>
         </View>

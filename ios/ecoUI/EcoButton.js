@@ -1,10 +1,10 @@
-import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View, TouchableOpacity } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View, TouchableOpacity, Text } from 'react-native';
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useUniversalState } from '../Context';
 import * as Device from 'expo-device';
 
 
-const EcoButton = ({ handler, children }) => {
+const EcoButton = ({ subtext, border=false, color='transparent', borderColor='transparent', width=Device.deviceType==='TABLET' ? 145 : 155 }) => {
   const { 
     deviceHeight, 
     deviceWidth, 
@@ -13,26 +13,28 @@ const EcoButton = ({ handler, children }) => {
   } = useUniversalState();
   
   return ( 
-    <TouchableOpacity
-			onPress={() => handler}
+    <View
       style={{
 				borderRadius: 9999,
 				alignItems: 'center',
 				justifyContent: 'center',
-				paddingVertical: Device.deviceType='TABLET' ? getResponsiveHeight(8) : getResponsiveHeight(9),
-				borderWidth: Device.deviceType='TABLET' ? 2 : 1.5
+				paddingVertical: Device.deviceType==='TABLET' ? getResponsiveHeight(8) : getResponsiveHeight(9),
+				borderWidth: border ? (Device.deviceType==='TABLET' ? 2 : 1.3) : 0,
+        width: width,
+        backgroundColor: color,
+        borderColor: borderColor,
       }}
     >
 			<Text
 				style={{
 					color: '#F1F1F1',
-					fontSize: Device.deviceType='TABLET' ? getResponsiveHeight(13) : getResponsiveHeight(14),
+					fontSize: Device.deviceType==='TABLET' ? getResponsiveHeight(13) : getResponsiveHeight(14),
 					fontFamily: 'Poppins-SemiBold',
 				}}
 			>
-				{children}
+				{subtext}
 			</Text>
-    </TouchableOpacity>
+    </View>
   );
 };
 

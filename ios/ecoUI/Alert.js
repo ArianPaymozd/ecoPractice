@@ -1,62 +1,68 @@
-import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View, TouchableOpacity } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View, TouchableOpacity, Text } from 'react-native';
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useUniversalState } from '../Context';
 import * as Device from 'expo-device';
 import EcoCloseOffline from '../assets/EcoCloseOffline.svg';
 
-const Alert = ({ subtext, toggler }) => {
+const Alert = ({ subtext }) => {
   const { 
     deviceHeight, 
     deviceWidth, 
     getResponsiveWidth, 
-    getResponsiveHeight 
+    getResponsiveHeight,
+    showOfflineMessage,
+    setShowOfflineMessage,  
   } = useUniversalState();
   return ( 
-    <View
-      style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: deviceWidth,
-        height: deviceHeight,
-        zIndex: 100,
-        justifyContent: 'flex-end',
-        alignItems: 'center',
-				marginBottom: Device.deviceType='TABLET' ? getResponsiveHeight(56) : getResponsiveHeight(72),
-      }}
-    >
-      <Animated.View
-        entering={FadeIn}
-        exiting={FadeOut}
-        style={{
-          width: Device.deviceType='TABLET' ? getResponsiveWidth(348) : getResponsiveWidth(358),
-          backgroundColor: '#1e1e1e',
-          borderRadius: 5,
-          paddingHorizontal: getResponsiveWidth(16),
-          flexDirection: 'row',
-          paddingVertical: getResponsiveHeight(16),
-					justifyContent: 'space-between',
-					alignItems: 'center',
-        }}
-      >
-        <Text
+    <>
+    {
+      showOfflineMessage &&       
+        <View
           style={{
-            color: '#F1F1F1',
-            fontSize: Device.deviceType='TABLET' ? getResponsiveHeight(15) : getResponsiveHeight(13.5),
-            fontFamily: 'Poppins-Medium',
-						width: Device.deviceType='TABLET' ? getResponsiveWidth(263) : getResponsiveWidth(288),
-          }}
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: deviceWidth,
+            height: deviceHeight,
+            zIndex: 100,
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+  }}
         >
-          {subtext}
-        </Text>
-				<TouchableOpacity onPress={() => toggler(false)}>
-					<EcoCloseOffline 
-						height={Device.deviceType='TABLET' ? getResponsiveHeight(24) : getResponsiveHeight(22)}
-						width={Device.deviceType='TABLET' ? getResponsiveWidth(24) : getResponsiveWidth(22)}
-					/>
-				</TouchableOpacity>
-      </Animated.View>
-    </View>
+          <Animated.View
+            exiting={FadeOut}          
+            style={{
+              width: Device.deviceType==='TABLET' ? getResponsiveWidth(348) : getResponsiveWidth(358),
+              backgroundColor: '#434343',
+              borderRadius: 7,
+              paddingHorizontal: getResponsiveWidth(16),
+              flexDirection: 'row',
+              paddingVertical: getResponsiveHeight(16),
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginBottom: Device.deviceType==='TABLET' ? getResponsiveHeight(56) : getResponsiveHeight(60),
+            }}
+          >
+            <Text
+              style={{
+                color: '#F1F1F1',
+                fontSize: Device.deviceType==='TABLET' ? getResponsiveHeight(15) : getResponsiveHeight(14),
+                fontFamily: 'Poppins-Medium',
+                width: Device.deviceType==='TABLET' ? getResponsiveWidth(263) : getResponsiveWidth(288),
+              }}
+            >
+              {subtext}
+            </Text>
+            <TouchableOpacity onPress={() => setShowOfflineMessage(false)}>
+              <EcoCloseOffline 
+                height={Device.deviceType==='TABLET' ? getResponsiveHeight(24) : getResponsiveHeight(25)}
+                width={Device.deviceType==='TABLET' ? getResponsiveWidth(24) : getResponsiveWidth(25)}
+              />
+            </TouchableOpacity>
+          </Animated.View>
+        </View>
+    }
+    </>
   );
 };
 

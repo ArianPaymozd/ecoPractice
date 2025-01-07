@@ -7,6 +7,7 @@ import Fuse from 'fuse.js';
 import Project from '../../../components/Project';
 import SubProject from '../../../components/SubProject';
 import { useUniversalState } from '../../../../Context';
+import ProjectCard from '../../../../ecoUI/Project';
 
 import EcoRow from '../../../assets/icons/EcoRow.svg';
 import EcoArchive from '../../../assets/icons/EcoArchive.svg';
@@ -18,6 +19,7 @@ import EcoSnapDropDownArrow from '../../../../ecosnap/assets/icons/EcoSnapDropDo
 import { useDispatch } from 'react-redux';
 import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap } from '../../../slices/projectRenderSlice';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import Search from '../../../../ecoUI/Search';
 
 const ProjectPage = ({useProjectHelpers}) => {
   const {
@@ -152,46 +154,66 @@ const ProjectPage = ({useProjectHelpers}) => {
         </View>
       }
       {searching && projectID.length === 0 &&
-        <View
-          style={{
-            ...gridArea(844, 9, [68, 1, 112, 8]),
-            ...styles.searchBarView,
-            borderColor: searchFocusState ? '#3886C7' : '#696969',
-            flexDirection: 'row',
-            alignItems: 'center',
-          }}
-        >
-          <Pressable
-            onPress={() => {
+        <View style={{
+          marginTop: getResponsiveHeight(60),
+        }}>
+          <Search 
+            backHandler={() => {
               setFiltered(projects);
               dispatch(editProjectSearch(''));
               setSearching(false);
               setShowMainNav(true);
             }}
-            style={{ ...styles.searchButtonPadding }}
-          >
-            <EcoSearchBackArrow />
-          </Pressable>
-          <TextInput
-            autoFocus={true}
-            onBlur={() => dispatch(blurSearch)}
-            onFocus={() => dispatch(focusSearch)}
-            placeholder='Search Project'
-            placeholderTextColor={styles.searchBarPlaceholderText.color}
-            placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
-            style={{ ...styles.searchBar, ...styles.searchBarInputText }}
-            value={projectSearch}
-            onChangeText={handleProjectSearch}
-          />
-          <Pressable
-            onPress={() => {
+            subtext={'Search Project'}
+            clearHandler={() => {
               handleProjectSearch('');
             }}
-            style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
-          >
-            <EcoClearAll />
-          </Pressable>
+            searching={searching}
+            autofocus={true}
+            searchValue={projectSearch}
+            searchOnChange={handleProjectSearch}
+          />
         </View>
+        // <View
+        //   style={{
+        //     ...gridArea(844, 9, [68, 1, 112, 8]),
+        //     ...styles.searchBarView,
+        //     borderColor: searchFocusState ? '#3886C7' : '#696969',
+        //     flexDirection: 'row',
+        //     alignItems: 'center',
+        //   }}
+        // >
+        //   <Pressable
+        //     onPress={() => {
+        //       setFiltered(projects);
+        //       dispatch(editProjectSearch(''));
+        //       setSearching(false);
+        //       setShowMainNav(true);
+        //     }}
+        //     style={{ ...styles.searchButtonPadding }}
+        //   >
+        //     <EcoSearchBackArrow />
+        //   </Pressable>
+        //   <TextInput
+        //     autoFocus={true}
+        //     onBlur={() => dispatch(blurSearch)}
+        //     onFocus={() => dispatch(focusSearch)}
+        //     placeholder='Search Project'
+        //     placeholderTextColor={styles.searchBarPlaceholderText.color}
+        //     placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
+        //     style={{ ...styles.searchBar, ...styles.searchBarInputText }}
+        //     value={projectSearch}
+        //     onChangeText={handleProjectSearch}
+        //   />
+        //   <Pressable
+        //     onPress={() => {
+        //       handleProjectSearch('');
+        //     }}
+        //     style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
+        //   >
+        //     <EcoClearAll />
+        //   </Pressable>
+        // </View>
       }
       {searching &&
         <View
