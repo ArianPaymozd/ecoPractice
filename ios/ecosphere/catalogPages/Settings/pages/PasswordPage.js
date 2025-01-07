@@ -12,6 +12,7 @@ import EcoEyeClosed from '../../../assets/icons/EcoEyeClosed.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
 
 import SlideUp from '../../../../universalComponents/SlideUp';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const PasswordPage = ({useSettingsHelpers}) => {
 
@@ -60,8 +61,8 @@ const PasswordPage = ({useSettingsHelpers}) => {
       offset={avoidanceOffset}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(32) }}>
-        <View style={{ width: getResponsiveWidth(29) }}>
-          <TouchableOpacity
+        <View style={{ marginRight: getResponsiveWidth(14) }}>
+          <SvgButton
             onPress={() => {
               setPassword('');
               setNewPassword('');
@@ -72,7 +73,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
             }}
           >
             <EcoBack />
-          </TouchableOpacity>
+          </SvgButton>
         </View>
         <Text style={{ ...styles.header }}>Change Password</Text>
       </View>
@@ -92,14 +93,14 @@ const PasswordPage = ({useSettingsHelpers}) => {
           placeholderStyle={{ ...styles.placeInputText.fontFamily }}
           onFocus={() => {setAvoidanceOffset(-400)}}
         />
-        <TouchableOpacity onPress={() => setHideOldPass((prev) => !prev)}>
+        <SvgButton onPress={() => setHideOldPass((prev) => !prev)}>
           {hideOldPass &&
             <EcoEyeClosed />
           }
           {!hideOldPass && 
             <EcoEyeOpen />
           }
-        </TouchableOpacity>
+        </SvgButton>
       </View>
       <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>
         {passwordError &&
@@ -131,14 +132,14 @@ const PasswordPage = ({useSettingsHelpers}) => {
           placeholderStyle={{ ...styles.placeInputText.fontFamily }}
           onFocus={() => {setAvoidanceOffset(-400)}}
         />
-        <TouchableOpacity onPress={() => setHideNewPass((prev) => !prev)}>
+        <SvgButton onPress={() => setHideNewPass((prev) => !prev)}>
           {hideNewPass &&
             <EcoEyeClosed />
           }
           {!hideNewPass && 
             <EcoEyeOpen />
           }
-        </TouchableOpacity>
+        </SvgButton>
       </View>
       <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>
         {passwordMessage.length > 0 &&
@@ -168,14 +169,14 @@ const PasswordPage = ({useSettingsHelpers}) => {
           placeholderStyle={{ ...styles.placeInputText.fontFamily }}
           onFocus={() => {setAvoidanceOffset(-250)}}
         />
-        <TouchableOpacity onPress={() => setHideConfirmPass((prev) => !prev)}>
+        <SvgButton onPress={() => setHideConfirmPass((prev) => !prev)}>
           {hideConfirmPass &&
             <EcoEyeClosed />
           }
           {!hideConfirmPass && 
             <EcoEyeOpen />
           }
-        </TouchableOpacity>
+        </SvgButton>
       </View>
       <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>
         {passwordMessage.length > 0 &&

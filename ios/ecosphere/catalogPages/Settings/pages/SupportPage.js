@@ -29,6 +29,7 @@ import EcoSnapDropDownArrow from '../../../../ecosnap/assets/icons/EcoSnapDropDo
 import Picker from '../../../../universalComponents/Picker';
 import Config from '../../../../Config';
 import SlideUp from '../../../../universalComponents/SlideUp';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const SupportPage = ({useSettingsHelpers}) => {
 
@@ -86,8 +87,8 @@ const SupportPage = ({useSettingsHelpers}) => {
       offset={avoidanceOffset}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(32) }}>
-        <View style={{ width: getResponsiveWidth(29) }}>
-          <TouchableOpacity
+        <View style={{ marginRight: getResponsiveWidth(14) }}>
+          <SvgButton
             onPress={() => {
               setSelectedSetting('');
               setIssueCategory('');
@@ -101,7 +102,7 @@ const SupportPage = ({useSettingsHelpers}) => {
             }}
           >
             <EcoBack />
-          </TouchableOpacity>
+          </SvgButton>
         </View>
         <Text style={{ ...styles.header }}>Support</Text>
       </View>

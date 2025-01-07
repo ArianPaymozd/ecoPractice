@@ -12,6 +12,7 @@ import { useUniversalState } from '../../../../Context';
 import EcoEyeOpen from '../../../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../../../assets/icons/EcoEyeClosed.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 
 const Delete = ({useSettingsHelpers}) => {
@@ -66,14 +67,14 @@ const Delete = ({useSettingsHelpers}) => {
             placeholderStyle={{ ...styles.placeInputText.fontFamily }}
             onChangeText={setPassword}
           />
-          <TouchableOpacity onPress={() => setHideConfirmPass((prev) => !prev)}>
+          <SvgButton onPress={() => setHideConfirmPass((prev) => !prev)}>
             {hideConfirmPass &&
               <EcoEyeClosed />
             }
             {!hideConfirmPass && 
               <EcoEyeOpen />
             }
-          </TouchableOpacity>
+          </SvgButton>
         </View>
         <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>
           {deleteError &&

@@ -46,6 +46,7 @@ import ImageComponent from "./elements/Image"
 import ConsumerImage from "./elements/ConsumerImage"
 import Drawing from "./elements/Drawing"
 import WildlifeSearch from "./elements/WildlifeSearch"
+import SvgButton from "../../../ecoUI/SvgButton.js"
 // import PlantSearch from "./elements/PlantSearch"
 
 
@@ -157,33 +158,33 @@ const Canvas = ({useCreateHelpers}) => {
             justifyContent: 'space-between',
           }}
         >
-          <TouchableOpacity 
+          <SvgButton 
             onPress={() => {
               handleUnselectElement()
               undo.current.length > 0 ? setShowLeaveDoc(true) : handleLeaveCanvas()
             }}
           >
             <EcoArrow />
-          </TouchableOpacity>
+          </SvgButton>
           <View style={{
             alignItems: 'center',
             flexDirection: 'row',
           }}>
-            <TouchableOpacity
+            <SvgButton
+              hitSlop={getResponsiveHeight(10)}
               onPress={() => handleUndo()}
-              hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
             >
               <EcoUndo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
-            </TouchableOpacity>
-            <TouchableOpacity
+            </SvgButton>
+            <SvgButton
+              hitSlop={getResponsiveHeight(10)}
               style={{
                 marginLeft: getResponsiveWidth(24),
               }}
               onPress={() => handleRedo()}
-              hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
             >
               <EcoRedo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
-            </TouchableOpacity>
+            </SvgButton>
             {/* <TouchableOpacity
               style={{
                 marginLeft: getResponsiveWidth(24),
@@ -191,7 +192,8 @@ const Canvas = ({useCreateHelpers}) => {
             >
               <EcoComment width={getResponsiveWidth(18)} height={getResponsiveHeight(18)}/>
             </TouchableOpacity> */}
-            <TouchableOpacity
+            <SvgButton
+              hitSlop={getResponsiveHeight(10)}
               disabled={undo.current.length === 0}
               style={{
                 marginLeft: getResponsiveWidth(24),
@@ -203,8 +205,9 @@ const Canvas = ({useCreateHelpers}) => {
                 height={getResponsiveHeight(18)}
                 stroke={undo.current.length === 0 ? '#727272' : '#93DDFF'}
               />
-            </TouchableOpacity>
-            <TouchableOpacity
+            </SvgButton>
+            <SvgButton
+              hitSlop={getResponsiveHeight(10)}
               style={{
                 marginLeft: getResponsiveWidth(24),
               }}
@@ -214,7 +217,7 @@ const Canvas = ({useCreateHelpers}) => {
               }}
             >
               <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(22)}/>
-            </TouchableOpacity>
+            </SvgButton>
           </View>
         </View>
         <View
@@ -236,6 +239,10 @@ const Canvas = ({useCreateHelpers}) => {
             Preview Mode
           </Text>
             <TouchableOpacity 
+              hitSlop={getResponsiveHeight(10)}
+              style={{
+                marginLeft: getResponsiveWidth(12),
+              }}
               onPress={() => {
                 handleOpenPreview()
                 setPopupMsgState({ message: `Switched to preview mode.`, success: true });
@@ -247,7 +254,6 @@ const Canvas = ({useCreateHelpers}) => {
                   borderRadius: 50,
                   width: getResponsiveWidth(28),
                   height: getResponsiveHeight(16),
-                  marginLeft: getResponsiveWidth(12),
                   paddingHorizontal: getResponsiveWidth(2),
                   justifyContent: 'center',
                   alignItems: 'flex-start',
