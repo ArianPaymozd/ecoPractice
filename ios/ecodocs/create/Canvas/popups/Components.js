@@ -16,6 +16,7 @@ import TableComponent from "../elements/Table"
 import HorizontalLine from "../elements/HorizontalLine"
 import Checkbox from "../elements/Checkbox"
 import { useGlobalState } from "../../../Context"
+import SvgButton from "../../../../ecoUI/SvgButton"
 
 
 const Components = ({useCanvasHelpers}) => {
@@ -683,7 +684,7 @@ const Components = ({useCanvasHelpers}) => {
             marginTop: getResponsiveHeight(24),
           }}
         >
-          <TouchableOpacity
+          <SvgButton
             onPress={() => setShowComponentsSlideup(false)}
           >
             <EcoBackArrow 
@@ -691,7 +692,7 @@ const Components = ({useCanvasHelpers}) => {
               width={getResponsiveWidth(12)} 
               style={{marginRight: getResponsiveWidth(4)}} 
             />
-          </TouchableOpacity>
+          </SvgButton>
           <TextInput 
             style={{
               width: getResponsiveWidth(326),

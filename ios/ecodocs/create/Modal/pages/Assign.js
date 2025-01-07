@@ -8,6 +8,7 @@ import { useGlobalState } from "../../../Context";
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from "react-native-reanimated";
 import CalendarPicker from "react-native-calendar-picker";
 import SlideUp from "../../../../universalComponents/SlideUp";
+import SvgButton from "../../../../ecoUI/SvgButton";
 
 const Assign = ({useModalHelpers, useCreateHelpers}) => {
   const {
@@ -64,9 +65,9 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
         marginTop: getResponsiveHeight(76),
         paddingHorizontal: getResponsiveWidth(16),
       }}>
-        <TouchableOpacity onPress={() => {setShowAssignDocument(false); setShowModal(false)}}>
+        <SvgButton onPress={() => {setShowAssignDocument(false); setShowModal(false)}}>
           <EcoBackArrow />
-        </TouchableOpacity>
+        </SvgButton>
 
         <Text style={{
           ...styles.headerText,
@@ -79,7 +80,9 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
       </View>
 
       <TouchableOpacity 
+        hitSlop={getResponsiveHeight(10)}
         style={{
+          alignSelf: 'flex-start',
           flexDirection: 'row', 
           marginLeft: getResponsiveWidth(28),
           marginTop: getResponsiveHeight(12),
@@ -168,7 +171,8 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
             </View>
   
             { survey !== undefined && !survey.completed &&
-              <TouchableOpacity>
+              <TouchableOpacity
+              hitSlop={getResponsiveHeight(10)}>
                 <Text style={{
                   fontSize: getResponsiveHeight(13),
                   fontFamily: 'Poppins-Italic',
@@ -180,6 +184,7 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
             }
             { survey === undefined &&
               <TouchableOpacity
+                hitSlop={getResponsiveHeight(10)}    
                 onPress={() => {handleCreateSurvey(role)}}
                 disabled={assignDueDate === null}
               >

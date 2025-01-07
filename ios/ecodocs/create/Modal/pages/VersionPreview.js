@@ -5,6 +5,7 @@ import { useGlobalState } from "../../../Context"
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
 import EcoArrowV2 from '../../../assets/icons/EcoArrowV2.svg';
 import EcoEye from '../../../assets/icons/EcoEye.svg';
+import SvgButton from "../../../../ecoUI/SvgButton";
 
 const VersionPreview = ({useModalHelpers}) => {
   const {
@@ -60,9 +61,9 @@ const VersionPreview = ({useModalHelpers}) => {
           flexDirection: 'row',
           alignItems: 'center',
         }}>
-          <TouchableOpacity onPress={() => {setShowPreviewVersion(false); setPreviewVersion(null)}}>
+          <SvgButton onPress={() => {setShowPreviewVersion(false); setPreviewVersion(null)}}>
             <EcoBackArrow />
-          </TouchableOpacity>
+          </SvgButton>
           <Text
             style={{
               ...styles.headerText,
@@ -75,6 +76,7 @@ const VersionPreview = ({useModalHelpers}) => {
         </View>
 
         <TouchableOpacity
+          hitSlop={getResponsiveHeight(10)}
           onPress={() => setShowLoadVersion(true)}
         >
         <Text

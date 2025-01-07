@@ -112,6 +112,7 @@ const Modal = ({useCreateHelpers}) => {
           {!showDocs &&  
             <View>
               <TouchableOpacity
+						    hitSlop={getResponsiveHeight(10)}
                 onPress={() => setShowClearAll(true)}
                 style={{
                   flexDirection: 'row', 
@@ -128,7 +129,8 @@ const Modal = ({useCreateHelpers}) => {
                 </Text>
               </TouchableOpacity>
 
-              <TouchableOpacity   
+              <TouchableOpacity  
+						    hitSlop={getResponsiveHeight(10)} 
                 onPress={() => setShowFindAndReplace(true)}              
                 style={{
                   flexDirection: 'row', 
@@ -145,6 +147,7 @@ const Modal = ({useCreateHelpers}) => {
               </TouchableOpacity>
 
               <TouchableOpacity
+						    hitSlop={getResponsiveHeight(10)} 
                 onPress={() => setShowPageSetup(true)}
                 style={{
                   flexDirection: 'row', 
@@ -174,6 +177,7 @@ const Modal = ({useCreateHelpers}) => {
           }
 
           <TouchableOpacity 
+						hitSlop={getResponsiveHeight(10)} 
             onPress={() => handleFavorite(modalDoc.formID, modalDoc.favorite)} 
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(20), alignItems: 'center'}}>
             <EcoFav 
@@ -207,6 +211,7 @@ const Modal = ({useCreateHelpers}) => {
 
           </>
           <TouchableOpacity 
+						hitSlop={getResponsiveHeight(10)} 
             onPress={() => setShowVersionControl(true)}
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
               <EcoVersion />
@@ -224,6 +229,7 @@ const Modal = ({useCreateHelpers}) => {
             marginTop: getResponsiveHeight(20)}}></View>
 
           <TouchableOpacity 
+						hitSlop={getResponsiveHeight(10)} 
             onPress={() => handleOpenAssign()}
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(20), alignItems: 'center'}}>
             <EcoAssign />
@@ -250,6 +256,7 @@ const Modal = ({useCreateHelpers}) => {
           </TouchableOpacity> */}
 
           <TouchableOpacity 
+						hitSlop={getResponsiveHeight(10)} 
             onPress={() => setShowShareTemplate(true)}
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
             <EcoShare />
@@ -269,6 +276,7 @@ const Modal = ({useCreateHelpers}) => {
           />
 
           <TouchableOpacity 
+						hitSlop={getResponsiveHeight(10)} 
             onPress={() => setShowTags(true)}
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(20), alignItems: 'center'}}>
             <EcoTag />
@@ -282,6 +290,7 @@ const Modal = ({useCreateHelpers}) => {
           </TouchableOpacity>
 
           <TouchableOpacity 
+						hitSlop={getResponsiveHeight(10)} 
             onPress={() => setShowRename(true)}
             style={{flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center'}}>
             <EcoEdit />
@@ -295,6 +304,7 @@ const Modal = ({useCreateHelpers}) => {
           </TouchableOpacity>
 
           <TouchableOpacity 
+						hitSlop={getResponsiveHeight(10)} 
             onPress={() => setShowArchive(true)}
             style={{flexDirection: 'row', 
             marginTop: getResponsiveHeight(28), 
