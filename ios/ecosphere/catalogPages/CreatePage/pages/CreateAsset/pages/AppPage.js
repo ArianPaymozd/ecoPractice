@@ -12,7 +12,6 @@ import { useUniversalState } from '../../../../../../Context';
 import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import AppPageItem from '../../../../../components/AppPageItem';
 import SvgButton from '../../../../../../ecoUI/SvgButton';
-import AppCard from '../../../../../../ecoUI/AppCard';
 
 const AppPage = ({useCreatePageHelpers}) => {
   const {
