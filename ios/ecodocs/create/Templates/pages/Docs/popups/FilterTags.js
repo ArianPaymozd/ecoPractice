@@ -5,6 +5,7 @@ import EcoDeleteTick from "../../../../../assets/icons/EcoDeleteTick.svg"
 import { Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../../../../Context"
 import SlideUp from "../../../../../../universalComponents/SlideUp"
+import SvgButton from "../../../../../../ecoUI/SvgButton"
 
 
 const FilterTags = ({useDocsHelpers}) => {
@@ -43,15 +44,16 @@ const FilterTags = ({useDocsHelpers}) => {
           flexDirection: 'row',
           alignItems: 'center',
         }}>
-          <TouchableOpacity 
-          onPress={() => setShowFilterTags(false)}
-          style={{
-            marginRight: getResponsiveWidth(16),
-          }}>
+          <SvgButton 
+            onPress={() => setShowFilterTags(false)}
+            style={{
+              marginRight: getResponsiveWidth(16),
+            }}
+          >
             <EcoCheck 
               stroke='#76B1CC'
             />
-          </TouchableOpacity>
+          </SvgButton>
           <Text
             style={{
               color: '#F1F1F1',
@@ -62,7 +64,7 @@ const FilterTags = ({useDocsHelpers}) => {
             Filter Tags
           </Text>
         </View>
-        <TouchableOpacity
+        <SvgButton
           onPress={() => setFilterTags([])}
         >
           <Text
@@ -73,7 +75,7 @@ const FilterTags = ({useDocsHelpers}) => {
             }}>
             Clear
           </Text>
-        </TouchableOpacity>
+        </SvgButton>
       </View>
       <View 
         style={{
@@ -152,7 +154,7 @@ const FilterTags = ({useDocsHelpers}) => {
                   >
                     {item}
                   </Text>
-                  <TouchableOpacity
+                  <SvgButton
                     style={{
                       position: 'absolute',
                       right: 0,
@@ -162,7 +164,7 @@ const FilterTags = ({useDocsHelpers}) => {
                     <EcoDeleteTick 
                       height={getResponsiveHeight(20)}
                     />
-                  </TouchableOpacity>
+                  </SvgButton>
                 </View>
               )
             })
@@ -174,28 +176,6 @@ const FilterTags = ({useDocsHelpers}) => {
         : <View style={{marginBottom: getResponsiveHeight(76)}}></View>}
 
       </ScrollView>
-      {/* <TouchableOpacity
-        style={{
-          marginTop: getResponsiveHeight(20),
-          marginBottom: getResponsiveHeight(36),
-          width: getResponsiveWidth(358),
-          height: getResponsiveHeight(41),
-          backgroundColor: '#76B1CC',
-          justifyContent: 'center',
-          alignItems: 'center',
-          borderRadius: 29,
-        }}
-      >
-        <Text
-          style={{
-            fontFamily: 'Poppins-SemiBold',
-            color: '#F1F1F1',
-            fontSize: getResponsiveHeight(15),
-          }}
-        >
-          Add tags
-        </Text>
-      </TouchableOpacity> */}
     </SlideUp>
   )
 }
