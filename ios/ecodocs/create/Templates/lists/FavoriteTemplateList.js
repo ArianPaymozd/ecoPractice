@@ -3,6 +3,7 @@ import EcoStarFilled from "../../../assets/icons/EcoStarFilled.svg"
 import EcoStarEmpty from "../../../assets/icons/EcoStarEmpty.svg"
 import { useUniversalState } from "../../../../Context"
 import { useGlobalState } from "../../../Context"
+import SvgButton from "../../../../ecoUI/SvgButton"
 
 const FavoriteTemplateList = ({useTemplateHelpers}) => {
   const {
@@ -82,7 +83,7 @@ const FavoriteTemplateList = ({useTemplateHelpers}) => {
             >
               {doc.formName}
             </Text>
-            <TouchableOpacity
+            <SvgButton
               style={{
                 position: "absolute",
                 top: getResponsiveHeight(10),
@@ -96,7 +97,7 @@ const FavoriteTemplateList = ({useTemplateHelpers}) => {
               {!doc.favorite && 
                 <EcoStarEmpty height={getResponsiveHeight(23)} width={getResponsiveWidth(24)} />
               }
-            </TouchableOpacity>
+            </SvgButton>
           </TouchableOpacity>
         )
       })}

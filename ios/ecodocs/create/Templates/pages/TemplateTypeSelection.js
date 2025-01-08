@@ -8,6 +8,7 @@ import EcoLogo from '../../../assets/icons/EcoLogo.svg'
 import EcoTemplate from '../../../assets/icons/EcoTemplate.svg'
 import EcoBlankTemplate from '../../../assets/icons/EcoBlankTemplate.svg'
 import EcoShare from '../../../assets/icons/EcoShare.svg'
+import SvgButton from "../../../../ecoUI/SvgButton";
 
 const TemplateTypeSelection = ({useTemplateHelpers, ContextProvider}) => {
   const {
@@ -44,10 +45,11 @@ const TemplateTypeSelection = ({useTemplateHelpers, ContextProvider}) => {
       <View style={{
         marginTop: getResponsiveHeight(70),
         marginLeft: getResponsiveWidth(16),
+        alignSelf: 'flex-start',
       }}>
-        <TouchableOpacity onPress={() => setShowLeaving(true)}>
+        <SvgButton onPress={() => setShowLeaving(true)}>
           <EcoLeave />
-        </TouchableOpacity>
+        </SvgButton>
       </View>
 
       <View style={{

@@ -7,7 +7,7 @@ import Fuse from 'fuse.js';
 import Project from '../../../components/Project';
 import SubProject from '../../../components/SubProject';
 import { useUniversalState } from '../../../../Context';
-import ProjectCard from '../../../../ecoUI/Project';
+// import ProjectCard from '../../../../ecoUI/Project';
 
 import EcoRow from '../../../assets/icons/EcoRow.svg';
 import EcoArchive from '../../../assets/icons/EcoArchive.svg';

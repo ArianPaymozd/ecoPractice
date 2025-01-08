@@ -12,6 +12,7 @@ import { useUniversalState } from "../../../../../Context"
 import { useGlobalState } from "../../../../Context"
 import CreateDoc from "./pages/CreateDoc"
 import ExpandedTag from "./pages/ExpandedTag"
+import SvgButton from "../../../../../ecoUI/SvgButton"
 
 const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
   const {
@@ -75,11 +76,11 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
           paddingHorizontal: getResponsiveWidth(16),
         }}
       >
-        <TouchableOpacity
+        <SvgButton
           onPress={() => setShowLeaving(true)}
         >
           <EcoLeave />
-        </TouchableOpacity>
+        </SvgButton>
         
         <View
           style={{
@@ -123,6 +124,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
         }}
       >
         <TouchableOpacity
+          hitSlop={getResponsiveHeight(10)}
           style={{
             flexDirection: 'row',
             alignItems: 'center',
@@ -146,6 +148,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
           />
         </TouchableOpacity>
         <TouchableOpacity
+          hitSlop={getResponsiveHeight(10)}
           style={{
             flexDirection: 'row',
             alignItems: 'center',
@@ -235,7 +238,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
                     >
                       {form.formName}
                     </Text>
-                    <TouchableOpacity
+                    <SvgButton
                       style={{
                         position: 'absolute',
                         top: 0,
@@ -247,7 +250,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
                         width={getResponsiveWidth(16)}
                         height={getResponsiveHeight(13)}
                       />
-                    </TouchableOpacity>
+                    </SvgButton>
                   </View>
                   <ScrollView
                     style={{

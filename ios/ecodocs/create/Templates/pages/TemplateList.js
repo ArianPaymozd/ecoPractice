@@ -5,6 +5,7 @@ import { useUniversalState } from "../../../../Context"
 import FavoriteTemplateList from "../lists/FavoriteTemplateList"
 import OrgTemplateList from "../lists/OrgTemplateList"
 import GlobalTemplateList from "../lists/GlobalTemplateList"
+import SvgButton from "../../../../ecoUI/SvgButton"
 
 const TemplateList = ({useTemplateHelpers}) => {
   const {
@@ -45,11 +46,11 @@ const TemplateList = ({useTemplateHelpers}) => {
           marginTop: getResponsiveHeight(64),
         }}
       >
-        <TouchableOpacity
+        <SvgButton
           onPress={() => setShowTemplateList(false)}
         >
           <EcoBackArrow height={getResponsiveHeight(16)} width={getResponsiveWidth(12)} />
-        </TouchableOpacity>
+        </SvgButton>
         <TextInput 
           style={{
             width: getResponsiveWidth(334),
@@ -88,6 +89,7 @@ const TemplateList = ({useTemplateHelpers}) => {
         }}
       >
         <TouchableOpacity
+          hitSlop={getResponsiveHeight(10)} 
           style={{
             // paddingHorizontal: getResponsiveWidth(10),
             // paddingBottom: getResponsiveHeight(4),
@@ -109,6 +111,7 @@ const TemplateList = ({useTemplateHelpers}) => {
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
+          hitSlop={getResponsiveHeight(10)} 
           onPress={() => setTemplateListState("org")}
         >
           <Text
@@ -123,6 +126,7 @@ const TemplateList = ({useTemplateHelpers}) => {
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
+          hitSlop={getResponsiveHeight(10)} 
           style={{
             marginRight: getResponsiveWidth(32),
           }}

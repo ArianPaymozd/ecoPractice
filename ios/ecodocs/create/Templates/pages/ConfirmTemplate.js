@@ -4,6 +4,7 @@ import EcoStarFilled from "../../../assets/icons/EcoStarFilled.svg"
 import EcoStarEmpty from "../../../assets/icons/EcoStarEmpty.svg"
 import EcoBackArrow from "../../../../assets/EcoBackArrow.svg"
 import { useGlobalState } from "../../../Context"
+import SvgButton from "../../../../ecoUI/SvgButton"
 
 const ConfirmTemplate = ({useTemplateHelpers}) => {
   const {
@@ -46,7 +47,7 @@ const ConfirmTemplate = ({useTemplateHelpers}) => {
           marginTop: getResponsiveHeight(76),
         }}
       >
-        <TouchableOpacity
+        <SvgButton
           onPress={() => setShowConfirmTemplate(false)}
         >
           <EcoBackArrow 
@@ -54,7 +55,7 @@ const ConfirmTemplate = ({useTemplateHelpers}) => {
             height={getResponsiveHeight(16)}
             strokewidth={getResponsiveWidth(2)} 
           />
-        </TouchableOpacity>
+        </SvgButton>
         <Text
           style={{
             color: '#F1F1F1',
@@ -67,7 +68,7 @@ const ConfirmTemplate = ({useTemplateHelpers}) => {
         >
           {selectedTemplate.formName}
         </Text>
-        <TouchableOpacity
+        <SvgButton
           style={{
             position: 'absolute',
             right: 0,
@@ -80,7 +81,7 @@ const ConfirmTemplate = ({useTemplateHelpers}) => {
           {
             !selectedTemplate.favorite && <EcoStarEmpty width={getResponsiveWidth(26)} height={getResponsiveHeight(24)} />
           }
-        </TouchableOpacity>
+        </SvgButton>
       </View>
 
       <Image
