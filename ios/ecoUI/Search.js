@@ -2,7 +2,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View, TouchableOpa
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useUniversalState } from '../Context';
 import * as Device from 'expo-device';
-import EcoSearchBackArrow from '../assets/EcoSearchBackArrow.svg';
+import EcoBackArrow from '../assets/EcoBackArrow.svg';
 import EcoSearch from '../assets/EcoSearch.svg';
 import EcoClearAll from '../assets/EcoClearAll.svg';
 
@@ -30,15 +30,16 @@ const Search = ({ subtext, backHandler, clearHandler, searching=false, autofocus
         entering={FadeIn}
         exiting={FadeOut}
         style={{
-          width: Device.deviceType='TABLET' ? getResponsiveWidth(534) : getResponsiveWidth(358),
+          width: Device.deviceType==='TABLET' ? getResponsiveWidth(534) : getResponsiveWidth(358),
           backgroundColor: '#0d0d0d',
-          borderRadius: 4,
+          borderRadius: 5,
           paddingHorizontal: getResponsiveWidth(16),
           flexDirection: 'row',
-          paddingVertical: getResponsiveHeight(12),
+          paddingVertical: getResponsiveHeight(10),
           alignItems: 'center',
           borderColor: searching ? '#3886C7' : '#696969',
           borderWidth: searching ? 1.25 : 1,
+          justifyContent: 'center',
         }}
       >
         <View style={{
@@ -46,12 +47,19 @@ const Search = ({ subtext, backHandler, clearHandler, searching=false, autofocus
           alignItems: 'center',
           justifyContent: 'space-between',  
         }}>
-          <Pressable onPress={() => backHandler}>
-            <EcoSearchBackArrow 
-              width={Device.deviceType='TABLET' ? getResponsiveHeight(8) : getResponsiveHeight(9)}
-              height={Device.deviceType='TABLET' ? getResponsiveHeight(14) : getResponsiveHeight(17)}
+          {searching ?
+            <Pressable onPress={backHandler}>
+              <EcoBackArrow 
+                width={Device.deviceType==='TABLET' ? getResponsiveHeight(8) : getResponsiveHeight(9)}
+                height={Device.deviceType==='TABLET' ? getResponsiveHeight(14) : getResponsiveHeight(17)}
+              />
+            </Pressable>
+            :
+            <EcoSearch 
+              width={Device.deviceType==='TABLET' ? getResponsiveWidth(23) : getResponsiveWidth(19)}
+              height={Device.deviceType==='TABLET' ? getResponsiveHeight(23) : getResponsiveHeight(18)}
             />
-          </Pressable>
+          }
           <TextInput 
             autoFocus={autofocus}
             placeholder={subtext}
@@ -62,19 +70,21 @@ const Search = ({ subtext, backHandler, clearHandler, searching=false, autofocus
             style={{
               marginLeft: getResponsiveWidth(16),
               color: '#F1F1F1',
-              fontSize: Device.deviceType='TABLET' ? getResponsiveHeight(16) : getResponsiveHeight(14),
+              fontSize: Device.deviceType==='TABLET' ? getResponsiveHeight(16) : getResponsiveHeight(14.5),
               fontFamily: 'Lato-Medium',
-              width: Device.deviceType='TABLET' ? getResponsiveWidth(440) : getResponsiveWidth(288),
+              width: Device.deviceType==='TABLET' ? getResponsiveWidth(440) : getResponsiveWidth(288),
             }}
             numberOfLines={1}
           />
+          {searching &&
+            <Pressable onPress={clearHandler}>
+              <EcoClearAll 
+                height={Device.deviceType==='TABLET' ? getResponsiveHeight(24) : getResponsiveHeight(22)}
+                width={Device.deviceType==='TABLET' ? getResponsiveWidth(24) : getResponsiveWidth(22)}
+              />
+            </Pressable>
+          }
         </View>
-        <Pressable onPress={() => clearHandler}>
-          <EcoCloseOffline 
-            height={Device.deviceType='TABLET' ? getResponsiveHeight(24) : getResponsiveHeight(22)}
-            width={Device.deviceType='TABLET' ? getResponsiveWidth(24) : getResponsiveWidth(22)}
-          />
-        </Pressable>
       </Animated.View>
     </View>
   );

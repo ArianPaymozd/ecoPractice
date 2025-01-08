@@ -17,6 +17,8 @@ import EcoWarning from '../../assets/icons/EcoWarning.svg';
 import Offline from './pages/OfflinePage';
 import useLoginHelpers from './useLoginHelpers';
 
+import Alert from '../../../ecoUI/Alert';
+
 const LoginPage = () => {
   const { 
     accountDisabled, 
@@ -106,6 +108,8 @@ const LoginPage = () => {
                   <EcoEyeOpen />
                 }
               </TouchableOpacity>
+              <Alert subtext={'No internet connection. Entering offline mode. Your changes will be saved locally.'} />
+          
             </View>
             <View style={{ ...gridArea(844, 9, [411, 1, 429, 8]) }}>
               {showError &&
@@ -133,8 +137,10 @@ const LoginPage = () => {
               useLoginHelpers={helpers}
             />
             <BufferScreen />
+            
           </View>
         </TouchableWithoutFeedback>
+        
       }
       {!isConnected && 
         <Offline />

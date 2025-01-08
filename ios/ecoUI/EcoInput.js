@@ -25,17 +25,17 @@ const EcoInput = ({ question, answer, placeholder, handler }) => {
         entering={FadeIn}
         exiting={FadeOut}
         style={{
-          width: Device.deviceType='TABLET' ? getResponsiveWidth(315) : getResponsiveWidth(325),
+          width: Device.deviceType==='TABLET' ? getResponsiveWidth(315) : getResponsiveWidth(325),
           flexDirection: 'column',
         }}
       >
         <Text
           style={{
             color: '#F1F1F1',
-            fontSize: Device.deviceType='TABLET' ? getResponsiveHeight(13.5) : getResponsiveHeight(12.5),
+            fontSize: Device.deviceType==='TABLET' ? getResponsiveHeight(13.5) : getResponsiveHeight(12.5),
             fontFamily: 'Poppins-Medium',
-						width: Device.deviceType='TABLET' ? getResponsiveWidth(315) : getResponsiveWidth(325),
-						marginBottom: Device.deviceType='TABLET' ? getResponsiveHeight(20) : getResponsiveHeight(16),
+						width: Device.deviceType==='TABLET' ? getResponsiveWidth(315) : getResponsiveWidth(325),
+						marginBottom: Device.deviceType==='TABLET' ? getResponsiveHeight(20) : getResponsiveHeight(16),
           }}
         >
           {question}
@@ -45,7 +45,7 @@ const EcoInput = ({ question, answer, placeholder, handler }) => {
 						color: '#F1F1F1',
 						fontSize: getResponsiveHeight(14),
 						fontFamily: 'Poppins-Medium',
-						width: Device.deviceType='TABLET' ? getResponsiveWidth(315) : getResponsiveWidth(325),
+						width: Device.deviceType==='TABLET' ? getResponsiveWidth(315) : getResponsiveWidth(325),
 						borderBottomWidth: 1.5,
 						borderBottomColor: '#717171',
 						paddingBottom: getResponsiveHeight(12),
