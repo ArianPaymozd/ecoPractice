@@ -21,6 +21,8 @@ import Dashboard from './pages/Dashboard';
 import Licenses from './pages/Licenses';
 import CreateOrg from './popups/CreateOrg';
 import TransferRequests from './popups/TransferRequests';
+import * as Device from 'expo-device';
+import Drawer from '../../../ecoUI/Drawer';
 
 const OrgSettings = () => {
   const {
@@ -108,7 +110,11 @@ const OrgSettings = () => {
       {showNewOrg &&
         <CreateOrg useOrgSettingshelpers={helpers} />
       }
-      {openDropdown && (
+      {openDropdown && (Device.deviceType === 'TABLET' ? (
+        <Drawer 
+          toggler={setOpenDropdown}
+        />
+      ) : (
         <Picker
           set={handleOrgSwitch}
           name='Switch Organization'
@@ -116,7 +122,7 @@ const OrgSettings = () => {
           selected={orgCode}
           toggler={setOpenDropdown}
         />
-      )}
+      ))}
       {showLicensePage && <Licenses useOrgSettingshelpers={helpers} />}
       {showTransferRequests && 
         <TransferRequests useOrgSettingshelpers={helpers} />
