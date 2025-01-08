@@ -5,6 +5,7 @@ import { useGlobalState } from "../../../Context"
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
 import EcoArrowV2 from '../../../assets/icons/EcoArrowV2.svg';
 import EcoEye from '../../../assets/icons/EcoEye.svg';
+import SvgButton from "../../../../ecoUI/SvgButton";
 
 const Versions = ({useModalHelpers}) => {
   const {
@@ -57,9 +58,9 @@ const Versions = ({useModalHelpers}) => {
         alignItems: 'center',
         marginTop: getResponsiveHeight(76),
       }}>
-        <TouchableOpacity onPress={() => setShowVersionControl(false)}>
+        <SvgButton onPress={() => setShowVersionControl(false)}>
           <EcoBackArrow />
-        </TouchableOpacity>
+        </SvgButton>
         <Text
           style={{
             ...styles.headerText,
@@ -121,6 +122,7 @@ const Versions = ({useModalHelpers}) => {
                   {
                     index === 0 && (
                       <TouchableOpacity
+                        hitSlop={getResponsiveHeight(10)}
                         onPress={() => setDocVersionDates(docVersionDates === 'newest' ? 'oldest' : 'newest')}
                         style={{
                           alignItems: 'center',
@@ -172,15 +174,20 @@ const Versions = ({useModalHelpers}) => {
                           flexDirection: 'row',
                           alignItems: 'center',
                         }}>
-                          <TouchableOpacity                 
+                          <SvgButton 
+                            hitSlop={getResponsiveHeight(10)}                
                             onPress={() => {
                               setPreviewVersion(version)
                               setShowPreviewVersion(true)
                             }}>
                             <EcoEye />
-                          </TouchableOpacity>
+                          </SvgButton>
       
                           <TouchableOpacity
+                            hitSlop={getResponsiveHeight(8)}    
+                            style={{
+                              marginLeft: getResponsiveWidth(16),
+                            }}
                             onPress={() => {
                               setPreviewVersion(version)
                               setShowLoadVersion(true)
@@ -190,7 +197,6 @@ const Versions = ({useModalHelpers}) => {
                               fontSize: getResponsiveHeight(14),
                               color: '#93ddff',
                               fontFamily: 'Poppins-SemiBold',
-                              marginLeft: getResponsiveWidth(16),
                             }}>
                               Load
                             </Text>

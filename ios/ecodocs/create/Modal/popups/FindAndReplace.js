@@ -12,6 +12,7 @@ import EcoX from '../../../assets/icons/EcoX.svg';
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useEffect } from "react";
+import SvgButton from "../../../../ecoUI/SvgButton";
 
 
 const FindAndReplace = ({useModalHelpers, setShowModal}) => {
@@ -49,21 +50,20 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
   return (
     <>
       <View style={{
+        marginTop: getResponsiveHeight(76),
         paddingHorizontal: getResponsiveWidth(16),
         zIndex: 25,
         backgroundColor: '#1E1E1E',  
         height: getResponsiveHeight(170),
       }}>
-        <TouchableOpacity
+        <SvgButton
           onPress={() => setShowModal(false)}
           style={{ 
-            marginTop: getResponsiveHeight(76),
-            width: getResponsiveHeight(32),
-            height: getResponsiveHeight(32),
+            alignSelf: 'flex-start',
           }}
         >
           <EcoX />
-        </TouchableOpacity>
+        </SvgButton>
       </View>
 
         <Animated.View style={[{

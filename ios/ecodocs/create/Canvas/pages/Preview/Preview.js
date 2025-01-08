@@ -15,6 +15,7 @@ import DragableItem from "./DragableItem";
 import Seperator from "./Seperator";
 import StaticItem from "./StaticItem";
 import { useGlobalState } from "../../../../Context";
+import SvgButton from "../../../../../ecoUI/SvgButton";
 
 const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 	const {
@@ -84,10 +85,10 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 				justifyContent: 'space-between',
 				paddingHorizontal: getResponsiveWidth(16),
 			}}>
-				<TouchableOpacity
+				<SvgButton
 					onPress={() => handleBack()}>
 					<EcoX />
-				</TouchableOpacity>
+				</SvgButton>
 
 				<View style={{
 					flexDirection: 'row',
@@ -95,6 +96,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 				}}>
 					<TouchableOpacity
 						onPress={() => setIsStatic(!isStatic)}
+						hitSlop={getResponsiveHeight(10)}
 						style={{
 							borderRadius: 50,
 							width: getResponsiveWidth(28),
@@ -119,21 +121,24 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 							}}
 						/>
 					</TouchableOpacity>
-					<TouchableOpacity
+					<SvgButton
+						hitSlop={getResponsiveHeight(10)}
 						style={{ marginRight: getResponsiveWidth(24) }}
 						onPress={() => handleUndo()}
 					>
 						<EcoUndo />
-					</TouchableOpacity>
+					</SvgButton>
 
-					<TouchableOpacity
+					<SvgButton
+						hitSlop={getResponsiveHeight(10)}
 						style={{ marginRight: getResponsiveWidth(24) }}
 						onPress={() => handleRedo()}
 					>
 						<EcoRedo />
-					</TouchableOpacity>
+					</SvgButton>
 
 					<TouchableOpacity
+						hitSlop={getResponsiveHeight(10)}
 						onPress={() => handleSubmit()}
 					>
 						<Text

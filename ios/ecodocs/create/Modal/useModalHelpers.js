@@ -10,7 +10,7 @@ import { shareAsync } from 'expo-sharing';
 import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from "react-redux";
-import { replaceDocInfo, replaceElements, replacePreviewElements, replaceVersions } from "../../slices/docsDataSlice";
+import { replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
 
 const useModalHelpers = (useCreateHelpers) => {
 

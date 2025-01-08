@@ -22,6 +22,7 @@ import EcoOrientation from '../../../assets/icons/EcoOrientation.svg';
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
 import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry";
 import { Orientation } from "expo-print";
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 const PageSetup = ({useModalHelpers}) => {
   const {
@@ -84,13 +85,13 @@ const PageSetup = ({useModalHelpers}) => {
             alignItems: 'center',
             marginTop: getResponsiveHeight(24),
         }}>
-          <TouchableOpacity 
+          <SvgButton 
             onPress={() => setShowPageSetup(false)}
           >
             <EcoCheck 
               stroke='#76b1cc'
             />
-          </TouchableOpacity>
+          </SvgButton>
           <Text 
             style={{
               fontSize: getResponsiveWidth(16),
@@ -128,6 +129,7 @@ const PageSetup = ({useModalHelpers}) => {
                 alignItems: 'center',
             }}>
               <TouchableOpacity
+						    hitSlop={getResponsiveHeight(8)} 
                 onPress={() => {
                   handleChangeOrientation('portrait');
                 }}
@@ -160,6 +162,7 @@ const PageSetup = ({useModalHelpers}) => {
               <View style={{marginRight: getResponsiveHeight(16)}}></View>
 
               <TouchableOpacity 
+						    hitSlop={getResponsiveHeight(8)} 
                 onPress={() => {
                 handleChangeOrientation('landscape');
               }}
@@ -188,6 +191,7 @@ const PageSetup = ({useModalHelpers}) => {
         </View>
 
         <TouchableOpacity
+					hitSlop={getResponsiveHeight(10)} 
           onPress={() => {setShowPaperSize(true);}}
           style={{
             flexDirection: 'row',
@@ -221,6 +225,7 @@ const PageSetup = ({useModalHelpers}) => {
         </TouchableOpacity>
 
         <TouchableOpacity
+					hitSlop={getResponsiveHeight(10)} 
           onPress={() => setShowMargins(true)}
           style={{
             flexDirection: 'row',
@@ -283,9 +288,9 @@ const PageSetup = ({useModalHelpers}) => {
                     alignItems: "center",
                     marginTop: getResponsiveHeight(20),
                   }}>
-                    <TouchableOpacity onPress={() => setShowMargins(false)}>
+                    <SvgButton onPress={() => setShowMargins(false)}>
                       <EcoBackArrow />
-                    </TouchableOpacity>
+                    </SvgButton>
                     <Text style={{
                       fontSize: getResponsiveHeight(16), 
                       ...styles.headerText,

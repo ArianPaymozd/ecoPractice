@@ -16,6 +16,7 @@ import EcoCheck from '../../../assets/icons/EcoCheck.svg';
 import EcoTagsPlus from '../../../assets/icons/EcoTagsPlus.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import EcoDeleteTick from '../../../assets/icons/EcoDeleteTick.svg';
+import SvgButton from "../../../../ecoUI/SvgButton";
 
 const Tags = ({useModalHelpers}) => {
   const {
@@ -65,13 +66,13 @@ const Tags = ({useModalHelpers}) => {
               flexDirection: 'row', 
               alignItems: 'center',
           }}>
-            <TouchableOpacity
+            <SvgButton
               onPress={() => setShowTags(false)}
             >
               <EcoCheck 
                 stroke='#76b1cc'
               />
-            </TouchableOpacity>
+            </SvgButton>
 
             <Text
               style={{
@@ -85,6 +86,7 @@ const Tags = ({useModalHelpers}) => {
           </View>
 
           <TouchableOpacity
+            hitSlop={getResponsiveHeight(10)}
             onPress={() => setShowClearTagsPopup(true)}>
             <Text
               style={{
@@ -128,11 +130,12 @@ const Tags = ({useModalHelpers}) => {
           }} />
 
           {newTagName.length > 0 ? 
-            <Pressable
+            <SvgButton
+              hitSlop={getResponsiveHeight(10)}
               onPress={() => setNewTagName('')}
             >
               <EcoClearAll />
-            </Pressable> : <EcoTagsPlus />}
+            </SvgButton> : <EcoTagsPlus />}
 
         </View>
 
@@ -168,9 +171,9 @@ const Tags = ({useModalHelpers}) => {
                           {item}
                         </Text>
 
-                        <Pressable onPress={() => handleRemoveTag(item)}>
+                        <SvgButton onPress={() => handleRemoveTag(item)}>
                           <EcoDeleteTick />
-                        </Pressable>
+                        </SvgButton>
 
                       </View>
                     )
@@ -207,9 +210,9 @@ const Tags = ({useModalHelpers}) => {
                       {item}
                     </Text>
 
-                    <Pressable onPress={() => handleRemoveTag(item)}>
+                    <SvgButton onPress={() => handleRemoveTag(item)}>
                       <EcoDeleteTick />
-                    </Pressable>
+                    </SvgButton>
 
                   </View>
                 )
