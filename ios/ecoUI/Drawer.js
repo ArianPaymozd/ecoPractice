@@ -1,9 +1,10 @@
-import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
-import Animated, { FadeIn, FadeInLeft, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View, TouchableOpacity, Text } from 'react-native';
+import Animated, { FadeIn, FadeInLeft, FadeOut, SlideInDown, SlideOutDown, FadeInRight, SlideInLeft, SlideInRight, SlideOutLeft, SlideOutRight} from 'react-native-reanimated';
 import { useUniversalState } from '../Context';
-import * as Device from 'expo-device';
+import EcoBackArrow from '../assets/EcoBackArrow.svg';
 
-const Drawer = ({ children, isLeft, width=Device.deviceType==='TABLET' ? 145 : 155 }) => {
+
+const Drawer = ({ children, isLeft=true, width=396, toggler, }) => {
   const { 
     deviceHeight, 
     deviceWidth, 
@@ -32,13 +33,15 @@ const Drawer = ({ children, isLeft, width=Device.deviceType==='TABLET' ? 145 : 1
           height: deviceHeight,
           backgroundColor: 'rgba(0,0,0,0.83)',
         }}
-      />
+      >
+        <Pressable style={{ width: '100%', height: '100%' }} onPress={() => toggler(false)}></Pressable>
+      </Animated.View>
       <Animated.View
-        entering={isLeft ? FadeInLeft : FadeInRight}
-        exiting={isLeft ? FadeOutRight : FadeInLeft}
+        entering={isLeft ? SlideInLeft : SlideInRight}
+        exiting={isLeft ? SlideOutLeft : SlideOutRight}
         style={{
-          width: getResponsiveWidth(396),
-          backgroundColor: '#1e1e1e',
+          width: width,
+          backgroundColor: '#2f2f2f',
           borderTopLeftRadius: isLeft ? 0 : 5,
 					borderTopRightRadius: isLeft ? 5 : 0,
 					borderBottomLeftRadius: isLeft ? 0 : 5,
@@ -46,6 +49,7 @@ const Drawer = ({ children, isLeft, width=Device.deviceType==='TABLET' ? 145 : 1
           paddingHorizontal: getResponsiveWidth(40),
           flexDirection: 'column',
           paddingVertical: getResponsiveHeight(24),
+          height: deviceHeight,
         }}
       >
         <View>
