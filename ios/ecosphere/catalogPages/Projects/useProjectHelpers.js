@@ -399,7 +399,7 @@ const useProjectHelpers = () => {
     },
     headerText: {
       color: '#F1F1F1',
-      fontSize: getResponsiveHeight(26),
+      fontSize: getResponsiveHeight(22),
       fontFamily: 'Poppins-SemiBold',
     },
     subheaderText: {

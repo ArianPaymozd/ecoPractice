@@ -9,7 +9,6 @@ import RenderApp from './RenderApp';
 import BufferScreen from './universalComponents/BufferScreen';
 import PopupMessage from './universalComponents/PopupMessage';
 import Syncing from './universalComponents/Syncing';
-import OfflineMessage from './universalComponents/OfflineMessage';
 import Alert from './ecoUI/Alert';
 import {StatusBar} from 'expo-status-bar'
 import store from './store'

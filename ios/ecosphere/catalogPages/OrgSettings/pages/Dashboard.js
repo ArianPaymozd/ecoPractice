@@ -111,6 +111,9 @@ const Dashboard = ({useOrgSettingshelpers}) => {
                   setShowNewOrg(true);
                   setShowMainNav(false);
                 }}
+                style={{
+                  marginRight: getResponsiveWidth(12),
+                }}
               >
                 <EcoBluePlus width={getResponsiveHeight(21)} height={getResponsiveHeight(21)} />
               </SvgButton>

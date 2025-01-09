@@ -4,6 +4,7 @@ import { gridArea } from '../../../../layoutHelpers';
 import Config from '../../../../Config';
 import { useUniversalState } from '../../../../Context';
 import SlideUp from '../../../../universalComponents/SlideUp';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 const PasswordReset = ({ useLoginHelpers }) => {
   const { 
@@ -32,7 +33,7 @@ const PasswordReset = ({ useLoginHelpers }) => {
     <>
       {!sent &&
         <SlideUp toggler={setResetingPassword} padding={true} avoid={true}>
-            <Text style={{...styles.headerText, marginTop: getResponsiveHeight(26), fontSize: getResponsiveHeight(20)}}>Forgot password?</Text>
+            <Text style={{...styles.headerText, marginTop: getResponsiveHeight(24), fontSize: getResponsiveHeight(18)}}>Forgot password?</Text>
             <Text style={{...styles.bodyText, marginTop: getResponsiveHeight(16), fontSize: getResponsiveHeight(13)}}>
               Please enter the email associated with your account below to begin the recovery process.
             </Text>
@@ -43,7 +44,7 @@ const PasswordReset = ({ useLoginHelpers }) => {
                 ...styles.inputBox, 
                 ...styles.inputText, 
                 fontSize: getResponsiveHeight(14), 
-                marginTop: getResponsiveHeight(32), 
+                marginTop: getResponsiveHeight(40), 
                 paddingVertical: getResponsiveHeight(16), 
                 paddingHorizontal: getResponsiveWidth(24), 
                 width: getResponsiveWidth(358),
@@ -52,30 +53,25 @@ const PasswordReset = ({ useLoginHelpers }) => {
               onChangeText={lowercaseResetEmail}
             />
             <View
-              style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(56), marginBottom: getResponsiveHeight(48) }}
+              style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52), marginBottom: getResponsiveHeight(48) }}
             >
               <TouchableOpacity
                 onPress={() => setResetingPassword(false)}
-                style={{
-                  ...styles.modalButton,
-                  height: getResponsiveHeight(46),
-                  width: getResponsiveWidth(171),
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
               >
-                <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(16) }}>Cancel</Text>
+                <EcoButton
+                  subtext='Cancel'
+                  color='#3f3f3f'
+                  width={getResponsiveWidth(171)}
+                />
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => handleSendEmail()}
-                style={{
-                  ...styles.modalButton,
-                  height: getResponsiveHeight(46),
-                  backgroundColor: '#76b1cc',
-                  width: getResponsiveWidth(171),
-                }}
               >
-                <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(16) }}>Send</Text>
+                <EcoButton
+                  subtext='Send'
+                  color='#76b1cc'
+                  width={getResponsiveWidth(171)}
+                />
               </TouchableOpacity>
             </View>
         </SlideUp>
@@ -93,20 +89,17 @@ const PasswordReset = ({ useLoginHelpers }) => {
               {/* <Button title='Return' onPress={() => setResetingPassword(false)} /> */}
               <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
                 <TouchableOpacity
-                  style={{
-                    ...styles.modalButton,
-                    marginTop: getResponsiveHeight(56),
-                    height: getResponsiveHeight(46),
-                    backgroundColor: '#76b1cc',
-                    width: getResponsiveWidth(171),
-                  }}
                   onPress={() => {
                     setSent(false)
                     setResetingPassword(false);
                     setEmail('');
                   }}
                 >
-                  <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(16) }}>Return</Text>
+                    <EcoButton
+                      subtext='Return'
+                      color= '#76B1CC'
+                      width={getResponsiveWidth(171)}
+                    />
                 </TouchableOpacity>
               </View>
             </View>

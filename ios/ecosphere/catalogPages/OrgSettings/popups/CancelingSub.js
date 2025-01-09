@@ -21,6 +21,7 @@ import EcoBack from '../../../assets/icons/EcoBack.svg';
 import EcoBlueCheck from '../../../../assets/EcoBlueCheck.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 const CancelingSub = ({useOrgSettingshelpers}) => {
   const {
@@ -204,42 +205,26 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
             onPress={() => {
               setCancelingSub(false), setShowMainNav(true);
             }}
-            style={{
-              ...styles.backButton,
-              width: getResponsiveWidth(155),
-              backgroundColor: '#1e1e1e',
-              borderColor: '#707070',
-              borderWidth: 1.5,
-            }}
           >
-            <Text style={{...styles.buttonText}}>Cancel</Text>
+            <EcoButton 
+              subtext={'Cancel'}
+              borderColor='#707070'
+              border={true}
+            />
           </TouchableOpacity>
 
-          {quantity > 0 &&
-            <TouchableOpacity
-              style={{
-                ...styles.createButton,
-                width: getResponsiveWidth(155),
-                backgroundColor: '#cf6679',
-              }}
-              onPress={() => {
-                handleRemoveSub();
-              }}
-            >
-              <Text style={{...styles.buttonText, color: '#f1f1f1'}}>Remove</Text>
-            </TouchableOpacity>
-          }
-          {quantity <= 0 &&
-            <View
-              style={{
-                ...styles.createButton,
-                width: getResponsiveWidth(155),
-                backgroundColor: '#3f3f3f',
-              }}
-              >
-              <Text style={{...styles.buttonText, color: '#818181'}}>Remove</Text>
-            </View>
-          }
+          <TouchableOpacity
+            onPress={() => {
+              handleRemoveSub();
+            }}
+            disabled={quantity <= 0}
+          >
+            <EcoButton 
+              subtext={'Remove'}
+              color={quantity <= 0 ? '#3f3f3f' : '#cf6679'}
+              textColor={quantity <= 0 ? '#727272' : '#f1f1f1'}
+            />
+          </TouchableOpacity>
         </View>
       </View>
     </>

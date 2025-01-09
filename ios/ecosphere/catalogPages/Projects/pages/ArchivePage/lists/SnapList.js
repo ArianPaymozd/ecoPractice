@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 import EcoMore from '../../../../../assets/icons/EcoMore.svg';
 import EcoContinue from '../../../../../assets/icons/EcoContinue.svg';
 import { useUniversalState } from "../../../../../../Context";
+import SvgButton from "../../../../../../ecoUI/SvgButton";
 
 const SnapList = ({useArchiveHelpers}) => {
   const {

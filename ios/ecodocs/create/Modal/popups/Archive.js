@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View, StyleSheet} from "react-native"
 import { useUniversalState } from "../../../../Context"
 import { useGlobalState } from "../../../Context"
+import EcoButton from "../../../../ecoUI/EcoButton"
 
 const Archive = ({useModalHelpers, useCreateHelpers}) => {
   const {
@@ -83,37 +84,22 @@ const Archive = ({useModalHelpers, useCreateHelpers}) => {
         }}>
           <TouchableOpacity 
             onPress={() => setShowArchive(false)}
-            style={{
-              ...styles.cancelButton, 
-              width: getResponsiveWidth(155),
-              paddingVertical: getResponsiveHeight(10),
-            }}
           >
-            <Text style={{
-              ...styles.buttonText,
-              fontSize: getResponsiveHeight(13),
-            }}>
-              Cancel
-            </Text>
+            <EcoButton 
+              subtext={'Cancel'}
+              borderColor='#707070'
+              border={true}
+            />
           </TouchableOpacity>
-
           <TouchableOpacity 
           onPress={() =>{{handleArchive(); handleLeaveCanvas()}}}
-          style={{
-            ...styles.fillButton,
-            width: getResponsiveWidth(155),
-            paddingVertical: getResponsiveHeight(10),
-          }}>
-            <Text style={{
-              ...styles.buttonText,
-              fontSize: getResponsiveHeight(13),
-            }}>
-              Archive
-            </Text>
+          >
+            <EcoButton 
+              subtext={'Archive'}
+              color={'#cf6679'}
+            />
           </TouchableOpacity>
-
         </View>
-
       </View>
     </View>
   )

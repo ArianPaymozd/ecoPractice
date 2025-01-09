@@ -38,6 +38,7 @@ import CopyAsset from '../pages/CopyAsset/CopyAsset';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../universalComponents/SlideUp';
 import useModalHelpers from '../useModalHelpers';
+import EcoButton from '../../../../../ecoUI/EcoButton';
 
 const RenameAsset = ({useModalHelpers}) => {
   const {
@@ -100,7 +101,7 @@ const RenameAsset = ({useModalHelpers}) => {
 
 
   return (
-    <SlideUp toggler={() => {setRenamingAsset(false); setRenameStationError(false); setNewAssetName("")}} zIndex={15} padding={true}>
+    <SlideUp toggler={() => {setRenamingAsset(false); setRenameStationError(false);}} zIndex={15} padding={true}>
       <View
         style={{
           flexDirection: 'row',
@@ -110,7 +111,7 @@ const RenameAsset = ({useModalHelpers}) => {
         }}
       >
         <TouchableOpacity
-          onPress={() => {setRenamingAsset(false); setRenameStationError(false); setNewAssetName("")}}
+          onPress={() => {setRenamingAsset(false); setRenameStationError(false);}}
         >
           <EcoCloseX height={getResponsiveHeight(13)}/>
         </TouchableOpacity>
@@ -121,7 +122,7 @@ const RenameAsset = ({useModalHelpers}) => {
             fontSize: getResponsiveHeight(18),
           }}
         >
-          Rename Asset
+          Rename Data
         </Text>
       </View>
       <TextInput
@@ -173,31 +174,24 @@ const RenameAsset = ({useModalHelpers}) => {
         }}
       >
         <TouchableOpacity
-          onPress={() => {setRenamingAsset(false); setRenameStationError(false); setNewAssetName("")}}
-          style={{
-            ...styles.modalButton,
-            height: getResponsiveHeight(47),
-            width: getResponsiveWidth(171),
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
+          onPress={() => {setRenamingAsset(false); setRenameStationError(false);}}
         >
-          <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(16) }}>Cancel</Text>
+          <EcoButton
+            subtext='Cancel'
+            color= '#3f3f3f'
+            width={getResponsiveWidth(171)}
+          />
         </TouchableOpacity>
         <TouchableOpacity
           onPress={async () => await handleSubmit()}
-          style={{
-            ...styles.modalButton,
-            backgroundColor: !newAssetName.length ? "#3F3F3F" : '#76b1cc',
-            flexDirection: 'row',
-            height: getResponsiveHeight(47),
-            width: getResponsiveWidth(171),
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
           disabled={!newAssetName.length}
         >
-          <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(16), color: !newAssetName.length ? "#727272" : "#F1F1F1" }}>Save</Text>
+          <EcoButton 
+            subtext={'Rename'}
+            color={!newAssetName.length ? '#3f3f3f' : '#76b1cc'}
+            width={getResponsiveWidth(171)}
+            textColor={!newAssetName.length ? '#727272' : '#f1f1f1'}
+          />
         </TouchableOpacity>
       </View>
     </SlideUp>
