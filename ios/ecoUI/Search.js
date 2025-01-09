@@ -5,6 +5,7 @@ import * as Device from 'expo-device';
 import EcoBackArrow from '../assets/EcoBackArrow.svg';
 import EcoSearch from '../assets/EcoSearch.svg';
 import EcoClearAll from '../assets/EcoClearAll.svg';
+import SvgButton from './SvgButton';
 
 
 const Search = ({ subtext, backHandler, clearHandler, searching=false, autofocus=false, searchValue, searchOnChange}) => {
@@ -48,12 +49,14 @@ const Search = ({ subtext, backHandler, clearHandler, searching=false, autofocus
           justifyContent: 'space-between',  
         }}>
           {searching ?
-            <Pressable onPress={backHandler}>
+            <SvgButton 
+              onPress={backHandler}
+            >
               <EcoBackArrow 
                 width={Device.deviceType==='TABLET' ? getResponsiveHeight(8) : getResponsiveHeight(9)}
                 height={Device.deviceType==='TABLET' ? getResponsiveHeight(14) : getResponsiveHeight(17)}
               />
-            </Pressable>
+            </SvgButton>
             :
             <EcoSearch 
               width={Device.deviceType==='TABLET' ? getResponsiveWidth(23) : getResponsiveWidth(19)}
@@ -77,12 +80,12 @@ const Search = ({ subtext, backHandler, clearHandler, searching=false, autofocus
             numberOfLines={1}
           />
           {searching &&
-            <Pressable onPress={clearHandler}>
+            <SvgButton onPress={clearHandler}>
               <EcoClearAll 
                 height={Device.deviceType==='TABLET' ? getResponsiveHeight(24) : getResponsiveHeight(22)}
                 width={Device.deviceType==='TABLET' ? getResponsiveWidth(24) : getResponsiveWidth(22)}
               />
-            </Pressable>
+            </SvgButton>
           }
         </View>
       </Animated.View>

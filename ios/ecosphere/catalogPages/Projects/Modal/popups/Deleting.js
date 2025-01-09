@@ -148,38 +148,6 @@ const Deleting = ({useModalHelpers}) => {
                 border={true}
               />
             </TouchableOpacity>
-            {/* <TouchableOpacity
-              onPress={() => setDeleting(false)}
-              style={{
-                ...styles.modalButton,
-                height: getResponsiveHeight(45),
-                width: getResponsiveWidth(155),
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#f1f1f1' }}>
-                Cancel
-              </Text>
-            </TouchableOpacity> */}
-            {/* <TouchableOpacity
-              onPress={async () => {
-                await handleDelete();
-              }}
-              style={{
-                ...styles.modalButton,
-                backgroundColor: '#cf6679',
-                flexDirection: 'row',
-                height: getResponsiveHeight(45),
-                width: getResponsiveWidth(155),
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#f1f1f1' }}>
-                Archive
-              </Text>
-            </TouchableOpacity> */}
             <TouchableOpacity onPress={async () => {
                 await handleDelete();
               }}>

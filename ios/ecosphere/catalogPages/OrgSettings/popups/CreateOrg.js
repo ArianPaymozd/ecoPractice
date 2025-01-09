@@ -12,6 +12,7 @@ import EcoBack from '../../../assets/icons/EcoBack.svg';
 import SlideUp from '../../../../universalComponents/SlideUp';
 import { useGlobalState } from '../../../Context';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 const CreateOrg = ({useOrgSettingshelpers}) => {
   const {
@@ -133,21 +134,29 @@ const CreateOrg = ({useOrgSettingshelpers}) => {
           }}
         >
           <TouchableOpacity
-            style={{ ...styles.backButton, ...buttonDimentions }}
             onPress={() => {
               setShowMainNav(true);
               setShowNewOrg(false);
             }}
           >
-            <Text style={{ ...styles.buttonText }}>Cancel</Text>
+            <EcoButton
+              subtext='Cancel'
+              color= '#3f3f3f'
+              width={getResponsiveWidth(171)}
+            />
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => {
               handleCreateOrg();
             }}
-            style={{ ...styles.createButton, ...buttonDimentions }}
+            disabled={!newOrgName.length}
           >
-            <Text style={{ ...styles.buttonText }}>Create</Text>
+            <EcoButton
+              subtext='Create'
+              color= {newOrgName.length ? '#76b1cc' : '#3f3f3f'}
+              width={getResponsiveWidth(171)}
+              textColor={!newOrgName.length ? '#727272' : '#f1f1f1'}
+            />
           </TouchableOpacity>
         </View>
       </View>

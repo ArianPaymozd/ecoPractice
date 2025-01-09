@@ -38,6 +38,7 @@ import CopyAsset from '../pages/CopyAsset/CopyAsset';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../universalComponents/SlideUp';
 import useModalHelpers from '../useModalHelpers';
+import EcoButton from '../../../../../ecoUI/EcoButton';
 
 const Rename = ({useModalHelpers}) => {
   const {
@@ -265,30 +266,23 @@ const Rename = ({useModalHelpers}) => {
       >
         <TouchableOpacity
           onPress={() => {setEditing(false); setNewClient(''); setNewName(''); setNewNumber('')}}
-          style={{
-            ...styles.modalButton,
-            height: getResponsiveHeight(47),
-            width: getResponsiveWidth(171),
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
         >
-          <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(16) }}>Cancel</Text>
+          <EcoButton
+            subtext='Cancel'
+            color= '#3F3F3F'
+            width={getResponsiveWidth(171)}
+          />
         </TouchableOpacity>
         <TouchableOpacity
           onPress={async () => await handleSubmit()}
-          style={{
-            ...styles.modalButton,
-            backgroundColor: !newName.length && !newClient.length && !newNumber.length ? "#3F3F3F" : '#76b1cc',
-            flexDirection: 'row',
-            height: getResponsiveHeight(47),
-            width: getResponsiveWidth(171),
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
           disabled={!newName.length && !newClient.length && !newNumber.length}
         >
-          <Text style={{ ...styles.buttonText, fontSize: getResponsiveHeight(16), color: !newName.length && !newClient.length && !newNumber.length ? "#727272" : "#F1F1F1" }}>Save</Text>
+          <EcoButton
+            subtext='Save'
+            color= '#76B1CC'
+            width={getResponsiveWidth(171)}
+            textColor={!newName.length && !newClient.length && !newNumber.length ? "#727272" : "#F1F1F1"}
+          />
         </TouchableOpacity>
       </View>
     </SlideUp>

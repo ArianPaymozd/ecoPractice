@@ -11,6 +11,7 @@ import EcoCloseX from '../../../assets/icons/EcoCloseX.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
 import SlideUp from '../../../../universalComponents/SlideUp';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 const CreateFolder = ({useCreatePageHelpers}) => {
 
@@ -103,19 +104,27 @@ const CreateFolder = ({useCreatePageHelpers}) => {
         }}
       >
         <TouchableOpacity
-          style={{ ...styles.backButton, ...buttonDimentions }}
           onPress={() => {
             setCreatingFolder(false);
             setFolderError('');
           }}
         >
-          <Text style={{ ...styles.buttonText }}>Back</Text>
+          <EcoButton 
+            subtext={'Cancel'}
+            color={'#3F3F3F'}
+            width={getResponsiveWidth(171)}
+          />
         </TouchableOpacity>
         <TouchableOpacity
-          style={{ ...styles.createButton, ...buttonDimentions }}
           onPress={() => handleCreateFolder()}
+          disabled={!newFolder.length}
         >
-          <Text style={{ ...styles.buttonText }}>Create Folder</Text>
+          <EcoButton
+            subtext='Create Folder'
+            color= {newFolder.length ? '#76B1CC' : '#3F3F3F'}
+            width={getResponsiveWidth(171)}
+            textColor={newFolder.length ? '#f1f1f1' : '#727272'}
+          />
         </TouchableOpacity>
       </View>
     </SlideUp>

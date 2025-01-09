@@ -17,6 +17,7 @@ import EcoWarning from '../../../assets/icons/EcoWarning.svg';
 import EcoDropDownArrow from '../../../assets/icons/EcoDropDownArrow.svg';
 import SlideUp from '../../../../universalComponents/SlideUp';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 const CreateProject = ({useCreatePageHelpers}) => {
   const {
@@ -209,20 +210,28 @@ const CreateProject = ({useCreatePageHelpers}) => {
           style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52), marginBottom: getResponsiveHeight(36) }}
         >
           <TouchableOpacity
-            style={{ ...styles.backButton, ...buttonDimentions }}
             onPress={() => {
               setShowAddAssetState('');
               setSelectedFolder('');
               setShowCreateProject(false)
             }}
           >
-            <Text style={{ ...styles.buttonText }}>Back</Text>
+            <EcoButton
+              subtext='Cancel'
+              color= '#3F3F3F'
+              width={getResponsiveWidth(171)}
+            />
           </TouchableOpacity>
           <TouchableOpacity
-            style={{ ...styles.createButton, ...buttonDimentions }}
             onPress={() => handleProjectCreation()}
+            disabled={!newName.length || !newClient.length || !newNumber.length}
           >
-            <Text style={{ ...styles.buttonText }}>Create Project</Text>
+            <EcoButton
+              subtext='Create Project'
+              color= {!newName.length || !newClient.length || !newNumber.length ? '#3f3f3f' : '#76B1CC'}
+              width={getResponsiveWidth(171)}
+              textColor={!newName.length || !newClient.length || !newNumber.length ? '#727272' : '#f1f1f1'}
+            />
           </TouchableOpacity>
         </View>
       </SlideUp>

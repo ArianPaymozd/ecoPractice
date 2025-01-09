@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { gridArea } from '../../../../layoutHelpers';
 import { useUniversalState } from '../../../../Context';
 import { useGlobalState } from '../../../Context';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 
 const Clearing = ({useAlertHelpers}) => {
@@ -79,48 +80,22 @@ const Clearing = ({useAlertHelpers}) => {
               setClearing(false);
               setShowMainNav(true);
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              borderWidth: 1.5,
-              borderColor: '#5D5D5D',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
           >
-            <Text
-              style={{
-                color: '#F1F1F1',
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-Bold',
-              }}
-            >
-              Cancel
-            </Text>
+            <EcoButton 
+              subtext={'Cancel'}
+              borderColor='#707070'
+              border={true}
+            />
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => {
               handleClearAll();
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#CF6679',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                color: '#F1F1F1',
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-Bold',
-              }}
-            >
-              Clear All
-            </Text>
+          >              
+          <EcoButton 
+            subtext={'Clear All'}
+            color={'#cf6679'}
+          />
           </TouchableOpacity>
         </View>
       </View>

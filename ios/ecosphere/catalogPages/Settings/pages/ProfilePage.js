@@ -13,6 +13,7 @@ import EcoError from '../../../assets/icons/EcoError.svg';
 
 import SlideUp from '../../../../universalComponents/SlideUp';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 const ProfilePage = ({useSettingsHelpers}) => {
 
@@ -183,7 +184,6 @@ const ProfilePage = ({useSettingsHelpers}) => {
         }}
       >
         <TouchableOpacity
-          style={{ ...styles.grayButton, alignItems: 'center', ...fullPageButtonDimentions }}
           onPress={() => {
             setSelectedSetting('');
             setNewFirstName(firstName);
@@ -191,32 +191,22 @@ const ProfilePage = ({useSettingsHelpers}) => {
             setNewProfilePicture(null);
           }}
         >
-          <Text style={{ ...styles.buttonText }}>Cancel</Text>
+          <EcoButton
+            subtext='Cancel'
+            color= '#3f3f3f'
+            width={getResponsiveWidth(171)}
+          />
         </TouchableOpacity>
         <TouchableOpacity
           disabled={newProfilePicture == null && firstName == newFirstName && lastName == newLastName}
-          style={{
-            ...styles.blueButton,
-            alignItems: 'center',
-            ...fullPageButtonDimentions,
-            backgroundColor:
-              newProfilePicture == null && firstName == newFirstName && lastName == newLastName ?
-                '#3F3F3F'
-              : '#76B1CC',
-          }}
           onPress={() => handleUpdateUser()}
         >
-          <Text
-            style={{
-              ...styles.buttonText,
-              color:
-                newProfilePicture == null && firstName == newFirstName && lastName == newLastName ?
-                  '#727272'
-                : '#F1F1F1',
-            }}
-          >
-            Save
-          </Text>
+          <EcoButton
+            subtext='Save'
+            color= {newProfilePicture == null && firstName == newFirstName && lastName == newLastName ? '#3f3f3f' : '#76b1cc'}
+            width={getResponsiveWidth(171)}
+            textColor={newProfilePicture == null && firstName == newFirstName && lastName == newLastName ? '#727272' : '#F1F1F1'}
+          />
         </TouchableOpacity>
       </View>
     </SlideUp>

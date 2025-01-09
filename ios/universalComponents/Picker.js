@@ -7,6 +7,7 @@ import EcoBlueCheck from '../assets/EcoBlueCheck.svg';
 import { useEffect, useState } from 'react';
 import SlideUp from './SlideUp';
 import SvgButton from '../ecoUI/SvgButton';
+import EcoButton from '../ecoUI/EcoButton';
 
 const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
   const [selectedOption, setSelectedOption] = useState(null);
@@ -144,28 +145,18 @@ const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
         {!auto ?
           <View style={{ height: getResponsiveHeight(48), flexDirection: 'row', justifyContent: 'center', marginVertical: getResponsiveHeight(30) }}>
             <TouchableOpacity
-              style={{
-                ...styles.grayButton,
-                backgroundColor: JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#76b1cc' : '#3f3f3f',
-                height: getResponsiveHeight(48),
-                width: deviceWidth * 0.92 - 24,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
               disabled={JSON.stringify(selected) === JSON.stringify(selectedOption)}
               onPress={() => {
                 set(selectedOption);
                 toggler(false);
               }}
             >
-              <Text
-                style={{
-                  ...styles.buttonText,
-                  color: JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#f1f1f1' : '#818181',
-                }}
-              >
-                Apply
-              </Text>
+              <EcoButton
+                subtext='Apply'
+                color= {JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#76b1cc' : '#3f3f3f'}
+                textColor={JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#f1f1f1' : '#818181'}
+                width={getResponsiveWidth(358)}
+              />
             </TouchableOpacity>
           </View>
             :

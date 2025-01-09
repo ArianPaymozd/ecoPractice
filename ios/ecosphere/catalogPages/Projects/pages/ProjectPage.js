@@ -116,7 +116,7 @@ const ProjectPage = ({useProjectHelpers}) => {
       </View>
       {!searching &&
         <View
-          style={{ ...gridArea(844, 9, [87, 7, 108, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 5 }}
+          style={{ ...gridArea(844, 9, [78, 7, 118, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 5 }}
         >
           {isConnected && userRole.role < 2 && <TouchableOpacity
           hitSlop={getResponsiveHeight(10)}

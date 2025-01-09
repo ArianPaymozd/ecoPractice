@@ -108,8 +108,7 @@ const LoginPage = () => {
                   <EcoEyeOpen />
                 }
               </TouchableOpacity>
-              <Alert subtext={'No internet connection. Entering offline mode. Your changes will be saved locally.'} />
-          
+
             </View>
             <View style={{ ...gridArea(844, 9, [411, 1, 429, 8]) }}>
               {showError &&
