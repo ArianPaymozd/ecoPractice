@@ -13,6 +13,7 @@ import EcoEyeOpen from '../../../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../../../assets/icons/EcoEyeClosed.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 const Disable = ({useSettingsHelpers}) => {
 
@@ -86,33 +87,25 @@ const Disable = ({useSettingsHelpers}) => {
           </View>
         }
         <View style={{ marginTop: getResponsiveHeight(52), flexDirection: 'row', justifyContent: 'space-between' }}>
-          <TouchableOpacity
-            style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions, justifyContent: 'center' }}
+          <EcoButton 
+            subtext={'Cancel'}
             onPress={() => {
               setSelectedSetting('');
               setPassword('');
               setDisablePassErrMsgState('');
             }}
-          >
-            <Text style={{ ...styles.popupButtonText }}>Cancel</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+            borderColor='#707070'
+            border={true}
+            width={getResponsiveWidth(150)}
+          />
+          <EcoButton 
+            subtext={'Disable'}
+            color={password.length ? '#cf6679' : '#3f3f3f'}
+            textColor={password.length ? '#f1f1f1' : '#727272'}
+            width={getResponsiveWidth(150)}
             disabled={!password.length}
-            style={{
-              borderRadius: 9999,
-              ...popupButtonDimentions,
-              backgroundColor: password.length ? '#CF6679' : '#3f3f3f',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
             onPress={() => handleDisableUser()}
-          >
-            <Text style={{ ...styles.popupButtonText, color: password.length ? '#F1F1F1' : '#727272' }}>
-              Disable
-            </Text>
-          </TouchableOpacity>
-          {/* <Button title="Cancel" onPress={() => {setSelectedSetting(""); setPassword("")}} />
-                          <Button title="Disable" onPress={() => handleDisableUser()} /> */}
+          />
         </View>
       </View>
     </KeyboardAvoidingView>

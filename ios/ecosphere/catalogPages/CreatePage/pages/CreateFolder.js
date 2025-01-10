@@ -103,29 +103,23 @@ const CreateFolder = ({useCreatePageHelpers}) => {
           marginBottom: getResponsiveHeight(36),
         }}
       >
-        <TouchableOpacity
+        <EcoButton 
+          subtext={'Cancel'}
+          color={'#3F3F3F'}
+          width={getResponsiveWidth(171)}
           onPress={() => {
             setCreatingFolder(false);
             setFolderError('');
           }}
-        >
-          <EcoButton 
-            subtext={'Cancel'}
-            color={'#3F3F3F'}
-            width={getResponsiveWidth(171)}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity
+        />
+        <EcoButton
+          subtext='Create Folder'
           onPress={() => handleCreateFolder()}
           disabled={!newFolder.length}
-        >
-          <EcoButton
-            subtext='Create Folder'
-            color= {newFolder.length ? '#76B1CC' : '#3F3F3F'}
-            width={getResponsiveWidth(171)}
-            textColor={newFolder.length ? '#f1f1f1' : '#727272'}
-          />
-        </TouchableOpacity>
+          color= {newFolder.length ? '#76B1CC' : '#3F3F3F'}
+          width={getResponsiveWidth(171)}
+          textColor={newFolder.length ? '#f1f1f1' : '#727272'}
+        />
       </View>
     </SlideUp>
   );

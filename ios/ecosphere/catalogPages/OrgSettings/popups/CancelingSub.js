@@ -201,30 +201,24 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
             justifyContent: 'space-between',
           }}
         >
-          <TouchableOpacity 
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
             onPress={() => {
               setCancelingSub(false), setShowMainNav(true);
             }}
-          >
-            <EcoButton 
-              subtext={'Cancel'}
-              borderColor='#707070'
-              border={true}
-            />
-          </TouchableOpacity>
+          />
 
-          <TouchableOpacity
+          <EcoButton 
+            subtext={'Remove'}
             onPress={() => {
               handleRemoveSub();
             }}
             disabled={quantity <= 0}
-          >
-            <EcoButton 
-              subtext={'Remove'}
-              color={quantity <= 0 ? '#3f3f3f' : '#cf6679'}
-              textColor={quantity <= 0 ? '#727272' : '#f1f1f1'}
-            />
-          </TouchableOpacity>
+            color={quantity <= 0 ? '#3f3f3f' : '#cf6679'}
+            textColor={quantity <= 0 ? '#727272' : '#f1f1f1'}
+          />
         </View>
       </View>
     </>

@@ -13,6 +13,7 @@ import EcoEyeOpen from '../../../assets/icons/EcoEyeOpen.svg';
 import EcoEyeClosed from '../../../assets/icons/EcoEyeClosed.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 
 const Delete = ({useSettingsHelpers}) => {
@@ -85,30 +86,24 @@ const Delete = ({useSettingsHelpers}) => {
           }
         </View>
         <View style={{ marginTop: getResponsiveHeight(52), flexDirection: 'row', justifyContent: 'space-between' }}>
-          <TouchableOpacity
-            style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions }}
+          <EcoButton 
+            subtext={'Cancel'}
             onPress={() => {
               setSelectedSetting('');
               setPassword('');
             }}
-          >
-            <Text style={{ ...styles.popupButtonText }}>Cancel</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+            borderColor='#707070'
+            border={true}
+            width={getResponsiveWidth(150)}
+          />
+          <EcoButton 
+            subtext={'Delete Account'}
             disabled={!password.length}
-            style={{
-              ...styles.popupButton,
-              ...popupButtonDimentions,
-              backgroundColor: password.length ? '#CF6679' : '#3f3f3f',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
             onPress={() => handleDeleteUser()}
-          >
-            <Text style={{ ...styles.popupButtonText, color: password.length ? '#F1F1F1' : '#727272' }}>
-              Delete Account
-            </Text>
-          </TouchableOpacity>
+            color={password.length ? '#cf6679' : '#3f3f3f'}
+            textColor={password.length ? '#f1f1f1' : '#727272'}
+            width={getResponsiveWidth(150)}
+          />
         </View>
       </View>
     </KeyboardAvoidingView>

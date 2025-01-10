@@ -264,26 +264,20 @@ const Rename = ({useModalHelpers}) => {
           marginTop: getResponsiveHeight(56),
         }}
       >
-        <TouchableOpacity
+        <EcoButton
+          subtext='Cancel'
+          color= '#3F3F3F'
+          width={getResponsiveWidth(171)}
           onPress={() => {setEditing(false); setNewClient(''); setNewName(''); setNewNumber('')}}
-        >
-          <EcoButton
-            subtext='Cancel'
-            color= '#3F3F3F'
-            width={getResponsiveWidth(171)}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity
+        />
+        <EcoButton
           onPress={async () => await handleSubmit()}
           disabled={!newName.length && !newClient.length && !newNumber.length}
-        >
-          <EcoButton
-            subtext='Save'
-            color= '#76B1CC'
-            width={getResponsiveWidth(171)}
-            textColor={!newName.length && !newClient.length && !newNumber.length ? "#727272" : "#F1F1F1"}
-          />
-        </TouchableOpacity>
+          subtext='Save'
+          color= '#76B1CC'
+          width={getResponsiveWidth(171)}
+          textColor={!newName.length && !newClient.length && !newNumber.length ? "#727272" : "#F1F1F1"}
+        />
       </View>
     </SlideUp>
   )

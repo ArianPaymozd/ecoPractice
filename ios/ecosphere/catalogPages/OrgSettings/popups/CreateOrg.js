@@ -133,31 +133,25 @@ const CreateOrg = ({useOrgSettingshelpers}) => {
             marginBottom: getResponsiveHeight(36),
           }}
         >
-          <TouchableOpacity
+          <EcoButton
             onPress={() => {
               setShowMainNav(true);
               setShowNewOrg(false);
             }}
-          >
-            <EcoButton
-              subtext='Cancel'
-              color= '#3f3f3f'
-              width={getResponsiveWidth(171)}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
+            subtext='Cancel'
+            color= '#3f3f3f'
+            width={getResponsiveWidth(171)}
+          />
+          <EcoButton
+            subtext='Create'
             onPress={() => {
               handleCreateOrg();
             }}
             disabled={!newOrgName.length}
-          >
-            <EcoButton
-              subtext='Create'
-              color= {newOrgName.length ? '#76b1cc' : '#3f3f3f'}
-              width={getResponsiveWidth(171)}
-              textColor={!newOrgName.length ? '#727272' : '#f1f1f1'}
-            />
-          </TouchableOpacity>
+            color= {newOrgName.length ? '#76b1cc' : '#3f3f3f'}
+            width={getResponsiveWidth(171)}
+            textColor={!newOrgName.length ? '#727272' : '#f1f1f1'}
+          />
         </View>
       </View>
     </SlideUp>

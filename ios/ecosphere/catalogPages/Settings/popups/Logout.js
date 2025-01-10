@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { gridArea } from '../../../../layoutHelpers';
 import { useUniversalState } from '../../../../Context';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 const Logout = ({useSettingsHelpers}) => {
 
@@ -38,27 +39,21 @@ const Logout = ({useSettingsHelpers}) => {
         <Text style={{ ...styles.popupHeader }}>Log Out</Text>
         <Text style={{ marginTop: getResponsiveHeight(20), ...styles.normalText }}>Are you sure you want to log out?</Text>
         <View style={{ marginTop: getResponsiveHeight(52), flexDirection: 'row', justifyContent: 'space-between' }}>
-          <TouchableOpacity
-            style={{ ...styles.popupCancel, alignItems: 'center', ...popupButtonDimentions }}
+          <EcoButton 
+            subtext={'Cancel'}
             onPress={() => {
               setSelectedSetting('');
               setPassword('');
             }}
-          >
-            <Text style={{ ...styles.popupButtonText }}>Cancel</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              ...styles.popupButton,
-              backgroundColor: '#cf6679',
-              alignItems: 'center',
-              justifyContent: 'center',
-              ...popupButtonDimentions,
-            }}
+            borderColor='#707070'
+            border={true}
+            width={getResponsiveWidth(150)}
+          />
+          <EcoButton 
+            subtext={'Log out'}
+            color={'#cf6679'}
             onPress={() => handleLogout()}
-          >
-            <Text style={{ ...styles.popupButtonText }}>Log Out</Text>
-          </TouchableOpacity>
+          />
         </View>
       </View>
     </View>

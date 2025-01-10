@@ -31,6 +31,7 @@ import Config from '../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import MemberList from '../pages/MemberList/MemberList';
+import EcoButton from '../../../../../../ecoUI/EcoButton';
 
 const Deleting = ({ useOrgModalHelpers }) => {
   const { 
@@ -144,52 +145,16 @@ const Deleting = ({ useOrgModalHelpers }) => {
           marginTop: getResponsiveHeight(52),
         }}
       >
-        <TouchableOpacity
-          style={{
-            borderColor: '#5D5D5D',
-            borderWidth: 1,
-            borderRadius: 29,
-            height: getResponsiveHeight(45),
-            width: getResponsiveWidth(155),
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
+        <EcoButton 
+          subtext={'Cancel'}
+          color={'#3f3f3f'}
           onPress={() => setDeleting(false)}
-        >
-          <Text
-            style={{
-              fontSize: getResponsiveHeight(14),
-              color: '#F1F1F1',
-              fontFamily: 'Poppins-Bold',
-            
-            }}
-          >
-            Cancel
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={{
-            backgroundColor: '#CF6679',
-            borderWidth: 1,
-            borderRadius: 29,
-            height: getResponsiveHeight(45),
-            width: getResponsiveWidth(155),
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
+        />
+        <EcoButton 
+          subtext={'Delete'}
+          color={'#CF6679'}
           onPress={() => handleDeleteOrg()}
-        >
-          <Text
-            style={{
-              fontSize: getResponsiveHeight(14),
-              color: '#F1F1F1',
-              fontFamily: 'Poppins-Bold',
-            
-            }}
-          >
-            Delete
-          </Text>
-        </TouchableOpacity>
+        />
       </View>
     </View>
   );

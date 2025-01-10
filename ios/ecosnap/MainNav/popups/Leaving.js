@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { gridArea } from '../../../layoutHelpers';
 import { useGlobalState } from '../../Context';
 import { useUniversalState } from '../../../Context';
+import EcoButton from '../../../ecoUI/EcoButton';
 
 const Leaving = ({useMainNavHelpers}) => {
   const {
