@@ -7,6 +7,7 @@ import Fuse from 'fuse.js';
 import Project from '../../../components/Project';
 import SubProject from '../../../components/SubProject';
 import { useUniversalState } from '../../../../Context';
+import * as Device from 'expo-device';
 // import ProjectCard from '../../../../ecoUI/Project';
 
 
@@ -22,6 +23,7 @@ import { useDispatch } from 'react-redux';
 import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap } from '../../../slices/projectRenderSlice';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import Search from '../../../../ecoUI/Search';
+import TabletProject from '../../../components/TabletProject';
 
 const ProjectPage = ({useProjectHelpers}) => {
   const {
@@ -57,10 +59,13 @@ const ProjectPage = ({useProjectHelpers}) => {
     setBuffering,
     getResponsiveWidth,
     getResponsiveHeight, 
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
     userEmail,
     stationData,
     isConnected,
-    userRole
+    userRole,
+    isTablet
   } = useUniversalState();
 
   const {
@@ -126,24 +131,35 @@ const ProjectPage = ({useProjectHelpers}) => {
             }}
           >
             <View>
-              <EcoArchive />
+              <EcoArchive
+                height={getResponsiveHeight(21)}
+                width={getResponsiveWidth(19)}
+              />
             </View>
           </TouchableOpacity>}
-          <SvgButton 
+          {!isTablet && <SvgButton 
             hitSlop={getResponsiveHeight(10)}
             style={{ marginLeft: getResponsiveWidth(20) }}
             onPress={() => setListView((prev) => !prev)}
           >
               {!listView &&
-                <EcoRow />
+                <EcoRow
+                  height={getResponsiveHeight(21)}
+                  width={getResponsiveHeight(21)}
+                />
               }
               {listView &&
-                <EcoGrid />
+                <EcoGrid 
+                  height={getResponsiveHeight(21)}
+                  width={getResponsiveHeight(21)}
+                />
               }
-          </SvgButton>
+          </SvgButton>}
           <SvgButton
             hitSlop={getResponsiveHeight(10)}
-            style={{ marginLeft: getResponsiveWidth(20) }}
+            style={{ marginLeft: isTablet
+              ? getResponsiveTabletWidth(24)
+              : getResponsiveWidth(20) }}
             onPress={() => {
               setFiltered([]);
               dispatch(editProjectSearch(''));
@@ -151,7 +167,10 @@ const ProjectPage = ({useProjectHelpers}) => {
               setShowMainNav(false);
             }}
           >
-              <EcoSearch />
+              <EcoSearch
+                height={getResponsiveHeight(21)}
+                width={getResponsiveHeight(21)}
+              />
           </SvgButton>
         </View>
       }
@@ -217,7 +236,7 @@ const ProjectPage = ({useProjectHelpers}) => {
         //   </Pressable>
         // </View>
       }
-      {searching &&
+      {searching && !isTablet &&
         <View
           style={{
             ...gridArea(844, 9, [138, 7, 155, 8]),
@@ -268,7 +287,10 @@ const ProjectPage = ({useProjectHelpers}) => {
               }
             </Text>
             <View style={{ marginLeft: getResponsiveWidth(22) }}>
-              <EcoSnapDropDownArrow />
+              <EcoSnapDropDownArrow
+                height={getResponsiveHeight(7)}
+                width={getResponsiveWidth(14)}
+              />
             </View>
           </TouchableOpacity>
         </View>
@@ -320,7 +342,10 @@ const ProjectPage = ({useProjectHelpers}) => {
                   <View
                     style={{
                       width: getResponsiveWidth(358),
-                      marginTop: index === 0 ? 0 : projectVerticalMargin * 2,
+                      marginTop: index === 0 ? 0 : 
+                      isTablet 
+                      ? getResponsiveTabletHeight(28)
+                      : projectVerticalMargin * 2,
                     }}
                   >
                     {!expantionMap.length && <View 
@@ -334,7 +359,9 @@ const ProjectPage = ({useProjectHelpers}) => {
                         style={{
                           fontFamily: 'Poppins-SemiBold',
                           color: '#f1f1f1',
-                          fontSize: getResponsiveHeight(16),
+                          fontSize: isTablet
+                          ? getResponsiveTabletHeight(17)
+                          : getResponsiveHeight(16),
                         }}
                       >
                         {catagory}
@@ -368,20 +395,32 @@ const ProjectPage = ({useProjectHelpers}) => {
                           return (
                             <View
                               style={{
-                                height: projectHeight,
+                                height: isTablet
+                                ? getResponsiveTabletHeight(136)
+                                : projectHeight,
                                 width: projectWidth,
                                 marginVertical: projectVerticalMargin,
                                 marginRight: !listView && idx % 2 === 0 ? getResponsiveWidth(14) : 0,
                               }}
                             >
-                              <Project
-                                favorite={project.favorite}
-                                projObj={project}
-                                key={idx}
-                                projectName={project.projectName}
-                                projectID={project.projectID}
-                                showMore={true}
-                              />
+                              {!isTablet 
+                                ? <Project
+                                  favorite={project.favorite}
+                                  projObj={project}
+                                  key={idx}
+                                  projectName={project.projectName}
+                                  projectID={project.projectID}
+                                  showMore={true}
+                                /> 
+                                : <TabletProject
+                                  favorite={project.favorite}
+                                  projObj={project}
+                                  key={idx}
+                                  projectName={project.projectName}
+                                  projectID={project.projectID}
+                                  showMore={true}
+                                />
+                              }
                             </View>
                           )
                         })

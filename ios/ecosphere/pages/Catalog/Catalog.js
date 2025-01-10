@@ -10,11 +10,14 @@ import MainNav from '../../components/MainNav';
 import RefreshContainer from '../../../universalComponents/RefreshContainer';
 import useCatalogHelpers from './useCatalogHelpers';
 import { useUniversalState } from '../../../Context';
+import TabletMainNav from '../../components/TabletMainNav';
+import TabletSettings from '../../catalogPages/TabletSettings/TabletSettings';
 
 const Catalog = () => {
   const {
     deviceHeight, 
     deviceWidth,
+    isTablet
   } = useUniversalState();
 
   const { 
@@ -42,11 +45,17 @@ const Catalog = () => {
       {omnibarSelectionState === 'alerts' &&
         <Alerts />
       }
-      {omnibarSelectionState === 'settings' &&
+      {omnibarSelectionState === 'settings' && !isTablet &&
         <Settings />
       }
-      {showMainNav &&
+      {omnibarSelectionState === 'settings' && isTablet &&
+        <TabletSettings />
+      }
+      {showMainNav && !isTablet &&
         <MainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} />
+      }
+      {showMainNav && isTablet &&
+        <TabletMainNav setOmnibarSelectionState={setOmnibarSelectionState} omnibarSelectionState={omnibarSelectionState} />
       }
       {showCreatePage &&
         <CreatePage />
