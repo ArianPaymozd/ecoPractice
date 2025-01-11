@@ -15,7 +15,7 @@ import SvgButton from '../../ecoUI/SvgButton';
 
 const TabletMainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
   const { setProjectID, isConnected, getResponsiveWidth, getResponsiveHeight, getResponsiveTabletHeight, getResponsiveTabletWidth } = useUniversalState();
-  const { setShowCreatePage, setSelectedApp, setShowLicensePage, setShowStripe } = useGlobalState();
+  const { setShowCreatePage, setSelectedApp, setShowLicensePage, setShowStripe, setShowMainNav, setLastOmnibarState } = useGlobalState();
   return (
     <View 
       style={{
@@ -136,7 +136,7 @@ const TabletMainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
       </View>
       <View style={{ ...gridArea(844, 9, [0, 7, 844, 8]), justifyContent: 'center' }}>
         <TouchableOpacity
-          onPress={() => setOmnibarSelectionState('settings')}
+          onPress={() => {setLastOmnibarState(omnibarSelectionState); setOmnibarSelectionState('settings'); setShowMainNav(false);}}
           style={{ alignItems: 'center' }}
           disabled={!isConnected}
         >

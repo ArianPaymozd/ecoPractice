@@ -164,13 +164,6 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     setNewLastName(lastName);
   }, [firstName, lastName]);
 
-  useEffect(() => {
-    if (selectedSetting.length || showOrgPicker) {
-      setShowMainNav(false);
-    } else {
-      setShowMainNav(true);
-    }
-  }, [selectedSetting, showOrgPicker]);
       
       
       

@@ -84,7 +84,8 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     setOrg,
     setPermissions,
     setUserRole,
-    setRoles
+    setRoles,
+    isTablet
   } = useUniversalState();
 
   const {
@@ -165,6 +166,9 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
   }, [firstName, lastName]);
 
   useEffect(() => {
+    if (isTablet) {
+      return () => {}
+    }
     if (selectedSetting.length || showOrgPicker) {
       setShowMainNav(false);
     } else {

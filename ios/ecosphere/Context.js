@@ -70,6 +70,8 @@ export function ContextProvider({ children }) {
   const [showMainNav, setShowMainNav] = useState(true);
   const [showLicensePage, setShowLicensePage] = useState(false);
   const [showStripe, setShowStripe] = useState(false);
+  const [lastOmnibarState, setLastOmnibarState] = useState('projects');
+  const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
 
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
@@ -221,6 +223,10 @@ export function ContextProvider({ children }) {
         showStripe,
         projectSurveys, 
         filteredSurveys,
+        lastOmnibarState,
+        omnibarSelectionState,
+        setOmnibarSelectionState,
+        setLastOmnibarState,
         setFilteredSurveys,
         setProjectSurveys,
         setShowStripe,
