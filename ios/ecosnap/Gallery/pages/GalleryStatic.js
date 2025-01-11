@@ -89,7 +89,6 @@ const GalleryStatic = ({useGalleryHelpers}) => {
         </View>
         <View
           style={{
-            marginTop: getResponsiveHeight(8),
             height: getResponsiveHeight(24),
             paddingHorizontal: getResponsiveWidth(16),
             flexDirection: 'row',

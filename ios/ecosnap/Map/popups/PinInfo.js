@@ -3,6 +3,7 @@ import BluePin from '../../assets/images/pin-blue.svg';
 import GreenPin from '../../assets/images/pin-green.svg';
 import { useUniversalState } from '../../../Context';
 import { Text, TouchableOpacity, View } from 'react-native';
+import EcoButton from '../../../ecoUI/EcoButton';
 
 const PinInfo = ({ useMapHelpers }) => {
   const {
@@ -85,7 +86,8 @@ const PinInfo = ({ useMapHelpers }) => {
           marginLeft: getResponsiveWidth(8),
           marginTop: getResponsiveHeight(24),
           alignItems: 'center',
-          flexDirection: "row"
+          flexDirection: "row", 
+          marginBottom: getResponsiveHeight(28)
         }}
       >
         <GreenPin width={getResponsiveWidth(18)} height={getResponsiveHeight(32)} />
@@ -100,29 +102,13 @@ const PinInfo = ({ useMapHelpers }) => {
           Currently Selected
         </Text>
       </View>
-      <TouchableOpacity
-        style={{
-          justifyContent: 'center',
-          alignItems: 'center',
-          width: getResponsiveWidth(326),
-          height: getResponsiveHeight(41),
-          marginTop: getResponsiveHeight(28),
-          borderRadius: 29,
-          borderWidth: 1.5,
-          borderColor: '#5D5D5D',
-        }}
+      <EcoButton 
+        subtext={'Close'}
+        borderColor='#707070'
+        border={true}
         onPress={() => setShowInfo(false)}
-      >
-        <Text
-          style={{
-            fontFamily: 'Poppins-SemiBold',
-            fontSize: getResponsiveHeight(14),
-            color: '#F1F1F1',
-          }}
-        >
-          Close
-        </Text>
-      </TouchableOpacity>
+        width= {getResponsiveWidth(326)}
+      />
       </View>
     </View>
   )

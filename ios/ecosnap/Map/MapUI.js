@@ -240,7 +240,7 @@ const MapUI = ({useMapHelpers}) => {
         {!selectedStation && <SvgButton
           style={{
             position: 'absolute',
-            top: getResponsiveHeight(78),
+            top: getResponsiveHeight(74),
             right: getResponsiveWidth(16),
           }}
           onPress={() => setShowInfo(true)}

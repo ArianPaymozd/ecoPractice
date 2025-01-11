@@ -8,6 +8,7 @@ import EcoExportDelete from '../../assets/icons/EcoExportDelete.svg';
 
 import { LinearGradient } from 'expo-linear-gradient';
 import SlideUp from '../../../universalComponents/SlideUp';
+import EcoButton from '../../../ecoUI/EcoButton';
 
 const ExportList = ({useExportHelpers}) => {
   const { setShowMainNav } = useGlobalState();
@@ -173,22 +174,18 @@ const ExportList = ({useExportHelpers}) => {
           justifyContent: 'space-between',
         }}
       >
-        <TouchableOpacity
+        <EcoButton 
+          subtext={'Cancel'}
+          color={'#3f3f3f'}
+          width={getResponsiveWidth(171)}
           onPress={() => {
             setShowExportPopup(false);
             setExports([]);
             setShowMainNav(true);
           }}
-          style={{
-            ...styles.grayButton,
-            width: getResponsiveWidth(171),
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Text style={{ ...styles.buttonText }}>Clear All</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
+        />
+        <EcoButton
+          subtext='Export'
           onPress={async () => {
             setBuffering(true);
             await print(exportState);
@@ -196,17 +193,10 @@ const ExportList = ({useExportHelpers}) => {
             setBuffering(false);
           }}
           disabled={!exports.length}
-          style={[
-            !exports.length ? styles.grayButton : styles.blueButton,
-            {
-              width: getResponsiveWidth(171),
-              alignItems: 'center',
-              justifyContent: 'center',
-            },
-          ]}
-        >
-          <Text style={[!exports.length ? styles.disabledText : styles.buttonText]}>Export</Text>
-        </TouchableOpacity>
+          width={getResponsiveWidth(171)}
+          color= {exports.length ? '#76B1CC' : '#3F3F3F'}
+          textColor={exports.length ? '#f1f1f1' : '#727272'}
+        />
       </LinearGradient>
     </SlideUp>
   )

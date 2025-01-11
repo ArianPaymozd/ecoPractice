@@ -31,6 +31,7 @@ import Config from '../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import MemberList from '../pages/MemberList/MemberList';
+import EcoButton from '../../../../../../ecoUI/EcoButton';
 
 const ForceTransfer = ({ useOrgModalHelpers }) => {
   const { 
@@ -134,48 +135,21 @@ const ForceTransfer = ({ useOrgModalHelpers }) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
             onPress={() => {
               setShowForceTransfer(false);
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#3F3F3F',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                ...styles.buttonText,
-              }}
-            >
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          />
+          <EcoButton 
+            subtext={'Next'}
+            color={'#76B1CC'}
             onPress={() => {
               setShowTransferList(true);
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#76B1CC',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                ...styles.buttonText,
-              }}
-            >
-              Next
-            </Text>
-          </TouchableOpacity>
+          />
         </View>
       </View>
     </View>

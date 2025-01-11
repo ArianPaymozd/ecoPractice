@@ -15,7 +15,8 @@ import { gridArea } from '../../../layoutHelpers';
 import EcoBackArrow from '../../assets/icons/EcoBackArrow.svg';
 import SlideUp from '../../../universalComponents/SlideUp';
 import SvgButton from '../../../ecoUI/SvgButton';
-  
+import EcoButton from '../../../ecoUI/EcoButton';
+
 
 const CreatingStation = ({useUploadHelpers}) => {
 
@@ -70,30 +71,25 @@ const CreatingStation = ({useUploadHelpers}) => {
                     <View
                     style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52), marginBottom: getResponsiveHeight(48) }}
                     >
-                    <TouchableOpacity
-                        style={{ ...styles.backButton, width: getResponsiveWidth(171) }}
-                        onPress={() => {
+                    <EcoButton 
+											subtext={'Cancel'}
+											color={'#3F3F3F'}
+											width={getResponsiveWidth(171)}
+											onPress={() => {
                         setCreatingStation(false);
                         setNewStationName('');
-                        }}
-                    >
-                        <Text style={{ ...styles.buttonText }}>Cancel</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        onPress={() => {
+                      }}
+										/>
+										<EcoButton
+											subtext='Create'
+											onPress={() => {
                         handleCreateStation();
-                        }}
-                        disabled={!newStationName.length}
-                        style={{
-                        ...styles.createButton,
-                        width: getResponsiveWidth(171),
-                        backgroundColor: !newStationName.length ? '#3f3f3f' : '#76b1cc',
-                        }}
-                    >
-                        <Text style={{ ...styles.buttonText, color: !newStationName.length ? '#727272' : '#F1F1F1' }}>
-                        Create
-                        </Text>
-                    </TouchableOpacity>
+                      }}
+                      disabled={!newStationName.length}
+											color= {newStationName.length ? '#76B1CC' : '#3F3F3F'}
+											width={getResponsiveWidth(171)}
+											textColor={newStationName.length ? '#f1f1f1' : '#727272'}
+										/>
                     </View>
                 </View>
                 </SlideUp>

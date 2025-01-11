@@ -68,7 +68,7 @@ const StationList = ({useUploadHelpers}) => {
                 <TouchableOpacity
                 hitSlop={{ top: 10, bottom: 10 }}
                 onPress={() =>  {setShowUploadOptions(true); setShowMainNav(false)}}>
-                    <Text style={{ color: '#93DDFF', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15.5) }}>New Photo Station +</Text>
+                    <Text style={{ color: '#93DDFF', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}>New Photo Station +</Text>
                 </TouchableOpacity>
                 </View>
             )}

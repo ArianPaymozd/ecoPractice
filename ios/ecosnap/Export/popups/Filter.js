@@ -9,6 +9,7 @@ import EcoDownArrow from '../../assets/icons/EcoDownArrow.svg';
 
 import SlideUp from '../../../universalComponents/SlideUp';
 import SvgButton from '../../../ecoUI/SvgButton';
+import EcoButton from '../../../ecoUI/EcoButton';
 
 const Filter = ({useExportHelpers}) => {
   const { setShowMainNav, dirInfo, } = useGlobalState();
@@ -361,41 +362,20 @@ const Filter = ({useExportHelpers}) => {
           paddingHorizontal: getResponsiveWidth(16),
         }}
       >
-        <TouchableOpacity
+        <EcoButton 
+          subtext={'Clear'}
+          color={'#3F3F3F'}
+          width={getResponsiveWidth(171)}
           onPress={() => clearFilters()}
-          style={{
-            ...styles.grayButton,
-            width: getResponsiveWidth(171),
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Text style={{ ...styles.buttonText }}>Clear</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
+        />
+        <EcoButton
+          subtext='Export'
           onPress={() => applyFilters()}
           disabled={selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0}
-          style={[
-            selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0 ?
-              styles.grayButton
-            : styles.blueButton,
-            {
-              width: getResponsiveWidth(171),
-              alignItems: 'center',
-              justifyContent: 'center',
-            },
-          ]}
-        >
-          <Text
-            style={[
-              selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0 ?
-                styles.disabledText
-              : styles.buttonText,
-            ]}
-          >
-            Apply
-          </Text>
-        </TouchableOpacity>
+          width={getResponsiveWidth(171)}
+          color= {selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0 ? '#3f3f3f' : '#76B1CC'}
+          textColor={selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0 ? '#727272' : '#f1f1f1'}
+        />
       </View>
     </SlideUp>
   );

@@ -8,6 +8,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import PreviewImages from '../lists/PreviewImages';
 import Denying from '../popups/Denying';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 const PreviewPage = ({useAlertHelpers}) => {
   const { 
@@ -167,52 +168,21 @@ const PreviewPage = ({useAlertHelpers}) => {
           alignItems: 'center',
         }}
       >
-        <TouchableOpacity
+        <EcoButton 
+          subtext={'Deny'}
+          color={'#CF6679'}
+          width={getResponsiveWidth(171)}
           onPress={() => {
             setShowMainNav(false);
             setDenying(true);
           }}
-          style={{
-            justifyContent: 'center',
-            alignItems: 'center',
-            height: getResponsiveHeight(48),
-            width: getResponsiveWidth(171),
-            backgroundColor: '#CF6679',
-            marginRight: getResponsiveWidth(16),
-            borderRadius: 29,
-          }}
-        >
-          <Text
-            style={{
-              fontSize: getResponsiveHeight(16),
-              fontFamily: 'Poppins-SemiBold',
-              color: '#F1F1F1',
-            }}
-          >
-            Deny
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
+        />
+        <EcoButton 
+          subtext={'Approve'}
+          color={'#76B1CC'}
+          width={getResponsiveWidth(171)}
           onPress={() => handleAcceptRequest()}
-          style={{
-            justifyContent: 'center',
-            alignItems: 'center',
-            height: getResponsiveHeight(48),
-            width: getResponsiveWidth(171),
-            backgroundColor: '#76B1CC',
-            borderRadius: 29,
-          }}
-        >
-          <Text
-            style={{
-              fontSize: getResponsiveHeight(16),
-              fontFamily: 'Poppins-SemiBold',
-              color: '#F1F1F1',
-            }}
-          >
-            Approve
-          </Text>
-        </TouchableOpacity>
+        />
       </LinearGradient>
       {denying && <Denying useAlertHelpers={useAlertHelpers} />}
     </View>

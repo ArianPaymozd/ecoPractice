@@ -23,6 +23,7 @@ import EcoSnapDropDownArrow from '../../assets/icons/EcoSnapDropDownArrow.svg';
 
 import ImageLoader from '../../../universalComponents/ImageLoader';
 import Canceling from '../popups/Canceling';
+import EcoButton from '../../../ecoUI/EcoButton';
 
 const GalleryEdit = ({useGalleryHelpers}) => {
   const { 
@@ -293,33 +294,23 @@ const GalleryEdit = ({useGalleryHelpers}) => {
               paddingBottom: getResponsiveHeight(40),
             }}
           >
-            <TouchableOpacity
-              style={{
-                ...styles.grayButton,
-                width: getResponsiveWidth(171),
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
+            <EcoButton 
+              subtext={'Cancel'}
+              color={'#3F3F3F'}
+              width={getResponsiveWidth(171)}
               onPress={() => (madeEdits() ? setCanceling(true) : stopEditing())}
-            >
-              <Text style={{ ...styles.buttonText }}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={{
-                ...styles.grayButton,
-                backgroundColor: madeEdits() ? '#76b1cc' : '#3f3f3f',
-                width: getResponsiveWidth(171),
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              disabled={!madeEdits()}
+            />
+            <EcoButton
+              subtext='Save'
               onPress={() => {
                 handleSave();
                 setShowMainNav(true);
               }}
-            >
-              <Text style={{ ...styles.buttonText, color: madeEdits() ? '#f1f1f1' : '#818181' }}>Save</Text>
-            </TouchableOpacity>
+              disabled={!madeEdits()}
+              width={getResponsiveWidth(171)}
+              color= {madeEdits() ? '#76B1CC' : '#3F3F3F'}
+              textColor={madeEdits() ? '#f1f1f1' : '#727272'}
+            />
           </View>
         </LinearGradient>
       }

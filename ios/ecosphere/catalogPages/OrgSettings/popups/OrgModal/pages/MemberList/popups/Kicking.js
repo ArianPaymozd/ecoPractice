@@ -27,6 +27,7 @@ import Config from '../../../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../../../../universalComponents/SlideUp';
 import useOrgModalHelpers from '../../../useOrgModalHelpers';
+import EcoButton from '../../../../../../../../ecoUI/EcoButton';
 
 const Kicking = ({ useOrgModalHelpers }) => {
   const { 
@@ -137,48 +138,21 @@ const Kicking = ({ useOrgModalHelpers }) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
-            onPress={() => {
-              setKicking(false);
-            }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#3F3F3F',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                ...styles.buttonText,
+          <EcoButton 
+              subtext={'Cancel'}
+              borderColor='#707070'
+              border={true}
+              onPress={() => {
+                setKicking(false);
               }}
-            >
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => {
-              handleKick();
-            }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#CF6679',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                ...styles.buttonText,
+            />
+            <EcoButton 
+              subtext={'Kick'}
+              color={'#cf6679'}
+              onPress={() => {
+                handleKick();
               }}
-            >
-              Kick
-            </Text>
-          </TouchableOpacity>
+            />
         </View>
       </View>
     </View>
