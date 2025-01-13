@@ -13,6 +13,7 @@ import Config from '../../../../../../../Config';
 import { getProjects } from '../../../../../../helpers/fetchHelpers';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../../../universalComponents/SlideUp';
+import EcoButton from '../../../../../../../ecoUI/EcoButton';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const Deleting = ({ useManageAccessHelpers }) => {
@@ -102,53 +103,21 @@ const Deleting = ({ useManageAccessHelpers }) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
             onPress={() => {
               setDeleting(false);
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              borderWidth: 1.5,
-              borderColor: '#5D5D5D',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                color: '#F1F1F1',
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-Bold',
-              }}
-            >
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          />
+          <EcoButton 
+            subtext={'Kick'}
+            color={'#cf6679'}
             onPress={() => {
               handleRemove();
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#CF6679',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                color: '#F1F1F1',
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-Bold',
-              }}
-            >
-              Kick
-            </Text>
-          </TouchableOpacity>
+          />
         </View>
       </View>
     </>

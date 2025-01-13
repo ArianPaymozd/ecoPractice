@@ -209,30 +209,24 @@ const CreateProject = ({useCreatePageHelpers}) => {
         <View
           style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52), marginBottom: getResponsiveHeight(36) }}
         >
-          <TouchableOpacity
+          <EcoButton
+            subtext='Cancel'
+            color= '#3F3F3F'
+            width={getResponsiveWidth(171)}
             onPress={() => {
               setShowAddAssetState('');
               setSelectedFolder('');
               setShowCreateProject(false)
             }}
-          >
-            <EcoButton
-              subtext='Cancel'
-              color= '#3F3F3F'
-              width={getResponsiveWidth(171)}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
+          />
+          <EcoButton
             onPress={() => handleProjectCreation()}
             disabled={!newName.length || !newClient.length || !newNumber.length}
-          >
-            <EcoButton
-              subtext='Create Project'
-              color= {!newName.length || !newClient.length || !newNumber.length ? '#3f3f3f' : '#76B1CC'}
-              width={getResponsiveWidth(171)}
-              textColor={!newName.length || !newClient.length || !newNumber.length ? '#727272' : '#f1f1f1'}
-            />
-          </TouchableOpacity>
+            subtext='Create Project'
+            color= {!newName.length || !newClient.length || !newNumber.length ? '#3f3f3f' : '#76B1CC'}
+            width={getResponsiveWidth(171)}
+            textColor={!newName.length || !newClient.length || !newNumber.length ? '#727272' : '#f1f1f1'}
+          />
         </View>
       </SlideUp>
       {chooseFolderDropdown &&

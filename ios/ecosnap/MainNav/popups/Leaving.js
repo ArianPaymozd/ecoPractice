@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { gridArea } from '../../../layoutHelpers';
 import { useGlobalState } from '../../Context';
 import { useUniversalState } from '../../../Context';
+import EcoButton from '../../../ecoUI/EcoButton';
 
 const Leaving = ({useMainNavHelpers}) => {
   const {
@@ -42,28 +43,19 @@ const Leaving = ({useMainNavHelpers}) => {
           return to <Text style={{ fontFamily: 'Poppins-SemiBold' }}>EcoSphere</Text>.
         </Text>
         <View style={{ marginTop: getResponsiveHeight(52), flexDirection: 'row', justifyContent: 'space-between' }}>
-          <TouchableOpacity
-            style={{
-              ...styles.leavePopupCancel,
-              width: getResponsiveWidth(155),
-              paddingVertical: getResponsiveHeight(12),
-            }}
-            onPress={() => setLeaving(false)}
-          >
-            <Text style={{ ...styles.leavePopupBtnText, fontSize: getResponsiveHeight(14) }}>Cancel</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              ...styles.leavePopupBtn,
-              width: getResponsiveWidth(155),
-              paddingVertical: getResponsiveHeight(12),
-            }}
-            onPress={() => {
-              setAppState(0);
-            }}
-          >
-            <Text style={{ ...styles.leavePopupBtnText, fontSize: getResponsiveHeight(14) }}>Leave</Text>
-          </TouchableOpacity>
+          <EcoButton 
+              subtext={'Cancel'}
+              borderColor='#707070'
+              border={true}
+              onPress={() => setLeaving(false)}
+            />
+          <EcoButton 
+              subtext={'Leave'}
+              color={'#cf6679'}
+              onPress={() => {
+                setAppState(0);
+              }}
+            />
         </View>
       </View>
     </View>

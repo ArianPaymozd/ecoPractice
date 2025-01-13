@@ -1,6 +1,6 @@
 import { Text, TouchableOpacity, View } from "react-native";
 import { useUniversalState } from "../../../../../../../Context";
-
+import EcoButton from "../../../../../../../ecoUI/EcoButton";
 
 const SnapRestore = ({useArchiveHelpers}) => {
   const {
@@ -67,52 +67,17 @@ const SnapRestore = ({useArchiveHelpers}) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
-            style={{
-              borderColor: '#5D5D5D',
-              borderWidth: 1,
-              borderRadius: 29,
-              height: getResponsiveHeight(45),
-              width: getResponsiveWidth(155),
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
             onPress={() => {setShowSnapOptions(true); setRestoringSnapItem(false)}}
-          >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(14),
-                color: '#F1F1F1',
-                fontFamily: 'Poppins-Bold',
-              
-              }}
-            >
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              backgroundColor: '#76B1CC',
-              borderWidth: 1,
-              borderRadius: 29,
-              height: getResponsiveHeight(45),
-              width: getResponsiveWidth(155),
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
+          />
+          <EcoButton 
+            subtext={'Restore'}
+            color={'#76B1CC'}
             onPress={() => handleRestoreSnapItem()}
-          >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(14),
-                color: '#F1F1F1',
-                fontFamily: 'Poppins-Bold',
-              
-              }}
-            >
-              Restore
-            </Text>
-          </TouchableOpacity>
+          />
         </View>
       </View>
     </View>

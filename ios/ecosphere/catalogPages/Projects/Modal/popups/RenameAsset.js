@@ -173,26 +173,20 @@ const RenameAsset = ({useModalHelpers}) => {
           marginTop: getResponsiveHeight(56),
         }}
       >
-        <TouchableOpacity
+        <EcoButton
+          subtext='Cancel'
+          color= '#3f3f3f'
+          width={getResponsiveWidth(171)}
           onPress={() => {setRenamingAsset(false); setRenameStationError(false);}}
-        >
-          <EcoButton
-            subtext='Cancel'
-            color= '#3f3f3f'
-            width={getResponsiveWidth(171)}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity
+        />
+        <EcoButton 
+          subtext={'Rename'}
           onPress={async () => await handleSubmit()}
           disabled={!newAssetName.length}
-        >
-          <EcoButton 
-            subtext={'Rename'}
-            color={!newAssetName.length ? '#3f3f3f' : '#76b1cc'}
-            width={getResponsiveWidth(171)}
-            textColor={!newAssetName.length ? '#727272' : '#f1f1f1'}
-          />
-        </TouchableOpacity>
+          color={!newAssetName.length ? '#3f3f3f' : '#76b1cc'}
+          width={getResponsiveWidth(171)}
+          textColor={!newAssetName.length ? '#727272' : '#f1f1f1'}
+        />
       </View>
     </SlideUp>
   )

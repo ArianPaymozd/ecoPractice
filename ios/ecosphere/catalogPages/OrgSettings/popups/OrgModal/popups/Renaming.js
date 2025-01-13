@@ -21,6 +21,7 @@ import EcoLeaveOrg from '../../../../../assets/icons/EcoLeaveOrg.svg';
 import EcoMembersList from '../../../../../assets/icons/EcoMembersList.svg';
 import EcoError from '../../../../../assets/icons/EcoError.svg';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
+import EcoButton from '../../../../../../ecoUI/EcoButton';
 
 const Renaming = ({ useOrgModalHelpers }) => {
   const { 
@@ -156,52 +157,24 @@ const Renaming = ({ useOrgModalHelpers }) => {
           marginBottom: getResponsiveHeight(36),
         }}
       >
-        <TouchableOpacity
+        <EcoButton 
+          subtext={'Cancel'}
+          color={'#3f3f3f'}
+          width={getResponsiveWidth(171)}
           onPress={() => {
             setRenaming(false);
             setRenameOrgErrMsg('');
             setNewOrgName('');
           }}
-          style={{
-            height: getResponsiveHeight(46),
-            width: getResponsiveWidth(171),
-            borderRadius: 29,
-            backgroundColor: '#3F3F3F',
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
-        >
-          <Text
-            style={{
-              ...styles.popupHeaderText,
-              fontSize: getResponsiveHeight(16),
-            }}
-          >
-            Cancel
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
+        />
+        <EcoButton
+          subtext='Rename'
           onPress={() => handleRenameOrg()}
           disabled={!newOrgName.length}
-          style={{
-            height: getResponsiveHeight(46),
-            width: getResponsiveWidth(171),
-            borderRadius: 29,
-            backgroundColor: newOrgName.length ? '#76B1CC' : '#3F3F3F',
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
-        >
-          <Text
-            style={{
-              ...styles.popupHeaderText,
-              color: newOrgName.length ? '#f1f1f1' : '#818181',
-              fontSize: getResponsiveHeight(16),
-            }}
-          >
-            Rename
-          </Text>
-        </TouchableOpacity>
+          width={getResponsiveWidth(171)}
+          color= {newOrgName.length ? '#76B1CC' : '#3F3F3F'}
+          textColor={newOrgName.length ? '#f1f1f1' : '#727272'}
+        />
       </View>
     </SlideUp>
   );

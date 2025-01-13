@@ -23,6 +23,7 @@ import EcoCirclePlus from '../../assets/icons/EcoCirclePlus.svg';
 import CalendarPicker from 'react-native-calendar-picker';
 import TwoButtonGradient from '../components/TwoButtonGradient';
 import Picker from '../../../universalComponents/Picker';
+import EcoButton from '../../../ecoUI/EcoButton';
 
 
 const SinglePhotoManual = ({useUploadHelpers}) => {
@@ -186,32 +187,21 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
                       marginTop: getResponsiveHeight(28),
                       }}
                   >
-                      <TouchableOpacity
-                      style={{
-                          ...styles.grayButton,
-                          width: getResponsiveWidth(171),
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                      }}
-                      onPress={() => {
+                      <EcoButton 
+                        subtext={'Cancel'}
+                        color={'#3F3F3F'}
+                        width={getResponsiveWidth(171)}
+												onPress={() => {
                           setManualDate('');
                           setShowDatePicker(false);
-                      }}
-                      >
-                      <Text style={{ ...styles.buttonText }}>Cancel</Text>
-                      </TouchableOpacity>
-                      <TouchableOpacity
-                      style={{
-                          ...styles.grayButton,
-                          backgroundColor: '#98c93c',
-                          width: getResponsiveWidth(171),
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                      }}
-                      onPress={() => confirmManualDate()}
-                      >
-                      <Text style={{ ...styles.buttonText, color: '#f1f1f1' }}>Confirm</Text>
-                      </TouchableOpacity>
+                      	}}
+                      />
+											<EcoButton
+												subtext='Confirm'
+												onPress={() => confirmManualDate()}
+												color= '#76B1CC'
+												width={getResponsiveWidth(171)}
+											/>
                   </View>
                   </Animated.View>
               </Animated.View>

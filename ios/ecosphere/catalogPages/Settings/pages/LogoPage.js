@@ -10,6 +10,7 @@ import EcoBack from '../../../assets/icons/EcoBack.svg';
 
 import SlideUp from '../../../../universalComponents/SlideUp';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 const LogoPage = ({useSettingsHelpers}) => {
 
@@ -90,11 +91,12 @@ const LogoPage = ({useSettingsHelpers}) => {
           }
         </TouchableOpacity>
       </View>
-      <TouchableOpacity style={{ marginBottom: getResponsiveHeight(280) }} onPress={() => handleLogoSelection()}>
-        <View style={{ marginTop: getResponsiveHeight(48), alignItems: 'center', ...styles.longBlueButton }}>
-          <Text style={{ ...styles.longButtonText }}>Select Photo</Text>
-        </View>
-      </TouchableOpacity>
+      <EcoButton
+        subtext='Select Photo'
+        color= '#76B1CC'
+        width={getResponsiveWidth(358)}
+        onPress={() => handleLogoSelection()}
+      />
     </SlideUp>
   );
 };

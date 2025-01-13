@@ -31,6 +31,7 @@ import Config from '../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import MemberList from '../pages/MemberList/MemberList';
+import EcoButton from '../../../../../../ecoUI/EcoButton';
 
 const TransferingOwnership = ({ useOrgModalHelpers }) => {
   const { 
@@ -121,7 +122,7 @@ const TransferingOwnership = ({ useOrgModalHelpers }) => {
           paddingHorizontal: getResponsiveWidth(16),
         }}
       >
-        <Text style={{ ...styles.popupHeaderText }}>Transfer Request</Text>
+        <Text style={{ ...styles.popupHeaderText }}>Transferring Ownership</Text>
         <Text style={{ ...styles.popupDescriptionText, marginTop: getResponsiveHeight(16) }}>
           Transferring ownership of <Text style={{fontFamily: "Poppins-SemiBold", color: "#EDEDED"}}>{org.orgName}</Text> will grant administrative privileges to the new owner, revoking your own.
         </Text>
@@ -133,48 +134,20 @@ const TransferingOwnership = ({ useOrgModalHelpers }) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
+          <EcoButton 
+            subtext={'Cancel'}
+            color={'#3f3f3f'}
             onPress={() => {
               setTransfering(false);
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#3F3F3F',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                ...styles.buttonText,
-              }}
-            >
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          />
+          <EcoButton 
+            subtext={'Next'}
+            color={'#76B1CC'}
             onPress={() => {
               setShowTransferList(true);
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#76B1CC',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                ...styles.buttonText,
-              }}
-            >
-              Next
-            </Text>
-          </TouchableOpacity>
+          />
         </View>
       </View>
     </View>

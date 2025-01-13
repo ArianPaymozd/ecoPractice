@@ -6,6 +6,7 @@ import {
 
 import { gridArea } from '../../../layoutHelpers';
 import { useUniversalState } from '../../../Context';
+import EcoButton from '../../../ecoUI/EcoButton';
 
 const Canceling = ({useGalleryHelpers}) => {
 
@@ -51,37 +52,20 @@ const Canceling = ({useGalleryHelpers}) => {
               flexDirection: 'row',
             }}
           >
-            <TouchableOpacity
+            <EcoButton 
+              subtext={'Cancel'}
+              color={'#3F3F3F'}
               onPress={() => {
                 setCanceling(false);
               }}
-              style={{
-                width: getResponsiveWidth(155),
-                borderColor: '#5d5d5d',
-                borderWidth: 1.5,
-                justifyContent: 'center',
-                alignItems: 'center',
-                borderRadius: 999999,
-                height: getResponsiveHeight(46),
-              }}
-            >
-              <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
+            />
+            <EcoButton
+              subtext='Leave'
               onPress={() => {
                 handleCancelEdit();
               }}
-              style={{
-                width: getResponsiveWidth(155),
-                backgroundColor: '#cf6679',
-                justifyContent: 'center',
-                alignItems: 'center',
-                borderRadius: 999999,
-                height: getResponsiveHeight(46),
-              }}
-            >
-              <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Leave</Text>
-            </TouchableOpacity>
+              color= {'#cf6679'}
+            />
           </View>
         </View>
       </View>

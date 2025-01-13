@@ -31,6 +31,7 @@ import Config from '../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import MemberList from '../pages/MemberList/MemberList';
+import EcoButton from '../../../../../../ecoUI/EcoButton';
 
 const RequestingOwnership = ({ useOrgModalHelpers }) => {
   const { 
@@ -140,49 +141,22 @@ const RequestingOwnership = ({ useOrgModalHelpers }) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
             onPress={() => {
               setRequesting(false);
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#3F3F3F',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                ...styles.buttonText,
-              }}
-            >
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          />
+          <EcoButton 
+            subtext={'Send Request'}
+            color={'#cf6679'}
             onPress={() => {
               handleSendRequest();
               setShowMainNav(true);
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#76B1CC',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                ...styles.buttonText,
-              }}
-            >
-              Send Request
-            </Text>
-          </TouchableOpacity>
+          />
         </View>
       </View>
     </View>

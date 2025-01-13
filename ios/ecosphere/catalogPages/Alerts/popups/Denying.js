@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 import { gridArea } from '../../../../layoutHelpers';
 import { useUniversalState } from '../../../../Context';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 const Denying = ({useAlertHelpers}) => {
 
@@ -68,53 +69,21 @@ const Denying = ({useAlertHelpers}) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
             onPress={() => {
               setDenying(false);
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              borderWidth: 1.5,
-              borderColor: '#5D5D5D',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                color: '#F1F1F1',
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-Bold',
-              }}
-            >
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          />
+          <EcoButton 
+            subtext={'Deny'}
+            color={'#cf6679'}
             onPress={() => {
               handleDenyRequest();
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#CF6679',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                color: '#F1F1F1',
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-Bold',
-              }}
-            >
-              Deny
-            </Text>
-          </TouchableOpacity>
+          />
         </View>
       </View>
     </>

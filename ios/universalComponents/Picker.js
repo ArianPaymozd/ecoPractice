@@ -144,20 +144,17 @@ const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
         
         {!auto ?
           <View style={{ height: getResponsiveHeight(48), flexDirection: 'row', justifyContent: 'center', marginVertical: getResponsiveHeight(30) }}>
-            <TouchableOpacity
+            <EcoButton
+              subtext='Apply'
+              color= {JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#76b1cc' : '#3f3f3f'}
+              textColor={JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#f1f1f1' : '#818181'}
+              width={getResponsiveWidth(358)}
               disabled={JSON.stringify(selected) === JSON.stringify(selectedOption)}
               onPress={() => {
                 set(selectedOption);
                 toggler(false);
               }}
-            >
-              <EcoButton
-                subtext='Apply'
-                color= {JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#76b1cc' : '#3f3f3f'}
-                textColor={JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#f1f1f1' : '#818181'}
-                width={getResponsiveWidth(358)}
-              />
-            </TouchableOpacity>
+            />
           </View>
             :
           <View style={{marginBottom: getResponsiveHeight(52)}}></View>

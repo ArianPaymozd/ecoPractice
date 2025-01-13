@@ -55,24 +55,18 @@ const PasswordReset = ({ useLoginHelpers }) => {
             <View
               style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52), marginBottom: getResponsiveHeight(48) }}
             >
-              <TouchableOpacity
+              <EcoButton
+                subtext='Cancel'
+                color='#3f3f3f'
+                width={getResponsiveWidth(171)}
                 onPress={() => setResetingPassword(false)}
-              >
-                <EcoButton
-                  subtext='Cancel'
-                  color='#3f3f3f'
-                  width={getResponsiveWidth(171)}
-                />
-              </TouchableOpacity>
-              <TouchableOpacity
+              />
+              <EcoButton
+                subtext='Send'
+                color='#76b1cc'
+                width={getResponsiveWidth(171)}
                 onPress={() => handleSendEmail()}
-              >
-                <EcoButton
-                  subtext='Send'
-                  color='#76b1cc'
-                  width={getResponsiveWidth(171)}
-                />
-              </TouchableOpacity>
+              />
             </View>
         </SlideUp>
       }

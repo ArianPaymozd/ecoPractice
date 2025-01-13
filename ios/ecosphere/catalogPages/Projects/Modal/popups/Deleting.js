@@ -141,21 +141,19 @@ const Deleting = ({useModalHelpers}) => {
           <View
             style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}
           >
-            <TouchableOpacity onPress={() => setDeleting(false)}>
-              <EcoButton 
-                subtext={'Cancel'}
-                borderColor='#707070'
-                border={true}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={async () => {
+            <EcoButton 
+              subtext={'Cancel'}
+              borderColor='#707070'
+              border={true}
+              onPress={() => setDeleting(false)}
+            />
+            <EcoButton 
+              subtext={'Archive'}
+              color={'#cf6679'}
+              onPress={async () => {
                 await handleDelete();
-              }}>
-              <EcoButton 
-                subtext={'Archive'}
-                color={'#cf6679'}
-              />
-            </TouchableOpacity>
+              }}
+            />
           </View>
         </View>
       </View>

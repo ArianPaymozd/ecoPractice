@@ -4,7 +4,7 @@ import { useUniversalState } from '../Context';
 import * as Device from 'expo-device';
 
 
-const EcoButton = ({ subtext, border=false, color='transparent', borderColor='transparent', width=Device.deviceType==='TABLET' ? 145 : 155, textColor='#f1f1f1', }) => {
+const EcoButton = ({ subtext, disabled, border=false, color='transparent', borderColor='transparent', width=Device.deviceType==='TABLET' ? 145 : 155, textColor='#f1f1f1', onPress}) => {
   const { 
     deviceHeight, 
     deviceWidth, 
@@ -13,12 +13,14 @@ const EcoButton = ({ subtext, border=false, color='transparent', borderColor='tr
   } = useUniversalState();
   
   return ( 
-    <View
+    <TouchableOpacity
+      onPress={onPress}
+      disabled={disabled}
       style={{
 				borderRadius: 9999,
 				alignItems: 'center',
 				justifyContent: 'center',
-				paddingVertical: Device.deviceType==='TABLET' ? getResponsiveHeight(8) : getResponsiveHeight(9),
+				paddingVertical: Device.deviceType==='TABLET' ? getResponsiveHeight(8) : getResponsiveHeight(10),
 				borderWidth: border ? (Device.deviceType==='TABLET' ? 2 : 1.3) : 0,
         width: width,
         backgroundColor: color,
@@ -34,7 +36,7 @@ const EcoButton = ({ subtext, border=false, color='transparent', borderColor='tr
 			>
 				{subtext}
 			</Text>
-    </View>
+    </TouchableOpacity>
   );
 };
 

@@ -183,31 +183,25 @@ const ProfilePage = ({useSettingsHelpers}) => {
           marginBottom: getResponsiveHeight(44),
         }}
       >
-        <TouchableOpacity
+        <EcoButton
+          subtext='Cancel'
+          color= '#3f3f3f'
+          width={getResponsiveWidth(171)}
           onPress={() => {
             setSelectedSetting('');
             setNewFirstName(firstName);
             setNewLastName(lastName);
             setNewProfilePicture(null);
           }}
-        >
-          <EcoButton
-            subtext='Cancel'
-            color= '#3f3f3f'
-            width={getResponsiveWidth(171)}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity
+        />
+        <EcoButton
+          subtext='Save'
           disabled={newProfilePicture == null && firstName == newFirstName && lastName == newLastName}
           onPress={() => handleUpdateUser()}
-        >
-          <EcoButton
-            subtext='Save'
-            color= {newProfilePicture == null && firstName == newFirstName && lastName == newLastName ? '#3f3f3f' : '#76b1cc'}
-            width={getResponsiveWidth(171)}
-            textColor={newProfilePicture == null && firstName == newFirstName && lastName == newLastName ? '#727272' : '#F1F1F1'}
-          />
-        </TouchableOpacity>
+          color= {newProfilePicture == null && firstName == newFirstName && lastName == newLastName ? '#3f3f3f' : '#76b1cc'}
+          width={getResponsiveWidth(171)}
+          textColor={newProfilePicture == null && firstName == newFirstName && lastName == newLastName ? '#727272' : '#F1F1F1'}
+        />
       </View>
     </SlideUp>
   );

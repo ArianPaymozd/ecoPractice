@@ -2,6 +2,7 @@ import { useUniversalState } from "../../../../Context";
 import { useGlobalState } from "../../../Context";
 import EcoBack from "../../../assets/icons/EcoBack.svg";
 import { Text, TouchableOpacity, View } from "react-native";
+import EcoButton from "../../../../ecoUI/EcoButton";
 
 const TransferRequests = ({useOrgSettingshelpers}) => {
   const {
@@ -177,49 +178,17 @@ const TransferRequests = ({useOrgSettingshelpers}) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderWidth: 1.5,
-              borderColor: '#5D5D5D',
-              borderRadius: 29,
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
+          <EcoButton 
+            subtext={'Accept Request'}
+            borderColor='#707070'
+            border={true}
             onPress={() => handleAcceptRequest()}
-          >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(14),
-                color: '#F1F1F1',
-                fontFamily: 'Poppins-Bold',
-              }}
-            >
-              Accept Request
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              backgroundColor: "#CF6679",
-              borderRadius: 29,
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
+          />
+          <EcoButton 
+            subtext={'Deny Request'}
+            color={'#cf6679'}
             onPress={() => handleDenyRequest()}
-          >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(14),
-                color: '#F1F1F1',
-                fontFamily: 'Poppins-Bold',
-              }}
-            >
-              Deny Request
-            </Text>
-          </TouchableOpacity>
+          />
         </View>
         {transferRequests.length > 1 && 
           <View

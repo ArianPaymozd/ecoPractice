@@ -16,6 +16,8 @@ import { checkOrg, getProjects } from '../../../../../helpers/fetchHelpers';
 import useCopyAssetHelpers from './useCopyAssetHelpers';
 import ProjectList from './pages/ProjectList';
 import SearchPage from '../../../../../../universalComponents/SearchScreen';
+import EcoButton from '../../../../../../ecoUI/EcoButton';
+
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const CopyAsset = ({ toggler }) => {
@@ -170,27 +172,21 @@ const CopyAsset = ({ toggler }) => {
         </SearchPage>
       }
       {selectedProject && (
-        <TouchableOpacity
-          onPress={() => {
-            handleSendRequest();
-          }}
-          style={{
-            position: 'absolute',
-            bottom: getResponsiveHeight(36),
-            borderRadius: 29,
-            backgroundColor: '#76B1CC',
-            justifyContent: 'center',
-            alignItems: 'center',
-            height: getResponsiveHeight(52),
-            width: getResponsiveWidth(358),
-            left: getResponsiveWidth(16),
-            zIndex: 9999,
-          }}
-        >
-          <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16), color: '#F1F1F1' }}>
-            Confirm
-          </Text>
-        </TouchableOpacity>
+        <View style={{
+          position: 'absolute',
+          bottom: getResponsiveHeight(36),
+          left: getResponsiveWidth(16),
+          zIndex: 9999,
+        }}>
+          <EcoButton 
+            subtext={'Confirm'}
+            color={'#76B1CC'}
+            onPress={() => {
+              handleSendRequest();
+            }}
+            width={getResponsiveWidth(358)}
+          />
+        </View>
       )}
       {projectDropdown && (
         <Picker

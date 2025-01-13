@@ -37,6 +37,7 @@ import SlideUp from '../../../../../../universalComponents/SlideUp';
 import MemberList from '../pages/MemberList/MemberList';
 import InviteRole from './InviteRole';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
+import EcoButton from '../../../../../../ecoUI/EcoButton';
 
 const Inviting = ({ useOrgModalHelpers }) => {
   const { 
@@ -209,55 +210,25 @@ const Inviting = ({ useOrgModalHelpers }) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
+            width={getResponsiveWidth(150)}
             onPress={() => {
               setInviting(false);
               setInviteRole(null);
               setInviteRecipient('');
               setOrgInviteErrMsg('');
             }}
-            style={{
-              height: getResponsiveHeight(41),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              justifyContent: 'center',
-              alignItems: 'center',
-              borderColor: '#5d5d5d',
-              borderWidth: 1.5,
-            }}
-          >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-Bold', 
-                color: '#f1f1f1'
-              }}
-            >
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          />
+          <EcoButton
+            subtext='Invite'
             onPress={() => handleInvite()}
             disabled={!inviteRecipient.length}
-            style={{
-              height: getResponsiveHeight(41),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: inviteRecipient.length ? '#76B1CC' : '#3F3F3F',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-Bold', 
-                color: inviteRecipient.length ? '#f1f1f1' : '#818181',
-              }}
-            >
-              Invite
-            </Text>
-          </TouchableOpacity>
+            color= {inviteRecipient.length ? '#76B1CC' : '#3F3F3F'}
+            textColor={inviteRecipient.length ? '#f1f1f1' : '#727272'}
+          />
         </View>
       </View>
       {

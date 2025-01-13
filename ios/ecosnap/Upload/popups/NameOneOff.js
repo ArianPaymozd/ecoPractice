@@ -1,6 +1,7 @@
 import { Text, TextInput, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../Context"
 import { useGlobalState } from "../../Context"
+import EcoButton from "../../../ecoUI/EcoButton"
 
 const NameOneOff = ({useUploadHelpers}) => {
   const {
@@ -123,56 +124,25 @@ const NameOneOff = ({useUploadHelpers}) => {
             width: "100%"
           }}
         >
-          <TouchableOpacity
-            style={{
-              justifyContent: 'center',
-              alignItems: 'center',
-              width: getResponsiveWidth(155),
-              height: getResponsiveHeight(43),
-              borderColor: '#5d5d5d',
-              borderWidth: 1.5,
-              borderRadius: 29,
-            }}
+          <EcoButton 
+            subtext={'Back'}
+            borderColor='#707070'
+            border={true}
             onPress={() => {
               clearPhotos();
               setShowNameOneOff(false);
             }}
-          >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-SemiBold',
-                color: '#F1F1F1',
-              }}
-            >
-              Back
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              justifyContent: 'center',
-              alignItems: 'center',
-              width: getResponsiveWidth(155),
-              height: getResponsiveHeight(43),
-              borderRadius: 29,
-              marginLeft: getResponsiveWidth(16),
-              backgroundColor: !newStationName.length ? '#3f3f3f' : '#76b1cc',
-            }}
+          />
+          <EcoButton
+            subtext='Create'
             disabled={!newStationName.length}
             onPress={() => {
               handleUpload();
             }}
-          >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-Medium',
-                color: newStationName.length ? "#EDEDED" : '#727272',
-              }}
-            >
-              Create
-            </Text>
-          </TouchableOpacity>
+            color= {newStationName.length ? '#76B1CC' : '#3F3F3F'}
+            width={getResponsiveWidth(171)}
+            textColor={newStationName.length ? '#f1f1f1' : '#727272'}
+          />
         </View>
       </View>
     </View>

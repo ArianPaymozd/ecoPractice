@@ -31,6 +31,7 @@ import Config from '../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import MemberList from '../pages/MemberList/MemberList';
+import EcoButton from '../../../../../../ecoUI/EcoButton';
 
 const Leaving = ({ useOrgModalHelpers }) => {
   const { 
@@ -135,48 +136,20 @@ const Leaving = ({ useOrgModalHelpers }) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
+          <EcoButton 
+            subtext={'Cancel'}
+            color={'#3f3f3f'}
             onPress={() => {
               setLeaving(false);
             }}
-            style={{
-              height: getResponsiveHeight(46),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#3F3F3F',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                ...styles.buttonText,
-              }}
-            >
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          />
+          <EcoButton 
+            subtext={'Leave'}
+            color={'#CF6679'}
             onPress={() => {
               handleLeave();
             }}
-            style={{
-              height: getResponsiveHeight(46),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#CF6679',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                ...styles.buttonText,
-              }}
-            >
-              Leave
-            </Text>
-          </TouchableOpacity>
+          />
         </View>
       </View>
     </View>

@@ -2,6 +2,7 @@ import React from 'react';
 import { useUniversalState } from '../../../Context';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { gridArea } from '../../../layoutHelpers';
+import EcoButton from '../../../ecoUI/EcoButton';
 
 
 const Deselecting = ({useMapHelpers}) => {
@@ -46,38 +47,22 @@ const Deselecting = ({useMapHelpers}) => {
               flexDirection: 'row',
             }}
           >
-            <TouchableOpacity
+            <EcoButton 
+              subtext={'Cancel'}
+              borderColor='#707070'
+              border={true}
               onPress={() => {
                 setDeselecting(false);
               }}
-              style={{
-                width: getResponsiveWidth(155),
-                borderColor: '#5d5d5d',
-                borderWidth: 1.5,
-                justifyContent: 'center',
-                alignItems: 'center',
-                borderRadius: 999999,
-                paddingVertical: getResponsiveHeight(13),
-              }}
-            >
-              <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
+            />
+            <EcoButton 
+              subtext={'Leave'}
+              color={'#cf6679'}
               onPress={() => {
                 deselectMarker();
                 setDeselecting(false);
               }}
-              style={{
-                width: getResponsiveWidth(155),
-                backgroundColor: '#cf6679',
-                justifyContent: 'center',
-                alignItems: 'center',
-                borderRadius: 999999,
-                paddingVertical: getResponsiveHeight(13),
-              }}
-            >
-              <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Leave</Text>
-            </TouchableOpacity>
+            />
           </View>
         </View>
       </View>

@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View } from "react-native";
 import { useUniversalState } from "../../../Context";
 import { useGlobalState } from "../../Context";
+import EcoButton from "../../../ecoUI/EcoButton";
 
 const MissingDirection = ({useUploadHelpers}) => {
   const {
@@ -71,56 +72,23 @@ const MissingDirection = ({useUploadHelpers}) => {
             flexDirection: 'row',
           }}
         >
-          <TouchableOpacity
-            style={{
-              width: getResponsiveWidth(155),
-              height: getResponsiveHeight(45),
-              borderColor: '#707070',
-              borderWidth: 1.5,
-              borderRadius: 29,
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
+          <EcoButton 
+            subtext={'Back'}
+            borderColor='#707070'
+            border={true}
             onPress={() => {
               clearPhotos();
               setShowMissingDirectionPopup(false);
             }}
-          >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-Bold',
-                color: '#F1F1F1',
-              }}
-            >
-              Back
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              width: getResponsiveWidth(155),
-              height: getResponsiveHeight(45),
-              backgroundColor: '#76B1CC',
-              borderRadius: 29,
-              justifyContent: 'center',
-              alignItems: 'center',
-              marginLeft: getResponsiveWidth(16),
-            }}
+          />
+          <EcoButton 
+            subtext={'Continue'}
+            color={'#76B1CC'}
             onPress={() => {
               setUploadState('manual');
               setShowMissingDirectionPopup(false);
             }}
-          >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-Bold',
-                color: '#F1F1F1',
-              }}
-            >
-              Continue
-            </Text>
-          </TouchableOpacity>
+          />
         </View>
       </View>
     </View>

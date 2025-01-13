@@ -15,6 +15,7 @@ import EcoBlueCheck from '../../../../../../assets/EcoBlueCheck.svg';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import { ScrollView } from 'react-native-gesture-handler';
 import SvgButton from '../../../../../../ecoUI/SvgButton';
+import EcoButton from '../../../../../../ecoUI/EcoButton';
 
 const TransferList = ({ useOrgModalHelpers }) => {
   const { 
@@ -204,30 +205,12 @@ const TransferList = ({ useOrgModalHelpers }) => {
           marginVertical: getResponsiveHeight(44),
         }}
       >
-        <TouchableOpacity
-          style={{
-            borderColor: '#5D5D5D',
-            borderWidth: 1,
-            borderRadius: 29,
-            height: getResponsiveHeight(42),
-            width: getResponsiveWidth(171),
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
+        <EcoButton 
+          subtext={'Cancel'}
+          color={'#3F3F3F'}
+          width={getResponsiveWidth(171)}
           onPress={() => {setShowTransferList(false); setTransfering(false); setShowForceTransfer(false)}}
-        >
-          <Text
-            style={{
-              fontSize: getResponsiveHeight(14),
-              color: '#F1F1F1',
-              fontFamily: 'Poppins-SemiBold',
-            
-            }}
-          >
-            Cancel
-          </Text>
-        </TouchableOpacity>
-
+        />
         {roles.filter(i => i.email !== userEmail).length < 1 ?
           <View
             style={{
@@ -253,29 +236,12 @@ const TransferList = ({ useOrgModalHelpers }) => {
             </Text>
           </View>
         :
-          <TouchableOpacity
-            style={{
-              backgroundColor: '#76B1CC',
-              borderWidth: 1,
-              borderRadius: 29,
-              height: getResponsiveHeight(42),
-              width: getResponsiveWidth(171),
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
+          <EcoButton 
+            subtext={'Transfer'}
+            color={'#76B1CC'}
+            width= {getResponsiveWidth(171)}
             onPress={() => {setConfirmingTransfer(true); setShowTransferList(false); setTransfering(false)}}
-          >
-            <Text
-              style={{
-                fontSize: getResponsiveHeight(15),
-                color: '#F1F1F1',
-                fontFamily: 'Poppins-SemiBold',
-              
-              }}
-            >
-              Transfer
-            </Text>
-          </TouchableOpacity>
+          />
         }
       </View>
     </SlideUp>

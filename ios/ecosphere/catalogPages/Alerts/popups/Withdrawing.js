@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { gridArea } from '../../../../layoutHelpers';
 import { useUniversalState } from '../../../../Context';
 import { useGlobalState } from '../../../Context';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 
 const Withdrawing = ({useAlertHelpers}) => {
@@ -75,55 +76,23 @@ const Withdrawing = ({useAlertHelpers}) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
             onPress={() => {
               setWithdrawing(false);
               setShowMainNav(true);
               setSelectedRequest(null);
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              borderWidth: 1.5,
-              borderColor: '#5D5D5D',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                color: '#F1F1F1',
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-Bold',
-              }}
-            >
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          />
+          <EcoButton 
+            subtext={'Withdraw'}
+            color={'#cf6679'}
             onPress={() => {
               handleWithdrawRequest();
             }}
-            style={{
-              height: getResponsiveHeight(47),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#CF6679',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                color: '#F1F1F1',
-                fontSize: getResponsiveHeight(14),
-                fontFamily: 'Poppins-Bold',
-              }}
-            >
-              Withdraw
-            </Text>
-          </TouchableOpacity>
+          />
         </View>
       </View>
     </>

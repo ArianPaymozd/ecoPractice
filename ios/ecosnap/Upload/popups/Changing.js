@@ -7,6 +7,7 @@ import React from 'react';
 import { useGlobalState } from '../../Context';
 import { useUniversalState } from '../../../Context';
 import { gridArea } from '../../../layoutHelpers';
+import EcoButton from '../../../ecoUI/EcoButton';
   
 
 const Changing = ({useUploadHelpers}) => {
@@ -57,40 +58,24 @@ const Changing = ({useUploadHelpers}) => {
                     flexDirection: 'row',
                 }}
                 >
-                <TouchableOpacity
-                    onPress={() => {
+                <EcoButton 
+									subtext={'Cancel'}
+									borderColor='#707070'
+									border={true}
+									onPress={() => {
                     setChanging(false);
                     setNextUploadState('');
-                    }}
-                    style={{
-                    width: getResponsiveWidth(155),
-                    borderColor: '#5d5d5d',
-                    borderWidth: 1.5,
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    borderRadius: 999999,
-                    paddingVertical: getResponsiveHeight(13),
-                    }}
-                >
-                    <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Cancel</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                    onPress={() => {
+                  }}
+								/>
+								<EcoButton 
+									subtext={'Leave'}
+									color={'#cf6679'}
+									onPress={() => {
                     clearPhotos();
                     nextUploadState === 'projects' ? setUploadProjectID('') : setUploadState(nextUploadState);
                     setChanging(false);
-                    }}
-                    style={{
-                    width: getResponsiveWidth(155),
-                    backgroundColor: '#cf6679',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    borderRadius: 999999,
-                    paddingVertical: getResponsiveHeight(13),
-                    }}
-                >
-                    <Text style={{ fontSize: getResponsiveHeight(14), fontFamily: 'Poppins-Bold', color: '#f1f1f1' }}>Leave</Text>
-                </TouchableOpacity>
+                  }}
+								/>
                 </View>
             </View>
             </View>

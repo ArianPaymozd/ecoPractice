@@ -22,6 +22,7 @@ import EcoBlueCheck from '../../../../assets/EcoBlueCheck.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import CancelingSub from '../popups/CancelingSub';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 const CanceledSub = ({useOrgSettingshelpers}) => {
   const {
@@ -139,28 +140,14 @@ const CanceledSub = ({useOrgSettingshelpers}) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
+          <EcoButton 
+            subtext={'Return'}
+            color={'#76B1CC'}
             onPress={() => {
               setCanceledSub(false);
               setShowMainNav(true);
             }}
-            style={{
-              height: getResponsiveHeight(52),
-              width: getResponsiveWidth(171),
-              borderRadius: 29,
-              backgroundColor: '#76B1CC',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Text
-              style={{
-                ...styles.popupHeaderText,
-              }}
-            >
-              Return
-            </Text>
-          </TouchableOpacity>
+          />
         </View>
       </View>
     </>

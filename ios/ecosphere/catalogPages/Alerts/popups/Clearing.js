@@ -75,28 +75,22 @@ const Clearing = ({useAlertHelpers}) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
             onPress={() => {
               setClearing(false);
               setShowMainNav(true);
             }}
-          >
-            <EcoButton 
-              subtext={'Cancel'}
-              borderColor='#707070'
-              border={true}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => {
-              handleClearAll();
-            }}
-          >              
+          />      
           <EcoButton 
             subtext={'Clear All'}
             color={'#cf6679'}
+            onPress={() => {
+              handleClearAll();
+            }}
           />
-          </TouchableOpacity>
         </View>
       </View>
     </>

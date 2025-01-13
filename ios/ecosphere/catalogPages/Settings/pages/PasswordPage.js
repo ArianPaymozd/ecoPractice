@@ -13,6 +13,7 @@ import EcoWarning from '../../../assets/icons/EcoWarning.svg';
 
 import SlideUp from '../../../../universalComponents/SlideUp';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import EcoButton from '../../../../ecoUI/EcoButton';
 
 const PasswordPage = ({useSettingsHelpers}) => {
 
@@ -188,8 +189,9 @@ const PasswordPage = ({useSettingsHelpers}) => {
       </View>
       <View style={{ marginTop: getResponsiveHeight(168), marginBottom: getResponsiveHeight(36) }}>
         <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
-          <TouchableOpacity
-            style={{ ...styles.grayButton, alignItems: 'center', ...fullPageButtonDimentions }}
+          <EcoButton 
+            subtext={'Cancel'}
+            color={'#3F3F3F'}
             onPress={() => {
               setPassword('');
               setNewPassword('');
@@ -198,29 +200,18 @@ const PasswordPage = ({useSettingsHelpers}) => {
               setPasswordMessage('');
               setSelectedSetting('');
             }}
-          >
-            <Text style={{ ...styles.buttonText }}>Cancel</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+            width={getResponsiveWidth(171)}
+          />
+          <EcoButton
+            subtext='Save'
             disabled={!password.length && !newPassword.length && !confirmPassword.length}
-            style={
-              !password.length && !newPassword.length && !confirmPassword.length ?
-                { ...styles.grayButton, alignItems: 'center', ...fullPageButtonDimentions, color: '#727272' }
-              : { ...styles.blueButton, alignItems: 'center', ...fullPageButtonDimentions }
-            }
             onPress={() => {
               handleUpdatePassword();
             }}
-          >
-            <Text
-              style={{
-                ...styles.buttonText,
-                color: !password.length && !newPassword.length && !confirmPassword.length ? '#727272' : '#F1F1F1',
-              }}
-            >
-              Save
-            </Text>
-          </TouchableOpacity>
+            color= {password.length && newPassword.length && confirmPassword.length ? '#76B1CC' : '#3F3F3F'}
+            width={getResponsiveWidth(171)}
+            textColor={password.length && newPassword.length && confirmPassword.length ? '#f1f1f1' : '#727272'}
+          />
         </View>
       </View>
     </SlideUp>

@@ -82,23 +82,17 @@ const Archive = ({useModalHelpers, useCreateHelpers}) => {
           flexDirection: 'row',
           justifyContent: 'space-between',
         }}>
-          <TouchableOpacity 
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
             onPress={() => setShowArchive(false)}
-          >
-            <EcoButton 
-              subtext={'Cancel'}
-              borderColor='#707070'
-              border={true}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity 
-          onPress={() =>{{handleArchive(); handleLeaveCanvas()}}}
-          >
-            <EcoButton 
-              subtext={'Archive'}
-              color={'#cf6679'}
-            />
-          </TouchableOpacity>
+          />
+          <EcoButton 
+            subtext={'Archive'}
+            color={'#cf6679'}
+            onPress={() =>{{handleArchive(); handleLeaveCanvas()}}}
+          />
         </View>
       </View>
     </View>
