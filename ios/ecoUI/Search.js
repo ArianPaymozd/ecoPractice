@@ -31,7 +31,7 @@ const Search = ({ subtext, backHandler, clearHandler, searching=false, autofocus
         entering={FadeIn}
         exiting={FadeOut}
         style={{
-          width: Device.deviceType==='TABLET' ? getResponsiveWidth(534) : getResponsiveWidth(358),
+          width: Device.deviceType===2 ? getResponsiveWidth(534) : getResponsiveWidth(358),
           backgroundColor: '#0d0d0d',
           borderRadius: 5,
           paddingHorizontal: getResponsiveWidth(16),
@@ -53,14 +53,14 @@ const Search = ({ subtext, backHandler, clearHandler, searching=false, autofocus
               onPress={backHandler}
             >
               <EcoBackArrow 
-                width={Device.deviceType==='TABLET' ? getResponsiveHeight(8) : getResponsiveHeight(9)}
-                height={Device.deviceType==='TABLET' ? getResponsiveHeight(14) : getResponsiveHeight(17)}
+                width={Device.deviceType===2 ? getResponsiveHeight(8) : getResponsiveHeight(9)}
+                height={Device.deviceType===2 ? getResponsiveHeight(14) : getResponsiveHeight(17)}
               />
             </SvgButton>
             :
             <EcoSearch 
-              width={Device.deviceType==='TABLET' ? getResponsiveWidth(23) : getResponsiveWidth(19)}
-              height={Device.deviceType==='TABLET' ? getResponsiveHeight(23) : getResponsiveHeight(18)}
+              width={Device.deviceType===2 ? getResponsiveWidth(23) : getResponsiveWidth(19)}
+              height={Device.deviceType===2 ? getResponsiveHeight(23) : getResponsiveHeight(18)}
             />
           }
           <TextInput 
@@ -73,17 +73,17 @@ const Search = ({ subtext, backHandler, clearHandler, searching=false, autofocus
             style={{
               marginLeft: getResponsiveWidth(16),
               color: '#F1F1F1',
-              fontSize: Device.deviceType==='TABLET' ? getResponsiveHeight(16) : getResponsiveHeight(14.5),
+              fontSize: Device.deviceType===2 ? getResponsiveHeight(16) : getResponsiveHeight(14.5),
               fontFamily: 'Lato-Medium',
-              width: Device.deviceType==='TABLET' ? getResponsiveWidth(440) : getResponsiveWidth(288),
+              width: Device.deviceType===2 ? getResponsiveWidth(440) : getResponsiveWidth(288),
             }}
             numberOfLines={1}
           />
           {searching &&
             <SvgButton onPress={clearHandler}>
               <EcoClearAll 
-                height={Device.deviceType==='TABLET' ? getResponsiveHeight(24) : getResponsiveHeight(22)}
-                width={Device.deviceType==='TABLET' ? getResponsiveWidth(24) : getResponsiveWidth(22)}
+                height={Device.deviceType===2 ? getResponsiveHeight(24) : getResponsiveHeight(22)}
+                width={Device.deviceType===2 ? getResponsiveWidth(24) : getResponsiveWidth(22)}
               />
             </SvgButton>
           }

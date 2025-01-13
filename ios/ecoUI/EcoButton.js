@@ -4,7 +4,7 @@ import { useUniversalState } from '../Context';
 import * as Device from 'expo-device';
 
 
-const EcoButton = ({ subtext, disabled, border=false, color='transparent', borderColor='transparent', width=Device.deviceType==='TABLET' ? 145 : 155, textColor='#f1f1f1', onPress}) => {
+const EcoButton = ({ subtext, disabled, border=false, color='transparent', borderColor='transparent', width=Device.deviceType===2 ? 145 : 155, textColor='#f1f1f1', onPress}) => {
   const { 
     deviceHeight, 
     deviceWidth, 
@@ -20,8 +20,8 @@ const EcoButton = ({ subtext, disabled, border=false, color='transparent', borde
 				borderRadius: 9999,
 				alignItems: 'center',
 				justifyContent: 'center',
-				paddingVertical: Device.deviceType==='TABLET' ? getResponsiveHeight(8) : getResponsiveHeight(10),
-				borderWidth: border ? (Device.deviceType==='TABLET' ? 2 : 1.3) : 0,
+				paddingVertical: Device.deviceType===2 ? getResponsiveHeight(8) : getResponsiveHeight(10),
+				borderWidth: border ? (Device.deviceType===2 ? 2 : 1.3) : 0,
         width: width,
         backgroundColor: color,
         borderColor: borderColor,
@@ -30,7 +30,7 @@ const EcoButton = ({ subtext, disabled, border=false, color='transparent', borde
 			<Text
 				style={{
 					color: textColor,
-					fontSize: Device.deviceType==='TABLET' ? getResponsiveHeight(13) : getResponsiveHeight(14),
+					fontSize: Device.deviceType===2 ? getResponsiveHeight(13) : getResponsiveHeight(14),
 					fontFamily: 'Poppins-SemiBold',
 				}}
 			>

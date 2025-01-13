@@ -18,19 +18,19 @@ const ColoredSnapCard = ({ number=0, subtext, color }) => {
         top: 0,
         left: 0,
         zIndex: 100,
-				width: Device.deviceType==='TABLET' ? getResponsiveWidth(231) : getResponsiveWidth(358),
+				width: Device.deviceType===2 ? getResponsiveWidth(231) : getResponsiveWidth(358),
 				borderColor: color,
-				borderWidth: Device.deviceType==='TABLET' ? getResponsiveHeight(1.5) : getResponsiveHeight(2),
+				borderWidth: Device.deviceType===2 ? getResponsiveHeight(1.5) : getResponsiveHeight(2),
 				borderRadius: 6,
 				flexDirection: 'column',
 				justifyContent: 'center',
-				paddingVertical: Device.deviceType==='TABLET' ? getResponsiveHeight(16) : getResponsiveHeight(16),
-				paddingHorizontal: Device.deviceType==='TABLET' ? getResponsiveWidth(16) : getResponsiveHeight(24),
+				paddingVertical: Device.deviceType===2 ? getResponsiveHeight(16) : getResponsiveHeight(16),
+				paddingHorizontal: Device.deviceType===2 ? getResponsiveWidth(16) : getResponsiveHeight(24),
       }}
     >
 			<Text
 				style={{
-					fontSize: Device.deviceType==='TABLET' ? getResponsiveHeight(15) : getResponsiveHeight(18),
+					fontSize: Device.deviceType===2 ? getResponsiveHeight(15) : getResponsiveHeight(18),
 					fontFamily: 'Poppins-SemiBold',
 					color:'#F1F1F1',
 				}}
@@ -39,10 +39,10 @@ const ColoredSnapCard = ({ number=0, subtext, color }) => {
 			</Text>
 
 			<Text style={{
-				fontSize: Device.deviceType==='TABLET' ? getResponsiveHeight(14) : getResponsiveHeight(13),
+				fontSize: Device.deviceType===2 ? getResponsiveHeight(14) : getResponsiveHeight(13),
 				color: '#F1F1F1',
 				fontFamily: 'Poppins-Italic',
-				marginTop: Device.deviceType==='TABLET' ? getResponsiveHeight(16) : getResponsiveHeight(20),
+				marginTop: Device.deviceType===2 ? getResponsiveHeight(16) : getResponsiveHeight(20),
 			}}>
 				{subtext}
 			</Text>

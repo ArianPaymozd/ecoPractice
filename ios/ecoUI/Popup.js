@@ -39,7 +39,7 @@ const Popup = ({ title, children }) => {
         entering={FadeIn}
         exiting={FadeOut}
         style={{
-          width: Device.deviceType==='TABLET' ? getResponsiveWidth(348) : getResponsiveWidth(358),
+          width: Device.deviceType===2 ? getResponsiveWidth(348) : getResponsiveWidth(358),
           backgroundColor: '#1e1e1e',
           borderRadius: 5,
           paddingHorizontal: getResponsiveWidth(16),
@@ -50,7 +50,7 @@ const Popup = ({ title, children }) => {
         <Text
           style={{
             color: '#F1F1F1',
-            fontSize: Device.deviceType==='TABLET' ? getResponsiveHeight(17) : getResponsiveHeight(17),
+            fontSize: Device.deviceType===2 ? getResponsiveHeight(17) : getResponsiveHeight(17),
             fontFamily: 'Poppins-SemiBold',
           }}
         >

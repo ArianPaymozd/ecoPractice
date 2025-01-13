@@ -32,7 +32,7 @@ const Alert = ({ subtext }) => {
           <Animated.View
             exiting={FadeOut}          
             style={{
-              width: Device.deviceType==='TABLET' ? getResponsiveWidth(348) : getResponsiveWidth(358),
+              width: Device.deviceType===2 ? getResponsiveWidth(348) : getResponsiveWidth(358),
               backgroundColor: '#434343',
               borderRadius: 7,
               paddingHorizontal: getResponsiveWidth(16),
@@ -40,23 +40,23 @@ const Alert = ({ subtext }) => {
               paddingVertical: getResponsiveHeight(16),
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginBottom: Device.deviceType==='TABLET' ? getResponsiveHeight(56) : getResponsiveHeight(60),
+              marginBottom: Device.deviceType===2 ? getResponsiveHeight(56) : getResponsiveHeight(60),
             }}
           >
             <Text
               style={{
                 color: '#F1F1F1',
-                fontSize: Device.deviceType==='TABLET' ? getResponsiveHeight(15) : getResponsiveHeight(14),
+                fontSize: Device.deviceType===2 ? getResponsiveHeight(15) : getResponsiveHeight(14),
                 fontFamily: 'Poppins-Medium',
-                width: Device.deviceType==='TABLET' ? getResponsiveWidth(263) : getResponsiveWidth(288),
+                width: Device.deviceType===2 ? getResponsiveWidth(263) : getResponsiveWidth(288),
               }}
             >
               {subtext}
             </Text>
             <TouchableOpacity onPress={() => setShowOfflineMessage(false)}>
               <EcoCloseOffline 
-                height={Device.deviceType==='TABLET' ? getResponsiveHeight(24) : getResponsiveHeight(25)}
-                width={Device.deviceType==='TABLET' ? getResponsiveWidth(24) : getResponsiveWidth(25)}
+                height={Device.deviceType===2 ? getResponsiveHeight(24) : getResponsiveHeight(25)}
+                width={Device.deviceType===2 ? getResponsiveWidth(24) : getResponsiveWidth(25)}
               />
             </TouchableOpacity>
           </Animated.View>
