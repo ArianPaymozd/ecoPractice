@@ -5,6 +5,7 @@ import { useUniversalState } from '../Context';
 import Config from '../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import useInfoHelpers from '../useFetchHelpers';
+import * as Device from "expo-device"
 
 const GlobalContext = React.createContext();
 
@@ -45,7 +46,7 @@ export function ContextProvider({ children }) {
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [listView, setListView] = useState(true);
+  const [listView, setListView] = useState(Device.deviceType !== 2);
   const [authState, setAuthState] = useState('');
   const [assigned, setAssigned] = useState([]);
   const [showCreatePage, setShowCreatePage] = useState(false);
@@ -69,6 +70,8 @@ export function ContextProvider({ children }) {
   const [showMainNav, setShowMainNav] = useState(true);
   const [showLicensePage, setShowLicensePage] = useState(false);
   const [showStripe, setShowStripe] = useState(false);
+  const [lastOmnibarState, setLastOmnibarState] = useState('projects');
+  const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
 
   var deviceHeight = Dimensions.get('window').height;
   var deviceWidth = Dimensions.get('window').width;
@@ -220,6 +223,10 @@ export function ContextProvider({ children }) {
         showStripe,
         projectSurveys, 
         filteredSurveys,
+        lastOmnibarState,
+        omnibarSelectionState,
+        setOmnibarSelectionState,
+        setLastOmnibarState,
         setFilteredSurveys,
         setProjectSurveys,
         setShowStripe,

@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from './Config';
 import { getProjects } from './ecosphere/helpers/fetchHelpers';
 import { Gesture } from 'react-native-gesture-handler';
+import * as Device from 'expo-device';
 import { KeyboardEvent } from 'react-native';
 
 const GlobalContext = React.createContext();
@@ -67,6 +68,7 @@ export function ContextProvider({ children }) {
   const [surveys, setSurveys] = useState([]);
   const [docUserState, setDocUserState] = useState("creator");
   const [docsSurveyVersion, setDocsSurveyVersion] = useState(null);
+  const [isTablet, setIsTablet] = useState(Device.deviceType === 2);
 
   const refreshGestureRef = useRef(Gesture.Pan())
 
@@ -80,15 +82,46 @@ export function ContextProvider({ children }) {
   let deviceWidth = Dimensions.get('screen').width;
 
   const getResponsiveHeight = (height) => {
-    const percent = orientation === "landscape" ? height / 390 : height / 844;
-    return deviceHeight * percent;
+    const tabletScale = orientation === "landscape" 
+    ? 768 / 390 
+    : 1024 / 844;
+    const percent = orientation === "landscape" 
+    ? height / 390 
+    : height / 844;
+
+    let res = deviceHeight * percent;
+    if (Device.deviceType === 2) {
+      res = res * tabletScale;
+    }
+    return res;
   };
 
   const getResponsiveWidth = (width) => {
-    const percent = orientation === "portrait" ? width / 390 : width / 844;
+    const tabletScale = orientation === "portrait" 
+    ? 768 / 390 
+    : 1024 / 844;
+    const percent = orientation === "portrait" 
+    ? width / 390 
+    : width / 844;
+
+
+    let res = deviceHeight * percent;
+    console.log('DEVICE TYPE', Device.deviceType)
+    if (Device.deviceType === 2) {
+      res = res * tabletScale;
+    }
     return deviceWidth * percent;
   };
 
+  const getResponsiveTabletHeight = (height) => {
+    const percent = height / 1024;
+    return deviceHeight * percent;
+  }
+
+  const getResponsiveTabletWidth = (width) => {
+    const percent = width / 768;
+    return deviceWidth * percent;
+  }
 
   function timeConverter(timestamp) {
     const date = new Date(timestamp*1000);
@@ -481,6 +514,8 @@ const useKeyboard = (respond = true) => {
         docUserState,
         inviteRole,
         docsSurveyVersion,
+        isTablet,
+        setIsTablet,
         setDocsSurveyVersion,
         setInviteRole,
         setDocUserState,
@@ -537,6 +572,8 @@ const useKeyboard = (respond = true) => {
         handleDeleteAssociatedRequests,
         timeConverter,
         useKeyboard,
+        getResponsiveTabletHeight,
+        getResponsiveTabletWidth,
       }}
     >
       {children}

@@ -164,7 +164,7 @@ const Canvas = ({useCreateHelpers}) => {
               undo.current.length > 0 ? setShowLeaveDoc(true) : handleLeaveCanvas()
             }}
           >
-            <EcoArrow />
+            <EcoArrow height={getResponsiveHeight(20)} width={getResponsiveHeight(20)} />
           </SvgButton>
           <View style={{
             alignItems: 'center',

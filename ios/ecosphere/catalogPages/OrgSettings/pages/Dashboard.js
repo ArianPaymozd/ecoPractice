@@ -21,6 +21,7 @@ import EcoTransferAlert from '../../../assets/icons/EcoTransferAlert.svg';
 
 import OrgAppItem from '../components/OrgAppItem/OrgAppItem';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import TabletOrgAppItem from '../components/OrgAppItem/TabletOrgAppItem';
 
 const Dashboard = ({useOrgSettingshelpers}) => {
   const {
@@ -46,12 +47,15 @@ const Dashboard = ({useOrgSettingshelpers}) => {
     setLogo,
     getResponsiveHeight,
     getResponsiveWidth,
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
     org,
     userRole,
     firstName,
     lastName,
     projects,
     transferRequests,
+    isTablet
   } = useUniversalState();
 
   const {
@@ -168,15 +172,15 @@ const Dashboard = ({useOrgSettingshelpers}) => {
                       alignItems: 'center',
                       ...styles.grayTab,
                       width: getResponsiveWidth(368),
-                      height: getResponsiveHeight(64),
-                      paddingVertical: getResponsiveHeight(12),
+                      height: isTablet ? getResponsiveTabletHeight(43) : getResponsiveHeight(64),
+                      paddingVertical:isTablet ? getResponsiveTabletHeight(10) :  getResponsiveHeight(12),
                       paddingHorizontal: getResponsiveWidth(16),
                     }}
                   >
                     <Text
                       style={{
                         textAlign: 'center',
-                        fontSize: getResponsiveHeight(12.5),
+                        fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(12.5),
                         color: '#F1F1F1',
                         fontFamily: 'Poppins-Regular',
                       }}
@@ -190,7 +194,7 @@ const Dashboard = ({useOrgSettingshelpers}) => {
               )}
             </View>
           }
-          <View
+          {!isTablet && <><View
             style={[
               {
                 ...gridArea(844, 9, [
@@ -266,7 +270,90 @@ const Dashboard = ({useOrgSettingshelpers}) => {
               quantity={org[`licenses_total_ecoDocs`]}
               appColor='#DCC38C'
             />
+          </View></>}
+
+          {isTablet && <><View
+            style={[
+              {
+                ...gridArea(844, 9, [
+                  userRole.role === 0 ? 220 : 100,
+                  0,
+                  userRole.role === 0 ? 391 : 271,
+                  9,
+                ]),
+                position: 'absolute',
+                top: getResponsiveTabletHeight(205),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+              },
+              userRole.role > 1 && {
+                pointerEvents: 'none',
+                ...gridArea(844, 9, [116, 0, 229, 9]),
+              },
+            ]}
+          >
+            <TabletOrgAppItem
+              locked={org[`licenses_total_ecoScan`] === 0}
+              onPress={() => {
+                setSelectedApp('ecoScan');
+                setShowLicensePage(true);
+                setShowMainNav(false);
+              }}
+              app='ecoscan'
+              appName='ecoScan'
+              nextPayment={org[`licenses_nextPayment_ecoScan`]}
+              quantity={org[`licenses_total_ecoScan`]}
+              appColor='#A9C7E1'
+            />
+            <TabletOrgAppItem
+              locked={org[`licenses_total_ecoSnap`] === 0}
+              onPress={() => {
+                setSelectedApp('ecoSnap');
+                setShowLicensePage(true);
+                setShowMainNav(false);
+              }}
+              app='ecosnap'
+              appName='ecoSnap'
+              nextPayment={org[`licenses_nextPayment_ecoSnap`]}
+              quantity={org[`licenses_total_ecoSnap`]}
+              appColor='#BFACE4'
+            />
           </View>
+          <View
+            style={[
+              {
+                ...gridArea(844, 9, [
+                  userRole.role === 0 ? 435 : 312,
+                  0,
+                  userRole.role === 0 ? 586 : 483,
+                  9,
+                ]),
+                position: 'absolute',
+                top: getResponsiveTabletHeight(405),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+              },
+              userRole.role > 1 && {
+                pointerEvents: 'none',
+                ...gridArea(844, 9, [270, 0, 383, 9]),
+              },
+            ]}
+          >
+            <TabletOrgAppItem
+              locked={org[`licenses_total_ecoDocs`] === 0}
+              onPress={() => {
+                setSelectedApp('ecoDocs');
+                setShowLicensePage(true);
+                setShowMainNav(false);
+              }}
+              app='ecodocs'
+              appName='ecoDocs'
+              nextPayment={org[`licenses_nextPayment_ecoDocs`]}
+              quantity={org[`licenses_total_ecoDocs`]}
+              appColor='#DCC38C'
+            />
+          </View></>}
+
         </View>
       </View>
     </>

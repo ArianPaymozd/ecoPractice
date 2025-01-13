@@ -13,6 +13,8 @@ const useCatalogHelpers = () => {
     getProjectStations, 
     getOrgFolders, 
     setHasRequest,
+    omnibarSelectionState,
+    setOmnibarSelectionState,
   } = useGlobalState();
 
   const { 
@@ -39,7 +41,6 @@ const useCatalogHelpers = () => {
       
       
   // STATE VALUES
-  const [omnibarSelectionState, setOmnibarSelectionState] = useState('projects');
       
   
       
