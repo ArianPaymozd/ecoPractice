@@ -3,6 +3,8 @@ import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-nati
 import { useUniversalState } from '../Context';
 import * as Device from 'expo-device';
 import EcoCloseOffline from '../assets/EcoCloseOffline.svg';
+import { useDispatch } from 'react-redux';
+import { hideOfflineMessage } from '../slices/globalValuesSlice';
 
 const Alert = ({ subtext }) => {
   const { 
@@ -11,8 +13,10 @@ const Alert = ({ subtext }) => {
     getResponsiveWidth, 
     getResponsiveHeight,
     showOfflineMessage,
-    setShowOfflineMessage,  
   } = useUniversalState();
+
+  const dispatch = useDispatch();
+
   return ( 
     <>
     {
@@ -53,7 +57,7 @@ const Alert = ({ subtext }) => {
             >
               {subtext}
             </Text>
-            <TouchableOpacity onPress={() => setShowOfflineMessage(false)}>
+            <TouchableOpacity onPress={() => dispatch(hideOfflineMessage())}>
               <EcoCloseOffline 
                 height={Device.deviceType===2 ? getResponsiveHeight(24) : getResponsiveHeight(25)}
                 width={Device.deviceType===2 ? getResponsiveWidth(24) : getResponsiveWidth(25)}

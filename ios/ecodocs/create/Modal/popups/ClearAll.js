@@ -3,7 +3,7 @@ import { useUniversalState } from "../../../../Context"
 import { useGlobalState } from "../../../Context"
 import { useDispatch } from "react-redux"
 import { replaceClearedElements, replaceElements } from "../../../slices/docsDataSlice"
-import { replacePopupMsg } from "../../../../slices/globalValuesSlice"
+import { replacePopupMsg, triggerPopupMsgClear } from "../../../../slices/globalValuesSlice"
 
 const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
   const {
@@ -11,10 +11,6 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
-
-
-
-    setClearPopupState
   } = useUniversalState()
 
   const {
@@ -101,7 +97,7 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
               setShowClearAll(false);
               setShowModal(false);
               dispatch(replacePopupMsg({ message: `Document cleared.`, success: true }));
-              setClearPopupState(true);
+              dispatch(triggerPopupMsgClear())
             }}
             style={{
               ...styles.fillButton,

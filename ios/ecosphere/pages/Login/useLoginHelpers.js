@@ -13,7 +13,8 @@ import { loginUser } from '../../helpers/loginHelpers';
 import Config from '../../../Config';
 import useInfoHelpers from '../../../useFetchHelpers';
 import { useDispatch } from 'react-redux';
-import { replacePopupMsg, startBuffering, stopBuffering } from '../../../slices/globalValuesSlice';
+import { openJoinOrg, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
+import { replaceInviteOrgCode, replaceInviteOrgName } from '../../../slices/orgDataSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -25,27 +26,17 @@ const useLoginHelpers = () => {
     setPageState, 
     setHasRequest, 
     setAccountDisabled,
-    permissions,
-    setPermissions,
   } = useGlobalState();
   const {
-    setOrgCode,
-    setOrgs,
-    setShowJoinOrg,
-    setInviteOrgCode,
-    setInviteOrgName,
     userEmail: um,
     setUserEmail,
     setFirstName,
     setLastName,
     setAuthState,
     setProfilePicture,
-    setLogo,
-    setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
     orgs,
-    setInviteRole,
   } = useUniversalState();
 
   const {
@@ -163,10 +154,10 @@ const useLoginHelpers = () => {
         await fillRoleInfo(authData.user.lastOrg);
 
         setUserEmail(u);
-        setInviteOrgName(oN);
-        setInviteOrgCode(o);
-        setInviteRole(parseInt(r));
-        setShowJoinOrg(true);
+        dispatch(replaceInviteOrgName(oN))
+        dispatch(replaceInviteOrgCode(o));
+        dispatch(replaceInviteRole(parseInt(r)))
+        dispatch(openJoinOrg());
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
         setAuthState(authData.auth);
         if (false) {
@@ -249,12 +240,12 @@ const useLoginHelpers = () => {
         }),
       });
       dispatch(replacePopupMsg({ message: 'Success: Your account has been reactivated.', success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
       await handleLogin();
       setAccountDisabled(false);
     } catch (error) {
       dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   };
 
@@ -272,7 +263,7 @@ const useLoginHelpers = () => {
       setSent(true);
     } else {
       dispatch(replacePopupMsg({ message: `Error: Invalid Email`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   };
 

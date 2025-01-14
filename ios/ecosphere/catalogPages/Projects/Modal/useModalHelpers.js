@@ -44,7 +44,7 @@ import useInfoHelpers from '../../../../useFetchHelpers';
 import Config from '../../../../Config';
 import useAWSHelpers from '../../../helpers/awsHelpers';
 import { useDispatch } from 'react-redux';
-import { replacePopupMsg } from '../../../../slices/globalValuesSlice';
+import { replacePopupMsg, triggerPopupMsgClear } from '../../../../slices/globalValuesSlice';
 
 
 
@@ -70,17 +70,13 @@ const useModalHelpers = (useCatalogHelpers) => {
 
   const {
     setProjects,
-    setOrgCode,
-    setOrgs,
     orgs,
     projects,
     setFiltered,
     orgCode,
     setProjectID,
-    setLogo,
     projectID,
     userEmail,
-    setClearPopupState,
     isConnected,
     handleDeleteAssociatedRequests,
     images,
@@ -269,7 +265,7 @@ const useModalHelpers = (useCatalogHelpers) => {
     await fillProjects();
     handleCloseModal();
     dispatch(replacePopupMsg({ message: `Success: Moved to ${folder}`, success: true }));
-    setClearPopupState(true);
+    dispatch(triggerPopupMsgClear());
   };
 
   const handleFavoriteProject = async () => {
@@ -295,7 +291,7 @@ const useModalHelpers = (useCatalogHelpers) => {
       if (newName !== selected.projectName) {
         if (!isConnected) {
           dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-          setClearPopupState(true);
+          dispatch(triggerPopupMsgClear());
           const action = {
             action: 'edit-project',
             projectID: modalProjectID,
@@ -348,7 +344,7 @@ const useModalHelpers = (useCatalogHelpers) => {
       if (newClient !== selected.projectClient) {
         if (!isConnected) {
           dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-          setClearPopupState(true);
+          dispatch(triggerPopupMsgClear());
           const action = {
             action: 'edit-project',
             projectID: modalProjectID,
@@ -387,7 +383,7 @@ const useModalHelpers = (useCatalogHelpers) => {
       if (parseInt(newNumber) !== parseInt(selected.projectNumber)) {
         if (!isConnected) {
           dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-          setClearPopupState(true);
+          dispatch(triggerPopupMsgClear());
           const action = {
             action: 'edit-project',
             projectID: modalProjectID,
@@ -426,10 +422,10 @@ const useModalHelpers = (useCatalogHelpers) => {
       setRenameProjectError(false);
       setNewProjectNumberError(false);
       dispatch(replacePopupMsg({ message: 'Your project has been updated.', success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } catch (error) {
       dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
       throw new Error(error);
     }
   }
@@ -489,7 +485,7 @@ const useModalHelpers = (useCatalogHelpers) => {
         }
         if (!isConnected) {
           dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-          setClearPopupState(true);
+          dispatch(triggerPopupMsgClear());
           const action = {
             action: 'rename-station',
             stationID: modalProjectID,
@@ -518,7 +514,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           await getProjectStations(projectID);
           return;
         }
-        await editStation(modalProjectID, newAssetName, (msg) => dispatch(replacePopupMsg(msg)), setClearPopupState);
+        await editStation(modalProjectID, newAssetName, (msg) => dispatch(replacePopupMsg(msg)), dispatch(triggerPopupMsgClear()));
         await getProjectStations(projectID);
         setRenameStationError(false);
         handleCloseModal();
@@ -532,7 +528,7 @@ const useModalHelpers = (useCatalogHelpers) => {
       case 'ecosphere':
         if (!isConnected) {
           dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-          setClearPopupState(true);
+          dispatch(triggerPopupMsgClear());
           const action = {
             action: 'archive-project',
             deleteID: modalProjectID,
@@ -564,7 +560,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           await fillPermissionInfo();
           await fillProjects();
           dispatch(replacePopupMsg({ message: `Success: project archived`, success: true }));
-          setClearPopupState(true);
+          dispatch(triggerPopupMsgClear());
         }
         break;
       case 'ecoscan':
@@ -574,7 +570,7 @@ const useModalHelpers = (useCatalogHelpers) => {
         });
         await handleDeleteAA(index);
         dispatch(replacePopupMsg({ message: `Success: Asset Deleted`, success: true }));
-        setClearPopupState(true);
+        dispatch(triggerPopupMsgClear());
         break;
       case 'ecodocs':
         await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
@@ -590,12 +586,12 @@ const useModalHelpers = (useCatalogHelpers) => {
         })
         await getProjectDocs(projectID);
         dispatch(replacePopupMsg({ message: `Asset archived.`, success: true }));
-        setClearPopupState(true);
+        dispatch(triggerPopupMsgClear());
         break;
       case 'ecosnap':
         if (!isConnected) {
           dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-          setClearPopupState(true);
+          dispatch(triggerPopupMsgClear());
           const action = {
             action: 'archive-station',
             deleteID: modalProjectID,
@@ -624,7 +620,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           await handleDeleteStation(false);
           await updateStations(projectID);
           dispatch(replacePopupMsg({ message: `Success: asset archived`, success: true }));
-          setClearPopupState(true);
+          dispatch(triggerPopupMsgClear());
         }
         break;
     }

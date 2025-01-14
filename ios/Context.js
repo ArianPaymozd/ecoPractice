@@ -9,7 +9,9 @@ import { Gesture } from 'react-native-gesture-handler';
 import * as Device from 'expo-device';
 import { KeyboardEvent } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectAppState, selectOrientation, selectBuffering, selectBufferProgress, selectShowBufferProgress, selectPopupMsgState, selectKeyboardVisible, selectClearPopupState, selectShowJoinOrg, selectIsConnected, selectSyncing, selectCurSyncing, selectShowOfflineMessage, selectOfflinePopupClosed, selectNavBarHeight, replaceOrientation, showKeyboard, hideKeyboard, replacePopupMsg } from './slices/globalValuesSlice';
+import { selectAppState, selectOrientation, selectBuffering, selectBufferProgress, selectShowBufferProgress, selectPopupMsgState, selectKeyboardVisible, selectClearPopupState, selectShowJoinOrg, selectIsConnected, selectSyncing, selectCurSyncing, selectShowOfflineMessage, selectOfflinePopupClosed, selectNavBarHeight, replaceOrientation, showKeyboard, hideKeyboard, replacePopupMsg, triggerPopupMsgClear, openJoinOrg, disconnected, connected, startSync, displayOfflineMessage, hideOfflineMessage, openOfflinePopup, replaceNavBarHeight } from './slices/globalValuesSlice';
+import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole, selectInviteOrgCode, selectInviteOrgName, selectInviteRole, selectLogo, selectOrg, selectOrgCode, selectOrgJoined, selectOrgName, selectOrgs, selectRoles } from './slices/orgDataSlice';
+import { selectPermissions, selectUserPermissions } from './slices/permissionsSlice';
 
 const GlobalContext = React.createContext();
 
@@ -18,11 +20,9 @@ export function useUniversalState() {
 }
 
 export function ContextProvider({ children }) {
-  const [org, setOrg] = useState({});
+  // const [org, setOrg] = useState({});
   const [userRole, setUserRole] = useState({});
-  const [roles, setRoles] = useState([]);
-  const [permissions, setPermissions] = useState({});
-  const [userPermission, setUserPermission] = useState({});
+  // const [roles, setRoles] = useState([]);
   const [userEmail, setUserEmail] = useState('');
   const userEmailRef = useRef(null);
   userEmailRef.current = userEmail;
@@ -35,17 +35,17 @@ export function ContextProvider({ children }) {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [profilePicture, setProfilePicture] = useState('');
-  const [logo, setLogo] = useState('');
+  // const [logo, setLogo] = useState('');
   const [projectName, setProjectName] = useState('');
   const [locationQueue, setLocationQueue] = useState([]);
-  const [inviteOrgCode, setInviteOrgCode] = useState(null);
-  const [inviteOrgName, setInviteOrgName] = useState('');
-  const [inviteRole, setInviteRole] = useState(null);
-  const [orgJoined, setOrgJoined] = useState(false);
-  const [orgCode, setOrgCode] = useState('');
-  const [orgName, setOrgName] = useState('');
+  // const [inviteOrgCode, setInviteOrgCode] = useState(null);
+  // const [inviteOrgName, setInviteOrgName] = useState('');
+  // const [inviteRole, setInviteRole] = useState(null);
+  // const [orgJoined, setOrgJoined] = useState(false);
+  // const [orgCode, setOrgCode] = useState('');
+  // const [orgName, setOrgName] = useState('');
   const [orgTier, setOrgTier] = useState(0);
-  const [orgs, setOrgs] = useState([]);
+  // const [orgs, setOrgs] = useState([]);
   const [projects, setProjects] = useState([]);
   const [stationData, setStationData] = useState([]);
   const [images, setImages] = useState([]);
@@ -72,6 +72,20 @@ export function ContextProvider({ children }) {
   const showOfflineMessage = useSelector(selectShowOfflineMessage);
   const offlinePopupClosed = useSelector(selectOfflinePopupClosed);
   const navBarHeight = useSelector(selectNavBarHeight);
+
+  const org = useSelector(selectOrg)
+  const roles = useSelector(selectRoles)
+  const logo = useSelector(selectLogo)
+  const inviteOrgCode = useSelector(selectInviteOrgCode)
+  const inviteOrgName = useSelector(selectInviteOrgName)
+  const inviteRole = useSelector(selectInviteRole)
+  const orgJoined = useSelector(selectOrgJoined)
+  const orgCode = useSelector(selectOrgCode)
+  const orgName = useSelector(selectOrgName)
+  const orgs = useSelector(selectOrgs)
+
+  const permissions = useSelector(selectPermissions)
+  const userPermission = useSelector(selectUserPermissions)
 
   const dispatch = useDispatch();
 
@@ -153,12 +167,12 @@ export function ContextProvider({ children }) {
   useEffect(() => {
     if (appState === 0) return
     dispatch(replacePopupMsg({ message: `Switched app to ${appMap[appState]}`, success: true }));
-    setClearPopupState(true);
+    dispatch(triggerPopupMsgClear())
   }, [appState])
 
   useEffect(() => {
     const navBar = Dimensions.get('screen').height -( Dimensions.get('window').height + StatusBar.currentHeight)
-    setNavBarHeight(navBar);
+    dispatch(replaceNavBarHeight(navBar))
     deviceHeight = Dimensions.get('screen').height - navBar
     const dim = Dimensions.addEventListener('change', () => {
       const dim = Dimensions.get('screen');
@@ -200,10 +214,10 @@ export function ContextProvider({ children }) {
       const { o, oN, u, r } = queryParams;
       if (!authState || !orgs.length || orgs.some((org) => org.orgCode === o)) return;
       if (u !== userEmailRef.current) return;
-      setInviteOrgName(oN);
-      setInviteOrgCode(o);
-      setShowJoinOrg(true);
-      setInviteRole(parseInt(r));
+      dispatch(replaceInviteOrgName(oN));
+      dispatch(replaceInviteOrgCode(o));
+      dispatch(openJoinOrg());
+      dispatch(replaceInviteRole(parseInt(r)));
     }
 
     // Listen for incoming links
@@ -306,11 +320,11 @@ export function ContextProvider({ children }) {
   };
 
   const handleOffline = async (state) => {
-    setIsConnected(state.isConnected);
     if (!state.isConnected) {
+      dispatch(disconnected());
       const offlineData = await AsyncStorage.getItem('offlineData');
       if (!offlineData && !offlinePopupClosed) {
-        setShowOfflineMessage(true);
+        dispatch(displayOfflineMessage());
       }
       let data = {
         projects: [],
@@ -370,9 +384,10 @@ export function ContextProvider({ children }) {
       (await AsyncStorage.getItem('offlineAction')) === null &&
         (await AsyncStorage.setItem('offlineAction', JSON.stringify([])));
     } else {
+      dispatch(connected());
       const offlineAction = JSON.parse(await AsyncStorage.getItem('offlineAction'));
       if (offlineAction && offlineAction.length) {
-        setSyncing(true);
+        dispatch(startSync())
       } else {
         if (orgCode.length) {
           const projectsArr = await getProjects(orgCode);
@@ -382,8 +397,8 @@ export function ContextProvider({ children }) {
         }
         (await AsyncStorage.getItem('offlineAction')) !== null && (await AsyncStorage.removeItem('offlineAction'));
         (await AsyncStorage.getItem('offlineData')) !== null && (await AsyncStorage.removeItem('offlineData'));
-        setOfflinePopupClosed(false);
-        setShowOfflineMessage(false);
+        dispatch(openOfflinePopup());
+        dispatch(hideOfflineMessage());
       }
     }
   };
@@ -523,33 +538,21 @@ const useKeyboard = (respond = true) => {
         isTablet,
         setIsTablet,
         setDocsSurveyVersion,
-        setInviteRole,
         setDocUserState,
         setSurveys,
         setForms,
         setDocID,
         setTransferRequests,
-        setUserPermission,
         setUserRole,
-        setOrg,
-        setRoles,
-        setPermissions,
         setFiltered,
         updateStations,
         setImages,
         setStationData,
         setProjects,
-        setOrgs,
         setOrgTier,
-        setOrgName,
-        setOrgCode,
-        setOrgJoined,
-        setInviteOrgCode,
-        setInviteOrgName,
         setProjectClient,
         setLocationQueue,
         setProjectName,
-        setLogo,
         setProfilePicture,
         setAAID,
         setStationID,

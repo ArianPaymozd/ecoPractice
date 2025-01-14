@@ -3,7 +3,7 @@ import Config from "../../../../../Config";
 import { useUniversalState } from "../../../../../Context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useDispatch } from "react-redux";
-import { replacePopupMsg } from "../../../../../slices/globalValuesSlice";
+import { replacePopupMsg, triggerPopupMsgClear } from "../../../../../slices/globalValuesSlice";
 
 
 
@@ -12,7 +12,6 @@ const useArchiveHelpers = (useCatalogHelpers) => {
   // CONTEXT VALUES
 
   const {
-    setClearPopupState,
     projects,
     handleDeleteAssociatedRequests,
   } = useUniversalState();
@@ -105,10 +104,10 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       setRestoringProject(false);
       setShowProjectOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedProject.projectName} has been restored!`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } else {
       dispatch(replacePopupMsg({ message: `Failed to restore ${selectedProject.projectName}.`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   }
 
@@ -140,10 +139,10 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       setDeletingProject(false);
       setShowProjectOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedProject.projectName} has been deleted!`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } else {
       dispatch(replacePopupMsg({ message: `Failed to delete ${selectedProject.projectName}.`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   }
 
@@ -179,10 +178,10 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       setRestoringSnapItem(false);
       setShowSnapOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedSnapItem.type} has been restored!`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } else {
       dispatch(replacePopupMsg({ message: `Failed to restore ${selectedSnapItem.type}.`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   }
 
@@ -216,10 +215,10 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       setDeletingSnapItem(false);
       setShowSnapOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedSnapItem.type} has been deleted`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } else {
       dispatch(replacePopupMsg({ message: `Failed to delete ${selectedSnapItem.type}`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   }
 
@@ -274,10 +273,10 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       setRestoringDocItem(false);
       setShowDocOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedDocItem.formName} has been restored!`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } else {
       dispatch(replacePopupMsg({ message: `Failed to restore ${selectedDocItem.formName}`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   }
 
@@ -301,10 +300,10 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       setDeletingAllDocItems(false);
       setShowDocOptions(false);
       dispatch(replacePopupMsg({ message: `Forms cleared.`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } else {
       dispatch(replacePopupMsg({ message: `Failed to delete forms.`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   }
 
@@ -326,10 +325,10 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       setDeletingDocItem(false);
       setShowDocOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedDocItem.formName} has been deleted`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } else {
       dispatch(replacePopupMsg({ message: `Failed to delete ${selectedDocItem.formName}.`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   }
 

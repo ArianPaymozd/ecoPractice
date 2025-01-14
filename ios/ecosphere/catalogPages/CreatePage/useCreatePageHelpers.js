@@ -20,7 +20,8 @@ import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 import useInfoHelpers from '../../../useFetchHelpers';
 import Config from '../../../Config';
 import { useDispatch } from 'react-redux';
-import { replaceAppState, replacePopupMsg, startBuffering, stopBuffering } from '../../../slices/globalValuesSlice';
+import { replaceAppState, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
+import { replacePermissions } from '../../../slices/permissionsSlice';
 
 
 const useCreatePageHelpers = () => {
@@ -51,7 +52,6 @@ const useCreatePageHelpers = () => {
     setFiltered,
     projectID,
     setProjectID,
-    setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
     userEmail,
@@ -62,7 +62,6 @@ const useCreatePageHelpers = () => {
     lastName,
     permissions,
     updateStations,
-    setPermissions,
     setStationID,
   } = useUniversalState();
       
@@ -365,7 +364,7 @@ const useCreatePageHelpers = () => {
     try {
       if (!isConnected) {
         dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-        setClearPopupState(true);
+        dispatch(triggerPopupMsgClear());
         const newProject = {
           date: Date.now(),
           favorite: false,
@@ -395,8 +394,8 @@ const useCreatePageHelpers = () => {
         curData.permissions[`${newProject.projectID}_merge`] = true;
         await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
         await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-        setPermissions((prev) => ({
-          ...prev,
+        dispatch(replacePermissions({
+          ...permissions,
           [`${newProject.projectID}_view`]: true,
           [`${newProject.projectID}_create`]: true,
           [`${newProject.projectID}_edit`]: true,
@@ -422,7 +421,7 @@ const useCreatePageHelpers = () => {
         await fillPermissionInfo()
         closePage();
         dispatch(replacePopupMsg({ message: `${newName} has been created.`, success: true }));
-        setClearPopupState(true);
+        dispatch(triggerPopupMsgClear());
       }
     } catch (err) {
       console.log('An error occurred in one of the async/await calls.');
@@ -438,7 +437,7 @@ const useCreatePageHelpers = () => {
       setFolderError('A folder with this name already exists. Please enter another folder name.');
       return;
     }
-    await createFolder(orgCode, newFolder, (msg) => dispatch(replacePopupMsg(msg)), setClearPopupState);
+    await createFolder(orgCode, newFolder, (msg) => dispatch(replacePopupMsg(msg)), dispatch(triggerPopupMsgClear()));
     await getOrgFolders(orgCode);
     setFolderError('');
     setCreatingFolder(false);
@@ -459,10 +458,10 @@ const useCreatePageHelpers = () => {
             lastName
           );
           dispatch(replacePopupMsg({ message: `${name} has been created.`, success: true }));
-          setClearPopupState(true);
+          dispatch(triggerPopupMsgClear());
         } catch (error) {
           dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-          setClearPopupState(true);
+          dispatch(triggerPopupMsgClear());
         }
 
         break;
@@ -470,7 +469,7 @@ const useCreatePageHelpers = () => {
         try {
           if (!isConnected) {
             dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-            setClearPopupState(true);
+            dispatch(triggerPopupMsgClear());
             const newStation = {
               stationName: name,
               stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
@@ -507,22 +506,22 @@ const useCreatePageHelpers = () => {
             );
             await updateStations(selectedProjectID)
             dispatch(replacePopupMsg({ message: `${name} has been created.`, success: true }));
-            setClearPopupState(true);
+            dispatch(triggerPopupMsgClear());
           }
         } catch (error) {
           console.log(error);
           dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-          setClearPopupState(true);
+          dispatch(triggerPopupMsgClear());
         }
         break;
       case 'ecodocs':
         try {
           await handleCreateDoc(name, selectedProjectID, closePage, getProjectDocs, setSelectedApp);
           dispatch(replacePopupMsg({ message: `${name} has been created.`, success: true }));
-          setClearPopupState(true);
+          dispatch(triggerPopupMsgClear());
         } catch (error) {
           dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-          setClearPopupState(true);
+          dispatch(triggerPopupMsgClear());
         }
         break;
     }
@@ -534,7 +533,7 @@ const useCreatePageHelpers = () => {
     try {
       if (!isConnected) {
         dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-        setClearPopupState(true);
+        dispatch(triggerPopupMsgClear());
         const newStation = {
           stationName: "",
           stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
@@ -585,7 +584,7 @@ const useCreatePageHelpers = () => {
     } catch (error) {
       console.log(error);
       dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   }
 

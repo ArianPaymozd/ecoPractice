@@ -3,23 +3,18 @@ import { useUniversalState } from '../Context';
 import { gridArea } from '../layoutHelpers';
 import { joinOrg } from '../ecosphere/helpers/fetchHelpers';
 import { useDispatch } from 'react-redux';
-import { replacePopupMsg } from '../slices/globalValuesSlice';
+import { closeJoinOrg, replacePopupMsg, triggerPopupMsgClear } from '../slices/globalValuesSlice';
+import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole, replaceOrgJoined } from '../slices/orgDataSlice';
 
 const JoinOrg = () => {
   const {
     showJoinOrg,
-    setShowJoinOrg,
     getResponsiveHeight,
     getResponsiveWidth,
     userEmail,
     inviteOrgCode,
     inviteOrgName,
-    setInviteOrgCode,
-    setInviteOrgName,
-    setClearPopupState,
-    setOrgJoined,
     inviteRole,
-    setInviteRole,
   } = useUniversalState();
   if (!showJoinOrg) return;
 
@@ -28,16 +23,16 @@ const JoinOrg = () => {
   const handleJoinOrg = async () => {
     try {
       await joinOrg(userEmail, inviteOrgCode, inviteRole);
-      setOrgJoined(true);
-      setShowJoinOrg(false);
+      dispatch(replaceOrgJoined(true));
+      dispatch(closeJoinOrg());
       dispatch(replacePopupMsg({ message: `Success: You have joined ${inviteOrgName}`, success: true }));
-      setClearPopupState(true);
-      setInviteOrgCode(null);
-      setInviteRole(null);
-      setInviteOrgName('');
+      dispatch(triggerPopupMsgClear());
+      dispatch(replaceInviteOrgCode(null));
+      dispatch(replaceInviteRole(parseInt(r)))
+      dispatch(replaceInviteOrgName(""))
     } catch (error) {
       dispatch(replacePopupMsg({ message: `Error: Failed to join ${inviteOrgName}, please try again`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   };
   return (
@@ -76,7 +71,7 @@ const JoinOrg = () => {
         </Text>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}>
           <TouchableOpacity
-            onPress={() => setShowJoinOrg(false)}
+            onPress={() => dispatch(closeJoinOrg())}
             style={{
               borderColor: '#707070',
               borderWidth: 1.5,

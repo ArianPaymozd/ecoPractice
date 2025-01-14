@@ -7,7 +7,7 @@ import Config from '../../Config';
 import * as Location from 'expo-location';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from 'react-redux';
-import { replacePopupMsg } from '../../slices/globalValuesSlice';
+import { replacePopupMsg, triggerPopupMsgClear } from '../../slices/globalValuesSlice';
 
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
@@ -24,7 +24,6 @@ const useMapHelpers = () => {
   const {
     stationData,
     setStationID,
-    setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
     images
@@ -184,12 +183,12 @@ const useMapHelpers = () => {
     });
     if (data.ok) {
       dispatch(replacePopupMsg({ message: `Success: Station relocated`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
       setMoved(false);
       await getStations(false, selectedStation.stationID);
     } else {
       dispatch(replacePopupMsg({ message: `Station relocation failed. Please try again`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   };
     

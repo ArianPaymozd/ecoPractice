@@ -32,7 +32,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../universalComponents/SlideUp';
 import useInfoHelpers from '../../../../../useFetchHelpers';
 import { useDispatch } from 'react-redux';
-import { replacePopupMsg } from '../../../../../slices/globalValuesSlice';
+import { replacePopupMsg, triggerPopupMsgClear } from '../../../../../slices/globalValuesSlice';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
@@ -47,14 +47,10 @@ const useOrgModalHelpers = (toggler) => {
 
   const {
     orgCode,
-    setOrgCode,
-    setOrgs,
     orgs,
     deviceHeight,
     deviceWidth,
-    setLogo,
     userEmail,
-    setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
     roles,
@@ -203,10 +199,10 @@ const useOrgModalHelpers = (toggler) => {
       setInviting(false);
       setInviteRecipient('');
       dispatch(replacePopupMsg({ message: `Success: Invite Sent to ${inviteRecipient}`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } else {
       dispatch(replacePopupMsg({ message: `Invalid Recipient Email`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   };
 
@@ -230,7 +226,7 @@ const useOrgModalHelpers = (toggler) => {
     if (data.ok) {
       await updateLastOrg(userEmail, orgs[0].orgCode);
       dispatch(replacePopupMsg({ message: `Success: Organization left`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
     await fillOrgInfo();
     await fillRoleInfo(orgs[0].orgCode);
@@ -263,7 +259,7 @@ const useOrgModalHelpers = (toggler) => {
       const roles = await rolesData.json();
       await updateLastOrg(selectedMember.email, roles[0].orgCode);
       dispatch(replacePopupMsg({ message: `Success: Kicked ${selectedMember.name}`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
     setKicking(false);
     setShowMemberControl(false);
@@ -300,7 +296,7 @@ const useOrgModalHelpers = (toggler) => {
     });
     setDeleting(false);
     dispatch(replacePopupMsg({ message: `Success: ${org.orgName} has been deleted`, success: true }));
-    setClearPopupState(true);
+    dispatch(triggerPopupMsgClear());
     const lastOrg = await fillOrgInfo();
     await fillRoleInfo(lastOrg);
     toggler(false);
@@ -402,10 +398,10 @@ const useOrgModalHelpers = (toggler) => {
       setNewOrgName('');
       setRenameOrgErrMsg('');
       dispatch(replacePopupMsg({ message: `Success: name changed to ${newOrgName}`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } else {
       dispatch(replacePopupMsg({ message: `Failed to update name, please try again`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
       setRenameOrgErrMsg('An error occured. Please try again.');
     }
   }

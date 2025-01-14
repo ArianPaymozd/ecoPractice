@@ -16,15 +16,10 @@ const TransferRequests = ({useOrgSettingshelpers}) => {
     setShowStripe,
   } = useGlobalState();
   const {
-    setOrgs,
     orgs,
     orgCode,
-    setOrgCode,
     deviceHeight,
     deviceWidth,
-    userEmail,
-    setClearPopupState,
-    setLogo,
     getResponsiveHeight,
     getResponsiveWidth,
     firstName,

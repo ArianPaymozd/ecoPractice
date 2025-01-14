@@ -4,6 +4,7 @@ import { checkOrg, getPermissions, getProjects } from '../../helpers/fetchHelper
 import { useUniversalState } from '../../../Context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import useInfoHelpers from '../../../useFetchHelpers.js';
+import { replacePermissions } from '../../../slices/permissionsSlice.js';
 
 
 const useCatalogHelpers = () => {
@@ -18,17 +19,13 @@ const useCatalogHelpers = () => {
   } = useGlobalState();
 
   const { 
-    setOrgCode, 
-    setOrgs, 
     orgCode, 
     setProjects, 
     projects,
     setFiltered, 
     userEmail, 
-    setLogo, 
     isConnected, 
     projectID,
-    setPermissions,
   } = useUniversalState();
 
   const {
@@ -86,7 +83,7 @@ const useCatalogHelpers = () => {
       if (await AsyncStorage.getItem('offlineData')) {
         const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;
         const offlinePermissions = JSON.parse(await AsyncStorage.getItem('offlineData')).permissions;
-        setPermissions(offlinePermissions);
+        dispatch(replacePermissions(offlinePermissions));
         setProjects(projectsArr);
         setFiltered(projectsArr);
       }

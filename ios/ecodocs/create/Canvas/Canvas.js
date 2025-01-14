@@ -47,7 +47,8 @@ import ConsumerImage from "./elements/ConsumerImage"
 import Drawing from "./elements/Drawing"
 import WildlifeSearch from "./elements/WildlifeSearch"
 import SvgButton from "../../../ecoUI/SvgButton.js"
-import { replacePopupMsg } from "../../../slices/globalValuesSlice.js"
+import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalValuesSlice.js"
+import { useDispatch } from "react-redux"
 // import PlantSearch from "./elements/PlantSearch"
 
 
@@ -58,7 +59,6 @@ const Canvas = ({useCreateHelpers}) => {
     getResponsiveHeight,
     getResponsiveWidth,
 
-    setClearPopupState,
   } = useUniversalState()
   
   const {
@@ -136,6 +136,8 @@ const Canvas = ({useCreateHelpers}) => {
     handleUndo,
     handleRedo
   } = helpers
+
+  const dispatch = useDispatch()
 
   return (
     <>
@@ -246,7 +248,7 @@ const Canvas = ({useCreateHelpers}) => {
               onPress={() => {
                 handleOpenPreview()
                 dispatch(replacePopupMsg({ message: `Switched to preview mode.`, success: true }));
-                setClearPopupState(true);
+                dispatch(triggerPopupMsgClear())
               }}
             >
               <View

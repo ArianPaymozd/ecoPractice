@@ -42,14 +42,10 @@ const MemberList = ({ useOrgModalHelpers }) => {
 
   const {
     orgCode,
-    setOrgCode,
-    setOrgs,
     orgs,
     deviceHeight,
     deviceWidth,
-    setLogo,
     userEmail,
-    setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
     roles,

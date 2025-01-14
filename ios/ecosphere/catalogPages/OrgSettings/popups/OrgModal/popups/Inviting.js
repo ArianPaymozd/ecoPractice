@@ -48,14 +48,10 @@ const Inviting = ({ useOrgModalHelpers }) => {
 
   const {
     orgCode,
-    setOrgCode,
-    setOrgs,
     orgs,
     deviceHeight,
     deviceWidth,
-    setLogo,
     userEmail,
-    setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
   } = useUniversalState();

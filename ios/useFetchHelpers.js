@@ -3,25 +3,23 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from './Config';
 import { useUniversalState } from './Context';
+import { replaceLogo, replaceOrg, replaceOrgCode, replaceOrgs, replaceRoles } from './slices/orgDataSlice';
+import { useDispatch } from 'react-redux';
+import { replacePermissions } from './slices/permissionsSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const useInfoHelpers = () => {
   const {
-    setLogo,
     userEmail,
-    setOrgCode,
-    setOrgs,
-    setPermissions,
-    setRoles,
     roles,
     permissions,
     orgCode,
-    setOrg,
     setUserRole,
     projectID,
     setTransferRequests,
   } = useUniversalState();
 
+  const dispatch = useDispatch();
 
   const fillOrgInfo = async (email = userEmail) => {
     const orgData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/org`, {
@@ -33,7 +31,7 @@ const useInfoHelpers = () => {
       body: JSON.stringify({ userEmail: email }),
     });
     const { orgs, lastOrg } = await orgData.json();
-    setOrgs(orgs);
+    dispatch(replaceOrgs(orgs));
     if (orgs.length === 0) {
       return
     } else {
@@ -51,9 +49,9 @@ const useInfoHelpers = () => {
       });
       const transferRequests = await transferRequestsData.json();
       setTransferRequests(transferRequests);
-      setOrgCode(curOrg.orgCode);
-      setOrg(curOrg);
-      if (curOrg.logo) setLogo(curOrg.logo);
+      dispatch(replaceOrgCode(curOrg.orgCode));
+      dispatch(replaceOrg(curOrg));
+      if (curOrg.logo) dispatch(replaceLogo(curOrg.logo));
       if (curOrg.customerID) await AsyncStorage.setItem('customerID', JSON.stringify(curOrg.customerID));
     }
     return lastOrg
@@ -69,7 +67,7 @@ const useInfoHelpers = () => {
       body: JSON.stringify({ email: email }),
     });
     const permissions = await permissionsData.json();
-    setPermissions(permissions);
+    dispatch(replacePermissions(permissions));
   }
 
   const fillRoleInfo = async (code = orgCode, email = userEmail) => {
@@ -85,7 +83,7 @@ const useInfoHelpers = () => {
     const role = roles.find((role) => role.email === email)
     // console.log("ROLES", roles)
     setUserRole(role)
-    setRoles(roles);
+    dispatch(replaceRoles(roles));
   }
 
   const getRoleAttribute = async (email, attribute) => {

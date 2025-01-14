@@ -3,10 +3,10 @@ import { View, Text, StyleSheet, Keyboard } from 'react-native';
 import { gridArea } from '../layoutHelpers';
 import { useUniversalState } from '../Context';
 import { useDispatch } from 'react-redux';
-import { replacePopupMsg } from '../slices/globalValuesSlice';
+import { popupMsgCleared, replacePopupMsg } from '../slices/globalValuesSlice';
 
 const PopupMessage = () => {
-  const { popupMsgState, clearPopupState, setClearPopupState } = useUniversalState();
+  const { popupMsgState, clearPopupState } = useUniversalState();
 
   const dispatch = useDispatch();
 
@@ -14,7 +14,7 @@ const PopupMessage = () => {
     if (clearPopupState) {
       let timer1 = setTimeout(() => {
         dispatch(replacePopupMsg({ message: '', success: null }));
-        setClearPopupState(false);
+        dispatch(popupMsgCleared());
       }, 2000);
 
       return () => {

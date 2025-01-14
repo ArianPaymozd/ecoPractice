@@ -10,7 +10,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg, getProjects } from '../../../../../helpers/fetchHelpers';
 import useInfoHelpers from '../../../../../../useFetchHelpers';
 import { useDispatch } from 'react-redux';
-import { replacePopupMsg } from '../../../../../../slices/globalValuesSlice';
+import { replacePopupMsg, triggerPopupMsgClear } from '../../../../../../slices/globalValuesSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -27,10 +27,6 @@ const useCopyAssetHelpers = (toggler) => {
     projectID,
     firstName,
     lastName,
-    setLogo,
-    setOrgCode,
-    setOrgs,
-    setClearPopupState,
     filtered,
     setFiltered,
     permissions
@@ -260,7 +256,7 @@ const useCopyAssetHelpers = (toggler) => {
     const {stations} = await projectStations.json();
     if (stations.some((station) => station.stationName === modalAsset.stationName)) {
       dispatch(replacePopupMsg({ message: 'An asset with this name already exists in the project', success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
       return;
     }
     const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/merge/create-request`, {
@@ -288,10 +284,10 @@ const useCopyAssetHelpers = (toggler) => {
     if (data.ok) {
       toggler(false);
       dispatch(replacePopupMsg({ message: 'Copy request sent', success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } else {
       dispatch(replacePopupMsg({ message: 'Copy request failed to send', success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   };
 

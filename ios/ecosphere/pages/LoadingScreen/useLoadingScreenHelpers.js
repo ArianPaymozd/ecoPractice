@@ -5,6 +5,9 @@ import { useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useUniversalState } from '../../../Context';
 import useInfoHelpers from '../../../useFetchHelpers';
+import { openJoinOrg } from '../../../slices/globalValuesSlice';
+import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole } from '../../../slices/orgDataSlice';
+import { useDispatch } from 'react-redux';
 
 
 const useLoadingScreenHelpers = () => {
@@ -12,27 +15,18 @@ const useLoadingScreenHelpers = () => {
   // CONTEXT VALUES
   const { 
     setPageState, 
-    setHasRequest,
-    setPermissions
   } = useGlobalState();
   
   const {
     orgCode,
-    setOrgCode,
-    setOrgs,
-    setShowJoinOrg,
-    setInviteOrgCode,
-    setInviteOrgName,
     setUserEmail,
     userEmail,
     setFirstName,
     setLastName,
     setAuthState,
     setProfilePicture,
-    setLogo,
     isConnected,
     orgs,
-    setInviteRole
   } = useUniversalState();
 
   const {
@@ -40,6 +34,8 @@ const useLoadingScreenHelpers = () => {
     fillPermissionInfo,
     fillRoleInfo,
   } = useInfoHelpers()
+
+  const dispatch = useDispatch();
       
       
       
@@ -110,10 +106,10 @@ const useLoadingScreenHelpers = () => {
           let { queryParams } = Linking.parse(event.url);
           const { o, oN, u, otp, r } = queryParams;
           if (u !== userEmail || orgs.some((org) => org.orgCode === o)) return;
-          setInviteOrgName(oN);
-          setInviteOrgCode(o);
-          setInviteRole(parseInt(r));
-          setShowJoinOrg(true);
+          dispatch(replaceInviteOrgName(oN))
+          dispatch(replaceInviteOrgCode(o));
+          dispatch(replaceInviteRole(parseInt(r)));
+          dispatch(openJoinOrg());
         }
         setUserEmail(matchToken.userEmail);
         setFirstName(matchToken.user.firstName);

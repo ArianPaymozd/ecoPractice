@@ -11,7 +11,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg, getProjects } from '../../../../../helpers/fetchHelpers';
 import useInfoHelpers from '../../../../../../useFetchHelpers';
 import { useDispatch } from 'react-redux';
-import { startBuffering, stopBuffering } from '../../../../../../slices/globalValuesSlice';
+import { replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from '../../../../../../slices/globalValuesSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -28,10 +28,6 @@ const useMergeAssetHelpers = (toggler) => {
     projectID,
     firstName,
     lastName,
-    setOrgCode,
-    setOrgs,
-    setLogo,
-    setClearPopupState,
     filtered,
     setFiltered,
     permissions,
@@ -351,10 +347,10 @@ const useMergeAssetHelpers = (toggler) => {
       toggler(false);
       handleSelectedProject(projectID, false);
       dispatch(replacePopupMsg({ message: 'Merge request sent', success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } else {
       dispatch(replacePopupMsg({ message: 'Merge request failed to send', success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   };
 

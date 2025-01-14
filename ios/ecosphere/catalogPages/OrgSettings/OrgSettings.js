@@ -36,15 +36,10 @@ const OrgSettings = () => {
     setShowStripe,
   } = useGlobalState();
   const {
-    setOrgs,
     orgs,
     orgCode,
-    setOrgCode,
     deviceHeight,
     deviceWidth,
-    userEmail,
-    setClearPopupState,
-    setLogo,
     getResponsiveHeight,
     getResponsiveWidth,
     firstName,
@@ -61,7 +56,6 @@ const OrgSettings = () => {
     cancelingSub, setCancelingSub,
     canceledSub, setCanceledSub,
     newOrgName, setNewOrgName,
-    org, setOrg,
     filteredUsers, setFilteredUsers,
     userList, setUserList,
     assignedUsers, setAssignedUsers,

@@ -7,7 +7,7 @@ import useFetchHelpers from "../../../../useFetchHelpers";
 import Fuse from 'fuse.js';
 import { useDispatch } from "react-redux";
 import { replaceDocInfo, replaceElements, replaceVersions } from "../../../../slices/docsDataSlice";
-import { replacePopupMsg } from "../../../../../slices/globalValuesSlice";
+import { replacePopupMsg, triggerPopupMsgClear } from "../../../../../slices/globalValuesSlice";
 
 const useDocHelpers = (useCreateHelpers) => {
 
@@ -15,7 +15,6 @@ const useDocHelpers = (useCreateHelpers) => {
   const {
     orgCode,
     forms, setForms,
-    setClearPopupState,
   } = useUniversalState()
   const {
     tags,
@@ -130,10 +129,10 @@ const useDocHelpers = (useCreateHelpers) => {
     const newTags = type === 'add' ? [...filterTags, filterTagName] : filterTags.filter(t => t !== tag)
     if (filterTags.includes(tag) && type === "add") {
       dispatch(replacePopupMsg({ message: `Tag already exists.`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } else if (tag.length <= 0 && type === "add") {
         dispatch(replacePopupMsg({ message: `Please enter a tag.`, success: false }));
-        setClearPopupState(true);
+        dispatch(triggerPopupMsgClear());
     } else {
       setFilterTags(newTags)
       const newDisplay = []

@@ -29,10 +29,6 @@ const ProjectList = ({ useMergeAssetHelpers }) => {
     projectID,
     firstName,
     lastName,
-    setOrgCode,
-    setOrgs,
-    setLogo,
-    setClearPopupState,
     filtered,
     setFiltered,
   } = useUniversalState();

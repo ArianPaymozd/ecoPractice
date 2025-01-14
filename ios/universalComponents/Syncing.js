@@ -21,6 +21,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { act } from 'react';
+import { useDispatch } from 'react-redux';
+import { replaceCurSyncing, stopSync } from '../slices/globalValuesSlice';
 
 const Syncing = () => {
   const {
@@ -28,10 +30,8 @@ const Syncing = () => {
     updateStations,
     getResponsiveHeight,
     getResponsiveWidth,
-    setSyncing,
     syncing,
     curSyncing,
-    setCurSyncing,
     orgCode,
     setProjects,
     setFiltered,
@@ -40,6 +40,8 @@ const Syncing = () => {
   const [syncStarted, setSyncStarted] = useState(false);
   const [syncError, setSyncError] = useState('');
   const loaderRotation = useSharedValue(0);
+
+  const dispatch = useDispatch();
 
   const getTimestamps = async (idType, id, time) => {
     const timestampData = await fetch(`${Config.ECOSPHERE_SERVER}/api/get-asset-timestamps`, {
@@ -339,39 +341,39 @@ const Syncing = () => {
             noTimestampActions.includes(action) ? [] : await getTimestamps(action === "editProject" ? "projectID" : "assetID", action === "editProject" ? curAction.projectID : curAction.stationID, curAction.timestamp);
           switch (action) {
             case 'photo-set-upload':
-              setCurSyncing('Uploading photo set...');
+              dispatch(replaceCurSyncing('Uploading photo set...'));
               await syncPhotoSetUpload(curAction);
               break;
             case 'edit-project':
-              setCurSyncing('Editing project...');
+              dispatch(replaceCurSyncing('Editing project...'));
               await syncEditProject(curAction, timestamps);
               break;
             case 'rename-station':
-              setCurSyncing('Renaming station...');
+              dispatch(replaceCurSyncing('Renaming station...'));
               await syncRenameStation(curAction, timestamps);
               break;
             case 'update-image':
-              setCurSyncing('Updating image...');
+              dispatch(replaceCurSyncing('Updating image...'));
               await syncImageUpdate(curAction, timestamps);
               break;
             case 'update-caption':
-              setCurSyncing('Updating caption...');
+              dispatch(replaceCurSyncing('Updating caption...'));
               await syncCaptionUpdate(curAction, timestamps);
               break;
             case 'create-project':
-              setCurSyncing('Creating project...');
+              dispatch(replaceCurSyncing('Creating project...'));
               await syncProjectCreate(curAction);
               break;
             case 'create-station':
-              setCurSyncing('Creating station...');
+              dispatch(replaceCurSyncing('Creating station...'));
               await syncStationCreate(curAction);
               break;
             case 'archive-project':
-              setCurSyncing('Archiving project...');
+              dispatch(replaceCurSyncing('Archiving project...'));
               await syncProjectArchive(curAction);
               break;
             case 'archive-station':
-              setCurSyncing('Archiving station...');
+              dispatch(replaceCurSyncing('Archiving station...'));
               await syncStationArchive(curAction);
               break;
           }
@@ -381,7 +383,7 @@ const Syncing = () => {
       projectID && projectID.length && (await updateStations(projectID, false, true));
       cancelAnimation(loaderRotation);
       setSyncStarted(false);
-      setSyncing(false);
+      dispatch(stopSync())
     } catch (error) {
       setSyncError(JSON.stringify(error.message));
     }

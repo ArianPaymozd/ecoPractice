@@ -44,7 +44,9 @@ import SlideUp from '../../../universalComponents/SlideUp';
 import useAWSHelpers from '../../helpers/awsHelpers';
 import useInfoHelpers from '../../../useFetchHelpers';
 import { useDispatch } from 'react-redux';
-import { replacePopupMsg } from '../../../slices/globalValuesSlice';
+import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
+import { replaceLogo, replaceOrg, replaceOrgCode, replaceOrgs, replaceRoles } from '../../../slices/orgDataSlice';
+import { replacePermissions } from '../../../slices/permissionsSlice';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
@@ -62,16 +64,13 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     setProjects,
     setFiltered,
     orgCode,
-    setOrgs,
     deviceHeight,
     deviceWidth,
     orgs,
-    setOrgCode,
     userEmail,
     firstName,
     lastName,
     setProfilePicture,
-    setLogo,
     logo,
     setFirstName,
     setLastName,
@@ -79,13 +78,9 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     setAuthState,
     setProjectID,
     profilePicture,
-    setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
-    setOrg,
-    setPermissions,
     setUserRole,
-    setRoles
   } = useUniversalState();
 
   const {
@@ -219,15 +214,15 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     setFirstName('');
     setLastName('');
     setProfilePicture('');
-    setLogo('');
+    dispatch(replaceLogo(''));
     setShowMainNav(true);
     setPageState(0);
-    setOrgs([]);
-    setOrgCode('');
-    setOrg({})
-    setPermissions({})
+    dispatch(replaceOrgs([]));
+    dispatch(replaceOrgCode(('')));
+    dispatch(replaceOrg({}))
+    dispatch(replacePermissions({}))
     setUserRole({})
-    setRoles([])
+    dispatch(replaceRoles([]))
   };
 
   const handleDocumentSelection = async () => {
@@ -266,7 +261,7 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
       });
       if (data.ok) {
         dispatch(replacePopupMsg({ message: 'Your support ticket has been sent', success: true }));
-        setClearPopupState(true);
+        dispatch(triggerPopupMsgClear());
         setSelectedSetting('');
         setIssueCategory('');
         setIssueMessage('');
@@ -278,12 +273,12 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
         setMessageError(false);
       } else {
         dispatch(replacePopupMsg({ message: 'Unable to send support ticket. Please try again', success: false }));
-        setClearPopupState(true);
+        dispatch(triggerPopupMsgClear());
       }
     } catch (error) {
       console.log(error);
       dispatch(replacePopupMsg({ message: 'Unable to send support ticket. Please try again', success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
     await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/support`, {
       method: 'POST',
@@ -331,10 +326,10 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
 
       if (!newPass.ok) {
         dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-        setClearPopupState(true);
+        dispatch(triggerPopupMsgClear());
       } else {
         dispatch(replacePopupMsg({ message: 'Your password has been successfully updated!', success: true }));
-        setClearPopupState(true);
+        dispatch(triggerPopupMsgClear());
         setSelectedSetting('');
         setPassword('');
         setNewPassword('');
@@ -344,7 +339,7 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
       setSelectedSetting('');
     } catch (err) {
       dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   };
 
@@ -352,10 +347,10 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     const link = await editLogo(orgCode, newLogo);
     if (link) {
       dispatch(replacePopupMsg({ message: `Success: Organization logo uploaded`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } else {
       dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
     await fillOrgInfo()
     await fillPermissionInfo()
@@ -386,11 +381,11 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
 
       if (!data.ok) {
         dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-        setClearPopupState(true);
+        dispatch(triggerPopupMsgClear());
         throw new Error('Network response was not ok');
       } else {
         dispatch(replacePopupMsg({ message: 'Your changes have been saved!', success: true }));
-        setClearPopupState(true);
+        dispatch(triggerPopupMsgClear());
       }
     } catch (error) {
       console.log('Network response was not ok');
@@ -432,7 +427,7 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
         setSelectedSetting('');
         setPassword('');
         dispatch(replacePopupMsg({ message: 'Success: Your account has been disabled.', success: true }));
-        setClearPopupState(true);
+        dispatch(triggerPopupMsgClear());
         await handleLogout();
       } else {
         setDisablePassErrMsgState('Your password is incorrect. Please try again.');
@@ -441,7 +436,7 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     } catch (error) {
       console.log(error)
       dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   };
 
@@ -476,11 +471,11 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
       await fillPermissionInfo()
       await fillRoleInfo(orgCode)
       dispatch(replacePopupMsg({ message: `Switch to ${orgs.find((i) => i.orgCode === orgCode).orgName}`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } catch (error) {
       console.log(error);
       dispatch(replacePopupMsg({ message: 'Switch failed. Please try again', success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   };
       

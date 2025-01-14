@@ -12,7 +12,7 @@ import * as ImagePicker from 'expo-image-picker';
 
 import Config from '../../Config';
 import { useDispatch } from 'react-redux';
-import { replacePopupMsg } from '../../slices/globalValuesSlice';
+import { replacePopupMsg, triggerPopupMsgClear } from '../../slices/globalValuesSlice';
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
@@ -42,7 +42,6 @@ const useGalleryHelpers = () => {
     projectID,
     deviceWidth,
     deviceHeight,
-    setClearPopupState,
     projects,
     userEmail,
     isConnected,
@@ -473,11 +472,11 @@ const useGalleryHelpers = () => {
       }
       stopEditing();
       dispatch(replacePopupMsg({ message: `Success: Station updated`, success: true }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     } catch (err) {
       console.log(err);
       dispatch(replacePopupMsg({ message: `Success: Please try again`, success: false }));
-      setClearPopupState(true);
+      dispatch(triggerPopupMsgClear());
     }
   };
 
