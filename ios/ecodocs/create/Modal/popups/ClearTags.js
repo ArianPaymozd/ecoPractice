@@ -7,11 +7,6 @@ const ClearTags = ({useModalHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
-
-
-
-    setPopupMsgState,
-    setClearPopupState
   } = useUniversalState()
 
   const {

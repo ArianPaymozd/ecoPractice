@@ -5,11 +5,15 @@ import { useUniversalState } from '../../Context';
 
 import EcoMore from '../assets/icons/EcoMore.svg';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
+import { useDispatch } from 'react-redux';
+import { startBuffering, stopBuffering } from '../../slices/globalValuesSlice';
 
 const TabletProject = ({ projectName, projectID, projObj, showMore = false }) => {
   const { getProjectStations, setIsModalVisible, setModalProjectID, setShowMainNav, listView, getProjectDocs } = useGlobalState();
-  const { setProjectID, setBuffering, setProjectClient, updateStations, getResponsiveTabletHeight, getResponsiveTabletWidth } = useUniversalState();
+  const { setProjectID, setProjectClient, updateStations, getResponsiveTabletHeight, getResponsiveTabletWidth } = useUniversalState();
   const [lines, setLines] = useState(1);
+
+  const dispatch = useDispatch();
   
   const handleButtonClick = () => {
     setIsModalVisible(true);
@@ -18,13 +22,13 @@ const TabletProject = ({ projectName, projectID, projObj, showMore = false }) =>
   };
 
   const handleSelectedProject = async (projectID) => {
-    setBuffering(true);
+    dispatch(startBuffering());
     setProjectID(projectID);
     setProjectClient(projObj.projectClient);
     await updateStations(projectID);
     await getProjectStations(projectID);
     await getProjectDocs(projectID)
-    setBuffering(false);
+    dispatch(stopBuffering());
   };
   
   return <TouchableOpacity onPress={() => handleSelectedProject(projectID)}>

@@ -35,16 +35,11 @@ const CancelingSub = ({useOrgSettingshelpers}) => {
     setShowStripe,
   } = useGlobalState();
   const {
-    setOrgs,
     orgs,
     orgCode,
-    setOrgCode,
     deviceHeight,
     deviceWidth,
     userEmail,
-    setPopupMsgState,
-    setClearPopupState,
-    setLogo,
     getResponsiveHeight,
     getResponsiveWidth,
     firstName,

@@ -23,11 +23,6 @@ const ProjectList = ({ useCopyAssetHelpers }) => {
     projectID,
     firstName,
     lastName,
-    setLogo,
-    setOrgCode,
-    setOrgs,
-    setPopupMsgState,
-    setClearPopupState,
     filtered,
     setFiltered,
   } = useUniversalState();

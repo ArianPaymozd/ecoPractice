@@ -21,6 +21,7 @@ import ResponseList from '../lists/ResponseList';
 import { useDispatch } from 'react-redux';
 import { blurSearch, editDocsSearch, focusSearch, replaceDocState } from '../../../slices/projectRenderSlice';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import { replaceAppState } from '../../../../slices/globalValuesSlice';
 
 const DocPage = ({useProjectHelpers}) => {
   const {
@@ -58,14 +59,12 @@ const DocPage = ({useProjectHelpers}) => {
     deviceHeight,
     projectID,
     setProjectID,
-    setBuffering,
     getResponsiveWidth,
     getResponsiveHeight,
     userEmail,
     stationData,
     permissions,
     timeConverter,  
-    setAppState,
     setDocID
   } = useUniversalState();
 
@@ -173,7 +172,7 @@ const DocPage = ({useProjectHelpers}) => {
               hitSlop={{ top: 10, bottom: 10 }}
                 onPress={() => {
                   setDocID('');
-                  setAppState(2);
+                  dispatch(replaceAppState(2));
                 }}
               >
                 <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>

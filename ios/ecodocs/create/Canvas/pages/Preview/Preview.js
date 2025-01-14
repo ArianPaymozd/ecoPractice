@@ -23,8 +23,6 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 		deviceWidth,
 		getResponsiveHeight,
 		getResponsiveWidth,
-		setPopupMsgState,
-		setClearPopupState,
 	} = useUniversalState()
 
 	const {

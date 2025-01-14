@@ -32,15 +32,10 @@ const Renaming = ({ useOrgModalHelpers }) => {
 
   const {
     orgCode,
-    setOrgCode,
-    setOrgs,
     orgs,
     deviceHeight,
     deviceWidth,
-    setLogo,
     userEmail,
-    setPopupMsgState,
-    setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
   } = useUniversalState();

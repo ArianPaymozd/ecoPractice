@@ -6,6 +6,8 @@ import EcoAddAsset from '../assets/icons/EcoAddAsset.svg';
 import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
 import LockedApp from './LockedApp';
 import { useUniversalState } from '../../Context';
+import { useDispatch } from 'react-redux';
+import { replaceAppState, startBuffering } from '../../slices/globalValuesSlice';
 
 const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, locked = false, showArrow = true }) => {
   const { 
@@ -23,12 +25,12 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
     projectID,
     getResponsiveWidth,
     getResponsiveHeight,
-    setBuffering,
     permissions,
-    setAppState,
     firstName, 
     lastName,
   } = useUniversalState();
+
+  const dispatch = useDispatch();
 
   const styles = StyleSheet.create({
     appName: {
@@ -67,10 +69,10 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                 <TouchableOpacity
                   onPress={() => {
                     if (app === 'ecodocs') {
-                      setAppState(2);
+                      dispatch(replaceAppState(2));
                       return;
                     }
-                    setBuffering(true);
+                    dispatch(startBuffering());
                     setShowAddAssetState(app)
                     setPopulateCreatePage(true);
                     setShowCreatePage(true);

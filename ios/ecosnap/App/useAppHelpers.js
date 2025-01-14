@@ -6,6 +6,8 @@ import Gallery from '../Gallery/Gallery';
 import MapComponent from '../Map/MapComponent';
 import Export from '../Export/Export';
 import Opening from '../Opening/Opening';
+import { useDispatch } from 'react-redux';
+import { startBuffering, stopBuffering } from '../../slices/globalValuesSlice';
 
 const useAppHelpers = () => {
 
@@ -15,7 +17,6 @@ const useAppHelpers = () => {
     } = useGlobalState();
     const { 
         stationID, 
-        setBuffering, 
         updateStations, 
         projectID,
         images
@@ -39,12 +40,14 @@ const useAppHelpers = () => {
         hasPictures();
     }, []);
 
+    const dispatch = useDispatch();
+
 
 
 
 // HANDLERS
     const hasPictures = async () => {
-        setBuffering(true);
+        dispatch(startBuffering());
         const stationImages = images.filter((image) => image.stationID === stationID);
         if (!stationImages.length) {
             setOmnibarSelectionState('open');
@@ -53,7 +56,7 @@ const useAppHelpers = () => {
         } else {
             setOmnibarSelectionState('gallery');
         }
-        setBuffering(false);
+        dispatch(stopBuffering());
     };
 
     const handleRefresh = async () => {

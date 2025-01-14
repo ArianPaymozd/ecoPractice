@@ -6,6 +6,7 @@ import * as Location from 'expo-location';
 import * as ImagePicker from 'expo-image-picker';
 import { useDispatch } from "react-redux";
 import { editSurveyElement, replaceShownPages, replaceSurveyElements, replaceSurveyInfo } from "../slices/docsDataSlice";
+import { replaceAppState, replacePopupMsg, triggerPopupMsgClear } from "../../slices/globalValuesSlice";
 
 
 const useConsumeHelpers = () => {
@@ -13,9 +14,6 @@ const useConsumeHelpers = () => {
   // CONTEXT VALUES
   const {
     userEmail,
-    setPopupMsgState,
-    setClearPopupState,
-    setAppState,
     surveys, setSurveys,
   } = useUniversalState()
   
@@ -189,8 +187,8 @@ const useConsumeHelpers = () => {
     element.answer_lat = location.coords.latitude
     element.answer_lng = location.coords.longitude
     dispatch(editSurveyElement(element))
-    setPopupMsgState({ message: `Longitude/Latitude updated.`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Longitude/Latitude updated.`, success: true }));
+    dispatch(triggerPopupMsgClear())
 
   }
 
@@ -198,8 +196,8 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer_image = { uri: file }
     dispatch(editSurveyElement(element))
-    setPopupMsgState({ message: `Map updated.`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Map updated.`, success: true }));
+    dispatch(triggerPopupMsgClear())
   }
 
   const handleAddress = async (elementID) => {
@@ -212,8 +210,8 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer = `${addresses[0].name}, ${addresses[0].city}, ${addresses[0].region}, ${addresses[0].postalCode}, ${addresses[0].country}`
     dispatch(editSurveyElement(element))
-    setPopupMsgState({ message: `Address updated.`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Address updated.`, success: true }));
+    dispatch(triggerPopupMsgClear())
   }
 
   const handleTemperature = async (elementID) => {
@@ -229,8 +227,8 @@ const useConsumeHelpers = () => {
     element.answer = weather.main.temp
 
     dispatch(editSurveyElement(element))
-    setPopupMsgState({ message: `Temperature updated.`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Temperature updated.`, success: true }));
+    dispatch(triggerPopupMsgClear())
 
   }
 
@@ -246,8 +244,8 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer = weather?.rain?.['1h'] ? weather.rain['1h'] * 0.03937 : 0
     dispatch(editSurveyElement(element))
-    setPopupMsgState({ message: `Precipitation updated.`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Precipitation updated.`, success: true }));
+    dispatch(triggerPopupMsgClear())
   }
 
   const handleWindSpeed = async (elementID) => {
@@ -262,8 +260,8 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer = weather.wind.speed
     dispatch(editSurveyElement(element))
-    setPopupMsgState({ message: `Wind speed updated.`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Wind speed updated.`, success: true }));
+    dispatch(triggerPopupMsgClear())
 
   }
 
@@ -280,8 +278,8 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer = direction
     dispatch(editSurveyElement(element))
-    setPopupMsgState({ message: `Wind direction updated.`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Wind direction updated.`, success: true }));
+    dispatch(triggerPopupMsgClear())
 
   }
 
@@ -301,16 +299,16 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer = `${new Date().getHours()}:${new Date().getMinutes()}:${new Date().getSeconds()}`
     dispatch(editSurveyElement(element))
-    setPopupMsgState({ message: `Timestamp updated.`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Timestamp updated.`, success: true }));
+    dispatch(triggerPopupMsgClear())
   }
 
   const handleDate = (elementID) => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer = `${new Date().getMonth() + 1}/${new Date().getDate()}/${new Date().getFullYear()}`
     dispatch(editSurveyElement(element))
-    setPopupMsgState({ message: `Date updated.`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Date updated.`, success: true }));
+    dispatch(triggerPopupMsgClear())
   }
 
   const handleSliderValue = (elementID, value, position) => {
@@ -340,14 +338,14 @@ const useConsumeHelpers = () => {
     for (const image of newImages) {
       await updateSurveyElementImage(image.element, image.image)
     }
-    setPopupMsgState({ message: `Progress saved!`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Progress saved!`, success: true }));
+    dispatch(triggerPopupMsgClear())
     const newSurveys = await getSurveys()
     setSurveys(newSurveys)
     if (completed) {
-      setPopupMsgState({ message: `Survey completed.`, success: true });
-      setClearPopupState(true);
-      setAppState(0)
+      dispatch(replacePopupMsg({ message: `Survey completed.`, success: true }));
+      dispatch(triggerPopupMsgClear())
+      dispatch(replaceAppState(0))
       return
     }
     const {survey, elements} = await getSurvey(surveyInfo.formID, surveyInfo.versionID, userEmail)
@@ -392,8 +390,8 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer_image = {uri: result.assets[0].uri}
     dispatch(editSurveyElement(element))
-    setPopupMsgState({ message: `Image uploaded.`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Image uploaded.`, success: true }));
+    dispatch(triggerPopupMsgClear())
   }
 
 

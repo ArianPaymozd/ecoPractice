@@ -1,6 +1,8 @@
 import { Image, ScrollView, Text, TouchableOpacity, View, } from 'react-native';
 import { useGlobalState } from '../../../Context';
 import { useUniversalState } from '../../../../Context';
+import { useDispatch } from 'react-redux';
+import { replaceAppState } from '../../../../slices/globalValuesSlice';
 
 const ResponseList = ({useProjectHelpers}) => {
   const {
@@ -37,14 +39,12 @@ const ResponseList = ({useProjectHelpers}) => {
     deviceHeight,
     projectID,
     setProjectID,
-    setBuffering,
     getResponsiveWidth,
     getResponsiveHeight,
     userEmail,
     stationData,
     permissions,
-    timeConverter,  
-    setAppState,
+    timeConverter,
     setDocID,
     setDocUserState,
     setDocsSurveyVersion
@@ -92,6 +92,8 @@ const ResponseList = ({useProjectHelpers}) => {
     styles,
   } = useProjectHelpers;
 
+  const dispatch = useDispatch();
+
   
     return filteredSurveys.filter((project) => showAsset(project) && project.completed === true).map((survey, idx) => {
       const doc = projectDocs.find(i => i.formID === survey.formID)
@@ -99,7 +101,7 @@ const ResponseList = ({useProjectHelpers}) => {
       return (
         <TouchableOpacity
           key={idx}
-          onPress={() => {setDocID(doc.formID); setDocUserState("consumer"); setAppState(2); setDocsSurveyVersion(survey.surveyID)}}
+          onPress={() => {setDocID(doc.formID); setDocUserState("consumer"); dispatch(replaceAppState(2)); setDocsSurveyVersion(survey.surveyID)}}
           style={{
             width: getResponsiveWidth(358),
             height: getResponsiveHeight(150),

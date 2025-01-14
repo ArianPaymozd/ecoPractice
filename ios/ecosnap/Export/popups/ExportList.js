@@ -9,6 +9,8 @@ import EcoExportDelete from '../../assets/icons/EcoExportDelete.svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import SlideUp from '../../../universalComponents/SlideUp';
 import EcoButton from '../../../ecoUI/EcoButton';
+import { useDispatch } from 'react-redux';
+import { startBuffering, stopBuffering } from '../../../slices/globalValuesSlice';
 
 const ExportList = ({useExportHelpers}) => {
   const { setShowMainNav } = useGlobalState();
@@ -17,7 +19,6 @@ const ExportList = ({useExportHelpers}) => {
     deviceWidth,
     getResponsiveWidth,
     getResponsiveHeight,
-    setBuffering,
   } = useUniversalState();
 
   const {
@@ -38,6 +39,8 @@ const ExportList = ({useExportHelpers}) => {
 
     styles,
   } = useExportHelpers 
+
+  const dispatch = useDispatch();
 
   return (
     <SlideUp
@@ -187,10 +190,10 @@ const ExportList = ({useExportHelpers}) => {
         <EcoButton
           subtext='Export'
           onPress={async () => {
-            setBuffering(true);
+            dispatch(startBuffering());
             await print(exportState);
             setShowExportPopup(false);
-            setBuffering(false);
+            dispatch(stopBuffering());
           }}
           disabled={!exports.length}
           width={getResponsiveWidth(171)}

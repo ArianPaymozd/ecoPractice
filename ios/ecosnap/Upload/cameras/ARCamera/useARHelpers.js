@@ -4,15 +4,15 @@ import { useGlobalState } from '../../../Context';
 import { useUniversalState } from '../../../../Context';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import { Platform } from 'react-native';
+import { useDispatch } from 'react-redux';
+import { displayBufferProgress, editBufferProgress, hideBufferProgress, startBuffering, stopBuffering } from '../../../../slices/globalValuesSlice';
 
 const useARHelpers = (useUploadHelpers) => {
 
   // CONTEXT VALUES
   const {
     stationData,
-    setBuffering,
-    setShowBufferProgress,
-    setBufferProgress,
+    bufferProgress
   } = useUniversalState();
   const { 
     uploadProjectID
@@ -25,6 +25,8 @@ const useARHelpers = (useUploadHelpers) => {
 
     styles
   } = useUploadHelpers
+
+  const dispatch = useDispatch();
   
   
   
@@ -102,10 +104,10 @@ const useARHelpers = (useUploadHelpers) => {
 
   const getUserPosition = async () => {
     await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP)
-    setShowBufferProgress(true);
-    setBuffering(true);
+    dispatch(displayBufferProgress());
+    dispatch(startBuffering());
     const bufferInterval = setInterval(() => {
-      setBufferProgress((prev) => prev + 0.1);
+      dispatch(editBufferProgress(bufferProgress + 0.1));
     }, 1000);
     await getLocation();
     let latLngQueue = [];
@@ -135,9 +137,9 @@ const useARHelpers = (useUploadHelpers) => {
       setUserPos([avgLat, avgLng]);
       setPositionGathered(true);
       clearInterval(bufferInterval);
-      setShowBufferProgress(false);
-      setBuffering(false);
-      setBufferProgress(0);
+      dispatch(hideBufferProgress());
+      dispatch(stopBuffering());
+      dispatch(editBufferProgress(0));
     }, 10000);
   };
 

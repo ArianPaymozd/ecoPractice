@@ -310,11 +310,11 @@ export const editStation = async (stationID, stationName, setPopupMsgState, setC
 
     if (!data.ok) {
       setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
-      setClearPopupState(true);
+      setClearPopupState();
       throw new Error('Network response was not ok');
     } else {
       setPopupMsgState({ message: 'Your asset has been updated.', success: true });
-      setClearPopupState(true);
+      setClearPopupState();
     }
   } catch (error) {
     console.log('Network response was not ok');

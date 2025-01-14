@@ -54,7 +54,6 @@ const Projects = ({useCatalogHelpers}) => {
     deviceHeight,
     projectID,
     setProjectID,
-    setBuffering,
     getResponsiveWidth,
     userEmail,
     stationData,

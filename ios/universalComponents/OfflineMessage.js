@@ -2,11 +2,13 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { gridArea } from '../layoutHelpers';
 import { useUniversalState } from '../Context';
 import EcoCloseOffline from '../assets/EcoCloseOffline.svg';
+import { useDispatch } from 'react-redux';
+import { closeOfflinePopup, hideOfflineMessage } from '../slices/globalValuesSlice';
 
 const OfflineMessage = () => {
-  const { showOfflineMessage, setShowOfflineMessage, getResponsiveHeight, getResponsiveWidth, setOfflinePopupClosed } =
+  const { showOfflineMessage, getResponsiveHeight, getResponsiveWidth } =
     useUniversalState();
-
+  const dispatch = useDispatch()
   return (
     <>
       {showOfflineMessage ?
@@ -37,8 +39,8 @@ const OfflineMessage = () => {
               marginLeft: getResponsiveWidth(16),
             }}
             onPress={() => {
-              setShowOfflineMessage(false);
-              setOfflinePopupClosed(true);
+              dispatch(hideOfflineMessage());
+              dispatch(closeOfflinePopup());
             }}
           >
             <EcoCloseOffline />

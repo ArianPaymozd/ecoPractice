@@ -4,6 +4,8 @@ import { useGlobalState } from '../../Context';
 import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg } from '../../helpers/fetchHelpers';
+import { useDispatch } from 'react-redux';
+import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
@@ -18,13 +20,10 @@ const useAlertHelpers = () => {
   const {
     orgs,
     userEmail,
-    setOrgs,
-    setOrgCode,
-    setLogo,
-    setPopupMsgState,
-    setClearPopupState,
     orgCode
   } = useUniversalState();
+
+  const dispatch = useDispatch();
       
       
       
@@ -138,11 +137,11 @@ const useAlertHelpers = () => {
       }
       setClearing(false);
       setShowMainNav(true);
-      setPopupMsgState({ message: `All requests cleared`, success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `All requests cleared`, success: true }));
+      dispatch(triggerPopupMsgClear());
     } catch (error) {
-      setPopupMsgState({ message: `Clearing requests failed`, success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `Clearing requests failed`, success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   };
 
@@ -198,11 +197,11 @@ const useAlertHelpers = () => {
       setShowPreview(false);
       setShowMainNav(true);
       setSelectedRequest(null);
-      setPopupMsgState({ message: 'Request accepted', success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: 'Request accepted', success: true }));
+      dispatch(triggerPopupMsgClear());
     } catch (error) {
-      setPopupMsgState({ message: 'Request acceptance failed', success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: 'Request acceptance failed', success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   };
 
@@ -226,11 +225,11 @@ const useAlertHelpers = () => {
       setShowPreview(false);
       setShowMainNav(true);
       setSelectedRequest(null);
-      setPopupMsgState({ message: 'Request denied', success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: 'Request denied', success: true }));
+      dispatch(triggerPopupMsgClear());
     } catch (error) {
-      setPopupMsgState({ message: 'Request denial failed', success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: 'Request denial failed', success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   };
 
@@ -253,11 +252,11 @@ const useAlertHelpers = () => {
       setWithdrawing(false);
       setShowMainNav(true);
       setSelectedRequest(null);
-      setPopupMsgState({ message: 'Request withdrawn', success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: 'Request withdrawn', success: true }));
+      dispatch(triggerPopupMsgClear());
     } catch (error) {
-      setPopupMsgState({ message: 'Request withdrawal failed', success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: 'Request withdrawal failed', success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   };
 

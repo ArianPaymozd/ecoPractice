@@ -12,6 +12,8 @@ import { useUniversalState } from '../../../../../../Context';
 import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import AppPageItem from '../../../../../components/AppPageItem';
 import SvgButton from '../../../../../../ecoUI/SvgButton';
+import { useDispatch } from 'react-redux';
+import { replaceAppState } from '../../../../../../slices/globalValuesSlice';
 
 const AppPage = ({useCreatePageHelpers}) => {
   const {
@@ -25,7 +27,6 @@ const AppPage = ({useCreatePageHelpers}) => {
     getResponsiveWidth,
     deviceWidth,
     userRole,
-    setAppState,
     setDocID
   } = useUniversalState();
 
@@ -45,7 +46,7 @@ const AppPage = ({useCreatePageHelpers}) => {
     styles
   } = useCreatePageHelpers
 
-
+  const dispatch = useDispatch();
 
   return (
     <View style={{ ...gridArea(844, 9, [64, 0, 844, 9]), ...styles.slideUp, zIndex: 20 }}>
@@ -112,7 +113,7 @@ const AppPage = ({useCreatePageHelpers}) => {
         }}
         onPress={() => {
           setDocID('');
-          setAppState(2);
+          dispatch(replaceAppState(2));
         }}
       >
         <View

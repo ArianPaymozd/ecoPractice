@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import Config from "../../../../../Config";
 import { useUniversalState } from "../../../../../Context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useDispatch } from "react-redux";
+import { replacePopupMsg, triggerPopupMsgClear } from "../../../../../slices/globalValuesSlice";
 
 
 
@@ -10,8 +12,6 @@ const useArchiveHelpers = (useCatalogHelpers) => {
   // CONTEXT VALUES
 
   const {
-    setPopupMsgState,
-    setClearPopupState,
     projects,
     handleDeleteAssociatedRequests,
   } = useUniversalState();
@@ -21,7 +21,7 @@ const useArchiveHelpers = (useCatalogHelpers) => {
   } = useCatalogHelpers
       
       
-      
+  const dispatch = useDispatch();
       
   // STATE VALUES
 
@@ -103,11 +103,11 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       await fillProjects()
       setRestoringProject(false);
       setShowProjectOptions(false);
-      setPopupMsgState({ message: `${selectedProject.projectName} has been restored!`, success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `${selectedProject.projectName} has been restored!`, success: true }));
+      dispatch(triggerPopupMsgClear());
     } else {
-      setPopupMsgState({ message: `Failed to restore ${selectedProject.projectName}.`, success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `Failed to restore ${selectedProject.projectName}.`, success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   }
 
@@ -138,11 +138,11 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       await fillProjects()
       setDeletingProject(false);
       setShowProjectOptions(false);
-      setPopupMsgState({ message: `${selectedProject.projectName} has been deleted!`, success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `${selectedProject.projectName} has been deleted!`, success: true }));
+      dispatch(triggerPopupMsgClear());
     } else {
-      setPopupMsgState({ message: `Failed to delete ${selectedProject.projectName}.`, success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `Failed to delete ${selectedProject.projectName}.`, success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   }
 
@@ -177,11 +177,11 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       await handleGetSnapInfo()
       setRestoringSnapItem(false);
       setShowSnapOptions(false);
-      setPopupMsgState({ message: `${selectedSnapItem.type} has been restored!`, success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `${selectedSnapItem.type} has been restored!`, success: true }));
+      dispatch(triggerPopupMsgClear());
     } else {
-      setPopupMsgState({ message: `Failed to restore ${selectedSnapItem.type}.`, success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `Failed to restore ${selectedSnapItem.type}.`, success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   }
 
@@ -214,11 +214,11 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       await handleGetSnapInfo()
       setDeletingSnapItem(false);
       setShowSnapOptions(false);
-      setPopupMsgState({ message: `${selectedSnapItem.type} has been deleted`, success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `${selectedSnapItem.type} has been deleted`, success: true }));
+      dispatch(triggerPopupMsgClear());
     } else {
-      setPopupMsgState({ message: `Failed to delete ${selectedSnapItem.type}`, success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `Failed to delete ${selectedSnapItem.type}`, success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   }
 
@@ -272,11 +272,11 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       await handleGetDocsInfo()
       setRestoringDocItem(false);
       setShowDocOptions(false);
-      setPopupMsgState({ message: `${selectedDocItem.formName} has been restored!`, success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `${selectedDocItem.formName} has been restored!`, success: true }));
+      dispatch(triggerPopupMsgClear());
     } else {
-      setPopupMsgState({ message: `Failed to restore ${selectedDocItem.formName}`, success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `Failed to restore ${selectedDocItem.formName}`, success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   }
 
@@ -299,11 +299,11 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       await handleGetDocsInfo()
       setDeletingAllDocItems(false);
       setShowDocOptions(false);
-      setPopupMsgState({ message: `Forms cleared.`, success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `Forms cleared.`, success: true }));
+      dispatch(triggerPopupMsgClear());
     } else {
-      setPopupMsgState({ message: `Failed to delete forms.`, success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `Failed to delete forms.`, success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   }
 
@@ -324,11 +324,11 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       await handleGetDocsInfo()
       setDeletingDocItem(false);
       setShowDocOptions(false);
-      setPopupMsgState({ message: `${selectedDocItem.formName} has been deleted`, success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `${selectedDocItem.formName} has been deleted`, success: true }));
+      dispatch(triggerPopupMsgClear());
     } else {
-      setPopupMsgState({ message: `Failed to delete ${selectedDocItem.formName}.`, success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `Failed to delete ${selectedDocItem.formName}.`, success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   }
 
