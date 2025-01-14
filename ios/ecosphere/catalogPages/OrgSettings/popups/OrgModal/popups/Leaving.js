@@ -49,7 +49,6 @@ const Leaving = ({ useOrgModalHelpers }) => {
     deviceWidth,
     setLogo,
     userEmail,
-    setPopupMsgState,
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,

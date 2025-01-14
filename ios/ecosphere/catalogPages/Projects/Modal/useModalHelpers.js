@@ -43,6 +43,8 @@ import SlideUp from '../../../../universalComponents/SlideUp';
 import useInfoHelpers from '../../../../useFetchHelpers';
 import Config from '../../../../Config';
 import useAWSHelpers from '../../../helpers/awsHelpers';
+import { useDispatch } from 'react-redux';
+import { replacePopupMsg } from '../../../../slices/globalValuesSlice';
 
 
 
@@ -78,7 +80,6 @@ const useModalHelpers = (useCatalogHelpers) => {
     setLogo,
     projectID,
     userEmail,
-    setPopupMsgState,
     setClearPopupState,
     isConnected,
     handleDeleteAssociatedRequests,
@@ -100,6 +101,8 @@ const useModalHelpers = (useCatalogHelpers) => {
   const {
     fillProjects
   } = useCatalogHelpers;
+
+  const dispatch = useDispatch();
       
       
       
@@ -265,7 +268,7 @@ const useModalHelpers = (useCatalogHelpers) => {
     await moveProject(modalProjectID, folder);
     await fillProjects();
     handleCloseModal();
-    setPopupMsgState({ message: `Success: Moved to ${folder}`, success: true });
+    dispatch(replacePopupMsg({ message: `Success: Moved to ${folder}`, success: true }));
     setClearPopupState(true);
   };
 
@@ -291,7 +294,7 @@ const useModalHelpers = (useCatalogHelpers) => {
     try {
       if (newName !== selected.projectName) {
         if (!isConnected) {
-          setPopupMsgState({ message: 'Changes saved locally', success: true });
+          dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
           setClearPopupState(true);
           const action = {
             action: 'edit-project',
@@ -344,7 +347,7 @@ const useModalHelpers = (useCatalogHelpers) => {
       }
       if (newClient !== selected.projectClient) {
         if (!isConnected) {
-          setPopupMsgState({ message: 'Changes saved locally', success: true });
+          dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
           setClearPopupState(true);
           const action = {
             action: 'edit-project',
@@ -383,7 +386,7 @@ const useModalHelpers = (useCatalogHelpers) => {
       }
       if (parseInt(newNumber) !== parseInt(selected.projectNumber)) {
         if (!isConnected) {
-          setPopupMsgState({ message: 'Changes saved locally', success: true });
+          dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
           setClearPopupState(true);
           const action = {
             action: 'edit-project',
@@ -422,10 +425,10 @@ const useModalHelpers = (useCatalogHelpers) => {
       }
       setRenameProjectError(false);
       setNewProjectNumberError(false);
-      setPopupMsgState({ message: 'Your project has been updated.', success: true });
+      dispatch(replacePopupMsg({ message: 'Your project has been updated.', success: true }));
       setClearPopupState(true);
     } catch (error) {
-      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
       setClearPopupState(true);
       throw new Error(error);
     }
@@ -485,7 +488,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           return;
         }
         if (!isConnected) {
-          setPopupMsgState({ message: 'Changes saved locally', success: true });
+          dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
           setClearPopupState(true);
           const action = {
             action: 'rename-station',
@@ -515,7 +518,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           await getProjectStations(projectID);
           return;
         }
-        await editStation(modalProjectID, newAssetName, setPopupMsgState, setClearPopupState);
+        await editStation(modalProjectID, newAssetName, (msg) => dispatch(replacePopupMsg(msg)), setClearPopupState);
         await getProjectStations(projectID);
         setRenameStationError(false);
         handleCloseModal();
@@ -528,7 +531,7 @@ const useModalHelpers = (useCatalogHelpers) => {
     switch (app) {
       case 'ecosphere':
         if (!isConnected) {
-          setPopupMsgState({ message: 'Changes saved locally', success: true });
+          dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
           setClearPopupState(true);
           const action = {
             action: 'archive-project',
@@ -560,7 +563,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           );
           await fillPermissionInfo();
           await fillProjects();
-          setPopupMsgState({ message: `Success: project archived`, success: true });
+          dispatch(replacePopupMsg({ message: `Success: project archived`, success: true }));
           setClearPopupState(true);
         }
         break;
@@ -570,7 +573,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           if (proj.aaID === modalProjectID) index = i;
         });
         await handleDeleteAA(index);
-        setPopupMsgState({ message: `Success: Asset Deleted`, success: true });
+        dispatch(replacePopupMsg({ message: `Success: Asset Deleted`, success: true }));
         setClearPopupState(true);
         break;
       case 'ecodocs':
@@ -586,12 +589,12 @@ const useModalHelpers = (useCatalogHelpers) => {
           }),
         })
         await getProjectDocs(projectID);
-        setPopupMsgState({ message: `Asset archived.`, success: true });
+        dispatch(replacePopupMsg({ message: `Asset archived.`, success: true }));
         setClearPopupState(true);
         break;
       case 'ecosnap':
         if (!isConnected) {
-          setPopupMsgState({ message: 'Changes saved locally', success: true });
+          dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
           setClearPopupState(true);
           const action = {
             action: 'archive-station',
@@ -620,7 +623,7 @@ const useModalHelpers = (useCatalogHelpers) => {
         } else {
           await handleDeleteStation(false);
           await updateStations(projectID);
-          setPopupMsgState({ message: `Success: asset archived`, success: true });
+          dispatch(replacePopupMsg({ message: `Success: asset archived`, success: true }));
           setClearPopupState(true);
         }
         break;

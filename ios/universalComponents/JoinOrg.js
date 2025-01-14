@@ -2,6 +2,8 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { useUniversalState } from '../Context';
 import { gridArea } from '../layoutHelpers';
 import { joinOrg } from '../ecosphere/helpers/fetchHelpers';
+import { useDispatch } from 'react-redux';
+import { replacePopupMsg } from '../slices/globalValuesSlice';
 
 const JoinOrg = () => {
   const {
@@ -14,7 +16,6 @@ const JoinOrg = () => {
     inviteOrgName,
     setInviteOrgCode,
     setInviteOrgName,
-    setPopupMsgState,
     setClearPopupState,
     setOrgJoined,
     inviteRole,
@@ -22,18 +23,20 @@ const JoinOrg = () => {
   } = useUniversalState();
   if (!showJoinOrg) return;
 
+  const dispatch = useDispatch();
+
   const handleJoinOrg = async () => {
     try {
       await joinOrg(userEmail, inviteOrgCode, inviteRole);
       setOrgJoined(true);
       setShowJoinOrg(false);
-      setPopupMsgState({ message: `Success: You have joined ${inviteOrgName}`, success: true });
+      dispatch(replacePopupMsg({ message: `Success: You have joined ${inviteOrgName}`, success: true }));
       setClearPopupState(true);
       setInviteOrgCode(null);
       setInviteRole(null);
       setInviteOrgName('');
     } catch (error) {
-      setPopupMsgState({ message: `Error: Failed to join ${inviteOrgName}, please try again`, success: false });
+      dispatch(replacePopupMsg({ message: `Error: Failed to join ${inviteOrgName}, please try again`, success: false }));
       setClearPopupState(true);
     }
   };

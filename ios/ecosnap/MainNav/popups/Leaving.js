@@ -3,6 +3,8 @@ import { gridArea } from '../../../layoutHelpers';
 import { useGlobalState } from '../../Context';
 import { useUniversalState } from '../../../Context';
 import EcoButton from '../../../ecoUI/EcoButton';
+import { useDispatch } from 'react-redux';
+import { replaceAppState } from '../../../slices/globalValuesSlice';
 
 const Leaving = ({useMainNavHelpers}) => {
   const {
@@ -10,10 +12,11 @@ const Leaving = ({useMainNavHelpers}) => {
   } = useGlobalState();
 
   const { 
-    setAppState, 
     getResponsiveWidth, 
     getResponsiveHeight 
   } = useUniversalState();
+  
+  const dispatch = useDispatch();
 
   const {
     styles
@@ -53,7 +56,7 @@ const Leaving = ({useMainNavHelpers}) => {
               subtext={'Leave'}
               color={'#cf6679'}
               onPress={() => {
-                setAppState(0);
+                dispatch(replaceAppState(0));
               }}
             />
         </View>

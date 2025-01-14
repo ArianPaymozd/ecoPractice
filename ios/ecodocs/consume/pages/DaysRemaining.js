@@ -3,6 +3,8 @@ import EcoDaysRemaining from "../../assets/icons/EcoDaysRemaining.svg"
 import EcoLeave from "../../assets/icons/EcoLeave.svg"
 import { useUniversalState } from "../../../Context"
 import { useGlobalState } from "../../Context"
+import { useDispatch } from "react-redux"
+import { replaceAppState } from "../../../slices/globalValuesSlice"
 
 const DaysRemaining = ({useConsumeHelpers}) => {
   const {
@@ -10,12 +12,13 @@ const DaysRemaining = ({useConsumeHelpers}) => {
     deviceWidth,
     getResponsiveWidth,
     getResponsiveHeight,
-    setAppState,
   } = useUniversalState()
 
   const {
     surveyInfo,
   } = useGlobalState()
+
+  const dispatch = useDispatch()
 
   const {
     showDaysRemaining, setShowDaysRemaining,
@@ -40,7 +43,7 @@ const DaysRemaining = ({useConsumeHelpers}) => {
           top: getResponsiveHeight(72),
           left: getResponsiveWidth(16),
         }}
-        onPress={() => setAppState(0)}
+        onPress={() => dispatch(replaceAppState(0))}
       >
         <EcoLeave height={getResponsiveHeight(19)} width={getResponsiveWidth(19)} />
       </TouchableOpacity>

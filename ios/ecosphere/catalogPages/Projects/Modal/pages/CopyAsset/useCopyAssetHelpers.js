@@ -9,6 +9,8 @@ import Config from '../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg, getProjects } from '../../../../../helpers/fetchHelpers';
 import useInfoHelpers from '../../../../../../useFetchHelpers';
+import { useDispatch } from 'react-redux';
+import { replacePopupMsg } from '../../../../../../slices/globalValuesSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -28,7 +30,6 @@ const useCopyAssetHelpers = (toggler) => {
     setLogo,
     setOrgCode,
     setOrgs,
-    setPopupMsgState,
     setClearPopupState,
     filtered,
     setFiltered,
@@ -49,7 +50,7 @@ const useCopyAssetHelpers = (toggler) => {
     fillRoleInfo,
   } = useInfoHelpers()
       
-      
+  const dispatch = useDispatch();
       
       
   // STATE VALUES
@@ -258,7 +259,7 @@ const useCopyAssetHelpers = (toggler) => {
     });
     const {stations} = await projectStations.json();
     if (stations.some((station) => station.stationName === modalAsset.stationName)) {
-      setPopupMsgState({ message: 'An asset with this name already exists in the project', success: false });
+      dispatch(replacePopupMsg({ message: 'An asset with this name already exists in the project', success: false }));
       setClearPopupState(true);
       return;
     }
@@ -286,10 +287,10 @@ const useCopyAssetHelpers = (toggler) => {
     });
     if (data.ok) {
       toggler(false);
-      setPopupMsgState({ message: 'Copy request sent', success: true });
+      dispatch(replacePopupMsg({ message: 'Copy request sent', success: true }));
       setClearPopupState(true);
     } else {
-      setPopupMsgState({ message: 'Copy request failed to send', success: false });
+      dispatch(replacePopupMsg({ message: 'Copy request failed to send', success: false }));
       setClearPopupState(true);
     }
   };

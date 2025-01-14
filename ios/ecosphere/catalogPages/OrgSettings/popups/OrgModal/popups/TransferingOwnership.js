@@ -49,7 +49,6 @@ const TransferingOwnership = ({ useOrgModalHelpers }) => {
     deviceWidth,
     setLogo,
     userEmail,
-    setPopupMsgState,
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,

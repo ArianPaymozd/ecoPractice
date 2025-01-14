@@ -50,7 +50,6 @@ import {
       deviceWidth,
       setLogo,
       userEmail,
-      setPopupMsgState,
       setClearPopupState,
       getResponsiveHeight,
       getResponsiveWidth,

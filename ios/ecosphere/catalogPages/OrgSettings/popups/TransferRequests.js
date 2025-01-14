@@ -23,7 +23,6 @@ const TransferRequests = ({useOrgSettingshelpers}) => {
     deviceHeight,
     deviceWidth,
     userEmail,
-    setPopupMsgState,
     setClearPopupState,
     setLogo,
     getResponsiveHeight,

@@ -43,7 +43,6 @@ const OrgSettings = () => {
     deviceHeight,
     deviceWidth,
     userEmail,
-    setPopupMsgState,
     setClearPopupState,
     setLogo,
     getResponsiveHeight,

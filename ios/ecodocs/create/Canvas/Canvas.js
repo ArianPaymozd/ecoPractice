@@ -47,6 +47,7 @@ import ConsumerImage from "./elements/ConsumerImage"
 import Drawing from "./elements/Drawing"
 import WildlifeSearch from "./elements/WildlifeSearch"
 import SvgButton from "../../../ecoUI/SvgButton.js"
+import { replacePopupMsg } from "../../../slices/globalValuesSlice.js"
 // import PlantSearch from "./elements/PlantSearch"
 
 
@@ -57,7 +58,6 @@ const Canvas = ({useCreateHelpers}) => {
     getResponsiveHeight,
     getResponsiveWidth,
 
-    setPopupMsgState,
     setClearPopupState,
   } = useUniversalState()
   
@@ -245,7 +245,7 @@ const Canvas = ({useCreateHelpers}) => {
               }}
               onPress={() => {
                 handleOpenPreview()
-                setPopupMsgState({ message: `Switched to preview mode.`, success: true });
+                dispatch(replacePopupMsg({ message: `Switched to preview mode.`, success: true }));
                 setClearPopupState(true);
               }}
             >

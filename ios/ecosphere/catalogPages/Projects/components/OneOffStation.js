@@ -6,12 +6,17 @@ import { useState } from 'react';
 import { useGlobalState } from '../../../Context';
 import { useUniversalState } from '../../../../Context';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import { useDispatch } from 'react-redux';
+import { replaceAppState } from '../../../../slices/globalValuesSlice';
 
 const OneOffStation = (props) => {
   const { subProjectName = '', date, app, subProjectID, showMore = false, creator = '', } = props;
   const { setIsModalVisible, setModalProjectID, setShowMainNav, listView } = useGlobalState();
-  const { projectID, setAppState, setStationID, projects, userEmail, getResponsiveHeight, getResponsiveWidth, permissions, images } = useUniversalState();
+  const { projectID, setStationID, projects, userEmail, getResponsiveHeight, getResponsiveWidth, permissions, images } = useUniversalState();
   const [lines, setLines] = useState(1);
+
+  const dispatch = useDispatch();
+
   const handleButtonClick = () => {
     setIsModalVisible(true);
     setModalProjectID(subProjectID);
@@ -24,7 +29,7 @@ const OneOffStation = (props) => {
         break;
       case 'ecosnap':
         setStationID(subProjectID);
-        setAppState(1);
+        dispatch(replaceAppState(1));
         break;
       case 'ecodocs':
         break;

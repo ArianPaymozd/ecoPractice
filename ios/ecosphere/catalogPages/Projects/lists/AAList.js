@@ -39,7 +39,6 @@ const AAList = ({useProjectHelpers}) => {
     deviceHeight,
     projectID,
     setProjectID,
-    setBuffering,
     getResponsiveWidth,
     userEmail,
     stationData,

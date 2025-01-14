@@ -56,7 +56,6 @@ const ProjectPage = ({useProjectHelpers}) => {
     deviceHeight,
     projectID,
     setProjectID,
-    setBuffering,
     getResponsiveWidth,
     getResponsiveHeight, 
     getResponsiveTabletHeight,

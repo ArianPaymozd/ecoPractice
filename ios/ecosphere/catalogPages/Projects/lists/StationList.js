@@ -40,7 +40,6 @@ const StationList = ({useProjectHelpers}) => {
     deviceHeight,
     projectID,
     setProjectID,
-    setBuffering,
     getResponsiveWidth,
     userEmail,
     stationData,

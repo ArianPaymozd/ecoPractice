@@ -41,7 +41,6 @@ const CopyAsset = ({ toggler }) => {
     setLogo,
     setOrgCode,
     setOrgs,
-    setPopupMsgState,
     setClearPopupState,
     filtered,
     setFiltered,

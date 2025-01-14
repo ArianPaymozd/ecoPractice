@@ -39,7 +39,6 @@ const Renaming = ({ useOrgModalHelpers }) => {
     deviceWidth,
     setLogo,
     userEmail,
-    setPopupMsgState,
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,

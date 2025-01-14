@@ -10,6 +10,7 @@ import { captureRef } from 'react-native-view-shot';
 import * as ImagePicker from 'expo-image-picker';
 import { useDispatch } from "react-redux";
 import { editElement, replaceClearedElements, replaceDocInfo, replaceElements, replacePreviewElements, replaceShownPages, replaceVersions } from "../../slices/docsDataSlice";
+import { replacePopupMsg } from "../../../slices/globalValuesSlice";
 
 const useCanvasHelpers = (useCreateHelpers) => {
 
@@ -20,7 +21,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     getResponsiveHeight,
     getResponsiveWidth,
     setForms,
-    setPopupMsgState,
     setClearPopupState,
     timeConverter,
     filtered,
@@ -1878,7 +1878,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
         for (const image of newImages) {
           await updateELementImage(image.element, image.image)
         }
-        setPopupMsgState({ message: `${newImages.length} LENGTH`, success: true });
+        dispatch(replacePopupMsg({ message: `${newImages.length} LENGTH`, success: true }));
         setClearPopupState(true);
         const {template, elements} = await getTemplate(docInfo.formID)
         const versions = await getVersions(docInfo.formID)
@@ -1892,7 +1892,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
         if (leave) handleLeaveCanvas()
       }, 500)
       //setLastModified(`${new Date().getMonth() + 1}/${new Date().getDate()}/${new Date().getFullYear()}`)
-      setPopupMsgState({ message: `Template saved!`, success: true });
+      dispatch(replacePopupMsg({ message: `Template saved!`, success: true }));
       setClearPopupState(true);
     } catch (err) {
       console.log(err)

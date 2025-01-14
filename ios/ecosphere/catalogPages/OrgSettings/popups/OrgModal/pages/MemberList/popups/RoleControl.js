@@ -44,7 +44,6 @@ const RoleControl = ({ useOrgModalHelpers }) => {
     deviceWidth,
     setLogo,
     userEmail,
-    setPopupMsgState,
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,

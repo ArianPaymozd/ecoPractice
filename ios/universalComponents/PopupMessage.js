@@ -2,14 +2,18 @@ import { useEffect } from 'react';
 import { View, Text, StyleSheet, Keyboard } from 'react-native';
 import { gridArea } from '../layoutHelpers';
 import { useUniversalState } from '../Context';
+import { useDispatch } from 'react-redux';
+import { replacePopupMsg } from '../slices/globalValuesSlice';
 
 const PopupMessage = () => {
-  const { popupMsgState, setPopupMsgState, clearPopupState, setClearPopupState } = useUniversalState();
+  const { popupMsgState, clearPopupState, setClearPopupState } = useUniversalState();
+
+  const dispatch = useDispatch();
 
   useEffect(() => {
     if (clearPopupState) {
       let timer1 = setTimeout(() => {
-        setPopupMsgState({ message: '', success: null });
+        dispatch(replacePopupMsg({ message: '', success: null }));
         setClearPopupState(false);
       }, 2000);
 

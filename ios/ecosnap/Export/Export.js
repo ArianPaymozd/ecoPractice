@@ -29,7 +29,6 @@ const Export = () => {
     getPixelsFromRow,
     getResponsiveWidth,
     getResponsiveHeight,
-    setBuffering,
   } = useUniversalState();
 
   const helpers = useExportHelpers();

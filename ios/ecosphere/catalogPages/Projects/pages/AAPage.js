@@ -41,7 +41,6 @@ const AAPage = ({useProjectHelpers}) => {
     deviceHeight,
     projectID,
     setProjectID,
-    setBuffering,
     getResponsiveWidth,
     userEmail,
     stationData,

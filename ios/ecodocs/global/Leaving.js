@@ -1,6 +1,8 @@
 import { Text, TouchableOpacity, View, StyleSheet } from "react-native"
 import { useGlobalState } from "../Context"
 import { useUniversalState } from "../../Context"
+import { useDispatch } from "react-redux"
+import { replaceAppState } from "../../slices/globalValuesSlice"
 
 const Leaving = () => {
   const {
@@ -8,12 +10,13 @@ const Leaving = () => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
-    setAppState,
   } = useUniversalState()
     
   const {
     setShowLeaving,
   } = useGlobalState();
+
+  const dispatch = useDispatch()
   
   return (
 <View
@@ -74,7 +77,7 @@ const Leaving = () => {
           </Text>
         </TouchableOpacity>
         <TouchableOpacity 
-          onPress={() => setAppState(0)}
+          onPress={() => dispatch(replaceAppState(0))}
           style={{
             ...styles.fillButton,
             width: getResponsiveWidth(155),

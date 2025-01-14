@@ -49,7 +49,6 @@ const ForceTransfer = ({ useOrgModalHelpers }) => {
     deviceWidth,
     setLogo,
     userEmail,
-    setPopupMsgState,
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,

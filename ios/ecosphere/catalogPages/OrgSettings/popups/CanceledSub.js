@@ -43,7 +43,6 @@ const CanceledSub = ({useOrgSettingshelpers}) => {
     deviceHeight,
     deviceWidth,
     userEmail,
-    setPopupMsgState,
     setClearPopupState,
     setLogo,
     getResponsiveHeight,

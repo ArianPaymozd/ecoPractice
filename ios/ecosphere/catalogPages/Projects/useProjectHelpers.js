@@ -57,7 +57,6 @@ const useProjectHelpers = () => {
     deviceHeight,
     projectID,
     setProjectID,
-    setBuffering,
     getResponsiveWidth,
     getResponsiveHeight,
     userEmail,

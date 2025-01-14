@@ -26,7 +26,6 @@ const ProjectList = ({ useCopyAssetHelpers }) => {
     setLogo,
     setOrgCode,
     setOrgs,
-    setPopupMsgState,
     setClearPopupState,
     filtered,
     setFiltered,

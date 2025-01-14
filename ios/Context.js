@@ -8,6 +8,8 @@ import { getProjects } from './ecosphere/helpers/fetchHelpers';
 import { Gesture } from 'react-native-gesture-handler';
 import * as Device from 'expo-device';
 import { KeyboardEvent } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectAppState, selectOrientation, selectBuffering, selectBufferProgress, selectShowBufferProgress, selectPopupMsgState, selectKeyboardVisible, selectClearPopupState, selectShowJoinOrg, selectIsConnected, selectSyncing, selectCurSyncing, selectShowOfflineMessage, selectOfflinePopupClosed, selectNavBarHeight, replaceOrientation, showKeyboard, hideKeyboard, replacePopupMsg } from './slices/globalValuesSlice';
 
 const GlobalContext = React.createContext();
 
@@ -21,7 +23,6 @@ export function ContextProvider({ children }) {
   const [roles, setRoles] = useState([]);
   const [permissions, setPermissions] = useState({});
   const [userPermission, setUserPermission] = useState({});
-  const [appState, setAppState] = useState(0);
   const [userEmail, setUserEmail] = useState('');
   const userEmailRef = useRef(null);
   userEmailRef.current = userEmail;
@@ -33,18 +34,10 @@ export function ContextProvider({ children }) {
   const [aaID, setAAID] = useState('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
-  const [orientation, setOrientation] = useState('portrait');
-  const [buffering, setBuffering] = useState(false);
-  const [showBufferProgress, setShowBufferProgress] = useState(false);
-  const [bufferProgress, setBufferProgress] = useState(0);
   const [profilePicture, setProfilePicture] = useState('');
   const [logo, setLogo] = useState('');
   const [projectName, setProjectName] = useState('');
   const [locationQueue, setLocationQueue] = useState([]);
-  const [keyboardVisible, setKeyboardVisible] = useState(false);
-  const [popupMsgState, setPopupMsgState] = useState({ message: '', success: null });
-  const [clearPopupState, setClearPopupState] = useState(false);
-  const [showJoinOrg, setShowJoinOrg] = useState(false);
   const [inviteOrgCode, setInviteOrgCode] = useState(null);
   const [inviteOrgName, setInviteOrgName] = useState('');
   const [inviteRole, setInviteRole] = useState(null);
@@ -54,21 +47,34 @@ export function ContextProvider({ children }) {
   const [orgTier, setOrgTier] = useState(0);
   const [orgs, setOrgs] = useState([]);
   const [projects, setProjects] = useState([]);
-  const [isConnected, setIsConnected] = useState(true);
   const [stationData, setStationData] = useState([]);
   const [images, setImages] = useState([]);
-  const [syncing, setSyncing] = useState(false);
-  const [curSyncing, setCurSyncing] = useState(false);
   const [filtered, setFiltered] = useState([]);
-  const [showOfflineMessage, setShowOfflineMessage] = useState(false);
-  const [offlinePopupClosed, setOfflinePopupClosed] = useState(false);
-  const [navBarHeight, setNavBarHeight] = useState(0);
   const [transferRequests, setTransferRequests] = useState([]);
   const [forms, setForms] = useState([]);
   const [surveys, setSurveys] = useState([]);
   const [docUserState, setDocUserState] = useState("creator");
   const [docsSurveyVersion, setDocsSurveyVersion] = useState(null);
   const [isTablet, setIsTablet] = useState(Device.deviceType === 2);
+
+  const appState = useSelector(selectAppState);
+  const orientation = useSelector(selectOrientation);
+  const buffering = useSelector(selectBuffering);
+  const showBufferProgress = useSelector(selectShowBufferProgress);
+  const bufferProgress = useSelector(selectBufferProgress);
+  const keyboardVisible = useSelector(selectKeyboardVisible);
+  const popupMsgState = useSelector(selectPopupMsgState);
+  const clearPopupState = useSelector(selectClearPopupState);
+  const showJoinOrg = useSelector(selectShowJoinOrg);
+  const isConnected = useSelector(selectIsConnected);
+  const syncing = useSelector(selectSyncing);
+  const curSyncing = useSelector(selectCurSyncing);
+  const showOfflineMessage = useSelector(selectShowOfflineMessage);
+  const offlinePopupClosed = useSelector(selectOfflinePopupClosed);
+  const navBarHeight = useSelector(selectNavBarHeight);
+
+  const dispatch = useDispatch();
+
 
   const refreshGestureRef = useRef(Gesture.Pan())
 
@@ -146,7 +152,7 @@ export function ContextProvider({ children }) {
 
   useEffect(() => {
     if (appState === 0) return
-    setPopupMsgState({ message: `Switched app to ${appMap[appState]}`, success: true });
+    dispatch(replacePopupMsg({ message: `Switched app to ${appMap[appState]}`, success: true }));
     setClearPopupState(true);
   }, [appState])
 
@@ -156,7 +162,7 @@ export function ContextProvider({ children }) {
     deviceHeight = Dimensions.get('screen').height - navBar
     const dim = Dimensions.addEventListener('change', () => {
       const dim = Dimensions.get('screen');
-      setOrientation(dim.width >= dim.height ? 'landscape' : 'portrait');
+      dispatch(replaceOrientation(dim.width >= dim.height ? 'landscape' : 'portrait'));
       if (dim.width > dim.height) {
         const navBar = Dimensions.get('screen').width -( Dimensions.get('window').width + StatusBar.currentHeight)
         deviceHeight = Dimensions.get('screen').height;
@@ -169,10 +175,10 @@ export function ContextProvider({ children }) {
     });
 
     const keyboardShowListener = Keyboard.addListener('keyboardWillShow', () => {
-      setKeyboardVisible(true);
+      dispatch(showKeyboard());
     });
     const keyboardHideListener = Keyboard.addListener('keyboardWillHide', () => {
-      setKeyboardVisible(false);
+      dispatch(hideKeyboard());
     });
     return () => {
       dim.remove();
@@ -528,12 +534,7 @@ const useKeyboard = (respond = true) => {
         setOrg,
         setRoles,
         setPermissions,
-        setNavBarHeight,
-        setOfflinePopupClosed,
-        setShowOfflineMessage,
         setFiltered,
-        setCurSyncing,
-        setSyncing,
         updateStations,
         setImages,
         setStationData,
@@ -545,21 +546,13 @@ const useKeyboard = (respond = true) => {
         setOrgJoined,
         setInviteOrgCode,
         setInviteOrgName,
-        setShowJoinOrg,
-        setShowBufferProgress,
         setProjectClient,
-        setClearPopupState,
-        setPopupMsgState,
-        setKeyboardVisible,
         setLocationQueue,
         setProjectName,
         setLogo,
         setProfilePicture,
-        setBufferProgress,
-        setBuffering,
         setAAID,
         setStationID,
-        setAppState,
         setFirstName,
         setLastName,
         setProjectID,

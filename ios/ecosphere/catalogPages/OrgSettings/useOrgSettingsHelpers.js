@@ -31,6 +31,8 @@ import OrgModal from './popups/OrgModal/OrgModal';
 import EcoMore from '../../assets/icons/EcoMore.svg';
 import EcoBluePlus from '../../assets/icons/EcoBluePlus.svg';
 import useInfoHelpers from '../../../useFetchHelpers';
+import { useDispatch } from 'react-redux';
+import { replacePopupMsg } from '../../../slices/globalValuesSlice';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 const useOrgSettingshelpers = () => {
@@ -54,7 +56,6 @@ const useOrgSettingshelpers = () => {
     deviceHeight,
     deviceWidth,
     userEmail,
-    setPopupMsgState,
     setClearPopupState,
     setLogo,
     getResponsiveHeight,
@@ -71,6 +72,8 @@ const useOrgSettingshelpers = () => {
     fillOrgInfo,
     fillRoleInfo,
   } = useInfoHelpers();
+
+  const dispatch = useDispatch();
       
       
       
@@ -207,12 +210,12 @@ const useOrgSettingshelpers = () => {
     });
 
     if (response.ok) {
-      setPopupMsgState({ message: `Success: Removed ${quantity} Licenses`, success: true });
+      dispatch(replacePopupMsg({ message: `Success: Removed ${quantity} Licenses`, success: true }));
       setClearPopupState(true);
       setCancelingSub(false);
       setQuantity(0);
     } else {
-      setPopupMsgState({ message: `An error occured, Please try again`, success: false });
+      dispatch(replacePopupMsg({ message: `An error occured, Please try again`, success: false }));
       setClearPopupState(true);
     }
   };
@@ -238,11 +241,11 @@ const useOrgSettingshelpers = () => {
       await updateLastOrg(userEmail, orgCode);
       await fillOrgInfo();
       await fillRoleInfo(orgCode);
-      setPopupMsgState({ message: `Switch to ${orgs.find((i) => i.orgCode === orgCode).orgName}`, success: true });
+      dispatch(replacePopupMsg({ message: `Switch to ${orgs.find((i) => i.orgCode === orgCode).orgName}`, success: true }));
       setClearPopupState(true);
     } catch (error) {
       console.log(error);
-      setPopupMsgState({ message: 'Switch failed. Please try again', success: false });
+      dispatch(replacePopupMsg({ message: 'Switch failed. Please try again', success: false }));
       setClearPopupState(true);
     }
   };
@@ -315,7 +318,7 @@ const useOrgSettingshelpers = () => {
       await fillOrgInfo();
       await fillRoleInfo();
     } else {
-      setPopupMsgState({ message: `An error occured, Please try again`, success: false });
+      dispatch(replacePopupMsg({ message: `An error occured, Please try again`, success: false }));
       setClearPopupState(true);
     }
   };
@@ -337,7 +340,7 @@ const useOrgSettingshelpers = () => {
       body: JSON.stringify(newOrgObj),
     });
     if (response.ok) {
-      setPopupMsgState({ message: `Success: ${newOrgName} has been created`, success: true });
+      dispatch(replacePopupMsg({ message: `Success: ${newOrgName} has been created`, success: true }));
       setClearPopupState(true);
       setShowNewOrg(false);
       setNewOrgName('');
@@ -347,7 +350,7 @@ const useOrgSettingshelpers = () => {
       await fillRoleInfo(newOrgObj.orgCode);
       setOrgCode(newOrgObj.orgCode);
     } else {
-      setPopupMsgState({ message: `An error occured, Please try again`, success: false });
+      dispatch(replacePopupMsg({ message: `An error occured, Please try again`, success: false }));
       setClearPopupState(true);
     }
   };

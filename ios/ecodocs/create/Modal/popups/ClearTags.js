@@ -10,7 +10,6 @@ const ClearTags = ({useModalHelpers}) => {
 
 
 
-    setPopupMsgState,
     setClearPopupState
   } = useUniversalState()
 

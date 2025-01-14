@@ -24,6 +24,8 @@ import Pdf from 'react-native-pdf';
 import { LinearGradient } from 'expo-linear-gradient';
 import ImageLoader from '../../universalComponents/ImageLoader';
 import SlideUp from '../../universalComponents/SlideUp';
+import { useDispatch } from 'react-redux';
+import { startBuffering, stopBuffering } from '../../slices/globalValuesSlice';
 
 
 const useExportHelpers = () => {
@@ -41,10 +43,10 @@ const useExportHelpers = () => {
     getPixelsFromRow,
     getResponsiveWidth,
     getResponsiveHeight,
-    setBuffering,
   } = useUniversalState();
     
     
+  const dispatch = useDispatch();
     
     
 // STATE VALUES
@@ -162,7 +164,7 @@ const useExportHelpers = () => {
     }
   const print = async (preview = false) => {
     try {
-      setBuffering(true);
+      dispatch(startBuffering());
       setExportState(true);
       const projectNameFontSize = '2.8vh';
       const stationNumberFontSize = '1.8vh';
@@ -681,9 +683,9 @@ const useExportHelpers = () => {
       };
       setCurMapCoord(null);
       preview ? handlePreview() : await handleExport();
-      setBuffering(false);
+      dispatch(stopBuffering());
     } catch (error) {
-      setBuffering(false);
+      dispatch(stopBuffering());
       console.error(error);
     }
   };

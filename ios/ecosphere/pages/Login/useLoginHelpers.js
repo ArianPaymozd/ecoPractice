@@ -12,6 +12,8 @@ import { loginUser } from '../../helpers/loginHelpers';
 
 import Config from '../../../Config';
 import useInfoHelpers from '../../../useFetchHelpers';
+import { useDispatch } from 'react-redux';
+import { replacePopupMsg, startBuffering, stopBuffering } from '../../../slices/globalValuesSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -37,10 +39,8 @@ const useLoginHelpers = () => {
     setFirstName,
     setLastName,
     setAuthState,
-    setBuffering,
     setProfilePicture,
     setLogo,
-    setPopupMsgState, 
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
@@ -53,6 +53,8 @@ const useLoginHelpers = () => {
     fillPermissionInfo,
     fillRoleInfo,
   } = useInfoHelpers()
+
+  const dispatch = useDispatch();
       
       
       
@@ -125,7 +127,7 @@ const useLoginHelpers = () => {
     } catch (err) {
       console.log('storage clear');
     }
-    setBuffering(true);
+    dispatch(startBuffering());
     const data = await loginUserFetch({
       userEmail: u,
       OTP: otp,
@@ -141,14 +143,14 @@ const useLoginHelpers = () => {
     }
     if (authData === null) {
       setPassword('');
-      setBuffering(false);
+      dispatch(stopBuffering());
       setShowError(true);
       setErrorMessage('Login failed. Please try again.');
       return;
     }
     if (authData.user.disabled) {
       setAccountDisabled(true);
-      setBuffering(false);
+      dispatch(stopBuffering());
       return;
     } else {
       if (authData.auth) {
@@ -168,7 +170,7 @@ const useLoginHelpers = () => {
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
         setAuthState(authData.auth);
         if (false) {
-          setBuffering(false);
+          dispatch(stopBuffering());
           return;
         }
         if (false) {
@@ -178,7 +180,7 @@ const useLoginHelpers = () => {
         }
       }
     }
-    setBuffering(false);
+    dispatch(stopBuffering());
   }
 
   const handleLogin = async (userEmail = um, p = password) => {
@@ -187,7 +189,7 @@ const useLoginHelpers = () => {
     } catch (err) {
       console.log('storage clear');
     }
-    setBuffering(true);
+    dispatch(startBuffering());
     const authData = await loginUser(
       {
         userEmail: userEmail,
@@ -198,14 +200,14 @@ const useLoginHelpers = () => {
     );
     if (authData === undefined) {
       setPassword('');
-      setBuffering(false);
+      dispatch(stopBuffering());
       setShowError(true);
       setErrorMessage('Login failed. Please try again.');
       return;
     }
     if (authData.user.disabled) {
       setAccountDisabled(true);
-      setBuffering(false);
+      dispatch(stopBuffering());
       return;
     } else {
       if (authData.auth) {
@@ -219,7 +221,7 @@ const useLoginHelpers = () => {
         if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
         setAuthState(authData.auth);
         if (false) {
-          setBuffering(false);
+          dispatch(stopBuffering());
           return;
         }
         if (false) {
@@ -229,7 +231,7 @@ const useLoginHelpers = () => {
         }
       }
     }
-    setBuffering(false);
+    dispatch(stopBuffering());
   };
 
   const handleReactivate = async () => {
@@ -246,12 +248,12 @@ const useLoginHelpers = () => {
           status: false,
         }),
       });
-      setPopupMsgState({ message: 'Success: Your account has been reactivated.', success: true });
+      dispatch(replacePopupMsg({ message: 'Success: Your account has been reactivated.', success: true }));
       setClearPopupState(true);
       await handleLogin();
       setAccountDisabled(false);
     } catch (error) {
-      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
       setClearPopupState(true);
     }
   };
@@ -269,7 +271,7 @@ const useLoginHelpers = () => {
     if (sentData.ok) {
       setSent(true);
     } else {
-      setPopupMsgState({ message: `Error: Invalid Email`, success: false });
+      dispatch(replacePopupMsg({ message: `Error: Invalid Email`, success: false }));
       setClearPopupState(true);
     }
   };

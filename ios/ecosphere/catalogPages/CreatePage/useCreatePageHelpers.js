@@ -19,6 +19,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 import useInfoHelpers from '../../../useFetchHelpers';
 import Config from '../../../Config';
+import { useDispatch } from 'react-redux';
+import { replaceAppState, replacePopupMsg, startBuffering, stopBuffering } from '../../../slices/globalValuesSlice';
 
 
 const useCreatePageHelpers = () => {
@@ -49,8 +51,6 @@ const useCreatePageHelpers = () => {
     setFiltered,
     projectID,
     setProjectID,
-    setBuffering,
-    setPopupMsgState,
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
@@ -64,7 +64,6 @@ const useCreatePageHelpers = () => {
     updateStations,
     setPermissions,
     setStationID,
-    setAppState,
   } = useUniversalState();
       
 
@@ -72,7 +71,7 @@ const useCreatePageHelpers = () => {
     fillPermissionInfo,
   } = useInfoHelpers();
       
-      
+  const dispatch = useDispatch();
       
   // STATE VALUES
   const [newName, setNewName] = useState('');
@@ -328,12 +327,12 @@ const useCreatePageHelpers = () => {
   };
 
   const handleSelectedProject = async (projectID) => {
-    setBuffering(true);
+    dispatch(startBuffering());
     setSelectedProjectID(projectID);
     await getProjectStations(projectID);
     await getProjectDocs(projectID);
     setShowAppPage(true);
-    setBuffering(false);
+    dispatch(stopBuffering());
   };
 
   const handleProjectCreation = async () => {
@@ -365,7 +364,7 @@ const useCreatePageHelpers = () => {
 
     try {
       if (!isConnected) {
-        setPopupMsgState({ message: 'Changes saved locally', success: true });
+        dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
         setClearPopupState(true);
         const newProject = {
           date: Date.now(),
@@ -422,7 +421,7 @@ const useCreatePageHelpers = () => {
         );
         await fillPermissionInfo()
         closePage();
-        setPopupMsgState({ message: `${newName} has been created.`, success: true });
+        dispatch(replacePopupMsg({ message: `${newName} has been created.`, success: true }));
         setClearPopupState(true);
       }
     } catch (err) {
@@ -439,7 +438,7 @@ const useCreatePageHelpers = () => {
       setFolderError('A folder with this name already exists. Please enter another folder name.');
       return;
     }
-    await createFolder(orgCode, newFolder, setPopupMsgState, setClearPopupState);
+    await createFolder(orgCode, newFolder, (msg) => dispatch(replacePopupMsg(msg)), setClearPopupState);
     await getOrgFolders(orgCode);
     setFolderError('');
     setCreatingFolder(false);
@@ -459,10 +458,10 @@ const useCreatePageHelpers = () => {
             firstName,
             lastName
           );
-          setPopupMsgState({ message: `${name} has been created.`, success: true });
+          dispatch(replacePopupMsg({ message: `${name} has been created.`, success: true }));
           setClearPopupState(true);
         } catch (error) {
-          setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+          dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
           setClearPopupState(true);
         }
 
@@ -470,7 +469,7 @@ const useCreatePageHelpers = () => {
       case 'ecosnap':
         try {
           if (!isConnected) {
-            setPopupMsgState({ message: 'Changes saved locally', success: true });
+            dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
             setClearPopupState(true);
             const newStation = {
               stationName: name,
@@ -507,22 +506,22 @@ const useCreatePageHelpers = () => {
               ecosnapPhotoNum
             );
             await updateStations(selectedProjectID)
-            setPopupMsgState({ message: `${name} has been created.`, success: true });
+            dispatch(replacePopupMsg({ message: `${name} has been created.`, success: true }));
             setClearPopupState(true);
           }
         } catch (error) {
           console.log(error);
-          setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+          dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
           setClearPopupState(true);
         }
         break;
       case 'ecodocs':
         try {
           await handleCreateDoc(name, selectedProjectID, closePage, getProjectDocs, setSelectedApp);
-          setPopupMsgState({ message: `${name} has been created.`, success: true });
+          dispatch(replacePopupMsg({ message: `${name} has been created.`, success: true }));
           setClearPopupState(true);
         } catch (error) {
-          setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+          dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
           setClearPopupState(true);
         }
         break;
@@ -534,7 +533,7 @@ const useCreatePageHelpers = () => {
   const handleCreateOneOffStation = async () => {
     try {
       if (!isConnected) {
-        setPopupMsgState({ message: 'Changes saved locally', success: true });
+        dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
         setClearPopupState(true);
         const newStation = {
           stationName: "",
@@ -581,11 +580,11 @@ const useCreatePageHelpers = () => {
         setProjectID(selectedProjectID)
         setStationID(id);
         closePage()
-        setAppState(1)
+        dispatch(replaceAppState(1))
       }
     } catch (error) {
       console.log(error);
-      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
+      dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
       setClearPopupState(true);
     }
   }

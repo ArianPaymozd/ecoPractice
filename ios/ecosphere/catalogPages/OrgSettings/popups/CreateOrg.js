@@ -33,7 +33,6 @@ const CreateOrg = ({useOrgSettingshelpers}) => {
     deviceHeight,
     deviceWidth,
     userEmail,
-    setPopupMsgState,
     setClearPopupState,
     setLogo,
     getResponsiveHeight,
