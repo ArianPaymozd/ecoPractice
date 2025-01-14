@@ -8,6 +8,7 @@ import {
 import EcoCheckWhite from '../../assets/icons/EcoCheckWhite.svg';
 import { useUniversalState } from "../../../Context";
 import { useGlobalState } from "../../Context";
+import EcoButton from "../../../ecoUI/EcoButton";
 
 const SubmitResponse = ({useConsumeHelpers}) => {
   const {
@@ -15,6 +16,7 @@ const SubmitResponse = ({useConsumeHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    isTablet,
   } = useUniversalState()
   const {
     shownPages
@@ -116,49 +118,17 @@ const SubmitResponse = ({useConsumeHelpers}) => {
             marginTop: getResponsiveHeight(52),
           }}
         >
-          <TouchableOpacity
-            style={{
-              height: getResponsiveHeight(43),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              borderWidth: 1.5,
-              borderColor: '#5D5D5D',
-              justifyContent: 'center',
-              alignItems: 'center'
-            }}
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
             onPress={() => setShowSubmitResponse(false)}
-          >
-            <Text
-              style={{
-                color: '#F1F1F1',
-                fontFamily: 'Poppins-Bold',
-                fontSize: getResponsiveHeight(14),
-              }}
-            >
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{
-              height: getResponsiveHeight(43),
-              width: getResponsiveWidth(155),
-              borderRadius: 29,
-              backgroundColor: '#76B1CC',
-              justifyContent: 'center',
-              alignItems: 'center'
-            }}
+          />
+          <EcoButton 
+            subtext={'Submit'}
+            color={'#76B1CC'}
             onPress={() => handleSave()}
-          >
-            <Text
-              style={{
-                color: '#F1F1F1',
-                fontFamily: 'Poppins-Bold',
-                fontSize: getResponsiveHeight(14),
-              }}
-            >
-              Submit
-            </Text>
-          </TouchableOpacity>
+          />
         </View>
       </View>
     </View>

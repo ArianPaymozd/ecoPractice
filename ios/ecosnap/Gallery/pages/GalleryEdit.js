@@ -41,6 +41,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
     deviceWidth,
     getResponsiveHeight,
     getResponsiveWidth,
+    isTablet,
   } = useUniversalState();
 
   const {
@@ -297,7 +298,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
             <EcoButton 
               subtext={'Cancel'}
               color={'#3F3F3F'}
-              width={getResponsiveWidth(171)}
+              width={isTablet ? 255 : 171}
               onPress={() => (madeEdits() ? setCanceling(true) : stopEditing())}
             />
             <EcoButton
@@ -307,7 +308,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 setShowMainNav(true);
               }}
               disabled={!madeEdits()}
-              width={getResponsiveWidth(171)}
+              width={isTablet ? 255 : 171}
               color= {madeEdits() ? '#76B1CC' : '#3F3F3F'}
               textColor={madeEdits() ? '#f1f1f1' : '#727272'}
             />

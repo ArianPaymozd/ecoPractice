@@ -41,6 +41,7 @@ const CreateOrg = ({useOrgSettingshelpers}) => {
     firstName,
     lastName,
     projects,
+    isTablet,
   } = useUniversalState();
 
   const {
@@ -140,7 +141,7 @@ const CreateOrg = ({useOrgSettingshelpers}) => {
             }}
             subtext='Cancel'
             color= '#3f3f3f'
-            width={getResponsiveWidth(171)}
+            width={isTablet ? 145 : 171}
           />
           <EcoButton
             subtext='Create'
@@ -149,7 +150,7 @@ const CreateOrg = ({useOrgSettingshelpers}) => {
             }}
             disabled={!newOrgName.length}
             color= {newOrgName.length ? '#76b1cc' : '#3f3f3f'}
-            width={getResponsiveWidth(171)}
+            width={isTablet ? 145 : 171}
             textColor={!newOrgName.length ? '#727272' : '#f1f1f1'}
           />
         </View>

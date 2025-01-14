@@ -18,6 +18,7 @@ const ExportList = ({useExportHelpers}) => {
     getResponsiveWidth,
     getResponsiveHeight,
     setBuffering,
+    isTablet,
   } = useUniversalState();
 
   const {
@@ -177,7 +178,7 @@ const ExportList = ({useExportHelpers}) => {
         <EcoButton 
           subtext={'Cancel'}
           color={'#3f3f3f'}
-          width={getResponsiveWidth(171)}
+          width={isTablet ? 145 : 171}
           onPress={() => {
             setShowExportPopup(false);
             setExports([]);
@@ -193,7 +194,7 @@ const ExportList = ({useExportHelpers}) => {
             setBuffering(false);
           }}
           disabled={!exports.length}
-          width={getResponsiveWidth(171)}
+          width={isTablet ? 145 : 171}
           color= {exports.length ? '#76B1CC' : '#3F3F3F'}
           textColor={exports.length ? '#f1f1f1' : '#727272'}
         />

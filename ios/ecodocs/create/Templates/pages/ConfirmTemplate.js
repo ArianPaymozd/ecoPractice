@@ -5,6 +5,7 @@ import EcoStarEmpty from "../../../assets/icons/EcoStarEmpty.svg"
 import EcoBackArrow from "../../../../assets/EcoBackArrow.svg"
 import { useGlobalState } from "../../../Context"
 import SvgButton from "../../../../ecoUI/SvgButton"
+import EcoButton from "../../../../ecoUI/EcoButton"
 
 const ConfirmTemplate = ({useTemplateHelpers}) => {
   const {
@@ -12,6 +13,7 @@ const ConfirmTemplate = ({useTemplateHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    isTablet,
   } = useUniversalState()
 
   const {
@@ -92,29 +94,13 @@ const ConfirmTemplate = ({useTemplateHelpers}) => {
           marginTop: getResponsiveHeight(72),
         }}
       />
-
-      <TouchableOpacity
-        style={{
-          width: getResponsiveWidth(358),
-          height: getResponsiveHeight(48),
-          backgroundColor: '#76B1CC',
-          borderRadius: 29,
-          justifyContent: 'center',
-          alignItems: 'center',
-          marginTop: getResponsiveHeight(40),
-        }}
+      <EcoButton 
+        subtext={'Use Template'}
+        color={'#76B1CC'}
         onPress={() => handleSelectTemplate(selectedTemplate)}
-      >
-        <Text
-          style={{
-            color: '#F1F1F1',
-            fontSize: getResponsiveHeight(15),
-            fontFamily: 'Poppins-SemiBold',
-          }}
-        >
-          Use Template
-        </Text>
-      </TouchableOpacity>
+        width={isTablet ? 348 : 358}
+        fontSize={isTablet ? 15 : 16}
+      />
     </View>
   )
 }

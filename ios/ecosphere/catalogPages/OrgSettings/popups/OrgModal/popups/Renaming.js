@@ -43,6 +43,7 @@ const Renaming = ({ useOrgModalHelpers }) => {
     setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
+    isTablet,
   } = useUniversalState();
 
   const {
@@ -160,7 +161,7 @@ const Renaming = ({ useOrgModalHelpers }) => {
         <EcoButton 
           subtext={'Cancel'}
           color={'#3f3f3f'}
-          width={getResponsiveWidth(171)}
+          width={isTablet ? 145 : 171}
           onPress={() => {
             setRenaming(false);
             setRenameOrgErrMsg('');
@@ -171,7 +172,7 @@ const Renaming = ({ useOrgModalHelpers }) => {
           subtext='Rename'
           onPress={() => handleRenameOrg()}
           disabled={!newOrgName.length}
-          width={getResponsiveWidth(171)}
+          width={isTablet ? 145 : 171}
           color= {newOrgName.length ? '#76B1CC' : '#3F3F3F'}
           textColor={newOrgName.length ? '#f1f1f1' : '#727272'}
         />

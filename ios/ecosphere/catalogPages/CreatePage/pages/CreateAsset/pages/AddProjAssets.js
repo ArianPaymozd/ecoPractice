@@ -7,7 +7,7 @@ import { gridArea } from '../../../../../../layoutHelpers';
 import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import SvgButton from '../../../../../../ecoUI/SvgButton';
-import ColoredSnapCard from '../../../../../../ecoUI/ColoredSnapCard';
+import EcoButton from '../../../../../../ecoUI/EcoButton';
 
 const AddProjAssets = ({useCreatePageHelpers}) => {
   const {
@@ -21,6 +21,7 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
     getResponsiveWidth,
     deviceHeight,
     deviceWidth,
+    isTablet,
   } = useUniversalState();
 
 
@@ -294,22 +295,23 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
             />
           </View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52), marginBottom: getResponsiveHeight(36) }}>
-            <TouchableOpacity
-              style={{ ...styles.backButton, ...buttonDimentions }}
+            <EcoButton 
+              subtext={'Cancel'}
+              borderColor='#707070'
+              border={true}
               onPress={() => {
                 closePage();
               }}
-            >
-              <Text style={{ ...styles.buttonText }}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
+              width={isTablet ? 145 : 171}
+            />
+            <EcoButton 
+              subtext={'Create'}
+              color={'#76B1CC'}
               onPress={() => {
                 handleCreateAsset();
               }}
-              style={{ ...styles.createButton, ...buttonDimentions }}
-            >
-              <Text style={{ ...styles.buttonText }}>Create</Text>
-            </TouchableOpacity>
+              width={isTablet ? 145 : 171}
+            />
           </View>
         </View>
       </SlideUp>

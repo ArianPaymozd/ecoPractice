@@ -35,7 +35,8 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
       deviceWidth,
       getPixelsFromRow,
       getResponsiveHeight,
-      getResponsiveWidth
+      getResponsiveWidth,
+      isTablet,
   } = useUniversalState();
 
   const {
@@ -190,7 +191,7 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
                       <EcoButton 
                         subtext={'Cancel'}
                         color={'#3F3F3F'}
-                        width={getResponsiveWidth(171)}
+                        width={isTablet ? 255 : 171}
 												onPress={() => {
                           setManualDate('');
                           setShowDatePicker(false);
@@ -200,7 +201,7 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
 												subtext='Confirm'
 												onPress={() => confirmManualDate()}
 												color= '#76B1CC'
-												width={getResponsiveWidth(171)}
+												width={isTablet ? 255 : 171}
 											/>
                   </View>
                   </Animated.View>

@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View, StyleSheet } from "react-native"
 import { useGlobalState } from "../Context"
 import { useUniversalState } from "../../Context"
+import EcoButton from "../../ecoUI/EcoButton"
 
 const Leaving = () => {
   const {
@@ -9,6 +10,7 @@ const Leaving = () => {
     getResponsiveWidth,
     getResponsiveHeight,
     setAppState,
+    isTablet,
   } = useUniversalState()
     
   const {
@@ -59,34 +61,17 @@ const Leaving = () => {
         flexDirection: 'row',
         justifyContent: 'space-between',
       }}>
-        <TouchableOpacity 
+        <EcoButton 
+          subtext={'Cancel'}
+          borderColor='#707070'
+          border={true}
           onPress={() => setShowLeaving(false)}
-          style={{
-            ...styles.cancelButton, 
-            width: getResponsiveWidth(155),
-            paddingVertical: getResponsiveHeight(10),
-          }}>
-          <Text style={{
-            ...styles.buttonText,
-            fontSize: getResponsiveHeight(13),
-          }}>
-            Cancel
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity 
+        />
+        <EcoButton 
+          subtext={'Leave'}
+          color={'#cf6679'}
           onPress={() => setAppState(0)}
-          style={{
-            ...styles.fillButton,
-            width: getResponsiveWidth(155),
-            paddingVertical: getResponsiveHeight(10),
-          }}>
-          <Text style={{
-            ...styles.buttonText,
-            fontSize: getResponsiveHeight(13),
-          }}>
-            Leave
-          </Text>                                                                        
-        </TouchableOpacity>                                                           
+        />                                                         
       </View>                     
                                                                                                                                                                                                                                                                                                             
     </View>

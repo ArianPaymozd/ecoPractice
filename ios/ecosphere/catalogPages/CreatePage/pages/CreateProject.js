@@ -28,6 +28,7 @@ const CreateProject = ({useCreatePageHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
+    isTablet,
   } = useUniversalState();
 
   const {
@@ -212,7 +213,7 @@ const CreateProject = ({useCreatePageHelpers}) => {
           <EcoButton
             subtext='Cancel'
             color= '#3F3F3F'
-            width={getResponsiveWidth(171)}
+            width={isTablet ? 145 : 171}
             onPress={() => {
               setShowAddAssetState('');
               setSelectedFolder('');
@@ -224,7 +225,7 @@ const CreateProject = ({useCreatePageHelpers}) => {
             disabled={!newName.length || !newClient.length || !newNumber.length}
             subtext='Create Project'
             color= {!newName.length || !newClient.length || !newNumber.length ? '#3f3f3f' : '#76B1CC'}
-            width={getResponsiveWidth(171)}
+            width={isTablet ? 145 : 171}
             textColor={!newName.length || !newClient.length || !newNumber.length ? '#727272' : '#f1f1f1'}
           />
         </View>

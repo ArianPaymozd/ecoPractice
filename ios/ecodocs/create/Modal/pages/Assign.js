@@ -9,6 +9,7 @@ import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from "react-nati
 import CalendarPicker from "react-native-calendar-picker";
 import SlideUp from "../../../../universalComponents/SlideUp";
 import SvgButton from "../../../../ecoUI/SvgButton";
+import EcoButton from "../../../../ecoUI/EcoButton";
 
 const Assign = ({useModalHelpers, useCreateHelpers}) => {
   const {
@@ -19,6 +20,7 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
     roles,
     surveys,
     timeConverter,
+    isTablet,
   } = useUniversalState()
 
   const {
@@ -250,40 +252,18 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
                   marginTop: getResponsiveHeight(28),
                   }}
               >
-              <TouchableOpacity 
+              <EcoButton 
+                subtext={'Cancel'}
+                color={'#3F3F3F'}
+                width={isTablet ? 162 : 171}
                 onPress={() => {setAssignDueDate(null); setShowDatePicker(false)}}
-                style={{
-                  ...styles.cancelButton,
-                  width: getResponsiveWidth(171),
-                  paddingVertical: getResponsiveHeight(10),
-                }}
-              >
-                <Text style={{
-                  ...styles.headerText, 
-                  fontSize: getResponsiveHeight(13),
-                  fontFamily: 'Poppins-Bold',
-                }}>
-                  Cancel
-                </Text>
-              </TouchableOpacity>
-              
-              <TouchableOpacity 
-                numberOfLines={1}
+              />
+              <EcoButton 
+                subtext={'Confirm'}
+                color={'#76b1cc'}
                 onPress={ () => {setShowDatePicker(false)}}
-                style={{
-                  ...styles.fillButton,
-                  width: getResponsiveWidth(171),
-                  paddingVertical: getResponsiveHeight(10),
-                  backgroundColor: '#76b1cc',
-                }}>
-                <Text style={{
-                ...styles.headerText, 
-                fontSize: getResponsiveHeight(13),
-                fontFamily: 'Poppins-Bold',
-              }}>
-                  Confirm
-                </Text>
-              </TouchableOpacity>
+                width={isTablet ? 162 : 171}
+              />
               </View>
               <View 
                 style={{

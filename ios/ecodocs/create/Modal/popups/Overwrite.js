@@ -1,6 +1,7 @@
 import { Text, TouchableOpacity, View, StyleSheet} from "react-native"
 import { useUniversalState } from "../../../../Context"
 import { useGlobalState } from "../../../Context"
+import EcoButton from "../../../../ecoUI/EcoButton"
 
 const Overwrite = ({useModalHelpers, useCreateHelpers}) => {
   const {
@@ -8,6 +9,7 @@ const Overwrite = ({useModalHelpers, useCreateHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    isTablet,
   } = useUniversalState()
 
   const {
@@ -72,37 +74,17 @@ const Overwrite = ({useModalHelpers, useCreateHelpers}) => {
           flexDirection: 'row',
           justifyContent: 'space-between',
         }}>
-          <TouchableOpacity 
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
             onPress={() => setShowOverwrite(false)}
-            style={{
-              ...styles.cancelButton, 
-              width: getResponsiveWidth(155),
-              paddingVertical: getResponsiveHeight(10),
-            }}
-          >
-            <Text style={{
-              ...styles.buttonText,
-              fontSize: getResponsiveHeight(13),
-            }}>
-              Cancel
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity 
-          onPress={() =>{setShowOverwrite(false); handleSelectDocument()}}
-          style={{
-            ...styles.fillButton,
-            width: getResponsiveWidth(155),
-            paddingVertical: getResponsiveHeight(10),
-          }}>
-            <Text style={{
-              ...styles.buttonText,
-              fontSize: getResponsiveHeight(13),
-            }}>
-              Overwrite
-            </Text>
-          </TouchableOpacity>
-
+          />
+          <EcoButton 
+            subtext={'Overwrite'}
+            color={'#cf6679'}
+            onPress={() =>{setShowOverwrite(false); handleSelectDocument()}}
+          />
         </View>
 
       </View>

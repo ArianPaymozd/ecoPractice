@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, View, StyleSheet } from "react-native"
 import { useUniversalState } from "../../../../Context"
+import EcoButton from "../../../../ecoUI/EcoButton"
 
 const ClearTags = ({useModalHelpers}) => {
   const {
@@ -7,6 +8,7 @@ const ClearTags = ({useModalHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    isTablet,
 
 
 
@@ -78,36 +80,19 @@ const ClearTags = ({useModalHelpers}) => {
           flexDirection: 'row',
           justifyContent: 'space-between',
         }}>
-          <TouchableOpacity 
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
             onPress={() => setShowClearTagsPopup(false)}
-            style={{
-              ...styles.cancelButton, 
-              width: getResponsiveWidth(155),
-              paddingVertical: getResponsiveHeight(10),
-            }}>
-            <Text style={{
-              ...styles.buttonText,
-              fontSize: getResponsiveHeight(13),
-            }}>
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity 
+          />
+          <EcoButton 
+            subtext={'Clear Tags'}
+            color={'#cf6679'}
             onPress={() => {
               handleClearTags()
             }}
-            style={{
-              ...styles.fillButton,
-              width: getResponsiveWidth(155),
-              paddingVertical: getResponsiveHeight(10),
-            }}>
-            <Text style={{
-              ...styles.buttonText,
-              fontSize: getResponsiveHeight(13),
-            }}>
-              Clear
-            </Text>                                                                        
-          </TouchableOpacity>                                                           
+          />                                                        
         </View>   
 
       </View>

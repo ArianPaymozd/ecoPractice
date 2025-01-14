@@ -8,6 +8,7 @@ import {
   import { useUniversalState } from "../../../../Context"
   import { useGlobalState } from "../../../Context"
   import EcoCheckWhite from '../../../assets/icons/EcoCheckWhite.svg';
+  import EcoButton from "../../../../ecoUI/EcoButton";
   
   const LeaveDoc = ({useCanvasHelpers}) => {
     const {
@@ -15,6 +16,7 @@ import {
       deviceHeight,
       getResponsiveWidth,
       getResponsiveHeight,
+      isTablet,
     } = useUniversalState()
 
     const {
@@ -84,49 +86,17 @@ import {
               marginTop: getResponsiveHeight(52),
             }}
           >
-            <TouchableOpacity
-              style={{
-                paddingVertical: getResponsiveHeight(10),
-                width: getResponsiveWidth(155),
-                borderRadius: 29,
-                borderWidth: 1.5,
-                borderColor: '#5D5D5D',
-                justifyContent: 'center',
-                alignItems: 'center'
-              }}
+            <EcoButton 
+              subtext={'Exit without saving'}
+              borderColor='#707070'
+              border={true}
               onPress={() => handleLeaveCanvas()}
-            >
-              <Text
-                style={{
-                  color: '#F1F1F1',
-                  fontFamily: 'Poppins-SemiBold',
-                  fontSize: getResponsiveHeight(13),
-                }}
-              >
-                Exit without saving
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={{
-                paddingVertical: getResponsiveHeight(10),
-                width: getResponsiveWidth(155),
-                borderRadius: 29,
-                backgroundColor: '#76B1CC',
-                justifyContent: 'center',
-                alignItems: 'center'
-              }}
+            />
+            <EcoButton 
+              subtext={'Save & Exit'}
+              color={'#76B1CC'}
               onPress={() => {handleSave(true)}}
-            >
-              <Text
-                style={{
-                  color: '#F1F1F1',
-                  fontFamily: 'Poppins-SemiBold',
-                  fontSize: getResponsiveHeight(14),
-                }}
-              >
-                Save & Exit
-              </Text>
-            </TouchableOpacity>
+            />
           </View>
         </View>
       </View>

@@ -6,6 +6,7 @@ import {
   KeyboardAvoidingView,
  } from "react-native"
 import { useUniversalState } from "../../../../Context"
+import EcoButton from "../../../../ecoUI/EcoButton"
 
 const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
   const {
@@ -13,6 +14,7 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    isTablet,
   } = useUniversalState()
 
   const {
@@ -100,42 +102,19 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
             marginTop: getResponsiveHeight(52),
             justifyContent: 'space-between',
           }}>
-            <TouchableOpacity 
+            <EcoButton 
+              subtext={'Cancel'}
+              borderColor='#707070'
+              border={true}
               onPress={() => setShowBlankTemplate(false)}
-              style={{
-                ...styles.cancelButton,
-                width: getResponsiveWidth((deviceWidth/2) - 48),
-                paddingVertical: getResponsiveHeight(10),
-              }}>
-
-              <Text style={{
-                ...styles.headerText, 
-                fontSize: getResponsiveHeight(13),
-                fontFamily: 'Poppins-Bold',
-              }}>
-                Cancel
-              </Text>
-
-            </TouchableOpacity>
-
-            <TouchableOpacity 
+            />
+            <EcoButton
+              subtext='Create'
               disabled={newDocName.length === 0} 
               onPress={ () => {handleCreateDoc()}}
-              style={{
-                ...styles.fillButton,
-                backgroundColor: newDocName.length === 0 ? '#3f3f3f' : '#76B1CC',
-                width: getResponsiveWidth((deviceWidth/2) - 48),
-                paddingVertical: getResponsiveHeight(10),
-              }}>
-            <Text style={{
-              ...styles.headerText, 
-              color: newDocName.length === 0 ? '#727272' : '#f1f1f1',
-              fontSize: getResponsiveHeight(13),
-              fontFamily: 'Poppins-Bold',
-            }}>
-              Create
-            </Text>
-            </TouchableOpacity>
+              color= {newDocName.length ? '#76B1CC' : '#3F3F3F'}
+              textColor={newDocName.length ? '#f1f1f1' : '#727272'}
+            />
           </View>
 
       </View>

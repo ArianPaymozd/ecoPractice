@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View, Pressable } from "react-native"
 import { useUniversalState } from "../../../../Context"
 
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
+import EcoButton from "../../../../ecoUI/EcoButton";
 
 const DocUpload = ({useTemplateHelpers}) => {
   const {
@@ -9,6 +10,7 @@ const DocUpload = ({useTemplateHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    isTablet,
   } = useUniversalState()
 
   const {
@@ -70,40 +72,20 @@ const DocUpload = ({useTemplateHelpers}) => {
         justifyContent: 'space-between',
         marginTop: getResponsiveHeight(44),
       }}>
-        <TouchableOpacity 
+        <EcoButton 
+          subtext={'Redo'}
+          borderColor='#707070'
+          border={true}
           onPress={() => handleSelectDocument()}
-          style={{
-            ...styles.cancelButton,
-            paddingVertical: getResponsiveHeight(12),
-            width: getResponsiveWidth((deviceWidth/2) - 24),
-          }}>
-          <View>
-            <Text style={{
-              ...styles.buttonText,
-              fontSize: getResponsiveHeight(15),
-            }}>
-              Redo
-            </Text>
-          </View>
-        </TouchableOpacity>
-
-        <TouchableOpacity 
+          width={isTablet ? 255 : 171}
+        />
+        <EcoButton 
+          subtext={'Upload'}
+          color={'#76B1CC'}
           onPress={() => {}}
-          style={{
-            ...styles.fillButton,
-            backgroundColor: '#76B1CC',
-            paddingVertical: getResponsiveHeight(12),
-            width: getResponsiveWidth((deviceWidth/2) - 24),
-        }}>
-          <Text style={{
-            ...styles.buttonText,
-            fontSize: getResponsiveHeight(15),
-          }}>
-            Upload
-          </Text>
-        </TouchableOpacity>
+          width={isTablet ? 255 : 171}
+        />
       </View>
-
     </View>
   )
 }

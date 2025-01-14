@@ -57,6 +57,7 @@ const RenameAsset = ({useModalHelpers}) => {
     getResponsiveHeight,
     getResponsiveWidth,
     isConnected,
+    isTablet,
   } = useUniversalState();
 
   const {
@@ -176,7 +177,7 @@ const RenameAsset = ({useModalHelpers}) => {
         <EcoButton
           subtext='Cancel'
           color= '#3f3f3f'
-          width={getResponsiveWidth(171)}
+          width={isTablet ? 145 : 171}
           onPress={() => {setRenamingAsset(false); setRenameStationError(false);}}
         />
         <EcoButton 
@@ -184,7 +185,7 @@ const RenameAsset = ({useModalHelpers}) => {
           onPress={async () => await handleSubmit()}
           disabled={!newAssetName.length}
           color={!newAssetName.length ? '#3f3f3f' : '#76b1cc'}
-          width={getResponsiveWidth(171)}
+          width={isTablet ? 145 : 171}
           textColor={!newAssetName.length ? '#727272' : '#f1f1f1'}
         />
       </View>

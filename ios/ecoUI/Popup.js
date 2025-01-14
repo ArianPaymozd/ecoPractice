@@ -1,9 +1,9 @@
-import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View, Text } from 'react-native';
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useUniversalState } from '../Context';
 import * as Device from 'expo-device';
 
-const Popup = ({ title, children }) => {
+const Popup = ({ title, children, subtext='' }) => {
   const { 
     deviceHeight, 
     deviceWidth, 
@@ -56,7 +56,19 @@ const Popup = ({ title, children }) => {
         >
           {title}
         </Text>
-        <View>
+				{subtext.length > 0 && (
+					<Text style={{
+						fontSize: getResponsiveHeight(13),
+						color: '#cccccc',
+						fontFamily: 'Poppins-Regular',
+						marginTop: Device.deviceType === 2 ? getResponsiveHeight(12) : getResponsiveHeight(16),
+					}}>
+						{subtext}
+					</Text>
+				)}
+        <View style={{
+					marginTop: Device.deviceType===2 ? getResponsiveHeight(48) : getResponsiveHeight(52),
+				}}>
           {children}
         </View>
       </Animated.View>

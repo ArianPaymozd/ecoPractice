@@ -7,6 +7,7 @@ import {
 } from "react-native"
 import { useUniversalState } from "../../../../Context"
 import { useGlobalState } from "../../../Context"
+import EcoButton from "../../../../ecoUI/EcoButton"
 
 const Rename = ({useModalHelpers}) => {
   const {
@@ -14,6 +15,7 @@ const Rename = ({useModalHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    isTablet,
   } = useUniversalState()
 
   const {
@@ -94,42 +96,18 @@ const Rename = ({useModalHelpers}) => {
             marginTop: getResponsiveHeight(52),
             justifyContent: 'space-between',
           }}>
-            <TouchableOpacity 
+            <EcoButton 
+              subtext={'Cancel'}
+              borderColor='#707070'
+              border={true}
               onPress={() => setShowRename(false)}
-              style={{
-                ...styles.cancelButton,
-                width: getResponsiveWidth(155),
-                paddingVertical: getResponsiveHeight(10),
-              }}
-            >
-              <Text style={{
-                ...styles.headerText, 
-                fontSize: getResponsiveHeight(13),
-                fontFamily: 'Poppins-Bold',
-              }}>
-                Cancel
-              </Text>
-            </TouchableOpacity>
-            
-            <TouchableOpacity 
-              numberOfLines={1}
+            />
+            <EcoButton 
+              subtext={'Rename'}
+              color={'#76b1cc'}
               onPress={ () => {handleRename()}}
-              style={{
-                ...styles.fillButton,
-                width: getResponsiveWidth(155),
-                paddingVertical: getResponsiveHeight(10),
-                backgroundColor: '#76b1cc',
-              }}>
-              <Text style={{
-              ...styles.headerText, 
-              fontSize: getResponsiveHeight(13),
-              fontFamily: 'Poppins-Bold',
-            }}>
-                Rename
-              </Text>
-            </TouchableOpacity>
+            />
           </View>
-
       </View>
     </KeyboardAvoidingView>
   )

@@ -11,6 +11,7 @@ const PinInfo = ({ useMapHelpers }) => {
     deviceWidth,
     getResponsiveWidth,
     getResponsiveHeight,
+    isTablet,
   } = useUniversalState();
 
   const helpers = useMapHelpers;
@@ -107,7 +108,7 @@ const PinInfo = ({ useMapHelpers }) => {
         borderColor='#707070'
         border={true}
         onPress={() => setShowInfo(false)}
-        width= {getResponsiveWidth(326)}
+        width={isTablet ? 187 : 171}
       />
       </View>
     </View>

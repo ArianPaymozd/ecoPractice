@@ -269,7 +269,7 @@ const useLoginHelpers = () => {
     if (sentData.ok) {
       setSent(true);
     } else {
-      setPopupMsgState({ message: `Error: Invalid Email`, success: false });
+      setPopupMsgState({ message: `Error: Enter a valid email address.`, success: false });
       setClearPopupState(true);
     }
   };

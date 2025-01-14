@@ -96,13 +96,11 @@ const Disable = ({useSettingsHelpers}) => {
             }}
             borderColor='#707070'
             border={true}
-            width={getResponsiveWidth(150)}
           />
           <EcoButton 
             subtext={'Disable'}
             color={password.length ? '#cf6679' : '#3f3f3f'}
             textColor={password.length ? '#f1f1f1' : '#727272'}
-            width={getResponsiveWidth(150)}
             disabled={!password.length}
             onPress={() => handleDisableUser()}
           />
