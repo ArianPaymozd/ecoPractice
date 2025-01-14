@@ -8,7 +8,9 @@ const Popup = ({ title, children, subtext='' }) => {
     deviceHeight, 
     deviceWidth, 
     getResponsiveWidth, 
-    getResponsiveHeight 
+    getResponsiveHeight, 
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
   } = useUniversalState();
   return ( 
     <View
@@ -39,18 +41,18 @@ const Popup = ({ title, children, subtext='' }) => {
         entering={FadeIn}
         exiting={FadeOut}
         style={{
-          width: Device.deviceType===2 ? getResponsiveWidth(348) : getResponsiveWidth(358),
+          width: Device.deviceType===2 ? getResponsiveTabletWidth(348) : getResponsiveWidth(358),
           backgroundColor: '#1e1e1e',
           borderRadius: 5,
-          paddingHorizontal: getResponsiveWidth(16),
+          paddingHorizontal: Device.deviceType===2 ? getResponsiveTabletWidth(16) : getResponsiveWidth(16),
           flexDirection: 'column',
-          paddingVertical: getResponsiveHeight(24),
+          paddingVertical: Device.deviceType===2 ? getResponsiveTabletHeight(24) : getResponsiveHeight(24),
         }}
       >
         <Text
           style={{
             color: '#F1F1F1',
-            fontSize: Device.deviceType===2 ? getResponsiveHeight(17) : getResponsiveHeight(17),
+            fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(17) : getResponsiveHeight(17),
             fontFamily: 'Poppins-SemiBold',
           }}
         >
@@ -58,16 +60,16 @@ const Popup = ({ title, children, subtext='' }) => {
         </Text>
 				{subtext.length > 0 && (
 					<Text style={{
-						fontSize: getResponsiveHeight(13),
+						fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(13) : getResponsiveHeight(13),
 						color: '#cccccc',
 						fontFamily: 'Poppins-Regular',
-						marginTop: Device.deviceType === 2 ? getResponsiveHeight(12) : getResponsiveHeight(16),
+						marginTop: Device.deviceType === 2 ? getResponsiveTabletHeight(12) : getResponsiveHeight(16),
 					}}>
 						{subtext}
 					</Text>
 				)}
         <View style={{
-					marginTop: Device.deviceType===2 ? getResponsiveHeight(48) : getResponsiveHeight(52),
+					marginTop: Device.deviceType===2 ? getResponsiveTabletHeight(48) : getResponsiveHeight(52),
 				}}>
           {children}
         </View>

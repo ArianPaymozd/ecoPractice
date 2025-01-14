@@ -13,6 +13,7 @@ import SlideUp from '../../../../universalComponents/SlideUp';
 import { useGlobalState } from '../../../Context';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import EcoButton from '../../../../ecoUI/EcoButton';
+import PopupInputVer from '../../../../ecoUI/PopupInputVer';
 
 const CreateOrg = ({useOrgSettingshelpers}) => {
   const {
@@ -89,73 +90,38 @@ const CreateOrg = ({useOrgSettingshelpers}) => {
   } = useOrgSettingshelpers
 
   return (
-    <SlideUp 
-      toggler={() => {
-        setShowMainNav(true);
-        setShowNewOrg(false);
-        setNewOrgName('');
-      }}
-      padding={true}
-      zIndex={10}
+    <PopupInputVer
+      title='New Organization'
+      inputTitle='New Organization Name *'
+      placeholder={'Enter organization name'}
+      value={newOrgName}
+      onChangeText={setNewOrgName}
     >
-      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-        <SvgButton
+      <View style={{
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+      }}>
+        <EcoButton
+          subtext='Cancel'
+          borderColor='#707070'
+          border={true}
           onPress={() => {
-            setShowNewOrg(false);
             setShowMainNav(true);
-            setNewOrgName('');
+            setShowNewOrg(false);
           }}
-        >
-          <EcoBack />
-        </SvgButton>
-        <View style={{ marginLeft: getResponsiveWidth(20) }}>
-          <Text style={{ ...styles.inviteHeader }}>New Organization</Text>
-        </View>
-      </View>
-      <View>
-        <View style={{ marginTop: getResponsiveHeight(36) }}>
-          <Text style={{ ...styles.popupDescriptionText, marginBottom: getResponsiveHeight(12), fontSize: getResponsiveHeight(13) }}>
-            Organization Name *
-          </Text>
-          <TextInput
-            placeholder={`Enter Organization Name`}
-            value={newOrgName}
-            onChangeText={setNewOrgName}
-            style={{ ...styles.inputBox, ...styles.inputText }}
-            placeholderTextColor={styles.placeholderInputText.color}
-            placeholderStyle={styles.placeholderInputText.fontFamily}
-          />
-        </View>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            marginTop: getResponsiveHeight(56),
-            marginBottom: getResponsiveHeight(36),
+        />
+        <EcoButton
+          subtext='Create'
+          color= {newOrgName.length ? '#76B1CC' : '#3F3F3F'}
+          textColor={newOrgName.length ? '#f1f1f1' : '#727272'}
+          disabled={!newOrgName.length}
+          onPress={() => {
+            handleCreateOrg();
           }}
-        >
-          <EcoButton
-            onPress={() => {
-              setShowMainNav(true);
-              setShowNewOrg(false);
-            }}
-            subtext='Cancel'
-            color= '#3f3f3f'
-            width={isTablet ? 145 : 171}
-          />
-          <EcoButton
-            subtext='Create'
-            onPress={() => {
-              handleCreateOrg();
-            }}
-            disabled={!newOrgName.length}
-            color= {newOrgName.length ? '#76b1cc' : '#3f3f3f'}
-            width={isTablet ? 145 : 171}
-            textColor={!newOrgName.length ? '#727272' : '#f1f1f1'}
-          />
-        </View>
+        />
       </View>
-    </SlideUp>
+    </PopupInputVer>
+
   );
 };
 

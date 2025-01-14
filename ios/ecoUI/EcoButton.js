@@ -10,6 +10,8 @@ const EcoButton = ({ subtext, disabled, border=false, color='transparent', borde
     deviceWidth, 
     getResponsiveWidth, 
     getResponsiveHeight,
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
   } = useUniversalState();
   
   return ( 
@@ -20,9 +22,9 @@ const EcoButton = ({ subtext, disabled, border=false, color='transparent', borde
 				borderRadius: 9999,
 				alignItems: 'center',
 				justifyContent: 'center',
-				paddingVertical: Device.deviceType===2 ? getResponsiveHeight(8) : getResponsiveHeight(10),
+				paddingVertical: Device.deviceType===2 ? getResponsiveTabletHeight(8) : getResponsiveHeight(10),
 				borderWidth: border ? (Device.deviceType===2 ? 2 : 1.3) : 0,
-        width: getResponsiveWidth(width),
+        width: Device.deviceType===2 ? getResponsiveTabletWidth(width) : getResponsiveWidth(width),
         backgroundColor: color,
         borderColor: borderColor,
       }}
@@ -30,7 +32,7 @@ const EcoButton = ({ subtext, disabled, border=false, color='transparent', borde
 			<Text
 				style={{
 					color: textColor,
-					fontSize: getResponsiveHeight(fontSize),
+					fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(fontSize) : getResponsiveHeight(fontSize),
 					fontFamily: 'Poppins-SemiBold',
 				}}
 			>

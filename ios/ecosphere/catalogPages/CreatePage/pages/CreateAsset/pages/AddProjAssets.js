@@ -8,6 +8,7 @@ import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import SvgButton from '../../../../../../ecoUI/SvgButton';
 import EcoButton from '../../../../../../ecoUI/EcoButton';
+import PopupInputVer from '../../../../../../ecoUI/PopupInputVer';
 
 const AddProjAssets = ({useCreatePageHelpers}) => {
   const {
@@ -270,51 +271,37 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
         </View>
       }
 
-
-
-      <SlideUp toggler={() => (populateCreatePage ? closePage() : setShowAddAssetState(''))} padding={true} zIndex={20}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-          <SvgButton onPress={() => setEcosnapPhotoNum(null)}>
-            <EcoBack />
-          </SvgButton>
-          <View style={{ marginLeft: getResponsiveWidth(20) }}>
-            <Text style={{ ...styles.header }}>
-              New Asset - {showAddAssetState.length >= 4 ? showAddAssetState.slice(0, 3) + showAddAssetState.charAt(3).toUpperCase() + showAddAssetState.slice(4) : showAddAssetState}
-            </Text>
-          </View>
-        </View>
-        <View>
-          <View style={{ marginTop: getResponsiveHeight(36) }}>
-            <TextInput
-              placeholder={`New Asset Name`}
-              value={name}
-              onChangeText={setName}
-              style={{ ...styles.inputBox, ...styles.inputText }}
-              placeholderTextColor={styles.placeholderInputText.color}
-              placeholderStyle={styles.placeholderInputText.fontFamily}
-            />
-          </View>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52), marginBottom: getResponsiveHeight(36) }}>
-            <EcoButton 
-              subtext={'Cancel'}
+        <PopupInputVer
+          title='New Data Entry'
+          subtext='Please enter a name for your new data entry.'
+          inputTitle='Data Name'
+          placeholder={'Enter data name'}
+          value={name}
+          onChangeText={setName}
+        >
+          <View style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+          }}>
+            <EcoButton
+              subtext='Cancel'
               borderColor='#707070'
               border={true}
               onPress={() => {
                 closePage();
               }}
-              width={isTablet ? 145 : 171}
             />
-            <EcoButton 
-              subtext={'Create'}
-              color={'#76B1CC'}
+            <EcoButton
+              subtext='Create'
+              color= {name.length ? '#76B1CC' : '#3F3F3F'}
+              textColor={name.length ? '#f1f1f1' : '#727272'}
+              disabled={!name.length}
               onPress={() => {
                 handleCreateAsset();
               }}
-              width={isTablet ? 145 : 171}
             />
           </View>
-        </View>
-      </SlideUp>
+        </PopupInputVer>
     </>
   );
 };

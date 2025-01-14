@@ -16,6 +16,7 @@ import SlideUp from '../../../../../../universalComponents/SlideUp';
 import { ScrollView } from 'react-native-gesture-handler';
 import SvgButton from '../../../../../../ecoUI/SvgButton';
 import EcoButton from '../../../../../../ecoUI/EcoButton';
+import * as Device from 'expo-device';
 
 const TransferList = ({ useOrgModalHelpers }) => {
   const { 
