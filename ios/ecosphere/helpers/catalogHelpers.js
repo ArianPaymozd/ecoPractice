@@ -15,7 +15,6 @@ import {
 
 export const fillProjects = async (
   isConnected,
-  setLogo,
   setProjects,
   setFiltered,
   setProjectID,

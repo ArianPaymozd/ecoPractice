@@ -1,6 +1,8 @@
 import { Text, TouchableOpacity, View, StyleSheet } from "react-native"
 import { useGlobalState } from "../Context"
 import { useUniversalState } from "../../Context"
+import { useDispatch } from "react-redux"
+import { replaceAppState } from "../../slices/globalValuesSlice"
 import EcoButton from "../../ecoUI/EcoButton"
 
 const Leaving = () => {
@@ -16,6 +18,8 @@ const Leaving = () => {
   const {
     setShowLeaving,
   } = useGlobalState();
+
+  const dispatch = useDispatch()
   
   return (
 <View
@@ -71,9 +75,8 @@ const Leaving = () => {
           subtext={'Leave'}
           color={'#cf6679'}
           onPress={() => setAppState(0)}
-        />                                                         
-      </View>                     
-                                                                                                                                                                                                                                                                                                            
+        />
+      </View>
     </View>
   </View>
   )

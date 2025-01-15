@@ -3,6 +3,7 @@ import { useUniversalState } from "../../../../Context"
 import { useGlobalState } from "../../../Context"
 import { useDispatch } from "react-redux"
 import { replaceClearedElements, replaceElements } from "../../../slices/docsDataSlice"
+import { replacePopupMsg, triggerPopupMsgClear } from "../../../../slices/globalValuesSlice"
 import EcoButton from "../../../../ecoUI/EcoButton"
 
 const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
@@ -12,9 +13,6 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
     getResponsiveWidth,
     getResponsiveHeight,
     isTablet,
-
-
-
     setPopupMsgState,
     setClearPopupState
   } = useUniversalState()
@@ -95,8 +93,8 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
               dispatch(replaceElements([]));
               setShowClearAll(false);
               setShowModal(false);
-              setPopupMsgState({ message: `Document cleared.`, success: true });
-              setClearPopupState(true);
+              dispatch(replacePopupMsg({ message: `Document cleared.`, success: true }));
+              dispatch(triggerPopupMsgClear())
             }}
           />                                                           
         </View>

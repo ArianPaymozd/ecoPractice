@@ -11,13 +11,12 @@ import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from "react-redux";
 import { replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
+import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
 
 const useModalHelpers = (useCreateHelpers) => {
 
   // CONTEXT VALUES
   const {
-    setPopupMsgState,
-    setClearPopupState,
     forms, setForms,
     userEmail,
     firstName,
@@ -333,8 +332,8 @@ const useModalHelpers = (useCreateHelpers) => {
     setShowModal(false)
     setShowCanvas(false)
     setShowDocs(true)
-    setPopupMsgState({ message: `Template archived.`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Template archived.`, success: true }));
+    dispatch(triggerPopupMsgClear())
   }
 
   const handleClearTags = async () => {
@@ -346,8 +345,8 @@ const useModalHelpers = (useCreateHelpers) => {
     const newTagList = newTags.find((i) => i.formID === modalDoc.formID)
     setTagList(newTagList.tags)
     setShowClearTagsPopup(false);
-    setPopupMsgState({ message: `Tags cleared!`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Tags cleared!`, success: true }));
+    dispatch(triggerPopupMsgClear())
   }
 
   const handleRemoveTag = async (tag) => {
@@ -360,11 +359,11 @@ const useModalHelpers = (useCreateHelpers) => {
 
   const handleAddTag = async (newTagName) => {
     if (tagList.includes(newTagName)) {
-      setPopupMsgState({ message: `Tag already exists.`, success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `Tag already exists.`, success: false }));
+      dispatch(triggerPopupMsgClear())
   } else if (newTagName.length <= 0) {
-      setPopupMsgState({ message: `Please enter a tag.`, success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `Please enter a tag.`, success: false }));
+      dispatch(triggerPopupMsgClear())
   } else {
       await createTag(modalDoc.formID, newTagName)
       const newTags = await getProjectTags()
@@ -418,8 +417,8 @@ const useModalHelpers = (useCreateHelpers) => {
         tempArray[i].value = 1;
       }
       if (tempArray[i].value < 0) {  
-        setPopupMsgState({ message: `Please enter margin values above 0.`, success: false });
-        setClearPopupState(true);
+        dispatch(replacePopupMsg({ message: `Please enter margin values above 0.`, success: false }));
+        dispatch(triggerPopupMsgClear())
         revertCustomMargins();
         return;
       }
@@ -431,8 +430,8 @@ const useModalHelpers = (useCreateHelpers) => {
         // }
       }
 
-    setPopupMsgState({ message: `Changes saved!`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Changes saved!`, success: true }));
+    dispatch(triggerPopupMsgClear())
     
   };
 
@@ -480,8 +479,8 @@ const useModalHelpers = (useCreateHelpers) => {
       setShowDocs(false)
     }
     setShowModal(false)
-    setPopupMsgState({ message: `Version loaded!`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Version loaded!`, success: true }));
+    dispatch(triggerPopupMsgClear())
   }
 
   const handleReplaceText = async () => {

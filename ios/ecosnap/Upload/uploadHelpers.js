@@ -19,6 +19,8 @@ import  {
 import {Camera} from 'expo-camera';
 import Config from '../../Config';
 import * as MediaLibrary from 'expo-media-library';
+import { useDispatch } from "react-redux";
+import { displayBufferProgress, editBufferProgress, hideBufferProgress, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from "../../slices/globalValuesSlice";
 
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
@@ -44,21 +46,17 @@ const useUploadHelpers = () => {
     stationData,
     projectName,
     projectID,
-    setBuffering,
-    setBufferProgress,
     firstName,
     lastName,
-    setShowBufferProgress,
-    setPopupMsgState,
-    setClearPopupState,
     projects,
     isConnected,
     setImages,
     getResponsiveHeight,
     getResponsiveWidth,
+    bufferProgress,
   } = useUniversalState();
 
-
+  const dispatch = useDispatch();
 
 
 // STATE VALUES
@@ -968,14 +966,14 @@ const useUploadHelpers = () => {
 
   const handleImgUpload = async (imgObj, stnObj, mode, relocate) => {
     setUploadState('');
-    setShowBufferProgress(true);
-    setBuffering(true);
+    dispatch(displayBufferProgress());
+    dispatch(startBuffering());
     const imageArray = [];
     const stationObject = stnObj;
     const imageObject = imgObj;
     if (!isConnected) {
-      setPopupMsgState({ message: 'Changes saved locally', success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
+      dispatch(triggerPopupMsgClear());
       const action = {
         action: "photo-set-upload",
         progress: progress,
@@ -992,7 +990,7 @@ const useUploadHelpers = () => {
         const imageLink = progress[img.dir].image;
         img.image = imageLink;
         imageArray.push(img);
-        setBufferProgress((prev) => prev + 0.125);
+        dispatch(editBufferProgress(bufferProgress + .125))
       }
       const curData = JSON.parse(await AsyncStorage.getItem('offlineData')) || {};
       let curImages = curData.assets[projectID].images || images;
@@ -1009,9 +1007,9 @@ const useUploadHelpers = () => {
       setImages(curImages);
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
       setNewStationName('');
-      setBuffering(false);
-      setShowBufferProgress(false);
-      setBufferProgress(0);
+      dispatch(stopBuffering());
+      dispatch(hideBufferProgress());
+      dispatch(editBufferProgress(0));
       setShowMainNav(true);
       setOmnibarSelectionState('gallery');
       return;
@@ -1046,7 +1044,7 @@ const useUploadHelpers = () => {
       img.imageLink = imageLink;
       img.projectName = selectedStation.projectName;
       img.stationName = selectedStation.stationName;
-      setBufferProgress((prev) => prev + (1 / selectedStation.numDirections));
+      dispatch(editBufferProgress(bufferProgress + (1 / selectedStation.numDirections)))
     }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/upload`, {
       method: 'POST',
@@ -1087,18 +1085,18 @@ const useUploadHelpers = () => {
     }
     await getStations(uploadProjectID, true);
     setShowMainNav(true);
-    setBuffering(false);
-    setShowBufferProgress(true);
-    setBufferProgress(0);
+    dispatch(stopBuffering());
+    dispatch(displayBufferProgress());
+    dispatch(editBufferProgress(0));
     setOmnibarSelectionState('gallery');
-    setPopupMsgState({ message: `Success: Photos uploaded`, success: true });
-    setClearPopupState(true);
+    dispatch(replacePopupMsg({ message: `Success: Photos uploaded`, success: true }));
+    dispatch(triggerPopupMsgClear());
   };
 
   const handleCreateStation = async () => {
     if (!isConnected) {
-      setPopupMsgState({ message: 'Changes saved locally', success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
+      dispatch(triggerPopupMsgClear());
       const newStation = {
         stationName: newStationName,
         stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
@@ -1138,8 +1136,8 @@ const useUploadHelpers = () => {
         }),
       });
       if (stationIDData.ok) {
-        setPopupMsgState({ message: `Success: ${newStationName} created`, success: true });
-        setClearPopupState(true);
+        dispatch(replacePopupMsg({ message: `Success: ${newStationName} created`, success: true }));
+        dispatch(triggerPopupMsgClear());
       }
       await getStations();
     }
@@ -1162,8 +1160,8 @@ const useUploadHelpers = () => {
   const handleCreateOneOffStation = async () => {
     try {
       if (!isConnected) {
-        setPopupMsgState({ message: 'Changes saved locally', success: true });
-        setClearPopupState(true);
+        dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
+        dispatch(triggerPopupMsgClear());
         const newStation = {
           stationName: "",
           stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
@@ -1214,8 +1212,8 @@ const useUploadHelpers = () => {
       }
     } catch (error) {
       console.log(error);
-      setPopupMsgState({ message: 'An error has occurred. Please try again.', success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   }
 

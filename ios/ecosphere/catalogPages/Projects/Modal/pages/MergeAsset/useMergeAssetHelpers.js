@@ -10,6 +10,8 @@ import Config from '../../../../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg, getProjects } from '../../../../../helpers/fetchHelpers';
 import useInfoHelpers from '../../../../../../useFetchHelpers';
+import { useDispatch } from 'react-redux';
+import { replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from '../../../../../../slices/globalValuesSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -24,14 +26,8 @@ const useMergeAssetHelpers = (toggler) => {
     orgCode,
     projects,
     projectID,
-    setBuffering,
     firstName,
     lastName,
-    setOrgCode,
-    setOrgs,
-    setLogo,
-    setPopupMsgState,
-    setClearPopupState,
     filtered,
     setFiltered,
     permissions,
@@ -55,6 +51,8 @@ const useMergeAssetHelpers = (toggler) => {
     fillRoleInfo,
   } = useInfoHelpers()
       
+
+  const dispatch = useDispatch();
       
       
       
@@ -348,11 +346,11 @@ const useMergeAssetHelpers = (toggler) => {
       await fillRoleInfo()
       toggler(false);
       handleSelectedProject(projectID, false);
-      setPopupMsgState({ message: 'Merge request sent', success: true });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: 'Merge request sent', success: true }));
+      dispatch(triggerPopupMsgClear());
     } else {
-      setPopupMsgState({ message: 'Merge request failed to send', success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: 'Merge request failed to send', success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   };
 
@@ -364,11 +362,11 @@ const useMergeAssetHelpers = (toggler) => {
   };
 
   const handleSelectedProject = async (projectID, buffer = true) => {
-    if (buffer) setBuffering(true);
+    if (buffer) dispatch(startBuffering());
     setSearching(false);
     setMergeProjectID(projectID);
     await getProjectStations(projectID);
-    if (buffer) setBuffering(false);
+    if (buffer) dispatch(stopBuffering());
   };
 
   const handleBack = () => {

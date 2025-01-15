@@ -18,6 +18,7 @@ import StationList from '../lists/StationList';
 import { useDispatch } from 'react-redux';
 import { blurSearch, editStationSearch, focusSearch, replaceStationState } from '../../../slices/projectRenderSlice';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import { startBuffering } from '../../../../slices/globalValuesSlice';
 
 const StationPage = ({useProjectHelpers}) => {
   const {
@@ -52,14 +53,12 @@ const StationPage = ({useProjectHelpers}) => {
     deviceHeight,
     projectID,
     setProjectID,
-    setBuffering,
     getResponsiveWidth,
     getResponsiveHeight,
     userEmail,
     stationData,
     permissions,
     timeConverter,  
-    setAppState,
     setDocID
   } = useUniversalState();
 
@@ -147,7 +146,7 @@ const StationPage = ({useProjectHelpers}) => {
               <TouchableOpacity
                 hitSlop={{ top: 10, bottom: 10 }}
                 onPress={() => {
-                  setBuffering(true);
+                  dispatch(startBuffering());
                   setPopulateCreatePage(true);
                   setShowAddAssetState(selectedApp);
                   setShowCreatePage(true);

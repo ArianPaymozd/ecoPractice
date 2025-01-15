@@ -2,39 +2,37 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { useUniversalState } from '../Context';
 import { gridArea } from '../layoutHelpers';
 import { joinOrg } from '../ecosphere/helpers/fetchHelpers';
+import { useDispatch } from 'react-redux';
+import { closeJoinOrg, replacePopupMsg, triggerPopupMsgClear } from '../slices/globalValuesSlice';
+import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole, replaceOrgJoined } from '../slices/orgDataSlice';
 
 const JoinOrg = () => {
   const {
     showJoinOrg,
-    setShowJoinOrg,
     getResponsiveHeight,
     getResponsiveWidth,
     userEmail,
     inviteOrgCode,
     inviteOrgName,
-    setInviteOrgCode,
-    setInviteOrgName,
-    setPopupMsgState,
-    setClearPopupState,
-    setOrgJoined,
     inviteRole,
-    setInviteRole,
   } = useUniversalState();
   if (!showJoinOrg) return;
+
+  const dispatch = useDispatch();
 
   const handleJoinOrg = async () => {
     try {
       await joinOrg(userEmail, inviteOrgCode, inviteRole);
-      setOrgJoined(true);
-      setShowJoinOrg(false);
-      setPopupMsgState({ message: `Success: You have joined ${inviteOrgName}`, success: true });
-      setClearPopupState(true);
-      setInviteOrgCode(null);
-      setInviteRole(null);
-      setInviteOrgName('');
+      dispatch(replaceOrgJoined(true));
+      dispatch(closeJoinOrg());
+      dispatch(replacePopupMsg({ message: `Success: You have joined ${inviteOrgName}`, success: true }));
+      dispatch(triggerPopupMsgClear());
+      dispatch(replaceInviteOrgCode(null));
+      dispatch(replaceInviteRole(parseInt(r)))
+      dispatch(replaceInviteOrgName(""))
     } catch (error) {
-      setPopupMsgState({ message: `Error: Failed to join ${inviteOrgName}, please try again`, success: false });
-      setClearPopupState(true);
+      dispatch(replacePopupMsg({ message: `Error: Failed to join ${inviteOrgName}, please try again`, success: false }));
+      dispatch(triggerPopupMsgClear());
     }
   };
   return (
@@ -73,7 +71,7 @@ const JoinOrg = () => {
         </Text>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52) }}>
           <TouchableOpacity
-            onPress={() => setShowJoinOrg(false)}
+            onPress={() => dispatch(closeJoinOrg())}
             style={{
               borderColor: '#707070',
               borderWidth: 1.5,

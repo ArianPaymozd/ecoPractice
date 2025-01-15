@@ -23,9 +23,6 @@ const PasswordReset = ({ useLoginHelpers }) => {
     handleSendEmail,
   } = useLoginHelpers;
   const { 
-    deviceWidth, 
-    setPopupMsgState, 
-    setClearPopupState,
     getResponsiveHeight,
     getResponsiveWidth,
     isTablet,

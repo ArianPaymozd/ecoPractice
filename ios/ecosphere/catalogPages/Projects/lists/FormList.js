@@ -8,6 +8,8 @@ import SubProject from '../../../components/SubProject';
 import { useUniversalState } from '../../../../Context';
 import OneOffStation from '../components/OneOffStation';
 import EcoMore from '../../../assets/icons/EcoMore.svg';
+import { useDispatch } from 'react-redux';
+import { replaceAppState } from '../../../../slices/globalValuesSlice';
 
 
 const FormList = ({useProjectHelpers}) => {
@@ -44,14 +46,12 @@ const FormList = ({useProjectHelpers}) => {
     deviceHeight,
     projectID,
     setProjectID,
-    setBuffering,
     getResponsiveWidth,
     getResponsiveHeight,
     userEmail,
     stationData,
     permissions,
     timeConverter,  
-    setAppState,
     setDocID,
     docUserState,
     setDocUserState,
@@ -99,6 +99,8 @@ const FormList = ({useProjectHelpers}) => {
     styles,
   } = useProjectHelpers;
 
+  const dispatch = useDispatch();
+
 
   return filteredDocs.filter((form) => showAsset(form)
   && (
@@ -108,7 +110,7 @@ const FormList = ({useProjectHelpers}) => {
     return (
       <TouchableOpacity
         key={idx}
-        onPress={() => {setDocID(doc.formID); setDocUserState("creator"); setAppState(2)}}
+        onPress={() => {setDocID(doc.formID); setDocUserState("creator"); dispatch(replaceAppState(2))}}
         style={{
           width: getResponsiveWidth(358),
           height: getResponsiveHeight(150),

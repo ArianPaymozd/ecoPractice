@@ -9,9 +9,6 @@ const ClearTags = ({useModalHelpers}) => {
     getResponsiveWidth,
     getResponsiveHeight,
     isTablet,
-
-
-
     setPopupMsgState,
     setClearPopupState
   } = useUniversalState()

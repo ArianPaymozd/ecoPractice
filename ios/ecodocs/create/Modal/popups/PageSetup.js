@@ -30,8 +30,6 @@ const PageSetup = ({useModalHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
-    setPopupMsgState,
-    setClearPopupState,
   } = useUniversalState()
 
   const {

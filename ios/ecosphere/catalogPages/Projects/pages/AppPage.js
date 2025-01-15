@@ -44,13 +44,11 @@ const AppPage = ({useProjectHelpers}) => {
     deviceHeight,
     projectID,
     setProjectID,
-    setBuffering,
     getResponsiveWidth,
     getResponsiveHeight,
     userEmail,
     stationData,
     userRole,
-    setAppState
   } = useUniversalState();
 
   const {

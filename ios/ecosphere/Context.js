@@ -6,6 +6,9 @@ import Config from '../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import useInfoHelpers from '../useFetchHelpers';
 import * as Device from "expo-device"
+import { replaceOrgJoined } from '../slices/orgDataSlice';
+import { useDispatch } from 'react-redux';
+import { replacePermissions } from '../slices/permissionsSlice';
 
 const GlobalContext = React.createContext();
 
@@ -18,13 +21,9 @@ export function ContextProvider({ children }) {
     setProjectName,
     projectID,
     orgJoined,
-    setOrgJoined,
-    setLogo,
     userEmail,
     orgCode,
     orgs,
-    setOrgs,
-    setOrgCode,
     projects,
     updateStations,
     forms,
@@ -34,7 +33,6 @@ export function ContextProvider({ children }) {
     isConnected,
     setProjects, 
     setFiltered, 
-    setPermissions,
     inviteOrgCode,
   } = useUniversalState();
   const {
@@ -42,6 +40,8 @@ export function ContextProvider({ children }) {
     fillPermissionInfo,
     fillRoleInfo,
   } = useInfoHelpers()
+
+  const dispatch = useDispatch();
 
   const [pageState, setPageState] = useState(0);
   const [password, setPassword] = useState('');
@@ -177,12 +177,12 @@ export function ContextProvider({ children }) {
       if (await AsyncStorage.getItem('offlineData')) {
         const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;
         const offlinePermissions = JSON.parse(await AsyncStorage.getItem('offlineData')).permissions;
-        setPermissions(offlinePermissions);
+        dispatch(replacePermissions(offlinePermissions));
         setProjects(projectsArr);
         setFiltered(projectsArr);
       }
     }
-    setOrgJoined(false);
+    dispatch(replaceOrgJoined(false));
   }
 
   useEffect(() => {
