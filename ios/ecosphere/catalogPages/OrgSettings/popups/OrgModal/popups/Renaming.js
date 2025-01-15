@@ -22,6 +22,7 @@ import EcoMembersList from '../../../../../assets/icons/EcoMembersList.svg';
 import EcoError from '../../../../../assets/icons/EcoError.svg';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import EcoButton from '../../../../../../ecoUI/EcoButton';
+import PopupInputVer from '../../../../../../ecoUI/PopupInputVer';
 
 const Renaming = ({ useOrgModalHelpers }) => {
   const { 
@@ -33,11 +34,13 @@ const Renaming = ({ useOrgModalHelpers }) => {
   const {
     orgCode,
     orgs,
+    org,
     deviceHeight,
     deviceWidth,
     userEmail,
     getResponsiveHeight,
     getResponsiveWidth,
+    isTablet,
   } = useUniversalState();
 
   const {
@@ -59,7 +62,6 @@ const Renaming = ({ useOrgModalHelpers }) => {
     renaming, setRenaming,
     newOrgName, setNewOrgName,
     renameOrgErrMsg, setRenameOrgErrMsg,
-
 
 
 
@@ -95,83 +97,37 @@ const Renaming = ({ useOrgModalHelpers }) => {
   } = useOrgModalHelpers;
 
   return (
-  <SlideUp
-    toggler={() => {
-      setRenaming(false);
-      setRenameOrgErrMsg('');
-      setNewOrgName('');
-    }}
-    zIndex={20}
-    padding={true}
+  <PopupInputVer
+    title='Rename Organization'
+    //subtext='Please enter the email associated with your account below to begin the recovery process.'
+    inputTitle='Organization Name'
+    placeholder={org.orgName}
+    value={newOrgName}
+    onChangeText={setNewOrgName}
   >
-      <View style={{ marginTop: getResponsiveHeight(30) }}>
-        <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16), color: '#F1F1F1' }}>
-          Rename Organization
-        </Text>
-        <TextInput
-          numberOfLines={1}
-          style={{
-            color: '#f1f1f1',
-            borderWidth: 1,
-            borderColor: 'rgba(204, 204, 204, 0.6)',
-            borderRadius: 9,
-            paddingHorizontal: getResponsiveWidth(23),
-            paddingVertical: getResponsiveHeight(15),
-            marginTop: getResponsiveHeight(32),
-            height: getResponsiveHeight(51),
-            ...styles.inputText,
-          }}
-          value={newOrgName}
-          onChangeText={setNewOrgName}
-          placeholderTextColor={passedStyles.placeholderInputText.color}
-          placeholderStyle={passedStyles.placeholderInputText.fontFamily}
-          placeholder='Enter new name'
-        />
-      </View>
-      {renameOrgErrMsg.length > 0 &&
-        <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: getResponsiveHeight(8) }}>
-          <EcoError />
-          <Text
-            style={{
-              fontSize: getResponsiveHeight(12),
-              fontFamily: 'Poppins-SemiBold',
-              color: '#cf6679',
-              marginLeft: getResponsiveWidth(8),
-            }}
-          >
-            {renameOrgErrMsg}
-          </Text>
-        </View>
-      }
-      <View
-        style={{
-          width: getResponsiveWidth(358),
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          marginTop: getResponsiveHeight(56),
-          marginBottom: getResponsiveHeight(36),
+    <View style={{
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+    }}>
+      <EcoButton
+        subtext='Cancel'
+        borderColor='#707070'
+        border={true}
+        onPress={() => {
+          setRenaming(false);
+          setRenameOrgErrMsg('');
+          setNewOrgName('');
         }}
-      >
-        <EcoButton 
-          subtext={'Cancel'}
-          color={'#3f3f3f'}
-          width={getResponsiveWidth(171)}
-          onPress={() => {
-            setRenaming(false);
-            setRenameOrgErrMsg('');
-            setNewOrgName('');
-          }}
-        />
-        <EcoButton
-          subtext='Rename'
-          onPress={() => handleRenameOrg()}
-          disabled={!newOrgName.length}
-          width={getResponsiveWidth(171)}
-          color= {newOrgName.length ? '#76B1CC' : '#3F3F3F'}
-          textColor={newOrgName.length ? '#f1f1f1' : '#727272'}
-        />
-      </View>
-    </SlideUp>
+      />
+      <EcoButton
+        subtext='Confirm'
+        color= {newOrgName.length ? '#76B1CC' : '#3F3F3F'}
+        textColor={newOrgName.length ? '#f1f1f1' : '#727272'}
+        onPress={() => handleRenameOrg()}
+        disabled={!newOrgName.length}
+      />
+    </View>
+  </PopupInputVer>
   );
 };
 

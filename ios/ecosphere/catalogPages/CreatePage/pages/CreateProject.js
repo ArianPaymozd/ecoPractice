@@ -11,6 +11,7 @@ import { gridArea } from '../../../../layoutHelpers';
 
 import { useGlobalState } from '../../../Context';
 import { useUniversalState } from '../../../../Context';
+import * as Device from 'expo-device';
 
 import EcoCloseX from '../../../assets/icons/EcoCloseX.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
@@ -18,6 +19,7 @@ import EcoDropDownArrow from '../../../assets/icons/EcoDropDownArrow.svg';
 import SlideUp from '../../../../universalComponents/SlideUp';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import EcoButton from '../../../../ecoUI/EcoButton';
+import PopupInputVer from '../../../../ecoUI/PopupInputVer';
 
 const CreateProject = ({useCreatePageHelpers}) => {
   const {
@@ -28,6 +30,9 @@ const CreateProject = ({useCreatePageHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
+    isTablet,
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
   } = useUniversalState();
 
   const {
@@ -67,152 +72,61 @@ const CreateProject = ({useCreatePageHelpers}) => {
 
   return (
     <>
-      <SlideUp padding={true} toggler={() => setShowCreateProject(false)} offset={avoidanceOffset} zIndex={20}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-          <SvgButton
-            onPress={() => {
-              closePage();
+      <PopupInputVer
+        title='Create New Project'
+        inputTitle={['Project Name *', 'Client Name *', 'Project Number *']}
+        placeholder={['Enter project name', 'Enter client name', 'Enter project number']}
+        value={[newName, newClient, newNumber]}
+        onChangeText={[setNewName, setNewClient, setNewNumber]}
+        inputs={3}
+      >
+        <View style={{
+          marginTop: Device.deviceType===2 ? getResponsiveTabletHeight(-48) : getResponsiveHeight(-52),
+          flexDirection: 'column',
+        }}>
+          <Text style={{
+            fontSize: Device.deviceType === 2 ? getResponsiveTabletHeight(13.5) : getResponsiveHeight(12.5),
+            color: '#f1f1f1',
+            fontFamily: 'Poppins-Medium',
+            marginTop: Device.deviceType === 2 ? getResponsiveTabletHeight(44) : getResponsiveHeight(44),
+            marginBottom: Device.deviceType===2 ? getResponsiveTabletHeight(20) : getResponsiveHeight(16),
+          }}>
+            Choose folder location (Optional)
+          </Text>
+
+          <TouchableOpacity style={{
+              borderBottomColor: '#717171',
+              borderBottomWidth: 1,
+              paddingBottom: Device.deviceType===2 ? getResponsiveTabletHeight(8) : getResponsiveHeight(8),
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
             }}
+            onPress={() => setChooseFolderDropdown(true)}
           >
-            <EcoCloseX />
-          </SvgButton>
-          <View style={{ marginLeft: getResponsiveWidth(20) }}>
-            <Text style={{ ...styles.header }}>New Project</Text>
-          </View>
+            <Text style={{               
+              fontFamily: 'Poppins-Regular',
+              fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(14) : getResponsiveHeight(14),
+              color: '#f1f1f1',
+            }}>
+              {selectedFolder.length ? selectedFolder : 'Choose folder'}
+            </Text>
+
+            <EcoDropDownArrow style={{ marginRight: Device.deviceType===2 ? getResponsiveTabletHeight(4) : getResponsiveWidth(4) }} />
+            
+          </TouchableOpacity>
+
         </View>
-        <View style={{ marginTop: getResponsiveHeight(36) }}>
-          <Text style={{ ...styles.inputText }}>Project Name *</Text>
-          <View style={{ marginTop: getResponsiveHeight(12) }}>
-            <TextInput
-              placeholder='Project Name'
-              style={{
-                ...styles.inputBox,
-                ...styles.inputText,
-                borderColor: newProjNameError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
-              }}
-              value={newName}
-              onChangeText={setNewName}
-              placeholderTextColor={styles.placeholderInputText.color}
-              placeholderStyle={styles.placeholderInputText.fontFamily}
-            />
-          </View>
-        </View>
-        <View
-          style={{
-            flexDirection: 'row',
-            marginTop: getResponsiveHeight(8),
-            height: getResponsiveHeight(16),
-            flexWrap: 'wrap',
-          }}
-        >
-          {newProjNameError.length > 0 &&
-            <View style={{flexDirection: 'row'}}>
-              <EcoWarning />
-              <Text numberOfLines={2} style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: getResponsiveWidth(300), height: getResponsiveHeight(40) }}>
-                {newProjNameError}
-              </Text>
-            </View>
-          }
-        </View>
-        <View style={{ marginTop: getResponsiveHeight(24) }}>
-          <Text style={{ ...styles.inputText }}>Client Name *</Text>
-          <View style={{ marginTop: getResponsiveHeight(12) }}>
-            <TextInput
-              placeholder='Client Name'
-              style={{
-                ...styles.inputBox,
-                ...styles.inputText,
-                borderColor: newClientError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
-              }}
-              value={newClient}
-              onChangeText={setNewClient}
-              placeholderTextColor={styles.placeholderInputText.color}
-              placeholderStyle={styles.placeholderInputText.fontFamily}
-            />
-          </View>
-        </View>
-        <View
-          style={{
-            flexDirection: 'row',
-            marginTop: getResponsiveHeight(8),
-            height: getResponsiveHeight(16),
-            flexWrap: 'wrap',
-          }}
-        >
-          {newClientError.length > 0 &&
-            <View style={{flexDirection: 'row'}}>
-              <EcoWarning />
-              <Text numberOfLines={2} style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: getResponsiveWidth(300), height: getResponsiveHeight(40) }}>
-                {newClientError}
-              </Text>
-            </View>
-          }
-        </View>
-        <View style={{ marginTop: getResponsiveHeight(24) }}>
-          <Text style={{ ...styles.inputText }}>Project Number *</Text>
-          <View style={{ marginTop: getResponsiveHeight(12) }}>
-            <TextInput
-              placeholder='Project Number'
-              keyboardType='number-pad'
-              style={{
-                ...styles.inputBox,
-                ...styles.inputText,
-                borderColor: newProjNumError.length ? '#CF6679' : 'rgba(204, 204, 204, 0.45)',
-              }}
-              value={newNumber}
-              onChangeText={setNewNumber}
-              placeholderTextColor={styles.placeholderInputText.color}
-              placeholderStyle={styles.placeholderInputText.fontFamily}
-              onFocus={() => {setAvoidanceOffset(-250)}}
-            />
-          </View>
-        </View>
-        <View
-          style={{
-            flexDirection: 'row',
-            marginTop: getResponsiveHeight(8),
-            height: getResponsiveHeight(16),
-            flexWrap: 'wrap',
-          }}
-        >
-          {newProjNumError.length > 0 &&
-            <View style={{flexDirection: 'row'}}>
-              <EcoWarning />
-              <Text numberOfLines={2} style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8), width: getResponsiveWidth(300), height: getResponsiveHeight(40) }}>
-                {newProjNumError}
-              </Text>
-            </View>
-          }
-        </View>
-        <View style={{ marginTop: getResponsiveHeight(24) }}>
-          <Text style={{ ...styles.inputText }}>Folder Location (Optional)</Text>
-          <View style={{ marginTop: getResponsiveHeight(12) }}>
-            <TouchableOpacity
-              style={{
-                ...styles.inputBox,
-                ...styles.inputText,
-                height: getResponsiveHeight(54),
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                borderColor: 'rgba(204, 204, 204, 0.45)',
-              }}
-              onPress={() => setChooseFolderDropdown(true)}
-            >
-              <Text style={{ ...styles.inputText }}>
-                {selectedFolder.length ? selectedFolder : 'Choose folder'}
-              </Text>
-              <EcoDropDownArrow style={{ marginRight: getResponsiveWidth(16) }} />
-            </TouchableOpacity>
-          </View>
-        </View>
-        <View
-          style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52), marginBottom: getResponsiveHeight(36) }}
-        >
+
+        <View style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          marginTop: Device.deviceType===2 ? getResponsiveTabletHeight(48) : getResponsiveHeight(52),
+        }}>
           <EcoButton
             subtext='Cancel'
-            color= '#3F3F3F'
-            width={getResponsiveWidth(171)}
+            borderColor='#707070'
+            border={true}
             onPress={() => {
               setShowAddAssetState('');
               setSelectedFolder('');
@@ -220,15 +134,14 @@ const CreateProject = ({useCreatePageHelpers}) => {
             }}
           />
           <EcoButton
+            subtext='Create'
+            color= {newName.length && newClient.length && newNumber.length ? '#76B1CC' : '#3F3F3F'}
+            textColor={newName.length && newClient.length && newNumber.length ? '#f1f1f1' : '#727272'}
             onPress={() => handleProjectCreation()}
             disabled={!newName.length || !newClient.length || !newNumber.length}
-            subtext='Create Project'
-            color= {!newName.length || !newClient.length || !newNumber.length ? '#3f3f3f' : '#76B1CC'}
-            width={getResponsiveWidth(171)}
-            textColor={!newName.length || !newClient.length || !newNumber.length ? '#727272' : '#f1f1f1'}
           />
         </View>
-      </SlideUp>
+      </PopupInputVer>
       {chooseFolderDropdown &&
         <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), ...styles.slideUp }}>
           <Picker

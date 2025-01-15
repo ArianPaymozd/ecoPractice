@@ -20,6 +20,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
+    isTablet,
   } = useUniversalState();
 
   const {
@@ -200,7 +201,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
               setPasswordMessage('');
               setSelectedSetting('');
             }}
-            width={getResponsiveWidth(171)}
+            width={isTablet ? 212 : 171}
           />
           <EcoButton
             subtext='Save'
@@ -209,7 +210,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
               handleUpdatePassword();
             }}
             color= {password.length && newPassword.length && confirmPassword.length ? '#76B1CC' : '#3F3F3F'}
-            width={getResponsiveWidth(171)}
+            width={isTablet ? 212 : 171}
             textColor={password.length && newPassword.length && confirmPassword.length ? '#f1f1f1' : '#727272'}
           />
         </View>

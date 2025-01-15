@@ -57,6 +57,7 @@ const Rename = ({useModalHelpers}) => {
     getResponsiveHeight,
     getResponsiveWidth,
     isConnected,
+    isTablet,
   } = useUniversalState();
 
   const {
@@ -267,7 +268,7 @@ const Rename = ({useModalHelpers}) => {
         <EcoButton
           subtext='Cancel'
           color= '#3F3F3F'
-          width={getResponsiveWidth(171)}
+          width={isTablet ? 145 : 171}
           onPress={() => {setEditing(false); setNewClient(''); setNewName(''); setNewNumber('')}}
         />
         <EcoButton
@@ -275,7 +276,7 @@ const Rename = ({useModalHelpers}) => {
           disabled={!newName.length && !newClient.length && !newNumber.length}
           subtext='Save'
           color= '#76B1CC'
-          width={getResponsiveWidth(171)}
+          width={isTablet ? 145 : 171}
           textColor={!newName.length && !newClient.length && !newNumber.length ? "#727272" : "#F1F1F1"}
         />
       </View>

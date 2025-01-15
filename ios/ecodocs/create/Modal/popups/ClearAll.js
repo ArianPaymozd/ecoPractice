@@ -4,6 +4,7 @@ import { useGlobalState } from "../../../Context"
 import { useDispatch } from "react-redux"
 import { replaceClearedElements, replaceElements } from "../../../slices/docsDataSlice"
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../../slices/globalValuesSlice"
+import EcoButton from "../../../../ecoUI/EcoButton"
 
 const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
   const {
@@ -11,6 +12,9 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    isTablet,
+    setPopupMsgState,
+    setClearPopupState
   } = useUniversalState()
 
   const {
@@ -74,22 +78,15 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
           flexDirection: 'row',
           justifyContent: 'space-between',
         }}>
-          <TouchableOpacity 
+          <EcoButton 
+            subtext={'Cancel'}
+            borderColor='#707070'
+            border={true}
             onPress={() => setShowClearAll(false)}
-            style={{
-              ...styles.cancelButton, 
-              width: getResponsiveWidth(155),
-              paddingVertical: getResponsiveHeight(10),
-            }}
-          >
-            <Text style={{
-              ...styles.buttonText,
-              fontSize: getResponsiveHeight(13),
-            }}>
-              Cancel
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity 
+          />
+          <EcoButton 
+            subtext={'Clear All'}
+            color={'#cf6679'}
             onPress={() => {
               dispatch(replaceClearedElements(elements));
               setClearElements(true);
@@ -99,19 +96,7 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
               dispatch(replacePopupMsg({ message: `Document cleared.`, success: true }));
               dispatch(triggerPopupMsgClear())
             }}
-            style={{
-              ...styles.fillButton,
-              width: getResponsiveWidth(155),
-              paddingVertical: getResponsiveHeight(10),
-            }}
-          >
-            <Text style={{
-              ...styles.buttonText,
-              fontSize: getResponsiveHeight(13),
-            }}>
-              Clear All
-            </Text>                                                                        
-          </TouchableOpacity>                                                           
+          />                                                           
         </View>
       </View>
     </View>

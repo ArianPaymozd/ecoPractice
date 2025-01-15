@@ -3,6 +3,7 @@ import { useGlobalState } from "../Context"
 import { useUniversalState } from "../../Context"
 import { useDispatch } from "react-redux"
 import { replaceAppState } from "../../slices/globalValuesSlice"
+import EcoButton from "../../ecoUI/EcoButton"
 
 const Leaving = () => {
   const {
@@ -10,6 +11,8 @@ const Leaving = () => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    setAppState,
+    isTablet,
   } = useUniversalState()
     
   const {
@@ -62,36 +65,18 @@ const Leaving = () => {
         flexDirection: 'row',
         justifyContent: 'space-between',
       }}>
-        <TouchableOpacity 
+        <EcoButton 
+          subtext={'Cancel'}
+          borderColor='#707070'
+          border={true}
           onPress={() => setShowLeaving(false)}
-          style={{
-            ...styles.cancelButton, 
-            width: getResponsiveWidth(155),
-            paddingVertical: getResponsiveHeight(10),
-          }}>
-          <Text style={{
-            ...styles.buttonText,
-            fontSize: getResponsiveHeight(13),
-          }}>
-            Cancel
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity 
-          onPress={() => dispatch(replaceAppState(0))}
-          style={{
-            ...styles.fillButton,
-            width: getResponsiveWidth(155),
-            paddingVertical: getResponsiveHeight(10),
-          }}>
-          <Text style={{
-            ...styles.buttonText,
-            fontSize: getResponsiveHeight(13),
-          }}>
-            Leave
-          </Text>                                                                        
-        </TouchableOpacity>                                                           
-      </View>                     
-                                                                                                                                                                                                                                                                                                            
+        />
+        <EcoButton 
+          subtext={'Leave'}
+          color={'#cf6679'}
+          onPress={() => setAppState(0)}
+        />
+      </View>
     </View>
   </View>
   )

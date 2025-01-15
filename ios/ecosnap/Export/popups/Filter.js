@@ -18,6 +18,7 @@ const Filter = ({useExportHelpers}) => {
     deviceWidth,
     getResponsiveWidth,
     getResponsiveHeight,
+    isTablet,
   } = useUniversalState();
 
   const {
@@ -363,16 +364,16 @@ const Filter = ({useExportHelpers}) => {
         }}
       >
         <EcoButton 
-          subtext={'Clear'}
+          subtext={'Reset'}
           color={'#3F3F3F'}
-          width={getResponsiveWidth(171)}
+          width={isTablet ? 255 : 171}
           onPress={() => clearFilters()}
         />
         <EcoButton
           subtext='Export'
           onPress={() => applyFilters()}
           disabled={selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0}
-          width={getResponsiveWidth(171)}
+          width={isTablet ? 255 : 171}
           color= {selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0 ? '#3f3f3f' : '#76B1CC'}
           textColor={selectedDate === null && selectedDirs.length === 0 && selectedStations.length === 0 ? '#727272' : '#f1f1f1'}
         />

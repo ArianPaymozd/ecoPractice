@@ -40,6 +40,7 @@ const CopyAsset = ({ toggler }) => {
     lastName,
     filtered,
     setFiltered,
+    isTablet,
   } = useUniversalState();
 
   const helpers = useCopyAssetHelpers(toggler);
@@ -179,7 +180,7 @@ const CopyAsset = ({ toggler }) => {
             onPress={() => {
               handleSendRequest();
             }}
-            width={getResponsiveWidth(358)}
+            width={isTablet ? 348 : 358}
           />
         </View>
       )}

@@ -1,12 +1,15 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 import { gridArea } from '../../../../layoutHelpers';
 import { useGlobalState } from '../../../Context';
-
-
+import EcoButton from '../../../../ecoUI/EcoButton';
 import EcoBack from '../../../assets/icons/EcoBack.svg';
+import { useUniversalState } from '../../../../Context';
+
 
 const AccountDisabled = ({useLoginHelpers}) => {
   const {accountDisabled, setAccountDisabled} = useGlobalState();
+  const {isTablet} = useUniversalState();
+
   if (!accountDisabled) return;
   const {
     handleReactivate,
@@ -27,18 +30,18 @@ const AccountDisabled = ({useLoginHelpers}) => {
             <Text style={{ ...styles.headerText }}>Account Disabled</Text>
           </View>
           <Text style={{ ...styles.bodyText }}>Reactivate account by following the prompt below</Text>
-          <TouchableOpacity
-            style={{ ...styles.modalBtn, backgroundColor: '#76B1CC' }}
+          <EcoButton 
+            subtext={'Return to Login'}
+            color={'#76B1CC'}
+            width={isTablet ? getResponsiveWidth(151) : getResponsiveWidth(358)}
             onPress={() => setAccountDisabled(false)}
-          >
-            <Text style={{ ...styles.btnText }}>Return to Login</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{ ...styles.modalBtn, backgroundColor: '#3F3F3F' }}
+          />
+          <EcoButton 
+            subtext={'Reactivate Account'}
+            color={'#3F3F3F'}
             onPress={() => handleReactivate()}
-          >
-            <Text style={{ ...styles.btnText }}>Reactivate Account</Text>
-          </TouchableOpacity>
+            width={isTablet ? getResponsiveWidth(151) : getResponsiveWidth(358)}
+          />
         </View>
       </View>
     </View>

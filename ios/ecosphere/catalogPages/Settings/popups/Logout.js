@@ -47,7 +47,6 @@ const Logout = ({useSettingsHelpers}) => {
             }}
             borderColor='#707070'
             border={true}
-            width={getResponsiveWidth(150)}
           />
           <EcoButton 
             subtext={'Log out'}

@@ -23,6 +23,7 @@ const ProfilePage = ({useSettingsHelpers}) => {
     profilePicture,
     getResponsiveHeight,
     getResponsiveWidth,
+    isTablet,
   } = useUniversalState();
 
   const {
@@ -186,7 +187,7 @@ const ProfilePage = ({useSettingsHelpers}) => {
         <EcoButton
           subtext='Cancel'
           color= '#3f3f3f'
-          width={getResponsiveWidth(171)}
+          width={isTablet ? 212 : 171}
           onPress={() => {
             setSelectedSetting('');
             setNewFirstName(firstName);
@@ -199,7 +200,7 @@ const ProfilePage = ({useSettingsHelpers}) => {
           disabled={newProfilePicture == null && firstName == newFirstName && lastName == newLastName}
           onPress={() => handleUpdateUser()}
           color= {newProfilePicture == null && firstName == newFirstName && lastName == newLastName ? '#3f3f3f' : '#76b1cc'}
-          width={getResponsiveWidth(171)}
+          width={isTablet ? 212 : 171}
           textColor={newProfilePicture == null && firstName == newFirstName && lastName == newLastName ? '#727272' : '#F1F1F1'}
         />
       </View>

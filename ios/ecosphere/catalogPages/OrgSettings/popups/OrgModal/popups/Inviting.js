@@ -209,7 +209,6 @@ const Inviting = ({ useOrgModalHelpers }) => {
             subtext={'Cancel'}
             borderColor='#707070'
             border={true}
-            width={getResponsiveWidth(150)}
             onPress={() => {
               setInviting(false);
               setInviteRole(null);

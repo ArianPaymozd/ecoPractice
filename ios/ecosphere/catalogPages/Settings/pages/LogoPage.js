@@ -18,6 +18,7 @@ const LogoPage = ({useSettingsHelpers}) => {
     logo,
     getResponsiveHeight,
     getResponsiveWidth,
+    isTablet,
   } = useUniversalState();
 
   const {
@@ -94,7 +95,7 @@ const LogoPage = ({useSettingsHelpers}) => {
       <EcoButton
         subtext='Select Photo'
         color= '#76B1CC'
-        width={getResponsiveWidth(358)}
+        width={isTablet ? 348 : 258}
         onPress={() => handleLogoSelection()}
       />
     </SlideUp>

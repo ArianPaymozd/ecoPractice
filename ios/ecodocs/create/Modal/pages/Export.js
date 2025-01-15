@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
 import EcoCheck from '../../../assets/icons/EcoCheck.svg';
+import EcoButton from "../../../../ecoUI/EcoButton";
 
 const Export = ({useModalHelpers}) => {
   const {
@@ -15,6 +16,7 @@ const Export = ({useModalHelpers}) => {
     surveys,
     timeConverter,
     roles,
+    isTablet,
   } = useUniversalState()
 
   const {
@@ -262,6 +264,14 @@ const Export = ({useModalHelpers}) => {
               Export
             </Text>
           </TouchableOpacity>
+          <EcoButton
+            subtext='Export'
+            disabled = {exportList.length <= 0}
+            onPress={() => handleExport()}
+            color= {exportList.length ? '#76B1CC' : '#3F3F3F'}
+            width={isTablet ? 348 : 358}
+            textColor={exportList.lengthh ? '#f1f1f1' : '#727272'}
+          />
         </LinearGradient>
       </View>
 

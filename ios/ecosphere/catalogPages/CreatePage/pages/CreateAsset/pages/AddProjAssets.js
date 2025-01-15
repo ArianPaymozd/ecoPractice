@@ -7,7 +7,8 @@ import { gridArea } from '../../../../../../layoutHelpers';
 import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import SlideUp from '../../../../../../universalComponents/SlideUp';
 import SvgButton from '../../../../../../ecoUI/SvgButton';
-import ColoredSnapCard from '../../../../../../ecoUI/ColoredSnapCard';
+import EcoButton from '../../../../../../ecoUI/EcoButton';
+import PopupInputVer from '../../../../../../ecoUI/PopupInputVer';
 
 const AddProjAssets = ({useCreatePageHelpers}) => {
   const {
@@ -21,6 +22,7 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
     getResponsiveWidth,
     deviceHeight,
     deviceWidth,
+    isTablet,
   } = useUniversalState();
 
 
@@ -269,50 +271,37 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
         </View>
       }
 
-
-
-      <SlideUp toggler={() => (populateCreatePage ? closePage() : setShowAddAssetState(''))} padding={true} zIndex={20}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(28) }}>
-          <SvgButton onPress={() => setEcosnapPhotoNum(null)}>
-            <EcoBack />
-          </SvgButton>
-          <View style={{ marginLeft: getResponsiveWidth(20) }}>
-            <Text style={{ ...styles.header }}>
-              New Asset - {showAddAssetState.length >= 4 ? showAddAssetState.slice(0, 3) + showAddAssetState.charAt(3).toUpperCase() + showAddAssetState.slice(4) : showAddAssetState}
-            </Text>
-          </View>
-        </View>
-        <View>
-          <View style={{ marginTop: getResponsiveHeight(36) }}>
-            <TextInput
-              placeholder={`New Asset Name`}
-              value={name}
-              onChangeText={setName}
-              style={{ ...styles.inputBox, ...styles.inputText }}
-              placeholderTextColor={styles.placeholderInputText.color}
-              placeholderStyle={styles.placeholderInputText.fontFamily}
-            />
-          </View>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: getResponsiveHeight(52), marginBottom: getResponsiveHeight(36) }}>
-            <TouchableOpacity
-              style={{ ...styles.backButton, ...buttonDimentions }}
+        <PopupInputVer
+          title='New Data Entry'
+          subtext='Please enter a name for your new data entry.'
+          inputTitle='Data Name'
+          placeholder={'Enter data name'}
+          value={name}
+          onChangeText={setName}
+        >
+          <View style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+          }}>
+            <EcoButton
+              subtext='Cancel'
+              borderColor='#707070'
+              border={true}
               onPress={() => {
                 closePage();
               }}
-            >
-              <Text style={{ ...styles.buttonText }}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
+            />
+            <EcoButton
+              subtext='Create'
+              color= {name.length ? '#76B1CC' : '#3F3F3F'}
+              textColor={name.length ? '#f1f1f1' : '#727272'}
+              disabled={!name.length}
               onPress={() => {
                 handleCreateAsset();
               }}
-              style={{ ...styles.createButton, ...buttonDimentions }}
-            >
-              <Text style={{ ...styles.buttonText }}>Create</Text>
-            </TouchableOpacity>
+            />
           </View>
-        </View>
-      </SlideUp>
+        </PopupInputVer>
     </>
   );
 };

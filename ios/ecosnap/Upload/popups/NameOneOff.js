@@ -140,7 +140,6 @@ const NameOneOff = ({useUploadHelpers}) => {
               handleUpload();
             }}
             color= {newStationName.length ? '#76B1CC' : '#3F3F3F'}
-            width={getResponsiveWidth(171)}
             textColor={newStationName.length ? '#f1f1f1' : '#727272'}
           />
         </View>

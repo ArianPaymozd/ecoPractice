@@ -16,6 +16,7 @@ import EcoEyeClosed from '../../assets/icons/EcoEyeClosed.svg';
 import EcoWarning from '../../assets/icons/EcoWarning.svg';
 import Offline from './pages/OfflinePage';
 import useLoginHelpers from './useLoginHelpers';
+import EcoButton from '../../../ecoUI/EcoButton';
 
 import Alert from '../../../ecoUI/Alert';
 
@@ -27,6 +28,7 @@ const LoginPage = () => {
   const {
     userEmail,
     isConnected,
+    isTablet,
   } = useUniversalState();
 
   const helpers = useLoginHelpers();
@@ -118,10 +120,14 @@ const LoginPage = () => {
                 </View>
               }
             </View>
-            <View style={{ ...gridArea(844, 9, [608, 1, 666, 8]) }}>
-              <TouchableOpacity onPress={() => handleLogin()} style={styles.logInBtn}>
-                <Text style={styles.logInText}>Log In</Text>
-              </TouchableOpacity>
+            <View style={{ ...gridArea(844, 9, [624, 1, 666, 8]) }}>
+              <EcoButton 
+                subtext={'Log In'}
+                color={'#76B1CC'}
+                onPress={() => handleLogin()}
+                width={isTablet ? 348 : 358}
+                fontSize={isTablet ? 17 : 14}
+              />
             </View>
             <View style={{ ...gridArea(844, 9, [690, 1, 730, 8]), flexDirection: 'row', justifyContent: 'center' }}>
               <View style={{ flexDirection: 'row', justifyContent: 'center' }}>

@@ -16,6 +16,7 @@ import SlideUp from '../../../../../../universalComponents/SlideUp';
 import { ScrollView } from 'react-native-gesture-handler';
 import SvgButton from '../../../../../../ecoUI/SvgButton';
 import EcoButton from '../../../../../../ecoUI/EcoButton';
+import * as Device from 'expo-device';
 
 const TransferList = ({ useOrgModalHelpers }) => {
   const { 
@@ -34,7 +35,8 @@ const TransferList = ({ useOrgModalHelpers }) => {
     getResponsiveWidth,
     org,
     transferRequests,
-    roles
+    roles, 
+    isTablet
   } = useUniversalState();
 
   const {
@@ -203,7 +205,7 @@ const TransferList = ({ useOrgModalHelpers }) => {
         <EcoButton 
           subtext={'Cancel'}
           color={'#3F3F3F'}
-          width={getResponsiveWidth(171)}
+          width={isTablet ? 145 : 171}
           onPress={() => {setShowTransferList(false); setTransfering(false); setShowForceTransfer(false)}}
         />
         {roles.filter(i => i.email !== userEmail).length < 1 ?
@@ -234,7 +236,7 @@ const TransferList = ({ useOrgModalHelpers }) => {
           <EcoButton 
             subtext={'Transfer'}
             color={'#76B1CC'}
-            width= {getResponsiveWidth(171)}
+            width={isTablet ? 145 : 171}
             onPress={() => {setConfirmingTransfer(true); setShowTransferList(false); setTransfering(false)}}
           />
         }

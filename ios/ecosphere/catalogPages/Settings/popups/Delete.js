@@ -94,7 +94,6 @@ const Delete = ({useSettingsHelpers}) => {
             }}
             borderColor='#707070'
             border={true}
-            width={getResponsiveWidth(150)}
           />
           <EcoButton 
             subtext={'Delete Account'}
@@ -102,7 +101,6 @@ const Delete = ({useSettingsHelpers}) => {
             onPress={() => handleDeleteUser()}
             color={password.length ? '#cf6679' : '#3f3f3f'}
             textColor={password.length ? '#f1f1f1' : '#727272'}
-            width={getResponsiveWidth(150)}
           />
         </View>
       </View>

@@ -22,6 +22,7 @@ import EcoManualDateEdit from '../../assets/icons/EcoManualDateEdit.svg';
 import EcoCirclePlus from '../../assets/icons/EcoCirclePlus.svg';
 import CalendarPicker from 'react-native-calendar-picker';
 import TwoButtonGradient from '../components/TwoButtonGradient';
+import EcoButton from '../../../ecoUI/EcoButton';
   
   
 const ManualPage = ({useUploadHelpers}) => {
@@ -33,7 +34,8 @@ const ManualPage = ({useUploadHelpers}) => {
         deviceWidth,
         getPixelsFromRow,
         getResponsiveHeight,
-        getResponsiveWidth
+        getResponsiveWidth,
+        isTablet,
     } = useUniversalState();
   
     const {
@@ -177,32 +179,22 @@ const ManualPage = ({useUploadHelpers}) => {
                         marginTop: getResponsiveHeight(28),
                         }}
                     >
-                        <TouchableOpacity
-                        style={{
-                            ...styles.grayButton,
-                            width: getResponsiveWidth(171),
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                        }}
+                      <EcoButton 
+                        subtext={'Cancel'}
+                        borderColor='#707070'
+                        border={true}
                         onPress={() => {
-                            setManualDate('');
-                            setShowDatePicker(false);
+                          setManualDate('');
+                          setShowDatePicker(false);
                         }}
-                        >
-                        <Text style={{ ...styles.buttonText }}>Cancel</Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity
-                        style={{
-                            ...styles.grayButton,
-                            backgroundColor: '#98c93c',
-                            width: getResponsiveWidth(171),
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                        }}
+                        width={isTablet ? 162 : 171}
+                      />
+                      <EcoButton 
+                        subtext={'Confirm'}
+                        color={'#98c93c'}
                         onPress={() => confirmManualDate()}
-                        >
-                        <Text style={{ ...styles.buttonText, color: '#f1f1f1' }}>Confirm</Text>
-                        </TouchableOpacity>
+                        width={isTablet ? 162 : 171}
+                      />
                     </View>
                     </Animated.View>
                 </Animated.View>
