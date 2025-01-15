@@ -19,7 +19,6 @@ const ExportList = ({useExportHelpers}) => {
     deviceWidth,
     getResponsiveWidth,
     getResponsiveHeight,
-    setBuffering,
     isTablet,
   } = useUniversalState();
 

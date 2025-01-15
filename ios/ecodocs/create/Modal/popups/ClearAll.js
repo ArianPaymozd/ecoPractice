@@ -13,8 +13,6 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
     getResponsiveWidth,
     getResponsiveHeight,
     isTablet,
-    setPopupMsgState,
-    setClearPopupState
   } = useUniversalState()
 
   const {

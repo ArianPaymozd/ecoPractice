@@ -11,7 +11,6 @@ const Leaving = () => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
-    setAppState,
     isTablet,
   } = useUniversalState()
     
@@ -74,7 +73,7 @@ const Leaving = () => {
         <EcoButton 
           subtext={'Leave'}
           color={'#cf6679'}
-          onPress={() => setAppState(0)}
+          onPress={() => dispatch(replaceAppState(0))}
         />
       </View>
     </View>
