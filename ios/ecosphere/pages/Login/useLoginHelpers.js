@@ -15,6 +15,7 @@ import useInfoHelpers from '../../../useFetchHelpers';
 import { useDispatch } from 'react-redux';
 import { openJoinOrg, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
 import { replaceInviteOrgCode, replaceInviteOrgName } from '../../../slices/orgDataSlice';
+import { editUserEmail } from '../../../slices/globalDataSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -29,7 +30,6 @@ const useLoginHelpers = () => {
   } = useGlobalState();
   const {
     userEmail: um,
-    setUserEmail,
     setFirstName,
     setLastName,
     setAuthState,
@@ -97,7 +97,7 @@ const useLoginHelpers = () => {
       
   // FUNCTIONS
   const lowercaseEmail = (email) => {
-    setUserEmail(email.toLowerCase());
+    dispatch(editUserEmail(email.toLowerCase()));
   };
 
   const lowercaseResetEmail = (email) => {
@@ -153,7 +153,7 @@ const useLoginHelpers = () => {
         await fillPermissionInfo(u);
         await fillRoleInfo(authData.user.lastOrg);
 
-        setUserEmail(u);
+        dispatch(editUserEmail(u));
         dispatch(replaceInviteOrgName(oN))
         dispatch(replaceInviteOrgCode(o));
         dispatch(replaceInviteRole(parseInt(r)))

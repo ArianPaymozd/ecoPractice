@@ -12,6 +12,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { selectAppState, selectOrientation, selectBuffering, selectBufferProgress, selectShowBufferProgress, selectPopupMsgState, selectKeyboardVisible, selectClearPopupState, selectShowJoinOrg, selectIsConnected, selectSyncing, selectCurSyncing, selectShowOfflineMessage, selectOfflinePopupClosed, selectNavBarHeight, replaceOrientation, showKeyboard, hideKeyboard, replacePopupMsg, triggerPopupMsgClear, openJoinOrg, disconnected, connected, startSync, displayOfflineMessage, hideOfflineMessage, openOfflinePopup, replaceNavBarHeight } from './slices/globalValuesSlice';
 import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole, selectInviteOrgCode, selectInviteOrgName, selectInviteRole, selectLogo, selectOrg, selectOrgCode, selectOrgJoined, selectOrgName, selectOrgs, selectRoles } from './slices/orgDataSlice';
 import { selectPermissions, selectUserPermissions } from './slices/permissionsSlice';
+import { selectAaID, selectAuthState, selectDocID, selectDocsSurveyVersion, selectDocUserState, selectFiltered, selectFirstName, selectForms, selectImages, selectLastName, selectLocationQueue, selectOrgTier, selectProfilePicture, selectProjectClient, selectProjectID, selectProjectName, selectProjects, selectStationData, selectStationID, selectSurveys, selectTransferRequests, selectUserEmail, selectUserRole } from './slices/globalDataSlice';
 
 const GlobalContext = React.createContext();
 
@@ -20,41 +21,6 @@ export function useUniversalState() {
 }
 
 export function ContextProvider({ children }) {
-  // const [org, setOrg] = useState({});
-  const [userRole, setUserRole] = useState({});
-  // const [roles, setRoles] = useState([]);
-  const [userEmail, setUserEmail] = useState('');
-  const userEmailRef = useRef(null);
-  userEmailRef.current = userEmail;
-  const [authState, setAuthState] = useState('');
-  const [projectID, setProjectID] = useState('');
-  const [projectClient, setProjectClient] = useState('');
-  const [stationID, setStationID] = useState('');
-  const [docID, setDocID] = useState('');
-  const [aaID, setAAID] = useState('');
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [profilePicture, setProfilePicture] = useState('');
-  // const [logo, setLogo] = useState('');
-  const [projectName, setProjectName] = useState('');
-  const [locationQueue, setLocationQueue] = useState([]);
-  // const [inviteOrgCode, setInviteOrgCode] = useState(null);
-  // const [inviteOrgName, setInviteOrgName] = useState('');
-  // const [inviteRole, setInviteRole] = useState(null);
-  // const [orgJoined, setOrgJoined] = useState(false);
-  // const [orgCode, setOrgCode] = useState('');
-  // const [orgName, setOrgName] = useState('');
-  const [orgTier, setOrgTier] = useState(0);
-  // const [orgs, setOrgs] = useState([]);
-  const [projects, setProjects] = useState([]);
-  const [stationData, setStationData] = useState([]);
-  const [images, setImages] = useState([]);
-  const [filtered, setFiltered] = useState([]);
-  const [transferRequests, setTransferRequests] = useState([]);
-  const [forms, setForms] = useState([]);
-  const [surveys, setSurveys] = useState([]);
-  const [docUserState, setDocUserState] = useState("creator");
-  const [docsSurveyVersion, setDocsSurveyVersion] = useState(null);
   const [isTablet, setIsTablet] = useState(Device.deviceType === 2);
 
   const appState = useSelector(selectAppState);
@@ -72,6 +38,30 @@ export function ContextProvider({ children }) {
   const showOfflineMessage = useSelector(selectShowOfflineMessage);
   const offlinePopupClosed = useSelector(selectOfflinePopupClosed);
   const navBarHeight = useSelector(selectNavBarHeight);
+
+  const userRole = useSelector(selectUserRole)
+  const userEmail = useSelector(selectUserEmail)
+  const firstName = useSelector(selectFirstName)
+  const lastName = useSelector(selectLastName)
+  const profilePicture = useSelector(selectProfilePicture)
+  const authState = useSelector(selectAuthState)
+  const projectID = useSelector(selectProjectID)
+  const projectClient = useSelector(selectProjectClient)
+  const projectName = useSelector(selectProjectName)
+  const stationID = useSelector(selectStationID)
+  const docID = useSelector(selectDocID)
+  const aaID = useSelector(selectAaID)
+  const docUserState = useSelector(selectDocUserState)
+  const docsSurveyVersion = useSelector(selectDocsSurveyVersion)
+  const orgTier = useSelector(selectOrgTier)
+  const locationQueue = useSelector(selectLocationQueue)
+  const projects = useSelector(selectProjects)
+  const stationData = useSelector(selectStationData)
+  const images = useSelector(selectImages)
+  const filtered = useSelector(selectFiltered)
+  const transferRequests = useSelector(selectTransferRequests)
+  const forms = useSelector(selectForms)
+  const surveys = useSelector(selectSurveys)
 
   const org = useSelector(selectOrg)
   const roles = useSelector(selectRoles)
@@ -537,30 +527,7 @@ const useKeyboard = (respond = true) => {
         docsSurveyVersion,
         isTablet,
         setIsTablet,
-        setDocsSurveyVersion,
-        setDocUserState,
-        setSurveys,
-        setForms,
-        setDocID,
-        setTransferRequests,
-        setUserRole,
-        setFiltered,
         updateStations,
-        setImages,
-        setStationData,
-        setProjects,
-        setOrgTier,
-        setProjectClient,
-        setLocationQueue,
-        setProjectName,
-        setProfilePicture,
-        setAAID,
-        setStationID,
-        setFirstName,
-        setLastName,
-        setProjectID,
-        setAuthState,
-        setUserEmail,
         getPixelsFromRow,
         getRowFromPixels,
         getResponsiveHeight,

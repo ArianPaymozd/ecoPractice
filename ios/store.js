@@ -5,6 +5,7 @@ import docsRenderSlice from './ecodocs/slices/docsRenderSlice'
 import globalValuesSlice from './slices/globalValuesSlice'
 import orgDataSlice from './slices/orgDataSlice'
 import permissionsSlice from './slices/permissionsSlice'
+import globalDataSlice from './slices/globalDataSlice'
 import devtoolsEnhancer from 'redux-devtools-expo-dev-plugin'
 
 export default configureStore({
@@ -13,6 +14,7 @@ export default configureStore({
     docsData: docsDataSlice,
     docsRender: docsRenderSlice,
     globalValues: globalValuesSlice,
+    globalData: globalDataSlice,
     orgData: orgDataSlice,
     permissions: permissionsSlice
   },

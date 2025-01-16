@@ -47,6 +47,7 @@ import { useDispatch } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
 import { replaceLogo, replaceOrg, replaceOrgCode, replaceOrgs, replaceRoles } from '../../../slices/orgDataSlice';
 import { replacePermissions } from '../../../slices/permissionsSlice';
+import { editUserEmail, replaceUserRole } from '../../../slices/globalDataSlice';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
@@ -74,13 +75,11 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     logo,
     setFirstName,
     setLastName,
-    setUserEmail,
     setAuthState,
     setProjectID,
     profilePicture,
     getResponsiveHeight,
     getResponsiveWidth,
-    setUserRole,
   } = useUniversalState();
 
   const {
@@ -208,7 +207,7 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     await AsyncStorage.clear();
     setFiltered([]);
     setProjects([]);
-    setUserEmail('');
+    dispatch(editUserEmail(''));
     setAuthState('');
     setProjectID('');
     setFirstName('');
@@ -221,7 +220,7 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     dispatch(replaceOrgCode(('')));
     dispatch(replaceOrg({}))
     dispatch(replacePermissions({}))
-    setUserRole({})
+    dispatch(replaceUserRole({}))
     dispatch(replaceRoles([]))
   };
 

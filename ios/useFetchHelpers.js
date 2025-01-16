@@ -6,6 +6,7 @@ import { useUniversalState } from './Context';
 import { replaceLogo, replaceOrg, replaceOrgCode, replaceOrgs, replaceRoles } from './slices/orgDataSlice';
 import { useDispatch } from 'react-redux';
 import { replacePermissions } from './slices/permissionsSlice';
+import { replaceUserRole } from './slices/globalDataSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const useInfoHelpers = () => {
@@ -14,7 +15,6 @@ const useInfoHelpers = () => {
     roles,
     permissions,
     orgCode,
-    setUserRole,
     projectID,
     setTransferRequests,
   } = useUniversalState();
@@ -82,7 +82,7 @@ const useInfoHelpers = () => {
     const roles = await rolesData.json();
     const role = roles.find((role) => role.email === email)
     // console.log("ROLES", roles)
-    setUserRole(role)
+    dispatch(replaceUserRole(role))
     dispatch(replaceRoles(roles));
   }
 

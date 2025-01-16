@@ -8,6 +8,7 @@ import useInfoHelpers from '../../../useFetchHelpers';
 import { openJoinOrg } from '../../../slices/globalValuesSlice';
 import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole } from '../../../slices/orgDataSlice';
 import { useDispatch } from 'react-redux';
+import { editUserEmail } from '../../../slices/globalDataSlice';
 
 
 const useLoadingScreenHelpers = () => {
@@ -19,7 +20,6 @@ const useLoadingScreenHelpers = () => {
   
   const {
     orgCode,
-    setUserEmail,
     userEmail,
     setFirstName,
     setLastName,
@@ -111,7 +111,7 @@ const useLoadingScreenHelpers = () => {
           dispatch(replaceInviteRole(parseInt(r)));
           dispatch(openJoinOrg());
         }
-        setUserEmail(matchToken.userEmail);
+        dispatch(editUserEmail(matchToken.userEmail));
         setFirstName(matchToken.user.firstName);
         setLastName(matchToken.user.lastName);
         setAuthState(true);
