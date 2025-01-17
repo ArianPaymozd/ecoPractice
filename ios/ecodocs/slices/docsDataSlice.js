@@ -18,6 +18,11 @@ const docsDataSlice = createSlice({
       state.docInfo = action.payload
     },
     replaceElements: (state, action) => {
+      for (const e of action.payload) {
+        if (!e.page) {
+          e.page = 0
+        }
+      }
       state.elements = action.payload
     },
     replaceTags: (state, action) => {

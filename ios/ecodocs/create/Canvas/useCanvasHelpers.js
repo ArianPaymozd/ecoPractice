@@ -84,6 +84,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [canvasHeight, setCanvasHeight] = useState(docInfo.height)
   const [canvasWidth, setCanvasWidth] = useState(docInfo.width)
   const [showFontOptions, setShowFontOptions] = useState(false)
+  const [canvasPage, setCanvasPage] = useState(0)
   
 
 
@@ -661,6 +662,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     // if (x < docInfo.marginLeft || maxX > docInfo.width - docInfo.marginRight || y < docInfo.marginTop || maxY > docInfo.height - docInfo.marginBottom) return false
     for (const range of used) {
       if (range.id === selected.elementID) continue
+      const found = elements.find(element => element.elementID === range.id)
+      if (found.page !== canvasPage) continue
 
       if (Math.abs(x - range.xMin) < xLeftDiff) {
         xLeftDiff = Math.abs(x - range.xMin)
@@ -1800,6 +1803,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const middleY = (docInfo.height / 2) - (element.height / 2)
     element.x = middleX
     element.y = middleY
+    element.page = canvasPage
     if (elementType === "table" && !editingTable) {
       const cells = []
       for (let i = 0; i < element.rows; i++) {
@@ -2238,6 +2242,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     componentSearch, setComponentSearch,
     filteredComponents, setFilteredComponents,
     showFontOptions, setShowFontOptions,
+    canvasPage, setCanvasPage,
 
 
 
