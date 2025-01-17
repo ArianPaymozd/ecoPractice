@@ -21,6 +21,7 @@ import EcoRow from '../../../../../assets/icons/EcoRow.svg';
 import EcoSearchBackArrow from '../../../../../assets/icons/EcoSearchBackArrow.svg';
 import EcoClearAll from '../../../../../../assets/EcoClearAll.svg';
 import SvgButton from '../../../../../../ecoUI/SvgButton';
+import { replaceFiltered } from '../../../../../../slices/globalDataSlice';
 
 const ProjectPage = ({useCreatePageHelpers}) => {
   const {
@@ -30,7 +31,6 @@ const ProjectPage = ({useCreatePageHelpers}) => {
 
   const {
     projects,
-    setFiltered,
     getResponsiveHeight,
     getResponsiveWidth,
     deviceWidth,
@@ -101,7 +101,7 @@ const ProjectPage = ({useCreatePageHelpers}) => {
                   hitSlop={getResponsiveHeight(10)}
                   style={{ marginLeft: getResponsiveWidth(20) }}
                   onPress={() => {
-                    setFiltered([]);
+                    dispatch(replaceFiltered([]));
                     setProjectSearch('');
                     setSearching(true);
                   }}
@@ -174,7 +174,7 @@ const ProjectPage = ({useCreatePageHelpers}) => {
         >
           <Pressable
             onPress={() => {
-              setFiltered(projects);
+              dispatch(replaceFiltered(projects));
               setProjectSearch('');
               setSearching(false);
             }}

@@ -10,6 +10,7 @@ import { useGlobalState } from "../../../../Context"
 import { captureRef } from 'react-native-view-shot';
 import { useDispatch } from "react-redux"
 import { replaceDocInfo, replaceElements, replacePreviewElements, replaceVersions } from "../../../../slices/docsDataSlice"
+import { replaceForms } from "../../../../../slices/globalDataSlice"
 
 const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
 
@@ -17,7 +18,6 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
-    setForms
   } = useUniversalState()
 
   const {
@@ -910,7 +910,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     const docs = await getTemplates()
     const versions = await getVersions(docInfo.formID)
     dispatch(replaceVersions(versions))
-    setForms(docs)
+    dispatch(replaceForms(docs))
     dispatch(replaceElements(elements))
     dispatch(replaceDocInfo(template))
     setPopulateModal(true)

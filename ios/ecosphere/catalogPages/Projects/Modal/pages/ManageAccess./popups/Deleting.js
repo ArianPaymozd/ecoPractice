@@ -26,7 +26,6 @@ const Deleting = ({ useManageAccessHelpers }) => {
     orgCode, 
     getResponsiveHeight, 
     getResponsiveWidth, 
-    setProjects, 
     projects 
   } = useUniversalState();
 
@@ -34,7 +33,7 @@ const Deleting = ({ useManageAccessHelpers }) => {
   const {
     assigned, setAssigned,
     unassigned, setUnassigned,
-    filtered, setFiltered,
+    filtered, 
     searching, setSearching,
     search, setSearch,
     searchFocusState, setSearchFocusState,

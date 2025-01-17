@@ -24,7 +24,6 @@ const ProjectList = ({ useCopyAssetHelpers }) => {
     firstName,
     lastName,
     filtered,
-    setFiltered,
   } = useUniversalState();
 
   const {

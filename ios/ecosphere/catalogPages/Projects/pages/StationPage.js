@@ -48,18 +48,15 @@ const StationPage = ({useProjectHelpers}) => {
     orgCode,
     projects,
     filtered,
-    setFiltered,
     deviceWidth,
     deviceHeight,
     projectID,
-    setProjectID,
     getResponsiveWidth,
     getResponsiveHeight,
     userEmail,
     stationData,
     permissions,
-    timeConverter,  
-    setDocID
+    timeConverter,
   } = useUniversalState();
 
   const {

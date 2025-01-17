@@ -17,6 +17,7 @@ import EcoClearAll from '../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useDispatch, useSelector } from 'react-redux';
 import { replaceSort, choseSort, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState } from '../../slices/projectRenderSlice';
+import { replaceFiltered } from '../../../slices/globalDataSlice';
 
 
 const useProjectHelpers = () => {
@@ -52,11 +53,9 @@ const useProjectHelpers = () => {
     orgCode,
     projects,
     filtered,
-    setFiltered,
     deviceWidth,
     deviceHeight,
     projectID,
-    setProjectID,
     getResponsiveWidth,
     getResponsiveHeight,
     userEmail,
@@ -182,7 +181,7 @@ const useProjectHelpers = () => {
     for (const item of result) {
       newFiltered.push(item.item);
     }
-    setFiltered(newFiltered);
+    dispatch(replaceFiltered(newFiltered));
     dispatch(editProjectSearch(name));
   };
 

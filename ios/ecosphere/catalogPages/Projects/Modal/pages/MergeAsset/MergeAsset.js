@@ -32,7 +32,6 @@ const MergeAsset = ({ toggler }) => {
     firstName,
     lastName,
     filtered,
-    setFiltered,
   } = useUniversalState();
   const {
     listView,

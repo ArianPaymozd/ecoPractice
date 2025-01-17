@@ -47,6 +47,7 @@ import { useDispatch } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
 import { replaceLogo, replaceOrg, replaceOrgCode, replaceOrgs, replaceRoles } from '../../../slices/orgDataSlice';
 import { replacePermissions } from '../../../slices/permissionsSlice';
+import { editUserEmail, replaceAuthState, replaceFiltered, replaceFirstName, replaceLastName, replaceProfilePicture, replaceProjectID, replaceProjects, replaceUserRole } from '../../../slices/globalDataSlice';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
@@ -61,8 +62,6 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
   } = useGlobalState();
 
   const {
-    setProjects,
-    setFiltered,
     orgCode,
     deviceHeight,
     deviceWidth,
@@ -70,17 +69,10 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     userEmail,
     firstName,
     lastName,
-    setProfilePicture,
     logo,
-    setFirstName,
-    setLastName,
-    setUserEmail,
-    setAuthState,
-    setProjectID,
     profilePicture,
     getResponsiveHeight,
     getResponsiveWidth,
-    setUserRole,
   } = useUniversalState();
 
   const {
@@ -206,14 +198,14 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
   // HANDLERS
   const handleLogout = async () => {
     await AsyncStorage.clear();
-    setFiltered([]);
-    setProjects([]);
-    setUserEmail('');
-    setAuthState('');
-    setProjectID('');
-    setFirstName('');
-    setLastName('');
-    setProfilePicture('');
+    dispatch(replaceFiltered([]));
+    dispatch(replaceProjects([]));
+    dispatch(editUserEmail(''));
+    dispatch(replaceAuthState(''));
+    dispatch(replaceProjectID(''));
+    dispatch(replaceFirstName(''));
+    dispatch(replaceLastName(''));
+    dispatch(replaceProfilePicture(''));
     dispatch(replaceLogo(''));
     setShowMainNav(true);
     setPageState(0);
@@ -221,7 +213,7 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     dispatch(replaceOrgCode(('')));
     dispatch(replaceOrg({}))
     dispatch(replacePermissions({}))
-    setUserRole({})
+    dispatch(replaceUserRole({}))
     dispatch(replaceRoles([]))
   };
 
@@ -393,7 +385,7 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
 
     if (newProfilePicture) {
       const link = await editProfilePicture(userEmail, newProfilePicture);
-      setProfilePicture(link);
+      dispatch(replaceProfilePicture(link));
     }
 
     const token = await getToken();
@@ -403,8 +395,8 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     await fillPermissionInfo()
     await fillRoleInfo()
 
-    setFirstName(matchToken.user.firstName);
-    setLastName(matchToken.user.lastName);
+    dispatch(replaceFirstName(matchToken.user.firstName));
+    dispatch(replaceLastName(matchToken.user.lastName));
     setNewProfilePicture(null);
     setSelectedSetting('');
   };

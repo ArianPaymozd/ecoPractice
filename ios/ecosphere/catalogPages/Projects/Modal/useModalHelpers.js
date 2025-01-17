@@ -45,6 +45,7 @@ import Config from '../../../../Config';
 import useAWSHelpers from '../../../helpers/awsHelpers';
 import { useDispatch } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../../slices/globalValuesSlice';
+import { replaceFiltered, replaceProjectID, replaceProjects } from '../../../../slices/globalDataSlice';
 
 
 
@@ -69,12 +70,9 @@ const useModalHelpers = (useCatalogHelpers) => {
   } = useGlobalState();
 
   const {
-    setProjects,
     orgs,
     projects,
-    setFiltered,
     orgCode,
-    setProjectID,
     projectID,
     userEmail,
     isConnected,
@@ -232,8 +230,8 @@ const useModalHelpers = (useCatalogHelpers) => {
   const handleDeleteProject = async () => {
     await deleteProject(modalProjectID);
     const projects = await getProjects(orgCode);
-    setProjects(projects);
-    setFiltered(projects);
+    dispatch(replaceProjects(projects));
+    dispatch(replaceFiltered(projects));
   };
 
   const handleCloseModal = () => {
@@ -253,7 +251,7 @@ const useModalHelpers = (useCatalogHelpers) => {
   };
 
   const handleSelectedProject = async (modalProjectID) => {
-    setProjectID(modalProjectID);
+    dispatch(replaceProjectID(modalProjectID));
     // await getProjectAAs(modalProjectID);
     await getProjectStations(modalProjectID);
     // await getProjectDocs(projectID)
@@ -324,8 +322,8 @@ const useModalHelpers = (useCatalogHelpers) => {
           curData.projects = curProjects;
           await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
           await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-          setProjects(curProjects);
-          setFiltered(curProjects);
+          dispatch(replaceProjects(curProjects));
+          dispatch(replaceFiltered(curProjects));
           return
         }
         await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
@@ -363,8 +361,8 @@ const useModalHelpers = (useCatalogHelpers) => {
           curData.projects = curProjects;
           await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
           await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-          setProjects(curProjects);
-          setFiltered(curProjects);
+          dispatch(replaceProjects(curProjects));
+          dispatch(replaceFiltered(curProjects));
           return
         }
         await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
@@ -402,8 +400,8 @@ const useModalHelpers = (useCatalogHelpers) => {
           curData.projects = curProjects;
           await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
           await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-          setProjects(curProjects);
-          setFiltered(curProjects);
+          dispatch(replaceProjects(curProjects));
+          dispatch(replaceFiltered(curProjects));
           return
         }
         await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
@@ -545,15 +543,15 @@ const useModalHelpers = (useCatalogHelpers) => {
           curData.projects = curProjects;
           await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
           await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-          setProjects(curProjects);
-          setFiltered(curProjects);
+          dispatch(replaceProjects(curProjects));
+          dispatch(replaceFiltered(curProjects));
         } else {
           await handleDeleteProject(
             modalProjectID,
             projectAAs,
             projectStations,
-            setProjects,
-            setFiltered,
+            (p) => dispatch(replaceProjects(p)),
+            (f) => dispatch(replaceFiltered(f)),
             orgCode,
             handleSelectedProject
           );

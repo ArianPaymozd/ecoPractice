@@ -11,10 +11,13 @@ import EcoProfile from '../assets/icons/EcoProfile.svg';
 import EcoLocked from '../../assets/EcoLocked.svg';
 import EcoCreateAdd from '../assets/icons/EcoCreateAdd.svg';
 import { useUniversalState } from '../../Context';
+import { replaceProjectID } from '../../slices/globalDataSlice';
+import { useDispatch } from 'react-redux';
 
 const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
-  const { setProjectID, isConnected, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
+  const { isConnected, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
   const { setShowCreatePage, setSelectedApp, setShowLicensePage, setShowStripe } = useGlobalState();
+  const dispatch = useDispatch();
   return (
     <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
       <View style={{ ...gridArea(109, 9, [-30, 3, 30, 6]), flexDirection: 'row', justifyContent: 'center' }}>
@@ -27,7 +30,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
         <TouchableOpacity
           onPress={() => {
             setOmnibarSelectionState('projects');
-            setProjectID(''), setSelectedApp('');
+            dispatch(replaceProjectID('')), setSelectedApp('');
           }}
           style={{ alignItems: 'center' }}
         >

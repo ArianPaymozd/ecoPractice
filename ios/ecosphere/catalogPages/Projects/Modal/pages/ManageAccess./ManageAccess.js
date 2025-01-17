@@ -29,7 +29,6 @@ const ManageAccess = ({ toggler }) => {
     orgCode, 
     getResponsiveHeight, 
     getResponsiveWidth, 
-    setProjects, 
     projects 
   } = useUniversalState();
 
@@ -38,7 +37,7 @@ const ManageAccess = ({ toggler }) => {
   const {
     assigned, setAssigned,
     unassigned, setUnassigned,
-    filtered, setFiltered,
+    filtered,
     searching, setSearching,
     search, setSearch,
     searchFocusState, setSearchFocusState,

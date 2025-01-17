@@ -3,6 +3,7 @@ import { useUniversalState } from '../Context';
 import { createFetchHelpers } from './useFetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './slices/docsDataSlice';
+import { replaceForms } from '../slices/globalDataSlice';
 
 const GlobalContext = React.createContext();
 
@@ -12,7 +13,6 @@ export function useGlobalState() {
 
 export function ContextProvider({ children }) {
   const {
-    setForms,
     forms,
   } = useUniversalState();
   
@@ -50,14 +50,14 @@ export function ContextProvider({ children }) {
   const clearedElements = useSelector(selectClearedElements)
 
   const fetchHelpers = createFetchHelpers({
-    setForms,
+    setForms: (f) => dispatch(replaceForms(f)),
     forms
   });
 
   const handleFavoriteTemplate = async (formID, status) => {
     await fetchHelpers.updateForm(formID, 'favorite', !status)
     const templates = await fetchHelpers.getTemplates()
-    setForms(templates)
+    dispatch(replaceForms(templates))
     return templates
   }
 

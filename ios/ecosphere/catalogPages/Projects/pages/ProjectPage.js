@@ -22,6 +22,7 @@ import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpanti
 import SvgButton from '../../../../ecoUI/SvgButton';
 import Search from '../../../../ecoUI/Search';
 import TabletProject from '../../../components/TabletProject';
+import { replaceFiltered } from '../../../../slices/globalDataSlice';
 
 const ProjectPage = ({useProjectHelpers}) => {
   const {
@@ -49,11 +50,9 @@ const ProjectPage = ({useProjectHelpers}) => {
     orgCode,
     projects,
     filtered,
-    setFiltered,
     deviceWidth,
     deviceHeight,
     projectID,
-    setProjectID,
     getResponsiveWidth,
     getResponsiveHeight, 
     getResponsiveTabletHeight,
@@ -333,11 +332,18 @@ const ProjectPage = ({useProjectHelpers}) => {
               <View>
                 <View
                   style={{
-                    backgroundColor: '#1e1e1e',
-                    marginBottom: getResponsiveHeight(8),
-                    flexDirection: 'row',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
+                    fontFamily: 'Poppins-Medium',
+                    fontSize: getResponsiveHeight(16),
+                    color: '#f1f1f1',
+                    maxWidth: getResponsiveWidth(285),
+                  }}
+                >
+                  {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}
+                </Text>
+                <TouchableOpacity
+                  onPress={() => {
+                    dispatch(replaceExpantionMap(''));
+                    dispatch(replaceFiltered(projects));
                   }}
                 >
                   <Text
@@ -382,9 +388,19 @@ const ProjectPage = ({useProjectHelpers}) => {
                     >
                       {!expantionMap.length && <View 
                         style={{
-                          width: "100%",
-                          flexDirection: 'row',
-                          justifyContent: 'space-between',
+                          fontFamily: 'Poppins-SemiBold',
+                          color: '#f1f1f1',
+                          fontSize: isTablet
+                          ? getResponsiveTabletHeight(17)
+                          : getResponsiveHeight(16),
+                        }}
+                      >
+                        {catagory}
+                      </Text>
+                      {projectData.length > 10 && <TouchableOpacity
+                        onPress={() => {
+                          dispatch(replaceExpantionMap(catagory));
+                          dispatch(replaceFiltered(projectData));
                         }}
                       >
                         <Text

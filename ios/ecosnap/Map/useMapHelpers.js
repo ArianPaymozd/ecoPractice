@@ -8,6 +8,7 @@ import * as Location from 'expo-location';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../slices/globalValuesSlice';
+import { replaceStationID } from '../../slices/globalDataSlice';
 
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
@@ -23,7 +24,6 @@ const useMapHelpers = () => {
 
   const {
     stationData,
-    setStationID,
     getResponsiveHeight,
     getResponsiveWidth,
     images
@@ -133,7 +133,7 @@ const useMapHelpers = () => {
 
   const selectMarker = (station) => {
     getStations(false, station.stationID);
-    setStationID(station.stationID);
+    dispatch(replaceStationID(station.stationID));
     setNewLocation(station.unplaced ? initialLocation : {lat: station.stationLat, lng: station.stationLng});
     setSelectedStation(station);
     setSelectedStationImages(images.filter((image) => image.stationID === station.stationID));

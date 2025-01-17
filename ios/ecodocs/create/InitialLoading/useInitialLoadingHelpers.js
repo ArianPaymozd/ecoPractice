@@ -4,6 +4,7 @@ import { useUniversalState } from "../../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
 import { useDispatch } from "react-redux";
 import { replaceDocInfo, replaceElements, replaceShownPages, replaceSurveyElements, replaceSurveyInfo, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
+import { replaceForms, replaceSurveys } from "../../../slices/globalDataSlice";
 
 const useInitialLoadingHelpers = (useCreateHelpers) => {
 
@@ -14,12 +15,10 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
     mostUsedTags, setMostUsedTags,
   } = useGlobalState()
   const {
-    docID, setDocID,
+    docID,
     projectID,
-    setSurveys,
     userEmail,
     docUserState,
-    setForms,
     docsSurveyVersion
   } = useUniversalState()
   const {
@@ -87,7 +86,7 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
         setLoadState(prev => prev + 1)
       }, 250) 
       const surveys = await getSurveys(projectID)
-      setSurveys(surveys)
+      dispatch(replaceSurveys(surveys))
       const mostUsed = await getMostUsedTags()
       setMostUsedTags(mostUsed)
       const tags = await getProjectTags()
@@ -114,7 +113,7 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
         setShowLoading(false)
       } else {
         const templates = await getTemplates()
-        setForms(templates)
+        dispatch(replaceForms(templates))
         clearInterval(interval)
         setLoadState(100)
         setTimeout(() => {
