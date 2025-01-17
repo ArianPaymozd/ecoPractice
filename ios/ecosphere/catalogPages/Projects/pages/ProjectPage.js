@@ -314,10 +314,7 @@ const ProjectPage = ({useProjectHelpers}) => {
             </TouchableOpacity>
           </View>
         }
-        <View style={{ 
-          //...gridArea(844, 9, [!searching ? 50 : 110, 1, !searching ? 618 : 844, 8]),
-
-        }}>
+        <View>
           <ScrollView
             showsVerticalScrollIndicator={false}
             stickyHeaderIndices={expantionMap.length ? [0] : null}
@@ -338,33 +335,35 @@ const ProjectPage = ({useProjectHelpers}) => {
                     maxWidth: getResponsiveWidth(285),
                   }}
                 >
-                  {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}
-                </Text>
-                <TouchableOpacity
-                  onPress={() => {
-                    dispatch(replaceExpantionMap(''));
-                    dispatch(replaceFiltered(projects));
-                  }}
-                >
-                  <Text
-                    numberOfLines={1}
-                    style={{
-                      fontFamily: 'Poppins-Medium',
-                      fontSize: getResponsiveHeight(16),
-                      color: '#f1f1f1',
-                      maxWidth: getResponsiveWidth(285),
-                    }}
-                  >
+                  <Text>
                     {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}
                   </Text>
-                  <TouchableOpacity
+                  <View
                     onPress={() => {
                       dispatch(replaceExpantionMap(''));
-                      setFiltered(projects);
+                      dispatch(replaceFiltered(projects));
                     }}
                   >
-                    <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>View Less</Text>
-                  </TouchableOpacity>
+                    <Text
+                      numberOfLines={1}
+                      style={{
+                        fontFamily: 'Poppins-Medium',
+                        fontSize: getResponsiveHeight(16),
+                        color: '#f1f1f1',
+                        maxWidth: getResponsiveWidth(285),
+                      }}
+                    >
+                      {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}
+                    </Text>
+                    <TouchableOpacity
+                      onPress={() => {
+                        dispatch(replaceExpantionMap(''));
+                        setFiltered(projects);
+                      }}
+                    >
+                      <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>View Less</Text>
+                    </TouchableOpacity>
+                  </View>
                 </View>
               </View>
             }
@@ -386,7 +385,8 @@ const ProjectPage = ({useProjectHelpers}) => {
                         //marginLeft: index % 2 === 0 & Device.deviceType===2 ? getResponsiveTabletWidth(0) : getResponsiveTabletWidth(20),
                       }}
                     >
-                      {!expantionMap.length && <View 
+                      {!expantionMap.length &&
+                      <Text
                         style={{
                           fontFamily: 'Poppins-SemiBold',
                           color: '#f1f1f1',
@@ -397,7 +397,8 @@ const ProjectPage = ({useProjectHelpers}) => {
                       >
                         {catagory}
                       </Text>
-                      {projectData.length > 10 && <TouchableOpacity
+                      }
+                      {projectData.length > 10 && <View
                         onPress={() => {
                           dispatch(replaceExpantionMap(catagory));
                           dispatch(replaceFiltered(projectData));
