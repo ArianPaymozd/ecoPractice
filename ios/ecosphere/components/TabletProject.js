@@ -8,7 +8,7 @@ import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 import { useDispatch } from 'react-redux';
 import { startBuffering, stopBuffering } from '../../slices/globalValuesSlice';
 
-const TabletProject = ({ projectName, projectID, projObj, showMore = false }) => {
+const TabletProject = ({ projectName, projectID, projObj, showMore = false, idx }) => {
   const { getProjectStations, setIsModalVisible, setModalProjectID, setShowMainNav, listView, getProjectDocs } = useGlobalState();
   const { setProjectID, setProjectClient, updateStations, getResponsiveTabletHeight, getResponsiveTabletWidth } = useUniversalState();
   const [lines, setLines] = useState(1);
@@ -38,6 +38,7 @@ const TabletProject = ({ projectName, projectID, projObj, showMore = false }) =>
         borderRadius: 7, paddingLeft: getResponsiveTabletWidth(16),
         width: getResponsiveTabletWidth(348),
         height: getResponsiveTabletHeight(136),
+        marginLeft: idx % 2 === 0 ? getResponsiveTabletWidth(0) : getResponsiveTabletWidth(84),
       }}
     >
       <View>

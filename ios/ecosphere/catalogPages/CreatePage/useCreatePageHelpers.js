@@ -337,26 +337,35 @@ const useCreatePageHelpers = () => {
   const handleProjectCreation = async () => {
     let hasError = false;
     if (!newName.length || newName[0] === ' ') {
-      setNewProjNameError('Please enter a valid project name.');
+      //setNewProjNameError('Please enter a valid project name.');
+      dispatch(replacePopupMsg({ message: 'Please enter a valid project name.', success: false }));
+      dispatch(triggerPopupMsgClear());
       hasError = true;
     }
     if (projects.some((project) => project.projectName === newName)) {
-      setNewProjNameError('A project with this name already exists. Please enter another project name.');
+      dispatch(replacePopupMsg({ message: 'A project with this name already exists.', success: false }));
+      //setNewProjNameError('A project with this name already exists. Please enter another project name.');
+      dispatch(triggerPopupMsgClear());
       hasError = true;
     }
     if (!newClient.length || newClient[0] === ' ') {
-      setNewClientError('Please enter a valid client name.');
+      //setNewClientError('Please enter a valid client name.');
+      dispatch(replacePopupMsg({ message: 'Please enter a valid client name', success: false }));
+      dispatch(triggerPopupMsgClear());
       hasError = true;
     }
     if (!newNumber.length || newNumber[0] === ' ') {
-      setNewProjNumError('Please enter a valid project number.');
+      //setNewProjNumError('Please enter a valid project number.');
+      dispatch(replacePopupMsg({ message: 'Please enter a valid project number.', success: false }));
+      dispatch(triggerPopupMsgClear());
       hasError = true;
     }
     if (projects.some((project) => project.projectNumber === newNumber)) {
-      setNewProjNumError('A project with this number already exists. Please enter another project number.');
+      //setNewProjNumError('A project with this number already exists. Please enter another project number.');
+      dispatch(replacePopupMsg({ message: 'This project number is taken. Please select another.', success: false }));
+      dispatch(triggerPopupMsgClear());
       hasError = true;
     }
-
     if (hasError) {
       return;
     }

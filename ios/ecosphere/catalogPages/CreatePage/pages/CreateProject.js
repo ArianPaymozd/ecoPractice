@@ -75,13 +75,39 @@ const CreateProject = ({useCreatePageHelpers}) => {
       <PopupInputVer
         title='Create New Project'
         inputTitle={['Project Name *', 'Client Name *', 'Project Number *']}
-        placeholder={['Enter project name', 'Enter client name', 'Enter project number']}
-        value={[newName, newClient, newNumber]}
-        onChangeText={[setNewName, setNewClient, setNewNumber]}
-        inputs={3}
+        placeholder={['Enter project name', 'Enter client name',]}
+        value={[newName, newClient]}
+        onChangeText={[setNewName, setNewClient]}
+        inputs={2}
       >
         <View style={{
-          marginTop: Device.deviceType===2 ? getResponsiveTabletHeight(-48) : getResponsiveHeight(-52),
+          flexDirection: 'column',
+        }}>
+          <Text style={{
+              fontSize: Device.deviceType === 2 ? getResponsiveTabletHeight(13.5) : getResponsiveHeight(12.5),
+              color: '#f1f1f1',
+              fontFamily: 'Poppins-Medium',
+              marginBottom: Device.deviceType===2 ? getResponsiveTabletHeight(20) : getResponsiveHeight(16),
+            }}>
+              Project Number *
+            </Text>
+
+            <TextInput 
+              placeholder='Enter Project Number'
+              placeholderTextColor= '#cccccc'
+              value = {newNumber}
+              onChangeText={setNewNumber}
+              style={{
+                borderBottomColor: '#717171',
+                borderBottomWidth: 1,
+                paddingBottom: Device.deviceType===2 ? getResponsiveTabletHeight(8) : getResponsiveHeight(8),
+                fontFamily: 'Poppins-Regular',
+                fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(14) : getResponsiveHeight(14),
+                color: '#f1f1f1',
+              }}
+            />
+        </View>
+        <View style={{
           flexDirection: 'column',
         }}>
           <Text style={{

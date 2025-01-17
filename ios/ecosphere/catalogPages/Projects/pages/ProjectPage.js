@@ -8,8 +8,6 @@ import Project from '../../../components/Project';
 import SubProject from '../../../components/SubProject';
 import { useUniversalState } from '../../../../Context';
 import * as Device from 'expo-device';
-// import ProjectCard from '../../../../ecoUI/Project';
-
 
 
 import EcoRow from '../../../assets/icons/EcoRow.svg';
@@ -113,325 +111,362 @@ const ProjectPage = ({useProjectHelpers}) => {
 
   return (
     <>
-      <View style={{ ...gridArea(844, 9, [76, 1, 118, 8]) }}>
+      <View style={{
+        paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
+      }}>
+        {/* <View style={{ ...gridArea(844, 9, [76, 1, 118, 8]) }}>
+          {!searching &&
+            <Text style={{ ...styles.headerText }}>Projects</Text>
+          }
+        </View> */}
         {!searching &&
-          <Text style={{ ...styles.headerText }}>Projects</Text>
-        }
-      </View>
-      {!searching &&
-        <View
-          style={{ ...gridArea(844, 9, [78, 7, 118, 8]), flexDirection: 'row', justifyContent: 'flex-end', zIndex: 5 }}
-        >
-          {isConnected && userRole.role < 2 && <TouchableOpacity
-          hitSlop={getResponsiveHeight(10)}
-            onPress={() => {
-              dispatch(openArchive())
-              setShowMainNav(false)
-            }}
-          >
-            <View>
-              <EcoArchive
-                height={getResponsiveHeight(21)}
-                width={getResponsiveWidth(19)}
-              />
-            </View>
-          </TouchableOpacity>}
-          {!isTablet && <SvgButton 
-            hitSlop={getResponsiveHeight(10)}
-            style={{ marginLeft: getResponsiveWidth(20) }}
-            onPress={() => setListView((prev) => !prev)}
-          >
-              {!listView &&
-                <EcoRow
-                  height={getResponsiveHeight(21)}
-                  width={getResponsiveHeight(21)}
-                />
-              }
-              {listView &&
-                <EcoGrid 
-                  height={getResponsiveHeight(21)}
-                  width={getResponsiveHeight(21)}
-                />
-              }
-          </SvgButton>}
-          <SvgButton
-            hitSlop={getResponsiveHeight(10)}
-            style={{ marginLeft: isTablet
-              ? getResponsiveTabletWidth(24)
-              : getResponsiveWidth(20) }}
-            onPress={() => {
-              setFiltered([]);
-              dispatch(editProjectSearch(''));
-              setSearching(true);
-              setShowMainNav(false);
-            }}
-          >
-              <EcoSearch
-                height={getResponsiveHeight(21)}
-                width={getResponsiveHeight(21)}
-              />
-          </SvgButton>
-        </View>
-      }
-      {searching && projectID.length === 0 &&
-        <View style={{
-          marginTop: getResponsiveHeight(60),
-        }}>
-          <Search 
-            backHandler={() => {
-              setFiltered(projects);
-              dispatch(editProjectSearch(''));
-              setSearching(false);
-              setShowMainNav(true);
-            }}
-            subtext={'Search Project'}
-            clearHandler={() => {
-              handleProjectSearch('');
-            }}
-            searching={searching}
-            autofocus={true}
-            searchValue={projectSearch}
-            searchOnChange={handleProjectSearch}
-          />
-        </View>
-        // <View
-        //   style={{
-        //     ...gridArea(844, 9, [68, 1, 112, 8]),
-        //     ...styles.searchBarView,
-        //     borderColor: searchFocusState ? '#3886C7' : '#696969',
-        //     flexDirection: 'row',
-        //     alignItems: 'center',
-        //   }}
-        // >
-        //   <Pressable
-        //     onPress={() => {
-        //       setFiltered(projects);
-        //       dispatch(editProjectSearch(''));
-        //       setSearching(false);
-        //       setShowMainNav(true);
-        //     }}
-        //     style={{ ...styles.searchButtonPadding }}
-        //   >
-        //     <EcoSearchBackArrow />
-        //   </Pressable>
-        //   <TextInput
-        //     autoFocus={true}
-        //     onBlur={() => dispatch(blurSearch)}
-        //     onFocus={() => dispatch(focusSearch)}
-        //     placeholder='Search Project'
-        //     placeholderTextColor={styles.searchBarPlaceholderText.color}
-        //     placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
-        //     style={{ ...styles.searchBar, ...styles.searchBarInputText }}
-        //     value={projectSearch}
-        //     onChangeText={handleProjectSearch}
-        //   />
-        //   <Pressable
-        //     onPress={() => {
-        //       handleProjectSearch('');
-        //     }}
-        //     style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
-        //   >
-        //     <EcoClearAll />
-        //   </Pressable>
-        // </View>
-      }
-      {searching && !isTablet &&
-        <View
-          style={{
-            ...gridArea(844, 9, [138, 7, 155, 8]),
-            flexDirection: 'row',
-            justifyContent: 'flex-end',
-            zIndex: 5,
-          }}
-        >
-          <SvgButton 
-            onPress={() => setListView((prev) => !prev)}
-            hitSlop={getResponsiveHeight(10)}
-          >
-              {!listView &&
-                <EcoRow />
-              }
-              {listView &&
-                <EcoGrid />
-              }
-          </SvgButton>
-        </View>
-      }
-      {!searching &&
-        <View style={{ ...gridArea(844, 9, [154, 1, 200, 8]), zIndex: 5 }}>
-          <TouchableOpacity
-            style={{
-              paddingHorizontal: getResponsiveWidth(16),
-              paddingVertical: getResponsiveHeight(10),
-              borderRadius: 6,
-              borderWidth: 1,
-              borderColor: '#696969',
-              backgroundColor: 'black',
+          <View
+            style={{ 
+              flexDirection: 'row', 
+              zIndex: 5,
+              marginTop: isTablet ? getResponsiveTabletHeight(60) : getResponsiveHeight(76),
               justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
+            <Text style={{
+              color: '#F1F1F1',
+              fontSize: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(22),
+              fontFamily: 'Poppins-SemiBold',
+            }}>
+              Projects
+            </Text>
+            <View style={{
               flexDirection: 'row',
               alignItems: 'center',
-              backgroundColor: '#0d0d0d',
-            }}
-            onPress={() => handleToggleDropdown(true)}
-          >
-            <Text style={{ color: '#f1f1f1', fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Regular' }}>
-              {
-                [
-                  { label: 'Project Name', value: 'name' },
-                  { label: 'Project Client', value: 'client' },
-                  { label: 'Project Number (Numeric Order)', value: 'number' },
-                  { label: 'Folder', value: 'folder' },
-                  { label: 'Favorite', value: 'favorite' },
-                ].filter((item) => item.value === sortState)[0].label
-              }
-            </Text>
-            <View style={{ marginLeft: getResponsiveWidth(22) }}>
-              <EcoSnapDropDownArrow
-                height={getResponsiveHeight(7)}
-                width={getResponsiveWidth(14)}
-              />
-            </View>
-          </TouchableOpacity>
-        </View>
-      }
-      <View style={{ ...gridArea(844, 9, [!searching ? 50 : 110, 1, !searching ? 618 : 844, 8]) }}>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          stickyHeaderIndices={expantionMap.length ? [0] : null}
-          style={{ height: getResponsiveHeight(612), position: 'absolute', marginTop: getResponsiveHeight(40), top: !searching ? getResponsiveHeight(140) : getResponsiveHeight(20) }}
-        >
-          {expantionMap.length > 0 &&
-            <View>
-              <View
-                style={{
-                  backgroundColor: '#1e1e1e',
-                  marginBottom: getResponsiveHeight(8),
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
+            }}>
+              {isConnected && userRole.role < 2 && <TouchableOpacity
+              hitSlop={getResponsiveHeight(10)}
+                onPress={() => {
+                  dispatch(openArchive())
+                  setShowMainNav(false)
                 }}
               >
-                <Text
-                  numberOfLines={1}
-                  style={{
-                    fontFamily: 'Poppins-Medium',
-                    fontSize: getResponsiveHeight(16),
-                    color: '#f1f1f1',
-                    maxWidth: getResponsiveWidth(285),
-                  }}
-                >
-                  {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}
-                </Text>
-                <TouchableOpacity
-                  onPress={() => {
-                    dispatch(replaceExpantionMap(''));
-                    setFiltered(projects);
-                  }}
-                >
-                  <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>View Less</Text>
-                </TouchableOpacity>
-              </View>
+                <View>
+                  <EcoArchive
+                    height={getResponsiveHeight(21)}
+                    width={getResponsiveWidth(19)}
+                  />
+                </View>
+              </TouchableOpacity>}
+              {!isTablet && <SvgButton 
+                hitSlop={getResponsiveHeight(10)}
+                style={{ marginLeft: getResponsiveWidth(20) }}
+                onPress={() => setListView((prev) => !prev)}
+              >
+                  {!listView &&
+                    <EcoRow
+                      height={getResponsiveHeight(21)}
+                      width={getResponsiveHeight(21)}
+                    />
+                  }
+                  {listView &&
+                    <EcoGrid 
+                      height={getResponsiveHeight(21)}
+                      width={getResponsiveHeight(21)}
+                    />
+                  }
+              </SvgButton>}
+              <SvgButton
+                hitSlop={getResponsiveHeight(10)}
+                style={{ marginLeft: isTablet
+                  ? getResponsiveTabletWidth(24)
+                  : getResponsiveWidth(20) }}
+                onPress={() => {
+                  setFiltered([]);
+                  dispatch(editProjectSearch(''));
+                  setSearching(true);
+                  setShowMainNav(false);
+                }}
+              >
+                  <EcoSearch
+                    height={getResponsiveHeight(21)}
+                    width={getResponsiveHeight(21)}
+                  />
+              </SvgButton>
             </View>
-          }
-          <Pressable>
-            {
-              Object.keys(renderedProjects).map((catagory, index) => {
-                const projectData = renderedProjects[catagory];
-                return (
-                  <View
+          </View>
+        }
+        {searching && projectID.length === 0 &&
+          <View style={{
+            marginTop: getResponsiveHeight(60),
+          }}>
+            <Search 
+              backHandler={() => {
+                setFiltered(projects);
+                dispatch(editProjectSearch(''));
+                setSearching(false);
+                setShowMainNav(true);
+              }}
+              subtext={'Search Project'}
+              clearHandler={() => {
+                handleProjectSearch('');
+              }}
+              searching={searching}
+              autofocus={true}
+              searchValue={projectSearch}
+              searchOnChange={handleProjectSearch}
+            />
+          </View>
+          // <View
+          //   style={{
+          //     ...gridArea(844, 9, [68, 1, 112, 8]),
+          //     ...styles.searchBarView,
+          //     borderColor: searchFocusState ? '#3886C7' : '#696969',
+          //     flexDirection: 'row',
+          //     alignItems: 'center',
+          //   }}
+          // >
+          //   <Pressable
+          //     onPress={() => {
+          //       setFiltered(projects);
+          //       dispatch(editProjectSearch(''));
+          //       setSearching(false);
+          //       setShowMainNav(true);
+          //     }}
+          //     style={{ ...styles.searchButtonPadding }}
+          //   >
+          //     <EcoSearchBackArrow />
+          //   </Pressable>
+          //   <TextInput
+          //     autoFocus={true}
+          //     onBlur={() => dispatch(blurSearch)}
+          //     onFocus={() => dispatch(focusSearch)}
+          //     placeholder='Search Project'
+          //     placeholderTextColor={styles.searchBarPlaceholderText.color}
+          //     placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
+          //     style={{ ...styles.searchBar, ...styles.searchBarInputText }}
+          //     value={projectSearch}
+          //     onChangeText={handleProjectSearch}
+          //   />
+          //   <Pressable
+          //     onPress={() => {
+          //       handleProjectSearch('');
+          //     }}
+          //     style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
+          //   >
+          //     <EcoClearAll />
+          //   </Pressable>
+          // </View>
+        }
+        {searching && !isTablet &&
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'flex-end',
+              zIndex: 5,
+            }}
+          >
+            <SvgButton 
+              onPress={() => setListView((prev) => !prev)}
+              hitSlop={getResponsiveHeight(10)}
+            >
+                {!listView &&
+                  <EcoRow />
+                }
+                {listView &&
+                  <EcoGrid />
+                }
+            </SvgButton>
+          </View>
+        }
+        {!searching &&
+          <View style={{ 
+            zIndex: 5,
+            marginTop: isTablet ? getResponsiveTabletHeight(40) : getResponsiveHeight(36),
+          }}>
+            <TouchableOpacity
+              style={{
+                paddingHorizontal: isTablet ? getResponsiveTabletWidth(20) : getResponsiveWidth(16),
+                paddingVertical: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(10),
+                borderRadius: 5,
+                borderWidth: isTablet ? 1.4 : 1,
+                borderColor: '#696969',
+                backgroundColor: 'black',
+                justifyContent: 'space-between',
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: '#0d0d0d',
+              }}
+              onPress={() => handleToggleDropdown(true)}
+            >
+              <Text style={{ color: '#f1f1f1', fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(13), fontFamily: 'Poppins-Regular' }}>
+                {
+                  [
+                    { label: 'Project Name', value: 'name' },
+                    { label: 'Project Client', value: 'client' },
+                    { label: 'Project Number (Numeric Order)', value: 'number' },
+                    { label: 'Folder', value: 'folder' },
+                    { label: 'Favorite', value: 'favorite' },
+                  ].filter((item) => item.value === sortState)[0].label
+                }
+              </Text>
+              <View>
+                <EcoSnapDropDownArrow
+                  height={getResponsiveHeight(7)}
+                  width={getResponsiveWidth(14)}
+                />
+              </View>
+            </TouchableOpacity>
+          </View>
+        }
+        <View style={{ 
+          //...gridArea(844, 9, [!searching ? 50 : 110, 1, !searching ? 618 : 844, 8]),
+
+        }}>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            stickyHeaderIndices={expantionMap.length ? [0] : null}
+            style={{ 
+              height: getResponsiveHeight(612), 
+              position: 'absolute', 
+              marginTop: isTablet ? getResponsiveTabletHeight(36) : getResponsiveHeight(32), 
+              //top: !searching ? getResponsiveHeight(32) : getResponsiveHeight(20) 
+            }}
+          >
+            {expantionMap.length > 0 &&
+              <View>
+                <View
+                  style={{
+                    backgroundColor: '#1e1e1e',
+                    marginBottom: getResponsiveHeight(8),
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  }}
+                >
+                  <Text
+                    numberOfLines={1}
                     style={{
-                      width: getResponsiveWidth(358),
-                      marginTop: index === 0 ? 0 : 
-                      isTablet 
-                      ? getResponsiveTabletHeight(28)
-                      : projectVerticalMargin * 2,
+                      fontFamily: 'Poppins-Medium',
+                      fontSize: getResponsiveHeight(16),
+                      color: '#f1f1f1',
+                      maxWidth: getResponsiveWidth(285),
                     }}
                   >
-                    {!expantionMap.length && <View 
+                    {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}
+                  </Text>
+                  <TouchableOpacity
+                    onPress={() => {
+                      dispatch(replaceExpantionMap(''));
+                      setFiltered(projects);
+                    }}
+                  >
+                    <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>View Less</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            }
+            <Pressable style={{
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+            }}>
+              {
+                Object.keys(renderedProjects).map((catagory, index) => {
+                  const projectData = renderedProjects[catagory];
+                  return (
+                    <View
                       style={{
-                        width: "100%",
-                        flexDirection: 'row',
-                        justifyContent: 'space-between',
+                        width: getResponsiveWidth(358),
+                        marginTop: index === 0 ? 0 : 
+                        isTablet 
+                        ? getResponsiveTabletHeight(36)
+                        : getResponsiveHeight(36),
+                        //marginLeft: index % 2 === 0 & Device.deviceType===2 ? getResponsiveTabletWidth(0) : getResponsiveTabletWidth(20),
                       }}
                     >
-                      <Text
+                      {!expantionMap.length && <View 
                         style={{
-                          fontFamily: 'Poppins-SemiBold',
-                          color: '#f1f1f1',
-                          fontSize: isTablet
-                          ? getResponsiveTabletHeight(17)
-                          : getResponsiveHeight(16),
-                        }}
-                      >
-                        {catagory}
-                      </Text>
-                      {projectData.length > 10 && <TouchableOpacity
-                        onPress={() => {
-                          dispatch(replaceExpantionMap(catagory));
-                          setFiltered(projectData);
+                          width: "100%",
+                          flexDirection: 'row',
+                          justifyContent: 'space-between',
                         }}
                       >
                         <Text
                           style={{
                             fontFamily: 'Poppins-SemiBold',
-                            color: '#93DDFF',
-                            fontSize: getResponsiveHeight(15),
+                            color: '#f1f1f1',
+                            fontSize: isTablet
+                            ? getResponsiveTabletHeight(17)
+                            : getResponsiveHeight(16),
                           }}
                         >
-                          View All
+                          {catagory}
                         </Text>
-                      </TouchableOpacity>}
-                    </View>}
-                    <View
-                      style={{
-                        flexWrap: 'wrap',
-                        flexDirection: 'row',
-                        width: getResponsiveWidth(358),
-                      }}
-                    >
-                      {
-                        projectData.slice(0, expantionMap.length ? filtered.length : 10).map((project, idx) => {
-                          return (
-                            <View
-                              style={{
-                                height: isTablet
-                                ? getResponsiveTabletHeight(136)
-                                : projectHeight,
-                                width: projectWidth,
-                                marginVertical: projectVerticalMargin,
-                                marginRight: !listView && idx % 2 === 0 ? getResponsiveWidth(14) : 0,
-                              }}
-                            >
-                              {!isTablet 
-                                ? <Project
-                                  favorite={project.favorite}
-                                  projObj={project}
-                                  key={idx}
-                                  projectName={project.projectName}
-                                  projectID={project.projectID}
-                                  showMore={true}
-                                /> 
-                                : <TabletProject
-                                  favorite={project.favorite}
-                                  projObj={project}
-                                  key={idx}
-                                  projectName={project.projectName}
-                                  projectID={project.projectID}
-                                  showMore={true}
-                                />
-                              }
-                            </View>
-                          )
-                        })
-                      }
+                        {projectData.length > 10 && <TouchableOpacity
+                          onPress={() => {
+                            dispatch(replaceExpantionMap(catagory));
+                            setFiltered(projectData);
+                          }}
+                        >
+                          <Text
+                            style={{
+                              fontFamily: 'Poppins-SemiBold',
+                              color: '#93DDFF',
+                              fontSize: getResponsiveHeight(15),
+                            }}
+                          >
+                            View All
+                          </Text>
+                        </TouchableOpacity>}
+                      </View>}
+                      <View
+                        style={{
+                          flexWrap: 'wrap',
+                          flexDirection: 'row',
+                          width: getResponsiveWidth(358),
+                        }}
+                      >
+                        {
+                          projectData.slice(0, expantionMap.length ? filtered.length : 10).map((project, idx) => {
+                            return (
+                              <View
+                                style={{
+                                  height: isTablet
+                                  ? getResponsiveTabletHeight(136)
+                                  : projectHeight,
+                                  width: projectWidth,
+                                  marginVertical: projectVerticalMargin,
+                                  marginRight: !listView && idx % 2 === 0 ? getResponsiveWidth(14) : 0,
+                                }}
+                              >
+                                {!isTablet 
+                                  ? <Project
+                                    favorite={project.favorite}
+                                    projObj={project}
+                                    key={idx}
+                                    projectName={project.projectName}
+                                    projectID={project.projectID}
+                                    showMore={true}
+                                  /> 
+                                  : <TabletProject
+                                    favorite={project.favorite}
+                                    projObj={project}
+                                    key={idx}
+                                    projectName={project.projectName}
+                                    projectID={project.projectID}
+                                    showMore={true}
+                                    idx={idx}
+                                  />
+                                }
+                              </View>
+                            )
+                          })
+                        }
+                      </View>
                     </View>
-                  </View>
-                )
-              })
-            }
-          </Pressable>
-          <View style={{ height: getResponsiveHeight(109) }} />
-        </ScrollView>
+                  )
+                })
+              }
+            </Pressable>
+            <View style={{ height: getResponsiveHeight(109) }} />
+          </ScrollView>
+        </View>
       </View>
     </>
   );
