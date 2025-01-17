@@ -12,6 +12,7 @@ import { checkOrg, getProjects } from '../../../../../helpers/fetchHelpers';
 import useInfoHelpers from '../../../../../../useFetchHelpers';
 import { useDispatch } from 'react-redux';
 import { replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from '../../../../../../slices/globalValuesSlice';
+import { replaceFiltered } from '../../../../../../slices/globalDataSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -29,7 +30,6 @@ const useMergeAssetHelpers = (toggler) => {
     firstName,
     lastName,
     filtered,
-    setFiltered,
     permissions,
     images
   } = useUniversalState();
@@ -204,11 +204,11 @@ const useMergeAssetHelpers = (toggler) => {
                 <TouchableOpacity
                   onPress={() => {
                     setExpantionMap(expantionMap === label ? '' : label);
-                    setFiltered(
+                    dispatch(replaceFiltered(
                       expantionMap === label ? projects : (
                         modalFiltered.filter((project) => project[sortMap[sortState]] === label)
                       )
-                    );
+                    ));
                   }}
                 >
                   <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(15) }}>

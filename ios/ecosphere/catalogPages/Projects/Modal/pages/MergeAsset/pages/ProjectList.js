@@ -30,7 +30,6 @@ const ProjectList = ({ useMergeAssetHelpers }) => {
     firstName,
     lastName,
     filtered,
-    setFiltered,
   } = useUniversalState();
   const {
     listView,

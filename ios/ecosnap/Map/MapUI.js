@@ -20,6 +20,7 @@ import UnplacedList from './popups/UnplacedList';
 import Deselecting from './popups/Deselecting';
 import PinInfo from './popups/PinInfo';
 import SvgButton from '../../ecoUI/SvgButton';
+import { replaceStationData } from '../../slices/globalDataSlice';
 
 
 const MapUI = ({useMapHelpers}) => {
@@ -29,7 +30,6 @@ const MapUI = ({useMapHelpers}) => {
   } = useGlobalState();
 
   const {
-    setStationData,
     stationData,
     deviceHeight,
     deviceWidth,
@@ -152,14 +152,14 @@ const MapUI = ({useMapHelpers}) => {
                 if (selectedStation !== null) {
                   setNewLocation({lat: coords.lat, lng: coords.lng});
                   setMoved(true);
-                  setStationData(
+                  dispatch(replaceStationData(
                     stationData.map((movedStation) => {
                       if (movedStation.stationID === selectedStation.stationID)
                         movedStation.stationLat = coords.lat;
                         movedStation.stationLng = coords.lng;
                       return movedStation;
                     })
-                  );
+                  ));
                 }
                 mapRef.current.fitToCoordinates([{ latitude: coords.lat, longitude: coords.lng }], {
                   animated: true,
@@ -348,7 +348,7 @@ const MapUI = ({useMapHelpers}) => {
                   left: 40,
                 },
               });
-              setStationData(
+              dispatch(replaceStationData(
                 stationData.map((movedStation) => {
                   if (movedStation.stationID === selectedStation.stationID) {
                     movedStation.stationLat = oldLocation.lat;
@@ -356,7 +356,7 @@ const MapUI = ({useMapHelpers}) => {
                   }
                   return movedStation;
                 })
-              );
+              ));
               setMoved(false);
             }}
             style={{ backgroundColor: '#2A2A2A', padding: getResponsiveHeight(14), borderRadius: 9999, alignSelf: 'flex-end' }}

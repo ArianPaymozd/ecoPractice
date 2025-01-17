@@ -23,6 +23,7 @@ import { Input } from '@rneui/base';
 import SlideUp from '../../universalComponents/SlideUp';
 import useMapHelpers from './useMapHelpers';
 import MapUI from './MapUI';
+import { replaceStationData } from '../../slices/globalDataSlice';
 
 
 const MapComponent = () => {
@@ -32,7 +33,6 @@ const MapComponent = () => {
   } = useGlobalState();
 
   const {
-    setStationData,
     stationData,
     deviceHeight,
     deviceWidth,
@@ -110,7 +110,7 @@ const MapComponent = () => {
                 }}
                 onDragEnd={(e) => {
                   setMoved(true);
-                  setStationData(
+                  dispatch(replaceStationData(
                     stationData.map((movedStation) => {
                       if (movedStation.stationID === station.stationID) {
                         movedStation.stationLng = e.nativeEvent.coordinate.longitude
@@ -118,7 +118,7 @@ const MapComponent = () => {
                       }
                       return movedStation;
                     })
-                  );
+                  ));
                 }}
                 onDragStart={(e) => {
                   setOldLocation({lng: e.nativeEvent.coordinate.longitude, lat: e.nativeEvent.coordinate.latitude});
@@ -167,7 +167,7 @@ const MapComponent = () => {
               }}
               onDragEnd={(e) => {
                 setMoved(true);
-                setStationData(
+                dispatch(replaceStationData(
                   stationData.map((movedStation) => {
                     if (movedStation.stationID === station.stationID) {
                       movedStation.stationLng = e.nativeEvent.coordinate.longitude
@@ -175,7 +175,7 @@ const MapComponent = () => {
                     }
                     return movedStation;
                   })
-                );
+                ));
               }}
               onDragStart={() => {
                 setOldLocation(initialLocation);

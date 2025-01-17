@@ -29,7 +29,6 @@ const StationList = ({ useMergeAssetHelpers }) => {
     firstName,
     lastName,
     filtered,
-    setFiltered,
   } = useUniversalState();
   const {
     listView,

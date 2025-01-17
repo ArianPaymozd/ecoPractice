@@ -39,7 +39,6 @@ const CopyAsset = ({ toggler }) => {
     firstName,
     lastName,
     filtered,
-    setFiltered,
     isTablet,
   } = useUniversalState();
 

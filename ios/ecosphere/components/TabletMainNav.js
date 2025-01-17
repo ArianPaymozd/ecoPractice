@@ -12,10 +12,13 @@ import EcoLocked from '../../assets/EcoLocked.svg';
 import EcoCreateAdd from '../assets/icons/EcoCreateAdd.svg';
 import { useUniversalState } from '../../Context';
 import SvgButton from '../../ecoUI/SvgButton';
+import { replaceProjectID } from '../../slices/globalDataSlice';
+import { useDispatch } from 'react-redux';
 
 const TabletMainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
-  const { setProjectID, isConnected, getResponsiveWidth, getResponsiveHeight, getResponsiveTabletHeight, getResponsiveTabletWidth } = useUniversalState();
+  const { isConnected, getResponsiveWidth, getResponsiveHeight, getResponsiveTabletHeight, getResponsiveTabletWidth } = useUniversalState();
   const { setShowCreatePage, setSelectedApp, setShowLicensePage, setShowStripe, setShowMainNav, setLastOmnibarState } = useGlobalState();
+  const dispatch = useDispatch();
   return (
     <View 
       style={{
@@ -49,7 +52,7 @@ const TabletMainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
         <TouchableOpacity
           onPress={() => {
             setOmnibarSelectionState('projects');
-            setProjectID(''), setSelectedApp('');
+            dispatch(replaceProjectID('')), setSelectedApp('');
           }}
           style={{ alignItems: 'center' }}
         >

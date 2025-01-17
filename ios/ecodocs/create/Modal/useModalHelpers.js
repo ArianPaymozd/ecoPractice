@@ -12,17 +12,17 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from "react-redux";
 import { replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
+import { replaceForms, replaceSurveys } from "../../../slices/globalDataSlice";
 
 const useModalHelpers = (useCreateHelpers) => {
 
   // CONTEXT VALUES
   const {
-    forms, setForms,
+    forms,
     userEmail,
     firstName,
     lastName,
     surveys,
-    setSurveys,
     timeConverter,
     getResponsiveHeight,
     getResponsiveWidth,
@@ -245,7 +245,7 @@ const useModalHelpers = (useCreateHelpers) => {
     const docs = await getTemplates()
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
     dispatch(replaceDocInfo(doc))
-    setForms(docs)
+    dispatch(replaceForms(docs))
     setModalDoc(doc)
     setOrientation(orientation)
   }
@@ -257,7 +257,7 @@ const useModalHelpers = (useCreateHelpers) => {
     const docs = await getTemplates()
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
     dispatch(replaceDocInfo(doc))
-    setForms(docs)
+    dispatch(replaceForms(docs))
     setModalDoc(doc)
     setPaperSize(size)
   }
@@ -267,7 +267,7 @@ const useModalHelpers = (useCreateHelpers) => {
     await updateForm(modalDoc.formID, 'shared', value)
     const docs = await getTemplates()
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
-    setForms(docs)
+    dispatch(replaceForms(docs))
     setModalDoc(doc)
     setShared(doc.shared)
     setShowShareTemplate(false)
@@ -298,7 +298,7 @@ const useModalHelpers = (useCreateHelpers) => {
     }
     await createSurvey(newSurvey)
     const newSurveys = await getSurveys(modalDoc.projectID)
-    setSurveys(newSurveys)
+    dispatch(replaceSurveys(newSurveys))
   }
 
   
@@ -323,9 +323,9 @@ const useModalHelpers = (useCreateHelpers) => {
       ),
     });
     const templates = await getTemplates()
-    setForms(templates)
+    dispatch(replaceForms(templates))
     const surveys = await getSurveys(projectID)
-    setSurveys(surveys)
+    dispatch(replaceSurveys(surveys))
     const mostUsed = await getMostUsedTags()
     setMostUsedTags(mostUsed)
     setShowArchive(false)
@@ -377,7 +377,7 @@ const useModalHelpers = (useCreateHelpers) => {
   const handleRename = async () => {
     await updateForm(modalDoc.formID, 'formName', renamedDoc)
     const templates = await getTemplates()
-    setForms(templates)
+    dispatch(replaceForms(templates))
     const doc = templates.find(doc => doc.formID === modalDoc.formID)
     setModalDoc(doc)
     setShowRename(false)
@@ -404,7 +404,7 @@ const useModalHelpers = (useCreateHelpers) => {
     const docs = await getTemplates()
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
     dispatch(replaceDocInfo(doc))
-    setForms(docs)
+    dispatch(replaceForms(docs))
     setModalDoc(doc)
     setMargins(value)
   }
@@ -457,7 +457,7 @@ const useModalHelpers = (useCreateHelpers) => {
     const docs = await getTemplates()
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
     dispatch(replaceDocInfo(doc))
-    setForms(docs)
+    dispatch(replaceForms(docs))
     setModalDoc(doc)
   }
 

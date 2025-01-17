@@ -20,10 +20,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     deviceWidth,
     getResponsiveHeight,
     getResponsiveWidth,
-    setForms,
     timeConverter,
     filtered,
-    setFiltered,
   } = useUniversalState()
 
   const {
@@ -1885,7 +1883,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
         dispatch(replaceVersions(versions))
         dispatch(replaceElements(elements))
         dispatch(replaceDocInfo(template))
-        setForms(docs)
+        dispatch(replaceForms(docs))
         undo.current = []
         redo.current = []
         if (leave) handleLeaveCanvas()

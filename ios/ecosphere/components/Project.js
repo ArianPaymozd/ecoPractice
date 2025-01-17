@@ -7,10 +7,11 @@ import EcoMore from '../assets/icons/EcoMore.svg';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 import { useDispatch } from 'react-redux';
 import { startBuffering, stopBuffering } from '../../slices/globalValuesSlice';
+import { replaceProjectClient, replaceProjectID } from '../../slices/globalDataSlice';
 
 const Project = ({ projectName, projectID, projObj, showMore = false }) => {
   const { getProjectStations, setIsModalVisible, setModalProjectID, setShowMainNav, listView, getProjectDocs } = useGlobalState();
-  const { setProjectID, setProjectClient, updateStations, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
+  const { updateStations, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
   const [lines, setLines] = useState(1);
 
   const dispatch = useDispatch();
@@ -23,8 +24,8 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
 
   const handleSelectedProject = async (projectID) => {
     dispatch(startBuffering());
-    setProjectID(projectID);
-    setProjectClient(projObj.projectClient);
+    dispatch(replaceProjectID(projectID));
+    dispatch(replaceProjectClient(projObj.projectClient));
     await updateStations(projectID);
     await getProjectStations(projectID);
     await getProjectDocs(projectID)

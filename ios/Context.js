@@ -12,7 +12,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { selectAppState, selectOrientation, selectBuffering, selectBufferProgress, selectShowBufferProgress, selectPopupMsgState, selectKeyboardVisible, selectClearPopupState, selectShowJoinOrg, selectIsConnected, selectSyncing, selectCurSyncing, selectShowOfflineMessage, selectOfflinePopupClosed, selectNavBarHeight, replaceOrientation, showKeyboard, hideKeyboard, replacePopupMsg, triggerPopupMsgClear, openJoinOrg, disconnected, connected, startSync, displayOfflineMessage, hideOfflineMessage, openOfflinePopup, replaceNavBarHeight } from './slices/globalValuesSlice';
 import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole, selectInviteOrgCode, selectInviteOrgName, selectInviteRole, selectLogo, selectOrg, selectOrgCode, selectOrgJoined, selectOrgName, selectOrgs, selectRoles } from './slices/orgDataSlice';
 import { selectPermissions, selectUserPermissions } from './slices/permissionsSlice';
-import { selectAaID, selectAuthState, selectDocID, selectDocsSurveyVersion, selectDocUserState, selectFiltered, selectFirstName, selectForms, selectImages, selectLastName, selectLocationQueue, selectOrgTier, selectProfilePicture, selectProjectClient, selectProjectID, selectProjectName, selectProjects, selectStationData, selectStationID, selectSurveys, selectTransferRequests, selectUserEmail, selectUserRole } from './slices/globalDataSlice';
+import { replaceFiltered, replaceImages, replaceProjects, replaceStationData, selectAaID, selectAuthState, selectDocID, selectDocsSurveyVersion, selectDocUserState, selectFiltered, selectFirstName, selectForms, selectImages, selectLastName, selectLocationQueue, selectOrgTier, selectProfilePicture, selectProjectClient, selectProjectID, selectProjectName, selectProjects, selectStationData, selectStationID, selectSurveys, selectTransferRequests, selectUserEmail, selectUserRole } from './slices/globalDataSlice';
 
 const GlobalContext = React.createContext();
 
@@ -41,6 +41,8 @@ export function ContextProvider({ children }) {
 
   const userRole = useSelector(selectUserRole)
   const userEmail = useSelector(selectUserEmail)
+  const userEmailRef = useRef(null)
+  userEmailRef.current = userEmail
   const firstName = useSelector(selectFirstName)
   const lastName = useSelector(selectLastName)
   const profilePicture = useSelector(selectProfilePicture)
@@ -304,8 +306,8 @@ export function ContextProvider({ children }) {
           data.images.filter((i) => i.archived !== true)
         : [];
     }
-    setStationData(stations);
-    setImages(images);
+    dispatch(replaceStationData(stations));
+    dispatch(replaceImages(images));
     return {stations, images};
   };
 
@@ -368,8 +370,8 @@ export function ContextProvider({ children }) {
         }
       }
       data.permissions = permissions;
-      setProjects(data.projects);
-      setFiltered(data.projects);
+      dispatch(replaceProjects(data.projects));
+      dispatch(replaceFiltered(data.projects));
       await AsyncStorage.setItem('offlineData', JSON.stringify(data));
       (await AsyncStorage.getItem('offlineAction')) === null &&
         (await AsyncStorage.setItem('offlineAction', JSON.stringify([])));
@@ -381,8 +383,8 @@ export function ContextProvider({ children }) {
       } else {
         if (orgCode.length) {
           const projectsArr = await getProjects(orgCode);
-          setProjects(projectsArr);
-          setFiltered(projectsArr);
+          dispatch(replaceProjects(projectsArr));
+          dispatch(replaceFiltered(projectsArr));
           projectID && projectID.length && (await updateStations(projectID, false, true));
         }
         (await AsyncStorage.getItem('offlineAction')) !== null && (await AsyncStorage.removeItem('offlineAction'));

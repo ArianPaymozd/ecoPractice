@@ -23,6 +23,7 @@ import Animated, {
 import { act } from 'react';
 import { useDispatch } from 'react-redux';
 import { replaceCurSyncing, stopSync } from '../slices/globalValuesSlice';
+import { replaceFiltered, replaceProjects } from '../slices/globalDataSlice';
 
 const Syncing = () => {
   const {
@@ -33,8 +34,6 @@ const Syncing = () => {
     syncing,
     curSyncing,
     orgCode,
-    setProjects,
-    setFiltered,
     handleDeleteAssociatedRequests
   } = useUniversalState();
   const [syncStarted, setSyncStarted] = useState(false);
@@ -275,8 +274,8 @@ const Syncing = () => {
 
   const updateProjects = async () => {
     const projectsArr = await getProjects(orgCode);
-    setProjects(projectsArr);
-    setFiltered(projectsArr);
+    dispatch(replaceProjects(projectsArr));
+    dispatch(replaceFiltered(projectsArr));
   };
 
   const handleSyncData = async () => {

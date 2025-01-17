@@ -22,6 +22,7 @@ import { useDispatch } from 'react-redux';
 import { blurSearch, editDocsSearch, focusSearch, replaceDocState } from '../../../slices/projectRenderSlice';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import { replaceAppState } from '../../../../slices/globalValuesSlice';
+import { replaceDocID } from '../../../../slices/globalDataSlice';
 
 const DocPage = ({useProjectHelpers}) => {
   const {
@@ -54,18 +55,15 @@ const DocPage = ({useProjectHelpers}) => {
     orgCode,
     projects,
     filtered,
-    setFiltered,
     deviceWidth,
     deviceHeight,
     projectID,
-    setProjectID,
     getResponsiveWidth,
     getResponsiveHeight,
     userEmail,
     stationData,
     permissions,
-    timeConverter,  
-    setDocID
+    timeConverter,
   } = useUniversalState();
 
   const {
@@ -171,7 +169,7 @@ const DocPage = ({useProjectHelpers}) => {
               <TouchableOpacity
               hitSlop={{ top: 10, bottom: 10 }}
                 onPress={() => {
-                  setDocID('');
+                  dispatch(replaceDocID(''));
                   dispatch(replaceAppState(2));
                 }}
               >

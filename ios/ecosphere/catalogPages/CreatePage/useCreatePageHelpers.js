@@ -22,6 +22,7 @@ import Config from '../../../Config';
 import { useDispatch } from 'react-redux';
 import { replaceAppState, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
 import { replacePermissions } from '../../../slices/permissionsSlice';
+import { replaceFiltered, replaceProjectID, replaceProjects, replaceStationID } from '../../../slices/globalDataSlice';
 
 
 const useCreatePageHelpers = () => {
@@ -48,10 +49,7 @@ const useCreatePageHelpers = () => {
     projects,
     filtered,
     orgCode,
-    setProjects,
-    setFiltered,
     projectID,
-    setProjectID,
     getResponsiveHeight,
     getResponsiveWidth,
     userEmail,
@@ -62,7 +60,6 @@ const useCreatePageHelpers = () => {
     lastName,
     permissions,
     updateStations,
-    setStationID,
   } = useUniversalState();
       
 
@@ -265,9 +262,9 @@ const useCreatePageHelpers = () => {
                   ...prev,
                   [label]: prev[label] === true ? false : true,
                 }));
-                setFiltered(
+                dispatch(replaceFiltered(
                   expantionMap[label] ? projects : filtered.filter((project) => project[sortMap[sortState]] === label)
-                );
+                ));
               }}
             >
               <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>
@@ -321,7 +318,7 @@ const useCreatePageHelpers = () => {
     for (const item of result) {
       newFiltered.push(item.item);
     }
-    setFiltered(newFiltered);
+    dispatch(replaceFiltered(newFiltered));
     setProjectSearch(name);
   };
 
@@ -401,16 +398,16 @@ const useCreatePageHelpers = () => {
           [`${newProject.projectID}_edit`]: true,
           [`${newProject.projectID}_merge`]: true,
         }))
-        setProjects(curProjects);
-        setFiltered(curProjects);
+        dispatch(replaceProjects(curProjects));
+        dispatch(replaceFiltered(curProjects));
         closePage();
       } else {
         await handleCreateProject(
           newName,
           setShowCreatePage,
-          setProjects,
-          setFiltered,
-          setProjectID,
+          (p) => dispatch(replaceProjects(p)),
+          (f) => dispatch(replaceFiltered(f)),
+          (id) => dispatch(replaceProjectID(id)),
           orgCode,
           newClient,
           newNumber,
@@ -576,8 +573,8 @@ const useCreatePageHelpers = () => {
           }),
         });
         await updateStations(selectedProjectID)
-        setProjectID(selectedProjectID)
-        setStationID(id);
+        dispatch(replaceProjectID(selectedProjectID))
+        dispatch(replaceStationID(id));
         closePage()
         dispatch(replaceAppState(1))
       }

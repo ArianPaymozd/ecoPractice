@@ -13,6 +13,7 @@ import * as ImagePicker from 'expo-image-picker';
 import Config from '../../Config';
 import { useDispatch } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../slices/globalValuesSlice';
+import { replaceImages, replaceStationData, replaceStationID } from '../../slices/globalDataSlice';
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
 
@@ -35,10 +36,8 @@ const useGalleryHelpers = () => {
   } = useGlobalState();
 
   const {
-    setStationData,
     stationData,
     stationID,
-    setStationID,
     projectID,
     deviceWidth,
     deviceHeight,
@@ -46,7 +45,6 @@ const useGalleryHelpers = () => {
     userEmail,
     isConnected,
     images,
-    setImages,
     getResponsiveHeight,
     getResponsiveWidth
   } = useUniversalState();
@@ -304,7 +302,7 @@ const useGalleryHelpers = () => {
   const handleStationPickerChange = (item) => {
     setDate1('');
     setDate2('');
-    setStationID(item);
+    dispatch(replaceStationID(item));
   };
 
   const handleStationNameChange = (name) => {
@@ -343,7 +341,7 @@ const useGalleryHelpers = () => {
       curImages = [...curImages, { ...data, imageLink: localUri}];
       curData.assets[projectID].images = curImages;
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-      setImages(curImages);
+      dispatch(replaceImages(curImages));
       return;
     }
     let formData = new FormData();
@@ -385,7 +383,7 @@ const useGalleryHelpers = () => {
       curImages = [...curImages, { ...data, caption: caption}];
       curData.assets[projectID].images = curImages;
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-      setImages(curImages);
+      dispatch(replaceImages(curImages));
       return;
     }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/caption`, {
@@ -422,7 +420,7 @@ const useGalleryHelpers = () => {
       newStations.push(currStation);
       curData.assets[projectID].stations = newStations;
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-      setStationData(newStations);
+      dispatch(replaceStationData(newStations));
       return;
     }
     await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/rename`, {

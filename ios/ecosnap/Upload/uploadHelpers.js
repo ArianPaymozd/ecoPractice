@@ -21,6 +21,7 @@ import Config from '../../Config';
 import * as MediaLibrary from 'expo-media-library';
 import { useDispatch } from "react-redux";
 import { displayBufferProgress, editBufferProgress, hideBufferProgress, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from "../../slices/globalValuesSlice";
+import { replaceImages, replaceStationData } from "../../slices/globalDataSlice";
 
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
@@ -42,7 +43,6 @@ const useUploadHelpers = () => {
 
   const {
     images,
-    setStationData,
     stationData,
     projectName,
     projectID,
@@ -50,7 +50,6 @@ const useUploadHelpers = () => {
     lastName,
     projects,
     isConnected,
-    setImages,
     getResponsiveHeight,
     getResponsiveWidth,
     bufferProgress,
@@ -1003,8 +1002,8 @@ const useUploadHelpers = () => {
       newStations.push(curStation);
       curData.assets[projectID].stations = newStations;
       curData.assets[projectID].images = curImages;
-      setStationData(newStations);
-      setImages(curImages);
+      dispatch(replaceStationData(newStations));
+      dispatch(replaceImages(curImages));
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
       setNewStationName('');
       dispatch(stopBuffering());

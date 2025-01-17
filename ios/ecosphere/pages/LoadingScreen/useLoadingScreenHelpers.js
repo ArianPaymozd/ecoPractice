@@ -8,7 +8,7 @@ import useInfoHelpers from '../../../useFetchHelpers';
 import { openJoinOrg } from '../../../slices/globalValuesSlice';
 import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole } from '../../../slices/orgDataSlice';
 import { useDispatch } from 'react-redux';
-import { editUserEmail } from '../../../slices/globalDataSlice';
+import { editUserEmail, replaceAuthState, replaceFirstName, replaceLastName, replaceProfilePicture } from '../../../slices/globalDataSlice';
 
 
 const useLoadingScreenHelpers = () => {
@@ -21,10 +21,6 @@ const useLoadingScreenHelpers = () => {
   const {
     orgCode,
     userEmail,
-    setFirstName,
-    setLastName,
-    setAuthState,
-    setProfilePicture,
     isConnected,
     orgs,
   } = useUniversalState();
@@ -98,7 +94,7 @@ const useLoadingScreenHelpers = () => {
       }, 2000);
     } else {
       setTimeout(async () => {
-        if (matchToken.user.profilePicture) setProfilePicture(matchToken.user.profilePicture);
+        if (matchToken.user.profilePicture) dispatch(replaceProfilePicture(matchToken.user.profilePicture));
         await fillOrgInfo(matchToken.userEmail);
         await fillRoleInfo(matchToken.user.lastOrg, matchToken.userEmail);
         await fillPermissionInfo(matchToken.userEmail);
@@ -112,9 +108,9 @@ const useLoadingScreenHelpers = () => {
           dispatch(openJoinOrg());
         }
         dispatch(editUserEmail(matchToken.userEmail));
-        setFirstName(matchToken.user.firstName);
-        setLastName(matchToken.user.lastName);
-        setAuthState(true);
+        dispatch(replaceFirstName(matchToken.user.firstName));
+        dispatch(replaceLastName(matchToken.user.lastName));
+        dispatch(replaceAuthState(true));
         Linking.getInitialURL().then((url) => {
           if (url) handleDeepLink({ url }, orgs);
         });

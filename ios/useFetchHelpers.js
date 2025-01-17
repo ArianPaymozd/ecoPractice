@@ -6,7 +6,7 @@ import { useUniversalState } from './Context';
 import { replaceLogo, replaceOrg, replaceOrgCode, replaceOrgs, replaceRoles } from './slices/orgDataSlice';
 import { useDispatch } from 'react-redux';
 import { replacePermissions } from './slices/permissionsSlice';
-import { replaceUserRole } from './slices/globalDataSlice';
+import { replaceTransferRequests, replaceUserRole } from './slices/globalDataSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const useInfoHelpers = () => {
@@ -16,7 +16,6 @@ const useInfoHelpers = () => {
     permissions,
     orgCode,
     projectID,
-    setTransferRequests,
   } = useUniversalState();
 
   const dispatch = useDispatch();
@@ -48,7 +47,7 @@ const useInfoHelpers = () => {
         body: JSON.stringify({ orgCode: curOrg.orgCode }),
       });
       const transferRequests = await transferRequestsData.json();
-      setTransferRequests(transferRequests);
+      dispatch(replaceTransferRequests(transferRequests));
       dispatch(replaceOrgCode(curOrg.orgCode));
       dispatch(replaceOrg(curOrg));
       if (curOrg.logo) dispatch(replaceLogo(curOrg.logo));

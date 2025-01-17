@@ -26,7 +26,6 @@ const UserList = ({ useManageAccessHelpers }) => {
     orgCode, 
     getResponsiveHeight, 
     getResponsiveWidth, 
-    setProjects, 
     projects,
     userEmail,
     permissions
