@@ -54,9 +54,10 @@ const globalDataSlice = createSlice({
       }
     },
     replaceProjectID: (state, action) => {
-      if (action.payload && typeof action.payload === "string") {
-        state.projectID = action.payload
-      }
+      // if (action.payload && typeof action.payload === "string") {
+      //   state.projectID = action.payload
+      // }
+      state.projectID = action.payload
     },
     replaceProjectClient: (state, action) => {
       if (action.payload && typeof action.payload === "string") {

@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useGlobalState } from '../Context';
+import * as Device from 'expo-device';
 
 import EcoAddAsset from '../assets/icons/EcoAddAsset.svg';
 import EcoAppPageArrow from '../assets/icons/EcoAppPageArrow.svg';
@@ -28,6 +29,8 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
     permissions,
     firstName, 
     lastName,
+    getResponsiveTabletWidth, 
+    getResponsiveTabletHeight, 
   } = useUniversalState();
 
   const dispatch = useDispatch();
@@ -38,7 +41,7 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
       fontFamily: 'Poppins-SemiBold',
     },
     addAssetButton: {
-      padding: getResponsiveHeight(9),
+      padding: Device.deviceType===2 ? getResponsiveTabletHeight(10) : getResponsiveHeight(9),
       backgroundColor: '#f6f6f6',
       borderRadius: 7,
     },
@@ -59,13 +62,20 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
               style={{
                 backgroundColor: appColor,
                 borderRadius: 8,
-                height: getResponsiveHeight(118),
-                width: getResponsiveWidth(171),
-                padding: getResponsiveHeight(16),
+                height: Device.deviceType===2 ? getResponsiveTabletHeight(138) : getResponsiveHeight(118),
+                width: Device.deviceType===2 ? getResponsiveTabletWidth(348) : getResponsiveWidth(171),
+                paddingVertical: Device.deviceType===2 ? getResponsiveTabletHeight(20) : getResponsiveHeight(16),
+                paddingHorizontal: Device.deviceType===2 ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
+                justifyContent: 'center',
               }}
             >
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                <Text style={{ ...styles.appName, fontSize: getResponsiveHeight(16) }}>{appName}</Text>
+                <Text style={{ 
+                  ...styles.appName, 
+                  fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(18) : getResponsiveHeight(16),
+                }}>
+                  {appName}
+                </Text>
                 <TouchableOpacity
                   onPress={() => {
                     if (app === 'ecodocs') {
@@ -83,8 +93,13 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                     showPlus &&
                     permissions[`${projectID}_create`]
                   ) &&
-                    <View style={{ ...styles.addAssetButton }}>
-                      <EcoAddAsset />
+                    <View style={{ 
+                      ...styles.addAssetButton
+                    }}>
+                      <EcoAddAsset 
+                        height={Device.deviceType===2 ? getResponsiveTabletHeight(13) : getResponsiveHeight(10)}
+                        width={Device.deviceType===2 ? getResponsiveTabletWidth(13) : getResponsiveWidth(10)}
+                      />
                     </View>
                   }
                 </TouchableOpacity>
@@ -92,7 +107,9 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
               <View
                 style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: getResponsiveHeight(38) }}
               >
-                <Text>
+                <Text style={{
+                  fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(16) : getResponsiveHeight(13),
+                }}>
                   Assets:{' '}
                   <Text style={{ fontFamily: 'Poppins-Bold' }}>
                     {app === 'ecodocs' ?

@@ -1,6 +1,7 @@
 import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from 'react-native';
 import { useGlobalState } from '../../../Context';
 import { gridArea } from '../../../../layoutHelpers';
+import { useDispatch } from "react-redux"
 import { useEffect, useState } from 'react';
 import Fuse from 'fuse.js';
 import Project from '../../../components/Project';
@@ -94,6 +95,8 @@ const AppPage = ({useProjectHelpers}) => {
     styles,
   } = useProjectHelpers;
 
+  const dispatch = useDispatch();
+
   return (
     <View style={{ 
       ...gridArea(844, 9, [0, 0, 844, 9]), 
@@ -117,7 +120,8 @@ const AppPage = ({useProjectHelpers}) => {
           }}>
             <SvgButton
               onPress={() => {
-                setProjectID('');
+                //setProjectID('');
+                dispatch(replaceProjectID(''));
               }}
               style={{ 
                 justifyContent: 'center', 
@@ -151,7 +155,7 @@ const AppPage = ({useProjectHelpers}) => {
           >
             <EcoMore 
               height={isTablet ? getResponsiveTabletHeight(23) : getResponsiveHeight(21)}
-              width={isTablet ? getResponsiveTabletWidth(3) : getResponsiveWidth(5)}
+              width={isTablet ? getResponsiveTabletWidth(5) : getResponsiveWidth(3)}
             />
           </SvgButton>
         </View>
@@ -166,7 +170,12 @@ const AppPage = ({useProjectHelpers}) => {
           }
         </View>
 
-        <View style={{ ...gridArea(844, 9, [213, 1, 331, 8]), flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View style={{ 
+          //...gridArea(844, 9, [213, 1, 331, 8]), 
+          flexDirection: 'row', 
+          justifyContent: 'space-between', 
+          marginTop: isTablet ? getResponsiveTabletHeight(68) : getResponsiveHeight(40),
+        }}>
           <AppPageItem locked={true} app='ecoscan' appName='ecoScan' assetObj={filteredAAs} appColor='#A9C7E1' />
           <AppPageItem
             locked={userRole[`assignedUser_ecoSnap`] !== true}
@@ -178,10 +187,10 @@ const AppPage = ({useProjectHelpers}) => {
         </View>
         <View
           style={{
-            ...gridArea(844, 9, [355, 1, 473, 8]),
+            //...gridArea(844, 9, [355, 1, 473, 8]),
             flexDirection: 'row',
             justifyContent: 'space-between',
-            marginTop: getResponsiveHeight(24),
+            marginTop: isTablet ? getResponsiveTabletHeight(28) : getResponsiveHeight(24),
           }}
         >
           <AppPageItem
