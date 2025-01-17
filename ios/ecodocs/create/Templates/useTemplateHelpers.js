@@ -41,7 +41,7 @@ const useTemplateHelpers = (useCreateHelpers) => {
   
   
   // STATE VALUES
-  const [displayForms, setDisplayForms] = useState(forms.sort((a, b) => b.lastModified - a.lastModified))
+  const [displayForms, setDisplayForms] = useState([...forms].sort((a, b) => b.lastModified - a.lastModified))
   const [showTypeSelection, setShowTypeSelection] = useState(true)
   const [showDocUpload, setShowDocUpload] = useState(false)
   const [showTemplateList, setShowTemplateList] = useState(false)

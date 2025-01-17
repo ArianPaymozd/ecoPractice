@@ -87,6 +87,7 @@ const Canvas = ({useCreateHelpers}) => {
     editingTable,
     showLeaveDoc, setShowLeaveDoc,
     focused, setFocused,
+    canvasPage, setCanvasPage,
 
 
 
@@ -168,6 +169,16 @@ const Canvas = ({useCreateHelpers}) => {
           >
             <EcoArrow height={getResponsiveHeight(20)} width={getResponsiveHeight(20)} />
           </SvgButton>
+          <TouchableOpacity
+            onPress={() => setCanvasPage(prev => prev - 1)}
+          >
+            <Text style={{color: "white"}}>prev</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => setCanvasPage(prev => prev + 1)}
+          >
+            <Text style={{color: "white"}}>Next</Text>
+          </TouchableOpacity>
           <View style={{
             alignItems: 'center',
             flexDirection: 'row',
@@ -314,7 +325,7 @@ const Canvas = ({useCreateHelpers}) => {
               <Animated.View style={[verticalMarginStyles]} />
               <Animated.View style={[horizontalMarginStyles]} /></>}
               {
-                elements.filter(i => !i.cellID || i.cellID === undefined).map((element, index) => {
+                elements.filter(i => (!i.cellID || i.cellID === undefined) && (i.page === canvasPage)).map((element, index) => {
                   if (element.elementType === "text") {
                     return (
                       <TextComponent

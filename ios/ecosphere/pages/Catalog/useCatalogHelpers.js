@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import useInfoHelpers from '../../../useFetchHelpers.js';
 import { replacePermissions } from '../../../slices/permissionsSlice.js';
 import { replaceFiltered, replaceProjects } from '../../../slices/globalDataSlice.js';
+import { useDispatch } from 'react-redux';
 
 
 const useCatalogHelpers = () => {
@@ -33,6 +34,7 @@ const useCatalogHelpers = () => {
     fillRoleInfo,
   } = useInfoHelpers()
       
+  const dispatch = useDispatch();
       
       
       
