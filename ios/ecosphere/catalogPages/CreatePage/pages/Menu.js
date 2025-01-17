@@ -24,6 +24,9 @@ const Menu = ({useCreatePageHelpers}) => {
     getResponsiveHeight,
     getResponsiveWidth,
     isConnected,
+    getResponsiveTabletHeight, 
+    getResponsiveTabletWidth, 
+    isTablet,
   } = useUniversalState();
 
   const {
@@ -46,11 +49,16 @@ const Menu = ({useCreatePageHelpers}) => {
 
 
   return (
-    <View style={{ ...gridArea(844, 9, [530, 0, 844, 9]), flexDirection: 'column', alignItems: 'flex-start', zIndex: 15 }}>
-      {/* <Button title="New Asset" onPress={() => {setSelectingAsset(true)}} /> */}
+    <View style={{ 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      zIndex: 15,
+      marginBottom: isTablet ? getResponsiveTabletHeight(108) : getResponsiveHeight(80),
+    }}>
       <TouchableOpacity
         style={{
-          marginLeft: getResponsiveWidth(108),
+          alignItems: 'center',
+          justifyContent: 'center',
         }}
         onPress={() => {setSelectingAsset(true); setShowCreateAsset(true)}}
       >
@@ -58,45 +66,86 @@ const Menu = ({useCreatePageHelpers}) => {
           style={{
             height: getResponsiveHeight(37),
             flexDirection: 'row',
-            marginBottom: getResponsiveHeight(19),
+            marginBottom: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(19),
           }}
         >
-          <View style={{ width: getResponsiveHeight(37), alignItems: 'center' }}>
-            <View style={{...styles.closeCreatePageBtn, width: getResponsiveHeight(37), height: getResponsiveHeight(37),  }}>
+          <View style={{ 
+            alignItems: 'center'
+          }}>
+            <View style={{
+              ...styles.closeCreatePageBtn,
+              width: isTablet ? getResponsiveTabletHeight(45) : getResponsiveHeight(37), 
+              height: isTablet ? getResponsiveTabletWidth(45) : getResponsiveHeight(37), 
+            }}>
               <EcoNewAsset
-                height={getResponsiveHeight(16)}
+                height={isTablet ? getResponsiveTabletHeight(19) : getResponsiveHeight(16)}
+                width={isTablet ? getResponsiveTabletWidth(16) : getResponsiveHeight(13)}
               />
             </View>
           </View>
-          <View style={{...styles.createPageOption, marginLeft: getResponsiveWidth(19)}}>
-            <Text style={{ ...styles.caption, }}>New Asset</Text>
+          <View style={{
+            height: isTablet ? getResponsiveTabletHeight(38) : getResponsiveHeight(35),
+            backgroundColor: '#3F3F3F',
+            borderRadius: 5,
+            paddingHorizontal: isTablet ? getResponsiveTabletWidth(20) : getResponsiveWidth(20),
+            paddingVertical: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(8),
+            marginLeft: isTablet ? getResponsiveTabletWidth(18) : getResponsiveWidth(19)
+          }}>
+            <Text style={{
+                color: '#f1f1f1',
+                fontFamily: 'Lato',
+                fontSize: isTablet ? getResponsiveTabletHeight(18) : getResponsiveHeight(16),
+                fontWeight: 500,
+             }}>
+              New Data
+            </Text>
           </View>
         </View>
       </TouchableOpacity>
+
       <TouchableOpacity
         style={{
-          marginLeft: getResponsiveWidth(108),
+          alignItems: 'center',
+          justifyContent: 'center',
         }}
         disabled={!isConnected} 
         onPress={() => setCreatingFolder(true)}
       >
         <View
           style={{
-            height: getResponsiveHeight(37),
             flexDirection: 'row',
-            marginBottom: getResponsiveHeight(12),
+            marginBottom: isTablet ? getResponsiveTabletHeight(0) : getResponsiveHeight(12),
           }}
         >
-          <View style={{ width: getResponsiveHeight(37), alignItems: 'center' }}>
-            <View style={{...styles.closeCreatePageBtn, width: getResponsiveHeight(37), height: getResponsiveHeight(37),  }}>
+          <View style={{ alignItems: 'center' }}>
+            <View style={{
+              ...styles.closeCreatePageBtn, 
+              width: isTablet ? getResponsiveTabletHeight(45) : getResponsiveHeight(37), 
+              height: isTablet ? getResponsiveTabletWidth(45) : getResponsiveHeight(37), 
+            }}>
               <EcoNewFolder 
-                height={getResponsiveHeight(14)}
+                height={isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(14)}
+                width={isTablet ?  getResponsiveTabletWidth(21) : getResponsiveWidth(13)}
                 stroke={isConnected ? '#93DDFF' : '#A7A7A7'}
               />
             </View>
           </View>
-          <View style={{ ...styles.createPageOption, marginLeft: getResponsiveWidth(19), flexDirection: 'row', alignItems: 'center' }}>
-            <Text style={[{ ...styles.caption }, !isConnected && { color: '#A7A7A7' }]}>New Folder</Text>
+          <View style={{ 
+            height: isTablet ? getResponsiveTabletHeight(38) : getResponsiveHeight(35),
+            backgroundColor: '#3F3F3F',
+            borderRadius: 5,
+            paddingHorizontal: isTablet ? getResponsiveTabletWidth(20) : getResponsiveWidth(20),
+            paddingVertical: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(8),
+            marginLeft: isTablet ? getResponsiveTabletWidth(18) : getResponsiveWidth(19)
+          }}>
+            <Text style={[{ 
+              color: '#f1f1f1',
+              fontFamily: 'Lato',
+              fontSize: isTablet ? getResponsiveTabletHeight(18) : getResponsiveHeight(16),
+              fontWeight: 500, }, !isConnected && { color: '#A7A7A7' }]}
+            >
+                New Folder
+            </Text>
 
             {!isConnected && (
               <View style={{ marginLeft: getResponsiveHeight(8) }}>
@@ -112,7 +161,8 @@ const Menu = ({useCreatePageHelpers}) => {
       </TouchableOpacity>
       <TouchableOpacity 
         style={{
-          marginLeft: getResponsiveWidth(100),
+          alignItems: 'center',
+          justifyContent: 'center',
         }}
         onPress={() => {setShowAddAssetState('ecosphere'); setShowCreateProject(true)}}
       >
@@ -121,29 +171,57 @@ const Menu = ({useCreatePageHelpers}) => {
             height: getResponsiveHeight(52),
             flexDirection: 'row',
             alignItems: 'center',
-            marginBottom: getResponsiveHeight(19),
+            marginBottom: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(19),
           }}
         >
           <View>
-            <View style={{ ...styles.closeCreatePageBtn, width: getResponsiveWidth(52), height: getResponsiveHeight(52), }}>
+            <View style={{ 
+              ...styles.closeCreatePageBtn, 
+              width: isTablet ? getResponsiveTabletHeight(45) : getResponsiveHeight(37), 
+              height: isTablet ? getResponsiveTabletWidth(45) : getResponsiveHeight(37), 
+            }}>
               <EcoNewProject
-                height={getResponsiveHeight(18)}
+                height={isTablet ? getResponsiveTabletHeight(21) : getResponsiveHeight(18)}
+                width={isTablet ? getResponsiveTabletWidth(21) : getResponsiveWidth(18)}
               />
             </View>
           </View>
-          <View style={styles.createPageOption}>
-            <Text style={{ ...styles.caption }}>New Project</Text>
+          <View style={{
+            height: isTablet ? getResponsiveTabletHeight(38) : getResponsiveHeight(35),
+            backgroundColor: '#3F3F3F',
+            borderRadius: 5,
+            paddingHorizontal: isTablet ? getResponsiveTabletWidth(20) : getResponsiveWidth(20),
+            paddingVertical: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(8),
+            marginLeft: isTablet ? getResponsiveTabletWidth(18) : getResponsiveWidth(19)
+          }}>
+            <Text style={{ 
+              color: '#f1f1f1',
+              fontFamily: 'Lato',
+              fontSize: isTablet ? getResponsiveTabletHeight(18) : getResponsiveHeight(16),
+              fontWeight: 500,
+            }}>
+              New Project
+            </Text>
           </View>
         </View>
       </TouchableOpacity>
       <TouchableOpacity 
         style={{
-          marginLeft: getResponsiveWidth(166),
+          alignItems: 'center',
+          justifyContent: 'center',
         }}
         onPress={() => closePage()}
       >
-        <View style={{ height: getResponsiveHeight(58), flexDirection: 'row', justifyContent: 'center' }}>
-          <View style={{  ...styles.closeCreatePageBtn, width: getResponsiveWidth(58), height: getResponsiveHeight(58), }}>
+        <View style={{ 
+          height: isTablet ? getResponsiveTabletHeight(54) : getResponsiveHeight(58), 
+          flexDirection: 'row', 
+          justifyContent: 'center' 
+        }}>
+          <View style={{  
+            ...styles.closeCreatePageBtn, 
+            width: isTablet ? getResponsiveTabletHeight(54) : getResponsiveHeight(58), 
+            height: isTablet ? getResponsiveTabletHeight(54) : getResponsiveHeight(58), 
+          }}>
             <EcoCloseX />
           </View>
         </View>

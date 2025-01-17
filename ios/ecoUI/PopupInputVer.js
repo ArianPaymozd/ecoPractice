@@ -3,7 +3,16 @@ import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-nati
 import { useUniversalState } from '../Context';
 import * as Device from 'expo-device';
 
-const PopupInputVer = ({ title, children, subtext='', inputs=1, inputTitle= inputs > 1 ? [] : '', placeholder=inputs > 1 ? [] : '', value=inputs > 1 ? [] : '', onChangeText=inputs > 1 ? [] : '', }) => {
+const PopupInputVer = ({ 
+  title, 
+  children, 
+  subtext='', 
+  inputs=1, 
+  inputTitle= inputs > 1 ? [] : '', 
+  placeholder=inputs > 1 ? [] : '', 
+  value=inputs > 1 ? [] : '', 
+  onChangeText=inputs > 1 ? [] : '', 
+}) => {
   const { 
     deviceHeight, 
     deviceWidth, 

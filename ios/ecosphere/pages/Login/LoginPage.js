@@ -2,6 +2,7 @@ import { Text, TextInput, View, TouchableOpacity, TouchableWithoutFeedback, Keyb
 
 import { useGlobalState } from '../../Context';
 import { useUniversalState } from '../../../Context';
+import { useDispatch } from "react-redux"
 
 import { gridArea } from '../../../layoutHelpers';
 
@@ -29,6 +30,10 @@ const LoginPage = () => {
     userEmail,
     isConnected,
     isTablet,
+    getResponsiveHeight, 
+    getResponsiveWidth, 
+    getResponsiveTabletHeight, 
+    getResponsiveTabletWidth,
   } = useUniversalState();
 
   const helpers = useLoginHelpers();
@@ -55,30 +60,47 @@ const LoginPage = () => {
     styles
   } = helpers;
 
+  const dispatch = useDispatch()
+
   return (
     <>
       {isConnected &&
         <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-          <View style={{ flex: 1 }}>
+          <View style={{ 
+            flex: 1,
+            paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
+          }}>
             <View style={{ ...gridArea(844, 9, [64, 2, 93, 7]) }}>
               <LogoAnimation />
             </View>
-            <View style={{ ...gridArea(844, 9, [209, 1, 239, 8]) }}>
-              <Text style={{ ...styles.welcomeText }}>Welcome back!</Text>
+            <View style={{ marginTop: isTablet ? getResponsiveTabletHeight(262) : getResponsiveHeight(209)}}>
+              <Text style={{ 
+                color: '#F1F1F1',
+                fontSize: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(20),
+                fontFamily: 'Poppins-Medium',
+              }}>
+                Welcome back!
+              </Text>
             </View>
             <View
               style={{
-                ...gridArea(844, 9, [293, 1, 326, 8]),
                 ...styles.inputBorder,
                 borderBottomWidth: showError ? 2 : 1.5,
                 borderBottomColor: showError ? '#CF6679' : '#717171',
+                marginTop: isTablet ? getResponsiveTabletHeight(64) : getResponsiveHeight(54),
+                paddingBottom: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(8),
               }}
             >
               <TextInput
                 onChangeText={lowercaseEmail}
                 placeholder='Email Address'
                 value={userEmail}
-                style={{ ...styles.inputText, flex: 1 }}
+                style={{ 
+                  color: '#F1F1F1',
+                  fontSize: isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(14),
+                  fontFamily: 'Poppins-Medium',
+                  flex: 1,
+                }}
                 placeholderTextColor={styles.placeInputText.color}
                 placeholderStyle={styles.placeInputText.fontFamily}
               />
@@ -86,8 +108,9 @@ const LoginPage = () => {
             
             <View
               style={{
-                ...gridArea(844, 9, [366, 1, 399, 8]),
+                paddingBottom: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(8),
                 ...styles.inputBorder,
+                marginTop: isTablet ? getResponsiveTabletHeight(56) : getResponsiveHeight(40),
                 borderBottomWidth: showError ? 2 : 1.5,
                 borderBottomColor: showError ? '#CF6679' : '#717171',
                 justifyContent: 'space-between',
@@ -98,29 +121,56 @@ const LoginPage = () => {
                 placeholder='Password'
                 secureTextEntry={hidePass}
                 value={password}
-                style={{ ...styles.inputText, flex: 1 }}
+                style={{ 
+                  color: '#F1F1F1',
+                  fontSize: isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(14),
+                  fontFamily: 'Poppins-Medium',
+                  flex: 1 
+                }}
                 placeholderTextColor={styles.placeInputText.color}
                 placeholderStyle={styles.placeInputText.fontFamily}
               />
               <TouchableOpacity onPress={() => setHidePass((prev) => !prev)}>
                 {hidePass &&
-                  <EcoEyeClosed />
+                  <EcoEyeClosed 
+                    height={isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(18)}
+                    width={isTablet ? getResponsiveTabletWidth(26) : getResponsiveWidth(23)}
+                  />
                 }
                 {!hidePass && 
-                  <EcoEyeOpen />
+                  <EcoEyeOpen 
+                    height={isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(16)}
+                    width={isTablet ? getResponsiveTabletWidth(26) : getResponsiveWidth(25)}
+                  />
                 }
               </TouchableOpacity>
 
             </View>
-            <View style={{ ...gridArea(844, 9, [411, 1, 429, 8]) }}>
+            <View style={{ 
+              marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(12),
+            }}>
               {showError &&
-                <View style={{ flexDirection: 'row' }}>
+                <View style={{ 
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                }}>
                   <EcoWarning />
-                  <Text style={{ ...styles.errorText }}>{errorMessage}</Text>
+                  <Text style={{ 
+                    color: '#CF6679',
+                    fontFamily: 'Poppins-SemiBold',
+                    fontSize: isTablet ? getResponsiveTabletHeight(14.5) : getResponsiveHeight(12),
+                    marginLeft: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(8),
+                  }}>
+                    {errorMessage}
+                  </Text>
                 </View>
               }
             </View>
-            <View style={{ ...gridArea(844, 9, [624, 1, 666, 8]) }}>
+            <View style={{ 
+              marginTop: isTablet ? getResponsiveTabletHeight(236) : getResponsiveHeight(209),
+              justifyContent: 'center',
+              alignItems: 'center'
+             }}>
               <EcoButton 
                 subtext={'Log In'}
                 color={'#76B1CC'}
@@ -129,11 +179,28 @@ const LoginPage = () => {
                 fontSize={isTablet ? 17 : 14}
               />
             </View>
-            <View style={{ ...gridArea(844, 9, [690, 1, 730, 8]), flexDirection: 'row', justifyContent: 'center' }}>
+            <View style={{ 
+              marginTop: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(20), 
+              flexDirection: 'row', 
+              justifyContent: 'center' 
+            }}>
               <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
-                <Text style={styles.resetPassPrompt}>Having trouble logging in? </Text>
+                <Text style={{
+                  color: '#f1f1f1',
+                  fontFamily: 'Poppins-Regular',
+                  fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(14),
+                  marginRight: isTablet ? getResponsiveTabletWidth(6) : getResponsiveWidth(4),
+                }}>
+                  Having trouble logging in?
+                </Text>
                 <TouchableOpacity onPress={() => setResetingPassword(true)}>
-                  <Text style={styles.resetPassBtn}>Reset Password</Text>
+                  <Text style={{
+                    color: '#93DDFF',
+                    fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(13.5),
+                    fontFamily: 'Poppins-SemiBold',
+                  }}>
+                    Reset Password
+                  </Text>
                 </TouchableOpacity>
               </View>
             </View>
