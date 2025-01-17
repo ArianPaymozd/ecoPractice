@@ -57,6 +57,9 @@ const StationPage = ({useProjectHelpers}) => {
     stationData,
     permissions,
     timeConverter,
+    isTablet, 
+    getResponsiveTabletHeight, 
+    getResponsiveTabletWidth,
   } = useUniversalState();
 
   const {
