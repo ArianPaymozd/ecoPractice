@@ -9,6 +9,7 @@ import * as Device from "expo-device"
 import { replaceOrgJoined } from '../slices/orgDataSlice';
 import { useDispatch } from 'react-redux';
 import { replacePermissions } from '../slices/permissionsSlice';
+import { replaceFiltered, replaceForms, replaceProjectName, replaceProjects, replaceSurveys } from '../slices/globalDataSlice';
 
 const GlobalContext = React.createContext();
 
@@ -18,7 +19,6 @@ export function useGlobalState() {
 
 export function ContextProvider({ children }) {
   const {
-    setProjectName,
     projectID,
     orgJoined,
     userEmail,
@@ -27,12 +27,8 @@ export function ContextProvider({ children }) {
     projects,
     updateStations,
     forms,
-    setForms,
     surveys,
-    setSurveys,
     isConnected,
-    setProjects, 
-    setFiltered, 
     inviteOrgCode,
   } = useUniversalState();
   const {
@@ -84,7 +80,7 @@ export function ContextProvider({ children }) {
 
   const getProjectStations = async (projectID) => {
     const {stations} = await updateStations(projectID);
-    const newList = stations;
+    const newList = [...stations];
     await newList.sort((a, b) => {
       if (!a.stationName) a.stationName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
       if (!b.stationName) b.stationName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
@@ -124,8 +120,8 @@ export function ContextProvider({ children }) {
     const surveysJson = await data.json()
     setProjectDocs(projectDocs);
     setProjectSurveys(surveysJson)
-    setSurveys(surveysJson);
-    setForms(docs);
+    dispatch(replaceSurveys(surveysJson));
+    dispatch(replaceForms(docs));
     setFilteredDocs(projectDocs);
     setFilteredSurveys(surveysJson);
   };
@@ -138,7 +134,7 @@ export function ContextProvider({ children }) {
   useEffect(() => {
     if (!projectID.length) return;
     const projectName = projects.filter((project) => project.projectID === projectID)[0].projectName;
-    setProjectName(projectName);
+    dispatch(replaceProjectName(projectName));
   }, [projectID]);
 
   useEffect(() => {
@@ -170,16 +166,16 @@ export function ContextProvider({ children }) {
     if (isConnected) {
       await getOrgFolders(inviteOrgCode);
       const projectsArr = await getProjects(inviteOrgCode);
-      setProjects(projectsArr);
-      setFiltered(projectsArr);
+      dispatch(replaceProjects(projectsArr));
+      dispatch(replaceFiltered(projectsArr));
       await fillPermissionInfo();
     } else {
       if (await AsyncStorage.getItem('offlineData')) {
         const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;
         const offlinePermissions = JSON.parse(await AsyncStorage.getItem('offlineData')).permissions;
         dispatch(replacePermissions(offlinePermissions));
-        setProjects(projectsArr);
-        setFiltered(projectsArr);
+        dispatch(replaceProjects(projectsArr));
+        dispatch(replaceFiltered(projectsArr));
       }
     }
     dispatch(replaceOrgJoined(false));

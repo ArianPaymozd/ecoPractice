@@ -24,6 +24,7 @@ import CancelingSub from '../popups/CancelingSub';
 import CanceledSub from '../popups/CanceledSub';
 import { LinearGradient } from 'expo-linear-gradient';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import { replaceFiltered } from '../../../../slices/globalDataSlice';
 
 const Licenses = ({ useOrgSettingshelpers }) => {
   const {
@@ -175,7 +176,7 @@ const Licenses = ({ useOrgSettingshelpers }) => {
       >
         <Pressable
           onPress={() => {
-            setFiltered(projects);
+            dispatch(replaceFiltered(projects));
             setProjectSearch('');
             setSearching(false);
             setShowMainNav(true);

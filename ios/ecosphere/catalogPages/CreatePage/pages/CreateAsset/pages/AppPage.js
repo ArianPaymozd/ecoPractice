@@ -14,6 +14,7 @@ import AppPageItem from '../../../../../components/AppPageItem';
 import SvgButton from '../../../../../../ecoUI/SvgButton';
 import { useDispatch } from 'react-redux';
 import { replaceAppState } from '../../../../../../slices/globalValuesSlice';
+import { replaceDocID } from '../../../../../../slices/globalDataSlice';
 
 const AppPage = ({useCreatePageHelpers}) => {
   const {
@@ -27,7 +28,6 @@ const AppPage = ({useCreatePageHelpers}) => {
     getResponsiveWidth,
     deviceWidth,
     userRole,
-    setDocID
   } = useUniversalState();
 
   const {
@@ -112,7 +112,7 @@ const AppPage = ({useCreatePageHelpers}) => {
           alignSelf: 'flex-start',
         }}
         onPress={() => {
-          setDocID('');
+          dispatch(replaceDocID(''));
           dispatch(replaceAppState(2));
         }}
       >

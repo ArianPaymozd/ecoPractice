@@ -26,7 +26,6 @@ const MemberControl = ({ useManageAccessHelpers }) => {
     orgCode, 
     getResponsiveHeight, 
     getResponsiveWidth, 
-    setProjects, 
     projects,
     userRole
   } = useUniversalState();
@@ -35,7 +34,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
   const {
     assigned, setAssigned,
     unassigned, setUnassigned,
-    filtered, setFiltered,
+    filtered, 
     searching, setSearching,
     search, setSearch,
     searchFocusState, setSearchFocusState,

@@ -7,13 +7,14 @@ import useFetchHelpers from "../../useFetchHelpers";
 import Fuse from 'fuse.js';
 import { useDispatch } from "react-redux";
 import { replaceDocInfo, replaceElements, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
+import { replaceForms } from "../../../slices/globalDataSlice";
 
 const useTemplateHelpers = (useCreateHelpers) => {
 
   // CONTEXT VALUES
   const {
     orgCode,
-    forms, setForms,
+    forms,
   } = useUniversalState()
   const {
     docInfo,
@@ -211,13 +212,12 @@ const useTemplateHelpers = (useCreateHelpers) => {
       const tags = await getProjectTags()
       dispatch(replaceTags(tags))
       dispatch(replaceVersions(versions))
-      setForms(templates)
+      dispatch(replaceForms(templates))
       dispatch(replaceElements(elements))
       dispatch(replaceDocInfo(template))
       setModalDocID(newID)
       setShowCanvas(true)
       setShowTemplatePage(false)
-      setForms(templates)
       setShowBlankTemplate(false)
     }
 
@@ -230,7 +230,7 @@ const useTemplateHelpers = (useCreateHelpers) => {
       const tags = await getProjectTags()
       dispatch(replaceTags(tags))
       dispatch(replaceVersions(versions))
-      setForms(templates)
+      dispatch(replaceForms(templates))
       dispatch(replaceElements(elements))
       dispatch(replaceDocInfo(template))
       setModalDocID(newID)

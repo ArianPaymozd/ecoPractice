@@ -7,6 +7,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useDispatch } from "react-redux";
 import { editSurveyElement, replaceShownPages, replaceSurveyElements, replaceSurveyInfo } from "../slices/docsDataSlice";
 import { replaceAppState, replacePopupMsg, triggerPopupMsgClear } from "../../slices/globalValuesSlice";
+import { replaceSurveys } from "../../slices/globalDataSlice";
 
 
 const useConsumeHelpers = () => {
@@ -14,13 +15,11 @@ const useConsumeHelpers = () => {
   // CONTEXT VALUES
   const {
     userEmail,
-    surveys, setSurveys,
+    surveys,
   } = useUniversalState()
   
 
   const {
-    showLoading, setShowLoading,
-    setForms,
     elements,
     surveyInfo,
     surveyElements,
@@ -341,7 +340,7 @@ const useConsumeHelpers = () => {
     dispatch(replacePopupMsg({ message: `Progress saved!`, success: true }));
     dispatch(triggerPopupMsgClear())
     const newSurveys = await getSurveys()
-    setSurveys(newSurveys)
+    dispatch(replaceSurveys(newSurveys))
     if (completed) {
       dispatch(replacePopupMsg({ message: `Survey completed.`, success: true }));
       dispatch(triggerPopupMsgClear())

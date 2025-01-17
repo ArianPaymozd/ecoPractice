@@ -28,7 +28,6 @@ const useManageAccessHelpers = () => {
     orgCode, 
     getResponsiveHeight, 
     getResponsiveWidth, 
-    setProjects, 
     projects, 
     roles,
   } = useUniversalState();

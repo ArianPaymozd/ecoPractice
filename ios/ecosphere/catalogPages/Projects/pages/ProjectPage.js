@@ -24,6 +24,7 @@ import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpanti
 import SvgButton from '../../../../ecoUI/SvgButton';
 import Search from '../../../../ecoUI/Search';
 import TabletProject from '../../../components/TabletProject';
+import { replaceFiltered } from '../../../../slices/globalDataSlice';
 
 const ProjectPage = ({useProjectHelpers}) => {
   const {
@@ -51,11 +52,9 @@ const ProjectPage = ({useProjectHelpers}) => {
     orgCode,
     projects,
     filtered,
-    setFiltered,
     deviceWidth,
     deviceHeight,
     projectID,
-    setProjectID,
     getResponsiveWidth,
     getResponsiveHeight, 
     getResponsiveTabletHeight,
@@ -160,7 +159,7 @@ const ProjectPage = ({useProjectHelpers}) => {
               ? getResponsiveTabletWidth(24)
               : getResponsiveWidth(20) }}
             onPress={() => {
-              setFiltered([]);
+              dispatch(replaceFiltered([]));
               dispatch(editProjectSearch(''));
               setSearching(true);
               setShowMainNav(false);
@@ -179,7 +178,7 @@ const ProjectPage = ({useProjectHelpers}) => {
         }}>
           <Search 
             backHandler={() => {
-              setFiltered(projects);
+              dispatch(replaceFiltered(projects));
               dispatch(editProjectSearch(''));
               setSearching(false);
               setShowMainNav(true);
@@ -325,7 +324,7 @@ const ProjectPage = ({useProjectHelpers}) => {
                 <TouchableOpacity
                   onPress={() => {
                     dispatch(replaceExpantionMap(''));
-                    setFiltered(projects);
+                    dispatch(replaceFiltered(projects));
                   }}
                 >
                   <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>View Less</Text>
@@ -368,7 +367,7 @@ const ProjectPage = ({useProjectHelpers}) => {
                       {projectData.length > 10 && <TouchableOpacity
                         onPress={() => {
                           dispatch(replaceExpantionMap(catagory));
-                          setFiltered(projectData);
+                          dispatch(replaceFiltered(projectData));
                         }}
                       >
                         <Text

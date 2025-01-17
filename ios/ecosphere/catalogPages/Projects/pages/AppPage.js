@@ -11,6 +11,7 @@ import { useUniversalState } from '../../../../Context';
 import EcoMore from '../../../assets/icons/EcoMore.svg';
 import EcoBack from '../../../assets/icons/EcoBack.svg';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import { replaceProjectID } from '../../../../slices/globalDataSlice';
 
 const AppPage = ({useProjectHelpers}) => {
   const {
@@ -39,11 +40,9 @@ const AppPage = ({useProjectHelpers}) => {
     orgCode,
     projects,
     filtered,
-    setFiltered,
     deviceWidth,
     deviceHeight,
     projectID,
-    setProjectID,
     getResponsiveWidth,
     getResponsiveHeight,
     userEmail,
@@ -104,7 +103,7 @@ const AppPage = ({useProjectHelpers}) => {
       >
         <SvgButton
           onPress={() => {
-            setProjectID('');
+            dispatch(replaceProjectID(''));
           }}
           style={{  justifyContent: 'center', alignItems: 'center' }}
           hitSlop={getResponsiveHeight(15)}

@@ -9,6 +9,7 @@ import { useUniversalState } from '../../../../Context';
 import OneOffStation from '../components/OneOffStation';
 import { useDispatch } from 'react-redux';
 import { replaceAppState } from '../../../../slices/globalValuesSlice';
+import { replaceDocID, replaceDocsSurveyVersion, replaceDocUserState } from '../../../../slices/globalDataSlice';
 
 
 const SurveyList = ({useProjectHelpers}) => {
@@ -41,20 +42,15 @@ const SurveyList = ({useProjectHelpers}) => {
     orgCode,
     projects,
     filtered,
-    setFiltered,
     deviceWidth,
     deviceHeight,
     projectID,
-    setProjectID,
     getResponsiveWidth,
     getResponsiveHeight,
     userEmail,
     stationData,
     permissions,
-    timeConverter,  
-    setDocID,
-    setDocUserState,
-    setDocsSurveyVersion
+    timeConverter
   } = useUniversalState();
 
   const {
@@ -211,7 +207,7 @@ const SurveyList = ({useProjectHelpers}) => {
       ) : (
         <TouchableOpacity
           key={idx}
-          onPress={() => {setDocID(doc.formID); setDocUserState("consumer"); dispatch(replaceAppState(2)); setDocsSurveyVersion(survey.surveyID)}}
+          onPress={() => {dispatch(replaceDocID(doc.formID)); dispatch(replaceDocUserState("consumer")); dispatch(replaceAppState(2)); dispatch(replaceDocsSurveyVersion(survey.surveyID))}}
           style={{
             width: getResponsiveWidth(358),
             height: getResponsiveHeight(150),

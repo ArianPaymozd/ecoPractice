@@ -15,6 +15,7 @@ import useInfoHelpers from '../../../useFetchHelpers';
 import { useDispatch } from 'react-redux';
 import { openJoinOrg, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
 import { replaceInviteOrgCode, replaceInviteOrgName } from '../../../slices/orgDataSlice';
+import { editUserEmail, replaceAuthState, replaceFirstName, replaceLastName, replaceProfilePicture } from '../../../slices/globalDataSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -29,11 +30,6 @@ const useLoginHelpers = () => {
   } = useGlobalState();
   const {
     userEmail: um,
-    setUserEmail,
-    setFirstName,
-    setLastName,
-    setAuthState,
-    setProfilePicture,
     getResponsiveHeight,
     getResponsiveWidth,
     orgs,
@@ -97,7 +93,7 @@ const useLoginHelpers = () => {
       
   // FUNCTIONS
   const lowercaseEmail = (email) => {
-    setUserEmail(email.toLowerCase());
+    dispatch(editUserEmail(email.toLowerCase()));
   };
 
   const lowercaseResetEmail = (email) => {
@@ -146,20 +142,20 @@ const useLoginHelpers = () => {
     } else {
       if (authData.auth) {
         await AsyncStorage.setItem('token', JSON.stringify(authData.token));
-        setFirstName(authData.user.firstName);
-        setLastName(authData.user.lastName);
+        dispatch(replaceFirstName(authData.user.firstName));
+        dispatch(replaceLastName(authData.user.lastName));
 
         await fillOrgInfo(u);
         await fillPermissionInfo(u);
         await fillRoleInfo(authData.user.lastOrg);
 
-        setUserEmail(u);
+        dispatch(editUserEmail(u));
         dispatch(replaceInviteOrgName(oN))
         dispatch(replaceInviteOrgCode(o));
         dispatch(replaceInviteRole(parseInt(r)))
         dispatch(openJoinOrg());
-        if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
-        setAuthState(authData.auth);
+        if (authData.user.profilePicture) dispatch(replaceProfilePicture(authData.user.profilePicture));
+        dispatch(replaceAuthState(authData.auth));
         if (false) {
           dispatch(stopBuffering());
           return;
@@ -203,14 +199,14 @@ const useLoginHelpers = () => {
     } else {
       if (authData.auth) {
         await AsyncStorage.setItem('token', JSON.stringify(authData.token));
-        setFirstName(authData.user.firstName);
-        setLastName(authData.user.lastName);
+        dispatch(replaceFirstName(authData.user.firstName));
+        dispatch(replaceLastName(authData.user.lastName));
 
         await fillOrgInfo(userEmail);
         await fillPermissionInfo(userEmail);
         await fillRoleInfo(authData.user.lastOrg);
-        if (authData.user.profilePicture) setProfilePicture(authData.user.profilePicture);
-        setAuthState(authData.auth);
+        if (authData.user.profilePicture) dispatch(replaceProfilePicture(authData.user.profilePicture));
+        dispatch(replaceAuthState(authData.auth));
         if (false) {
           dispatch(stopBuffering());
           return;

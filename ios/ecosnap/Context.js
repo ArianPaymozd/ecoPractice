@@ -1,6 +1,8 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Dimensions } from 'react-native';
 import { useUniversalState } from '../Context';
+import { useDispatch } from 'react-redux';
+import { replaceStationID } from '../slices/globalDataSlice';
 
 const GlobalContext = React.createContext();
 
@@ -9,7 +11,7 @@ export function useGlobalState() {
 }
 
 export function ContextProvider({ children }) {
-  const { stationData, setStationData, setStationID, images, setImages, updateStations, deviceHeight, deviceWidth } = useUniversalState();
+  const { stationData, images, updateStations, deviceHeight, deviceWidth, projectName } = useUniversalState();
   const [leaving, setLeaving] = useState(false);
   const [curStation, setCurStation] = useState({});
   const [curImages, setCurImages] = useState([]);
@@ -19,7 +21,6 @@ export function ContextProvider({ children }) {
   const [date1, setDate1] = useState('');
   const [date2, setDate2] = useState('');
   const [map, setMap] = useState(true);
-  const [projectName, setProjectName] = useState('');
   const [uploadProjectID, setUploadProjectID] = useState('');
   const [selectUploadStation, setSelectUploadStation] = useState(true);
   const [uploadState, setUploadState] = useState('auto');
@@ -29,6 +30,8 @@ export function ContextProvider({ children }) {
   const { projectID, stationID } = useUniversalState();
   const stationIDRef = useRef(null);
   stationIDRef.current = stationID;
+
+  const dispatch = useDispatch();
 
 
   const dirInfo = {
@@ -55,7 +58,7 @@ export function ContextProvider({ children }) {
     if (passedStationID.length > 0) {
       const cur = stations.find((station) => station.stationID === passedStationID);
       const curImgs = images.filter((image) => image.stationID === passedStationID);
-      setStationID(passedStationID);
+      dispatch(replaceStationID(passedStationID));
       setCurStation(cur);
       setCurImages(curImgs);
       if (setDate && curImgs.length) setDate1(curImgs[0].date);
@@ -98,16 +101,12 @@ export function ContextProvider({ children }) {
         setUploadState,
         setLeaving,
         setOmnibarSelectionState,
-        setProjectName,
-        setImages,
         setMap,
         getStations,
         setPage,
         setDate1,
         setDate2,
         setCurStation,
-        setStationData,
-        dirInfo,
       }}
     >
       {children}
