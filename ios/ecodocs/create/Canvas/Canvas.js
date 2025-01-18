@@ -11,6 +11,9 @@ import EcoComment from '../../assets/icons/EcoComment.svg'
 import EcoSave from '../../assets/icons/EcoSave.svg'
 import EcoMore from '../../assets/icons/EcoMore.svg'
 import EcoPlus from '../../assets/icons/EcoPlus.svg'
+import EcoTextIcon from '../../assets/icons/EcoTextIcon.svg'
+import CanvasElements from '../../assets/icons/CanvasElements.svg'
+import EcoPage from '../../assets/icons/EcoPage.svg'
 import { useGlobalState } from "../../Context"
 import Components from "./popups/Components"
 import LeaveDoc from "./popups/LeaveDoc"
@@ -49,6 +52,8 @@ import WildlifeSearch from "./elements/WildlifeSearch"
 import SvgButton from "../../../ecoUI/SvgButton.js"
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalValuesSlice.js"
 import { useDispatch } from "react-redux"
+import EcoButton from "../../../ecoUI/EcoButton.js"
+import PageControl from "./popups/PageControl.js"
 // import PlantSearch from "./elements/PlantSearch"
 
 
@@ -88,6 +93,7 @@ const Canvas = ({useCreateHelpers}) => {
     showLeaveDoc, setShowLeaveDoc,
     focused, setFocused,
     canvasPage, setCanvasPage,
+    showPageControl, setShowPageControl,
 
 
 
@@ -129,6 +135,7 @@ const Canvas = ({useCreateHelpers}) => {
     handleOpenPreview,
     handleLeaveCanvas,
     handleUnselectElement,
+    handleOpenPageControl,
 
 
 
@@ -170,12 +177,12 @@ const Canvas = ({useCreateHelpers}) => {
             <EcoArrow height={getResponsiveHeight(20)} width={getResponsiveHeight(20)} />
           </SvgButton>
           <TouchableOpacity
-            onPress={() => setCanvasPage(prev => prev - 1)}
+            onPress={() => {if (canvasPage > 0) setCanvasPage(prev => prev - 1)}}
           >
             <Text style={{color: "white"}}>prev</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={() => setCanvasPage(prev => prev + 1)}
+            onPress={() => {if (canvasPage < docInfo.pages) setCanvasPage(prev => prev + 1)}}
           >
             <Text style={{color: "white"}}>Next</Text>
           </TouchableOpacity>
@@ -549,32 +556,101 @@ const Canvas = ({useCreateHelpers}) => {
         </GestureDetector>
         {!showModal && <View
           style={{
+            position: 'absolute',
+            bottom: 0,
             alignItems: 'center',
-            justifyContent: 'center',
+            flexDirection: 'row',
             marginTop: getResponsiveHeight(48),
             width: "100%",
+            backgroundColor: "#2A2A2A",
+            height: getResponsiveHeight(94),
+            paddingHorizontal: getResponsiveWidth(16),
           }}
         >
-          {!selected && <TouchableOpacity
+          <TouchableOpacity
+            onPress={() => setShowComponentsSlideup(true)}
             style={{
-              backgroundColor: "#76B1CC",
-              height: getResponsiveHeight(62),
-              width: getResponsiveWidth(62),
-              borderRadius: 50,
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={() => setShowComponentsSlideup(true)
-            // onPress={() => setShowComponentsSlideup(true)
-            }
           >
-            <EcoPlus 
-              width={getResponsiveWidth(22)} 
-              height={getResponsiveHeight(22)}
-            />
-          </TouchableOpacity>}
+            <CanvasElements width={getResponsiveWidth(24)} height={getResponsiveHeight(22)} />
+            <Text
+              style={{
+                fontSize: getResponsiveWidth(12),
+                color: "#CCCCCC",
+                fontFamily: 'Poppins-SemiBold',
+                marginTop: getResponsiveHeight(8),
+              }}
+            >
+              Elements
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => setShowComponentsSlideup(true)}
+            style={{
+              justifyContent: 'center',
+              alignItems: 'center',
+              marginLeft: getResponsiveWidth(36),
+            }}
+          >
+            <EcoTextIcon width={getResponsiveHeight(19)} height={getResponsiveHeight(19)} />
+            <Text
+              style={{
+                fontSize: getResponsiveWidth(12),
+                color: "#CCCCCC",
+                fontFamily: 'Poppins-SemiBold',
+                marginTop: getResponsiveHeight(8),
+              }}
+            >
+              Text
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => setShowComponentsSlideup(true)}
+            style={{
+              justifyContent: 'center',
+              alignItems: 'center',
+              marginLeft: getResponsiveWidth(36),
+            }}
+          >
+            <EcoPlus width={getResponsiveHeight(19)} height={getResponsiveHeight(19)} />
+            <Text
+              style={{
+                fontSize: getResponsiveWidth(12),
+                color: "#CCCCCC",
+                fontFamily: 'Poppins-SemiBold',
+                marginTop: getResponsiveHeight(8),
+              }}
+            >
+              Insert
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => handleOpenPageControl()}
+            style={{
+              justifyContent: 'center',
+              alignItems: 'center',
+              marginLeft: getResponsiveWidth(36),
+            }}
+          >
+            <EcoPage width={getResponsiveWidth(19)} height={getResponsiveHeight(22)} />
+            <Text
+              style={{
+                fontSize: getResponsiveWidth(12),
+                color: "#CCCCCC",
+                fontFamily: 'Poppins-SemiBold',
+                marginTop: getResponsiveHeight(8),
+              }}
+            >
+              Pages
+            </Text>
+          </TouchableOpacity>
         </View>}
       </GestureHandlerRootView>
+      {
+        showPageControl && <PageControl useCanvasHelpers={helpers}/>
+      }
       {
         showComponentsSlideup && <Components useCanvasHelpers={helpers}/>
       }

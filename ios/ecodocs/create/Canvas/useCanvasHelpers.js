@@ -10,7 +10,7 @@ import { captureRef } from 'react-native-view-shot';
 import * as ImagePicker from 'expo-image-picker';
 import { useDispatch } from "react-redux";
 import { editElement, replaceClearedElements, replaceDocInfo, replaceElements, replacePreviewElements, replaceShownPages, replaceVersions } from "../../slices/docsDataSlice";
-import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
+import { replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
 
 const useCanvasHelpers = (useCreateHelpers) => {
 
@@ -85,6 +85,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [canvasWidth, setCanvasWidth] = useState(docInfo.width)
   const [showFontOptions, setShowFontOptions] = useState(false)
   const [canvasPage, setCanvasPage] = useState(0)
+  const [showPageControl, setShowPageControl] = useState(false)
+  const [pagePreviews, setPagePreviews] = useState([])
+  const [selectedPage, setSelectedPage] = useState(null)
   
 
 
@@ -2174,6 +2177,80 @@ const useCanvasHelpers = (useCreateHelpers) => {
     cellInfo.value = newCells
   }
 
+  const handleOpenPageControl = async () => {
+    const res = []
+    const ogPage = canvasPage
+    handleUnselectElement()
+    const takePicture = async (i) => {
+      setCanvasPage(i)
+      setTimeout(async () => {
+        const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
+        if (res.length < docInfo.pages) res.push(uri)
+        if (i + 1 < docInfo.pages + 1) {
+          await takePicture(i + 1)
+        } else {
+          setCanvasPage(ogPage)
+        }
+      }, 100)
+      return
+    }
+    await takePicture(0)
+    setPagePreviews(res)
+    setShowPageControl(true)
+  }
+
+  const handleAddPage = async () => {
+    const newInfo = {...docInfo}
+    newInfo.pages += 1
+    dispatch(replaceDocInfo(newInfo))
+    const ogPage = canvasPage
+    setCanvasPage(newInfo.pages)
+    setTimeout(async() => {
+      const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
+      setPagePreviews([...pagePreviews, uri])
+      setCanvasPage(ogPage)
+    }, 100)
+  }
+
+  const handleDuplicatePage = async () => {
+    const newInfo = {...docInfo}
+    newInfo.pages += 1
+    const newElements = [...elements]
+    for (const element of elements.filter(doc => doc.page === selectedPage)) {
+      newElements.push({
+        ...element,
+        page: docInfo.pages,
+        elementID: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+      })
+    }
+    dispatch(replaceDocInfo(newInfo))
+    dispatch(replaceElements(newElements))
+    const ogPage = canvasPage
+    setCanvasPage(selectedPage)
+    setTimeout(async() => {
+      const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
+      setPagePreviews([...pagePreviews, uri])
+      setCanvasPage(ogPage)
+    }, 100)
+  }
+
+  const handleDeletePage = async () => {
+    const newInfo = {...docInfo}
+    newInfo.pages -= 1
+    const newElements = elements.filter(doc => doc.page !== selectedPage).map(doc => {
+      if (doc.page > selectedPage) {
+        return {
+          ...doc,
+          page: doc.page - 1
+        }
+      }
+      return doc
+    })
+    dispatch(replaceDocInfo(newInfo))
+    dispatch(replaceElements(newElements))
+    setPagePreviews(pagePreviews.filter((uri, i) => i !== selectedPage))
+  }
+
   const handleLeaveCanvas = () => {
     dispatch(replaceDocInfo())
     dispatch(replaceElements([]))
@@ -2243,6 +2320,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
     filteredComponents, setFilteredComponents,
     showFontOptions, setShowFontOptions,
     canvasPage, setCanvasPage,
+    showPageControl, setShowPageControl,
+    pagePreviews, setPagePreviews,
+    selectedPage, setSelectedPage,
 
 
 
@@ -2331,6 +2411,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
     handleComponentSearch,
     handleEditNonNativeFontAttribute,
     handleClearAll,
+    handleOpenPageControl,
+    handleAddPage,
+    handleDuplicatePage,
+    handleDeletePage,
 
 
 
