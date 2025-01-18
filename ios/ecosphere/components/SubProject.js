@@ -12,7 +12,17 @@ import { replaceStationID } from '../../slices/globalDataSlice';
 const SubProject = (props) => {
   const { subProjectName = '', date, app, subProjectID, showMore = false, creator = '' } = props;
   const { setIsModalVisible, setModalProjectID, setShowMainNav, listView } = useGlobalState();
-  const { projectID, projects, userEmail, getResponsiveHeight, getResponsiveWidth, permissions } = useUniversalState();
+  const { 
+    projectID, 
+    projects, 
+    userEmail, 
+    getResponsiveHeight, 
+    getResponsiveWidth, 
+    permissions, 
+    isTablet, 
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
+  } = useUniversalState();
   const [lines, setLines] = useState(1);
 
   const dispatch = useDispatch();
@@ -36,16 +46,25 @@ const SubProject = (props) => {
     }
   };
 
-  return listView ?
+  return listView && !isTablet ?
       <TouchableOpacity onPress={() => handleRedirect()}>
-        <View style={{ ...styles.project, paddingHorizontal: getResponsiveWidth(16), width: getResponsiveWidth(358) }}>
+        <View style={{ 
+          ...styles.project, 
+          width: getResponsiveWidth(358),
+          justifyContent: 'center',
+          padding: getResponsiveHeight(16),
+        }}>
           <View>
             <View
-              style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: getResponsiveHeight(16) }}
+              style={{ 
+                flexDirection: 'row', 
+                alignItems: 'center', 
+                justifyContent: 'space-between', 
+              }}
             >
               <Text
                 numberOfLines={2}
-                style={{ ...styles.projectNameText, fontSize: getResponsiveHeight(14), width: getResponsiveWidth(306) }}
+                style={{ ...styles.projectNameText, fontSize: getResponsiveHeight(14), width: getResponsiveWidth(300) }}
                 onTextLayout={({ nativeEvent: { lines } }) => {
                   setLines(lines.length);
                 }}
@@ -56,14 +75,22 @@ const SubProject = (props) => {
                 permissions[`${projectID}_edit`] && (
                   <SvgButton
                     onPress={handleButtonClick}
-                    style={{ ...styles.projectMoreBtn, justifyContent: 'center' }}
+                    style={{ 
+                      ...styles.projectMoreBtn, 
+                      justifyContent: 'center' 
+                  }}
                   >
                     <EcoMore />
                   </SvgButton>
                 )}
             </View>
             <View style={{ marginTop: lines > 0 ? getResponsiveHeight(24) / lines : getResponsiveHeight(48) }}>
-              <Text numberOfLines={1} style={{ ...styles.projectClientText, fontSize: getResponsiveHeight(12), width: getResponsiveWidth(326)}}>{creator.length ? creator : 'Name'}</Text>
+              <Text 
+              numberOfLines={1} 
+              style={{ 
+                ...styles.projectClientText, 
+                fontSize: getResponsiveHeight(12), 
+                width: getResponsiveWidth(326)}}>{creator.length ? creator : 'Name'}</Text>
             </View>
             <View style={{ marginTop: getResponsiveHeight(4) }}>
               <Text
@@ -75,7 +102,88 @@ const SubProject = (props) => {
           </View>
         </View>
       </TouchableOpacity>
-    : <TouchableOpacity onPress={() => handleRedirect()}>
+
+    : isTablet ?
+  
+      <TouchableOpacity onPress={() => handleRedirect()}>
+        <View style={{ 
+          backgroundColor: 'rgba(90, 90, 90, 0.48)',
+          borderRadius: 7,
+          paddingVertical: getResponsiveTabletWidth(16),
+          paddingHorizontal: getResponsiveTabletWidth(20),
+          width: getResponsiveTabletWidth(348),
+          height: getResponsiveTabletHeight(136),
+        }}>
+          <View>
+            <View
+              style={{ 
+                flexDirection: 'row', 
+                alignItems: 'center', 
+                justifyContent: 'space-between', 
+             }}
+            >
+              <Text
+                numberOfLines={2}
+                style={{ 
+                  ...styles.projectNameText, 
+                  fontSize: getResponsiveTabletHeight(15), 
+                  width: getResponsiveTabletWidth(291) 
+                }}
+                onTextLayout={({ nativeEvent: { lines } }) => {
+                  setLines(lines.length);
+                }}
+              >
+                {subProjectName}
+              </Text>
+              {showMore &&
+                permissions[`${projectID}_edit`] && (
+                  <SvgButton
+                    onPress={handleButtonClick}
+                    hitSlop={{ top: 10, bottom: 10 }}
+                    style={{ 
+                      ...styles.projectMoreBtn, 
+                      width: getResponsiveTabletWidth(30),
+                      height: getResponsiveTabletHeight(25), 
+                      justifyContent: 'center', 
+                      alignItems: 'center',
+                      }}
+                     >
+                    <EcoMore 
+                      height={getResponsiveTabletHeight(20)}
+                      width={getResponsiveTabletWidth(20)}
+                    />
+                  </SvgButton>
+                )}
+            </View>
+            <View
+              style={{
+                marginTop:
+                  lines === 1 ? getResponsiveTabletHeight(36)
+                  : getResponsiveTabletHeight(28)
+              }}
+            >
+              <Text 
+                numberOfLines={1}
+                style={{ 
+                  ...styles.projectClientText, 
+                  fontSize: getResponsiveTabletHeight(13), 
+                }}>
+                  {creator}
+              </Text>
+            </View>
+
+            <View style={{ marginTop: getResponsiveTabletHeight(4) }}>
+              <Text
+                style={{ ...styles.projectNumberText, fontSize: getResponsiveTabletHeight(14), fontFamily: date.length ? 'Poppins-SemiBold' : 'Poppins-Italic' }}
+              >
+                {date.length ? date : 'No Photos Added'}
+              </Text>
+            </View>
+          </View>
+        </View>
+      </TouchableOpacity>
+    :
+      <TouchableOpacity onPress={() => handleRedirect()}>
         <View style={{ ...styles.project, paddingLeft: getResponsiveWidth(16) }}>
           <View>
             <View
@@ -109,7 +217,11 @@ const SubProject = (props) => {
                   : getResponsiveHeight(24),
               }}
             >
-              <Text style={{ ...styles.projectClientText, fontSize: getResponsiveHeight(11), }}>Name</Text>
+              <Text 
+                numberOfLines={1}
+                style={{ ...styles.projectClientText, fontSize: getResponsiveHeight(11), }}>
+                  {creator}
+              </Text>
             </View>
             <View style={{ marginTop: getResponsiveHeight(4) }}>
               <Text

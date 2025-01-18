@@ -52,6 +52,9 @@ const FormList = ({useProjectHelpers}) => {
     permissions,
     timeConverter,  
     docUserState,
+    isTablet, 
+    getResponsiveTabletWidth,
+    getResponsiveTabletHeight,
   } = useUniversalState();
 
   const {
@@ -109,32 +112,32 @@ const FormList = ({useProjectHelpers}) => {
         key={idx}
         onPress={() => {dispatch(replaceDocID(doc.formID)); dispatch(replaceDocUserState("creator")); dispatch(replaceAppState(2))}}
         style={{
-          width: getResponsiveWidth(358),
-          height: getResponsiveHeight(150),
+          width: isTablet ? getResponsiveTabletWidth(348) : getResponsiveWidth(358),
+          height: isTablet ? getResponsiveTabletHeight(152) : getResponsiveHeight(150),
           backgroundColor: "rgba(90, 90, 90,0.62)",
-          marginBottom: getResponsiveHeight(12),
-          borderRadius: 7,
-          padding: getResponsiveHeight(16),
+          marginBottom: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(12),
+          borderRadius: 5,
+          padding: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(16),
           flexDirection: 'row',
         }}
       >
         {!doc.image && <View 
           style={{
-            width: getResponsiveWidth(91),
-            height: getResponsiveHeight(111),
-            backgroundColor: '#F1F1F1',
+            width: isTablet ? getResponsiveTabletWidth(93) : getResponsiveWidth(91),
+            height: isTablet ? getResponsiveTabletHeight(120) : getResponsiveHeight(111),
+            backgroundColor: '#afafaf',
           }}
         />}
         {doc.image && <Image
           style={{
-            width: getResponsiveWidth(91),
-            height: getResponsiveHeight(111),
+            width: isTablet ? getResponsiveTabletWidth(93) : getResponsiveWidth(91),
+            height: isTablet ? getResponsiveTabletHeight(120) : getResponsiveHeight(111),
           }}
           source={{uri: doc.image}}
         />}
         <View
           style={{
-            marginLeft: getResponsiveWidth(16),
+            marginLeft: isTablet ? getResponsiveTabletWidth(16) : getResponsiveWidth(16),
             justifyContent: 'space-between',
           }}
         >
@@ -142,15 +145,15 @@ const FormList = ({useProjectHelpers}) => {
             <View style={{
               flexDirection: 'row',
               justifyContent: 'space-between',
-              width: getResponsiveWidth(221),
+              width: isTablet ? getResponsiveTabletWidth(212) : getResponsiveWidth(221),
             }}>
               <Text
                 numberOfLines={2}
                 style={{
                   fontFamily: 'Poppins-Medium',
                   color: '#f1f1f1',
-                  fontSize: getResponsiveHeight(13.5),
-                  maxWidth: getResponsiveWidth(197),
+                  fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(13.5),
+                  maxWidth: isTablet ? getResponsiveTabletWidth(186) : getResponsiveWidth(197),
                 }}
               >
                 {doc.formName}
@@ -170,7 +173,12 @@ const FormList = ({useProjectHelpers}) => {
                       justifyContent: 'center', 
                     }}
                   >
-                    <View><EcoMore /></View>
+                    <View>
+                      <EcoMore 
+                        height={getResponsiveTabletHeight(20)}
+                        width={getResponsiveTabletWidth(20)}
+                      />
+                    </View>
                   </TouchableOpacity>
               )}
             </View>
@@ -179,9 +187,9 @@ const FormList = ({useProjectHelpers}) => {
               style={{
                 fontFamily: 'Poppins-Medium',
                 color: '#CCCCCC',
-                fontSize: getResponsiveHeight(11),
-                marginTop: getResponsiveHeight(8),
-                maxWidth: getResponsiveWidth(217),
+                fontSize: isTablet ? getResponsiveTabletHeight(13) : getResponsiveHeight(11),
+                marginTop: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(8),
+                maxWidth: isTablet ? getResponsiveTabletWidth(207) : getResponsiveWidth(217),
               }}
             >
               Created by {doc.userName}
@@ -191,7 +199,7 @@ const FormList = ({useProjectHelpers}) => {
             style={{
               fontFamily: 'Poppins-Medium',
               color: '#f1f1f1',
-              fontSize: getResponsiveHeight(12),
+              fontSize: isTablet ? getResponsiveTabletHeight(13) : getResponsiveHeight(12),
             }}
           >
             Last Updated: {timeConverter(doc.lastModified).date}

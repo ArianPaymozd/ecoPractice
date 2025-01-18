@@ -1,9 +1,17 @@
 import { Text, View } from 'react-native';
 import EcoLock from '../assets/icons/EcoLock.svg';
 import { useUniversalState } from '../../Context';
+import * as Device from 'expo-device';
 
-const LockedApp = ({ app, color, height = 118 }) => {
-  const { deviceWidth, getResponsiveHeight, getResponsiveWidth, isTablet, getResponsiveTabletHeight, getResponsiveTabletWidth } = useUniversalState();
+const LockedApp = ({ app, color}) => {
+  const { 
+    deviceWidth, 
+    getResponsiveHeight, 
+    getResponsiveWidth, 
+    isTablet, 
+    getResponsiveTabletHeight, 
+    getResponsiveTabletWidth 
+  } = useUniversalState();
   return (
     <View>
       <View
@@ -11,7 +19,7 @@ const LockedApp = ({ app, color, height = 118 }) => {
           borderColor: color,
           borderWidth: 1.5,
           borderRadius: 8,
-          height: isTablet ? getResponsiveTabletWidth(height) : getResponsiveHeight(height),
+          height: isTablet ? getResponsiveTabletHeight(138) : getResponsiveHeight(118),
           width: isTablet ? getResponsiveTabletWidth(348) : getResponsiveWidth(171),
           padding: getResponsiveHeight(16),
           justifyContent: 'center',
