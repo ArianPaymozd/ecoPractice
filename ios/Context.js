@@ -118,7 +118,6 @@ export function ContextProvider({ children }) {
 
 
     let res = deviceHeight * percent;
-    console.log('DEVICE TYPE', Device.deviceType)
     if (Device.deviceType === 2) {
       res = res * tabletScale;
     }

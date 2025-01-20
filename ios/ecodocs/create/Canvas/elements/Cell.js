@@ -27,6 +27,7 @@ import ConsumerImage from "./ConsumerImage"
 import Drawing from "./Drawing"
 import WildlifeSearch from "./WildlifeSearch"
 import PlantSearch from "./PlantSearch"
+import { useEffect } from "react"
 
 
 const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
@@ -66,10 +67,6 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
   } = useCanvasHelpers
 
 
-  const select = Gesture.Tap()
-  .onStart((event) => {
-    runOnJS(handleSelectCell)(cell)
-  })
   
 
 
@@ -105,19 +102,29 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
     } 
     return res
   })          
+
+  const select = Gesture.Tap()
+  .onStart((event) => {
+    runOnJS(handleSelectCell)({...cell, top: top.value, left: left.value, height: height.value, width: width.value})
+  })
+
+
   const style = useAnimatedStyle(() => ({
     height: isNaN(height.value) ? 0 : height.value,
     width: isNaN(width.value) ? 0 : width.value,
     top: isNaN(top.value) ? 0 : top.value,
     left: isNaN(left.value) ? 0 : left.value,
-    borderColor: curCell.value?.rowStart === cell.rowStart && curCell.value?.columnStart === cell.columnStart ? "blue" : "black",
   }))
 
-  cell.top = top.value
-  cell.left = left.value
-  cell.height = height.value
-  cell.width = width.value
+  // cell.top = top.value
+  // cell.left = left.value
+  // cell.height = height.value
+  // cell.width = width.value
+
+
+
   const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
+
 
 
   const returnElement = () => {

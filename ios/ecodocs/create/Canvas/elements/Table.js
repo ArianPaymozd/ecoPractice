@@ -73,7 +73,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
   }
 
   const returnCells = () => {
-    const usedInfo = tableElements
+    const usedInfo = element.cells
     const cells = usedInfo.map((cell, idx) => {
       const cellElement = elements.find(el => el.cellID === cell.id)
       return (
@@ -122,8 +122,8 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
             return acc
           }, 0),
         }))
-        const hCell = tableElements.find(cell => cell.rowStart === i && cell.columnStart <= j && cell.columnEnd >= j)
-        const vCell = tableElements.find(cell => cell.columnStart === j && cell.rowStart <= i && cell.rowEnd >= i)
+        const hCell = element.cells.find(cell => cell.rowStart === i && cell.columnStart <= j && cell.columnEnd >= j)
+        const vCell = element.cells.find(cell => cell.columnStart === j && cell.rowStart <= i && cell.rowEnd >= i)
         if (hCell && hCell !== undefined && !element?.hiddenHorizontalBorders?.some(b => b[0] == i && b[1] == j)) {
           horizontalBorders.push(
             <Animated.View
@@ -173,11 +173,11 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     if (!selectedCell || !selected) return null
     let top = 0
     let left = 0
-    for (let i = 0; i < selectedCell.row; i++) {
+    for (let i = 0; i < selectedCell.rowStart; i++) {
       top += element[`row_${i}_height`]
     }
 
-    for (let i = 0; i < selectedCell.column; i++) {
+    for (let i = 0; i < selectedCell.columnStart; i++) {
       left += element[`column_${i}_width`]
     }
 

@@ -15,6 +15,9 @@ const docsDataSlice = createSlice({
   },
   reducers: {
     replaceDocInfo: (state, action) => {
+      if (!action.payload.pages) {
+        action.payload.pages = 1
+      }
       state.docInfo = action.payload
     },
     replaceElements: (state, action) => {
