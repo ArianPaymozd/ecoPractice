@@ -16,6 +16,9 @@ const TemplateTypeSelection = ({useTemplateHelpers, ContextProvider}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    isTablet, 
+    getResponsiveTabletWidth,
+    getResponsiveTabletHeight,
   } = useUniversalState();
 
   const {
@@ -40,27 +43,32 @@ const TemplateTypeSelection = ({useTemplateHelpers, ContextProvider}) => {
         height: deviceHeight,
         width: deviceWidth,
         backgroundColor: '#1E1E1E',
+        paddingHorizontal: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(16),
       }}
     >
       <View style={{
-        marginTop: getResponsiveHeight(70),
-        marginLeft: getResponsiveWidth(16),
-        alignSelf: 'flex-start',
+        marginTop: isTablet ? getResponsiveTabletHeight(60) : getResponsiveHeight(70),
       }}>
         <SvgButton onPress={() => setShowLeaving(true)}>
-          <EcoLeave />
+          <EcoLeave 
+            height={isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(19)}
+            width={isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(19)}
+          />
         </SvgButton>
       </View>
 
       <View style={{
-        marginTop: getResponsiveHeight(123),
-        marginLeft: getResponsiveWidth(115),
+        marginTop: isTablet ? getResponsiveTabletHeight(278) : getResponsiveHeight(123),
+        marginLeft: isTablet ?  getResponsiveTabletWidth(252) : getResponsiveWidth(115),
       }}>
-        <EcoLogo />
+        <EcoLogo 
+          height={isTablet ? getResponsiveTabletHeight(155) : getResponsiveHeight(99)}
+          width={isTablet ? getResponsiveTabletWidth(265) : getResponsiveWidth(170)}
+        />
       </View>
 
       <View style={{
-        marginTop: getResponsiveHeight(186),
+        marginTop: isTablet ? getResponsiveTabletHeight(232) : getResponsiveHeight(292),
         alignItems: 'center',
       }}>
         {/* <TouchableOpacity
@@ -91,17 +99,17 @@ const TemplateTypeSelection = ({useTemplateHelpers, ContextProvider}) => {
             ...styles.whiteBorder,
             flexDirection: 'row',
             alignItems: 'center',
-            paddingVertical: getResponsiveHeight(21),
-            paddingHorizontal: getResponsiveWidth(26),
-            width: deviceWidth - getResponsiveWidth(32),
-            marginBottom: getResponsiveHeight(20),
+            paddingVertical: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(21),
+            paddingHorizontal: isTablet ? getResponsiveTabletWidth(44) : getResponsiveWidth(26),
+            width: isTablet ?  getResponsiveTabletHeight(348) : deviceWidth - getResponsiveWidth(32),
+            marginBottom: isTablet ? getResponsiveTabletHeight(28) : getResponsiveHeight(20),
           }}
         >
           <EcoTemplate />
           <Text style={{
             ...styles.whiteText,
-            fontSize: getResponsiveHeight(15), 
-            marginLeft: getResponsiveHeight(19)
+            fontSize: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(15), 
+            marginLeft: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(19)
           }}>
             Templates
           </Text>
@@ -111,16 +119,16 @@ const TemplateTypeSelection = ({useTemplateHelpers, ContextProvider}) => {
           start={[1.25, 0]}
           end={[0, 1]}
           colors={['#88B934', '#3886C7']}
-          style={{borderRadius: 9}}
+          style={{borderRadius: 5}}
         >
           <TouchableOpacity
             onPress={() => setShowBlankTemplate(true)}
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-              paddingVertical: getResponsiveHeight(21),
-              paddingHorizontal: getResponsiveWidth(28),
-              width: deviceWidth - getResponsiveWidth(32),
+              paddingVertical: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(21),
+              paddingHorizontal: isTablet ? getResponsiveTabletWidth(44) : getResponsiveWidth(28),
+              width: isTablet ? getResponsiveTabletWidth(348) : deviceWidth - getResponsiveWidth(32),
             }}
           >
             <EcoBlankTemplate 
@@ -129,8 +137,8 @@ const TemplateTypeSelection = ({useTemplateHelpers, ContextProvider}) => {
             <Text style={{
               ...styles.whiteText, 
               color:'#f1f1f1', 
-              fontSize: getResponsiveHeight(15), 
-              marginLeft: getResponsiveHeight(20)
+              fontSize: isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(15), 
+              marginLeft: isTablet ? getResponsiveTabletHeight(26) : getResponsiveHeight(20)
             }}>
               Blank Template
             </Text>

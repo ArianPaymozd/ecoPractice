@@ -121,7 +121,14 @@ const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, 
                   </Text>
                 </Text>
                 {showArrow &&
-                  <EcoAppPageArrow />
+                  <View style={{
+                    marginRight: Device.deviceType===2 ? getResponsiveTabletWidth(13) : getResponsiveWidth(12),
+                  }}>
+                    <EcoAppPageArrow 
+                      height={Device.deviceType===2 ? getResponsiveTabletHeight(14) : getResponsiveHeight(10)}
+                      width={Device.deviceType===2 ? getResponsiveTabletWidth(7) : getResponsiveWidth(5)}
+                    />
+                  </View>
                 }
               </View>
             </View>

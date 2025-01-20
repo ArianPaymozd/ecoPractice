@@ -63,7 +63,9 @@ const Canvas = ({useCreateHelpers}) => {
     deviceWidth,
     getResponsiveHeight,
     getResponsiveWidth,
-
+    isTablet, 
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
   } = useUniversalState()
   
   const {
@@ -159,19 +161,14 @@ const Canvas = ({useCreateHelpers}) => {
           backgroundColor: '#1E1E1E',
         }}
       >
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            marginTop: getResponsiveHeight(75),
-            paddingHorizontal: getResponsiveWidth(16),
-            justifyContent: 'space-between',
-          }}
-        >
-          <SvgButton 
-            onPress={() => {
-              handleUnselectElement()
-              undo.current.length > 0 ? setShowLeaveDoc(true) : handleLeaveCanvas()
+        {!isTablet &&
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              marginTop: isTablet ? getResponsiveTabletHeight(56) : getResponsiveHeight(75),
+              paddingHorizontal: isTablet ? getResponsiveTabletWidth(24): getResponsiveWidth(16),
+              justifyContent: 'space-between',
             }}
           >
             <EcoArrow height={getResponsiveHeight(20)} width={getResponsiveHeight(20)} />
@@ -218,50 +215,118 @@ const Canvas = ({useCreateHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(24),
               }}
-              onPress={() => handleSave()}
             >
-              <EcoSave 
-                width={getResponsiveWidth(18)} 
-                height={getResponsiveHeight(18)}
-                stroke={undo.current.length === 0 ? '#727272' : '#93DDFF'}
+              <EcoArrow 
+                height={isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(20)} 
+                width={isTablet ?  getResponsiveTabletWidth(20) : getResponsiveHeight(20)} 
               />
             </SvgButton>
-            <SvgButton
-              hitSlop={getResponsiveHeight(10)}
-              style={{
-                marginLeft: getResponsiveWidth(24),
-              }}
-              onPress={() => {
-                setFocused(false);
-                setShowModal(true);
-              }}
+
+            <TouchableOpacity
+              onPress={() => setCanvasPage(prev => prev - 1)}
             >
-              <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(22)}/>
-            </SvgButton>
+              <Text style={{color: "white"}}>prev</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => setCanvasPage(prev => prev + 1)}
+            >
+              <Text style={{color: "white"}}>Next</Text>
+            </TouchableOpacity>
+            <View style={{
+              alignItems: 'center',
+              flexDirection: 'row',
+            }}>
+              <SvgButton
+                hitSlop={getResponsiveHeight(10)}
+                onPress={() => handleUndo()}
+              >
+                <EcoUndo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
+              </SvgButton>
+              <SvgButton
+                hitSlop={getResponsiveHeight(10)}
+                style={{
+                  marginLeft: getResponsiveWidth(24),
+                }}
+                onPress={() => handleRedo()}
+              >
+                <EcoRedo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
+              </SvgButton>
+              {/* <TouchableOpacity
+                style={{
+                  marginLeft: getResponsiveWidth(24),
+                }}
+              >
+                <EcoComment width={getResponsiveWidth(18)} height={getResponsiveHeight(18)}/>
+              </TouchableOpacity> */}
+              <SvgButton
+                hitSlop={getResponsiveHeight(10)}
+                disabled={undo.current.length === 0}
+                style={{
+                  marginLeft: getResponsiveWidth(24),
+                }}
+                onPress={() => handleSave()}
+              >
+                <EcoSave 
+                  width={getResponsiveWidth(18)} 
+                  height={getResponsiveHeight(18)}
+                  stroke={undo.current.length === 0 ? '#727272' : '#93DDFF'}
+                />
+              </SvgButton>
+              <SvgButton
+                hitSlop={getResponsiveHeight(10)}
+                style={{
+                  marginLeft: getResponsiveWidth(24),
+                }}
+                onPress={() => {
+                  setFocused(false);
+                  setShowModal(true);
+                }}
+              >
+                <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(22)}/>
+              </SvgButton>
+            </View>
           </View>
-        </View>
+        }
         <View
           style={{
             width: "100%",
-            marginTop: getResponsiveHeight(57),
+            marginTop: isTablet ?  getResponsiveTabletHeight(56) : getResponsiveHeight(57),
             flexDirection: 'row',
-            justifyContent: 'flex-end',
+            justifyContent: isTablet ? 'space-between' : 'flex-end',
             paddingHorizontal: getResponsiveWidth(16),
           }}
         >
-          <Text
-            style={{
-              color: "#93DDFF",
-              fontSize: getResponsiveWidth(13),
-              fontFamily: 'Poppins-SemiBold',
-            }}
-          >
-            Preview Mode
-          </Text>
+          {isTablet &&
+            <SvgButton 
+              onPress={() => {
+                handleUnselectElement()
+                undo.current.length > 0 ? setShowLeaveDoc(true) : handleLeaveCanvas()
+              }}
+            >
+              <EcoArrow 
+                height={isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(20)} 
+                width={isTablet ?  getResponsiveTabletWidth(20) : getResponsiveHeight(20)} 
+              />
+            </SvgButton>
+          }
+
+          <View style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}>
+            <Text
+              style={{
+                color: "#93DDFF",
+                fontSize: isTablet ? getResponsiveTabletHeight(18) : getResponsiveHeight(13),
+                fontFamily: 'Poppins-SemiBold',
+              }}
+            >
+              Preview Mode
+            </Text>
             <TouchableOpacity 
               hitSlop={getResponsiveHeight(10)}
               style={{
-                marginLeft: getResponsiveWidth(12),
+                marginLeft: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(12),
               }}
               onPress={() => {
                 handleOpenPreview()
@@ -272,40 +337,42 @@ const Canvas = ({useCreateHelpers}) => {
               <View
                 style={{
                   borderRadius: 50,
-                  width: getResponsiveWidth(28),
-                  height: getResponsiveHeight(16),
-                  paddingHorizontal: getResponsiveWidth(2),
+                  width: isTablet ? getResponsiveTabletWidth(34) : getResponsiveWidth(28),
+                  height: isTablet ? getResponsiveTabletHeight(19) : getResponsiveHeight(16),
+                  paddingHorizontal: isTablet ? getResponsiveTabletWidth(4) : getResponsiveWidth(2),
                   justifyContent: 'center',
                   alignItems: 'flex-start',
-                  borderWidth: 2,
+                  borderWidth: isTablet ? 2.5 : 2,
                   borderColor: "#F1F1F1",
                 }}
               >
                 <View 
                   style={{
-                    height: getResponsiveHeight(8),
-                    width: getResponsiveWidth(8),
+                    height: isTablet ? getResponsiveTabletHeight(10) : getResponsiveHeight(8),
+                    width: isTablet ? getResponsiveTabletHeight(10) : getResponsiveWidth(8),
                     borderRadius: 50,
-                    borderWidth: 2,
+                    borderWidth: isTablet ? 2.5 : 2,
                     borderColor: "#F1F1F1",
                   }}
                 />
               </View>
             </TouchableOpacity>
+          </View>
         </View>
+
         <GestureDetector gesture={gestures}>
           <Pressable
             disabled={focused}
             onPress={() => !editingTable && handleUnselectElement()}
             style={{
-              height: getResponsiveHeight(436),
-              width: "100%",
-              marginTop: getResponsiveHeight(12),
+              height: isTablet ? '100%' : getResponsiveHeight(436),
+              width: isTablet ? getResponsiveTabletWidth(917) : "100%",
+              marginTop: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(12),
               overflow: "hidden",
               alignItems: "center",
               //backgroundColor: 'red',
               justifyContent: 'center',
-              paddingTop: getResponsiveHeight(226),
+              paddingTop: isTablet ? 0 : getResponsiveHeight(226),
             }} 
             onLayout={(event) => {
                 const {width, height} = event.nativeEvent.layout;
@@ -316,13 +383,14 @@ const Canvas = ({useCreateHelpers}) => {
             <Animated.View
               ref={screenshotRef}
               style={[{
-                height: docInfo.height,
-                width: docInfo.width,
+                height: isTablet ? getResponsiveTabletHeight(docInfo.height)*1.5 : docInfo.height,
+                width: isTablet ? getResponsiveTabletWidth(docInfo.width)*1.5 : docInfo.width,
                 backgroundColor: "white",
                 justifyContent: "center",
                 alignItems: "center",
                 position: "relative",
                 paddingHorizontal: getResponsiveWidth(16),
+                marginTop: isTablet ? getResponsiveTabletHeight(400) : getResponsiveHeight(226),
               }, zoomStyles]}
             >
               {selected && <><Animated.View style={[xSnapLeftStyles]} />
@@ -554,7 +622,7 @@ const Canvas = ({useCreateHelpers}) => {
             </Animated.View>
           </Pressable>
         </GestureDetector>
-        {!showModal && <View
+        {!showModal && !isTablet && <View
           style={{
             position: 'absolute',
             bottom: 0,

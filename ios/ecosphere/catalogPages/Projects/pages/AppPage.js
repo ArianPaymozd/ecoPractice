@@ -120,7 +120,6 @@ const AppPage = ({useProjectHelpers}) => {
           }}>
             <SvgButton
               onPress={() => {
-                //setProjectID('');
                 dispatch(replaceProjectID(''));
               }}
               style={{ 
@@ -138,6 +137,7 @@ const AppPage = ({useProjectHelpers}) => {
                   ...styles.header2, 
                   width: isTablet ? getResponsiveTabletWidth(640) : getResponsiveWidth(358),
                   marginLeft: getResponsiveTabletWidth(24),
+                  fontSize: getResponsiveTabletHeight(20),
                 }}
               >
                 {filtered.filter((project) => project.projectID === projectID)[0].projectName}
@@ -155,7 +155,7 @@ const AppPage = ({useProjectHelpers}) => {
           >
             <EcoMore 
               height={isTablet ? getResponsiveTabletHeight(23) : getResponsiveHeight(21)}
-              width={isTablet ? getResponsiveTabletWidth(5) : getResponsiveWidth(3)}
+              width={isTablet ? getResponsiveTabletWidth(5) : getResponsiveWidth(5)}
             />
           </SvgButton>
         </View>
@@ -170,8 +170,7 @@ const AppPage = ({useProjectHelpers}) => {
           }
         </View>
 
-        <View style={{ 
-          //...gridArea(844, 9, [213, 1, 331, 8]), 
+        <View style={{  
           flexDirection: 'row', 
           justifyContent: 'space-between', 
           marginTop: isTablet ? getResponsiveTabletHeight(68) : getResponsiveHeight(40),
@@ -187,7 +186,6 @@ const AppPage = ({useProjectHelpers}) => {
         </View>
         <View
           style={{
-            //...gridArea(844, 9, [355, 1, 473, 8]),
             flexDirection: 'row',
             justifyContent: 'space-between',
             marginTop: isTablet ? getResponsiveTabletHeight(28) : getResponsiveHeight(24),
