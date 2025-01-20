@@ -1261,16 +1261,16 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (growUp || growDown || growLeft || growRight) {
       const { tR, bR, lC, rC } = expandCell([...tableElements], topRow, bottomRow, leftColumn, rightColumn)
       cellSelect.value = { topRow: tR, bottomRow: bR, leftColumn: lC, rightColumn: rC }
-      const topLeft = cellInfo.value.find(cell => {
-        return cell.rowStart === tR
-          && cell.columnStart === lC
-      })
-      const bottomRight = cellInfo.value.find(cell => {
-        return cell.rowEnd === bR
-          && cell.columnEnd === rC
-      })
-      cellSelectTop.value = topLeft?.top
-      cellSelectLeft.value = topLeft?.left
+      let topPixel = 0
+      let leftPixel = 0
+      for (let i = 0; i < tR; i++) {
+        topPixel += selected[`row_${i}_height`]
+      }
+      for (let i = 0; i < lC; i++) {
+        leftPixel += selected[`column_${i}_width`]
+      }
+      cellSelectTop.value = topPixel
+      cellSelectLeft.value = leftPixel
       let height = 0
       let width = 0
       for (let i = tR; i <= bR; i++) {
@@ -1506,7 +1506,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
   // useEffects
-
   useEffect(() => {
     if (replaceText) {
       addAction(`replace`, replacedText)
@@ -1533,7 +1532,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setUsed(newUsed)
   }, [])
 
-
   useEffect(() => {
     if (!showPreviewMode) {
       dispatch(replacePreviewElements([]))
@@ -1556,10 +1554,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setCanvasWidth(docInfo.width)
     }
   }, [JSON.stringify(docInfo)])
-
-  useEffect(() => {
-    console.log("SELECTING CELLS", selectingCells)
-  }, [selectingCells])
 
 
 
@@ -1821,7 +1815,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
             id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('') })
         }
       }
-      setTableElements(cells)
+      element.cells = cells
     }
     if (editingTable) {
       const selectedCellInfo = tableElements.find(cell => cell.id === selectedCell.id)
@@ -2027,6 +2021,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setSelected({ elementType: element.elementType })
     if (element.elementType === "table") {
       tableData.value = element
+      setTableElements(element.cells)
+      cellInfo.value = element.cells
     }
     snappingXLeft.value = null
     snappingXRight.value = null
@@ -2034,7 +2030,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     snappingYBottom.value = null
     resizeHeight.value = element.height
     resizeWidth.value = element.width
-    cellInfo.value = tableElements
     setTimeout(() => { setSelected(element) }, 100)
   }
 
@@ -2057,6 +2052,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleUnselectElement = () => {
+    if (selected && selected.elementType === "table") {
+      dispatch(editElement(selected))
+    }
     setSelected(null)
     setAdjustingDimensions(null)
     setMoving(false)
@@ -2093,6 +2091,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
         }
       }
     }
+    const newTable = { ...selected }
+    newTable.cells = cells
+    dispatch(editElement(newTable))
     setTableElements(cells)
     cellInfo.value = cells
   }
