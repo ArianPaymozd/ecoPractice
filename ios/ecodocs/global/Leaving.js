@@ -4,6 +4,7 @@ import { useUniversalState } from "../../Context"
 import { useDispatch } from "react-redux"
 import { replaceAppState } from "../../slices/globalValuesSlice"
 import EcoButton from "../../ecoUI/EcoButton"
+import Popup from "../../ecoUI/Popup"
 
 const Leaving = () => {
   const {
@@ -34,84 +35,29 @@ const Leaving = () => {
     paddingHorizontal: getResponsiveWidth(16),
   }}
 >
-  <View
-    style={{
-      backgroundColor: '#1e1e1e',
-      width: getResponsiveWidth(358),
-      paddingHorizontal: getResponsiveWidth(16),
-      paddingVertical: getResponsiveHeight(24),
-      borderRadius: 7, 
+  <Popup
+    title='Leave EcoDocs'
+    subtext='Are you sure you want to leave EcoDocs? You will return to EcoSphere.'
+  >
+    <View style={{
+      flexDirection: 'row',
+      justifyContent: 'space-between',
     }}>
-      <Text style={{
-        ...styles.headerText,
-        fontSize: getResponsiveHeight(16),
-        marginBottom: getResponsiveHeight(16),
-      }}>
-        Leave EcoDocs
-      </Text>
-
-      <Text style={{
-        ...styles.subText,
-        fontSize: getResponsiveHeight(13),
-        marginBottom: getResponsiveHeight(52),
-      }}>Are you sure you want to leave 
-        <Text style={{fontFamily: 'Poppins-SemiBold'}}> EcoDocs? </Text> 
-        You will return to 
-        <Text style={{fontFamily: 'Poppins-SemiBold'}}> EcoSphere.</Text>
-      </Text>
-
-      <View style={{
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-      }}>
-        <EcoButton 
-          subtext={'Cancel'}
-          borderColor='#707070'
-          border={true}
-          onPress={() => setShowLeaving(false)}
-        />
-        <EcoButton 
-          subtext={'Leave'}
-          color={'#cf6679'}
-          onPress={() => dispatch(replaceAppState(0))}
-        />
-      </View>
+      <EcoButton 
+        subtext={'Cancel'}
+        borderColor='#707070'
+        border={true}
+        onPress={() => setShowLeaving(false)}
+      />
+      <EcoButton 
+        subtext={'Leave'}
+        color={'#cf6679'}
+        onPress={() => dispatch(replaceAppState(0))}
+      />
     </View>
+  </Popup>
   </View>
   )
 }
-
-const styles = StyleSheet.create({
-  headerText: {
-    fontFamily: 'Poppins-SemiBold',
-    color: '#f1f1f1',
-  },
-  
-  subText: {
-    fontFamily: 'Poppins-Regular',
-    color: '#ededed',
-  },
-
-  buttonText: {
-    fontFamily: 'Poppins-Bold',
-    color: '#f1f1f1',
-  },
-
-  cancelButton: {
-    borderRadius: 9999,
-    borderWidth: 1.5, 
-    borderColor: '#5d5d5d',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  fillButton: {
-    borderRadius: 9999,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#CF6679',
-  },
-
-})
 
 export default Leaving;

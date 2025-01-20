@@ -237,7 +237,7 @@ const SurveyList = ({useProjectHelpers}) => {
           />}
           <View
             style={{
-              marginLeft: getResponsiveWidth(16),
+              marginLeft: isTablet ? getResponsiveTabletWidth(16) : getResponsiveWidth(16),
               justifyContent: 'space-between',
             }}
           >
@@ -247,8 +247,8 @@ const SurveyList = ({useProjectHelpers}) => {
                 style={{
                   fontFamily: 'Poppins-Medium',
                   color: '#f1f1f1',
-                  fontSize: getResponsiveHeight(13.5),
-                  maxWidth: getResponsiveWidth(217),
+                  fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(13.5),
+                  maxWidth: isTablet ? getResponsiveTabletWidth(186) : getResponsiveWidth(197),
                 }}
               >
                 {doc.formName}
@@ -268,9 +268,9 @@ const SurveyList = ({useProjectHelpers}) => {
                 style={{
                   fontFamily: 'Poppins-Medium',
                   color: '#CCCCCC',
-                  fontSize: getResponsiveHeight(11),
-                  marginTop: getResponsiveHeight(8),
-                  maxWidth: getResponsiveWidth(217),
+                  fontSize: isTablet ? getResponsiveTabletHeight(13) : getResponsiveHeight(11),
+                  marginTop: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(8),
+                  maxWidth: isTablet ? getResponsiveTabletWidth(207) : getResponsiveWidth(217),  
                 }}
               >
                 Created by {doc.userName}
@@ -283,7 +283,7 @@ const SurveyList = ({useProjectHelpers}) => {
                   style={{
                     fontFamily: 'Poppins-SemiBold',
                     color: '#f1f1f1',
-                    fontSize: getResponsiveHeight(12),
+                    fontSize: isTablet ? getResponsiveTabletHeight(13) : getResponsiveHeight(12),
                   }}
                 >
                   Due: {timeConverter(survey.dueOn).date}
@@ -293,9 +293,9 @@ const SurveyList = ({useProjectHelpers}) => {
                 Date.now() / 1000 > survey.dueOn && 
                   <Text
                   style={{
-                    fontFamily: 'Poppins-Bold',
+                    fontFamily: 'Poppins-SemiBold',
                     color: '#CF6679',
-                    fontSize: getResponsiveHeight(12),
+                    fontSize: isTablet ? getResponsiveTabletHeight(13) : getResponsiveHeight(12),
                   }}
                 >
                   Past Due: {timeConverter(survey.dueOn).date}
@@ -307,7 +307,7 @@ const SurveyList = ({useProjectHelpers}) => {
                   style={{
                     fontFamily: 'Poppins-SemiBold',
                     color: '#7DA632',
-                    fontSize: getResponsiveHeight(12),
+                    fontSize: isTablet ? getResponsiveTabletHeight(13) : getResponsiveHeight(12),
                   }}
                 >
                   Submitted: {timeConverter(survey.completedOn).date}
@@ -317,8 +317,8 @@ const SurveyList = ({useProjectHelpers}) => {
                 <Text style={{
                   fontFamily: survey.answeredQuestions === undefined || survey.totalQuestions === undefined ? 'Poppins-Italic' : 'Poppins-Medium',
                   color: '#CCCCCC',
-                  fontSize: getResponsiveHeight(11),
-                  marginTop: getResponsiveHeight(4),
+                  fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(11),
+                  marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
                 }}>
                   {
                     survey.answeredQuestions === undefined || survey.totalQuestions === undefined ?
@@ -332,8 +332,8 @@ const SurveyList = ({useProjectHelpers}) => {
                 <Text style={{
                   fontFamily: 'Poppins-Italic',
                   color: '#CCCCCC',
-                  fontSize: getResponsiveHeight(11),
-                  marginTop: getResponsiveHeight(4),
+                  fontSize: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(11),
+                  marginTop: isTablet ?  getResponsiveTabletHeight(4) : getResponsiveHeight(4),
                 }}>
                   * Can be edited until: {timeConverter(survey.dueOn).date}
                 </Text>

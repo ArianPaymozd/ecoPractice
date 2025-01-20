@@ -402,7 +402,10 @@ const TabletSettings = () => {
             width: getResponsiveTabletWidth(279),
           }}
         >
-          <TouchableOpacity hitSlop={getResponsiveTabletHeight(10)} onPress={() => setSelectedSetting('logout')}>
+          <TouchableOpacity 
+            hitSlop={getResponsiveTabletHeight(10)} 
+            onPress={() => setSelectedSetting('logout')}
+          >
             <Text style={{ ...styles.redText }}>Logout</Text>
           </TouchableOpacity>
           <View 
