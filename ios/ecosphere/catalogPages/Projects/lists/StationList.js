@@ -42,6 +42,9 @@ const StationList = ({useProjectHelpers}) => {
     userEmail,
     stationData,
     images,
+    isTablet, 
+    getResponsiveTabletWidth,
+    getResponsiveTabletHeight
   } = useUniversalState();
 
   const {
@@ -103,7 +106,13 @@ const StationList = ({useProjectHelpers}) => {
         }
       }
       return (
-        <View key={idx} style={{ marginVertical: projectVerticalMargin, height: projectHeight, width: projectWidth }}>
+        <View key={idx} 
+          style={{ 
+            marginBottom: projectVerticalMargin, 
+            height: projectHeight, 
+            width: projectWidth, 
+            marginLeft: idx % 2 === 0 && isTablet ? 0 : isTablet ? getResponsiveTabletWidth(120) : idx % 2 === 0 && !listView ? 0 : !listView ? getResponsiveWidth(16) : 0,
+          }}>
           {stationState === "stations" && <SubProject
             showMore={true}
             key={idx}

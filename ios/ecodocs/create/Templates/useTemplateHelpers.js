@@ -15,6 +15,9 @@ const useTemplateHelpers = (useCreateHelpers) => {
   const {
     orgCode,
     forms,
+    isTablet, 
+    getResponsiveTabletWidth,
+    getResponsiveTabletHeight,
   } = useUniversalState()
   const {
     docInfo,
@@ -247,8 +250,8 @@ const useTemplateHelpers = (useCreateHelpers) => {
     const styles = StyleSheet.create({
       whiteBorder: {
         borderColor: '#cccccc', 
-        borderRadius: 9, 
-        borderWidth: 1.25
+        borderRadius: 5, 
+        borderWidth: isTablet ? getResponsiveTabletHeight(1.25) : 1.25
       },
 
       headerText: {

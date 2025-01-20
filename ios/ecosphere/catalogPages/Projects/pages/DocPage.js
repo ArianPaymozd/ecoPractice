@@ -64,6 +64,9 @@ const DocPage = ({useProjectHelpers}) => {
     stationData,
     permissions,
     timeConverter,
+    isTablet,
+    getResponsiveTabletHeight, 
+    getResponsiveTabletWidth,
   } = useUniversalState();
 
   const {
@@ -117,28 +120,40 @@ const DocPage = ({useProjectHelpers}) => {
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 7, backgroundColor: '#1e1e1e' }}>
       {!searching &&
         <View style={{ 
-          marginTop: getResponsiveHeight(88),
-          paddingHorizontal: getResponsiveWidth(16),
+          marginTop: isTablet ? getResponsiveTabletHeight(60) : getResponsiveHeight(72),
+          paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
          }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <SvgButton 
-              onPress={() => setSelectedApp('')}
-              hitSlop={getResponsiveHeight(15)}
-            >
-              <EcoBack />
-            </SvgButton>
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+            }}>
+              <SvgButton 
+                onPress={() => setSelectedApp('')}
+                hitSlop={getResponsiveHeight(15)}
+              >
+                <EcoBack />
+              </SvgButton>
+              {isTablet &&
+                <Text 
+                  numberOfLines={1} 
+                  style={{
+                    fontFamily: 'Poppins-SemiBold',
+                    color: '#F1F1F1',
+                    fontSize: getResponsiveTabletHeight(20),
+                    marginLeft: getResponsiveTabletWidth(24),
+                    width: getResponsiveTabletWidth(640),
+                  }}>
+                    {filtered.find((project) => project.projectID === projectID) &&
+                      filtered.filter((project) => project.projectID === projectID)[0].projectName
+                    }
+                  </Text>
+                }
+              </View>
             <View style={{ alignItems: 'center', flexDirection: 'row' }}>
-              {/* <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
-                {!listView &&
-                  <EcoRow />
-                }
-                {listView &&
-                  <EcoGrid />
-                }
-              </TouchableOpacity> */}
               <SvgButton
                 hitSlop={getResponsiveHeight(15)}
-                style={{ marginLeft: getResponsiveWidth(20) }}
+                style={{ marginLeft: isTablet ? 0 : getResponsiveWidth(20) }}
                 onPress={() => {
                   setSearching(true), setShowMainNav(false);
                 }}
@@ -147,25 +162,17 @@ const DocPage = ({useProjectHelpers}) => {
               </SvgButton>
             </View>
           </View>
-          {/* <View style={{ marginTop: getResponsiveHeight(30) }}>
-            <Text style={{ ...styles.header2 }}>Documents</Text>
-          </View> */}
-          <View style={{ marginTop: getResponsiveHeight(24) }}>
-            <Text numberOfLines={1} style={{ ...styles.header2, width: getResponsiveWidth(358) }}>
-              {/* {selectedApp.length >= 4 &&
-                selectedApp.slice(0, 3) + selectedApp.charAt(3).toUpperCase() + selectedApp.slice(4)
-              }
-              {selectedApp.length < 4 && 
-                selectedApp
-              }
-              {' '}-{' '} */}
-              {filtered.find((project) => project.projectID === projectID) &&
-                filtered.filter((project) => project.projectID === projectID)[0].projectName
-              }
-            </Text>
-          </View>
+          {!isTablet &&
+            <View style={{ marginTop: getResponsiveHeight(24) }}>
+              <Text numberOfLines={1} style={{ ...styles.header2, width: getResponsiveWidth(358) }}>
+                {filtered.find((project) => project.projectID === projectID) &&
+                  filtered.filter((project) => project.projectID === projectID)[0].projectName
+                }
+              </Text>
+            </View>
+          }
           {permissions[`${projectID}_create`] &&
-            <View style={{ marginTop: getResponsiveHeight(8) }}>
+            <View style={{ marginTop: isTablet ? getResponsiveTabletHeight(48) : getResponsiveHeight(8)  }}>
               <TouchableOpacity
               hitSlop={{ top: 10, bottom: 10 }}
                 onPress={() => {
@@ -173,8 +180,12 @@ const DocPage = ({useProjectHelpers}) => {
                   dispatch(replaceAppState(2));
                 }}
               >
-                <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>
-                  New Document +
+                <Text style={{ 
+                  fontFamily: 'Poppins-SemiBold', 
+                  color: '#93ddff', 
+                  fontSize: isTablet ? getResponsiveTabletHeight(16.5) : getResponsiveHeight(14)
+                }}>
+                  New Form +
                 </Text>
               </TouchableOpacity>
             </View>
@@ -183,18 +194,18 @@ const DocPage = ({useProjectHelpers}) => {
       }
       <Text
         style={{
-          fontSize: getResponsiveHeight(12.5),
+          fontSize: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(13),
           fontFamily: 'Poppins-Regular',
           color: '#EDEDED',
-          marginTop: getResponsiveHeight(24),
-          marginLeft: getResponsiveWidth(16),
+          marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(24),
+          paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
         }}
       >
         Manage access rights by accessing project details.
       </Text>
       <View
         style={{
-          marginTop: getResponsiveHeight(32),
+          marginTop: isTablet ? getResponsiveTabletHeight(72) : getResponsiveHeight(40),
           alignItems: 'center',
           justifyContent: 'space-evenly',
           flexDirection: 'row',
@@ -205,16 +216,16 @@ const DocPage = ({useProjectHelpers}) => {
           style={{
             borderBottomWidth: docState === "forms" ? 1.75 : 0,
             borderColor: '#F1F1F1',
-            paddingHorizontal: getResponsiveWidth(8),
-            paddingBottom: getResponsiveHeight(4),
+            paddingHorizontal: isTablet ? getResponsiveTabletWidth(18) : getResponsiveWidth(5),
+            paddingBottom: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(4),
           }}
           onPress={() => dispatch(replaceDocState("forms"))}
         >
           <Text
             style={{
-              fontFamily: docState === "forms" ? 'Poppins-Bold' : 'Poppins-Regular',
+              fontFamily: docState === "forms" ? 'Poppins-SemiBold' : 'Poppins-Regular',
               color: docState === "forms" ? '#F1F1F1' : '#CCCCCC',
-              fontSize: getResponsiveHeight(14),
+              fontSize: isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(15),
             }}
           >
             Forms
@@ -225,16 +236,16 @@ const DocPage = ({useProjectHelpers}) => {
           style={{
             borderBottomWidth: docState === "surveys" ? 1.75 : 0,
             borderColor: '#F1F1F1',
-            paddingHorizontal: getResponsiveWidth(8),
-            paddingBottom: getResponsiveHeight(4),
+            paddingHorizontal: isTablet ? getResponsiveTabletWidth(18) : getResponsiveWidth(5),
+            paddingBottom: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(4),
           }}
           onPress={() => dispatch(replaceDocState("surveys"))}
         >
           <Text
             style={{
-              fontFamily: docState === "surveys" ? 'Poppins-Bold' : 'Poppins-Regular',
+              fontFamily: docState === "surveys" ? 'Poppins-SemiBold' : 'Poppins-Regular',
               color: docState === "surveys" ? '#F1F1F1' : '#CCCCCC',
-              fontSize: getResponsiveHeight(14),
+              fontSize: isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(15),
             }}
           >
             Surveys
@@ -246,16 +257,16 @@ const DocPage = ({useProjectHelpers}) => {
             style={{
               borderBottomWidth: docState === "responses" ? 1.75 : 0,
               borderColor: '#F1F1F1',
-              paddingHorizontal: getResponsiveWidth(8),
-              paddingBottom: getResponsiveHeight(4),
+              paddingHorizontal: isTablet ? getResponsiveTabletWidth(18) : getResponsiveWidth(5),
+              paddingBottom: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(4),
             }}
             onPress={() => dispatch(replaceDocState("responses"))}
           >
             <Text
               style={{
-                fontFamily: docState === "responses" ? 'Poppins-Bold' : 'Poppins-Regular',
+                fontFamily: docState === "responses" ? 'Poppins-SemiBold' : 'Poppins-Regular',
                 color: docState === "responses" ? '#F1F1F1' : '#CCCCCC',
-                fontSize: getResponsiveHeight(14),
+                fontSize: isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(15),
               }}
             >
               Responses
@@ -263,10 +274,20 @@ const DocPage = ({useProjectHelpers}) => {
           </TouchableOpacity>
         }
       </View>
-      <View style={{ marginTop: getResponsiveHeight(28), paddingHorizontal: getResponsiveWidth(16) }}>
-        <ScrollView style={{ height: getResponsiveHeight(420) }}>
+      <View style={{ 
+        marginTop: isTablet ? getResponsiveTabletHeight(36) : getResponsiveHeight(28), 
+        paddingHorizontal: isTablet ? getResponsiveTabletHeight(24) : getResponsiveWidth(16) 
+      }}>
+        <ScrollView style={{ 
+          height: isTablet ? getResponsiveTabletHeight(698) : getResponsiveHeight(420),
+          width: isTablet ? getResponsiveTabletWidth(720) : getResponsiveWidth(358),
+        }}>
           <Pressable>
-            <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between' }}>
+            <View style={{ 
+              flexWrap: 'wrap', 
+              flexDirection: 'row', 
+              justifyContent: 'space-between' 
+            }}>
               {
                 docState === "forms" && <FormList useProjectHelpers={useProjectHelpers}/>
               }

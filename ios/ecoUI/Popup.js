@@ -2,8 +2,17 @@ import { Keyboard, KeyboardAvoidingView, Platform, Pressable, View, Text } from 
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useUniversalState } from '../Context';
 import * as Device from 'expo-device';
+import EcoClose from '../assets/x.svg';
+import SvgButton from './SvgButton';
 
-const Popup = ({ title, children, subtext='' }) => {
+const Popup = ({ 
+  title, 
+  children, 
+  subtext='', 
+  closeButton=false,
+  closeHandler,
+  width=Device.deviceType===2 ? 348 : 358,
+}) => {
   const { 
     deviceHeight, 
     deviceWidth, 
@@ -41,7 +50,7 @@ const Popup = ({ title, children, subtext='' }) => {
         entering={FadeIn}
         exiting={FadeOut}
         style={{
-          width: Device.deviceType===2 ? getResponsiveTabletWidth(348) : getResponsiveWidth(358),
+          width: Device.deviceType===2 ? getResponsiveTabletWidth(width) : getResponsiveWidth(width),
           backgroundColor: '#1e1e1e',
           borderRadius: 5,
           paddingHorizontal: Device.deviceType===2 ? getResponsiveTabletWidth(16) : getResponsiveWidth(16),
@@ -49,15 +58,28 @@ const Popup = ({ title, children, subtext='' }) => {
           paddingVertical: Device.deviceType===2 ? getResponsiveTabletHeight(24) : getResponsiveHeight(24),
         }}
       >
-        <Text
-          style={{
-            color: '#F1F1F1',
-            fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(17) : getResponsiveHeight(17),
-            fontFamily: 'Poppins-SemiBold',
-          }}
-        >
-          {title}
-        </Text>
+        <View style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center'
+        }}>
+          <Text
+            style={{
+              color: '#F1F1F1',
+              fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(17) : getResponsiveHeight(17),
+              fontFamily: 'Poppins-SemiBold',
+            }}
+          >
+            {title}
+          </Text>
+          {closeButton && (
+            <SvgButton
+              onPress={closeHandler}
+            >
+              <EcoClose />
+            </SvgButton>
+          )}
+        </View>
 				{subtext.length > 0 && (
 					<Text style={{
 						fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(13) : getResponsiveHeight(13),

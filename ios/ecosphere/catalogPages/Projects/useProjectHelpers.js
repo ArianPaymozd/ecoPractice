@@ -61,7 +61,10 @@ const useProjectHelpers = () => {
     userEmail,
     stationData,
     permissions,
-    images
+    images,
+    isTablet, 
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
   } = useUniversalState();
       
   const dispatch = useDispatch();
@@ -124,9 +127,13 @@ const useProjectHelpers = () => {
     fuseOptions
   )
 
-  const projectHeight = listView ? getResponsiveHeight(121) : getResponsiveHeight(154);
+  const projectHeight = 
+    listView ? getResponsiveHeight(121) : 
+    isTablet ? getResponsiveTabletHeight(136) : 
+    stationState === "single" && !listView ? getResponsiveHeight(202) :
+    getResponsiveHeight(154);
   const projectWidth = listView ? getResponsiveHeight(365) : getResponsiveHeight(171);
-  const projectVerticalMargin = listView ? getResponsiveHeight(8) : getResponsiveHeight(10);
+  const projectVerticalMargin = listView ? getResponsiveHeight(16) : isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(20);
       
       
       
