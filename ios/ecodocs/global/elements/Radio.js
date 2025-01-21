@@ -15,6 +15,8 @@ const Radio = ({element, handler}) => {
       style={{
         width: "100%",
         backgroundColor: "#f1f1f1",
+        borderWidth: 1,
+        borderColor: "#c6c6c6",
       }}
     >
       {
@@ -69,6 +71,7 @@ const Radio = ({element, handler}) => {
           )
         })
       }
+      <View style={{height: element.addHeight, width: "100%"}}/>
     </View>
   )
 }

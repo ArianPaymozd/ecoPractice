@@ -3,7 +3,7 @@ import { Text, TextInput, View } from "react-native";
 import { useUniversalState } from "../../../../Context";
 import { Keyboard } from "react-native";
 
-const HighlightableText = ({input = true, style, handler, text, setSelectedText, highlighted=[], differentColor=[], focused, setFocused, height, selected, vAlign = "flex-start"}) => {
+const HighlightableText = ({input = true, style, handler, text, setSelectedText, highlighted=[], differentColor=[], focused, setFocused, height, selected, vAlign = "flex-start", canvas = true}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
@@ -59,7 +59,7 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
         }}
       />}
     </View>
-    <View
+    {canvas && <View
       style={{
         position: "absolute",
         top: 0,
@@ -75,7 +75,20 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
           marginTop: getResponsiveHeight(5)
         }}
       >{returnText()}</Text>
-    </View>
+    </View>}
+    {!canvas && <View
+      style={{
+        width: "100%",
+        justifyContent: vAlign,
+      }}
+    >
+      <Text 
+        style={{
+          ...style,
+          marginTop: getResponsiveHeight(5)
+        }}
+      >{returnText()}</Text>
+    </View>}
     </>
   )
 }

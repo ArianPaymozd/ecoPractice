@@ -24,6 +24,7 @@ const TextComponent = ({element}) => {
         handler={(value) => handleEditElement( "text", value, element.elementID)}
         text={element.text ? element.text : ``}
         highlighted={element.highlighted}
+        canvas={false}
       />
     </View>
   )

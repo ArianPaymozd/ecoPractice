@@ -179,7 +179,8 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 								{/* <Animateditem data={listDisplayRef.current.head} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} /> */}
 								{
 									display && display.flatMap((element, idx) => {
-										return [<Animateditem element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
+										const found = listRef.current.find(element.elementID)
+										return [<Animateditem element={found.value} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
 									})
 								}
 								{
