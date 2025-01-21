@@ -25,6 +25,9 @@ const Components = ({useCanvasHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    isTablet, 
+    getResponsiveTabletWidth,
+    getResponsiveTabletHeight,
   } = useUniversalState()
 
   const {
@@ -722,51 +725,6 @@ const Components = ({useCanvasHelpers}) => {
             <EcoSearch height={getResponsiveHeight(18)} width={getResponsiveWidth(18)} />
           </View>
         </View>
-
-        {/* <View style={{
-          marginTop: getResponsiveHeight(28),
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}>
-          <TouchableOpacity 
-            style={{
-              borderBottomWidth: 1.15,
-              paddingBottom: getResponsiveHeight(12),
-              borderBottomColor: '#ededed',
-              width: getResponsiveWidth(171),
-              alignItems: 'center',
-            }}
-          >
-            <Text style={{
-              fontSize: getResponsiveHeight(15),
-              ...styles.semiBold,
-            }}>
-              Components
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            onPress={() => {
-              setShowPageSlideup(true); 
-              setShowComponentsSlideup(false);
-            }}
-            style={{
-              borderBottomWidth: 0.5,
-              paddingBottom: getResponsiveHeight(12),
-              borderBottomColor: 'rgba(204,204,204,0.55)',
-              width: getResponsiveWidth(171),
-              alignItems: 'center',
-            }}
-          >
-            <Text style={{
-              ...styles.grayText,
-              fontSize: getResponsiveHeight(15),
-            }}>
-              Page
-            </Text>
-          </TouchableOpacity>
-        </View> */}
 
         <ScrollView style={{
           height: getResponsiveHeight(620),

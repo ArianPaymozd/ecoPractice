@@ -88,6 +88,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [showPageControl, setShowPageControl] = useState(false)
   const [pagePreviews, setPagePreviews] = useState([])
   const [selectedPage, setSelectedPage] = useState(null)
+  const [tabletNavOpened, setTabletNavOpened] = useState(true)
   
 
 
@@ -2324,6 +2325,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     showPageControl, setShowPageControl,
     pagePreviews, setPagePreviews,
     selectedPage, setSelectedPage,
+    tabletNavOpened, setTabletNavOpened,
 
 
 

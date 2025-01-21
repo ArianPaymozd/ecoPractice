@@ -2,8 +2,9 @@ import { Keyboard, Pressable, Text, TouchableOpacity, View } from "react-native"
 import useCanvasHelpers from "./useCanvasHelpers"
 import { GestureDetector, GestureHandlerRootView, TextInput } from "react-native-gesture-handler"
 import { useUniversalState } from "../../../Context"
-import Animated from "react-native-reanimated"
+import Animated, { FadeIn, FadeOut, SlideInDown, SlideInLeft, SlideOutDown, ZoomOutDown } from 'react-native-reanimated';
 import EcoLeave from '../../assets/icons/EcoLeave.svg'
+import EcoX from '../../assets/icons/EcoX.svg'
 import EcoArrow from '../../assets/icons/EcoArrow.svg'
 import EcoUndo from '../../assets/icons/EcoUndo.svg'
 import EcoRedo from '../../assets/icons/EcoRedo.svg'
@@ -96,6 +97,7 @@ const Canvas = ({useCreateHelpers}) => {
     focused, setFocused,
     canvasPage, setCanvasPage,
     showPageControl, setShowPageControl,
+    tabletNavOpened, setTabletNavOpened,
 
 
 
@@ -323,13 +325,13 @@ const Canvas = ({useCreateHelpers}) => {
             onPress={() => !editingTable && handleUnselectElement()}
             style={{
               height: isTablet ? '100%' : getResponsiveHeight(436),
-              width: isTablet ? getResponsiveTabletWidth(917) : "100%",
+              width: isTablet ? '100%' : "100%",
               marginTop: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(12),
               overflow: "hidden",
               alignItems: "center",
               //backgroundColor: 'red',
               justifyContent: 'center',
-              paddingTop: isTablet ? 0 : getResponsiveHeight(226),
+              paddingTop: isTablet ? getResponsiveTabletHeight(298) : getResponsiveHeight(0),
             }} 
             onLayout={(event) => {
                 const {width, height} = event.nativeEvent.layout;
@@ -340,11 +342,11 @@ const Canvas = ({useCreateHelpers}) => {
             <Animated.View
               ref={screenshotRef}
               style={[{
-                height: isTablet ? getResponsiveTabletHeight(docInfo.height)*1.5 : docInfo.height,
-                width: isTablet ? getResponsiveTabletWidth(docInfo.width)*1.5 : docInfo.width,
+                height: isTablet ? getResponsiveTabletHeight(docInfo.height)*1.45 : docInfo.height,
+                width: isTablet ? getResponsiveTabletWidth(docInfo.width)*1.45 : docInfo.width,
                 backgroundColor: "white",
-                justifyContent: "center",
-                alignItems: "center",
+                // justifyContent: "center",
+                // alignItems: "center",
                 position: "relative",
                 paddingHorizontal: getResponsiveWidth(16),
                 marginTop: isTablet ? getResponsiveTabletHeight(400) : getResponsiveHeight(226),
@@ -579,17 +581,232 @@ const Canvas = ({useCreateHelpers}) => {
             </Animated.View>
           </Pressable>
         </GestureDetector>
+
+        {isTablet && tabletNavOpened ? 
+          <Animated.View 
+          entering={SlideInLeft}
+          exiting={ZoomOutDown}
+          style={{
+            // height: deviceHeight,
+            // width: deviceWidth,
+            position: 'absolute',
+            top: getResponsiveTabletHeight(235),
+            left: 0,
+            zIndex: 100,
+          }}>
+            <View style={{
+              borderRadius: 5, 
+              backgroundColor: '#1E1E1E',
+              paddingHorizontal: getResponsiveTabletWidth(16),
+              paddingVertical: getResponsiveTabletHeight(24),
+              flexDirection: 'column',
+              justifyContent: 'center',
+              alignItems: 'center', 
+              marginLeft: getResponsiveTabletWidth(32),
+              borderWidth: 0.25, 
+              borderColor: 'rgba(204,204,204,0.4)',
+              width: getResponsiveTabletWidth(53),
+            }}>
+              <SvgButton
+                hitSlop={getResponsiveHeight(10)}
+                disabled={undo.current.length === 0}
+                style={{
+                  marginBottom: getResponsiveTabletWidth(32),
+                }}
+                onPress={() => handleSave()}
+              >
+                <EcoSave 
+                  width={getResponsiveTabletWidth(23)} 
+                  height={getResponsiveTabletHeight(25)}
+                  stroke={undo.current.length === 0 ? '#727272' : '#93DDFF'}
+                />
+              </SvgButton>
+              <SvgButton
+                hitSlop={getResponsiveHeight(10)}
+                onPress={() => handleUndo()}
+                style={{
+                  marginBottom: getResponsiveTabletWidth(32),
+                }}
+              >
+                <EcoUndo width={getResponsiveTabletWidth(23)} height={getResponsiveTabletHeight(19)}/>
+              </SvgButton>
+              <SvgButton
+                hitSlop={getResponsiveHeight(10)}
+                style={{
+                  marginBottom: getResponsiveTabletWidth(32),
+                }}
+                onPress={() => handleRedo()}
+              >
+                <EcoRedo width={getResponsiveTabletWidth(23)} height={getResponsiveTabletHeight(19)}/>
+              </SvgButton>
+              <SvgButton
+                hitSlop={getResponsiveHeight(10)}
+                onPress={() => {
+                  setFocused(false);
+                  setShowModal(true);
+                }}
+              >
+                <EcoMore width={getResponsiveTabletWidth(6)} height={getResponsiveTabletHeight(26)}/>
+              </SvgButton>
+            </View>
+
+            <View
+            style={{
+              borderRadius: 5, 
+              backgroundColor: '#1E1E1E',
+              paddingHorizontal: getResponsiveTabletWidth(8),
+              paddingVertical: getResponsiveTabletHeight(24),
+              flexDirection: 'column',
+              justifyContent: 'center',
+              alignItems: 'center', 
+              marginLeft: getResponsiveTabletWidth(24),
+              borderWidth: 0.25, 
+              borderColor: 'rgba(204,204,204,0.4)',
+              marginTop: getResponsiveTabletHeight(20),
+            }}>
+              <TouchableOpacity
+                onPress={() => setShowComponentsSlideup(true)}
+                style={{
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}
+              >
+                <CanvasElements width={getResponsiveTabletWidth(24)} height={getResponsiveTabletHeight(21)} />
+                <Text
+                  style={{
+                    fontSize: getResponsiveTabletHeight(12.5),
+                    color: "#CCCCCC",
+                    fontFamily: 'Poppins-SemiBold',
+                    marginTop: getResponsiveTabletHeight(8),
+                  }}
+                >
+                  Elements
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => setShowComponentsSlideup(true)}
+                style={{
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  marginTop: getResponsiveTabletHeight(32),
+                }}
+              >
+                <EcoTextIcon width={getResponsiveTabletHeight(18)} height={getResponsiveTabletHeight(18)} />
+                <Text
+                  style={{
+                    fontSize: getResponsiveTabletHeight(12.5),
+                    color: "#CCCCCC",
+                    fontFamily: 'Poppins-SemiBold',
+                    marginTop: getResponsiveTabletHeight(8),
+                  }}
+                >
+                  Text
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => setShowComponentsSlideup(true)}
+                style={{
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  marginTop: getResponsiveTabletHeight(32),
+                }}
+              >
+                <EcoPlus width={getResponsiveTabletHeight(18)} height={getResponsiveTabletHeight(18)} />
+                <Text
+                  style={{
+                    fontSize: getResponsiveTabletHeight(12.5),
+                    color: "#CCCCCC",
+                    fontFamily: 'Poppins-SemiBold',
+                    marginTop: getResponsiveTabletHeight(8),
+                  }}
+                >
+                  Insert
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => handleOpenPageControl()}
+                style={{
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  marginTop: getResponsiveTabletHeight(32),
+                }}
+              >
+                <EcoPage width={getResponsiveTabletWidth(17)} height={getResponsiveTabletHeight(20)} />
+                <Text
+                  style={{
+                    fontSize: getResponsiveTabletHeight(12.5),
+                    color: "#CCCCCC",
+                    fontFamily: 'Poppins-SemiBold',
+                    marginTop: getResponsiveTabletHeight(8),
+                  }}
+                >
+                  Pages
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            <TouchableOpacity 
+            onPress={() => setTabletNavOpened(false)}
+            style={{
+              height: getResponsiveTabletHeight(46),
+              width: getResponsiveTabletWidth(46),
+              borderRadius: 50,
+              backgroundColor: '#1E1E1E',
+              justifyContent: 'center',
+              alignItems: 'center',
+              borderWidth: 0.25, 
+              borderColor: 'rgba(204,204,204,0.4)',
+              marginTop: getResponsiveTabletHeight(20),
+              marginLeft: getResponsiveTabletWidth(36),
+            }}>
+              <EcoX 
+                width={getResponsiveTabletWidth(15)} 
+                height={getResponsiveTabletHeight(15)} 
+              />
+            </TouchableOpacity>
+          </Animated.View>
+          :
+          <View style={{
+            // height: deviceHeight,
+            // width: deviceWidth,
+            position: 'absolute',
+            top: getResponsiveTabletHeight(498),
+            left: 0,
+          }}>
+            <TouchableOpacity 
+              onPress={() => setTabletNavOpened(true)}
+              style={{
+                backgroundColor: '#1E1E1E',
+                paddingHorizontal: getResponsiveTabletWidth(8),
+                paddingVertical: getResponsiveTabletHeight(60),
+                justifyContent: 'center',
+                alignItems: 'center',
+                borderTopRightRadius: 9, 
+                borderBottomRightRadius: 9,
+                borderWidth: 1, 
+                borderColor: 'rgba(204,204,204,0.4)',
+                borderLeftWidth: 0,
+              }}
+            >
+              <EcoArrow
+                width={getResponsiveTabletWidth(8)}
+                height={getResponsiveTabletHeight(17)}
+                style={{ transform: [{ rotate: '180deg' }] }}
+              />
+            </TouchableOpacity>
+          </View>
+        }
         {!showModal && !isTablet && <View
           style={{
             position: 'absolute',
             bottom: 0,
             alignItems: 'center',
             flexDirection: 'row',
-            marginTop: getResponsiveHeight(48),
             width: "100%",
             backgroundColor: "#2A2A2A",
-            height: getResponsiveHeight(94),
+            height: getResponsiveHeight(88),
             paddingHorizontal: getResponsiveWidth(16),
+            paddingBottom: getResponsiveHeight(8),
           }}
         >
           <TouchableOpacity
@@ -616,7 +833,7 @@ const Canvas = ({useCreateHelpers}) => {
             style={{
               justifyContent: 'center',
               alignItems: 'center',
-              marginLeft: getResponsiveWidth(36),
+              marginLeft: getResponsiveWidth(40),
             }}
           >
             <EcoTextIcon width={getResponsiveHeight(19)} height={getResponsiveHeight(19)} />
@@ -625,7 +842,7 @@ const Canvas = ({useCreateHelpers}) => {
                 fontSize: getResponsiveWidth(12),
                 color: "#CCCCCC",
                 fontFamily: 'Poppins-SemiBold',
-                marginTop: getResponsiveHeight(8),
+                marginTop: getResponsiveHeight(10),
               }}
             >
               Text
@@ -636,7 +853,7 @@ const Canvas = ({useCreateHelpers}) => {
             style={{
               justifyContent: 'center',
               alignItems: 'center',
-              marginLeft: getResponsiveWidth(36),
+              marginLeft: getResponsiveWidth(40),
             }}
           >
             <EcoPlus width={getResponsiveHeight(19)} height={getResponsiveHeight(19)} />
@@ -645,7 +862,7 @@ const Canvas = ({useCreateHelpers}) => {
                 fontSize: getResponsiveWidth(12),
                 color: "#CCCCCC",
                 fontFamily: 'Poppins-SemiBold',
-                marginTop: getResponsiveHeight(8),
+                marginTop: getResponsiveHeight(10),
               }}
             >
               Insert
@@ -656,7 +873,7 @@ const Canvas = ({useCreateHelpers}) => {
             style={{
               justifyContent: 'center',
               alignItems: 'center',
-              marginLeft: getResponsiveWidth(36),
+              marginLeft: getResponsiveWidth(40),
             }}
           >
             <EcoPage width={getResponsiveWidth(19)} height={getResponsiveHeight(22)} />
