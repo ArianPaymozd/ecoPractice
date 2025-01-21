@@ -171,6 +171,12 @@ const Canvas = ({useCreateHelpers}) => {
               justifyContent: 'space-between',
             }}
           >
+          <SvgButton 
+            onPress={() => {
+              handleUnselectElement()
+              undo.current.length > 0 ? setShowLeaveDoc(true) : handleLeaveCanvas()
+            }}
+          >
             <EcoArrow height={getResponsiveHeight(20)} width={getResponsiveHeight(20)} />
           </SvgButton>
           <TouchableOpacity
@@ -215,77 +221,28 @@ const Canvas = ({useCreateHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(24),
               }}
+              onPress={() => handleSave()}
             >
-              <EcoArrow 
-                height={isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(20)} 
-                width={isTablet ?  getResponsiveTabletWidth(20) : getResponsiveHeight(20)} 
+              <EcoSave 
+                width={getResponsiveWidth(18)} 
+                height={getResponsiveHeight(18)}
+                stroke={undo.current.length === 0 ? '#727272' : '#93DDFF'}
               />
             </SvgButton>
-
-            <TouchableOpacity
-              onPress={() => setCanvasPage(prev => prev - 1)}
+            <SvgButton
+              hitSlop={getResponsiveHeight(10)}
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+              onPress={() => {
+                setFocused(false);
+                setShowModal(true);
+              }}
             >
-              <Text style={{color: "white"}}>prev</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => setCanvasPage(prev => prev + 1)}
-            >
-              <Text style={{color: "white"}}>Next</Text>
-            </TouchableOpacity>
-            <View style={{
-              alignItems: 'center',
-              flexDirection: 'row',
-            }}>
-              <SvgButton
-                hitSlop={getResponsiveHeight(10)}
-                onPress={() => handleUndo()}
-              >
-                <EcoUndo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
-              </SvgButton>
-              <SvgButton
-                hitSlop={getResponsiveHeight(10)}
-                style={{
-                  marginLeft: getResponsiveWidth(24),
-                }}
-                onPress={() => handleRedo()}
-              >
-                <EcoRedo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
-              </SvgButton>
-              {/* <TouchableOpacity
-                style={{
-                  marginLeft: getResponsiveWidth(24),
-                }}
-              >
-                <EcoComment width={getResponsiveWidth(18)} height={getResponsiveHeight(18)}/>
-              </TouchableOpacity> */}
-              <SvgButton
-                hitSlop={getResponsiveHeight(10)}
-                disabled={undo.current.length === 0}
-                style={{
-                  marginLeft: getResponsiveWidth(24),
-                }}
-                onPress={() => handleSave()}
-              >
-                <EcoSave 
-                  width={getResponsiveWidth(18)} 
-                  height={getResponsiveHeight(18)}
-                  stroke={undo.current.length === 0 ? '#727272' : '#93DDFF'}
-                />
-              </SvgButton>
-              <SvgButton
-                hitSlop={getResponsiveHeight(10)}
-                style={{
-                  marginLeft: getResponsiveWidth(24),
-                }}
-                onPress={() => {
-                  setFocused(false);
-                  setShowModal(true);
-                }}
-              >
-                <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(22)}/>
-              </SvgButton>
-            </View>
+              <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(22)}/>
+            </SvgButton>
           </View>
+        </View>
         }
         <View
           style={{
