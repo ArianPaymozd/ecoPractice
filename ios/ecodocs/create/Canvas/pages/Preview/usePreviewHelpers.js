@@ -242,6 +242,13 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       return current;
     }
 
+    editNodeValue(value) {
+      const node = this.find(value.elementID)
+      if (!node) return
+      console.log("EDIT NODE VALUE", value)
+      node.value = value
+    }
+
 
     updateTops() {
       let current = this.head;
@@ -489,6 +496,21 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     // if (dragType === "move") {
       if (curNodeRef.current.prev && realY <= curNodeRef.current.prev?.top ) moveItem("up", realY)
       if (curNodeRef.current.next && realY >= curNodeRef.current.next?.top ) moveItem("down", realY)
+      if (
+        curNodeRef.current.prev 
+        && realY > curNodeRef.current.prev?.top 
+        && realY > curNodeRef.current.prev?.top + curNodeRef.current.prev?.height 
+        && curNodeRef.current.prev?.value.elementType === "radio"
+        && curNodeRef.current.value.subID !== curNodeRef.current.prev?.value.elementID
+      ) handleAddHeight(curNodeRef.current.prev?.value.elementID)
+      if (
+        curNodeRef.current.next 
+        && realY > curNodeRef.current.next?.top 
+        && realY > curNodeRef.current.next?.top + curNodeRef.current.next?.height 
+        && curNodeRef.current.prev?.value.elementType === "radio"
+        && curNodeRef.current.value.subID !== curNodeRef.current.prev?.value.elementID
+      ) handleAddHeight(curNodeRef.current.next?.value.elementID)
+      
     // }
     // if (dragType === "switch") {
     //   if (curNodeRef.current.prev && realY <= curNodeRef.current.prev?.top ) switchItem("up", realY)
@@ -572,7 +594,15 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   }).runOnJS(true)
 
   
-  
+  const handleAddHeight = (id) => {
+    const newSubElement = {...curNodeRef.current.value}
+    newSubElement.subID = id
+    const newElement = {...listRef.current.find(id).value}
+    newElement.addHeight = curNodeRef.current.height + getResponsiveHeight(8)
+    listRef.current.editNodeValue(newElement)
+
+    listRef.current.editNodeValue(newSubElement)
+  }
   
   
   
@@ -594,11 +624,11 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   }, [])
 
   useEffect(() => {
-    if (listRef.current && heightsFound) {
+    if (listRef.current && isStatic) {
       listRef.current.updateTops()
       setTotalHeight(listRef.current.height)
     }
-  }, [heightsFound])
+  }, [isStatic])
 
 
 
