@@ -1564,12 +1564,25 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   // FUNCTIONS
   const orderElements = () => {
-    const newElements = [...elements].sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).filter(doc => doc.elementType !== "singleLineText" || doc.elementType !== "text")
-    for (const i in newElements) {
-      newElements[i].index = i
+    let newElements = [...elements].sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
+    const inTable = {}
+    for (const element of newElements.filter(doc => doc.elementType === "table")) {
+      const tableEls = newElements.filter(doc => doc.tableID === element.elementID).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
+      inTable[element.elementID] = tableEls
     }
-
-    return newElements;
+    let res = []
+    for (const element of newElements) {
+      if (element.elementType === "table") {
+        res = [...res, ...inTable[element.elementID]]
+      } else {
+        res.push(element)
+      }
+    }
+    for (const i in res) {
+      const element = res[i]
+      element.index = parseInt(i)
+    }
+    return res;
   }
 
 
