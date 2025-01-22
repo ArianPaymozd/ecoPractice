@@ -12,6 +12,9 @@ const ImageComponent = ({element, index, useCanvasHelpers}) => {
 	const {
 		getResponsiveWidth,
     getResponsiveHeight,
+    isTablet, 
+    getResponsiveTabletWidth, 
+    getResponsiveTabletHeight, 
 	} = useUniversalState()
 
   const { 
@@ -50,10 +53,17 @@ const ImageComponent = ({element, index, useCanvasHelpers}) => {
               alignItems: 'center',
               borderColor: '#a5a5a5',
               borderWidth: 1, 
-              borderRadius: 7
+              borderRadius: 4
             }}
           >
             <EcoMissingImage />
+            <Text style={{
+							fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(13.5),
+							color: "#a5a5a5",
+							marginTop: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
+						}}>
+							Select to add image
+						</Text>
             {/* <TouchableOpacity
               style={{
                 backgroundColor: "#76B1CC",

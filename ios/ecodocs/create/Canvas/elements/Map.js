@@ -12,7 +12,10 @@ const Map = ({element, index, useCanvasHelpers}) => {
 
 	const {
 		getResponsiveWidth,
-		getResponsiveHeight,
+    getResponsiveHeight,
+    isTablet, 
+    getResponsiveTabletWidth, 
+    getResponsiveTabletHeight, 
 	} = useUniversalState()
 
   const { 
@@ -37,7 +40,6 @@ const Map = ({element, index, useCanvasHelpers}) => {
 		<>
       <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
         <View style={{
-          paddingHorizontal: getResponsiveWidth(12),
 					height: "100%",
 					width: "100%",
           overflow: "hidden",
@@ -46,20 +48,22 @@ const Map = ({element, index, useCanvasHelpers}) => {
 					<View style={{
 						borderColor: "#a5a5a5",
 						borderWidth: 2.5,
-						borderRadius: 6, 
+						borderRadius: 4, 
 						borderStyle: "dashed",
-						height: "85%",
+						height: "100%",
 						width: "100%",
 						alignItems: "center",
 						flexDirection: "column",
 						justifyContent: 'center',
 					}}>
-						<EcoPin />
+						<EcoPin 
+							height={isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(24)}
+							width={isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(24)}
+						/>
 						<Text style={{
-							fontSize: getResponsiveHeight(13),
+							fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(13),
 							color: "#a5a5a5",
-							paddingBottom: getResponsiveHeight(12),
-							marginTop: getResponsiveHeight(16),
+							marginTop: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
 						}}>
 							Upload map
 						</Text>

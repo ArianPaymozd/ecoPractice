@@ -8,6 +8,14 @@ import AnimatedItem from "../tools/AnimatedItem"
 
 const MultiLineTextInput = ({element, index, useCanvasHelpers}) => {
 
+  const {
+		getResponsiveWidth,
+    getResponsiveHeight,
+    isTablet, 
+    getResponsiveTabletWidth, 
+    getResponsiveTabletHeight, 
+	} = useUniversalState()
+
   const { 
     invalid,
     selected, setSelected,

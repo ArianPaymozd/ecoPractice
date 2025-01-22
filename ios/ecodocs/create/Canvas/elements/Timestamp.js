@@ -39,7 +39,6 @@ const Timestamp = ({element, index, useCanvasHelpers}) => {
 		<>
       <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
         <View style={{
-          paddingHorizontal: getResponsiveWidth(12),
           height: "100%",
           width: "100%",
           overflow: "hidden",

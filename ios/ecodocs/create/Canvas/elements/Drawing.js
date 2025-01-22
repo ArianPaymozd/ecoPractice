@@ -13,6 +13,9 @@ const Drawing = ({element, index, useCanvasHelpers}) => {
 	const {
 		getResponsiveWidth,
     getResponsiveHeight,
+    isTablet, 
+    getResponsiveTabletWidth, 
+    getResponsiveTabletHeight, 
 	} = useUniversalState()
 
   const { 
@@ -42,17 +45,18 @@ const Drawing = ({element, index, useCanvasHelpers}) => {
 					height: "100%",
 					width: "100%",
           overflow: "hidden",
-					paddingHorizontal: getResponsiveWidth(12),
-          borderRadius: 5, 
-					borderWidth: 1.5, 
+					paddingHorizontal: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(12),
+          borderRadius: 2, 
+					borderWidth: 1.75, 
 					borderColor: "#c8c8c8",
 				}}>
           <EcoDraw />
         <Text
           style={{
             color: "#A5A5A5",
-            fontSize: getResponsiveHeight(13),
-            fontFamily: "Poppins-SemiBold",
+            fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(13),
+            fontFamily: "Poppins-Medium",
+            marginTop: isTablet ? getResponsiveTabletHeight(10) : getResponsiveHeight(10),
           }}
         >
           Draw

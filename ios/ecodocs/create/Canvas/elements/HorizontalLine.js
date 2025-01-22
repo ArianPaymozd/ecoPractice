@@ -11,6 +11,10 @@ const HorizontalLine = ({element, index, useCanvasHelpers}) => {
 
 	const {
 		getResponsiveWidth,
+    getResponsiveHeight,
+    isTablet, 
+    getResponsiveTabletWidth, 
+    getResponsiveTabletHeight, 
 	} = useUniversalState()
 
   const { 
@@ -39,7 +43,6 @@ const HorizontalLine = ({element, index, useCanvasHelpers}) => {
 					alignItems: "center",
 					height: "100%",
 					width: "100%",
-					paddingHorizontal: getResponsiveWidth(12),
 				}}>
 					<View style={{
 						height: 1,
