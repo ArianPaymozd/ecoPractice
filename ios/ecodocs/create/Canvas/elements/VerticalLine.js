@@ -11,6 +11,10 @@ const VerticalLine = ({element, index, useCanvasHelpers}) => {
 
 	const {
 		getResponsiveWidth,
+    getResponsiveHeight,
+    isTablet, 
+    getResponsiveTabletWidth, 
+    getResponsiveTabletHeight, 
 	} = useUniversalState()
 
   const { 
@@ -40,7 +44,6 @@ const VerticalLine = ({element, index, useCanvasHelpers}) => {
 					height: "100%",
 					width: "100%",
 					overflow: "hidden",
-					paddingVertical: getResponsiveWidth(12),
 				}}>
 					<View style={{
 						height: "100%",

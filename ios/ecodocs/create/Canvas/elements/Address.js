@@ -13,6 +13,8 @@ const Address = ({element, index, useCanvasHelpers}) => {
 		getResponsiveWidth,
     isTablet, 
     getResponsiveTabletWidth, 
+    getResponsiveTabletHeight, 
+    getResponsiveHeight,
 	} = useUniversalState()
 
   const { 
@@ -37,7 +39,6 @@ const Address = ({element, index, useCanvasHelpers}) => {
 		<>
       <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
         <View style={{
-          paddingHorizontal: getResponsiveWidth(12),
 					height: "100%",
 					width: "100%",
           alignItems: "center",
@@ -52,10 +53,10 @@ const Address = ({element, index, useCanvasHelpers}) => {
             }}
           >
             <Text style={{
-              fontSize: 13,
+              fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(13),
               fontStyle: "italic",
               color: "#c8c8c8",
-              paddingBottom: 12,
+              paddingBottom: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(12),
             }}>
               Street, City, State, Zip, Country
             </Text>

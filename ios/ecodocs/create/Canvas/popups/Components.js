@@ -697,6 +697,8 @@ const Components = ({useCanvasHelpers}) => {
             width={348}
             value={componentSearch}
             onChangeText={handleComponentSearch}
+            v1={false}
+            clearHandler={() => setComponentSearch('')}
           />
         </View>
 

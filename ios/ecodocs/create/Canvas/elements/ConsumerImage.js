@@ -13,6 +13,9 @@ const ConsumerImage = ({element, index, useCanvasHelpers}) => {
 	const {
 		getResponsiveWidth,
 		getResponsiveHeight,
+		isTablet, 
+    getResponsiveTabletWidth, 
+    getResponsiveTabletHeight, 
 	} = useUniversalState()
 
   const { 
@@ -37,7 +40,6 @@ const ConsumerImage = ({element, index, useCanvasHelpers}) => {
 		<>
       <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
         <View style={{
-          paddingHorizontal: getResponsiveWidth(12),
 					height: "100%",
 					width: "100%",
 					justifyContent: 'center',
@@ -46,20 +48,22 @@ const ConsumerImage = ({element, index, useCanvasHelpers}) => {
 					<View style={{
 						borderColor: "#a5a5a5",
 						borderWidth: 2.5,
-						borderRadius: 6, 
+						borderRadius: 4, 
 						borderStyle: "dashed",
-						height: "85%",
+						height: "100%",
 						width: "100%",
 						alignItems: "center",
 						flexDirection: "column",
 						justifyContent: 'center',
 					}}>
-						<EcoImageUpload />
+						<EcoImageUpload 
+							height={isTablet ? getResponsiveTabletHeight(32) : getResponsiveHeight(32)}
+							width={isTablet ? getResponsiveTabletWidth(32) : getResponsiveWidth(32)}
+						/>
 						<Text style={{
-							fontSize: getResponsiveHeight(13.5),
+							fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(13.5),
 							color: "#a5a5a5",
-							paddingBottom: getResponsiveHeight(12),
-							marginTop: getResponsiveHeight(16),
+							marginTop: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
 						}}>
 							Image upload
 						</Text>
