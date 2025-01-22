@@ -7,7 +7,18 @@ import HighlightableText from "../tools/HighlightableText"
 import AnimatedItem from "../tools/AnimatedItem"
 
 const TextInputComponent = ({element, index, useCanvasHelpers}) => {
-
+  const {
+    deviceHeight,
+    deviceWidth,
+    getResponsiveHeight,
+    getResponsiveWidth,
+    timeConverter,
+    filtered,
+    isTablet, 
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
+  } = useUniversalState()
+  
   const { 
     invalid,
     selected, setSelected,

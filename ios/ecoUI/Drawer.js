@@ -4,12 +4,19 @@ import { useUniversalState } from '../Context';
 import EcoBackArrow from '../assets/EcoBackArrow.svg';
 
 
-const Drawer = ({ children, isLeft=true, width=396, toggler, }) => {
+const Drawer = ({ 
+  children, 
+  isLeft=true, 
+  width=396, 
+  toggler, 
+  hasTitle=true,
+  title='',
+}) => {
   const { 
     deviceHeight, 
     deviceWidth, 
-    getResponsiveWidth, 
-    getResponsiveHeight 
+    getResponsiveTabletWidth, 
+    getResponsiveTabletHeight,
   } = useUniversalState();
   return ( 
     <View
@@ -40,18 +47,53 @@ const Drawer = ({ children, isLeft=true, width=396, toggler, }) => {
         entering={isLeft ? SlideInLeft : SlideInRight}
         exiting={isLeft ? SlideOutLeft : SlideOutRight}
         style={{
-          width: width,
+          width: getResponsiveTabletWidth(width),
           backgroundColor: '#2f2f2f',
           borderTopLeftRadius: isLeft ? 0 : 5,
 					borderTopRightRadius: isLeft ? 5 : 0,
 					borderBottomLeftRadius: isLeft ? 0 : 5,
 					borderBottomRightRadius: isLeft ? 5 : 0,
-          paddingHorizontal: getResponsiveWidth(40),
+          //paddingHorizontal: getResponsiveTabletWidth(24),
           flexDirection: 'column',
-          paddingVertical: getResponsiveHeight(24),
+          paddingVertical: getResponsiveTabletHeight(40),
           height: deviceHeight,
         }}
       >
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginBottom: hasTitle ? getResponsiveTabletHeight(40) : 0,
+            paddingBottom: hasTitle ? getResponsiveTabletHeight(16) : 0,
+            borderBottomWidth: hasTitle ? 1 : 0,
+            borderBottomColor: hasTitle ? 'rgba(204,204,204,0.55)' : 'transparent',
+          }}
+        >
+          <TouchableOpacity 
+            onPress={() => toggler(false)}
+            style={{marginLeft: getResponsiveTabletWidth(24)}}
+          >
+            <EcoBackArrow
+              width={getResponsiveTabletWidth(20)}
+              height={getResponsiveTabletHeight(20)}
+            />
+          </TouchableOpacity>
+
+          {hasTitle && (
+            <Text
+              style={{
+                color: '#f1f1f1',
+                fontSize: getResponsiveTabletHeight(20),
+                fontFamily: 'Poppins-SemiBold',
+                marginLeft: getResponsiveTabletWidth(24),
+              }}
+              numberOfLines={1}
+            >
+              {title}
+            </Text>
+          )}
+        </View>
+
         <View>
           {children}
         </View>

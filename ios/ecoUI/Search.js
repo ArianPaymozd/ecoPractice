@@ -8,88 +8,87 @@ import EcoClearAll from '../assets/EcoClearAll.svg';
 import SvgButton from './SvgButton';
 
 
-const Search = ({ subtext, backHandler, clearHandler, searching=false, autofocus=false, searchValue, searchOnChange}) => {
+const Search = ({ 
+  placeholder, 
+  backHandler, 
+  clearHandler, 
+  searching=false, 
+  autofocus=false, 
+  value, 
+  onChangeText,
+  width=534,
+}) => {
   const { 
     deviceHeight, 
     deviceWidth, 
-    getResponsiveWidth, 
-    getResponsiveHeight 
+    getResponsiveTabletWidth, 
+    getResponsiveTabletHeight,
+    getResponsiveHeight,
+    getResponsiveWidth,
   } = useUniversalState();
+  
   return ( 
-    <View
+
+    <Animated.View
+      entering={FadeIn}
+      exiting={FadeOut}
       style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: deviceWidth,
-        height: deviceHeight,
-        zIndex: 100,
+        width: Device.deviceType===2 ? getResponsiveTabletWidth(width) : getResponsiveWidth(358),
+        backgroundColor: '#0d0d0d',
+        borderRadius: 5,
+        paddingHorizontal: Device.deviceType===2 ? getResponsiveTabletWidth(16) : getResponsiveWidth(16),
+        flexDirection: 'row',
+        paddingVertical: Device.deviceType===2 ? getResponsiveTabletHeight(10) : getResponsiveHeight(10),
         alignItems: 'center',
+        borderColor: searching ? '#3886C7' : '#696969',
+        borderWidth: searching ? 1.25 : 1,
       }}
     >
-      <Animated.View
-        entering={FadeIn}
-        exiting={FadeOut}
-        style={{
-          width: Device.deviceType===2 ? getResponsiveWidth(534) : getResponsiveWidth(358),
-          backgroundColor: '#0d0d0d',
-          borderRadius: 5,
-          paddingHorizontal: getResponsiveWidth(16),
-          flexDirection: 'row',
-          paddingVertical: getResponsiveHeight(10),
-          alignItems: 'center',
-          borderColor: searching ? '#3886C7' : '#696969',
-          borderWidth: searching ? 1.25 : 1,
-          justifyContent: 'center',
-        }}
-      >
-        <View style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'space-between',  
-        }}>
-          {searching ?
-            <SvgButton 
-              onPress={backHandler}
-            >
-              <EcoBackArrow 
-                width={Device.deviceType===2 ? getResponsiveHeight(8) : getResponsiveHeight(9)}
-                height={Device.deviceType===2 ? getResponsiveHeight(14) : getResponsiveHeight(17)}
-              />
-            </SvgButton>
-            :
-            <EcoSearch 
-              width={Device.deviceType===2 ? getResponsiveWidth(23) : getResponsiveWidth(19)}
-              height={Device.deviceType===2 ? getResponsiveHeight(23) : getResponsiveHeight(18)}
+      <View style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',  
+      }}>
+        {searching ?
+          <SvgButton 
+            onPress={backHandler}
+          >
+            <EcoBackArrow 
+              width={Device.deviceType===2 ? getResponsiveTabletHeight(8) : getResponsiveHeight(9)}
+              height={Device.deviceType===2 ? getResponsiveTabletHeight(14) : getResponsiveHeight(17)}
             />
-          }
-          <TextInput 
-            autoFocus={autofocus}
-            placeholder={subtext}
-            placeholderTextColor='#7c7c7c'
-            placeholderStyle='Lato-Regular'
-            value={searchValue}
-            onChangeText={searchOnChange}
-            style={{
-              marginLeft: getResponsiveWidth(16),
-              color: '#F1F1F1',
-              fontSize: Device.deviceType===2 ? getResponsiveHeight(16) : getResponsiveHeight(14.5),
-              fontFamily: 'Lato-Medium',
-              width: Device.deviceType===2 ? getResponsiveWidth(440) : getResponsiveWidth(288),
-            }}
-            numberOfLines={1}
+          </SvgButton>
+          :
+          <EcoSearch 
+            width={Device.deviceType===2 ? getResponsiveTabletWidth(20) : getResponsiveWidth(19)}
+            height={Device.deviceType===2 ? getResponsiveTabletHeight(20) : getResponsiveHeight(18)}
           />
-          {searching &&
-            <SvgButton onPress={clearHandler}>
-              <EcoClearAll 
-                height={Device.deviceType===2 ? getResponsiveHeight(24) : getResponsiveHeight(22)}
-                width={Device.deviceType===2 ? getResponsiveWidth(24) : getResponsiveWidth(22)}
-              />
-            </SvgButton>
-          }
-        </View>
-      </Animated.View>
-    </View>
+        }
+        <TextInput 
+          autoFocus={autofocus}
+          placeholder={placeholder}
+          placeholderTextColor='#7c7c7c'
+          placeholderStyle='Lato-Regular'
+          value={value}
+          onChangeText={onChangeText}
+          style={{
+            marginLeft: Device.deviceType===2 ? getResponsiveTabletWidth(16) : getResponsiveWidth(16),
+            color: '#F1F1F1',
+            fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(16) : getResponsiveHeight(14.5),
+            fontFamily: 'Lato-Medium',
+          }}
+          numberOfLines={1}
+        />
+        {searching &&
+          <SvgButton onPress={clearHandler}>
+            <EcoClearAll 
+              height={Device.deviceType===2 ? getResponsiveTabletHeight(24) : getResponsiveHeight(22)}
+              width={Device.deviceType===2 ? getResponsiveTabletWidth(24) : getResponsiveWidth(22)}
+            />
+          </SvgButton>
+        }
+      </View>
+    </Animated.View>
   );
 };
 

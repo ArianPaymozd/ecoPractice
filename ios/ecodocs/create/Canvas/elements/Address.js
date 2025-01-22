@@ -11,6 +11,8 @@ const Address = ({element, index, useCanvasHelpers}) => {
 
 	const {
 		getResponsiveWidth,
+    isTablet, 
+    getResponsiveTabletWidth, 
 	} = useUniversalState()
 
   const { 
