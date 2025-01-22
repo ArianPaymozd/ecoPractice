@@ -2,6 +2,7 @@ import { Text, TextInput, TouchableOpacity, View } from "react-native"
 import HighlightableText from "../../create/Canvas/tools/HighlightableText"
 import { useUniversalState } from "../../../Context"
 import EcoCheck from "../../assets/icons/EcoCheck.svg"
+import { useEffect } from "react"
 
 const Radio = ({element, handler}) => {
   const {
@@ -10,6 +11,11 @@ const Radio = ({element, handler}) => {
     getResponsiveWidth,
     getResponsiveHeight,
   } = useUniversalState()
+
+  useEffect(() => {
+    console.log(element.addHeight)
+  }, [element])
+
   return (
     <View
       style={{

@@ -494,22 +494,38 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     if (!curNodeRef.current) return
     const realY = initialY.value + translationY
     // if (dragType === "move") {
-      if (curNodeRef.current.prev && realY <= curNodeRef.current.prev?.top ) moveItem("up", realY)
-      if (curNodeRef.current.next && realY >= curNodeRef.current.next?.top ) moveItem("down", realY)
       if (
         curNodeRef.current.prev 
         && realY > curNodeRef.current.prev?.top 
-        && realY > curNodeRef.current.prev?.top + curNodeRef.current.prev?.height 
+        && realY < curNodeRef.current.prev?.top + curNodeRef.current.prev?.height 
         && curNodeRef.current.prev?.value.elementType === "radio"
         && curNodeRef.current.value.subID !== curNodeRef.current.prev?.value.elementID
       ) handleAddHeight(curNodeRef.current.prev?.value.elementID)
       if (
         curNodeRef.current.next 
         && realY > curNodeRef.current.next?.top 
-        && realY > curNodeRef.current.next?.top + curNodeRef.current.next?.height 
-        && curNodeRef.current.prev?.value.elementType === "radio"
-        && curNodeRef.current.value.subID !== curNodeRef.current.prev?.value.elementID
+        && realY < curNodeRef.current.next?.top + curNodeRef.current.next?.height 
+        && curNodeRef.current.next?.value.elementType === "radio"
+        && curNodeRef.current.value.subID !== curNodeRef.current.next?.value.elementID
       ) handleAddHeight(curNodeRef.current.next?.value.elementID)
+      if (curNodeRef.current.value.subID) {
+        const parent = listRef.current.find(curNodeRef.current.value.subID)
+        if (
+          realY > (parent.top + parent.height + parent.value.addHeight) - 10
+          || realY < parent.top
+        ) {
+          const newSubElement = {...curNodeRef.current.value}
+          newSubElement.subID = null
+          const newElement = {...parent.value}
+          newElement.addHeight -= curNodeRef.current.height + getResponsiveHeight(8)
+          listRef.current.editNodeValue(newElement)
+          listRef.current.editNodeValue(newSubElement)
+          setUpdateTop(prev => prev + 1)
+        }
+      }
+      if (curNodeRef.current.prev && realY <= curNodeRef.current.prev?.top ) moveItem("up", realY)
+      if (curNodeRef.current.next && realY >= curNodeRef.current.next?.top ) moveItem("down", realY)
+      
       
     // }
     // if (dragType === "switch") {
@@ -540,6 +556,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     lastSwitchedRef.current = null
     dragY.value = 0
     switchState.current = 0
+    listRef.current.updateTops()
     setUpdateTop(prev => prev + 1)
     undo.current.push(initialOrder)
     // if (!selectedElement) return
@@ -598,10 +615,14 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     const newSubElement = {...curNodeRef.current.value}
     newSubElement.subID = id
     const newElement = {...listRef.current.find(id).value}
-    newElement.addHeight = curNodeRef.current.height + getResponsiveHeight(8)
+    if (newElement.addHeight) {
+      newElement.addHeight += curNodeRef.current.height + getResponsiveHeight(8)
+    } else {
+      newElement.addHeight = curNodeRef.current.height + getResponsiveHeight(8)
+    }
     listRef.current.editNodeValue(newElement)
-
     listRef.current.editNodeValue(newSubElement)
+    setUpdateTop(prev => prev + 1)
   }
   
   
@@ -627,6 +648,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     if (listRef.current && isStatic) {
       listRef.current.updateTops()
       setTotalHeight(listRef.current.height)
+      setUpdateTop(prev => prev + 1)
     }
   }, [isStatic])
 
