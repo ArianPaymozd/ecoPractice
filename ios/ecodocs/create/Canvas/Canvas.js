@@ -276,7 +276,7 @@ const Canvas = ({useCreateHelpers}) => {
             <Text
               style={{
                 color: "#93DDFF",
-                fontSize: isTablet ? getResponsiveTabletHeight(18) : getResponsiveHeight(13),
+                fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(13),
                 fontFamily: 'Poppins-SemiBold',
               }}
             >
@@ -766,36 +766,38 @@ const Canvas = ({useCreateHelpers}) => {
             </TouchableOpacity>
           </Animated.View>
           :
-          <View style={{
-            // height: deviceHeight,
-            // width: deviceWidth,
-            position: 'absolute',
-            top: getResponsiveTabletHeight(498),
-            left: 0,
-          }}>
-            <TouchableOpacity 
-              onPress={() => setTabletNavOpened(true)}
-              style={{
-                backgroundColor: '#1E1E1E',
-                paddingHorizontal: getResponsiveTabletWidth(8),
-                paddingVertical: getResponsiveTabletHeight(60),
-                justifyContent: 'center',
-                alignItems: 'center',
-                borderTopRightRadius: 9, 
-                borderBottomRightRadius: 9,
-                borderWidth: 1, 
-                borderColor: 'rgba(204,204,204,0.4)',
-                borderLeftWidth: 0,
-              }}
-            >
-              <EcoArrow
-                width={getResponsiveTabletWidth(8)}
-                height={getResponsiveTabletHeight(17)}
-                style={{ transform: [{ rotate: '180deg' }] }}
-              />
-            </TouchableOpacity>
-          </View>
+          isTablet ?
+            <View style={{
+              position: 'absolute',
+              top: getResponsiveTabletHeight(498),
+              left: 0,
+            }}>
+              <TouchableOpacity 
+                onPress={() => setTabletNavOpened(true)}
+                style={{
+                  backgroundColor: '#1E1E1E',
+                  paddingHorizontal: getResponsiveTabletWidth(8),
+                  paddingVertical: getResponsiveTabletHeight(60),
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  borderTopRightRadius: 9, 
+                  borderBottomRightRadius: 9,
+                  borderWidth: 1, 
+                  borderColor: 'rgba(204,204,204,0.4)',
+                  borderLeftWidth: 0,
+                }}
+              >
+                <EcoArrow
+                  width={getResponsiveTabletWidth(8)}
+                  height={getResponsiveTabletHeight(17)}
+                  style={{ transform: [{ rotate: '180deg' }] }}
+                />
+              </TouchableOpacity>
+            </View>
+          : 
+          <View/>
         }
+
         {!showModal && !isTablet && <View
           style={{
             position: 'absolute',

@@ -22,6 +22,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
     getResponsiveWidth,
     timeConverter,
     filtered,
+    isTablet, 
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
   } = useUniversalState()
 
   const {
@@ -126,8 +129,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       formID: docInfo.formID,
       x: 0,
       y: 0,
-      height: 200,
-      width: 200,
+      height: 30,
+      width: 30,
       rotation: 0,
       linkID: null,
       font: "Arial",
@@ -145,7 +148,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       x: 0,
       y: 0,
       height: 56,
-      width: 200,
+      width: isTablet ? 240 : 200,
       rotation: 0,
       elementName: "Single-line Input"
     },
@@ -320,7 +323,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       x: 0,
       y: 0,
       height: 56,
-      width: 200,
+      width: isTablet ? 240 : 200,
       rotation: 0,
       elementName: "Timestamp"
     },
