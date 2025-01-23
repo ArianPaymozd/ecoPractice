@@ -90,7 +90,7 @@ const globalDataSlice = createSlice({
       }
     },
     replaceDocsSurveyVersion: (state, action) => {
-      if (action.payload && typeof action.payload === "number") {
+      if (action.payload) {
         state.docsSurveyVersion = action.payload
       }
     },

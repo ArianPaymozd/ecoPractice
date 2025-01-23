@@ -185,9 +185,10 @@ const ConsumeForm = ({useConsumeHelpers}) => {
           {
             [...surveyElements].sort((a, b) => a.index - b.index).map((element) => {
               const elementInfo = elements.find(e => e.elementID === element.elementID)
+              if (element.elementType === 'radio') console.log("ADDHEIGHT", element)
               return (
                 <View style={{
-                  paddingBottom: getResponsiveHeight(60),
+                  marginVertical: getResponsiveHeight(4),
                   pointerEvents: surveyInfo.userEmail === userEmail ? 'auto' : 'none',
                 }}>
                   {element.elementType === "text" && <TextComponent element={elementInfo} />}
