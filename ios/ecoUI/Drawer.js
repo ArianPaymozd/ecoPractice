@@ -11,6 +11,7 @@ const Drawer = ({
   toggler, 
   hasTitle=true,
   title='',
+  zIndex=99999,
 }) => {
   const { 
     deviceHeight, 
@@ -26,7 +27,7 @@ const Drawer = ({
         left: 0,
         width: deviceWidth,
         height: deviceHeight,
-        zIndex: 100,
+        zIndex: zIndex,
       }}
     >
       <Animated.View

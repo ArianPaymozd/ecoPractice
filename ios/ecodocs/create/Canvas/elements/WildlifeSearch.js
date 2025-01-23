@@ -12,6 +12,9 @@ const WildlifeSearch = ({element, index, useCanvasHelpers}) => {
 	const {
 		getResponsiveWidth,
     getResponsiveHeight,
+    isTablet, 
+    getResponsiveTabletWidth, 
+    getResponsiveTabletHeight, 
 	} = useUniversalState()
 
   const { 
@@ -36,18 +39,18 @@ const WildlifeSearch = ({element, index, useCanvasHelpers}) => {
 		<>
       <AnimatedItem element={element} index={index} useCanvasHelpers={useCanvasHelpers}>
         <View style={{
-          paddingHorizontal: getResponsiveWidth(12),
-					paddingVertical: getResponsiveHeight(12),
+          paddingHorizontal: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(12),
+					paddingVertical: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
           height: "100%",
           width: "100%",
           overflow: "hidden",
           flexDirection: "row",
-					borderRadius: 7, 
+					borderRadius: 4, 
 					borderWidth: 1, 
 					borderColor: "#c8c8c8",
         }}>
 					<Text style={{
-						fontSize: getResponsiveHeight(13),
+						fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(13),
 						fontStyle: "italic",
 						color: "#c8c8c8",
 					}}>
