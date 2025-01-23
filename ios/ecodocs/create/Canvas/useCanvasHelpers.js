@@ -1564,10 +1564,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   // FUNCTIONS
   const orderElements = () => {
-    let newElements = [...elements].sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
+    let newElements = [...elements].sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).filter(doc => !doc.cellID)
     const inTable = {}
     for (const element of newElements.filter(doc => doc.elementType === "table")) {
-      const tableEls = newElements.filter(doc => doc.tableID === element.elementID).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
+      const tableEls = elements.filter(doc => doc.tableID === element.elementID).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
       inTable[element.elementID] = tableEls
     }
     let res = []
@@ -1581,7 +1581,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
     for (const i in res) {
       const element = res[i]
       element.index = parseInt(i)
+      console.log("TABLE CELL?", element.cellID ? true : false, element.elementType)
     }
+    for (const id of Object.keys(inTable)) {
+      res.push(elements.find(doc => doc.elementID === id))
+    }
+    console.log("RES", res)
     return res;
   }
 
@@ -1805,7 +1810,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const handleOpenPreview = () => {
     const newElements = orderElements()
-    dispatch(replacePreviewElements(newElements.filter(i => !i.cellID || i.cellID === undefined)))
+    dispatch(replacePreviewElements(newElements.filter(element => element.elementType !== "table")))
     setShowPreviewMode(true)
   }
 
@@ -1837,6 +1842,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (editingTable) {
       const selectedCellInfo = tableElements.find(cell => cell.id === selectedCell.id)
       element.cellID = selectedCellInfo.id
+      element.tableID = selected.elementID
       element.x = 0
       element.y = 0
       element.width = "100%"
