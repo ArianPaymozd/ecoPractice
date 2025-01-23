@@ -90,6 +90,7 @@ const Modal = ({useCreateHelpers}) => {
         <Drawer
           toggler={() => setShowModal(false)}
           hasTitle={false}
+          zIndex={30}
         >
           <View style={{
             flexDirection: 'column',

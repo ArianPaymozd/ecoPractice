@@ -759,16 +759,16 @@ const Components = ({useCanvasHelpers}) => {
                 return (
                   <TouchableOpacity
                     style={{
-                      height: getResponsiveTabletHeight(193),
+                      height: getResponsiveTabletHeight(171),
                       width: getResponsiveTabletWidth(162),
-                      marginTop: getResponsiveTabletHeight(index > 1 ? 28 : 0),
+                      marginTop: getResponsiveTabletHeight(index > 1 ? 24 : 0),
                     }}
                     onPress={() => handleAddElement(element.elementType)}
                   >
                     <Text
                       style={{
                         fontFamily: 'Poppins-Medium',
-                        fontSize: getResponsiveTabletHeight(13.5),
+                        fontSize: getResponsiveTabletHeight(12.5),
                         color: '#CCCCCC',
                       }}
                     >
@@ -776,9 +776,9 @@ const Components = ({useCanvasHelpers}) => {
                     </Text>
                     <View
                       style={{
-                        height: getResponsiveTabletHeight(162),
+                        height: getResponsiveTabletHeight(140),
                         width: getResponsiveTabletWidth(162),
-                        backgroundColor: '#363636',
+                        backgroundColor: '#121212',
                         marginTop: getResponsiveTabletHeight(8),
                         borderRadius: 4,
                         position: 'relative',

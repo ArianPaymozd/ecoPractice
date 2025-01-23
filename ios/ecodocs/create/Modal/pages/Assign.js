@@ -10,6 +10,7 @@ import CalendarPicker from "react-native-calendar-picker";
 import SlideUp from "../../../../universalComponents/SlideUp";
 import SvgButton from "../../../../ecoUI/SvgButton";
 import EcoButton from "../../../../ecoUI/EcoButton";
+import Popup from "../../../../ecoUI/Popup";
 
 const Assign = ({useModalHelpers, useCreateHelpers}) => {
   const {
@@ -21,6 +22,8 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
     surveys,
     timeConverter,
     isTablet,
+    getResponsiveTabletHeight, 
+    getResponsiveTabletWidth,
   } = useUniversalState()
 
   const {
@@ -64,17 +67,20 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
       <View style={{
         flexDirection: 'row',
         alignItems: 'center',
-        marginTop: getResponsiveHeight(76),
-        paddingHorizontal: getResponsiveWidth(16),
+        marginTop: isTablet ? getResponsiveTabletHeight(60) : getResponsiveHeight(76),
+        paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
       }}>
         <SvgButton onPress={() => {setShowAssignDocument(false); setShowModal(false)}}>
-          <EcoBackArrow />
+          <EcoBackArrow 
+            height={isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(16)}
+            width={isTablet ? getResponsiveTabletWidth(20) : getResponsiveWidth(16)}
+          />
         </SvgButton>
 
         <Text style={{
           ...styles.headerText,
-          fontSize: getResponsiveHeight(16),
-          marginLeft: getResponsiveWidth(20),
+          fontSize: isTablet ? getResponsiveTabletHeight(18.5) : getResponsiveHeight(15),
+          marginLeft: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
         }}>
           Assign Document/Assignment Status
         </Text>
@@ -86,31 +92,31 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
         style={{
           alignSelf: 'flex-start',
           flexDirection: 'row', 
-          marginLeft: getResponsiveWidth(28),
-          marginTop: getResponsiveHeight(12),
+          marginLeft: isTablet ? getResponsiveTabletHeight(68) : getResponsiveWidth(48),
+          marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(12),
           alignItems: 'center',
-          paddingHorizontal: getResponsiveWidth(16),
         }}
         onPress={() => setShowDatePicker(true)}
       >
 
         <Text style={{
           ...styles.subtext,
-          marginRight: getResponsiveWidth(8),
-          fontSize: getResponsiveHeight(13),
+          marginRight: isTablet ? getResponsiveTabletWidth(8) : getResponsiveWidth(8),
+          fontSize: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(13),
         }}>
-          {assignDueDate ? timeConverter(assignDueDate).date : "Edit Due Date"}
+          {assignDueDate ? timeConverter(assignDueDate).date : "Select due date (REQUIRED)"}
         </Text>
         
         <EcoEdit 
-          width={getResponsiveWidth(12)} 
-          height={getResponsiveHeight(12)}
-          stroke='#cccccc'/>
+          stroke='#cccccc'
+          height={isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(13)}
+          width={isTablet ? getResponsiveTabletWidth(16) : getResponsiveWidth(13)}
+        />
 
       </TouchableOpacity>
 
       <View style={{      
-        paddingBottom: getResponsiveHeight(40),
+        paddingBottom: isTablet ? getResponsiveTabletHeight(40) : getResponsiveHeight(32),
         borderBottomWidth: 1,
         borderBottomColor: 'rgba(204,204,204,0.24)',}}>
       </View>
@@ -124,8 +130,8 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
           <View style={{
             flexDirection: 'row',
             alignItems: 'center',
-            paddingHorizontal: getResponsiveWidth(16),
-            paddingVertical: getResponsiveHeight(16),
+            paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
+            paddingVertical: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(16),
             justifyContent: 'space-between',
           }}>
   
@@ -133,14 +139,14 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
               flexDirection: 'row',
             }}>
               <View style={{
-                marginRight: getResponsiveWidth(12),
+                marginRight: isTablet ? getResponsiveTabletWidth(16) : getResponsiveWidth(12),
               }}>
                 <Image 
                   source={{uri: role.pfp}}
                   style={{
                     borderRadius: 9999,
-                    width: getResponsiveWidth(36),
-                    height: getResponsiveHeight(36),
+                    width: isTablet ? getResponsiveTabletWidth(42) : getResponsiveWidth(36),
+                    height: isTablet ? getResponsiveTabletHeight(42) : getResponsiveHeight(36),
                     backgroundColor: 'white'
                   }}
                 />
@@ -152,18 +158,18 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
               }}>
                 <Text style={{
                   ...styles.modalText,
-                  fontSize: getResponsiveHeight(13),  
+                  fontSize: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(13),  
                 }}
                 numberOfLines={1}
-                maxwidth={getResponsiveWidth(229)}
+                maxwidth={isTablet ? getResponsiveTabletWidth(499) : getResponsiveWidth(229)}
                 >
                   {role.name}
                 </Text>
   
                 {survey !== undefined && survey.completed &&
                   <Text style={{
-                    marginTop: getResponsiveHeight(4),
-                    fontSize: getResponsiveHeight(12.5),
+                    marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
+                    fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(12.5),
                     ...styles.subtext,
                   }}>
                     Date completed: {timeConverter(survey.completedOn).date}
@@ -176,7 +182,7 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
               <TouchableOpacity
               hitSlop={getResponsiveHeight(10)}>
                 <Text style={{
-                  fontSize: getResponsiveHeight(13),
+                  fontSize: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(13),
                   fontFamily: 'Poppins-Italic',
                   color: '#c0c0c0',
                 }}>
@@ -191,9 +197,9 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
                 disabled={assignDueDate === null}
               >
                 <Text style={{
-                  fontSize: getResponsiveHeight(13),
-                  fontFamily: 'Poppins-SemiBold',
-                  color: assignDueDate ? '#93ddff' : '#c0c0c0'
+                  fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(13),
+                  fontFamily: isTablet ? 'Poppins-Medium' : 'Poppins-SemiBold',
+                  color: assignDueDate ? '#93ddff' : '#727272'
                 }}>
                   Assign
                 </Text>
@@ -206,8 +212,8 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
                 alignItems: 'center',
               }}>
                 <Text style={{
-                  fontSize: getResponsiveHeight(12),
-                  marginRight: getResponsiveWidth(8),
+                  fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(12),
+                  marginRight: isTablet ? getResponsiveTabletWidth(8) : getResponsiveWidth(8),
                   fontFamily: 'Poppins-Italic',
                   color: '#9a9a9a',
                 }}>
@@ -226,7 +232,13 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
         </View>
       })}
 
-      {showDatePicker &&
+      {showDatePicker && isTablet ?
+        <Popup
+          
+        >
+
+        </Popup>
+      : showDatePicker ?
         <SlideUp toggler={() => setShowDatePicker(false)}>
               <View 
                 style={{
@@ -271,6 +283,7 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
                 }}
               />
         </SlideUp>
+      : null
       }
     </View>
   )

@@ -12,7 +12,10 @@ const Radio = ({element, index, useCanvasHelpers}) => {
 
 	const {
 		getResponsiveWidth,
-		getResponsiveHeight,
+    getResponsiveHeight,
+    isTablet, 
+    getResponsiveTabletWidth, 
+    getResponsiveTabletHeight, 
 	} = useUniversalState()
 
   const { 
@@ -57,16 +60,16 @@ const Radio = ({element, index, useCanvasHelpers}) => {
 							<View style={{
 								flexDirection: "row",
 								alignItems: "center",
-								marginBottom: getResponsiveHeight(12),
+								marginBottom: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
 							}}>
 								<View 
 								style={{
-									height: getResponsiveHeight(26),
-									width: getResponsiveHeight(26),
-									borderWidth: 1.75,
+									height: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(26),
+									width: isTablet ? getResponsiveTabletWidth(24) : getResponsiveHeight(26),
+									borderWidth: isTablet ? 1.5 : 1.75,
 									borderColor: "#c6c6c6",
 									borderRadius: 9999,
-									marginRight: getResponsiveWidth(12),
+									marginRight: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(12),
 									justifyContent: "center",
 									alignItems: "center",
 								}}/>
@@ -76,7 +79,7 @@ const Radio = ({element, index, useCanvasHelpers}) => {
 									placeholder={`Option ${parseInt(idx) + 1}`}
 								/> */}
 								<Text style={{
-									fontSize: getResponsiveHeight(16),
+									fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(16),
 									fontFamily: font,
 									fontSize: size,
 									fontWeight: bold ? 'bold' : 'normal',
