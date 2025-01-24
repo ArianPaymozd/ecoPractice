@@ -64,8 +64,8 @@ const Radio = ({element, index, useCanvasHelpers}) => {
 							}}>
 								<View 
 								style={{
-									height: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(26),
-									width: isTablet ? getResponsiveTabletWidth(24) : getResponsiveHeight(26),
+									height: isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(26),
+									width: isTablet ? getResponsiveTabletWidth(20) : getResponsiveHeight(26),
 									borderWidth: isTablet ? 1.5 : 1.75,
 									borderColor: "#c6c6c6",
 									borderRadius: 9999,
@@ -79,7 +79,7 @@ const Radio = ({element, index, useCanvasHelpers}) => {
 									placeholder={`Option ${parseInt(idx) + 1}`}
 								/> */}
 								<Text style={{
-									fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(16),
+									fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(16),
 									fontFamily: font,
 									fontSize: size,
 									fontWeight: bold ? 'bold' : 'normal',

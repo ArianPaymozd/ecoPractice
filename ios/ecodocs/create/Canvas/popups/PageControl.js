@@ -8,6 +8,7 @@ import EcoAddPage from "../../../assets/icons/EcoAddPage.svg"
 import EcoDuplicate from "../../../assets/icons/EcoDuplicate.svg"
 import EcoTrashCan from "../../../assets/icons/EcoTrashCan.svg"
 import SvgButton from "../../../../ecoUI/SvgButton"
+import Drawer from "../../../../ecoUI/Drawer"
 
 const Page = ({useCanvasHelpers}) => {
 	const {
@@ -15,6 +16,9 @@ const Page = ({useCanvasHelpers}) => {
     deviceWidth,
     getResponsiveHeight,
     getResponsiveWidth,
+		isTablet, 
+		getResponsiveTabletHeight,
+		getResponsiveTabletWidth,
  	} = useUniversalState()
 
 	const {
@@ -39,6 +43,176 @@ const Page = ({useCanvasHelpers}) => {
 	
 
 	return (
+	<>
+	{isTablet ?
+		<Drawer
+			hasTitle={false}
+			toggler={() => setShowPageControl(false)}
+		>
+			<View style={{
+				paddingHorizontal: getResponsiveTabletWidth(24),
+			}}>
+				<ScrollView
+					style={{
+						marginTop: getResponsiveTabletHeight(16),
+						height: getResponsiveTabletHeight(950),
+						overflow: 'hidden',
+					}}
+				>
+						<Pressable
+							style={{
+								width: "100%",
+								flexWrap: 'wrap',
+								flexDirection: 'row',
+							}}
+						>
+							{
+								pagePreviews.map((page, idx) => {
+									return (
+										<Pressable
+											onPress={() => setSelectedPage(idx)}
+											style={{
+												marginTop: getResponsiveTabletHeight(20),
+												marginLeft: idx % 2 !== 0 ? getResponsiveTabletWidth(24) : 0,
+											}}
+										>
+											<Image 
+												source={{uri: page}}
+												style={{
+													width: getResponsiveTabletWidth(162),
+													height: getResponsiveTabletHeight(209),
+													borderWidth: selectedPage === idx ? 5 : 0,
+													borderColor: '#007AFF',
+												}}
+											/>
+											<Text
+												style={{
+													marginTop: getResponsiveTabletHeight(8),
+													fontSize: getResponsiveTabletHeight(16),
+													fontFamily: 'Poppins-Medium',
+													color: '#f1f1f1',
+												}}
+											>
+												{idx + 1}
+											</Text>
+										</Pressable>
+									)
+								})
+							}
+								<TouchableOpacity
+									onPress={() => handleAddPage()}
+									style={{
+										width: getResponsiveTabletWidth(162),
+										height: getResponsiveTabletHeight(209),
+										marginTop: getResponsiveTabletHeight(20),
+										marginLeft: pagePreviews.length % 2 !== 0 ? getResponsiveTabletWidth(24) : 0,
+										backgroundColor: '#363636',
+										alignItems: 'center',
+										justifyContent: 'center',
+									}}
+								>
+									<EcoPlus 
+										width={getResponsiveTabletHeight(21)}
+										height={getResponsiveTabletHeight(21)}
+									/>
+								</TouchableOpacity>
+						</Pressable>
+				</ScrollView>
+				<View
+					style={{
+						position: 'absolute',
+						bottom: getResponsiveTabletHeight(0),
+						width: getResponsiveTabletWidth(396),
+						alignItems: 'center',
+						justifyContent: 'center',
+					}}
+				>
+					<View
+						style={{
+							flexDirection: 'row',
+							alignItems: 'center',
+							backgroundColor: '#2A2A2A',
+							height: getResponsiveTabletHeight(90),
+							width: getResponsiveTabletWidth(396),
+							justifyContent: 'space-evenly',
+							borderTopColor: 'rgba(204,204,204,0.2)',
+							borderTopWidth: 0.25,
+						}}
+					>
+						<TouchableOpacity
+							style={{
+								alignItems: 'center',
+								justifyContent: 'center',
+							}}
+							hitSlop={getResponsiveHeight(10)}
+							onPress={() => handleAddPage()}
+						>
+							<EcoAddPage 
+								width={getResponsiveTabletWidth(18)}
+								height={getResponsiveTabletHeight(20)}
+							/>
+							<Text
+								style={{
+									marginTop: getResponsiveTabletHeight(11),
+									fontSize: getResponsiveTabletHeight(14),
+									fontFamily: 'Inter-Medium',
+									color: '#CCCCCC',
+								}}
+							>
+								Add Page
+							</Text>
+						</TouchableOpacity>
+						<TouchableOpacity
+							style={{
+								alignItems: 'center',
+								justifyContent: 'center',
+							}}
+							hitSlop={getResponsiveHeight(10)}
+							onPress={() => handleDuplicatePage()}
+						>
+							<EcoDuplicate 
+								width={getResponsiveTabletHeight(21)}
+								height={getResponsiveTabletHeight(21)}
+							/>
+							<Text
+								style={{
+									marginTop: getResponsiveTabletHeight(11),
+									fontSize: getResponsiveTabletHeight(14),
+									fontFamily: 'Inter-Medium',
+									color: '#CCCCCC',
+								}}
+							>
+								Duplicate
+							</Text>
+						</TouchableOpacity>
+						<TouchableOpacity
+							style={{
+								alignItems: 'center',
+								justifyContent: 'center',
+							}}
+							hitSlop={getResponsiveHeight(10)}
+							onPress={() => handleDeletePage()}
+						>
+							<EcoTrashCan 
+								width={getResponsiveTabletWidth(20)}
+								height={getResponsiveTabletHeight(22)}
+							/>
+							<Text
+								style={{
+									marginTop: getResponsiveTabletHeight(11),
+									fontSize: getResponsiveTabletHeight(14),
+									fontFamily: 'Inter-Medium',
+									color: '#CCCCCC',
+								}}
+							>
+								Delete
+							</Text>
+						</TouchableOpacity>
+					</View>
+				</View>
+			</View>	
+		</Drawer>
+	:
 		<SlideUp
 			toggler={() => setShowPageControl(false)} 
 			zIndex={25}
@@ -109,6 +283,7 @@ const Page = ({useCanvasHelpers}) => {
 								})
 							}
 								<TouchableOpacity
+									onPress={() => handleAddPage()}
 									style={{
 										width: getResponsiveWidth(171),
 										height: getResponsiveHeight(221),
@@ -220,6 +395,8 @@ const Page = ({useCanvasHelpers}) => {
 			</View>
 
 		</SlideUp>
+	}
+	</>
 	)
 }
 

@@ -17,6 +17,7 @@ import StaticItem from "./StaticItem";
 import { useGlobalState } from "../../../../Context";
 import SvgButton from "../../../../../ecoUI/SvgButton";
 import AssignConditional from "./AssignConditional";
+import EcoArrow from "../../../../assets/icons/EcoArrow.svg";
 
 const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 	const {
@@ -24,6 +25,9 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 		deviceWidth,
 		getResponsiveHeight,
 		getResponsiveWidth,
+		isTablet, 
+		getResponsiveTabletHeight,
+		getResponsiveTabletWidth,
 	} = useUniversalState()
 
 	const {
@@ -72,8 +76,6 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 				position: 'absolute',
 				top: 0,
 				left: 0,
-				// justifyContent: 'center',
-				// alignItems: 'center',
 				backgroundColor: '#1E1E1E',
 				zIndex: 30,
 			}}
@@ -81,41 +83,46 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 			<View style={{
 				flexDirection: 'row',
 				alignItems: 'center',
-				marginTop: getResponsiveHeight(76),
+				marginTop: isTablet ? getResponsiveTabletHeight(32) : getResponsiveHeight(60),
 				justifyContent: 'space-between',
-				paddingHorizontal: getResponsiveWidth(16),
+				paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
+				paddingBottom: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(16),
 			}}>
 				<SvgButton
 					onPress={() => handleBack()}>
-					<EcoX />
+					<EcoArrow 
+						height={isTablet ? getResponsiveTabletHeight(18): getResponsiveHeight(20)}
+						width={isTablet ? getResponsiveTabletWidth(18) : getResponsiveWidth(20)}
+					/>
 				</SvgButton>
 
 				<View style={{
 					flexDirection: 'row',
 					alignItems: 'center',
+					justifyContent: 'space-between',
 				}}>
 					<TouchableOpacity
 						onPress={() => setIsStatic(!isStatic)}
 						hitSlop={getResponsiveHeight(10)}
 						style={{
 							borderRadius: 50,
-							width: getResponsiveWidth(28),
-							height: getResponsiveHeight(16),
-							marginRight: getResponsiveWidth(24),
-							paddingHorizontal: getResponsiveWidth(2),
+							width: isTablet ? getResponsiveTabletWidth(32) : getResponsiveWidth(28),
+							height: isTablet ? getResponsiveTabletHeight(18) : getResponsiveHeight(16),
+							marginRight: isTablet ? getResponsiveTabletWidth(28) : getResponsiveWidth(24),
+							paddingHorizontal: isTablet ? getResponsiveTabletWidth(4) : getResponsiveWidth(2),
 							justifyContent: 'center',
 							alignItems: isStatic ? 'flex-start' : 'flex-end',
-							borderWidth: 2,
+							borderWidth: isTablet ? 2 : 2,
 							borderColor: isStatic ? '#F1F1F1' : '#76B1CC',
 							backgroundColor: isStatic ? 'transparent' : '#76B1CC',
 						}}
 					>
 						<View
 							style={{
-								height: getResponsiveHeight(8),
-								width: getResponsiveWidth(8),
+								height: isTablet ? getResponsiveTabletHeight(10) : getResponsiveHeight(8),
+								width: isTablet ? getResponsiveTabletWidth(10) : getResponsiveWidth(8),
 								borderRadius: 50,
-								borderWidth: 2,
+								borderWidth: isTablet ? 2 : 2,
 								borderColor: "#F1F1F1",
 								backgroundColor: isStatic ? 'transparent' : '#F1F1F1',
 							}}
@@ -123,18 +130,24 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 					</TouchableOpacity>
 					<SvgButton
 						hitSlop={getResponsiveHeight(10)}
-						style={{ marginRight: getResponsiveWidth(24) }}
+						style={{ marginRight: isTablet ? getResponsiveTabletWidth(28) : getResponsiveWidth(24) }}
 						onPress={() => handleUndo()}
 					>
-						<EcoUndo />
+						<EcoUndo 
+							height={isTablet ? getResponsiveTabletHeight(20): getResponsiveHeight(20)}
+							width={isTablet ? getResponsiveTabletWidth(20) : getResponsiveWidth(20)}
+						/>
 					</SvgButton>
 
 					<SvgButton
 						hitSlop={getResponsiveHeight(10)}
-						style={{ marginRight: getResponsiveWidth(24) }}
+						style={{ marginRight: isTablet ? getResponsiveTabletWidth(28) : getResponsiveWidth(24) }}
 						onPress={() => handleRedo()}
 					>
-						<EcoRedo />
+						<EcoRedo 
+							height={isTablet ? getResponsiveTabletHeight(20): getResponsiveHeight(20)}
+							width={isTablet ? getResponsiveTabletWidth(20) : getResponsiveWidth(20)}
+						/>
 					</SvgButton>
 
 					<TouchableOpacity
@@ -144,7 +157,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 						<Text
 							style={{
 								fontFamily: 'Poppins-SemiBold',
-								fontSize: getResponsiveHeight(15),
+								fontSize: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(15),
 								color: "#93DDFF",
 							}}
 						>
@@ -154,7 +167,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 				</View>
 			</View>
 
-			<Text style={{
+			{/* <Text style={{
 				...styles.regular,
 				fontSize: getResponsiveHeight(13),
 				marginTop: getResponsiveHeight(44),
@@ -165,13 +178,13 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 					? "This is what your teammates will see. Double check that questions and answers are ordered correctly. Toggle option above to rearrange and reorder questions."
 					: "Double check that questions and answers are paired correctly. Drag, drop, or reorder questions/answers to rearrange them. Toggle option above."
 				}
-			</Text>
+			</Text> */}
 
 			<ScrollView style={{
 				backgroundColor: '#f1f1f1',
 				height: getResponsiveHeight(666),
-				paddingHorizontal: getResponsiveWidth(16),
-				paddingTop: getResponsiveHeight(16),
+				paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
+				paddingTop: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(16),
 			}}>
 				<Pressable>
 					{
@@ -219,20 +232,37 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 				</Pressable>
 			</ScrollView>
 
-			{isStatic && (
+			{isStatic ? (
 				<View style={{
 					backgroundColor: '#1e1e1e',
 					borderTopRightRadius: 10,
 					borderTopLeftRadius: 10,
-					paddingHorizontal: getResponsiveWidth(16),
+					paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
 				}}>
 					<Text style={{
 						...styles.italic,
-						fontSize: getResponsiveHeight(13.5),
-						marginBottom: getResponsiveHeight(28),
-						marginTop: getResponsiveHeight(12),
+						fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(13.5),
+						marginBottom: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(28),
+						marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(12),
 					}}>
-						Preview Mode
+						Preview Mode (toggle to reorder above)
+					</Text>
+				</View>
+			)
+			: (
+				<View style={{
+					backgroundColor: '#1e1e1e',
+					borderTopRightRadius: 10,
+					borderTopLeftRadius: 10,
+					paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
+				}}>
+					<Text style={{
+						...styles.italic,
+						fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(13.5),
+						marginBottom: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(28),
+						marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(12),
+					}}>
+						Reorder Mode (toggle to preview above)
 					</Text>
 				</View>
 			)}

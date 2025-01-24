@@ -32,6 +32,9 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
   const {
     getResponsiveHeight,
     getResponsiveWidth,
+    isTablet, 
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
   } = useUniversalState()
 
   const {
@@ -161,7 +164,9 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
           transform: [
             {translateY: 0},
             {scaleY: 1}
-          ]
+          ],
+          marginBottom: isTablet ? getResponsiveTabletHeight(48) : getResponsiveHeight(60),
+          paddingHorizontal: isTablet ? getResponsiveTabletWidth(117) : getResponsiveWidth(0),
         }, 
       ]}
       onLayout={(event) => {
@@ -201,7 +206,7 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
         left: 0,
         width: "100%",
         height: "100%",
-        zIndex: 100
+        zIndex: 100,
       }}
     />
     </View>

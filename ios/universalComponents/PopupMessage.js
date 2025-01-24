@@ -6,7 +6,15 @@ import { useDispatch } from 'react-redux';
 import { popupMsgCleared, replacePopupMsg } from '../slices/globalValuesSlice';
 
 const PopupMessage = () => {
-  const { popupMsgState, clearPopupState } = useUniversalState();
+  const { 
+    popupMsgState, 
+    clearPopupState,
+    isTablet, 
+    getResponsiveHeight,
+    getResponsiveWidth,
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
+  } = useUniversalState();
 
   const dispatch = useDispatch();
 
