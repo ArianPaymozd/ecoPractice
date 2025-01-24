@@ -86,45 +86,47 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
   const ReturnBorders = () => {
     const horizontalBorders = []
     const verticalBorders = []
-    for (let i = 0; i < tableData.value.rows; i++) {
-      for (let j = 0; j < tableData.value.columns; j++) {
+    const usedData = selected && selected.elementID === element.elementID ? tableData : {value : element}
+    for (let i = 0; i < usedData.value.rows; i++) {
+      for (let j = 0; j < usedData.value.columns; j++) {
         const hStyle = useAnimatedStyle(() => ({
-          width: tableData.value[`column_${j}_width`],
-          top: Object.keys(tableData.value).filter(key => key.startsWith("row_")).reduce((acc, key) => {
+          width: usedData.value[`column_${j}_width`],
+          top: Object.keys(usedData.value).filter(key => key.startsWith("row_")).reduce((acc, key) => {
             const count = parseInt(key.split("_")[1])
             if (count < i) {
-              return acc + tableData.value[key]
+              return acc + usedData.value[key]
             }
             return acc
           }, 0),
-          left: Object.keys(tableData.value).filter(key => key.startsWith("column_")).reduce((acc, key) => {
+          left: Object.keys(usedData.value).filter(key => key.startsWith("column_")).reduce((acc, key) => {
             const count = parseInt(key.split("_")[1])
             if (count < j) {
-              return acc + tableData.value[key]
+              return acc + usedData.value[key]
             }
             return acc
           }, 0),
         }))
         const vStyle = useAnimatedStyle(() => ({
-          height: tableData.value[`row_${i}_height`],
-          top: Object.keys(tableData.value).filter(key => key.startsWith("row_")).reduce((acc, key) => {
+          height: usedData.value[`row_${i}_height`],
+          top: Object.keys(usedData.value).filter(key => key.startsWith("row_")).reduce((acc, key) => {
             const count = parseInt(key.split("_")[1])
             if (count < i) {
-              return acc + tableData.value[key]
+              return acc + usedData.value[key]
             }
             return acc
           }, 0),
-          left: Object.keys(tableData.value).filter(key => key.startsWith("column_")).reduce((acc, key) => {
+          left: Object.keys(usedData.value).filter(key => key.startsWith("column_")).reduce((acc, key) => {
             const count = parseInt(key.split("_")[1])
             if (count < j) {
-              return acc + tableData.value[key]
+              return acc + usedData.value[key]
             }
             return acc
           }, 0),
         }))
         const hCell = element.cells.find(cell => cell.rowStart === i && cell.columnStart <= j && cell.columnEnd >= j)
         const vCell = element.cells.find(cell => cell.columnStart === j && cell.rowStart <= i && cell.rowEnd >= i)
-        if (hCell && hCell !== undefined && !element?.hiddenHorizontalBorders?.some(b => b[0] == i && b[1] == j)) {
+        if (hCell === undefined || vCell === undefined) console.log("MERGED CELL", i, j, selected && selected.elementID === element.elementID)
+        if (hCell && hCell !== undefined && !usedData.value?.hiddenHorizontalBorders?.some(b => b[0] == i && b[1] == j)) {
           horizontalBorders.push(
             <Animated.View
               style={[{
@@ -135,7 +137,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
             />
           )
         }
-        if (vCell && vCell !== undefined && !element?.hiddenVerticalBorders?.some(b => b[0] == i && b[1] == j)) {
+        if (vCell && vCell !== undefined && !usedData.value?.hiddenVerticalBorders?.some(b => b[0] == i && b[1] == j)) {
           verticalBorders.push(
             <Animated.View
               style={[{
@@ -341,7 +343,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                   returnCells()
                 }
                 {
-                  returnAdjuster()
+                  selected && selected.elementID === element.elementID && returnAdjuster()
                 }
               </View>
             </GestureDetector>

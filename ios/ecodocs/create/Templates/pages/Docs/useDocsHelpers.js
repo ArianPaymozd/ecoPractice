@@ -37,7 +37,7 @@ const useDocHelpers = (useCreateHelpers) => {
   
   
   // STATE VALUES
-  const [displayForms, setDisplayForms] = useState(forms.sort((a, b) => b.lastModified - a.lastModified))
+  const [displayForms, setDisplayForms] = useState([...forms].sort((a, b) => b.lastModified - a.lastModified))
   const [tagForms, setTagForms] = useState(null)
   const [showFilterTags, setShowFilterTags] = useState(false)
   const [showCreateDoc, setShowCreateDoc] = useState(false)
@@ -57,7 +57,7 @@ const useDocHelpers = (useCreateHelpers) => {
   
   // CONSTANTS
   const fuseDoc = new Fuse(
-    forms.filter((project) => project.archived !== true),
+    [...forms].filter((project) => project.archived !== true),
     {
       keys: ["formName"],
     }
@@ -82,7 +82,7 @@ const useDocHelpers = (useCreateHelpers) => {
   // useEffects
   useEffect(() => {
     if (filterTags.length === 0) {
-      setDisplayForms(forms.sort((a, b) => b.lastModified - a.lastModified))
+      setDisplayForms([...forms].sort((a, b) => b.lastModified - a.lastModified))
     }
   }, [JSON.stringify(filterTags), JSON.stringify(forms)])
 
@@ -99,7 +99,7 @@ const useDocHelpers = (useCreateHelpers) => {
   
   // HANDLERS
   const handleExpandTag = (tag) => {
-    const newTagForms = forms.filter(i => tags.find(t => t && t.formID === i.formID)?.tags.includes(tag))
+    const newTagForms = [...forms].filter(i => tags.find(t => t && t.formID === i.formID)?.tags.includes(tag))
     setTagForms(newTagForms)
     setExpandedTag(tag)
     setShowExpandedTag(true)

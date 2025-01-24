@@ -25,6 +25,7 @@ const docsDataSlice = createSlice({
         if (!e.page) {
           e.page = 0
         }
+        if (e.elementType === 'table') console.log(e.cells)
       }
       state.elements = action.payload
     },
