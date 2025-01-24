@@ -71,34 +71,34 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
 
 
   const top = useDerivedValue(() => {
-    const usedData = selected && selected.elementID === element.elementID ? tableData.value : element
+    const usedData = selected && selected.elementID === element.elementID ? tableData : {value: element}
     let res = 0
     for (let i = 0; i < cell.rowStart; i++) {
-      res += usedData[`row_${i}_height`]
+      res += usedData.value[`row_${i}_height`]
     }
     return res
   })
   const left = useDerivedValue(() => {
-    const usedData = selected && selected.elementID === element.elementID ? tableData.value : element
+    const usedData = selected && selected.elementID === element.elementID ? tableData : {value: element}
     let res = 0
     for (let i = 0; i < cell.columnStart; i++) {
-      res += usedData[`column_${i}_width`]
+      res += usedData.value[`column_${i}_width`]
     }
     return res
   })
   const height = useDerivedValue(() => {
-    const usedData = selected && selected.elementID === element.elementID ? tableData.value : element
+    const usedData = selected && selected.elementID === element.elementID ? tableData : {value: element}
     let res = 0
     for (let i = cell.rowStart; i <= cell.rowEnd; i++) {
-      res += usedData[`row_${i}_height`]
+      res += usedData.value[`row_${i}_height`]
     }
     return res
   })
   const width = useDerivedValue(() => {
-    const usedData = selected && selected.elementID === element.elementID ? tableData.value : element
+    const usedData = selected && selected.elementID === element.elementID ? tableData : {value: element}
     let res = 0
     for (let i = cell.columnStart; i <= cell.columnEnd; i++) {
-      res += usedData[`column_${i}_width`]
+      res += usedData.value[`column_${i}_width`]
     } 
     return res
   })          
@@ -349,6 +349,16 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
           }, style]}
         >
               {returnElement()}
+              <View 
+                style={{
+                  position: "absolute", 
+                  top: 0,
+                  left: 1,
+                  width: "100%",
+                  height: "100%",
+                  zIndex: 200
+                }}
+              />
         </Animated.View>
       </GestureDetector>}
 
@@ -361,6 +371,16 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
           }, style]}
         >
               {returnElement()}
+              <View 
+                style={{
+                  position: "absolute", 
+                  top: 0,
+                  left: 1,
+                  width: "100%",
+                  height: "100%",
+                  zIndex: 200
+                }}
+              />
         </Animated.View>}
     </>
   )
