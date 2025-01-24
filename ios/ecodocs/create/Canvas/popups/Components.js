@@ -302,13 +302,14 @@ const Components = ({useCanvasHelpers}) => {
           }}
         >
           <EcoImageUpload 
-            height={isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(20)}
+            height={isTablet ? getResponsiveTabletHeight(26) : getResponsiveHeight(20)}
+            width={isTablet ? getResponsiveTabletWidth(26) : getResponsiveWidth(20)}
           />
           <Text
             style={{
-              fontSize: isTablet ? getResponsiveTabletHeight(13.5) : getResponsiveHeight(11),
+              fontSize: isTablet ? getResponsiveTabletHeight(12.5) : getResponsiveHeight(11),
               fontFamily: 'Arial',
-              color: '#F1F1F1',
+              color: '#cccccc',
               marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(16),
             }}
           >
@@ -349,11 +350,12 @@ const Components = ({useCanvasHelpers}) => {
           }}
         >
           <EcoPin 
-            height={isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(21)}
+            height={isTablet ? getResponsiveTabletHeight(22) : getResponsiveHeight(21)}
+            width={isTablet ? getResponsiveTabletWidth(22) : getResponsiveWidth(21)}
           />
           <Text
             style={{
-              fontSize: isTablet ? getResponsiveTabletHeight(13.5) : getResponsiveHeight(12),
+              fontSize: isTablet ? getResponsiveTabletHeight(12.5) : getResponsiveHeight(12),
               fontFamily: 'Arial',
               color: '#F1F1F1',
               marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(12),

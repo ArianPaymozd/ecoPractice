@@ -34,6 +34,9 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
+    isTablet, 
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
   } = useUniversalState()
 
 	const {
