@@ -100,7 +100,6 @@ const useConsumeHelpers = () => {
     let count = 0
 
     surveyElements.forEach((element) => {
-      if (element.answer_image) console.log("IMAGE ANSWER", element)
       let found = false
       if (element.elementType === 'radio') {
         Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_value")).map((key) => {
@@ -157,19 +156,14 @@ const useConsumeHelpers = () => {
   }
 
   const handleRadio = (elementID, idx) => {
-    const newElements = [...surveyElements].map((element) => {
-      if (element.elementID === elementID) {
-        Object.keys(element)
-          .filter(key => key.startsWith("radio_") && key.endsWith("_label"))
-          .map((key) => {
-            const i = key.split("_")[1];
-            element[`radio_${i}_value`] = i === idx;
-          });
-      }
-      return element
-    })
-    
-    dispatch(replaceSurveyElements(newElements))
+    const newElement = {...surveyElements.find((element) => element.elementID === elementID)}
+    Object.keys(newElement)
+      .filter(key => key.startsWith("radio_") && key.endsWith("_value"))
+      .forEach((key) => {
+        const i = key.split("_")[1];
+        newElement[key] = i === idx;
+      });
+    dispatch(editSurveyElement(newElement))
   }
 
   const handleEditInput = (value, elementID) => {

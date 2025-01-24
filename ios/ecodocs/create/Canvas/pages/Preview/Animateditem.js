@@ -4,7 +4,8 @@ import TextComponent from "../../../../global/elements/TextComponent"
 import SingleLineInput from "../../../../global/elements/SingleLineInput"
 import { useUniversalState } from "../../../../../Context"
 import EcoDragBurger from "../../../../assets/icons/EcoDragBurger.svg"
-import { memo, useEffect } from "react"
+import EcoEdit from "../../../../assets/icons/EcoEdit.svg"
+import { memo, useEffect, useState } from "react"
 import Seperator from "./Seperator"
 import Checkbox from "../../../../global/elements/Checkbox"
 import Drawing from "../../../../global/elements/Drawing"
@@ -27,6 +28,7 @@ import ConsumerImage from "../../../../global/elements/ConsumerImage"
 import MultiLineTextInput from "../../../../global/elements/MultiLineTextInput"
 import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry"
 import WildlifeSearch from "../../../../global/elements/WildlifePlantSearch/WildlifeSearch"
+import SvgButton from "../../../../../ecoUI/SvgButton"
 
 const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
   const {
@@ -41,6 +43,8 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
     invalidIDX, setInvalidIDX,
     seperatorInfo, setSeperatorInfo,
     shownSeperators, setShownSeperators,
+    showAssignConditional, setShowAssignConditional,
+    selectedConditional, setSelectedConditional,
     updateTop,
 
 
@@ -62,6 +66,9 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
 
 		styles,
 	} = useCanvasHelpers
+
+  const found = listRef.current.find(element.elementID)
+  const parent = element.subID ? listRef.current.find(element.subID) : null
 
   const isSelected = () => {
     if (curNodeRef.current && curNodeRef.current.value.elementID === element.elementID) {
@@ -99,7 +106,6 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
 
   
   
-  
 
   return (
     <>
@@ -109,6 +115,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
         {
           position: "absolute",
           zIndex: isSelected() ? 20 : 1,
+          left: element.subID ? getResponsiveWidth(16) : 0,
           width: "100%",
           transform: [
             {translateY: 0},
@@ -137,7 +144,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
         style={{
           position: "absolute",
           top: 0,
-          right: 0,
+          right: element.subID ? getResponsiveWidth(16) : 0,
           zIndex: 100,
           justifyContent: "center",
           alignItems: "center",
@@ -147,11 +154,60 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
       >
         <EcoDragBurger />
       </TouchableOpacity>
+      {element.addHeight > 5 &&
+        <View 
+          style={{
+            position: "absolute",
+            left: -getResponsiveWidth(8),
+            top: getResponsiveHeight(17),
+            width: 1,
+            height: found.height - getResponsiveHeight(17),
+            backgroundColor: "black",
+          }}
+        />
+      }
+      {element.addHeight > 5 &&
+        <View 
+          style={{
+            position: "absolute",
+            top: getResponsiveHeight(17),
+            left: -getResponsiveWidth(8),
+            width: getResponsiveWidth(8),
+            height: 1,
+            backgroundColor: "black",
+          }}
+        />
+      }
+      {element.subID &&
+        <View 
+          style={{
+            position: "absolute",
+            left: -getResponsiveWidth(24),
+            top: -found.height / 2 - getResponsiveHeight(8),
+            width: 1,
+            height: found.height + getResponsiveHeight(8),
+            backgroundColor: "black",
+          }}
+        />
+      }
+      {element.subID &&
+        <View 
+          style={{
+            position: "absolute",
+            top: found.height / 2,
+            left: -getResponsiveWidth(24),
+            width: getResponsiveWidth(24),
+            height: 1,
+            backgroundColor: "black",
+          }}
+        />
+      }
       <Pressable
         style={{
-          pointerEvents: "none",
           position: "relative",
-          width: getResponsiveWidth(342) - 22,
+          width: element.subID ? getResponsiveHeight(307) : getResponsiveWidth(324),
+          borderColor: parent && parent.value.toggler !== null && parent.value.toggler !== undefined ? "#6DC93C" : "rgba(177, 177, 177, 0.72)",
+          borderWidth: element.subID || element.addHeight > 5 ? 1 : 0,
         }}
       >
         {element.elementType === "text" && <TextComponent element={element} />}
@@ -185,6 +241,22 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
             zIndex: 100
           }}
         />
+        {element.addHeight > 5 &&
+          <SvgButton
+            onPress={() => {setSelectedConditional(found.value); setShowAssignConditional(true)}}
+            style={{
+              position: "absolute",
+              top: (found.height / 2) - getResponsiveHeight(10.5),
+              right: getResponsiveWidth(19),
+              zIndex: 102,
+            }}
+          >
+            <EcoEdit 
+              height={getResponsiveHeight(21)}
+              width={getResponsiveHeight(21)}
+            />
+          </SvgButton>
+        }
       </Pressable>
     </Animated.View>
     </>
