@@ -234,54 +234,93 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
 
       {showDatePicker && isTablet ?
         <Popup
-          
+          width={444}
         >
+          <View style={{
+            marginTop: getResponsiveTabletHeight(-64),
+            paddingVertical: getResponsiveTabletHeight(8),
+          }}>
+            <CalendarPicker
+            
+              onDateChange={handleSetSurveyDate}
+              textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveTabletHeight(14) }}
+              selectedDayStyle={{ backgroundColor: '#76b1cc' }}
+              selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveTabletHeight(16) }}
+              monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveTabletHeight(17) }}
+              yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveTabletHeight(17) }}
+              todayBackgroundColor='#1e1e1e'
+              todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveTabletHeight(16) }}
+              height={420}
+              width={420}
+            />
 
-        </Popup>
-      : showDatePicker ?
-        <SlideUp toggler={() => setShowDatePicker(false)}>
-              <View 
-                style={{
-                  marginTop: getResponsiveHeight(20),
-                }}
-              />
-              <CalendarPicker
-                  onDateChange={handleSetSurveyDate}
-                  textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}
-                  selectedDayStyle={{ backgroundColor: '#76b1cc' }}
-                  selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}
-                  monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}
-                  yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}
-                  todayBackgroundColor='#1e1e1e'
-                  todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}
-              />
-              <View
-                  style={{
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
-                  paddingHorizontal: getResponsiveWidth(16),
-                  zIndex: 40,
-                  marginTop: getResponsiveHeight(28),
-                  }}
-              >
+            <View
+              style={{
+              flexDirection: 'row',
+              justifyContent: 'space-evenly',
+              zIndex: 40,
+              marginTop: getResponsiveTabletHeight(40),
+              }}
+            >
               <EcoButton 
                 subtext={'Cancel'}
                 color={'#3F3F3F'}
-                width={isTablet ? 162 : 171}
+                width={162}
                 onPress={() => {setAssignDueDate(null); setShowDatePicker(false)}}
               />
               <EcoButton 
                 subtext={'Confirm'}
                 color={'#76b1cc'}
                 onPress={ () => {setShowDatePicker(false)}}
-                width={isTablet ? 162 : 171}
+                width={162}
               />
-              </View>
-              <View 
-                style={{
-                  marginTop: getResponsiveHeight(56),
-                }}
-              />
+            </View>
+          </View>
+        </Popup>
+      : showDatePicker ?
+        <SlideUp toggler={() => setShowDatePicker(false)}>
+          <View 
+            style={{
+              marginTop: getResponsiveHeight(20),
+            }}
+          />
+          <CalendarPicker
+              onDateChange={handleSetSurveyDate}
+              textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}
+              selectedDayStyle={{ backgroundColor: '#76b1cc' }}
+              selectedDayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(15) }}
+              monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}
+              yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(16) }}
+              todayBackgroundColor='#1e1e1e'
+              todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(15) }}
+          />
+          <View
+              style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              paddingHorizontal: getResponsiveWidth(16),
+              zIndex: 40,
+              marginTop: getResponsiveHeight(28),
+              }}
+          >
+          <EcoButton 
+            subtext={'Cancel'}
+            color={'#3F3F3F'}
+            width={isTablet ? 162 : 171}
+            onPress={() => {setAssignDueDate(null); setShowDatePicker(false)}}
+          />
+          <EcoButton 
+            subtext={'Confirm'}
+            color={'#76b1cc'}
+            onPress={ () => {setShowDatePicker(false)}}
+            width={isTablet ? 162 : 171}
+          />
+          </View>
+          <View 
+            style={{
+              marginTop: getResponsiveHeight(56),
+            }}
+          />
         </SlideUp>
       : null
       }

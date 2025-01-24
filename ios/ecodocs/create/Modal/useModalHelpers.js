@@ -27,6 +27,9 @@ const useModalHelpers = (useCreateHelpers) => {
     getResponsiveHeight,
     getResponsiveWidth,
     projectID,
+    isTablet, 
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
   } = useUniversalState();
 
   const {
