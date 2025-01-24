@@ -45,12 +45,12 @@ const WildlifeSearch = ({element, index, useCanvasHelpers}) => {
           width: "100%",
           overflow: "hidden",
           flexDirection: "row",
-					borderRadius: 4, 
+					borderRadius: 2, 
 					borderWidth: 1, 
 					borderColor: "#c8c8c8",
         }}>
 					<Text style={{
-						fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(13),
+						fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(13),
 						fontStyle: "italic",
 						color: "#c8c8c8",
 					}}>

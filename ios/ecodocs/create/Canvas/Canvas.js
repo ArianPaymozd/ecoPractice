@@ -249,10 +249,10 @@ const Canvas = ({useCreateHelpers}) => {
         <View
           style={{
             width: "100%",
-            marginTop: isTablet ?  getResponsiveTabletHeight(56) : getResponsiveHeight(57),
+            marginTop: isTablet ?  getResponsiveTabletHeight(32) : getResponsiveHeight(57),
             flexDirection: 'row',
             justifyContent: isTablet ? 'space-between' : 'flex-end',
-            paddingHorizontal: getResponsiveWidth(16),
+            paddingHorizontal: getResponsiveTabletWidth(24),
           }}
         >
           {isTablet &&
@@ -324,14 +324,14 @@ const Canvas = ({useCreateHelpers}) => {
             disabled={focused}
             onPress={() => !editingTable && handleUnselectElement()}
             style={{
-              height: isTablet ? '100%' : getResponsiveHeight(436),
+              height: isTablet ? '100%' : getResponsiveHeight(570),
               width: isTablet ? '100%' : "100%",
-              marginTop: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(12),
+              marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(12),
               overflow: "hidden",
               alignItems: "center",
-              //backgroundColor: 'red',
               justifyContent: 'center',
               paddingTop: isTablet ? getResponsiveTabletHeight(298) : getResponsiveHeight(0),
+              //backgroundColor: 'red',
             }} 
             onLayout={(event) => {
                 const {width, height} = event.nativeEvent.layout;
@@ -342,11 +342,9 @@ const Canvas = ({useCreateHelpers}) => {
             <Animated.View
               ref={screenshotRef}
               style={[{
-                height: isTablet ? getResponsiveTabletHeight(docInfo.height)*1.45 : docInfo.height,
-                width: isTablet ? getResponsiveTabletWidth(docInfo.width)*1.45 : docInfo.width,
+                height: docInfo.height,
+                width: docInfo.width,
                 backgroundColor: "white",
-                // justifyContent: "center",
-                // alignItems: "center",
                 position: "relative",
                 paddingHorizontal: getResponsiveWidth(16),
                 marginTop: isTablet ? getResponsiveTabletHeight(400) : getResponsiveHeight(226),
@@ -684,7 +682,7 @@ const Canvas = ({useCreateHelpers}) => {
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
-                onPress={() => setShowComponentsSlideup(true)}
+                onPress={() => handleAddElement("text")}
                 style={{
                   justifyContent: 'center',
                   alignItems: 'center',
@@ -746,19 +744,19 @@ const Canvas = ({useCreateHelpers}) => {
             </View>
 
             <TouchableOpacity 
-            onPress={() => setTabletNavOpened(false)}
-            style={{
-              height: getResponsiveTabletHeight(46),
-              width: getResponsiveTabletWidth(46),
-              borderRadius: 50,
-              backgroundColor: '#1E1E1E',
-              justifyContent: 'center',
-              alignItems: 'center',
-              borderWidth: 0.25, 
-              borderColor: 'rgba(204,204,204,0.4)',
-              marginTop: getResponsiveTabletHeight(20),
-              marginLeft: getResponsiveTabletWidth(36),
-            }}>
+              onPress={() => setTabletNavOpened(false)}
+              style={{
+                height: getResponsiveTabletHeight(46),
+                width: getResponsiveTabletWidth(46),
+                borderRadius: 50,
+                backgroundColor: '#1E1E1E',
+                justifyContent: 'center',
+                alignItems: 'center',
+                borderWidth: 0.25, 
+                borderColor: 'rgba(204,204,204,0.4)',
+                marginTop: getResponsiveTabletHeight(20),
+                marginLeft: getResponsiveTabletWidth(36),
+              }}>
               <EcoX 
                 width={getResponsiveTabletWidth(15)} 
                 height={getResponsiveTabletHeight(15)} 
@@ -795,7 +793,7 @@ const Canvas = ({useCreateHelpers}) => {
               </TouchableOpacity>
             </View>
           : 
-          <View/>
+          null
         }
 
         {!showModal && !isTablet && <View

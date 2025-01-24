@@ -52,10 +52,10 @@ const LongitudeLatitude = ({element, index, useCanvasHelpers}) => {
             }}
           >
             <Text style={{
-              fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(13),
+              fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(13),
               fontStyle: "italic",
               color: "#c8c8c8",
-              paddingBottom: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
+              paddingBottom: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(12),
             }}>
               Longitude
             </Text>
@@ -68,10 +68,10 @@ const LongitudeLatitude = ({element, index, useCanvasHelpers}) => {
             }}
           >
             <Text style={{
-              fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(13),
+              fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(13),
               fontStyle: "italic",
               color: "#c8c8c8",
-              paddingBottom: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
+              paddingBottom: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(12),
             }}>
               Latitude
             </Text>

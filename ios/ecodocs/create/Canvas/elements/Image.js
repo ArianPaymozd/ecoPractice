@@ -53,12 +53,15 @@ const ImageComponent = ({element, index, useCanvasHelpers}) => {
               alignItems: 'center',
               borderColor: '#a5a5a5',
               borderWidth: 1, 
-              borderRadius: 4
+              borderRadius: 2,
             }}
           >
-            <EcoMissingImage />
+            <EcoMissingImage 
+             height={isTablet ? getResponsiveTabletHeight(28) : getResponsiveHeight(32)}
+              width={isTablet ? getResponsiveTabletWidth(28) : getResponsiveWidth(32)}
+            />
             <Text style={{
-							fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(13.5),
+							fontSize: isTablet ? getResponsiveTabletHeight(13) : getResponsiveHeight(13.5),
 							color: "#a5a5a5",
 							marginTop: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
 						}}>

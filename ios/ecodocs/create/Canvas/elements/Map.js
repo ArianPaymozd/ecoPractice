@@ -48,7 +48,7 @@ const Map = ({element, index, useCanvasHelpers}) => {
 					<View style={{
 						borderColor: "#a5a5a5",
 						borderWidth: 2.5,
-						borderRadius: 4, 
+						borderRadius: 2, 
 						borderStyle: "dashed",
 						height: "100%",
 						width: "100%",
@@ -57,13 +57,13 @@ const Map = ({element, index, useCanvasHelpers}) => {
 						justifyContent: 'center',
 					}}>
 						<EcoPin 
-							height={isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(24)}
-							width={isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(24)}
+							height={isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(24)}
+							width={isTablet ? getResponsiveTabletWidth(20) : getResponsiveWidth(24)}
 						/>
 						<Text style={{
-							fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(13),
+							fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(13),
 							color: "#a5a5a5",
-							marginTop: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
+							marginTop: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(12),
 						}}>
 							Upload map
 						</Text>

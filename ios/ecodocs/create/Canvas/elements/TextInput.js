@@ -58,7 +58,7 @@ const TextInputComponent = ({element, index, useCanvasHelpers}) => {
           left: 0,
           width: "100%",
           marginLeft: 3,
-          height: 2,
+          height: 1,
           backgroundColor: "black",
         }]}
       /> : <View 
@@ -68,7 +68,7 @@ const TextInputComponent = ({element, index, useCanvasHelpers}) => {
           left: 0,
           width: "100%",
           marginLeft: 3,
-          height: 2,
+          height: 1,
           zIndex: 1,
           backgroundColor: "black",
         }}

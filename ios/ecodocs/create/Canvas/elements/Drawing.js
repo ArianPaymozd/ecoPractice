@@ -50,13 +50,16 @@ const Drawing = ({element, index, useCanvasHelpers}) => {
 					borderWidth: 1.75, 
 					borderColor: "#c8c8c8",
 				}}>
-          <EcoDraw />
+          <EcoDraw 
+            width={isTablet ? getResponsiveTabletWidth(28) : getResponsiveWidth(28)}
+            height={isTablet ? getResponsiveTabletHeight(28) : getResponsiveHeight(28)}
+          />
         <Text
           style={{
             color: "#A5A5A5",
             fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(13),
             fontFamily: "Poppins-Medium",
-            marginTop: isTablet ? getResponsiveTabletHeight(10) : getResponsiveHeight(10),
+            marginTop: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(10),
           }}
         >
           Draw
