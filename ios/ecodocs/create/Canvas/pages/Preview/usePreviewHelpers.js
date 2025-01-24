@@ -72,6 +72,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const [updateTop, setUpdateTop] = useState(0)
   const [heightsFound, setHeightsFound] = useState(false)
   const [totalHeight, setTotalHeight] = useState(0)
+  const [showAssignConditional, setShowAssignConditional] = useState(false)
+  const [selectedConditional, setSelectedConditional] = useState(null)
   const [displaySeperators, setDisplaySeperators] = useState(
     previewElements.filter((e) => e.elementType === "text").map(e => {
       return {
@@ -145,11 +147,11 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     }
   
 
-    returnList() {
+    returnList(full = false) {
       let current = this.head;
       let result = [];
       while (current) {
-        result.push(current.value.elementID)
+        result.push(full ? current.value : current.value.elementID)
         current = current.next;
       }
       return result
@@ -245,7 +247,6 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     editNodeValue(value) {
       const node = this.find(value.elementID)
       if (!node) return
-      console.log("EDIT NODE VALUE", value)
       node.value = value
     }
 
@@ -916,13 +917,19 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     setUpdateTop(prev => prev + 1)
   }
 
+  const handleAssignConditional = (option) => {
+    const newElement = {...selectedConditional}
+    newElement.toggler = option
+    setSelectedConditional(newElement)
+    listRef.current.editNodeValue(newElement)
+  }
+
 
   const handleUndo = () => {
     if (undo.current.length === 0) return
     const order = undo.current.pop()
     const curOrder = listRef.current.returnList()
     listRef.current.reOrderList(order)
-    console.log("order", listRef.current.head.value)
     setUpdateTop(prev => prev + 1)
     redo.current.push(curOrder)
     // if (actionIndex === actionArray.length) {
@@ -950,14 +957,14 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     const order = redo.current.pop()
     const curOrder = listRef.current.returnList()
     listRef.current.reOrderList(order)
-    console.log("order", listRef.current.head.value)
     setUpdateTop(prev => prev + 1)
     undo.current.push(curOrder)
   }
 
   const handleSubmit = async () => {
     const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
-    await createVersion(docInfo.formID, previewElements, uri, false)
+    const list = listRef.current.returnList(true)
+    await createVersion(docInfo.formID, list, uri, false)
     const {template, elements} = await getTemplate(docInfo.formID)
     const docs = await getTemplates()
     const versions = await getVersions(docInfo.formID)
@@ -999,6 +1006,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     updateTop, setUpdateTop,
     heightsFound, setHeightsFound,
     totalHeight, setTotalHeight,
+    showAssignConditional, setShowAssignConditional,
+    selectedConditional, setSelectedConditional,
 
 
     listRef,
@@ -1019,6 +1028,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     handleUndo,
     handleSubmit,
     handleBack,
+    handleAssignConditional
   }
 }
 

@@ -169,8 +169,7 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
         const {height, y} = event.nativeEvent.layout
         const info = listRef.current.find(element.elementID)
         if (info.height) return
-        const realHeight = element.addHeight ? height - element.addHeight : height
-        listRef.current.addHeight(element.elementID, realHeight)
+        listRef.current.addHeight(element.elementID, height)
         if (listRef.current.getHeights().length === previewElements.length) setHeightsFound(true)
       }}
     >

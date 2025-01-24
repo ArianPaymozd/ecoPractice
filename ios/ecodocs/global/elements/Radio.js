@@ -10,20 +10,15 @@ const Radio = ({element, handler}) => {
     deviceWidth,
     getResponsiveWidth,
     getResponsiveHeight,
+    docUserState,
   } = useUniversalState()
 
-  useEffect(() => {
-    console.log(element.addHeight)
-  }, [element])
 
   return (
     <View
       style={{
         width: "100%",
         backgroundColor: "#f1f1f1",
-        borderWidth: 1,
-        borderBottomWidth: 0,
-        borderColor: "#c6c6c6",
       }}
     >
       {
@@ -36,6 +31,9 @@ const Radio = ({element, handler}) => {
               flexDirection: "row",
               alignItems: "center",
               marginBottom: getResponsiveHeight(12),
+              borderColor: "#6DC93C",
+              borderWidth: element.toggler == idx && element.addHeight > 5 && docUserState !== "consumer" ? 1.5 : 0,
+              paddingVertical: getResponsiveHeight(8),
             }}>
               {!value ?
                 <TouchableOpacity 
@@ -78,7 +76,7 @@ const Radio = ({element, handler}) => {
           )
         })
       }
-      <View 
+      {/* <View 
         style={{
           position: "absolute", 
           height: element.addHeight, 
@@ -89,7 +87,7 @@ const Radio = ({element, handler}) => {
           borderTopWidth: 0,
           borderColor: "#c6c6c6",
         }}
-        />
+        /> */}
     </View>
   )
 }

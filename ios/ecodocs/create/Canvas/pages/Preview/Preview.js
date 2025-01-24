@@ -16,6 +16,7 @@ import Seperator from "./Seperator";
 import StaticItem from "./StaticItem";
 import { useGlobalState } from "../../../../Context";
 import SvgButton from "../../../../../ecoUI/SvgButton";
+import AssignConditional from "./AssignConditional";
 
 const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 	const {
@@ -40,6 +41,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 		isStatic, setIsStatic,
 		checkedItems,
 		totalHeight,
+		showAssignConditional, setShowAssignConditional,
 		handleCheckboxPress,
 
 		listRef,
@@ -234,6 +236,9 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 					</Text>
 				</View>
 			)}
+			{showAssignConditional &&
+				<AssignConditional useCanvasHelpers={useCanvasHelpers} useCreateHelpers={useCreateHelpers} usePreviewHelpers={helpers} />
+			}
 
 		</GestureHandlerRootView>
 	)
