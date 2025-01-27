@@ -8,7 +8,12 @@ import { useUniversalState } from '../../../../Context';
 
 const AccountDisabled = ({useLoginHelpers}) => {
   const {accountDisabled, setAccountDisabled} = useGlobalState();
-  const {isTablet} = useUniversalState();
+  const {
+    isTablet,
+    getResponsiveWidth,
+    getResponsiveHeight,
+    getResponsiveTabletWidth,
+  } = useUniversalState();
 
   if (!accountDisabled) return;
   const {
@@ -33,14 +38,14 @@ const AccountDisabled = ({useLoginHelpers}) => {
           <EcoButton 
             subtext={'Return to Login'}
             color={'#76B1CC'}
-            width={isTablet ? getResponsiveWidth(151) : getResponsiveWidth(358)}
+            width={isTablet ? getResponsiveTabletWidth(151) : getResponsiveWidth(358)}
             onPress={() => setAccountDisabled(false)}
           />
           <EcoButton 
             subtext={'Reactivate Account'}
             color={'#3F3F3F'}
             onPress={() => handleReactivate()}
-            width={isTablet ? getResponsiveWidth(151) : getResponsiveWidth(358)}
+            width={isTablet ? getResponsiveTabletWidth(151) : getResponsiveWidth(358)}
           />
         </View>
       </View>

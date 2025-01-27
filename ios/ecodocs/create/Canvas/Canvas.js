@@ -829,7 +829,7 @@ const Canvas = ({useCreateHelpers}) => {
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={() => setShowComponentsSlideup(true)}
+            onPress={() => handleAddElement("text")}
             style={{
               justifyContent: 'center',
               alignItems: 'center',
