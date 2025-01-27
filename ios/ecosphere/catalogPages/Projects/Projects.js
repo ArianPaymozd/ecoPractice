@@ -22,6 +22,7 @@ import AppPage from './pages/AppPage';
 import AssetPage from './pages/AssetPage';
 import ProjectPage from './pages/ProjectPage';
 import ArchivePage from './pages/ArchivePage/ArchivePage';
+import Drawer from '../../../ecoUI/Drawer';
 
 const Projects = ({useCatalogHelpers}) => {
   const {
@@ -55,6 +56,10 @@ const Projects = ({useCatalogHelpers}) => {
     getResponsiveWidth,
     userEmail,
     stationData,
+    isTablet, 
+    getResponsiveTabletWidth, 
+    getResponsiveTabletHeight,
+    getResponsiveHeight,
   } = useUniversalState();
 
   const helpers = useProjectHelpers();
