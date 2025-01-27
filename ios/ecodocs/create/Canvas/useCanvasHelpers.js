@@ -11,6 +11,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useDispatch } from "react-redux";
 import { editElement, replaceClearedElements, replaceDocInfo, replaceElements, replacePreviewElements, replaceShownPages, replaceVersions } from "../../slices/docsDataSlice";
 import { replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
+import { replaceForms } from "../../../slices/globalDataSlice";
 
 const useCanvasHelpers = (useCreateHelpers) => {
 
@@ -122,6 +123,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     "Roboto",
     "Aptos",
   ]
+
 
   const elementTypes = {
     text: {
@@ -892,7 +894,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
     newDocInfo.push(newElement)
     let newUsed = []
-    for (const doc of newDocInfo) {
+    for (const doc of newDocInfo.filter(e => !e.cellID)) {
       const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
       newUsed = [...newUsed, range]
     }
@@ -1024,7 +1026,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     newDocInfo.push(newElement)
     endResizeTable(newElement)
     let newUsed = []
-    for (const doc of newDocInfo) {
+    for (const doc of newDocInfo.filter(e => !e.cellID)) {
       const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
       newUsed = [...newUsed, range]
     }
@@ -1144,7 +1146,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     newElement.height = resizeHeight.value
     newDocInfo.push(newElement)
     let newUsed = []
-    for (const doc of newDocInfo) {
+    for (const doc of newDocInfo.filter(e => !e.cellID)) {
       const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
       newUsed = [...newUsed, range]
     }
@@ -1528,7 +1530,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   useEffect(() => {
     let newUsed = []
-    for (const element of elements) {
+    for (const element of elements.filter(doc => !doc.cellID)) {
       if (selected && element.elementID === selected.elementID) continue
       const range = { id: element.elementID, xMin: element.x, xMax: element.x + element.width, yMin: element.y, yMax: element.y + element.height }
       newUsed = [...newUsed, range]
@@ -1899,8 +1901,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
         for (const image of newImages) {
           await updateELementImage(image.element, image.image)
         }
-        dispatch(replacePopupMsg({ message: `${newImages.length} LENGTH`, success: true }));
-        dispatch(triggerPopupMsgClear())
         const {template, elements} = await getTemplate(docInfo.formID)
         const versions = await getVersions(docInfo.formID)
         //doc['lastModified'] = Date.now()/1000
@@ -1926,7 +1926,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const lastAction = undo.current.pop()
     if (lastAction.action === "clear") {
       let newUsed = []
-      for (const doc of lastAction.value) {
+      for (const doc of lastAction.value.filter(e => !e.cellID)) {
         const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
         newUsed = [...newUsed, range]
       }
@@ -2094,7 +2094,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const handleMergeCells = () => {
     const cells = []
-    const newElements = [...tableElements]
+    const newElements = []
     for (const cell of tableElements) {
       if (cell.rowStart > cellSelect.value.bottomRow || cell.rowEnd < cellSelect.value.topRow || cell.columnStart > cellSelect.value.rightColumn || cell.columnEnd < cellSelect.value.leftColumn) {
         cells.push(cell)
@@ -2116,8 +2116,19 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
     const newTable = { ...selected }
     newTable.cells = cells
+    for (const element of elements) {
+      if (!element.cellID) {
+        newElements.push(element)
+      }
+      if (element.cellID  && cells.some(cell => cell.id === element.cellID)) {
+        newElements.push(element)
+      }
+    }
+    dispatch(replaceElements(newElements))
     dispatch(editElement(newTable))
     setTableElements(cells)
+    setSelected(newTable)
+    tableData.value = newTable
     cellInfo.value = cells
   }
 
@@ -2276,7 +2287,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleLeaveCanvas = () => {
-    dispatch(replaceDocInfo())
+    dispatch(replaceDocInfo({}))
     dispatch(replaceElements([]))
     dispatch(replaceVersions([]))
     setShowLeaveDoc(false)

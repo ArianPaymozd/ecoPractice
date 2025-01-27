@@ -125,7 +125,6 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
         }))
         const hCell = element.cells.find(cell => cell.rowStart === i && cell.columnStart <= j && cell.columnEnd >= j)
         const vCell = element.cells.find(cell => cell.columnStart === j && cell.rowStart <= i && cell.rowEnd >= i)
-        if (hCell === undefined || vCell === undefined) console.log("MERGED CELL", i, j, selected && selected.elementID === element.elementID)
         if (hCell && hCell !== undefined && !usedData.value?.hiddenHorizontalBorders?.some(b => b[0] == i && b[1] == j)) {
           horizontalBorders.push(
             <Animated.View
