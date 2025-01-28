@@ -24,6 +24,7 @@ import SlideUp from '../../universalComponents/SlideUp';
 import useMapHelpers from './useMapHelpers';
 import MapUI from './MapUI';
 import { replaceStationData } from '../../slices/globalDataSlice';
+import { useDispatch } from 'react-redux';
 
 
 const MapComponent = () => {
@@ -31,6 +32,8 @@ const MapComponent = () => {
     setLeaving, 
     setShowMainNav 
   } = useGlobalState();
+
+  const dispatch = useDispatch();
 
   const {
     stationData,

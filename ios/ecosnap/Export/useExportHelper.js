@@ -818,9 +818,10 @@ const useExportHelpers = () => {
 
   const handleCheckAll = () => {
     let newExports = [];
+    //console.log(stationData)
+    console.log(filteredImages)
     for (const image of filteredImages) {
       const station = stationData.find((station) => station.stationID === image.stationID);
-
       if (exports.length === filteredImages.length) {
         newExports = [];
       } else {

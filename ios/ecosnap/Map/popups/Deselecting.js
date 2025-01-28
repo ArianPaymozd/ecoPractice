@@ -61,6 +61,7 @@ const Deselecting = ({useMapHelpers}) => {
               onPress={() => {
                 deselectMarker();
                 setDeselecting(false);
+                
               }}
             />
           </View>

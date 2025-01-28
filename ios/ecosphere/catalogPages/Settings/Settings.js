@@ -14,7 +14,7 @@ import EcoUPArrow from '../../assets/icons/EcoUPArrow.svg';
 import EcoSupport from '../../assets/icons/EcoSupport.svg';
 import EcoUPSwitchOrganization from '../../assets/icons/EcoUPSwitchOrganization.svg';
 import EcoUPChangePass from '../../assets/icons/EcoUPChangePass.svg';
-import EcoUPDelete from '../../assets/icons/EcoUPDelete.svg';
+import EcoTrashRed from '../../assets/icons/EcoTrashRed.svg';
 import EcoUPDisable from '../../assets/icons/EcoUPDisable.svg';
 import EcoUPDocs from '../../assets/icons/EcoUPDocs.svg';
 import EcoUPOrgLogo from '../../assets/icons/EcoUPOrgLogo.svg';
@@ -187,7 +187,10 @@ const Settings = () => {
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <View style={{ height: getResponsiveHeight(20), width: getResponsiveWidth(28), justifyContent: 'center', flexDirection: 'row' }}>
-                      <EcoUPDelete />
+                      <EcoTrashRed 
+                        width={getResponsiveWidth(20)}
+                        height={getResponsiveHeight(20)}
+                      />
                     </View>
                     <Text style={{ ...styles.redText, marginLeft: getResponsiveWidth(16) }}>Delete Account</Text>
                   </View>

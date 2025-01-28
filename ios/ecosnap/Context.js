@@ -93,6 +93,7 @@ export function ContextProvider({ children }) {
         showMainNav,
         openingShowed,
         curImages,
+        dirInfo,
         setCurImages,
         setOpeningShowed,
         setShowMainNav,

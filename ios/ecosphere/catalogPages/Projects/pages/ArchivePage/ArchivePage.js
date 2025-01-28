@@ -77,6 +77,7 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
         width: deviceWidth,
         backgroundColor: "#1E1E1E",
         zIndex: 10,
+        position: "absolute",
       }}
     >
       <View

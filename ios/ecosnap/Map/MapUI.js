@@ -21,6 +21,7 @@ import Deselecting from './popups/Deselecting';
 import PinInfo from './popups/PinInfo';
 import SvgButton from '../../ecoUI/SvgButton';
 import { replaceStationData } from '../../slices/globalDataSlice';
+import { useDispatch } from 'react-redux';
 
 
 const MapUI = ({useMapHelpers}) => {
@@ -28,6 +29,8 @@ const MapUI = ({useMapHelpers}) => {
     setLeaving, 
     setShowMainNav 
   } = useGlobalState();
+
+  const dispatch = useDispatch();
 
   const {
     stationData,
