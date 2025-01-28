@@ -92,12 +92,19 @@ const LogoPage = ({useSettingsHelpers}) => {
           }
         </TouchableOpacity>
       </View>
-      <EcoButton
-        subtext='Select Photo'
-        color= '#76B1CC'
-        width={isTablet ? 348 : 258}
-        onPress={() => handleLogoSelection()}
-      />
+      <View style={{
+        marginTop: getResponsiveHeight(48),
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingBottom: getResponsiveHeight(80),
+      }}>
+        <EcoButton
+          subtext='Select Photo'
+          color= '#76B1CC'
+          width={358}
+          onPress={() => handleLogoSelection()}
+        />
+      </View>
     </SlideUp>
   );
 };

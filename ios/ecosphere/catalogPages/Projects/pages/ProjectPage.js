@@ -18,7 +18,7 @@ import EcoSearchBackArrow from '../../../assets/icons/EcoSearchBackArrow.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useDispatch } from 'react-redux';
-import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap } from '../../../slices/projectRenderSlice';
+import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap,  } from '../../../slices/projectRenderSlice';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import Search from '../../../../ecoUI/Search';
 import TabletProject from '../../../components/TabletProject';
@@ -44,6 +44,7 @@ const ProjectPage = ({useProjectHelpers}) => {
     listView,
     setListView,
     setProjectStations,
+    
   } = useGlobalState();
   const {
     orgs,
@@ -177,7 +178,7 @@ const ProjectPage = ({useProjectHelpers}) => {
                   ? getResponsiveTabletWidth(24)
                   : getResponsiveWidth(20) }}
                 onPress={() => {
-                  setFiltered([]);
+                  replaceFiltered([]);
                   dispatch(editProjectSearch(''));
                   setSearching(true);
                   setShowMainNav(false);
@@ -197,7 +198,7 @@ const ProjectPage = ({useProjectHelpers}) => {
           }}>
             <Search 
               backHandler={() => {
-                setFiltered(projects);
+                replaceFiltered(projects);
                 dispatch(editProjectSearch(''));
                 setSearching(false);
                 setShowMainNav(true);
@@ -358,7 +359,7 @@ const ProjectPage = ({useProjectHelpers}) => {
                     <TouchableOpacity
                       onPress={() => {
                         dispatch(replaceExpantionMap(''));
-                        setFiltered(projects);
+                        replaceFiltered(projects);
                       }}
                     >
                       <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>View Less</Text>
@@ -418,7 +419,7 @@ const ProjectPage = ({useProjectHelpers}) => {
                         {projectData.length > 10 && <TouchableOpacity
                           onPress={() => {
                             dispatch(replaceExpantionMap(catagory));
-                            setFiltered(projectData);
+                            replaceFiltered(projectData);
                           }}
                         >
                           <Text

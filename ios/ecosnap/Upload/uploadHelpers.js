@@ -841,7 +841,7 @@ const useUploadHelpers = () => {
   const handleAutoSelect = async (files) => {
     await ImagePicker.requestMediaLibraryPermissionsAsync()
     const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
-    if (!allowed.granted) return
+    if (!allowed.granted) return alert('Please allow access to your photos in settings.');
     let result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       quality: 1,

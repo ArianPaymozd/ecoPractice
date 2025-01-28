@@ -168,6 +168,10 @@ const useMapHelpers = () => {
     zoomToStations();
   };
 
+  const undoLocation = async () => {
+
+  }
+
   const relocateStation = async () => {
     const data = await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/relocate`, {
       method: 'POST',

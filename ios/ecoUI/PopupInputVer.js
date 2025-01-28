@@ -9,9 +9,10 @@ const PopupInputVer = ({
   subtext='', 
   inputs=1, 
   inputTitle= inputs > 1 ? [] : '', 
-  placeholder=inputs > 1 ? [] : '', 
+  placeholder= inputs > 1 ? [] : '', 
   value=inputs > 1 ? [] : '', 
   onChangeText=inputs > 1 ? [] : '', 
+  offset=-160,
 }) => {
   const { 
     deviceHeight, 
@@ -20,9 +21,12 @@ const PopupInputVer = ({
     getResponsiveHeight,
     getResponsiveTabletHeight, 
     getResponsiveTabletWidth,
+    isTablet,
   } = useUniversalState();
   return ( 
-    <View
+    <KeyboardAvoidingView
+      keyboardVerticalOffset={isTablet ? getResponsiveTabletHeight(offset) : getResponsiveHeight(offset)}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{
         position: 'absolute',
         top: 0,
@@ -77,77 +81,77 @@ const PopupInputVer = ({
 						{subtext}
 					</Text>
 				)}
+        <Pressable onPress={() => Keyboard.dismiss()}> 
+          {inputs > 1 ? (
+            Array.from({ length: inputs }).map((input, index) => (
+              <>
+              {index > 0 && (
+                <View style={{marginTop: !subtext.length && Device.deviceType === 2 ? getResponsiveTabletHeight(8) : !subtext.length ? getResponsiveHeight(8) : subtext.length && Device.deviceType === 2 ? getResponsiveTabletHeight(4) : getResponsiveHeight(4)}}/>
+              )}
+              
+              <Text style={{
+                fontSize: Device.deviceType === 2 ? getResponsiveTabletHeight(13.5) : getResponsiveHeight(12.5),
+                color: '#f1f1f1',
+                fontFamily: 'Poppins-Medium',
+                marginTop: !subtext.length && Device.deviceType === 2 ? getResponsiveTabletHeight(36) : !subtext.length ? getResponsiveHeight(36) : subtext.length && Device.deviceType === 2 ? getResponsiveTabletHeight(40) : getResponsiveHeight(40), 
+                marginBottom: Device.deviceType===2 ? getResponsiveTabletHeight(20) : getResponsiveHeight(16),
+              }}>
+                {inputTitle[index]}
+              </Text>
 
-        {inputs > 1 ? (
-          Array.from({ length: inputs }).map((input, index) => (
+              <TextInput 
+                placeholder={placeholder[index]}
+                placeholderTextColor= '#cccccc'
+                value = {value[index]}
+                onChangeText={onChangeText[index]}
+                style={{
+                  borderBottomColor: '#717171',
+                  borderBottomWidth: 1,
+                  paddingBottom: Device.deviceType===2 ? getResponsiveTabletHeight(8) : getResponsiveHeight(8),
+                  fontFamily: 'Poppins-Regular',
+                  fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(14) : getResponsiveHeight(14),
+                  color: '#f1f1f1',
+                }}
+              />
+            </>
+            ))
+          ) : (
             <>
-            {index > 0 && (
-              <View style={{marginTop: !subtext.length && Device.deviceType === 2 ? getResponsiveTabletHeight(8) : !subtext.length ? getResponsiveHeight(8) : subtext.length && Device.deviceType === 2 ? getResponsiveTabletHeight(4) : getResponsiveHeight(4)}}/>
-            )}
-            
-            <Text style={{
-              fontSize: Device.deviceType === 2 ? getResponsiveTabletHeight(13.5) : getResponsiveHeight(12.5),
-              color: '#f1f1f1',
-              fontFamily: 'Poppins-Medium',
-              marginTop: !subtext.length && Device.deviceType === 2 ? getResponsiveTabletHeight(36) : !subtext.length ? getResponsiveHeight(36) : subtext.length && Device.deviceType === 2 ? getResponsiveTabletHeight(40) : getResponsiveHeight(40), 
-              marginBottom: Device.deviceType===2 ? getResponsiveTabletHeight(20) : getResponsiveHeight(16),
-            }}>
-              {inputTitle[index]}
-            </Text>
-
-            <TextInput 
-              placeholder={placeholder[index]}
-              placeholderTextColor= '#cccccc'
-              value = {value[index]}
-              onChangeText={onChangeText[index]}
-              style={{
-                borderBottomColor: '#717171',
-                borderBottomWidth: 1,
-                paddingBottom: Device.deviceType===2 ? getResponsiveTabletHeight(8) : getResponsiveHeight(8),
-                fontFamily: 'Poppins-Regular',
-                fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(14) : getResponsiveHeight(14),
+              <Text style={{
+                fontSize: Device.deviceType === 2 ? getResponsiveTabletHeight(13.5) : getResponsiveHeight(12.5),
                 color: '#f1f1f1',
-              }}
-            />
-          </>
-          ))
-        ) : (
-          <>
-            <Text style={{
-              fontSize: Device.deviceType === 2 ? getResponsiveTabletHeight(13.5) : getResponsiveHeight(12.5),
-              color: '#f1f1f1',
-              fontFamily: 'Poppins-Medium',
-              marginTop: !subtext.length && Device.deviceType === 2 ? getResponsiveTabletHeight(36) : !subtext.length ? getResponsiveHeight(36) : subtext.length && Device.deviceType === 2 ? getResponsiveTabletHeight(40) : getResponsiveHeight(40), 
-              marginBottom: Device.deviceType===2 ? getResponsiveTabletHeight(20) : getResponsiveHeight(16),
-            }}>
-              {inputTitle}
-            </Text>
+                fontFamily: 'Poppins-Medium',
+                marginTop: !subtext.length && Device.deviceType === 2 ? getResponsiveTabletHeight(36) : !subtext.length ? getResponsiveHeight(36) : subtext.length && Device.deviceType === 2 ? getResponsiveTabletHeight(40) : getResponsiveHeight(40), 
+                marginBottom: Device.deviceType===2 ? getResponsiveTabletHeight(20) : getResponsiveHeight(16),
+              }}>
+                {inputTitle}
+              </Text>
 
-            <TextInput 
-              placeholder={placeholder}
-              placeholderTextColor= '#cccccc'
-              value = {value}
-              onChangeText={onChangeText}
-              style={{
-                borderBottomColor: '#717171',
-                borderBottomWidth: 1,
-                paddingBottom: Device.deviceType===2 ? getResponsiveTabletHeight(8) : getResponsiveHeight(8),
-                fontFamily: 'Poppins-Regular',
-                fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(14) : getResponsiveHeight(14),
-                color: '#f1f1f1',
-              }}
-            />
-          </>
-        )}
-
-        <View style={{
-					marginTop: Device.deviceType===2 ? getResponsiveTabletHeight(48) : getResponsiveHeight(52),
-				}}>
-          {children}
-        </View>
-
+              <TextInput 
+                placeholder={placeholder}
+                placeholderTextColor= '#cccccc'
+                value = {value}
+                onChangeText={onChangeText}
+                style={{
+                  borderBottomColor: '#717171',
+                  borderBottomWidth: 1,
+                  paddingBottom: Device.deviceType===2 ? getResponsiveTabletHeight(8) : getResponsiveHeight(8),
+                  fontFamily: 'Poppins-Regular',
+                  fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(14) : getResponsiveHeight(14),
+                  color: '#f1f1f1',
+                }}
+              />
+            </>
+          )}
+        
+          <View style={{
+            marginTop: Device.deviceType===2 ? getResponsiveTabletHeight(48) : getResponsiveHeight(52),
+          }}>
+            {children}
+          </View>
+        </Pressable>
       </Animated.View>
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 

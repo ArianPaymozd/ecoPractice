@@ -79,6 +79,7 @@ const Filter = ({useExportHelpers}) => {
           <EcoBackArrow />
         </SvgButton>
         <Text style={{ fontSize: getResponsiveHeight(18), fontFamily: 'Poppins-SemiBold', color: '#f1f1f1' }}>Filter</Text>
+        {console.log('hello', dirInfo)}
       </View>
       <View style={{ ...styles.line, paddingBottom: getResponsiveHeight(20) }}></View>
 
@@ -171,6 +172,7 @@ const Filter = ({useExportHelpers}) => {
           )}
 
           <View style={{ height: getResponsiveHeight(130), flexWrap: 'wrap', flexDirection: 'row' }}>
+            
             {dirInfo[maxNum].map((i, idx) => {
               const dir = i.value;
               return (

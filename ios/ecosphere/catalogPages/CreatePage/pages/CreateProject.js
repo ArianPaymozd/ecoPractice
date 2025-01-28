@@ -97,6 +97,7 @@ const CreateProject = ({useCreatePageHelpers}) => {
               placeholderTextColor= '#cccccc'
               value = {newNumber}
               onChangeText={setNewNumber}
+              keyboardType='numeric'
               style={{
                 borderBottomColor: '#717171',
                 borderBottomWidth: 1,
