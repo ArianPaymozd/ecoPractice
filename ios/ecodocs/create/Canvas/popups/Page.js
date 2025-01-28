@@ -36,46 +36,22 @@ const Page = ({useCanvasHelpers}) => {
 		>
 			<View style={{
 				marginTop: getResponsiveHeight(20),
-				paddingHorizontal: getResponsiveWidth(16),
+				//paddingHorizontal: getResponsiveWidth(16),
 			}}>
-				<View style={{
-					flexDirection: 'row',
-					justifyContent: 'space-between',
-				}}>
-					<TouchableOpacity 
-						onPress={() => {setShowPageSlideup(false); setShowComponentsSlideup(true)}}
-						style={{
-							borderBottomWidth: 0.5,
-							paddingBottom: getResponsiveHeight(12),
-							borderBottomColor: 'rgba(204,204,204,0.55)',
-							width: getResponsiveWidth(171),
-							alignItems: 'center',
-						}}
-					>
-						<Text style={{
-							fontSize: getResponsiveHeight(15),
-							...styles.grayText,
-						}}>
-							Components
-						</Text>
-					</TouchableOpacity>
-
-					<TouchableOpacity
-						style={{
-							borderBottomWidth: 1.15,
-							paddingBottom: getResponsiveHeight(12),
-							borderBottomColor: '#ededed',
-							width: getResponsiveWidth(171),
-							alignItems: 'center',
-						}}
-					>
-						<Text style={{
-							...styles.semiBold,
-							fontSize: getResponsiveHeight(15),
-						}}>
-							Page
-						</Text>
-					</TouchableOpacity>
+				<View
+					style={{
+						borderBottomWidth: 1,
+						paddingBottom: getResponsiveHeight(16),
+						borderBottomColor: '#5a5a5a',
+					}}
+				>
+					<Text style={{
+						...styles.semiBold,
+						fontSize: getResponsiveHeight(15),
+						paddingHorizontal: getResponsiveWidth(16),
+					}}>
+						Insert
+					</Text>
 				</View>
 
 				<TouchableOpacity
@@ -92,6 +68,7 @@ const Page = ({useCanvasHelpers}) => {
 					<Text style={{
 						...styles.regular,
 						fontSize: getResponsiveHeight(14.5),
+						paddingHorizontal: getResponsiveWidth(16),
 					}}>
 						Header
 					</Text>
@@ -100,7 +77,8 @@ const Page = ({useCanvasHelpers}) => {
 						height={getResponsiveHeight(12)}
 						strokewidth={1.5}
 						style={{
-							transform: [{ rotate: '180deg' }] // Rotate 45 degrees
+							transform: [{ rotate: '180deg' }],
+							paddingHorizontal: getResponsiveWidth(16),
 						}}
 					/>
 				</TouchableOpacity>
@@ -119,6 +97,7 @@ const Page = ({useCanvasHelpers}) => {
 					<Text style={{
 						...styles.regular,
 						fontSize: getResponsiveHeight(14.5),
+						paddingHorizontal: getResponsiveWidth(16),
 					}}>
 						Page Number
 					</Text>
@@ -127,7 +106,8 @@ const Page = ({useCanvasHelpers}) => {
 						height={getResponsiveHeight(12)}
 						strokewidth={1.5}
 						style={{
-							transform: [{ rotate: '180deg' }] // Rotate 45 degrees
+							transform: [{ rotate: '180deg' }],
+							paddingHorizontal: getResponsiveWidth(16),
 						}}
 					/>
 				</TouchableOpacity>
@@ -146,6 +126,7 @@ const Page = ({useCanvasHelpers}) => {
 					<Text style={{
 						...styles.regular,
 						fontSize: getResponsiveHeight(14.5),
+						paddingHorizontal: getResponsiveWidth(16),
 					}}>
 						Footer
 					</Text>
@@ -154,7 +135,8 @@ const Page = ({useCanvasHelpers}) => {
 						height={getResponsiveHeight(12)}
 						strokewidth={1.5}
 						style={{
-							transform: [{ rotate: '180deg' }]
+							transform: [{ rotate: '180deg' }],
+							paddingHorizontal: getResponsiveWidth(16),
 						}}
 					/>
 				</TouchableOpacity>

@@ -364,7 +364,7 @@ const useConsumeHelpers = () => {
     if (mode === 'camera') {
       const perms = await ImagePicker.requestMediaLibraryPermissionsAsync()
       const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
-      if (!perms.granted || !allowed.granted) return
+      if (!perms.granted || !allowed.granted) return alert('Please allow access to your photos in settings.');
       result = await ImagePicker.launchCameraAsync({
         mediaTypes: ImagePicker.MediaTypeOptions.Images,
         allowsEditing: true,

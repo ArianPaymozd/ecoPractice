@@ -324,12 +324,12 @@ const Canvas = ({useCreateHelpers}) => {
             disabled={focused}
             onPress={() => !editingTable && handleUnselectElement()}
             style={{
-              height: isTablet ? '100%' : getResponsiveHeight(570),
+              height: isTablet ? '100%' : 'getResponsiveHeight(570)',
               width: isTablet ? '100%' : "100%",
               marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(12),
               overflow: "hidden",
               alignItems: "center",
-              justifyContent: 'center',
+              justifyContent: isTablet ? 'center' : 'flex-end',
               paddingTop: isTablet ? getResponsiveTabletHeight(298) : getResponsiveHeight(0),
               //backgroundColor: 'red',
             }} 
@@ -347,7 +347,7 @@ const Canvas = ({useCreateHelpers}) => {
                 backgroundColor: "white",
                 position: "relative",
                 paddingHorizontal: getResponsiveWidth(16),
-                marginTop: isTablet ? getResponsiveTabletHeight(400) : getResponsiveHeight(226),
+                marginTop: isTablet ? getResponsiveTabletHeight(400) : getResponsiveHeight(0),
               }, zoomStyles]}
             >
               {selected && <><Animated.View style={[xSnapLeftStyles]} />
@@ -702,7 +702,7 @@ const Canvas = ({useCreateHelpers}) => {
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
-                onPress={() => setShowComponentsSlideup(true)}
+                onPress={() => setShowPageSlideup(true)}
                 style={{
                   justifyContent: 'center',
                   alignItems: 'center',
@@ -849,7 +849,7 @@ const Canvas = ({useCreateHelpers}) => {
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={() => setShowComponentsSlideup(true)}
+            onPress={() => setShowPageSlideup(true)}
             style={{
               justifyContent: 'center',
               alignItems: 'center',
