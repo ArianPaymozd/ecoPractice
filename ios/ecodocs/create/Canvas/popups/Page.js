@@ -255,7 +255,7 @@ const Page = ({useCanvasHelpers}) => {
 							style={{
 								paddingHorizontal: getResponsiveWidth(16),
 						}}>
-														<View style={{
+							<View style={{
 								flexDirection: 'row',
 								alignItems: 'center',
 								borderBottomColor: '#5a5a5a',

@@ -55,7 +55,7 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
         onSelectionChange={(event) => {
           const {start, end} = event.nativeEvent.selection;
           const string = text.slice(start, end);
-          setSelectedText({text: string, start: start, end: end, color: "rgba(61, 151, 219, .5)"});
+          setSelectedText({text: string, start: start, end: end, color: "red"});
         }}
       />}
     </View>
