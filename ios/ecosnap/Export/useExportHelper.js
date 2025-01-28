@@ -907,7 +907,6 @@ const styles = StyleSheet.create({
   }, 
 })   
     
-    
         return {
           exports, setExports,
           pdfUri, setPdfUri,

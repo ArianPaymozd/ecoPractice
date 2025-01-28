@@ -1816,7 +1816,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setShowPreviewMode(true)
   }
 
-
   const handleAddElement = (elementType) => {
     const element = elementTypes[elementType]
     element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
