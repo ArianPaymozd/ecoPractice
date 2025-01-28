@@ -89,6 +89,8 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     const usedData = selected && selected.elementID === element.elementID ? tableData : {value : element}
     for (let i = 0; i < usedData.value.rows; i++) {
       for (let j = 0; j < usedData.value.columns; j++) {
+        const hCell = element.cells.find(cell => cell.rowStart === i && cell.columnStart <= j && cell.columnEnd >= j)
+        const vCell = element.cells.find(cell => cell.columnStart === j && cell.rowStart <= i && cell.rowEnd >= i)
         const hStyle = useAnimatedStyle(() => ({
           width: usedData.value[`column_${j}_width`],
           top: Object.keys(usedData.value).filter(key => key.startsWith("row_")).reduce((acc, key) => {
@@ -123,9 +125,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
             return acc
           }, 0),
         }))
-        const hCell = element.cells.find(cell => cell.rowStart === i && cell.columnStart <= j && cell.columnEnd >= j)
-        const vCell = element.cells.find(cell => cell.columnStart === j && cell.rowStart <= i && cell.rowEnd >= i)
-        if (hCell && hCell !== undefined && !usedData.value?.hiddenHorizontalBorders?.some(b => b[0] == i && b[1] == j)) {
+        if (hCell && hCell !== undefined && !element.hiddenHorizontalBorders?.some(b => b[0] == i && b[1] == j)) {
           horizontalBorders.push(
             <Animated.View
               style={[{
@@ -136,7 +136,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
             />
           )
         }
-        if (vCell && vCell !== undefined && !usedData.value?.hiddenVerticalBorders?.some(b => b[0] == i && b[1] == j)) {
+        if (vCell && vCell !== undefined && !element.hiddenVerticalBorders?.some(b => b[0] == i && b[1] == j)) {
           verticalBorders.push(
             <Animated.View
               style={[{

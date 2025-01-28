@@ -8,6 +8,14 @@ import EcoHighlight from "../../../../assets/icons/EcoHighlight.svg"
 import EcoLeftAlign from "../../../../assets/icons/EcoLeftAlign.svg"
 import EcoCenterAlign from "../../../../assets/icons/EcoCenterAlign.svg"
 import EcoRightAlign from "../../../../assets/icons/EcoRightAlign.svg"
+import EcoNoBorders from "../../../../assets/icons/EcoNoBorders.svg"
+import EcoAllBorders from "../../../../assets/icons/EcoAllBorders.svg"
+import EcoInsideBorders from "../../../../assets/icons/EcoInsideBorders.svg"
+import EcoOutsideBorders from "../../../../assets/icons/EcoOutsideBorders.svg"
+import EcoTopBorder from "../../../../assets/icons/EcoTopBorder.svg"
+import EcoBottomBorder from "../../../../assets/icons/EcoBottomBorder.svg"
+import EcoLeftBorder from "../../../../assets/icons/EcoLeftBorder.svg"
+import EcoRightBorder from "../../../../assets/icons/EcoRightBorder.svg"
 import EcoEdit from "../../../../assets/icons/EcoEdit.svg"
 import EcoEditTable from "../../../../assets/icons/EcoEditTable.svg"
 import EcoBack from "../../../../../assets/EcoBackArrow.svg"
@@ -30,6 +38,7 @@ import CheckTools from "./popups/CheckTools"
 import RadioTools from "./popups/RadioTools"
 import useTableToolHelpers from "./useTableToolHelpers"
 import Animated from "react-native-reanimated"
+import SvgButton from "../../../../../ecoUI/SvgButton"
 
 
 
@@ -103,6 +112,7 @@ const TableTools = ({useCanvasHelpers}) => {
     handleRemoveBottomBorder,
     handleRemoveLeftBorder,
     handleRemoveRightBorder,
+    handleAddAllBorders,
   } = helpers
 
   const mergeButtonStyle = {
@@ -500,111 +510,101 @@ const TableTools = ({useCanvasHelpers}) => {
                   flexDirection: "row",
                 }}
               >
-                <TouchableOpacity
+                <SvgButton
+                  hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
                   }}
                   onPress={() => handleRemoveInnerBorders()}
                 >
-                  <Text
-                    style={{
-                      color: "#F1F1F1",
-                      fontSize: getResponsiveHeight(15),
-                    }}
-                  >
-                    I
-                  </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
+                  <EcoInsideBorders
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />
+                </SvgButton>
+                <SvgButton
+                  style={{
+                    marginLeft: getResponsiveWidth(24),
+                  }}
+                  onPress={() => handleAddAllBorders()}
+                >
+                  <EcoAllBorders 
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />
+                </SvgButton>
+                <SvgButton
+                  hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
                   }}
                   onPress={() => handleRemoveAllBorders()}
                 >
-                  <Text
-                    style={{
-                      color: "#F1F1F1",
-                      fontSize: getResponsiveHeight(15),
-                    }}
-                  >
-                    A
-                  </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
+                  <EcoNoBorders 
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />
+                </SvgButton>
+                <SvgButton
+                  hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
                   }}
                   onPress={() => handleRemoveOutsideBorders()}
                 >
-                  <Text
-                    style={{
-                      color: "#F1F1F1",
-                      fontSize: getResponsiveHeight(15),
-                    }}
-                  >
-                    O
-                  </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
+                  <EcoOutsideBorders 
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />
+                </SvgButton>
+                <SvgButton
+                  hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
                   }}
                   onPress={() => handleRemoveTopBorder()}
                 >
-                  <Text
-                    style={{
-                      color: "#F1F1F1",
-                      fontSize: getResponsiveHeight(15),
-                    }}
-                  >
-                    RT
-                  </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
+                  <EcoTopBorder
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />
+                </SvgButton>
+                <SvgButton
+                  hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
                   }}
                   onPress={() => handleRemoveBottomBorder()}
                 >
-                  <Text
-                    style={{
-                      color: "#F1F1F1",
-                      fontSize: getResponsiveHeight(15),
-                    }}
-                  >
-                    RB
-                  </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
+                  <EcoBottomBorder
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />
+                </SvgButton>
+                <SvgButton
+                  hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
                   }}
                   onPress={() => handleRemoveLeftBorder()}
                 >
-                  <Text
-                    style={{
-                      color: "#F1F1F1",
-                      fontSize: getResponsiveHeight(15),
-                    }}
-                  >
-                    RL
-                  </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
+                  <EcoLeftBorder
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />
+                </SvgButton>
+                <SvgButton
+                  hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
                   }}
                   onPress={() => handleRemoveRightBorder()}
                 >
-                  <Text
-                    style={{
-                      color: "#F1F1F1",
-                      fontSize: getResponsiveHeight(15),
-                    }}
-                  >
-                    RR
-                  </Text>
-                </TouchableOpacity>
+                  <EcoRightBorder
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />
+                </SvgButton>
               </View>
               }</>}
             </Pressable>
