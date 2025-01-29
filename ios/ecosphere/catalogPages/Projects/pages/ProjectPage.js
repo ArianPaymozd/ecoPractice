@@ -198,7 +198,7 @@ const ProjectPage = ({useProjectHelpers}) => {
           }}>
             <Search 
               backHandler={() => {
-                replaceFiltered(projects);
+                dispatch(replaceFiltered(projects));
                 dispatch(editProjectSearch(''));
                 setSearching(false);
                 setShowMainNav(true);
@@ -209,8 +209,8 @@ const ProjectPage = ({useProjectHelpers}) => {
               }}
               searching={searching}
               autofocus={true}
-              searchValue={projectSearch}
-              searchOnChange={handleProjectSearch}
+              value={projectSearch}
+              onChangeText={handleProjectSearch}
             />
           </View>
           // <View

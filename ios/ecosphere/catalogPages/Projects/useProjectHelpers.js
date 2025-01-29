@@ -184,6 +184,7 @@ const useProjectHelpers = () => {
 
   const handleProjectSearch = (name) => {
     const result = fuseProject.search(name);
+    console.log(name)
     const newFiltered = [];
     for (const item of result) {
       newFiltered.push(item.item);

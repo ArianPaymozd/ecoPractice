@@ -4,7 +4,7 @@ const projectRendersSlice = createSlice({
   name: 'projectRender',
   initialState: {
     openDropdown: false,
-    sortState: 'number',
+    sortState: 'favorite',
     sortedProjects: [],
     sortedAAs: [],
     renderedProjects: [],
