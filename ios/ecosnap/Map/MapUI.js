@@ -353,10 +353,10 @@ const MapUI = ({useMapHelpers}) => {
               });
               const newStationData = []
               stationData.forEach((movedStation) => {
-                if (movedStation.stationID === station.stationID) {
-                  console.log("MOVED", e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude)
-                  movedStation.stationLng = e.nativeEvent.coordinate.longitude
-                  movedStation.stationLat = e.nativeEvent.coordinate.latitude
+                if (movedStation.stationID === selectedStation.stationID) {
+                  console.log("UNDO", oldLocation)
+                  movedStation.stationLng = oldLocation.lng
+                  movedStation.stationLat = oldLocation.lat
                 }
                 newStationData.push({...movedStation})
               })
