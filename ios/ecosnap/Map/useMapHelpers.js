@@ -85,7 +85,7 @@ const useMapHelpers = () => {
     const placed = [];
     const unplaced = [];
     for (const station of stationData) {
-      console.log(station.stationLat, station.stationLng)
+      console.log("UPDATED", station.stationLat, station.stationLng)
       if (station.stationLat + station.stationLng === 0 || station.unplaced) {
         station.unplaced = true;
         unplaced.push(station);
@@ -101,7 +101,7 @@ const useMapHelpers = () => {
       setSelectedStation(station);
       setSelectedStationImages(stationImages);
     }
-  }, [JSON.stringify(stationData)]);
+  }, [JSON.stringify([...stationData])]);
 
 
   
@@ -132,6 +132,7 @@ const useMapHelpers = () => {
   };
 
   const selectMarker = (station) => {
+    console.log("UNPLACED", station.stationLat, station.stationLng)
     getStations(false, station.stationID);
     dispatch(replaceStationID(station.stationID));
     setNewLocation(station.unplaced ? initialLocation : {lat: station.stationLat, lng: station.stationLng});

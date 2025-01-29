@@ -351,15 +351,16 @@ const MapUI = ({useMapHelpers}) => {
                   left: 40,
                 },
               });
-              dispatch(replaceStationData(
-                stationData.map((movedStation) => {
-                  if (movedStation.stationID === selectedStation.stationID) {
-                    movedStation.stationLat = oldLocation.lat;
-                    movedStation.stationLng = oldLocation.lng;
-                  }
-                  return movedStation;
-                })
-              ));
+              const newStationData = []
+              stationData.forEach((movedStation) => {
+                if (movedStation.stationID === station.stationID) {
+                  console.log("MOVED", e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude)
+                  movedStation.stationLng = e.nativeEvent.coordinate.longitude
+                  movedStation.stationLat = e.nativeEvent.coordinate.latitude
+                }
+                newStationData.push({...movedStation})
+              })
+              dispatch(replaceStationData(newStationData));
               setMoved(false);
             }}
             style={{ backgroundColor: '#2A2A2A', padding: getResponsiveHeight(14), borderRadius: 9999, alignSelf: 'flex-end' }}

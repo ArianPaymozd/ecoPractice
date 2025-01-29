@@ -63,6 +63,7 @@ const TableTools = ({useCanvasHelpers}) => {
     showEditTable, setShowEditTable,
     selectedCell, setSelectedCell,
     showComponentsSlideup, setShowComponentsSlideup,
+    multipleCellsSelected,
     setFocused,
 
 
@@ -246,11 +247,7 @@ const TableTools = ({useCanvasHelpers}) => {
                   <EcoAddOption height={getResponsiveHeight(18)} width={getResponsiveHeight(18)} />
                 </TouchableOpacity>
               }
-              {selectedCell && 
-              (selectedCell.rowStart !== cellSelect.value.topRow
-              || selectedCell.rowEnd !== cellSelect.value.bottomRow
-              || selectedCell.columnStart !== cellSelect.value.leftColumn
-              || selectedCell.columnEnd !== cellSelect.value.rightColumn) && 
+              {multipleCellsSelected && 
                 <TouchableOpacity
                   style={{
                     marginLeft: getResponsiveWidth(24),
@@ -366,7 +363,7 @@ const TableTools = ({useCanvasHelpers}) => {
                 style={{
                   marginLeft: getResponsiveWidth(24),
                 }}
-                onPress={() => setShowAlignmentTools(true)}
+                onPress={() => setShowAlignmentTools(prev => !prev)}
               >
                 <EcoAddRowTop height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
                 {showAlignmentTools && 
@@ -440,71 +437,57 @@ const TableTools = ({useCanvasHelpers}) => {
                   marginLeft: getResponsiveWidth(16),
                 }}
               />
-              <TouchableOpacity
+              {!multipleCellsSelected && <>
+              <SvgButton
+                hitSlop={getResponsiveHeight(5)}
                 style={{
                   marginLeft: getResponsiveWidth(24),
                 }}
                 onPress={() => handleRemoveBorder('top')}
               >
-                <Text
-                  style={{
-                    color: "#F1F1F1",
-                    fontSize: getResponsiveHeight(15),
-                  }}
-                >
-                  T
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
+                <EcoTopBorder
+                  height={getResponsiveHeight(18)}
+                  width={getResponsiveHeight(18)}
+                />
+              </SvgButton>
+              <SvgButton
+                hitSlop={getResponsiveHeight(5)}
                 style={{
                   marginLeft: getResponsiveWidth(24),
                 }}
                 onPress={() => handleRemoveBorder('bottom')}
               >
-                <Text
-                  style={{
-                    color: "#F1F1F1",
-                    fontSize: getResponsiveHeight(15),
-                  }}
-                >
-                  B
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
+                <EcoBottomBorder
+                  height={getResponsiveHeight(18)}
+                  width={getResponsiveHeight(18)}
+                />
+              </SvgButton>
+              <SvgButton
+                hitSlop={getResponsiveHeight(5)}
                 style={{
                   marginLeft: getResponsiveWidth(24),
                 }}
                 onPress={() => handleRemoveBorder('left')}
               >
-                <Text
-                  style={{
-                    color: "#F1F1F1",
-                    fontSize: getResponsiveHeight(15),
-                  }}
-                >
-                  L
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
+                <EcoLeftBorder
+                  height={getResponsiveHeight(18)}
+                  width={getResponsiveHeight(18)}
+                />
+              </SvgButton>
+              <SvgButton
+                hitSlop={getResponsiveHeight(5)}
                 style={{
                   marginLeft: getResponsiveWidth(24),
                 }}
                 onPress={() => handleRemoveBorder('right')}
               >
-                <Text
-                  style={{
-                    color: "#F1F1F1",
-                    fontSize: getResponsiveHeight(15),
-                  }}
-                >
-                  R
-                </Text>
-              </TouchableOpacity>
-
-              {(selectedCell.rowStart !== cellSelect.value.topRow
-              || selectedCell.rowEnd !== cellSelect.value.bottomRow
-              || selectedCell.columnStart !== cellSelect.value.leftColumn
-              || selectedCell.columnEnd !== cellSelect.value.rightColumn) && 
+                <EcoRightBorder
+                  height={getResponsiveHeight(18)}
+                  width={getResponsiveHeight(18)}
+                />
+              </SvgButton>
+              </>}
+              {multipleCellsSelected && 
               <View
                 style={{
                   flexDirection: "row",

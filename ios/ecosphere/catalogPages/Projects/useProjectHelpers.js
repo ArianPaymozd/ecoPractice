@@ -342,7 +342,7 @@ const useProjectHelpers = () => {
         };
   
         const label =
-          sortState === 'favorite' ?
+          sort === 'favorite' ?
             idx === "0" ?
               'Favorites'
             : 'Non-Favorites'

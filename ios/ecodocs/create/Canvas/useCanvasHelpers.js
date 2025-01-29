@@ -93,6 +93,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [pagePreviews, setPagePreviews] = useState([])
   const [selectedPage, setSelectedPage] = useState(null)
   const [tabletNavOpened, setTabletNavOpened] = useState(true)
+  const [multipleCellsSelected, setMultipleCellsSelected] = useState(false)
   
 
 
@@ -1479,6 +1480,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
       if (selectingCells) {
         cellStartHeight.value = cellSelectHeight.value
         cellStartWidth.value = cellSelectWidth.value
+        if (selectedCell.rowStart !== cellSelect.value.topRow || selectedCell.rowEnd !== cellSelect.value.bottomRow || selectedCell.columnStart !== cellSelect.value.leftColumn || selectedCell.columnEnd !== cellSelect.value.rightColumn) {
+          runOnJS(setMultipleCellsSelected)(true)
+        } else {
+          runOnJS(setMultipleCellsSelected)(false)
+        }
         runOnJS(setSelectingCells)(false)
       }
     })
@@ -1816,6 +1822,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setShowPreviewMode(true)
   }
 
+
   const handleAddElement = (elementType) => {
     const element = elementTypes[elementType]
     element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
@@ -2070,6 +2077,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       leftColumn: cell.columnStart,
       rightColumn: cell.columnEnd
     }
+    setMultipleCellsSelected(false)
     setSelectedCell(cell)
   }
 
@@ -2144,10 +2152,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
         height += 40
         for (let j = 0; j < columns; j++) {
           newCells.push({
-            rowStart: i,
-            rowEnd: i,
-            columnStart: j,
-            columnEnd: j,
+            bTop: true,
+            bRight: true,
+            rowStart: i, 
+            columnStart: j, 
+            rowEnd: i, 
+            columnEnd: j, 
             id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
           })
         }
@@ -2174,10 +2184,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
         newTable[`column_${i}_width`] = 40
         for (let j = 0; j < rows; j++) {
           newCells.push({
-            rowStart: j,
-            rowEnd: j,
-            columnStart: i,
-            columnEnd: i,
+            bTop: true,
+            bRight: true,
+            rowStart: j, 
+            columnStart: i, 
+            rowEnd: j, 
+            columnEnd: i, 
             id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
           })
         }
@@ -2202,6 +2214,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     newTable.columns = columns
     newTable.height = height
     newTable.width = width
+    newTable.cells = newCells
     resizeHeight.value = height
     resizeWidth.value = width
     dispatch(editElement(newTable))
@@ -2358,6 +2371,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     pagePreviews, setPagePreviews,
     selectedPage, setSelectedPage,
     tabletNavOpened, setTabletNavOpened,
+    multipleCellsSelected, setMultipleCellsSelected,
 
 
 

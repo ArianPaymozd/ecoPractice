@@ -113,14 +113,17 @@ const MapComponent = () => {
                 }}
                 onDragEnd={(e) => {
                   setMoved(true);
+                  const newStationData = []
+                  stationData.forEach((movedStation) => {
+                    if (movedStation.stationID === station.stationID) {
+                      console.log("MOVED", e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude)
+                      movedStation.stationLng = e.nativeEvent.coordinate.longitude
+                      movedStation.stationLat = e.nativeEvent.coordinate.latitude
+                    }
+                    newStationData.push({...movedStation})
+                  })
                   dispatch(replaceStationData(
-                    stationData.map((movedStation) => {
-                      if (movedStation.stationID === station.stationID) {
-                        movedStation.stationLng = e.nativeEvent.coordinate.longitude
-                        movedStation.stationLat = e.nativeEvent.coordinate.latitude
-                      }
-                      return movedStation;
-                    })
+                    newStationData
                   ));
                 }}
                 onDragStart={(e) => {
@@ -171,7 +174,7 @@ const MapComponent = () => {
               onDragEnd={(e) => {
                 setMoved(true);
                 dispatch(replaceStationData(
-                  stationData.map((movedStation) => {
+                  [...stationData].map((movedStation) => {
                     if (movedStation.stationID === station.stationID) {
                       movedStation.stationLng = e.nativeEvent.coordinate.longitude
                       movedStation.stationLat = e.nativeEvent.coordinate.latitude
