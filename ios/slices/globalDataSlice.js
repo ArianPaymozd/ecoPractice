@@ -106,7 +106,6 @@ const globalDataSlice = createSlice({
     },
     replaceStationData: (state, action) => {
       if (action.payload && Array.isArray(action.payload)) {
-        console.log("replaceStationData", action.payload.find((station) => station.stationName === "0918"))
         state.stationData = action.payload
       }
     },

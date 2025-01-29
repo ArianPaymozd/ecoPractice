@@ -352,14 +352,14 @@ const MapUI = ({useMapHelpers}) => {
                 },
               });
               const newStationData = []
-              stationData.forEach((movedStation) => {
-                if (movedStation.stationID === selectedStation.stationID) {
-                  console.log("UNDO", oldLocation)
-                  movedStation.stationLng = oldLocation.lng
-                  movedStation.stationLat = oldLocation.lat
+              for (const i in stationData) {
+                const newStation = {...stationData[i]}
+                if (newStation.stationID === selectedStation.stationID) {
+                  newStation.stationLat = oldLocation.lat
+                  newStation.stationLng = oldLocation.lng
                 }
-                newStationData.push({...movedStation})
-              })
+                newStationData.push(newStation)
+              }
               dispatch(replaceStationData(newStationData));
               setMoved(false);
             }}

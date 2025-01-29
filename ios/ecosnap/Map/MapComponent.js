@@ -114,14 +114,14 @@ const MapComponent = () => {
                 onDragEnd={(e) => {
                   setMoved(true);
                   const newStationData = []
-                  stationData.forEach((movedStation) => {
-                    if (movedStation.stationID === station.stationID) {
-                      console.log("MOVED", e.nativeEvent.coordinate.longitude, e.nativeEvent.coordinate.latitude)
-                      movedStation.stationLng = e.nativeEvent.coordinate.longitude
-                      movedStation.stationLat = e.nativeEvent.coordinate.latitude
+                  for (const i in stationData) {
+                    const newStation = {...stationData[i]}
+                    if (newStation.stationID === station.stationID) {
+                      newStation.stationLng = e.nativeEvent.coordinate.longitude
+                      newStation.stationLat = e.nativeEvent.coordinate.latitude
                     }
-                    newStationData.push({...movedStation})
-                  })
+                    newStationData.push(newStation)
+                  }
                   dispatch(replaceStationData(
                     newStationData
                   ));
