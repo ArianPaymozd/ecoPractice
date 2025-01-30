@@ -85,7 +85,7 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
           flexDirection: "row",
           alignItems: "center",
           marginLeft: getResponsiveWidth(16),
-          marginTop: getResponsiveHeight(82),
+          marginTop: getResponsiveHeight(72),
         }}
       >
         <SvgButton
@@ -98,7 +98,7 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
         </SvgButton>
         <Text
           style={{
-            fontSize: getResponsiveHeight(21),
+            fontSize: getResponsiveHeight(20),
             color: "#F1F1F1",
             fontFamily: "Poppins-SemiBold",
           }}

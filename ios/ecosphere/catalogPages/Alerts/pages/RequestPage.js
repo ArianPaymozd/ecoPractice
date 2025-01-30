@@ -45,12 +45,12 @@ const RequestPage = ({useAlertHelpers}) => {
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'space-between',
-              marginTop: getResponsiveHeight(76),
+              marginTop: getResponsiveHeight(68),
             }}
           >
             <Text
               style={{
-                fontSize: getResponsiveHeight(24),
+                fontSize: getResponsiveHeight(20),
                 fontFamily: 'Poppins-SemiBold',
                 color: '#F1F1F1',
               }}

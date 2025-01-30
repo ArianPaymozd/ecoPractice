@@ -124,14 +124,14 @@ const ProjectPage = ({useProjectHelpers}) => {
             style={{ 
               flexDirection: 'row', 
               zIndex: 5,
-              marginTop: isTablet ? getResponsiveTabletHeight(60) : getResponsiveHeight(76),
+              marginTop: isTablet ? getResponsiveTabletHeight(60) : getResponsiveHeight(68),
               justifyContent: 'space-between',
               alignItems: 'center',
             }}
           >
             <Text style={{
               color: '#F1F1F1',
-              fontSize: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(22),
+              fontSize: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(20),
               fontFamily: 'Poppins-SemiBold',
             }}>
               Projects

@@ -4,7 +4,15 @@ import { useUniversalState } from '../Context';
 import * as Device from 'expo-device';
 
 
-const EcoButton = ({ subtext, disabled, border=false, color='transparent', borderColor='transparent', width=Device.deviceType===2 ? 145 : 155, textColor='#f1f1f1', onPress, fontSize=Device.deviceType===2 ? 13.5 : 14}) => {
+const EcoButton = ({ 
+  subtext, 
+  disabled, 
+  border=false, 
+  color='transparent', 
+  borderColor='transparent', 
+  width=Device.deviceType===2 ? 145 : 155, 
+  textColor='#f1f1f1', onPress, 
+  fontSize=Device.deviceType===2 ? 13.5 : 14}) => {
   const { 
     deviceHeight, 
     deviceWidth, 

@@ -418,7 +418,7 @@ const useOrgSettingshelpers = () => {
     header: {
       color: '#f1f1f1',
       fontFamily: 'Poppins-SemiBold',
-      fontSize: getResponsiveHeight(22),
+      fontSize: getResponsiveHeight(20),
     },
 
     inviteHeader: {

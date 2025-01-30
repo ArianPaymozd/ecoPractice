@@ -651,9 +651,9 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     },
 
     inputQuestion: {
-      fontFamily: 'Poppins-Regular',
-      fontSize: getResponsiveHeight(14),
-      color: '#ededed',
+      fontFamily: 'Poppins-Medium',
+      fontSize: getResponsiveHeight(12.5),
+      color: '#f1f1f1',
     },
 
     buttonText: {
