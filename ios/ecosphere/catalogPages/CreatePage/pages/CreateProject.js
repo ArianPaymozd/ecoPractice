@@ -157,6 +157,9 @@ const CreateProject = ({useCreatePageHelpers}) => {
             onPress={() => {
               setShowAddAssetState('');
               setSelectedFolder('');
+              setNewName('');
+              setNewClient('');
+              setNewNumber('');
               setShowCreateProject(false)
             }}
           />

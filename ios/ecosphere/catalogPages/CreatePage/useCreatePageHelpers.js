@@ -435,7 +435,7 @@ const useCreatePageHelpers = () => {
   };
 
   const handleCreateFolder = async () => {
-    if (!newFolder.length || newFolder[0] === ' ') {
+    if (!newFolder.length || newFolder[0] === ' ' || folders.some((folder) => folder.folder === newFolder)) {
       setFolderError('Please enter a valid folder name.');
       return;
     }

@@ -177,7 +177,7 @@ const useOrgModalHelpers = (toggler) => {
   };
 
   const handleInvite = async () => {
-    if (!emailRegex.test(inviteRecipient)) {
+    if (!emailRegex.test(inviteRecipient) || inviteRecipient === userEmail) {
       setOrgInviteErrMsg('Please enter a valid email address.');
       return;
     }

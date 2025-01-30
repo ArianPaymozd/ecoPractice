@@ -53,7 +53,7 @@ const PreviewImages = ({useAlertHelpers}) => {
                 marginBottom: getResponsiveHeight(32),
               }}
             >
-              {dirs.find((dir) => dir.dirID === image.dirID).label}
+              {dirs.find((dir) => dir.value === image.dir).label}
             </Text>
           </>
         );
