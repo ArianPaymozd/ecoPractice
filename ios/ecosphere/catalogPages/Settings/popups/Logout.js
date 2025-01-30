@@ -6,12 +6,16 @@ import {
 import { gridArea } from '../../../../layoutHelpers';
 import { useUniversalState } from '../../../../Context';
 import EcoButton from '../../../../ecoUI/EcoButton';
+import Popup from '../../../../ecoUI/Popup';
 
 const Logout = ({useSettingsHelpers}) => {
 
   const {
     getResponsiveHeight,
     getResponsiveWidth,
+    isTablet, 
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
   } = useUniversalState();
 
   const {
@@ -32,30 +36,27 @@ const Logout = ({useSettingsHelpers}) => {
   } = useSettingsHelpers;
 
   return (
-    <View
-      style={{ ...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 15, alignItems: 'center', justifyContent: 'center' }}
+    <Popup
+      title={'Log Out'}
+      subtext={'Are you sure you want to log out?'}
     >
-      <View style={{ ...styles.popup, paddingHorizontal: getResponsiveWidth(16), paddingVertical: getResponsiveHeight(24), width: getResponsiveWidth(358) }}>
-        <Text style={{ ...styles.popupHeader }}>Log Out</Text>
-        <Text style={{ marginTop: getResponsiveHeight(20), ...styles.normalText }}>Are you sure you want to log out?</Text>
-        <View style={{ marginTop: getResponsiveHeight(52), flexDirection: 'row', justifyContent: 'space-between' }}>
-          <EcoButton 
-            subtext={'Cancel'}
-            onPress={() => {
-              setSelectedSetting('');
-              setPassword('');
-            }}
-            borderColor='#707070'
-            border={true}
-          />
-          <EcoButton 
-            subtext={'Log out'}
-            color={'#cf6679'}
-            onPress={() => handleLogout()}
-          />
-        </View>
+      <View style={{flexDirection: 'row', justifyContent: 'space-between' }}>
+        <EcoButton 
+          subtext={'Cancel'}
+          onPress={() => {
+            setSelectedSetting('');
+            setPassword('');
+          }}
+          borderColor='#707070'
+          border={true}
+        />
+        <EcoButton 
+          subtext={'Log out'}
+          color={'#cf6679'}
+          onPress={() => handleLogout()}
+        />
       </View>
-    </View>
+    </Popup>
   );
 };
 

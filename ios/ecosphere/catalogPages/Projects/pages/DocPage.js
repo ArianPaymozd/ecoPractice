@@ -190,8 +190,8 @@ const DocPage = ({useProjectHelpers}) => {
               </TouchableOpacity>
             </View>
           }
-        </View>
-      }
+        
+      
       <Text
         style={{
           fontSize: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(13),
@@ -274,6 +274,8 @@ const DocPage = ({useProjectHelpers}) => {
           </TouchableOpacity>
         }
       </View>
+      </View>
+    }
       <View style={{ 
         marginTop: isTablet ? getResponsiveTabletHeight(36) : getResponsiveHeight(28), 
         paddingHorizontal: isTablet ? getResponsiveTabletHeight(24) : getResponsiveWidth(16) 
@@ -328,7 +330,7 @@ const DocPage = ({useProjectHelpers}) => {
             autoFocus={true}
             onBlur={() => dispatch(blurSearch)}
             onFocus={() => dispatch(focusSearch)}
-            placeholder='Search Station'
+            placeholder='Search form'
             placeholderTextColor={styles.searchBarPlaceholderText.color}
             placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
             style={{ ...styles.searchBar, ...styles.searchBarInputText }}

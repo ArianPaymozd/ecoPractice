@@ -14,12 +14,16 @@ import EcoEyeClosed from '../../../assets/icons/EcoEyeClosed.svg';
 import EcoWarning from '../../../assets/icons/EcoWarning.svg';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import EcoButton from '../../../../ecoUI/EcoButton';
+import Popup from '../../../../ecoUI/Popup';
 
 const Disable = ({useSettingsHelpers}) => {
 
   const {
     getResponsiveHeight,
     getResponsiveWidth,
+    isTablet, 
+    getResponsiveTabletHeight,
+    getResponsiveTabletWidth,
   } = useUniversalState();
 
 
@@ -43,70 +47,64 @@ const Disable = ({useSettingsHelpers}) => {
   } = useSettingsHelpers;
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={{ ...gridArea(844, 9, [0, 1, 844, 8]), zIndex: 15, alignItems: 'center', justifyContent: 'center' }}
+    <Popup 
+      title='Disable Account'
+      subtext='Disabling your account will temporarily deactivate your account and gray your name from your existing organizations on EcoSphere. Your license(s) will also be returned to your organization administrator(s). You can reactivate your account anytime by logging back in.'
     >
-      <View style={{ ...styles.popup, paddingHorizontal: getResponsiveWidth(16), paddingVertical: getResponsiveHeight(24) }}>
-        <Text style={{ ...styles.popupHeader }}>Disable Account</Text>
-        <Text style={{ marginTop: getResponsiveHeight(20), ...styles.normalText }}>
-          Disabling your account will temporarily deactivate your account and gray your name from your existing
-          organizations on EcoSphere.{'\n\n'}Your license(s) will also be returned to your organization
-          administrator(s).{'\n\n'}You can reactivate your account anytime by logging back in.
-        </Text>
-        <Text style={{ ...styles.inputQuestion, marginTop: getResponsiveHeight(60) }}>Password *</Text>
-        <View
-          style={{
-            marginTop: getResponsiveHeight(20),
-            ...styles.inputLine,
-            borderBottomColor: disablePassErrMsgState.length ? '#CF6679' : '#717171',
-          }}
-        >
-          <TextInput
-            placeholder='Enter Password'
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry={hideConfirmPass}
-            style={{ ...styles.inputText, flex: 1 }}
-            placeholderTextColor={styles.placeInputText.color}
-            placeholderStyle={{ ...styles.placeInputText.fontFamily }}
-          />
-          <SvgButton onPress={() => setHideConfirmPass((prev) => !prev)}>
-            {hideConfirmPass &&
-              <EcoEyeClosed />
-            }
-            {!hideConfirmPass && 
-              <EcoEyeOpen />
-            }
-          </SvgButton>
-        </View>
-        {disablePassErrMsgState.length > 0 &&
-          <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8) }}>
-            <EcoWarning />
-            <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8) }}>{disablePassErrMsgState}</Text>
-          </View>
-        }
-        <View style={{ marginTop: getResponsiveHeight(52), flexDirection: 'row', justifyContent: 'space-between' }}>
-          <EcoButton 
-            subtext={'Cancel'}
-            onPress={() => {
-              setSelectedSetting('');
-              setPassword('');
-              setDisablePassErrMsgState('');
-            }}
-            borderColor='#707070'
-            border={true}
-          />
-          <EcoButton 
-            subtext={'Disable'}
-            color={password.length ? '#cf6679' : '#3f3f3f'}
-            textColor={password.length ? '#f1f1f1' : '#727272'}
-            disabled={!password.length}
-            onPress={() => handleDisableUser()}
-          />
-        </View>
+      <Text style={{ ...styles.inputQuestion}}>
+        Password *
+      </Text>
+      <View
+        style={{
+          ...styles.inputLine,
+          borderBottomColor: disablePassErrMsgState.length ? '#CF6679' : '#717171',
+          marginTop: getResponsiveHeight(16),
+        }}
+      >
+        <TextInput
+          placeholder='Enter Password'
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry={hideConfirmPass}
+          style={{ ...styles.inputText, flex: 1 }}
+          placeholderTextColor={styles.placeInputText.color}
+          placeholderStyle={{ ...styles.placeInputText.fontFamily }}
+        />
+        <SvgButton onPress={() => setHideConfirmPass((prev) => !prev)}>
+          {hideConfirmPass &&
+            <EcoEyeClosed />
+          }
+          {!hideConfirmPass && 
+            <EcoEyeOpen />
+          }
+        </SvgButton>
       </View>
-    </KeyboardAvoidingView>
+      {disablePassErrMsgState.length > 0 &&
+        <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8) }}>
+          <EcoWarning />
+          <Text style={{ ...styles.errorText, marginLeft: getResponsiveWidth(8) }}>{disablePassErrMsgState}</Text>
+        </View>
+      }
+      <View style={{ marginTop: getResponsiveHeight(52), flexDirection: 'row', justifyContent: 'space-between' }}>
+        <EcoButton 
+          subtext={'Cancel'}
+          onPress={() => {
+            setSelectedSetting('');
+            setPassword('');
+            setDisablePassErrMsgState('');
+          }}
+          borderColor='#707070'
+          border={true}
+        />
+        <EcoButton 
+          subtext={'Disable'}
+          color={password.length ? '#cf6679' : '#3f3f3f'}
+          textColor={password.length ? '#f1f1f1' : '#727272'}
+          disabled={!password.length}
+          onPress={() => handleDisableUser()}
+        />
+      </View>
+    </Popup>
   );
 };
 

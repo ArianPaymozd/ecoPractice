@@ -190,15 +190,12 @@ const StationPage = ({useProjectHelpers}) => {
               </TouchableOpacity>
             </View>
           }
-        </View>
-      }
       <Text
         style={{
           fontSize: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(13),
           fontFamily: 'Poppins-Regular',
           color: '#EDEDED',
           marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(24),
-          paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
         }}
       >
         Manage access rights by accessing project details.
@@ -253,13 +250,14 @@ const StationPage = ({useProjectHelpers}) => {
           </Text>
         </TouchableOpacity>
       </View>
-
+        </View>
+      }
       <View style={{ 
-        marginTop: isTablet ? getResponsiveTabletHeight(36) : getResponsiveHeight(20), 
+        marginTop: isTablet ? getResponsiveTabletHeight(36) : !searching ? getResponsiveHeight(20) : getResponsiveHeight(168), 
         paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
       }}>
         <ScrollView style={{ 
-          height: isTablet ? getResponsiveTabletHeight(698) : getResponsiveHeight(420),
+          height: isTablet ? getResponsiveTabletHeight(698) : !searching ? getResponsiveHeight(420) : getResponsiveHeight(deviceHeight - 168),
           width: isTablet ? getResponsiveTabletWidth(720) : getResponsiveWidth(358),
         }}>
           <Pressable>
@@ -299,7 +297,7 @@ const StationPage = ({useProjectHelpers}) => {
             autoFocus={true}
             onBlur={() => dispatch(blurSearch)}
             onFocus={() => dispatch(focusSearch)}
-            placeholder='Search Station'
+            placeholder='Search station'
             placeholderTextColor={styles.searchBarPlaceholderText.color}
             placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
             style={{ ...styles.searchBar, ...styles.searchBarInputText }}
@@ -319,7 +317,7 @@ const StationPage = ({useProjectHelpers}) => {
       {searching &&
         <View
           style={{
-            ...gridArea(844, 9, [138, 7, 155, 8]),
+            ...gridArea(844, 9, [128, 7, 155, 8]),
             flexDirection: 'row',
             justifyContent: 'flex-end',
             zIndex: 7,

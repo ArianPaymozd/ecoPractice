@@ -12,6 +12,7 @@ const Popup = ({
   closeButton=false,
   closeHandler,
   width=Device.deviceType===2 ? 348 : 358,
+  offset=-160,
 }) => {
   const { 
     deviceHeight, 
@@ -20,9 +21,12 @@ const Popup = ({
     getResponsiveHeight, 
     getResponsiveTabletHeight,
     getResponsiveTabletWidth,
+    isTablet,
   } = useUniversalState();
   return ( 
-    <View
+    <KeyboardAvoidingView
+      keyboardVerticalOffset={isTablet ? getResponsiveTabletHeight(offset) : getResponsiveHeight(offset)}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{
         position: 'absolute',
         top: 0,
@@ -90,13 +94,15 @@ const Popup = ({
 						{subtext}
 					</Text>
 				)}
-        <View style={{
-					marginTop: Device.deviceType===2 ? getResponsiveTabletHeight(48) : getResponsiveHeight(52),
-				}}>
-          {children}
-        </View>
+        <Pressable onPress={() => Keyboard.dismiss()}> 
+          <View style={{
+            marginTop: Device.deviceType===2 ? getResponsiveTabletHeight(48) : getResponsiveHeight(52),
+          }}>
+            {children}
+          </View>
+        </Pressable>
       </Animated.View>
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 

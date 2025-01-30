@@ -100,7 +100,7 @@ const Dashboard = ({useOrgSettingshelpers}) => {
   return (
     <>
       <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
-        <View style={{ ...gridArea(844, 9, [80, 1, 844, 8]) }}>
+        <View style={{ ...gridArea(844, 9, [68, 1, 844, 8]) }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ ...styles.header }}>Organization</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
