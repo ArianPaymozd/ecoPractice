@@ -68,6 +68,7 @@ const CreateFolder = ({useCreatePageHelpers}) => {
             onPress={() => {
               setCreatingFolder(false);
               setFolderError('');
+              setNewFolder('');
             }}
           />
           <EcoButton
