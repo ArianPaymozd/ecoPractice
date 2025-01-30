@@ -42,6 +42,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
     getResponsiveHeight,
     getResponsiveWidth,
     isTablet,
+    deviceHeight,
   } = useUniversalState();
 
   const {
@@ -90,9 +91,12 @@ const GalleryEdit = ({useGalleryHelpers}) => {
     <>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        enabled
         keyboardVerticalOffset={100}
-        style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#222222' }}
+        style={{
+          width: deviceWidth,
+          height: deviceHeight,
+          backgroundColor: '#222222'
+        }}
       >
         <View style={{ marginTop: getResponsiveHeight(68), height: getResponsiveHeight(42), paddingHorizontal: getResponsiveWidth(16) }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -153,7 +157,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
             { marginTop: getResponsiveHeight(36), paddingHorizontal: getResponsiveWidth(16), zIndex: 100 }
           }
         >
-          <ScrollView style={{height: getResponsiveHeight(Keyboard.isVisible() ? 350 : 700)}}>
+          <ScrollView style={{height: getResponsiveHeight(700)}}>
             <Pressable>
               <TouchableOpacity
                 hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10), right: getResponsiveHeight(10) }}

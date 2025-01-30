@@ -198,7 +198,6 @@ const DocPage = ({useProjectHelpers}) => {
           fontFamily: 'Poppins-Regular',
           color: '#EDEDED',
           marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(24),
-          paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
         }}
       >
         Manage access rights by accessing project details.
@@ -277,11 +276,11 @@ const DocPage = ({useProjectHelpers}) => {
       </View>
     }
       <View style={{ 
-        marginTop: isTablet ? getResponsiveTabletHeight(36) : getResponsiveHeight(28), 
+        marginTop: isTablet ? getResponsiveTabletHeight(36) : !searching ? getResponsiveHeight(20) : getResponsiveHeight(168),  
         paddingHorizontal: isTablet ? getResponsiveTabletHeight(24) : getResponsiveWidth(16) 
       }}>
         <ScrollView style={{ 
-          height: isTablet ? getResponsiveTabletHeight(698) : getResponsiveHeight(420),
+          height: isTablet ? getResponsiveTabletHeight(698) : !searching ? getResponsiveHeight(420) : getResponsiveHeight(deviceHeight - 168),
           width: isTablet ? getResponsiveTabletWidth(720) : getResponsiveWidth(358),
         }}>
           <Pressable>

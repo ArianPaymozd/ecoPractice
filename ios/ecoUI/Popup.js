@@ -96,7 +96,7 @@ const Popup = ({
 				)}
         <Pressable onPress={() => Keyboard.dismiss()}> 
           <View style={{
-            marginTop: Device.deviceType===2 ? getResponsiveTabletHeight(48) : getResponsiveHeight(52),
+            marginTop: Device.deviceType===2 ? getResponsiveTabletHeight(48) : !subtext.length ? 0 : getResponsiveHeight(52),
           }}>
             {children}
           </View>

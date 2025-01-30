@@ -4,6 +4,7 @@ import GreenPin from '../../assets/images/pin-green.svg';
 import { useUniversalState } from '../../../Context';
 import { Text, TouchableOpacity, View } from 'react-native';
 import EcoButton from '../../../ecoUI/EcoButton';
+import Popup from '../../../ecoUI/Popup';
 
 const PinInfo = ({ useMapHelpers }) => {
   const {
@@ -20,28 +21,9 @@ const PinInfo = ({ useMapHelpers }) => {
   } = helpers;
 
   return (
-    <View
-      style={{
-        position: 'absolute',
-        width: deviceWidth,
-        height: deviceHeight,
-        top: 0,
-        left: 0,
-        backgroundColor: 'rgba(0,0,0,0.83)',
-        justifyContent: 'center',
-        alignItems: 'center',
-        zIndex: 30,
-      }}
+    <Popup
+      title={'Photo Stations'}
     >
-      <View
-        style={{
-          width: getResponsiveWidth(358),
-          height: getResponsiveHeight(261),
-          borderRadius: 7,
-          backgroundColor: '#1e1e1e',
-          paddingHorizontal: getResponsiveWidth(16),
-        }}
-      >
       <View
         style={{
           marginLeft: getResponsiveWidth(8),
@@ -50,13 +32,13 @@ const PinInfo = ({ useMapHelpers }) => {
           flexDirection: "row"
         }}
       >
-        <RedPin width={getResponsiveWidth(18)} height={getResponsiveHeight(32)} />
+        <RedPin width={getResponsiveWidth(16)} height={getResponsiveHeight(32)} />
         <Text
           style={{
             fontFamily: 'Poppins-Regular',
             fontSize: getResponsiveHeight(14),
             color: '#EDEDED',
-            marginLeft: getResponsiveWidth(24),
+            marginLeft: getResponsiveWidth(16),
           }}
         >
           Photo Stations
@@ -70,13 +52,13 @@ const PinInfo = ({ useMapHelpers }) => {
           flexDirection: "row"
         }}
       >
-        <BluePin width={getResponsiveWidth(18)} height={getResponsiveHeight(32)} />
+        <BluePin width={getResponsiveWidth(16)} height={getResponsiveHeight(32)} />
         <Text
           style={{
             fontFamily: 'Poppins-Regular',
             fontSize: getResponsiveHeight(14),
             color: '#EDEDED',
-            marginLeft: getResponsiveWidth(24),
+            marginLeft: getResponsiveWidth(16),
           }}
         >
           One-off Photos
@@ -91,27 +73,31 @@ const PinInfo = ({ useMapHelpers }) => {
           marginBottom: getResponsiveHeight(28)
         }}
       >
-        <GreenPin width={getResponsiveWidth(18)} height={getResponsiveHeight(32)} />
+        <GreenPin width={getResponsiveWidth(16)} height={getResponsiveHeight(32)} />
         <Text
           style={{
             fontFamily: 'Poppins-Regular',
             fontSize: getResponsiveHeight(14),
             color: '#EDEDED',
-            marginLeft: getResponsiveWidth(24),
+            marginLeft: getResponsiveWidth(16),
           }}
         >
           Currently Selected
         </Text>
       </View>
-      <EcoButton 
-        subtext={'Close'}
-        borderColor='#707070'
-        border={true}
-        onPress={() => setShowInfo(false)}
-        width={isTablet ? 187 : 171}
-      />
+      <View style={{
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}>
+        <EcoButton 
+          subtext={'Close'}
+          borderColor='#707070'
+          border={true}
+          onPress={() => setShowInfo(false)}
+          width={isTablet ? 187 : 171}
+        />
       </View>
-    </View>
+    </Popup>
   )
 }
 
