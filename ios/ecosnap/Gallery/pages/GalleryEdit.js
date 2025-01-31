@@ -43,6 +43,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
     getResponsiveWidth,
     isTablet,
     deviceHeight,
+    useKeyboard,
   } = useUniversalState();
 
   const {
@@ -85,6 +86,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
 
     styles
   } = useGalleryHelpers
+  const keyboardHeight = useKeyboard()
 
 
   return (
@@ -275,7 +277,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                   />
                 </View>
               }
-              <View style={{ height: getResponsiveHeight(200) }}></View>
+              <View style={{ height: getResponsiveHeight(keyboardHeight > 0 ? keyboardHeight : 200) }}></View>
             </Pressable>
           </ScrollView>
         </View>

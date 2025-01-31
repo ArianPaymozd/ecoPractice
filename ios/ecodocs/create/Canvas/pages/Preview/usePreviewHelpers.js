@@ -448,6 +448,16 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       const node = this.find(id);
       if (!node) return;
       node.height = height;
+      let heightsFound = true
+      let current = this.head;
+      while (current) {
+        if (!current.height) {
+          heightsFound = false
+          break
+        }
+        current = current.next;
+      }
+      setHeightsFound(heightsFound)
     }
 
     getHeights() {
@@ -646,12 +656,12 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   }, [])
 
   useEffect(() => {
-    if (listRef.current && isStatic) {
+    if (heightsFound) {
       listRef.current.updateTops()
       setTotalHeight(listRef.current.height)
       setUpdateTop(prev => prev + 1)
     }
-  }, [isStatic])
+  }, [heightsFound])
 
 
 

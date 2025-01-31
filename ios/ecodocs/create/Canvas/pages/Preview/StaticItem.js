@@ -175,7 +175,6 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
         const info = listRef.current.find(element.elementID)
         if (info.height) return
         listRef.current.addHeight(element.elementID, height)
-        if (listRef.current.getHeights().length === previewElements.length) setHeightsFound(true)
       }}
     >
     {element.elementType === "text" && <TextComponent element={element} />}
