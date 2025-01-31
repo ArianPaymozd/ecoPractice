@@ -405,7 +405,11 @@ const useConsumeHelpers = () => {
     const checked = {}
     Object.keys(checkedItems).forEach(key => {if (checkedItems[key] === true) checked[key] = true})
     const element = {...surveyElements.find(element => element.elementID === selectedWildlife)}
-    element.answer = checked
+    if (Object.keys(checked).length === 0) {
+      delete element.answer
+    } else {
+      element.answer = checked
+    }
     dispatch(editSurveyElement(element))
     setShowWildlifeSearch(false)
     setSelectedWildlife(null)

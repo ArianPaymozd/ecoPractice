@@ -155,14 +155,16 @@ const MapUI = ({useMapHelpers}) => {
                 if (selectedStation !== null) {
                   setNewLocation({lat: coords.lat, lng: coords.lng});
                   setMoved(true);
-                  dispatch(replaceStationData(
-                    stationData.map((movedStation) => {
-                      if (movedStation.stationID === selectedStation.stationID)
-                        movedStation.stationLat = coords.lat;
-                        movedStation.stationLng = coords.lng;
-                      return movedStation;
-                    })
-                  ));
+                  const newStationData = []
+                  for (const i in stationData) {
+                    const newStation = {...stationData[i]}
+                    if (newStation.stationID === selectedStation.stationID) {
+                      newStation.stationLat = coords.lat
+                      newStation.stationLng = coords.lng
+                    }
+                    newStationData.push(newStation)
+                  }
+                  dispatch(replaceStationData(newStationData));
                 }
                 mapRef.current.fitToCoordinates([{ latitude: coords.lat, longitude: coords.lng }], {
                   animated: true,

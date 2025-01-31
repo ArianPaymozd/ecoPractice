@@ -57,6 +57,7 @@ const useMapHelpers = () => {
   const [searchValue, setSearchValue] = useState('');
   const [deselecting, setDeselecting] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
+  const [userLocation, setUserLocation] = useState(false);
   
   
   
@@ -111,15 +112,21 @@ const useMapHelpers = () => {
   // FUNCTIONS
   const getLocation = async () => {
     await Location.requestForegroundPermissionsAsync();
+    const location = await Location.getCurrentPositionAsync({});
+    setUserLocation({latitude: location.coords.latitude, longitude: location.coords.longitude});
   };
 
-  const zoomToStations = () => {
-    const coords = [];
-    for (const station of stationData) {
-      if (station.stationLat + station.stationLng !== 0) {
-        coords.push({ latitude: station.stationLat, longitude: station.stationLng });
+  const zoomToStations = async () => {
+    const coords = [
+      {
+        latitude: userLocation.latitude,
+        longitude: userLocation.longitude
+      },
+      {
+        latitude: selectedStation.stationLat,
+        longitude: selectedStation.stationLng
       }
-    }
+    ]
     mapRef.current && mapRef.current.fitToCoordinates(coords, {
       animated: true,
       edgePadding: {
