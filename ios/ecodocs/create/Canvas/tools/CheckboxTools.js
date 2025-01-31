@@ -51,6 +51,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 		handleAddCheckboxOption,
 		handleRemoveCheckboxOption,
     handleEditNonNativeFontAttribute,
+    handleUnselectElement,
 
   } = useCanvasHelpers 
   const keyboardHeight = useKeyboard()
@@ -161,7 +162,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 						zIndex={35} 
 						avoid={true}
             offset={-20}
-						toggler={() => setEditingCheckbox(false)}
+						toggler={() => {setEditingCheckbox(false); handleUnselectElement()}}
 					>
 						<ScrollView 
               style={{

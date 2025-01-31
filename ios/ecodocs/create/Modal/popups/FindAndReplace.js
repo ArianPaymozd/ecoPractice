@@ -54,7 +54,7 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
         paddingHorizontal: getResponsiveWidth(16),
         zIndex: 25,
         backgroundColor: '#1E1E1E',  
-        height: getResponsiveHeight(170),
+        height: getResponsiveHeight(100),
       }}>
         <SvgButton
           onPress={() => setShowModal(false)}
@@ -87,6 +87,7 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
                 width: getResponsiveWidth(358),
                 paddingVertical: getResponsiveHeight(8),
                 paddingHorizontal: getResponsiveWidth(12),
+                width: getResponsiveHeight(282),
               }}
               numberOfLines={1}
             />
@@ -115,7 +116,6 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
             flexDirection: 'row',
             alignItems: 'center',
             marginBottom: getResponsiveHeight(16),
-            justifyContent: 'space-between',
           }}>
             <TextInput
               placeholder="Replace with"
@@ -127,6 +127,7 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
                 width: getResponsiveWidth(192),
                 paddingVertical: getResponsiveHeight(8),
                 paddingHorizontal: getResponsiveWidth(12),
+                marginRight: getResponsiveWidth(8),
               }}
               numberOfLines={1}
             />
@@ -135,8 +136,9 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
                 ...styles.findReplaceBox,
                 borderRadius: 4,
                 paddingVertical: getResponsiveHeight(8),
-                width: getResponsiveWidth(158),
+                width: getResponsiveWidth(93),
                 alignItems: 'center',
+                marginRight: getResponsiveWidth(8),
               }}
               onPress={() => handleReplaceText()}
             >
@@ -148,6 +150,24 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
                 Replace
               </Text>
             </TouchableOpacity>
+            {/* <TouchableOpacity 
+              style={{
+                ...styles.findReplaceBox,
+                borderRadius: 4,
+                paddingVertical: getResponsiveHeight(8),
+                width: getResponsiveWidth(57),
+                alignItems: 'center',
+              }}
+              
+            >
+              <Text style={{
+                fontFamily: 'Inter-Regular',
+                fontSize: getResponsiveHeight(14),
+                color: '#ededed',
+              }}>
+                All
+              </Text>
+            </TouchableOpacity> */}
           </View>
         </Animated.View>
     </>

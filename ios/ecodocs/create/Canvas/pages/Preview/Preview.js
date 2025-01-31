@@ -182,7 +182,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 
 			<ScrollView style={{
 				backgroundColor: '#f1f1f1',
-				height: getResponsiveHeight(666),
+				height: deviceHeight,
 				paddingHorizontal: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
 				paddingTop: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(16),
 			}}>

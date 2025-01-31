@@ -160,8 +160,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       formID: docInfo.formID,
       x: 0,
       y: 0,
-      height: isTablet ? 55 : 72,
-      width: isTablet ? 100 : 200,
+      height: isTablet ? 55 : 80,
+      width: isTablet ? 100 : 100,
       rotation: 0,
       radio_0_label: "",
       radio_0_value: false,
@@ -177,7 +177,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       radio_1_label: "",
       radio_1_italic: false,
       radio_1_value: false,
-      elementName: "Radio"
+      elementName: "Radio",
     },
     image: {
       elementType: "image",
@@ -188,7 +188,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       width: isTablet ? getResponsiveTabletWidth(142.5) : 190,
       rotation: 0,
       image: null,
-      elementName: "Image"
+      elementName: "Add your own photo"
     },
     consumerImage: {
       elementType: "consumerImage",
@@ -199,7 +199,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       width: isTablet ? getResponsiveTabletWidth(142.5) : 190,
       rotation: 0,
       image: null,
-      elementName: "consumerImage"
+      elementName: "Image"
     },
     multiLineText: {
       elementType: "multiLineText",
@@ -1678,7 +1678,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     selectedElement[`check_${newCount}_font`] = "Arial"
     selectedElement[`check_${newCount}_size`] = 14
     dispatch(editElement(selectedElement))
-    resizeHeight.value = (36 * newCount) + 36
+    resizeHeight.value = (40 * newCount) + 40
     if (selected && selected.elementID === elementID) setSelected(selectedElement)
   };
 
@@ -1724,7 +1724,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       newElement[`check_${index}_size`] = tempSize
     })
     dispatch(editElement(newElement))
-    resizeHeight.value = (36 * newCount) - 36
+    resizeHeight.value = (40 * newCount) - 40
     if (selected && selected.elementID === elementID) setSelected(newElement)
   };
 
@@ -1742,7 +1742,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     selectedElement[`radio_${newCount}_font`] = "Arial"
     selectedElement[`radio_${newCount}_size`] = 14
     dispatch(editElement(selectedElement))
-    resizeHeight.value = (36 * newCount) + 36
+    resizeHeight.value = (40 * newCount) + 40
     if (selected && selected.elementID === elementID) setSelected(selectedElement)
   };
 
@@ -1789,7 +1789,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       newElement[`radio_${index}_size`] = tempSize
     })
     dispatch(editElement(newElement))
-    resizeHeight.value = (36 * newCount) - 36
+    resizeHeight.value = (40 * newCount) - 40
     if (selected && selected.elementID === elementID) setSelected(newElement)
   };
 

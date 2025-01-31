@@ -48,6 +48,7 @@ const RadioTools = ({useCanvasHelpers}) => {
     handleRemoveRadioOption,
     handleAddRadioOption,
     handleEditNonNativeFontAttribute,
+    handleUnselectElement,
 
   } = useCanvasHelpers 
 
@@ -157,7 +158,7 @@ const RadioTools = ({useCanvasHelpers}) => {
 						zIndex={35} 
 						avoid={true}
             offset={-20}
-						toggler={() => setEditingRadio(false)}
+						toggler={() => {setEditingRadio(false); handleUnselectElement()}}
 					>
 						<ScrollView 
               style={{
@@ -202,7 +203,8 @@ const RadioTools = ({useCanvasHelpers}) => {
                           fontSize: size,
                           fontWeight: bold ? "bold" : "normal",
                           fontStyle: italic ? "italic" : "normal",
-                          textDecorationLine: underline ? "underline" : "none",
+                          borderBottomWidth: underline ? 1 : 0,
+                          borderBottomColor: underline ? '#f1f1f1' : 'transparent',
 												}}
 												placeholder={`Option ${parseInt(count) + 1}`}
 												placeholderTextColor='rgba(204,204,204,0.7)'
