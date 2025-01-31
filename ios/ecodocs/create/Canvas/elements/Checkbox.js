@@ -61,6 +61,7 @@ const Checkbox = ({element, index, useCanvasHelpers}) => {
 								flexDirection: "row",
 								alignItems: "center",
 								marginBottom: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
+								marginRight: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(40),
 							}}>
 								<View 
 								style={{
@@ -73,19 +74,15 @@ const Checkbox = ({element, index, useCanvasHelpers}) => {
 									justifyContent: "center",
 									alignItems: "center",
 								}}/>
-								{/* <TextInput
-									value={element[key]}
-									onChangeText={(e) => handleCheckBox(key, e, element.elementID)}
-									placeholder={`Option ${parseInt(idx) + 1}`}
-								/> */}
 								<Text style={{
 									fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(16),
 									fontFamily: font,
 									fontSize: size,
 									fontWeight: bold ? "bold" : "normal",
-									fontStyle: italic ? "italic" : "normal",
-									textDecorationLine: underline ? "underline" : "none",
-									color: 'black',
+									fontStyle: italic || !value ? 'italic' : 'normal',
+									textDecorationLine: underline ? 'underline' : 'none',
+									color: value ? 'black' : 'gray',
+									flexWrap: value ? 'wrap' : 'wrap',
 								}}>
 									{value === '' ? `Option ${parseInt(idx) + 1}` : value}
 								</Text>

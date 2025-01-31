@@ -29,6 +29,7 @@ const useTemplateHelpers = (useCreateHelpers) => {
     setShowCanvas,
     setShowTemplatePage,
     setModalDocID,
+    setShowDocs,
   } = useCreateHelpers
 
   const {
@@ -222,6 +223,7 @@ const useTemplateHelpers = (useCreateHelpers) => {
       setShowCanvas(true)
       setShowTemplatePage(false)
       setShowBlankTemplate(false)
+      setShowDocs(false)
     }
 
 
