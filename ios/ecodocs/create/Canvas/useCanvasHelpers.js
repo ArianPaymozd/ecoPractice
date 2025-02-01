@@ -94,6 +94,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [selectedPage, setSelectedPage] = useState(null)
   const [tabletNavOpened, setTabletNavOpened] = useState(true)
   const [multipleCellsSelected, setMultipleCellsSelected] = useState(false)
+  const [pageNumber, setPageNumber] = useState(1)
   
 
 
@@ -160,7 +161,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       formID: docInfo.formID,
       x: 0,
       y: 0,
-      height: isTablet ? 55 : 80,
+      height: isTablet ? 55 : 70,
       width: isTablet ? 100 : 100,
       rotation: 0,
       radio_0_label: "",
@@ -1677,8 +1678,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
     selectedElement[`check_${newCount}_underline`] = false
     selectedElement[`check_${newCount}_font`] = "Arial"
     selectedElement[`check_${newCount}_size`] = 14
+    selectedElement.height = (36 * newCount) + 36
     dispatch(editElement(selectedElement))
-    resizeHeight.value = (40 * newCount) + 40
+    resizeHeight.value = (36 * newCount) + 36
     if (selected && selected.elementID === elementID) setSelected(selectedElement)
   };
 
@@ -1723,8 +1725,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
       newElement[`check_${index}_font`] = tempFont
       newElement[`check_${index}_size`] = tempSize
     })
+    selectedElement.height = (36 * newCount) - 36
     dispatch(editElement(newElement))
-    resizeHeight.value = (40 * newCount) - 40
+    resizeHeight.value = (36 * newCount) - 36
     if (selected && selected.elementID === elementID) setSelected(newElement)
   };
 
@@ -1733,7 +1736,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     addAction(`edit`, selectedElement)
     const newCount = Object.keys(selectedElement).filter(key => key.startsWith('radio_') && key.endsWith('_label')).length;
 
-
     selectedElement[`radio_${newCount}_label`] = ``
     selectedElement[`radio_${newCount}_value`] = false
     selectedElement[`radio_${newCount}_bold`] = false
@@ -1741,8 +1743,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
     selectedElement[`radio_${newCount}_underline`] = false
     selectedElement[`radio_${newCount}_font`] = "Arial"
     selectedElement[`radio_${newCount}_size`] = 14
+    selectedElement.height = (36 * newCount) + 36
     dispatch(editElement(selectedElement))
-    resizeHeight.value = (40 * newCount) + 40
+    resizeHeight.value = (36 * newCount) + 36
+    console.log(selectedElement)
     if (selected && selected.elementID === elementID) setSelected(selectedElement)
   };
 
@@ -1788,8 +1792,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
       newElement[`radio_${index}_font`] = tempFont
       newElement[`radio_${index}_size`] = tempSize
     })
+    selectedElement.height = (36 * newCount) - 36
     dispatch(editElement(newElement))
-    resizeHeight.value = (40 * newCount) - 40
+    resizeHeight.value = (36 * newCount) - 36
     if (selected && selected.elementID === elementID) setSelected(newElement)
   };
 
@@ -2228,6 +2233,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const res = []
     const ogPage = canvasPage
     handleUnselectElement()
+
     const takePicture = async (i) => {
       setCanvasPage(i)
       setTimeout(async () => {
@@ -2242,7 +2248,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
       return
     }
     await takePicture(0)
+
     setPagePreviews(res)
+
     setShowPageControl(true)
   }
 
@@ -2372,6 +2380,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     selectedPage, setSelectedPage,
     tabletNavOpened, setTabletNavOpened,
     multipleCellsSelected, setMultipleCellsSelected,
+    pageNumber, setPageNumber,
 
 
 

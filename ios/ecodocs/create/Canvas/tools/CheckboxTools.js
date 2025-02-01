@@ -1,4 +1,4 @@
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, Touchable, TouchableOpacity, View } from "react-native"
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, Touchable, TouchableOpacity, View } from "react-native"
 import SlideUp from "../../../../universalComponents/SlideUp"
 import { useUniversalState } from "../../../../Context"
 import EcoTextOptions from "../../../assets/icons/EcoTextOptions.svg"
@@ -14,7 +14,7 @@ import EcoAddOption from "../../../assets/icons/EcoAddOption.svg"
 import EcoDeleteTick from "../../../assets/icons/EcoDeleteTick.svg"
 import EcoBack from "../../../../assets/EcoBackArrow.svg"
 import { useGlobalState } from "../../../Context"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 
 
@@ -56,6 +56,21 @@ const CheckboxTools = ({useCanvasHelpers}) => {
   } = useCanvasHelpers 
   const keyboardHeight = useKeyboard()
   const [focusedItem, setFocusedItem] = useState(null)
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
+
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => {
+      setKeyboardOpen(true);
+    });
+    const keyboardDidHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardOpen(false);
+    });
+
+    return () => {
+      keyboardDidShowListener.remove();
+      keyboardDidHideListener.remove();
+    };
+  }, []);
 
 
   const handleChangeFont = (font) => {
@@ -126,7 +141,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 						<View style={{
 							justifyContent: 'space-between',
 							flexDirection: 'row',
-							marginTop: getResponsiveHeight(72),
+							marginTop: getResponsiveHeight(60),
 							paddingBottom: getResponsiveHeight(24),
 						}}
 						>
@@ -167,7 +182,10 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 						<ScrollView 
               style={{
                 paddingHorizontal: getResponsiveWidth(16),
-                maxHeight: 4 * getResponsiveHeight(62) + getResponsiveHeight(156),
+                maxHeight: keyboardOpen ? 
+                2 * getResponsiveHeight(62) + getResponsiveHeight(200)
+                :
+                4 * getResponsiveHeight(62) + getResponsiveHeight(156),
               }}>
 							<Pressable>
 								{ Object.keys(selected).filter(key => key.startsWith('check_') && key.endsWith('_label')).map((element, index) => {
@@ -229,6 +247,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
                 />
 							</Pressable>
 						</ScrollView>
+            <View style={{marginBottom: showTextOptions ? getResponsiveHeight(100) : 0}}/>
 					</SlideUp>
 
 			{!focused && <TouchableOpacity
@@ -291,7 +310,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
             />
 
             <TouchableOpacity
-              onPress={() => {setShowTextOptions(true)}}
+              onPress={() => {setShowTextOptions(true); Keyboard.dismiss()}}
             >
               <EcoTextOptions height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
             </TouchableOpacity>
@@ -332,10 +351,10 @@ const CheckboxTools = ({useCanvasHelpers}) => {
             bottom: keyboardHeight,
             left: 0,
             width: getResponsiveWidth(390),
-            height: getResponsiveHeight(224),
+            height: getResponsiveHeight(190),
             backgroundColor: "#2A2A2A",
             zIndex: 20,
-            paddingTop: getResponsiveHeight(28),
+            paddingTop: getResponsiveHeight(20),
             paddingHorizontal: getResponsiveWidth(16),
           }}
 					zIndex={40}
@@ -346,7 +365,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
               alignItems: "center",
               borderBottomColor: "rgba(204, 204, 204, 0.55)",
               borderBottomWidth: 1,
-              paddingBottom: getResponsiveHeight(25),
+              paddingBottom: getResponsiveHeight(16),
             }}
           >
             <TouchableOpacity
@@ -359,31 +378,31 @@ const CheckboxTools = ({useCanvasHelpers}) => {
             </TouchableOpacity>
             <TouchableOpacity
               style={{
-                marginLeft: getResponsiveWidth(48),
+                marginLeft: getResponsiveWidth(36),
               }}
               onPress={() => handleChangeTextAttribute(`check_${focusedItem}_bold`, selected[`check_${focusedItem}_bold`] ? false : true)}
             >
-              <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
+              <EcoBold height={getResponsiveHeight(17)} width={getResponsiveWidth(15)} />
             </TouchableOpacity>
             <TouchableOpacity
               style={{
-                marginLeft: getResponsiveWidth(48),
+                marginLeft: getResponsiveWidth(32),
               }}
               onPress={() => handleChangeTextAttribute(`check_${focusedItem}_italic`, selected[`check_${focusedItem}_italic`] ? false : true)}
             >
-              <EcoItalics height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
+              <EcoItalics height={getResponsiveHeight(17)} width={getResponsiveWidth(14)} />
             </TouchableOpacity>
             <TouchableOpacity
               style={{
-                marginLeft: getResponsiveWidth(48),
+                marginLeft: getResponsiveWidth(32),
               }}
               onPress={() => handleEditElement(`check_${focusedItem}_underline`, selected[`check_${focusedItem}_underline`] ? false : true, selected.elementID)}
             >
-              <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
+              <EcoUnderline height={getResponsiveHeight(17)} width={getResponsiveWidth(14)} />
             </TouchableOpacity>
           </View>
           <TouchableOpacity
-            onPress={() => setShowFontOptions(true)}
+            onPress={() => {setShowFontOptions(true); Keyboard.dismiss()}}
             style={{
               height: getResponsiveHeight(55),
               borderBottomColor: "rgba(204, 204, 204, 0.55)",
@@ -415,7 +434,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
                   fontSize: getResponsiveHeight(15),
                 }}
               >
-                {selected[`check_${focusedItem}_font`].split("-")[0]}
+                {!selected[`check_${focusedItem}_font`] ? 'Arial' : selected[`check_${focusedItem}_font`].split("-")[0]}
               </Text>
               <View
                 style={{
@@ -489,16 +508,16 @@ const CheckboxTools = ({useCanvasHelpers}) => {
         <SlideUp
           zIndex={40} 
           avoid={true}
-          offset={100}
-          toggler={() => setShowFontOptions(false)}
+          //offset={100}
+          toggler={() => {setShowFontOptions(false); setShowTextOptions(true)}}
         >
           <View
             style={{
-              height: getResponsiveHeight(399),
+              height: getResponsiveHeight(480),
               width: deviceWidth,
               backgroundColor: "#1E1E1E",
               paddingHorizontal: getResponsiveWidth(16),
-              paddingTop: getResponsiveHeight(28),
+              paddingTop: getResponsiveHeight(20),
             }}
           >
             <View
@@ -507,12 +526,12 @@ const CheckboxTools = ({useCanvasHelpers}) => {
                 alignItems: "center",
                 borderBottomColor: "#5A5A5A",
                 borderBottomWidth: 1,
-                paddingBottom: getResponsiveHeight(20),
+                paddingBottom: getResponsiveHeight(16),
               }}
             >
               <TouchableOpacity
                 hitSlop={getResponsiveHeight(10)}
-                onPress={() => setShowFontOptions(false)}
+                onPress={() => {setShowFontOptions(false); setShowTextOptions(true)}}
               >
                 <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
               </TouchableOpacity>
@@ -529,7 +548,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
             </View>
             <ScrollView
               style={{
-                height: getResponsiveHeight(296),
+                height: getResponsiveHeight(320),
               }}
             >
               {
@@ -537,7 +556,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
                   return (
                     <TouchableOpacity
                       key={index}
-                      onPress={() => handleChangeFont(font)}
+                      onPress={() => {handleChangeFont(font); setShowFontOptions(false)}}
                       style={{
                         flexDirection: "row",
                         alignItems: "center",

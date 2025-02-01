@@ -92,9 +92,9 @@ const LoginPage = () => {
               }}
             >
               <TextInput
-                onChangeText={lowercaseEmail}
                 placeholder='Email Address'
                 value={userEmail}
+                onChangeText={lowercaseEmail}
                 style={{ 
                   color: '#F1F1F1',
                   fontSize: isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(14),
