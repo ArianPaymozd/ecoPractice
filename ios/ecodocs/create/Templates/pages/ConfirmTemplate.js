@@ -94,13 +94,18 @@ const ConfirmTemplate = ({useTemplateHelpers}) => {
           marginTop: getResponsiveHeight(72),
         }}
       />
-      <EcoButton 
-        subtext={'Use Template'}
-        color={'#76B1CC'}
-        onPress={() => handleSelectTemplate(selectedTemplate)}
-        width={isTablet ? 348 : 358}
-        fontSize={isTablet ? 15 : 16}
-      />
+      <View style={{
+        marginTop: getResponsiveHeight(52),
+        alignItems: 'center',
+      }}>
+        <EcoButton 
+          subtext={'Use Template'}
+          color={'#76B1CC'}
+          onPress={() => handleSelectTemplate(selectedTemplate)}
+          width={isTablet ? 348 : 358}
+          fontSize={isTablet ? 15 : 16}
+        />
+      </View>
     </View>
   )
 }
