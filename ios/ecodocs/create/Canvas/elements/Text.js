@@ -49,8 +49,8 @@ const TextComponent = ({element, index, useCanvasHelpers, isSelectedCell = false
           width: "100%",
           fontWeight: element.bold ? "bold" : "normal",
           fontStyle: element.italic ? "italic" : "normal",
-          borderBottomWidth: underline ? 1 : 0,
-          borderBottomColor: underline ? element.color : 'transparent',
+          borderBottomWidth: element.underline ? 1 : 0,
+          borderBottomColor: element.underline ? element.color : 'transparent',
         }}
         setSelectedText={setSelectedText}
         handler={(value) => handleEditElementText("text", value, element.elementID)}

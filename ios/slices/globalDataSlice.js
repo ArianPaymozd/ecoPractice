@@ -135,7 +135,10 @@ const globalDataSlice = createSlice({
       }
     },
     editUserEmail: (state, action) => {
-      if (action.payload && typeof action.payload === "string") {
+      // if (action.payload && typeof action.payload === "string") {
+      //   state.userEmail = action.payload
+      // }
+      if (action.payload !== undefined && action.payload !== null && typeof action.payload === "string") {
         state.userEmail = action.payload
       }
     },

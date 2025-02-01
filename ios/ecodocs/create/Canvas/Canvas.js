@@ -98,6 +98,7 @@ const Canvas = ({useCreateHelpers}) => {
     canvasPage, setCanvasPage,
     showPageControl, setShowPageControl,
     tabletNavOpened, setTabletNavOpened,
+    selectedPage, setSelectedPage,
 
 
 
