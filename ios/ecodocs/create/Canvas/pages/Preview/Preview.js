@@ -200,6 +200,9 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 								}
 								{
 									listRef.current && listRef.current.seperators.flatMap((element, idx) => {
+										if (element.value.subID) {
+											return []
+										}
 										return [<Seperator element={element} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} />]
 									})
 								}
@@ -226,7 +229,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 					/>}
 					<View 
 						style={{
-							height: getResponsiveHeight(20)
+							height: getResponsiveHeight(50)
 						}}
 					/>
 				</Pressable>
