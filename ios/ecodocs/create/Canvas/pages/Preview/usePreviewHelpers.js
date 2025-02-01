@@ -11,6 +11,7 @@ import { captureRef } from 'react-native-view-shot';
 import { useDispatch } from "react-redux"
 import { replaceDocInfo, replaceElements, replacePreviewElements, replaceVersions } from "../../../../slices/docsDataSlice"
 import { replaceForms } from "../../../../../slices/globalDataSlice"
+import { replacePopupMsg, triggerPopupMsgClear } from "../../../../../slices/globalValuesSlice"
 
 const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
 
@@ -261,7 +262,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
         animatedList.value[current.value.elementID] = top
         top += current.height + getResponsiveHeight(4);
         height += getResponsiveHeight(4)
-        if (current.next?.value.elementType === "text") {
+        if (current.next?.value.elementType === "text" && !current.next?.value.subID) {
           top += getResponsiveHeight(92)
           height += getResponsiveHeight(92)
           this.seperators.push(current.next)
@@ -526,9 +527,13 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
           || realY < parent.top
         ) {
           const newSubElement = {...curNodeRef.current.value}
-          newSubElement.subID = null
+          delete newSubElement.subID
           const newElement = {...parent.value}
           newElement.addHeight -= curNodeRef.current.height + getResponsiveHeight(8)
+          if (newElement.addHeight <= 5) {
+            delete newElement.addHeight
+            delete newElement.toggler
+          }
           listRef.current.editNodeValue(newElement)
           listRef.current.editNodeValue(newSubElement)
           setUpdateTop(prev => prev + 1)
@@ -972,6 +977,11 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   }
 
   const handleSubmit = async () => {
+    if (listRef.current.returnList(true).some(e => {console.log(e.addHeight, e.toggler); return e.addHeight > 5 && isNaN(e.toggler)})) {
+      dispatch(replacePopupMsg({ message: `Select an option for your sub questions`, success: false }));
+      dispatch(triggerPopupMsgClear())
+      return
+    }
     const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
     const list = listRef.current.returnList(true)
     await createVersion(docInfo.formID, list, uri, false)
