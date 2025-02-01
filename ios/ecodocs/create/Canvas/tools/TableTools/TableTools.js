@@ -351,7 +351,7 @@ const TableTools = ({useCanvasHelpers}) => {
                   <EcoEdit height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
                 </TouchableOpacity>
               }
-              <View 
+              {selectedCell && !multipleCellsSelected && <><View 
                 style={{
                   height: getResponsiveHeight(25),
                   width: 1,
@@ -371,8 +371,8 @@ const TableTools = ({useCanvasHelpers}) => {
                     style={{
                       position: "absolute",
                       top: getResponsiveHeight(-64),
-                      left: getResponsiveWidth(-107),
-                      width: getResponsiveWidth(158),
+                      left: getResponsiveWidth(-54),
+                      width: getResponsiveWidth(79),
                       height: getResponsiveHeight(35),
                       backgroundColor: "#3C3C3C",
                       borderRadius: 5,
@@ -382,7 +382,7 @@ const TableTools = ({useCanvasHelpers}) => {
                       zIndex: 10,
                     }}
                   >
-                    <TouchableOpacity
+                    {/* <TouchableOpacity
                       onPress={() => handleAddSingle("top")}
                     >
                       <EcoAddRowTop 
@@ -397,7 +397,7 @@ const TableTools = ({useCanvasHelpers}) => {
                         height={getResponsiveHeight(15)} 
                         width={getResponsiveWidth(17)} 
                       />
-                    </TouchableOpacity>
+                    </TouchableOpacity> */}
                     <TouchableOpacity
                       onPress={() => handleAddSingle("left")}
                     >
@@ -419,7 +419,7 @@ const TableTools = ({useCanvasHelpers}) => {
                       style={{
                         position: "absolute",
                         bottom: getResponsiveHeight(-8),
-                        left: getResponsiveWidth(106),
+                        left: getResponsiveWidth(54),
                         height: getResponsiveHeight(16),
                         width: getResponsiveHeight(16),
                         backgroundColor: "#3C3C3C",
@@ -429,6 +429,7 @@ const TableTools = ({useCanvasHelpers}) => {
                   </View>
                 }
               </TouchableOpacity>
+              </>}
               {selectedCell && <><View 
                 style={{
                   height: getResponsiveHeight(25),

@@ -119,7 +119,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
 
   const handleAddSingle = (direction) => {
     if (direction === "left" || direction === "right") {
-      const columnWidth = 10
+      const columnWidth = 40
       const columnToAdd = direction === "left" ? selectedCell.columnStart : selectedCell.columnEnd + 1
       const newTable = {
         ...selected,
@@ -148,13 +148,6 @@ const useTableToolHelpers = (useCanvasHelpers) => {
         }
         return res
       })
-      const newCellLeft = Object.keys(newTable).filter(key => key.startsWith("column_")).reduce((acc, key) => {
-        const count = parseInt(key.split("_")[1])
-        if (count < columnToAdd) {
-          return acc + newTable[key]
-        }
-        return acc
-      })
       for (let i = 0; i < newTable.rows; i++) {
         newCells = [...newCells, {
           rowStart: i,
@@ -163,26 +156,20 @@ const useTableToolHelpers = (useCanvasHelpers) => {
           columnEnd: columnToAdd,
           width: columnWidth,
           height: newTable[`row_${i}_height`],
-          top: Object.keys(newTable).filter(key => key.startsWith("row_")).reduce((acc, key) => {
-            const count = parseInt(key.split("_")[1])
-            if (count < i) {
-              return acc + newTable[key]
-            }
-            return acc
-          }),
-          left: newCellLeft,
+          bTop: true,
+          bRight: true,
           id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
         }]
       }
+      newTable.cells = newCells
       dispatch(editElement(newTable))
       setSelected(newTable)
+      setTableElements(newCells)
       tableData.value = newTable
       resizeWidth.value += columnWidth
-      setTableElements(newCells)
       cellInfo.value = newCells
       cellSelect.value.leftColumn += 1
       cellSelect.value.rightColumn += 1
-      cellSelectLeft.value += columnWidth
     }
   }
 

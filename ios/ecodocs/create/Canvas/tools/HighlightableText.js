@@ -41,24 +41,6 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
         justifyContent: vAlign,
       }}
     >
-      {input && focused && <TextInput 
-        ref={inputRef}
-        style={{
-          ...style, 
-          color: "rgba(0,0,0,0)", 
-          zIndex: 4
-        }}
-        value={text}
-        onChangeText={handler}
-        multiline={true}
-        onSubmitEditing={() => setFocused(false)}
-        onSelectionChange={(event) => {
-          const {start, end} = event.nativeEvent.selection;
-          const string = text.slice(start, end);
-          setSelectedText({text: string, start: start, end: end, color: "red"});
-        }}
-      />}
-    </View>
     {canvas && <View
       style={{
         position: "absolute",
@@ -67,6 +49,7 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
         height: "100%",
         width: "100%",
         justifyContent: vAlign,
+        zIndex: 3,
       }}
     >
       <Text 
@@ -76,6 +59,24 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
         }}
       >{returnText()}</Text>
     </View>}
+      {input && focused && <TextInput 
+        ref={inputRef}
+        style={{
+          ...style, 
+          color: "rgba(0,0,0,0)", 
+          zIndex: 7
+        }}
+        value={text}
+        onChangeText={handler}
+        multiline={true}
+        onSubmitEditing={() => setFocused(false)}
+        onSelectionChange={(event) => {
+          const {start, end} = event.nativeEvent.selection;
+          const string = text.slice(start, end);
+          setSelectedText({text: string, start: start, end: end, color: "rgba(56, 134, 199, .4)"});
+        }}
+      />}
+    </View>
     {!canvas && <View
       style={{
         width: "100%",
