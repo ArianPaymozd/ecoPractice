@@ -3,7 +3,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-
+import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { gridArea } from '../../../../layoutHelpers';
 
 import { useGlobalState } from '../../../Context';
@@ -51,7 +51,7 @@ const Menu = ({useCreatePageHelpers}) => {
 
 
   return (
-    <View style={{
+    <Animated.View style={{
       position: 'absolute',
       top: isTablet ? getResponsiveTabletHeight(0) : getResponsiveHeight(0),
       left: isTablet ? getResponsiveTabletWidth(0) : getResponsiveWidth(0),
@@ -237,7 +237,7 @@ const Menu = ({useCreatePageHelpers}) => {
           </View>
         </TouchableOpacity>
       </View>
-    </View>
+    </Animated.View>
   );
 };
 
