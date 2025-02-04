@@ -95,6 +95,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [tabletNavOpened, setTabletNavOpened] = useState(true)
   const [multipleCellsSelected, setMultipleCellsSelected] = useState(false)
   const [pageNumber, setPageNumber] = useState(1)
+  const [selectedCells, setSelectedCells] = useState({})
   
 
 
@@ -1141,7 +1142,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       cellSelectHeight.value = height
       return
     }
-
     const newElement = tableData.value
     runOnJS(addAction)(`edit`, newElement)
     const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
@@ -1299,12 +1299,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
         const cell = cellInfo.value[i]
         if (cell.rowStart > bottomRow || cell.rowEnd < row || cell.columnStart > rightColumn || cell.columnEnd < leftColumn) continue
         if (cell.rowStart < row && cell.rowStart !== cell.rowEnd) {
-          // console.log(i)
           shrinkDown = false
           break
         }
       }
-      if (shrinkDown) {
+      if (shrinkDown && row <= topRow + 1) {
+        console.log("shrink down")
         let heightDifference = 0
         for (let i = topRow; i < row; i++) {
           heightDifference += tableData.value[`row_${i}_height`]
@@ -1342,7 +1342,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
           break
         }
       }
-      if (shrinkUp) {
+      if (shrinkUp && row >= bottomRow - 1) {
+        console.log("shrink up")
         let heightDifference = 0
         for (let i = row; i < bottomRow; i++) {
           heightDifference += tableData.value[`row_${i}_height`]
@@ -1379,7 +1380,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
           break
         }
       }
-      if (shrinkRight) {
+      if (shrinkRight && column <= leftColumn + 1) {
+        console.log("shrink right")
         let widthDifference = 0
         for (let i = leftColumn; i < column; i++) {
           widthDifference += tableData.value[`column_${i}_width`]
@@ -1417,7 +1419,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
           break
         }
       }
-      if (shrinkLeft) {
+      if (shrinkLeft && column >= rightColumn - 1) {
+        console.log("shrink left")
         let widthDifference = 0
         for (let i = column; i < rightColumn; i++) {
           widthDifference += tableData.value[`column_${i}_width`]
@@ -1474,8 +1477,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
     .minDistance(1)
     .onStart(() => { })
     .onUpdate((event) => {
-      const { x, y } = event
+      const { x, y, translationX, translationY } = event
+      if (!editingTable) return
       adjustCellSelection(x, y, cellSelectLeft.value + selected.x, cellSelectTop.value + selected.y)
+      updateCellSize(translationX, translationY)
     })
     .onEnd(() => {
       if (selectingCells) {
@@ -1486,8 +1491,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
         } else {
           runOnJS(setMultipleCellsSelected)(false)
         }
+        runOnJS(setSelectedCells)(cellSelect.value)
         runOnJS(setSelectingCells)(false)
       }
+      endCellResize()
     })
 
 
@@ -1503,13 +1510,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
       updatePan(translationX, translationY)
       updateMove(translationX, translationY)
       updateSize(translationX, translationY)
-      updateCellSize(translationX, translationY)
     })
     .onEnd(() => {
       if (!selected) return
       endMove()
       endResize()
-      endCellResize()
     })
 
   const gestures = Gesture.Simultaneous(drag, zoom)
@@ -1590,12 +1595,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
     for (const i in res) {
       const element = res[i]
       element.index = parseInt(i)
-      console.log("TABLE CELL?", element.cellID ? true : false, element.elementType)
     }
     for (const id of Object.keys(inTable)) {
       res.push(elements.find(doc => doc.elementID === id))
     }
-    console.log("RES", res)
     return res;
   }
 
@@ -1746,7 +1749,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     selectedElement.height = (36 * newCount) + 36
     dispatch(editElement(selectedElement))
     resizeHeight.value = (36 * newCount) + 36
-    console.log(selectedElement)
     if (selected && selected.elementID === elementID) setSelected(selectedElement)
   };
 
@@ -2082,6 +2084,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
       leftColumn: cell.columnStart,
       rightColumn: cell.columnEnd
     }
+    setSelectedCells({
+      topRow: cell.rowStart,
+      bottomRow: cell.rowEnd,
+      leftColumn: cell.columnStart,
+      rightColumn: cell.columnEnd
+    })
     setMultipleCellsSelected(false)
     setSelectedCell(cell)
   }
@@ -2232,6 +2240,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const handleOpenPageControl = async () => {
     const res = []
     const ogPage = canvasPage
+    setSelectedPage(canvasPage)
     handleUnselectElement()
 
     const takePicture = async (i) => {
@@ -2381,6 +2390,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     tabletNavOpened, setTabletNavOpened,
     multipleCellsSelected, setMultipleCellsSelected,
     pageNumber, setPageNumber,
+    selectedCells, setSelectedCells,
 
 
 

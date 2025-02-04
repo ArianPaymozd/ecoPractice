@@ -20,6 +20,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     selected, setSelected,
     selectedCell, setSelectedCell,
     tableElements, setTableElements,
+    selectedCells, setSelectedCells,
 
 
     cellInfo,
@@ -228,12 +229,12 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     const newTable = { ...selected }
     const hiddenHorizontal = []
     const hiddenVertical = []
-    for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
-      for (let j = cellSelect.value.leftColumn; j <= cellSelect.value.rightColumn; j++) {
-        if (i !== cellSelect.value.topRow) {
+    for (let i = selectedCells.topRow; i <= selectedCells.bottomRow; i++) {
+      for (let j = selectedCells.leftColumn; j <= selectedCells.rightColumn; j++) {
+        if (i !== selectedCells.topRow) {
           hiddenHorizontal.push([i, j])
         }
-        if (j !== cellSelect.value.leftColumn) {
+        if (j !== selectedCells.leftColumn) {
           hiddenVertical.push([i, j])
         }
       }
@@ -254,13 +255,13 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     const newTable = { ...selected }
     const hiddenHorizontal = []
     const hiddenVertical = []
-    for (let i = cellSelect.value.leftColumn; i <= cellSelect.value.rightColumn; i++) {
-      hiddenHorizontal.push([cellSelect.value.topRow, i])
-      hiddenHorizontal.push([cellSelect.value.bottomRow + 1, i])
+    for (let i = selectedCells.leftColumn; i <= selectedCells.rightColumn; i++) {
+      hiddenHorizontal.push([selectedCells.topRow, i])
+      hiddenHorizontal.push([selectedCells.bottomRow + 1, i])
     }
-    for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
-      hiddenVertical.push([i, cellSelect.value.leftColumn])
-      hiddenVertical.push([i, cellSelect.value.rightColumn + 1])
+    for (let i = selectedCells.topRow; i <= selectedCells.bottomRow; i++) {
+      hiddenVertical.push([i, selectedCells.leftColumn])
+      hiddenVertical.push([i,selectedCells.rightColumn + 1])
     }
     if (selected.hiddenHorizontalBorders.some(border => hiddenHorizontal.some(h => h[0] === border[0] && h[1] === border[1])) || selected.hiddenVerticalBorders.some(border => hiddenVertical.some(h => h[0] === border[0] && h[1] === border[1])) ) {
       newTable.hiddenHorizontalBorders = newTable.hiddenHorizontalBorders.filter(border => !hiddenHorizontal.some(h => h[0] === border[0] && h[1] === border[1]))
@@ -274,14 +275,15 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     dispatch(editElement(newTable))
   }
   
-  const handleRemoveAllBorders = () => {
+  const handleRemoveAllBorders = (cellInfo) => {
     const newTable = { ...selected }
     const hiddenHorizontal = []
     const hiddenVertical = []
-    for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow + 1; i++) {
-      for (let j = cellSelect.value.leftColumn; j <= cellSelect.value.rightColumn + 1; j++) {
-          if (j < cellSelect.value.rightColumn + 1) hiddenHorizontal.push([i, j])
-          if (i < cellSelect.value.bottomRow + 1) hiddenVertical.push([i, j])
+    console.log(cellInfo.value)
+    for (let i = selectedCells.topRow; i <= selectedCells.bottomRow + 1; i++) {
+      for (let j = selectedCells.leftColumn; j <= selectedCells.rightColumn + 1; j++) {
+        if (j < selectedCells.rightColumn + 1) hiddenHorizontal.push([i, j])
+        if (i < selectedCells.bottomRow + 1) hiddenVertical.push([i, j])
       }
     }
     newTable.hiddenHorizontalBorders = [...newTable.hiddenHorizontalBorders, ...hiddenHorizontal]
@@ -294,10 +296,10 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   const handleRemoveTopBorder = () => {
     const newTable = { ...selected }
     const hiddenTop = []
-    for (let i = cellSelect.value.leftColumn; i <= cellSelect.value.rightColumn; i++) {
-      hiddenTop.push([cellSelect.value.topRow, i])
+    for (let i = selectedCells.leftColumn; i <= selectedCells.rightColumn; i++) {
+      hiddenTop.push([selectedCells.topRow, i])
     }
-    if (selected.hiddenHorizontalBorders.some(border => border[0] === cellSelect.value.topRow && border[1] >= cellSelect.value.leftColumn && border[1] <= cellSelect.value.rightColumn)) {
+    if (selected.hiddenHorizontalBorders.some(border => border[0] === selectedCells.topRow && border[1] >=selectedCells.leftColumn && border[1] <= selectedCells.rightColumn)) {
       newTable.hiddenHorizontalBorders = newTable.hiddenHorizontalBorders.filter(border => !hiddenTop.some(h => h[0] === border[0] && h[1] === border[1]))
     } else {
       newTable.hiddenHorizontalBorders = [...newTable.hiddenHorizontalBorders, ...hiddenTop]
@@ -310,10 +312,10 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   const handleRemoveBottomBorder = () => {
     const newTable = { ...selected }
     const hiddenBottom = []
-    for (let i = cellSelect.value.leftColumn; i <= cellSelect.value.rightColumn; i++) {
-      hiddenBottom.push([cellSelect.value.bottomRow + 1, i])
+    for (let i = selectedCells.leftColumn; i <= selectedCells.rightColumn; i++) {
+      hiddenBottom.push([selectedCells.bottomRow + 1, i])
     }
-    if (selected.hiddenHorizontalBorders.some(border => border[0] === cellSelect.value.bottomRow + 1 && border[1] >= cellSelect.value.leftColumn && border[1] <= cellSelect.value.rightColumn)) {
+    if (selected.hiddenHorizontalBorders.some(border => border[0] === selectedCells.bottomRow + 1 && border[1] >= selectedCells.leftColumn && border[1] <= selectedCells.rightColumn)) {
       newTable.hiddenHorizontalBorders = newTable.hiddenHorizontalBorders.filter(border => !hiddenBottom.some(h => h[0] === border[0] && h[1] === border[1]))
     } else {
       newTable.hiddenHorizontalBorders = [...newTable.hiddenHorizontalBorders, ...hiddenBottom]
@@ -326,10 +328,10 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   const handleRemoveLeftBorder = () => {
     const newTable = { ...selected }
     const hiddenLeft = []
-    for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
-      hiddenLeft.push([i, cellSelect.value.leftColumn])
+    for (let i = selectedCells.topRow; i <= selectedCells.bottomRow; i++) {
+      hiddenLeft.push([i, selectedCells.leftColumn])
     }
-    if (selected.hiddenVerticalBorders.some(border => border[1] === cellSelect.value.leftColumn && border[0] >= cellSelect.value.topRow && border[0] <= cellSelect.value.bottomRow)) {
+    if (selected.hiddenVerticalBorders.some(border => border[1] === selectedCells.leftColumn && border[0] >= selectedCells.topRow && border[0] <= selectedCells.bottomRow)) {
       newTable.hiddenVerticalBorders = newTable.hiddenVerticalBorders.filter(border => !hiddenLeft.some(h => h[0] === border[0] && h[1] === border[1]))
     } else {
       newTable.hiddenVerticalBorders = [...newTable.hiddenVerticalBorders, ...hiddenLeft]
@@ -342,14 +344,14 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   const handleRemoveRightBorder = () => {
     const newTable = { ...selected }
     const hiddenRight = []
-    for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
-      hiddenRight.push([i, cellSelect.value.rightColumn + 1])
+    for (let i = selectedCells.topRow; i <= selectedCells.bottomRow; i++) {
+      hiddenRight.push([i, selectedCells.rightColumn + 1])
     }
-    if (selected.hiddenVerticalBorders.some(border => border[1] === cellSelect.value.rightColumn + 1 && border[0] >= cellSelect.value.topRow && border[0] <= cellSelect.value.bottomRow)) {
+    if (selected.hiddenVerticalBorders.some(border => border[1] === selectedCells.rightColumn + 1 && border[0] >= selectedCells.topRow && border[0] <= selectedCells.bottomRow)) {
       newTable.hiddenVerticalBorders = newTable.hiddenVerticalBorders.filter(border => !hiddenRight.some(h => h[0] === border[0] && h[1] === border[1]))
     } else {
       newTable.hiddenVerticalBorders = [...newTable.hiddenVerticalBorders, ...hiddenRight]
-    }
+    }selectedCells
     tableData.value = newTable
     setSelected(newTable)
     dispatch(editElement(newTable))
@@ -360,10 +362,10 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     const newTable = { ...selected }
     const shownHorizontal = []
     const shownVertical = []
-    for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow + 1; i++) {
-      for (let j = cellSelect.value.leftColumn; j <= cellSelect.value.rightColumn + 1; j++) {
-          if (j < cellSelect.value.rightColumn + 1) shownHorizontal.push([i, j])
-          if (i < cellSelect.value.bottomRow + 1) shownVertical.push([i, j])
+    for (let i = selectedCells.topRow; i <= selectedCells.bottomRow + 1; i++) {
+      for (let j = selectedCells.leftColumn; j <= selectedCells.rightColumn + 1; j++) {
+          if (j < selectedCells.rightColumn + 1) shownHorizontal.push([i, j])
+          if (i < selectedCells.bottomRow + 1) shownVertical.push([i, j])
       }
     }
     const newHiddenHorizontal = newTable.hiddenHorizontalBorders.filter(border => !shownHorizontal.some(shown => shown[0] === border[0] && shown[1] === border[1]))

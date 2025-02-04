@@ -47,6 +47,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
 
 
     cellSelectGesture,
+    drag,
 
 
     handleEditElement,
@@ -238,6 +239,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                 width: "100%",
                 height: "100%",
               }}
+              hitSlop={getResponsiveHeight(10)}
               onPressIn={() => {
                 setCellAdjustment("column")
               }}
@@ -258,6 +260,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                 width: "100%",
                 height: "100%",
               }}
+              hitSlop={getResponsiveHeight(10)}
               onPressIn={() => {
                 setCellAdjustment("row")
               }}

@@ -283,7 +283,7 @@ const TableTools = ({useCanvasHelpers}) => {
                     style={{
                       marginLeft: getResponsiveWidth(24),
                     }}
-                    onPress={() => handleEditElement(selectedElement.elementID, "bold", selected.bold ? false : true)}
+                    onPress={() => handleEditElement(selectedElement.elementID, "bold", selectedElement.bold ? false : true)}
                   >
                     <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
                   </TouchableOpacity>
@@ -291,7 +291,7 @@ const TableTools = ({useCanvasHelpers}) => {
                     style={{
                       marginLeft: getResponsiveWidth(24),
                     }}
-                    onPress={() => handleEditElement(selectedElement.elementID, "italic", selected.italic ? false : true)}
+                    onPress={() => handleEditElement(selectedElement.elementID, "italic", selectedElement.italic ? false : true)}
                   >
                     <EcoItalics height={getResponsiveHeight(14)} width={getResponsiveWidth(12)} />
                   </TouchableOpacity>
@@ -299,7 +299,7 @@ const TableTools = ({useCanvasHelpers}) => {
                     style={{
                       marginLeft: getResponsiveWidth(24),
                     }}
-                    onPress={() => handleEditElement(selectedElement.elementID, "underline", selected.underline ? false : true)}
+                    onPress={() => handleEditElement(selectedElement.elementID, "underline", selectedElement.underline ? false : true)}
                   >
                     <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(12)} />
                   </TouchableOpacity>
@@ -314,7 +314,7 @@ const TableTools = ({useCanvasHelpers}) => {
                     style={{
                       marginLeft: getResponsiveWidth(24),
                     }}
-                    onPress={() => handleEditElement(selectedElement.elementID, "highlighted", selected.highlighted ? [...selected.highlighted, selectedText] : [selectedText])}
+                    onPress={() => handleEditElement(selectedElement.elementID, "highlighted", selectedElement.highlighted ? [...selectedElement.highlighted, selectedText] : [selectedText])}
                   >
                     <EcoHighlight height={getResponsiveHeight(14)} width={getResponsiveWidth(14)} />
                   </TouchableOpacity>
@@ -522,7 +522,7 @@ const TableTools = ({useCanvasHelpers}) => {
                   style={{
                     marginLeft: getResponsiveWidth(24),
                   }}
-                  onPress={() => handleRemoveAllBorders()}
+                  onPress={() => handleRemoveAllBorders(cellSelect)}
                 >
                   <EcoNoBorders 
                     height={getResponsiveHeight(18)}
