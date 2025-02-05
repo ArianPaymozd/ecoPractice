@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { useUniversalState } from "../../../../../Context"
 import { useGlobalState } from "../../../../Context"
 import { useDispatch } from "react-redux"
-import { editElement } from "../../../../slices/docsDataSlice"
+import { editElement, replaceElements } from "../../../../slices/docsDataSlice"
 import { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated"
 
 const useTableToolHelpers = (useCanvasHelpers) => {
@@ -23,6 +23,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     selectedCells, setSelectedCells,
 
 
+    addAction,
     cellInfo,
     tableData,
     resizeHeight,
@@ -100,6 +101,15 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   
   
   // HANDLERS
+
+  const handleDeleteTableElement = () => {
+    addAction(`delete`, selectedElement)
+    const newElements = elements.filter(doc => doc.elementID !== selectedElement.elementID)
+    dispatch(replaceElements(newElements))
+    setSelectedElement(null)
+  }
+
+
   const handleAlignment = (alignment) => {
     if (!selectedCell) return
     let left = "0%"
@@ -119,11 +129,12 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   }
 
   const handleAddSingle = (direction) => {
+    addAction(`edit`, selected)
     if (direction === "left" || direction === "right") {
       const columnWidth = 40
       const columnToAdd = direction === "left" ? selectedCell.columnStart : selectedCell.columnEnd + 1
       const newTable = {
-        ...selected,
+        ...tableData.value,
         [`column_${columnToAdd}_width`]: columnWidth,
         columns: selected.columns + 1,
         width: selected.width + columnWidth,
@@ -151,14 +162,14 @@ const useTableToolHelpers = (useCanvasHelpers) => {
       })
       for (let i = 0; i < newTable.rows; i++) {
         newCells = [...newCells, {
+          bTop: true,
+          bRight: true,
           rowStart: i,
           rowEnd: i,
           columnStart: columnToAdd,
           columnEnd: columnToAdd,
           width: columnWidth,
           height: newTable[`row_${i}_height`],
-          bTop: true,
-          bRight: true,
           id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
         }]
       }
@@ -167,14 +178,15 @@ const useTableToolHelpers = (useCanvasHelpers) => {
       setSelected(newTable)
       setTableElements(newCells)
       tableData.value = newTable
-      resizeWidth.value += columnWidth
       cellInfo.value = newCells
+      resizeWidth.value += columnWidth
       cellSelect.value.leftColumn += 1
       cellSelect.value.rightColumn += 1
     }
   }
 
   const handleRemoveBorder = (direction) => {
+    addAction(`edit`, selected)
     const newTable = { ...selected }
     if (direction === "top") {
       const hiddenTop = []
@@ -226,6 +238,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   }
 
   const handleRemoveInnerBorders = () => {
+    addAction(`edit`, selected)
     const newTable = { ...selected }
     const hiddenHorizontal = []
     const hiddenVertical = []
@@ -252,6 +265,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   }
 
   const handleRemoveOutsideBorders = () => {
+    addAction(`edit`, selected)
     const newTable = { ...selected }
     const hiddenHorizontal = []
     const hiddenVertical = []
@@ -275,11 +289,11 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     dispatch(editElement(newTable))
   }
   
-  const handleRemoveAllBorders = (cellInfo) => {
+  const handleRemoveAllBorders = () => {
+    addAction(`edit`, selected)
     const newTable = { ...selected }
     const hiddenHorizontal = []
     const hiddenVertical = []
-    console.log(cellInfo.value)
     for (let i = selectedCells.topRow; i <= selectedCells.bottomRow + 1; i++) {
       for (let j = selectedCells.leftColumn; j <= selectedCells.rightColumn + 1; j++) {
         if (j < selectedCells.rightColumn + 1) hiddenHorizontal.push([i, j])
@@ -294,6 +308,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   }
 
   const handleRemoveTopBorder = () => {
+    addAction(`edit`, selected)
     const newTable = { ...selected }
     const hiddenTop = []
     for (let i = selectedCells.leftColumn; i <= selectedCells.rightColumn; i++) {
@@ -310,6 +325,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   }
 
   const handleRemoveBottomBorder = () => {
+    addAction(`edit`, selected)
     const newTable = { ...selected }
     const hiddenBottom = []
     for (let i = selectedCells.leftColumn; i <= selectedCells.rightColumn; i++) {
@@ -326,6 +342,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   }
 
   const handleRemoveLeftBorder = () => {
+    addAction(`edit`, selected)
     const newTable = { ...selected }
     const hiddenLeft = []
     for (let i = selectedCells.topRow; i <= selectedCells.bottomRow; i++) {
@@ -342,6 +359,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   }
 
   const handleRemoveRightBorder = () => {
+    addAction(`edit`, selected)
     const newTable = { ...selected }
     const hiddenRight = []
     for (let i = selectedCells.topRow; i <= selectedCells.bottomRow; i++) {
@@ -359,6 +377,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
 
 
   const handleAddAllBorders = () => {
+    addAction(`edit`, selected)
     const newTable = { ...selected }
     const shownHorizontal = []
     const shownVertical = []
@@ -408,6 +427,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     handleRemoveLeftBorder,
     handleRemoveRightBorder,
     handleAddAllBorders,
+    handleDeleteTableElement,
   }
 }
 
