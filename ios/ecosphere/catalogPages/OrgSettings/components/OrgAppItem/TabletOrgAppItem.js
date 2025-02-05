@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import EcoAppPageArrow from '../../../../assets/icons/EcoAppPageArrow.svg';
-import LockedApp from '../../../../components/LockedApp';
+import LockedApp from '../../../../components/LockedOrgApp';
 import { useUniversalState } from '../../../../../Context';
 import useOrgAppItemHelpers from './useOrgAppItemHelpers';
 

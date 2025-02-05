@@ -15,6 +15,8 @@ import LongitudeLatitude from "../../../../global/elements/LongitudeLatitude"
 import Timestamp from "../../../../global/elements/Timestamp"
 import Temperature from "../../../../global/elements/Temperature"
 import Precipitation from "../../../../global/elements/Precipitation"
+import CloudCover from "../../../../global/elements/CloudCover"
+import Humidity from "../../../../global/elements/Humidity"
 import WindSpeed from "../../../../global/elements/WindSpeed"
 import WindDirection from "../../../../global/elements/WindDirection"
 import { useGlobalState } from "../../../../Context"
@@ -227,6 +229,8 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
         {element.elementType === 'windSpeed' && <WindSpeed element={element} />}
         {element.elementType === 'windDirection' && <WindDirection element={element} />}
         {element.elementType === 'precipitation' && <Precipitation element={element} />}
+        {element.elementType === 'cloudCover' && <CloudCover element={element} />}
+        {element.elementType === 'humidity' && <Humidity element={element} />}
         {element.elementType === 'address' && <Address element={element} />}
         {element.elementType === 'map' && <Map element={element} />}
         {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} />}

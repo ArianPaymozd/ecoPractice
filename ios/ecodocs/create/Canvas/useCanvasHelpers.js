@@ -362,6 +362,26 @@ const useCanvasHelpers = (useCreateHelpers) => {
       rotation: 0,
       elementName: "Precipitation"
     },
+    cloudCover: {
+      elementType: "cloudCover",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 30,
+      width: 200,
+      rotation: 0,
+      elementName: "% Cloud Cover"
+    },
+    humidity: {
+      elementType: "humidity",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 30,
+      width: 200,
+      rotation: 0,
+      elementName: "% Humidity"
+    },
     windSpeed: {
       elementType: "windSpeed",
       formID: docInfo.formID,
@@ -452,7 +472,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
     plantSearch: true,
     signature: true,
     consumerImage: true,
-    radio: true
+    radio: true,
+    cloudCover: true, 
+    humidity: true, 
   }
 
   const initialScale = docInfo.width > docInfo.height ? getResponsiveWidth(358) / docInfo.width : getResponsiveHeight(403) / docInfo.height

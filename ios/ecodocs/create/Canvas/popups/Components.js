@@ -535,6 +535,52 @@ const Components = ({useCanvasHelpers}) => {
         </View>
       )
     }
+    if (element.elementType === "cloudCover") {
+      return (
+        <View
+          style={{
+            width: isTablet ? getResponsiveTabletWidth(132) : getResponsiveWidth(139),
+            height: isTablet ? getResponsiveTabletHeight(30) : getResponsiveHeight(25),
+            borderBottomWidth: 1.25,
+            borderColor: 'rgba(200,200,200,0.8)',
+          }}
+        >
+          <Text
+            style={{
+              fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(12),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              fontStyle: 'italic',
+            }}
+          >
+          % Cloud Cover
+          </Text>
+        </View>
+      )
+    }
+    if (element.elementType === "humidity") {
+      return (
+        <View
+          style={{
+            width: isTablet ? getResponsiveTabletWidth(132) : getResponsiveWidth(139),
+            height: isTablet ? getResponsiveTabletHeight(30) : getResponsiveHeight(25),
+            borderBottomWidth: 1.25,
+            borderColor: 'rgba(200,200,200,0.8)',
+          }}
+        >
+          <Text
+            style={{
+              fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(12),
+              fontFamily: 'Arial',
+              color: '#F1F1F1',
+              fontStyle: 'italic',
+            }}
+          >
+          % Humidity
+          </Text>
+        </View>
+      )
+    }
     if (element.elementType === "windSpeed") {
       return (
         <View

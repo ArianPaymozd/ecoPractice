@@ -125,6 +125,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     radio: true,
     multiLineText: true,
     image: true,
+    cloudCover: true,
+    humidity: true,
   }
 
 

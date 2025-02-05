@@ -99,8 +99,19 @@ const Dashboard = ({useOrgSettingshelpers}) => {
 
   return (
     <>
-      <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), backgroundColor: '#1e1e1e' }}>
-        <View style={{ ...gridArea(844, 9, [68, 1, 844, 8]) }}>
+      <View style={{ 
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: deviceWidth,
+        height: deviceHeight,
+        backgroundColor: '#1e1e1e',
+      }}>
+        <View style={{ 
+          //...gridArea(844, 9, [68, 1, 844, 8]),
+          paddingHorizontal: getResponsiveWidth(16),
+          marginTop: getResponsiveHeight(68),
+         }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ ...styles.header }}>Organization</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -141,7 +152,7 @@ const Dashboard = ({useOrgSettingshelpers}) => {
               )}
             </View>
           </View>
-          <View style={{ marginTop: getResponsiveHeight(8) }}>
+          <View style={{ marginTop: getResponsiveHeight(12) }}>
             <TouchableOpacity
               hitSlop={getResponsiveHeight(10)}
               onPress={() => setOpenDropdown(true)}
@@ -157,7 +168,7 @@ const Dashboard = ({useOrgSettingshelpers}) => {
           </View>
 
           {userRole.role === 0 &&
-            <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), justifyContent: 'space-between' }}>
+            <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(32), justifyContent: 'space-between' }}>
               {org.owner === userEmail && (
                 <View>
                   <View
@@ -190,22 +201,27 @@ const Dashboard = ({useOrgSettingshelpers}) => {
             </View>
           }
           {!isTablet && <><View
-            style={[
-              {
-                ...gridArea(844, 9, [
-                  userRole.role === 0 ? 220 : 100,
-                  0,
-                  userRole.role === 0 ? 391 : 271,
-                  9,
-                ]),
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              },
-              userRole.role > 1 && {
-                pointerEvents: 'none',
-                ...gridArea(844, 9, [116, 0, 229, 9]),
-              },
-            ]}
+            // style={[
+            //   {
+            //     ...gridArea(844, 9, [
+            //       userRole.role === 0 ? 220 : 100,
+            //       0,
+            //       userRole.role === 0 ? 391 : 271,
+            //       9,
+            //     ]),
+            //     flexDirection: 'row',
+            //     justifyContent: 'space-between',
+            //   },
+            //   userRole.role > 1 && {
+            //     pointerEvents: 'none',
+            //     ...gridArea(844, 9, [116, 0, 229, 9]),
+            //   },
+            // ]}
+            style={{
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              marginTop: getResponsiveHeight(40),
+            }}
           >
             <OrgAppItem
               locked={org[`licenses_total_ecoScan`] === 0}
@@ -233,25 +249,6 @@ const Dashboard = ({useOrgSettingshelpers}) => {
               quantity={org[`licenses_total_ecoSnap`]}
               appColor='#BFACE4'
             />
-          </View>
-          <View
-            style={[
-              {
-                ...gridArea(844, 9, [
-                  userRole.role === 0 ? 435 : 312,
-                  0,
-                  userRole.role === 0 ? 586 : 483,
-                  9,
-                ]),
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              },
-              userRole.role > 1 && {
-                pointerEvents: 'none',
-                ...gridArea(844, 9, [270, 0, 383, 9]),
-              },
-            ]}
-          >
             <OrgAppItem
               locked={org[`licenses_total_ecoDocs`] === 0}
               onPress={() => {
@@ -265,27 +262,32 @@ const Dashboard = ({useOrgSettingshelpers}) => {
               quantity={org[`licenses_total_ecoDocs`]}
               appColor='#DCC38C'
             />
-          </View></>}
+          </View>
+          </>
+          }
 
           {isTablet && <><View
-            style={[
-              {
-                ...gridArea(844, 9, [
-                  userRole.role === 0 ? 220 : 100,
-                  0,
-                  userRole.role === 0 ? 391 : 271,
-                  9,
-                ]),
-                position: 'absolute',
-                top: getResponsiveTabletHeight(205),
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              },
-              userRole.role > 1 && {
-                pointerEvents: 'none',
-                ...gridArea(844, 9, [116, 0, 229, 9]),
-              },
-            ]}
+            // style={[
+            //   {
+            //     ...gridArea(844, 9, [
+            //       userRole.role === 0 ? 220 : 100,
+            //       0,
+            //       userRole.role === 0 ? 391 : 271,
+            //       9,
+            //     ]),
+            //     position: 'absolute',
+            //     top: getResponsiveTabletHeight(205),
+            //     flexDirection: 'row',
+            //     justifyContent: 'space-between',
+            //   },
+            //   userRole.role > 1 && {
+            //     pointerEvents: 'none',
+            //     ...gridArea(844, 9, [116, 0, 229, 9]),
+            //   },
+            // ]}
+            style={{
+              flexDirection: 'column',
+            }}
           >
             <TabletOrgAppItem
               locked={org[`licenses_total_ecoScan`] === 0}
@@ -315,24 +317,27 @@ const Dashboard = ({useOrgSettingshelpers}) => {
             />
           </View>
           <View
-            style={[
-              {
-                ...gridArea(844, 9, [
-                  userRole.role === 0 ? 435 : 312,
-                  0,
-                  userRole.role === 0 ? 586 : 483,
-                  9,
-                ]),
-                position: 'absolute',
-                top: getResponsiveTabletHeight(405),
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              },
-              userRole.role > 1 && {
-                pointerEvents: 'none',
-                ...gridArea(844, 9, [270, 0, 383, 9]),
-              },
-            ]}
+            // style={[
+            //   {
+            //     ...gridArea(844, 9, [
+            //       userRole.role === 0 ? 435 : 312,
+            //       0,
+            //       userRole.role === 0 ? 586 : 483,
+            //       9,
+            //     ]),
+            //     position: 'absolute',
+            //     top: getResponsiveTabletHeight(405),
+            //     flexDirection: 'row',
+            //     justifyContent: 'space-between',
+            //   },
+            //   userRole.role > 1 && {
+            //     pointerEvents: 'none',
+            //     ...gridArea(844, 9, [270, 0, 383, 9]),
+            //   },
+            // ]}
+            style={{
+              flexDirection: 'column',
+            }}
           >
             <TabletOrgAppItem
               locked={org[`licenses_total_ecoDocs`] === 0}
