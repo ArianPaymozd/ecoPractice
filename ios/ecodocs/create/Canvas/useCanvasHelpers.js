@@ -1326,7 +1326,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
         }
       }
       if (shrinkDown && row <= topRow + 1) {
-        console.log("shrink down")
         let heightDifference = 0
         for (let i = topRow; i < row; i++) {
           heightDifference += tableData.value[`row_${i}_height`]
@@ -1365,7 +1364,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
         }
       }
       if (shrinkUp && row >= bottomRow - 1) {
-        console.log("shrink up")
         let heightDifference = 0
         for (let i = row; i < bottomRow; i++) {
           heightDifference += tableData.value[`row_${i}_height`]
@@ -1403,7 +1401,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
         }
       }
       if (shrinkRight && column <= leftColumn + 1) {
-        console.log("shrink right")
         let widthDifference = 0
         for (let i = leftColumn; i < column; i++) {
           widthDifference += tableData.value[`column_${i}_width`]
@@ -1442,7 +1439,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
         }
       }
       if (shrinkLeft && column >= rightColumn - 1) {
-        console.log("shrink left")
         let widthDifference = 0
         for (let i = column; i < rightColumn; i++) {
           widthDifference += tableData.value[`column_${i}_width`]
@@ -1602,9 +1598,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const orderElements = () => {
     let newElements = [...elements].sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).filter(doc => !doc.cellID)
     const inTable = {}
+    let cells = []
     for (const element of newElements.filter(doc => doc.elementType === "table")) {
       const tableEls = elements.filter(doc => doc.tableID === element.elementID).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
       inTable[element.elementID] = tableEls
+      cells = [...cells, ...element.cells]
     }
     let res = []
     for (const element of newElements) {
@@ -1621,7 +1619,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     for (const id of Object.keys(inTable)) {
       res.push(elements.find(doc => doc.elementID === id))
     }
-    return res;
+    return res.filter(doc => !doc.cellID || cells.some(cell => cell.id === doc.cellID));
   }
 
 
@@ -2135,8 +2133,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleMergeCells = () => {
+    addAction(`edit`, selected)
     const cells = []
-    const newElements = []
     for (const cell of tableElements) {
       if (cell.rowStart > cellSelect.value.bottomRow || cell.rowEnd < cellSelect.value.topRow || cell.columnStart > cellSelect.value.rightColumn || cell.columnEnd < cellSelect.value.leftColumn) {
         cells.push(cell)
@@ -2158,21 +2156,63 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
     const newTable = { ...selected }
     newTable.cells = cells
-    for (const element of elements) {
-      if (!element.cellID) {
-        newElements.push(element)
-      }
-      if (element.cellID  && cells.some(cell => cell.id === element.cellID)) {
-        newElements.push(element)
-      }
-    }
-    dispatch(replaceElements(newElements))
     dispatch(editElement(newTable))
     setTableElements(cells)
     setSelected(newTable)
     tableData.value = newTable
     cellInfo.value = cells
   }
+
+  // const handleMergeCells = () => {
+  //   const cells = []
+  //   const newElements = []
+  //   for (const cell of tableElements) {
+  //     if (cell.rowStart > selectedCells.bottomRow || cell.rowEnd < selectedCells.topRow || cell.columnStart > selectedCells.rightColumn || cell.columnEnd < selectedCells.leftColumn) {
+  //       cells.push(cell)
+  //     } else {
+  //       if (cell.id === selectedCell.id) {
+  //         cells.push({
+  //           ...cell,
+  //           rowStart: selectedCells.topRow,
+  //           rowEnd: selectedCells.bottomRow,
+  //           columnStart: selectedCells.leftColumn,
+  //           columnEnd: selectedCells.rightColumn,
+  //           top: cellSelectTop.value,
+  //           left: cellSelectLeft.value,
+  //           height: cellSelectHeight.value,
+  //           width: cellSelectWidth.value
+  //         })
+  //       }
+  //     }
+  //   }
+  //   const newTable = { ...selected }
+  //   newTable.cells = cells
+  //   const mergedElements = []
+  //   for (const element of elements) {
+  //     let merged = false
+  //     const newElement = { ...element }
+  //     const cell = tableElements.find(cell => cell.id === element.cellID)
+  //     if (element.cellID  && (cell.rowStart >= cellSelect.value.topRow && cell.rowEnd <= cellSelect.value.bottomRow && cell.columnStart >= cellSelect.value.leftColumn && cell.columnEnd <= cellSelect.value.rightColumn)) {
+  //       mergedElements.push(element)
+  //       merged = true
+  //     }
+  //     if (!merged) newElements.push(newElement)
+  //   }
+  //   for (const i in mergedElements) {
+  //     const element = mergedElements[i]
+  //     const newElement = { ...element }
+  //     newElement.cellID = selectedCell.id
+  //     newElement.height = `${100 / mergedElements.length}%`
+  //     newElement.y = `${100 / mergedElements.length * i}%`
+  //     newElements.push(newElement)
+  //   }
+  //   dispatch(replaceElements(newElements))
+  //   dispatch(editElement(newTable))
+  //   setTableElements(cells)
+  //   setSelected(newTable)
+  //   tableData.value = newTable
+  //   cellInfo.value = cells
+  // }
 
   const handleEditTable = (rows, columns) => {
     addAction(`edit`, selected)
@@ -2477,6 +2517,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
 
+    addAction,
     handleAddElement,
     // handleDropElement,
     handleSave,

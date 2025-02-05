@@ -2,6 +2,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput,
 import EcoTextOptions from "../../../../assets/icons/EcoTextOptions.svg"
 import EcoBold from "../../../../assets/icons/EcoBold.svg"
 import EcoItalics from "../../../../assets/icons/EcoItalics.svg"
+import EcoArchive from "../../../../assets/icons/EcoArchive.svg"
 import EcoUnderline from "../../../../assets/icons/EcoUnderline.svg"
 import EcoAnnotate from "../../../../assets/icons/EcoAnnotate.svg"
 import EcoHighlight from "../../../../assets/icons/EcoHighlight.svg"
@@ -114,6 +115,7 @@ const TableTools = ({useCanvasHelpers}) => {
     handleRemoveLeftBorder,
     handleRemoveRightBorder,
     handleAddAllBorders,
+    handleDeleteTableElement,
   } = helpers
 
   const mergeButtonStyle = {
@@ -255,6 +257,16 @@ const TableTools = ({useCanvasHelpers}) => {
                   onPress={() => handleMergeCells()}
                 >
                   <EcoMerge height={getResponsiveHeight(18)} width={getResponsiveHeight(18)} />
+                </TouchableOpacity>
+              }
+              {selectedCell && 
+                <TouchableOpacity
+                  style={{
+                    marginLeft: getResponsiveWidth(24),
+                  }}
+                  onPress={() => handleDeleteTableElement()}
+                >
+                  <EcoArchive stroke="" height={getResponsiveHeight(18)} width={getResponsiveHeight(18)} />
                 </TouchableOpacity>
               }
               {selectedElement && 
