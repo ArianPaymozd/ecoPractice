@@ -35,6 +35,8 @@ import Signature from "./elements/Signature"
 import Slider from "./elements/Slider"
 import Address from "./elements/Address"
 import Precipitation from "./elements/Precipitation"
+import CloudCover from "./elements/CloudCover"
+import Humidity from './elements/Humidity'
 import Temperature from "./elements/Temperature"
 import WindSpeed from "./elements/WindSpeed"
 import WindDirection from "./elements/WindDirection"
@@ -524,6 +526,24 @@ const Canvas = ({useCreateHelpers}) => {
                   if (element.elementType === "precipitation") {
                     return (
                       <Precipitation
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    ) 
+                  }
+                  if (element.elementType === "humidity") {
+                    return (
+                      <Humidity
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    ) 
+                  }
+                  if (element.elementType === "cloudCover") {
+                    return (
+                      <CloudCover
                         index={index}
                         element={element}
                         useCanvasHelpers={helpers}

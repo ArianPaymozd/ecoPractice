@@ -83,6 +83,8 @@ const useConsumeHelpers = () => {
     consumerImage: true,
     radio: true,
     multiLineText: true,
+    cloudCover: true,
+    humidity: true, 
   }
   const [totalQuestions, setTotalQuestions] = useState(surveyElements.filter(element => inputs[element.elementType]).length)
 
@@ -180,7 +182,7 @@ const useConsumeHelpers = () => {
     element.answer_lat = location.coords.latitude
     element.answer_lng = location.coords.longitude
     dispatch(editSurveyElement(element))
-    dispatch(replacePopupMsg({ message: `Longitude/Latitude updated.`, success: true }));
+    dispatch(replacePopupMsg({ message: `Longitude/Latitude recorded.`, success: true }));
     dispatch(triggerPopupMsgClear())
 
   }
@@ -189,7 +191,7 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer_image = { uri: file }
     dispatch(editSurveyElement(element))
-    dispatch(replacePopupMsg({ message: `Map updated.`, success: true }));
+    dispatch(replacePopupMsg({ message: `Map recorded.`, success: true }));
     dispatch(triggerPopupMsgClear())
   }
 
@@ -203,7 +205,7 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer = `${addresses[0].name}, ${addresses[0].city}, ${addresses[0].region}, ${addresses[0].postalCode}, ${addresses[0].country}`
     dispatch(editSurveyElement(element))
-    dispatch(replacePopupMsg({ message: `Address updated.`, success: true }));
+    dispatch(replacePopupMsg({ message: `Address recorded.`, success: true }));
     dispatch(triggerPopupMsgClear())
   }
 
@@ -220,7 +222,7 @@ const useConsumeHelpers = () => {
     element.answer = weather.main.temp
 
     dispatch(editSurveyElement(element))
-    dispatch(replacePopupMsg({ message: `Temperature updated.`, success: true }));
+    dispatch(replacePopupMsg({ message: `Temperature recorded.`, success: true }));
     dispatch(triggerPopupMsgClear())
 
   }
@@ -237,7 +239,39 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer = weather?.rain?.['1h'] ? weather.rain['1h'] * 0.03937 : 0
     dispatch(editSurveyElement(element))
-    dispatch(replacePopupMsg({ message: `Precipitation updated.`, success: true }));
+    dispatch(replacePopupMsg({ message: `Precipitation recorded.`, success: true }));
+    dispatch(triggerPopupMsgClear())
+  }
+
+  const handleHumidity = async (elementID) => {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    if (!status) return
+
+    let location = await Location.getCurrentPositionAsync({accuracy: 6});
+    const { latitude, longitude } = location.coords;
+    
+    const weatherData = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=imperial&appid=2a5cad7d078ad99afc73f22ca3acb6bd`)
+    const weather = await weatherData.json()
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer = weather.main.humidity 
+    dispatch(editSurveyElement(element))
+    dispatch(replacePopupMsg({ message: `Humidity recorded.`, success: true }));
+    dispatch(triggerPopupMsgClear())
+  }
+
+  const handleCloudCover = async (elementID) => {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    if (!status) return
+
+    let location = await Location.getCurrentPositionAsync({accuracy: 6});
+    const { latitude, longitude } = location.coords;
+    
+    const weatherData = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=imperial&appid=2a5cad7d078ad99afc73f22ca3acb6bd`)
+    const weather = await weatherData.json()
+    const element = {...surveyElements.find(element => element.elementID === elementID)}
+    element.answer = weather.clouds.all
+    dispatch(editSurveyElement(element))
+    dispatch(replacePopupMsg({ message: `% cloud cover recorded.`, success: true }));
     dispatch(triggerPopupMsgClear())
   }
 
@@ -253,7 +287,7 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer = weather.wind.speed
     dispatch(editSurveyElement(element))
-    dispatch(replacePopupMsg({ message: `Wind speed updated.`, success: true }));
+    dispatch(replacePopupMsg({ message: `Wind speed recorded.`, success: true }));
     dispatch(triggerPopupMsgClear())
 
   }
@@ -271,7 +305,7 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer = direction
     dispatch(editSurveyElement(element))
-    dispatch(replacePopupMsg({ message: `Wind direction updated.`, success: true }));
+    dispatch(replacePopupMsg({ message: `Wind direction recorded.`, success: true }));
     dispatch(triggerPopupMsgClear())
 
   }
@@ -292,7 +326,7 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer = `${new Date().getHours()}:${new Date().getMinutes()}:${new Date().getSeconds()}`
     dispatch(editSurveyElement(element))
-    dispatch(replacePopupMsg({ message: `Timestamp updated.`, success: true }));
+    dispatch(replacePopupMsg({ message: `Timestamp recorded.`, success: true }));
     dispatch(triggerPopupMsgClear())
   }
 
@@ -300,7 +334,7 @@ const useConsumeHelpers = () => {
     const element = {...surveyElements.find(element => element.elementID === elementID)}
     element.answer = `${new Date().getMonth() + 1}/${new Date().getDate()}/${new Date().getFullYear()}`
     dispatch(editSurveyElement(element))
-    dispatch(replacePopupMsg({ message: `Date updated.`, success: true }));
+    dispatch(replacePopupMsg({ message: `Date recorded.`, success: true }));
     dispatch(triggerPopupMsgClear())
   }
 
@@ -451,6 +485,8 @@ const useConsumeHelpers = () => {
         handleCheckboxPress,
         handleOpenWildlife,
         handleSaveWildlife,
+        handleCloudCover,
+        handleHumidity,
       }
   }
   

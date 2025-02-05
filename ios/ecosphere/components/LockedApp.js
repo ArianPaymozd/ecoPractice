@@ -3,7 +3,7 @@ import EcoLock from '../assets/icons/EcoLock.svg';
 import { useUniversalState } from '../../Context';
 import * as Device from 'expo-device';
 
-const LockedApp = ({ app, color}) => {
+const LockedApp = ({ app, color, }) => {
   const { 
     deviceWidth, 
     getResponsiveHeight, 
@@ -18,22 +18,31 @@ const LockedApp = ({ app, color}) => {
         style={{
           borderColor: color,
           borderWidth: 1.5,
-          borderRadius: 8,
+          borderRadius: 4,
           height: isTablet ? getResponsiveTabletHeight(138) : getResponsiveHeight(118),
-          width: isTablet ? getResponsiveTabletWidth(348) : getResponsiveWidth(171),
+          width: isTablet ? getResponsiveTabletWidth(151) : getResponsiveWidth(171),
           padding: getResponsiveHeight(16),
           justifyContent: 'center',
           alignItems: 'center',
+          marginBottom: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(16),
+          flexDirection: 'column',
         }}
       >
-        <View style={{ marginBottom: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(16) }}>
-          <EcoLock
-            width={isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(20)}
-            height={isTablet ? getResponsiveTabletHeight(27) : getResponsiveHeight(23)}
-            stroke={color}
-          />
-        </View>
-        <Text style={{ color: color, fontSize: isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(14), fontFamily: 'Poppins-SemiBold' }}>{app}</Text>
+        <EcoLock
+          width={isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(20)}
+          height={isTablet ? getResponsiveTabletHeight(27) : getResponsiveHeight(23)}
+          stroke={color}
+          strokeWidth={2}
+        />
+        <Text style={{ 
+          color: color, 
+          fontSize: isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(15), 
+          fontFamily: 'Poppins-SemiBold',
+					marginTop: getResponsiveHeight(12),
+         }}
+        >
+          {app}
+        </Text>
       </View>
     </View>
   );

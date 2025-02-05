@@ -17,6 +17,8 @@ import Temperature from "../../global/elements/Temperature"
 import WindSpeed from "../../global/elements/WindSpeed"
 import WindDirection from "../../global/elements/WindDirection"
 import Precipitation from "../../global/elements/Precipitation"
+import CloudCover from "../../global/elements/CloudCover"
+import Humidity from "../../global/elements/Humidity"
 import Address from "../../global/elements/Address"
 import Map from "../../global/elements/Map"
 // import PlantSearch from "../../global/elements/PlantSearch"
@@ -80,6 +82,8 @@ const ConsumeForm = ({useConsumeHelpers}) => {
     handleCheckboxPress,
     handleOpenWildlife,
     handleSaveWildlife,
+    handleCloudCover,
+    handleHumidity,
   } = useConsumeHelpers
 
 
@@ -206,6 +210,8 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                   {element.elementType === 'windSpeed' && <WindSpeed element={element} handler={handleWindSpeed}/>}
                   {element.elementType === 'windDirection' && <WindDirection element={element} handler={handleWindDirection}/>}
                   {element.elementType === 'precipitation' && <Precipitation element={element} handler={handlePrecipitation}/>}
+                  {element.elementType === 'cloudCover' && <CloudCover element={element} handler={handleCloudCover}/>}
+                  {element.elementType === 'humidity' && <Humidity element={element} handler={handleHumidity}/>}
                   {element.elementType === 'address' && <Address element={element} handler={handleAddress}/>}
                   {element.elementType === 'map' && <Map element={element} handler={handleMapUpload}/>}
                   {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} onPress={() => handleOpenWildlife(element)} handler={handleWildlifeSearch}/>}

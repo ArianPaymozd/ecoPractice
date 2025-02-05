@@ -12,6 +12,8 @@ import Signature from "./Signature"
 import Slider from "./Slider"
 import Address from "./Address"
 import Precipitation from "./Precipitation"
+import CloudCover from "./CloudCover"
+import Humidity from "./Humidity"
 import Temperature from "./Temperature"
 import WindSpeed from "./WindSpeed"
 import WindDirection from "./WindDirection"
@@ -290,6 +292,24 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
           useCanvasHelpers={useCanvasHelpers}
         />
       ) 
+    }
+    if (cellElement.elementType === "cloudCover") {
+      return (
+        <CloudCover
+          index={idx}
+          element={cellElement}
+          useCanvasHelpers={useCanvasHelpers}
+        />
+      ) 
+    }
+    if (cellElement.elementType === "humidity") {
+      return (
+        <Humidity
+          index={idx}
+          element={cellElement}
+          useCanvasHelpers={useCanvasHelpers}
+        />
+      )
     }
     if (cellElement.elementType === "map") {
       return (
