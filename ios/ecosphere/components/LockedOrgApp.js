@@ -19,12 +19,12 @@ const LockedOrgApp = ({ app, color, }) => {
           borderColor: color,
           borderWidth: 1,
           borderRadius: 4,
-          height: isTablet ? getResponsiveTabletHeight(138) : getResponsiveHeight(118),
+          height: isTablet ? getResponsiveTabletHeight(138) : getResponsiveHeight(60),
           width: isTablet ? getResponsiveTabletWidth(348) : getResponsiveWidth(358),
           padding: getResponsiveHeight(16),
           justifyContent: 'center',
           alignItems: 'center',
-          marginBottom: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(20),
+          marginBottom: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(16),
           flexDirection: 'row',
         }}
       >

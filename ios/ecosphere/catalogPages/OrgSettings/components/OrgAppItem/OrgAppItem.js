@@ -43,7 +43,7 @@ const OrgAppItem = ({ appColor, appName, quantity, locked = false, onPress, next
                   width: getResponsiveWidth(358),
                   paddingHorizontal: getResponsiveWidth(20),
                   paddingVertical: getResponsiveHeight(16),
-                  marginBottom: getResponsiveHeight(20),
+                  marginBottom: getResponsiveHeight(16),
                 }}
               >
                 <Text style={{ ...styles.appName, fontSize: getResponsiveHeight(16) }}>{appName}</Text>

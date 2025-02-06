@@ -68,6 +68,7 @@ const FormList = ({useProjectHelpers}) => {
     stationSearch, setStationSearch,
     expantionMap, setExpantionMap,
     searchFocusState, setSearchFocusState,
+    docSort,
 
 
 

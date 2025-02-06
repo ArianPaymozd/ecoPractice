@@ -14,6 +14,7 @@ import EcoSearch from '../../../assets/icons/EcoSearch.svg';
 import EcoSearchBackArrow from '../../../assets/icons/EcoSearchBackArrow.svg';
 import EcoBack from '../../../assets/icons/EcoBack.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
+import EcoArrowV2 from '../../../assets/icons/EcoArrowV2.svg';
 import StationList from '../lists/StationList';
 import FormList from '../lists/FormList';
 import SurveyList from '../lists/SurveyList';
@@ -23,6 +24,7 @@ import { blurSearch, editDocsSearch, focusSearch, replaceDocState } from '../../
 import SvgButton from '../../../../ecoUI/SvgButton';
 import { replaceAppState } from '../../../../slices/globalValuesSlice';
 import { replaceDocID } from '../../../../slices/globalDataSlice';
+import Picker from '../../../../universalComponents/Picker';
 
 const DocPage = ({useProjectHelpers}) => {
   const {
@@ -82,6 +84,7 @@ const DocPage = ({useProjectHelpers}) => {
     searchFocusState,
     docState,
     docSearch,
+    docSort,
 
 
 
@@ -107,6 +110,8 @@ const DocPage = ({useProjectHelpers}) => {
     handleAASort,
     handleToggleDropdown,
     handleDocSearch,
+    handleToggleDocsStateDropdown,
+    handleDocsSortingDropdown,
 
 
 
@@ -117,7 +122,15 @@ const DocPage = ({useProjectHelpers}) => {
   const dispatch = useDispatch();
 
   return (
-    <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]), zIndex: 7, backgroundColor: '#1e1e1e' }}>
+    <View style={{ 
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      width: deviceWidth,
+      height: deviceHeight,
+      zIndex: 7, 
+      backgroundColor: '#1e1e1e'
+    }}>
       {!searching &&
         <View style={{ 
           marginTop: isTablet ? getResponsiveTabletHeight(60) : getResponsiveHeight(72),
@@ -163,7 +176,7 @@ const DocPage = ({useProjectHelpers}) => {
             </View>
           </View>
           {!isTablet &&
-            <View style={{ marginTop: getResponsiveHeight(24) }}>
+            <View style={{ marginTop: getResponsiveHeight(16) }}>
               <Text numberOfLines={1} style={{ ...styles.header2, width: getResponsiveWidth(358) }}>
                 {filtered.find((project) => project.projectID === projectID) &&
                   filtered.filter((project) => project.projectID === projectID)[0].projectName
@@ -202,35 +215,63 @@ const DocPage = ({useProjectHelpers}) => {
       >
         Manage access rights by accessing project details.
       </Text>
+
       <View
         style={{
           marginTop: isTablet ? getResponsiveTabletHeight(72) : getResponsiveHeight(40),
           alignItems: 'center',
-          justifyContent: 'space-evenly',
+          justifyContent: 'space-between',
           flexDirection: 'row',
         }}
       >
         <TouchableOpacity
           hitSlop={{ top: 10, bottom: 10 }}
           style={{
-            borderBottomWidth: docState === "forms" ? 1.75 : 0,
-            borderColor: '#F1F1F1',
-            paddingHorizontal: isTablet ? getResponsiveTabletWidth(18) : getResponsiveWidth(5),
-            paddingBottom: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(4),
+            flexDirection: 'row',
+            alignItems: 'center',
           }}
-          onPress={() => dispatch(replaceDocState("forms"))}
+          onPress = {() => handleToggleDocsStateDropdown(true)}
         >
           <Text
             style={{
-              fontFamily: docState === "forms" ? 'Poppins-SemiBold' : 'Poppins-Regular',
-              color: docState === "forms" ? '#F1F1F1' : '#CCCCCC',
-              fontSize: isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(15),
+              fontFamily: 'Poppins-SemiBold',
+              color: '#F1F1F1',
+              fontSize: isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(17),
+              marginRight: isTablet ? getResponsiveTabletWidth(8) : getResponsiveWidth(10),
             }}
           >
-            Forms
+            {docState.charAt(0).toUpperCase() + docState.slice(1)}
           </Text>
+          <EcoBack 
+            width={isTablet ? getResponsiveTabletWidth(8) : getResponsiveWidth(8)}
+            height={isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(14)}
+            transform={[{ rotate: '270deg' }]}
+            strokeWidth={2} 
+          />
         </TouchableOpacity>
-        <TouchableOpacity
+        <TouchableOpacity           
+          hitSlop={{ top: 10, bottom: 10 }}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}
+          onPress = {() => handleDocsSortingDropdown(true)}
+        >
+          <Text style={{
+            fontFamily: 'Poppins-Medium',
+            color: '#cccccc',
+            fontSize: isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(14),
+            marginRight: isTablet ? getResponsiveTabletWidth(8) : getResponsiveWidth(8),
+          }}>
+            {docSort === 'recent' ? 'Most Recent' : 
+            docSort === 'created' ? 'Date Created' : 
+            docSort === 'az' ? 'Alphabetical (A-Z)' :
+            docSort === 'dueDate' ? 'Due Date' :
+            'Alphabetical (A-Z)'}
+          </Text>
+          <EcoArrowV2 />
+        </TouchableOpacity>   
+        {/* <TouchableOpacity
           hitSlop={{ top: 10, bottom: 10 }}
           style={{
             borderBottomWidth: docState === "surveys" ? 1.75 : 0,
@@ -271,8 +312,15 @@ const DocPage = ({useProjectHelpers}) => {
               Responses
             </Text>
           </TouchableOpacity>
-        }
+        } */}
       </View>
+      <View 
+        style={{
+          borderBottomColor: 'rgba(204,204,204,0.55)',
+          borderBottomWidth: 0.5,
+          marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(12),
+        }}
+      />     
       </View>
     }
       <View style={{ 
@@ -304,55 +352,63 @@ const DocPage = ({useProjectHelpers}) => {
         </ScrollView>
       </View>
       {searching &&
-        <View
-          style={{
-            ...gridArea(844, 9, [68, 1, 112, 8]),
-            ...styles.searchBarView,
-            borderColor: searchFocusState ? '#3886C7' : '#696969',
-            flexDirection: 'row',
-            alignItems: 'center',
-          }}
-        >
-          <Pressable
-            onPress={() => {
-              setFilteredDocs(projectDocs);
-              setFilteredSurveys(projectSurveys);
-              dispatch(editDocsSearch(''));
-              setSearching(false);
-              setShowMainNav(true);
+        <View style={{
+          position: 'absolute',
+          top: isTablet ? getResponsiveTabletHeight(60) : getResponsiveHeight(68),
+          left: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
+          width: isTablet ? getResponsiveTabletWidth(720) : getResponsiveWidth(358),
+        }}>
+          <View
+            style={{
+              //...gridArea(844, 9, [68, 1, 112, 8]),
+              ...styles.searchBarView,
+              borderColor: searchFocusState ? '#3886C7' : '#696969',
+              flexDirection: 'row',
             }}
-            style={{ ...styles.searchButtonPadding }}
           >
-            <EcoSearchBackArrow />
-          </Pressable>
-          <TextInput
-            autoFocus={true}
-            onBlur={() => dispatch(blurSearch)}
-            onFocus={() => dispatch(focusSearch)}
-            placeholder='Search form'
-            placeholderTextColor={styles.searchBarPlaceholderText.color}
-            placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
-            style={{ ...styles.searchBar, ...styles.searchBarInputText }}
-            value={docSearch}
-            onChangeText={handleDocSearch}
-          />
-          <Pressable
-            onPress={() => {
-              handleStationSearch('');
-            }}
-            style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
-          >
-            <EcoClearAll />
-          </Pressable>
+            <Pressable
+              onPress={() => {
+                setFilteredDocs(projectDocs);
+                setFilteredSurveys(projectSurveys);
+                dispatch(editDocsSearch(''));
+                setSearching(false);
+                setShowMainNav(true);
+              }}
+              style={{ ...styles.searchButtonPadding }}
+            >
+              <EcoSearchBackArrow />
+            </Pressable>
+            <TextInput
+              autoFocus={true}
+              onBlur={() => dispatch(blurSearch)}
+              onFocus={() => dispatch(focusSearch)}
+              placeholder='Search form'
+              placeholderTextColor={styles.searchBarPlaceholderText.color}
+              placeholderStyle={styles.searchBarPlaceholderText.fontFamily}
+              style={{ ...styles.searchBar, ...styles.searchBarInputText }}
+              value={docSearch}
+              onChangeText={handleDocSearch}
+            />
+            <Pressable
+              onPress={() => {
+                handleStationSearch('');
+              }}
+              style={{ ...styles.searchButtonPadding, position: 'absolute', right: 0 }}
+            >
+              <EcoClearAll />
+            </Pressable>
+          </View>
         </View>
       }
       {searching &&
         <View
           style={{
-            ...gridArea(844, 9, [138, 7, 155, 8]),
             flexDirection: 'row',
             justifyContent: 'flex-end',
             zIndex: 7,
+            position: 'absolute',
+            top: isTablet ? getResponsiveTabletHeight(60) : getResponsiveHeight(132),
+            right: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(16),
           }}
         >
           <TouchableOpacity onPress={() => setListView((prev) => !prev)}>
