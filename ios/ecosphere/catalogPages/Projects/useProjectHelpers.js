@@ -16,7 +16,7 @@ import Picker from '../../../universalComponents/Picker';
 import EcoClearAll from '../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useDispatch, useSelector } from 'react-redux';
-import { replaceSort, choseSort, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState } from '../../slices/projectRenderSlice';
+import { selectDocSort, replaceSort, choseSort, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, } from '../../slices/projectRenderSlice';
 import { replaceFiltered } from '../../../slices/globalDataSlice';
 
 
@@ -98,6 +98,9 @@ const useProjectHelpers = () => {
   const showArchive = useSelector(selectShowArchive)
   const stationState = useSelector(selectStationState)
   const docState = useSelector(selectDocState)
+  const docsStateDropdown = useSelector(selectOpenDocsStateDropdown)
+  const docsSortingDropdown = useSelector(selectOpenDocsSortingDropdown)
+  const docSort = useSelector(selectDocSort)
 
 
 
@@ -391,6 +394,23 @@ const useProjectHelpers = () => {
     setShowMainNav(!status);
   };
 
+  const handleToggleDocsStateDropdown = (status) => {
+    if (status) {
+      dispatch(openDocsStateDropdownAction());
+    } else {
+      dispatch(closeDocsStateDropdownAction());
+    }
+    setShowMainNav(!status);
+  }
+
+  const handleDocsSortingDropdown = (status) => {
+    if (status) {
+      dispatch(openDocsSortingDropdownAction());
+    } else {
+      dispatch(closeDocsSortingDropdownAction());
+    }
+    setShowMainNav(!status);
+  }
 
 
 
@@ -529,6 +549,9 @@ const useProjectHelpers = () => {
     stationState,
     docState,
     docSearch,
+    docsStateDropdown,
+    docsSortingDropdown,
+    docSort,
 
 
 
@@ -553,6 +576,8 @@ const useProjectHelpers = () => {
     handleAASort,
     handleToggleDropdown,
     handleDocSearch,
+    handleToggleDocsStateDropdown,
+    handleDocsSortingDropdown,
 
 
 

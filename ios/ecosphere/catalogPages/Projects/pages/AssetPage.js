@@ -10,6 +10,9 @@ import { useUniversalState } from '../../../../Context';
 import AAPage from './AAPage';
 import StationPage from './StationPage';
 import DocPage from './DocPage';
+import DocStateSelector from '../popups/DocsStateSelector';
+import DocsSorting from '../popups/DocsSorting';
+import Picker from '../../../../universalComponents/Picker';
 
 const AssetPage = ({useProjectHelpers}) => {
   const {
@@ -56,6 +59,8 @@ const AssetPage = ({useProjectHelpers}) => {
     stationSearch, setStationSearch,
     expantionMap, setExpantionMap,
     searchFocusState, setSearchFocusState,
+    docsStateDropdown,
+    docsSortingDropdown,
 
 
 
@@ -79,7 +84,8 @@ const AssetPage = ({useProjectHelpers}) => {
     handleSort,
     handleAASort,
     handleToggleDropdown,
-
+    handleToggleDocsStateDropdown,
+    handleDocsSortingDropdown,
 
 
     
@@ -98,6 +104,14 @@ const AssetPage = ({useProjectHelpers}) => {
       {
         selectedApp === 'ecodocs' &&
           <DocPage useProjectHelpers={useProjectHelpers} />
+      }
+      {
+        docsStateDropdown &&
+          <DocStateSelector useProjectHelpers={useProjectHelpers}/>
+      }
+      {
+        docsSortingDropdown &&
+          <DocsSorting useProjectHelpers={useProjectHelpers}/>
       }
     </>
   )

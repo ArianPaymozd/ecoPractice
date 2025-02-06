@@ -15,7 +15,10 @@ const projectRendersSlice = createSlice({
     searchFocusState: true,
     showArchive: false,
     stationState: 'stations',
-    docState: "forms"
+    docState: "forms",
+    openDocStateDropdown: false,
+    openDocsSortingDropdown: false,
+    docSort: 'recent',
   },
   reducers: {
     openDropdownAction: state => {
@@ -29,6 +32,18 @@ const projectRendersSlice = createSlice({
     },
     closeArchive: state => {
       state.showArchive = false
+    },
+    openDocsStateDropdownAction: state => {
+      state.openDocStateDropdown = true
+    },
+    closeDocsStateDropdownAction: state => {
+      state.openDocStateDropdown = false
+    },
+    openDocsSortingDropdownAction: state => {
+      state.openDocsSortingDropdown = true
+    },
+    closeDocsSortingDropdownAction: state => {
+      state.openDocsSortingDropdown = false
     },
     focusSearch: state => {
       state.searchFocusState = true
@@ -70,6 +85,10 @@ const projectRendersSlice = createSlice({
       if (typeof action.payload === 'string')
       state.docState = action.payload
     },
+    replaceDocSort: (state, action) => {
+      if (typeof action.payload === 'string')
+      state.docSort = action.payload
+    },
     editProjectSearch: (state, action) => {
       if (typeof action.payload === 'string')
       state.projectSearch = action.payload
@@ -81,7 +100,7 @@ const projectRendersSlice = createSlice({
     editDocsSearch: (state, action) => {
       if (typeof action.payload === 'string')
       state.docSearch = action.payload
-    }
+    },
   }
 })
     
@@ -101,7 +120,12 @@ export const {
   editStationSearch,
   editDocsSearch,
   replaceStationState,
-  replaceDocState
+  replaceDocState,
+  openDocsStateDropdownAction,
+  closeDocsStateDropdownAction,
+  openDocsSortingDropdownAction,
+  closeDocsSortingDropdownAction,
+  replaceDocSort,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -117,6 +141,9 @@ export const selectSearchFocusState = state => state.projectRender.searchFocusSt
 export const selectShowArchive = state => state.projectRender.showArchive
 export const selectStationState = state => state.projectRender.stationState
 export const selectDocState = state => state.projectRender.docState
+export const selectOpenDocsStateDropdown = state => state.projectRender.openDocStateDropdown
+export const selectOpenDocsSortingDropdown = state => state.projectRender.openDocsSortingDropdown
+export const selectDocSort = state => state.projectRender.docSort
 
 
 export default projectRendersSlice.reducer
