@@ -58,18 +58,23 @@ const Radio = ({ element, index, useCanvasHelpers }) => {
 							const underline = element[`radio_${idx}_underline`]
 							const font = element[`radio_${idx}_font`]
 							const size = element[`radio_${idx}_size`]
+							const optionAmount = Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_label")).length
 
 							return (
 								<View style={{
 									flexDirection: "row",
 									alignItems: "center",
-									marginBottom: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
-									marginRight: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(40),
+									// marginBottom: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
+									// marginRight: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(40),
+									marginBottom:  `${5 / optionAmount}%`,
+									marginRight: `${5 / optionAmount}%`,
 								}}>
 									<View
 										style={{
-											height: isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(26),
-											width: isTablet ? getResponsiveTabletWidth(20) : getResponsiveHeight(26),
+											// height: isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(26),
+											// width: isTablet ? getResponsiveTabletWidth(20) : getResponsiveHeight(26),
+											height: `${100 / optionAmount}%`,
+											aspectRatio: 1,
 											borderWidth: isTablet ? 1.5 : 1.75,
 											borderColor: "#c6c6c6",
 											borderRadius: 9999,

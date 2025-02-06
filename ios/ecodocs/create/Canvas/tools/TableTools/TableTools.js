@@ -383,8 +383,8 @@ const TableTools = ({useCanvasHelpers}) => {
                     style={{
                       position: "absolute",
                       top: getResponsiveHeight(-64),
-                      left: getResponsiveWidth(-54),
-                      width: getResponsiveWidth(79),
+                      left: getResponsiveWidth(-109),
+                      width: getResponsiveWidth(130),
                       height: getResponsiveHeight(35),
                       backgroundColor: "#3C3C3C",
                       borderRadius: 5,
@@ -394,7 +394,7 @@ const TableTools = ({useCanvasHelpers}) => {
                       zIndex: 10,
                     }}
                   >
-                    {/* <TouchableOpacity
+                    <TouchableOpacity
                       onPress={() => handleAddSingle("top")}
                     >
                       <EcoAddRowTop 
@@ -409,7 +409,7 @@ const TableTools = ({useCanvasHelpers}) => {
                         height={getResponsiveHeight(15)} 
                         width={getResponsiveWidth(17)} 
                       />
-                    </TouchableOpacity> */}
+                    </TouchableOpacity>
                     <TouchableOpacity
                       onPress={() => handleAddSingle("left")}
                     >
@@ -431,7 +431,7 @@ const TableTools = ({useCanvasHelpers}) => {
                       style={{
                         position: "absolute",
                         bottom: getResponsiveHeight(-8),
-                        left: getResponsiveWidth(54),
+                        left: getResponsiveWidth(109),
                         height: getResponsiveHeight(16),
                         width: getResponsiveHeight(16),
                         backgroundColor: "#3C3C3C",
