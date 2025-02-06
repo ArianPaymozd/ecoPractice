@@ -47,6 +47,7 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
     selectedCell, setSelectedCell,
     adjustingDimensions, setAdjustingDimensions,
     tableElements, setTableElements,
+    focused,
 
 
 
@@ -108,6 +109,7 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
   const select = Gesture.Tap()
   .onStart((event) => {
     runOnJS(handleSelectCell)({...cell, top: top.value, left: left.value, height: height.value, width: width.value})
+    console.log("SELECT")
   })
 
 
@@ -369,16 +371,17 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
           }, style]}
         >
               {returnElement()}
-              <View 
+              {(!selectedCell || selectedCell.id !== cell.id || cellElement.elementType !== "text") && <View 
                 style={{
                   position: "absolute", 
                   top: 0,
                   left: 1,
                   width: "100%",
                   height: "100%",
-                  zIndex: 200
+                  zIndex: 200,
+                  backgroundColor: "blue"
                 }}
-              />
+              />}
         </Animated.View>
       </GestureDetector>}
 

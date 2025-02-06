@@ -25,6 +25,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
 
     addAction,
     cellInfo,
+    curCell,
     tableData,
     resizeHeight,
     resizeWidth,
@@ -173,6 +174,9 @@ const useTableToolHelpers = (useCanvasHelpers) => {
           id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
         }]
       }
+      if (direction === "left") {
+        cellSelectLeft.value += columnWidth
+      }
       newTable.cells = newCells
       dispatch(editElement(newTable))
       setSelected(newTable)
@@ -180,8 +184,97 @@ const useTableToolHelpers = (useCanvasHelpers) => {
       tableData.value = newTable
       cellInfo.value = newCells
       resizeWidth.value += columnWidth
-      cellSelect.value.leftColumn += 1
-      cellSelect.value.rightColumn += 1
+      if (direction === "left") {
+        const newCell = newCells.find(cell => cell.id === selectedCell.id)
+        curCell.value = newCell
+        cellSelectHeight.value = newCell.height
+        cellSelectWidth.value = newCell.width
+        cellSelectLeft.value += columnWidth
+        cellSelect.value = {
+          topRow: newCell.rowStart,
+          bottomRow: newCell.rowEnd,
+          leftColumn: newCell.columnStart,
+          rightColumn: newCell.columnEnd
+        }
+        setSelectedCells({
+          topRow: newCell.rowStart,
+          bottomRow: newCell.rowEnd,
+          leftColumn: newCell.columnStart,
+          rightColumn: newCell.columnEnd
+        })
+        setSelectedCell(newCell)
+      }
+    }
+    if (direction === "top" || direction === "bottom") {
+      const rowHeight = 40
+      const rowToAdd = direction === "top" ? selectedCell.rowStart : selectedCell.rowEnd + 1
+      const newTable = {
+        ...tableData.value,
+        [`row_${rowToAdd}_height`]: rowHeight,
+        rows: selected.rows + 1,
+        height: selected.height + rowHeight,
+      }
+      Object.keys(selected).filter(key => key.startsWith("row_")).forEach(key => {
+        const count = parseInt(key.split("_")[1])
+        if (count >= rowToAdd) {
+          newTable[`row_${count + 1}_height`] = selected[key]
+        }
+      })
+      let newCells = [...tableElements]
+      .map(cell => {
+        const res = { ...cell }
+        let moved = false
+        if (res.rowStart >= rowToAdd) {
+          res.rowStart = res.rowStart + 1
+          // res.top = res.top + rowHeight
+          moved = true
+        }
+        if (res.rowEnd >= rowToAdd) {
+          res.rowEnd = res.rowEnd + 1
+          // if (!moved) res.height  = res.height + rowHeight
+        }
+        return res
+      })
+      for (let i = 0; i < newTable.columns; i++) {
+        newCells = [...newCells, {
+          bTop: true,
+          bRight: true,
+          rowStart: rowToAdd,
+          rowEnd: rowToAdd,
+          columnStart: i,
+          columnEnd: i,
+          height: rowHeight,
+          width: newTable[`column_${i}_width`],
+          id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
+        }]
+      }
+      newTable.cells = newCells
+      dispatch(editElement(newTable))
+      setSelected(newTable)
+      setTableElements(newCells)
+      tableData.value = newTable
+      cellInfo.value = newCells
+      resizeHeight.value += rowHeight
+      if (direction === "top") {
+        const newCell = newCells.find(cell => cell.id === selectedCell.id)
+        curCell.value = newCell
+        cellSelectHeight.value = newCell.height
+        cellSelectWidth.value = newCell.width
+        cellSelectTop.value += rowHeight
+        cellSelect.value = {
+          topRow: newCell.rowStart,
+          bottomRow: newCell.rowEnd,
+          leftColumn: newCell.columnStart,
+          rightColumn: newCell.columnEnd
+        }
+        setSelectedCells({
+          topRow: newCell.rowStart,
+          bottomRow: newCell.rowEnd,
+          leftColumn: newCell.columnStart,
+          rightColumn: newCell.columnEnd
+        })
+        setSelectedCell(newCell)
+      }
     }
   }
 
