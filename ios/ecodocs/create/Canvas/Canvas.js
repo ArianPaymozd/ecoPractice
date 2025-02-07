@@ -184,7 +184,7 @@ const Canvas = ({useCreateHelpers}) => {
           >
             <EcoArrow height={getResponsiveHeight(20)} width={getResponsiveHeight(20)} />
           </SvgButton>
-          <TouchableOpacity
+          {/* <TouchableOpacity
             onPress={() => {if (canvasPage > 0) setCanvasPage(prev => prev - 1)}}
           >
             <Text style={{color: "white"}}>prev</Text>
@@ -193,7 +193,7 @@ const Canvas = ({useCreateHelpers}) => {
             onPress={() => {if (canvasPage < docInfo.pages) setCanvasPage(prev => prev + 1)}}
           >
             <Text style={{color: "white"}}>Next</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <View style={{
             alignItems: 'center',
             flexDirection: 'row',
@@ -722,7 +722,7 @@ const Canvas = ({useCreateHelpers}) => {
                   Text
                 </Text>
               </TouchableOpacity>
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 onPress={() => setShowPageSlideup(true)}
                 style={{
                   justifyContent: 'center',
@@ -761,7 +761,7 @@ const Canvas = ({useCreateHelpers}) => {
                 >
                   Pages
                 </Text>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
             </View>
 
             <TouchableOpacity 
@@ -822,6 +822,7 @@ const Canvas = ({useCreateHelpers}) => {
             position: 'absolute',
             bottom: 0,
             alignItems: 'center',
+            justifyContent: 'center',
             flexDirection: 'row',
             width: "100%",
             backgroundColor: "#2A2A2A",
@@ -869,7 +870,7 @@ const Canvas = ({useCreateHelpers}) => {
               Text
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity
+          {/* <TouchableOpacity
             onPress={() => setShowPageSlideup(true)}
             style={{
               justifyContent: 'center',
@@ -908,7 +909,7 @@ const Canvas = ({useCreateHelpers}) => {
             >
               Pages
             </Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>}
       </GestureHandlerRootView>
       {

@@ -379,7 +379,6 @@ const Cell = ({element, cell, useCanvasHelpers, idx, cellElement}) => {
                   width: "100%",
                   height: "100%",
                   zIndex: 200,
-                  backgroundColor: "blue"
                 }}
               />}
         </Animated.View>
