@@ -113,6 +113,9 @@ const DocsSorting = ({useProjectHelpers}) => {
     handleDocSearch,
     handleToggleDocsStateDropdown,
     handleDocsSortingDropdown,
+    handleFormSort,
+    handleSurveySort,
+    handleResponseSort,
 
 
 
@@ -135,7 +138,7 @@ const DocsSorting = ({useProjectHelpers}) => {
               justifyContent: 'space-between',
               marginBottom: getResponsiveHeight(32),
             }}
-            onPress={() => {dispatch(replaceDocSort("recent")); handleDocsSortingDropdown(false)}}
+            onPress={() => {handleFormSort(); dispatch(replaceDocSort("recent")); handleDocsSortingDropdown(false)}}
           >
             <Text style={{
               color: '#F1F1F1',
@@ -154,7 +157,7 @@ const DocsSorting = ({useProjectHelpers}) => {
 								justifyContent: 'space-between',
 								marginBottom: getResponsiveHeight(32),
 							}}
-							onPress={() => {dispatch(replaceDocSort("created")); handleDocsSortingDropdown(false)}}
+							onPress={() => {handleFormSort(); dispatch(replaceDocSort("created")); handleDocsSortingDropdown(false)}}
 						>
 							<Text style={{
 								color: '#F1F1F1',
@@ -174,7 +177,7 @@ const DocsSorting = ({useProjectHelpers}) => {
 								justifyContent: 'space-between',
 								marginBottom: getResponsiveHeight(32),
 							}}
-							onPress={() => {dispatch(replaceDocSort("dueDate")); handleDocsSortingDropdown(false)}}
+							onPress={() => {handleFormSort(); dispatch(replaceDocSort("dueDate")); handleDocsSortingDropdown(false)}}
 						>
 							<Text style={{
 								color: '#F1F1F1',
@@ -193,7 +196,11 @@ const DocsSorting = ({useProjectHelpers}) => {
               justifyContent: 'space-between',
               marginBottom: getResponsiveHeight(32),
             }}
-            onPress={() => {dispatch(replaceDocSort("az")); handleDocsSortingDropdown(false)}}
+            onPress={() => {
+              dispatch(replaceDocSort("az")); 
+              handleDocsSortingDropdown(false);
+              docState === 'forms' ? handleFormSort() : docState === 'surveys' ? handleSurveySort() : handleResponseSort();
+            }}
           >
             <Text style={{
               color: '#F1F1F1',
@@ -211,7 +218,7 @@ const DocsSorting = ({useProjectHelpers}) => {
               justifyContent: 'space-between',
               marginBottom: getResponsiveHeight(48),
             }}
-            onPress={() => {dispatch(replaceDocSort("za")); handleDocsSortingDropdown(false)}}
+            onPress={() => {handleFormSort(); dispatch(replaceDocSort("za")); handleDocsSortingDropdown(false)}}
           >
             <Text style={{
               color: '#F1F1F1',

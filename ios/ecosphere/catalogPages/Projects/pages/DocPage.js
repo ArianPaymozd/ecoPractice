@@ -85,6 +85,7 @@ const DocPage = ({useProjectHelpers}) => {
     docState,
     docSearch,
     docSort,
+    sortedForms,
 
 
 
@@ -112,6 +113,9 @@ const DocPage = ({useProjectHelpers}) => {
     handleDocSearch,
     handleToggleDocsStateDropdown,
     handleDocsSortingDropdown,
+    handleFormSort,
+    handleSurveySort,
+    handleResponseSort,
 
 
 
@@ -172,6 +176,7 @@ const DocPage = ({useProjectHelpers}) => {
                 }}
               >
                 <EcoSearch />
+                
               </SvgButton>
             </View>
           </View>
@@ -267,7 +272,7 @@ const DocPage = ({useProjectHelpers}) => {
             docSort === 'created' ? 'Date Created' : 
             docSort === 'az' ? 'Alphabetical (A-Z)' :
             docSort === 'dueDate' ? 'Due Date' :
-            'Alphabetical (A-Z)'}
+            'Alphabetical (Z-A)'}
           </Text>
           <EcoArrowV2 />
         </TouchableOpacity>   
@@ -338,7 +343,7 @@ const DocPage = ({useProjectHelpers}) => {
               justifyContent: 'space-between' 
             }}>
               {
-                docState === "forms" && <FormList useProjectHelpers={useProjectHelpers}/>
+                docState === "forms" && <FormList useProjectHelpers={useProjectHelpers} />
               }
               {
                 docState === "surveys" && <SurveyList useProjectHelpers={useProjectHelpers}/>

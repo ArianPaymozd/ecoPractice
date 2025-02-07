@@ -112,6 +112,9 @@ const DocStateSelector = ({useProjectHelpers}) => {
     handleDocSearch,
     handleToggleDocsStateDropdown,
     handleDocsSortingDropdown,
+    handleFormSort,
+    handleSurveySort,
+    handleResponseSort,
 
 
 
@@ -134,7 +137,7 @@ const DocStateSelector = ({useProjectHelpers}) => {
               justifyContent: 'space-between',
               marginBottom: getResponsiveHeight(28),
             }}
-            onPress={() => {dispatch(replaceDocState("forms")); handleToggleDocsStateDropdown(false)}}
+            onPress={() => {handleFormSort(); dispatch(replaceDocState("forms")); handleToggleDocsStateDropdown(false)}}
           >
             <Text style={{
               color: '#F1F1F1',
@@ -152,7 +155,7 @@ const DocStateSelector = ({useProjectHelpers}) => {
               justifyContent: 'space-between',
               marginBottom: getResponsiveHeight(28),
             }}
-            onPress={() => {dispatch(replaceDocState("surveys")); handleToggleDocsStateDropdown(false)}}
+            onPress={() => {handleSurveySort(); dispatch(replaceDocState("surveys")); handleToggleDocsStateDropdown(false)}}
           >
             <Text style={{
               color: '#F1F1F1',
@@ -171,7 +174,7 @@ const DocStateSelector = ({useProjectHelpers}) => {
                 justifyContent: 'space-between',
                 marginBottom: getResponsiveHeight(48),
               }}
-              onPress={() => {dispatch(replaceDocState("responses")); handleToggleDocsStateDropdown(false)}}
+              onPress={() => {handleResponseSort(); dispatch(replaceDocState("responses")); handleToggleDocsStateDropdown(false)}}
             >
               <Text style={{
                 color: '#F1F1F1',
