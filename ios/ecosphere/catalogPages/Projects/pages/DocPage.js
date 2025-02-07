@@ -225,11 +225,12 @@ const DocPage = ({useProjectHelpers}) => {
         style={{
           marginTop: isTablet ? getResponsiveTabletHeight(72) : getResponsiveHeight(40),
           alignItems: 'center',
-          justifyContent: 'space-between',
+          //justifyContent: 'space-between',
+          justifyContent: 'space-evenly',
           flexDirection: 'row',
         }}
       >
-        <TouchableOpacity
+        {/* <TouchableOpacity
           hitSlop={{ top: 10, bottom: 10 }}
           style={{
             flexDirection: 'row',
@@ -275,8 +276,28 @@ const DocPage = ({useProjectHelpers}) => {
             'Alphabetical (Z-A)'}
           </Text>
           <EcoArrowV2 />
-        </TouchableOpacity>   
-        {/* <TouchableOpacity
+        </TouchableOpacity>    */}
+        <TouchableOpacity
+          hitSlop={{ top: 10, bottom: 10 }}
+          style={{
+            borderBottomWidth: docState === "forms" ? 1.75 : 0,
+            borderColor: '#F1F1F1',
+            paddingHorizontal: isTablet ? getResponsiveTabletWidth(18) : getResponsiveWidth(5),
+            paddingBottom: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(4),
+          }}
+          onPress={() => dispatch(replaceDocState("forms"))}
+        >
+          <Text
+            style={{
+              fontFamily: docState === "forms" ? 'Poppins-SemiBold' : 'Poppins-Regular',
+              color: docState === "forms" ? '#F1F1F1' : '#CCCCCC',
+              fontSize: isTablet ? getResponsiveTabletHeight(17) : getResponsiveHeight(15),
+            }}
+          >
+            Forms
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
           hitSlop={{ top: 10, bottom: 10 }}
           style={{
             borderBottomWidth: docState === "surveys" ? 1.75 : 0,
@@ -317,15 +338,15 @@ const DocPage = ({useProjectHelpers}) => {
               Responses
             </Text>
           </TouchableOpacity>
-        } */}
+        }
       </View>
-      <View 
+      {/* <View 
         style={{
           borderBottomColor: 'rgba(204,204,204,0.55)',
           borderBottomWidth: 0.5,
           marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(12),
         }}
-      />     
+      />      */}
       </View>
     }
       <View style={{ 

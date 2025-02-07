@@ -104,12 +104,12 @@ const FormList = ({useProjectHelpers}) => {
   const dispatch = useDispatch();
 
 
-  // return filteredDocs.filter((form) => showAsset(form)
-  // && (
-  //   ((form.shared === 0 || !form.shared) && form.userEmail === userEmail)
-  //   || form.shared > 0
-  // )).map((doc, idx) => {
-  return sortedForms.map((doc, idx) => {
+  return filteredDocs.filter((form) => showAsset(form)
+  && (
+    ((form.shared === 0 || !form.shared) && form.userEmail === userEmail)
+    || form.shared > 0
+  )).map((doc, idx) => {
+  //return sortedForms.map((doc, idx) => {
     return (
       <TouchableOpacity
         key={idx}
