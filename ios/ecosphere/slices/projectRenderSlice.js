@@ -19,6 +19,9 @@ const projectRendersSlice = createSlice({
     openDocStateDropdown: false,
     openDocsSortingDropdown: false,
     docSort: 'recent',
+    sortedForms: [],
+    sortedSurveys: [],
+    sortedResponses: [],
   },
   reducers: {
     openDropdownAction: state => {
@@ -64,6 +67,18 @@ const projectRendersSlice = createSlice({
     replaceProjects: (state, action) => {
       if (typeof action.payload === 'array')
       state.sortedProjects = action.payload
+    },
+    replaceForms: (state, action) => {
+      if (Array.isArray(action.payload))
+      state.sortedForms = action.payload
+    },
+    replaceSurveys: (state, action) => {
+      if (Array.isArray(action.payload))
+      state.sortedSurveys = action.payload
+    },
+    replaceResponses: (state, action) => {
+      if (Array.isArray(action.payload))
+      state.sortedResponses = action.payload
     },
     replaceAAs: (state, action) => {
       if (typeof action.payload === 'array')
@@ -121,11 +136,15 @@ export const {
   editDocsSearch,
   replaceStationState,
   replaceDocState,
+  replaceForms,
   openDocsStateDropdownAction,
   closeDocsStateDropdownAction,
   openDocsSortingDropdownAction,
   closeDocsSortingDropdownAction,
   replaceDocSort,
+  replaceRenderedDocs,
+  replaceSurveys,
+  replaceResponses,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -144,6 +163,9 @@ export const selectDocState = state => state.projectRender.docState
 export const selectOpenDocsStateDropdown = state => state.projectRender.openDocStateDropdown
 export const selectOpenDocsSortingDropdown = state => state.projectRender.openDocsSortingDropdown
 export const selectDocSort = state => state.projectRender.docSort
+export const selectSortedForms = state => state.projectRender.sortedForms
+export const selectSortedSurveys = state => state.projectRender.sortedSurveys
+export const selectSortedResponses = state => state.projectRender.sortedResponses
 
 
 export default projectRendersSlice.reducer

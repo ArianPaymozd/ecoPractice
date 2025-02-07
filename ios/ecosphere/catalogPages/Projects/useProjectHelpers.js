@@ -16,7 +16,7 @@ import Picker from '../../../universalComponents/Picker';
 import EcoClearAll from '../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectDocSort, replaceSort, choseSort, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, } from '../../slices/projectRenderSlice';
+import { selectDocSort, replaceSort, selectSortedForms, selectSortedSurveys, selectSortedResponses, choseSort, replaceForms, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, replaceResponses, } from '../../slices/projectRenderSlice';
 import { replaceFiltered } from '../../../slices/globalDataSlice';
 
 
@@ -46,6 +46,8 @@ const useProjectHelpers = () => {
     listView,
     setListView,
     setProjectStations,
+    filteredDocs,
+    filteredSurveys,
   } = useGlobalState();
 
   const {
@@ -101,6 +103,10 @@ const useProjectHelpers = () => {
   const docsStateDropdown = useSelector(selectOpenDocsStateDropdown)
   const docsSortingDropdown = useSelector(selectOpenDocsSortingDropdown)
   const docSort = useSelector(selectDocSort)
+  const sortedForms = useSelector(selectSortedForms)
+  const sortedSurveys = useSelector(selectSortedSurveys)
+  const sortedResponses = useSelector(selectSortedResponses)
+
 
 
 
@@ -224,8 +230,203 @@ const useProjectHelpers = () => {
     dispatch(editDocsSearch(name));
   };
 
-  
+  const handleSurveySort = async () => {
+    try {
+      const newList = filteredSurveys.filter(
+        (project) => 
+          project.archived !== true
+          && project.userEmail === userEmail
+      )
 
+      switch(docSort) {
+        case 'dueDate':
+          await newList.sort((a, b) => {
+            if (!a.dueDate) a.dueDate = 0;
+            if (!b.dueDate) b.dueDate = 0;
+            if (a.dueDate < b.dueDate) {
+              if (a.dueDate === 0) a.dueDate = 'Due date unavailable';
+              if (b.dueDate === 0) b.dueDate = 'Due date unavailable';
+              return -1;
+            }
+            if (a.dueDate > b.dueDate) {
+              if (a.dueDate === 0) a.dueDate = 'Due date unavailable';
+              if (b.dueDate === 0) b.dueDate = 'Due date unavailable';
+              return 1;
+            }
+            return 0;
+          });
+          break;
+        // case 'az':
+        //   let nameA = ''
+        //   let nameB = ''
+        //   await newList.sort((a,b) => {
+        //     filteredDocs.map((doc) => {
+        //       if (doc.formID === a.formID) {
+        //         if (!doc.formName) doc.formName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+        //         nameA = doc.formName;
+        //       }
+        //       if (doc.formID === b.formID) {
+        //         if (!doc.formName) doc.formName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+        //         nameB = doc.formName;
+        //       }
+        //     })
+        //     if (nameA.toLowerCase() < nameB.toLowerCase()) {
+        //       if (nameA === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') nameA = 'Untitled Form';
+        //       if (nameB === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') nameB = 'Untitled Form';
+        //       return -1; //a ends up coming first
+        //     }
+        //     if (nameA.toLowerCase() > b.formName.toLowerCase()) {
+        //       if (nameA === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') nameA = 'Untitled Form';
+        //       if (nameB === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') nameB = 'Untitled Form';
+        //       return 1; //b ends up coming first
+        //     }
+        //     if (nameA === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') nameA = 'Untitled Form';
+        //     if (nameB === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') nameB = 'Untitled Form';
+        //     return 0;
+        //   });
+        //   break;
+        //   case 'za':
+            filteredDocs.map((doc) => {
+              if (doc.formID === a.formID) {
+                a.formName = doc.formName;
+              }
+              if (doc.formID === b.formID) {
+                b.formName = doc.formName;
+              }
+            })
+            await newList.sort((a,b) => {
+              if (!a.formName) a.formName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+              if (!b.formName) b.formName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+              if (a.formName.toLowerCase() < b.formName.toLowerCase()) {
+                if (a.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.formName = 'Untitled Form';
+                if (b.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.formName = 'Untitled Form';
+                return 1;
+              }  
+              if (a.formName.toLowerCase() > b.formName.toLowerCase()) {
+                if (a.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.formName = 'Untitled Form';
+                if (b.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.formName = 'Untitled Form';
+                return -1;
+              }
+              if (a.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.formName = 'Untitled Form';
+              if (b.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.formName = 'Untitled Form';
+              return 0;
+            })
+            break;
+        default:
+          return;
+      }
+      dispatch(replaceSurveys(newList));
+      console.log(newList)
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  const handleResponseSort = async () => {
+    try {
+      const newList = filteredSurveys.filter((project) => showAsset(project) && project.completed === true)
+      switch(docSort) {
+        case 'dueDate':
+          await newList.sort((a, b) => {
+            if (!a.dueDate) a.dueDate = 0;
+            if (!b.dueDate) b.dueDate = 0;
+            if (a.dueDate < b.dueDate) {
+              if (a.dueDate === 0) a.dueDate = 'Due date unavailable';
+              if (b.dueDate === 0) b.dueDate = 'Due date unavailable';
+              return -1;
+            }
+            if (a.dueDate > b.dueDate) {
+              if (a.dueDate === 0) a.dueDate = 'Due date unavailable';
+              if (b.dueDate === 0) b.dueDate = 'Due date unavailable';
+              return 1;
+            }
+            return 0;
+          });
+          break;
+        default:
+          return;
+      }
+      dispatch(replaceResponses(newList));
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  const handleFormSort = async () => {
+    try {
+      const newList = filteredDocs.filter(
+        (form) => 
+          showAsset(form) && (
+          ((form.shared === 0 || !form.shared) && form.userEmail === userEmail) || form.shared > 0
+        )
+      )
+      switch (docSort) {
+        case 'recent':
+          await newList.sort((a,b) => {
+            if (!a.lastModified) a.lastModified = 0;
+            if (!b.lastModified) b.lastModified = 0;
+            if (a.lastModified < b.lastModified) {
+              if (a.lastModified === 0) a.lastModified = 'Date unavailable';
+              if (b.lastModified === 0) b.lastModified = 'Date unavailable';
+              return 1;
+            }
+            if (a.lastModified > b.lastModified) {
+              if (a.lastModified === 0) a.lastModified = 'Date unavailable';
+              if (b.lastModified === 0) b.lastModified = 'Date unavailable';
+              return -1;
+            }
+            return 0;
+          });
+          break;
+        case 'created':
+          break;
+        case 'az':
+          await newList.sort((a,b) => {
+            if (!a.formName) a.formName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (!b.formName) b.formName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (a.formName.toLowerCase() < b.formName.toLowerCase()) {
+              if (a.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.formName = 'Untitled Form';
+              if (b.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.formName = 'Untitled Form';
+              return -1; //a ends up coming first
+            }
+            if (a.formName.toLowerCase() > b.formName.toLowerCase()) {
+              if (a.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.formName = 'Untitled Form';
+              if (b.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.formName = 'Untitled Form';
+              return 1; //b ends up coming first
+            }
+            if (a.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.formName = 'Untitled Form';
+            if (b.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.formName = 'Untitled Form';
+            return 0;
+          });
+          break;
+        case 'za':
+          await newList.sort((a,b) => {
+            if (!a.formName) a.formName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (!b.formName) b.formName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
+            if (a.formName.toLowerCase() < b.formName.toLowerCase()) {
+              if (a.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.formName = 'Untitled Form';
+              if (b.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.formName = 'Untitled Form';
+              return 1;
+            }  
+            if (a.formName.toLowerCase() > b.formName.toLowerCase()) {
+              if (a.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.formName = 'Untitled Form';
+              if (b.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.formName = 'Untitled Form';
+              return -1;
+            }
+            if (a.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') a.formName = 'Untitled Form';
+            if (b.formName === 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz') b.formName = 'Untitled Form';
+            return 0;
+          })
+          break;
+        default:
+          return;
+      }
+      dispatch(replaceForms(newList));
+      //console.log(sortedDocs)
+    } catch (err) {
+      console.error(err);
+    }
+  }
 
   const handleSort = async (sort) => {
     try {
@@ -539,6 +740,7 @@ const useProjectHelpers = () => {
     openDropdown,
     sortState,
     sortedAAs,
+    sortedForms,
     sortedProjects,
     renderedProjects,
     projectSearch,
@@ -552,6 +754,8 @@ const useProjectHelpers = () => {
     docsStateDropdown,
     docsSortingDropdown,
     docSort,
+    sortedSurveys,
+    sortedResponses,
 
 
 
@@ -578,6 +782,9 @@ const useProjectHelpers = () => {
     handleDocSearch,
     handleToggleDocsStateDropdown,
     handleDocsSortingDropdown,
+    handleFormSort,
+    handleSurveySort,
+    handleResponseSort,
 
 
 

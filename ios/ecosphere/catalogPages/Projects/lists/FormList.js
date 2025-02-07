@@ -69,6 +69,7 @@ const FormList = ({useProjectHelpers}) => {
     expantionMap, setExpantionMap,
     searchFocusState, setSearchFocusState,
     docSort,
+    sortedForms,
 
 
 
@@ -103,11 +104,12 @@ const FormList = ({useProjectHelpers}) => {
   const dispatch = useDispatch();
 
 
-  return filteredDocs.filter((form) => showAsset(form)
-  && (
-    ((form.shared === 0 || !form.shared) && form.userEmail === userEmail)
-    || form.shared > 0
-  )).map((doc, idx) => {
+  // return filteredDocs.filter((form) => showAsset(form)
+  // && (
+  //   ((form.shared === 0 || !form.shared) && form.userEmail === userEmail)
+  //   || form.shared > 0
+  // )).map((doc, idx) => {
+  return sortedForms.map((doc, idx) => {
     return (
       <TouchableOpacity
         key={idx}
@@ -206,19 +208,6 @@ const FormList = ({useProjectHelpers}) => {
             Last Updated: {timeConverter(doc.lastModified).date}
           </Text>
         </View>
-          {/* {
-            permissions[`${projectID}_edit`] && (
-              <TouchableOpacity
-                onPress={() => {
-                  setIsModalVisible(true);
-                  setModalProjectID(doc.formID);
-                  setShowMainNav(false);
-                }}
-                style={{ ...styles.projectMoreBtn, width: getResponsiveWidth(30), height: getResponsiveHeight(25), justifyContent: 'center' }}
-              >
-                <EcoMore />
-              </TouchableOpacity>
-          )} */}
       </TouchableOpacity>
     );
   })

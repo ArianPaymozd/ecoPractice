@@ -67,6 +67,8 @@ const SurveyList = ({useProjectHelpers}) => {
     stationSearch, setStationSearch,
     expantionMap, setExpantionMap,
     searchFocusState, setSearchFocusState,
+    sortedSurveys,
+    sortedResponses,
 
 
 
@@ -106,6 +108,7 @@ const SurveyList = ({useProjectHelpers}) => {
     && project.userEmail === userEmail
   ).map((survey, idx) => {
     // return projectSurveys.filter((project) => showAsset(project)).map((survey, idx) => {
+  //return sortedSurveys.map((survey, idx) => {
     const doc = projectDocs.find(i => i.formID === survey.formID)
     if (!doc || doc === undefined) return null;
     
