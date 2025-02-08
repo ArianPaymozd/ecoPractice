@@ -345,9 +345,7 @@ const Modal = ({useCatalogHelpers}) => {
                   </Text>
                 </Pressable>
               }
-              {
-                permissions[`${projectID}_archive`]
-                && permissions[`${projectID}_delete`]
+              {permissions[`${projectID}_archive`] || app === "ecosphere"
                 &&
                 <Pressable
                   style={{
@@ -371,7 +369,7 @@ const Modal = ({useCatalogHelpers}) => {
                 </Pressable>
               }
               {
-                !permissions[`${projectID}_delete`] 
+                !permissions[`${projectID}_archive`] 
                   ? <View style={{ height: getResponsiveHeight(20) }} /> 
                   : <View />
               }
