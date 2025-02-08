@@ -69,6 +69,7 @@ const MapUI = ({useMapHelpers}) => {
     selectMarker,
     deselectMarker,
     relocateStation,
+    zoomToUser,
 
 
 
@@ -340,7 +341,13 @@ const MapUI = ({useMapHelpers}) => {
       }
 
       {moved &&
-        <View style={{ ...gridArea(844, 9, [614, 7, 844, 8]), alignItems: 'center' }}>
+        <View style={{ 
+          //...gridArea(844, 9, [614, 7, 844, 8]), 
+          position: 'absolute',
+          bottom: getResponsiveHeight(176),
+          right: getResponsiveWidth(20),
+
+        }}>
           <SvgButton
             hitSlop={getResponsiveHeight(10)}
             onPress={() => {
