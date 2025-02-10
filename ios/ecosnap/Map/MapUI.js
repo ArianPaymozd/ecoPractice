@@ -364,8 +364,8 @@ const MapUI = ({useMapHelpers}) => {
               for (const i in stationData) {
                 const newStation = {...stationData[i]}
                 if (newStation.stationID === selectedStation.stationID) {
-                  newStation.stationLat = oldLocation.lat
-                  newStation.stationLng = oldLocation.lng
+                  newStation.stationLat = initialLocation.lat
+                  newStation.stationLng = initialLocation.lng
                 }
                 newStationData.push(newStation)
               }

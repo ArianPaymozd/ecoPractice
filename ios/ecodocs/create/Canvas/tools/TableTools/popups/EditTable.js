@@ -113,7 +113,7 @@ const EditTable = ({useCanvasHelpers, useTableToolHelpers}) => {
             }}
           >
             <TouchableOpacity
-              onPress={() => setColumnCount(columnCount - 1)}
+              onPress={() => setColumnCount(columnCount === 1 ? columnCount : columnCount - 1)}
             >
               <EcoMinus 
                 height={getResponsiveHeight(15)}
@@ -164,7 +164,7 @@ const EditTable = ({useCanvasHelpers, useTableToolHelpers}) => {
             }}
           >
             <TouchableOpacity
-              onPress={() => setRowCount(rowCount - 1)}
+              onPress={() => setRowCount(rowCount === 1 ? rowCount : rowCount - 1)}
             >
               <EcoMinus 
                 height={getResponsiveHeight(15)}

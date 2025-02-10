@@ -43,8 +43,8 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   
   
   // STATE VALUES
-  const [columnCount, setColumnCount] = useState(Object.keys(selected).filter((key => key.startsWith("column_"))).length)
-  const [rowCount, setRowCount] = useState(Object.keys(selected).filter((key => key.startsWith("row_"))).length)
+  const [columnCount, setColumnCount] = useState(Object.keys(selected).filter(key => {return key.startsWith("column_")}).length)
+  const [rowCount, setRowCount] = useState(Object.keys(selected).filter(key => key.startsWith("row_")).length)
   const [showCheckTools, setShowCheckTools] = useState(false)
   const [showRadioTools, setShowRadioTools] = useState(false)
   const [showAlignmentTools, setShowAlignmentTools] = useState(false)
@@ -90,6 +90,11 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   useEffect(() => {
     height.value = keyboardHeight
   }, [keyboardHeight])
+
+  useEffect(() => {
+    setColumnCount(Object.keys(selected).filter(key => key.startsWith("column_")).length)
+    setRowCount(Object.keys(selected).filter(key => key.startsWith("row_")).length)
+  }, [selected])
   
   
   
@@ -104,6 +109,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   // HANDLERS
 
   const handleDeleteTableElement = () => {
+    if (!selectedElement) return
     addAction(`delete`, selectedElement)
     const newElements = elements.filter(doc => doc.elementID !== selectedElement.elementID)
     dispatch(replaceElements(newElements))

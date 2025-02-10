@@ -548,7 +548,7 @@ const useProjectHelpers = () => {
   
         const label =
           sort === 'favorite' ?
-            idx === "0" ?
+            project.favorite ?
               'Favorites'
             : 'Non-Favorites'
           : project[sortMap[sort]];

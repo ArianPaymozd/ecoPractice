@@ -2009,6 +2009,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
     dispatch(replaceElements(newElements))
     if (selected && selected.elementID === lastAction.value.elementID && lastAction.action !== "add") {
       setSelected(lastAction.value)
+      if (lastAction.value.elementType === "table") {
+        tableData.value = lastAction.value
+        setTableElements(lastAction.value.cells)
+        cellInfo.value = lastAction.value.cells
+      }
       resizeHeight.value = lastAction.value.height
       resizeWidth.value = lastAction.value.width
     }
@@ -2064,6 +2069,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
     dispatch(replaceElements(newElements))
     if (selected && selected.elementID === lastAction.value.elementID) {
       setSelected(lastAction.value)
+      if (lastAction.value.elementType === "table") {
+        tableData.value = lastAction.value
+        setTableElements(lastAction.value.cells)
+        cellInfo.value = lastAction.value.cells
+      }
       resizeHeight.value = lastAction.value.height
       resizeWidth.value = lastAction.value.width
     }

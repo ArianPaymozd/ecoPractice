@@ -165,7 +165,6 @@ const TableTools = ({useCanvasHelpers}) => {
             position: 'absolute',
             top: 0,
             left: 0,
-            width: deviceHeight,
             height: getResponsiveHeight(146),
             backgroundColor: "#1E1E1E",
             borderTopWidth: 1,

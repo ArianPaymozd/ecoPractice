@@ -110,8 +110,19 @@ const globalDataSlice = createSlice({
       }
     },
     replaceImages: (state, action) => {
+      const removeDuplicates = (arr, key) => {
+        const seen = new Set();
+        return arr.filter(item => {
+          const value = key ? item[key] : item;
+          if (seen.has(value)) {
+            return false;
+          }
+          seen.add(value);
+          return true;
+        });
+      }
       if (action.payload && Array.isArray(action.payload)) {
-        state.images = action.payload
+        state.images = removeDuplicates(action.payload)
       }
     },
     replaceFiltered: (state, action) => {
