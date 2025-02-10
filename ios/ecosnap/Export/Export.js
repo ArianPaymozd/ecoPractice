@@ -33,7 +33,7 @@ const Export = () => {
 
   const helpers = useExportHelpers();
   const {
-    exports,
+    exports, setExports,
     pdfUri, setPdfUri,
     showFilter, setShowFilter,
     selectedStations,
@@ -127,11 +127,21 @@ const Export = () => {
               <View
                 style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: getResponsiveHeight(4) }}
               >
-                <TouchableOpacity hitSlop={getResponsiveHeight(10)} onPress={() => handleCheckAll()}>
-                  <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
-                    Select All {exports.length > 1 ? `(${exports.length})` : null}
-                  </Text>
-                </TouchableOpacity>
+                {filteredImages.length === exports.length ?
+                  <TouchableOpacity hitSlop={getResponsiveHeight(10)} onPress = {() => setExports([])}>
+                    <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
+                      Unselect All {exports.length > 1 ? `(${exports.length})` : null}
+                    </Text>
+                  </TouchableOpacity>
+                  :
+                  <TouchableOpacity hitSlop={getResponsiveHeight(10)} onPress={() => handleCheckAll()}>
+                    <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
+                      Select All {exports.length > 0 ? `(${exports.length})` : null}
+                    </Text>
+                  </TouchableOpacity>
+                  //when max, unselect, 
+                  //check is exports === how many photos are in export?
+                }
                 <TouchableOpacity
                   hitSlop={getResponsiveHeight(10)}
                   style={{ flexDirection: 'row', alignItems: 'center' }}

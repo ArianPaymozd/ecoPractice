@@ -116,7 +116,7 @@ const useMapHelpers = () => {
     setUserLocation({latitude: location.coords.latitude, longitude: location.coords.longitude});
   };
 
-  const zoomToStations = async () => {
+  const zoomToUserAndStations = async () => {
     const coords = [
       {
         latitude: userLocation.latitude,
@@ -137,6 +137,43 @@ const useMapHelpers = () => {
       },
     });
   };
+
+  const zoomToStations = async () => {
+    const coords = [
+      {
+        latitude: selectedStation.stationLat,
+        longitude: selectedStation.stationLng
+      }
+    ]
+    mapRef.current && mapRef.current.fitToCoordinates(coords, {
+      animated: true,
+      edgePadding: {
+        top: 240,
+        right: 40,
+        bottom: 140,
+        left: 40,
+      },
+    });
+    console.log('yooooooo')
+  };
+
+  const zoomToUser = async () => {
+    const coords = [
+      {
+        latitude: userLocation.latitude,
+        longitude: userLocation.longitude
+      }
+    ]
+    mapRef.current && mapRef.current.fitToCoordinates(coords, {
+      animated: true,
+      edgePadding: {
+        top: 240,
+        right: 40,
+        bottom: 140,
+        left: 40,
+      },
+    });
+  }
 
   const selectMarker = (station) => {
     console.log("UNPLACED", station.stationLat, station.stationLng)
@@ -274,6 +311,8 @@ const useMapHelpers = () => {
     selectMarker,
     deselectMarker,
     relocateStation,
+    zoomToUser,
+    zoomToUserAndStations,
 
 
 

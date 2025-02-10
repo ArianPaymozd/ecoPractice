@@ -277,7 +277,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                   />
                 </View>
               }
-              <View style={{ height: getResponsiveHeight(keyboardHeight > 0 ? keyboardHeight : 200) }}></View>
+              <View style={{ height: getResponsiveHeight(keyboardHeight > 0 ? 450 : 200) }}></View>
             </Pressable>
           </ScrollView>
         </View>

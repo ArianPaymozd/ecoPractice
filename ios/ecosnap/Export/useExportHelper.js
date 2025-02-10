@@ -840,9 +840,6 @@ const useExportHelpers = () => {
     }
     setExports(newExports);
   };
-      
-    
-    
 
 
 const styles = StyleSheet.create({
