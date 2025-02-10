@@ -18,13 +18,13 @@ import EcoSearchBackArrow from '../../../assets/icons/EcoSearchBackArrow.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useDispatch } from 'react-redux';
-import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap,  } from '../../../slices/projectRenderSlice';
+import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap, } from '../../../slices/projectRenderSlice';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import Search from '../../../../ecoUI/Search';
 import TabletProject from '../../../components/TabletProject';
 import { replaceFiltered } from '../../../../slices/globalDataSlice';
 
-const ProjectPage = ({useProjectHelpers}) => {
+const ProjectPage = ({ useProjectHelpers }) => {
   const {
     setFilteredAAs,
     filteredAAs,
@@ -44,7 +44,7 @@ const ProjectPage = ({useProjectHelpers}) => {
     listView,
     setListView,
     setProjectStations,
-    
+
   } = useGlobalState();
   const {
     orgs,
@@ -55,7 +55,7 @@ const ProjectPage = ({useProjectHelpers}) => {
     deviceHeight,
     projectID,
     getResponsiveWidth,
-    getResponsiveHeight, 
+    getResponsiveHeight,
     getResponsiveTabletHeight,
     getResponsiveTabletWidth,
     userEmail,
@@ -103,7 +103,7 @@ const ProjectPage = ({useProjectHelpers}) => {
 
 
 
-    
+
     styles,
   } = useProjectHelpers;
 
@@ -121,8 +121,8 @@ const ProjectPage = ({useProjectHelpers}) => {
         </View> */}
         {!searching &&
           <View
-            style={{ 
-              flexDirection: 'row', 
+            style={{
+              flexDirection: 'row',
               zIndex: 5,
               marginTop: isTablet ? getResponsiveTabletHeight(60) : getResponsiveHeight(68),
               justifyContent: 'space-between',
@@ -141,7 +141,7 @@ const ProjectPage = ({useProjectHelpers}) => {
               alignItems: 'center',
             }}>
               {isConnected && userRole.role < 2 && <TouchableOpacity
-              hitSlop={getResponsiveHeight(10)}
+                hitSlop={getResponsiveHeight(10)}
                 onPress={() => {
                   dispatch(openArchive())
                   setShowMainNav(false)
@@ -154,29 +154,31 @@ const ProjectPage = ({useProjectHelpers}) => {
                   />
                 </View>
               </TouchableOpacity>}
-              {!isTablet && <SvgButton 
+              {!isTablet && <SvgButton
                 hitSlop={getResponsiveHeight(10)}
                 style={{ marginLeft: getResponsiveWidth(20) }}
                 onPress={() => setListView((prev) => !prev)}
               >
-                  {!listView &&
-                    <EcoRow
-                      height={getResponsiveHeight(21)}
-                      width={getResponsiveHeight(21)}
-                    />
-                  }
-                  {listView &&
-                    <EcoGrid 
-                      height={getResponsiveHeight(21)}
-                      width={getResponsiveHeight(21)}
-                    />
-                  }
+                {!listView &&
+                  <EcoRow
+                    height={getResponsiveHeight(21)}
+                    width={getResponsiveHeight(21)}
+                  />
+                }
+                {listView &&
+                  <EcoGrid
+                    height={getResponsiveHeight(21)}
+                    width={getResponsiveHeight(21)}
+                  />
+                }
               </SvgButton>}
               <SvgButton
                 hitSlop={getResponsiveHeight(10)}
-                style={{ marginLeft: isTablet
-                  ? getResponsiveTabletWidth(24)
-                  : getResponsiveWidth(20) }}
+                style={{
+                  marginLeft: isTablet
+                    ? getResponsiveTabletWidth(24)
+                    : getResponsiveWidth(20)
+                }}
                 onPress={() => {
                   replaceFiltered([]);
                   dispatch(editProjectSearch(''));
@@ -184,10 +186,10 @@ const ProjectPage = ({useProjectHelpers}) => {
                   setShowMainNav(false);
                 }}
               >
-                  <EcoSearch
-                    height={getResponsiveHeight(21)}
-                    width={getResponsiveHeight(21)}
-                  />
+                <EcoSearch
+                  height={getResponsiveHeight(21)}
+                  width={getResponsiveHeight(21)}
+                />
               </SvgButton>
             </View>
           </View>
@@ -196,7 +198,7 @@ const ProjectPage = ({useProjectHelpers}) => {
           <View style={{
             marginTop: getResponsiveHeight(60),
           }}>
-            <Search 
+            <Search
               backHandler={() => {
                 dispatch(replaceFiltered(projects));
                 dispatch(editProjectSearch(''));
@@ -262,21 +264,21 @@ const ProjectPage = ({useProjectHelpers}) => {
               zIndex: 5,
             }}
           >
-            <SvgButton 
+            <SvgButton
               onPress={() => setListView((prev) => !prev)}
               hitSlop={getResponsiveHeight(10)}
             >
-                {!listView &&
-                  <EcoRow />
-                }
-                {listView &&
-                  <EcoGrid />
-                }
+              {!listView &&
+                <EcoRow />
+              }
+              {listView &&
+                <EcoGrid />
+              }
             </SvgButton>
           </View>
         }
         {!searching &&
-          <View style={{ 
+          <View style={{
             zIndex: 5,
             marginTop: isTablet ? getResponsiveTabletHeight(40) : getResponsiveHeight(36),
           }}>
@@ -319,10 +321,10 @@ const ProjectPage = ({useProjectHelpers}) => {
           <ScrollView
             showsVerticalScrollIndicator={false}
             stickyHeaderIndices={expantionMap.length ? [0] : null}
-            style={{ 
-              height: getResponsiveHeight(612), 
-              position: 'absolute', 
-              marginTop: isTablet ? getResponsiveTabletHeight(36) : getResponsiveHeight(32), 
+            style={{
+              height: getResponsiveHeight(612),
+              position: 'absolute',
+              marginTop: isTablet ? getResponsiveTabletHeight(36) : getResponsiveHeight(32),
               //top: !searching ? getResponsiveHeight(32) : getResponsiveHeight(20) 
             }}
           >
@@ -379,25 +381,25 @@ const ProjectPage = ({useProjectHelpers}) => {
                     <View
                       style={{
                         width: getResponsiveWidth(358),
-                        marginTop: index === 0 ? 0 : 
-                        isTablet 
-                        ? getResponsiveTabletHeight(36)
-                        : getResponsiveHeight(36),
+                        marginTop: index === 0 ? 0 :
+                          isTablet
+                            ? getResponsiveTabletHeight(36)
+                            : getResponsiveHeight(36),
                         //marginLeft: index % 2 === 0 & Device.deviceType===2 ? getResponsiveTabletWidth(0) : getResponsiveTabletWidth(20),
                       }}
                     >
                       {!expantionMap.length &&
-                      <Text
-                        style={{
-                          fontFamily: 'Poppins-SemiBold',
-                          color: '#f1f1f1',
-                          fontSize: isTablet
-                          ? getResponsiveTabletHeight(17)
-                          : getResponsiveHeight(16),
-                        }}
-                      >
-                        {catagory}
-                      </Text>
+                        <Text
+                          style={{
+                            fontFamily: 'Poppins-SemiBold',
+                            color: '#f1f1f1',
+                            fontSize: isTablet
+                              ? getResponsiveTabletHeight(17)
+                              : getResponsiveHeight(16),
+                          }}
+                        >
+                          {catagory}
+                        </Text>
                       }
                       {projectData.length > 10 && <View
                         onPress={() => {
@@ -405,7 +407,7 @@ const ProjectPage = ({useProjectHelpers}) => {
                           dispatch(replaceFiltered(projectData));
                         }}
                       >
-                        <Text
+                        {/* <Text
                           style={{
                             fontFamily: 'Poppins-SemiBold',
                             color: '#f1f1f1',
@@ -415,7 +417,7 @@ const ProjectPage = ({useProjectHelpers}) => {
                           }}
                         >
                           {catagory}
-                        </Text>
+                        </Text> */}
                         {projectData.length > 10 && <TouchableOpacity
                           onPress={() => {
                             dispatch(replaceExpantionMap(catagory));
@@ -446,14 +448,14 @@ const ProjectPage = ({useProjectHelpers}) => {
                               <View
                                 style={{
                                   height: isTablet
-                                  ? getResponsiveTabletHeight(136)
-                                  : projectHeight,
+                                    ? getResponsiveTabletHeight(136)
+                                    : projectHeight,
                                   width: projectWidth,
                                   marginVertical: projectVerticalMargin,
                                   marginRight: !listView && idx % 2 === 0 ? getResponsiveWidth(14) : 0,
                                 }}
                               >
-                                {!isTablet 
+                                {!isTablet
                                   ? <Project
                                     favorite={project.favorite}
                                     projObj={project}
@@ -461,7 +463,7 @@ const ProjectPage = ({useProjectHelpers}) => {
                                     projectName={project.projectName}
                                     projectID={project.projectID}
                                     showMore={true}
-                                  /> 
+                                  />
                                   : <TabletProject
                                     favorite={project.favorite}
                                     projObj={project}

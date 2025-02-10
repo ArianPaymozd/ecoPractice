@@ -282,7 +282,7 @@ const Modal = ({useCatalogHelpers}) => {
                   flexDirection: 'row', 
                   marginTop: getResponsiveHeight(28), 
                   alignItems: 'center',
-                  marginBottom: permissions[`${projectID}_delete`] === false ? getResponsiveHeight(30) : 0,
+                  marginBottom: permissions[`${projectID}_delete`] || app === "ecosphere" === false ? getResponsiveHeight(30) : 0,
                 }}
                 onPress={() => {
                   if (app === 'ecosphere') {
