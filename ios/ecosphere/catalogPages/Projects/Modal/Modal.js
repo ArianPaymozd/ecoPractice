@@ -283,7 +283,7 @@ const Modal = ({useCatalogHelpers}) => {
                   flexDirection: 'row', 
                   marginTop: getResponsiveHeight(28), 
                   alignItems: 'center',
-                  marginBottom: permissions[`${projectID}_delete`] || permissions[`${modalProjectID}_delete`] ? getResponsiveHeight(30) : 0,
+                  marginBottom: permissions[`${projectID}_delete`] || permissions[`${modalProjectID}_delete`] ? getResponsiveHeight(0) : 0,
                 }}
                 onPress={() => {
                   if (app === 'ecosphere') {
@@ -369,11 +369,12 @@ const Modal = ({useCatalogHelpers}) => {
                   </Text>
                 </Pressable>
               }
-              {
+
+              {/* {
                 !permissions[`${projectID}_archive`] 
                   ? <View style={{ height: getResponsiveHeight(20) }} /> 
                   : <View />
-              }
+              } */}
             </>
           }
         </View>

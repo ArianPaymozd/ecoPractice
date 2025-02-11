@@ -177,8 +177,18 @@ const useOrgModalHelpers = (toggler) => {
   };
 
   const handleInvite = async () => {
-    if (!emailRegex.test(inviteRecipient) || inviteRecipient === userEmail) {
+    if (!emailRegex.test(inviteRecipient)) {
       setOrgInviteErrMsg('Please enter a valid email address.');
+      return;
+    }
+    
+    if (inviteRecipient === userEmail) {
+      setOrgInviteErrMsg('You cannot invite yourself.');
+      return;
+    }
+
+    if (roles.find((user) => user.email === inviteRecipient)) {
+      setOrgInviteErrMsg('User already exists in this organization.');
       return;
     }
 

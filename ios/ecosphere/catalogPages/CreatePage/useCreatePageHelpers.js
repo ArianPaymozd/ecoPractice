@@ -435,18 +435,23 @@ const useCreatePageHelpers = () => {
   };
 
   const handleCreateFolder = async () => {
-    if (!newFolder.length || newFolder[0] === ' ' || folders.some((folder) => folder.folder === newFolder)) {
+    if (!newFolder.length || newFolder[0] === ' ') {
       setFolderError('Please enter a valid folder name.');
       return;
     }
-    if (folders.includes(newFolder)) {
-      setFolderError('A folder with this name already exists. Please enter another folder name.');
+    
+    if (folders.some(folderObj => folderObj.folder === newFolder)) {
+      console.log('yooooo')
+      //setFolderError('A folder with this name already exists. Please enter another folder name.');
+      dispatch(replacePopupMsg({ message: `A folder with name already exists.`, success: false }));
+      dispatch(triggerPopupMsgClear());
       return;
     }
     await createFolder(orgCode, newFolder, (msg) => dispatch(replacePopupMsg(msg)), dispatch(triggerPopupMsgClear()));
     await getOrgFolders(orgCode);
     setFolderError('');
     setCreatingFolder(false);
+    setNewFolder('');
   };
 
   const handleCreateAsset = async () => {
