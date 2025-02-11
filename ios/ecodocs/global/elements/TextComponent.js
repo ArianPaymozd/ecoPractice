@@ -18,8 +18,7 @@ const TextComponent = ({element}) => {
           width: "100%",
           fontWeight: element.bold ? "bold" : "normal",
           fontStyle: element.italic ? "italic" : "normal",
-          borderBottomWidth: element.underline ? 1 : 0,
-          borderBottomColor: element.underline ? element.color : 'transparent',
+          textDecorationLine: element.underline ? "underline" : "none",
         }}
         setSelectedText={() => {}}
         handler={(value) => handleEditElement( "text", value, element.elementID)}

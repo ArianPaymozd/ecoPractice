@@ -1325,7 +1325,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
           break
         }
       }
-      if (shrinkDown && row <= topRow + 1) {
+      if (shrinkDown) {
         let heightDifference = 0
         for (let i = topRow; i < row; i++) {
           heightDifference += tableData.value[`row_${i}_height`]
@@ -1363,9 +1363,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
           break
         }
       }
-      if (shrinkUp && row >= bottomRow - 1) {
+      if (shrinkUp) {
         let heightDifference = 0
-        for (let i = row; i < bottomRow; i++) {
+        for (let i = row + 1; i <= bottomRow; i++) {
           heightDifference += tableData.value[`row_${i}_height`]
         }
         if (cS.rowStart > row) {
@@ -1400,7 +1400,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
           break
         }
       }
-      if (shrinkRight && column <= leftColumn + 1) {
+      if (shrinkRight) {
         let widthDifference = 0
         for (let i = leftColumn; i < column; i++) {
           widthDifference += tableData.value[`column_${i}_width`]
@@ -1438,9 +1438,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
           break
         }
       }
-      if (shrinkLeft && column >= rightColumn - 1) {
+      if (shrinkLeft) {
         let widthDifference = 0
-        for (let i = column; i < rightColumn; i++) {
+        for (let i = column + 1; i <= rightColumn; i++) {
           widthDifference += tableData.value[`column_${i}_width`]
         }
         if (cS.columnStart > column) {
@@ -1596,7 +1596,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   // FUNCTIONS
   const orderElements = () => {
-    let newElements = [...elements].sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).filter(doc => !doc.cellID)
+    console.log("ORDERING", elements.some(e => !e.index))
+    let newElements = elements.some(e => {
+      console.log(e)
+      return !e.index && e.index !== 0
+    }) 
+    ? [...elements].sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).filter(doc => !doc.cellID)
+    : [...elements].sort((a, b) => a.index - b.index).filter(doc => !doc.cellID)
     const inTable = {}
     let cells = []
     for (const element of newElements.filter(doc => doc.elementType === "table")) {

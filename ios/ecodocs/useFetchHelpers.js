@@ -214,6 +214,25 @@ export const createFetchHelpers = (context) => {
     });
   }
 
+
+  const updateElements = async(formID, versionID, versionNumber, elements) => {
+    await fetch(`${Config.ECODOCS_SERVER}/api/elements/update`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify(
+        {
+          formID: formID,
+          versionNumber: versionNumber,
+          versionID: versionID,
+          elements: elements
+        }
+      ),
+    });
+  }
+
   const updateELementImage = async(element, uri) => {
     let formData = new FormData();
     let localUri = uri;
@@ -666,6 +685,7 @@ export const createFetchHelpers = (context) => {
     createElements,
     getElements,
     updateElement,
+    updateElements,
     updateELementImage,
     deleteElement,
 
