@@ -44,6 +44,7 @@ const Modal = ({useCatalogHelpers}) => {
   const {
     isModalVisible,
     folders,
+    modalProjectID,
   } = useGlobalState();
 
   const {
@@ -282,7 +283,7 @@ const Modal = ({useCatalogHelpers}) => {
                   flexDirection: 'row', 
                   marginTop: getResponsiveHeight(28), 
                   alignItems: 'center',
-                  marginBottom: permissions[`${projectID}_delete`] || app === "ecosphere" === false ? getResponsiveHeight(30) : 0,
+                  marginBottom: permissions[`${projectID}_delete`] || permissions[`${modalProjectID}_delete`] ? getResponsiveHeight(30) : 0,
                 }}
                 onPress={() => {
                   if (app === 'ecosphere') {
@@ -345,7 +346,7 @@ const Modal = ({useCatalogHelpers}) => {
                   </Text>
                 </Pressable>
               }
-              {permissions[`${projectID}_archive`] || app === "ecosphere"
+              {permissions[`${projectID}_delete`] || permissions[`${modalProjectID}_delete`]
                 &&
                 <Pressable
                   style={{
