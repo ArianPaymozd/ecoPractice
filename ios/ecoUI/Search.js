@@ -10,7 +10,7 @@ import SvgButton from './SvgButton';
 
 
 const Search = ({ 
-  placeholder, 
+  placeholder='Search', 
   backHandler, 
   clearHandler, 
   autofocus=false, 
@@ -82,6 +82,8 @@ const Search = ({
             color: '#F1F1F1',
             fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(16) : getResponsiveHeight(14.5),
             fontFamily: 'Lato-Medium',
+            maxWidth: Device.deviceType===2 ? getResponsiveTabletWidth(450) : getResponsiveWidth(275),
+            width: Device.deviceType===2 ? getResponsiveTabletWidth(450) : getResponsiveWidth(275),
           }}
           numberOfLines={1}
         />

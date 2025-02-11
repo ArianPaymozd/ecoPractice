@@ -15,17 +15,31 @@ import { replaceProjectID } from '../../slices/globalDataSlice';
 import { useDispatch } from 'react-redux';
 
 const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
-  const { isConnected, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
-  const { setShowCreatePage, setSelectedApp, setShowLicensePage, setShowStripe } = useGlobalState();
+  const { 
+    isConnected, 
+    getResponsiveWidth, 
+    getResponsiveHeight,
+    projectID,
+  } = useUniversalState();
+
+  const { 
+    setShowCreatePage, 
+    setSelectedApp, 
+    setShowLicensePage, 
+    setShowStripe,
+  } = useGlobalState();
+
   const dispatch = useDispatch();
+
   return (
-    <View style={{ ...gridArea(844, 9, [735, 0, 844, 9]), ...styles.mainNavBar }}>
-      <View style={{ ...gridArea(109, 9, [-30, 3, 30, 6]), flexDirection: 'row', justifyContent: 'center' }}>
-        <TouchableOpacity style={{...styles.createPageBtn, height: getResponsiveHeight(58)}} onPress={() => setShowCreatePage((prev) => !prev)}>
-          {/* <Text style={{ color: 'white', fontSize: getResponsiveHeight(40), height: getResponsiveHeight(54) }}>+</Text> */}
-          <EcoCreateAdd width={getResponsiveWidth(24)} height={getResponsiveHeight(24)}/>
-        </TouchableOpacity>
-      </View>
+    <View style={{ ...gridArea(844, 9, [762, 0, 844, 9]), ...styles.mainNavBar }}>
+      {!projectID.length &&
+        <View style={{ ...gridArea(109, 9, [-30, 3, 30, 6]), flexDirection: 'row', justifyContent: 'center' }}>
+          <TouchableOpacity style={{...styles.createPageBtn, height: getResponsiveHeight(52)}} onPress={() => setShowCreatePage((prev) => !prev)}>
+            <EcoCreateAdd width={getResponsiveWidth(24)} height={getResponsiveHeight(21)}/>
+          </TouchableOpacity>
+        </View>
+    }
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 2]), justifyContent: 'center' }}>
         <TouchableOpacity
           onPress={() => {
@@ -35,8 +49,8 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
           style={{ alignItems: 'center' }}
         >
           <EcoFolder
-            width={getResponsiveWidth(22)}
-            style={{ marginBottom: getResponsiveHeight(8) }}
+            width={getResponsiveWidth(20)}
+            style={{ marginBottom: getResponsiveHeight(5) }}
             stroke={omnibarSelectionState !== 'projects' ? '#5A5A5A' : '#F1F1F1'}
           />
           <Text
@@ -66,8 +80,8 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
             </View>
           )}
           <EcoOrgGroup
-            width={getResponsiveWidth(27)}
-            style={{ marginBottom: getResponsiveHeight(10) }}
+            width={getResponsiveWidth(25)}
+            style={{ marginBottom: getResponsiveHeight(6) }}
             fill={omnibarSelectionState !== 'org' ? '#5A5A5A' : '#F1F1F1'}
           />
           <Text
@@ -81,7 +95,11 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
           </Text>
         </TouchableOpacity>
       </View>
-      <View style={{ ...gridArea(844, 9, [0, 5, 844, 6]), justifyContent: 'center' }}>
+      <View 
+        style={{ ...gridArea(844, 9, [0, 5, 844, 6]), 
+        justifyContent: 'center',
+        marginLeft: getResponsiveWidth(8)
+      }}>
         <TouchableOpacity
           onPress={() => setOmnibarSelectionState('alerts')}
           style={{ alignItems: 'center' }}
@@ -93,8 +111,8 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
             </View>
           )}
           <EcoDataGraph
-            width={getResponsiveWidth(25)}
-            style={{ marginBottom: getResponsiveHeight(10) }}
+            width={getResponsiveWidth(22)}
+            style={{ marginBottom: getResponsiveHeight(6) }}
             fill={omnibarSelectionState !== 'alerts' ? '#5A5A5A' : '#F1F1F1'}
           />
           <Text
@@ -120,8 +138,8 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
             </View>
           )}
           <EcoProfile
-            width={getResponsiveWidth(22)}
-            style={{ marginBottom: getResponsiveHeight(8) }}
+            width={getResponsiveWidth(20)}
+            style={{ marginBottom: getResponsiveHeight(5) }}
             fill={omnibarSelectionState !== 'settings' ? '#5A5A5A' : '#F1F1F1'}
           />
           <Text
@@ -142,8 +160,8 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
 const styles = StyleSheet.create({
   mainNavBar: {
     backgroundColor: '#2A2A2A',
-    borderTopLeftRadius: 14,
-    borderTopRightRadius: 14,
+    borderTopLeftRadius: 5,
+    borderTopRightRadius: 5,
     zIndex: 10,
   },
   createPageBtn: {

@@ -84,7 +84,7 @@ const SupportPage = ({useSettingsHelpers}) => {
         setMessageError(false);
       }}
       padding={true}
-      offset={avoidanceOffset}
+      offset={-120}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(32) }}>
         <View style={{ marginRight: getResponsiveWidth(14) }}>
@@ -135,7 +135,7 @@ const SupportPage = ({useSettingsHelpers}) => {
         }
       </View>
       <View style={{ marginTop: getResponsiveHeight(24) }}>
-        <Text style={{ ...styles.inputQuestion }}>Which app did your issue occur in *</Text>
+        <Text style={{ ...styles.inputQuestion }}>Which app did your issue occur in? *</Text>
       </View>
       <TouchableOpacity
         onPress={() => {

@@ -168,7 +168,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
                 fontSize: getResponsiveHeight(14),
               }}
             >
-              Can Create Assets
+              Can Create Data
             </Text>
             <Text
               style={{
@@ -224,7 +224,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
                 fontSize: getResponsiveHeight(14),
               }}
             >
-              Can Edit Assets
+              Can Edit Data
             </Text>
             <Text
               style={{
@@ -286,7 +286,7 @@ const MemberControl = ({ useManageAccessHelpers }) => {
                   marginRight: getResponsiveWidth(12),
                 }}
               >
-                Can Delete Assets
+                Can Delete Data
               </Text>
               {selectedMember.role === 2 ? <EcoLocked /> : <View/>}
             </View>
@@ -328,7 +328,11 @@ const MemberControl = ({ useManageAccessHelpers }) => {
               />
             </View> :
             <TouchableOpacity
-              onPress={() => handleUpdatePermissions(selectedMember.email, 'delete', !selectedMember[`${modalProjectID}_delete`])}
+              onPress={() => handleUpdatePermissions(
+                selectedMember.email, 
+                'delete', 
+                !selectedMember[`${modalProjectID}_delete`]
+              )}
               style={{
                 height: getResponsiveHeight(16),
                 width: getResponsiveWidth(28),

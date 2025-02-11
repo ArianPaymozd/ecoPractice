@@ -85,8 +85,13 @@ const SupportPage = ({useSettingsHelpers}) => {
       }}
       padding={true}
       offset={avoidanceOffset}
+      
     >
-      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: getResponsiveHeight(32) }}>
+      <View style={{ 
+        flexDirection: 'row', 
+        alignItems: 'center', 
+        marginTop: getResponsiveHeight(24) 
+      }}>
         <View style={{ marginRight: getResponsiveWidth(14) }}>
           <SvgButton
             onPress={() => {
@@ -106,7 +111,7 @@ const SupportPage = ({useSettingsHelpers}) => {
         </View>
         <Text style={{ ...styles.header }}>Support</Text>
       </View>
-      <View style={{ marginTop: getResponsiveHeight(40) }}>
+      <View style={{ marginTop: getResponsiveHeight(24) }}>
         <Text style={{ ...styles.inputQuestion }}>Subject *</Text>
       </View>
       <View
@@ -135,7 +140,7 @@ const SupportPage = ({useSettingsHelpers}) => {
         }
       </View>
       <View style={{ marginTop: getResponsiveHeight(24) }}>
-        <Text style={{ ...styles.inputQuestion }}>Which app did your issue occur in *</Text>
+        <Text style={{ ...styles.inputQuestion }}>Which app did your issue occur in? *</Text>
       </View>
       <TouchableOpacity
         onPress={() => {
