@@ -46,6 +46,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     getTemplate,
     getTemplates,
     getVersions,
+    updateElements,
   } = useFetchHelpers()
   
   
@@ -153,9 +154,11 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     returnList(full = false) {
       let current = this.head;
       let result = [];
+      let i = 0
       while (current) {
-        result.push(full ? current.value : current.value.elementID)
+        result.push(full ? {...current.value, index: i} : current.value.elementID)
         current = current.next;
+        i++
       }
       return result
     }
@@ -986,6 +989,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     }
     const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
     const list = listRef.current.returnList(true)
+    await updateElements(docInfo.formID, docInfo.currentVersion, list[0].versionNumber, list)
     await createVersion(docInfo.formID, list, uri, false)
     const {template, elements} = await getTemplate(docInfo.formID)
     const docs = await getTemplates()

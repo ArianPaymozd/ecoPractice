@@ -112,7 +112,7 @@ const useDocHelpers = (useCreateHelpers) => {
     for (const i of result) {
       const item = name.length > 0 ? i : { item: i };
       const formTags = tags.find(i => i && i.formID === item.item.formID)?.tags || []
-      if (filterTags.every(tag => formTags.includes(tag))) {
+      if (filterTags.every(tag => formTags.some(i => i.toLowerCase() === tag.toLowerCase()))) {
         newDisplay.push(item.item)
       }
     }
@@ -127,7 +127,7 @@ const useDocHelpers = (useCreateHelpers) => {
 
   const handleEditFilterTags = (type, tag = filterTagName) => {
     const newTags = type === 'add' ? [...filterTags, filterTagName] : filterTags.filter(t => t !== tag)
-    if (filterTags.includes(tag) && type === "add") {
+    if (filterTags.some(i => i.toLowerCase() === tag.toLowerCase()) && type === "add") {
       dispatch(replacePopupMsg({ message: `Tag already exists.`, success: false }));
       dispatch(triggerPopupMsgClear());
     } else if (tag.length <= 0 && type === "add") {
@@ -138,7 +138,7 @@ const useDocHelpers = (useCreateHelpers) => {
       const newDisplay = []
       for (const form of forms) {
         const formTags = tags.find(i => i && i.formID === form.formID)?.tags || []
-        if (newTags.every(tag => formTags.includes(tag))) {
+        if (newTags.every(tag => formTags.some(i => i.toLowerCase() === tag.toLowerCase()))) {
           newDisplay.push(form)
         }
       }
