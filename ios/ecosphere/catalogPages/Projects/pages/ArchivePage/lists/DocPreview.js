@@ -130,6 +130,7 @@ const DocPreview = ({useArchiveHelpers}) => {
         style={{
           paddingHorizontal: getResponsiveWidth(16),
           marginTop: getResponsiveHeight(24),
+          
         }}
       >
 				{!selectedDocItem.image && <View 
@@ -143,8 +144,8 @@ const DocPreview = ({useArchiveHelpers}) => {
 
 				{selectedDocItem.image && <Image
 					style={{
-						width: getResponsiveWidth(358),
-						height: getResponsiveHeight(463),
+						maxWidth: getResponsiveWidth(358),
+            aspectRatio: selectedDocItem.width / selectedDocItem.height,
 						marginRight: getResponsiveWidth(16),
 					}}
 					source={{uri: selectedDocItem.image}}

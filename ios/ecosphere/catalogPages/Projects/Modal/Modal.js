@@ -282,8 +282,7 @@ const Modal = ({useCatalogHelpers}) => {
                 style={{ 
                   flexDirection: 'row', 
                   marginTop: getResponsiveHeight(28), 
-                  alignItems: 'center',
-                  marginBottom: permissions[`${projectID}_delete`] || permissions[`${modalProjectID}_delete`] ? getResponsiveHeight(0) : 0,
+                  alignItems: 'center', marginBottom: (permissions[`${projectID}_delete`] || permissions[`${modalProjectID}_delete`]) || app === 'ecosphere' ? getResponsiveHeight(0) : getResponsiveHeight(20)
                 }}
                 onPress={() => {
                   if (app === 'ecosphere') {
@@ -317,7 +316,7 @@ const Modal = ({useCatalogHelpers}) => {
               </Pressable>
               {app === 'ecosphere' &&
                 <Pressable
-                  style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center' }}
+                  style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center', marginBottom: (permissions[`${projectID}_delete`] || permissions[`${modalProjectID}_delete`]) ? getResponsiveHeight(0) : getResponsiveHeight(20) }}
                   onPress={() => {
                     setMoving(true);
                   }}
@@ -346,7 +345,7 @@ const Modal = ({useCatalogHelpers}) => {
                   </Text>
                 </Pressable>
               }
-              {permissions[`${projectID}_delete`] || permissions[`${modalProjectID}_delete`]
+              {(permissions[`${projectID}_delete`] || permissions[`${modalProjectID}_delete`])
                 &&
                 <Pressable
                   style={{
