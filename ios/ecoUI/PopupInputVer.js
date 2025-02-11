@@ -23,6 +23,7 @@ const PopupInputVer = ({
     getResponsiveTabletWidth,
     isTablet,
   } = useUniversalState();
+  
   return ( 
     <KeyboardAvoidingView
       keyboardVerticalOffset={isTablet ? getResponsiveTabletHeight(offset) : getResponsiveHeight(offset)}

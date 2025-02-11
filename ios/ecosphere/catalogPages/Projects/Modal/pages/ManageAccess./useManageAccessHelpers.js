@@ -110,7 +110,6 @@ const useManageAccessHelpers = () => {
   // HANDLERS
 
   const handleUpdatePermissions = async (email, key, status) => {
-    console.log(key, status, email, modalProjectID)
     await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/update-user`, {
       method: 'POST',
       headers: {

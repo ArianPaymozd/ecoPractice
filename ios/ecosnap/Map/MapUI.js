@@ -268,7 +268,6 @@ const MapUI = ({useMapHelpers}) => {
               hitSlop={getResponsiveHeight(15)}
               onPress={() => {
                 moved ? setDeselecting(true) : deselectMarker();
-                moved && setMoved(false);
               }}
               style={{ flexDirection: 'row', alignItems: 'center' }}
             >

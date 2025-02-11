@@ -262,6 +262,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
               flexDirection: 'row',
               justifyContent: 'flex-end',
               zIndex: 5,
+              marginTop: getResponsiveHeight(16),
             }}
           >
             <SvgButton
@@ -320,56 +321,49 @@ const ProjectPage = ({ useProjectHelpers }) => {
         <View>
           <ScrollView
             showsVerticalScrollIndicator={false}
-            stickyHeaderIndices={expantionMap.length ? [0] : null}
+            //stickyHeaderIndices={expantionMap.length ? [0] : null}
             style={{
               height: getResponsiveHeight(612),
               position: 'absolute',
-              marginTop: isTablet ? getResponsiveTabletHeight(36) : getResponsiveHeight(32),
+              marginTop: isTablet ? getResponsiveTabletHeight(36) : !isTablet && searching ? getResponsiveHeight(16) : getResponsiveHeight(32),
               //top: !searching ? getResponsiveHeight(32) : getResponsiveHeight(20) 
             }}
           >
-            {expantionMap.length > 0 &&
-              <View>
-                <View
+            {/* {expantionMap.length > 0 &&
+              <View style={{
+                flexDirection: 'row',
+                
+              }}>
+                <Text
+                  numberOfLines={1}
                   style={{
-                    fontFamily: 'Poppins-Medium',
-                    fontSize: getResponsiveHeight(16),
+                    fontFamily: 'Poppins-SemiBold',
                     color: '#f1f1f1',
+                    fontSize: isTablet
+                      ? getResponsiveTabletHeight(17)
+                      : getResponsiveHeight(16),
                     maxWidth: getResponsiveWidth(285),
                   }}
                 >
-                  <Text>
-                    {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}
+                  {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}
+                </Text>
+
+                <TouchableOpacity
+                  onPress={() => {
+                    dispatch(replaceExpantionMap(''));
+                    replaceFiltered(projects);
+                  }}
+                >
+                  <Text style={{ 
+                    fontFamily: 'Poppins-SemiBold',
+                    color: '#93DDFF',
+                    fontSize: getResponsiveHeight(15),
+                  }}>
+                      View Less
                   </Text>
-                  <View
-                    onPress={() => {
-                      dispatch(replaceExpantionMap(''));
-                      dispatch(replaceFiltered(projects));
-                    }}
-                  >
-                    <Text
-                      numberOfLines={1}
-                      style={{
-                        fontFamily: 'Poppins-Medium',
-                        fontSize: getResponsiveHeight(16),
-                        color: '#f1f1f1',
-                        maxWidth: getResponsiveWidth(285),
-                      }}
-                    >
-                      {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap}
-                    </Text>
-                    <TouchableOpacity
-                      onPress={() => {
-                        dispatch(replaceExpantionMap(''));
-                        replaceFiltered(projects);
-                      }}
-                    >
-                      <Text style={{ fontFamily: 'Poppins-SemiBold', color: '#93ddff', fontSize: getResponsiveHeight(14) }}>View Less</Text>
-                    </TouchableOpacity>
-                  </View>
-                </View>
+                </TouchableOpacity>
               </View>
-            }
+            } */}
             <Pressable style={{
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -388,7 +382,78 @@ const ProjectPage = ({ useProjectHelpers }) => {
                         //marginLeft: index % 2 === 0 & Device.deviceType===2 ? getResponsiveTabletWidth(0) : getResponsiveTabletWidth(20),
                       }}
                     >
-                      {!expantionMap.length &&
+                      {projectData.length > 5 && !expantionMap.length ?
+                        <View style={{
+                          flexDirection: 'row',
+                          justifyContent: 'space-between',
+                        }}>
+                          <Text
+                            style={{
+                              fontFamily: 'Poppins-SemiBold',
+                              color: '#f1f1f1',
+                              fontSize: isTablet
+                                ? getResponsiveTabletHeight(17)
+                                : getResponsiveHeight(16),
+                              maxWidth: getResponsiveWidth(285),
+                            }}
+                          >
+                            {catagory}
+                          </Text>
+                      
+                          <TouchableOpacity
+                            onPress={() => {
+                              dispatch(replaceExpantionMap(catagory));
+                              replaceFiltered(projectData);
+                            }}
+                          >
+                            <Text
+                              style={{
+                                fontFamily: 'Poppins-SemiBold',
+                                color: '#93DDFF',
+                                fontSize: getResponsiveHeight(15),
+                              }}
+                            >
+                              View All
+                            </Text>
+                          </TouchableOpacity>
+                        </View>
+                          :
+                        expantionMap.length > 0 && projectData.length > 5 ?
+                          <View style={{
+                            flexDirection: 'row',
+                            justifyContent: 'space-between',
+                          }}>
+                            <Text
+                              numberOfLines={1}
+                              style={{
+                                fontFamily: 'Poppins-SemiBold',
+                                color: '#f1f1f1',
+                                fontSize: isTablet
+                                  ? getResponsiveTabletHeight(17)
+                                  : getResponsiveHeight(16),
+                                maxWidth: getResponsiveWidth(285),
+                              }}
+                            >
+                              {/* {sortState === 'name' ? expantionMap.toUpperCase()[0] : expantionMap} */}
+                              {catagory}
+                            </Text>
+            
+                            <TouchableOpacity
+                              onPress={() => {
+                                dispatch(replaceExpantionMap(''));
+                                replaceFiltered(projects);
+                              }}
+                            >
+                              <Text style={{ 
+                                fontFamily: 'Poppins-SemiBold',
+                                color: '#93DDFF',
+                                fontSize: getResponsiveHeight(15),
+                              }}>
+                                  View Less
+                              </Text>
+                            </TouchableOpacity>
+                          </View>
+                        : 
                         <Text
                           style={{
                             fontFamily: 'Poppins-SemiBold',
@@ -396,45 +461,12 @@ const ProjectPage = ({ useProjectHelpers }) => {
                             fontSize: isTablet
                               ? getResponsiveTabletHeight(17)
                               : getResponsiveHeight(16),
+                            maxWidth: getResponsiveWidth(285),
                           }}
                         >
                           {catagory}
                         </Text>
                       }
-                      {projectData.length > 10 && <View
-                        onPress={() => {
-                          dispatch(replaceExpantionMap(catagory));
-                          dispatch(replaceFiltered(projectData));
-                        }}
-                      >
-                        {/* <Text
-                          style={{
-                            fontFamily: 'Poppins-SemiBold',
-                            color: '#f1f1f1',
-                            fontSize: isTablet
-                            ? getResponsiveTabletHeight(17)
-                            : getResponsiveHeight(16),
-                          }}
-                        >
-                          {catagory}
-                        </Text> */}
-                        {projectData.length > 10 && <TouchableOpacity
-                          onPress={() => {
-                            dispatch(replaceExpantionMap(catagory));
-                            replaceFiltered(projectData);
-                          }}
-                        >
-                          <Text
-                            style={{
-                              fontFamily: 'Poppins-SemiBold',
-                              color: '#93DDFF',
-                              fontSize: getResponsiveHeight(15),
-                            }}
-                          >
-                            View All
-                          </Text>
-                        </TouchableOpacity>}
-                      </View>}
                       <View
                         style={{
                           flexWrap: 'wrap',
@@ -443,7 +475,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
                         }}
                       >
                         {
-                          projectData.slice(0, expantionMap.length ? filtered.length : 10).map((project, idx) => {
+                          projectData.slice(0, expantionMap.length ? filtered.length : 5).map((project, idx) => {
                             return (
                               <View
                                 style={{
