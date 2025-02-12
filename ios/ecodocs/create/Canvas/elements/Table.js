@@ -36,6 +36,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
     curCell,
     tableData,
     resizeHeight,
+    resizeWidth,
 
 
 
@@ -223,6 +224,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                   borderRadius: 50,
                 }}
                 onPressIn={() => setSelectingCells(true)}
+                hitSlop={getResponsiveHeight(10)}
               />
               <TouchableOpacity
                 style={{
@@ -237,6 +239,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                   zIndex: 1,
                   borderRadius: 50,
                 }}
+                hitSlop={getResponsiveHeight(10)}
                 onPressIn={() => setSelectingCells(true)}
               />
             </>
@@ -257,9 +260,10 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                 height: "100%",
               }}
               hitSlop={getResponsiveHeight(10)}
-              onPressIn={() => {
+              onLongPress={() => {
                 setCellAdjustment("column")
               }}
+              delayLongPress={100}
             />
           </Animated.View>
           <Animated.View 
@@ -278,9 +282,13 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                 height: "100%",
               }}
               hitSlop={getResponsiveHeight(10)}
-              onPressIn={() => {
+              // onPressIn={() => {
+              //   setCellAdjustment("row")
+              // }}
+              onLongPress={() => {
                 setCellAdjustment("row")
               }}
+              delayLongPress={100}
             />
           </Animated.View>
         </>
@@ -292,6 +300,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
   })
   const tableStyles = useAnimatedStyle(() => ({
     height: tableHeight.value,
+    width: resizeWidth.value,
   }))
 
   const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)

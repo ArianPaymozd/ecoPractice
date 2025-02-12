@@ -1012,6 +1012,15 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     }
   }
 
+  const handleToggleStatic = () => {
+    if (isStatic) {
+      setIsStatic(false)
+    } else {
+      const newDisplay = listRef.current.returnList(true)
+      setDisplay(newDisplay)
+      setIsStatic(true)
+    }
+  }
   
   
 
@@ -1054,7 +1063,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     handleUndo,
     handleSubmit,
     handleBack,
-    handleAssignConditional
+    handleAssignConditional,
+    handleToggleStatic,
   }
 }
 

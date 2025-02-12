@@ -867,7 +867,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     'worklet'
     translationX = (translationX / scale.value)
     translationY = (translationY / scale.value)
-    if (!moving || adjustingDimensions) return
+    if (!moving || adjustingDimensions || !selected) return
     const newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, selected.height)
     if (newInvalid !== invalid.value) invalid.value = newInvalid
     if (!hitMarginV.value && !snappingXLeft.value && !snappingXRight.value) {
@@ -1094,7 +1094,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       height += selected[`row_${i}_height`]
     }
     cellSelectHeight.value = height + translationY
-    cellInfo.value = cellInfo.value.map((cell, idx) => {
+    const newCells = cellInfo.value.map((cell, idx) => {
       if (cell.rowEnd === cellSelect.value.bottomRow) {
         cell.height = tableElements[idx].height + translationY
       }
@@ -1103,6 +1103,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       }
       return cell
     })
+    newTable.cells = newCells
+    cellInfo.value = newCells
     tableData.value = newTable
     resizeHeight.value = tableData.value.height + translationY
     const newInvalid = isInvalid(selected.x, selected.y, selected.width, resizeHeight.value)
@@ -1118,13 +1120,18 @@ const useCanvasHelpers = (useCreateHelpers) => {
       || newTable[`column_${cellSelect.value.rightColumn + 1}_width`] - translationX < 10
     ) return
     newTable[`column_${cellSelect.value.rightColumn}_width`] += translationX
-    newTable[`column_${cellSelect.value.rightColumn + 1}_width`] -= translationX
+    if (cellSelect.value.rightColumn !== selected.columns - 1) {
+      newTable[`column_${cellSelect.value.rightColumn + 1}_width`] -= translationX
+    } else {
+      newTable.width += translationX
+      resizeWidth.value = newTable.width
+    }
     let width = 0
     for (let i = cellSelect.value.leftColumn; i <= cellSelect.value.rightColumn; i++) {
       width += selected[`column_${i}_width`]
     }
     cellSelectWidth.value = width + translationX
-    cellInfo.value = cellInfo.value.map((cell, idx) => {
+    const newCells = cellInfo.value.map((cell, idx) => {
       if (cell.columnEnd === cellSelect.value.rightColumn) {
         cell.height = tableElements[idx].width + translationX
       }
@@ -1134,6 +1141,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
       }
       return cell
     })
+    newTable.cells = newCells
+    cellInfo.value = newCells
     tableData.value = newTable
   }
 
@@ -1165,7 +1174,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       return
     }
     const newElement = tableData.value
-    runOnJS(addAction)(`edit`, newElement)
+    runOnJS(addAction)(`edit`, selected)
     const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
     newElement.height = resizeHeight.value
     newDocInfo.push(newElement)
@@ -1908,7 +1917,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const newUsed = used.filter(range => range.id !== selected.elementID)
     setUsed(newUsed)
     dispatch(replaceElements(newElements))
-    setSelected(null)
+    handleUnselectElement()
     setShowDeleteComponent(false)
   }
 
@@ -2019,6 +2028,28 @@ const useCanvasHelpers = (useCreateHelpers) => {
         tableData.value = lastAction.value
         setTableElements(lastAction.value.cells)
         cellInfo.value = lastAction.value.cells
+        if (editingTable) {
+          let top = 0
+          let left = 0
+          let height = 0
+          let width = 0
+          for (let i = 0; i < cellSelect.value.topRow; i++) {
+            top += lastAction.value[`row_${i}_height`]
+          }
+          for (let i = 0; i < cellSelect.value.leftColumn; i++) {
+            left += lastAction.value[`column_${i}_width`]
+          }
+          for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
+            height += lastAction.value[`row_${i}_height`]
+          }
+          for (let i = cellSelect.value.leftColumn; i <= cellSelect.value.rightColumn; i++) {
+            width += lastAction.value[`column_${i}_width`]
+          }
+          cellSelectTop.value = top
+          cellSelectLeft.value = left
+          cellSelectHeight.value = height
+          cellSelectWidth.value = width
+        }
       }
       resizeHeight.value = lastAction.value.height
       resizeWidth.value = lastAction.value.width
@@ -2079,6 +2110,28 @@ const useCanvasHelpers = (useCreateHelpers) => {
         tableData.value = lastAction.value
         setTableElements(lastAction.value.cells)
         cellInfo.value = lastAction.value.cells
+        if (editingTable) {
+          let top = 0
+          let left = 0
+          let height = 0
+          let width = 0
+          for (let i = 0; i < cellSelect.value.topRow; i++) {
+            top += lastAction.value[`row_${i}_height`]
+          }
+          for (let i = 0; i < cellSelect.value.leftColumn; i++) {
+            left += lastAction.value[`column_${i}_width`]
+          }
+          for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
+            height += lastAction.value[`row_${i}_height`]
+          }
+          for (let i = cellSelect.value.leftColumn; i <= cellSelect.value.rightColumn; i++) {
+            width += lastAction.value[`column_${i}_width`]
+          }
+          cellSelectTop.value = top
+          cellSelectLeft.value = left
+          cellSelectHeight.value = height
+          cellSelectWidth.value = width
+        }
       }
       resizeHeight.value = lastAction.value.height
       resizeWidth.value = lastAction.value.width

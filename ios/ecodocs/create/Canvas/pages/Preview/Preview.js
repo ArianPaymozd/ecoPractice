@@ -57,6 +57,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 		handleUndo,
 		handleSubmit,
 		handleBack,
+		handleToggleStatic,
 	} = helpers
 
 	const {
@@ -102,7 +103,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 					justifyContent: 'space-between',
 				}}>
 					<TouchableOpacity
-						onPress={() => setIsStatic(!isStatic)}
+						onPress={() => handleToggleStatic()}
 						hitSlop={getResponsiveHeight(10)}
 						style={{
 							borderRadius: 50,
