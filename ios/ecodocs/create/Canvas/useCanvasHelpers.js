@@ -1879,6 +1879,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     element.x = middleX
     element.y = middleY
     element.page = canvasPage
+    console.log("HEIGHT", element.height)
     if (elementType === "conditional") {
       element.radio_0_label = "Yes"
       element.radio_1_label = "No"

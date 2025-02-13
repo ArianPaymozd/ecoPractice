@@ -298,9 +298,12 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
   const tableHeight = useDerivedValue(() => {
     return selected && selected.elementID === element.elementID && editingTable ? resizeHeight.value : element.height
   })
+  const tableWidth = useDerivedValue(() => {
+    return selected && selected.elementID === element.elementID && editingTable ? resizeWidth.value : element.width
+  })
   const tableStyles = useAnimatedStyle(() => ({
     height: tableHeight.value,
-    width: resizeWidth.value,
+    width: tableWidth.value,
   }))
 
   const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
