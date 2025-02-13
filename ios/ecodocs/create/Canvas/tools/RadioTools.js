@@ -202,7 +202,7 @@ const RadioTools = ({useCanvasHelpers}) => {
                       borderBottomWidth: 1,
                       
                     }}>
-                      <TouchableOpacity
+                      {!selected.conditional && <TouchableOpacity
                         onPress={() => handleRemoveRadioOption(count, selected.elementID)}
                         style={{
                           marginRight: getResponsiveWidth(16),
@@ -212,10 +212,11 @@ const RadioTools = ({useCanvasHelpers}) => {
                           height={getResponsiveHeight(23)}
                           width={getResponsiveWidth(23)}	
                         />
-                      </TouchableOpacity>
+                      </TouchableOpacity>}
                       
                       <TextInput
                         style={{
+                          width: "100%",
                           color: '#f1f1f1',
                           fontSize: getResponsiveHeight(16),
                           fontFamily: font,
@@ -287,14 +288,14 @@ const RadioTools = ({useCanvasHelpers}) => {
 						marginBottom: getResponsiveHeight(40),
           }}
         >
-				<TouchableOpacity
+				{!selected.conditional && <TouchableOpacity
 					onPress={() => handleAddRadioOption(selected.elementID)}
 				>
 					<EcoAddOption 
 						height={getResponsiveHeight(21)} 
 						width={getResponsiveWidth(21)} 
 					/>
-				</TouchableOpacity>
+				</TouchableOpacity>}
         {focusedItem &&
           <>
             <View 

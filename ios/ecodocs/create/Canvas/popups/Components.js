@@ -191,6 +191,60 @@ const Components = ({useCanvasHelpers}) => {
           </View>
       )
     }
+    if (element.elementType === "conditional") {
+      return (
+          <View
+            style={{
+              flexDirection: 'column',
+            }}
+          >
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}>
+              <View style={{
+                borderRadius: 999, 
+                borderWidth: 1.5, 
+                borderColor: '#c6c6c6',
+                height: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(24),
+                width: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(24),
+              }}/>
+              <Text style={{
+                fontSize: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(14),
+                fontFamily: 'Arial',
+                color: 'white',
+                marginLeft: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(8),
+              }}>
+                Yes
+              </Text>
+            </View>
+
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginTop: isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(20),
+            }}>
+              <View style={{
+                borderRadius: 999, 
+                borderWidth: 1.5, 
+                borderColor: '#c6c6c6',
+                height: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(24),
+                width: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(24),
+              }}/>
+              <Text style={{
+                fontSize: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(14),
+                fontFamily: 'Arial',
+                color: 'white',
+                marginLeft: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(8),
+              }}>
+                No
+              </Text>
+            </View>
+          </View>
+      )
+    }
     if (element.elementType === "checkBox") {
       return (
         <View

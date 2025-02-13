@@ -6,6 +6,7 @@ import { replaceAppState } from "../../slices/globalValuesSlice"
 import { replaceDocID } from "../../slices/globalDataSlice"
 import EcoButton from "../../ecoUI/EcoButton"
 import Popup from "../../ecoUI/Popup"
+import { replaceDocID, replaceDocUserState } from "../../slices/globalDataSlice"
 
 const Leaving = () => {
   const {
@@ -53,7 +54,7 @@ const Leaving = () => {
       <EcoButton 
         subtext={'Leave'}
         color={'#cf6679'}
-        onPress={() => {dispatch(replaceAppState(0)); dispatch(replaceDocID(''));}}
+        onPress={() => {dispatch(replaceDocID("")); dispatch(replaceDocUserState("")); dispatch(replaceAppState(0));}}
       />
     </View>
   </Popup>

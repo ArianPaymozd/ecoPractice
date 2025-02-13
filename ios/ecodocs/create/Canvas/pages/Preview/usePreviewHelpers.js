@@ -72,7 +72,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const [isStatic, setIsStatic] = useState(true)
   const [checkedItems, setCheckedItems] = useState({})
   const [updateTop, setUpdateTop] = useState(0)
-  const [heightsFound, setHeightsFound] = useState(false)
+  const [heightsFound, setHeightsFound] = useState({})
   const [totalHeight, setTotalHeight] = useState(0)
   const [showAssignConditional, setShowAssignConditional] = useState(false)
   const [selectedConditional, setSelectedConditional] = useState(null)
@@ -171,10 +171,10 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       this.size = 0
       for (let i of order) {
         let current = tempHead
-        while (current && current.value.elementID !== i) {
+        while (current && current.value.elementID !== i.elementID) {
           current = current.next;
         }
-        this.append(current.value, current.height)
+        this.append(i, current.height)
       }
       this.updateTops()
     }
@@ -454,16 +454,10 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       const node = this.find(id);
       if (!node) return;
       node.height = height;
-      let heightsFound = true
-      let current = this.head;
-      while (current) {
-        if (!current.height) {
-          heightsFound = false
-          break
-        }
-        current = current.next;
-      }
-      setHeightsFound(heightsFound)
+      setHeightsFound(prev => ({
+        ...prev,
+        [id]: height
+      }))
     }
 
     getHeights() {
@@ -516,6 +510,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
         && realY > curNodeRef.current.prev?.top 
         && realY < curNodeRef.current.prev?.top + curNodeRef.current.prev?.height 
         && curNodeRef.current.prev?.value.elementType === "radio"
+        && curNodeRef.current.prev?.value.conditional
         && curNodeRef.current.value.subID !== curNodeRef.current.prev?.value.elementID
       ) handleAddHeight(curNodeRef.current.prev?.value.elementID)
       if (
@@ -523,6 +518,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
         && realY > curNodeRef.current.next?.top 
         && realY < curNodeRef.current.next?.top + curNodeRef.current.next?.height 
         && curNodeRef.current.next?.value.elementType === "radio"
+        && curNodeRef.current.next?.value.conditional
         && curNodeRef.current.value.subID !== curNodeRef.current.next?.value.elementID
       ) handleAddHeight(curNodeRef.current.next?.value.elementID)
       if (curNodeRef.current.value.subID) {
@@ -535,7 +531,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
           delete newSubElement.subID
           const newElement = {...parent.value}
           newElement.addHeight -= curNodeRef.current.height + getResponsiveHeight(8)
-          if (newElement.addHeight <= 5) {
+          console.log("SUBS", listRef.current.returnList(true).filter(e => e.subID === newElement.elementID).length)
+          if (listRef.current.returnList(true).filter(e => e.subID === newElement.elementID).length === 1) {
             delete newElement.addHeight
             delete newElement.toggler
           }
@@ -666,12 +663,12 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   }, [])
 
   useEffect(() => {
-    if (heightsFound) {
+    if (Object.keys(heightsFound).length === display.length) {
       listRef.current.updateTops()
       setTotalHeight(listRef.current.height)
       setUpdateTop(prev => prev + 1)
     }
-  }, [heightsFound])
+  }, [JSON.stringify(heightsFound)])
 
 
 
@@ -859,7 +856,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     initialListRef.current = listRef.current
     initialY.value = element.top
     setUpdateTop(prev => prev + 1)
-    const order = listRef.current.returnList()
+    const order = listRef.current.returnList(true)
     setInitialOrder(order)
     // if (dragType === "switch") {
     //   initialNextRef.current = element.next?.value.elementID || null
@@ -938,6 +935,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   }
 
   const handleAssignConditional = (option) => {
+    const curOrder = listRef.current.returnList(true)
+    undo.current.push(curOrder)
     const newElement = {...selectedConditional}
     newElement.toggler = option
     setSelectedConditional(newElement)
@@ -948,7 +947,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const handleUndo = () => {
     if (undo.current.length === 0) return
     const order = undo.current.pop()
-    const curOrder = listRef.current.returnList()
+    const curOrder = listRef.current.returnList(true)
     listRef.current.reOrderList(order)
     setUpdateTop(prev => prev + 1)
     redo.current.push(curOrder)
@@ -975,7 +974,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const handleRedo = () => {
     if (redo.current.length === 0) return
     const order = redo.current.pop()
-    const curOrder = listRef.current.returnList()
+    const curOrder = listRef.current.returnList(true)
     listRef.current.reOrderList(order)
     setUpdateTop(prev => prev + 1)
     undo.current.push(curOrder)
@@ -1003,6 +1002,9 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   }
   
   const handleBack = () => {
+    const newElements = listRef.current.returnList(true)
+    dispatch(replacePreviewElements(newElements))
+    dispatch(replaceElements(newElements))
     if (cameFromModal) {
       setCameFromModal(false)
       setShowPreviewMode(false)
