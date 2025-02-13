@@ -707,6 +707,8 @@ const useExportHelpers = () => {
     setSelectedStations([]);
     setFilteredImages(images);
     setOriginalFilters(null);
+    setMaxNum(8)
+    setFilterState('');
   };
 
   const restoreFilters = () => {

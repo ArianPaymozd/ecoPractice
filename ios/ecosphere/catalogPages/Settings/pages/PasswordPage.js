@@ -54,7 +54,9 @@ const PasswordPage = ({useSettingsHelpers}) => {
     <Popup
       title='Change Password'
     >
-    <View>
+    <View style={{
+      marginTop: getResponsiveHeight(40),
+    }}>
       <Text style={{ ...styles.inputQuestion }}>Old Password *</Text>
     </View>
     <View

@@ -6,6 +6,8 @@ import { gridArea } from '../../layoutHelpers';
 import Canvas from 'react-native-canvas';
 import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from 'react-native-maps';
 import { FlatList, ScrollView } from 'react-native-gesture-handler';
+import { replacePopupMsg } from '../../slices/globalValuesSlice';
+import { useDispatch } from "react-redux";
 
 import EcoLeave from '../assets/icons/EcoLeave.svg';
 import EcoFilter from '../assets/icons/EcoFilter.svg';
@@ -65,6 +67,8 @@ const Export = () => {
 
     styles,
   } = helpers 
+
+  const dispatch = useDispatch()
 
   return (
     <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
@@ -128,26 +132,34 @@ const Export = () => {
                 style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: getResponsiveHeight(4) }}
               >
                 {filteredImages.length === exports.length ?
-                  <TouchableOpacity hitSlop={getResponsiveHeight(10)} onPress = {() => setExports([])}>
+                  <TouchableOpacity 
+                  hitSlop={getResponsiveHeight(10)} 
+                    onPress = {() => 
+                    {setExports([]);
+                      //dispatch(replacePopupMsg({message: `unselected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
+                    }}>
                     <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
                       Unselect All {exports.length > 1 ? `(${exports.length})` : null}
                     </Text>
                   </TouchableOpacity>
                   :
-                  <TouchableOpacity hitSlop={getResponsiveHeight(10)} onPress={() => handleCheckAll()}>
+                  <TouchableOpacity hitSlop={
+                    getResponsiveHeight(10)} 
+                    onPress={() => 
+                    {handleCheckAll();
+                      //dispatch(replacePopupMsg({message: `selected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
+                    }}>
                     <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
                       Select All {exports.length > 0 ? `(${exports.length})` : null}
                     </Text>
                   </TouchableOpacity>
-                  //when max, unselect, 
-                  //check is exports === how many photos are in export?
                 }
                 <TouchableOpacity
                   hitSlop={getResponsiveHeight(10)}
                   style={{ flexDirection: 'row', alignItems: 'center' }}
                   onPress={() => {
                     setShowFilter(true);
-                    setShowMainNav(false);
+                    setShowMainNav(false);S
                   }}
                 >
                   <Text style={{ ...styles.semiBold, color: '#93ddff', marginRight: getResponsiveWidth(8) }}>

@@ -113,7 +113,11 @@ const FormList = ({useProjectHelpers}) => {
     return (
       <TouchableOpacity
         key={idx}
-        onPress={() => {dispatch(replaceDocID(doc.formID)); dispatch(replaceDocUserState("creator")); dispatch(replaceAppState(2))}}
+        onPress={() => {
+          dispatch(replaceDocID(doc.formID)); 
+          dispatch(replaceDocUserState("creator")); 
+          dispatch(replaceAppState(2))
+        }}
         style={{
           width: isTablet ? getResponsiveTabletWidth(348) : getResponsiveWidth(358),
           height: isTablet ? getResponsiveTabletHeight(152) : getResponsiveHeight(150),

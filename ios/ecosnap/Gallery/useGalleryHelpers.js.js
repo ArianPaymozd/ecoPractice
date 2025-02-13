@@ -119,7 +119,9 @@ const useGalleryHelpers = () => {
         uniqueDates.push({ label: date, value: date });
       })
     
+    uniqueDates.sort((a, b) => new Date(b.label) - new Date(a.label));
     setDateDropdown(uniqueDates);
+    console.log('dates', dateDropdown)
     const d1 = !date1 || !date1.length ? dates[0] : date1;
     const d2 = !date2 || !date2.length ? "" : date2;
     setDate1(d1);
