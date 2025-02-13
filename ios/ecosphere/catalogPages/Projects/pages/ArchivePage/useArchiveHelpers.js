@@ -77,8 +77,9 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       
       
   // useEffects
-
-      
+  useEffect(() => {
+    handleFillList(archiveState);
+  }, []);
       
       
   // FUNCTIONS

@@ -136,7 +136,7 @@ const Export = () => {
                   hitSlop={getResponsiveHeight(10)} 
                     onPress = {() => 
                     {setExports([]);
-                      dispatch(replacePopupMsg({message: `unselected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
+                      //dispatch(replacePopupMsg({message: `unselected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
                     }}>
                     <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
                       Unselect All {exports.length > 1 ? `(${exports.length})` : null}
@@ -147,7 +147,7 @@ const Export = () => {
                     getResponsiveHeight(10)} 
                     onPress={() => 
                     {handleCheckAll();
-                      dispatch(replacePopupMsg({message: `selected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
+                      //dispatch(replacePopupMsg({message: `selected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
                     }}>
                     <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
                       Select All {exports.length > 0 ? `(${exports.length})` : null}
