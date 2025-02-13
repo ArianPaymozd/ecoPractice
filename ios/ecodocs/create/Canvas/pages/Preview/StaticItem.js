@@ -53,6 +53,7 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
     setShowWildlifeSearch,
     checkedItems,
     heightsFound, setHeightsFound,
+    display,
 
     dragY,
     listRef,
@@ -172,7 +173,7 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
         }, 
       ]}
       onLayout={(event) => {
-        if (selectedElement || heightsFound) return
+        if (selectedElement || Object.keys(heightsFound).length === display.length) return
         const {height, y} = event.nativeEvent.layout
         const info = listRef.current.find(element.elementID)
         if (info.height) return

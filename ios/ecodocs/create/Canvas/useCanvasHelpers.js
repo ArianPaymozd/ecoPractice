@@ -159,6 +159,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     },
     radio: {
       elementType: "radio",
+      conditional: false,
       formID: docInfo.formID,
       x: 0,
       y: 0,
@@ -180,6 +181,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
       radio_1_italic: false,
       radio_1_value: false,
       elementName: "Radio",
+    },
+    conditional: {
+      elementName: "Conditional",
+      elementType: "conditional",
     },
     image: {
       elementType: "image",
@@ -1866,14 +1871,20 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
   const handleAddElement = (elementType) => {
-    const element = elementTypes[elementType]
+    const realType = elementType === "conditional" ? "radio" : elementType
+    const element = elementTypes[realType]
     element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
     const middleX = (docInfo.width / 2) - (element.width / 2)
     const middleY = (docInfo.height / 2) - (element.height / 2)
     element.x = middleX
     element.y = middleY
     element.page = canvasPage
-    if (elementType === "table" && !editingTable) {
+    if (elementType === "conditional") {
+      element.radio_0_label = "Yes"
+      element.radio_1_label = "No"
+      element.conditional = true
+    }
+    if (realType === "table" && !editingTable) {
       const cells = []
       for (let i = 0; i < element.rows; i++) {
         for (let j = 0; j < element.columns; j++) {
@@ -1898,12 +1909,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
       element.width = "100%"
       element.height = "100%"
     }
+
     addAction(`add`, element)
     dispatch(replaceElements([...elements, element]))
     const range = { id: element.elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height }
     !editingTable && setUsed(prev => ([...prev, range]))
     setShowComponentsSlideup(false)
-    if (elementType !== "table" && !editingTable) {
+    if (realType !== "table" && !editingTable) {
       setSelected(element)
       resizeHeight.value = element.height
       resizeWidth.value = element.width
