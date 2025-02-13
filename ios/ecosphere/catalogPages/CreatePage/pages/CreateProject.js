@@ -181,7 +181,7 @@ const CreateProject = ({useCreatePageHelpers}) => {
               return { label: folder.folder, value: folder.folder };
             })}
             toggler={setChooseFolderDropdown}
-            name='Change Photo Station'
+            name='Select folder location'
           />
         </View>
       }

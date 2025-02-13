@@ -9,7 +9,7 @@ import {
   
   const TwoButtonGradient = ({
     zIndex = 10,
-    height = getResponsiveHeight(108), 
+    height = getResponsiveHeight(88), 
     leftText = "Cancel",
     rightText = "Accept",
     leftBackground = "#5e5e5e", 
@@ -51,10 +51,10 @@ import {
               style={{
                 backgroundColor: leftBackground,
                 borderRadius: 99,
-                height: getResponsiveHeight(48),
                 width: getResponsiveWidth(171),
                 alignItems: 'center',
                 justifyContent: 'center',
+                paddingVertical: getResponsiveHeight(10),
               }}
               onPress={() => leftHandler()}
               disabled={leftDisabled}
@@ -62,7 +62,7 @@ import {
             <Text 
               style={{ 
                 fontFamily: 'Poppins-SemiBold',
-                fontSize: getResponsiveHeight(16),
+                fontSize: getResponsiveHeight(14),
                 color: leftColor
               }}
             >
@@ -72,7 +72,7 @@ import {
           <TouchableOpacity
               style={{
                 borderRadius: 99,
-                height: getResponsiveHeight(48),
+                paddingVertical: getResponsiveHeight(10),
                 backgroundColor: rightBackground,
                 width: getResponsiveWidth(171),
                 alignItems: 'center',
@@ -84,7 +84,7 @@ import {
             <Text 
               style={{ 
                 fontFamily: 'Poppins-SemiBold',
-                fontSize: getResponsiveHeight(16),
+                fontSize: getResponsiveHeight(14),
                 color: rightColor
               }}
             >

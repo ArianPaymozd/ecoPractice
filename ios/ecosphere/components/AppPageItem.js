@@ -9,6 +9,7 @@ import LockedApp from './LockedApp';
 import { useUniversalState } from '../../Context';
 import { useDispatch } from 'react-redux';
 import { replaceAppState, startBuffering } from '../../slices/globalValuesSlice';
+import { replaceDocID } from '../../slices/globalDataSlice';
 
 const AppPageItem = ({ app, sort, appColor, appName, assetObj, showPlus = true, locked = false, showArrow = true }) => {
   const { 

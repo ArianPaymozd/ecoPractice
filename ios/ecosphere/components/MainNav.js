@@ -39,7 +39,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
             <EcoCreateAdd width={getResponsiveWidth(24)} height={getResponsiveHeight(21)}/>
           </TouchableOpacity>
         </View>
-    }
+      }
       <View style={{ ...gridArea(844, 9, [0, 1, 844, 2]), justifyContent: 'center' }}>
         <TouchableOpacity
           onPress={() => {
@@ -70,6 +70,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
             setOmnibarSelectionState('org');
             setShowLicensePage(false);
             setShowStripe(false);
+            dispatch(replaceProjectID('')), setSelectedApp('');
           }}
           style={{ alignItems: 'center' }}
           disabled={!isConnected}
@@ -101,7 +102,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
         marginLeft: getResponsiveWidth(8)
       }}>
         <TouchableOpacity
-          onPress={() => setOmnibarSelectionState('alerts')}
+          onPress={() => {setOmnibarSelectionState('alerts'); dispatch(replaceProjectID('')), setSelectedApp('');}}
           style={{ alignItems: 'center' }}
           disabled={!isConnected}
         >
@@ -128,7 +129,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
       </View>
       <View style={{ ...gridArea(844, 9, [0, 7, 844, 8]), justifyContent: 'center' }}>
         <TouchableOpacity
-          onPress={() => setOmnibarSelectionState('settings')}
+          onPress={() => {setOmnibarSelectionState('settings'); dispatch(replaceProjectID('')), setSelectedApp('');}}
           style={{ alignItems: 'center' }}
           disabled={!isConnected}
         >

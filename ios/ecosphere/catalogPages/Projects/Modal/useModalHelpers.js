@@ -583,7 +583,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           }),
         })
         await getProjectDocs(projectID);
-        dispatch(replacePopupMsg({ message: `Asset archived.`, success: true }));
+        dispatch(replacePopupMsg({ message: `Data archived.`, success: true }));
         dispatch(triggerPopupMsgClear());
         break;
       case 'ecosnap':
@@ -617,7 +617,7 @@ const useModalHelpers = (useCatalogHelpers) => {
         } else {
           await handleDeleteStation(false);
           await updateStations(projectID);
-          dispatch(replacePopupMsg({ message: `Success: asset archived`, success: true }));
+          dispatch(replacePopupMsg({ message: `Success: Data archived`, success: true }));
           dispatch(triggerPopupMsgClear());
         }
         break;

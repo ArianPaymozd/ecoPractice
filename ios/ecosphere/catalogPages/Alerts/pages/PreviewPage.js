@@ -48,7 +48,7 @@ const PreviewPage = ({useAlertHelpers}) => {
         <View
           style={{
             flexDirection: 'row',
-            marginTop: getResponsiveHeight(82),
+            marginTop: getResponsiveHeight(60),
             alignItems: 'center',
           }}
         >
@@ -67,7 +67,7 @@ const PreviewPage = ({useAlertHelpers}) => {
             style={{
               color: '#F1F1F1',
               fontFamily: 'Poppins-SemiBold',
-              fontSize: getResponsiveHeight(20),
+              fontSize: getResponsiveHeight(17),
             }}
           >
             {selectedRequest && selectedRequest.destination === 'project' ? 'Copy' : 'Merge'} Request
@@ -166,6 +166,7 @@ const PreviewPage = ({useAlertHelpers}) => {
           bottom: 0,
           flexDirection: 'row',
           alignItems: 'center',
+          justifyContent: 'space-between',
         }}
       >
         <EcoButton 

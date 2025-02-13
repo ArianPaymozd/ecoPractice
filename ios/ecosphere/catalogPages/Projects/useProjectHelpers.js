@@ -551,6 +551,10 @@ const useProjectHelpers = () => {
             project.favorite ?
               'Favorites'
             : 'Non-Favorites'
+          : sort === 'folder' ?
+            project.folder ?
+              project[sortMap[sort]] 
+              : 'Unsorted'
           : project[sortMap[sort]];
         result[label] = result[label] ? [...result[label], project] : [project];
       }

@@ -2,6 +2,7 @@ import { Text, TextInput, TouchableOpacity, View } from "react-native"
 import { useUniversalState } from "../../../Context"
 import { useGlobalState } from "../../Context"
 import EcoButton from "../../../ecoUI/EcoButton"
+import PopupInputVer from "../../../ecoUI/PopupInputVer"
 
 const NameOneOff = ({useUploadHelpers}) => {
   const {
@@ -47,104 +48,42 @@ const NameOneOff = ({useUploadHelpers}) => {
 
 
   return (
-    <View
-      style={{
-        height: deviceHeight,
-        width: deviceWidth,
-        position: "absolute",
-        top: 0,
-        left: 0,
-        backgroundColor: "black",
-        zIndex: 35,
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
+    <PopupInputVer
+      title='One-off'
+      subtext='Enter a name for your one-off photo:'
+      placeholder='Enter one-off name'
+      value={newStationName}
+      onChangeText={setNewStationName}
+      inputTitle='One-off Name'
     >
       <View
         style={{
-          width: getResponsiveWidth(358),
-          height: getResponsiveHeight(311),
-          radius: 7,
-          backgroundColor: '#1e1e1e',
-          paddingHorizontal: getResponsiveWidth(16),
-          flexDirection: 'column',
+          flexDirection: 'row',
+          alignItems: 'center',
+          width: "100%",
+          justifyContent: 'space-between',
         }}
       >
-        <Text
-          style={{
-            fontSize: getResponsiveHeight(16),
-            fontFamily: 'Poppins-Bold',
-            color: '#f1f1f1',
-            marginTop: getResponsiveHeight(24),
+        <EcoButton 
+          subtext={'Back'}
+          borderColor='#707070'
+          border={true}
+          onPress={() => {
+            clearPhotos();
+            setShowNameOneOff(false);
           }}
-        >
-          One-off
-        </Text>
-        <Text
-          style={{
-            fontSize: getResponsiveHeight(13),
-            fontFamily: 'Poppins-Regular',
-            color: '#CCCCCC',
-            marginTop: getResponsiveHeight(16),
-          }}
-        >
-          Enter a name for your one-off photo:
-        </Text>
-        <Text
-          style={{
-            fontSize: getResponsiveHeight(12.5),
-            fontFamily: 'Poppins-Medium',
-            color: '#EDEDED',
-            marginTop: getResponsiveHeight(40),
-          }}
-        >
-          Asset Name
-        </Text>
-        <TextInput 
-          style={{
-            width: getResponsiveWidth(325),
-            height: getResponsiveHeight(33),
-            borderBottomColor: '#5d5d5d',
-            borderBottomWidth: 1.5,
-            marginTop: getResponsiveHeight(16),
-            color: '#f1f1f1',
-            fontFamily: 'Poppins-Regular',
-            fontSize: getResponsiveHeight(14),
-          }}
-          placeholderTextColor={'#CCCCCC'}
-          placeholder="Enter asset name"
-          value={newStationName}
-          onChangeText={setNewStationName}
         />
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            marginTop: getResponsiveHeight(52),
-            width: "100%"
+        <EcoButton
+          subtext='Create'
+          disabled={!newStationName.length}
+          onPress={() => {
+            handleUpload();
           }}
-        >
-          <EcoButton 
-            subtext={'Back'}
-            borderColor='#707070'
-            border={true}
-            onPress={() => {
-              clearPhotos();
-              setShowNameOneOff(false);
-            }}
-          />
-          <EcoButton
-            subtext='Create'
-            disabled={!newStationName.length}
-            onPress={() => {
-              handleUpload();
-            }}
-            color= {newStationName.length ? '#76B1CC' : '#3F3F3F'}
-            textColor={newStationName.length ? '#f1f1f1' : '#727272'}
-          />
-        </View>
+          color= {newStationName.length ? '#76B1CC' : '#3F3F3F'}
+          textColor={newStationName.length ? '#f1f1f1' : '#727272'}
+        />
       </View>
-    </View>
+    </PopupInputVer>
   )
 }
 
