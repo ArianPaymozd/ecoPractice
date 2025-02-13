@@ -11,6 +11,8 @@ import SlideUp from '../../../universalComponents/SlideUp';
 import EcoButton from '../../../ecoUI/EcoButton';
 import { useDispatch } from 'react-redux';
 import { startBuffering, stopBuffering } from '../../../slices/globalValuesSlice';
+import { replaceExports } from '../../slices/snapDataSlice';
+
 
 const ExportList = ({useExportHelpers}) => {
   const { setShowMainNav } = useGlobalState();
@@ -144,12 +146,16 @@ const ExportList = ({useExportHelpers}) => {
                       <View style={{ justifyContent: 'center', alignItems: 'center' }}>
                         <TouchableOpacity
                           onPress={() =>
-                            setExports(
-                              exports.filter(
-                                (i) =>
-                                  i.stationID !== image.stationID || i.dir !== image.dir || i.date !== image.date
-                              )
-                            )
+                            // setExports(
+                            //   exports.filter(
+                            //     (i) =>
+                            //       i.stationID !== image.stationID || i.dir !== image.dir || i.date !== image.date
+                            //   )
+                            // )
+                            dispatch(replaceExports(exports.filter(
+                              (i) =>
+                                i.stationID !== image.stationID || i.dir !== image.dir || i.date !== image.date
+                            )))
                           }
                           style={{ justifyContent: 'center', alignItems: 'center', height: getResponsiveHeight(22) }}
                         >
@@ -184,7 +190,8 @@ const ExportList = ({useExportHelpers}) => {
           width={isTablet ? 145 : 171}
           onPress={() => {
             setShowExportPopup(false);
-            setExports([]);
+            //setExports([]);
+            dispatch(replaceExports([]));
             setShowMainNav(true);
           }}
         />

@@ -142,7 +142,7 @@ const useProjectHelpers = () => {
     stationState === "single" && !listView ? getResponsiveHeight(202) :
     getResponsiveHeight(154);
   const projectWidth = listView ? getResponsiveHeight(365) : getResponsiveHeight(171);
-  const projectVerticalMargin = listView ? getResponsiveHeight(16) : isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(20);
+  const projectVerticalMargin = listView ? getResponsiveHeight(10) : isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(20);
       
       
       

@@ -20,12 +20,15 @@ import EcoBackArrow from '../assets/icons/EcoBackArrow.svg';
 import EcoDownArrow from '../assets/icons/EcoDownArrow.svg';
 import EcoExportDelete from '../assets/icons/EcoExportDelete.svg';
 
+
 import Pdf from 'react-native-pdf';
 import { LinearGradient } from 'expo-linear-gradient';
 import ImageLoader from '../../universalComponents/ImageLoader';
 import SlideUp from '../../universalComponents/SlideUp';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { startBuffering, stopBuffering } from '../../slices/globalValuesSlice';
+import { selectExports, replaceExports } from '../slices/snapDataSlice';
+import { use } from 'react';
 
 
 const useExportHelpers = () => {
@@ -50,7 +53,8 @@ const useExportHelpers = () => {
     
     
 // STATE VALUES
-  const [exports, setExports] = useState([]);
+  const exports = useSelector(selectExports);
+  //const [exports, setExports] = useState([]);
   const [pdfUri, setPdfUri] = useState('');
   const [showFilter, setShowFilter] = useState(false);
   const [filterState, setFilterState] = useState('');
@@ -815,7 +819,8 @@ const useExportHelpers = () => {
         },
       ];
     }
-    setExports(newExports);
+    //setExports(newExports);
+    dispatch(replaceExports(newExports));
   };
 
   const handleCheckAll = () => {
@@ -840,7 +845,8 @@ const useExportHelpers = () => {
         ];
       }
     }
-    setExports(newExports);
+    //setExports(newExports);
+    dispatch(replaceExports(newExports));
   };
 
 
@@ -906,7 +912,8 @@ const styles = StyleSheet.create({
 })   
     
         return {
-          exports, setExports,
+          //exports, setExports,
+          exports,
           pdfUri, setPdfUri,
           showFilter, setShowFilter,
           filterState, setFilterState,

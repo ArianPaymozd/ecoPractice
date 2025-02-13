@@ -8,6 +8,7 @@ import MapView, { Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from 'react-native
 import { FlatList, ScrollView } from 'react-native-gesture-handler';
 import { replacePopupMsg } from '../../slices/globalValuesSlice';
 import { useDispatch } from "react-redux";
+import { replaceExports } from '../slices/snapDataSlice';
 
 import EcoLeave from '../assets/icons/EcoLeave.svg';
 import EcoFilter from '../assets/icons/EcoFilter.svg';
@@ -35,7 +36,8 @@ const Export = () => {
 
   const helpers = useExportHelpers();
   const {
-    exports, setExports,
+    //exports, setExports,
+    exports,
     pdfUri, setPdfUri,
     showFilter, setShowFilter,
     selectedStations,
@@ -135,8 +137,12 @@ const Export = () => {
                   <TouchableOpacity 
                   hitSlop={getResponsiveHeight(10)} 
                     onPress = {() => 
-                    {setExports([]);
-                      //dispatch(replacePopupMsg({message: `unselected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
+                    // {setExports([]);
+                    //   //dispatch(replacePopupMsg({message: `unselected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
+                    // }}>
+                    {
+                      dispatch(replaceExports([]));
+                      dispatch(replacePopupMsg({message: `unselected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
                     }}>
                     <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
                       Unselect All {exports.length > 1 ? `(${exports.length})` : null}
@@ -147,7 +153,7 @@ const Export = () => {
                     getResponsiveHeight(10)} 
                     onPress={() => 
                     {handleCheckAll();
-                      //dispatch(replacePopupMsg({message: `selected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
+                    dispatch(replacePopupMsg({message: `selected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
                     }}>
                     <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
                       Select All {exports.length > 0 ? `(${exports.length})` : null}
