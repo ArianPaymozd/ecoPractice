@@ -179,7 +179,7 @@ const ExportList = ({useExportHelpers}) => {
         }}
       >
         <EcoButton 
-          subtext={'Cancel'}
+          subtext={'Reset'}
           color={'#3f3f3f'}
           width={isTablet ? 145 : 171}
           onPress={() => {

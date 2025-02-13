@@ -75,7 +75,7 @@ const globalDataSlice = createSlice({
       }
     },
     replaceDocID: (state, action) => {
-      if (action.payload && typeof action.payload === "string") {
+      if ((action.payload && typeof action.payload === "string") || action.payload === "") {
         state.docID = action.payload
       }
     },

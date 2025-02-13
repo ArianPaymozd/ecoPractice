@@ -3,6 +3,7 @@ import { useGlobalState } from "../Context"
 import { useUniversalState } from "../../Context"
 import { useDispatch } from "react-redux"
 import { replaceAppState } from "../../slices/globalValuesSlice"
+import { replaceDocID } from "../../slices/globalDataSlice"
 import EcoButton from "../../ecoUI/EcoButton"
 import Popup from "../../ecoUI/Popup"
 
@@ -52,7 +53,7 @@ const Leaving = () => {
       <EcoButton 
         subtext={'Leave'}
         color={'#cf6679'}
-        onPress={() => dispatch(replaceAppState(0))}
+        onPress={() => {dispatch(replaceAppState(0)); dispatch(replaceDocID(''));}}
       />
     </View>
   </Popup>

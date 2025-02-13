@@ -70,6 +70,7 @@ const MissingDirection = ({useUploadHelpers}) => {
             alignItems: 'center',
             marginTop: getResponsiveHeight(52),
             flexDirection: 'row',
+            justifyContent: 'space-between',
           }}
         >
           <EcoButton 
