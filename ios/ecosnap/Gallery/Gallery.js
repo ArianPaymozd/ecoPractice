@@ -62,7 +62,7 @@ const Gallery = () => {
           set={handleSetDate1}
           items={dateDropdown}
           toggler={setDropdown1}
-          name={date1.length ? 'Change Date' : 'Select a Date'}
+          name={date1 ? `Change Date` : `Select a Date`}
         />
       }
       {dropdown2 &&
@@ -71,7 +71,7 @@ const Gallery = () => {
           set={handleSetDate2}
           items={dateDropdown}
           toggler={setDropdown2}
-          name={date2.length ? 'Change Date' : 'Select Date'}
+          name={date2 ? 'Change Date' : 'Select Date'}
         />
       }
       {photoStationDropdown &&

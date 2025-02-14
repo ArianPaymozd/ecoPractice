@@ -22,6 +22,7 @@ const SubProject = (props) => {
     isTablet, 
     getResponsiveTabletHeight,
     getResponsiveTabletWidth,
+    timeConverter,
   } = useUniversalState();
   const [lines, setLines] = useState(1);
 
@@ -96,7 +97,8 @@ const SubProject = (props) => {
               <Text
                 style={{ ...styles.projectNumberText, fontSize: getResponsiveHeight(12), fontFamily: date.length ? 'Poppins-SemiBold' : 'Poppins-Italic' }}
               >
-                {date ? date : 'No Photos Added'}
+                {/* {date ? date : 'No Photos Added'} */}
+                {date ? `${timeConverter(date).date} ${timeConverter(date).time}` : 'No Photos Added'}
               </Text>
             </View>
           </View>

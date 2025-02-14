@@ -46,7 +46,8 @@ const useGalleryHelpers = () => {
     isConnected,
     images,
     getResponsiveHeight,
-    getResponsiveWidth
+    getResponsiveWidth,
+    timeConverter,
   } = useUniversalState();
 
   const dispatch = useDispatch();
@@ -116,16 +117,14 @@ const useGalleryHelpers = () => {
       .forEach((date) => {
         if (done[date]) return;
         done[date] = true;
-        uniqueDates.push({ label: date, value: date });
+        uniqueDates.push({ label: `${timeConverter(date).date} ${timeConverter(date).time}`, value: date,});
       })
     
-    uniqueDates.sort((a, b) => new Date(b.label) - new Date(a.label));
+    uniqueDates.sort((a, b) => new Date(b.value) - new Date(a.value));
     setDateDropdown(uniqueDates);
-    console.log('dates', dateDropdown)
     const d1 = !date1 || !date1.length ? dates[0] : date1;
     const d2 = !date2 || !date2.length ? "" : date2;
     setDate1(d1);
-    console.log(curImages.find((image) => image.date === dates[0]))
     setImg1(curImages.find((image) => image.date === d1 && image.dir === dir));
     setImg2(d2.length ? curImages.find((image) => image.date === d2 && image.dir === dir) :{});
     setDate2(d2);;
@@ -158,8 +157,8 @@ const useGalleryHelpers = () => {
   }, [dropdown1, dropdown2, directionDropdown, photoStationDropdown]);
 
   useEffect(() => {
-    if (date1.length) handleSetDate1(date1);
-    if (date2.length) handleSetDate2(date2);
+    if (date1 && date1.toString().length) handleSetDate1(date1);
+    if (date2 && date2.toString().length) handleSetDate2(date2);
   }, [dir, JSON.stringify(curStation)]);
 
   useEffect(() => {

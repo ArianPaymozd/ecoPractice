@@ -32,6 +32,7 @@ const Export = () => {
     getPixelsFromRow,
     getResponsiveWidth,
     getResponsiveHeight,
+    timeConverter,
   } = useUniversalState();
 
   const helpers = useExportHelpers();
@@ -165,7 +166,7 @@ const Export = () => {
                   style={{ flexDirection: 'row', alignItems: 'center' }}
                   onPress={() => {
                     setShowFilter(true);
-                    setShowMainNav(false);S
+                    setShowMainNav(false);
                   }}
                 >
                   <Text style={{ ...styles.semiBold, color: '#93ddff', marginRight: getResponsiveWidth(8) }}>
@@ -253,7 +254,7 @@ const Export = () => {
                               >
                                 {station.stationName}
                               </Text>
-                              <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{image.date}</Text>
+                              <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{timeConverter(image.date).date} {timeConverter(image.date).time}</Text>
                             </View>
                             <View
                               style={{

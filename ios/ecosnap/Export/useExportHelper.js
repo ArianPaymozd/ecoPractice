@@ -611,7 +611,8 @@ const useExportHelpers = () => {
             exports.some((i) => i.stationID === image.stationID && i.dir === image.dir && i.date === image.date)
         );
         for (const image of curImages) {
-          const maxYear = parseInt(image.date.replace(/-/g, '').substr(0, 4));
+          //const maxYear = parseInt(image.date.replace(/-/g, '').substr(0, 4));
+          const maxYear = image.date
           if (maxYear > lastDate) lastDate = maxYear;
 
           // try {

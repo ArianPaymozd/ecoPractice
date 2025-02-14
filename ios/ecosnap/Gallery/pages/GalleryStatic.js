@@ -41,7 +41,8 @@ const GalleryStatic = ({useGalleryHelpers}) => {
     userEmail,
     getResponsiveHeight,
     getResponsiveWidth,
-    permissions
+    permissions,
+    timeConverter,
   } = useUniversalState();
 
   const {
@@ -170,7 +171,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                 onPress={() => setDropdown1(true)}
               >
                 {date1 ?
-                  <Text style={{ ...styles.dateText }}>{date1}</Text>
+                  <Text style={{ ...styles.dateText }}>{timeConverter(date1).date} {timeConverter(date1).time} </Text>
                 : <Text style={{ ...styles.emptyDateText }}>Empty Date</Text>}
                 <View style={{ marginLeft: getResponsiveWidth(10) }}>
                   <EcoSnapDropDownArrow />
@@ -216,7 +217,17 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                         marginTop: getResponsiveHeight(8),
                       }}
                     >
-                      Date: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{date1}</Text>
+                      Date: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{timeConverter(date1).date}</Text>
+                    </Text>
+                    <Text
+                      style={{
+                        fontFamily: 'Poppins-Regular',
+                        fontSize: getResponsiveHeight(13),
+                        color: '#CCCCCC',
+                        marginTop: getResponsiveHeight(8),
+                      }}
+                    >
+                      Timestamp: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{timeConverter(date1).time}</Text>
                     </Text>
                     <Text
                       style={{
@@ -263,7 +274,7 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                   onPress={() => setDropdown2(true)}
                 >
                   {date2 ?
-                    <Text style={{ ...styles.dateText }}>{date2}</Text>
+                    <Text style={{ ...styles.dateText }}>{timeConverter(date2).date}</Text>
                   : <Text style={{ ...styles.emptyDateText }}>Empty Date</Text>}
                   <View style={{ marginLeft: getResponsiveWidth(10) }}>
                     <EcoSnapDropDownArrow />
@@ -310,7 +321,17 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                         marginTop: getResponsiveHeight(8),
                       }}
                     >
-                      Date: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{date2}</Text>
+                      Date: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{timeConverter(date2).date}</Text>
+                    </Text>
+                    <Text
+                      style={{
+                        fontFamily: 'Poppins-Regular',
+                        fontSize: getResponsiveHeight(13),
+                        color: '#CCCCCC',
+                        marginTop: getResponsiveHeight(8),
+                      }}
+                    >
+                      Timestamp: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{timeConverter(date2).time}</Text>
                     </Text>
                     <Text
                       style={{
