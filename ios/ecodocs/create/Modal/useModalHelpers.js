@@ -59,6 +59,7 @@ const useModalHelpers = (useCreateHelpers) => {
     getFormVersion,
     getSurvey,
     getMostUsedTags,
+    updateElements,
   } = useFetchHelpers()
 
   const {
@@ -285,11 +286,12 @@ const useModalHelpers = (useCreateHelpers) => {
     })]
     await updateForm(modalDoc.formID, 'width', newWidth)
     await updateForm(modalDoc.formID, 'height', newHeight)
+    await updateElements(modalDoc.formID, modalDoc.currentVersion, newElements[0].versionNumber, newElements)
     const docs = await getTemplates()
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
+    dispatch(replaceElements(newElements))
     dispatch(replaceDocInfo(doc))
     dispatch(replaceForms(docs))
-    dispatch(replaceElements(newElements))
     setModalDoc(doc)
     setOrientation(orientation)
     setModalElements(newElements)
