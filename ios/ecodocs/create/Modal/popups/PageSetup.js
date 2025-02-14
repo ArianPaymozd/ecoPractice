@@ -741,6 +741,7 @@ const PageSetup = ({useModalHelpers}) => {
                           width: getResponsiveWidth(100),
                           textAlign: 'center',
                         }}
+                        keyboardAppearance='dark'
                       />
                     </View>
 
@@ -771,6 +772,7 @@ const PageSetup = ({useModalHelpers}) => {
                           width: getResponsiveWidth(100),
                           textAlign: 'center',
                         }}
+                        keyboardAppearance='dark'
                       />
                     </View>
                 </View>
@@ -805,6 +807,7 @@ const PageSetup = ({useModalHelpers}) => {
                           width: getResponsiveWidth(100),
                           textAlign: 'center',
                         }}
+                        keyboardAppearance='dark'
                       />
                     </View>
 
@@ -835,6 +838,7 @@ const PageSetup = ({useModalHelpers}) => {
                           width: getResponsiveWidth(100),
                           textAlign: 'center',
                         }}
+                        keyboardAppearance='dark'
                       />
                     </View>
                 </View>

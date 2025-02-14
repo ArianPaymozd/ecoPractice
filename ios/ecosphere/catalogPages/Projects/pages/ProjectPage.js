@@ -17,8 +17,9 @@ import EcoSearch from '../../../assets/icons/EcoSearch.svg';
 import EcoSearchBackArrow from '../../../assets/icons/EcoSearchBackArrow.svg';
 import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useDispatch } from 'react-redux';
-import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap, } from '../../../slices/projectRenderSlice';
+import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap, openCollapseMap, closeCollapseMap,} from '../../../slices/projectRenderSlice';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import Search from '../../../../ecoUI/Search';
 import TabletProject from '../../../components/TabletProject';
@@ -77,7 +78,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
     showArchive,
     sortedProjects,
     renderedProjects,
-
+    collapseMap,
 
 
     fuseOptions,
@@ -382,7 +383,8 @@ const ProjectPage = ({ useProjectHelpers }) => {
                         //marginLeft: index % 2 === 0 & Device.deviceType===2 ? getResponsiveTabletWidth(0) : getResponsiveTabletWidth(20),
                       }}
                     >
-                      {projectData.length > 5 && !expantionMap.length ?
+                      {//projectData.length > 6 && !expantionMap.length ?
+                      projectData.length > 6 && collapseMap ?
                         <View style={{
                           flexDirection: 'row',
                           justifyContent: 'space-between',
@@ -403,6 +405,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
                           <TouchableOpacity
                             onPress={() => {
                               dispatch(replaceExpantionMap(catagory));
+                              dispatch(closeCollapseMap());
                               replaceFiltered(projectData);
                             }}
                           >
@@ -418,7 +421,8 @@ const ProjectPage = ({ useProjectHelpers }) => {
                           </TouchableOpacity>
                         </View>
                           :
-                        expantionMap.length > 0 && projectData.length > 5 ?
+                        //expantionMap.length > 0 && projectData.length > 6 ?
+                        projectData.length > 6 && !collapseMap ?
                           <View style={{
                             flexDirection: 'row',
                             justifyContent: 'space-between',
@@ -441,6 +445,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
                             <TouchableOpacity
                               onPress={() => {
                                 dispatch(replaceExpantionMap(''));
+                                dispatch(openCollapseMap());
                                 replaceFiltered(projects);
                               }}
                             >
@@ -475,7 +480,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
                         }}
                       >
                         {
-                          projectData.slice(0, expantionMap.length ? filtered.length : 5).map((project, idx) => {
+                          projectData.slice(0, !collapseMap ? filtered.length : 6).map((project, idx) => {
                             return (
                               <View
                                 style={{
@@ -509,6 +514,23 @@ const ProjectPage = ({ useProjectHelpers }) => {
                               </View>
                             )
                           })
+                        }
+                        {projectData.length > 6 && collapseMap &&
+                          <LinearGradient
+                            start={[0, 0]}
+                            end={[0, 1.4]}
+                            colors={['transparent', '#222222']}
+                            style={{
+                              position: 'absolute',
+                              bottom: 10,
+                              left: 0,
+                              width: getResponsiveWidth(358),
+                              height: getResponsiveHeight(36),
+                              flexDirection: 'row',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                            }}
+                          />
                         }
                       </View>
                     </View>

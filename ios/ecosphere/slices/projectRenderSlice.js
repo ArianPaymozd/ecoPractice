@@ -8,7 +8,8 @@ const projectRendersSlice = createSlice({
     sortedProjects: [],
     sortedAAs: [],
     renderedProjects: [],
-    expantionMap: '',
+    expantionMap: {},
+    collapseMap: false,
     projectSearch: '',
     stationSearch: '',
     docSearch: '',
@@ -47,6 +48,12 @@ const projectRendersSlice = createSlice({
     },
     closeDocsSortingDropdownAction: state => {
       state.openDocsSortingDropdown = false
+    },
+    openCollapseMap: (state, action) => {
+      state.collapseMap  = true
+    },
+    closeCollapseMap: (state, action) => {
+      state.collapseMap = false
     },
     focusSearch: state => {
       state.searchFocusState = true
@@ -89,7 +96,7 @@ const projectRendersSlice = createSlice({
       state.renderedProjects = action.payload
     },
     replaceExpantionMap: (state, action) => {
-      if (typeof action.payload === 'string')
+      if (typeof action.payload === 'object')
       state.expantionMap = action.payload
     },
     replaceStationState: (state, action) => {
@@ -145,6 +152,8 @@ export const {
   replaceRenderedDocs,
   replaceSurveys,
   replaceResponses,
+  openCollapseMap,
+  closeCollapseMap,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -166,6 +175,7 @@ export const selectDocSort = state => state.projectRender.docSort
 export const selectSortedForms = state => state.projectRender.sortedForms
 export const selectSortedSurveys = state => state.projectRender.sortedSurveys
 export const selectSortedResponses = state => state.projectRender.sortedResponses
+export const selectCollapseMap = state => state.projectRender.collapseMap
 
 
 export default projectRendersSlice.reducer

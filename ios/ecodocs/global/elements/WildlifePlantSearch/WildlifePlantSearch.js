@@ -81,6 +81,7 @@ const WildlifePlantSearch = ({ onClose, checkedItems, handleCheckboxPress }) => 
             onChangeText={setSearchText}
             placeholder='Search'
             placeholderTextColor='#7C7C7C'
+            keyboardAppearance="dark"
           />
           <View
             style={{

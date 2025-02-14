@@ -108,6 +108,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 value={newStationName}
                 onChangeText={handleStationNameChange}
                 numberOfLines={1}
+                keyboardAppearance="dark"
                 style={{ ...styles.headerText, paddingRight: getResponsiveWidth(40), maxWidth: getResponsiveWidth(340) }}
               />
               <Animated.View
@@ -212,6 +213,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                   style={{ ...styles.captionBox, ...styles.inputText }}
                   placeholderTextColor={styles.captionPlaceHolderText.color}
                   placeholderStyle={styles.captionPlaceHolderText.fontFamily}
+                  keyboardAppearance="dark"
                 />
               </View>
               <View style={{ paddingVertical: getResponsiveHeight(32) }}>
@@ -274,6 +276,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                     style={{ ...styles.captionBox, ...styles.inputText }}
                     placeholderTextColor={styles.captionPlaceHolderText.color}
                     placeholderStyle={styles.captionPlaceHolderText.fontFamily}
+                    keyboardAppearance="dark"
                   />
                 </View>
               }

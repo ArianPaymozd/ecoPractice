@@ -137,6 +137,7 @@ const TabletProfilePage = ({useSettingsHelpers}) => {
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={{ ...styles.placeInputText.fontFamily }}
           onFocus={() => {setAvoidanceOffset(-400)}}
+          keyboardAppearance="dark"
         />
       </View>
       {!newFirstName.length && changeNameError &&
@@ -162,6 +163,7 @@ const TabletProfilePage = ({useSettingsHelpers}) => {
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={{ ...styles.placeInputText.fontFamily }}
           onFocus={() => {setAvoidanceOffset(-275)}}
+          keyboardAppearance="dark"
         />
       </View>
 

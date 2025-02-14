@@ -27,6 +27,7 @@ const SingleLineInput = ({element, handler}) => {
           borderColor: "rgba(200, 200, 200, 0.8)",
           paddingVertical: getResponsiveHeight(12),
         }}
+        keyboardAppearance="dark"
       />
     </View>
   )

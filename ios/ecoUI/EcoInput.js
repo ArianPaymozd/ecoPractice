@@ -54,6 +54,7 @@ const EcoInput = ({ question, answer, placeholder, handler }) => {
 					placeholderTextColor='#cccccc'
 					value={answer}
 					onChangeText={text => handler(text)}
+          keyboardAppearance="dark"
 				/>
       </Animated.View>
     </View>

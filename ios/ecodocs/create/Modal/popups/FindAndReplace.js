@@ -90,6 +90,7 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
                 width: getResponsiveHeight(282),
               }}
               numberOfLines={1}
+              keyboardAppearance='dark'
             />
             {/* <TouchableOpacity 
               width={getResponsiveWidth(6)} 
@@ -130,6 +131,7 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
                 marginRight: getResponsiveWidth(8),
               }}
               numberOfLines={1}
+              keyboardAppearance='dark'
             />
             <TouchableOpacity 
               style={{

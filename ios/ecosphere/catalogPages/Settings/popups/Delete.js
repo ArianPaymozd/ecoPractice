@@ -76,6 +76,7 @@ const Delete = ({useSettingsHelpers}) => {
           placeholderTextColor={styles.placeInputText.color}
           placeholderStyle={{ ...styles.placeInputText.fontFamily }}
           onChangeText={setPassword}
+          keyboardAppearance="dark"
         />
         <SvgButton onPress={() => setHideConfirmPass((prev) => !prev)}>
           {hideConfirmPass &&

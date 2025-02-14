@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
   project: {
     height: '100%',
     backgroundColor: 'rgba(90, 90, 90, 0.48)',
-    borderRadius: 7,
+    borderRadius: 5,
   },
   assetButtonContainer: {
     display: 'flex',

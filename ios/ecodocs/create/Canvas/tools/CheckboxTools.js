@@ -233,6 +233,7 @@ const CheckboxTools = ({useCanvasHelpers}) => {
 												onChangeText={(text) => handleEditElementText(`check_${count}_label`, text, selected.elementID)}
 												numberOfLines={1}
                         onFocus={() => setFocusedItem(count)}
+                        keyboardAppearance='dark'
 											/>
 										</View>
 									)

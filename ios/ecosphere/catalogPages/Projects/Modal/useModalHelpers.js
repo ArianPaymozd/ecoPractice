@@ -419,7 +419,7 @@ const useModalHelpers = (useCatalogHelpers) => {
       }
       setRenameProjectError(false);
       setNewProjectNumberError(false);
-      dispatch(replacePopupMsg({ message: 'Your project has been updated.', success: true }));
+      dispatch(replacePopupMsg({ message: 'Project details saved.', success: true }));
       dispatch(triggerPopupMsgClear());
     } catch (error) {
       dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));

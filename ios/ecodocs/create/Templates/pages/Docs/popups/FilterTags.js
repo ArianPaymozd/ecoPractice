@@ -114,6 +114,7 @@ const FilterTags = ({useDocsHelpers}) => {
           onSubmitEditing={() => handleEditFilterTags("add")}
           placeholderTextColor='#7C7C7C'
           placeholder='Add tags'
+          keyboardAppearance="dark"
         />
         <EcoPlusGray 
           style={{

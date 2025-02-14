@@ -113,6 +113,7 @@ const PopupInputVer = ({
                   fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(14) : getResponsiveHeight(14),
                   color: '#f1f1f1',
                 }}
+                keyboardAppearance="dark"
               />
             </>
             ))
@@ -141,6 +142,7 @@ const PopupInputVer = ({
                   fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(14) : getResponsiveHeight(14),
                   color: '#f1f1f1',
                 }}
+                keyboardAppearance="dark"
               />
             </>
           )}

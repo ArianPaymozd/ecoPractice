@@ -75,6 +75,7 @@ const Home = ({useCanvasHelpers, useCreateHelpers}) => {
             }}
             placeholder='Search'
             placeholderTextColor='#7C7C7C'
+			keyboardAppearance='dark'
           />
 
 				<View

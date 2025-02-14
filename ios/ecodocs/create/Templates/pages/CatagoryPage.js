@@ -74,6 +74,7 @@ const CatagoryPage = ({useTemplateHelpers}) => {
             borderWidth: 1,
             borderRadius: 4,
           }}
+          keyboardAppearance="dark"
           value={templateSearchValue}
           onChangeText={handleDocSearch}
           placeholder='Search'

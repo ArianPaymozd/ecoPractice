@@ -102,6 +102,7 @@ const SingleGalleryEdit = ({useGalleryHelpers}) => {
                 value={newStationName}
                 onChangeText={handleStationNameChange}
                 numberOfLines={1}
+                keyboardAppearance="dark"
                 style={{ ...styles.headerText, paddingRight: getResponsiveWidth(40), maxWidth: getResponsiveWidth(340) }}
               />
               <Animated.View
@@ -184,6 +185,7 @@ const SingleGalleryEdit = ({useGalleryHelpers}) => {
                   placeholder='Add caption (optional)'
                   multiline={true}
                   value={newCaption1}
+                  keyboardAppearance="dark"
                   editable={date1 !== null && date1.length ? true : false}
                   onChangeText={setNewCaption1}
                   style={{ ...styles.captionBox, ...styles.inputText }}

@@ -7,6 +7,7 @@ import orgDataSlice from './slices/orgDataSlice'
 import permissionsSlice from './slices/permissionsSlice'
 import globalDataSlice from './slices/globalDataSlice'
 import devtoolsEnhancer from 'redux-devtools-expo-dev-plugin'
+import snapDataSlice from './ecosnap/slices/snapDataSlice'
 
 export default configureStore({
   reducer: {
@@ -16,7 +17,8 @@ export default configureStore({
     globalValues: globalValuesSlice,
     globalData: globalDataSlice,
     orgData: orgDataSlice,
-    permissions: permissionsSlice
+    permissions: permissionsSlice,
+    snapData: snapDataSlice,
   },
   devTools: false,
   enhancers: (getDefaultEnhancers) => 

@@ -103,6 +103,7 @@ const LoginPage = () => {
                 }}
                 placeholderTextColor={styles.placeInputText.color}
                 placeholderStyle={styles.placeInputText.fontFamily}
+                keyboardAppearance="dark"
               />
             </View>
             
@@ -129,6 +130,7 @@ const LoginPage = () => {
                 }}
                 placeholderTextColor={styles.placeInputText.color}
                 placeholderStyle={styles.placeInputText.fontFamily}
+                keyboardAppearance="dark"
               />
               <TouchableOpacity onPress={() => setHidePass((prev) => !prev)}>
                 {hidePass &&

@@ -252,7 +252,7 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
         }),
       });
       if (data.ok) {
-        dispatch(replacePopupMsg({ message: 'Your support ticket has been sent', success: true }));
+        dispatch(replacePopupMsg({ message: 'Your support ticket has been sent.', success: true }));
         dispatch(triggerPopupMsgClear());
         setSelectedSetting('');
         setIssueCategory('');

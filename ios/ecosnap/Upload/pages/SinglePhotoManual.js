@@ -167,7 +167,7 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
                   <Animated.View
                   entering={SlideInDown}
                   exiting={SlideOutDown}
-                  style={{ ...gridArea(844, 9, [350, 0, 844, 9]), zIndex: 1000, ...styles.datePicker, height: deviceHeight }}
+                  style={{ ...gridArea(844, 9, [, 0, 844, 9]), zIndex: 1000, ...styles.datePicker, height: deviceHeight }}
                   >
                   <CalendarPicker
                       onDateChange={setDate}
@@ -200,7 +200,7 @@ const SinglePhotoManual = ({useUploadHelpers}) => {
 											<EcoButton
 												subtext='Confirm'
 												onPress={() => confirmManualDate()}
-												color= '#76B1CC'
+												color= '#98c93c'
 												width={isTablet ? 255 : 171}
 											/>
                   </View>

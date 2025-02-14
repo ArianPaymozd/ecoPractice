@@ -89,6 +89,7 @@ const Rename = ({useModalHelpers}) => {
               fontSize: getResponsiveHeight(14),
               color: '#f1f1f1',
             }}
+            keyboardAppearance="dark"
           />
 
           <View style={{
