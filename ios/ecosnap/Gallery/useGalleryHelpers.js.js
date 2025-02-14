@@ -174,8 +174,9 @@ const useGalleryHelpers = () => {
         date: 0
       }
       curImages.forEach((image) => {
-        const date = parseInt(image.date.split('-').join(''));
-        if (date > cur.date) {
+        //const date = parseInt(image.date.split('-').join(''));
+        const date = image.date
+        if (timeConverter(date).date > timeConverter(cur.date).date) {
           cur = image;
         }
       })
