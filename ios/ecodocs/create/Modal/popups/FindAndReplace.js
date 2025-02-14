@@ -15,7 +15,7 @@ import { useEffect } from "react";
 import SvgButton from "../../../../ecoUI/SvgButton";
 
 
-const FindAndReplace = ({useModalHelpers, setShowModal}) => {
+const FindAndReplace = ({useModalHelpers, setShowModal, useCanvasHelpers}) => {
   const {
     deviceWidth,
     deviceHeight,
@@ -35,6 +35,9 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
 
     styles,
   } = useModalHelpers
+
+  const { selected, setSelected } = useCanvasHelpers
+
   const keyboardHeight = useKeyboard()
   const height = useSharedValue(0)
 
@@ -68,9 +71,10 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
 
         <Animated.View style={[{
           position: 'absolute',
-          bottom: 0,
+          bottom: selected && selected?.elementType === "text" ? 75 : 0,
           paddingHorizontal: getResponsiveWidth(16),
           backgroundColor: '#1E1E1E', 
+          width: deviceWidth,
         }, heightStyle]}>
           <View style={{
             marginTop: getResponsiveHeight(16),
@@ -78,7 +82,8 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
             alignItems: 'center',
           }}>
             <TextInput
-              placeholder="Find"
+              // placeholder="Find"
+              placeholder={JSON.stringify(selected)}
               placeholderTextColor= '#cccccc'
               value={findText}
               onChangeText={setFindText}
@@ -87,7 +92,7 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
                 width: getResponsiveWidth(358),
                 paddingVertical: getResponsiveHeight(8),
                 paddingHorizontal: getResponsiveWidth(12),
-                width: getResponsiveHeight(282),
+                width: getResponsiveHeight(358),
               }}
               numberOfLines={1}
               keyboardAppearance='dark'
@@ -125,7 +130,7 @@ const FindAndReplace = ({useModalHelpers, setShowModal}) => {
               onChangeText={setReplacingText}
               style={{
                 ...styles.findReplaceBox,
-                width: getResponsiveWidth(192),
+                width: getResponsiveWidth(258),
                 paddingVertical: getResponsiveHeight(8),
                 paddingHorizontal: getResponsiveWidth(12),
                 marginRight: getResponsiveWidth(8),

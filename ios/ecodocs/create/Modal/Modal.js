@@ -36,7 +36,7 @@ import LoadVersion from "./popups/LoadVersion";
 import Overwrite from "./popups/Overwrite";
 
 
-const Modal = ({useCreateHelpers}) => {
+const Modal = ({useCreateHelpers, useCanvasHelpers}) => {
   const {
     getResponsiveWidth,
     getResponsiveHeight,
@@ -605,7 +605,7 @@ const Modal = ({useCreateHelpers}) => {
         showClearAll && <ClearAll useModalHelpers={helpers} useCreateHelpers={useCreateHelpers}/>
       }
       {
-        showFindAndReplace && <FindAndReplace setShowModal={setShowModal} useModalHelpers={helpers} />
+        showFindAndReplace && <FindAndReplace setShowModal={setShowModal} useModalHelpers={helpers} useCanvasHelpers={useCanvasHelpers} />
       }
       {
         showPageSetup && <PageSetup useModalHelpers={helpers} />
