@@ -690,6 +690,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
     if (maxX >= docInfo.width - docInfo.marginRight) {
       hitMarginV.value = "R"
+      console.log("SETTING MARGIN")
+    } else {
+      console.log("NOT SETTING MARGIN")
     }
     if (y <= docInfo.marginTop) {
       hitMarginH.value = "T"
@@ -997,9 +1000,18 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const updateRight = (translationX) => {
     'worklet';
     if (!adjustingDimensions.includes("R")) return
-    const newWidth = selected.width + translationX
-    if (newWidth <= 0) return
-    resizeWidth.value = newWidth
+    // if (!hitMarginV.value) {
+      const newWidth = selected.width + translationX
+      if (newWidth <= 0) return
+      resizeWidth.value = newWidth
+      console.log("NOT HIT MARGIN")
+    // } else {
+    //   if (hitMarginV.value === "R") {
+    //     const desiredWidth = (docInfo.width - docInfo.marginRight) - selected.x
+    //     resizeWidth.value = desiredWidth
+    //     console.log("HIT MARGIN")
+    //   }
+    // }
   }
 
   const updateLeft = (translationX) => {
@@ -1019,6 +1031,31 @@ const useCanvasHelpers = (useCreateHelpers) => {
     translationX = (translationX / scale.value)
     translationY = (translationY / scale.value)
     const newInvalid = isInvalid(selected.x + dragX.value, selected.y + dragY.value, resizeWidth.value, resizeHeight.value)
+    // if (!hitMarginV.value && !snappingXLeft.value && !snappingXRight.value) {
+    //   dragX.value = translationX
+    // } else {
+    //   if (hitMarginV.value === "R") {
+    //     const desiredX = (docInfo.width - docInfo.marginRight) - selected.width
+    //     dragX.value = desiredX - selected.x
+    //   }
+    //   if (hitMarginV.value === "L") {
+    //     const desiredX = docInfo.marginLeft
+    //     dragX.value = desiredX - selected.x
+    //   }
+    // }
+    // if (!hitMarginH.value && !snappingYTop.value && !snappingYBottom.value) {
+    //   if (snappingYTop.value || snappingYBottom.value) return
+    //   dragY.value = translationY
+    // } else {
+    //   if (hitMarginH.value === "T") {
+    //     const desiredY = docInfo.marginTop
+    //     dragY.value = desiredY - selected.y
+    //   }
+    //   if (hitMarginH.value === "B") {
+    //     const desiredY = (docInfo.height - docInfo.marginBottom) - selected.height
+    //     dragY.value = desiredY - selected.y
+    //   }
+    // }
     invalid.value = newInvalid
     updateTop(translationY)
     updateBottom(translationY)
