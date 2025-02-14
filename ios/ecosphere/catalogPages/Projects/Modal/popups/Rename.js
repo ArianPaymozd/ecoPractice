@@ -39,6 +39,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import SlideUp from '../../../../../universalComponents/SlideUp';
 import useModalHelpers from '../useModalHelpers';
 import EcoButton from '../../../../../ecoUI/EcoButton';
+import PopupInputVer from '../../../../../ecoUI/PopupInputVer';
+import * as Device from 'expo-device';
 
 const Rename = ({useModalHelpers}) => {
   const {
@@ -101,174 +103,54 @@ const Rename = ({useModalHelpers}) => {
 
 
   return (
-    <SlideUp toggler={() => setEditing(false)} zIndex={15} padding={true}>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          marginTop: getResponsiveHeight(28),
-          marginBottom: getResponsiveHeight(32),
-        }}
-      >
-        <TouchableOpacity
-          onPress={() => setEditing(false)}
-        >
-          <EcoCloseX height={getResponsiveHeight(13)}/>
-        </TouchableOpacity>
-        <Text
-          style={{
-            ...styles.headerText,
-            marginLeft: getResponsiveWidth(20),
-            fontSize: getResponsiveHeight(18),
-          }}
-        >
-          Rename Project
-        </Text>
-      </View>
-      <Text
-        style={{
-          marginBottom: getResponsiveHeight(12),
-          fontSize: getResponsiveHeight(14),
-          color: '#EDEDED',
-          fontFamily: 'Poppins-Regular',
-        }}
-      >
-        Project Name
-      </Text>
-      <TextInput
-        value={newName}
-        style={[{
-          ...styles.inputBox,
-          ...styles.inputText,
-          fontSize: getResponsiveHeight(14),
-          paddingVertical: getResponsiveHeight(15),
-          paddingHorizontal: getResponsiveWidth(16),
-        },
-        renameProjectError && {
-          borderColor: "#CF6679",
-          borderWidth: 2.5
-        }
-        ]}
-        onChangeText={setNewName}
-        placeholderTextColor={styles.placeholderInputText.color}
-        placeholderStyle={styles.placeholderInputText.fontFamily}
-        onFocus={() => {if (newName === selected.projectName) setNewName('')}}
-        onBlur={() => {if (newName.length === 0) setNewName(selected.projectName)}}
-      />
-      {renameProjectError && 
-        <View
-          style={{
-            marginTop: getResponsiveHeight(8),
-            alignItems: 'center',
-            flexDirection: 'row',
-          }}
-        >
-          <EcoWarning height={getResponsiveHeight(17)} width={getResponsiveWidth(17)} />
-          <Text
-            style={{
-              marginLeft: getResponsiveWidth(8),
-              fontSize: getResponsiveHeight(12),
-              color: '#CF6679',
-              fontFamily: 'Poppins-SemiBold',
-            
-            }}
-          >
-            A project with this name already exists
-          </Text>
+    <PopupInputVer
+      title='Rename Project Details'
+      subtext=''
+      inputs={2}
+      inputTitle={['Project Name', 'Client Name']}
+      placeholder={['Enter project name', 'Enter client name']}
+      value={[newName, newClient]}
+      onChangeText={[setNewName, setNewClient]}
+    >
+        <View style={{
+          flexDirection: 'column',
+        }}>
+          <Text style={{
+              fontSize: Device.deviceType === 2 ? getResponsiveTabletHeight(13.5) : getResponsiveHeight(12.5),
+              color: '#f1f1f1',
+              fontFamily: 'Poppins-Medium',
+              marginBottom: Device.deviceType===2 ? getResponsiveTabletHeight(20) : getResponsiveHeight(16),
+            }}>
+              Project Number *
+            </Text>
+
+            <TextInput 
+              placeholder='Enter Project Number'
+              placeholderTextColor= '#cccccc'
+              value = {newNumber}
+              onChangeText={setNewNumber}
+              keyboardType='numeric'
+              style={{
+                borderBottomColor: '#717171',
+                borderBottomWidth: 1,
+                paddingBottom: Device.deviceType===2 ? getResponsiveTabletHeight(8) : getResponsiveHeight(8),
+                fontFamily: 'Poppins-Regular',
+                fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(14) : getResponsiveHeight(14),
+                color: '#f1f1f1',
+              }}
+              keyboardAppearance="dark"
+            />
         </View>
-      }
-      <Text
-        style={{
-          marginBottom: getResponsiveHeight(12),
-          fontSize: getResponsiveHeight(14),
-          color: '#EDEDED',
-          fontFamily: 'Poppins-Regular',
-          marginTop: getResponsiveHeight(44)
-        }}
-      >
-        Client Name
-      </Text>
-      <TextInput
-        value={newClient}
-        style={{
-          ...styles.inputBox,
-          ...styles.inputText,
-          fontSize: getResponsiveHeight(14),
-          paddingVertical: getResponsiveHeight(15),
-          paddingHorizontal: getResponsiveWidth(16),
-        }}
-        onChangeText={setNewClient}
-        placeholderTextColor={styles.placeholderInputText.color}
-        placeholderStyle={styles.placeholderInputText.fontFamily}
-        onFocus={() => {if (newClient === selected.projectClient) setNewClient('')}}
-        onBlur={() => {if (newClient.length === 0) setNewClient(selected.projectClient)}}
-      />
-      <Text
-        style={{
-          marginBottom: getResponsiveHeight(12),
-          fontSize: getResponsiveHeight(14),
-          color: '#EDEDED',
-          fontFamily: 'Poppins-Regular',
-          marginTop: getResponsiveHeight(44)
-        }}
-      >
-        Project Number
-      </Text>
-      <TextInput
-        value={newNumber}
-        keyboardType='number-pad'
-        style={[{
-          ...styles.inputBox,
-          ...styles.inputText,
-          fontSize: getResponsiveHeight(14),
-          paddingVertical: getResponsiveHeight(15),
-          paddingHorizontal: getResponsiveWidth(16),
-        },
-        newProjectNumberError && {
-          borderColor: "#CF6679",
-          borderWidth: 2.5
-        }
-        ]}
-        onChangeText={setNewNumber}
-        placeholderTextColor={styles.placeholderInputText.color}
-        placeholderStyle={styles.placeholderInputText.fontFamily}
-        onFocus={() => {if (newNumber === selected.projectNumber) setNewNumber('')}}
-        onBlur={() => {if (newNumber.length === 0) setNewNumber(selected.projectNumber)}}
-      />
-      {newProjectNumberError && 
-        <View
-          style={{
-            marginTop: getResponsiveHeight(8),
-            alignItems: 'center',
-            flexDirection: 'row',
-          }}
-        >
-          <EcoWarning height={getResponsiveHeight(17)} width={getResponsiveWidth(17)} />
-          <Text
-            style={{
-              marginLeft: getResponsiveWidth(8),
-              fontSize: getResponsiveHeight(12),
-              color: '#CF6679',
-              fontFamily: 'Poppins-SemiBold',
-            
-            }}
-          >
-            A project with this number already exists
-          </Text>
-        </View>
-      }
-      <View
-        style={{
+
+        <View style={{
           flexDirection: 'row',
           justifyContent: 'space-between',
-          marginBottom: getResponsiveHeight(36),
-          marginTop: getResponsiveHeight(56),
-        }}
-      >
+          marginTop: Device.deviceType===2 ? getResponsiveTabletHeight(48) : getResponsiveHeight(52),
+        }}>
         <EcoButton
           subtext='Cancel'
-          color= '#3F3F3F'
-          width={isTablet ? 145 : 171}
+          borderColor='#707070'
+          border={true}
           onPress={() => {setEditing(false); setNewClient(''); setNewName(''); setNewNumber('')}}
         />
         <EcoButton
@@ -276,11 +158,11 @@ const Rename = ({useModalHelpers}) => {
           disabled={!newName.length && !newClient.length && !newNumber.length}
           subtext='Save'
           color= '#76B1CC'
-          width={isTablet ? 145 : 171}
           textColor={!newName.length && !newClient.length && !newNumber.length ? "#727272" : "#F1F1F1"}
         />
-      </View>
-    </SlideUp>
+        </View>
+
+    </PopupInputVer>
   )
 };
 

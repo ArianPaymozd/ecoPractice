@@ -121,6 +121,7 @@ const RadioTools = ({useCanvasHelpers, useTableToolHelpers}) => {
                     onChangeText={(text) => handleEditElementText(`radio_${count}_label`, text, selectedElement.elementID)}
                     numberOfLines={1}
                     onFocus={() => setFocusedItem(count)}
+                    keyboardAppearance='dark'
                   />
                 </View>
               )

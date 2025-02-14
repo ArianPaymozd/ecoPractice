@@ -125,6 +125,7 @@ const SupportPage = ({useSettingsHelpers}) => {
           placeholderTextColor={'rgba(204,204,204,0.8)'}
           placeholderStyle={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14) }}
           onFocus={() => {setAvoidanceOffset(-400)}}
+          keyboardAppearance='dark'
         />
       </View>
       <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>
@@ -232,6 +233,7 @@ const SupportPage = ({useSettingsHelpers}) => {
           placeholderTextColor={'rgba(204,204,204,0.8)'}
           placeholderStyle={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14) }}
           onFocus={() => {setAvoidanceOffset(-120)}}
+          keyboardAppearance="dark"
         />
       </View>
       <View style={{ flexDirection: 'row', marginTop: getResponsiveHeight(8), height: getResponsiveHeight(16) }}>

@@ -69,6 +69,7 @@ const Disable = ({useSettingsHelpers}) => {
             style={{ ...styles.inputText, flex: 1 }}
             placeholderTextColor={styles.placeInputText.color}
             placeholderStyle={{ ...styles.placeInputText.fontFamily }}
+            keyboardAppearance="dark"
           />
           <SvgButton onPress={() => setHideConfirmPass((prev) => !prev)}>
             {hideConfirmPass &&

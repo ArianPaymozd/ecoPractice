@@ -71,6 +71,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
         placeholderTextColor={styles.placeInputText.color}
         placeholderStyle={{ ...styles.placeInputText.fontFamily }}
         onFocus={() => {setAvoidanceOffset(-400)}}
+        keyboardAppearance="dark"
       />
       <SvgButton onPress={() => setHideOldPass((prev) => !prev)}>
         {hideOldPass &&
@@ -110,6 +111,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
         placeholderTextColor={styles.placeInputText.color}
         placeholderStyle={{ ...styles.placeInputText.fontFamily }}
         onFocus={() => {setAvoidanceOffset(-400)}}
+        keyboardAppearance="dark"
       />
       <SvgButton onPress={() => setHideNewPass((prev) => !prev)}>
         {hideNewPass &&
@@ -147,6 +149,7 @@ const PasswordPage = ({useSettingsHelpers}) => {
         placeholderTextColor={styles.placeInputText.color}
         placeholderStyle={{ ...styles.placeInputText.fontFamily }}
         onFocus={() => {setAvoidanceOffset(-250)}}
+        keyboardAppearance="dark"
       />
       <SvgButton onPress={() => setHideConfirmPass((prev) => !prev)}>
         {hideConfirmPass &&

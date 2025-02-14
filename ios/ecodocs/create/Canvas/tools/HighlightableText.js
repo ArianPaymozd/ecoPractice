@@ -68,6 +68,7 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
         }}
         value={text}
         onChangeText={handler}
+        keyboardAppearance='dark'
         multiline={true}
         onSubmitEditing={() => setFocused(false)}
         onSelectionChange={(event) => {

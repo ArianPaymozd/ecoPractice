@@ -303,6 +303,7 @@ const StationPage = ({useProjectHelpers}) => {
             style={{ ...styles.searchBar, ...styles.searchBarInputText }}
             value={stationSearch}
             onChangeText={handleStationSearch}
+            keyboardAppearance="dark"
           />
           <Pressable
             onPress={() => {

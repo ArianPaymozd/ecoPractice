@@ -414,6 +414,7 @@ const DocPage = ({useProjectHelpers}) => {
               style={{ ...styles.searchBar, ...styles.searchBarInputText }}
               value={docSearch}
               onChangeText={handleDocSearch}
+              keyboardAppearance="dark"
             />
             <Pressable
               onPress={() => {

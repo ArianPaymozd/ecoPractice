@@ -142,6 +142,7 @@ const MemberList = ({ useOrgModalHelpers }) => {
           style={{ ...styles.searchBar, ...styles.searchBarInputText }}
           value={userSearch}
           onChangeText={handleUserSearch}
+          keyboardAppearance="dark"
         />
         {userSearch.length > 0 &&
           <Pressable

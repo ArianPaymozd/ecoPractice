@@ -69,6 +69,7 @@ const TemplateList = ({useTemplateHelpers}) => {
           onChangeText={handleDocSearch}
           placeholder='Search'
           placeholderTextColor='#7C7C7C'
+          keyboardAppearance="dark"
         />
         <View
           style={{

@@ -158,7 +158,7 @@ const ManualPage = ({useUploadHelpers}) => {
                     <Animated.View
                     entering={SlideInDown}
                     exiting={SlideOutDown}
-                    style={{ ...gridArea(844, 9, [350, 0, 844, 9]), zIndex: 1000, ...styles.datePicker, height: deviceHeight }}
+                    style={{ ...gridArea(844, 9, [380, 0, 844, 9]), zIndex: 1000, ...styles.datePicker, height: deviceHeight }}
                     >
                     <CalendarPicker
                         onDateChange={setDate}

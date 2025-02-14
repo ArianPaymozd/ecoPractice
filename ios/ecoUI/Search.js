@@ -86,6 +86,7 @@ const Search = ({
             width: Device.deviceType===2 ? getResponsiveTabletWidth(450) : getResponsiveWidth(275),
           }}
           numberOfLines={1}
+          keyboardAppearance="dark"
         />
       </View>
       {isFocused &&

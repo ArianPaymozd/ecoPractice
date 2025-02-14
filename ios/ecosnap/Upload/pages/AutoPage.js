@@ -62,7 +62,7 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
                   }}
                 >
                   {stationID.length === 0 ?
-                    <TextInput onChangeText={setNewStationName} placeholder='Station Name' />
+                    <TextInput keyboardAppearance="dark" onChangeText={setNewStationName} placeholder='Station Name' />
                   : null}
                   <View style={{ marginBottom: getResponsiveHeight(36) }}>
                     <EcoCloudUpload width={getResponsiveWidth(63)} height={getResponsiveHeight(45)} stroke={'#f1f1f1'} />

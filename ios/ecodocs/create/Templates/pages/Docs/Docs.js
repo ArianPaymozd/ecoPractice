@@ -103,6 +103,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
             onChangeText={handleDocSearch}
             placeholderTextColor="#7C7C7C"
             placeholder="Search"
+            keyboardAppearance="dark"
           />
           <EcoSearch 
             style={{

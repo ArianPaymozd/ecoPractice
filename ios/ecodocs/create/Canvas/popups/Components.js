@@ -941,6 +941,7 @@ const Components = ({useCanvasHelpers}) => {
               placeholderTextColor='#7C7C7C'
               value={componentSearch}
               onChangeText={handleComponentSearch}
+              keyboardAppearance='dark'
             />
             <View
               style={{

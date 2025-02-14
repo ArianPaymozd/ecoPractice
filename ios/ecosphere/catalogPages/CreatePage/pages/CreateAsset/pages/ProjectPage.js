@@ -192,6 +192,7 @@ const ProjectPage = ({useCreatePageHelpers}) => {
             style={{ ...styles.searchBar, ...styles.searchBarInputText }}
             value={projectSearch}
             onChangeText={handleProjectSearch}
+            keyboardAppearance="dark"
           />
           <Pressable
             onPress={() => {

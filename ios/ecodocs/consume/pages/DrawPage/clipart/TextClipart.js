@@ -28,6 +28,7 @@ const TextClipart = ({data, selected = false, handler = () => {}, useDrawHelpers
         }}
         value={data.text}
         onChangeText={handler}
+        keyboardAppearance='dark'
       />
     </View>
   )

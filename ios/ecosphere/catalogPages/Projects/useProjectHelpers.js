@@ -16,7 +16,7 @@ import Picker from '../../../universalComponents/Picker';
 import EcoClearAll from '../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectDocSort, replaceSort, selectSortedForms, selectSortedSurveys, selectSortedResponses, choseSort, replaceForms, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, replaceResponses, } from '../../slices/projectRenderSlice';
+import { selectDocSort, replaceSort, selectSortedForms, selectCollapseMap, selectSortedSurveys, selectSortedResponses, choseSort, replaceForms, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, replaceResponses, } from '../../slices/projectRenderSlice';
 import { replaceFiltered } from '../../../slices/globalDataSlice';
 
 
@@ -106,6 +106,7 @@ const useProjectHelpers = () => {
   const sortedForms = useSelector(selectSortedForms)
   const sortedSurveys = useSelector(selectSortedSurveys)
   const sortedResponses = useSelector(selectSortedResponses)
+  const collapseMap = useSelector(selectCollapseMap)
 
 
 
@@ -556,6 +557,7 @@ const useProjectHelpers = () => {
               project[sortMap[sort]] 
               : 'Unsorted'
           : project[sortMap[sort]];
+
         result[label] = result[label] ? [...result[label], project] : [project];
       }
       dispatch(replaceRenderedProjects(result));
@@ -760,6 +762,7 @@ const useProjectHelpers = () => {
     docSort,
     sortedSurveys,
     sortedResponses,
+    collapseMap,
 
 
 

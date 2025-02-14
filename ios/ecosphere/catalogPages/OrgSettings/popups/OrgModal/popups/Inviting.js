@@ -182,6 +182,7 @@ const Inviting = ({ useOrgModalHelpers }) => {
             placeholderTextColor={passedStyles.placeholderInputText.color}
             placeholderStyle={passedStyles.placeholderInputText.fontFamily}
             placeholder='Enter email address'
+            keyboardAppearance="dark"
           />
         {orgInviteErrMsg.length > 0 &&
           <View style={{ alignItems: 'center', flexDirection: 'row', marginTop: getResponsiveHeight(8) }}>

@@ -122,6 +122,7 @@ const Tags = ({useModalHelpers}) => {
             onChangeText={setNewTagName}
             onSubmitEditing={() => addTagAndScroll(handleAddTag, newTagName)}
             blurOnSubmit={false}
+            keyboardAppearance="dark"
             style={{
               fontFamily: 'Lato-Regular',
               fontSize: getResponsiveWidth(14),

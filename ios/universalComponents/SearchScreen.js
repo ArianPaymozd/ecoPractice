@@ -96,6 +96,7 @@ const SearchPage = ({children, fullList, setFilteredList, searchParams, zIndex =
           }}
           value={searchText}
           onChangeText={handleSearch}
+          keyboardAppearance="dark"
         />
         <Pressable
           onPress={() => {
