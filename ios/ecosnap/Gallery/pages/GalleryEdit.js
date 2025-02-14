@@ -44,6 +44,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
     isTablet,
     deviceHeight,
     useKeyboard,
+    timeConverter,
   } = useUniversalState();
 
   const {
@@ -168,7 +169,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 onPress={() => setDropdown1(true)}
               >
                 {date1 &&
-                  <Text style={{ ...styles.dateText }}>{date1}</Text>
+                  <Text style={{ ...styles.dateText }}>{timeConverter(date1).date}</Text>
                 }
                 {!date1 && 
                   <Text style={{ ...styles.emptyDateText }}>Select a Date</Text>
@@ -225,7 +226,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 onPress={() => setDropdown2(true)}
               >
                 {date2 &&
-                  <Text style={{ ...styles.dateText }}>{date2}</Text>
+                  <Text style={{ ...styles.dateText }}>{timeConverter(date2).date}</Text>
                 }
                 {!date2 && 
                   <Text style={{ ...styles.emptyDateText }}>Select a Date</Text>

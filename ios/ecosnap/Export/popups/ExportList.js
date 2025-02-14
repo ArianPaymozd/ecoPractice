@@ -22,6 +22,7 @@ const ExportList = ({useExportHelpers}) => {
     getResponsiveWidth,
     getResponsiveHeight,
     isTablet,
+    timeConverter,
   } = useUniversalState();
 
   const {
@@ -140,7 +141,7 @@ const ExportList = ({useExportHelpers}) => {
                           >
                             {stationData.find((station) => station.stationID === item.stationID).stationName}
                           </Text>
-                          <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{item.date}</Text>
+                          <Text style={{ ...styles.italicText, color: '#f1f1f1' }}>{timeConverter(item.date).date} {timeConverter(item.date).time}</Text>
                         </View>
                       </View>
                       <View style={{ justifyContent: 'center', alignItems: 'center' }}>
