@@ -656,14 +656,10 @@ const useUploadHelpers = () => {
       progress[direction].image = file.uri;
     }
 
-    const dateA = new Date.now() / 1000;
-    const year = dateA.getFullYear();
-    const month = dateA.getMonth();
-    const day = dateA.getDate();
     const date =
       uploadState !== 'camera' && passedDate.length > 0 ?
         new Date(JSON.stringify(passedDate).substring(1, 11)).getTime() / 1000
-      : new Date.now() / 1000;
+      : Date.now() / 1000;
 
     const tempObject = {
       projectID: projectID,
@@ -671,6 +667,7 @@ const useUploadHelpers = () => {
       stationName: selectedStation.stationName,
       projectName: selectedStation.projectName,
       timeStamp: date,
+      date: date,
       dir: direction,
       imageLink: file,
       archived: false,

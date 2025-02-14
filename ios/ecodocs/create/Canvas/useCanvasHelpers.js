@@ -979,49 +979,61 @@ const useCanvasHelpers = (useCreateHelpers) => {
     })
     runOnJS(setTableElements)(newTableCells)
     cellInfo.value = newTableCells
+    tableData.value.cells = newTableCells
   }
 
   const updateTop = (translationY) => {
     'worklet';
     if (!adjustingDimensions.includes("T")) return
     const newHeight = selected.height - translationY
+    const newY = selected.y + translationY
     if (newHeight <= 0) return
-    dragY.value = translationY
-    resizeHeight.value = newHeight
+    if (newY <= docInfo.marginTop) {
+      dragY.value = docInfo.marginTop - selected.y
+    } else {
+      dragY.value = translationY
+      resizeHeight.value = newHeight
+    }
   }
   const updateBottom = (translationY) => {
     'worklet';
     if (!adjustingDimensions.includes("B")) return
     const newHeight = selected.height + translationY
     if (newHeight <= 0) return
-    resizeHeight.value = newHeight
+    if (selected.y + newHeight >= docInfo.height - docInfo.marginBottom) {
+      const desiredHeight = (docInfo.height - docInfo.marginBottom) - selected.y
+      resizeHeight.value = desiredHeight
+    } else {
+      resizeHeight.value = newHeight
+    }
   }
 
   const updateRight = (translationX) => {
     'worklet';
     if (!adjustingDimensions.includes("R")) return
-    // if (!hitMarginV.value) {
-      const newWidth = selected.width + translationX
-      if (newWidth <= 0) return
+    const newWidth = selected.width + translationX
+    if (newWidth <= 0) return
+    if (selected.x + newWidth >= docInfo.width - docInfo.marginRight) {
+      const desiredWidth = (docInfo.width - docInfo.marginRight) - selected.x
+      resizeWidth.value = desiredWidth
+    } else {
       resizeWidth.value = newWidth
       console.log("NOT HIT MARGIN")
-    // } else {
-    //   if (hitMarginV.value === "R") {
-    //     const desiredWidth = (docInfo.width - docInfo.marginRight) - selected.x
-    //     resizeWidth.value = desiredWidth
-    //     console.log("HIT MARGIN")
-    //   }
-    // }
+    }
   }
 
   const updateLeft = (translationX) => {
     'worklet';
     if (!adjustingDimensions.includes("L")) return
     const newWidth = selected.width - translationX
+    const newX = selected.x + translationX
     if (newWidth <= 0) return
-    resizeWidth.value = newWidth
-    dragX.value = translationX
-    resizeWidth.value = newWidth
+    if (newX <= docInfo.marginLeft) {
+      dragX.value = docInfo.marginLeft - selected.x
+    } else {
+      dragX.value = translationX
+      resizeWidth.value = newWidth
+    }
   }
 
 
@@ -1031,31 +1043,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     translationX = (translationX / scale.value)
     translationY = (translationY / scale.value)
     const newInvalid = isInvalid(selected.x + dragX.value, selected.y + dragY.value, resizeWidth.value, resizeHeight.value)
-    // if (!hitMarginV.value && !snappingXLeft.value && !snappingXRight.value) {
-    //   dragX.value = translationX
-    // } else {
-    //   if (hitMarginV.value === "R") {
-    //     const desiredX = (docInfo.width - docInfo.marginRight) - selected.width
-    //     dragX.value = desiredX - selected.x
-    //   }
-    //   if (hitMarginV.value === "L") {
-    //     const desiredX = docInfo.marginLeft
-    //     dragX.value = desiredX - selected.x
-    //   }
-    // }
-    // if (!hitMarginH.value && !snappingYTop.value && !snappingYBottom.value) {
-    //   if (snappingYTop.value || snappingYBottom.value) return
-    //   dragY.value = translationY
-    // } else {
-    //   if (hitMarginH.value === "T") {
-    //     const desiredY = docInfo.marginTop
-    //     dragY.value = desiredY - selected.y
-    //   }
-    //   if (hitMarginH.value === "B") {
-    //     const desiredY = (docInfo.height - docInfo.marginBottom) - selected.height
-    //     dragY.value = desiredY - selected.y
-    //   }
-    // }
     invalid.value = newInvalid
     updateTop(translationY)
     updateBottom(translationY)
@@ -1078,7 +1065,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
 
     const newElement = selected.elementType === "table" ? tableData.value : { ...selected }
-    runOnJS(addAction)(`edit`, newElement)
+    runOnJS(addAction)(`edit`, selected)
     let x = selected.x + dragX.value
     let y = selected.y + dragY.value
     const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)

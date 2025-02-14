@@ -243,21 +243,67 @@ const useModalHelpers = (useCreateHelpers) => {
     const lesser = docInfo.width < docInfo.height ? docInfo.width : docInfo.height
     const newWidth = orientation === 'landscape' ? greater : lesser
     const newHeight = orientation === 'portrait' ? greater : lesser
-    
+    const widthScale = docInfo.width / newWidth
+    const heightScale = docInfo.height / newHeight
+    const newElements = [...modalElements.map(element => {
+      if (element.cellID) return element
+      if (element.elementType === 'table') {
+        const cells = element.cells.map(cell => {
+          return {
+            ...cell,
+            top: cell.x * widthScale,
+            left: cell.y * heightScale,
+            width: cell.width * widthScale,
+            height: cell.height * heightScale,
+          }
+        })
+        const widthKeys = Object.keys(element).filter(key => key.includes('width'))
+        const heightKeys = Object.keys(element).filter(key => key.includes('height'))
+        const widths = {}
+        const heights = {}
+        for (const width of widths) {
+          widths[width] = element[width] * widthScale
+        }
+        for (const height of heights) {
+          heights[height] = element[height] * heightScale
+        }
+        return {
+          ...element,
+          cells: cells,
+          x: element.x * widthScale,
+          y: element.y * heightScale,
+          width: element.width * widthScale,
+          height: element.height * heightScale,
+        }
+      }
+      return {
+        ...element,
+        x: element.x * widthScale,
+        y: element.y * heightScale,
+        width: element.width * widthScale,
+        height: element.height * heightScale,
+      }
+    })]
     await updateForm(modalDoc.formID, 'width', newWidth)
     await updateForm(modalDoc.formID, 'height', newHeight)
     const docs = await getTemplates()
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
     dispatch(replaceDocInfo(doc))
     dispatch(replaceForms(docs))
+    dispatch(replaceElements(newElements))
     setModalDoc(doc)
     setOrientation(orientation)
+    setModalElements(newElements)
   }
   
   const handleSetPaperSize = async (size) => {
     const info = paperSizes.find(paper => paper.value === size)
-    await updateForm(modalDoc.formID, 'width', info.width)
-    await updateForm(modalDoc.formID, 'height', info.height)
+    const greater = info.width > info.height ? info.width : info.height
+    const lesser = info.width < info.height ? info.width : info.height
+    const newWidth = orientation === 'landscape' ? greater : lesser
+    const newHeight = orientation === 'portrait' ? greater : lesser
+    await updateForm(modalDoc.formID, 'width', newWidth)
+    await updateForm(modalDoc.formID, 'height', newHeight)
     const docs = await getTemplates()
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
     dispatch(replaceDocInfo(doc))

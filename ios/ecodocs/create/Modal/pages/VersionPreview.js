@@ -114,10 +114,12 @@ const VersionPreview = ({useModalHelpers}) => {
         <Image
           source={{ uri: previewVersion.image }}
           style={{
+            // height: getResponsiveHeight(463),
+            maxWidth: getResponsiveWidth(359),
             height: getResponsiveHeight(463),
-            width: getResponsiveWidth(359),
             marginTop: getResponsiveHeight(57),
           }}
+          resizeMode="contain"
         />
       }
       {
