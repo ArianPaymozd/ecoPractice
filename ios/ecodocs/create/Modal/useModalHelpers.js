@@ -243,6 +243,7 @@ const useModalHelpers = (useCreateHelpers) => {
     const lesser = docInfo.width < docInfo.height ? docInfo.width : docInfo.height
     const newWidth = orientation === 'landscape' ? greater : lesser
     const newHeight = orientation === 'portrait' ? greater : lesser
+    
     await updateForm(modalDoc.formID, 'width', newWidth)
     await updateForm(modalDoc.formID, 'height', newHeight)
     const docs = await getTemplates()

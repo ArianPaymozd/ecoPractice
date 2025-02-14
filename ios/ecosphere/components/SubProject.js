@@ -96,7 +96,7 @@ const SubProject = (props) => {
               <Text
                 style={{ ...styles.projectNumberText, fontSize: getResponsiveHeight(12), fontFamily: date.length ? 'Poppins-SemiBold' : 'Poppins-Italic' }}
               >
-                {date.length ? date : 'No Photos Added'}
+                {date ? date : 'No Photos Added'}
               </Text>
             </View>
           </View>

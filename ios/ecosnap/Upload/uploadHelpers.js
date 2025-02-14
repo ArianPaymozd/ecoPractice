@@ -547,16 +547,17 @@ const useUploadHelpers = () => {
         const year = dateA.substring(0, 4);
         const month = dateA.substring(5, 7);
         const day = dateA.substring(8, 10);
+
         return `${year}-${month}-${day}`;
       };
       const dir = isDrone ? getDroneDirection(Number(getBearing)) : getPhoneDirection(coordinates.GPSImgDirection);
-      const date = getCreatedTime();
+      const date = new Date(`${getCreatedTime()} ${coordinates.DateTimeOriginal.split(" ")[1]}`).getTime() / 1000;
       const tempObject = {
         projectID: projectID,
         stationID: uploadProjectID,
         stationName: selectedStation.stationName,
         projectName: selectedStation.projectName,
-        date: date,
+        timeStamp: date,
         dir: dir,
         imgLink: file,
         archived: false,
@@ -655,21 +656,21 @@ const useUploadHelpers = () => {
       progress[direction].image = file.uri;
     }
 
-    const dateA = new Date();
+    const dateA = new Date.now() / 1000;
     const year = dateA.getFullYear();
     const month = dateA.getMonth();
     const day = dateA.getDate();
     const date =
       uploadState !== 'camera' && passedDate.length > 0 ?
-        JSON.stringify(passedDate).substring(1, 11)
-      : `${year}-${month + 1 < 10 ? 0 : ''}${month + 1}-${day < 10 ? 0 : ''}${day}`;
+        new Date(JSON.stringify(passedDate).substring(1, 11)).getTime() / 1000
+      : new Date.now() / 1000;
 
     const tempObject = {
       projectID: projectID,
       stationID: uploadProjectID,
       stationName: selectedStation.stationName,
       projectName: selectedStation.projectName,
-      date: date,
+      timeStamp: date,
       dir: direction,
       imageLink: file,
       archived: false,
@@ -943,6 +944,15 @@ const useUploadHelpers = () => {
     for (const file of result.assets) {
       await findDirection(file, stationObjectRef.current, imageObjectRef.current, isDrone);
     }
+    let lowest = Infinity
+    for (const img of stationObjectRef.current) {
+      if (img.timeStamp < lowest) {
+        lowest = img.timeStamp
+      }
+    }
+    for (const img of stationObjectRef.current) {
+      img.date = lowest
+    }
     const foundDirs = {}
     for (const img of stationObjectRef.current) {
       foundDirs[img.dir] = true;
@@ -959,6 +969,7 @@ const useUploadHelpers = () => {
       setUploadState('manual')
       return
     }
+    console.log(stationObjectRef.current)
     setFiles(result.assets);
   };
 
