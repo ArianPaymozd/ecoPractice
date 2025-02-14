@@ -656,9 +656,18 @@ const useUploadHelpers = () => {
       progress[direction].image = file.uri;
     }
 
+    // const date =
+    //   uploadState !== 'camera' && passedDate.length > 0 ?
+    //     new Date(JSON.stringify(passedDate).substring(1, 11)).getTime() / 1000
+    //   : Date.now() / 1000;
+    const now = new Date();
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+
     const date =
-      uploadState !== 'camera' && passedDate.length > 0 ?
-        new Date(JSON.stringify(passedDate).substring(1, 11)).getTime() / 1000
+    uploadState !== 'camera' && passedDate.length > 0
+      ? new Date(`${JSON.stringify(passedDate).substring(1, 11)} ${hours}:${minutes}:${seconds}`).getTime() / 1000
       : Date.now() / 1000;
 
     const tempObject = {
@@ -690,11 +699,16 @@ const useUploadHelpers = () => {
   };
 
   const confirmManualDate = () => {
+    const now = new Date();
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
     const stnObj = manualStationObj;
     if (stnObj.length) {
       for (const img of stnObj) {
         if (!progress[img.dir].image.length) continue;
-        img.date = manualDate;
+        const date = new Date(`${JSON.stringify(manualDate).substring(1, 11)} ${hours}:${minutes}:${seconds}`).getTime() / 1000;
+        img.date = date;
       }
     }
     setManualStationObj(stnObj);
