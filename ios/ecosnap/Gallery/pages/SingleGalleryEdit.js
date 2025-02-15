@@ -42,6 +42,8 @@ const SingleGalleryEdit = ({useGalleryHelpers}) => {
     getResponsiveHeight,
     getResponsiveWidth,
     isTablet,
+    timeConverter,  
+    useKeyboard,
   } = useUniversalState();
 
   const {
@@ -84,6 +86,8 @@ const SingleGalleryEdit = ({useGalleryHelpers}) => {
 
     styles
   } = useGalleryHelpers
+
+  const keyboardHeight = useKeyboard()
 
 
   return (
@@ -132,20 +136,20 @@ const SingleGalleryEdit = ({useGalleryHelpers}) => {
           <Text 
             style={{ 
               fontFamily: 'Poppins-SemiBold',
-              fontSize: getResponsiveHeight(19),
+              fontSize: getResponsiveHeight(17),
               color: '#f1f1f1',
               height: getResponsiveHeight(25),
             }}
           >
-            {date1}
+            {timeConverter(date1).date} {timeConverter(date1).time}
           </Text>
         </View>
         <View
           style={
-            { marginTop: getResponsiveHeight(36), paddingHorizontal: getResponsiveWidth(16), zIndex: 100 }
+            { marginTop: getResponsiveHeight(32), paddingHorizontal: getResponsiveWidth(16), zIndex: 100 }
           }
         >
-          <View style={{height: getResponsiveHeight(Keyboard.isVisible() ? 350 : 700)}}>
+          <ScrollView style={{height: getResponsiveHeight(Keyboard.isVisible() ? 350 : 700)}}>
             <Pressable onPress={() => Keyboard.dismiss()}>
               <View
                 style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(12), alignSelf: 'flex-start' }}
@@ -186,15 +190,16 @@ const SingleGalleryEdit = ({useGalleryHelpers}) => {
                   multiline={true}
                   value={newCaption1}
                   keyboardAppearance="dark"
-                  editable={date1 !== null && date1.length ? true : false}
+                  editable={date1 !== null ? true : false}
                   onChangeText={setNewCaption1}
                   style={{ ...styles.captionBox, ...styles.inputText }}
                   placeholderTextColor={styles.captionPlaceHolderText.color}
                   placeholderStyle={styles.captionPlaceHolderText.fontFamily}
                 />
               </View>
+              <View style={{ height: getResponsiveHeight(keyboardHeight > 0 ? 450 : 200) }}></View>
             </Pressable>
-          </View>
+          </ScrollView>
         </View>
       </KeyboardAvoidingView>
       {canceling && (

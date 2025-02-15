@@ -134,7 +134,7 @@ const Export = () => {
               <View
                 style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: getResponsiveHeight(4) }}
               >
-                {filteredImages.length === exports.length ?
+                {filteredImages.length === exports.length && filteredImages > 0 ?
                   <TouchableOpacity 
                   hitSlop={getResponsiveHeight(10)} 
                     onPress = {() => 
@@ -146,7 +146,7 @@ const Export = () => {
                       //dispatch(replacePopupMsg({message: `unselected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
                     }}>
                     <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
-                      Unselect All {exports.length > 1 ? `(${exports.length})` : null}
+                      Unselect All {exports.length >= 1 ? `(${exports.length})` : null}
                     </Text>
                   </TouchableOpacity>
                   :

@@ -169,7 +169,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 onPress={() => setDropdown1(true)}
               >
                 {date1 &&
-                  <Text style={{ ...styles.dateText }}>{timeConverter(date1).date}</Text>
+                  <Text style={{ ...styles.dateText }}>{timeConverter(date1).date} {timeConverter(date1).time}</Text>
                 }
                 {!date1 && 
                   <Text style={{ ...styles.emptyDateText }}>Select a Date</Text>
@@ -209,7 +209,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                   placeholder='Add caption (optional)'
                   multiline={true}
                   value={newCaption1}
-                  editable={date1 !== null && date1.length ? true : false}
+                  editable={date1 !== null && date1 ? true : false}
                   onChangeText={setNewCaption1}
                   style={{ ...styles.captionBox, ...styles.inputText }}
                   placeholderTextColor={styles.captionPlaceHolderText.color}
@@ -226,7 +226,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 onPress={() => setDropdown2(true)}
               >
                 {date2 &&
-                  <Text style={{ ...styles.dateText }}>{timeConverter(date2).date}</Text>
+                  <Text style={{ ...styles.dateText }}>{timeConverter(date2).date} {timeConverter(date2).time}</Text>
                 }
                 {!date2 && 
                   <Text style={{ ...styles.emptyDateText }}>Select a Date</Text>
@@ -236,7 +236,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 </View>
               </TouchableOpacity>
               <TouchableOpacity disabled={!date2} onPress={() => handleImageSelect(2)}>
-                {date2 && date2.length && newImage2 && newImage2 !== undefined &&
+                {date2 && newImage2 && newImage2 !== undefined &&
                   <ImageLoader
                     style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7 }}
                     img={newImage2.uri}
@@ -244,7 +244,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                 }
                 {(!date2 || !newImage2 || newImage2 === undefined) && 
                   <>
-                    {!date2 && !date2.length > 0 &&
+                    {!date2 &&
                       <View
                         style={{
                           ...styles.emptyPic,
@@ -259,20 +259,20 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                   </>
                 }
               </TouchableOpacity>
-              {date2 && date2.length > 0 && newImage2 && newImage2 !== undefined &&
+              {date2 && newImage2 && newImage2 !== undefined &&
                 <TouchableOpacity hitSlop={{ bottom: getResponsiveHeight(10), right: getResponsiveHeight(10) }} onPress={() => handleImageSelect(2)} style={{alignSelf: 'flex-start'}}>
                   <Text style={{ justifyContent: 'flex-end', ...styles.replaceText, marginTop: getResponsiveHeight(12) }}>Replace</Text>
                 </TouchableOpacity>
               }
               
-              {date2 && date2.length > 0 &&
+              {date2 &&
                 <View style={{ marginTop: getResponsiveHeight(28) }}>
                   <Text style={{ ...styles.captionHeader, marginBottom: getResponsiveHeight(8) }}>CAPTION</Text>
                   <TextInput
                     placeholder='Add caption (optional)'
                     multiline={true}
                     value={newCaption2}
-                    editable={date2 !== null && date2.length > 0 ? true : false}
+                    editable={date2 !== null && date2 ? true : false}
                     onChangeText={setNewCaption2}
                     style={{ ...styles.captionBox, ...styles.inputText }}
                     placeholderTextColor={styles.captionPlaceHolderText.color}
