@@ -4,7 +4,7 @@ import { useGlobalState } from "../../Context"
 import useInitialLoadingHelpers from "./useInitialLoadingHelpers"
 import EcoLogo from "../../assets/Eco-logo-short2.png"
 
-const InitialLoading = ({useCreateHelpers}) => {
+const InitialLoading = () => {
   const {
     deviceWidth,
     deviceHeight,
@@ -15,7 +15,7 @@ const InitialLoading = ({useCreateHelpers}) => {
     showLoading
   } = useGlobalState()
 
-  const helpers = useInitialLoadingHelpers(useCreateHelpers)
+  const helpers = useInitialLoadingHelpers()
 
   const {
     loadState, setLoadState,

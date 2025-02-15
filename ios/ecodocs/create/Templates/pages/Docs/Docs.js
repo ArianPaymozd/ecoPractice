@@ -14,7 +14,7 @@ import CreateDoc from "./pages/CreateDoc"
 import ExpandedTag from "./pages/ExpandedTag"
 import SvgButton from "../../../../../ecoUI/SvgButton"
 
-const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
+const Docs = ({useTemplateHelpers}) => {
   const {
     deviceHeight,
     deviceWidth,
@@ -30,7 +30,7 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
     tags
   } = useGlobalState()
 
-  const helpers = useDocHelpers(useCreateHelpers)
+  const helpers = useDocHelpers()
   const {
     displayForms,
     filterTags,
@@ -53,9 +53,6 @@ const Docs = ({useCreateHelpers, useTemplateHelpers}) => {
     handleExpandTag,
 
   } = helpers
-  const {
-    setShowModal,
-  } = useCreateHelpers
 
   return (
     <View

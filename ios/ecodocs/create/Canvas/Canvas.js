@@ -60,7 +60,7 @@ import PageControl from "./popups/PageControl.js"
 // import PlantSearch from "./elements/PlantSearch"
 
 
-const Canvas = ({useCreateHelpers}) => {
+const Canvas = ({useCreateHelpers, helpers}) => {
   const {
     deviceHeight,
     deviceWidth,
@@ -84,7 +84,6 @@ const Canvas = ({useCreateHelpers}) => {
     setShowDocs
   } = useCreateHelpers
 
-  const helpers = useCanvasHelpers(useCreateHelpers)
 
   const { 
     showComponentsSlideup, setShowComponentsSlideup,

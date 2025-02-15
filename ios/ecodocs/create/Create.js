@@ -28,13 +28,7 @@ const Create = () => {
     
     <>
       {
-        showLoading && <InitialLoading useCreateHelpers={helpers}/>
-      }
-      {
-        showTemplatePage && <Templates useCreateHelpers={helpers}/>
-      }
-      {
-        showCanvas && <Canvas useCreateHelpers={helpers} />
+        showCanvas && <Canvas useCreateHelpers={helpers} helpers={canvasHelpers} />
       }
       {
         showModal && <Modal useCreateHelpers={helpers} useCanvasHelpers={canvasHelpers} />

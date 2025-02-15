@@ -36,6 +36,11 @@ export function ContextProvider({ children }) {
   const [clearElements, setClearElements] = useState(false)
   const [replaceText, setReplaceText] = useState(false)
   const [replacedText, setReplacedText] = useState(null)
+  const [showModal, setShowModal] = useState(false)
+  const [showTemplatePage, setShowTemplatePage] = useState(false)
+  const [showCanvas, setShowCanvas] = useState(false)
+  const [showDocs, setShowDocs] = useState(false)
+  const [modalDocID, setModalDocID] = useState(null)
 
   const dispatch = useDispatch()
 
@@ -71,6 +76,11 @@ export function ContextProvider({ children }) {
   return (
     <GlobalContext.Provider
       value={{
+        showModal, setShowModal,
+        showTemplatePage, setShowTemplatePage,
+        showCanvas, setShowCanvas,
+        showDocs, setShowDocs,
+        modalDocID, setModalDocID,
         showLoading, setShowLoading,
         showLeaving, setShowLeaving,
         docInfo,

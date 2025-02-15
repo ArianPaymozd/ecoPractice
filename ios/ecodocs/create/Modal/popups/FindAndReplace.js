@@ -47,6 +47,7 @@ const FindAndReplace = ({useModalHelpers, setShowModal, useCanvasHelpers}) => {
 
   useEffect(() => {
     height.value = keyboardHeight
+    console.log(selected)
   }, [keyboardHeight])
 
 

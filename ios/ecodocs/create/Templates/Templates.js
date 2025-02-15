@@ -7,10 +7,11 @@ import BlankTemplate from "./popups/BlankTemplate"
 import ConfirmTemplate from "./pages/ConfirmTemplate"
 import Docs from "./pages/Docs/Docs"
 import CatagoryPage from "./pages/CatagoryPage"
+import { useGlobalState } from "../../Context"
 
-const Templates = ({useCreateHelpers}) => {
+const Templates = ({}) => {
 
-  const helpers = useTemplateHelpers(useCreateHelpers)
+  const helpers = useTemplateHelpers()
   const {
     showTypeSelection, setShowTypeSelection,
     showDocUpload, setShowDocUpload,
@@ -22,7 +23,7 @@ const Templates = ({useCreateHelpers}) => {
 
   const {
     showDocs, setShowDocs,
-  } = useCreateHelpers
+  } = useGlobalState()
 
   return (
     <>
@@ -30,7 +31,7 @@ const Templates = ({useCreateHelpers}) => {
         showTypeSelection && <TemplateTypeSelection useTemplateHelpers={helpers} />
       }
       {
-        showDocs && <Docs useTemplateHelpers={helpers} useCreateHelpers={useCreateHelpers} />
+        showDocs && <Docs useTemplateHelpers={helpers} />
       }
       {
         showDocUpload && <DocUpload useTemplateHelpers={helpers} />
@@ -39,7 +40,7 @@ const Templates = ({useCreateHelpers}) => {
         showTemplateList && <TemplateList useTemplateHelpers={helpers} />
       }
       {
-        showBlankTemplate && <BlankTemplate useTemplateHelpers={helpers} useCreateHelpers={useCreateHelpers} />
+        showBlankTemplate && <BlankTemplate useTemplateHelpers={helpers}/>
       }
       {
         showConfirmTemplate && <ConfirmTemplate useTemplateHelpers={helpers} />

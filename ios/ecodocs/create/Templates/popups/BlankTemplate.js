@@ -9,7 +9,7 @@ import { useUniversalState } from "../../../../Context"
 import EcoButton from "../../../../ecoUI/EcoButton"
 import PopupInputVer from "../../../../ecoUI/PopupInputVer"
 
-const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
+const BlankTemplate = ({useTemplateHelpers}) => {
   const {
     deviceWidth,
     deviceHeight,
@@ -30,10 +30,6 @@ const BlankTemplate = ({useTemplateHelpers, useCreateHelpers}) => {
     styles,
   } = useTemplateHelpers
 
-  const {
-    setShowCanvas, 
-    setShowTemplatePage
-  } = useCreateHelpers
   
 
   return (

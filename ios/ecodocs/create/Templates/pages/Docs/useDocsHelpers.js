@@ -9,7 +9,7 @@ import { useDispatch } from "react-redux";
 import { replaceDocInfo, replaceElements, replaceVersions } from "../../../../slices/docsDataSlice";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../../../slices/globalValuesSlice";
 
-const useDocHelpers = (useCreateHelpers) => {
+const useDocHelpers = () => {
 
   // CONTEXT VALUES
   const {
@@ -18,15 +18,12 @@ const useDocHelpers = (useCreateHelpers) => {
   } = useUniversalState()
   const {
     tags,
-  } = useGlobalState()
-
-  const {
     setShowCanvas,
     setShowTemplatePage,
     setModalDocID,
     setShowDocs,
     setShowModal
-  } = useCreateHelpers
+  } = useGlobalState()
 
   const {
     getVersions,

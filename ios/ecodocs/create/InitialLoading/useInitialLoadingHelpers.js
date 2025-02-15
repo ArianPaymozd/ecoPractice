@@ -6,13 +6,16 @@ import { useDispatch } from "react-redux";
 import { replaceDocInfo, replaceElements, replaceShownPages, replaceSurveyElements, replaceSurveyInfo, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
 import { replaceForms, replaceSurveys } from "../../../slices/globalDataSlice";
 
-const useInitialLoadingHelpers = (useCreateHelpers) => {
+const useInitialLoadingHelpers = () => {
 
   // CONTEXT VALUES
   const {
     showLoading, setShowLoading,
     setUserState,
     mostUsedTags, setMostUsedTags,
+    showTemplatePage, setShowTemplatePage,
+    shoeCanvas, setShowCanvas,
+    setModalDocID,
   } = useGlobalState()
   const {
     docID,
@@ -31,11 +34,6 @@ const useInitialLoadingHelpers = (useCreateHelpers) => {
     getMostUsedTags,
     getShowPages 
   } = useFetchHelpers()
-  const {
-    showTemplatePage, setShowTemplatePage,
-    shoeCanvas, setShowCanvas,
-    setModalDocID,
-  } = useCreateHelpers
   
   const dispatch = useDispatch()
   

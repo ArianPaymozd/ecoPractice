@@ -9,7 +9,7 @@ import { useDispatch } from "react-redux";
 import { replaceDocInfo, replaceElements, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
 import { replaceForms } from "../../../slices/globalDataSlice";
 
-const useTemplateHelpers = (useCreateHelpers) => {
+const useTemplateHelpers = () => {
 
   // CONTEXT VALUES
   const {
@@ -23,14 +23,12 @@ const useTemplateHelpers = (useCreateHelpers) => {
     docInfo,
     mostUsedTags, setMostUsedTags,
     tags,
-  } = useGlobalState()
-
-  const {
     setShowCanvas,
     setShowTemplatePage,
     setModalDocID,
     setShowDocs,
-  } = useCreateHelpers
+  } = useGlobalState()
+
 
   const {
     createForm,
