@@ -986,6 +986,18 @@ const useUploadHelpers = () => {
 
 
   const handleImgUpload = async (imgObj, stnObj, mode, relocate) => {
+    if (uploadState === "camera") {
+      let lowest = Infinity
+      for (const img of stnObj) {
+        if (img.date < lowest) {
+          lowest = img.date
+        }
+      }
+      stnObj = stnObj.map((img) => {
+        img.date = lowest
+        return img
+      })
+    }
     setUploadState('');
     dispatch(displayBufferProgress());
     dispatch(startBuffering());

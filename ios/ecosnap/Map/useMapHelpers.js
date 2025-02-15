@@ -154,7 +154,7 @@ const useMapHelpers = () => {
         left: 40,
       },
     });
-    console.log('yooooooo')
+
   };
 
   const zoomToUser = async () => {

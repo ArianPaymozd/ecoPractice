@@ -122,8 +122,8 @@ const useGalleryHelpers = () => {
     
     uniqueDates.sort((a, b) => new Date(b.value) - new Date(a.value));
     setDateDropdown(uniqueDates);
-    const d1 = !date1 || !date1.length ? dates[0] : date1;
-    const d2 = !date2 || !date2.length ? "" : date2;
+    const d1 = !date1 ? dates[0] : date1;
+    const d2 = !date2 ? "" : date2;
     setDate1(d1);
     setImg1(curImages.find((image) => image.date === d1 && image.dir === dir));
     setImg2(d2.length ? curImages.find((image) => image.date === d2 && image.dir === dir) :{});
