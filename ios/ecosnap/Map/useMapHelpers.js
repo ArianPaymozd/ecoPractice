@@ -139,6 +139,7 @@ const useMapHelpers = () => {
   };
 
   const zoomToStations = async () => {
+    if (!selectedStation) return;
     const coords = [
       {
         latitude: selectedStation.stationLat,
@@ -176,17 +177,18 @@ const useMapHelpers = () => {
   }
 
   const selectMarker = (station) => {
-    console.log("UNPLACED", station.stationLat, station.stationLng)
+    const isUnplaced = unplaced.some(i => i.stationID === station.stationID);
+    console.log("UNPLACED", unplaced, station.stationLat, station.stationLng)
     getStations(false, station.stationID);
     dispatch(replaceStationID(station.stationID));
-    setNewLocation(station.unplaced ? initialLocation : {lat: station.stationLat, lng: station.stationLng});
+    setNewLocation(isUnplaced ? initialLocation : {lat: station.stationLat, lng: station.stationLng});
     setSelectedStation(station);
     setSelectedStationImages(images.filter((image) => image.stationID === station.stationID));
     setUploadProjectID(station.stationID);
     setRelocating(false);
     setShowSelectionPopUp(false);
     setShowMainNav(false);
-    mapRef.current.fitToCoordinates([station.unplaced ? {latitude: initialLocation.lat, longitude: initialLocation.lng} : { latitude: station.stationLat, longitude: station.stationLng }], {
+    if (!isUnplaced) mapRef.current.fitToCoordinates([isUnplaced ? {latitude: initialLocation.lat, longitude: initialLocation.lng} : { latitude: station.stationLat, longitude: station.stationLng }], {
       animated: true,
       edgePadding: {
         top: 240,

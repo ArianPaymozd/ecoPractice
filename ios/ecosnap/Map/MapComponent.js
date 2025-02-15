@@ -149,6 +149,7 @@ const MapComponent = () => {
             );
         })}
         {unplaced.map((station, idx) => {
+          station.unplaced = true
           if (
             (!selectedStation && idx !== 0 && !relocating) ||
             (selectedStation && selectedStation.stationID !== station.stationID)
