@@ -216,7 +216,7 @@ export const createFetchHelpers = (context) => {
 
 
   const updateElements = async(formID, versionID, versionNumber, elements) => {
-    await fetch(`${Config.ECODOCS_SERVER}/api/elements/update`, {
+    await fetch(`${Config.ECODOCS_SERVER}/api/elements/replace`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

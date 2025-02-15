@@ -1604,7 +1604,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       newUsed = [...newUsed, range]
     }
     setUsed(newUsed)
-  }, [])
+  }, [docInfo.height, docInfo.width])
 
   useEffect(() => {
     if (!showPreviewMode) {
