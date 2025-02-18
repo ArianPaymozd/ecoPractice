@@ -225,7 +225,7 @@ const SingleGallery = ({useGalleryHelpers}) => {
               marginTop: getResponsiveHeight(8),
             }}
           >
-            DTimestamp: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{timeConverter(date1).time}</Text>
+            Timestamp: <Text style={{fontFamily: "Poppins-Medium", color: "#F1F1F1"}}>{timeConverter(date1).time}</Text>
           </Text>
           <Text
             style={{
