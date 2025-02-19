@@ -3,6 +3,7 @@ import { useGlobalState } from "./Context";
 import Consume from "./consume/Consume";
 import Create from "./create/Create";
 import InitialLoading from "./create/InitialLoading/InitalLoading";
+import Modal from "./create/Modal/Modal";
 import Templates from "./create/Templates/Templates";
 import Leaving from "./global/Leaving";
 
@@ -15,6 +16,8 @@ const RenderApp = () => {
     userState, setUserState,
     showLeaving, showLoading,
     showTemplatePage,
+    showModal,
+    showCanvas,
   } = useGlobalState();
 
   return (
@@ -26,13 +29,16 @@ const RenderApp = () => {
         userState === 1 && <Consume />
       }
       {
-        showLeaving && <Leaving />
-      }
-      {
         showLoading && <InitialLoading/>
       }
       {
         showTemplatePage && <Templates />
+      }
+      { 
+        showModal && !showCanvas && <Modal useCanvasHelpers={{}} />
+      }
+      {
+        showLeaving && <Leaving />
       }
     </>
   );

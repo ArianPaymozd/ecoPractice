@@ -13,8 +13,9 @@ import { useDispatch } from "react-redux";
 import { replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
 import { replaceForms, replaceSurveys } from "../../../slices/globalDataSlice";
+import { captureRef } from "react-native-view-shot";
 
-const useModalHelpers = (useCreateHelpers) => {
+const useModalHelpers = (useCanvasHelpers) => {
 
   // CONTEXT VALUES
   const {
@@ -43,6 +44,11 @@ const useModalHelpers = (useCreateHelpers) => {
     mostUsedTags, setMostUsedTags,
     replaceText, setReplaceText,
     replacedText, setReplacedText,
+    modalDocID,
+    setShowModal,
+    showDocs, setShowDocs,
+    setShowCanvas,
+    setShowTemplatePage,
   } = useGlobalState();
 
   const {
@@ -60,15 +66,8 @@ const useModalHelpers = (useCreateHelpers) => {
     getSurvey,
     getMostUsedTags,
     updateElements,
+    createVersion,
   } = useFetchHelpers()
-
-  const {
-    modalDocID,
-    setShowModal,
-    showDocs, setShowDocs,
-    setShowCanvas,
-    setShowTemplatePage,
-  } = useCreateHelpers
   
   const dispatch = useDispatch()
   
@@ -164,7 +163,7 @@ const useModalHelpers = (useCreateHelpers) => {
   // useEffects
   useEffect(() => {
     fillModal()
-  }, [])
+  }, [JSON.stringify(versions), JSON.stringify(elements), JSON.stringify(docInfo), modalDocID])
   
   
   
@@ -240,6 +239,8 @@ const useModalHelpers = (useCreateHelpers) => {
   }
 
   const handleChangeOrientation = async (orientation) => {
+    setOrientation(orientation)
+    const {screenshotRef} = useCanvasHelpers
     const greater = docInfo.width > docInfo.height ? docInfo.width : docInfo.height
     const lesser = docInfo.width < docInfo.height ? docInfo.width : docInfo.height
     const newWidth = orientation === 'landscape' ? greater : lesser
@@ -259,13 +260,6 @@ const useModalHelpers = (useCreateHelpers) => {
         for (const height of heightKeys) {
           heights[height] = element[height] * heightScale
         }
-        console.log("TABLE", {
-          ...element,
-          x: element.x * widthScale,
-          y: element.y * heightScale,
-          width: element.width * widthScale,
-          height: element.height * heightScale,
-        })
         return {
           ...element,
           x: element.x * widthScale,
@@ -284,17 +278,26 @@ const useModalHelpers = (useCreateHelpers) => {
         height: element.height * heightScale,
       }
     })]
+    setModalDoc({...modalDoc, width: newWidth, height: newHeight})
     await updateForm(modalDoc.formID, 'width', newWidth)
     await updateForm(modalDoc.formID, 'height', newHeight)
-    await updateElements(modalDoc.formID, modalDoc.currentVersion, newElements[0].versionNumber, newElements)
-    const docs = await getTemplates()
-    const doc = docs.find(doc => doc.formID === modalDoc.formID)
     dispatch(replaceElements(newElements))
-    dispatch(replaceDocInfo(doc))
-    dispatch(replaceForms(docs))
-    setModalDoc(doc)
-    setOrientation(orientation)
-    setModalElements(newElements)
+    dispatch(replaceDocInfo({...modalDoc, width: newWidth, height: newHeight}))
+    setTimeout(async () => {
+      const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
+      await createVersion(modalDoc.formID, newElements, newHeight, newWidth, uri, true)
+      const {template, elements} = await getTemplate(docInfo.formID)
+      const versions = await getVersions(docInfo.formID)
+      const docs = await getTemplates()
+      dispatch(replaceVersions(versions))
+      dispatch(replaceElements(elements))
+      dispatch(replaceDocInfo(template))
+      dispatch(replaceForms(docs))
+
+
+      setModalDoc(template)
+      setModalElements(newElements)
+    }, 500)
   }
   
   const handleSetPaperSize = async (size) => {
@@ -523,6 +526,7 @@ const useModalHelpers = (useCreateHelpers) => {
 
   const handleLoadVersion = async () => {
     const {elements, template} = await getFormVersion(modalDocID, previewVersion.versionID)
+    console.log("DIMENSIONS", template.height, template.width)
     dispatch(replaceElements(elements))
     dispatch(replaceDocInfo(template))
     if (showDocs) {
