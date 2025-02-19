@@ -986,7 +986,7 @@ const useUploadHelpers = () => {
 
 
   const handleImgUpload = async (imgObj, stnObj, mode, relocate) => {
-    if (uploadState === "camera") {
+    if (uploadState !== 'auto') {
       let lowest = Infinity
       for (const img of stnObj) {
         if (img.date < lowest) {

@@ -93,7 +93,10 @@ const Export = () => {
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <SvgButton onPress={() => setLeaving(true)} style={{ marginRight: getResponsiveWidth(18) }}>
+                  <SvgButton 
+                    onPress={() => setLeaving(true)} 
+                    style={{ marginRight: getResponsiveWidth(18) }}
+                  >
                     <EcoLeave />
                   </SvgButton>
                   <Text style={{ ...styles.headerText }}>Export</Text>
@@ -134,7 +137,7 @@ const Export = () => {
               <View
                 style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: getResponsiveHeight(4) }}
               >
-                {filteredImages.length === exports.length && filteredImages > 0 ?
+                {filteredImages.length === exports.length && filteredImages.length > 0 ?
                   <TouchableOpacity 
                   hitSlop={getResponsiveHeight(10)} 
                     onPress = {() => 
@@ -146,7 +149,7 @@ const Export = () => {
                       //dispatch(replacePopupMsg({message: `unselected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
                     }}>
                     <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
-                      Unselect All {exports.length >= 1 ? `(${exports.length})` : null}
+                      Unselect All {filteredImages.length === exports.length ? `(${exports.length})` : null}
                     </Text>
                   </TouchableOpacity>
                   :
@@ -157,7 +160,7 @@ const Export = () => {
                     //dispatch(replacePopupMsg({message: `selected filtered, exports, ===: ${filteredImages.length} ${exports.length} ${filteredImages.length===exports.length}`, success: true}));
                     }}>
                     <Text style={{ ...styles.semiBold, color: '#93ddff' }}>
-                      Select All {exports.length > 0 ? `(${exports.length})` : null}
+                      Select All {exports.length < filteredImages.length && exports.length > 0 ? `(${exports.length})` : null}
                     </Text>
                   </TouchableOpacity>
                 }

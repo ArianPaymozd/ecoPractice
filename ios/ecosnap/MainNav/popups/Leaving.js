@@ -5,6 +5,7 @@ import { useUniversalState } from '../../../Context';
 import EcoButton from '../../../ecoUI/EcoButton';
 import { useDispatch } from 'react-redux';
 import { replaceAppState } from '../../../slices/globalValuesSlice';
+import { replaceExports } from '../../slices/snapDataSlice';
 
 const Leaving = ({useMainNavHelpers}) => {
   const {
@@ -56,6 +57,7 @@ const Leaving = ({useMainNavHelpers}) => {
               subtext={'Leave'}
               color={'#cf6679'}
               onPress={() => {
+                dispatch(replaceExports([]));
                 dispatch(replaceAppState(0));
               }}
             />

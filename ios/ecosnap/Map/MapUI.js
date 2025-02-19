@@ -214,7 +214,7 @@ const MapUI = ({useMapHelpers}) => {
                     style={{
                       backgroundColor: '#1e1e1e',
                       flex: 1,
-                      height: getResponsiveHeight(66),
+                      height: getResponsiveHeight(56),
                       paddingVertical: getResponsiveHeight(4),
                     }}
                   >

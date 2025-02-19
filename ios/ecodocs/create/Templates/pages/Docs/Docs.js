@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native"
+import { Keyboard, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native"
 import EcoLeave from '../../../../assets/icons/EcoLeave.svg'
 import EcoSearch from '../../../../assets/icons/EcoSearch.svg'
 import EcoArrowV2 from '../../../../assets/icons/EcoArrowV2.svg'
@@ -74,7 +74,7 @@ const Docs = ({useTemplateHelpers}) => {
         }}
       >
         <SvgButton
-          onPress={() => setShowLeaving(true)}
+          onPress={() => {setShowLeaving(true);}}
         >
           <EcoLeave />
         </SvgButton>
@@ -151,7 +151,7 @@ const Docs = ({useTemplateHelpers}) => {
             flexDirection: 'row',
             alignItems: 'center',
           }}
-          onPress={() => setShowFilterTags(true)}
+          onPress={() => {setShowFilterTags(true); Keyboard.dismiss();}}
         >
           <EcoFilter 
             stroke='#93DDFF'
