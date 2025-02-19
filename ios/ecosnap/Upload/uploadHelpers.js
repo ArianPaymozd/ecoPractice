@@ -39,6 +39,8 @@ const useUploadHelpers = () => {
     setUploadProjectID,
     setShowMainNav,
     openingShowed,
+    setDate1,
+    setDate2,
   } = useGlobalState();
 
   const {
@@ -1117,6 +1119,8 @@ const useUploadHelpers = () => {
       });
     }
     await getStations(uploadProjectID, true);
+    setDate1("")
+    setDate2("")
     setShowMainNav(true);
     dispatch(stopBuffering());
     dispatch(displayBufferProgress());

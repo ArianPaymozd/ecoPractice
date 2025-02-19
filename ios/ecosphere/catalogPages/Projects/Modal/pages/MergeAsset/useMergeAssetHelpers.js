@@ -31,7 +31,8 @@ const useMergeAssetHelpers = (toggler) => {
     lastName,
     filtered,
     permissions,
-    images
+    images, 
+    timeConverter,
   } = useUniversalState();
 
   const {
@@ -264,7 +265,8 @@ const useMergeAssetHelpers = (toggler) => {
         const dates = stationImages.map((image) => image.date);
         let earliest = Infinity;
         for (const date of dates) {
-          const curDate = parseInt(date.replace(/-/g, ''));
+          //const curDate = parseInt(date.replace(/-/g, ''));
+          const curDate = date
           if (curDate < earliest) {
             earliest = curDate;
             displayDate = date;

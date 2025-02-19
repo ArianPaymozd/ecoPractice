@@ -177,7 +177,7 @@ const MapUI = ({useMapHelpers}) => {
                   },
                 });
               }}
-              onFail={(error) => console.log(error)}
+              onFail={(error) => console.log("on fail error", error)}
               query={{ key: 'AIzaSyB9lzomKWxCr-zWY5HSXVkDd7RN6srZaWY' }}
               styles={{
                 row: {

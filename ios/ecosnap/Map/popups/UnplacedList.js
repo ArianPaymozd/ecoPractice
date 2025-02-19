@@ -67,8 +67,11 @@ const UnplacedList = ({useMapHelpers}) => {
             marginBottom: getResponsiveHeight(28),
             marginTop: getResponsiveHeight(20),
           }}
-        ></View>
-        <ScrollView style={{ height: getResponsiveHeight(300), marginBottom: getResponsiveHeight(24) }}>
+        >
+
+          {console.log(images)}
+        </View>
+        <ScrollView style={{ height: getResponsiveHeight(400), marginBottom: getResponsiveHeight(24) }}>
           <Pressable>
             {unplaced.map((station, idx) => {
               return (
@@ -81,7 +84,8 @@ const UnplacedList = ({useMapHelpers}) => {
                     {images.some(i => i.stationID === station.stationID) ?
                       <Image
                         style={{ height: getResponsiveHeight(84), width: getResponsiveWidth(171), borderRadius: 7 }}
-                        source={{ uri: images.find(i => i.stationID === station.stationID && station.oneOff ? i.imageLink : i.dir === "N").imageLink }}
+                        //source={{ uri: images.find(i => i.stationID === station.stationID && station.oneOff ? i.imageLink : i.dir === "N").imageLink }}
+                        source={{ uri: images.find(i => i.stationID === station.stationID && (station.oneOff || i.dir === "N")).imageLink }}
                       />
                     : <View
                         style={{

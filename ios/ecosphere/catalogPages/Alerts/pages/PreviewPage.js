@@ -18,6 +18,7 @@ const PreviewPage = ({useAlertHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
+    timeConverter,
   } = useUniversalState();
 
   const {
