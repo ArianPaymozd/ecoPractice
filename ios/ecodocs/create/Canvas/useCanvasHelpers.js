@@ -1974,7 +1974,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setTimeout(async () => {
         const newElements = orderElements()
         const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
-        const updatedElements = await createVersion(docInfo.formID, newElements, uri)
+        const updatedElements = await createVersion(docInfo.formID, newElements, docInfo.height, docInfo.width, uri)
         const docs = await getTemplates()
         const newImages = updatedElements.filter(doc => doc.image !== null && typeof doc.image === "object").map(doc => {
           return {

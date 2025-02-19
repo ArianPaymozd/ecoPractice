@@ -12,15 +12,11 @@ const Create = () => {
   const {
     showLoading,
     showLeaving,
-  } = useGlobalState()
-  const helpers = useCreateHelpers()
-  
-  const {
     showModal, setShowModal,
     showCanvas, setShowCanvas,
-    showTemplatePage, setShowTemplatePage,
-    showDocs, setShowDocs,
-  } = helpers
+  } = useGlobalState()
+  const helpers = useCreateHelpers()
+
 
   const canvasHelpers = useCanvasHelpers(helpers)
 
@@ -31,7 +27,7 @@ const Create = () => {
         showCanvas && <Canvas useCreateHelpers={helpers} helpers={canvasHelpers} />
       }
       {
-        showModal && <Modal useCreateHelpers={helpers} useCanvasHelpers={canvasHelpers} />
+        showModal && <Modal useCanvasHelpers={canvasHelpers} />
       }
     </>
   )

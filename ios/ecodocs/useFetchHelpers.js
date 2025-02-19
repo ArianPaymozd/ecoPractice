@@ -281,7 +281,7 @@ export const createFetchHelpers = (context) => {
 
   // VERSIONS
   
-  const createVersion = async(formID, elements, uri, create = true) => {
+  const createVersion = async(formID, elements, height, width, uri, create = true) => {
 
     let formData = new FormData();
     let localUri = uri;
@@ -305,6 +305,8 @@ export const createFetchHelpers = (context) => {
           userEmail: userEmail,
           userName: `${firstName} ${lastName}`,
         },
+        height: height,
+        width: width,
         elements: newElements,
         create: create
       })

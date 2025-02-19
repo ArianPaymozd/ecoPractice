@@ -96,10 +96,12 @@ const Versions = ({useModalHelpers}) => {
         <Pressable>
         {
           Object.keys(modalVersions).sort((a, b) => {
-            const aInt = parseInt(a.split('/').join(''));
-            const bInt = parseInt(b.split('/').join(''));
+            let aInt = a.split("/")
+            const aDate = new Date(`${aInt[2]}-${aInt[0]}-${aInt[1]}`).getTime()
+            let bInt = b.split("/")
+            const bDate = new Date(`${bInt[2]}-${bInt[0]}-${bInt[1]}`).getTime()
         
-            return docVersionDates === 'newest' ? bInt - aInt : aInt - bInt;
+            return docVersionDates === 'newest' ? bDate - aDate : aDate - bDate;
             // parseInt(b.split('/').join('')) - parseInt(a.split('/').join(''))
           }).map((date, index) => {
             return (

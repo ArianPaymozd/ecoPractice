@@ -36,7 +36,7 @@ import LoadVersion from "./popups/LoadVersion";
 import Overwrite from "./popups/Overwrite";
 
 
-const Modal = ({useCreateHelpers, useCanvasHelpers}) => {
+const Modal = ({useCanvasHelpers}) => {
   const {
     getResponsiveWidth,
     getResponsiveHeight,
@@ -47,14 +47,12 @@ const Modal = ({useCreateHelpers, useCanvasHelpers}) => {
   } = useUniversalState()
   const {
     docInfo,
-  } = useGlobalState()
-
-  const {
     setShowModal,
     showDocs,
-  } = useCreateHelpers
+  } = useGlobalState()
 
-  const helpers = useModalHelpers(useCreateHelpers)
+
+  const helpers = useModalHelpers(useCanvasHelpers)
 
   const {
     modalDoc,
