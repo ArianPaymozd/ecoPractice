@@ -1119,7 +1119,7 @@ const useUploadHelpers = () => {
       });
     }
     await getStations(uploadProjectID, true);
-    setDate1("")
+    setDate1(stationObject[0].date);
     setDate2("")
     setShowMainNav(true);
     dispatch(stopBuffering());

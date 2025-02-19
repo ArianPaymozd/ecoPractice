@@ -168,23 +168,6 @@ const useGalleryHelpers = () => {
   }, [JSON.stringify(curStation), JSON.stringify(curImages)]);
   
 
-  useEffect(() => {
-    if (curStation.numDirections === 1) {
-      let cur = {
-        date: 0
-      }
-      curImages.forEach((image) => {
-        //const date = parseInt(image.date.split('-').join(''));
-        const date = image.date
-        if (timeConverter(date).date > timeConverter(cur.date).date) {
-          cur = image;
-        }
-      })
-      console.log("CURRENT", cur)
-      setImg1(cur);
-      return
-    }
-  }, [JSON.stringify(curStation), JSON.stringify(curImages)]);  
 
 
 
@@ -226,33 +209,17 @@ const useGalleryHelpers = () => {
     if (newStationName !== curStation.stationName) res = true;
     if (img1 && newImage1.uri !== img1.imageLink) res = true;
     if (img2 && newImage2.uri !== img2.imageLink) res = true;
-    // if (
-    //   (img1.caption || newCaption1) &&
-    //   newCaption1 !== img1.caption
-    // )
-    //   res = true;
-    // if (
-    //   date2 &&
-    //   (img2.caption || newCaption2) &&
-    //   newCaption2 !== img2.caption
-    // )
-    //   res = true;
     if (
-      img1 &&
       (img1.caption || newCaption1) &&
       newCaption1 !== img1.caption
-    ) {
+    )
       res = true;
-    }
-
     if (
-      img2 && 
-      date2 && 
-      (img2.caption || newCaption2) && 
+      date2 &&
+      (img2.caption || newCaption2) &&
       newCaption2 !== img2.caption
-    ) {
+    )
       res = true;
-    }
     return res;
   };
 
