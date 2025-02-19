@@ -7,6 +7,7 @@ const PreviewImages = ({useAlertHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
+    timeConverter,
   } = useUniversalState();
 
 
@@ -23,19 +24,21 @@ const PreviewImages = ({useAlertHelpers}) => {
 
   return (
     <>
+      <Text
+        style={{
+          color: '#CCCCCC',
+          fontFamily: 'Poppins-SemiBold',
+          fontSize: getResponsiveHeight(15),
+          marginBottom: getResponsiveHeight(16),
+        }}
+      >
+        {timeConverter(previewAssetImages.filter(i => i.archived !== true)[0].date).date}
+        {' '}
+        {timeConverter(previewAssetImages.filter(i => i.archived !== true)[0].date).time}
+      </Text>
       {previewAssetImages.filter(i => i.archived !== true).map((image, idx) => {
         return (
           <>
-            <Text
-              style={{
-                color: '#CCCCCC',
-                fontFamily: 'Poppins-SemiBold',
-                fontSize: getResponsiveHeight(15),
-                marginBottom: getResponsiveHeight(16),
-              }}
-            >
-              {image.date}
-            </Text>
             <ImageLoader
               style={{
                 width: getResponsiveWidth(358),
