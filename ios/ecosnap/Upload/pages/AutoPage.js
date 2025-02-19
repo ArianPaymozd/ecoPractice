@@ -93,7 +93,10 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
            }
            {files.length === selectedStation.numDirections && <View style={{ ...gridArea(844, 9, [0, 1, 844, 8]), marginTop: getResponsiveHeight(20), height: deviceHeight * 0.77 }}>
               <Text style={{ ...styles.uploadChoiceUnselect, marginBottom: getResponsiveHeight(12), paddingHorizontal: 0 }}>
-                {stationObjectRef.current.length > 0 && timeConverter(stationObjectRef.current[0].date).date}
+                {/* {stationObjectRef.current.length > 0 && timeConverter(stationObjectRef.current[0].date).date}  */}
+                {stationObjectRef.current.length > 0 && 
+                  `${timeConverter(stationObjectRef.current[0].date).date} ${timeConverter(stationObjectRef.current[0].date).time}`
+                }
               </Text>
               <ScrollView>
                 <Pressable>

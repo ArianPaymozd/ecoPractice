@@ -171,7 +171,9 @@ const GalleryStatic = ({useGalleryHelpers}) => {
                 onPress={() => setDropdown1(true)}
               >
                 {date1 ?
-                  <Text style={{ ...styles.dateText }}>{timeConverter(date1).date} {timeConverter(date1).time} </Text>
+                  <Text style={{ ...styles.dateText }}>
+                    {timeConverter(date1).date} {timeConverter(date1).time} 
+                  </Text>
                 : <Text style={{ ...styles.emptyDateText }}>Empty Date</Text>}
                 <View style={{ marginLeft: getResponsiveWidth(10) }}>
                   <EcoSnapDropDownArrow />
