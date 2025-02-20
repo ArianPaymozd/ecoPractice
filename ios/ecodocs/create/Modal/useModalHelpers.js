@@ -301,19 +301,67 @@ const useModalHelpers = (useCanvasHelpers) => {
   }
   
   const handleSetPaperSize = async (size) => {
+    setPaperSize(size)
     const info = paperSizes.find(paper => paper.value === size)
+    const {screenshotRef} = useCanvasHelpers
     const greater = info.width > info.height ? info.width : info.height
     const lesser = info.width < info.height ? info.width : info.height
     const newWidth = orientation === 'landscape' ? greater : lesser
     const newHeight = orientation === 'portrait' ? greater : lesser
+    const widthScale = newWidth / docInfo.width
+    const heightScale = newHeight / docInfo.height
+    console.log("SCALE", widthScale, heightScale)
+    const newElements = [...modalElements.map(element => {
+      if (element.cellID) return element
+      if (element.elementType === 'table') {
+        const widthKeys = Object.keys(element).filter(key => key.includes('width'))
+        const heightKeys = Object.keys(element).filter(key => key.includes('height'))
+        const widths = {}
+        const heights = {}
+        for (const width of widthKeys) {
+          widths[width] = element[width] * widthScale
+        }
+        for (const height of heightKeys) {
+          heights[height] = element[height] * heightScale
+        }
+        return {
+          ...element,
+          x: element.x * widthScale,
+          y: element.y * heightScale,
+          width: element.width * widthScale,
+          height: element.height * heightScale,
+          ...widths,
+          ...heights,
+        }
+      }
+      return {
+        ...element,
+        x: element.x * widthScale,
+        y: element.y * heightScale,
+        width: element.width * widthScale,
+        height: element.height * heightScale,
+      }
+    })]
+    setModalDoc({...modalDoc, width: newWidth, height: newHeight})
     await updateForm(modalDoc.formID, 'width', newWidth)
     await updateForm(modalDoc.formID, 'height', newHeight)
-    const docs = await getTemplates()
-    const doc = docs.find(doc => doc.formID === modalDoc.formID)
-    dispatch(replaceDocInfo(doc))
-    dispatch(replaceForms(docs))
-    setModalDoc(doc)
-    setPaperSize(size)
+    dispatch(replaceElements(newElements))
+    dispatch(replaceDocInfo({...modalDoc, width: newWidth, height: newHeight}))
+    setTimeout(async () => {
+      const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
+      await createVersion(modalDoc.formID, newElements, newHeight, newWidth, uri, true)
+      const {template, elements} = await getTemplate(docInfo.formID)
+      const versions = await getVersions(docInfo.formID)
+      const docs = await getTemplates()
+      dispatch(replaceVersions(versions))
+      dispatch(replaceElements(elements))
+      dispatch(replaceDocInfo(template))
+      dispatch(replaceForms(docs))
+
+
+      setModalDoc(template)
+      setModalElements(newElements)
+    }, 500)
   }
 
 
