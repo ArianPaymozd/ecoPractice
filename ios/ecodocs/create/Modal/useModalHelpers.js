@@ -240,7 +240,8 @@ const useModalHelpers = (useCanvasHelpers) => {
 
   const handleChangeOrientation = async (orientation) => {
     setOrientation(orientation)
-    const {screenshotRef} = useCanvasHelpers
+    const {screenshotRef, handleUnselectElement} = useCanvasHelpers
+    handleUnselectElement()
     const greater = docInfo.width > docInfo.height ? docInfo.width : docInfo.height
     const lesser = docInfo.width < docInfo.height ? docInfo.width : docInfo.height
     const newWidth = orientation === 'landscape' ? greater : lesser
@@ -303,7 +304,8 @@ const useModalHelpers = (useCanvasHelpers) => {
   const handleSetPaperSize = async (size) => {
     setPaperSize(size)
     const info = paperSizes.find(paper => paper.value === size)
-    const {screenshotRef} = useCanvasHelpers
+    const {screenshotRef, handleUnselectElement} = useCanvasHelpers
+    handleUnselectElement()
     const greater = info.width > info.height ? info.width : info.height
     const lesser = info.width < info.height ? info.width : info.height
     const newWidth = orientation === 'landscape' ? greater : lesser
