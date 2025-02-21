@@ -470,7 +470,9 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
               textColor={name.length ? '#f1f1f1' : '#727272'}
               disabled={!name.length}
               onPress={() => {
-                handleCreateAsset();
+                //handleCreateAsset();
+                // dispatch(replacePopupMsg({ message: `${name} has been created.`, success: true }));
+                // dispatch(triggerPopupMsgClear());
               }}
             />
           </View>

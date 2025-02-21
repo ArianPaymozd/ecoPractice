@@ -9,6 +9,7 @@ import { useGlobalState } from '../../../../Context';
 
 import AppPage from './pages/AppPage';
 import ProjectPage from './pages/ProjectPage';
+import DataPage from './pages/DataPage';
 
 const CreateAsset = ({useCreatePageHelpers}) => {
   const {
@@ -21,14 +22,19 @@ const CreateAsset = ({useCreatePageHelpers}) => {
     selectingAsset,
     selectedProjectID, 
     showAppPage, 
+    showDataPage,
   } = useCreatePageHelpers
 
 
 
   return (
     <>
-      {selectedProjectID.length === 0 && selectingAsset &&
+      {/* {selectedProjectID.length === 0 && selectingAsset &&
         <ProjectPage useCreatePageHelpers={useCreatePageHelpers} />
+      } */}
+      {
+        showDataPage &&
+          <DataPage useCreatePageHelpers={useCreatePageHelpers} />
       }
       {showAppPage &&
         <AppPage useCreatePageHelpers={useCreatePageHelpers} />

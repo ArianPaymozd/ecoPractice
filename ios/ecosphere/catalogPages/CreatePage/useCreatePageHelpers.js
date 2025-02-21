@@ -98,6 +98,7 @@ const useCreatePageHelpers = () => {
   const [name, setName] = useState('');
   const [avoidanceOffset, setAvoidanceOffset] = useState(-1000);
   const [ecosnapPhotoNum, setEcosnapPhotoNum] = useState(null);
+  const [showDataPage, setShowDataPage] = useState(false);
       
   
       
@@ -907,6 +908,7 @@ const useCreatePageHelpers = () => {
       name, setName,
       avoidanceOffset, setAvoidanceOffset,
       ecosnapPhotoNum, setEcosnapPhotoNum,
+      showDataPage, setShowDataPage,
 
 
 
