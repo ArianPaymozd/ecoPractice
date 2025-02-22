@@ -22,6 +22,7 @@ import AppPage from './pages/AppPage';
 import AssetPage from './pages/AssetPage';
 import ProjectPage from './pages/ProjectPage';
 import ArchivePage from './pages/ArchivePage/ArchivePage';
+import UnsortedDataPage from './pages/UnsortedDataPage/UnsortedDataPage';
 import Drawer from '../../../ecoUI/Drawer';
 
 const Projects = ({useCatalogHelpers}) => {
@@ -76,6 +77,7 @@ const Projects = ({useCatalogHelpers}) => {
     expantionMap, setExpantionMap,
     searchFocusState, setSearchFocusState,
     showArchive,
+    showUnsorted,
 
 
 
@@ -120,6 +122,10 @@ const Projects = ({useCatalogHelpers}) => {
         }
         {showArchive &&
           <ArchivePage useProjectHelpers={helpers} useCatalogHelpers={useCatalogHelpers} />
+        }
+        {
+          showUnsorted &&
+          <UnsortedDataPage useProjectHelpers={helpers} useCatalogHelpers={useCatalogHelpers} />
         }
       </View>
 

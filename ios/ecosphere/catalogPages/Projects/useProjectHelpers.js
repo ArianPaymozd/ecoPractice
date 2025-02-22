@@ -16,7 +16,7 @@ import Picker from '../../../universalComponents/Picker';
 import EcoClearAll from '../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectDocSort, replaceSort, selectSortedForms, selectCollapseMap, selectSortedSurveys, selectSortedResponses, choseSort, replaceForms, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, replaceResponses, } from '../../slices/projectRenderSlice';
+import { selectShowUnsorted, selectDocSort, replaceSort, selectSortedForms, selectCollapseMap, selectSortedSurveys, selectSortedResponses, choseSort, replaceForms, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, replaceResponses, } from '../../slices/projectRenderSlice';
 import { replaceFiltered } from '../../../slices/globalDataSlice';
 
 
@@ -98,6 +98,7 @@ const useProjectHelpers = () => {
   const docSearch = useSelector(selectDocsSearch)
   const searchFocusState = useSelector(selectSearchFocusState)
   const showArchive = useSelector(selectShowArchive)
+  const showUnsorted = useSelector(selectShowUnsorted)
   const stationState = useSelector(selectStationState)
   const docState = useSelector(selectDocState)
   const docsStateDropdown = useSelector(selectOpenDocsStateDropdown)
@@ -763,6 +764,7 @@ const useProjectHelpers = () => {
     sortedSurveys,
     sortedResponses,
     collapseMap,
+    showUnsorted,
 
 
 

@@ -15,6 +15,7 @@ const projectRendersSlice = createSlice({
     docSearch: '',
     searchFocusState: true,
     showArchive: false,
+    showUnsorted: false,
     stationState: 'stations',
     docState: "forms",
     openDocStateDropdown: false,
@@ -36,6 +37,12 @@ const projectRendersSlice = createSlice({
     },
     closeArchive: state => {
       state.showArchive = false
+    },
+    openUnsorted: state => {
+      state.showUnsorted = true
+    },
+    closeUnsorted: state => {
+      state.showUnsorted = false
     },
     openDocsStateDropdownAction: state => {
       state.openDocStateDropdown = true
@@ -154,6 +161,8 @@ export const {
   replaceResponses,
   openCollapseMap,
   closeCollapseMap,
+  openUnsorted,
+  closeUnsorted,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -167,6 +176,7 @@ export const selectStationSearch = state => state.projectRender.stationSearch
 export const selectDocsSearch = state => state.projectRender.docSearch
 export const selectSearchFocusState = state => state.projectRender.searchFocusState
 export const selectShowArchive = state => state.projectRender.showArchive
+export const selectShowUnsorted = state => state.projectRender.showUnsorted
 export const selectStationState = state => state.projectRender.stationState
 export const selectDocState = state => state.projectRender.docState
 export const selectOpenDocsStateDropdown = state => state.projectRender.openDocStateDropdown

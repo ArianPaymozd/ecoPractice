@@ -85,7 +85,7 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
           flexDirection: "row",
           alignItems: "center",
           marginLeft: getResponsiveWidth(16),
-          marginTop: getResponsiveHeight(72),
+          marginTop: getResponsiveHeight(60),
         }}
       >
         <SvgButton
