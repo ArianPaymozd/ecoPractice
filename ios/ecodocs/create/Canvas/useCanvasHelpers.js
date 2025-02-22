@@ -1691,21 +1691,21 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setComponentSearch(name)
   }
 
-  const handleEditNonNativeFontAttribute = (key, value, font, elementID, fontKey = "font") => {
+  const handleEditNonNativeFontAttribute = (key, value, font, elementID, fontKey = "font", replace = false, newElement = {}) => {
     const prevValue = {...elements.find(doc => doc.elementID === elementID)}
     addAction(`edit`, prevValue)
     prevValue[fontKey] = font
     prevValue[key] = value
-    dispatch(editElement(prevValue))
-    if (selected && selected.elementID === elementID) setSelected(prevValue)
+    dispatch(editElement(replace ? newElement : prevValue))
+    if (selected && selected.elementID === elementID) setSelected(replace ? newElement : prevValue)
   }
 
-  const handleEditElement = (key, value, elementID) => {
+  const handleEditElement = (key, value, elementID, replace = false, newElement = {}) => {
     const prevValue = {...elements.find(doc => doc.elementID === elementID)}
     addAction(`edit`, prevValue)
     prevValue[key] = value
-    dispatch(editElement(prevValue))
-    if (selected && selected.elementID === elementID) setSelected(prevValue)
+    dispatch(editElement(replace ? newElement : prevValue))
+    if (selected && selected.elementID === elementID) setSelected(replace ? newElement : prevValue)
   }
 
   const handleEditElementText = (key, value, elementID) => {
