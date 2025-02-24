@@ -71,8 +71,8 @@ const Menu = ({useCreatePageHelpers}) => {
             alignItems: 'center',
             justifyContent: 'center',
           }}
-          //onPress={() => {setSelectingAsset(true); setShowCreateAsset(true)}}
-          onPress={() => {setShowDataPage(true); setShowCreateAsset(true)}}
+          onPress={() => {setSelectingAsset(true); setShowCreateAsset(true)}}
+          //onPress={() => {setShowDataPage(true); setShowCreateAsset(true)}}
         >
           <View
             style={{

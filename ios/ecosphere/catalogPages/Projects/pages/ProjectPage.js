@@ -369,7 +369,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
               flexDirection: 'column',
               justifyContent: 'space-between',
             }}>
-              <View>
+              {/* <View>
                 <View style={{
                   flexDirection: 'row',
                   justifyContent: 'space-between',
@@ -402,7 +402,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
                 }}>
 
                 </View>
-              </View>
+              </View> */}
               {
                 Object.keys(renderedProjects).map((catagory, index) => {
                   const projectData = renderedProjects[catagory];

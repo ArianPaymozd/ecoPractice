@@ -29,13 +29,13 @@ const CreateAsset = ({useCreatePageHelpers}) => {
 
   return (
     <>
-      {/* {selectedProjectID.length === 0 && selectingAsset &&
+      {selectedProjectID.length === 0 && selectingAsset &&
         <ProjectPage useCreatePageHelpers={useCreatePageHelpers} />
-      } */}
-      {
+      }
+      {/* {
         showDataPage &&
           <DataPage useCreatePageHelpers={useCreatePageHelpers} />
-      }
+      } */}
       {showAppPage &&
         <AppPage useCreatePageHelpers={useCreatePageHelpers} />
       }
