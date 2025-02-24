@@ -36,10 +36,11 @@ const TextComponent = ({element, index, useCanvasHelpers, isSelectedCell = false
       useCanvasHelpers={useCanvasHelpers}
     >
       <HighlightableText
+        useCanvasHelpers={useCanvasHelpers}
         height={element.height}
         focused={focused}
         setFocused={setFocused}
-        selected={(selected && selected.elementID === element.elementID) || isSelectedCell}
+        isSelected={(selected && selected.elementID === element.elementID) || isSelectedCell}
         input={(selected && selected.elementID === element.elementID) || isSelectedCell}
         style={{
           fontFamily: element.font,

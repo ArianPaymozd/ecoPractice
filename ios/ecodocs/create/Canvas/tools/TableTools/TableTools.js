@@ -286,6 +286,9 @@ const TableTools = ({useCanvasHelpers}) => {
                     <EcoEdit height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
                   </TouchableOpacity>
                   <TouchableOpacity
+                    style={{
+                      marginLeft: getResponsiveWidth(24),
+                    }}
                     onPress={() => setShowTextOptions(true)}
                   >
                     <EcoTextOptions height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
@@ -294,7 +297,7 @@ const TableTools = ({useCanvasHelpers}) => {
                     style={{
                       marginLeft: getResponsiveWidth(24),
                     }}
-                    onPress={() => handleEditElement(selectedElement.elementID, "bold", selectedElement.bold ? false : true)}
+                    onPress={() => handleEditElement("bold", selectedElement.bold ? false : true, selectedElement.elementID, )}
                   >
                     <EcoBold height={getResponsiveHeight(15)} width={getResponsiveWidth(11)} />
                   </TouchableOpacity>
@@ -302,7 +305,7 @@ const TableTools = ({useCanvasHelpers}) => {
                     style={{
                       marginLeft: getResponsiveWidth(24),
                     }}
-                    onPress={() => handleEditElement(selectedElement.elementID, "italic", selectedElement.italic ? false : true)}
+                    onPress={() => handleEditElement("italic", selectedElement.italic ? false : true, selectedElement.elementID, )}
                   >
                     <EcoItalics height={getResponsiveHeight(14)} width={getResponsiveWidth(12)} />
                   </TouchableOpacity>
@@ -310,22 +313,22 @@ const TableTools = ({useCanvasHelpers}) => {
                     style={{
                       marginLeft: getResponsiveWidth(24),
                     }}
-                    onPress={() => handleEditElement(selectedElement.elementID, "underline", selectedElement.underline ? false : true)}
+                    onPress={() => handleEditElement("underline", selectedElement.underline ? false : true, selectedElement.elementID, )}
                   >
                     <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(12)} />
                   </TouchableOpacity>
-                  <TouchableOpacity
+                  {/* <TouchableOpacity
                     style={{
                       marginLeft: getResponsiveWidth(24),
                     }}
                   >
                     <EcoAnnotate height={getResponsiveHeight(17)} width={getResponsiveWidth(17)} />
-                  </TouchableOpacity>
+                  </TouchableOpacity> */}
                   <TouchableOpacity
                     style={{
                       marginLeft: getResponsiveWidth(24),
                     }}
-                    onPress={() => handleEditElement(selectedElement.elementID, "highlighted", selectedElement.highlighted ? [...selectedElement.highlighted, selectedText] : [selectedText])}
+                    onPress={() => handleEditElement("highlighted", selectedElement.highlighted ? [...selectedElement.highlighted, selectedText] : [selectedText], selectedElement.elementID, )}
                   >
                     <EcoHighlight height={getResponsiveHeight(14)} width={getResponsiveWidth(14)} />
                   </TouchableOpacity>

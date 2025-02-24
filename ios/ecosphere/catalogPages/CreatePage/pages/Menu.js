@@ -36,6 +36,7 @@ const Menu = ({useCreatePageHelpers}) => {
     setCreatingFolder,
     setShowCreateProject,
     setShowCreateAsset,
+    setShowDataPage,
 
 
 
@@ -71,6 +72,7 @@ const Menu = ({useCreatePageHelpers}) => {
             justifyContent: 'center',
           }}
           onPress={() => {setSelectingAsset(true); setShowCreateAsset(true)}}
+          //onPress={() => {setShowDataPage(true); setShowCreateAsset(true)}}
         >
           <View
             style={{

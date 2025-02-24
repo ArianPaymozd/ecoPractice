@@ -70,25 +70,91 @@ const RadioTools = ({useCanvasHelpers}) => {
     };
   }, []);
 
+  const handleChangeSize = (size) => {
+    if (!focusedItem) {
+      let i = 0
+      let newElement = {...selected}
+      while (selected[`radio_${i}_size`] !== undefined) {
+        newElement[`radio_${i}_size`] = size
+        i++
+      }
+      handleEditElement(`radio_${i}_size`, size, selected.elementID, true, newElement)
+    } else {
+      handleEditElement(`radio_${focusedItem}_size`, size, selected.elementID)
+    }
+  }
+
   const handleChangeFont = (font) => {
     const key = `radio_${focusedItem}_font`
     if (!nonNativeFonts.includes(font)) {
-      handleEditElement(key, font, selected.elementID)
+      if (!focusedItem) {
+        let i = 0
+        let newElement = {...selected}
+        while (selected[`radio_${i}_font`] !== undefined) {
+          newElement[`radio_${i}_font`] = font
+          i++
+        }
+        handleEditElement(`radio_${i}_font`, font, selected.elementID, true, newElement)
+      } else {
+        handleEditElement(key, font, selected.elementID)
+      }
     } else {
-      if (selected[`radio_${focusedItem}_bold`]) font += "-Bold"
-      if (selected[`radio_${focusedItem}_italic`]) font += "-Italic"
-      handleEditElement(key, font, selected.elementID)
+      if (!focusedItem) {
+        let i = 0
+        let newElement = {...selected}
+        while (selected[`radio_${i}_font`] !== undefined) {
+          let newFont = font
+          if (selected[`radio_${i}_bold`]) newFont += "-Bold"
+          if (selected[`radio_${i}_italic`]) newFont += "-Italic"
+          newElement[`radio_${i}_font`] = newFont
+          i++
+        }
+        handleEditElement(`radio_${i}_font`, font, selected.elementID, true, newElement)
+      } else {
+        if (selected[`radio_${focusedItem}_bold`]) font += "-Bold"
+        if (selected[`radio_${focusedItem}_italic`]) font += "-Italic"
+        handleEditElement(key, font, selected.elementID)
+      }
     }
   }
 
   const handleChangeTextAttribute = (attribute, value) => {
-    let font = selected[`radio_${focusedItem}_font`].split("-")[0]
+    let font = focusedItem ? selected[`radio_${focusedItem}_font`].split("-")[0] : selected[`radio_0_font`].split("-")[0]
+    const changedAttribute = attribute.split("_")[2]
     if (!nonNativeFonts.includes(font)) {
-      handleEditElement(attribute, value, selected.elementID)
+      if (!focusedItem) {
+        const status = Object.keys(selected).filter(key => key.startsWith('radio_') && key.endsWith(changedAttribute)).some(key => !selected[key])
+        let i = 0
+        let newElement = {...selected}
+        while (selected[`radio_${i}_${changedAttribute}`] !== undefined) {
+          newElement[`radio_${i}_${changedAttribute}`] = status
+          i++
+        }
+        handleEditElement(`radio_${i}_${changedAttribute}`, status, selected.elementID, true, newElement)
+      } else {
+        handleEditElement(attribute, value, selected.elementID)
+      }
     } else {
-      if ((attribute === `radio_${focusedItem}_bold` && value) || (attribute !== `radio_${focusedItem}_bold` && selected[`radio_${focusedItem}_bold`])) font += "-Bold"
-      if ((attribute === `radio_${focusedItem}_italic` && value) || (attribute !== `radio_${focusedItem}_italic` && selected[`radio_${focusedItem}_italic`])) font += "-Italic"
-      handleEditNonNativeFontAttribute(attribute, value, font, selected.elementID, `radio_${focusedItem}_font`)
+      if (!focusedItem) {
+        const status = Object.keys(selected).filter(key => key.startsWith('radio_') && key.endsWith(changedAttribute)).some(key => !selected[key])
+        let i = 0
+        let newElement = {...selected}
+        while (selected[`radio_${i}_${changedAttribute}`] !== undefined) {
+          let newFont = font
+          if ((changedAttribute === `bold` && status) || (changedAttribute !== `bold` && selected[`radio_${i}_bold`])) newFont += "-Bold"
+          if ((changedAttribute === `italic` && status) || (changedAttribute !== `italic` && selected[`radio_${i}_italic`])) newFont += "-Italic"
+          newElement[`radio_${i}_${changedAttribute}`] = status
+          newElement[`radio_${i}_font`] = newFont
+          console.log(i, newFont)
+          i++
+        }
+        handleEditNonNativeFontAttribute(`radio_${i}_${changedAttribute}`, status, font, selected.elementID, `radio_${i}_font`, true, newElement)
+      } else {
+        if ((attribute === `radio_${focusedItem}_bold` && value) || (attribute !== `radio_${focusedItem}_bold` && selected[`radio_${focusedItem}_bold`])) font += "-Bold"
+        if ((attribute === `radio_${focusedItem}_italic` && value) || (attribute !== `radio_${focusedItem}_italic` && selected[`radio_${focusedItem}_italic`])) font += "-Italic"
+        handleEditNonNativeFontAttribute(attribute, value, font, selected.elementID, `radio_${focusedItem}_font`)
+      }
+      
     }
   }
 
@@ -232,6 +298,7 @@ const RadioTools = ({useCanvasHelpers}) => {
                         onChangeText={(text) => handleEditElementText(`radio_${count}_label`, text, selected.elementID)}
                         numberOfLines={1}
                         onFocus={() => setFocusedItem(count)}
+                        onBlur={() => setFocusedItem(null)}
                         keyboardAppearance='dark'
                       />
                     </View>
@@ -297,7 +364,7 @@ const RadioTools = ({useCanvasHelpers}) => {
 						width={getResponsiveWidth(21)} 
 					/>
 				</TouchableOpacity>}
-        {focusedItem &&
+        
           <>
             <View 
               style={{
@@ -334,13 +401,13 @@ const RadioTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(24),
               }}
-              onPress={() => handleEditElement(`radio_${focusedItem}_underline`, selected[`radio_${focusedItem}_underline`] ? false : true, selected.elementID)}
+              onPress={() => handleChangeTextAttribute(`radio_${focusedItem}_underline`, selected[`radio_${focusedItem}_underline`] ? false : true)}
             >
               <EcoUnderline height={getResponsiveHeight(15)} width={getResponsiveWidth(12)} />
             </TouchableOpacity>
           
           </>
-        }
+        
         </Pressable>
       </ScrollView>
       {
@@ -396,7 +463,7 @@ const RadioTools = ({useCanvasHelpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(32),
               }}
-              onPress={() => handleEditElement(`radio_${focusedItem}_underline`, selected[`radio_${focusedItem}_underline`] ? false : true, selected.elementID)}
+              onPress={() => handleChangeTextAttribute(`radio_${focusedItem}_underline`, selected[`radio_${focusedItem}_underline`] ? false : true)}
             >
               <EcoUnderline height={getResponsiveHeight(17)} width={getResponsiveWidth(14)} />
             </TouchableOpacity>
@@ -434,7 +501,7 @@ const RadioTools = ({useCanvasHelpers}) => {
                   fontSize: getResponsiveHeight(15),
                 }}
               >
-                {!selected[`radio_${focusedItem}_font`] ? 'Arial' : selected[`radio_${focusedItem}_font`].split("-")[0]}
+                {!selected[`radio_${focusedItem}_font`] ? focusedItem ? 'Arial' : selected[`radio_0_font`] : selected[`radio_${focusedItem}_font`].split("-")[0]}
               </Text>
               <View
                 style={{
@@ -476,7 +543,7 @@ const RadioTools = ({useCanvasHelpers}) => {
                   marginLeft: getResponsiveWidth(8),
                   transform: [{ rotate: "270deg" }]
                 }}
-                onPress={() => handleEditElement(`radio_${focusedItem}_size`, selected[`radio_${focusedItem}_size`] - 1, selected.elementID)}
+                onPress={() => handleChangeSize(selected[`radio_${focusedItem ? focusedItem : 0}_size`] - 1)}
               >
                 <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
               </TouchableOpacity>
@@ -488,14 +555,14 @@ const RadioTools = ({useCanvasHelpers}) => {
                   marginLeft: getResponsiveWidth(24),
                 }}
               >
-                {selected[`radio_${focusedItem}_size`]}
+                {focusedItem ? selected[`radio_${focusedItem}_size`] : selected[`radio_0_size`]}
               </Text>
               <TouchableOpacity
                 style={{
                   marginLeft: getResponsiveWidth(24),
                   transform: [{ rotate: "90deg" }]
                 }}
-                onPress={() => handleEditElement(`radio_${focusedItem}_size`, selected[`radio_${focusedItem}_size`] + 1, selected.elementID)}
+                onPress={() => handleChangeSize(selected[`radio_${focusedItem ? focusedItem : 0}_size`] + 1)}
               >
                 <EcoBack height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
               </TouchableOpacity>

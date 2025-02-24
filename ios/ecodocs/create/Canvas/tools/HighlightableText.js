@@ -2,22 +2,30 @@ import { useEffect, useRef, useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { useUniversalState } from "../../../../Context";
 import { Keyboard } from "react-native";
+import { useDispatch } from "react-redux";
+import { editElement } from "../../../slices/docsDataSlice";
 
-const HighlightableText = ({input = true, style, handler, text, setSelectedText, highlighted=[], differentColor=[], focused, setFocused, height, selected, vAlign = "flex-start", canvas = true}) => {
+const HighlightableText = ({input = true, style, handler, text, setSelectedText, highlighted=[], differentColor=[], focused, setFocused, height, isSelected, vAlign = "flex-start", canvas = true, useCanvasHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
   } = useUniversalState();
   const inputRef = useRef(null);
+  const {
+    selected,
+    setSelected,
+    resizeHeight,
+  } = useCanvasHelpers;
+  const dispatch = useDispatch()
 
   useEffect(() => {
-    if (!selected) return
+    if (!isSelected) return
     if (focused) {
       inputRef?.current.focus();
     } else {
       inputRef?.current?.blur();
     }
-  }, [focused, selected]);
+  }, [focused, isSelected]);
 
   const returnText = () => {
     if (!text.length) return <Text style={{color: "rgba(0,0,0,0.3)"}}>Text</Text>
@@ -55,6 +63,7 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
       <Text 
         style={{
           ...style,
+          height: height,
           marginTop: getResponsiveHeight(5)
         }}
       >{returnText()}</Text>
@@ -64,7 +73,8 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
         style={{
           ...style, 
           color: "rgba(0,0,0,0)", 
-          zIndex: 7
+          zIndex: 7,
+          lineHeight: style.fontSize + 2,
         }}
         value={text}
         onChangeText={handler}
@@ -75,6 +85,14 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
           const {start, end} = event.nativeEvent.selection;
           const string = text.slice(start, end);
           setSelectedText({text: string, start: start, end: end, color: "rgba(56, 134, 199, .4)"});
+        }}
+        onContentSizeChange={(event) => {
+          console.log(event.nativeEvent.contentSize.height, selected.height)
+          const height = event.nativeEvent.contentSize.height + getResponsiveHeight(5)
+            const newElement = {...selected, height: height}
+            dispatch(editElement(newElement))
+            setSelected(newElement)
+            resizeHeight.value = height
         }}
       />}
     </View>

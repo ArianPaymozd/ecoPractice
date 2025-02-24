@@ -690,9 +690,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
     if (maxX >= docInfo.width - docInfo.marginRight) {
       hitMarginV.value = "R"
-      console.log("SETTING MARGIN")
-    } else {
-      console.log("NOT SETTING MARGIN")
     }
     if (y <= docInfo.marginTop) {
       hitMarginH.value = "T"
@@ -1018,7 +1015,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       resizeWidth.value = desiredWidth
     } else {
       resizeWidth.value = newWidth
-      console.log("NOT HIT MARGIN")
     }
   }
 
@@ -1634,9 +1630,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   // FUNCTIONS
   const orderElements = () => {
-    console.log("ORDERING", elements.some(e => !e.index))
     let newElements = elements.some(e => {
-      console.log(e)
       return !e.index && e.index !== 0
     }) 
     ? [...elements].sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).filter(doc => !doc.cellID)
@@ -1697,21 +1691,21 @@ const useCanvasHelpers = (useCreateHelpers) => {
     setComponentSearch(name)
   }
 
-  const handleEditNonNativeFontAttribute = (key, value, font, elementID, fontKey = "font") => {
+  const handleEditNonNativeFontAttribute = (key, value, font, elementID, fontKey = "font", replace = false, newElement = {}) => {
     const prevValue = {...elements.find(doc => doc.elementID === elementID)}
     addAction(`edit`, prevValue)
     prevValue[fontKey] = font
     prevValue[key] = value
-    dispatch(editElement(prevValue))
-    if (selected && selected.elementID === elementID) setSelected(prevValue)
+    dispatch(editElement(replace ? newElement : prevValue))
+    if (selected && selected.elementID === elementID) setSelected(replace ? newElement : prevValue)
   }
 
-  const handleEditElement = (key, value, elementID) => {
+  const handleEditElement = (key, value, elementID, replace = false, newElement = {}) => {
     const prevValue = {...elements.find(doc => doc.elementID === elementID)}
     addAction(`edit`, prevValue)
     prevValue[key] = value
-    dispatch(editElement(prevValue))
-    if (selected && selected.elementID === elementID) setSelected(prevValue)
+    dispatch(editElement(replace ? newElement : prevValue))
+    if (selected && selected.elementID === elementID) setSelected(replace ? newElement : prevValue)
   }
 
   const handleEditElementText = (key, value, elementID) => {
@@ -1903,7 +1897,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     element.x = middleX
     element.y = middleY
     element.page = canvasPage
-    console.log("HEIGHT", element.height)
     if (elementType === "conditional") {
       element.radio_0_label = "Yes"
       element.radio_1_label = "No"

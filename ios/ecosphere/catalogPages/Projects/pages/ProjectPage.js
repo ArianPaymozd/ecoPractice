@@ -19,7 +19,7 @@ import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useDispatch } from 'react-redux';
-import { blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap, openCollapseMap, closeCollapseMap,} from '../../../slices/projectRenderSlice';
+import { openUnsorted, blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap, openCollapseMap, closeCollapseMap,} from '../../../slices/projectRenderSlice';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import Search from '../../../../ecoUI/Search';
 import TabletProject from '../../../components/TabletProject';
@@ -326,7 +326,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
             style={{
               height: getResponsiveHeight(612),
               position: 'absolute',
-              marginTop: isTablet ? getResponsiveTabletHeight(36) : !isTablet && searching ? getResponsiveHeight(16) : getResponsiveHeight(32),
+              marginTop: isTablet ? getResponsiveTabletHeight(36) : !isTablet && searching ? getResponsiveHeight(16) : getResponsiveHeight(24),
               //top: !searching ? getResponsiveHeight(32) : getResponsiveHeight(20) 
             }}
           >
@@ -369,6 +369,40 @@ const ProjectPage = ({ useProjectHelpers }) => {
               flexDirection: 'column',
               justifyContent: 'space-between',
             }}>
+              {/* <View>
+                <View style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                }}>
+                  <Text style={{
+                    color: '#f1f1f1',
+                    fontSize: isTablet
+                      ? getResponsiveTabletHeight(17)
+                      : getResponsiveHeight(16),
+                    fontFamily: 'Poppins-SemiBold',
+                  }}>
+                    Unsorted Data
+                  </Text>
+
+                  <TouchableOpacity
+                    onPress={() => {dispatch(openUnsorted());}}
+                  >
+                    <Text style={{
+                      color: '#93DDFF',
+                      fontSize: getResponsiveHeight(15),
+                      fontFamily: 'Poppins-SemiBold',
+                    }}>
+                      View More
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+
+                <View style={{
+                  flexDirection: 'row',
+                }}>
+
+                </View>
+              </View> */}
               {
                 Object.keys(renderedProjects).map((catagory, index) => {
                   const projectData = renderedProjects[catagory];

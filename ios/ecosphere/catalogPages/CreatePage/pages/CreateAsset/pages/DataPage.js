@@ -1,0 +1,142 @@
+import {
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
+    Pressable,
+  } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
+
+import { useGlobalState } from '../../../../../Context';
+import { useUniversalState } from '../../../../../../Context';
+
+import EcoBack from '../../../../../assets/icons/EcoBack.svg';
+import DataSelection from '../../../../../../ecoUI/DataSelection';
+
+const DataPage = ({useCreatePageHelpers}) => {
+	const {
+		getResponsiveHeight,
+		getResponsiveWidth,
+		deviceWidth,
+		deviceHeight,
+	} = useUniversalState();
+
+	const {
+		setShowDataPage,
+		ecosnapPhotoNum, setEcosnapPhotoNum,
+
+
+
+		handleCreateOneOffStation,
+		handleCreatePhotoStation,
+
+	} = useCreatePageHelpers
+
+	return (
+		<ScrollView 
+			style={{
+				width: deviceWidth,
+				height: deviceHeight,
+				backgroundColor: '#1e1e1e',
+				paddingHorizontal: getResponsiveWidth(16),
+				zIndex: 100,
+			}}
+		>
+			<Pressable>
+				<View style={{
+					flexDirection: 'row',
+					alignItems: 'center',
+					marginTop: getResponsiveHeight(60),
+				}}>
+					<TouchableOpacity
+						onPress={() => setShowDataPage(false)}
+					>
+						<EcoBack />
+					</TouchableOpacity>
+
+					<View style={{ 
+						flex: 1, 
+						alignItems: 'center' 
+					}}>
+						<Text style={{
+							color: '#f1f1f1',
+							fontSize: getResponsiveHeight(17),
+							fontFamily: 'Poppins-SemiBold',
+						}}>
+							Select Data Type
+						</Text>
+					</View>
+				</View>
+
+				<Text style={{
+					color: '#ededed',
+					fontSize: getResponsiveHeight(14),
+					fontFamily: 'Poppins-SemiBold',
+					marginTop: getResponsiveHeight(32),
+				}}>
+					ECOSNAP
+				</Text>
+
+				<View style={{
+					marginTop: getResponsiveHeight(12),
+					flexDirection: 'column',
+				}}>
+					<DataSelection
+						dataTitle='8 Photos'
+						dataSubtext='Covers directions N, E, S, W, NE, SE, SW, NW'
+						onPress={() => {setEcosnapPhotoNum(8); handleCreateAsset()}}
+						topValue={true}
+					/>
+					<DataSelection
+						dataTitle='4 Photos'
+						dataSubtext='Covers directions N, E, S, W'
+						onPress={() => {setEcosnapPhotoNum(4); handleCreateAsset()}}
+						middleValue={true}
+					/>
+					<DataSelection
+						dataTitle='1 Photo'
+						dataSubtext='Covers any bearing angle'
+						onPress={() => {setEcosnapPhotoNum(1); handleCreateAsset()}}
+						middleValue={true}
+					/>
+					<DataSelection
+						dataTitle='One-off'
+						dataSubtext='A one-time upload of a photo. No future uploads available for this option.'
+						onPress={() => {handleCreateOneOffStation(1)}}
+						bottomValue={true}
+					/>
+				</View>
+
+				<Text style={{
+					color: '#ededed',
+					fontSize: getResponsiveHeight(14),
+					fontFamily: 'Poppins-SemiBold',
+					marginTop: getResponsiveHeight(48),
+				}}>
+					ECODOCS
+				</Text>
+
+				<View style={{
+					marginTop: getResponsiveHeight(12),
+					flexDirection: 'column',
+				}}>
+					<DataSelection
+						dataTitle='Premade Templates'
+						dataSubtext='Choose from premade templates from your organization and our global database.'
+						onPress={() => {}}
+						topValue={true}
+					/>
+					<DataSelection
+						dataTitle='Blank Template'
+						dataSubtext='Start from a fresh new canvas.'
+						onPress={() => {}}
+						bottomValue={true}
+					/>
+				</View>
+
+			</Pressable>
+		</ScrollView>
+	)
+}
+
+export default DataPage;
