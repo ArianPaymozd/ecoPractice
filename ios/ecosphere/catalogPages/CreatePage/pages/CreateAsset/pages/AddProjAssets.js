@@ -10,6 +10,8 @@ import SvgButton from '../../../../../../ecoUI/SvgButton';
 import EcoButton from '../../../../../../ecoUI/EcoButton';
 import PopupInputVer from '../../../../../../ecoUI/PopupInputVer';
 import Popup from '../../../../../../ecoUI/Popup';
+import { useDispatch } from 'react-redux';
+import { replacePopupMsg, triggerPopupMsgClear } from '../../../../../../slices/globalValuesSlice';
 
 const AddProjAssets = ({useCreatePageHelpers}) => {
   const {
@@ -51,6 +53,8 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
 
     styles
   } = useCreatePageHelpers
+
+  const dispatch = useDispatch();
 
 
   return (
@@ -470,9 +474,9 @@ const AddProjAssets = ({useCreatePageHelpers}) => {
               textColor={name.length ? '#f1f1f1' : '#727272'}
               disabled={!name.length}
               onPress={() => {
-                //handleCreateAsset();
-                // dispatch(replacePopupMsg({ message: `${name} has been created.`, success: true }));
-                // dispatch(triggerPopupMsgClear());
+                handleCreateAsset();
+                dispatch(replacePopupMsg({ message: `${name} has been created.`, success: true }));
+                dispatch(triggerPopupMsgClear());
               }}
             />
           </View>
