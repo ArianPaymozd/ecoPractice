@@ -6,7 +6,7 @@ import { replaceClearedElements, replaceElements } from "../../../slices/docsDat
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../../slices/globalValuesSlice"
 import EcoButton from "../../../../ecoUI/EcoButton"
 
-const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
+const ClearAll = ({useModalHelpers}) => {
   const {
     deviceWidth,
     deviceHeight,
@@ -18,6 +18,7 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
   const {
     elements,
     clearElements, setClearElements,
+    setShowModal
   } = useGlobalState()
 
   const {
@@ -26,10 +27,6 @@ const ClearAll = ({useModalHelpers, useCreateHelpers}) => {
 
     styles,
   } = useModalHelpers
-
-  const {
-    setShowModal
-  } = useCreateHelpers
 
   const dispatch = useDispatch()
 

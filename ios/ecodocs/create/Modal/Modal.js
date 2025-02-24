@@ -600,7 +600,7 @@ const Modal = ({useCanvasHelpers}) => {
       }
  
       {
-        showClearAll && <ClearAll useModalHelpers={helpers} useCreateHelpers={useCreateHelpers}/>
+        showClearAll && <ClearAll useModalHelpers={helpers}/>
       }
       {
         showFindAndReplace && <FindAndReplace setShowModal={setShowModal} useModalHelpers={helpers} useCanvasHelpers={useCanvasHelpers} />
