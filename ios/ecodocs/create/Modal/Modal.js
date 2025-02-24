@@ -618,7 +618,7 @@ const Modal = ({useCanvasHelpers}) => {
         showUpload && <Upload useModalHelpers={helpers} />
       }
       {
-        showAssignDocument && <Assign useModalHelpers={helpers} useCreateHelpers={useCreateHelpers}/>
+        showAssignDocument && <Assign useModalHelpers={helpers}/>
       }
       {
         showShareTemplate && <Share useModalHelpers={helpers}/>

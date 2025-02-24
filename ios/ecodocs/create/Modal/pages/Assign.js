@@ -12,7 +12,7 @@ import SvgButton from "../../../../ecoUI/SvgButton";
 import EcoButton from "../../../../ecoUI/EcoButton";
 import Popup from "../../../../ecoUI/Popup";
 
-const Assign = ({useModalHelpers, useCreateHelpers}) => {
+const Assign = ({useModalHelpers}) => {
   const {
     deviceWidth,
     deviceHeight,
@@ -28,11 +28,9 @@ const Assign = ({useModalHelpers, useCreateHelpers}) => {
 
   const {
     docInfo,
+    setShowModal,
    } = useGlobalState()
 
-  const {
-    setShowModal,
-  } = useCreateHelpers
   
   const {
     modalDoc,
