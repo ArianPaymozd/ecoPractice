@@ -15,6 +15,7 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
     selected,
     setSelected,
     resizeHeight,
+    editingTable
   } = useCanvasHelpers;
   const dispatch = useDispatch()
 
@@ -87,8 +88,8 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
           setSelectedText({text: string, start: start, end: end, color: "rgba(56, 134, 199, .4)"});
         }}
         onContentSizeChange={(event) => {
+          if (editingTable) return
           console.log(event.nativeEvent.contentSize.height, selected.height)
-          if (selected.cellID) return
           const height = event.nativeEvent.contentSize.height + getResponsiveHeight(5)
             const newElement = {...selected, height: height}
             dispatch(editElement(newElement))
