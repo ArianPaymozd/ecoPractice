@@ -214,7 +214,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                   {element.elementType === 'humidity' && <Humidity element={element} handler={handleHumidity}/>}
                   {element.elementType === 'address' && <Address element={element} handler={handleAddress}/>}
                   {element.elementType === 'map' && <Map element={element} handler={handleMapUpload}/>}
-                  {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} onPress={() => handleOpenWildlife(element)} handler={handleWildlifeSearch}/>}
+                  {element.elementType === 'wildlifeSearch' && <WildlifeSearch element={element} onPress={() => handleOpenWildlife(element)}/>}
                   {/* {element.elementType === 'plantSearch' && <PlantSearch element={element} handler={handleWildlifeSearch}/>} */}
                   {element.elementType === 'signature' && <Signature element={element} handler={() => handleOpenDrawing(element.elementID)}/>}
                   {element.elementType === 'consumerImage' && <ConsumerImage element={element} handler={handleImageUpload}/>}

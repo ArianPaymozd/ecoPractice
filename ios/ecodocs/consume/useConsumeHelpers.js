@@ -355,7 +355,17 @@ const useConsumeHelpers = () => {
       await completeSurvey(surveyInfo.formID, surveyInfo.versionID, userEmail)
       setShowSubmitResponse(false)
     }
-    await saveSurvey(surveyElements, answeredQuestions, totalQuestions)
+    const newElements = [...surveyElements].map(element => {
+      const newElement = {...element}
+      if (element.elementType === "wildlifeSearch") {
+        if (element.answer) {
+          newElement.answer = JSON.stringify(element.answer)
+          console.log(typeof element.answer)
+        }
+      }
+      return newElement
+    })
+    await saveSurvey(newElements, answeredQuestions, totalQuestions)
     const newImages = surveyElements.filter(doc => doc.answer_image !== null && typeof doc.answer_image === "object").map(doc => {
       return {
         image: doc.answer_image.uri,

@@ -88,6 +88,7 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
         }}
         onContentSizeChange={(event) => {
           console.log(event.nativeEvent.contentSize.height, selected.height)
+          if (selected.cellID) return
           const height = event.nativeEvent.contentSize.height + getResponsiveHeight(5)
             const newElement = {...selected, height: height}
             dispatch(editElement(newElement))

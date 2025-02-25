@@ -39,7 +39,19 @@ const docsDataSlice = createSlice({
       state.surveyInfo = action.payload
     },
     replaceSurveyElements: (state, action) => {
-      state.surveyElements = action.payload
+      let els = []
+      for (const e of action.payload) {
+        if (e.elementType === "wildlifeSearch") {
+          els.push({
+            ...e,
+            answer: e.answer ? JSON.parse(e.answer) : null
+          })
+        } else {
+          els.push(e)
+        }
+      }
+      console.log("ELEMENTS", els)
+      state.surveyElements = els
     },
     replaceShownPages: (state, action) => {
       state.shownPages = action.payload
