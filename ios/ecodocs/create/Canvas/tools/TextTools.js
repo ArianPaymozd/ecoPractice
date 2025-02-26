@@ -202,7 +202,7 @@ const TextTools = ({useCanvasHelpers}) => {
         >
           <EcoRightAlign height={getResponsiveHeight(15)} width={getResponsiveWidth(17)} />
         </TouchableOpacity>
-        <TouchableOpacity
+        {/* <TouchableOpacity
           style={{
             marginLeft: getResponsiveWidth(24),
           }}
@@ -249,7 +249,7 @@ const TextTools = ({useCanvasHelpers}) => {
         >
           B
         </Text>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         </Pressable>
       </Animated.ScrollView>
       {

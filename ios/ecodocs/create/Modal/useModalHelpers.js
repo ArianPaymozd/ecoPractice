@@ -176,11 +176,12 @@ const useModalHelpers = (useCanvasHelpers) => {
       setModalDoc(doc)
       //console.log(doc)
       setShared(doc.shared)
-      if (elements.length) {
+      const {elements : savedElements} = await getTemplate(modalDocID)
+      console.log("ELEMENTS", savedElements)
+      if (elements.length || (savedElements.length && !elements.length)) {
         setModalElements(elements)
       } else {
-        const {elements} = await getTemplate(modalDocID)
-        setModalElements(elements)
+        setModalElements(savedElements)
       }
       const curVersions = versions.length ? versions : await getVersions(modalDocID)
       const organizedVersions = {}
