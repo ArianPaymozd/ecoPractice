@@ -18,6 +18,7 @@ import EcoLocked from '../../../../assets/EcoLocked.svg';
 const Menu = ({useCreatePageHelpers}) => {
   const {
     setShowAddAssetState,
+    setPopulateCreatePage,
   } = useGlobalState();
 
   const {
@@ -71,8 +72,8 @@ const Menu = ({useCreatePageHelpers}) => {
             alignItems: 'center',
             justifyContent: 'center',
           }}
-          onPress={() => {setSelectingAsset(true); setShowCreateAsset(true)}}
-          //onPress={() => {setShowDataPage(true); setShowCreateAsset(true)}}
+          //onPress={() => {setSelectingAsset(true); setShowCreateAsset(true)}}
+          onPress={() => {setShowCreateAsset(true); setPopulateCreatePage(true)}}
         >
           <View
             style={{

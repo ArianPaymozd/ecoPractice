@@ -12,6 +12,9 @@ import { useUniversalState } from '../../../../../../Context';
 
 import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import DataSelection from '../../../../../../ecoUI/DataSelection';
+import { replaceAppState } from '../../../../../../slices/globalValuesSlice';
+import { replaceStationID } from '../../../../../../slices/globalDataSlice';
+import { useDispatch } from 'react-redux';
 
 const DataPage = ({useCreatePageHelpers}) => {
 	const {
@@ -23,14 +26,17 @@ const DataPage = ({useCreatePageHelpers}) => {
 
 	const {
 		setShowDataPage,
+		setShowCreateAsset,
 		ecosnapPhotoNum, setEcosnapPhotoNum,
 
 
 
 		handleCreateOneOffStation,
-		handleCreatePhotoStation,
+		handleCreateAsset,
 
 	} = useCreatePageHelpers
+
+	const dispatch = useDispatch();
 
 	return (
 		<ScrollView 
@@ -49,7 +55,7 @@ const DataPage = ({useCreatePageHelpers}) => {
 					marginTop: getResponsiveHeight(60),
 				}}>
 					<TouchableOpacity
-						onPress={() => setShowDataPage(false)}
+						onPress={() => setShowCreateAsset(false)}
 					>
 						<EcoBack />
 					</TouchableOpacity>
@@ -84,19 +90,19 @@ const DataPage = ({useCreatePageHelpers}) => {
 					<DataSelection
 						dataTitle='8 Photos'
 						dataSubtext='Covers directions N, E, S, W, NE, SE, SW, NW'
-						onPress={() => {setEcosnapPhotoNum(8); handleCreateAsset()}}
+						onPress={() => {handleCreateAsset('ecosnap', 8);}}
 						topValue={true}
 					/>
 					<DataSelection
 						dataTitle='4 Photos'
 						dataSubtext='Covers directions N, E, S, W'
-						onPress={() => {setEcosnapPhotoNum(4); handleCreateAsset()}}
+						onPress={() => {handleCreateAsset('ecosnap', 4); }}
 						middleValue={true}
 					/>
 					<DataSelection
 						dataTitle='1 Photo'
 						dataSubtext='Covers any bearing angle'
-						onPress={() => {setEcosnapPhotoNum(1); handleCreateAsset()}}
+						onPress={() => {handleCreateAsset('ecosnap', 1)}}
 						middleValue={true}
 					/>
 					<DataSelection

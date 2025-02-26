@@ -9,6 +9,7 @@ import useCreatePageHelpers from './useCreatePageHelpers';
 import CreateFolder from './pages/CreateFolder';
 import CreateProject from './pages/CreateProject';
 import CreateAsset from './pages/CreateAsset/CreateAsset';
+import DataPage from './pages/CreateAsset/pages/DataPage';
 import Menu from './pages/Menu';
 
 const CreatePage = () => {
@@ -49,8 +50,10 @@ const CreatePage = () => {
         <CreateProject useCreatePageHelpers={helpers} />
       }
       {showCreateAsset &&
-        <CreateAsset useCreatePageHelpers={helpers} />
+        //<CreateAsset useCreatePageHelpers={helpers} />
+        <DataPage useCreatePageHelpers={helpers} />
       }
+      
 
       {openDropdown &&
         <Picker

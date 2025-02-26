@@ -89,6 +89,8 @@ const useUploadHelpers = () => {
   const [showNameOneOff, setShowNameOneOff] = useState(false);
   const [showMissingInfoPopup, setShowMissingInfoPopup] = useState(false);
   const [showMissingDirectionPopup, setShowMissingDirectionPopup] = useState(false);
+  const [showProjectPicker, setShowProjectPicker] = useState(false);
+  const [selectedProject, setSelectedProject] = useState('');
   const [location, setLocation] = useState({
     longitude: 0,
     latitude: 0,
@@ -254,17 +256,8 @@ const useUploadHelpers = () => {
     setSelectedStationImages(stationImages);
     if (station?.manual === true) {
       setUploadState('manual');
-    }
-    if (
-      openingShowed &&
-      uploadState === 'auto' &&
-      images.filter((image) => image.stationID === uploadProjectID).length === 0
-    ) {
-    }
-    if (!uploadState.length) {
-      setUploadState('auto');
-    }
-    if (uploadState === 'camera') {
+    } else {
+      setUploadState('camera');
       const station = stationData.find((station) => station.stationID === uploadProjectID);
       setCameraState(
         station.stationLat + station.stationLng !== 0 ? 'ar' : 'pam'
@@ -1463,6 +1456,8 @@ const styles = StyleSheet.create({
       showNameOneOff, setShowNameOneOff,
       showMissingInfoPopup, setShowMissingInfoPopup,
       showMissingDirectionPopup, setShowMissingDirectionPopup,
+      showProjectPicker, setShowProjectPicker,
+      selectedProject, setSelectedProject,
 
 
 

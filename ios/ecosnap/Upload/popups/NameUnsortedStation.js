@@ -1,0 +1,146 @@
+import { Text, TextInput, TouchableOpacity, View, TouchableWithoutFeedback, Keyboard} from "react-native"
+import { useUniversalState } from "../../../Context"
+import { useGlobalState } from "../../Context"
+import EcoButton from "../../../ecoUI/EcoButton"
+import PopupInputVer from "../../../ecoUI/PopupInputVer"
+
+const NameUnsortedStation = ({useUploadHelpers}) => {
+	const {
+		deviceWidth,
+		getResponsiveHeight,
+		getResponsiveWidth,
+		isTablet,
+}	 = useUniversalState();
+
+	const {
+		setCreatingStation,
+		newStationName, setNewStationName,
+		setShowUploadOptions,
+		setShowProjectPicker,
+		
+
+		handleCreateStation,
+
+
+		styles
+	} = useUploadHelpers
+
+	return (
+		<TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+			<View style={{
+				justifyContent: 'center',
+				zIndex: 15, 
+				flex: 1,
+				paddingHorizontal: getResponsiveWidth(16),
+			}}>
+			<View style={{
+				paddingVertical: getResponsiveHeight(24),
+				paddingHorizontal: getResponsiveWidth(16),
+				backgroundColor: '#1E1E1E',
+				borderRadius: 7, 
+			}}>
+				<Text style={{ 
+					fontFamily: 'Poppins-SemiBold', 
+					fontSize: getResponsiveHeight(16), 
+					color: '#F1F1F1' 
+				}}>
+					Finish Naming Photo Station
+				</Text>
+				<TouchableOpacity
+					hitSlop={{top: getResponsiveHeight(10), bottom: getResponsiveHeight(10), right: getResponsiveWidth(10)}}
+					onPress={() => {Keyboard.dismiss(); setShowProjectPicker(true)}}
+					style={{
+						flexDirection: 'row',
+						alignItems: 'center',
+						marginTop: getResponsiveHeight(16),
+						alignSelf: 'flex-start',
+					}}>
+						<Text style={{
+							fontFamily: 'Poppins-Italic', 
+							fontSize: getResponsiveHeight(13),
+							color: '#f1f1f1',
+							//marginRight: inviteRole ? getResponsiveWidth(4) : getResponsiveWidth(8),
+						}}>
+								
+						</Text>
+					{/* {!inviteRole ? 
+						<EcoDropDownArrow 
+							stroke='#f1f1f1'
+						/> :
+						<EcoBlueCheck 
+							width={14}
+							height={10}
+						/>
+					} */}
+				</TouchableOpacity>
+				<Text style={{
+					fontFamily: 'Poppins-Medium', 
+					fontSize: getResponsiveHeight(12.5),  
+					color: '#ededed', 
+					marginTop: getResponsiveHeight(40),
+				}}>
+					Photo Station Name
+				</Text>
+					<TextInput
+						numberOfLines={1}
+						style={{
+							color: '#f1f1f1',
+							borderBottomWidth: 1.5,
+							borderColor: orgInviteErrMsg.length > 0 ? '#CF6679' : '#717171',
+							marginTop: getResponsiveHeight(16),
+							...styles.inputText,
+							paddingBottom: getResponsiveHeight(12),
+						}}
+						// value={inviteRecipient}
+						// onChangeText={handleSetRecipient}
+						// placeholderTextColor={passedStyles.placeholderInputText.color}
+						// placeholderStyle={passedStyles.placeholderInputText.fontFamily}
+						placeholder='Enter email address'
+						keyboardAppearance="dark"
+					/>
+				{/* {orgInviteErrMsg.length > 0 &&
+					<View style={{ alignItems: 'center', flexDirection: 'row', marginTop: getResponsiveHeight(8) }}>
+						<EcoError />
+						<Text
+							style={{
+								fontSize: getResponsiveHeight(12),
+								fontFamily: 'Poppins-SemiBold',
+								color: '#cf6679',
+								marginLeft: getResponsiveWidth(8),
+							}}
+						>
+							{orgInviteErrMsg}
+						</Text>
+					</View>
+				} */}
+				<View
+					style={{
+						flexDirection: 'row',
+						justifyContent: 'space-between',
+						marginTop: getResponsiveHeight(52),
+					}}
+				>
+					<EcoButton 
+						subtext={'Cancel'}
+						borderColor='#707070'
+						border={true}
+						onPress={() => {
+
+						}}
+					/>
+					<EcoButton
+						subtext='Invite'
+						// onPress={() => handleInvite()}
+						// disabled={!inviteRecipient.length}
+						// color= {inviteRecipient.length ? '#76B1CC' : '#3F3F3F'}
+						// textColor={inviteRecipient.length ? '#f1f1f1' : '#727272'}
+					/>
+				</View>
+			</View>
+			</View>
+		</TouchableWithoutFeedback>
+	)
+
+}
+
+export default NameUnsortedStation;

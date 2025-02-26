@@ -25,6 +25,7 @@ import NameOneOff from './popups/NameOneOff';
 import MissingInfo from './popups/MissingInfo';
 import MissingDirection from './popups/MissingDirection';
 import SvgButton from '../../ecoUI/SvgButton';
+import Picker from '../../universalComponents/Picker';
 
 const Upload = () => {
   const {
@@ -45,6 +46,7 @@ const Upload = () => {
     orientation,
     getResponsiveHeight, 
     getResponsiveWidth,
+    projects,
   } = useUniversalState();
 
   const helpers = useUploadHelpers();
@@ -70,6 +72,8 @@ const Upload = () => {
     showNameOneOff, setShowNameOneOff,
     showMissingInfoPopup, setShowMissingInfoPopup,
     showMissingDirectionPopup, setShowMissingDirectionPopup,
+    showProjectPicker, setShowProjectPicker,
+    selectedProject, setSelectedProject,
 
 
     animatedSliderStyles,
@@ -265,6 +269,20 @@ const Upload = () => {
       {showNameOneOff && <NameOneOff useUploadHelpers={helpers} />}
       {showMissingInfoPopup && <MissingInfo useUploadHelpers={helpers} />}
       {showMissingDirectionPopup && <MissingDirection useUploadHelpers={helpers} />}
+      {showProjectPicker && 
+        <Picker 
+          name={`Select Project Location`}
+          toggler={setShowProjectPicker}
+          item={projects.map((project,idx) => {
+            return {
+              label: project.projectName,
+              value: project.projectID
+            }
+          })}
+          selected={selectedProject}
+          set={setSelectedProject}
+        />
+      }
     </>
   );
 };
