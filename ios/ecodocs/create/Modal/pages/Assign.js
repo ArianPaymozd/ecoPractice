@@ -11,6 +11,7 @@ import SlideUp from "../../../../universalComponents/SlideUp";
 import SvgButton from "../../../../ecoUI/SvgButton";
 import EcoButton from "../../../../ecoUI/EcoButton";
 import Popup from "../../../../ecoUI/Popup";
+import Reassign from "../popups/Reassign";
 
 const Assign = ({useModalHelpers}) => {
   const {
@@ -38,6 +39,9 @@ const Assign = ({useModalHelpers}) => {
     assignmentStatus, setAssignmentStatus,  
     showDatePicker, setShowDatePicker,
     assignDueDate, setAssignDueDate,
+    showReassign, setShowReassign,
+    replaceSurveyID, setReplaceSurveyID,
+    replaceRole, setReplaceRole,
 
 
 
@@ -120,7 +124,15 @@ const Assign = ({useModalHelpers}) => {
       </View>
 
       {roles.map((role, index) => {
-        const survey = surveys.find(survey => survey.userEmail === role.email && survey.formID === modalDoc.formID && survey.versionID === modalDoc.currentVersion)
+        let survey = undefined
+        let latest = -Infinity
+        for (const s of surveys) {
+          if (s.dueOn > latest && s.userEmail === role.email && s.formID === modalDoc.formID) {
+            latest = s.dueOn
+            survey = s
+          }
+        }
+        const curSurvey = surveys.find(survey => survey.userEmail === role.email && survey.formID === modalDoc.formID && survey.versionID === modalDoc.currentVersion)
         return <View style={{      
           borderBottomWidth: 1,
           borderBottomColor: 'rgba(204,204,204,0.24)',
@@ -164,7 +176,7 @@ const Assign = ({useModalHelpers}) => {
                   {role.name}
                 </Text>
   
-                {survey !== undefined && survey.completed &&
+                {curSurvey !== undefined && curSurvey.completed &&
                   <Text style={{
                     marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
                     fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(12.5),
@@ -176,15 +188,20 @@ const Assign = ({useModalHelpers}) => {
               </View>
             </View>
   
-            { survey !== undefined && !survey.completed &&
+            { survey !== undefined && curSurvey === undefined && 
               <TouchableOpacity
-              hitSlop={getResponsiveHeight(10)}>
+                hitSlop={getResponsiveHeight(10)}
+                onPress={() => {setReplaceSurveyID(survey.surveyID); setReplaceRole(role); setShowReassign(true)}}
+              >
                 <Text style={{
-                  fontSize: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(13),
-                  fontFamily: 'Poppins-Italic',
-                  color: '#c0c0c0',
+                  // fontSize: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(13),
+                  // fontFamily: 'Poppins-Italic',
+                  // color: '#c0c0c0',
+                  fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(13),
+                  fontFamily: isTablet ? 'Poppins-Medium' : 'Poppins-SemiBold',
+                  color: assignDueDate ? '#93ddff' : '#727272'
                 }}>
-                  Assigned
+                  Reassign
                 </Text>
               </TouchableOpacity>
             }
@@ -204,7 +221,7 @@ const Assign = ({useModalHelpers}) => {
               </TouchableOpacity>
             }
   
-            {survey !== undefined && survey.completed &&
+            {curSurvey !== undefined &&
               <View style={{
                 flexDirection: 'row',
                 alignItems: 'center',
@@ -215,14 +232,14 @@ const Assign = ({useModalHelpers}) => {
                   fontFamily: 'Poppins-Italic',
                   color: '#9a9a9a',
                 }}>
-                  Completed
+                  {curSurvey.completed ? "Completed" : "Assigned"}
                 </Text>
-                <EcoCheck 
+                {survey.completed && <EcoCheck 
                   width={getResponsiveWidth(11)}
                   height={getResponsiveHeight(8)}
                   stroke='#9a9a9a'
                   strokeWidth={1.5}
-                />
+                />}
               </View>
             }
   
@@ -321,6 +338,9 @@ const Assign = ({useModalHelpers}) => {
           />
         </SlideUp>
       : null
+      }
+      {
+        showReassign && <Reassign useModalHelpers={useModalHelpers} />
       }
     </View>
   )

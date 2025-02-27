@@ -67,6 +67,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     getMostUsedTags,
     updateElements,
     createVersion,
+    replaceSurvey,
   } = useFetchHelpers()
   
   const dispatch = useDispatch()
@@ -131,6 +132,9 @@ const useModalHelpers = (useCanvasHelpers) => {
   const [showOverwrite, setShowOverwrite] = useState(false)
   const [responseElements, setResponseElements] = useState([])
   const [responseInfo, setResponseInfo] = useState({})
+  const [showReassign, setShowReassign] = useState(false)
+  const [replaceRole, setReplaceRole] = useState(null)
+  const [replaceSurveyID, setReplaceSurveyID] = useState(null)
   const hiddenTextInputRef = useRef(null);
 
   
@@ -404,6 +408,14 @@ const useModalHelpers = (useCanvasHelpers) => {
     await createSurvey(newSurvey)
     const newSurveys = await getSurveys(modalDoc.projectID)
     dispatch(replaceSurveys(newSurveys))
+    setShowReassign(false)
+  }
+
+  const handleReplaceSurvey = async (surveyID) => {
+    await replaceSurvey(surveyID, modalDoc.currentVersion, modalElements, assignDueDate)
+    const newSurveys = await getSurveys(modalDoc.projectID)
+    dispatch(replaceSurveys(newSurveys))
+    setShowReassign(false)
   }
 
   
@@ -816,6 +828,9 @@ const useModalHelpers = (useCanvasHelpers) => {
     showTeammateResponse, setShowTeammateResponse,
     responseElements, setResponseElements,
     responseInfo, setResponseInfo,
+    showReassign, setShowReassign,
+    replaceRole, setReplaceRole,
+    replaceSurveyID, setReplaceSurveyID,
     
 
     sharedWith,
@@ -853,6 +868,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     handleReplaceText,
     handleOpenAssign,
     handleLeaveCanvas,
+    handleReplaceSurvey,
 
 
 

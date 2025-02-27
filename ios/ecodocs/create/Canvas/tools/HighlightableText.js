@@ -5,7 +5,7 @@ import { Keyboard } from "react-native";
 import { useDispatch } from "react-redux";
 import { editElement } from "../../../slices/docsDataSlice";
 
-const HighlightableText = ({input = true, style, handler, text, setSelectedText, highlighted=[], differentColor=[], focused, setFocused, height, isSelected, vAlign = "flex-start", canvas = true, useCanvasHelpers}) => {
+const HighlightableText = ({input = true, style, handler, text, setSelectedText, highlighted=[], differentColor=[], focused, setFocused, height, isSelected, vAlign = "flex-start", canvas = true, useCanvasHelpers = {}}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,

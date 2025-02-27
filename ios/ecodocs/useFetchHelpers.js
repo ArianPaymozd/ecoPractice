@@ -438,6 +438,24 @@ export const createFetchHelpers = (context) => {
     return surveysJson
   }
 
+  const replaceSurvey = async (surveyID, newVersion, elements, date) => {
+    await fetch(`${Config.ECODOCS_SERVER}/api/surveys/replace`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify(
+        {
+          surveyID: surveyID,
+          newVersion: newVersion,
+          elements: elements,
+          date: date,
+        }
+      ),
+    });
+  }
+
   const saveSurvey = async(elements, answeredQuestions, totalQuestions) => {
     await fetch(`${Config.ECODOCS_SERVER}/api/surveys/save`, {
       method: 'POST',
@@ -703,6 +721,7 @@ export const createFetchHelpers = (context) => {
     getSurveys,
     saveSurvey,
     updateSurvey,
+    replaceSurvey,
     completeSurvey,
     deleteSurvey,
     copySurvey,

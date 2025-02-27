@@ -986,17 +986,27 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       dispatch(triggerPopupMsgClear())
       return
     }
-    const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
     const list = listRef.current.returnList(true)
-    await updateElements(docInfo.formID, docInfo.currentVersion, list[0].versionNumber, list)
-    await createVersion(docInfo.formID, list, docInfo.height, docInfo.width, uri, false)
-    const {template, elements} = await getTemplate(docInfo.formID)
-    const docs = await getTemplates()
-    const versions = await getVersions(docInfo.formID)
-    dispatch(replaceVersions(versions))
-    dispatch(replaceForms(docs))
-    dispatch(replaceElements(elements))
-    dispatch(replaceDocInfo(template))
+    let create = false
+    for (const i in list) {
+      const e = list[i]
+      if (e.elementID !== previewElements[i].elementID) {
+        create = true
+        break
+      }
+    }
+    console.log("CREATE", create)
+    if (create) {
+      const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
+      await createVersion(docInfo.formID, list, docInfo.height, docInfo.width, uri, true)
+      const {template, elements} = await getTemplate(docInfo.formID)
+      const docs = await getTemplates()
+      const versions = await getVersions(docInfo.formID)
+      dispatch(replaceVersions(versions))
+      dispatch(replaceForms(docs))
+      dispatch(replaceElements(elements))
+      dispatch(replaceDocInfo(template))
+    }
     setPopulateModal(true)
     setShowModal(true)
   }
