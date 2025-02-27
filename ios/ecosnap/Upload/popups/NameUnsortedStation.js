@@ -1,15 +1,24 @@
-import { Text, TextInput, TouchableOpacity, View, TouchableWithoutFeedback, Keyboard} from "react-native"
+import { Text, TextInput, TouchableOpacity, View, Platform, TouchableWithoutFeedback, Keyboard, KeyboardAvoidingView} from "react-native"
 import { useUniversalState } from "../../../Context"
 import { useGlobalState } from "../../Context"
 import EcoButton from "../../../ecoUI/EcoButton"
 import PopupInputVer from "../../../ecoUI/PopupInputVer"
+import EcoBackArrow from "../../assets/icons/EcoBackArrow"
+import EcoBlueCheck from '../../../assets/EcoBlueCheck'
+import { replaceProjectName, } from "../../../slices/globalDataSlice"
+import { replaceAppState, triggerPopupMsgClear, replacePopupMsg } from "../../../slices/globalValuesSlice"
+import { useDispatch } from "react-redux";
 
 const NameUnsortedStation = ({useUploadHelpers}) => {
 	const {
 		deviceWidth,
+		deviceHeight,
 		getResponsiveHeight,
 		getResponsiveWidth,
 		isTablet,
+		stationData,
+		stationID,
+		projects,
 }	 = useUniversalState();
 
 	const {
@@ -17,22 +26,44 @@ const NameUnsortedStation = ({useUploadHelpers}) => {
 		newStationName, setNewStationName,
 		setShowUploadOptions,
 		setShowProjectPicker,
+		selectedProject, setSelectedProject,
+		setShowUnsortedWarning, 
+		unsortedName, setUnsortedName,
+		allProjectNames,
 		
 
 		handleCreateStation,
+		handleUnsortedName,
+		handleNameUnsorted,
+		handleMoveUnsortedProject,
 
 
-		styles
+		styles,
+
 	} = useUploadHelpers
 
+	const dispatch = useDispatch();
+
 	return (
-		<TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-			<View style={{
-				justifyContent: 'center',
-				zIndex: 15, 
-				flex: 1,
-				paddingHorizontal: getResponsiveWidth(16),
-			}}>
+		<TouchableWithoutFeedback 
+			onPress={Keyboard.dismiss}
+		>
+			<KeyboardAvoidingView 
+				behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+				keyboardVerticalOffset={getResponsiveHeight(-160)	}
+				style={{
+					justifyContent: 'center',
+					zIndex: 15, 
+					flex: 1,
+					paddingHorizontal: getResponsiveWidth(16),
+					position: 'absolute',
+					top: 0,
+					left: 0,
+					width: deviceWidth,
+					height: deviceHeight,
+					backgroundColor: 'rgba(0,0,0,0.83)',
+				}}
+			>
 			<View style={{
 				paddingVertical: getResponsiveHeight(24),
 				paddingHorizontal: getResponsiveWidth(16),
@@ -58,20 +89,24 @@ const NameUnsortedStation = ({useUploadHelpers}) => {
 						<Text style={{
 							fontFamily: 'Poppins-Italic', 
 							fontSize: getResponsiveHeight(13),
-							color: '#f1f1f1',
-							//marginRight: inviteRole ? getResponsiveWidth(4) : getResponsiveWidth(8),
+							color: '#afafaf',
+							marginRight: selectedProject.length ? getResponsiveWidth(4) : getResponsiveWidth(8),
 						}}>
-								
+							{!selectedProject.length ? '(Optional) Select Project Location' : selectedProject}
 						</Text>
-					{/* {!inviteRole ? 
-						<EcoDropDownArrow 
+					{!selectedProject.length ? 
+						<EcoBackArrow 
 							stroke='#f1f1f1'
-						/> :
+							transform={[{rotate: '270deg'}]}
+							width={14}
+							height={12}
+						/> 
+						:
 						<EcoBlueCheck 
 							width={14}
 							height={10}
 						/>
-					} */}
+					}
 				</TouchableOpacity>
 				<Text style={{
 					fontFamily: 'Poppins-Medium', 
@@ -86,33 +121,18 @@ const NameUnsortedStation = ({useUploadHelpers}) => {
 						style={{
 							color: '#f1f1f1',
 							borderBottomWidth: 1.5,
-							borderColor: orgInviteErrMsg.length > 0 ? '#CF6679' : '#717171',
+							borderColor: '#717171',
 							marginTop: getResponsiveHeight(16),
 							...styles.inputText,
 							paddingBottom: getResponsiveHeight(12),
 						}}
-						// value={inviteRecipient}
-						// onChangeText={handleSetRecipient}
-						// placeholderTextColor={passedStyles.placeholderInputText.color}
-						// placeholderStyle={passedStyles.placeholderInputText.fontFamily}
-						placeholder='Enter email address'
+						value={unsortedName}
+						onChangeText={handleUnsortedName}
+						placeholderTextColor='#afafaf'
+						placeholderStyle='Poppins-Regular'
+						placeholder={stationData.find((station) => station.stationID === stationID).stationName}
 						keyboardAppearance="dark"
 					/>
-				{/* {orgInviteErrMsg.length > 0 &&
-					<View style={{ alignItems: 'center', flexDirection: 'row', marginTop: getResponsiveHeight(8) }}>
-						<EcoError />
-						<Text
-							style={{
-								fontSize: getResponsiveHeight(12),
-								fontFamily: 'Poppins-SemiBold',
-								color: '#cf6679',
-								marginLeft: getResponsiveWidth(8),
-							}}
-						>
-							{orgInviteErrMsg}
-						</Text>
-					</View>
-				} */}
 				<View
 					style={{
 						flexDirection: 'row',
@@ -125,19 +145,24 @@ const NameUnsortedStation = ({useUploadHelpers}) => {
 						borderColor='#707070'
 						border={true}
 						onPress={() => {
-
+							setShowUnsortedWarning(true);
 						}}
 					/>
 					<EcoButton
-						subtext='Invite'
-						// onPress={() => handleInvite()}
-						// disabled={!inviteRecipient.length}
-						// color= {inviteRecipient.length ? '#76B1CC' : '#3F3F3F'}
-						// textColor={inviteRecipient.length ? '#f1f1f1' : '#727272'}
+						subtext='Complete'
+						onPress={() => {
+							selectedProject.length ? handleMoveUnsortedProject() : null;
+							unsortedName.length ? handleNameUnsorted() : null;
+							dispatch(replaceAppState(0));
+							dispatch(replacePopupMsg({ message: `Photo Station created!`, success: true }));
+							dispatch(triggerPopupMsgClear());
+						}}
+						color= {'#76B1CC'}
+						textColor={'#f1f1f1'}
 					/>
 				</View>
 			</View>
-			</View>
+			</KeyboardAvoidingView>
 		</TouchableWithoutFeedback>
 	)
 

@@ -46,7 +46,7 @@ const SubProject = (props) => {
         break;
     }
   };
-S
+
   return listView && !isTablet ?
       <TouchableOpacity onPress={() => handleRedirect()}>
         <View style={{ 

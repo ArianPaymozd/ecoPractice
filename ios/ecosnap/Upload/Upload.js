@@ -26,6 +26,8 @@ import MissingInfo from './popups/MissingInfo';
 import MissingDirection from './popups/MissingDirection';
 import SvgButton from '../../ecoUI/SvgButton';
 import Picker from '../../universalComponents/Picker';
+import NameUnsortedStation from './popups/NameUnsortedStation';
+import UnsortedWarning from './popups/UnsortedWarning';
 
 const Upload = () => {
   const {
@@ -74,6 +76,9 @@ const Upload = () => {
     showMissingDirectionPopup, setShowMissingDirectionPopup,
     showProjectPicker, setShowProjectPicker,
     selectedProject, setSelectedProject,
+    showNamingUnsorted, setShowNamingUnsorted,
+    showUnsortedWarning, setShowUnsortedWarning,
+    allProjectNames, setAllProjectNames,
 
 
     animatedSliderStyles,
@@ -269,18 +274,17 @@ const Upload = () => {
       {showNameOneOff && <NameOneOff useUploadHelpers={helpers} />}
       {showMissingInfoPopup && <MissingInfo useUploadHelpers={helpers} />}
       {showMissingDirectionPopup && <MissingDirection useUploadHelpers={helpers} />}
+      {showNamingUnsorted && <NameUnsortedStation useUploadHelpers={helpers} />}
+      {showUnsortedWarning && <UnsortedWarning useUploadHelpers={helpers} />}
       {showProjectPicker && 
         <Picker 
           name={`Select Project Location`}
           toggler={setShowProjectPicker}
-          item={projects.map((project,idx) => {
-            return {
-              label: project.projectName,
-              value: project.projectID
-            }
-          })}
+          items={allProjectNames}
           selected={selectedProject}
           set={setSelectedProject}
+          auto={true}
+          //seems like the 'set' is the value of the obj rather than an obj?
         />
       }
     </>

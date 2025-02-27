@@ -21,7 +21,7 @@ import Config from '../../Config';
 import * as MediaLibrary from 'expo-media-library';
 import { useDispatch } from "react-redux";
 import { displayBufferProgress, editBufferProgress, hideBufferProgress, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from "../../slices/globalValuesSlice";
-import { replaceImages, replaceStationData } from "../../slices/globalDataSlice";
+import { replaceImages, replaceStationData, replaceProjectName } from "../../slices/globalDataSlice";
 
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
@@ -55,6 +55,8 @@ const useUploadHelpers = () => {
     getResponsiveHeight,
     getResponsiveWidth,
     bufferProgress,
+    stationID,
+
   } = useUniversalState();
 
   const dispatch = useDispatch();
@@ -89,8 +91,11 @@ const useUploadHelpers = () => {
   const [showNameOneOff, setShowNameOneOff] = useState(false);
   const [showMissingInfoPopup, setShowMissingInfoPopup] = useState(false);
   const [showMissingDirectionPopup, setShowMissingDirectionPopup] = useState(false);
+  const [showNamingUnsorted, setShowNamingUnsorted] = useState(false);
   const [showProjectPicker, setShowProjectPicker] = useState(false);
   const [selectedProject, setSelectedProject] = useState('');
+  const [showUnsortedWarning, setShowUnsortedWarning] = useState(false);
+  const [unsortedName, setUnsortedName] = useState('');
   const [location, setLocation] = useState({
     longitude: 0,
     latitude: 0,
@@ -110,6 +115,10 @@ const useUploadHelpers = () => {
     lat: 0,
     lng: 0
   });
+  const [allProjectNames, setAllProjectNames] = useState([
+    {label: '(Optional) Select Project Location', value: ''},
+    ...projects.map(project => ({label: project.projectName, value: project.projectName})), 
+  ]);
 
 
 
@@ -845,6 +854,10 @@ const useUploadHelpers = () => {
     });
   };
 
+  const handleUnsortedName = (name) => {
+    setUnsortedName(name);
+  }
+
   const handleAutoSelect = async (files) => {
     await ImagePicker.requestMediaLibraryPermissionsAsync()
     const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
@@ -1114,13 +1127,24 @@ const useUploadHelpers = () => {
     await getStations(uploadProjectID, true);
     setDate1(stationObject[0].date);
     setDate2("")
-    setShowMainNav(true);
-    dispatch(stopBuffering());
-    dispatch(displayBufferProgress());
-    dispatch(editBufferProgress(0));
-    setOmnibarSelectionState('gallery');
-    dispatch(replacePopupMsg({ message: `Success: Photos uploaded`, success: true }));
-    dispatch(triggerPopupMsgClear());
+
+    //if station is empty, and project is unsorted
+    const testStation = stationData.find((station) => station.stationID === stationID)
+    if (selectedStation.projectName === 'Unsorted' && !testStation.length) {
+      dispatch(stopBuffering());
+      dispatch(displayBufferProgress());
+      dispatch(editBufferProgress(0));
+      setShowNamingUnsorted(true)
+    } else {
+      setShowMainNav(true);
+      dispatch(stopBuffering());
+      dispatch(displayBufferProgress());
+      dispatch(editBufferProgress(0));
+      setOmnibarSelectionState('gallery');
+      dispatch(replacePopupMsg({ message: `Success: Photos uploaded`, success: true }));
+      dispatch(triggerPopupMsgClear());
+    }
+
   };
 
   const handleCreateStation = async () => {
@@ -1260,6 +1284,46 @@ const useUploadHelpers = () => {
       }),
     });
     setShowNameOneOff(false);
+  }
+
+  const handleNameUnsorted = async () => {
+    await fetch(`${Config.ECOSNAP_SERVER}/api/station/rename`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        stationID: selectedStation.stationID,
+        newName: unsortedName,
+      }),
+    });
+  }
+
+  const handleMoveUnsortedProject = async () => {
+
+    const stationInfo = stationData.filter((station) => station.projectName === selectedProject && station.stationID === selectedStation.stationID);
+    const projectInfo = projects.find((project) => project.projectName === selectedProject);
+    await fetch(`${Config.ECOSNAP_SERVER}/api/station/assign`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        stationID: stationInfo.stationID,
+        projectID: projectInfo.projectID,
+        projectName: projectInfo.projectName,
+      }),
+    });
+    const projectsArr = await getProjects(orgCode);
+    dispatch(replaceProjects(projectsArr));
+    dispatch(replaceFiltered(projectsArr));
+    dispatch(replaceProjectName(stationInfo.projectName));;
+    await updateStations(projectInfo.projectID);
+    await getProjectStations(projectInfo.projectID);
+
+    dispatch(replaceProjectID(projectInfo.projectID));
   }
 
   const handleDeleteOneOff = async () => {
@@ -1458,6 +1522,10 @@ const styles = StyleSheet.create({
       showMissingDirectionPopup, setShowMissingDirectionPopup,
       showProjectPicker, setShowProjectPicker,
       selectedProject, setSelectedProject,
+      showNamingUnsorted, setShowNamingUnsorted,
+      showUnsortedWarning, setShowUnsortedWarning,
+      unsortedName, setUnsortedName,
+      allProjectNames, setAllProjectNames,
 
 
 
@@ -1500,6 +1568,10 @@ const styles = StyleSheet.create({
       handleCreateOneOffStation,
       handleNameOneOff,
       handleDeleteOneOff,
+      handleUnsortedName,
+      handleNameUnsorted,
+      handleMoveUnsortedProject,
+
 
 
       styles
