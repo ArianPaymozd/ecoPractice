@@ -103,7 +103,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
 
 
 
-    screenshotRef,
+    screenshotRefs,
     undo,
     redo,
 
@@ -126,6 +126,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
     xSnapRightStyles,
     ySnapTopStyles,
     ySnapBottomStyles,
+    pageStyle,
 
 
 
@@ -153,186 +154,16 @@ const Canvas = ({useCreateHelpers, helpers}) => {
 
   const dispatch = useDispatch()
 
-  return (
-    <>
-      <GestureHandlerRootView 
-        style={{
-          height: deviceHeight,
-          width: deviceWidth,
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          backgroundColor: '#1E1E1E',
-        }}
-      >
-        {!isTablet &&
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              marginTop: isTablet ? getResponsiveTabletHeight(56) : getResponsiveHeight(75),
-              paddingHorizontal: isTablet ? getResponsiveTabletWidth(24): getResponsiveWidth(16),
-              justifyContent: 'space-between',
-            }}
-          >
-          <SvgButton 
-            onPress={() => {
-              handleUnselectElement()
-              undo.current.length > 0 ? setShowLeaveDoc(true) : handleLeaveCanvas()
-            }}
-          >
-            <EcoArrow height={getResponsiveHeight(20)} width={getResponsiveHeight(20)} />
-          </SvgButton>
-          {/* <TouchableOpacity
-            onPress={() => {if (canvasPage > 0) setCanvasPage(prev => prev - 1)}}
-          >
-            <Text style={{color: "white"}}>prev</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => {if (canvasPage < docInfo.pages) setCanvasPage(prev => prev + 1)}}
-          >
-            <Text style={{color: "white"}}>Next</Text>
-          </TouchableOpacity> */}
-          <View style={{
-            alignItems: 'center',
-            flexDirection: 'row',
-          }}>
-            <SvgButton
-              hitSlop={getResponsiveHeight(10)}
-              onPress={() => handleUndo()}
-            >
-              <EcoUndo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
-            </SvgButton>
-            <SvgButton
-              hitSlop={getResponsiveHeight(10)}
-              style={{
-                marginLeft: getResponsiveWidth(24),
-              }}
-              onPress={() => handleRedo()}
-            >
-              <EcoRedo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
-            </SvgButton>
-            {/* <TouchableOpacity
-              style={{
-                marginLeft: getResponsiveWidth(24),
-              }}
-            >
-              <EcoComment width={getResponsiveWidth(18)} height={getResponsiveHeight(18)}/>
-            </TouchableOpacity> */}
-            <SvgButton
-              hitSlop={getResponsiveHeight(10)}
-              disabled={undo.current.length === 0}
-              style={{
-                marginLeft: getResponsiveWidth(24),
-              }}
-              onPress={() => handleSave()}
-            >
-              <EcoSave 
-                width={getResponsiveWidth(18)} 
-                height={getResponsiveHeight(18)}
-                stroke={undo.current.length === 0 ? '#727272' : '#93DDFF'}
-              />
-            </SvgButton>
-            <SvgButton
-              hitSlop={getResponsiveHeight(10)}
-              style={{
-                marginLeft: getResponsiveWidth(24),
-              }}
-              onPress={() => {
-                setFocused(false);
-                setShowModal(true);
-              }}
-            >
-              <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(22)}/>
-            </SvgButton>
-          </View>
-        </View>
-        }
-        <View
-          style={{
-            width: "100%",
-            marginTop: isTablet ?  getResponsiveTabletHeight(32) : getResponsiveHeight(57),
-            flexDirection: 'row',
-            justifyContent: isTablet ? 'space-between' : 'flex-end',
-            paddingHorizontal: getResponsiveTabletWidth(24),
-          }}
-        >
-          {isTablet &&
-            <SvgButton 
-              onPress={() => {
-                handleUnselectElement()
-                undo.current.length > 0 ? setShowLeaveDoc(true) : handleLeaveCanvas()
-              }}
-            >
-              <EcoArrow 
-                height={isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(20)} 
-                width={isTablet ?  getResponsiveTabletWidth(20) : getResponsiveHeight(20)} 
-              />
-            </SvgButton>
-          }
-
-          <View style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-          }}>
-            <Text
-              style={{
-                color: "#93DDFF",
-                fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(13),
-                fontFamily: 'Poppins-SemiBold',
-              }}
-            >
-              Preview Mode
-            </Text>
-            <TouchableOpacity 
-              hitSlop={getResponsiveHeight(10)}
-              style={{
-                marginLeft: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(12),
-              }}
-              onPress={() => {
-                handleOpenPreview()
-                dispatch(replacePopupMsg({ message: `Switched to preview mode.`, success: true }));
-                dispatch(triggerPopupMsgClear())
-              }}
-            >
-              <View
-                style={{
-                  borderRadius: 50,
-                  width: isTablet ? getResponsiveTabletWidth(34) : getResponsiveWidth(28),
-                  height: isTablet ? getResponsiveTabletHeight(19) : getResponsiveHeight(16),
-                  paddingHorizontal: isTablet ? getResponsiveTabletWidth(4) : getResponsiveWidth(2),
-                  justifyContent: 'center',
-                  alignItems: 'flex-start',
-                  borderWidth: isTablet ? 2.5 : 2,
-                  borderColor: "#F1F1F1",
-                }}
-              >
-                <View 
-                  style={{
-                    height: isTablet ? getResponsiveTabletHeight(10) : getResponsiveHeight(8),
-                    width: isTablet ? getResponsiveTabletHeight(10) : getResponsiveWidth(8),
-                    borderRadius: 50,
-                    borderWidth: isTablet ? 2.5 : 2,
-                    borderColor: "#F1F1F1",
-                  }}
-                />
-              </View>
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        <GestureDetector gesture={gestures}>
-          <Pressable
+  const returnPages = () => {
+    const pages = Array(docInfo.pages + 1).fill(0).map((_, index) => {
+      console.log("REF", screenshotRefs.current[index])
+      return (
+        <Pressable
             disabled={focused}
             onPress={() => !editingTable && handleUnselectElement()}
             style={{
-              height: isTablet ? '100%' : 'getResponsiveHeight(570)',
+              height: isTablet ? '100%' : getResponsiveHeight(570),
               width: isTablet ? '100%' : "100%",
-              marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(12),
-              overflow: "hidden",
-              alignItems: "center",
-              justifyContent: isTablet ? 'center' : 'flex-end',
-              paddingTop: isTablet ? getResponsiveTabletHeight(298) : getResponsiveHeight(0),
               //backgroundColor: 'red',
             }} 
             onLayout={(event) => {
@@ -342,7 +173,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
             }
           >
             <Animated.View
-              ref={screenshotRef}
+              ref={screenshotRefs.current[index]}
               style={[{
                 height: docInfo.height,
                 width: docInfo.width,
@@ -359,7 +190,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
               <Animated.View style={[verticalMarginStyles]} />
               <Animated.View style={[horizontalMarginStyles]} /></>}
               {
-                elements.filter(i => (!i.cellID || i.cellID === undefined) && (i.page === canvasPage)).map((element, index) => {
+                elements.filter(i => (!i.cellID || i.cellID === undefined) && (i.page === index)).map((element, index) => {
                   if (element.elementType === "text") {
                     return (
                       <TextComponent
@@ -598,6 +429,204 @@ const Canvas = ({useCreateHelpers, helpers}) => {
               }
             </Animated.View>
           </Pressable>
+      )
+    })
+    return pages
+  }
+
+  return (
+    <>
+      <GestureHandlerRootView 
+        style={{
+          height: deviceHeight,
+          width: deviceWidth,
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          backgroundColor: '#1E1E1E',
+        }}
+      >
+        {!isTablet &&
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              marginTop: isTablet ? getResponsiveTabletHeight(56) : getResponsiveHeight(75),
+              paddingHorizontal: isTablet ? getResponsiveTabletWidth(24): getResponsiveWidth(16),
+              justifyContent: 'space-between',
+            }}
+          >
+          <SvgButton 
+            onPress={() => {
+              handleUnselectElement()
+              undo.current.length > 0 ? setShowLeaveDoc(true) : handleLeaveCanvas()
+            }}
+          >
+            <EcoArrow height={getResponsiveHeight(20)} width={getResponsiveHeight(20)} />
+          </SvgButton>
+          {/* <TouchableOpacity
+            onPress={() => {if (canvasPage > 0) setCanvasPage(prev => prev - 1)}}
+          >
+            <Text style={{color: "white"}}>prev</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => {if (canvasPage < docInfo.pages) setCanvasPage(prev => prev + 1)}}
+          >
+            <Text style={{color: "white"}}>Next</Text>
+          </TouchableOpacity> */}
+          <View style={{
+            alignItems: 'center',
+            flexDirection: 'row',
+          }}>
+            <SvgButton
+              hitSlop={getResponsiveHeight(10)}
+              onPress={() => handleUndo()}
+            >
+              <EcoUndo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
+            </SvgButton>
+            <SvgButton
+              hitSlop={getResponsiveHeight(10)}
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+              onPress={() => handleRedo()}
+            >
+              <EcoRedo width={getResponsiveWidth(22)} height={getResponsiveHeight(18)}/>
+            </SvgButton>
+            {/* <TouchableOpacity
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+            >
+              <EcoComment width={getResponsiveWidth(18)} height={getResponsiveHeight(18)}/>
+            </TouchableOpacity> */}
+            <SvgButton
+              hitSlop={getResponsiveHeight(10)}
+              disabled={undo.current.length === 0}
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+              onPress={() => handleSave()}
+            >
+              <EcoSave 
+                width={getResponsiveWidth(18)} 
+                height={getResponsiveHeight(18)}
+                stroke={undo.current.length === 0 ? '#727272' : '#93DDFF'}
+              />
+            </SvgButton>
+            <SvgButton
+              hitSlop={getResponsiveHeight(10)}
+              style={{
+                marginLeft: getResponsiveWidth(24),
+              }}
+              onPress={() => {
+                setFocused(false);
+                setShowModal(true);
+              }}
+            >
+              <EcoMore width={getResponsiveWidth(5)} height={getResponsiveHeight(22)}/>
+            </SvgButton>
+          </View>
+        </View>
+        }
+        <View
+          style={{
+            width: "100%",
+            marginTop: isTablet ?  getResponsiveTabletHeight(32) : getResponsiveHeight(57),
+            flexDirection: 'row',
+            justifyContent: isTablet ? 'space-between' : 'flex-end',
+            paddingHorizontal: getResponsiveTabletWidth(24),
+          }}
+        >
+          {isTablet &&
+            <SvgButton 
+              onPress={() => {
+                handleUnselectElement()
+                undo.current.length > 0 ? setShowLeaveDoc(true) : handleLeaveCanvas()
+              }}
+            >
+              <EcoArrow 
+                height={isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(20)} 
+                width={isTablet ?  getResponsiveTabletWidth(20) : getResponsiveHeight(20)} 
+              />
+            </SvgButton>
+          }
+
+          <View style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}>
+            <Text
+              style={{
+                color: "#93DDFF",
+                fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(13),
+                fontFamily: 'Poppins-SemiBold',
+              }}
+            >
+              Preview Mode
+            </Text>
+            <TouchableOpacity 
+              hitSlop={getResponsiveHeight(10)}
+              style={{
+                marginLeft: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(12),
+              }}
+              onPress={() => {
+                handleOpenPreview()
+                dispatch(replacePopupMsg({ message: `Switched to preview mode.`, success: true }));
+                dispatch(triggerPopupMsgClear())
+              }}
+            >
+              <View
+                style={{
+                  borderRadius: 50,
+                  width: isTablet ? getResponsiveTabletWidth(34) : getResponsiveWidth(28),
+                  height: isTablet ? getResponsiveTabletHeight(19) : getResponsiveHeight(16),
+                  paddingHorizontal: isTablet ? getResponsiveTabletWidth(4) : getResponsiveWidth(2),
+                  justifyContent: 'center',
+                  alignItems: 'flex-start',
+                  borderWidth: isTablet ? 2.5 : 2,
+                  borderColor: "#F1F1F1",
+                }}
+              >
+                <View 
+                  style={{
+                    height: isTablet ? getResponsiveTabletHeight(10) : getResponsiveHeight(8),
+                    width: isTablet ? getResponsiveTabletHeight(10) : getResponsiveWidth(8),
+                    borderRadius: 50,
+                    borderWidth: isTablet ? 2.5 : 2,
+                    borderColor: "#F1F1F1",
+                  }}
+                />
+              </View>
+            </TouchableOpacity>
+          </View>
+        </View>
+      {
+        showPageControl && <PageControl useCanvasHelpers={helpers}/>
+      }
+
+        <GestureDetector gesture={gestures}>
+          <View
+            style={{
+              height: isTablet ? '100%' : getResponsiveHeight(570),
+              width: isTablet ? '100%' : "100%",
+              marginTop: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(12),
+              overflow: "hidden",
+              alignItems: "center",
+              justifyContent: isTablet ? 'center' : 'flex-end',
+              paddingTop: isTablet ? getResponsiveTabletHeight(298) : getResponsiveHeight(0),
+            }}
+          >
+          <Animated.View
+            style={[{
+              position: 'absolute',
+              top: 0
+            }, pageStyle]}
+          >
+            {!showPageControl && returnPages()}
+          </Animated.View>
+            
+          </View>
         </GestureDetector>
 
         {isTablet && tabletNavOpened ? 
@@ -816,7 +845,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
           null
         }
 
-        {!showModal && !isTablet && <View
+        {!showModal && !isTablet && !showPageControl && <View
           style={{
             position: 'absolute',
             bottom: 0,
@@ -888,9 +917,9 @@ const Canvas = ({useCreateHelpers, helpers}) => {
             >
               Insert
             </Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <TouchableOpacity
-            onPress={() => handleOpenPageControl()}
+            onPress={() => setShowPageControl(true)}
             style={{
               justifyContent: 'center',
               alignItems: 'center',
@@ -908,12 +937,9 @@ const Canvas = ({useCreateHelpers, helpers}) => {
             >
               Pages
             </Text>
-          </TouchableOpacity> */}
+          </TouchableOpacity>
         </View>}
       </GestureHandlerRootView>
-      {
-        showPageControl && <PageControl useCanvasHelpers={helpers}/>
-      }
       {
         showComponentsSlideup && <Components useCanvasHelpers={helpers}/>
       }

@@ -9,6 +9,7 @@ import EcoDuplicate from "../../../assets/icons/EcoDuplicate.svg"
 import EcoTrashCan from "../../../assets/icons/EcoTrashCan.svg"
 import SvgButton from "../../../../ecoUI/SvgButton"
 import Drawer from "../../../../ecoUI/Drawer"
+import Animated, { FadeIn, FadeOut } from "react-native-reanimated"
 
 const Page = ({useCanvasHelpers}) => {
 	const {
@@ -31,10 +32,15 @@ const Page = ({useCanvasHelpers}) => {
 
 
 
+		canvasOpacity,
+
+
+
 
     handleAddPage,
 		handleDuplicatePage,
 		handleDeletePage,
+    handleClosePageControl,
 
 
 
@@ -213,10 +219,18 @@ const Page = ({useCanvasHelpers}) => {
 			</View>	
 		</Drawer>
 	:
-		<SlideUp
-			toggler={() => setShowPageControl(false)} 
-			zIndex={25}
-			padding={true}
+		<Animated.View
+			entering={FadeIn}
+			style={{
+				height: deviceHeight,
+				width: deviceWidth,
+				position: 'absolute',
+				top: 0,
+				left: 0,
+				backgroundColor: '#1E1E1E',
+				paddingHorizontal: getResponsiveWidth(16),
+				paddingTop: getResponsiveHeight(30),
+			}}
 		>
 			<View
 				style={{
@@ -228,7 +242,7 @@ const Page = ({useCanvasHelpers}) => {
 					style={{
 						marginTop: getResponsiveHeight(20),
 					}}
-					onPress={() => setShowPageControl(false)}
+					onPress={() => {handleClosePageControl()}}
 				>
 					<EcoX 
 						width={getResponsiveHeight(15)}
@@ -394,7 +408,7 @@ const Page = ({useCanvasHelpers}) => {
 				</View>
 			</View>
 
-		</SlideUp>
+		</Animated.View>
 	}
 	</>
 	)

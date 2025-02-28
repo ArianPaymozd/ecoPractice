@@ -30,7 +30,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   } = useGlobalState()
 
   const {
-    screenshotRef,
+    screenshotRefs,
     handleLeaveCanvas,
   } = useCanvasHelpers
 
@@ -997,7 +997,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     }
     console.log("CREATE", create)
     if (create) {
-      const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
+      const uri = await captureRef(screenshotRefs.current[0], {format: 'png', quality: 1})
       await createVersion(docInfo.formID, list, docInfo.height, docInfo.width, uri, true)
       const {template, elements} = await getTemplate(docInfo.formID)
       const docs = await getTemplates()

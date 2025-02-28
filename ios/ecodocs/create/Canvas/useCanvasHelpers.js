@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useUniversalState } from "../../../Context";
 import { StyleSheet } from "react-native"
 import Fuse from 'fuse.js';
-import { RollInRight, runOnJS, runOnUI, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { clamp, RollInRight, runOnJS, runOnUI, useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { Gesture } from "react-native-gesture-handler";
 import { useGlobalState } from "../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
@@ -95,6 +95,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [tabletNavOpened, setTabletNavOpened] = useState(true)
   const [multipleCellsSelected, setMultipleCellsSelected] = useState(false)
   const [pageNumber, setPageNumber] = useState(1)
+  const [inView, setInView] = useState(true)
   const [selectedCells, setSelectedCells] = useState({})
   
 
@@ -106,6 +107,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const redo = useRef([])
   const lastTextEditTime = useRef(null)
   const screenshotRef = useRef(null)
+  const screenshotRefs = useRef(Array(50).fill(useRef(null)))
 
 
 
@@ -534,14 +536,34 @@ const useCanvasHelpers = (useCreateHelpers) => {
     leftColumn: 0,
     rightColumn: 0
   })
+  const canvasOpacity = useSharedValue(1)
+  const pagesY = useSharedValue(0)
+  const lastPageY = useSharedValue(0)
 
   //styles
+  const pageStyle = useAnimatedStyle(() => ({
+    transform: [
+      { translateY: pagesY.value },
+    ],
+  }))
+
   const zoomStyles = useAnimatedStyle(() => ({
     transform: [
       { scale: isTablet ? scale.value * 1.6 : scale.value },
       { translateX: zoomX.value },
       { translateY: isTablet ? zoomY.value * 0.61 : zoomY.value },
     ],
+    opacity: canvasOpacity.value,
+  }))
+
+
+  const nonActiveZoomStyles = useAnimatedStyle(() => ({
+    transform: [
+      { scale: isTablet ? scale.value * 1.6 : scale.value },
+      // { translateX: zoomX.value },
+      // { translateY: isTablet ? zoomY.value * 0.61 : zoomY.value },
+    ],
+    opacity: canvasOpacity.value,
   }))
 
   const horizontalMarginStyles = useAnimatedStyle(() => ({
@@ -1099,8 +1121,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const updatePan = (translationX, translationY) => {
     'worklet';
     if (moving || adjustingDimensions || cellAdjustment || zooming.value) return
-    zoomX.value = (translationX / scale.value) + panStart.value.x
-    zoomY.value = (translationY / scale.value) + panStart.value.y
+    if (inView) {
+      pagesY.value = lastPageY.value + translationY
+    } else {
+      zoomX.value = (translationX / scale.value) + panStart.value.x
+      zoomY.value = (translationY / scale.value) + panStart.value.y
+    }
   }
 
 
@@ -1178,6 +1204,41 @@ const useCanvasHelpers = (useCreateHelpers) => {
     translationY = (translationY / scale.value)
     updateRowSize(translationY)
     updateColumnSize(translationX)
+  }
+
+  const addPage = () => {
+    const newInfo = {...docInfo}
+    newInfo.pages += 1
+    dispatch(replaceDocInfo(newInfo))
+
+  }
+
+  const endPagePan = () => {
+    'worklet';
+    if (!inView) return
+    const height = areaSize.height
+    let page = 0
+    let top = 0
+    let difference = Infinity
+    for (let i = 0; i < docInfo.pages + 1; i++) {
+      const curDifference = Math.abs((i * height) - Math.abs(pagesY.value))
+      if (curDifference < difference) {
+        difference = curDifference
+        page = i
+        top = i * height
+      }
+    }
+    runOnJS(setCanvasPage)(page)
+    console.log("PAGE", page, docInfo.pages)
+    if (page > docInfo.pages - 1) {
+      console.log("NEW")
+      const newInfo = {...docInfo}
+      newInfo.pages += 1
+      runOnJS(addPage)()
+      runOnJS(fillPageControl)()
+    }
+    lastPageY.value = -top
+    pagesY.value = withSpring(-top, {overshootClamping: true,})
   }
 
   const endCellResize = () => {
@@ -1511,7 +1572,18 @@ const useCanvasHelpers = (useCreateHelpers) => {
       zoomStart.value = { x: zoomX.value, y: zoomY.value }
     })
     .onUpdate((event) => {
+      const newScale = startScale.value * event.scale
+      const newHeight = docInfo.height * newScale
+      const newWidth = docInfo.width * newScale
+      if (newScale < initialScale) {
+        runOnJS(setShowPageControl)(true)
+      } else {
+        runOnJS(setShowPageControl)(false)
+      }
+      if (newWidth < (areaSize.width - 20) && newHeight < (areaSize.height - 20) && !inView) runOnJS(setInView)(true)
+        if ((newWidth >= (areaSize.width - 20) || newHeight >= (areaSize.height - 20)) && inView) runOnJS(setInView)(false)
       scale.value = startScale.value * event.scale
+
 
       // Simple position adjustment based on focal point, with correct direction
       const focusX = event.focalX - (areaSize.width / 2)
@@ -1523,6 +1595,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
     .onEnd(() => {
       panStart.value = { x: zoomX.value, y: zoomY.value }
       zooming.value = false
+      if (scale.value < initialScale) {
+        scale.value = withTiming(0)
+        // canvasOpacity.value = 0
+      }
     })
 
   const cellSelectGesture = Gesture.Pan()
@@ -1564,6 +1640,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       updateSize(translationX, translationY)
     })
     .onEnd(() => {
+      endPagePan()
       if (!selected) return
       endMove()
       endResize()
@@ -1624,6 +1701,29 @@ const useCanvasHelpers = (useCreateHelpers) => {
       setCanvasWidth(docInfo.width)
     }
   }, [JSON.stringify(docInfo)])
+
+
+  const fillPageControl = async () => {
+    const res = []
+    setTimeout(async() => {
+      for (let i = 0; i < docInfo.pages + 1; i++) {
+        if (screenshotRefs.current[i]) {
+          const uri = await captureRef(screenshotRefs.current[i], { format: 'png', quality: 1 })
+          if (res.length < docInfo.pages) res.push(uri)
+        } else {
+          console.log("NOT FOUND", i)
+        }
+      }
+    }, 500)
+
+
+    setPagePreviews(res)
+  }
+
+  useEffect(() => {
+    fillPageControl()
+    console.log("RUN", elements.length)
+  }, [docInfo.pages, elements.length])
 
 
 
@@ -1966,7 +2066,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       redo.current = []
       setTimeout(async () => {
         const newElements = orderElements()
-        const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
+        const uri = await captureRef(screenshotRefs.current[0], { format: 'png', quality: 1 })
         const updatedElements = await createVersion(docInfo.formID, newElements, docInfo.height, docInfo.width, uri)
         const docs = await getTemplates()
         const newImages = updatedElements.filter(doc => doc.image !== null && typeof doc.image === "object").map(doc => {
@@ -2398,30 +2498,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
     cellInfo.value = newCells
   }
 
-  const handleOpenPageControl = async () => {
-    const res = []
-    const ogPage = canvasPage
-    setSelectedPage(canvasPage)
-    handleUnselectElement()
-
-    const takePicture = async (i) => {
-      setCanvasPage(i)
-      setTimeout(async () => {
-        const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
-        if (res.length < docInfo.pages) res.push(uri)
-        if (i + 1 < docInfo.pages + 1) {
-          await takePicture(i + 1)
-        } else {
-          setCanvasPage(ogPage)
-        }
-      }, 100)
-      return
-    }
-    await takePicture(0)
-
-    setPagePreviews(res)
-
-    setShowPageControl(true)
+  const handleClosePageControl = () => {
+    scale.value = initialScale
+    zoomX.value = 0;
+    zoomY.value = -(getResponsiveHeight(436) * initialScale)
+    canvasOpacity.value = 1
+    setShowPageControl(false)
   }
 
   const handleAddPage = async () => {
@@ -2431,7 +2513,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const ogPage = canvasPage
     setCanvasPage(newInfo.pages)
     setTimeout(async() => {
-      const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
+      const uri = await captureRef(screenshotRefs.current[0], { format: 'png', quality: 1 })
       setPagePreviews([...pagePreviews, uri])
       setCanvasPage(ogPage)
     }, 100)
@@ -2453,7 +2535,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const ogPage = canvasPage
     setCanvasPage(selectedPage)
     setTimeout(async() => {
-      const uri = await captureRef(screenshotRef, { format: 'png', quality: 1 })
+      const uri = await captureRef(screenshotRefs.current[0], { format: 'png', quality: 1 })
       setPagePreviews([...pagePreviews, uri])
       setCanvasPage(ogPage)
     }, 100)
@@ -2561,6 +2643,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
     screenshotRef,
+    screenshotRefs,
     undo,
     redo,
 
@@ -2589,6 +2672,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     cellSelectWidth,
     cellStartHeight,
     cellStartWidth,
+    canvasOpacity,
 
 
 
@@ -2604,6 +2688,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     xSnapRightStyles,
     ySnapTopStyles,
     ySnapBottomStyles,
+    pageStyle,
+    nonActiveZoomStyles,
 
 
 
@@ -2641,10 +2727,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
     handleComponentSearch,
     handleEditNonNativeFontAttribute,
     handleClearAll,
-    handleOpenPageControl,
     handleAddPage,
     handleDuplicatePage,
     handleDeletePage,
+    handleClosePageControl,
 
 
 

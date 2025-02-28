@@ -245,7 +245,7 @@ const useModalHelpers = (useCanvasHelpers) => {
 
   const handleChangeOrientation = async (orientation) => {
     setOrientation(orientation)
-    const {screenshotRef, handleUnselectElement} = useCanvasHelpers
+    const {screenshotRefs, handleUnselectElement} = useCanvasHelpers
     handleUnselectElement()
     const greater = docInfo.width > docInfo.height ? docInfo.width : docInfo.height
     const lesser = docInfo.width < docInfo.height ? docInfo.width : docInfo.height
@@ -290,7 +290,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     dispatch(replaceElements(newElements))
     dispatch(replaceDocInfo({...modalDoc, width: newWidth, height: newHeight}))
     setTimeout(async () => {
-      const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
+      const uri = await captureRef(screenshotRefs.current[0], {format: 'png', quality: 1})
       await createVersion(modalDoc.formID, newElements, newHeight, newWidth, uri, true)
       const {template, elements} = await getTemplate(docInfo.formID)
       const versions = await getVersions(docInfo.formID)
@@ -309,7 +309,7 @@ const useModalHelpers = (useCanvasHelpers) => {
   const handleSetPaperSize = async (size) => {
     setPaperSize(size)
     const info = paperSizes.find(paper => paper.value === size)
-    const {screenshotRef, handleUnselectElement} = useCanvasHelpers
+    const {screenshotRefs, handleUnselectElement} = useCanvasHelpers
     handleUnselectElement()
     const greater = info.width > info.height ? info.width : info.height
     const lesser = info.width < info.height ? info.width : info.height
@@ -355,7 +355,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     dispatch(replaceElements(newElements))
     dispatch(replaceDocInfo({...modalDoc, width: newWidth, height: newHeight}))
     setTimeout(async () => {
-      const uri = await captureRef(screenshotRef, {format: 'png', quality: 1})
+      const uri = await captureRef(screenshotRefs.current[0], {format: 'png', quality: 1})
       await createVersion(modalDoc.formID, newElements, newHeight, newWidth, uri, true)
       const {template, elements} = await getTemplate(docInfo.formID)
       const versions = await getVersions(docInfo.formID)
