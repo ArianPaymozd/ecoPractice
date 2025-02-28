@@ -52,7 +52,8 @@ const CreatePage = () => {
       {showCreateAsset &&
         //<CreateAsset useCreatePageHelpers={helpers} />
         <DataPage useCreatePageHelpers={helpers} />
-      }
+      } 
+      {/* //create asset when in snap, data page when not */}
       
 
       {openDropdown &&

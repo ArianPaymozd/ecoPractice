@@ -400,7 +400,30 @@ const ProjectPage = ({ useProjectHelpers }) => {
                 <View style={{
                   flexDirection: 'row',
                 }}>
+                  {projects.map((project, idx) => {
+                    <>
+                    {/* //find way to display docs, 8/4, and oneoff/single photos */}
+                    {/* //map through unsorted projects */}
+                    <View>
 
+                    </View>
+                      <LinearGradient
+                        start={[0, 0]}
+                        end={[0, 1.4]}
+                        colors={['transparent', '#222222']}
+                        style={{
+                          position: 'absolute',
+                          bottom: 10,
+                          left: 0,
+                          width: getResponsiveWidth(358),
+                          height: getResponsiveHeight(36),
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                        }}
+                      />
+                    </>
+                  })}
                 </View>
               </View>
               {

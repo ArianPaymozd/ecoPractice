@@ -21,7 +21,7 @@ import Config from '../../Config';
 import * as MediaLibrary from 'expo-media-library';
 import { useDispatch } from "react-redux";
 import { displayBufferProgress, editBufferProgress, hideBufferProgress, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from "../../slices/globalValuesSlice";
-import { replaceImages, replaceStationData, replaceProjectName } from "../../slices/globalDataSlice";
+import { replaceImages, replaceStationData, replaceProjectName, replaceProjects, replaceFiltered, replaceProjectID, } from "../../slices/globalDataSlice";
 
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
@@ -56,6 +56,8 @@ const useUploadHelpers = () => {
     getResponsiveWidth,
     bufferProgress,
     stationID,
+    orgCode,
+    updateStations,
 
   } = useUniversalState();
 
@@ -268,6 +270,7 @@ const useUploadHelpers = () => {
     } else {
       setUploadState('camera');
       const station = stationData.find((station) => station.stationID === uploadProjectID);
+      console.log('before', stationData)
       setCameraState(
         station.stationLat + station.stationLng !== 0 ? 'ar' : 'pam'
       );
@@ -1302,7 +1305,6 @@ const useUploadHelpers = () => {
 
   const handleMoveUnsortedProject = async () => {
 
-    const stationInfo = stationData.filter((station) => station.projectName === selectedProject && station.stationID === selectedStation.stationID);
     const projectInfo = projects.find((project) => project.projectName === selectedProject);
     await fetch(`${Config.ECOSNAP_SERVER}/api/station/assign`, {
       method: 'POST',
@@ -1311,19 +1313,14 @@ const useUploadHelpers = () => {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       },
       body: JSON.stringify({
-        stationID: stationInfo.stationID,
+        stationID: selectedStation.stationID,
         projectID: projectInfo.projectID,
         projectName: projectInfo.projectName,
       }),
     });
-    const projectsArr = await getProjects(orgCode);
-    dispatch(replaceProjects(projectsArr));
-    dispatch(replaceFiltered(projectsArr));
-    dispatch(replaceProjectName(stationInfo.projectName));;
-    await updateStations(projectInfo.projectID);
-    await getProjectStations(projectInfo.projectID);
 
-    dispatch(replaceProjectID(projectInfo.projectID));
+    await updateStations(projectInfo.projectID);
+
   }
 
   const handleDeleteOneOff = async () => {

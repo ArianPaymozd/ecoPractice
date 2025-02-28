@@ -30,6 +30,7 @@ const NameUnsortedStation = ({useUploadHelpers}) => {
 		setShowUnsortedWarning, 
 		unsortedName, setUnsortedName,
 		allProjectNames,
+		selectedStation,
 		
 
 		handleCreateStation,
@@ -75,7 +76,8 @@ const NameUnsortedStation = ({useUploadHelpers}) => {
 					fontSize: getResponsiveHeight(16), 
 					color: '#F1F1F1' 
 				}}>
-					Finish Naming Photo Station
+					Finish Naming 
+					{selectedStation.oneOff ? ' One-Off' : ' Photo Station'}
 				</Text>
 				<TouchableOpacity
 					hitSlop={{top: getResponsiveHeight(10), bottom: getResponsiveHeight(10), right: getResponsiveWidth(10)}}
@@ -114,7 +116,7 @@ const NameUnsortedStation = ({useUploadHelpers}) => {
 					color: '#ededed', 
 					marginTop: getResponsiveHeight(40),
 				}}>
-					Photo Station Name
+					{selectedStation.oneOff ? 'One-Off' : 'Photo Station'} Name
 				</Text>
 					<TextInput
 						numberOfLines={1}
@@ -130,7 +132,7 @@ const NameUnsortedStation = ({useUploadHelpers}) => {
 						onChangeText={handleUnsortedName}
 						placeholderTextColor='#afafaf'
 						placeholderStyle='Poppins-Regular'
-						placeholder={stationData.find((station) => station.stationID === stationID).stationName}
+						placeholder={selectedStation.oneOff ? 'Untitled One-Off Photo' : stationData.find((station) => station.stationID === stationID).stationName}
 						keyboardAppearance="dark"
 					/>
 				<View
@@ -154,7 +156,7 @@ const NameUnsortedStation = ({useUploadHelpers}) => {
 							selectedProject.length ? handleMoveUnsortedProject() : null;
 							unsortedName.length ? handleNameUnsorted() : null;
 							dispatch(replaceAppState(0));
-							dispatch(replacePopupMsg({ message: `Photo Station created!`, success: true }));
+							dispatch(replacePopupMsg({ message: `Photos created!`, success: true }));
 							dispatch(triggerPopupMsgClear());
 						}}
 						color= {'#76B1CC'}

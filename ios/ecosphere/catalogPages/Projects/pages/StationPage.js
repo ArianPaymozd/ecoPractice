@@ -174,7 +174,6 @@ const StationPage = ({useProjectHelpers}) => {
               <TouchableOpacity
                 hitSlop={{ top: 10, bottom: 10 }}
                 onPress={() => {
-                  dispatch(startBuffering());
                   setPopulateCreatePage(true);
                   setShowAddAssetState(selectedApp);
                   setShowCreatePage(true);

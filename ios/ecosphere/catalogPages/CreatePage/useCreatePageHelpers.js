@@ -560,7 +560,7 @@ const useCreatePageHelpers = () => {
         dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
         dispatch(triggerPopupMsgClear());
         const newStation = {
-          stationName: "",
+          stationName: "Untitled One-off Photo",
           stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
           projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
           name: `${firstName} ${lastName}`,
@@ -594,7 +594,7 @@ const useCreatePageHelpers = () => {
           body: JSON.stringify({
             projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
             creator: `${firstName} ${lastName}`,
-            projectID: projectID,
+            projectID: selectedProjectID,
             stationID: id,
             numDirections: 1,
             oneOff: true,
