@@ -156,7 +156,6 @@ const Canvas = ({useCreateHelpers, helpers}) => {
 
   const returnPages = () => {
     const pages = Array(docInfo.pages + 1).fill(0).map((_, index) => {
-      console.log("REF", screenshotRefs.current[index])
       return (
         <Pressable
             disabled={focused}
@@ -173,7 +172,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
             }
           >
             <Animated.View
-              ref={screenshotRefs.current[index]}
+              ref={(el) => {screenshotRefs.current[index] = el}}
               style={[{
                 height: docInfo.height,
                 width: docInfo.width,

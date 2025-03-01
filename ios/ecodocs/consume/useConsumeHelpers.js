@@ -406,9 +406,11 @@ const useConsumeHelpers = () => {
     let result;
     
     if (mode === 'camera') {
-      const perms = await ImagePicker.requestMediaLibraryPermissionsAsync()
-      const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
-      if (!perms.granted || !allowed.granted) return alert('Please allow access to your photos in settings.');
+      // const perms = await ImagePicker.requestMediaLibraryPermissionsAsync()
+      const camPerms = await ImagePicker.requestCameraPermissionsAsync()
+      // const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
+      const camAllowed = await ImagePicker.getCameraPermissionsAsync()
+      if (!camPerms.granted || !camAllowed.granted) return alert('Please allow access to your photos in settings.');
       result = await ImagePicker.launchCameraAsync({
         mediaTypes: ImagePicker.MediaTypeOptions.Images,
         allowsEditing: true,

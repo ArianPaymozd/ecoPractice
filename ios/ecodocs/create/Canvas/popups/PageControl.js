@@ -29,6 +29,7 @@ const Page = ({useCanvasHelpers}) => {
 		setShowPageControl,
 		pagePreviews,
 		selectedPage, setSelectedPage,
+		canvasPage,
 
 
 
@@ -87,7 +88,7 @@ const Page = ({useCanvasHelpers}) => {
 												style={{
 													width: getResponsiveTabletWidth(162),
 													height: getResponsiveTabletHeight(209),
-													borderWidth: selectedPage === idx ? 5 : 0,
+													borderWidth: canvasPage === idx ? 5 : 0,
 													borderColor: '#007AFF',
 												}}
 											/>
@@ -278,7 +279,7 @@ const Page = ({useCanvasHelpers}) => {
 												style={{
 													width: getResponsiveWidth(171),
 													height: getResponsiveHeight(221),
-													borderWidth: selectedPage === idx ? 5 : 0,
+													borderWidth: canvasPage === idx ? 5 : 0,
 													borderColor: '#007AFF',
 												}}
 											/>

@@ -107,7 +107,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const redo = useRef([])
   const lastTextEditTime = useRef(null)
   const screenshotRef = useRef(null)
-  const screenshotRefs = useRef(Array(50).fill(useRef(null)))
+  const screenshotRefs = useRef([])
 
 
 
@@ -1210,7 +1210,26 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const newInfo = {...docInfo}
     newInfo.pages += 1
     dispatch(replaceDocInfo(newInfo))
+  }
 
+  const fillPageControl = async () => {
+    const res = []
+    console.log("REF LENGTH", screenshotRefs.current.length)
+    for (let i = 0; i < docInfo.pages + 1; i++) {
+      if (screenshotRefs.current[i] && screenshotRefs.current[i] !== undefined) {
+        try {
+          const uri = await captureRef(screenshotRefs.current[i], { format: 'png', quality: 1 })
+          if (res.length < docInfo.pages) res.push(uri)
+        } catch (e) {
+          console.log(e)
+        }
+      } else {
+        console.log("NOT FOUND", i)
+      }
+    }
+
+
+    setPagePreviews(res)
   }
 
   const endPagePan = () => {
@@ -1229,13 +1248,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
       }
     }
     runOnJS(setCanvasPage)(page)
-    console.log("PAGE", page, docInfo.pages)
     if (page > docInfo.pages - 1) {
-      console.log("NEW")
       const newInfo = {...docInfo}
       newInfo.pages += 1
       runOnJS(addPage)()
-      runOnJS(fillPageControl)()
     }
     lastPageY.value = -top
     pagesY.value = withSpring(-top, {overshootClamping: true,})
@@ -1703,27 +1719,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }, [JSON.stringify(docInfo)])
 
 
-  const fillPageControl = async () => {
-    const res = []
-    setTimeout(async() => {
-      for (let i = 0; i < docInfo.pages + 1; i++) {
-        if (screenshotRefs.current[i]) {
-          const uri = await captureRef(screenshotRefs.current[i], { format: 'png', quality: 1 })
-          if (res.length < docInfo.pages) res.push(uri)
-        } else {
-          console.log("NOT FOUND", i)
-        }
-      }
-    }, 500)
 
-
-    setPagePreviews(res)
-  }
 
   useEffect(() => {
-    fillPageControl()
-    console.log("RUN", elements.length)
-  }, [docInfo.pages, elements.length])
+    if (!showPageControl) {
+      fillPageControl()
+    }
+  }, [showPageControl, screenshotRefs.current.length, elements]);
 
 
 
