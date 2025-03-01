@@ -103,7 +103,6 @@ const FormList = ({useProjectHelpers}) => {
 
   const dispatch = useDispatch();
 
-
   return filteredDocs.filter((form) => showAsset(form)
   && (
     ((form.shared === 0 || !form.shared) && form.userEmail === userEmail)

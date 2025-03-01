@@ -24,6 +24,7 @@ const projectRendersSlice = createSlice({
     sortedForms: [],
     sortedSurveys: [],
     sortedResponses: [],
+    unsortedData: [],
   },
   reducers: {
     openDropdownAction: state => {
@@ -89,6 +90,10 @@ const projectRendersSlice = createSlice({
     replaceSurveys: (state, action) => {
       if (Array.isArray(action.payload))
       state.sortedSurveys = action.payload
+    },
+    replaceUnsortedData: (state, action) => {
+      if (Array.isArray(action.payload))
+      state.unsortedData = action.payload
     },
     replaceResponses: (state, action) => {
       if (Array.isArray(action.payload))
@@ -163,6 +168,7 @@ export const {
   closeCollapseMap,
   openUnsorted,
   closeUnsorted,
+  replaceUnsortedData,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -186,6 +192,7 @@ export const selectSortedForms = state => state.projectRender.sortedForms
 export const selectSortedSurveys = state => state.projectRender.sortedSurveys
 export const selectSortedResponses = state => state.projectRender.sortedResponses
 export const selectCollapseMap = state => state.projectRender.collapseMap
+export const selectUnsortedData = state => state.projectRender.unsortedData
 
 
 export default projectRendersSlice.reducer

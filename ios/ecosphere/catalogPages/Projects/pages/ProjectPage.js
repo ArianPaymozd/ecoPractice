@@ -1,4 +1,4 @@
-import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable } from 'react-native';
+import { Button, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable, Image, } from 'react-native';
 import { useGlobalState } from '../../../Context';
 import { ScrollView } from 'react-native-gesture-handler';
 import { gridArea } from '../../../../layoutHelpers';
@@ -63,7 +63,8 @@ const ProjectPage = ({ useProjectHelpers }) => {
     stationData,
     isConnected,
     userRole,
-    isTablet
+    isTablet,
+    images,
   } = useUniversalState();
 
   const {
@@ -79,6 +80,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
     sortedProjects,
     renderedProjects,
     collapseMap,
+    unsortedData, 
 
 
     fuseOptions,
@@ -399,33 +401,63 @@ const ProjectPage = ({ useProjectHelpers }) => {
 
                 <View style={{
                   flexDirection: 'row',
+                  marginTop: getResponsiveHeight(20),
                 }}>
-                  {projects.map((project, idx) => {
-                    <>
-                    {/* //find way to display docs, 8/4, and oneoff/single photos */}
-                    {/* //map through unsorted projects */}
-                    <View>
-
-                    </View>
-                      <LinearGradient
-                        start={[0, 0]}
-                        end={[0, 1.4]}
-                        colors={['transparent', '#222222']}
-                        style={{
-                          position: 'absolute',
-                          bottom: 10,
-                          left: 0,
-                          width: getResponsiveWidth(358),
-                          height: getResponsiveHeight(36),
-                          flexDirection: 'row',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                        }}
-                      />
-                    </>
+                  {/* {console.log('projpage', unsortedData)} */}
+                  {unsortedData.map((data, idx) => {
+                    let stationImageLinks = []
+                    let docs = []
+                    if (data.stationID) { //if its snap data
+                      //do i need to consider empty thumbnails or are unsorted things not created unless stuffs somewhat completed?
+                      const stationImages = images.filter((image) => image.stationID === data.stationID);
+                      stationImageLinks = stationImages.map((image) => image.imageLink);
+                    } else { //if docs asset
+                      docs = projectDocs.find((doc) => doc.formID === data.formID);
+                      //check under if an image actually exists
+                    }
+                    //console.log('stationImageLinks', stationImageLinks)
+                    return (
+                      <View>
+                        {data.stationID ? (
+                          data.numDirections > 1 ? (
+                            <View>
+                              {/* Additional content for numDirections > 1 */}
+                            </View>
+                          ) : (
+                            stationImageLinks.length > 0 ? (
+                              <>
+                              <Image
+                                style={{
+                                  height: getResponsiveHeight(41),
+                                  width: getResponsiveWidth(77),
+                                  borderRadius: 1,
+                                  //backgroundColor: '#afafaf',
+                                  marginRight: getResponsiveWidth(16),
+                                }}
+                                //the conditional is working, but image not showing up
+                                source={{ uri: stationImageLinks[0] }}
+                              />
+    
+                                </>
+                              ) : (
+                              <View style={{
+                                height: getResponsiveHeight(41),
+                                width: getResponsiveWidth(77),
+                                backgroundColor: '#afafaf',
+                              }}/>
+                            )
+                          )
+                        ) : (
+                          <View>
+                            {/* Additional content for non-station data */}
+                          </View>
+                        )}
+                      </View>
+                    );
                   })}
                 </View>
               </View>
+              <View style={{marginBottom: getResponsiveHeight(40)}}/>
               {
                 Object.keys(renderedProjects).map((catagory, index) => {
                   const projectData = renderedProjects[catagory];
