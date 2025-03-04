@@ -4,6 +4,7 @@ const projectRendersSlice = createSlice({
   name: 'projectRender',
   initialState: {
     openDropdown: false,
+    openUnsortedData: false,
     sortState: 'favorite',
     sortedProjects: [],
     sortedAAs: [],
@@ -25,6 +26,7 @@ const projectRendersSlice = createSlice({
     sortedSurveys: [],
     sortedResponses: [],
     unsortedData: [],
+    selectedUnsortedItem: null,
   },
   reducers: {
     openDropdownAction: state => {
@@ -32,6 +34,12 @@ const projectRendersSlice = createSlice({
     },
     closeDropdownAction: state => {
       state.openDropdown = false
+    },
+    openUnsortedDataAction: state => {
+      state.openUnsortedData = true
+    },
+    closeUnsortedDataAction: state => {
+      state.openUnsortedData = false
     },
     openArchive: state => {
       state.showArchive = true
@@ -94,6 +102,11 @@ const projectRendersSlice = createSlice({
     replaceUnsortedData: (state, action) => {
       if (Array.isArray(action.payload))
       state.unsortedData = action.payload
+    },
+    replaceSelectedUnsortedItem: (state, action) => {
+      if (action.payload) {
+        state.selectedUnsortedItem = action.payload
+      }
     },
     replaceResponses: (state, action) => {
       if (Array.isArray(action.payload))
@@ -169,6 +182,9 @@ export const {
   openUnsorted,
   closeUnsorted,
   replaceUnsortedData,
+  openUnsortedDataAction,
+  closeUnsortedDataAction,
+  replaceSelectedUnsortedItem,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -193,6 +209,8 @@ export const selectSortedSurveys = state => state.projectRender.sortedSurveys
 export const selectSortedResponses = state => state.projectRender.sortedResponses
 export const selectCollapseMap = state => state.projectRender.collapseMap
 export const selectUnsortedData = state => state.projectRender.unsortedData
+export const selectOpenUnsortedData = state => state.projectRender.openUnsortedData
+export const selectSelectedUnsortedItem = state => state.projectRender.selectedUnsortedItem
 
 
 export default projectRendersSlice.reducer

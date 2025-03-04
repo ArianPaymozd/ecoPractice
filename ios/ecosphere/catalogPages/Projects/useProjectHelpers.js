@@ -16,7 +16,7 @@ import Picker from '../../../universalComponents/Picker';
 import EcoClearAll from '../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectShowUnsorted, selectDocSort, replaceSort, selectSortedForms, selectCollapseMap, selectSortedSurveys, selectSortedResponses, choseSort, replaceForms, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, replaceResponses, selectUnsortedData, replaceUnsortedData, } from '../../slices/projectRenderSlice';
+import { selectSelectedUnsortedItem, selectOpenUnsortedData, selectShowUnsorted, selectDocSort, replaceSort, selectSortedForms, selectCollapseMap, selectSortedSurveys, selectSortedResponses, choseSort, replaceForms, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, replaceResponses, selectUnsortedData, replaceUnsortedData, } from '../../slices/projectRenderSlice';
 import { replaceFiltered } from '../../../slices/globalDataSlice';
 
 
@@ -111,8 +111,8 @@ const useProjectHelpers = () => {
   const sortedResponses = useSelector(selectSortedResponses)
   const collapseMap = useSelector(selectCollapseMap)
   const unsortedData = useSelector(selectUnsortedData)
-
-
+  const openUnsortedData = useSelector(selectOpenUnsortedData)
+  const selectedUnsortedItem = useSelector(selectSelectedUnsortedItem)
 
 
 
@@ -204,6 +204,10 @@ const useProjectHelpers = () => {
       
       
   // HANDLERS
+  const handleSelectUnsorted = () => {
+    
+  }
+
   const handleGetUnsortedData = async (projectID) => {
     const stations = await getProjectStations(projectID);
     const docs = await getProjectDocs(projectID);
@@ -765,6 +769,7 @@ const useProjectHelpers = () => {
       
   return {
     openDropdown,
+    openUnsortedData,
     sortState,
     sortedAAs,
     sortedForms,
@@ -785,6 +790,8 @@ const useProjectHelpers = () => {
     sortedResponses,
     collapseMap,
     unsortedData,
+    showUnsorted,
+    selectedUnsortedItem,
 
 
 

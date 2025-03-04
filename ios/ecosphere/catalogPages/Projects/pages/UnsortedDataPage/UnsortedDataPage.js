@@ -1,4 +1,4 @@
-import { Pressable, Text, Touchable, TouchableOpacity, View } from "react-native";
+import { Pressable, Text, Touchable, TouchableOpacity, View, Image, } from "react-native";
 import useUnsortedHelpers from "./useUnsortedHelpers";
 import { useUniversalState } from "../../../../../Context";
 import EcoBack from '../../../../assets/icons/EcoBack.svg';
@@ -13,6 +13,7 @@ import { useDispatch } from "react-redux";
 import SvgButton from "../../../../../ecoUI/SvgButton";
 import { closeUnsorted } from "../../../../slices/projectRenderSlice";
 import ItemDelete from "./Popups/ItemDelete";
+import TwoPhotoDisplay from "../../../../../ecoUI/TwoPhotoDisplay";
 
 const UnsortedDataPage = ({useProjectHelpers, useCatalogHelpers}) => {
 	const {
@@ -21,6 +22,7 @@ const UnsortedDataPage = ({useProjectHelpers, useCatalogHelpers}) => {
     deviceHeight,
     deviceWidth,
 		projects,
+		images,
   } = useUniversalState();
 
 	const {
@@ -36,6 +38,10 @@ const UnsortedDataPage = ({useProjectHelpers, useCatalogHelpers}) => {
 		showDropdown, setShowDropdown,
 		
 	} = helpers;
+
+	const {
+		unsortedData,
+	} = useProjectHelpers;
 
 	const dispatch = useDispatch();
 
@@ -80,7 +86,7 @@ const UnsortedDataPage = ({useProjectHelpers, useCatalogHelpers}) => {
 						onPress={() => {setShowSelectorTab(true); setShowMainNav(false)}}
 					>
 						<Text style={{
-							fontSize: getResponsiveHeight(15),
+							fontSize: getResponsiveHeight(16),
 							color: '#93DDFF',
 							fontFamily: 'Poppins-SemiBold',
 						}}>
@@ -121,6 +127,158 @@ const UnsortedDataPage = ({useProjectHelpers, useCatalogHelpers}) => {
 				</View>
 			}
 
+			<ScrollView style={{
+				height: getResponsiveHeight(600),
+				paddingHorizontal: getResponsiveWidth(16),
+				marginTop: getResponsiveHeight(20),
+			}}>
+				<Pressable>
+					<View style={{
+						flexDirection: 'row',
+						alignItems: 'center',
+						flexWrap: 'wrap',
+						justifyContent: 'space-between',
+					}}>
+						{/* {console.log('unsortedData', unsortedData)} */}
+						{unsortedData.map((data, idx) => {
+							let stationImageLinks = []
+							let docs = null
+							if (data.stationID) {
+								const stationImages = images.filter((image) => image.stationID === data.stationID);
+								stationImageLinks = stationImages.map((image) => image.imageLink);
+							} else { 
+								docs = projectDocs.find((doc) => doc.formID === data.formID).image;
+							}
+							return (
+								<View 
+									key={idx}
+									style={{
+										position: 'relative',
+										width: getResponsiveWidth(171),
+										marginBottom: getResponsiveHeight(40),
+										justifyContent: 'space-between',
+									}}
+								>
+									{data.stationID ? (
+										data.numDirections > 1 ? (
+											stationImageLinks.length > 0 ? (
+												<>
+													<TwoPhotoDisplay
+														height={68}
+														width={129}
+														frontImage={stationImageLinks[0]}
+														backImage={stationImageLinks[1]}
+														backBottom={35}
+														backLeft={0}
+														frontTop={35}
+														frontLeft={42}
+													/>
+													<Text style={{
+														color: '#F1F1F1',
+														fontSize: getResponsiveHeight(14),
+														fontFamily: 'Poppins-Medium',
+														marginTop: getResponsiveHeight(12),
+													}}>
+														{data.stationName}
+													</Text>
+												</>
+											) : (
+												<>
+													<TwoPhotoDisplay
+														height={68}
+														width={129}
+														images={false}
+														backBottom={35}
+														backLeft={0}
+														frontTop={35}
+														frontLeft={42}
+													/>
+													<Text style={{
+														color: '#F1F1F1',
+														fontSize: getResponsiveHeight(14),
+														fontFamily: 'Poppins-Medium',
+														marginTop: getResponsiveHeight(12),
+													}}>
+														{data.stationName}
+													</Text>
+												</>
+											)
+										) : stationImageLinks.length > 0 ? (
+											<View style={{
+												flexDirection: 'column',
+											}}>
+												<Image
+													style={{
+														height: getResponsiveHeight(90),
+														width: getResponsiveWidth(170),
+														borderRadius: 1,
+														backgroundColor: '#afafaf',
+													}}
+													source={{ uri: stationImageLinks[0] }}
+												/>
+												<Text style={{
+													color: '#F1F1F1',
+													fontSize: getResponsiveHeight(14),
+													fontFamily: 'Poppins-Medium',
+													marginTop: getResponsiveHeight(12),
+												}}>
+													{data.stationName}
+												</Text>
+											</View>
+										) : (
+											<View style={{
+												flexDirection: 'column',
+											}}>
+												<View
+													style={{
+														height: getResponsiveHeight(90),
+														width: getResponsiveWidth(170),
+														borderRadius: 1,
+														backgroundColor: '#afafaf',
+														alignItems: 'center',
+														justifyContent: 'center',
+													}}
+												/>
+													<Text style={{
+														color: '#F1F1F1',
+														fontSize: getResponsiveHeight(14),
+														fontFamily: 'Poppins-Medium',
+														marginTop: getResponsiveHeight(12),
+													}}>
+														{data.stationName}
+													</Text>
+											</View>
+										)
+									) : ( 
+										docs.image ? (
+											<>
+												<Image 
+														style={{
+														height: getResponsiveHeight(208),
+														width: getResponsiveWidth(171),
+													}}
+													source={{ uri: docs.image }}
+												/>
+											</>
+										) : (
+											<>
+												<Image 
+														style={{
+														height: getResponsiveHeight(208),
+														width: getResponsiveWidth(171),
+														backgroundColor: '#afafaf',
+													}}
+												/>
+											</>
+										)
+									)}
+								</View>
+							);
+						})}
+					</View>
+				</Pressable>
+			</ScrollView>
+
 			{
 				showSelectorTab && selectedItems.length <= 0 ?
 
@@ -130,7 +288,7 @@ const UnsortedDataPage = ({useProjectHelpers, useCatalogHelpers}) => {
 					alignItems: 'center',
 				}}>
 					<View style={{
-						backgroundColor: '#222222',
+						backgroundColor: 'rgba(0, 0, 0, .83)',
 						borderTopRightRadius: 5,
 						borderTopLeftRadius: 5,
 						paddingTop: getResponsiveHeight(16),

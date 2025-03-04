@@ -19,9 +19,10 @@ import EcoClearAll from '../../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useDispatch } from 'react-redux';
-import { openUnsorted, blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap, openCollapseMap, closeCollapseMap,} from '../../../slices/projectRenderSlice';
+import { replaceSelectedUnsortedItem, openUnsorted, blurSearch, editProjectSearch, focusSearch, openArchive, replaceExpantionMap, openCollapseMap, closeCollapseMap,  openUnsortedDataAction, closeUnsortedDataAction,} from '../../../slices/projectRenderSlice';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import Search from '../../../../ecoUI/Search';
+import TwoPhotoDisplay from '../../../../ecoUI/TwoPhotoDisplay';
 import TabletProject from '../../../components/TabletProject';
 import { replaceFiltered } from '../../../../slices/globalDataSlice';
 
@@ -398,64 +399,159 @@ const ProjectPage = ({ useProjectHelpers }) => {
                     </Text>
                   </TouchableOpacity>
                 </View>
-
-                <View style={{
-                  flexDirection: 'row',
-                  marginTop: getResponsiveHeight(20),
-                }}>
-                  {/* {console.log('projpage', unsortedData)} */}
-                  {unsortedData.map((data, idx) => {
-                    let stationImageLinks = []
-                    let docs = []
-                    if (data.stationID) { //if its snap data
-                      //do i need to consider empty thumbnails or are unsorted things not created unless stuffs somewhat completed?
-                      const stationImages = images.filter((image) => image.stationID === data.stationID);
-                      stationImageLinks = stationImages.map((image) => image.imageLink);
-                    } else { //if docs asset
-                      docs = projectDocs.find((doc) => doc.formID === data.formID);
-                      //check under if an image actually exists
-                    }
-                    //console.log('stationImageLinks', stationImageLinks)
-                    return (
-                      <View>
-                        {data.stationID ? (
-                          data.numDirections > 1 ? (
-                            <View>
-                              {/* Additional content for numDirections > 1 */}
-                            </View>
-                          ) : (
-                            stationImageLinks.length > 0 ? (
-                              <>
-                              <Image
-                                style={{
-                                  height: getResponsiveHeight(41),
-                                  width: getResponsiveWidth(77),
-                                  borderRadius: 1,
-                                  //backgroundColor: '#afafaf',
-                                  marginRight: getResponsiveWidth(16),
-                                }}
-                                //the conditional is working, but image not showing up
-                                source={{ uri: stationImageLinks[0] }}
-                              />
-    
+                <ScrollView
+                  showsHorizontalScrollIndicator={true}
+                  horizontal={true}
+                  indicatorStyle="white" 
+                  style={{
+                    marginTop: getResponsiveHeight(20),
+                  }}
+                >
+                  <Pressable>
+                    <View style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                    }}>
+                      {unsortedData.map((data, idx) => {
+                        let stationImageLinks = []
+                        let docsImage = null
+                        if (data.stationID) {
+                          const stationImages = images.filter((image) => image.stationID === data.stationID);
+                          stationImageLinks = stationImages.map((image) => image.imageLink);
+                        } else { 
+                          docsImage = projectDocs.find((doc) => doc.formID === data.formID).image;
+                          docsImage = doc ? doc.image : null;
+                        }
+                        return (
+                          <View 
+                            key={idx}
+                            style={{
+                              position: 'relative',
+                              marginRight: getResponsiveWidth(16),
+                              width: getResponsiveWidth(77),
+                            }}
+                          >
+                            {data.stationID ? (
+                              data.numDirections > 1 ? (
+                                stationImageLinks.length > 0 ? (
+                                  <>
+                                    <Image
+                                      style={{
+                                        height: getResponsiveHeight(31),
+                                        width: getResponsiveWidth(58),
+                                        position: 'absolute',
+                                        bottom: -10,
+                                        left: 0,
+                                        borderRadius: 1,
+                                      }}
+                                      source={{ uri: stationImageLinks[1] }}
+                                    />
+                                    <Image
+                                      style={{
+                                        height: getResponsiveHeight(31),
+                                        width: getResponsiveWidth(58),
+                                        position: 'absolute',
+                                        top: -10,
+                                        left: 19,
+                                        borderRadius: 1,
+                                        shadowColor: '#000',
+                                        shadowOffset: { width: -4, height: -4 },
+                                        shadowOpacity: 0.35,
+                                      }}
+                                      source={{ uri: stationImageLinks[0] }}
+                                    />
+                                  </>
+                                ) : (
+                                  <>
+                                    <View
+                                      style={{
+                                        height: getResponsiveHeight(31),
+                                        width: getResponsiveWidth(58),
+                                        position: 'absolute',
+                                        bottom: -10,
+                                        left: 0,
+                                        borderRadius: 1,
+                                        backgroundColor: '#afafaf',
+                                      }}
+                                    />
+                                    <View
+                                      style={{
+                                        height: getResponsiveHeight(31),
+                                        width: getResponsiveWidth(58),
+                                        position: 'absolute',
+                                        top: -10,
+                                        left: 19,
+                                        borderRadius: 1,
+                                        shadowColor: '#000',
+                                        shadowOffset: { width: -4, height: -4 },
+                                        shadowOpacity: 0.35,
+                                        backgroundColor: '#afafaf',
+                                      }}
+                                    />
+                                  </>
+                                )
+                              ) : stationImageLinks.length > 0 ? (
+                                <TouchableOpacity
+                                  onPress={() => {
+                                    dispatch(openUnsortedDataAction()); 
+                                    dispatch(replaceSelectedUnsortedItem(data));
+                                  }}
+                                >
+                                  <Image
+                                    style={{
+                                      height: getResponsiveHeight(41),
+                                      width: getResponsiveWidth(77),
+                                      borderRadius: 1,
+                                      backgroundColor: '#afafaf',
+                                    }}
+                                    source={{ uri: stationImageLinks[0] }}
+                                  />
+                                </TouchableOpacity>
+                              ) : (
+                                <TouchableOpacity
+                                  style={{
+                                    height: getResponsiveHeight(41),
+                                    width: getResponsiveWidth(77),
+                                    borderRadius: 1,
+                                    backgroundColor: '#afafaf',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                  }}
+                                  onPress={() => {
+                                    dispatch(openUnsortedDataAction()); 
+                                    dispatch(replaceSelectedUnsortedItem(data));
+                                  }}
+                                />
+                              )
+                            ) : ( 
+                              docsImage ? (
+                                <>
+                                  <Image 
+                                      style={{
+                                      height: getResponsiveHeight(93),
+                                      width: getResponsiveWidth(78),
+                                    }}
+                                    source={{ uri: docsImage }}
+                                  />
                                 </>
                               ) : (
-                              <View style={{
-                                height: getResponsiveHeight(41),
-                                width: getResponsiveWidth(77),
-                                backgroundColor: '#afafaf',
-                              }}/>
-                            )
-                          )
-                        ) : (
-                          <View>
-                            {/* Additional content for non-station data */}
+                                <>
+                                  <Image 
+                                      style={{
+                                      height: getResponsiveHeight(93),
+                                      width: getResponsiveWidth(78),
+                                      backgroundColor: '#afafaf',
+                                    }}
+                                  />
+                                </>
+                              )
+                            )}
                           </View>
-                        )}
-                      </View>
-                    );
-                  })}
-                </View>
+                        );
+                      })}
+                    </View>
+                  </Pressable>
+                </ScrollView>
               </View>
               <View style={{marginBottom: getResponsiveHeight(40)}}/>
               {
