@@ -3,25 +3,20 @@ import useUnsortedHelpers from "./useUnsortedHelpers";
 import { useUniversalState } from "../../../../../Context";
 import EcoBack from '../../../../assets/icons/EcoBack.svg';
 import EcoMore from '../../../../assets/icons/EcoMore.svg';
-import EcoX from '../../../../assets/x.svg';
-import EcoTrash from '../../../../assets/icons/EcoRecycleBin.svg';
-import EcoDropDownArrow from '../../../../assets/icons/EcoDropDownArrow.svg';
-import { ScrollView } from "react-native-gesture-handler";
-import Picker from "../../../../../universalComponents/Picker";
 import { useGlobalState } from "../../../../Context";
 import { useDispatch } from "react-redux";
 import SvgButton from "../../../../../ecoUI/SvgButton";
-import { closeUnsortedDataAction } from "../../../../slices/projectRenderSlice";
+import { closeUnsortedDataAction, openUnsortedSlideUpAction, closeUnsortedSlideUpAction,} from "../../../../slices/projectRenderSlice";
+import ItemOptions from "./Popups/ItemOptions";
+import ItemRename from "./Popups/ItemRename";
 import ItemDelete from "./Popups/ItemDelete";
-import TwoPhotoDisplay from "../../../../../ecoUI/TwoPhotoDisplay";
 
-const UnsortedPreview = ({useProjectHelpers, useCatalogHelpers}) => {
+const UnsortedPreview = ({useProjectHelpers}) => {
 	const {
 		getResponsiveHeight,
 		getResponsiveWidth,
 		deviceHeight,
 		deviceWidth,
-		projects,
 		images,
 	} = useUniversalState();
 
@@ -29,15 +24,23 @@ const UnsortedPreview = ({useProjectHelpers, useCatalogHelpers}) => {
 		setShowMainNav
 	} = useGlobalState()
 
-	const helpers = useUnsortedHelpers(useCatalogHelpers);
-
-	const {
-		
-	} = helpers;
-
 	const {
 		selectedUnsortedItem,
+		selectedUnsortedItemData, 
+		openMoveUnsortedData,
+		openUnsortedSlideUp,
+		showUnsortedRename,
+		showUnsortedArchive,
+
+
+
+
+		handleSelectUnsortedItem,
 	} = useProjectHelpers;
+
+	const helpers = useUnsortedHelpers(useProjectHelpers);
+
+	//add unsorted helpers here
 
 	const dispatch = useDispatch();
 
@@ -75,7 +78,6 @@ const UnsortedPreview = ({useProjectHelpers, useCatalogHelpers}) => {
 						fontFamily: 'Poppins-SemiBold',
 					}}>
 						{selectedUnsortedItem.stationID ? selectedUnsortedItem.stationName : selectedUnsortedItem.formName} 
-						{console.log('selected', selectedUnsortedItem)}
 					</Text>
 				</View>
 				<View style={{
@@ -96,9 +98,15 @@ const UnsortedPreview = ({useProjectHelpers, useCatalogHelpers}) => {
 					</TouchableOpacity>
 					<SvgButton
               hitSlop={getResponsiveHeight(10)}
-              onPress={() => {}}
+              onPress={() => {
+								dispatch(openUnsortedSlideUpAction());
+								setShowMainNav(false);
+				
+							}}
             >
               <EcoMore 
+								height={getResponsiveHeight(20)}
+								width={getResponsiveWidth(10)}
 							/>
           </SvgButton>
 				</View>
@@ -106,9 +114,54 @@ const UnsortedPreview = ({useProjectHelpers, useCatalogHelpers}) => {
 
 			<View style={{
 				marginTop: getResponsiveHeight(40),
+				flexDirection: 'row',
+				alignItems: 'center',
+				flexWrap: 'wrap',
+				justifyContent: 'space-between',
 			}}>
-
+				{selectedUnsortedItem.stationID && selectedUnsortedItemData.length > 1 ? (
+					selectedUnsortedItemData.map((image, idx) => {
+						return (
+							<Image
+								style={{
+									height: getResponsiveHeight(90),
+									width: getResponsiveWidth(170),
+									borderRadius: 1,
+								}}
+								source={{ uri: image }}
+							/>
+						);
+					})
+				) : (
+					<Image
+						style={{
+							height: getResponsiveHeight(190),
+							width: getResponsiveWidth(358),
+							borderRadius: 1,
+						}}
+						source={{ uri: selectedUnsortedItemData[0] }}
+					/>
+				)}
+				{selectedUnsortedItem.formID &&
+					<Image
+					style={{
+						height: getResponsiveHeight(463),
+						width: getResponsiveWidth(358),
+						borderRadius: 1,
+					}}
+					source={{ uri: selectedUnsortedItemData[0] }}
+				/>
+				}
 			</View>
+			{
+				openUnsortedSlideUp && <ItemOptions useUnsortedHelpers={helpers} />
+			}
+			{
+				showUnsortedRename && <ItemRename useProjectHelpers={useProjectHelpers}/>
+			}
+			{
+				showUnsortedArchive && <ItemDelete useProjectHelpers={useProjectHelpers} useUnsortedHelpers={helpers} />
+			}
 	</View>
 	);
 }

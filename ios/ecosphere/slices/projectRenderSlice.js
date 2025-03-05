@@ -1,10 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit"
+import { falsyAAObject } from "../helpers/falsyObjects"
 
 const projectRendersSlice = createSlice({
   name: 'projectRender',
   initialState: {
     openDropdown: false,
     openUnsortedData: false,
+    openMoveUnsortedData: false,
+    openUnsortedSlideUp: false,
     sortState: 'favorite',
     sortedProjects: [],
     sortedAAs: [],
@@ -27,6 +30,11 @@ const projectRendersSlice = createSlice({
     sortedResponses: [],
     unsortedData: [],
     selectedUnsortedItem: null,
+    selectedUnsortedItemData: null,
+    selectedProjectLocation: null,
+    newUnsortedName: '',
+    showUnsortedRename: false,
+    showUnsortedArchive: false,
   },
   reducers: {
     openDropdownAction: state => {
@@ -41,11 +49,35 @@ const projectRendersSlice = createSlice({
     closeUnsortedDataAction: state => {
       state.openUnsortedData = false
     },
+    openMoveUnsortedDataAction: state => {
+      state.openMoveUnsortedData = true
+    },
+    closeMoveUnsortedDataAction: state => {
+      state.openMoveUnsortedData = false
+    },
+    openUnsortedSlideUpAction: state => {
+      state.openUnsortedSlideUp = true
+    },
+    closeUnsortedSlideUpAction: state => {
+      state.openUnsortedSlideUp = false
+    },
     openArchive: state => {
       state.showArchive = true
     },
     closeArchive: state => {
       state.showArchive = false
+    },
+    openUnsortedArchive: state => {
+      state.showUnsortedArchive = true
+    },
+    closeUnsortedArchive: state => {
+      state.showUnsortedArchive = false
+    },
+    openUnsortedRename: state => {
+      state.showUnsortedRename = true
+    },
+    closeUnsortedRename: state => {
+      state.showUnsortedRename = false
     },
     openUnsorted: state => {
       state.showUnsorted = true
@@ -108,6 +140,11 @@ const projectRendersSlice = createSlice({
         state.selectedUnsortedItem = action.payload
       }
     },
+    replaceSelectedUnsortedItemData: (state, action) => { 
+      if (action.payload) {
+        state.selectedUnsortedItemData = action.payload
+      }
+    },
     replaceResponses: (state, action) => {
       if (Array.isArray(action.payload))
       state.sortedResponses = action.payload
@@ -120,6 +157,10 @@ const projectRendersSlice = createSlice({
       if (typeof action.payload === 'object')
       state.renderedProjects = action.payload
     },
+    replaceSelectedProjectLocation: (state, action) => {
+      if (typeof action.payload === 'object')
+      state.selectedProjectLocation = action.payload
+    },
     replaceExpantionMap: (state, action) => {
       if (typeof action.payload === 'object')
       state.expantionMap = action.payload
@@ -127,6 +168,10 @@ const projectRendersSlice = createSlice({
     replaceStationState: (state, action) => {
       if (typeof action.payload === 'string')
       state.stationState = action.payload
+    },
+    replaceNewUnsortedName: (state, action) => {
+      if (typeof action.payload === 'string')
+      state.newUnsortedName = action.payload
     },
     replaceDocState: (state, action) => {
       if (typeof action.payload === 'string')
@@ -185,6 +230,17 @@ export const {
   openUnsortedDataAction,
   closeUnsortedDataAction,
   replaceSelectedUnsortedItem,
+  replaceSelectedUnsortedItemData,
+  openMoveUnsortedDataAction,
+  closeMoveUnsortedDataAction,
+  replaceSelectedProjectLocation,
+  openUnsortedSlideUpAction,
+  closeUnsortedSlideUpAction,
+  replaceNewUnsortedName,
+  openUnsortedRename,
+  closeUnsortedRename,
+  openUnsortedArchive,
+  closeUnsortedArchive,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -211,6 +267,14 @@ export const selectCollapseMap = state => state.projectRender.collapseMap
 export const selectUnsortedData = state => state.projectRender.unsortedData
 export const selectOpenUnsortedData = state => state.projectRender.openUnsortedData
 export const selectSelectedUnsortedItem = state => state.projectRender.selectedUnsortedItem
+export const selectSelectedUnsortedItemData = state => state.projectRender.selectedUnsortedItemData
+export const selectOpenMoveUnsortedData = state => state.projectRender.openMoveUnsortedData
+export const selectSelectedProjectLocation = state => state.projectRender.selectedProjectLocation
+export const selectOpenUnsortedSlideUp = state => state.projectRender.openUnsortedSlideUp
+export const selectNewUnsortedName = state => state.projectRender.newUnsortedName
+export const selectShowUnsortedRename = state => state.projectRender.showUnsortedRename
+export const selectShowUnsortedArchive = state => state.projectRender.showUnsortedArchive
+
 
 
 export default projectRendersSlice.reducer

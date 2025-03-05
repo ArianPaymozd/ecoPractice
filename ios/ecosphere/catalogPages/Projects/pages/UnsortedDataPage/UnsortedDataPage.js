@@ -11,11 +11,13 @@ import Picker from "../../../../../universalComponents/Picker";
 import { useGlobalState } from "../../../../Context";
 import { useDispatch } from "react-redux";
 import SvgButton from "../../../../../ecoUI/SvgButton";
-import { closeUnsorted } from "../../../../slices/projectRenderSlice";
+import { closeUnsorted, replaceSelectedProjectLocation } from "../../../../slices/projectRenderSlice";
 import ItemDelete from "./Popups/ItemDelete";
 import TwoPhotoDisplay from "../../../../../ecoUI/TwoPhotoDisplay";
+import ItemOptions from "./Popups/ItemOptions";
 
-const UnsortedDataPage = ({useProjectHelpers, useCatalogHelpers}) => {
+
+const UnsortedDataPage = ({useProjectHelpers}) => {
 	const {
     getResponsiveHeight,
     getResponsiveWidth,
@@ -29,7 +31,21 @@ const UnsortedDataPage = ({useProjectHelpers, useCatalogHelpers}) => {
     setShowMainNav
   } = useGlobalState()
 
-	const helpers = useUnsortedHelpers(useCatalogHelpers);
+	const {
+		unsortedData,
+		openMoveUnsortedData,
+		selectedProjectLocation, 
+		openUnsortedSlideUp,
+		openUnsortedData, 
+
+
+
+
+		handleToggleMoveDropdown,
+
+	} = useProjectHelpers;
+
+	const helpers = useUnsortedHelpers(useProjectHelpers);
 
 	const {
 		showSelectorTab, setShowSelectorTab,
@@ -39,9 +55,6 @@ const UnsortedDataPage = ({useProjectHelpers, useCatalogHelpers}) => {
 		
 	} = helpers;
 
-	const {
-		unsortedData,
-	} = useProjectHelpers;
 
 	const dispatch = useDispatch();
 
@@ -139,7 +152,6 @@ const UnsortedDataPage = ({useProjectHelpers, useCatalogHelpers}) => {
 						flexWrap: 'wrap',
 						justifyContent: 'space-between',
 					}}>
-						{/* {console.log('unsortedData', unsortedData)} */}
 						{unsortedData.map((data, idx) => {
 							let stationImageLinks = []
 							let docs = null
@@ -355,14 +367,22 @@ const UnsortedDataPage = ({useProjectHelpers, useCatalogHelpers}) => {
 				</View>
 			}
 
+			
 			{
 				deletingSelectedItems && <ItemDelete useUnsortedHelpers={helpers} />
 			}
 			{
-				showDropdown &&
+				openUnsortedSlideUp && <ItemOptions useUnsortedHelpers={helpers} />
+			}
+			{
+				openMoveUnsortedData &&
 					<Picker 
-						toggler={() => setShowDropdown(false)}
+						toggler={handleToggleMoveDropdown}
 						name = 'Select Project Location'
+						selected={selectedProjectLocation}
+						set={dispatch(replaceSelectedProjectLocation(selectedProjectLocation))}
+						//wood this work...
+
 					/>
 			}
 			

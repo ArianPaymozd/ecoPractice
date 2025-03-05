@@ -104,6 +104,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
     handleSort,
     handleAASort,
     handleToggleDropdown,
+    handleSelectUnsortedItem,
 
 
 
@@ -420,7 +421,6 @@ const ProjectPage = ({ useProjectHelpers }) => {
                           stationImageLinks = stationImages.map((image) => image.imageLink);
                         } else { 
                           docsImage = projectDocs.find((doc) => doc.formID === data.formID).image;
-                          docsImage = doc ? doc.image : null;
                         }
                         return (
                           <View 
@@ -494,7 +494,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
                                 <TouchableOpacity
                                   onPress={() => {
                                     dispatch(openUnsortedDataAction()); 
-                                    dispatch(replaceSelectedUnsortedItem(data));
+                                    handleSelectUnsortedItem(data);
                                   }}
                                 >
                                   <Image

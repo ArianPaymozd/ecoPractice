@@ -16,7 +16,7 @@ import Picker from '../../../universalComponents/Picker';
 import EcoClearAll from '../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectSelectedUnsortedItem, selectOpenUnsortedData, selectShowUnsorted, selectDocSort, replaceSort, selectSortedForms, selectCollapseMap, selectSortedSurveys, selectSortedResponses, choseSort, replaceForms, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, replaceResponses, selectUnsortedData, replaceUnsortedData, } from '../../slices/projectRenderSlice';
+import { selectShowUnsortedArchive, openUnsortedRename, closeUnsortedRename, UnsortedRename, selectShowUnsortedRename, replaceNewUnsortedName, selectNewUnsortedName, selectOpenUnsortedSlideUp, replaceSelectedProjectLocation, selectSelectedProjectLocation, selectOpenMoveUnsortedData, selectSelectedUnsortedItemData, replaceSelectedUnsortedItemData, selectSelectedUnsortedItem, selectOpenUnsortedData, selectShowUnsorted, selectDocSort, replaceSort, selectSortedForms, selectCollapseMap, selectSortedSurveys, selectSortedResponses, choseSort, replaceForms, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, replaceResponses, selectUnsortedData, replaceUnsortedData, replaceSelectedUnsortedItem, } from '../../slices/projectRenderSlice';
 import { replaceFiltered } from '../../../slices/globalDataSlice';
 
 
@@ -113,8 +113,13 @@ const useProjectHelpers = () => {
   const unsortedData = useSelector(selectUnsortedData)
   const openUnsortedData = useSelector(selectOpenUnsortedData)
   const selectedUnsortedItem = useSelector(selectSelectedUnsortedItem)
-
-
+  const selectedUnsortedItemData = useSelector(selectSelectedUnsortedItemData)
+  const openMoveUnsortedData = useSelector(selectOpenMoveUnsortedData)
+  const selectedProjectLocation = useSelector(selectSelectedProjectLocation)
+  const openUnsortedSlideUp = useSelector(selectOpenUnsortedSlideUp)
+  const newUnsortedName = useSelector(selectNewUnsortedName)
+  const showUnsortedRename = useSelector(selectShowUnsortedRename)
+  const showUnsortedArchive = useSelector(selectShowUnsortedArchive)
 
   // REFS
       
@@ -204,8 +209,20 @@ const useProjectHelpers = () => {
       
       
   // HANDLERS
-  const handleSelectUnsorted = () => {
+  const handleSelectUnsortedItem = (data) => {
+    dispatch(replaceSelectedUnsortedItem(data));
     
+    let stationImages = null;
+    let docImage = null;
+
+    if (data.stationID) {
+      stationImages = images.filter((image) => image.stationID === data.stationID);
+      stationImages = stationImages.map((image) => image.imageLink);
+      dispatch(replaceSelectedUnsortedItemData(stationImages))
+    } else {
+      docImage = projectDocs.find((doc) => doc.formID === data.formID).image;
+      dispatch(replaceSelectedUnsortedItemData(docImage))
+    }
   }
 
   const handleGetUnsortedData = async (projectID) => {
@@ -792,6 +809,13 @@ const useProjectHelpers = () => {
     unsortedData,
     showUnsorted,
     selectedUnsortedItem,
+    selectedUnsortedItemData,
+    openMoveUnsortedData,
+    selectedProjectLocation,
+    openUnsortedSlideUp,
+    newUnsortedName,
+    showUnsortedRename,
+    showUnsortedArchive,
 
 
 
@@ -822,6 +846,7 @@ const useProjectHelpers = () => {
     handleSurveySort,
     handleResponseSort,
     handleGetUnsortedData,
+    handleSelectUnsortedItem,
 
 
 
