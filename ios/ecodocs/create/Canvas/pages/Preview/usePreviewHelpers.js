@@ -27,6 +27,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     previewElements,
     cameFromModal, setCameFromModal,
     setShowPreviewMode,
+    elements,
   } = useGlobalState()
 
   const {
@@ -1013,6 +1014,20 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   
   const handleBack = () => {
     const newElements = listRef.current.returnList(true)
+    let tablePlaces = {}
+    for (let i in newElements) {
+      let e = newElements[i]
+      if (e.cellID) {
+        let tableID = elements.find(el => el.cells && el.cells.some(c => c.id === e.cellID)).elementID
+        if (!tablePlaces[tableID]) {
+          tablePlaces[tableID] = i
+        }
+      }
+    }
+    for (const id of Object.keys(tablePlaces)) {
+      const table = elements.find(e => e.elementID === id)
+      newElements.splice(tablePlaces[id], 0, table)
+    }
     dispatch(replacePreviewElements(newElements))
     dispatch(replaceElements(newElements))
     if (cameFromModal) {

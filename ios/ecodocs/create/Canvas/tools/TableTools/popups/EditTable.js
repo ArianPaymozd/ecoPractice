@@ -9,7 +9,7 @@ import SlideUp from "../../../../../../universalComponents/SlideUp"
 
 
 
-const EditTable = ({useCanvasHelpers, useTableToolHelpers}) => {
+const EditTable = ({useCanvasHelpers}) => {
   const {
     deviceHeight,
     deviceWidth,
@@ -26,23 +26,15 @@ const EditTable = ({useCanvasHelpers, useTableToolHelpers}) => {
     selected, setSelected,
     showEditTable, setShowEditTable,
     selectedCell, setSelectedCell,
+    setShowSetTable,
 
 
 
     handleEditTable,
+    handleAddElement,
   } = useCanvasHelpers 
-  const {
-    columnCount, setColumnCount,
-    rowCount, setRowCount,
-    showCheckTools, setShowCheckTools,
-    showRadioTools, setShowRadioTools,
-    selectedElement, setSelectedElement,
-
-
-
-    keyboardHeight,
-  } = useTableToolHelpers
-
+  const [columnCount, setColumnCount] = useState(5)
+  const [rowCount, setRowCount] = useState(5)
   
 
   return (
@@ -67,7 +59,7 @@ const EditTable = ({useCanvasHelpers, useTableToolHelpers}) => {
           }}
         >
           <TouchableOpacity
-            onPress={() => setShowEditTable(false)}
+            onPress={() => setShowSetTable(false)}
           >
             <EcoBack />
           </TouchableOpacity>
@@ -202,7 +194,7 @@ const EditTable = ({useCanvasHelpers, useTableToolHelpers}) => {
             alignItems: "center",
             marginTop: getResponsiveHeight(61),
           }}
-          onPress={() => handleEditTable(rowCount, columnCount)}
+          onPress={() => {handleAddElement("table", rowCount, columnCount); setShowSetTable(false)}}
         >
           <Text
             style={{
@@ -211,7 +203,7 @@ const EditTable = ({useCanvasHelpers, useTableToolHelpers}) => {
               fontSize: getResponsiveHeight(14),
             }}
           >
-            Save Changes
+            Create Table
           </Text>
         </TouchableOpacity>
       </View>

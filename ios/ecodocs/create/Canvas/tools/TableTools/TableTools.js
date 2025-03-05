@@ -615,9 +615,6 @@ const TableTools = ({useCanvasHelpers}) => {
           </Animated.ScrollView>
         </>
       }
-      {showEditTable && 
-        <EditTable useCanvasHelpers={useCanvasHelpers} useTableToolHelpers={helpers}/>
-      }
       {showCheckTools && 
         <CheckTools useCanvasHelpers={useCanvasHelpers} useTableToolHelpers={helpers}/>
       }

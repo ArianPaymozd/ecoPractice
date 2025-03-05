@@ -4,6 +4,7 @@ import { useUniversalState } from "../../../Context";
 import useFetchHelpers from "../../useFetchHelpers";
 import { useDispatch } from "react-redux";
 import { replaceDocInfo, replaceElements, replaceShownPages, replaceSurveyElements, replaceSurveyInfo, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
+import * as ImagePicker from 'expo-image-picker';
 import { replaceForms, replaceSurveys } from "../../../slices/globalDataSlice";
 
 const useInitialLoadingHelpers = () => {
@@ -101,6 +102,10 @@ const useInitialLoadingHelpers = () => {
         const foundSurvey = surveys.find(i => i.surveyID === docsSurveyVersion)
         console.log("FOUND SURVEY", foundSurvey, docsSurveyVersion)
         if (foundSurvey && foundSurvey !== undefined && docUserState === "consumer") {
+          const perms = await ImagePicker.requestMediaLibraryPermissionsAsync()
+          const camPerms = await ImagePicker.requestCameraPermissionsAsync()
+          const allowed = await ImagePicker.getMediaLibraryPermissionsAsync()
+          const camAllowed = await ImagePicker.getCameraPermissionsAsync()
           dispatch(replaceSurveyInfo(foundSurvey))
           const {survey, elements} = await getSurvey(docID, foundSurvey.versionID, foundSurvey.userEmail)
           dispatch(replaceSurveyElements(elements))

@@ -39,6 +39,7 @@ const Components = ({useCanvasHelpers}) => {
     selected,
     componentSearch, setComponentSearch,
     filteredComponents, setFilteredComponents,
+    setShowSetTable,
 
 
     tableOptions,
@@ -827,7 +828,7 @@ const Components = ({useCanvasHelpers}) => {
                       width: getResponsiveTabletWidth(162),
                       marginTop: getResponsiveTabletHeight(index > 1 ? 24 : 0),
                     }}
-                    onPress={() => handleAddElement(element.elementType)}
+                    onPress={() => {element.elementType === "table" ? setShowSetTable(true) : handleAddElement(element.elementType)}}
                   >
                     <Text
                       style={{
@@ -977,7 +978,7 @@ const Components = ({useCanvasHelpers}) => {
                         width: getResponsiveWidth(171),
                         marginTop: getResponsiveHeight(index > 1 ? 48 : 0),
                       }}
-                      onPress={() => handleAddElement(element.elementType)}
+                      onPress={() => {element.elementType === "table" ? setShowSetTable(true) : handleAddElement(element.elementType)}}
                     >
                       <Text
                         style={{

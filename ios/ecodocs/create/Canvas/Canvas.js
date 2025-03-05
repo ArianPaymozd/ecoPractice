@@ -57,6 +57,7 @@ import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalVal
 import { useDispatch } from "react-redux"
 import EcoButton from "../../../ecoUI/EcoButton.js"
 import PageControl from "./popups/PageControl.js"
+import EditTable from "./tools/TableTools/popups/EditTable.js";
 // import PlantSearch from "./elements/PlantSearch"
 
 
@@ -100,6 +101,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
     showPageControl, setShowPageControl,
     tabletNavOpened, setTabletNavOpened,
     selectedPage, setSelectedPage,
+    showSetTable,
 
 
 
@@ -939,6 +941,9 @@ const Canvas = ({useCreateHelpers, helpers}) => {
           </TouchableOpacity>
         </View>}
       </GestureHandlerRootView>
+      {
+        showSetTable && <EditTable useCanvasHelpers={helpers}/>
+      }
       {
         showComponentsSlideup && <Components useCanvasHelpers={helpers}/>
       }

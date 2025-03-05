@@ -4,6 +4,7 @@ import { createFetchHelpers } from './useFetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './slices/docsDataSlice';
 import { replaceForms } from '../slices/globalDataSlice';
+import { Keyboard } from 'react-native';
 
 const GlobalContext = React.createContext();
 
@@ -72,6 +73,12 @@ export function ContextProvider({ children }) {
       dispatch(replaceDocInfo(form))
     }
   }, [JSON.stringify(forms)]);
+
+  useEffect(() => {
+    if (showLeaving) {
+      Keyboard.dismiss()
+    }
+  }, [showLeaving])
 
   return (
     <GlobalContext.Provider

@@ -97,6 +97,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [pageNumber, setPageNumber] = useState(1)
   const [inView, setInView] = useState(true)
   const [selectedCells, setSelectedCells] = useState({})
+  const [showSetTable, setShowSetTable] = useState(false)
   
 
 
@@ -1990,7 +1991,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
 
-  const handleAddElement = (elementType) => {
+  const handleAddElement = (elementType, rows = 0, columns = 0) => {
     const realType = elementType === "conditional" ? "radio" : elementType
     const element = elementTypes[realType]
     element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
@@ -2005,9 +2006,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
       element.conditional = true
     }
     if (realType === "table" && !editingTable) {
+
       const cells = []
-      for (let i = 0; i < element.rows; i++) {
-        for (let j = 0; j < element.columns; j++) {
+      for (let i = 0; i < rows; i++) {
+        for (let j = 0; j < columns; j++) {
+          element[`row_${i}_height`] = 40
+          element[`column_${j}_width`] = 60
           cells.push({ 
             bTop: true,
             bRight: true,
@@ -2018,6 +2022,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
             id: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('') })
         }
       }
+      element.height = 40 * rows
+      element.width = 60 * columns
+      element.rows = rows
+      element.columns = columns
       element.cells = cells
     }
     if (editingTable) {
@@ -2636,6 +2644,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     multipleCellsSelected, setMultipleCellsSelected,
     pageNumber, setPageNumber,
     selectedCells, setSelectedCells,
+    showSetTable, setShowSetTable,
 
 
 
