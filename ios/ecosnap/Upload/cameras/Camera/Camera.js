@@ -225,7 +225,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                   alignItems: 'center',
                 }}
                 onPress={() => {
-                  selectedStation.oneOff === true 
+                  selectedStation.oneOff === true && selectedStation.projectName !== 'Unsorted' 
                   ? setShowNameOneOff(true)
                   : handleImgUpload(manualImageObj, manualStationObj, 'camera', true)
                 }}

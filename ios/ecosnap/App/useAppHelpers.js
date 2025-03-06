@@ -6,6 +6,7 @@ import Gallery from '../Gallery/Gallery';
 import MapComponent from '../Map/MapComponent';
 import Export from '../Export/Export';
 import Opening from '../Opening/Opening';
+import Camera from '../Upload/cameras/Camera/Camera';
 import { useDispatch } from 'react-redux';
 import { startBuffering, stopBuffering } from '../../slices/globalValuesSlice';
 

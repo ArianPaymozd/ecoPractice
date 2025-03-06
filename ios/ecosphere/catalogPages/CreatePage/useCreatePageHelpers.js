@@ -133,13 +133,15 @@ const useCreatePageHelpers = () => {
       
   // useEffects
   useEffect(() => {
-    if (projectID.length && populateCreatePage) {
+    if (!populateCreatePage) return
+    if (projectID.length) {
       handleSelectedProject(projectID);
+    } else {
+      const project = returnUnsorted();
+      handleSelectedProject(project.projectID);
     }
-    if (showAddAssetState.length && populateCreatePage) {
-      setShowCreateAsset(true);
-    }
-  }, [projectID]);
+    setShowCreateAsset(true)
+  }, [projectID, populateCreatePage]);
 
   useEffect(() => {
     getOrgFolders(orgCode);
@@ -157,6 +159,11 @@ const useCreatePageHelpers = () => {
       
       
   // FUNCTIONS
+  const returnUnsorted = () => {
+    const project = projects.find((project) => project.projectName === "Unsorted");
+    return project
+  }
+
   const getPixelsFromRow = (rows) => {
     const oneRow = deviceHeight / 844;
     return Math.round(oneRow * rows);
@@ -324,12 +331,15 @@ const useCreatePageHelpers = () => {
   };
 
   const handleSelectedProject = async (projectID) => {
-    dispatch(startBuffering());
+    //dispatch(startBuffering());
     setSelectedProjectID(projectID);
     await getProjectStations(projectID);
     await getProjectDocs(projectID);
-    setShowAppPage(true);
-    dispatch(stopBuffering());
+    const project = returnUnsorted();
+    if (project.projectName !== 'Unsorted') {
+      setShowAppPage(true);
+    }
+    //dispatch(stopBuffering());
   };
 
   const handleProjectCreation = async () => {
@@ -442,7 +452,6 @@ const useCreatePageHelpers = () => {
     }
     
     if (folders.some(folderObj => folderObj.folder === newFolder)) {
-      console.log('yooooo')
       //setFolderError('A folder with this name already exists. Please enter another folder name.');
       dispatch(replacePopupMsg({ message: `A folder with name already exists.`, success: false }));
       dispatch(triggerPopupMsgClear());
@@ -453,10 +462,11 @@ const useCreatePageHelpers = () => {
     setFolderError('');
     setCreatingFolder(false);
     setNewFolder('');
+
   };
 
-  const handleCreateAsset = async () => {
-    switch (showAddAssetState) {
+  const handleCreateAsset = async (app, num) => {
+    switch (app) {
       case 'ecoscan':
         try {
           await handleCreateAA(
@@ -483,12 +493,12 @@ const useCreatePageHelpers = () => {
             dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
             dispatch(triggerPopupMsgClear());
             const newStation = {
-              stationName: name,
+              stationName: `Untitled ${num} Photo(s)`,
               stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
               projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
               name: `${firstName} ${lastName}`,
               projectID: selectedProjectID,
-              numDirections: ecosnapPhotoNum,
+              numDirections: num,
             };
             const action = {
               action: 'create-station',
@@ -506,19 +516,22 @@ const useCreatePageHelpers = () => {
             await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
             await getProjectStations(selectedProjectID);
           } else {
-            await handleCreateStation(
-              name,
+            const newStationID = await handleCreateStation(
+              `Untitled ${num} Photo(s)`,
               selectedProjectID,
               closePage,
               getProjectStations,
               setSelectedApp,
               projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
               `${firstName} ${lastName}`,
-              ecosnapPhotoNum
+              num
             );
             await updateStations(selectedProjectID)
-            dispatch(replacePopupMsg({ message: `${name} has been created.`, success: true }));
-            dispatch(triggerPopupMsgClear());
+            dispatch(replaceProjectID(selectedProjectID))
+            dispatch(replaceStationID(newStationID))
+            dispatch(replaceAppState(1))
+            // dispatch(replacePopupMsg({ message: `${name} has been created.`, success: true }));
+            // dispatch(triggerPopupMsgClear());
           }
         } catch (error) {
           console.log(error);
@@ -547,7 +560,7 @@ const useCreatePageHelpers = () => {
         dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
         dispatch(triggerPopupMsgClear());
         const newStation = {
-          stationName: "",
+          stationName: "Untitled One-off Photo",
           stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
           projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
           name: `${firstName} ${lastName}`,
@@ -581,7 +594,7 @@ const useCreatePageHelpers = () => {
           body: JSON.stringify({
             projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
             creator: `${firstName} ${lastName}`,
-            projectID: projectID,
+            projectID: selectedProjectID,
             stationID: id,
             numDirections: 1,
             oneOff: true,

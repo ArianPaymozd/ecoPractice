@@ -72,7 +72,7 @@ import TwoButtonGradient from '../components/TwoButtonGradient';
                     <Text style={{ fontFamily: 'Poppins-Regular', fontSize: getResponsiveHeight(14), color: '#EDEDED', textAlign: 'center' }}>
                       Browse and select
                       <Text style={{ fontFamily: 'Poppins-Bold', fontSize: getResponsiveHeight(14), color: '#93DDFF' }}> {selectedStation.numDirections} </Text>
-                      photos you wish to upload
+                      photo(s) you wish to upload
                     </Text>
                   </View>
                   <View

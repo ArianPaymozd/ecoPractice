@@ -390,7 +390,7 @@ const Modal = ({useCatalogHelpers}) => {
 
       {moving &&
         <Picker
-          name='Move Project'
+          name='Select folder to move to'
           toggler={setMoving}
           items={folders.map((folder) => {
             return { label: folder.folder, value: folder.folder };

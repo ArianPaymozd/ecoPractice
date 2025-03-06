@@ -100,6 +100,10 @@ export function ContextProvider({ children }) {
     });
     setProjectStations(stations.length ? newList : []);
     setFilteredStations(stations.length ? newList : []);
+
+    if (stations.length) {
+      return newList;
+    }
   };
 
   const getProjectDocs = async (passedProjectID = projectID) => {
@@ -124,6 +128,8 @@ export function ContextProvider({ children }) {
     dispatch(replaceForms(docs));
     setFilteredDocs(projectDocs);
     setFilteredSurveys(surveysJson);
+
+    return projectDocs;
   };
 
   const getOrgFolders = async (orgCode) => {

@@ -123,6 +123,7 @@ export const handleCreateStation = async (
   const ID = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
   await createStation(projectID, ID, stationName, projectName, creator, numDirections);
   getProjectStations(projectID);
+  return ID
 };
 
 export const handleCreateDoc = async (docName, projectID, setShowCreatePage, getProjectDocs, setSelectedApp) => {
