@@ -2,6 +2,8 @@ import { Text, TouchableOpacity, View } from "react-native";
 import EcoButton from "../../../../../../ecoUI/EcoButton";
 import Popup from "../../../../../../ecoUI/Popup";
 import { useUniversalState } from "../../../../../../Context";
+import { closeUnsortedArchive } from "../../../../../slices/projectRenderSlice";
+import { useDispatch } from "react-redux";
 
 const ItemDelete = ({ useUnsortedHelpers }) => {
 	const {
@@ -16,7 +18,13 @@ const ItemDelete = ({ useUnsortedHelpers }) => {
 		deletingSelectedItems, setDeletingSelectedItems,
 		showSelectorTab, setShowSelectorTab,
 
+
+
+		handleArchive,
+
 	} = useUnsortedHelpers;
+
+	const dispatch = useDispatch();
 
 	return (
 		<Popup
@@ -31,13 +39,14 @@ const ItemDelete = ({ useUnsortedHelpers }) => {
 					subtext='Cancel'
 					borderColor='#707070'
 					border={true}
-					onPress={() => setDeletingSelectedItems(false)}
+					onPress={() => dispatch(closeUnsortedArchive())}
 				/>
 				<EcoButton
 					subtext='Archive'
 					color='#cf6679'
 					onPress={() => {
-						setShowSelectorTab(false);
+						handleArchive();
+						
 					}}
 				/>
 			</View>

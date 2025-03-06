@@ -11,10 +11,12 @@ import Picker from "../../../../../universalComponents/Picker";
 import { useGlobalState } from "../../../../Context";
 import { useDispatch } from "react-redux";
 import SvgButton from "../../../../../ecoUI/SvgButton";
-import { closeUnsorted, replaceSelectedProjectLocation } from "../../../../slices/projectRenderSlice";
+import { openMoveUnsortedDataAction, openUnsortedDataAction, closeUnsorted, replaceSelectedProjectLocation } from "../../../../slices/projectRenderSlice";
 import ItemDelete from "./Popups/ItemDelete";
 import TwoPhotoDisplay from "../../../../../ecoUI/TwoPhotoDisplay";
 import ItemOptions from "./Popups/ItemOptions";
+import UnsortedPreview from "./UnsortedPreview";
+
 
 
 const UnsortedDataPage = ({useProjectHelpers}) => {
@@ -37,11 +39,13 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 		selectedProjectLocation, 
 		openUnsortedSlideUp,
 		openUnsortedData, 
+		unsortedSelectBlueFrame,
+		unsortedMoveData,
 
 
 
 
-		handleToggleMoveDropdown,
+		handleSelectUnsortedItem,
 
 	} = useProjectHelpers;
 
@@ -49,9 +53,16 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 
 	const {
 		showSelectorTab, setShowSelectorTab,
-		selectedItems, setSelectedItems,
 		deletingSelectedItems, setDeletingSelectedItems,
 		showDropdown, setShowDropdown,
+
+
+
+
+		handleToggleBlueFrame,
+		handleMultiSelect,
+		handleToggleMoveDropdown,
+		handleMultiItemMove,
 		
 	} = helpers;
 
@@ -123,10 +134,13 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 						<EcoX />
 					</TouchableOpacity>
 					{
-						selectedItems.length > 0 &&
+						unsortedMoveData.length > 0 &&
 
 						<TouchableOpacity
-							onPress={() => {setShowDropdown(true); setShowMainNav(false)}}
+							onPress={() => {
+								dispatch(openMoveUnsortedDataAction());
+								setShowMainNav(false)
+							}}
 						>
 							<Text style={{
 								fontSize: getResponsiveHeight(15),
@@ -216,9 +230,22 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 												</>
 											)
 										) : stationImageLinks.length > 0 ? (
-											<View style={{
-												flexDirection: 'column',
-											}}>
+											<TouchableOpacity 
+											onPress={() => {
+												if (!showSelectorTab) {
+													dispatch(openUnsortedDataAction()); 
+													handleSelectUnsortedItem(data);
+												} else {
+													handleMultiSelect(data); //if blue, remove from array, if not blue, add to array to move
+													handleToggleBlueFrame(); //toggles visuals
+												}
+											}}
+												style={{
+													flexDirection: 'column',
+													borderWidth: unsortedSelectBlueFrame ? 3 : 0, 
+													borderColor: unsortedSelectBlueFrame ? '#76B1CC' : 'transparent',
+												}}
+											>
 												<Image
 													style={{
 														height: getResponsiveHeight(90),
@@ -236,7 +263,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 												}}>
 													{data.stationName}
 												</Text>
-											</View>
+											</TouchableOpacity>
 										) : (
 											<View style={{
 												flexDirection: 'column',
@@ -292,7 +319,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 			</ScrollView>
 
 			{
-				showSelectorTab && selectedItems.length <= 0 ?
+				showSelectorTab && unsortedMoveData.length <= 0 ?
 
 				<View style={{
 					flex: 1,
@@ -350,7 +377,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 								width: '100%', 
 							}}
 						>
-							{selectedItems.length} Item(s) Selected
+							{unsortedMoveData.length} Item(s) Selected
 						</Text>
 		
 						<TouchableOpacity
@@ -369,22 +396,23 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 
 			
 			{
-				deletingSelectedItems && <ItemDelete useUnsortedHelpers={helpers} />
-			}
-			{
-				openUnsortedSlideUp && <ItemOptions useUnsortedHelpers={helpers} />
+				openUnsortedData &&
+				<UnsortedPreview useProjectHelpers={useProjectHelpers} />
 			}
 			{
 				openMoveUnsortedData &&
 					<Picker 
-						toggler={handleToggleMoveDropdown}
-						name = 'Select Project Location'
-						selected={selectedProjectLocation}
-						set={dispatch(replaceSelectedProjectLocation(selectedProjectLocation))}
-						//wood this work...
-
-					/>
+					toggler={handleToggleMoveDropdown}
+					name = 'Select Project Location'
+					items={projects.map(project => (
+						{label: project.projectName, 
+						value: project.projectName
+					}))}
+					selected={selectedProjectLocation}
+					set={handleMultiItemMove}
+				/>
 			}
+
 			
 		</View>
 	);

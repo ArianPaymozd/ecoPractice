@@ -5,6 +5,8 @@ import { useDispatch } from "react-redux";
 import EcoUserProfileEdit from '../../../../../assets/icons/EcoUserProfileEdit.svg';
 import EcoTrashRed from '../../../../../assets/icons/EcoTrashRed.svg';
 import { openUnsortedArchive, closeUnsortedSlideUpAction, openUnsortedRename } from "../../../../../slices/projectRenderSlice";
+import { useGlobalState } from "../../../../../Context";
+
 
 const ItemOptions = ({ useUnsortedHelpers }) => {
 	const {
@@ -14,12 +16,19 @@ const ItemOptions = ({ useUnsortedHelpers }) => {
     deviceWidth,
   } = useUniversalState();
 
+	const {
+		setShowMainNav
+	} = useGlobalState()
+
 	const dispatch = useDispatch();
 
 	return (
 		<SlideUp
 			padding={true}
-			toggler = {() => {dispatch(closeUnsortedSlideUpAction())}}
+			toggler = {() => {
+				dispatch(closeUnsortedSlideUpAction());
+				setShowMainNav(true);
+			}}
 			zIndex={15}
 		>
 			<Pressable 

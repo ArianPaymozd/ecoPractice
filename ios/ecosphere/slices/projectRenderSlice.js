@@ -35,6 +35,8 @@ const projectRendersSlice = createSlice({
     newUnsortedName: '',
     showUnsortedRename: false,
     showUnsortedArchive: false,
+    unsortedSelectBlueFrame: false,
+    unsortedMoveData:[],
   },
   reducers: {
     openDropdownAction: state => {
@@ -67,6 +69,12 @@ const projectRendersSlice = createSlice({
     closeArchive: state => {
       state.showArchive = false
     },
+    openUnsortedSelectBlueFrame: state => {
+      state.unsortedSelectBlueFrame = true
+    },
+    closeUnsortedSelectBlueFrame: state => {
+      state.unsortedSelectBlueFrame = false
+    },                                                                                            
     openUnsortedArchive: state => {
       state.showUnsortedArchive = true
     },
@@ -122,6 +130,10 @@ const projectRendersSlice = createSlice({
     replaceProjects: (state, action) => {
       if (typeof action.payload === 'array')
       state.sortedProjects = action.payload
+    },
+    replaceUnsortedMoveData: (state, action) => {
+      if (typeof action.payload === 'array')
+      state.unsortedMoveData = action.payload
     },
     replaceForms: (state, action) => {
       if (Array.isArray(action.payload))
@@ -241,6 +253,9 @@ export const {
   closeUnsortedRename,
   openUnsortedArchive,
   closeUnsortedArchive,
+  openUnsortedSelectBlueFrame,
+  closeUnsortedSelectBlueFrame,
+  replaceUnsortedMoveData,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -274,6 +289,8 @@ export const selectOpenUnsortedSlideUp = state => state.projectRender.openUnsort
 export const selectNewUnsortedName = state => state.projectRender.newUnsortedName
 export const selectShowUnsortedRename = state => state.projectRender.showUnsortedRename
 export const selectShowUnsortedArchive = state => state.projectRender.showUnsortedArchive
+export const selectUnsortedSelectBlueFrame = state => state.projectRender.unsortedSelectBlueFrame
+export const selectUnsortedMoveData = state => state.projectRender.unsortedMoveData
 
 
 

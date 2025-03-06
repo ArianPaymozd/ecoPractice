@@ -6,10 +6,12 @@ import EcoMore from '../../../../assets/icons/EcoMore.svg';
 import { useGlobalState } from "../../../../Context";
 import { useDispatch } from "react-redux";
 import SvgButton from "../../../../../ecoUI/SvgButton";
-import { closeUnsortedDataAction, openUnsortedSlideUpAction, closeUnsortedSlideUpAction,} from "../../../../slices/projectRenderSlice";
+import { replaceSelectedProjectLocation, closeMoveUnsortedDataAction, openMoveUnsortedDataAction, closeUnsortedDataAction, openUnsortedSlideUpAction, closeUnsortedSlideUpAction,} from "../../../../slices/projectRenderSlice";
 import ItemOptions from "./Popups/ItemOptions";
 import ItemRename from "./Popups/ItemRename";
 import ItemDelete from "./Popups/ItemDelete";
+import Picker from "../../../../../universalComponents/Picker";
+
 
 const UnsortedPreview = ({useProjectHelpers}) => {
 	const {
@@ -18,6 +20,7 @@ const UnsortedPreview = ({useProjectHelpers}) => {
 		deviceHeight,
 		deviceWidth,
 		images,
+		projects, 
 	} = useUniversalState();
 
 	const {
@@ -31,16 +34,23 @@ const UnsortedPreview = ({useProjectHelpers}) => {
 		openUnsortedSlideUp,
 		showUnsortedRename,
 		showUnsortedArchive,
+		selectedProjectLocation,
 
 
 
 
 		handleSelectUnsortedItem,
+
 	} = useProjectHelpers;
 
 	const helpers = useUnsortedHelpers(useProjectHelpers);
 
-	//add unsorted helpers here
+	const {
+
+		handleMove,
+		handleToggleMoveDropdown,
+
+	} = helpers;
 
 	const dispatch = useDispatch();
 
@@ -85,7 +95,10 @@ const UnsortedPreview = ({useProjectHelpers}) => {
 					alignItems: 'center',
 				}}>
 					<TouchableOpacity
-						onPress={() => {}}
+						onPress={() => {
+							dispatch(openMoveUnsortedDataAction());
+							setShowMainNav(false);
+						}}
 					>
 						<Text style={{
 							fontSize: getResponsiveHeight(16),
@@ -153,6 +166,7 @@ const UnsortedPreview = ({useProjectHelpers}) => {
 				/>
 				}
 			</View>
+			{console.log(':3', selectedUnsortedItem)}
 			{
 				openUnsortedSlideUp && <ItemOptions useUnsortedHelpers={helpers} />
 			}
@@ -161,6 +175,19 @@ const UnsortedPreview = ({useProjectHelpers}) => {
 			}
 			{
 				showUnsortedArchive && <ItemDelete useProjectHelpers={useProjectHelpers} useUnsortedHelpers={helpers} />
+			}
+			{
+				openMoveUnsortedData &&
+					<Picker 
+						toggler={handleToggleMoveDropdown}
+						name = 'Select Project Location'
+						items={projects.map(project => (
+							{label: project.projectName, 
+							value: project.projectName
+						}))}
+						selected={selectedProjectLocation}
+						set={handleMove}
+					/>
 			}
 	</View>
 	);
