@@ -2324,9 +2324,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleUnselectElement = () => {
-    if (selected && selected.elementType === "table") {
-      dispatch(editElement(selected))
+    if (selected) {
+      dispatch(editElement({...selected, width: resizeWidth.value, height: resizeHeight.value}))
     }
+    
     setSelected(null)
     setAdjustingDimensions(null)
     setMoving(false)

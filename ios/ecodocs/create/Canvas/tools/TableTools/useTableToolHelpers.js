@@ -49,6 +49,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
   const [showRadioTools, setShowRadioTools] = useState(false)
   const [showAlignmentTools, setShowAlignmentTools] = useState(false)
   const [selectedElement, setSelectedElement] = useState(null)
+  const [activeBorders, setActiveBorders] = useState({})
 
 
   
@@ -95,6 +96,34 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     setColumnCount(Object.keys(selected).filter(key => key.startsWith("column_")).length)
     setRowCount(Object.keys(selected).filter(key => key.startsWith("row_")).length)
   }, [selected])
+
+  useEffect(() => {
+    const top = selectedCells.topRow
+    const bottom = selectedCells.bottomRow
+    const left = selectedCells.leftColumn
+    const right = selectedCells.rightColumn
+    const hiddenH = selected.hiddenHorizontalBorders
+    const hiddenV = selected.hiddenVerticalBorders
+
+    let topBorder = []
+    let bottomBorder = []
+    let leftBorder = []
+    let rightBorder = []
+    let innerBorder = []
+    let outsideBorder = []
+    let allBorder = []
+
+    for (let i = top; i <= bottom + 1; i++) {
+      for (let j = left; j <= right + 1; j++) {
+        if (!hiddenH.some(border => border[0] === i && border[1] === j) && !hiddenV.some(border => border[0] === i && border[1] === j)) continue
+        if (i === top && hiddenH.some(border => border[0] === i && border[1] === j)) topBorder.push([i, j])
+        if (i === bottom + 1 && hiddenH.some(border => border[0] === i && border[1] === j)) bottomBorder.push([i, j])
+        if (j === left && hiddenV.some(border => border[0] === i && border[1] === j)) leftBorder.push([i, j])
+        if (j === right + 1 && hiddenV.some(border => border[0] === i && border[1] === j)) rightBorder.push([i, j])
+      }
+    }
+    
+  }, [selectedCells])
   
   
   

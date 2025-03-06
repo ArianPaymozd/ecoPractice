@@ -1,6 +1,6 @@
 import { Dimensions, Text, TouchableOpacity, View } from "react-native"
 import { TextInput } from "react-native-gesture-handler"
-import Animated from "react-native-reanimated"
+import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated"
 import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
@@ -26,6 +26,10 @@ const Radio = ({ element, index, useCanvasHelpers }) => {
 		selectedText, setSelectedText,
 
 
+		resizeHeight,
+		resizeWidth,
+
+
 
 
 		dragStyles,
@@ -34,6 +38,18 @@ const Radio = ({ element, index, useCanvasHelpers }) => {
 		handleEditElement,
 		handleSelectElement,
 	} = useCanvasHelpers
+
+	const circleMargin = isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(12)
+
+
+	const textWidthStyle = useAnimatedStyle(() => {
+		const optionAmount = Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_label")).length
+		const circleWidth = resizeHeight.value / (optionAmount * 2) + circleMargin + 2
+
+		return {
+			width: resizeWidth.value - circleWidth,
+		}
+	})
 
 
 
@@ -59,6 +75,7 @@ const Radio = ({ element, index, useCanvasHelpers }) => {
 							const font = element[`radio_${idx}_font`]
 							const size = element[`radio_${idx}_size`]
 							const optionAmount = Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_label")).length
+							const circleWidth = selected ? resizeHeight.value / (optionAmount * 2) + circleMargin + 2 : element.height / (optionAmount * 2) + circleMargin + 2
 
 							return (
 								<View style={{
@@ -67,13 +84,13 @@ const Radio = ({ element, index, useCanvasHelpers }) => {
 									// marginBottom: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
 									// marginRight: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(40),
 									marginBottom:  `${5 / optionAmount}%`,
-									marginRight: `${5 / optionAmount}%`,
+									// marginRight: `${5 / optionAmount}%`,
 								}}>
 									<View
 										style={{
 											// height: isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(26),
 											// width: isTablet ? getResponsiveTabletWidth(20) : getResponsiveHeight(26),
-											height: `${100 / optionAmount}%`,
+											height: element.height / (optionAmount * 2),
 											aspectRatio: 1,
 											borderWidth: isTablet ? 1.5 : 1.75,
 											borderColor: "#c6c6c6",
@@ -82,23 +99,35 @@ const Radio = ({ element, index, useCanvasHelpers }) => {
 											justifyContent: "center",
 											alignItems: "center",
 										}} />
-									<View style={{
-										borderBottomWidth: underline ? 1 : 0,
-										borderBottomColor: underline ? 'black' : 'transparent',
-									}}>
-										<Text style={{
-											//fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(16),
-											fontFamily: font,
-											fontSize: size,
-											fontWeight: bold ? 'bold' : 'normal',
-											fontStyle: italic || !value ? 'italic' : 'normal',
-											//textDecorationLine: underline ? 'underline' : 'none',
-											color: value ? 'black' : 'gray',
-											flexWrap: 'wrap',
-										}}>
+										{!selected && <Text 
+											style={{
+												//fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(16),
+												fontFamily: font,
+												fontSize: size,
+												fontWeight: bold ? 'bold' : 'normal',
+												fontStyle: italic || !value ? 'italic' : 'normal',
+												textDecorationLine: underline ? 'underline' : 'none',
+												color: value ? 'black' : 'gray',
+												flexWrap: 'wrap',
+												width: element.width - circleWidth,
+											}}
+										>
 											{value === '' ? `Option ${parseInt(idx) + 1}` : value}
-										</Text>
-									</View>
+										</Text>}
+										{selected && <Animated.Text 
+											style={[{
+												//fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(16),
+												fontFamily: font,
+												fontSize: size,
+												fontWeight: bold ? 'bold' : 'normal',
+												fontStyle: italic || !value ? 'italic' : 'normal',
+												textDecorationLine: underline ? 'underline' : 'none',
+												color: value ? 'black' : 'gray',
+												flexWrap: 'wrap',
+											}, textWidthStyle]}
+										>
+											{value === '' ? `Option ${parseInt(idx) + 1}` : value}
+										</Animated.Text>}
 								</View>
 							)
 						})

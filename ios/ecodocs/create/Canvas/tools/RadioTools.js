@@ -24,7 +24,8 @@ const RadioTools = ({useCanvasHelpers}) => {
     deviceWidth,
     getResponsiveHeight,
     getResponsiveWidth,
-    useKeyboard
+    useKeyboard,
+    isTablet,
   } = useUniversalState()
 
 
@@ -39,6 +40,8 @@ const RadioTools = ({useCanvasHelpers}) => {
 
     nativeFonts,
     nonNativeFonts,
+    resizeWidth,
+    resizeHeight,
 
 
 
@@ -55,6 +58,8 @@ const RadioTools = ({useCanvasHelpers}) => {
   const keyboardHeight = useKeyboard()
   const [focusedItem, setFocusedItem] = useState(null)
   const [keyboardOpen, setKeyboardOpen] = useState(false);
+
+	const circleMargin = isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(12)
 
   useEffect(() => {
     const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => {
@@ -259,6 +264,7 @@ const RadioTools = ({useCanvasHelpers}) => {
                   const underline = selected[`radio_${count}_underline`]
                   const font = selected[`radio_${count}_font`]
                   const size = selected[`radio_${count}_size`]
+                  const optionAmount = Object.keys(selected).filter(key => key.startsWith("radio_") && key.endsWith("_label")).length
                   return (
                     <View style={{
                       flexDirection: 'row',
@@ -300,6 +306,14 @@ const RadioTools = ({useCanvasHelpers}) => {
                         onFocus={() => setFocusedItem(count)}
                         onBlur={() => setFocusedItem(null)}
                         keyboardAppearance='dark'
+                        onContentSizeChange={(e) => {
+                          const circleWidth = resizeHeight.value / (optionAmount * 2) + circleMargin + 2
+                          const contentWidth = e.nativeEvent.contentSize.width
+                          const maxWidth = resizeWidth.value - circleWidth
+                          if (contentWidth > maxWidth && maxWidth > contentWidth - size) {
+                            resizeWidth.value = contentWidth + circleWidth
+                          }
+                        }}
                       />
                     </View>
                   )
