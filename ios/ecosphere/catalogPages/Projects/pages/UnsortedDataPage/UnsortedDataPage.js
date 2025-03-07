@@ -11,7 +11,7 @@ import Picker from "../../../../../universalComponents/Picker";
 import { useGlobalState } from "../../../../Context";
 import { useDispatch } from "react-redux";
 import SvgButton from "../../../../../ecoUI/SvgButton";
-import { openSelectorMode, closeSelectorMode, openUnsortedArchive, openMoveUnsortedDataAction, openUnsortedDataAction, closeUnsorted, replaceSelectedProjectLocation } from "../../../../slices/projectRenderSlice";
+import { openSelectorMode, closeSelectorMode, openUnsortedArchive, openMoveUnsortedDataAction, openUnsortedDataAction, closeUnsorted, replaceSelectedProjectLocation, replaceUnsortedMoveData } from "../../../../slices/projectRenderSlice";
 import ItemDelete from "./Popups/ItemDelete";
 import TwoPhotoDisplay from "../../../../../ecoUI/TwoPhotoDisplay";
 import ItemOptions from "./Popups/ItemOptions";
@@ -94,7 +94,8 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 							style={{
 								marginRight: getResponsiveWidth(20),
 							}}
-							onPress={() => {dispatch(closeUnsorted());}}
+							onPress={() => {
+								dispatch(closeUnsorted());}}
 						>
 							<EcoBack height={getResponsiveHeight(18)} width={getResponsiveWidth(11)}/>
 						</SvgButton>
@@ -108,7 +109,10 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 						</Text>
 					</View>
 					<TouchableOpacity
-						onPress={() => {dispatch(openSelectorMode()); setShowMainNav(false)}}
+						onPress={() => {
+							dispatch(openSelectorMode()); 
+							setShowMainNav(false)
+						}}
 					>
 						<Text style={{
 							fontSize: getResponsiveHeight(16),
@@ -128,7 +132,11 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 					paddingHorizontal: getResponsiveWidth(16),
 				}}>
 					<TouchableOpacity
-						onPress={() => {dispatch(closeSelectorMode()); setShowMainNav(true)}}
+						onPress={() => {
+							dispatch(closeSelectorMode()); 
+							setShowMainNav(true);
+							dispatch(replaceUnsortedMoveData([]));
+						}}
 					>
 						<EcoX />
 					</TouchableOpacity>
@@ -283,7 +291,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 			</ScrollView>
 
 			{
-				selectorMode && unsortedMoveData.length <= 0 ?
+				selectorMode && unsortedMoveData.length === 0 ?
 
 				<View style={{
 					flex: 1,
@@ -291,15 +299,17 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 					alignItems: 'center',
 				}}>
 					<View style={{
-						backgroundColor: 'rgba(0, 0, 0, .83)',
+						backgroundColor: '#222222',
 						borderTopRightRadius: 5,
 						borderTopLeftRadius: 5,
 						paddingTop: getResponsiveHeight(16),
-						paddingBottom: getResponsiveHeight(28),
+						paddingBottom: getResponsiveHeight(32),
 						alignItems: 'center',
 						justifyContent: 'center',
 						width: '100%',
 						paddingHorizontal: getResponsiveWidth(16),
+						borderTopWidth: 0.5,
+						borderColor: '#5a5a5a',
 					}}>
 						<Text style={{
 							fontSize: getResponsiveHeight(15),
@@ -324,12 +334,14 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 							borderTopRightRadius: 5,
 							borderTopLeftRadius: 5,
 							paddingTop: getResponsiveHeight(16),
-							paddingBottom: getResponsiveHeight(28),
+							paddingBottom: getResponsiveHeight(32),
 							paddingHorizontal: getResponsiveWidth(16),
 							alignItems: 'center',
 							justifyContent: 'center',
 							width: '100%',
 							position: 'relative',
+							borderTopWidth: 0.5,
+							borderColor: '#5a5a5a',
 						}}
 					>
 						<Text

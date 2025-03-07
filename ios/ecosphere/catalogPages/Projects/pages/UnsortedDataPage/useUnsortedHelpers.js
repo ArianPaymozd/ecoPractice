@@ -88,9 +88,11 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 	const handleMultiItemMove = async (projectName) => {
 
 		const projectInfo = projects.find((project) => project.projectName === projectName);
+		let updatedData = unsortedData
 
-		unsortedMoveData.forEach(async (item) => {
-			if (selectedUnsortedItem.stationID) {
+		for (const item of unsortedMoveData) {
+
+			if (item.stationID) {
 				await fetch(`${Config.ECOSNAP_SERVER}/api/station/assign`, {
 					method: 'POST',
 					headers: {
@@ -98,17 +100,17 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 						Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
 					},
 					body: JSON.stringify({
-						stationID: selectedUnsortedItem.stationID,
+						stationID: item.stationID,
 						projectID: projectInfo.projectID,
 						projectName: projectInfo.projectName,
 					}),
 				});
 	
-				await updateStations(projectInfo.projectID);
-	
+				updatedData = updatedData.filter(data => data.stationID !== item.stationID);
+					
 			}
 	
-			if (selectedUnsortedItem.formID) {
+			if (item.formID) {
 				await fetch(`${Config.ECODOCS_SERVER}/api/forms/move`, {
 					method: 'POST',
 					headers: {
@@ -116,19 +118,23 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 						Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
 					},
 					body: JSON.stringify({
-						formID: selectedUnsortedItem.formID,
+						formID: item.formID,
 						projectID: projectInfo.projectID,
 					}),
 				});
-	
-				await getProjectDocs(projectInfo.projectID);
-	
-			}
 
-		});
+				updatedData = updatedData.filter(data => data.formID !== item.formID);
+					
+			}
+			await updateStations(projectInfo.projectID);
+			await getProjectDocs(projectInfo.projectID);
+		}
+
+		dispatch(replaceUnsortedData(updatedData));
 
 		dispatch(closeMoveUnsortedDataAction());
 		dispatch(closeSelectorMode());
+		dispatch(replaceUnsortedMoveData([]));
 		dispatch(replacePopupMsg({ message: `Data moved!`, success: true }));
 		dispatch(triggerPopupMsgClear());
 
@@ -192,7 +198,6 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		let updatedData = unsortedData
       
 		if (selectorMode) {
-			{console.log('move data', unsortedMoveData)}
 			for (const item of unsortedMoveData) {
 				if (item.stationID) {
 					await deleteStation(item.stationID);
@@ -224,9 +229,9 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 				if (selectedUnsortedItem.stationID) {
 					await deleteStation(selectedUnsortedItem.stationID);
 					await updateStations(selectedUnsortedItem.projectID);
-					stationInfo = await getProjectStations(selectedUnsortedItem.projectID);
-					stationInfo = stationInfo.find(station => station.stationID === selectedUnsortedItem.stationID);
-					dispatch(replaceSelectedUnsortedItem(stationInfo));
+					await getProjectStations(selectedUnsortedItem.projectID);
+					//stationInfo = stationInfo.find(station => station.stationID === selectedUnsortedItem.stationID);
+					dispatch(replaceSelectedUnsortedItem(null));
 				
 					
 					newUnsortedData = unsortedData.filter(item => item.stationID !== selectedUnsortedItem.stationID);
@@ -247,9 +252,9 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 						}),
 					})
 					await getProjectDocs(selectedUnsortedItem.projectID);
-					docsInfo = await getProjectDocs(selectedUnsortedItem.projectID);
-					docsInfo = docsInfo.find(doc => doc.formID === selectedUnsortedItem.formID);
-					dispatch(replaceSelectedUnsortedItem(docsInfo));
+					await getProjectDocs(selectedUnsortedItem.projectID);
+					//docsInfo = docsInfo.find(doc => doc.formID === selectedUnsortedItem.formID);
+					dispatch(replaceSelectedUnsortedItem(null));
 					
 					newUnsortedData = unsortedData.filter(item => item.formID !== selectedUnsortedItem.formID);
 					dispatch(replaceUnsortedData(newUnsortedData));
@@ -264,6 +269,7 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		dispatch(replaceUnsortedMoveData([]));
 		dispatch(closeUnsortedSlideUpAction());
 		dispatch(closeUnsortedDataAction());
+		setShowMainNav(true);
 		dispatch(replacePopupMsg({ message: `Data archived!`, success: true }));
 		dispatch(triggerPopupMsgClear());
 

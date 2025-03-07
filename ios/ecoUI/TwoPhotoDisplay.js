@@ -33,6 +33,8 @@ const TwoPhotoDisplay = ({
 			style={{
 				height: getResponsiveHeight(height),
 				width: getResponsiveWidth(width),
+				borderWidth: border ? 3 : 0,
+				borderColor: border ? '#76B1CC' : 'transparent',
 			}}
     >
 			{images ? 
@@ -45,8 +47,6 @@ const TwoPhotoDisplay = ({
 							bottom: backBottom,
 							left: backLeft,
 							borderRadius: 1,
-							borderWidth: border ? 3 : 0,
-							borderColor: border ? '#76B1CC' : 'transparent',
 						}}
 						source={{ uri: backImage }}
 					/>
