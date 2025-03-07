@@ -1589,6 +1589,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
       zoomStart.value = { x: zoomX.value, y: zoomY.value }
     })
     .onUpdate((event) => {
+      if (event.numberOfPointers !== 2) return
       const newScale = startScale.value * event.scale
       const newHeight = docInfo.height * newScale
       const newWidth = docInfo.width * newScale
