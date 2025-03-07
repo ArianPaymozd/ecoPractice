@@ -14,7 +14,8 @@ const TwoPhotoDisplay = ({
 	backLeft=0,
 	backBottom=-10, 
 	onPress,
-	images=true
+	images=true,
+	border=false,
 }) => {
   
   const { 
@@ -30,8 +31,8 @@ const TwoPhotoDisplay = ({
     <TouchableOpacity
       onPress={onPress}
 			style={{
-				height: getResponsiveHeight(104),
-				width: getResponsiveWidth(171),
+				height: getResponsiveHeight(height),
+				width: getResponsiveWidth(width),
 			}}
     >
 			{images ? 
@@ -44,6 +45,8 @@ const TwoPhotoDisplay = ({
 							bottom: backBottom,
 							left: backLeft,
 							borderRadius: 1,
+							borderWidth: border ? 3 : 0,
+							borderColor: border ? '#76B1CC' : 'transparent',
 						}}
 						source={{ uri: backImage }}
 					/>

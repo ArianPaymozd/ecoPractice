@@ -37,6 +37,7 @@ const projectRendersSlice = createSlice({
     showUnsortedArchive: false,
     unsortedSelectBlueFrame: false,
     unsortedMoveData:[],
+    selectorMode: false,
   },
   reducers: {
     openDropdownAction: state => {
@@ -62,6 +63,12 @@ const projectRendersSlice = createSlice({
     },
     closeUnsortedSlideUpAction: state => {
       state.openUnsortedSlideUp = false
+    },
+    openSelectorMode: state => {
+      state.selectorMode = true
+    },
+    closeSelectorMode: state => {
+      state.selectorMode = false
     },
     openArchive: state => {
       state.showArchive = true
@@ -132,7 +139,7 @@ const projectRendersSlice = createSlice({
       state.sortedProjects = action.payload
     },
     replaceUnsortedMoveData: (state, action) => {
-      if (typeof action.payload === 'array')
+      if (Array.isArray(action.payload))
       state.unsortedMoveData = action.payload
     },
     replaceForms: (state, action) => {
@@ -256,6 +263,8 @@ export const {
   openUnsortedSelectBlueFrame,
   closeUnsortedSelectBlueFrame,
   replaceUnsortedMoveData,
+  openSelectorMode,
+  closeSelectorMode,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -291,7 +300,7 @@ export const selectShowUnsortedRename = state => state.projectRender.showUnsorte
 export const selectShowUnsortedArchive = state => state.projectRender.showUnsortedArchive
 export const selectUnsortedSelectBlueFrame = state => state.projectRender.unsortedSelectBlueFrame
 export const selectUnsortedMoveData = state => state.projectRender.unsortedMoveData
-
+export const selectSelectorMode = state => state.projectRender.selectorMode
 
 
 export default projectRendersSlice.reducer

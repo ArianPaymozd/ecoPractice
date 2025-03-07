@@ -463,7 +463,7 @@ const useExportHelpers = () => {
                       <path d="M91 69.3404L100.608 59.7303C100.74 59.5988 100.896 59.4944 101.067 59.4233C101.239 59.3521 101.423 59.3154 101.609 59.3154C101.795 59.3154 101.979 59.3521 102.151 59.4233C102.323 59.4944 102.479 59.5988 102.61 59.7303L119.169 76.2911" stroke="#C7C7C7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                   </div>`
-              }
+              }hAN
               ${
                 images.length >= 5 ?
                   ` <img src="${images[4].imageLink}"/>`

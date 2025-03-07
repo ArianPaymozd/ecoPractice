@@ -11,7 +11,7 @@ import Picker from "../../../../../universalComponents/Picker";
 import { useGlobalState } from "../../../../Context";
 import { useDispatch } from "react-redux";
 import SvgButton from "../../../../../ecoUI/SvgButton";
-import { openMoveUnsortedDataAction, openUnsortedDataAction, closeUnsorted, replaceSelectedProjectLocation } from "../../../../slices/projectRenderSlice";
+import { openSelectorMode, closeSelectorMode, openUnsortedArchive, openMoveUnsortedDataAction, openUnsortedDataAction, closeUnsorted, replaceSelectedProjectLocation } from "../../../../slices/projectRenderSlice";
 import ItemDelete from "./Popups/ItemDelete";
 import TwoPhotoDisplay from "../../../../../ecoUI/TwoPhotoDisplay";
 import ItemOptions from "./Popups/ItemOptions";
@@ -41,6 +41,8 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 		openUnsortedData, 
 		unsortedSelectBlueFrame,
 		unsortedMoveData,
+		showUnsortedArchive,
+		selectorMode,
 
 
 
@@ -52,7 +54,6 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 	const helpers = useUnsortedHelpers(useProjectHelpers);
 
 	const {
-		showSelectorTab, setShowSelectorTab,
 		deletingSelectedItems, setDeletingSelectedItems,
 		showDropdown, setShowDropdown,
 
@@ -77,7 +78,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 			zIndex: 10,
 			position: 'absolute',
 		}}>
-			{!showSelectorTab ?
+			{!selectorMode ?
 				<View style={{
 					flexDirection: 'row',
 					alignItems: 'center',
@@ -107,7 +108,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 						</Text>
 					</View>
 					<TouchableOpacity
-						onPress={() => {setShowSelectorTab(true); setShowMainNav(false)}}
+						onPress={() => {dispatch(openSelectorMode()); setShowMainNav(false)}}
 					>
 						<Text style={{
 							fontSize: getResponsiveHeight(16),
@@ -123,13 +124,11 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 					flexDirection: 'row',
 					alignItems: 'center',
 					justifyContent: 'space-between',
+					marginTop: getResponsiveHeight(60),
+					paddingHorizontal: getResponsiveWidth(16),
 				}}>
 					<TouchableOpacity
-						onPress={() => {setShowSelectorTab(false); setShowMainNav(true)}}
-						style={{
-							marginTop: getResponsiveHeight(60),
-							paddingHorizontal: getResponsiveWidth(16),
-						}}
+						onPress={() => {dispatch(closeSelectorMode()); setShowMainNav(true)}}
 					>
 						<EcoX />
 					</TouchableOpacity>
@@ -166,29 +165,41 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 						flexWrap: 'wrap',
 						justifyContent: 'space-between',
 					}}>
-						{unsortedData.map((data, idx) => {
-							let stationImageLinks = []
-							let docs = null
-							if (data.stationID) {
-								const stationImages = images.filter((image) => image.stationID === data.stationID);
-								stationImageLinks = stationImages.map((image) => image.imageLink);
-							} else { 
-								docs = projectDocs.find((doc) => doc.formID === data.formID).image;
-							}
-							return (
-								<View 
-									key={idx}
-									style={{
-										position: 'relative',
-										width: getResponsiveWidth(171),
-										marginBottom: getResponsiveHeight(40),
-										justifyContent: 'space-between',
-									}}
-								>
-									{data.stationID ? (
-										data.numDirections > 1 ? (
-											stationImageLinks.length > 0 ? (
-												<>
+						{unsortedData
+							.map((data, idx) => {
+								let stationImageLinks = []
+								let docs = null
+								if (data.stationID) {
+									const stationImages = images.filter((image) => image.stationID === data.stationID);
+									stationImageLinks = stationImages.map((image) => image.imageLink);
+								} else { 
+									docs = projectDocs.find((doc) => doc.formID === data.formID).image;
+								}
+								return (
+									<View 
+										key={idx}
+										style={{
+											position: 'relative',
+											width: getResponsiveWidth(171),
+											marginBottom: getResponsiveHeight(40),
+											justifyContent: 'space-between',
+										}}
+									>
+										{data.stationID ? (
+											<TouchableOpacity 
+												onPress={() => {
+													if (!selectorMode) {
+														dispatch(openUnsortedDataAction()); 
+														handleSelectUnsortedItem(data);
+													} else {
+														handleMultiSelect(data); 
+													}
+												}}
+												style={{
+													flexDirection: 'column',
+												}}
+											>
+												{data.numDirections > 1 ?
 													<TwoPhotoDisplay
 														height={68}
 														width={129}
@@ -198,63 +209,28 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 														backLeft={0}
 														frontTop={35}
 														frontLeft={42}
+														border={unsortedMoveData.some((item) => item.stationID === data.stationID)}
 													/>
-													<Text style={{
-														color: '#F1F1F1',
-														fontSize: getResponsiveHeight(14),
-														fontFamily: 'Poppins-Medium',
-														marginTop: getResponsiveHeight(12),
-													}}>
-														{data.stationName}
-													</Text>
-												</>
-											) : (
-												<>
-													<TwoPhotoDisplay
-														height={68}
-														width={129}
-														images={false}
-														backBottom={35}
-														backLeft={0}
-														frontTop={35}
-														frontLeft={42}
+													:
+													<Image
+														style={{
+															height: getResponsiveHeight(90),
+															width: getResponsiveWidth(170),
+															borderRadius: 1,
+															borderWidth: 
+															(
+																unsortedMoveData.some(
+																	(item) => item.stationID === data.stationID)
+															) ? 3 : 0, 
+														borderColor: 
+															(
+																unsortedMoveData.some(
+																	(item) => item.stationID === data.stationID)
+															) ? '#76B1CC' : 'transparent',
+														}}
+														source={{ uri: stationImageLinks[0] }}
 													/>
-													<Text style={{
-														color: '#F1F1F1',
-														fontSize: getResponsiveHeight(14),
-														fontFamily: 'Poppins-Medium',
-														marginTop: getResponsiveHeight(12),
-													}}>
-														{data.stationName}
-													</Text>
-												</>
-											)
-										) : stationImageLinks.length > 0 ? (
-											<TouchableOpacity 
-											onPress={() => {
-												if (!showSelectorTab) {
-													dispatch(openUnsortedDataAction()); 
-													handleSelectUnsortedItem(data);
-												} else {
-													handleMultiSelect(data); //if blue, remove from array, if not blue, add to array to move
-													handleToggleBlueFrame(); //toggles visuals
 												}
-											}}
-												style={{
-													flexDirection: 'column',
-													borderWidth: unsortedSelectBlueFrame ? 3 : 0, 
-													borderColor: unsortedSelectBlueFrame ? '#76B1CC' : 'transparent',
-												}}
-											>
-												<Image
-													style={{
-														height: getResponsiveHeight(90),
-														width: getResponsiveWidth(170),
-														borderRadius: 1,
-														backgroundColor: '#afafaf',
-													}}
-													source={{ uri: stationImageLinks[0] }}
-												/>
 												<Text style={{
 													color: '#F1F1F1',
 													fontSize: getResponsiveHeight(14),
@@ -264,62 +240,50 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 													{data.stationName}
 												</Text>
 											</TouchableOpacity>
-										) : (
-											<View style={{
-												flexDirection: 'column',
-											}}>
-												<View
+										) : ( 
+											docs.image && (
+												<TouchableOpacity 
+													onPress={() => {
+														if (!selectorMode) {
+															dispatch(openUnsortedDataAction()); 
+															handleSelectUnsortedItem(data);
+														} else {
+															handleMultiSelect(data); 
+														}
+													}}
 													style={{
-														height: getResponsiveHeight(90),
-														width: getResponsiveWidth(170),
-														borderRadius: 1,
-														backgroundColor: '#afafaf',
-														alignItems: 'center',
-														justifyContent: 'center',
+														flexDirection: 'column',
+														borderWidth: 
+															(
+																unsortedMoveData.some(
+																	(item) => item.stationID === data.stationID)
+															) ? 3 : 0, 
+														borderColor: 
+															(
+																unsortedMoveData.some(
+																	(item) => item.stationID === data.stationID)
+															) ? '#76B1CC' : 'transparent',
 													}}
-												/>
-													<Text style={{
-														color: '#F1F1F1',
-														fontSize: getResponsiveHeight(14),
-														fontFamily: 'Poppins-Medium',
-														marginTop: getResponsiveHeight(12),
-													}}>
-														{data.stationName}
-													</Text>
-											</View>
-										)
-									) : ( 
-										docs.image ? (
-											<>
-												<Image 
-														style={{
-														height: getResponsiveHeight(208),
-														width: getResponsiveWidth(171),
-													}}
-													source={{ uri: docs.image }}
-												/>
-											</>
-										) : (
-											<>
-												<Image 
-														style={{
-														height: getResponsiveHeight(208),
-														width: getResponsiveWidth(171),
-														backgroundColor: '#afafaf',
-													}}
-												/>
-											</>
-										)
-									)}
-								</View>
-							);
-						})}
+												>
+													<Image 
+															style={{
+															height: getResponsiveHeight(208),
+															width: getResponsiveWidth(171),
+														}}
+														source={{ uri: docs.image }}
+													/>
+												</TouchableOpacity>
+										))}
+									</View>
+								);
+							})
+						}
 					</View>
 				</Pressable>
 			</ScrollView>
 
 			{
-				showSelectorTab && unsortedMoveData.length <= 0 ?
+				selectorMode && unsortedMoveData.length <= 0 ?
 
 				<View style={{
 					flex: 1,
@@ -386,7 +350,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 								right: getResponsiveWidth(16), 
 								transform: [{ translateY: -7 }], 
 							}}
-							onPress={() => {setDeletingSelectedItems(true)}}
+							onPress={() => {dispatch(openUnsortedArchive()); setShowMainNav(false)}}
 						>
 							<EcoTrash />
 						</TouchableOpacity>
@@ -398,6 +362,10 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 			{
 				openUnsortedData &&
 				<UnsortedPreview useProjectHelpers={useProjectHelpers} />
+			}
+			{
+				showUnsortedArchive &&
+				<ItemDelete useProjectHelpers={useProjectHelpers} useUnsortedHelpers={helpers}/>
 			}
 			{
 				openMoveUnsortedData &&

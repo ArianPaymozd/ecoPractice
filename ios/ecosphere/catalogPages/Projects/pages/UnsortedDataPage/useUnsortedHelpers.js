@@ -3,7 +3,7 @@ import { useUniversalState } from "../../../../../Context";
 import { useDispatch } from "react-redux";
 import { useGlobalState } from "../../../../Context";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../../../slices/globalValuesSlice";
-import { replaceUnsortedMoveData, closeUnsortedSelectBlueFrame, openUnsortedSelectBlueFrame, closeUnsortedDataAction, closeUnsortedArchive, replaceUnsortedData, replaceSelectedUnsortedItem, openMoveUnsortedDataAction, replaceNewUnsortedName, closeMoveUnsortedDataAction, closeUnsortedRename, closeUnsortedSlideUpAction,} from "../../../../slices/projectRenderSlice";
+import { openSelectorMode, closeSelectorMode, replaceUnsortedMoveData, closeUnsortedSelectBlueFrame, openUnsortedSelectBlueFrame, closeUnsortedDataAction, closeUnsortedArchive, replaceUnsortedData, replaceSelectedUnsortedItem, openMoveUnsortedDataAction, replaceNewUnsortedName, closeMoveUnsortedDataAction, closeUnsortedRename, closeUnsortedSlideUpAction,} from "../../../../slices/projectRenderSlice";
 import Config from "../../../../../Config";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
@@ -33,6 +33,7 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		selectedProjectLocation,
 		unsortedSelectBlueFrame,
 		unsortedMoveData,
+		selectorMode, 
 
 
 
@@ -41,9 +42,11 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 	const dispatch = useDispatch();
 
 	// STATE VALUES
-	
-	const [showSelectorTab, setShowSelectorTab] = useState(false);
+
 	const [deletingSelectedItems, setDeletingSelectedItems] = useState(false);
+
+
+	// useEffects
 
 
 	// HANDLERS
@@ -56,24 +59,28 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		setShowMainNav(!status);
 	}
 
-	const handleToggleBlueFrame = (status) => {
-		if (status) {
-			dispatch(openUnsortedSelectBlueFrame());
-		} else {
-			dispatch(closeUnsortedSelectBlueFrame());
-		}
-	}
+	const handleMultiSelect = (data) => {
+		let newSelectedItems = [...unsortedMoveData];
 
-	const handleMultiSelect = (item) => {
-		let newSelectedItems = [];
+		if (data.stationID) {
+			if (unsortedMoveData.some((item) => item.stationID === data.stationID)) {
+				newSelectedItems = unsortedMoveData.filter((item) => item.stationID !== data.stationID);
+			} else {
+				const station = unsortedData.find((station) => station.stationID === data.stationID);
+				newSelectedItems = [...unsortedMoveData, station];
+			}
+		} 
 
-		if (unsortedSelectBlueFrame) {
-			newSelectedItems = [...unsortedMoveData, item]
-			dispatch(replaceUnsortedMoveData(newSelectedItems));
-		} else {
-			newSelectedItems = unsortedMoveData.filter((data) => data !== item);
-			dispatch(replaceUnsortedMoveData(newSelectedItems));
+		if (data.formID) {
+			if (unsortedMoveData.some((item) => item.formID === data.formID)) {
+				newSelectedItems = unsortedMoveData.filter((item) => item.formID !== data.formID);
+			} else {
+				const doc = unsortedData.find((doc) => doc.formID === data.formID);
+				newSelectedItems = [...unsortedMoveData, doc];
+			}
 		}
+
+		dispatch(replaceUnsortedMoveData(newSelectedItems));
 
 		//for the move picker, pass unsortedmovedata as the selected item?
 	}
@@ -121,7 +128,7 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		});
 
 		dispatch(closeMoveUnsortedDataAction());
-		setShowSelectorTab(false);
+		dispatch(closeSelectorMode());
 		dispatch(replacePopupMsg({ message: `Data moved!`, success: true }));
 		dispatch(triggerPopupMsgClear());
 
@@ -182,43 +189,79 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		let stationInfo = null
 		let docsInfo = null
 		let newUnsortedData = null
+		let updatedData = unsortedData
+      
+		if (selectorMode) {
+			{console.log('move data', unsortedMoveData)}
+			for (const item of unsortedMoveData) {
+				if (item.stationID) {
+					await deleteStation(item.stationID);
 
-		if (selectedUnsortedItem.stationID) {
-			await deleteStation(selectedUnsortedItem.stationID);
-			await updateStations(selectedUnsortedItem.projectID);
-			stationInfo = await getProjectStations(selectedUnsortedItem.projectID);
-			stationInfo = stationInfo.find(station => station.stationID === selectedUnsortedItem.stationID);
-			dispatch(replaceSelectedUnsortedItem(stationInfo));
+					updatedData = updatedData.filter(data => data.stationID !== item.stationID);
+					
+				} 
+				if (item.formID) {
+					await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
+						method: 'POST',
+						headers: {
+							Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+							'Content-Type': 'application/json',
+						},
+						body: JSON.stringify({
+							formID: item.formID,
+							status: true,
+						}),
+					})
+					updatedData = updatedData.filter(data => data.formID !== item.formID);
+				}
+			}
+			await getProjectDocs(unsortedMoveData[0]);
+			await updateStations(unsortedMoveData[0].projectID);
+			await getProjectStations(unsortedMoveData[0].projectID);
+			dispatch(replaceUnsortedData(updatedData));
 		
-			
-			newUnsortedData = unsortedData.filter(item => item.stationID !== selectedUnsortedItem.stationID);
-			dispatch(replaceUnsortedData(newUnsortedData));
+		} else {
+				if (selectedUnsortedItem.stationID) {
+					await deleteStation(selectedUnsortedItem.stationID);
+					await updateStations(selectedUnsortedItem.projectID);
+					stationInfo = await getProjectStations(selectedUnsortedItem.projectID);
+					stationInfo = stationInfo.find(station => station.stationID === selectedUnsortedItem.stationID);
+					dispatch(replaceSelectedUnsortedItem(stationInfo));
+				
+					
+					newUnsortedData = unsortedData.filter(item => item.stationID !== selectedUnsortedItem.stationID);
+					dispatch(replaceUnsortedData(newUnsortedData));
+		
+				} 
+		
+				if (selectedUnsortedItem.formID) {
+					await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
+						method: 'POST',
+						headers: {
+							Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+							'Content-Type': 'application/json',
+						},
+						body: JSON.stringify({
+							formID: selectedUnsortedItem.formID,
+							status: true,
+						}),
+					})
+					await getProjectDocs(selectedUnsortedItem.projectID);
+					docsInfo = await getProjectDocs(selectedUnsortedItem.projectID);
+					docsInfo = docsInfo.find(doc => doc.formID === selectedUnsortedItem.formID);
+					dispatch(replaceSelectedUnsortedItem(docsInfo));
+					
+					newUnsortedData = unsortedData.filter(item => item.formID !== selectedUnsortedItem.formID);
+					dispatch(replaceUnsortedData(newUnsortedData));
+		
+				}
+			}
 
-		} 
-
-		if (selectedUnsortedItem.formID) {
-			await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
-				method: 'POST',
-				headers: {
-					Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-					'Content-Type': 'application/json',
-				},
-				body: JSON.stringify({
-					formID: selectedUnsortedItem.formID,
-					status: true,
-				}),
-			})
-			await getProjectDocs(selectedUnsortedItem.projectID);
-			docsInfo = await getProjectDocs(selectedUnsortedItem.projectID);
-			docsInfo = docsInfo.find(doc => doc.formID === selectedUnsortedItem.formID);
-			dispatch(replaceSelectedUnsortedItem(docsInfo));
-			
-			newUnsortedData = unsortedData.filter(item => item.formID !== selectedUnsortedItem.formID);
-			dispatch(replaceUnsortedData(newUnsortedData));
-
-		}
+	
 
 		dispatch(closeUnsortedArchive());
+		dispatch(closeSelectorMode());	
+		dispatch(replaceUnsortedMoveData([]));
 		dispatch(closeUnsortedSlideUpAction());
 		dispatch(closeUnsortedDataAction());
 		dispatch(replacePopupMsg({ message: `Data archived!`, success: true }));
@@ -300,7 +343,6 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 
 
 	return {
-		showSelectorTab, setShowSelectorTab,
 		deletingSelectedItems, setDeletingSelectedItems,
 
 
@@ -311,7 +353,6 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		handleSetUnsortedRename,
 		handleArchive,
 		handleMove,
-		handleToggleBlueFrame,
 		handleMultiSelect,
 		handleMultiItemMove,
 	}
