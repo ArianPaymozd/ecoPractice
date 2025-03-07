@@ -308,7 +308,7 @@ const RadioTools = ({useCanvasHelpers}) => {
                         keyboardAppearance='dark'
                         onContentSizeChange={(e) => {
                           const circleWidth = resizeHeight.value / (optionAmount * 2) + circleMargin + 2
-                          const contentWidth = e.nativeEvent.contentSize.width
+                          const contentWidth = e.nativeEvent.contentSize.width + size
                           const maxWidth = resizeWidth.value - circleWidth
                           if (contentWidth > maxWidth && maxWidth > contentWidth - size) {
                             resizeWidth.value = contentWidth + circleWidth

@@ -104,26 +104,49 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     const right = selectedCells.rightColumn
     const hiddenH = selected.hiddenHorizontalBorders
     const hiddenV = selected.hiddenVerticalBorders
+    if (!top || !bottom || !left || !right || !hiddenH || !hiddenV) return
+    const totalCells = (bottom - top + 1) * (right - left + 1)
 
     let topBorder = []
     let bottomBorder = []
     let leftBorder = []
     let rightBorder = []
     let innerBorder = []
-    let outsideBorder = []
-    let allBorder = []
+    const borders = {
+      top: false,
+      bottom: false,
+      left: false,
+      right: false,
+      inner: false,
+      all: false,
+      outside: false
+    }
 
     for (let i = top; i <= bottom + 1; i++) {
       for (let j = left; j <= right + 1; j++) {
-        if (!hiddenH.some(border => border[0] === i && border[1] === j) && !hiddenV.some(border => border[0] === i && border[1] === j)) continue
-        if (i === top && hiddenH.some(border => border[0] === i && border[1] === j)) topBorder.push([i, j])
-        if (i === bottom + 1 && hiddenH.some(border => border[0] === i && border[1] === j)) bottomBorder.push([i, j])
-        if (j === left && hiddenV.some(border => border[0] === i && border[1] === j)) leftBorder.push([i, j])
-        if (j === right + 1 && hiddenV.some(border => border[0] === i && border[1] === j)) rightBorder.push([i, j])
+        const isHiddenH = hiddenH.some(border => border[0] === i && border[1] === j)
+        const isHiddenV = hiddenV.some(border => border[0] === i && border[1] === j)
+        if (!isHiddenH && !isHiddenV) continue
+        if (i === top && isHiddenH) topBorder.push([i, j])
+        if (i === bottom + 1 && isHiddenH) bottomBorder.push([i, j])
+        if (j === left && isHiddenV) leftBorder.push([i, j])
+        if (j === right + 1 && isHiddenV) rightBorder.push([i, j])
+        if (i === top && isHiddenV && j !== right + 1) innerBorder.push([i, j])
+        if (j === left && isHiddenH && i !== bottom + 1) innerBorder.push([i, j])
+        if (i !== top && i !== bottom + 1 && j !== left && j !== right + 1 && isHiddenH && isHiddenV) innerBorder.push([i, j])
+
       }
     }
+    if (topBorder.length - 1 === right - left) borders.top = true
+    if (bottomBorder.length - 1 === right - left) borders.bottom = true
+    if (leftBorder.length - 1 === bottom - top) borders.left = true
+    if (rightBorder.length - 1 === bottom - top) borders.right = true
+    if (innerBorder.length >= totalCells - 1) borders.inner = true
+    if (borders.top && borders.bottom && borders.left && borders.right) borders.outside = true
+    if (borders.outside && borders.inner) borders.all = true
+    setActiveBorders(borders)
     
-  }, [selectedCells])
+  }, [selectedCells, selected.hiddenHorizontalBorders, selected.hiddenVerticalBorders])
   
   
   
@@ -533,6 +556,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     showRadioTools, setShowRadioTools,
     selectedElement, setSelectedElement,
     showAlignmentTools, setShowAlignmentTools,
+    activeBorders,
 
 
 

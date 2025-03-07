@@ -24,6 +24,7 @@ const Radio = ({ element, index, useCanvasHelpers }) => {
 		invalid,
 		selected, setSelected,
 		selectedText, setSelectedText,
+		focused,
 
 
 		resizeHeight,
@@ -45,9 +46,10 @@ const Radio = ({ element, index, useCanvasHelpers }) => {
 	const textWidthStyle = useAnimatedStyle(() => {
 		const optionAmount = Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_label")).length
 		const circleWidth = resizeHeight.value / (optionAmount * 2) + circleMargin + 2
+		const focusedAdd = focused ? element[`radio_${0}_size`] : 0
 
 		return {
-			width: resizeWidth.value - circleWidth,
+			width: resizeWidth.value - circleWidth + focusedAdd,
 		}
 	})
 
@@ -90,7 +92,7 @@ const Radio = ({ element, index, useCanvasHelpers }) => {
 										style={{
 											// height: isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(26),
 											// width: isTablet ? getResponsiveTabletWidth(20) : getResponsiveHeight(26),
-											height: element.height / (optionAmount * 2),
+											height: element.height === "100%" ? `${100 / (optionAmount * 1.1)}%` : element.height / (optionAmount * 2),
 											aspectRatio: 1,
 											borderWidth: isTablet ? 1.5 : 1.75,
 											borderColor: "#c6c6c6",

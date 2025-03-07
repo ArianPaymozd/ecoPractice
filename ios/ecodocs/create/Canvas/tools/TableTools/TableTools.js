@@ -9,14 +9,22 @@ import EcoHighlight from "../../../../assets/icons/EcoHighlight.svg"
 import EcoLeftAlign from "../../../../assets/icons/EcoLeftAlign.svg"
 import EcoCenterAlign from "../../../../assets/icons/EcoCenterAlign.svg"
 import EcoRightAlign from "../../../../assets/icons/EcoRightAlign.svg"
-import EcoNoBorders from "../../../../assets/icons/EcoNoBorders.svg"
-import EcoAllBorders from "../../../../assets/icons/EcoAllBorders.svg"
-import EcoInsideBorders from "../../../../assets/icons/EcoInsideBorders.svg"
-import EcoOutsideBorders from "../../../../assets/icons/EcoOutsideBorders.svg"
-import EcoTopBorder from "../../../../assets/icons/EcoTopBorder.svg"
-import EcoBottomBorder from "../../../../assets/icons/EcoBottomBorder.svg"
-import EcoLeftBorder from "../../../../assets/icons/EcoLeftBorder.svg"
-import EcoRightBorder from "../../../../assets/icons/EcoRightBorder.svg"
+import EcoNoBorders from "../../../../assets/icons/ecoNoBordersDark.svg"
+import EcoAllBorders from "../../../../assets/icons/ecoAllBordersDark.svg"
+import EcoInsideBorders from "../../../../assets/icons/ecoInsideBordersDark.svg"
+import EcoOutsideBorders from "../../../../assets/icons/ecoOutsideBordersDark.svg"
+import EcoTopBorder from "../../../../assets/icons/ecoTopBorderDark.svg"
+import EcoBottomBorder from "../../../../assets/icons/ecoBottomBorderDark.svg"
+import EcoLeftBorder from "../../../../assets/icons/ecoLeftBorderDark.svg"
+import EcoRightBorder from "../../../../assets/icons/ecoRightBorderDark.svg"
+import EcoNoBordersBlue from "../../../../assets/icons/ecoNoBordersBlue.svg"
+import EcoAllBordersBlue from "../../../../assets/icons/ecoAllBordersBlue.svg"
+import EcoInsideBordersBlue from "../../../../assets/icons/ecoInsideBordersBlue.svg"
+import EcoOutsideBordersBlue from "../../../../assets/icons/ecoOutsideBordersBlue.svg"
+import EcoTopBorderBlue from "../../../../assets/icons/ecoTopBorderBlue.svg"
+import EcoBottomBorderBlue from "../../../../assets/icons/ecoBottomBorderBlue.svg"
+import EcoLeftBorderBlue from "../../../../assets/icons/ecoLeftBorderBlue.svg"
+import EcoRightBorderBlue from "../../../../assets/icons/ecoRightBorderBlue.svg"
 import EcoEdit from "../../../../assets/icons/EcoEdit.svg"
 import EcoEditTable from "../../../../assets/icons/EcoEditTable.svg"
 import EcoBack from "../../../../../assets/EcoBackArrow.svg"
@@ -96,6 +104,7 @@ const TableTools = ({useCanvasHelpers}) => {
     showRadioTools, setShowRadioTools,
     selectedElement, setSelectedElement,
     showAlignmentTools, setShowAlignmentTools,
+    activeBorders,
 
 
 
@@ -457,49 +466,82 @@ const TableTools = ({useCanvasHelpers}) => {
                 hitSlop={getResponsiveHeight(5)}
                 style={{
                   marginLeft: getResponsiveWidth(24),
+                  backgroundColor: activeBorders.top ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                  padding: getResponsiveHeight(5),
+                  height: getResponsiveHeight(28),
+                  borderRadius: 5,
                 }}
                 onPress={() => handleRemoveBorder('top')}
               >
-                <EcoTopBorder
+                {!activeBorders.top &&<EcoTopBorder
                   height={getResponsiveHeight(18)}
                   width={getResponsiveHeight(18)}
-                />
+                />}
+                {activeBorders.top &&<EcoTopBorderBlue
+                  height={getResponsiveHeight(18)}
+                  width={getResponsiveHeight(18)}
+                />}
+
               </SvgButton>
               <SvgButton
                 hitSlop={getResponsiveHeight(5)}
                 style={{
                   marginLeft: getResponsiveWidth(24),
+                  backgroundColor: activeBorders.bottom ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                  padding: getResponsiveHeight(5),
+                  height: getResponsiveHeight(28),
+                  borderRadius: 5,
                 }}
                 onPress={() => handleRemoveBorder('bottom')}
               >
-                <EcoBottomBorder
+                {!activeBorders.bottom &&<EcoBottomBorder
                   height={getResponsiveHeight(18)}
                   width={getResponsiveHeight(18)}
-                />
+                />}
+                {activeBorders.bottom &&<EcoBottomBorderBlue
+                  height={getResponsiveHeight(18)}
+                  width={getResponsiveHeight(18)}
+                />}
               </SvgButton>
               <SvgButton
                 hitSlop={getResponsiveHeight(5)}
                 style={{
                   marginLeft: getResponsiveWidth(24),
+                  backgroundColor: activeBorders.left ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                  padding: getResponsiveHeight(5),
+                  height: getResponsiveHeight(28),
+                  borderRadius: 5,
                 }}
                 onPress={() => handleRemoveBorder('left')}
               >
-                <EcoLeftBorder
+                {!activeBorders.left &&<EcoLeftBorder
                   height={getResponsiveHeight(18)}
                   width={getResponsiveHeight(18)}
-                />
+                />}
+                {activeBorders.left &&<EcoLeftBorderBlue
+                  height={getResponsiveHeight(18)}
+                  width={getResponsiveHeight(18)}
+                />}
               </SvgButton>
               <SvgButton
                 hitSlop={getResponsiveHeight(5)}
                 style={{
                   marginLeft: getResponsiveWidth(24),
+                  backgroundColor: activeBorders.right ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                  padding: getResponsiveHeight(5),
+                  height: getResponsiveHeight(28),
+                  borderRadius: 5,
                 }}
                 onPress={() => handleRemoveBorder('right')}
               >
-                <EcoRightBorder
+                {!activeBorders.right &&<EcoRightBorder
                   height={getResponsiveHeight(18)}
                   width={getResponsiveHeight(18)}
-                />
+                />}
+                {activeBorders.right &&<EcoRightBorderBlue
+                  height={getResponsiveHeight(18)}
+                  width={getResponsiveHeight(18)}
+                />}
               </SvgButton>
               </>}
               {multipleCellsSelected && 
@@ -512,17 +554,28 @@ const TableTools = ({useCanvasHelpers}) => {
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
+                    backgroundColor: activeBorders.inner ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    padding: getResponsiveHeight(5),
+                    height: getResponsiveHeight(28),
+                    borderRadius: 5,
                   }}
                   onPress={() => handleRemoveInnerBorders()}
                 >
-                  <EcoInsideBorders
+                  {!activeBorders.inner &&<EcoInsideBorders
                     height={getResponsiveHeight(18)}
                     width={getResponsiveHeight(18)}
-                  />
+                  />}
+                  {activeBorders.inner &&<EcoInsideBordersBlue
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />}
                 </SvgButton>
                 <SvgButton
                   style={{
                     marginLeft: getResponsiveWidth(24),
+                    padding: getResponsiveHeight(5),
+                    height: getResponsiveHeight(28),
+                    borderRadius: 5,
                   }}
                   onPress={() => handleAddAllBorders()}
                 >
@@ -535,73 +588,121 @@ const TableTools = ({useCanvasHelpers}) => {
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
+                    backgroundColor: activeBorders.all ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    padding: getResponsiveHeight(5),
+                    height: getResponsiveHeight(28),
+                    borderRadius: 5,
                   }}
                   onPress={() => handleRemoveAllBorders(cellSelect)}
                 >
-                  <EcoNoBorders 
-                    height={getResponsiveHeight(18)}
-                    width={getResponsiveHeight(18)}
-                  />
+                {!activeBorders.all && <EcoNoBorders
+                  height={getResponsiveHeight(18)}
+                  width={getResponsiveHeight(18)}
+                />}
+                {activeBorders.all && <EcoNoBordersBlue
+                  height={getResponsiveHeight(18)}
+                  width={getResponsiveHeight(18)}
+                />}
                 </SvgButton>
                 <SvgButton
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
+                    backgroundColor: activeBorders.outside ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    padding: getResponsiveHeight(5),
+                    height: getResponsiveHeight(28),
+                    borderRadius: 5,
                   }}
                   onPress={() => handleRemoveOutsideBorders()}
                 >
-                  <EcoOutsideBorders 
+                  {!activeBorders.outside &&<EcoOutsideBorders
                     height={getResponsiveHeight(18)}
                     width={getResponsiveHeight(18)}
-                  />
+                  />}
+                  {activeBorders.outside &&<EcoOutsideBordersBlue
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />}
                 </SvgButton>
                 <SvgButton
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
+                    backgroundColor: activeBorders.top ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    padding: getResponsiveHeight(5),
+                    height: getResponsiveHeight(28),
+                    borderRadius: 5,
                   }}
                   onPress={() => handleRemoveTopBorder()}
                 >
-                  <EcoTopBorder
+                  {!activeBorders.top &&<EcoTopBorder
                     height={getResponsiveHeight(18)}
                     width={getResponsiveHeight(18)}
-                  />
+                  />}
+                  {activeBorders.top &&<EcoTopBorderBlue
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />}
                 </SvgButton>
                 <SvgButton
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
+                    backgroundColor: activeBorders.bottom ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    padding: getResponsiveHeight(5),
+                    height: getResponsiveHeight(28),
+                    borderRadius: 5,
                   }}
                   onPress={() => handleRemoveBottomBorder()}
                 >
-                  <EcoBottomBorder
+                  {!activeBorders.bottom &&<EcoBottomBorder
                     height={getResponsiveHeight(18)}
                     width={getResponsiveHeight(18)}
-                  />
+                  />}
+                  {activeBorders.bottom &&<EcoBottomBorderBlue
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />}
                 </SvgButton>
                 <SvgButton
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
+                    backgroundColor: activeBorders.left ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    padding: getResponsiveHeight(5),
+                    height: getResponsiveHeight(28),
+                    borderRadius: 5,
                   }}
                   onPress={() => handleRemoveLeftBorder()}
                 >
-                  <EcoLeftBorder
+                  {!activeBorders.left &&<EcoLeftBorder
                     height={getResponsiveHeight(18)}
                     width={getResponsiveHeight(18)}
-                  />
+                  />}
+                  {activeBorders.left &&<EcoLeftBorderBlue
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />}
                 </SvgButton>
                 <SvgButton
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
+                    backgroundColor: activeBorders.right ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    padding: getResponsiveHeight(5),
+                    height: getResponsiveHeight(28),
+                    borderRadius: 5,
                   }}
                   onPress={() => handleRemoveRightBorder()}
                 >
-                  <EcoRightBorder
+                  {!activeBorders.right &&<EcoRightBorder
                     height={getResponsiveHeight(18)}
                     width={getResponsiveHeight(18)}
-                  />
+                  />}
+                  {activeBorders.right &&<EcoRightBorderBlue
+                    height={getResponsiveHeight(18)}
+                    width={getResponsiveHeight(18)}
+                  />}
                 </SvgButton>
               </View>
               }</>}
