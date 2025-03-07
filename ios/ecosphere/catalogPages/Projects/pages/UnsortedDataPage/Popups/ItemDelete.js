@@ -16,7 +16,6 @@ const ItemDelete = ({ useUnsortedHelpers }) => {
 	const {
 		selectedItems, setSelectedItems,
 		deletingSelectedItems, setDeletingSelectedItems,
-		showSelectorTab, setShowSelectorTab,
 
 
 

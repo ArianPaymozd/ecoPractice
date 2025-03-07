@@ -26,6 +26,7 @@ import TwoPhotoDisplay from '../../../../ecoUI/TwoPhotoDisplay';
 import TabletProject from '../../../components/TabletProject';
 import { replaceFiltered } from '../../../../slices/globalDataSlice';
 
+
 const ProjectPage = ({ useProjectHelpers }) => {
   const {
     setFilteredAAs,
@@ -432,100 +433,44 @@ const ProjectPage = ({ useProjectHelpers }) => {
                             }}
                           >
                             {data.stationID ? (
-                              data.numDirections > 1 ? (
-                                stationImageLinks.length > 0 ? (
-                                  <>
-                                    <Image
-                                      style={{
-                                        height: getResponsiveHeight(31),
-                                        width: getResponsiveWidth(58),
-                                        position: 'absolute',
-                                        bottom: -10,
-                                        left: 0,
-                                        borderRadius: 1,
-                                      }}
-                                      source={{ uri: stationImageLinks[1] }}
-                                    />
-                                    <Image
-                                      style={{
-                                        height: getResponsiveHeight(31),
-                                        width: getResponsiveWidth(58),
-                                        position: 'absolute',
-                                        top: -10,
-                                        left: 19,
-                                        borderRadius: 1,
-                                        shadowColor: '#000',
-                                        shadowOffset: { width: -4, height: -4 },
-                                        shadowOpacity: 0.35,
-                                      }}
-                                      source={{ uri: stationImageLinks[0] }}
-                                    />
-                                  </>
-                                ) : (
-                                  <>
-                                    <View
-                                      style={{
-                                        height: getResponsiveHeight(31),
-                                        width: getResponsiveWidth(58),
-                                        position: 'absolute',
-                                        bottom: -10,
-                                        left: 0,
-                                        borderRadius: 1,
-                                        backgroundColor: '#afafaf',
-                                      }}
-                                    />
-                                    <View
-                                      style={{
-                                        height: getResponsiveHeight(31),
-                                        width: getResponsiveWidth(58),
-                                        position: 'absolute',
-                                        top: -10,
-                                        left: 19,
-                                        borderRadius: 1,
-                                        shadowColor: '#000',
-                                        shadowOffset: { width: -4, height: -4 },
-                                        shadowOpacity: 0.35,
-                                        backgroundColor: '#afafaf',
-                                      }}
-                                    />
-                                  </>
-                                )
-                              ) : stationImageLinks.length > 0 ? (
                                 <TouchableOpacity
                                   onPress={() => {
                                     dispatch(openUnsortedDataAction()); 
                                     handleSelectUnsortedItem(data);
                                   }}
                                 >
-                                  <Image
-                                    style={{
-                                      height: getResponsiveHeight(41),
-                                      width: getResponsiveWidth(77),
-                                      borderRadius: 1,
-                                      backgroundColor: '#afafaf',
-                                    }}
-                                    source={{ uri: stationImageLinks[0] }}
-                                  />
-                                </TouchableOpacity>
-                              ) : (
+                                  {data.numDirections > 1 ?
+                                    <TwoPhotoDisplay
+                                      height={31}
+                                      width={58}
+                                      frontImage={stationImageLinks[0]}
+                                      backImage={stationImageLinks[1]}
+                                      backBottom={16}
+                                      backLeft={0}
+                                      frontTop={16}
+                                      frontLeft={19}
+                                    />
+
+                                  :
+                                    <Image
+                                      style={{
+                                        height: getResponsiveHeight(41),
+                                        width: getResponsiveWidth(77),
+                                        borderRadius: 1,
+                                      }}
+                                      source={{ uri: stationImageLinks[0] }}
+                                    />
+                                  }
+  
+                                  </TouchableOpacity>
+                              ) : ( 
+                              docsImage && (
                                 <TouchableOpacity
-                                  style={{
-                                    height: getResponsiveHeight(41),
-                                    width: getResponsiveWidth(77),
-                                    borderRadius: 1,
-                                    backgroundColor: '#afafaf',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                  }}
                                   onPress={() => {
                                     dispatch(openUnsortedDataAction()); 
-                                    dispatch(replaceSelectedUnsortedItem(data));
+                                    handleSelectUnsortedItem(data);
                                   }}
-                                />
-                              )
-                            ) : ( 
-                              docsImage ? (
-                                <>
+                                >
                                   <Image 
                                       style={{
                                       height: getResponsiveHeight(93),
@@ -533,17 +478,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
                                     }}
                                     source={{ uri: docsImage }}
                                   />
-                                </>
-                              ) : (
-                                <>
-                                  <Image 
-                                      style={{
-                                      height: getResponsiveHeight(93),
-                                      width: getResponsiveWidth(78),
-                                      backgroundColor: '#afafaf',
-                                    }}
-                                  />
-                                </>
+                                </TouchableOpacity>
                               )
                             )}
                           </View>
