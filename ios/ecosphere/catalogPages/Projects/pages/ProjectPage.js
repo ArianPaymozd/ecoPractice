@@ -47,6 +47,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
     listView,
     setListView,
     setProjectStations,
+    projectDocs, 
 
   } = useGlobalState();
   const {
@@ -421,7 +422,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
                           const stationImages = images.filter((image) => image.stationID === data.stationID);
                           stationImageLinks = stationImages.map((image) => image.imageLink);
                         } else { 
-                          docsImage = projectDocs.find((doc) => doc.formID === data.formID).image;
+                          docsImage = data.image;
                         }
                         return (
                           <View 
@@ -449,6 +450,12 @@ const ProjectPage = ({ useProjectHelpers }) => {
                                       backLeft={0}
                                       frontTop={16}
                                       frontLeft={19}
+                                      mainHeight={47}
+                                      mainWidth={77}
+                                      onPress={() => {
+                                        dispatch(openUnsortedDataAction()); 
+                                        handleSelectUnsortedItem(data);
+                                      }}
                                     />
 
                                   :
@@ -473,8 +480,8 @@ const ProjectPage = ({ useProjectHelpers }) => {
                                 >
                                   <Image 
                                       style={{
-                                      height: getResponsiveHeight(93),
-                                      width: getResponsiveWidth(78),
+                                        aspectRatio: data.width / data.height,
+                                        maxWidth: getResponsiveWidth(78),
                                     }}
                                     source={{ uri: docsImage }}
                                   />

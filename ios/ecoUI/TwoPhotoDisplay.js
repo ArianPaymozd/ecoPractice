@@ -16,6 +16,8 @@ const TwoPhotoDisplay = ({
 	onPress,
 	images=true,
 	border=false,
+	mainHeight,
+	mainWidth, 
 }) => {
   
   const { 
@@ -28,16 +30,16 @@ const TwoPhotoDisplay = ({
   } = useUniversalState();
   
   return ( 
-    <TouchableOpacity
-      onPress={onPress}
-			style={{
-				height: getResponsiveHeight(height),
-				width: getResponsiveWidth(width),
-				borderWidth: border ? 3 : 0,
-				borderColor: border ? '#76B1CC' : 'transparent',
-			}}
-    >
-			{images ? 
+		<TouchableOpacity
+		onPress={onPress}
+		style={{
+			height: getResponsiveHeight(mainHeight),
+			width: getResponsiveWidth(mainWidth),
+			position: 'relative',
+		}}
+	>
+		<View style={{ flex: 1 }}>
+			{images && (
 				<>
 					<Image
 						style={{
@@ -47,6 +49,7 @@ const TwoPhotoDisplay = ({
 							bottom: backBottom,
 							left: backLeft,
 							borderRadius: 1,
+							zIndex: 1,
 						}}
 						source={{ uri: backImage }}
 					/>
@@ -61,40 +64,30 @@ const TwoPhotoDisplay = ({
 							shadowColor: '#000',
 							shadowOffset: { width: -4, height: -4 },
 							shadowOpacity: 0.35,
+							zIndex: 2,
 						}}
 						source={{ uri: frontImage }}
 					/>
 				</>
-			:
-				<>
-					<View
-						style={{
-							height: getResponsiveHeight(height),
-							width: getResponsiveWidth(width),
-							position: 'absolute',
-							bottom: backBottom,
-							left: backLeft,
-							borderRadius: 1,
-							backgroundColor: '#afafaf',
-						}}
-					/>
-					<View
-						style={{
-							height: getResponsiveHeight(height),
-							width: getResponsiveWidth(width),
-							position: 'absolute',
-							top: frontTop,
-							left: frontLeft,
-							borderRadius: 1,
-							shadowColor: '#000',
-							shadowOffset: { width: -4, height: -4 },
-							shadowOpacity: 0.35,
-							backgroundColor: '#afafaf',
-						}}
-					/>
-				</>
-		}
-    </TouchableOpacity>
+			)}
+		</View>
+
+		{border && (
+			<View
+				style={{
+					position: 'absolute',
+					top: 0,
+					left: 0,
+					height: getResponsiveHeight(mainHeight),
+					width: getResponsiveWidth(mainWidth),
+					borderWidth: 3,
+					borderColor: '#76B1CC',
+					borderRadius: 2,
+					zIndex: 3, 
+				}}
+			/>
+		)}
+	</TouchableOpacity>
   );
 };
 

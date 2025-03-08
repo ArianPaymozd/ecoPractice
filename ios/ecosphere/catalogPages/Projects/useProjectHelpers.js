@@ -186,7 +186,6 @@ const useProjectHelpers = () => {
 
   useEffect(() => {
     const project = returnUnsorted();
-    console.log(project)
     handleGetUnsortedData(project.projectID);
 
   }, []);
@@ -234,7 +233,7 @@ const useProjectHelpers = () => {
     const stations = await getProjectStations(projectID);
     const docs = await getProjectDocs(projectID);
 
-    const combinedData = [...docs, ...stations];
+    let combinedData = [...docs, ...stations];
     dispatch(replaceUnsortedData(combinedData));
 
   }
