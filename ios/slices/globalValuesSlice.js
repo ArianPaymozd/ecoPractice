@@ -18,6 +18,7 @@ const globalValuesSlice = createSlice({
     showOfflineMessage: false,
     offlinePopupClosed: false,
     navBarHeight: 0,
+    docsCreateType: null
   },
   reducers: {
     startSync: state => {
@@ -74,6 +75,10 @@ const globalValuesSlice = createSlice({
     closeJoinOrg: state => {
       state.showJoinOrg = false
     },
+    replaceDocsCreateType: (state, action) => {
+      if (typeof action.payload === 'string' || action.payload === null)
+      state.docsCreateType = action.payload
+    },
     replaceAppState: (state, action) => {
       if (typeof action.payload === 'number' && action.payload >= 0 && action.payload <= 2)
       state.appState = action.payload
@@ -119,6 +124,7 @@ export const {
   hideKeyboard,
   openJoinOrg,
   closeJoinOrg,
+  replaceDocsCreateType,
   replaceAppState,
   replaceOrientation,
   replacePopupMsg,
@@ -142,6 +148,7 @@ export const selectCurSyncing = state => state.globalValues.curSyncing
 export const selectShowOfflineMessage = state => state.globalValues.showOfflineMessage
 export const selectOfflinePopupClosed = state => state.globalValues.offlinePopupClosed
 export const selectNavBarHeight = state => state.globalValues.navBarHeight
+export const selectDocsCreateType = state => state.globalValues.docsCreateType
 
 
 

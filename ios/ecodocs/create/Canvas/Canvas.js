@@ -58,6 +58,9 @@ import { useDispatch } from "react-redux"
 import EcoButton from "../../../ecoUI/EcoButton.js"
 import PageControl from "./popups/PageControl.js"
 import EditTable from "./tools/TableTools/popups/EditTable.js";
+import UnsortedWarning from "./popups/UnsortedWarning.js";
+import NameUnsortedDoc from "./popups/NameUnsortedDoc.js";
+import Picker from "../../../universalComponents/Picker.js";
 // import PlantSearch from "./elements/PlantSearch"
 
 
@@ -70,6 +73,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
     isTablet, 
     getResponsiveTabletHeight,
     getResponsiveTabletWidth,
+    docsCreateType,
   } = useUniversalState()
   
   const {
@@ -102,6 +106,13 @@ const Canvas = ({useCreateHelpers, helpers}) => {
     tabletNavOpened, setTabletNavOpened,
     selectedPage, setSelectedPage,
     showSetTable,
+    showUnsortedWarning, setShowUnsortedWarning,
+    showAssignUnsorted, setShowAssignUnsorted,
+		showProjectPicker, setShowProjectPicker,
+		selectedProject, setSelectedProject,
+		unsortedName,
+		cameFromSave,
+		allProjectNames,
 
 
 
@@ -145,6 +156,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
     handleLeaveCanvas,
     handleUnselectElement,
     handleOpenPageControl,
+    handleBack,
 
 
 
@@ -460,7 +472,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
           <SvgButton 
             onPress={() => {
               handleUnselectElement()
-              undo.current.length > 0 ? setShowLeaveDoc(true) : handleLeaveCanvas()
+              undo.current.length > 0 ? setShowLeaveDoc(true) : handleBack()
             }}
           >
             <EcoArrow height={getResponsiveHeight(20)} width={getResponsiveHeight(20)} />
@@ -507,7 +519,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
               style={{
                 marginLeft: getResponsiveWidth(24),
               }}
-              onPress={() => handleSave()}
+              onPress={() => docsCreateType ? handleBack(true) : handleSave()}
             >
               <EcoSave 
                 width={getResponsiveWidth(18)} 
@@ -942,6 +954,12 @@ const Canvas = ({useCreateHelpers, helpers}) => {
         </View>}
       </GestureHandlerRootView>
       {
+        showAssignUnsorted && <NameUnsortedDoc useCanvasHelpers={helpers} />
+      }
+      {
+        showUnsortedWarning && <UnsortedWarning useCanvasHelpers={helpers}/>
+      }
+      {
         showSetTable && <EditTable useCanvasHelpers={helpers}/>
       }
       {
@@ -970,6 +988,18 @@ const Canvas = ({useCreateHelpers, helpers}) => {
       }
       {
         showDeleteComponent && <DeleteComponent useCanvasHelpers={helpers}/>
+      }
+			
+      {showProjectPicker && 
+        <Picker 
+          name={`Select Project Location`}
+          toggler={setShowProjectPicker}
+          items={allProjectNames}
+          selected={selectedProject}
+          set={setSelectedProject}
+          auto={true}
+          //seems like the 'set' is the value of the obj rather than an obj?
+        />
       }
       
     </>

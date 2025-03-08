@@ -13,6 +13,21 @@ export const createFetchHelpers = (context) => {
   } = useUniversalState();
 
   // FORMS
+  const moveDoc = async (formID, projectID, projectName) => {
+    await fetch(`${Config.ECODOCS_SERVER}/api/forms/move`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        formID: formID,
+        projectID: projectID,
+        projectName: projectName,
+      }),
+    });
+  }
+
   const uploadDoc = async (doc) => {
     await fetch(`${Config.ECODOCS_SERVER}/api/forms/upload`, {
       method: 'POST',
@@ -79,14 +94,14 @@ export const createFetchHelpers = (context) => {
   const createForm = async(newDocName) => {
     const form = {
       orgCode: orgCode,
-      projectID: projectID,
+      projectID: !projectID.length ? projects.find(p => p.projectName === "Unsorted").projectID : projectID,
       userEmail: userEmail,
       userName: `${firstName} ${lastName}`,
       formName: newDocName,
       shared: 0,
       favorite: false,
       archived: false,
-      projectName: projects.find(project => project.projectID === projectID).projectName,
+      projectName: !projectID.length ? "Unsorted" : projects.find(project => project.projectID === projectID).projectName,
     }
 
     const data = await fetch(`${Config.ECODOCS_SERVER}/api/forms/create`, {
@@ -132,8 +147,8 @@ export const createFetchHelpers = (context) => {
           userEmail: userEmail,
           userName: `${firstName} ${lastName}`,
           orgCode: orgCode,
-          projectID: projectID,
-          projectName: projects.find(project => project.projectID === projectID).projectName,
+          projectID: !projectID.length ? projects.find(p => p.projectName === "Unsorted").projectID : projectID,
+          projectName: !projectID.length ? projects.find(p => p.projectName === "Unsorted").projectName : projects.find(project => project.projectID === projectID).projectName,
         }
       ),
     });
@@ -691,6 +706,7 @@ export const createFetchHelpers = (context) => {
 
 
   return {
+    moveDoc,
     uploadDoc,
     getTemplates,
     getTemplate,

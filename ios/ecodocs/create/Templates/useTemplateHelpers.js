@@ -8,6 +8,7 @@ import Fuse from 'fuse.js';
 import { useDispatch } from "react-redux";
 import { replaceDocInfo, replaceElements, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
 import { replaceForms } from "../../../slices/globalDataSlice";
+import { replaceDocsCreateType } from "../../../slices/globalValuesSlice";
 
 const useTemplateHelpers = () => {
 
@@ -18,6 +19,7 @@ const useTemplateHelpers = () => {
     isTablet, 
     getResponsiveTabletWidth,
     getResponsiveTabletHeight,
+    docsCreateType,
   } = useUniversalState()
   const {
     docInfo,
@@ -90,6 +92,17 @@ const useTemplateHelpers = () => {
   
   
   // useEffects
+  useEffect(() => {
+    if (docsCreateType === 'template') {
+      setShowTypeSelection(false)
+      setShowTemplateList(true)
+    }
+    if (docsCreateType === 'blank') {
+      setShowTypeSelection(false)
+      handleCreateDoc('Untitled Document')
+    }
+  }, [])
+
   useEffect(() => {
     let favorites = []
     let org = []
@@ -206,8 +219,11 @@ const useTemplateHelpers = () => {
       setShowDocUpload(true)
     }
 
-    const handleCreateDoc = async () => {
-      const newID = await createForm(newDocName)
+    const handleCreateDoc = async (name = null) => {
+      if (name === null) {
+        name = newDocName
+      }
+      const newID = await createForm(name)
       const templates = await getTemplates()
       const versions = await getVersions(newID)
       const {template, elements} = await getTemplate(newID)

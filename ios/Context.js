@@ -9,7 +9,7 @@ import { Gesture } from 'react-native-gesture-handler';
 import * as Device from 'expo-device';
 import { KeyboardEvent } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectAppState, selectOrientation, selectBuffering, selectBufferProgress, selectShowBufferProgress, selectPopupMsgState, selectKeyboardVisible, selectClearPopupState, selectShowJoinOrg, selectIsConnected, selectSyncing, selectCurSyncing, selectShowOfflineMessage, selectOfflinePopupClosed, selectNavBarHeight, replaceOrientation, showKeyboard, hideKeyboard, replacePopupMsg, triggerPopupMsgClear, openJoinOrg, disconnected, connected, startSync, displayOfflineMessage, hideOfflineMessage, openOfflinePopup, replaceNavBarHeight } from './slices/globalValuesSlice';
+import { selectAppState, selectOrientation, selectBuffering, selectBufferProgress, selectShowBufferProgress, selectPopupMsgState, selectKeyboardVisible, selectClearPopupState, selectShowJoinOrg, selectIsConnected, selectSyncing, selectCurSyncing, selectShowOfflineMessage, selectOfflinePopupClosed, selectNavBarHeight, replaceOrientation, showKeyboard, hideKeyboard, replacePopupMsg, triggerPopupMsgClear, openJoinOrg, disconnected, connected, startSync, displayOfflineMessage, hideOfflineMessage, openOfflinePopup, replaceNavBarHeight, selectDocsCreateType } from './slices/globalValuesSlice';
 import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole, selectInviteOrgCode, selectInviteOrgName, selectInviteRole, selectLogo, selectOrg, selectOrgCode, selectOrgJoined, selectOrgName, selectOrgs, selectRoles } from './slices/orgDataSlice';
 import { selectPermissions, selectUserPermissions } from './slices/permissionsSlice';
 import { replaceFiltered, replaceImages, replaceProjects, replaceStationData, selectAaID, selectAuthState, selectDocID, selectDocsSurveyVersion, selectDocUserState, selectFiltered, selectFirstName, selectForms, selectImages, selectLastName, selectLocationQueue, selectOrgTier, selectProfilePicture, selectProjectClient, selectProjectID, selectProjectName, selectProjects, selectStationData, selectStationID, selectSurveys, selectTransferRequests, selectUserEmail, selectUserRole } from './slices/globalDataSlice';
@@ -38,6 +38,7 @@ export function ContextProvider({ children }) {
   const showOfflineMessage = useSelector(selectShowOfflineMessage);
   const offlinePopupClosed = useSelector(selectOfflinePopupClosed);
   const navBarHeight = useSelector(selectNavBarHeight);
+  const docsCreateType = useSelector(selectDocsCreateType)
 
   const userRole = useSelector(selectUserRole)
   const userEmail = useSelector(selectUserEmail)
@@ -480,6 +481,7 @@ const useKeyboard = (respond = true) => {
         projectID,
         firstName,
         lastName,
+        docsCreateType,
         deviceHeight,
         deviceWidth,
         stationID,

@@ -10,8 +10,8 @@ import { captureRef } from 'react-native-view-shot';
 import * as ImagePicker from 'expo-image-picker';
 import { useDispatch } from "react-redux";
 import { editElement, replaceClearedElements, replaceDocInfo, replaceElements, replacePreviewElements, replaceShownPages, replaceVersions } from "../../slices/docsDataSlice";
-import { replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
-import { replaceForms } from "../../../slices/globalDataSlice";
+import { replaceAppState, replaceDocsCreateType, replacePopupMsg, selectDocsCreateType, startBuffering, stopBuffering, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
+import { replaceDocID, replaceDocUserState, replaceForms } from "../../../slices/globalDataSlice";
 
 const useCanvasHelpers = (useCreateHelpers) => {
 
@@ -26,6 +26,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     isTablet, 
     getResponsiveTabletHeight,
     getResponsiveTabletWidth,
+    docsCreateType,
+    projects,
   } = useUniversalState()
 
   const {
@@ -47,6 +49,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     getShowPages,
     updateELementImage,
     getTemplate,
+    updateForm,
+    moveDoc,
   } = useFetchHelpers()
 
   const {
@@ -98,6 +102,16 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [inView, setInView] = useState(true)
   const [selectedCells, setSelectedCells] = useState({})
   const [showSetTable, setShowSetTable] = useState(false)
+  const [showAssignUnsorted, setShowAssignUnsorted] = useState(false)
+  const [showUnsortedWarning, setShowUnsortedWarning] = useState(false)
+  const [showProjectPicker, setShowProjectPicker] = useState(false)
+  const [selectedProject, setSelectedProject] = useState("")
+  const [unsortedName, setUnsortedName] = useState('')
+  const [cameFromSave, setCameFromSave] = useState(false)
+  const [allProjectNames, setAllProjectNames] = useState([
+    {label: '(Optional) Select Project Location', value: ''},
+    ...projects.map(project => ({label: project.projectName, value: project.projectName})), 
+  ]);
   
 
 
@@ -2425,6 +2439,61 @@ const useCanvasHelpers = (useCreateHelpers) => {
   //   cellInfo.value = cells
   // }
 
+  const handleMoveDoc = async () => {
+    if (cameFromSave) {
+      handleUnselectElement()
+      undo.current = []
+      redo.current = []
+      setTimeout(async () => {
+        const newElements = orderElements()
+        const uri = await captureRef(screenshotRefs.current[0], { format: 'png', quality: 1 })
+        const updatedElements = await createVersion(docInfo.formID, newElements, docInfo.height, docInfo.width, uri)
+        const newImages = updatedElements.filter(doc => doc.image !== null && typeof doc.image === "object").map(doc => {
+          return {
+            image: doc.image.uri,
+            element: doc
+          }
+        })
+
+        for (const image of newImages) {
+          await updateELementImage(image.element, image.image)
+        }
+        //doc['lastModified'] = Date.now()/1000
+        undo.current = []
+        redo.current = []
+      }, 500)
+    }
+    if (unsortedName.length) {
+      await updateForm(docInfo.formID, 'formName', unsortedName)
+    }
+    if (selectedProject.length) {
+      const project = projects.find(project => project.projectName === selectedProject)
+      await moveDoc(docInfo.formID, project.projectID, selectedProject)
+    }
+    const {template, elements} = await getTemplate(docInfo.formID)
+    const versions = await getVersions(docInfo.formID)
+    dispatch(replaceVersions(versions))
+    dispatch(replaceElements(elements))
+    dispatch(replaceDocInfo(template))
+    dispatch(replaceDocsCreateType(null))
+    const docs = await getTemplates()
+    dispatch(replaceForms(docs))
+    if (!cameFromSave) {
+      dispatch(replaceDocID("")); 
+      dispatch(replaceDocUserState("")); 
+      dispatch(replaceAppState(0));
+    }
+  }
+
+  const handleBack = (save = false) => {
+    if (docsCreateType) {
+        setCameFromSave(save)
+        setShowAssignUnsorted(true)
+    } else {
+      handleLeaveCanvas()
+    }
+  }
+
   const handleEditTable = (rows, columns) => {
     addAction(`edit`, selected)
     if (selected.rows === rows && selected.columns === columns) return
@@ -2647,6 +2716,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
     pageNumber, setPageNumber,
     selectedCells, setSelectedCells,
     showSetTable, setShowSetTable,
+    showAssignUnsorted, setShowAssignUnsorted,
+    showUnsortedWarning, setShowUnsortedWarning,
+    showProjectPicker, setShowProjectPicker,
+    selectedProject, setSelectedProject,
+    unsortedName, setUnsortedName,
+    cameFromSave, setCameFromSave,
+    allProjectNames, setAllProjectNames,
 
 
 
@@ -2718,6 +2794,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     addAction,
     handleAddElement,
     // handleDropElement,
+    handleBack,
     handleSave,
     handleUndo,
     handleRedo,
@@ -2744,6 +2821,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     handleDuplicatePage,
     handleDeletePage,
     handleClosePageControl,
+    handleMoveDoc,
 
 
 
