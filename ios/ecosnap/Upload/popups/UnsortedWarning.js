@@ -12,12 +12,21 @@ const UnsortedWarning = ({useUploadHelpers}) => {
 	}	 = useUniversalState();
 
 	const {
+		setUploadState,
+	} = useGlobalState()
+
+	const {
 		setShowUnsortedWarning, 
 		showNamingUnsorted, setShowNamingUnsorted,
 
 
 
+		clearPhotos,
+
+
+
 		handleDeleteOneOff,
+		handleClearPhotoInstance,
 
 	} = useUploadHelpers
 
@@ -25,8 +34,8 @@ const UnsortedWarning = ({useUploadHelpers}) => {
 
 	return (
 		<Popup
-			title='Hold on!'
-			subtext='Leaving will result in the loss of your work.'
+			title='Go back?'
+			subtext="Your photos will be lost and you'll have to start over."
 		>
 			<View style={{
 				flexDirection: 'row',
@@ -45,8 +54,10 @@ const UnsortedWarning = ({useUploadHelpers}) => {
 					subtext='Leave'
 					onPress={async() => {
 						setShowNamingUnsorted(false);
-						await handleDeleteOneOff();
-						dispatch(replaceAppState(0));
+						setShowUnsortedWarning(false);
+						clearPhotos();
+						handleClearPhotoInstance();
+						setUploadState('camera');
 					}}
 					color= {'#CF6679'}
 					textColor={'#f1f1f1'}

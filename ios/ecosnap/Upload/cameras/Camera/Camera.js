@@ -10,7 +10,11 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { gridArea } from '../../../../layoutHelpers';
 import useCameraHelpers from './useCameraHelpers';
 import Changing from '../../popups/Changing';
+import { replaceProjectID } from '../../../../slices/globalDataSlice';
 import { useGlobalState } from '../../../Context';
+import { replaceAppState } from '../../../../slices/globalValuesSlice';
+import { useDispatch } from 'react-redux';
+
 
 export default function GuidedCamera({ useUploadHelpers }) {
   const { 
@@ -18,7 +22,8 @@ export default function GuidedCamera({ useUploadHelpers }) {
     deviceHeight, 
     getResponsiveHeight,
     getResponsiveWidth,
-    navBarHeight
+    navBarHeight,
+    images,
   } = useUniversalState();
 
   const {
@@ -40,6 +45,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
 
     alignmentMap,
     camera,
+    clearPhotos,
     
 
     getDeviceDirection,
@@ -48,9 +54,14 @@ export default function GuidedCamera({ useUploadHelpers }) {
     __takePicture,
 
 
+    handleDeleteOneOff,
+    
+
+
     styles
   } = useUploadHelpers
 
+  const dispatch = useDispatch();
 
   const getAlignment = () => {
     if (selectedStation.numDirections === 1) {
@@ -139,9 +150,17 @@ export default function GuidedCamera({ useUploadHelpers }) {
               alignItems: 'center',
               zIndex: 2,
             }}
-            onPress={() => {
+            onPress={async() => {
               setNextUploadState('auto');
-              if (files.length) {
+              if (
+                selectedStation.projectName === 'Unsorted' &&
+                (files.length || !files.length)
+              ) {
+                clearPhotos();
+                await handleDeleteOneOff();
+                dispatch(replaceProjectID(''));
+						    dispatch(replaceAppState(0));
+              } else if (files.length) {
                 setChanging(true);
               } else if (!files.length) {
                 setUploadState('auto');
