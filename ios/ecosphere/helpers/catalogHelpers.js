@@ -126,7 +126,12 @@ export const handleCreateStation = async (
   return ID
 };
 
-export const handleCreateDoc = async (docName, projectID, setShowCreatePage, getProjectDocs, setSelectedApp) => {
+export const handleCreateDoc = async (
+  docName, 
+  projectID, 
+  setShowCreatePage, 
+  getProjectDocs, 
+  setSelectedApp) => {
   await createDoc(projectID, docName);
   setShowCreatePage('');
   getProjectDocs(projectID);

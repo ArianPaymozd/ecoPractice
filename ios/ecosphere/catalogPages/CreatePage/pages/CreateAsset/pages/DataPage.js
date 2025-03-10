@@ -13,7 +13,7 @@ import { useUniversalState } from '../../../../../../Context';
 import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import DataSelection from '../../../../../../ecoUI/DataSelection';
 import { replaceAppState } from '../../../../../../slices/globalValuesSlice';
-import { replaceStationID } from '../../../../../../slices/globalDataSlice';
+import { replaceStationID, replaceDocsCreateType, replaceDocID } from '../../../../../../slices/globalDataSlice';
 import { useDispatch } from 'react-redux';
 
 const DataPage = ({useCreatePageHelpers}) => {
@@ -129,13 +129,21 @@ const DataPage = ({useCreatePageHelpers}) => {
 					<DataSelection
 						dataTitle='Premade Templates'
 						dataSubtext='Choose from premade templates from your organization and our global database.'
-						onPress={() => {}}
+						onPress={() => {
+							dispatch(replaceDocID(''));
+							dispatch(replaceAppState(2));
+							dispatch(replaceDocsCreateType('template'));
+						}}
 						topValue={true}
 					/>
 					<DataSelection
 						dataTitle='Blank Template'
 						dataSubtext='Start from a fresh new canvas.'
-						onPress={() => {}}
+						onPress={() => {
+							dispatch(replaceDocID(''));
+							dispatch(replaceAppState(2));
+							dispatch(replaceDocsCreateType('blank'));
+						}}
 						bottomValue={true}
 					/>
 				</View>

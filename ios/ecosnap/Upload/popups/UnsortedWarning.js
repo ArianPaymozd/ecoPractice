@@ -13,6 +13,7 @@ const UnsortedWarning = ({useUploadHelpers}) => {
 
 	const {
 		setShowUnsortedWarning, 
+		showNamingUnsorted, setShowNamingUnsorted,
 
 
 
@@ -25,7 +26,7 @@ const UnsortedWarning = ({useUploadHelpers}) => {
 	return (
 		<Popup
 			title='Hold on!'
-			subtext='Leaving will result in the loss of your progress.'
+			subtext='Leaving will result in the loss of your work.'
 		>
 			<View style={{
 				flexDirection: 'row',
@@ -33,7 +34,7 @@ const UnsortedWarning = ({useUploadHelpers}) => {
 				alignItems: 'center',
 			}}>
 				<EcoButton 
-					subtext={'Back'}
+					subtext={'Cancel'}
 					borderColor='#707070'
 					border={true}
 					onPress={() => {
@@ -43,6 +44,7 @@ const UnsortedWarning = ({useUploadHelpers}) => {
 				<EcoButton
 					subtext='Leave'
 					onPress={async() => {
+						setShowNamingUnsorted(false);
 						await handleDeleteOneOff();
 						dispatch(replaceAppState(0));
 					}}

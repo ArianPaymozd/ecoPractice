@@ -75,7 +75,7 @@ const UnsortedPreview = ({useProjectHelpers}) => {
 				}}>
 					<SvgButton
 						style={{
-							marginRight: getResponsiveWidth(20),
+							marginRight: getResponsiveWidth(16),
 						}}
 						onPress={() => {dispatch(closeUnsortedDataAction());}}
 					>
@@ -83,7 +83,7 @@ const UnsortedPreview = ({useProjectHelpers}) => {
 					</SvgButton>
 
 					<Text style={{
-						fontSize: getResponsiveHeight(18),
+						fontSize: getResponsiveHeight(17),
 						color: '#F1F1F1',
 						fontFamily: 'Poppins-SemiBold',
 					}}>
@@ -125,48 +125,51 @@ const UnsortedPreview = ({useProjectHelpers}) => {
 				</View>
 			</View>
 
-			<View style={{
-				marginTop: getResponsiveHeight(40),
-				flexDirection: 'row',
-				alignItems: 'center',
-				flexWrap: 'wrap',
-				justifyContent: 'space-between',
-			}}>
 				{selectedUnsortedItem.stationID && selectedUnsortedItemData.length > 1 ? (
-					selectedUnsortedItemData.map((image, idx) => {
-						return (
-							<Image
-								style={{
-									height: getResponsiveHeight(90),
-									width: getResponsiveWidth(170),
-									borderRadius: 1,
-								}}
-								source={{ uri: image }}
-							/>
-						);
-					})
-				) : (
+					<View style={{
+						marginTop: getResponsiveHeight(40),
+						flexDirection: 'row',
+						alignItems: 'center',
+						flexWrap: 'wrap',
+						justifyContent: 'space-between',
+					}}>
+						{selectedUnsortedItemData.map((image, idx) => {
+							return (
+								<Image
+									style={{
+										height: getResponsiveHeight(90),
+										width: getResponsiveWidth(170),
+										borderRadius: 1,
+										marginBottom: getResponsiveHeight(16),
+									}}
+									source={{ uri: image }}
+								/>
+							);
+						})
+						}
+					</View>
+				) : ( selectedUnsortedItem.stationID && selectedUnsortedItemData.length === 1 ? (
 					<Image
 						style={{
 							height: getResponsiveHeight(190),
 							width: getResponsiveWidth(358),
 							borderRadius: 1,
+							marginTop: getResponsiveHeight(40),
 						}}
 						source={{ uri: selectedUnsortedItemData[0] }}
 					/>
+				) :
+						<Image
+						style={{	
+							width: getResponsiveWidth(358),
+							marginTop: getResponsiveHeight(60),
+							aspectRatio: selectedUnsortedItem.width / selectedUnsortedItem.height,
+						}}
+						source={{ uri: selectedUnsortedItemData }}
+					/>
 				)}
-				{selectedUnsortedItem.formID &&
-					<Image
-					style={{
-						height: getResponsiveHeight(463),
-						width: getResponsiveWidth(358),
-						borderRadius: 1,
-					}}
-					source={{ uri: selectedUnsortedItemData[0] }}
-				/>
-				}
-			</View>
-			{console.log(':3', selectedUnsortedItem)}
+
+
 			{
 				openUnsortedSlideUp && <ItemOptions useUnsortedHelpers={helpers} />
 			}

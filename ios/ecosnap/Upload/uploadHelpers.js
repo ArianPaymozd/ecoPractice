@@ -1290,6 +1290,8 @@ const useUploadHelpers = () => {
   }
 
   const handleNameUnsorted = async () => {
+    const projectInfo = projects.find((project) => project.projectName === selectedProject);
+    
     await fetch(`${Config.ECOSNAP_SERVER}/api/station/rename`, {
       method: 'POST',
       headers: {
@@ -1301,6 +1303,9 @@ const useUploadHelpers = () => {
         newName: unsortedName,
       }),
     });
+
+    await updateStations(projectInfo.projectID);
+
   }
 
   const handleMoveUnsortedProject = async () => {
@@ -1334,7 +1339,11 @@ const useUploadHelpers = () => {
         stationID: selectedStation.stationID,
       }),
     });
+
+    await updateStations(selectedStation.projectID);
+
   }
+  
 
 
 

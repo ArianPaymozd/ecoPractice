@@ -143,7 +143,7 @@ const NameUnsortedStation = ({useUploadHelpers}) => {
 					}}
 				>
 					<EcoButton 
-						subtext={'Cancel'}
+						subtext={'Back'}
 						borderColor='#707070'
 						border={true}
 						onPress={() => {

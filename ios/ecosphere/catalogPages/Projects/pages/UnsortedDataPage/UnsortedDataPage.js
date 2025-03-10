@@ -30,7 +30,8 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
   } = useUniversalState();
 
 	const {
-    setShowMainNav
+    setShowMainNav, 
+		projectDocs,
   } = useGlobalState()
 
 	const {
@@ -162,7 +163,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 			}
 
 			<ScrollView style={{
-				height: getResponsiveHeight(600),
+				height: getResponsiveHeight(540),
 				paddingHorizontal: getResponsiveWidth(16),
 				marginTop: getResponsiveHeight(20),
 			}}>
@@ -181,7 +182,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 									const stationImages = images.filter((image) => image.stationID === data.stationID);
 									stationImageLinks = stationImages.map((image) => image.imageLink);
 								} else { 
-									docs = projectDocs.find((doc) => doc.formID === data.formID).image;
+									docs = data.image
 								}
 								return (
 									<View 
@@ -217,7 +218,17 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 														backLeft={0}
 														frontTop={35}
 														frontLeft={42}
+														mainHeight={104}
+														mainWidth={171}
 														border={unsortedMoveData.some((item) => item.stationID === data.stationID)}
+														onPress={() => {
+															if (!selectorMode) {
+																dispatch(openUnsortedDataAction()); 
+																handleSelectUnsortedItem(data);
+															} else {
+																handleMultiSelect(data); 
+															}
+														}}
 													/>
 													:
 													<Image
@@ -249,7 +260,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 												</Text>
 											</TouchableOpacity>
 										) : ( 
-											docs.image && (
+											docs && (
 												<TouchableOpacity 
 													onPress={() => {
 														if (!selectorMode) {
@@ -275,11 +286,19 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 												>
 													<Image 
 															style={{
-															height: getResponsiveHeight(208),
-															width: getResponsiveWidth(171),
+															aspectRatio: data.width / data.height,
+															maxWidth: getResponsiveWidth(171),
 														}}
-														source={{ uri: docs.image }}
+														source={{ uri: docs }}
 													/>
+													<Text style={{
+														color: '#F1F1F1',
+														fontSize: getResponsiveHeight(14),
+														fontFamily: 'Poppins-Medium',
+														marginTop: getResponsiveHeight(12),
+													}}>
+														{data.formName}
+													</Text>
 												</TouchableOpacity>
 										))}
 									</View>
@@ -334,7 +353,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 							borderTopRightRadius: 5,
 							borderTopLeftRadius: 5,
 							paddingTop: getResponsiveHeight(16),
-							paddingBottom: getResponsiveHeight(32),
+							paddingBottom: getResponsiveHeight(36),
 							paddingHorizontal: getResponsiveWidth(16),
 							alignItems: 'center',
 							justifyContent: 'center',
@@ -360,7 +379,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 							style={{
 								position: 'absolute',
 								right: getResponsiveWidth(16), 
-								transform: [{ translateY: -7 }], 
+								transform: [{ translateY: -10 }], 
 							}}
 							onPress={() => {dispatch(openUnsortedArchive()); setShowMainNav(false)}}
 						>
