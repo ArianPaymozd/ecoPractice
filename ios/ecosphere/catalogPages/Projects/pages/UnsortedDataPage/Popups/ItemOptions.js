@@ -37,6 +37,27 @@ const ItemOptions = ({ useUnsortedHelpers }) => {
 					alignItems: 'center',
 					marginTop: getResponsiveHeight(28),
 				}}
+			>
+				<EcoUserProfileEdit 
+					height={getResponsiveHeight(20)}
+					width={getResponsiveWidth(20)}
+				/>
+				<Text style={{
+					fontSize: getResponsiveHeight(16),
+					color: '#F1F1F1',
+					fontFamily: 'Poppins-Medium',
+					marginLeft: getResponsiveWidth(23),
+				}}>
+					Edit
+				</Text>
+			</Pressable>
+
+			<Pressable 
+				style={{
+					flexDirection: 'row',
+					alignItems: 'center',
+					marginTop: getResponsiveHeight(28),
+				}}
 				onPress={() => dispatch(openUnsortedRename())}
 			>
 				<EcoUserProfileEdit 
