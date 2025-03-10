@@ -210,9 +210,16 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
       <Pressable
         style={{
           position: "relative",
+          justifyContent: "center",
+          alignItems: element.elementType === "text" ? "flex-start" : "center",
           width: element.subID ? getResponsiveHeight(307) : getResponsiveWidth(324),
           borderColor: parent && parent.value.toggler !== null && parent.value.toggler !== undefined ? "#6DC93C" : "rgba(177, 177, 177, 0.72)",
           borderWidth: element.subID || element.addHeight > 5 ? 1 : 0,
+          borderWidth: element.cellID ? 2 : 0,
+          borderColor: "rgba(154, 154, 154, 0.75)",
+          paddingVertical: element.cellID  ? getResponsiveHeight(2) : 0,
+          paddingLeft: element.elementType === "text" ? getResponsiveHeight(16) : 0,
+          backgroundColor: element.cellID && element.elementType === "text" ? "#D9D9D9" : "#F1F1F1",
         }}
       >
         {element.elementType === "text" && <TextComponent element={element} />}

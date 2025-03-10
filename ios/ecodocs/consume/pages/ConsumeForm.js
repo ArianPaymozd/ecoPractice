@@ -193,9 +193,16 @@ const ConsumeForm = ({useConsumeHelpers}) => {
               if (element.subID && !parent[`radio_${parent.toggler}_value`]) return null
               return (
                 <View style={{
-                  marginVertical: getResponsiveHeight(4),
+                  marginVertical: elementInfo.cellID  ? 0 : getResponsiveHeight(4),
                   pointerEvents: surveyInfo.userEmail === userEmail ? 'auto' : 'none',
                   marginLeft: elementInfo && elementInfo.subID ? getResponsiveWidth(20) : 0,
+                  borderWidth: elementInfo.cellID ? 2 : 0,
+                  borderColor: "rgba(154, 154, 154, 0.75)",
+                  paddingVertical: elementInfo.cellID && elementInfo.elementType !== "text"  ? getResponsiveHeight(12) : 0,
+                  paddingLeft: elementInfo.elementType === "text" ? getResponsiveHeight(16) : 0,
+                  backgroundColor: elementInfo.cellID && elementInfo.elementType === "text" ? "#D9D9D9" : "#F1F1F1",
+                  justifyContent: "center",
+                  alignItems: element.elementType === "text" ? "flex-start" : "center",
                 }}>
                   {element.elementType === "text" && <TextComponent element={elementInfo} />}
                   {element.elementType === "singleLineText" && <SingleLineInput element={element} handler={handleEditInput} />}

@@ -20,6 +20,10 @@ const ItemOptions = ({ useUnsortedHelpers }) => {
 		setShowMainNav
 	} = useGlobalState()
 
+	const {
+		handleEditAsset
+	} = useUnsortedHelpers;
+
 	const dispatch = useDispatch();
 
 	return (
@@ -32,6 +36,7 @@ const ItemOptions = ({ useUnsortedHelpers }) => {
 			zIndex={15}
 		>
 			<Pressable 
+				onPress={() => handleEditAsset()}
 				style={{
 					flexDirection: 'row',
 					alignItems: 'center',

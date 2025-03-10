@@ -259,8 +259,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 													{data.stationName}
 												</Text>
 											</TouchableOpacity>
-										) : ( 
-											docs && (
+										) : 
 												<TouchableOpacity 
 													onPress={() => {
 														if (!selectorMode) {
@@ -275,22 +274,30 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 														borderWidth: 
 															(
 																unsortedMoveData.some(
-																	(item) => item.stationID === data.stationID)
+																	(item) => item.formID === data.formID)
 															) ? 3 : 0, 
 														borderColor: 
 															(
 																unsortedMoveData.some(
-																	(item) => item.stationID === data.stationID)
+																	(item) => item.formID === data.formID)
 															) ? '#76B1CC' : 'transparent',
 													}}
 												>
-													<Image 
+													{docs && <Image 
 															style={{
 															aspectRatio: data.width / data.height,
 															maxWidth: getResponsiveWidth(171),
 														}}
 														source={{ uri: docs }}
-													/>
+													/>}
+													{!docs && <View 
+															style={{
+															aspectRatio: data.width / data.height,
+															maxWidth: getResponsiveWidth(171),
+															backgroundColor: "white"
+														}}
+														source={{ uri: docs }}
+													/>}
 													<Text style={{
 														color: '#F1F1F1',
 														fontSize: getResponsiveHeight(14),
@@ -299,8 +306,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 													}}>
 														{data.formName}
 													</Text>
-												</TouchableOpacity>
-										))}
+												</TouchableOpacity>}
 									</View>
 								);
 							})

@@ -15,6 +15,7 @@ import DataSelection from '../../../../../../ecoUI/DataSelection';
 import { replaceAppState } from '../../../../../../slices/globalValuesSlice';
 import { replaceStationID, replaceDocsCreateType, replaceDocID } from '../../../../../../slices/globalDataSlice';
 import { useDispatch } from 'react-redux';
+import EcoLocked from '../../../../../../assets/EcoLocked.svg';
 
 const DataPage = ({useCreatePageHelpers}) => {
 	const {
@@ -22,6 +23,7 @@ const DataPage = ({useCreatePageHelpers}) => {
 		getResponsiveWidth,
 		deviceWidth,
 		deviceHeight,
+		userRole
 	} = useUniversalState();
 
 	const {
@@ -74,14 +76,28 @@ const DataPage = ({useCreatePageHelpers}) => {
 					</View>
 				</View>
 
-				<Text style={{
-					color: '#ededed',
-					fontSize: getResponsiveHeight(14),
-					fontFamily: 'Poppins-SemiBold',
-					marginTop: getResponsiveHeight(32),
-				}}>
-					ECOSNAP
-				</Text>
+				<View
+					style={{
+						flexDirection: 'row',
+						marginTop: getResponsiveHeight(32),
+					}}
+				>
+					<Text style={{
+						color: userRole[`assignedUser_ecoSnap`] !== true ? "#818181" : '#ededed',
+						fontSize: getResponsiveHeight(14),
+						fontFamily: 'Poppins-SemiBold',
+						marginRight: getResponsiveWidth(8),
+					}}>
+						ECOSNAP
+					</Text>
+					{userRole[`assignedUser_ecoSnap`] !== true && 
+						<EcoLocked
+							width={getResponsiveWidth(16)}
+							height={getResponsiveHeight(18)}
+							stroke={'#818181'}
+						/>
+					}
+				</View>
 
 				<View style={{
 					marginTop: getResponsiveHeight(12),
@@ -111,16 +127,40 @@ const DataPage = ({useCreatePageHelpers}) => {
 						onPress={() => {handleCreateOneOffStation(1)}}
 						bottomValue={true}
 					/>
+					{userRole[`assignedUser_ecoSnap`] !== true && <View 
+						style={{
+							position: 'absolute',
+							top: 0,
+							left: 0,
+							width: "100%",
+							height: "100%",
+							backgroundColor: 'rgba(0, 0, 0, 0.3)',
+						}}
+					/>}
 				</View>
 
-				<Text style={{
-					color: '#ededed',
-					fontSize: getResponsiveHeight(14),
-					fontFamily: 'Poppins-SemiBold',
-					marginTop: getResponsiveHeight(48),
-				}}>
-					ECODOCS
-				</Text>
+				<View
+					style={{
+						flexDirection: 'row',
+						marginTop: getResponsiveHeight(32),
+					}}
+				>
+					<Text style={{
+						color: userRole[`assignedUser_ecoDocs`] !== true ? "#818181" : '#ededed',
+						fontSize: getResponsiveHeight(14),
+						fontFamily: 'Poppins-SemiBold',
+						marginRight: getResponsiveWidth(8),
+					}}>
+						ECODOCS
+					</Text>
+					{userRole[`assignedUser_ecoDocs`] !== true && 
+						<EcoLocked
+							width={getResponsiveWidth(16)}
+							height={getResponsiveHeight(18)}
+							stroke={'#818181'}
+						/>
+					}
+				</View>
 
 				<View style={{
 					marginTop: getResponsiveHeight(12),
@@ -146,6 +186,16 @@ const DataPage = ({useCreatePageHelpers}) => {
 						}}
 						bottomValue={true}
 					/>
+					{userRole[`assignedUser_ecoDocs`] !== true && <View 
+						style={{
+							position: 'absolute',
+							top: 0,
+							left: 0,
+							width: "100%",
+							height: "100%",
+							backgroundColor: 'rgba(0, 0, 0, 0.3)',
+						}}
+					/>}
 				</View>
 
 			</Pressable>

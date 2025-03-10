@@ -13,6 +13,7 @@ import EcoCloseX from '../../../assets/icons/EcoCloseX.svg';
 import EcoNewProject from '../../../assets/icons/EcoNewProject.svg';
 import EcoNewFolder from '../../../assets/icons/EcoNewFolder.svg';
 import EcoNewAsset from '../../../assets/icons/EcoNewAsset.svg';
+import EcoNewAssetGray from '../../../assets/icons/EcoNewAssetGray.svg';
 import EcoLocked from '../../../../assets/EcoLocked.svg';
 
 const Menu = ({useCreatePageHelpers}) => {
@@ -30,6 +31,7 @@ const Menu = ({useCreatePageHelpers}) => {
     isTablet,
     deviceWidth,
     deviceHeight,
+    userRole,
   } = useUniversalState();
 
   const {
@@ -50,7 +52,7 @@ const Menu = ({useCreatePageHelpers}) => {
     styles
   } = useCreatePageHelpers
 
-
+  const hasLicense = userRole[`assignedUser_ecoSnap`] === true && userRole[`assignedUser_ecoDocs`] === true;
 
   return (
     <Animated.View style={{
@@ -68,6 +70,7 @@ const Menu = ({useCreatePageHelpers}) => {
         marginBottom: isTablet ? getResponsiveTabletHeight(108) : getResponsiveHeight(83),
       }}>
         <TouchableOpacity
+          disabled={!hasLicense}
           style={{
             alignItems: 'center',
             justifyContent: 'center',
@@ -75,7 +78,7 @@ const Menu = ({useCreatePageHelpers}) => {
           //onPress={() => {setSelectingAsset(true); setShowCreateAsset(true)}}
           onPress={() => {setShowCreateAsset(true); setPopulateCreatePage(true)}}
         >
-          <View
+          {hasLicense && <View
             style={{
               height: getResponsiveHeight(37),
               flexDirection: 'row',
@@ -113,7 +116,68 @@ const Menu = ({useCreatePageHelpers}) => {
                 New Data
               </Text>
             </View>
-          </View>
+          </View>}
+          {!hasLicense && <View
+            style={{
+              height: getResponsiveHeight(64),
+              width: getResponsiveWidth(177),
+              flexDirection: 'row',
+              alignItems: 'center',
+              marginBottom: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(19),
+            }}
+          >
+            <View style={{ 
+              alignItems: 'center'
+            }}>
+              <View style={{
+                ...styles.closeCreatePageBtn,
+                width: isTablet ? getResponsiveTabletHeight(45) : getResponsiveHeight(37), 
+                height: isTablet ? getResponsiveTabletWidth(45) : getResponsiveHeight(37), 
+              }}>
+                <EcoNewAssetGray
+                  height={isTablet ? getResponsiveTabletHeight(19) : getResponsiveHeight(16)}
+                  width={isTablet ? getResponsiveTabletWidth(16) : getResponsiveHeight(13)}
+                />
+              </View>
+            </View>
+            <View style={{
+              height: isTablet ? getResponsiveTabletHeight(38) : getResponsiveHeight(64),
+              backgroundColor: '#3F3F3F',
+              borderRadius: 5,
+              paddingHorizontal: isTablet ? getResponsiveTabletWidth(20) : getResponsiveWidth(12),
+              paddingVertical: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(11),
+              marginLeft: isTablet ? getResponsiveTabletWidth(18) : getResponsiveWidth(19)
+            }}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                }}
+              >
+                <Text style={{
+                  color: "#A7A7A7",
+                  fontSize: getResponsiveHeight(16),
+                  fontFamily: 'Poppins-Medium',
+                  marginRight: getResponsiveWidth(10),
+                }}>
+                  New Data
+                </Text>
+                <EcoLocked
+                  width={getResponsiveWidth(16)}
+                  height={getResponsiveHeight(18)}
+                  stroke={'#A7A7A7'}
+                />
+              </View>
+              <Text style={{
+                color: "#A7A7A7",
+                fontSize: getResponsiveHeight(12),
+                fontFamily: 'Lato-Regular',
+                marginTop: getResponsiveHeight(8),
+                width: getResponsiveWidth(165),
+              }}>
+                * Assign license for data access
+              </Text>
+            </View>
+          </View>}
         </TouchableOpacity>
 
         <TouchableOpacity

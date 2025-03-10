@@ -107,7 +107,7 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
       <Text 
         style={{
           ...style,
-          marginTop: getResponsiveHeight(5)
+          marginTop: getResponsiveHeight(11)
         }}
       >{returnText()}</Text>
     </View>}

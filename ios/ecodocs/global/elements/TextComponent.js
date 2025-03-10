@@ -3,12 +3,7 @@ import HighlightableText from "../../create/Canvas/tools/HighlightableText"
 
 const TextComponent = ({element}) => {
   return (
-    <View
-      style={{
-        width: "100%",
-        backgroundColor: "#f1f1f1",
-      }}
-    >
+    <View>
       <HighlightableText
         input={false}
         style={{

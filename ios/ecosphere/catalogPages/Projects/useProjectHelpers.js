@@ -224,8 +224,8 @@ const useProjectHelpers = () => {
       stationImages = stationImages.map((image) => image.imageLink);
       dispatch(replaceSelectedUnsortedItemData(stationImages))
     } else {
-      docImage = projectDocs.find((doc) => doc.formID === data.formID).image;
-      dispatch(replaceSelectedUnsortedItemData(docImage))
+      docImage = projectDocs.find((doc) => doc.formID === data.formID);
+      dispatch(replaceSelectedUnsortedItemData(docImage === undefined ? null : docImage.image))
     }
   }
 

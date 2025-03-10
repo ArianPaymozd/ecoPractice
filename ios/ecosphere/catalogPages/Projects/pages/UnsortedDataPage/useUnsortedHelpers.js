@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import { useUniversalState } from "../../../../../Context";
 import { useDispatch } from "react-redux";
 import { useGlobalState } from "../../../../Context";
-import { replacePopupMsg, triggerPopupMsgClear } from "../../../../../slices/globalValuesSlice";
+import { replaceAppState, replacePopupMsg, triggerPopupMsgClear } from "../../../../../slices/globalValuesSlice";
 import { openSelectorMode, closeSelectorMode, replaceUnsortedMoveData, closeUnsortedSelectBlueFrame, openUnsortedSelectBlueFrame, closeUnsortedDataAction, closeUnsortedArchive, replaceUnsortedData, replaceSelectedUnsortedItem, openMoveUnsortedDataAction, replaceNewUnsortedName, closeMoveUnsortedDataAction, closeUnsortedRename, closeUnsortedSlideUpAction,} from "../../../../slices/projectRenderSlice";
 import Config from "../../../../../Config";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
 	deleteStation,
 } from '../../../../helpers/fetchHelpers';
+import { replaceDocID, replaceDocUserState, replaceProjectID, replaceStationID } from "../../../../../slices/globalDataSlice";
 
 
 const useUnsortedHelpers = (useProjectHelpers) => {
@@ -347,6 +348,21 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		
 	}
 
+	const handleEditAsset = async () => {
+			dispatch(replaceProjectID(selectedUnsortedItem.projectID));
+			dispatch(closeUnsortedSlideUpAction());
+			dispatch(closeUnsortedDataAction());
+			dispatch(closeUnsortedSelectBlueFrame());
+		if (selectedUnsortedItem.stationID) {
+			dispatch(replaceStationID(selectedUnsortedItem.stationID));
+			dispatch(replaceAppState(1));
+		} else {
+			dispatch(replaceDocID(selectedUnsortedItem.formID)); 
+			dispatch(replaceDocUserState("creator")); 
+			dispatch(replaceAppState(2))
+		}
+	}
+
 
 	return {
 		deletingSelectedItems, setDeletingSelectedItems,
@@ -361,6 +377,7 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		handleMove,
 		handleMultiSelect,
 		handleMultiItemMove,
+		handleEditAsset,
 	}
 }
 
