@@ -15,6 +15,7 @@ import EcoFilter from '../assets/icons/EcoFilter.svg';
 import EcoDownload from '../assets/icons/EcoDownload.svg';
 import EcoPreview from '../assets/icons/EcoPreview.svg';
 import EcoBackArrow from '../assets/icons/EcoBackArrow.svg';
+import EcoSnapLogo from '../assets/images/EcoSnapLogo.svg';
 
 import Pdf from 'react-native-pdf';
 import ImageLoader from '../../universalComponents/ImageLoader';
@@ -82,7 +83,7 @@ const Export = () => {
               <View
                 style={{
                   backgroundColor: '#F1F1F1',
-                  marginTop: getResponsiveHeight(68),
+                  marginTop: getResponsiveHeight(60),
                   marginRight: getResponsiveWidth(-8),
                   borderRadius: 999,
                   alignSelf: 'flex-end',
@@ -331,7 +332,7 @@ const Export = () => {
       {pdfUri.length > 0 && <>
           {
             <View style={{ ...gridArea(844, 9, [0, 0, 844, 9]) }}>
-              <View style={{ marginTop: getResponsiveHeight(64), paddingHorizontal: getResponsiveWidth(16) }}>
+              <View style={{ marginTop: getResponsiveHeight(60), paddingHorizontal: getResponsiveWidth(16) }}>
                 <View
                   style={{
                     flexDirection: 'row',
@@ -349,13 +350,16 @@ const Export = () => {
                     >
                       <EcoBackArrow />
                     </SvgButton>
-                    <Text style={{ ...styles.headerText }}>Preview</Text>
+                    <Text style={{ ...styles.headerText }}>ecoSnap™  Preview</Text>
                   </View>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <SvgButton
                       onPress={async () => await shareAsync(pdfUri, { UTI: '.pdf', mimeType: 'application/pdf' })}
                     >
-                      <EcoDownload />
+                      <EcoDownload 
+                        height={getResponsiveHeight(18)}
+                        width={getResponsiveWidth(18)}
+                      />
                     </SvgButton>
                   </View>
                 </View>
@@ -364,7 +368,7 @@ const Export = () => {
               <ScrollView
                 style={{
                   position: 'absolute',
-                  top: getPixelsFromRow(130),
+                  top: getPixelsFromRow(100),
                   left: 0,
                   height: getPixelsFromRow(714),
                   width: deviceWidth,

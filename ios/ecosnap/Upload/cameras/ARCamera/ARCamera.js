@@ -293,7 +293,7 @@ export default ARCamera = ({useUploadHelpers}) => {
                     fontSize: getResponsiveHeight(14),
                   }}
                 >
-                  Welcome to
+                  Welcome to ecoSnap™! This is
                   <Text
                     style={{
                       color: '#f1f1f1',

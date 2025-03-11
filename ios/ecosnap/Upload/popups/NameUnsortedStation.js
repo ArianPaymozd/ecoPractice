@@ -5,7 +5,7 @@ import EcoButton from "../../../ecoUI/EcoButton"
 import PopupInputVer from "../../../ecoUI/PopupInputVer"
 import EcoBackArrow from "../../assets/icons/EcoBackArrow"
 import EcoBlueCheck from '../../../assets/EcoBlueCheck'
-import { replaceProjectName, } from "../../../slices/globalDataSlice"
+import { replaceProjectName, replaceProjectID} from "../../../slices/globalDataSlice"
 import { replaceAppState, triggerPopupMsgClear, replacePopupMsg } from "../../../slices/globalValuesSlice"
 import { useDispatch } from "react-redux";
 
@@ -155,6 +155,7 @@ const NameUnsortedStation = ({useUploadHelpers}) => {
 						onPress={() => {
 							selectedProject.length ? handleMoveUnsortedProject() : null;
 							unsortedName.length ? handleNameUnsorted() : null;
+							dispatch(replaceProjectID(''));
 							dispatch(replaceAppState(0));
 							dispatch(replacePopupMsg({ message: `Photos created!`, success: true }));
 							dispatch(triggerPopupMsgClear());

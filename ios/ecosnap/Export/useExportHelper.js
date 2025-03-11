@@ -977,7 +977,7 @@ const useExportHelpers = () => {
 const styles = StyleSheet.create({
   headerText: {
     color: '#F1F1F1',
-    fontSize: getResponsiveHeight(20),
+    fontSize: getResponsiveHeight(16),
     fontFamily: 'Poppins-SemiBold',
   },
 

@@ -270,7 +270,6 @@ const useUploadHelpers = () => {
     } else {
       setUploadState('camera');
       const station = stationData.find((station) => station.stationID === uploadProjectID);
-      console.log('before', stationData)
       setCameraState(
         station.stationLat + station.stationLng !== 0 ? 'ar' : 'pam'
       );
@@ -995,7 +994,6 @@ const useUploadHelpers = () => {
     setFiles(result.assets);
   };
 
-
   const handleImgUpload = async (imgObj, stnObj, mode, relocate) => {
     if (uploadState !== 'auto') {
       let lowest = Infinity
@@ -1058,7 +1056,7 @@ const useUploadHelpers = () => {
       setOmnibarSelectionState('gallery');
       return;
     }
-    for (const img of stationObject) {
+    for (const img of stnObj) {
       let formData = new FormData();
       let localUri = progress[img.dir].image;
       let filename = localUri.split('/').pop();
@@ -1131,9 +1129,8 @@ const useUploadHelpers = () => {
     setDate1(stationObject[0].date);
     setDate2("")
 
-    //if station is empty, and project is unsorted
-    const testStation = stationData.find((station) => station.stationID === stationID)
-    if (selectedStation.projectName === 'Unsorted' && !testStation.length) {
+    const newStationCheck = images.filter((img) => img.stationID === selectedStation.stationID);
+    if (selectedStation.projectName === 'Unsorted' && !newStationCheck.length) {
       dispatch(stopBuffering());
       dispatch(displayBufferProgress());
       dispatch(editBufferProgress(0));
@@ -1149,6 +1146,26 @@ const useUploadHelpers = () => {
     }
 
   };
+  
+  const handleClearPhotoInstance = async() => {
+    const filteredPhotos = images.filter(i => manualStationObj.some(j => j.date === i.date && j.dir === i.dir && j.stationID === i.stationID))
+    for (const item of filteredPhotos) {
+      await fetch(`${Config.ECOSNAP_SERVER}/api/image/delete`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...item, 
+          deleteAWS: true
+        }),
+      });
+    }
+
+    await updateStations(selectedStation.projectID);
+    console.log('filtered', filteredPhotos)
+  }
 
   const handleCreateStation = async () => {
     if (!isConnected) {
@@ -1343,9 +1360,6 @@ const useUploadHelpers = () => {
     await updateStations(selectedStation.projectID);
 
   }
-  
-
-
 
 
 const styles = StyleSheet.create({
@@ -1577,6 +1591,7 @@ const styles = StyleSheet.create({
       handleUnsortedName,
       handleNameUnsorted,
       handleMoveUnsortedProject,
+      handleClearPhotoInstance,
 
 
 
