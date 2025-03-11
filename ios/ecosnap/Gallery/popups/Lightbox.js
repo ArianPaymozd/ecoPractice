@@ -4,12 +4,14 @@ import {
   Image,
   StyleSheet,
   TouchableOpacity,
-  Text
+  Text,
+  Touchable
 } from 'react-native';
 import { useUniversalState } from '../../../Context';
 import { GestureDetector, Gesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import EcoBackArrow from '../../assets/icons/EcoBackArrow.svg';
+import EcoDownload from '../../assets/icons/EcoDownload.svg';
 import { useGlobalState } from '../../Context';
 
 const Lightbox = ({useGalleryHelpers}) => {
@@ -34,6 +36,8 @@ const Lightbox = ({useGalleryHelpers}) => {
 
 
     dirMap,
+
+    handleDownloadImage,
   } = useGalleryHelpers
 
   const [areaSize, setAreaSize] = useState({width: 0, height: 0});
@@ -147,6 +151,16 @@ const Lightbox = ({useGalleryHelpers}) => {
           >
             <EcoBackArrow />
           </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => handleDownloadImage()}
+              style={{
+                position: 'absolute',
+                right: getResponsiveWidth(16),
+                top: getResponsiveHeight(75),
+              }}
+            >
+              <EcoDownload />
+            </TouchableOpacity>
           <Animated.Image 
             style={[
               {

@@ -12,6 +12,8 @@ import * as ImagePicker from 'expo-image-picker';
 
 import Config from '../../Config';
 import { useDispatch } from 'react-redux';
+import * as MediaLibrary from 'expo-media-library';
+import * as FileSystem from 'expo-file-system';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../slices/globalValuesSlice';
 import { replaceImages, replaceStationData, replaceStationID } from '../../slices/globalDataSlice';
 
@@ -483,6 +485,20 @@ const useGalleryHelpers = () => {
     setCanceling(false);
   };
 
+  const handleDownloadImage = async () => {
+    const fileName = lightboxImage.imageLink.split("/").pop().split("?")[0]
+    const downloadResumable = FileSystem.createDownloadResumable(
+      lightboxImage.imageLink,
+      FileSystem.documentDirectory + fileName,
+      {},
+    );
+    const { uri } = await downloadResumable.downloadAsync();
+    console.log('Finished downloading to ', uri);
+    MediaLibrary.saveToLibraryAsync(uri);
+    dispatch(replacePopupMsg({ message: `Success: Image downloaded`, success: true }));
+    dispatch(triggerPopupMsgClear());
+  }
+
 
 
 
@@ -640,6 +656,7 @@ const styles = StyleSheet.create({
     handleImageSelect,
     handleSave,
     handleCancelEdit,
+    handleDownloadImage,
 
 
 
