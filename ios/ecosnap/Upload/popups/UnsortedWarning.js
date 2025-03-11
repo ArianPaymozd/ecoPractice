@@ -56,7 +56,7 @@ const UnsortedWarning = ({useUploadHelpers}) => {
 						setShowNamingUnsorted(false);
 						setShowUnsortedWarning(false);
 						clearPhotos();
-						handleClearPhotoInstance();
+						await handleClearPhotoInstance();
 						setUploadState('camera');
 					}}
 					color= {'#CF6679'}

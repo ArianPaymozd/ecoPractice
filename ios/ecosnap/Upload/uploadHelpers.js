@@ -1148,8 +1148,7 @@ const useUploadHelpers = () => {
   };
   
   const handleClearPhotoInstance = async() => {
-    const filteredPhotos = images.filter((img) => img.stationID === selectedStation.stationID);
-    {console.log('errmmrmrmr', filteredPhotos)}
+    const filteredPhotos = images.filter(i => manualStationObj.some(j => j.date === i.date && j.dir === i.dir && j.stationID === i.stationID))
     for (const item of filteredPhotos) {
       await fetch(`${Config.ECOSNAP_SERVER}/api/image/delete`, {
         method: 'POST',
@@ -1158,13 +1157,14 @@ const useUploadHelpers = () => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          item, 
+          ...item, 
           deleteAWS: true
         }),
       });
     }
 
     await updateStations(selectedStation.projectID);
+    console.log('filtered', filteredPhotos)
   }
 
   const handleCreateStation = async () => {

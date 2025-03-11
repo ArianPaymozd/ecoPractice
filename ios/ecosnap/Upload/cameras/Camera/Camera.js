@@ -137,59 +137,112 @@ export default function GuidedCamera({ useUploadHelpers }) {
             zIndex: 30,
           }}
         >
-          <TouchableOpacity
-            style={{
-              height: getResponsiveHeight(44),
-              width: getResponsiveHeight(44),
-              position: 'absolute',
-              top: getResponsiveHeight(32),
-              left: getResponsiveWidth(32),
-              backgroundColor: 'rgba(30,30,30,0.75)',
-              borderRadius: 50,
-              justifyContent: 'center',
-              alignItems: 'center',
-              zIndex: 2,
-            }}
-            onPress={async() => {
-              setNextUploadState('auto');
-              if (
-                selectedStation.projectName === 'Unsorted' &&
-                (files.length || !files.length)
-              ) {
-                clearPhotos();
-                await handleDeleteOneOff();
-                dispatch(replaceProjectID(''));
-						    dispatch(replaceAppState(0));
-              } else if (files.length) {
-                setChanging(true);
-              } else if (!files.length) {
-                setUploadState('auto');
-              }
-            }}
-          >
-            <EcoBackArrow width={getResponsiveWidth(8)} height={16} />
-          </TouchableOpacity>
-          <View
-            style={{
-              marginTop: getResponsiveHeight(20),
-              width: "100%",
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <View
+          <View>
+            <TouchableOpacity
               style={{
-                height: getResponsiveHeight(60),
-                paddingHorizontal: getResponsiveWidth(24),
-                paddingVertical: getResponsiveHeight(12),
+                height: getResponsiveHeight(44),
+                width: getResponsiveHeight(44),
+                position: 'absolute',
+                top: getResponsiveHeight(32),
+                left: getResponsiveWidth(32),
                 backgroundColor: 'rgba(30,30,30,0.75)',
-                borderRadius: 999,
+                borderRadius: 50,
+                justifyContent: 'center',
+                alignItems: 'center',
+                zIndex: 2,
+              }}
+              onPress={async() => {
+                setNextUploadState('auto');
+                if (
+                  selectedStation.projectName === 'Unsorted' &&
+                  (files.length || !files.length)
+                ) {
+                  clearPhotos();
+                  await handleDeleteOneOff();
+                  dispatch(replaceProjectID(''));
+                  dispatch(replaceAppState(0));
+                } else if (files.length) {
+                  setChanging(true);
+                } else if (!files.length) {
+                  setUploadState('auto');
+                }
               }}
             >
-              <Text style={{ textAlign: 'center', color: 'white', fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Medium' }}>
-                {displayText()}
-              </Text>
+              <EcoBackArrow width={getResponsiveWidth(8)} height={16} />
+            </TouchableOpacity>
+            <View
+              style={{
+                marginTop: getResponsiveHeight(16),
+                width: "100%",
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}
+            >
+              <View
+                style={{
+                  paddingHorizontal: getResponsiveWidth(24),
+                  paddingVertical: getResponsiveHeight(12),
+                  backgroundColor: 'rgba(30,30,30,0.75)',
+                  borderRadius: 999,
+                }}
+              >
+                <Text style={{ textAlign: 'center', color: 'white', fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Medium' }}>
+                  {displayText()}
+                </Text>
+              </View>
             </View>
+            {/* <View
+              style={{
+                marginTop: getResponsiveHeight(16),
+                width: "100%",
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}
+            >
+              <View
+                style={{
+                  paddingHorizontal: getResponsiveWidth(12),
+                  paddingVertical: getResponsiveHeight(8),
+                  backgroundColor: 'rgba(30,30,30,0.75)',
+                  borderRadius: 999,
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexDirection: 'row',
+                }}
+              >
+                <Text style={{
+                  color: '#f1f1f1',
+                  fontSize: getResponsiveHeight(12),
+                  fontFamily: 'Poppins-SemiBold',
+                  marginRight: getResponsiveWidth(12),
+                }}>
+                  Auto/Manual
+                </Text>
+                <TouchableOpacity
+                  onPress={() => handleUpdatePermissions(selectedMember.email, 'edit', !selectedMember[`${modalProjectID}_edit`])}
+                  style={{
+                    height: getResponsiveHeight(16),
+                    width: getResponsiveWidth(28),
+                    borderWidth: 2,
+                    borderColor: '#F1F1F1',
+                    borderRadius: 25,
+                    justifyContent: 'center',
+                    alignItems: 'flex-end',
+                    paddingHorizontal: getResponsiveWidth(2),
+                  }}
+                >
+                  <View
+                    style={{
+                      height: getResponsiveHeight(8),
+                      width: getResponsiveWidth(8),
+                      borderWidth: 2,
+                      borderColor: '#F1F1F1',
+                      borderRadius: 25,
+                    }}
+                  />
+                </TouchableOpacity>
+              </View>
+            </View> */}
           </View>
           <View
             style={{
