@@ -179,6 +179,7 @@ const useExportHelpers = () => {
       const coordinateFontSize = '1.63vh';
       const captionFontSize = '1.26vh';
       const createTable = async (item, images, lastDate, idx, continuationNum, continuationMax) => {
+        console.log("MAP", item.map)
         
         return `
         <html>
@@ -683,7 +684,7 @@ const useExportHelpers = () => {
       const tables = [];
       const maps = {};
       for (const index in exports) {
-        const item = exports[index];
+        const item = {...exports[index]};
         if (done[item.stationID]) {
           if (done[item.stationID][item.dir]) {
             continue;
@@ -693,7 +694,7 @@ const useExportHelpers = () => {
         } else {
           done[item.stationID] = { [item.dir]: true };
         }
-        if (!maps[item.stationID]) {
+        if (!maps[item.stationID] || maps[item.stationID] === undefined) {
           const station = stationData.find((station) => station.stationID === item.stationID);
           setCurMapCoord([station.stationLat, station.stationLng]);
           mapRef.current.fitToCoordinates([{ latitude: station.stationLat, longitude: station.stationLng }], {
@@ -724,6 +725,7 @@ const useExportHelpers = () => {
           maps[item.stationID] = screenshot;
           item.map = screenshot;
         } else {
+          console.log("OBJECT MAP", maps[item.stationID])
           item.map = maps[item.stationID];
         }
         let lastDate = 0;
@@ -770,6 +772,7 @@ const useExportHelpers = () => {
               );
               index += 5;
             }
+            
             if (curImages.length % 5 !== 0) {
               tables.push(
                 await createTable(
