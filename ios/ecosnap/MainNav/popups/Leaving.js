@@ -6,10 +6,12 @@ import EcoButton from '../../../ecoUI/EcoButton';
 import { useDispatch } from 'react-redux';
 import { replaceAppState } from '../../../slices/globalValuesSlice';
 import { replaceExports } from '../../slices/snapDataSlice';
+import { replaceProjectID } from '../../../slices/globalDataSlice';
 
 const Leaving = ({useMainNavHelpers}) => {
   const {
     setLeaving,
+    curStation,
   } = useGlobalState();
 
   const { 
@@ -58,6 +60,7 @@ const Leaving = ({useMainNavHelpers}) => {
               color={'#cf6679'}
               onPress={() => {
                 dispatch(replaceExports([]));
+                curStation.projectName === 'Unsorted' && dispatch(replaceProjectID(''));
                 dispatch(replaceAppState(0));
               }}
             />

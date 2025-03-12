@@ -39,7 +39,7 @@ const ArchivePage = ({useProjectHelpers, useCatalogHelpers}) => {
     setShowMainNav
   } = useGlobalState()
 
-  const helpers = useArchiveHelpers(useCatalogHelpers);
+  const helpers = useArchiveHelpers({useCatalogHelpers, useProjectHelpers});
 
   const {
     showProjectOptions, setShowProjectOptions,

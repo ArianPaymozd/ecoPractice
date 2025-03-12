@@ -4,7 +4,7 @@ import SlideUp from "../../../../../../universalComponents/SlideUp";
 import { useDispatch } from "react-redux";
 import EcoUserProfileEdit from '../../../../../assets/icons/EcoUserProfileEdit.svg';
 import EcoTrashRed from '../../../../../assets/icons/EcoTrashRed.svg';
-import { openUnsortedArchive, closeUnsortedSlideUpAction, openUnsortedRename } from "../../../../../slices/projectRenderSlice";
+import { openUnsortedArchive, closeUnsortedSlideUpAction, openUnsortedRename, closeSelectorMode } from "../../../../../slices/projectRenderSlice";
 import { useGlobalState } from "../../../../../Context";
 
 
@@ -36,7 +36,7 @@ const ItemOptions = ({ useUnsortedHelpers }) => {
 			zIndex={15}
 		>
 			<Pressable 
-				onPress={() => handleEditAsset()}
+				onPress={() => {handleEditAsset()}}
 				style={{
 					flexDirection: 'row',
 					alignItems: 'center',

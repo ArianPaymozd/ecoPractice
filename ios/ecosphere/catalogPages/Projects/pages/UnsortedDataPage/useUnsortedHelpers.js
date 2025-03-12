@@ -132,7 +132,6 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		}
 
 		dispatch(replaceUnsortedData(updatedData));
-
 		dispatch(closeMoveUnsortedDataAction());
 		dispatch(closeSelectorMode());
 		dispatch(replaceUnsortedMoveData([]));
@@ -144,6 +143,7 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 	const handleMove = async (projectName) => {
 
 		const projectInfo = projects.find((project) => project.projectName === projectName);
+		const updatedData = unsortedData.filter(data => data !== selectedUnsortedItem);
 
 		if (selectedUnsortedItem.stationID) {
 			
@@ -183,6 +183,7 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 
 		dispatch(closeMoveUnsortedDataAction());
 		dispatch(closeUnsortedDataAction());
+		dispatch(replaceUnsortedData(updatedData));
 		dispatch(replacePopupMsg({ message: `Data moved!`, success: true }));
 		dispatch(triggerPopupMsgClear());
 
@@ -353,6 +354,8 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 			dispatch(closeUnsortedSlideUpAction());
 			dispatch(closeUnsortedDataAction());
 			dispatch(closeUnsortedSelectBlueFrame());
+			dispatch(closeSelectorMode());
+			setShowMainNav(true);
 		if (selectedUnsortedItem.stationID) {
 			dispatch(replaceStationID(selectedUnsortedItem.stationID));
 			dispatch(replaceAppState(1));

@@ -375,127 +375,131 @@ const ProjectPage = ({ useProjectHelpers }) => {
               flexDirection: 'column',
               justifyContent: 'space-between',
             }}>
-              <View>
-                <View style={{
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
-                }}>
-                  <Text style={{
-                    color: '#f1f1f1',
-                    fontSize: isTablet
-                      ? getResponsiveTabletHeight(17)
-                      : getResponsiveHeight(16),
-                    fontFamily: 'Poppins-SemiBold',
-                  }}>
-                    Unsorted Data
-                  </Text>
-
-                  <TouchableOpacity
-                    onPress={() => {dispatch(openUnsorted());}}
-                  >
-                    <Text style={{
-                      color: '#93DDFF',
-                      fontSize: getResponsiveHeight(15),
-                      fontFamily: 'Poppins-SemiBold',
-                    }}>
-                      View More
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-                <ScrollView
-                  showsHorizontalScrollIndicator={true}
-                  horizontal={true}
-                  indicatorStyle="white" 
-                  style={{
-                    marginTop: getResponsiveHeight(20),
-                  }}
-                >
-                  <Pressable>
+              {unsortedData.length > 0 &&
+                <>
+                  <View>
                     <View style={{
                       flexDirection: 'row',
-                      alignItems: 'center',
+                      justifyContent: 'space-between',
                     }}>
-                      {unsortedData.map((data, idx) => {
-                        let stationImageLinks = []
-                        let docsImage = null
-                        if (data.stationID) {
-                          const stationImages = images.filter((image) => image.stationID === data.stationID);
-                          stationImageLinks = stationImages.map((image) => image.imageLink);
-                        } else { 
-                          docsImage = data.image;
-                        }
-                        return (
-                          <View 
-                            key={idx}
-                            style={{
-                              position: 'relative',
-                              marginRight: getResponsiveWidth(16),
-                              width: getResponsiveWidth(77),
-                            }}
-                          >
-                            {data.stationID ? (
-                                <TouchableOpacity
-                                  onPress={() => {
-                                    dispatch(openUnsortedDataAction()); 
-                                    handleSelectUnsortedItem(data);
-                                  }}
-                                >
-                                  {data.numDirections > 1 ?
-                                    <TwoPhotoDisplay
-                                      height={31}
-                                      width={58}
-                                      frontImage={stationImageLinks[0]}
-                                      backImage={stationImageLinks[1]}
-                                      backBottom={16}
-                                      backLeft={0}
-                                      frontTop={16}
-                                      frontLeft={19}
-                                      mainHeight={47}
-                                      mainWidth={77}
+                      <Text style={{
+                        color: '#f1f1f1',
+                        fontSize: isTablet
+                          ? getResponsiveTabletHeight(17)
+                          : getResponsiveHeight(16),
+                        fontFamily: 'Poppins-SemiBold',
+                      }}>
+                        Unsorted Data
+                      </Text>
+
+                      <TouchableOpacity
+                        onPress={() => {dispatch(openUnsorted());}}
+                      >
+                        <Text style={{
+                          color: '#93DDFF',
+                          fontSize: getResponsiveHeight(15),
+                          fontFamily: 'Poppins-SemiBold',
+                        }}>
+                          View More
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                    <ScrollView
+                      showsHorizontalScrollIndicator={true}
+                      horizontal={true}
+                      indicatorStyle="white" 
+                      style={{
+                        marginTop: getResponsiveHeight(20),
+                      }}
+                    >
+                      <Pressable>
+                        <View style={{
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                        }}>
+                          {unsortedData.map((data, idx) => {
+                            let stationImageLinks = []
+                            let docsImage = null
+                            if (data.stationID) {
+                              const stationImages = images.filter((image) => image.stationID === data.stationID);
+                              stationImageLinks = stationImages.map((image) => image.imageLink);
+                            } else { 
+                              docsImage = data.image;
+                            }
+                            return (
+                              <View 
+                                key={idx}
+                                style={{
+                                  position: 'relative',
+                                  marginRight: getResponsiveWidth(16),
+                                  width: getResponsiveWidth(77),
+                                }}
+                              >
+                                {data.stationID ? (
+                                    <TouchableOpacity
                                       onPress={() => {
                                         dispatch(openUnsortedDataAction()); 
                                         handleSelectUnsortedItem(data);
                                       }}
-                                    />
+                                    >
+                                      {data.numDirections > 1 ?
+                                        <TwoPhotoDisplay
+                                          height={31}
+                                          width={58}
+                                          frontImage={stationImageLinks[0]}
+                                          backImage={stationImageLinks[1]}
+                                          backBottom={16}
+                                          backLeft={0}
+                                          frontTop={16}
+                                          frontLeft={19}
+                                          mainHeight={47}
+                                          mainWidth={77}
+                                          onPress={() => {
+                                            dispatch(openUnsortedDataAction()); 
+                                            handleSelectUnsortedItem(data);
+                                          }}
+                                        />
 
-                                  :
-                                    <Image
-                                      style={{
-                                        height: getResponsiveHeight(41),
-                                        width: getResponsiveWidth(77),
-                                        borderRadius: 1,
+                                      :
+                                        <Image
+                                          style={{
+                                            height: getResponsiveHeight(41),
+                                            width: getResponsiveWidth(77),
+                                            borderRadius: 1,
+                                          }}
+                                          source={{ uri: stationImageLinks[0] }}
+                                        />
+                                      }
+      
+                                      </TouchableOpacity>
+                                  ) : ( 
+                                  docsImage && (
+                                    <TouchableOpacity
+                                      onPress={() => {
+                                        dispatch(openUnsortedDataAction()); 
+                                        handleSelectUnsortedItem(data);
                                       }}
-                                      source={{ uri: stationImageLinks[0] }}
-                                    />
-                                  }
-  
-                                  </TouchableOpacity>
-                              ) : ( 
-                              docsImage && (
-                                <TouchableOpacity
-                                  onPress={() => {
-                                    dispatch(openUnsortedDataAction()); 
-                                    handleSelectUnsortedItem(data);
-                                  }}
-                                >
-                                  <Image 
-                                      style={{
-                                        aspectRatio: data.width / data.height,
-                                        maxWidth: getResponsiveWidth(78),
-                                    }}
-                                    source={{ uri: docsImage }}
-                                  />
-                                </TouchableOpacity>
-                              )
-                            )}
-                          </View>
-                        );
-                      })}
-                    </View>
-                  </Pressable>
-                </ScrollView>
-              </View>
-              <View style={{marginBottom: getResponsiveHeight(40)}}/>
+                                    >
+                                      <Image 
+                                          style={{
+                                            aspectRatio: data.width / data.height,
+                                            maxWidth: getResponsiveWidth(78),
+                                        }}
+                                        source={{ uri: docsImage }}
+                                      />
+                                    </TouchableOpacity>
+                                  )
+                                )}
+                              </View>
+                            );
+                          })}
+                        </View>
+                      </Pressable>
+                    </ScrollView>
+                  </View>
+                  <View style={{marginBottom: getResponsiveHeight(40)}}/>
+                </>
+              }
               {
                 Object.keys(renderedProjects).map((catagory, index) => {
                   const projectData = renderedProjects[catagory];
