@@ -4,6 +4,7 @@ import { useUniversalState } from "../../../../../Context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useDispatch } from "react-redux";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../../../slices/globalValuesSlice";
+import { useGlobalState } from "../../../../Context";
 
 
 
@@ -14,11 +15,20 @@ const useArchiveHelpers = (useCatalogHelpers) => {
   const {
     projects,
     handleDeleteAssociatedRequests,
+    updateStations,
   } = useUniversalState();
+  
+  const {
+    getProjectStations,
+  } = useGlobalState();
 
   const {
     fillProjects
   } = useCatalogHelpers
+
+  // const {
+  //   unsortedData, 
+  // } =  useProjectHelpers;
       
       
   const dispatch = useDispatch();
@@ -176,6 +186,8 @@ const useArchiveHelpers = (useCatalogHelpers) => {
     if (data.ok) {
       await handleDeleteAssociatedRequests(selectedSnapItem.stationID);
       await handleGetSnapInfo()
+      await updateStations(selectedSnapItem.projectID);
+      await getProjectStations(selectedSnapItem.projectID);
       setRestoringSnapItem(false);
       setShowSnapOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedSnapItem.type} has been restored!`, success: true }));
@@ -225,6 +237,9 @@ const useArchiveHelpers = (useCatalogHelpers) => {
 
   const handleGetSnapInfo = async () => {
     const projectIDs = projects.filter(project => project.archived !== true).map((project) => project.projectID);
+    //const unsortedProjectIDs = unsortedData.filter(item => item.archived !== true).map((item) => item.projectID);
+    //const projectIDs = [...projectProjectIDs, ...unsortedProjectIDs];
+    
     const data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-archived-items`, {
       method: 'POST',
       headers: {
@@ -236,7 +251,6 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       }),
     });
     const newSnapItems = await data.json();
-    console.log(newSnapItems)
     setSnapItems(newSnapItems);
   }
 
