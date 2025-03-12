@@ -110,6 +110,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
     showAssignUnsorted, setShowAssignUnsorted,
 		showProjectPicker, setShowProjectPicker,
 		selectedProject, setSelectedProject,
+    showCanvasContent, setShowCanvasContent,  
 		unsortedName,
 		cameFromSave,
 		allProjectNames,
@@ -125,6 +126,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
 
     dragX,
     dragY,
+    initialScale,
 
 
 
@@ -187,14 +189,23 @@ const Canvas = ({useCreateHelpers, helpers}) => {
           >
             <Animated.View
               ref={(el) => {screenshotRefs.current[index] = el}}
-              style={[{
+              style={canvasPage === index ? [{
                 height: docInfo.height,
                 width: docInfo.width,
                 backgroundColor: "white",
                 position: "relative",
                 paddingHorizontal: getResponsiveWidth(16),
                 marginTop: isTablet ? getResponsiveTabletHeight(400) : getResponsiveHeight(0),
-              }, zoomStyles]}
+                transform: [{scale: initialScale}]
+              }, zoomStyles] : {
+                height: docInfo.height,
+                width: docInfo.width,
+                backgroundColor: "white",
+                position: "relative",
+                paddingHorizontal: getResponsiveWidth(16),
+                marginTop: isTablet ? getResponsiveTabletHeight(400) : getResponsiveHeight(0),
+                transform: [{scale: initialScale}]
+              }}
             >
               {selected && <><Animated.View style={[xSnapLeftStyles]} />
               <Animated.View style={[xSnapRightStyles]} />
@@ -459,7 +470,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
           backgroundColor: '#1E1E1E',
         }}
       >
-        {!isTablet &&
+        {!isTablet && !showPageControl &&
           <View
             style={{
               flexDirection: 'row',
@@ -551,7 +562,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
             paddingHorizontal: getResponsiveTabletWidth(24),
           }}
         >
-          {isTablet &&
+          {isTablet && !showPageControl &&
             <SvgButton 
               onPress={() => {
                 handleUnselectElement()
@@ -630,15 +641,14 @@ const Canvas = ({useCreateHelpers, helpers}) => {
               paddingTop: isTablet ? getResponsiveTabletHeight(298) : getResponsiveHeight(0),
             }}
           >
-          <Animated.View
-            style={[{
-              position: 'absolute',
-              top: 0
-            }, pageStyle]}
-          >
-            {!showPageControl && returnPages()}
-          </Animated.View>
-            
+            <Animated.View
+              style={[{
+                position: 'absolute',
+                top: 0
+              }, pageStyle]}
+            >
+              {returnPages()}
+            </Animated.View>
           </View>
         </GestureDetector>
 
@@ -932,7 +942,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
             </Text>
           </TouchableOpacity> */}
           <TouchableOpacity
-            onPress={() => setShowPageControl(true)}
+            onPress={() => {setShowPageControl(true); setShowCanvasContent(false)}}
             style={{
               justifyContent: 'center',
               alignItems: 'center',

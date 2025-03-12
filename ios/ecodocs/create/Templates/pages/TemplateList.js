@@ -6,6 +6,9 @@ import FavoriteTemplateList from "../lists/FavoriteTemplateList"
 import OrgTemplateList from "../lists/OrgTemplateList"
 import GlobalTemplateList from "../lists/GlobalTemplateList"
 import SvgButton from "../../../../ecoUI/SvgButton"
+import { replaceDocID, replaceDocUserState } from "../../../../slices/globalDataSlice"
+import { replaceAppState } from "../../../../slices/globalValuesSlice"
+import { useDispatch } from "react-redux"
 
 const TemplateList = ({useTemplateHelpers}) => {
   const {
@@ -13,6 +16,7 @@ const TemplateList = ({useTemplateHelpers}) => {
     deviceHeight,
     getResponsiveWidth,
     getResponsiveHeight,
+    docsCreateType,
   } = useUniversalState()
 
   const {
@@ -24,6 +28,8 @@ const TemplateList = ({useTemplateHelpers}) => {
 
     handleDocSearch
   } = useTemplateHelpers
+
+  const dispatch = useDispatch()
   
 
   return (
@@ -47,7 +53,15 @@ const TemplateList = ({useTemplateHelpers}) => {
         }}
       >
         <SvgButton
-          onPress={() => setShowTemplateList(false)}
+          onPress={() => {
+            if (docsCreateType) {
+              dispatch(replaceDocID("")); 
+              dispatch(replaceDocUserState("")); 
+              dispatch(replaceAppState(0));
+              return
+            }
+            setShowTemplateList(false)
+          }}
         >
           <EcoBackArrow height={getResponsiveHeight(16)} width={getResponsiveWidth(12)} />
         </SvgButton>

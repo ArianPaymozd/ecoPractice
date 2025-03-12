@@ -12,8 +12,8 @@ import { useUniversalState } from '../../../../../../Context';
 
 import EcoBack from '../../../../../assets/icons/EcoBack.svg';
 import DataSelection from '../../../../../../ecoUI/DataSelection';
-import { replaceAppState } from '../../../../../../slices/globalValuesSlice';
-import { replaceStationID, replaceDocsCreateType, replaceDocID } from '../../../../../../slices/globalDataSlice';
+import { replaceAppState, replaceDocsCreateType } from '../../../../../../slices/globalValuesSlice';
+import { replaceStationID, replaceDocID } from '../../../../../../slices/globalDataSlice';
 import { useDispatch } from 'react-redux';
 import EcoLocked from '../../../../../../assets/EcoLocked.svg';
 

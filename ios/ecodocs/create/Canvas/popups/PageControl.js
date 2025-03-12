@@ -9,7 +9,7 @@ import EcoDuplicate from "../../../assets/icons/EcoDuplicate.svg"
 import EcoTrashCan from "../../../assets/icons/EcoTrashCan.svg"
 import SvgButton from "../../../../ecoUI/SvgButton"
 import Drawer from "../../../../ecoUI/Drawer"
-import Animated, { FadeIn, FadeOut } from "react-native-reanimated"
+import Animated, { FadeIn, FadeOut, withSpring } from "react-native-reanimated"
 
 const Page = ({useCanvasHelpers}) => {
 	const {
@@ -29,11 +29,15 @@ const Page = ({useCanvasHelpers}) => {
 		setShowPageControl,
 		pagePreviews,
 		selectedPage, setSelectedPage,
-		canvasPage,
+		canvasPage, setCanvasPage,
+		showCanvasContent, setShowCanvasContent,
+		areaSize,
 
 
 
 		canvasOpacity,
+		pagesY,
+		lastPageY,
 
 
 
@@ -54,7 +58,7 @@ const Page = ({useCanvasHelpers}) => {
 	{isTablet ?
 		<Drawer
 			hasTitle={false}
-			toggler={() => setShowPageControl(false)}
+			toggler={() => {setShowCanvasContent(true); setShowPageControl(false) }}
 		>
 			<View style={{
 				paddingHorizontal: getResponsiveTabletWidth(24),
@@ -77,7 +81,7 @@ const Page = ({useCanvasHelpers}) => {
 								pagePreviews.map((page, idx) => {
 									return (
 										<Pressable
-											onPress={() => setSelectedPage(idx)}
+											onPress={() => setCanvasPage(idx)}
 											style={{
 												marginTop: getResponsiveTabletHeight(20),
 												marginLeft: idx % 2 !== 0 ? getResponsiveTabletWidth(24) : 0,
@@ -228,6 +232,7 @@ const Page = ({useCanvasHelpers}) => {
 				position: 'absolute',
 				top: 0,
 				left: 0,
+				zIndex: showCanvasContent ? -1 : 3,
 				backgroundColor: '#1E1E1E',
 				paddingHorizontal: getResponsiveWidth(16),
 				paddingTop: getResponsiveHeight(30),
@@ -268,7 +273,16 @@ const Page = ({useCanvasHelpers}) => {
 								pagePreviews.map((page, idx) => {
 									return (
 										<Pressable
-											onPress={() => setSelectedPage(idx)}
+											onPress={() => {
+												if (selectedPage === idx) {
+													setCanvasPage(idx)
+													pagesY.value = -(idx * areaSize.height)
+													lastPageY.value = -(idx * areaSize.height)
+													handleClosePageControl()
+													return
+												}
+												setSelectedPage(idx)
+											}}
 											style={{
 												marginTop: getResponsiveHeight(20),
 												marginLeft: idx % 2 !== 0 ? getResponsiveWidth(16) : 0,
@@ -279,7 +293,7 @@ const Page = ({useCanvasHelpers}) => {
 												style={{
 													width: getResponsiveWidth(171),
 													height: getResponsiveHeight(221),
-													borderWidth: canvasPage === idx ? 5 : 0,
+													borderWidth: selectedPage === idx ? 5 : 0,
 													borderColor: '#007AFF',
 												}}
 											/>

@@ -77,7 +77,8 @@ const Radio = ({ element, index, useCanvasHelpers }) => {
 							const font = element[`radio_${idx}_font`]
 							const size = element[`radio_${idx}_size`]
 							const optionAmount = Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_label")).length
-							const circleWidth = selected ? resizeHeight.value / (optionAmount * 2) + circleMargin + 2 : element.height / (optionAmount * 2) + circleMargin + 2
+							const circleWidth = selected && selected.elementID === element.elementID ? resizeHeight.value / (optionAmount * 2) + (circleMargin + 2) : element.height / (optionAmount * 2) + (circleMargin + 2)
+							console.log("CIRCLE WIDTH", circleWidth)
 
 							return (
 								<View style={{
@@ -100,36 +101,37 @@ const Radio = ({ element, index, useCanvasHelpers }) => {
 											marginRight: isTablet ? getResponsiveTabletWidth(12) : getResponsiveWidth(12),
 											justifyContent: "center",
 											alignItems: "center",
-										}} />
-										{!selected && <Text 
-											style={{
-												//fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(16),
-												fontFamily: font,
-												fontSize: size,
-												fontWeight: bold ? 'bold' : 'normal',
-												fontStyle: italic || !value ? 'italic' : 'normal',
-												textDecorationLine: underline ? 'underline' : 'none',
-												color: value ? 'black' : 'gray',
-												flexWrap: 'wrap',
-												width: element.width - circleWidth,
-											}}
-										>
-											{value === '' ? `Option ${parseInt(idx) + 1}` : value}
-										</Text>}
-										{selected && <Animated.Text 
-											style={[{
-												//fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(16),
-												fontFamily: font,
-												fontSize: size,
-												fontWeight: bold ? 'bold' : 'normal',
-												fontStyle: italic || !value ? 'italic' : 'normal',
-												textDecorationLine: underline ? 'underline' : 'none',
-												color: value ? 'black' : 'gray',
-												flexWrap: 'wrap',
-											}, textWidthStyle]}
-										>
-											{value === '' ? `Option ${parseInt(idx) + 1}` : value}
-										</Animated.Text>}
+										}} 
+									/>
+									{(!selected || selected.elementID !== element.elementID) && <Text 
+										style={{
+											//fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(16),
+											fontFamily: font,
+											fontSize: size,
+											fontWeight: bold ? 'bold' : 'normal',
+											fontStyle: italic || !value ? 'italic' : 'normal',
+											textDecorationLine: underline ? 'underline' : 'none',
+											color: value ? 'black' : 'gray',
+											flexWrap: 'wrap',
+											// width: element.width - circleWidth,
+										}}
+									>
+										{value === '' ? `Option ${parseInt(idx) + 1}` : value}
+									</Text>}
+									{/* {selected && selected.elementID === element.elementID && <Animated.Text 
+										style={[{
+											//fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(16),
+											fontFamily: font,
+											fontSize: size,
+											fontWeight: bold ? 'bold' : 'normal',
+											fontStyle: italic || !value ? 'italic' : 'normal',
+											textDecorationLine: underline ? 'underline' : 'none',
+											color: value ? 'black' : 'gray',
+											flexWrap: 'wrap',
+										}, textWidthStyle]}
+									>
+										{value === '' ? `Option ${parseInt(idx) + 1}` : value}
+									</Animated.Text>} */}
 								</View>
 							)
 						})

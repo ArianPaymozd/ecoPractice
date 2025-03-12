@@ -108,6 +108,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [selectedProject, setSelectedProject] = useState("")
   const [unsortedName, setUnsortedName] = useState('')
   const [cameFromSave, setCameFromSave] = useState(false)
+  const [showCanvasContent, setShowCanvasContent] = useState(true)
   const [allProjectNames, setAllProjectNames] = useState([
     {label: '(Optional) Select Project Location', value: ''},
     ...projects.map(project => ({label: project.projectName, value: project.projectName})), 
@@ -1230,7 +1231,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const fillPageControl = async () => {
     const res = []
-    console.log("REF LENGTH", screenshotRefs.current.length)
     for (let i = 0; i < docInfo.pages + 1; i++) {
       if (screenshotRefs.current[i] && screenshotRefs.current[i] !== undefined) {
         try {
@@ -1606,15 +1606,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
     .onUpdate((event) => {
       if (event.numberOfPointers !== 2) return
       const newScale = startScale.value * event.scale
-      const newHeight = docInfo.height * newScale
-      const newWidth = docInfo.width * newScale
-      if (newScale < initialScale) {
+      if (newScale < (initialScale * .75)) {
         runOnJS(setShowPageControl)(true)
       } else {
         runOnJS(setShowPageControl)(false)
       }
-      if (newWidth < (areaSize.width - 20) && newHeight < (areaSize.height - 20) && !inView) runOnJS(setInView)(true)
-        if ((newWidth >= (areaSize.width - 20) || newHeight >= (areaSize.height - 20)) && inView) runOnJS(setInView)(false)
+      if (newScale < (initialScale)) runOnJS(setInView)(true)
+      if (newScale >= (initialScale)) runOnJS(setInView)(false)
       scale.value = startScale.value * event.scale
 
 
@@ -1628,8 +1626,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     .onEnd(() => {
       panStart.value = { x: zoomX.value, y: zoomY.value }
       zooming.value = false
-      if (scale.value < initialScale) {
-        scale.value = withTiming(0)
+      if (scale.value < (initialScale * .75)) {
+        scale.value = withTiming(0, {}, () => {runOnJS(setShowCanvasContent)(false)})
         // canvasOpacity.value = 0
       }
     })
@@ -2594,19 +2592,16 @@ const useCanvasHelpers = (useCreateHelpers) => {
     zoomY.value = -(getResponsiveHeight(436) * initialScale)
     canvasOpacity.value = 1
     setShowPageControl(false)
+    setShowCanvasContent(true)
   }
 
   const handleAddPage = async () => {
+    console.log("PAGES", docInfo.pages, typeof docInfo.pages)
+    const uri = await captureRef(screenshotRefs.current[docInfo.pages], { format: 'png', quality: 1 })
     const newInfo = {...docInfo}
     newInfo.pages += 1
     dispatch(replaceDocInfo(newInfo))
-    const ogPage = canvasPage
-    setCanvasPage(newInfo.pages)
-    setTimeout(async() => {
-      const uri = await captureRef(screenshotRefs.current[0], { format: 'png', quality: 1 })
-      setPagePreviews([...pagePreviews, uri])
-      setCanvasPage(ogPage)
-    }, 100)
+    setPagePreviews([...pagePreviews, uri])
   }
 
   const handleDuplicatePage = async () => {
@@ -2620,15 +2615,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
         elementID: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
       })
     }
+    const image = pagePreviews[selectedPage]
+    setPagePreviews([...pagePreviews, image])
     dispatch(replaceDocInfo(newInfo))
     dispatch(replaceElements(newElements))
-    const ogPage = canvasPage
-    setCanvasPage(selectedPage)
-    setTimeout(async() => {
-      const uri = await captureRef(screenshotRefs.current[0], { format: 'png', quality: 1 })
-      setPagePreviews([...pagePreviews, uri])
-      setCanvasPage(ogPage)
-    }, 100)
   }
 
   const handleDeletePage = async () => {
@@ -2733,6 +2723,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     cameFromSave, setCameFromSave,
     allProjectNames, setAllProjectNames,
     emptyTables, setEmptyTables,
+    showCanvasContent, setShowCanvasContent,
 
 
 
@@ -2772,6 +2763,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
     cellStartHeight,
     cellStartWidth,
     canvasOpacity,
+    pagesY,
+    lastPageY,
+    initialScale,
 
 
 
