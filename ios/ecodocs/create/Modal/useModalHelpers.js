@@ -224,6 +224,36 @@ const useModalHelpers = (useCanvasHelpers) => {
   }
     
   
+  const orderElements = (elements) => {
+    let newElements = elements.some(e => {
+      return !e.index && e.index !== 0
+    }) 
+    ? [...elements].sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y)).filter(doc => !doc.cellID)
+    : [...elements].sort((a, b) => a.index - b.index).filter(doc => !doc.cellID)
+    const inTable = {}
+    let cells = []
+    for (const element of newElements.filter(doc => doc.elementType === "table")) {
+      const tableEls = elements.filter(doc => doc.tableID === element.elementID).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
+      inTable[element.elementID] = tableEls
+      cells = [...cells, ...element.cells]
+    }
+    let res = []
+    for (const element of newElements) {
+      if (element.elementType === "table") {
+        res = [...res, ...inTable[element.elementID]]
+      } else {
+        res.push(element)
+      }
+    }
+    for (const i in res) {
+      const element = res[i]
+      element.index = parseInt(i)
+    }
+    for (const id of Object.keys(inTable)) {
+      res.push(elements.find(doc => doc.elementID === id))
+    }
+    return res.filter(doc => !doc.cellID || cells.some(cell => cell.id === doc.cellID));
+  }
   
   
   
@@ -232,10 +262,13 @@ const useModalHelpers = (useCanvasHelpers) => {
     if (!docInfo || docInfo.formID !== modalDoc.formID) setCameFromModal(true)
     const versions = await getVersions(modalDoc.formID)
     dispatch(replaceVersions(versions))
-    const {template, elements} = await getTemplate(modalDoc.formID)
-    dispatch(replaceElements(elements))
-    dispatch(replacePreviewElements(elements.filter(i => !i.cellID || i.cellID === undefined)))
+    const {template, elements: serverElements} = await getTemplate(modalDoc.formID)
+    const curElements = elements && elements.length ? elements : serverElements
+    const newElements = orderElements(curElements)
+    dispatch(replaceElements(curElements))
+    dispatch(replacePreviewElements(newElements.filter(element => element.elementType !== "table")))
     dispatch(replaceDocInfo(template))
+    setShowPreviewMode(true)
 
     setShowPreviewMode(true)
     setShowCanvas(true)

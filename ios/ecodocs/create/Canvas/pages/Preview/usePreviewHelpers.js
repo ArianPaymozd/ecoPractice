@@ -33,6 +33,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   const {
     screenshotRefs,
     handleLeaveCanvas,
+    emptyTables
   } = useCanvasHelpers
 
   const {
@@ -1028,6 +1029,10 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
       const table = elements.find(e => e.elementID === id)
       newElements.splice(tablePlaces[id], 0, table)
     }
+    for (const table of Object.values(emptyTables)) {
+      newElements.push(table)
+    }
+
     dispatch(replacePreviewElements(newElements))
     dispatch(replaceElements(newElements))
     if (cameFromModal) {

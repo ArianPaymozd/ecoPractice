@@ -112,6 +112,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     {label: '(Optional) Select Project Location', value: ''},
     ...projects.map(project => ({label: project.projectName, value: project.projectName})), 
   ]);
+  const [emptyTables, setEmptyTables] = useState({})
   
 
 
@@ -1721,6 +1722,14 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (elements.length === 0) {
       handleUnselectElement()
       setUsed([])
+    } else {
+      const newEmptyTables = { }
+      for (const element of elements) {
+        if (element.elementType === "table") {
+          const tableEls = elements.filter(doc => doc.tableID === element.elementID)
+          if (tableEls.length === 0) newEmptyTables[element.elementID] = element
+        }
+      }
     }
   }, [JSON.stringify(elements)])
 
@@ -2723,6 +2732,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     unsortedName, setUnsortedName,
     cameFromSave, setCameFromSave,
     allProjectNames, setAllProjectNames,
+    emptyTables, setEmptyTables,
 
 
 
