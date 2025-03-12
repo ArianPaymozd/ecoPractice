@@ -13,6 +13,7 @@ import EcoCreateAdd from '../assets/icons/EcoCreateAdd.svg';
 import { useUniversalState } from '../../Context';
 import { replaceProjectID } from '../../slices/globalDataSlice';
 import { useDispatch } from 'react-redux';
+import { closeUnsorted, closeUnsortedDataAction } from '../slices/projectRenderSlice';
 
 const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
   const { 
@@ -44,7 +45,9 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
         <TouchableOpacity
           onPress={() => {
             setOmnibarSelectionState('projects');
-            dispatch(replaceProjectID('')), setSelectedApp('');
+            dispatch(replaceProjectID('')), setSelectedApp(''); 
+            dispatch(closeUnsorted());
+            dispatch(closeUnsortedDataAction());
           }}
           style={{ alignItems: 'center' }}
         >

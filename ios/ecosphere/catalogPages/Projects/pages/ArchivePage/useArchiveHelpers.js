@@ -4,21 +4,32 @@ import { useUniversalState } from "../../../../../Context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useDispatch } from "react-redux";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../../../slices/globalValuesSlice";
+import { useGlobalState } from "../../../../Context";
+import { replaceUnsortedData } from "../../../../slices/projectRenderSlice";
 
 
 
-const useArchiveHelpers = (useCatalogHelpers) => {
+const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
 
   // CONTEXT VALUES
 
   const {
     projects,
     handleDeleteAssociatedRequests,
+    updateStations,
   } = useUniversalState();
+  
+  const {
+    getProjectStations,
+  } = useGlobalState();
 
   const {
-    fillProjects
-  } = useCatalogHelpers
+    fillProjects,
+  } = useCatalogHelpers;
+
+  const {
+    unsortedData, 
+  } =  useProjectHelpers;
       
       
   const dispatch = useDispatch();
@@ -176,6 +187,7 @@ const useArchiveHelpers = (useCatalogHelpers) => {
     if (data.ok) {
       await handleDeleteAssociatedRequests(selectedSnapItem.stationID);
       await handleGetSnapInfo()
+      dispatch(replaceUnsortedData([selectedSnapItem, ...unsortedData]))
       setRestoringSnapItem(false);
       setShowSnapOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedSnapItem.type} has been restored!`, success: true }));
@@ -224,7 +236,8 @@ const useArchiveHelpers = (useCatalogHelpers) => {
   }
 
   const handleGetSnapInfo = async () => {
-    const projectIDs = projects.filter(project => project.archived !== true).map((project) => project.projectID);
+    const projectIDs = projects.filter(project => project.archived !== true).map((project) => project.projectID);  
+
     const data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-archived-items`, {
       method: 'POST',
       headers: {
@@ -236,7 +249,6 @@ const useArchiveHelpers = (useCatalogHelpers) => {
       }),
     });
     const newSnapItems = await data.json();
-    console.log(newSnapItems)
     setSnapItems(newSnapItems);
   }
 
@@ -271,6 +283,7 @@ const useArchiveHelpers = (useCatalogHelpers) => {
 
     if (data.ok) {
       await handleGetDocsInfo()
+      dispatch(replaceUnsortedData([selectedDocItem, ...unsortedData]))
       setRestoringDocItem(false);
       setShowDocOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedDocItem.formName} has been restored!`, success: true }));
