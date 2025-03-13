@@ -27,6 +27,11 @@ const DataPage = ({useCreatePageHelpers}) => {
 	} = useUniversalState();
 
 	const {
+		setShowCreatePage,
+    setPopulateCreatePage,
+	} = useGlobalState();
+
+	const {
 		setShowDataPage,
 		setShowCreateAsset,
 		ecosnapPhotoNum, setEcosnapPhotoNum,
@@ -170,9 +175,12 @@ const DataPage = ({useCreatePageHelpers}) => {
 						dataTitle='Premade Templates'
 						dataSubtext='Choose from premade templates from your organization and our global database.'
 						onPress={() => {
+							setShowCreateAsset(false)
+							setPopulateCreatePage(false)
 							dispatch(replaceDocID(''));
 							dispatch(replaceAppState(2));
 							dispatch(replaceDocsCreateType('template'));
+							setShowCreatePage(false)
 						}}
 						topValue={true}
 					/>
@@ -180,9 +188,12 @@ const DataPage = ({useCreatePageHelpers}) => {
 						dataTitle='Blank Template'
 						dataSubtext='Start from a fresh new canvas.'
 						onPress={() => {
+							setShowCreateAsset(false)
+							setPopulateCreatePage(false)
 							dispatch(replaceDocID(''));
 							dispatch(replaceAppState(2));
 							dispatch(replaceDocsCreateType('blank'));
+							setShowCreatePage(false)
 						}}
 						bottomValue={true}
 					/>

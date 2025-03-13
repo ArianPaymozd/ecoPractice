@@ -11,7 +11,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useDispatch } from "react-redux";
 import { editElement, replaceClearedElements, replaceDocInfo, replaceElements, replacePreviewElements, replaceShownPages, replaceVersions } from "../../slices/docsDataSlice";
 import { replaceAppState, replaceDocsCreateType, replacePopupMsg, selectDocsCreateType, startBuffering, stopBuffering, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
-import { replaceDocID, replaceDocUserState, replaceForms } from "../../../slices/globalDataSlice";
+import { replaceDocID, replaceDocUserState, replaceForms, replaceProjectID } from "../../../slices/globalDataSlice";
 
 const useCanvasHelpers = (useCreateHelpers) => {
 
@@ -2486,6 +2486,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const docs = await getTemplates()
     dispatch(replaceForms(docs))
     if (!cameFromSave) {
+      dispatch(replaceProjectID(""))
       dispatch(replaceDocID("")); 
       dispatch(replaceDocUserState("")); 
       dispatch(replaceAppState(0));

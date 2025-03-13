@@ -191,7 +191,7 @@ const useTableToolHelpers = (useCanvasHelpers) => {
     addAction(`edit`, selected)
     if (direction === "left" || direction === "right") {
       const columnWidth = 40
-      const columnToAdd = direction === "left" ? selectedCell.columnStart : selectedCell.columnEnd + 1
+      const columnToAdd = direction === "left" ? selectedCells.leftColumn : selectedCells.rightColumn + 1
       const newTable = {
         ...tableData.value,
         [`column_${columnToAdd}_width`]: columnWidth,
@@ -243,29 +243,33 @@ const useTableToolHelpers = (useCanvasHelpers) => {
       cellInfo.value = newCells
       resizeWidth.value += columnWidth
       if (direction === "left") {
-        const newCell = newCells.find(cell => cell.id === selectedCell.id)
-        curCell.value = newCell
-        cellSelectHeight.value = newCell.height
-        cellSelectWidth.value = newCell.width
+        // const newCell = newCells.find(cell => cell.id === selectedCell.id)
+        // curCell.value = newCell
+        // cellSelectHeight.value = newCell.height
+        // cellSelectWidth.value = newCell.width
         cellSelectLeft.value += columnWidth
         cellSelect.value = {
-          topRow: newCell.rowStart,
-          bottomRow: newCell.rowEnd,
-          leftColumn: newCell.columnStart,
-          rightColumn: newCell.columnEnd
+          topRow: selectedCells.topRow,
+          bottomRow: selectedCells.bottomRow,
+          leftColumn: selectedCells.leftColumn + 1,
+          rightColumn: selectedCells.rightColumn + 1
         }
         setSelectedCells({
-          topRow: newCell.rowStart,
-          bottomRow: newCell.rowEnd,
-          leftColumn: newCell.columnStart,
-          rightColumn: newCell.columnEnd
+          topRow: selectedCells.topRow,
+          bottomRow: selectedCells.bottomRow,
+          leftColumn: selectedCells.leftColumn + 1,
+          rightColumn: selectedCells.rightColumn + 1
         })
-        setSelectedCell(newCell)
+        setSelectedCell({
+          ...selectedCell,
+          columnStart: selectedCell.columnStart + 1,
+          columnEnd: selectedCell.columnEnd + 1
+        })
       }
     }
     if (direction === "top" || direction === "bottom") {
       const rowHeight = 40
-      const rowToAdd = direction === "top" ? selectedCell.rowStart : selectedCell.rowEnd + 1
+      const rowToAdd = direction === "top" ? selectedCells.topRow : selectedCells.bottomRow + 1
       const newTable = {
         ...tableData.value,
         [`row_${rowToAdd}_height`]: rowHeight,
@@ -314,24 +318,28 @@ const useTableToolHelpers = (useCanvasHelpers) => {
       cellInfo.value = newCells
       resizeHeight.value += rowHeight
       if (direction === "top") {
-        const newCell = newCells.find(cell => cell.id === selectedCell.id)
-        curCell.value = newCell
-        cellSelectHeight.value = newCell.height
-        cellSelectWidth.value = newCell.width
+        // const newCell = newCells.find(cell => cell.id === selectedCell.id)
+        // curCell.value = newCell
+        // cellSelectHeight.value = newCell.height
+        // cellSelectWidth.value = newCell.width
         cellSelectTop.value += rowHeight
         cellSelect.value = {
-          topRow: newCell.rowStart,
-          bottomRow: newCell.rowEnd,
-          leftColumn: newCell.columnStart,
-          rightColumn: newCell.columnEnd
+          topRow: selectedCells.topRow + 1,
+          bottomRow: selectedCells.bottomRow + 1,
+          leftColumn: selectedCells.leftColumn,
+          rightColumn: selectedCells.rightColumn
         }
         setSelectedCells({
-          topRow: newCell.rowStart,
-          bottomRow: newCell.rowEnd,
-          leftColumn: newCell.columnStart,
-          rightColumn: newCell.columnEnd
+          topRow: selectedCells.topRow + 1,
+          bottomRow: selectedCells.bottomRow + 1,
+          leftColumn: selectedCells.leftColumn,
+          rightColumn: selectedCells.rightColumn
         })
-        setSelectedCell(newCell)
+        setSelectedCell({
+          ...selectedCell,
+          rowStart: selectedCell.rowStart + 1,
+          rowEnd: selectedCell.rowEnd + 1
+        })
       }
     }
   }
