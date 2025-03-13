@@ -6,7 +6,7 @@ import EcoMore from '../../../../assets/icons/EcoMore.svg';
 import { useGlobalState } from "../../../../Context";
 import { useDispatch } from "react-redux";
 import SvgButton from "../../../../../ecoUI/SvgButton";
-import { replaceSelectedProjectLocation, closeMoveUnsortedDataAction, openMoveUnsortedDataAction, closeUnsortedDataAction, openUnsortedSlideUpAction, closeUnsortedSlideUpAction,} from "../../../../slices/projectRenderSlice";
+import { replaceSelectedUnsortedItemData, replaceSelectedProjectLocation, closeMoveUnsortedDataAction, openMoveUnsortedDataAction, closeUnsortedDataAction, openUnsortedSlideUpAction, closeUnsortedSlideUpAction,} from "../../../../slices/projectRenderSlice";
 import ItemOptions from "./Popups/ItemOptions";
 import ItemRename from "./Popups/ItemRename";
 import ItemDelete from "./Popups/ItemDelete";
@@ -77,7 +77,10 @@ const UnsortedPreview = ({useProjectHelpers}) => {
 						style={{
 							marginRight: getResponsiveWidth(16),
 						}}
-						onPress={() => {dispatch(closeUnsortedDataAction());}}
+						onPress={() => {
+							dispatch(closeUnsortedDataAction());
+							dispatch(replaceSelectedUnsortedItemData(null));
+						}}
 					>
 						<EcoBack height={getResponsiveHeight(18)} width={getResponsiveWidth(11)}/>
 					</SvgButton>
@@ -141,6 +144,7 @@ const UnsortedPreview = ({useProjectHelpers}) => {
 										width: getResponsiveWidth(170),
 										borderRadius: 1,
 										marginBottom: getResponsiveHeight(16),
+										backgroundColor: 'red'
 									}}
 									source={{ uri: image }}
 								/>
@@ -149,17 +153,21 @@ const UnsortedPreview = ({useProjectHelpers}) => {
 						}
 					</View>
 				) : ( selectedUnsortedItem.stationID && selectedUnsortedItemData.length === 1 ? (
+					<>
 					<Image
 						style={{
 							height: getResponsiveHeight(190),
 							width: getResponsiveWidth(358),
 							borderRadius: 1,
 							marginTop: getResponsiveHeight(40),
+							backgroundColor: 'pink'
 						}}
 						source={{ uri: selectedUnsortedItemData[0] }}
 					/>
-				) :
-						<Image
+					{console.log('here?', selectedUnsortedItemData)}
+					</>
+				) : (selectedUnsortedItem.formID ? (
+					<Image
 						style={{	
 							width: getResponsiveWidth(358),
 							marginTop: getResponsiveHeight(60),
@@ -168,9 +176,7 @@ const UnsortedPreview = ({useProjectHelpers}) => {
 						}}
 						source={{ uri: selectedUnsortedItemData }}
 					/>
-				)}
-
-
+				) : <>{console.log(selectedUnsortedItemData)}</> ))}
 			{
 				openUnsortedSlideUp && <ItemOptions useUnsortedHelpers={helpers} />
 			}

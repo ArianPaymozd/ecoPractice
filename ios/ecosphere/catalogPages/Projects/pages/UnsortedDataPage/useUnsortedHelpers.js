@@ -37,6 +37,10 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		selectorMode, 
 
 
+		returnUnsorted,
+		handleGetUnsortedData,
+
+
 
 	} = useProjectHelpers;
 	
@@ -47,7 +51,21 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 	const [deletingSelectedItems, setDeletingSelectedItems] = useState(false);
 
 
+
+
 	// useEffects
+  // useEffect(() => {
+  //   const project = returnUnsorted();
+  //   handleGetUnsortedData(project.projectID);
+
+  // }, []);
+
+
+
+
+	//FUNCTIONS
+
+
 
 
 	// HANDLERS

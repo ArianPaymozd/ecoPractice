@@ -160,9 +160,7 @@ const projectRendersSlice = createSlice({
       }
     },
     replaceSelectedUnsortedItemData: (state, action) => { 
-      if (action.payload) {
-        state.selectedUnsortedItemData = action.payload
-      }
+      state.selectedUnsortedItemData = action.payload
     },
     replaceResponses: (state, action) => {
       if (Array.isArray(action.payload))

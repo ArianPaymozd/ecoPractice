@@ -214,6 +214,7 @@ const useProjectHelpers = () => {
       
   // HANDLERS
   const handleSelectUnsortedItem = (data) => {
+
     dispatch(replaceSelectedUnsortedItem(data));
     
     let stationImages = null;
@@ -225,7 +226,7 @@ const useProjectHelpers = () => {
       dispatch(replaceSelectedUnsortedItemData(stationImages))
     } else {
       docImage = projectDocs.find((doc) => doc.formID === data.formID);
-      dispatch(replaceSelectedUnsortedItemData(docImage === undefined ? null : docImage.image))
+      dispatch(replaceSelectedUnsortedItemData(docImage.image ? docImage.image : null))
     }
   }
 
@@ -240,7 +241,6 @@ const useProjectHelpers = () => {
 
   const handleProjectSearch = (name) => {
     const result = fuseProject.search(name);
-    console.log(name)
     const newFiltered = [];
     for (const item of result) {
       newFiltered.push(item.item);
@@ -840,7 +840,7 @@ const useProjectHelpers = () => {
 
 
 
-
+    returnUnsorted,
     handleProjectSearch,
     handleStationSearch,
     handleSort,
