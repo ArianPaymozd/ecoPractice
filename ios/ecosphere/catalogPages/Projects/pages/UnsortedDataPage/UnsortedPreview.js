@@ -163,6 +163,7 @@ const UnsortedPreview = ({useProjectHelpers}) => {
 						style={{	
 							width: getResponsiveWidth(358),
 							marginTop: getResponsiveHeight(60),
+							backgroundColor: 'white',
 							aspectRatio: selectedUnsortedItem.width / selectedUnsortedItem.height,
 						}}
 						source={{ uri: selectedUnsortedItemData }}

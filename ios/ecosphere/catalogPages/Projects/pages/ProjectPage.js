@@ -419,12 +419,12 @@ const ProjectPage = ({ useProjectHelpers }) => {
                         }}>
                           {unsortedData.map((data, idx) => {
                             let stationImageLinks = []
-                            let docsImage = null
+                            let docs = null
                             if (data.stationID) {
                               const stationImages = images.filter((image) => image.stationID === data.stationID);
                               stationImageLinks = stationImages.map((image) => image.imageLink);
                             } else { 
-                              docsImage = data.image;
+                              docs = data;
                             }
                             return (
                               <View 
@@ -460,7 +460,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
                                           }}
                                         />
 
-                                      :
+                                      : 
                                         <Image
                                           style={{
                                             height: getResponsiveHeight(41),
@@ -473,7 +473,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
       
                                       </TouchableOpacity>
                                   ) : ( 
-                                  docsImage && (
+                                  docs && (
                                     <TouchableOpacity
                                       onPress={() => {
                                         dispatch(openUnsortedDataAction()); 
@@ -482,10 +482,11 @@ const ProjectPage = ({ useProjectHelpers }) => {
                                     >
                                       <Image 
                                           style={{
-                                            aspectRatio: data.width / data.height,
+                                            aspectRatio: docs.width / docs.height,
                                             maxWidth: getResponsiveWidth(78),
+                                            backgroundColor: 'white',
                                         }}
-                                        source={{ uri: docsImage }}
+                                        source={{ uri: docs.image }}
                                       />
                                     </TouchableOpacity>
                                   )

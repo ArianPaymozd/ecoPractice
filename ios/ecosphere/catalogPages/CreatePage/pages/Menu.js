@@ -52,7 +52,7 @@ const Menu = ({useCreatePageHelpers}) => {
     styles
   } = useCreatePageHelpers
 
-  const hasLicense = userRole[`assignedUser_ecoSnap`] === true && userRole[`assignedUser_ecoDocs`] === true;
+  const hasLicense = userRole[`assignedUser_ecoSnap`] === true || userRole[`assignedUser_ecoDocs`] === true;
 
   return (
     <Animated.View style={{

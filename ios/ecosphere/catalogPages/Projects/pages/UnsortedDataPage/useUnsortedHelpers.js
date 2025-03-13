@@ -305,8 +305,11 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 			newUnsortedData = unsortedData.map(item => {
 				if(item.stationID) {
 					return item.stationID === stationInfo.stationID ? stationInfo : item
+				} else {
+					return item
 				}
 			});
+			
 			dispatch(replaceUnsortedData(newUnsortedData));
 
 		}
@@ -333,8 +336,10 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 			
 			newUnsortedData = unsortedData.map(item => {
 				if(item.formID) {
-					return item.formID === docsInfo.formID ? docsInfo : item
-				}
+						return item.formID === docsInfo.formID ? docsInfo : item
+				} else {
+						return item
+					}
 			});
 			dispatch(replaceUnsortedData(newUnsortedData));
 

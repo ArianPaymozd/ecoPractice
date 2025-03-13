@@ -182,7 +182,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 									const stationImages = images.filter((image) => image.stationID === data.stationID);
 									stationImageLinks = stationImages.map((image) => image.imageLink);
 								} else { 
-									docs = data.image
+									docs = data
 								}
 								return (
 									<View 
@@ -283,20 +283,20 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 															) ? '#76B1CC' : 'transparent',
 													}}
 												>
-													{docs && <Image 
+													{docs.image && <Image 
 															style={{
-															aspectRatio: data.width / data.height,
 															maxWidth: getResponsiveWidth(171),
+															aspectRatio: docs.width / docs.height,
 														}}
-														source={{ uri: docs }}
+														source={{ uri: docs.image }}
 													/>}
-													{!docs && <View 
+													{!docs.image && <View 
 															style={{
-															aspectRatio: data.width / data.height,
+															aspectRatio: docs.width / docs.height,
 															maxWidth: getResponsiveWidth(171),
 															backgroundColor: "white"
 														}}
-														source={{ uri: docs }}
+														source={{ uri: docs.image }}
 													/>}
 													<Text style={{
 														color: '#F1F1F1',
