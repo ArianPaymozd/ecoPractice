@@ -53,6 +53,7 @@ const useProjectHelpers = () => {
   } = useGlobalState();
 
   const {
+    appState,
     orgs,
     orgCode,
     projects,
@@ -185,10 +186,11 @@ const useProjectHelpers = () => {
   }, [JSON.stringify(stationData)]);
 
   useEffect(() => {
+    if (appState !== 0 || projectID.length) return
     const project = returnUnsorted();
     handleGetUnsortedData(project.projectID);
 
-  }, []);
+  }, [appState, projectID]);
 
 
 
@@ -226,7 +228,7 @@ const useProjectHelpers = () => {
       dispatch(replaceSelectedUnsortedItemData(stationImages))
     } else {
       docImage = projectDocs.find((doc) => doc.formID === data.formID);
-      dispatch(replaceSelectedUnsortedItemData(docImage.image ? docImage.image : null))
+      dispatch(replaceSelectedUnsortedItemData(docImage && docImage.image ? docImage.image : null))
     }
   }
 
