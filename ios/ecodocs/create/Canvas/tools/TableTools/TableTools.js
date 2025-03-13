@@ -374,7 +374,7 @@ const TableTools = ({useCanvasHelpers}) => {
                   <EcoEdit height={getResponsiveHeight(15)} width={getResponsiveWidth(15)} />
                 </TouchableOpacity>
               }
-              {selectedCell && !multipleCellsSelected && <><View 
+              {selectedCell && <><View 
                 style={{
                   height: getResponsiveHeight(25),
                   width: 1,
