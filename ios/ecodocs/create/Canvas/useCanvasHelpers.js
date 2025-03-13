@@ -2491,6 +2491,11 @@ const useCanvasHelpers = (useCreateHelpers) => {
       dispatch(replaceDocID("")); 
       dispatch(replaceDocUserState("")); 
       dispatch(replaceAppState(0));
+    } else {
+      setShowAssignUnsorted(false)
+      dispatch(replaceDocsCreateType(null))
+      dispatch(replacePopupMsg({ message: `Form Saved`, success: true }));
+      dispatch(triggerPopupMsgClear())
     }
   }
 

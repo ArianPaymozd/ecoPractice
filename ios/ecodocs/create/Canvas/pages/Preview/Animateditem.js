@@ -211,7 +211,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
         style={{
           position: "relative",
           justifyContent: "center",
-          alignItems: element.elementType === "text" ? "flex-start" : "center",
+          alignItems: element.elementType === "text" || !element.cellID ? "flex-start" : "center",
           width: element.subID ? getResponsiveHeight(307) : getResponsiveWidth(324),
           borderColor: parent && parent.value.toggler !== null && parent.value.toggler !== undefined ? "#6DC93C" : "rgba(177, 177, 177, 0.72)",
           borderWidth: element.subID || element.addHeight > 5 ? 1 : 0,
