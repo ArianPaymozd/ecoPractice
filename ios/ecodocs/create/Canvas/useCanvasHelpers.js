@@ -497,6 +497,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     signature: true,
     consumerImage: true,
     radio: true,
+    conditional: true,
     cloudCover: true, 
     humidity: true, 
   }

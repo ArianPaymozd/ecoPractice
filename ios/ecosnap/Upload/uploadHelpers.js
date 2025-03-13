@@ -261,6 +261,7 @@ const useUploadHelpers = () => {
   }, [uploadProjectID]);
 
   useEffect(() => {
+    if (uploadProjectID === '') return
     const station = stationData.find((station) => station.stationID === uploadProjectID);
     const stationImages = images.filter((image) => image.stationID === uploadProjectID);
     setSelectedStation(station);
@@ -1307,7 +1308,6 @@ const useUploadHelpers = () => {
   }
 
   const handleNameUnsorted = async () => {
-    const projectInfo = projects.find((project) => project.projectName === selectedProject);
     
     await fetch(`${Config.ECOSNAP_SERVER}/api/station/rename`, {
       method: 'POST',
@@ -1321,7 +1321,7 @@ const useUploadHelpers = () => {
       }),
     });
 
-    await updateStations(projectInfo.projectID);
+    await updateStations(projectID);
 
   }
 
@@ -1341,7 +1341,7 @@ const useUploadHelpers = () => {
       }),
     });
 
-    await updateStations(projectInfo.projectID);
+    await updateStations(projectID);
 
   }
 
