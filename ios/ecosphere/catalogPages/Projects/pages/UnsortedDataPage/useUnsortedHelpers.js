@@ -192,6 +192,7 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 				body: JSON.stringify({
 					formID: selectedUnsortedItem.formID,
 					projectID: projectInfo.projectID,
+					projectName: projectInfo.projectName,
 				}),
 			});
 
