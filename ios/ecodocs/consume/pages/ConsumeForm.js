@@ -202,7 +202,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                   paddingLeft: elementInfo.elementType === "text" ? getResponsiveHeight(16) : 0,
                   backgroundColor: elementInfo.cellID && elementInfo.elementType === "text" ? "#D9D9D9" : "#F1F1F1",
                   justifyContent: "center",
-                  alignItems: element.elementType === "text" ? "flex-start" : "center",
+                  alignItems: element.elementType === "text" || !element.cellID ? "flex-start" : "center",
                 }}>
                   {element.elementType === "text" && <TextComponent element={elementInfo} />}
                   {element.elementType === "singleLineText" && <SingleLineInput element={element} handler={handleEditInput} />}
