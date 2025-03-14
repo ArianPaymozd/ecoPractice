@@ -3,7 +3,7 @@ import { useUniversalState } from "../../../../../Context";
 import { useDispatch } from "react-redux";
 import { useGlobalState } from "../../../../Context";
 import { replaceAppState, replacePopupMsg, triggerPopupMsgClear } from "../../../../../slices/globalValuesSlice";
-import { openSelectorMode, closeSelectorMode, replaceUnsortedMoveData, closeUnsortedSelectBlueFrame, openUnsortedSelectBlueFrame, closeUnsortedDataAction, closeUnsortedArchive, replaceUnsortedData, replaceSelectedUnsortedItem, openMoveUnsortedDataAction, replaceNewUnsortedName, closeMoveUnsortedDataAction, closeUnsortedRename, closeUnsortedSlideUpAction,} from "../../../../slices/projectRenderSlice";
+import { openSelectorMode, closeSelectorMode, replaceUnsortedMoveData, closeUnsortedSelectBlueFrame, openUnsortedSelectBlueFrame, closeUnsortedDataAction, closeUnsortedArchive, replaceUnsortedData, replaceSelectedUnsortedItem, openMoveUnsortedDataAction, replaceNewUnsortedName, closeMoveUnsortedDataAction, closeUnsortedRename, closeUnsortedSlideUpAction, closeUnsorted,} from "../../../../slices/projectRenderSlice";
 import Config from "../../../../../Config";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
@@ -379,6 +379,7 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 			dispatch(closeUnsortedDataAction());
 			dispatch(closeUnsortedSelectBlueFrame());
 			dispatch(closeSelectorMode());
+			dispatch(closeUnsorted());
 			setShowMainNav(true);
 		if (selectedUnsortedItem.stationID) {
 			dispatch(replaceStationID(selectedUnsortedItem.stationID));

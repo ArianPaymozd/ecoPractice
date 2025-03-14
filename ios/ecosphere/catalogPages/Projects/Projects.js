@@ -94,6 +94,7 @@ const Projects = ({useCatalogHelpers}) => {
 
 
     renderProjects,
+    returnUnsorted,
 
 
 
@@ -116,7 +117,7 @@ const Projects = ({useCatalogHelpers}) => {
     <>
       <View style={{ ...styles.page, height: deviceHeight, width: deviceWidth, position: 'relative' }}>
         <ProjectPage useProjectHelpers={helpers} />
-        {projectID.length > 0 && selectedApp.length === 0 &&
+        {projectID.length > 0 && selectedApp.length === 0 && projectID !== returnUnsorted().projectID &&
           <AppPage useProjectHelpers={helpers} />
         }
         {projectID.length > 0 && selectedApp.length > 0 &&

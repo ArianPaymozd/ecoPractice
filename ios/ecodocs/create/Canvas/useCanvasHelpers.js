@@ -1248,6 +1248,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
     setPagePreviews(res)
   }
+  const getResponsiveHeightWorklet = (height) => {
+    'worklet';
+    const percent =  height / 844;
+
+    let res = deviceHeight * percent;
+    return res;
+  };
 
   const endPagePan = () => {
     'worklet';
@@ -1264,6 +1271,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
         top = i * height
       }
     }
+    console.log("TOP", top, pagesY.value)
     runOnJS(setCanvasPage)(page)
     if (page > docInfo.pages - 1) {
       const newInfo = {...docInfo}
@@ -1765,6 +1773,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
     let cells = []
     for (const element of newElements.filter(doc => doc.elementType === "table")) {
       const tableEls = elements.filter(doc => doc.tableID === element.elementID).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
+      if (tableEls.length === 0) {
+        setEmptyTables({ ...emptyTables, [element.elementID]: element })
+      }
       inTable[element.elementID] = tableEls
       cells = [...cells, ...element.cells]
     }
@@ -2350,16 +2361,19 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (selected) {
       dispatch(editElement({...selected, width: resizeWidth.value, height: resizeHeight.value}))
     }
-    
+    setFocused(false)
+    setEditingTable(false)
+    setSelectedCells({})
+    setSelectedCell(null)
+    curCell.value = null
+    setEditingCheckbox(false)
+    setEditingRadio(false)
     setSelected(null)
     setAdjustingDimensions(null)
     setMoving(false)
     setCellAdjustment(null)
     setShowTextOptions(false)
     setShowFontOptions(false)
-    setEditingTable(false)
-    setEditingCheckbox(false)
-    setEditingRadio(false)
     invalid.value = false
     resizeHeight.value = 0
     resizeWidth.value = 0
@@ -2469,33 +2483,46 @@ const useCanvasHelpers = (useCreateHelpers) => {
         //doc['lastModified'] = Date.now()/1000
         undo.current = []
         redo.current = []
+        if (unsortedName.length) {
+          await updateForm(docInfo.formID, 'formName', unsortedName)
+        }
+        if (selectedProject.length) {
+          const project = projects.find(project => project.projectName === selectedProject)
+          await moveDoc(docInfo.formID, project.projectID, selectedProject)
+        }
+        const {template, elements} = await getTemplate(docInfo.formID)
+        const versions = await getVersions(docInfo.formID)
+        dispatch(replaceVersions(versions))
+        dispatch(replaceElements(elements))
+        dispatch(replaceDocInfo(template))
+        dispatch(replaceDocsCreateType(null))
+        const docs = await getTemplates()
+        dispatch(replaceForms(docs))
+        dispatch(replaceProjectID(""))
+        dispatch(replaceDocID("")); 
+        dispatch(replaceDocUserState("")); 
+        dispatch(replaceAppState(0));
       }, 500)
-    }
-    if (unsortedName.length) {
-      await updateForm(docInfo.formID, 'formName', unsortedName)
-    }
-    if (selectedProject.length) {
-      const project = projects.find(project => project.projectName === selectedProject)
-      await moveDoc(docInfo.formID, project.projectID, selectedProject)
-    }
-    const {template, elements} = await getTemplate(docInfo.formID)
-    const versions = await getVersions(docInfo.formID)
-    dispatch(replaceVersions(versions))
-    dispatch(replaceElements(elements))
-    dispatch(replaceDocInfo(template))
-    dispatch(replaceDocsCreateType(null))
-    const docs = await getTemplates()
-    dispatch(replaceForms(docs))
-    if (!cameFromSave) {
+    } else {
+      if (unsortedName.length) {
+        await updateForm(docInfo.formID, 'formName', unsortedName)
+      }
+      if (selectedProject.length) {
+        const project = projects.find(project => project.projectName === selectedProject)
+        await moveDoc(docInfo.formID, project.projectID, selectedProject)
+      }
+      const {template, elements} = await getTemplate(docInfo.formID)
+      const versions = await getVersions(docInfo.formID)
+      dispatch(replaceVersions(versions))
+      dispatch(replaceElements(elements))
+      dispatch(replaceDocInfo(template))
+      dispatch(replaceDocsCreateType(null))
+      const docs = await getTemplates()
+      dispatch(replaceForms(docs))
       dispatch(replaceProjectID(""))
       dispatch(replaceDocID("")); 
       dispatch(replaceDocUserState("")); 
       dispatch(replaceAppState(0));
-    } else {
-      setShowAssignUnsorted(false)
-      dispatch(replaceDocsCreateType(null))
-      dispatch(replacePopupMsg({ message: `Form Saved`, success: true }));
-      dispatch(triggerPopupMsgClear())
     }
   }
 

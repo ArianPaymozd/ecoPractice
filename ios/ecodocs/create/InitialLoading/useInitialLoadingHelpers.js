@@ -33,7 +33,8 @@ const useInitialLoadingHelpers = () => {
     getProjectTags,
     getVersions,
     getMostUsedTags,
-    getShowPages 
+    getShowPages,
+    getFormVersion,
   } = useFetchHelpers()
   
   const dispatch = useDispatch()
@@ -108,6 +109,8 @@ const useInitialLoadingHelpers = () => {
           const camAllowed = await ImagePicker.getCameraPermissionsAsync()
           dispatch(replaceSurveyInfo(foundSurvey))
           const {survey, elements} = await getSurvey(docID, foundSurvey.versionID, foundSurvey.userEmail)
+          const {elements: formElements} = await getFormVersion(docID, foundSurvey.versionID)
+          dispatch(replaceElements(formElements))
           dispatch(replaceSurveyElements(elements))
           setUserState(1)
           setShowLoading(false)

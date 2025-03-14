@@ -5,7 +5,7 @@ import { useDispatch } from "react-redux"
 import { replaceAppState } from "../../slices/globalValuesSlice"
 import EcoButton from "../../ecoUI/EcoButton"
 import Popup from "../../ecoUI/Popup"
-import { replaceDocID, replaceDocUserState } from "../../slices/globalDataSlice"
+import { replaceDocID, replaceDocUserState, replaceProjectID } from "../../slices/globalDataSlice"
 
 const Leaving = () => {
   const {
@@ -18,6 +18,7 @@ const Leaving = () => {
     
   const {
     setShowLeaving,
+    docInfo
   } = useGlobalState();
 
   const dispatch = useDispatch()
@@ -53,7 +54,14 @@ const Leaving = () => {
       <EcoButton 
         subtext={'Leave'}
         color={'#cf6679'}
-        onPress={() => {dispatch(replaceDocID("")); dispatch(replaceDocUserState("")); dispatch(replaceAppState(0));}}
+        onPress={() => {
+          dispatch(replaceDocID("")); 
+          dispatch(replaceDocUserState("")); 
+          dispatch(replaceAppState(0)); 
+          if (docInfo.projectName === "Unsorted") {
+            dispatch(replaceProjectID(""))
+          }
+        }}
       />
     </View>
   </Popup>

@@ -52,10 +52,10 @@ const Gallery = () => {
 
   return (
     <>
-      {editing && curStation.oneOff !== true && <GalleryEdit useGalleryHelpers={helpers} />}
-      {editing && curStation.oneOff === true && <SingleGalleryEdit useGalleryHelpers={helpers} />}
-      {!editing && curStation.oneOff !== true && <GalleryStatic useGalleryHelpers={helpers} />}
-      {!editing && curStation.oneOff === true && <SingleGallery useGalleryHelpers={helpers} />}
+      {editing && curStation?.oneOff !== true && <GalleryEdit useGalleryHelpers={helpers} />}
+      {editing && curStation?.oneOff === true && <SingleGalleryEdit useGalleryHelpers={helpers} />}
+      {!editing && curStation?.oneOff !== true && <GalleryStatic useGalleryHelpers={helpers} />}
+      {!editing && curStation?.oneOff === true && <SingleGallery useGalleryHelpers={helpers} />}
       {dropdown1 &&
         <Picker
           selected={date1}

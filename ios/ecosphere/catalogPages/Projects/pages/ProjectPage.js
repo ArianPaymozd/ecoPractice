@@ -417,7 +417,9 @@ const ProjectPage = ({ useProjectHelpers }) => {
                           flexDirection: 'row',
                           alignItems: 'center',
                         }}>
-                          {unsortedData.map((data, idx) => {
+                          {unsortedData
+							            .filter(data => data.archived !== true)
+                          .map((data, idx) => {
                             let stationImageLinks = []
                             let docs = null
                             if (data.stationID) {

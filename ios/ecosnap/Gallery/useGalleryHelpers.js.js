@@ -133,6 +133,7 @@ const useGalleryHelpers = () => {
   }, [JSON.stringify(curImages)]);
 
   useEffect(() => {
+    if (stationData.length === 0 || images.length === 0) return;
     setCurStation(stationData.find((station) => station.stationID === stationID));
     setCurImages(images.filter((image) => image.stationID === stationID));
   }, [JSON.stringify(stationData), JSON.stringify(images)]);

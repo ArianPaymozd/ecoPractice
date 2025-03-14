@@ -175,6 +175,7 @@ const UnsortedDataPage = ({useProjectHelpers}) => {
 						justifyContent: 'space-between',
 					}}>
 						{unsortedData
+							.filter(data => data.archived !== true)
 							.map((data, idx) => {
 								let stationImageLinks = []
 								let docs = null

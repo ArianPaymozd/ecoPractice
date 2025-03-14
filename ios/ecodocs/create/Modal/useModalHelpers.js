@@ -225,6 +225,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     
   
   const orderElements = (elements) => {
+    const {setEmptyTables, emptyTables} = useCanvasHelpers
     let newElements = elements.some(e => {
       return !e.index && e.index !== 0
     }) 
@@ -234,6 +235,9 @@ const useModalHelpers = (useCanvasHelpers) => {
     let cells = []
     for (const element of newElements.filter(doc => doc.elementType === "table")) {
       const tableEls = elements.filter(doc => doc.tableID === element.elementID).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
+      if (tableEls.length === 0) {
+        setEmptyTables({ ...emptyTables, [element.elementID]: element })
+      }
       inTable[element.elementID] = tableEls
       cells = [...cells, ...element.cells]
     }

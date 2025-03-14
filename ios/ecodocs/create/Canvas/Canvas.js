@@ -196,7 +196,10 @@ const Canvas = ({useCreateHelpers, helpers}) => {
                 position: "relative",
                 paddingHorizontal: getResponsiveWidth(16),
                 marginTop: isTablet ? getResponsiveTabletHeight(400) : getResponsiveHeight(0),
-                transform: [{scale: initialScale}]
+                transform: [
+                  {scale: initialScale},
+                  {translateY: -(getResponsiveHeight(436) * initialScale)}
+                ]
               }, zoomStyles] : {
                 height: docInfo.height,
                 width: docInfo.width,
@@ -204,7 +207,10 @@ const Canvas = ({useCreateHelpers, helpers}) => {
                 position: "relative",
                 paddingHorizontal: getResponsiveWidth(16),
                 marginTop: isTablet ? getResponsiveTabletHeight(400) : getResponsiveHeight(0),
-                transform: [{scale: initialScale}]
+                transform: [
+                  {scale: initialScale},
+                  {translateY: -(getResponsiveHeight(436) * initialScale)}
+                ]
               }}
             >
               {selected && <><Animated.View style={[xSnapLeftStyles]} />
@@ -644,7 +650,8 @@ const Canvas = ({useCreateHelpers, helpers}) => {
             <Animated.View
               style={[{
                 position: 'absolute',
-                top: 0
+                top: 0,
+                height: isTablet ? '100%' : getResponsiveHeight(570),
               }, pageStyle]}
             >
               {returnPages()}
@@ -985,16 +992,16 @@ const Canvas = ({useCreateHelpers, helpers}) => {
         showPreviewMode && <Preview useCanvasHelpers={helpers} useCreateHelpers={useCreateHelpers}/>
       }
       {
-        selected && selected.elementType === "text" && <TextTools useCanvasHelpers={helpers}/> 
+        selected && selected.elementType === "text" && !showPageControl && <TextTools useCanvasHelpers={helpers}/> 
       }
       {
-        selected && selected.elementType === "table" && <TableTools useCanvasHelpers={helpers}/> 
+        selected && selected.elementType === "table" && !showPageControl && <TableTools useCanvasHelpers={helpers}/> 
       }
       {
-        selected && selected.elementType === 'checkBox' && <CheckboxTools useCanvasHelpers={helpers}/>
+        selected && selected.elementType === 'checkBox' && !showPageControl && <CheckboxTools useCanvasHelpers={helpers}/>
       }
       {
-        selected && selected.elementType === 'radio' && <RadioTools useCanvasHelpers={helpers}/>
+        selected && selected.elementType === 'radio' && !showPageControl && <RadioTools useCanvasHelpers={helpers}/>
       }
       {
         showDeleteComponent && <DeleteComponent useCanvasHelpers={helpers}/>
