@@ -190,7 +190,7 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
       await handleDeleteAssociatedRequests(selectedSnapItem.stationID);
       await handleGetSnapInfo()
       const projectID = returnUnsorted().projectID
-      handleGetUnsortedData(projectID)
+      await handleGetUnsortedData(projectID)
       setRestoringSnapItem(false);
       setShowSnapOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedSnapItem.type} has been restored!`, success: true }));
@@ -287,7 +287,7 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
     if (data.ok) {
       await handleGetDocsInfo()
       const projectID = returnUnsorted().projectID
-      handleGetUnsortedData(projectID)
+      await handleGetUnsortedData(projectID)
       setRestoringDocItem(false);
       setShowDocOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedDocItem.formName} has been restored!`, success: true }));
