@@ -999,14 +999,34 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     }
     console.log("CREATE", create)
     if (create) {
+      const newElements = listRef.current.returnList(true)
+      let tablePlaces = {}
+      for (let i in newElements) {
+        let e = newElements[i]
+        if (e.cellID) {
+          const table = elements.find(el => el.cells && el.cells.some(c => c.id === e.cellID))
+          console.log(elements)
+          let tableID = table?.elementID
+          if (!tablePlaces[tableID] && table !== undefined) {
+            tablePlaces[tableID] = i
+          }
+        }
+      }
+      for (const id of Object.keys(tablePlaces)) {
+        const table = elements.find(e => e.elementID === id)
+        newElements.splice(tablePlaces[id], 0, table)
+      }
+      for (const table of Object.values(emptyTables)) {
+        newElements.push(table)
+      }
       const uri = await captureRef(screenshotRefs.current[0], {format: 'png', quality: 1})
-      await createVersion(docInfo.formID, list, docInfo.height, docInfo.width, uri, true)
-      const {template, elements} = await getTemplate(docInfo.formID)
+      await createVersion(docInfo.formID, newElements, docInfo.height, docInfo.width, uri, true)
+      const {template, elements : serverEls} = await getTemplate(docInfo.formID)
       const docs = await getTemplates()
       const versions = await getVersions(docInfo.formID)
       dispatch(replaceVersions(versions))
       dispatch(replaceForms(docs))
-      dispatch(replaceElements(elements))
+      dispatch(replaceElements(serverEls))
       dispatch(replaceDocInfo(template))
     }
     setPopulateModal(true)
@@ -1019,8 +1039,10 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     for (let i in newElements) {
       let e = newElements[i]
       if (e.cellID) {
-        let tableID = elements.find(el => el.cells && el.cells.some(c => c.id === e.cellID)).elementID
-        if (!tablePlaces[tableID]) {
+        const table = elements.find(el => el.cells && el.cells.some(c => c.id === e.cellID))
+        console.log(elements)
+        let tableID = table?.elementID
+        if (!tablePlaces[tableID] && table !== undefined) {
           tablePlaces[tableID] = i
         }
       }

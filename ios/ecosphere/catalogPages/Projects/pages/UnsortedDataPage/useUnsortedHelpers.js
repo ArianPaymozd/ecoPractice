@@ -374,13 +374,13 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 	}
 
 	const handleEditAsset = async () => {
+			setShowMainNav(true);
 			dispatch(replaceProjectID(selectedUnsortedItem.projectID));
 			dispatch(closeUnsortedSlideUpAction());
 			dispatch(closeUnsortedDataAction());
 			dispatch(closeUnsortedSelectBlueFrame());
 			dispatch(closeSelectorMode());
 			dispatch(closeUnsorted());
-			setShowMainNav(true);
 		if (selectedUnsortedItem.stationID) {
 			dispatch(replaceStationID(selectedUnsortedItem.stationID));
 			dispatch(replaceAppState(1));

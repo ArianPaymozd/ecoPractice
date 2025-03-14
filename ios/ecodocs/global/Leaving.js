@@ -14,6 +14,8 @@ const Leaving = () => {
     getResponsiveWidth,
     getResponsiveHeight,
     isTablet,
+    projects,
+    projectID
   } = useUniversalState()
     
   const {
@@ -56,11 +58,11 @@ const Leaving = () => {
         color={'#cf6679'}
         onPress={() => {
           dispatch(replaceDocID("")); 
-          dispatch(replaceDocUserState("")); 
-          dispatch(replaceAppState(0)); 
-          if (docInfo.projectName === "Unsorted") {
+          if (projectID === projects.find(project => project.projectName === 'Unsorted').projectID) {
             dispatch(replaceProjectID(""))
           }
+          dispatch(replaceDocUserState("")); 
+          dispatch(replaceAppState(0)); 
         }}
       />
     </View>

@@ -1316,7 +1316,7 @@ const useUploadHelpers = () => {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
       },
       body: JSON.stringify({
-        stationID: selectedStation.stationID,
+        stationID: uploadProjectID,
         newName: unsortedName,
       }),
     });

@@ -2498,10 +2498,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
         dispatch(replaceDocsCreateType(null))
         const docs = await getTemplates()
         dispatch(replaceForms(docs))
-        dispatch(replaceProjectID(""))
-        dispatch(replaceDocID("")); 
-        dispatch(replaceDocUserState("")); 
-        dispatch(replaceAppState(0));
+        setShowAssignUnsorted(false)
+        dispatch(replaceDocsCreateType(null))
+        dispatch(replacePopupMsg({ message: `Form Saved`, success: true }));
+        dispatch(triggerPopupMsgClear())
       }, 500)
     } else {
       if (unsortedName.length) {

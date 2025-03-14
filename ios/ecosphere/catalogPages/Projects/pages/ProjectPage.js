@@ -437,7 +437,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
                                   width: getResponsiveWidth(77),
                                 }}
                               >
-                                {data.stationID ? (
+                                {data.stationID && !data.formID ? (
                                     <TouchableOpacity
                                       onPress={() => {
                                         dispatch(openUnsortedDataAction()); 
