@@ -426,7 +426,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
                               const stationImages = images.filter((image) => image.stationID === data.stationID);
                               stationImageLinks = stationImages.map((image) => image.imageLink);
                             } else { 
-                              docs = data;
+                              if (data.formID) docs = data;
                             }
                             return (
                               <View 
@@ -475,23 +475,29 @@ const ProjectPage = ({ useProjectHelpers }) => {
       
                                       </TouchableOpacity>
                                   ) : ( 
-                                  docs && (
+                                  
                                     <TouchableOpacity
                                       onPress={() => {
                                         dispatch(openUnsortedDataAction()); 
                                         handleSelectUnsortedItem(data);
                                       }}
                                     >
-                                      <Image 
+                                      {docs.image && <Image 
                                           style={{
-                                            aspectRatio: docs.width / docs.height,
-                                            maxWidth: getResponsiveWidth(78),
-                                            backgroundColor: 'white',
+                                          maxWidth: getResponsiveWidth(171),
+                                          aspectRatio: docs.width / docs.height,
                                         }}
                                         source={{ uri: docs.image }}
-                                      />
+                                      />}
+                                      {!docs.image && <View 
+                                          style={{
+                                          aspectRatio: docs.width / docs.height,
+                                          maxWidth: getResponsiveWidth(171),
+                                          backgroundColor: "white"
+                                        }}
+                                        source={{ uri: docs.image }}
+                                      />}
                                     </TouchableOpacity>
-                                  )
                                 )}
                               </View>
                             );
