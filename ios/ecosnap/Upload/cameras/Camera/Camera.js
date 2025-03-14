@@ -144,9 +144,9 @@ export default function GuidedCamera({ useUploadHelpers }) {
               style={{
                 height: getResponsiveHeight(44),
                 width: getResponsiveHeight(44),
-                // position: 'absolute',
-                // top: getResponsiveHeight(32),
-                // left: getResponsiveWidth(32),
+                position: 'absolute',//
+                top: getResponsiveHeight(32),//
+                left: getResponsiveWidth(32),//
                 backgroundColor: 'rgba(30,30,30,0.75)',
                 borderRadius: 50,
                 justifyContent: 'center',
@@ -174,8 +174,8 @@ export default function GuidedCamera({ useUploadHelpers }) {
             </TouchableOpacity>
             <View
               style={{
-                //marginTop: getResponsiveHeight(16),
-                //width: "100%",
+                marginTop: getResponsiveHeight(16), //c
+                width: "100%", //comment
                 justifyContent: 'center',
                 alignItems: 'center',
               }}
@@ -186,7 +186,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                   paddingVertical: getResponsiveHeight(12),
                   backgroundColor: 'rgba(30,30,30,0.75)',
                   borderRadius: 999,
-                  width: '100%',
+                  //width: '100%',
                 }}
               >
                 <Text style={{ textAlign: 'center', color: 'white', fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Medium' }}>
@@ -194,7 +194,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 </Text>
               </View>
             </View>
-            <View
+            {/* <View
               style={{
                 marginTop: getResponsiveHeight(16),
                 width: "100%",
@@ -245,7 +245,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                   />
                 </TouchableOpacity>
               </View>
-            </View>
+            </View> */}
           </View>
           
           <View
@@ -256,7 +256,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
               top: 0,
               height: deviceWidth,
               width: getResponsiveWidth(90),
-              //backgroundColor: 'rgba(30,30,30,0.9)',
+              backgroundColor: 'rgba(30,30,30,0.9)', //
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -265,24 +265,24 @@ export default function GuidedCamera({ useUploadHelpers }) {
             <View
               style={{
                 position: 'absolute',
-                top: getResponsiveHeight(112),
+                top: getResponsiveHeight(100), //112
                 alignItems: 'center',
-                backgroundColor: '#f1f1f1',
+                //backgroundColor: '#f1f1f1',
                 justifyContent: 'center',
-                borderRadius: 999,
-                width: getResponsiveHeight(36),
-                height: getResponsiveHeight(36),
+                //borderRadius: 999,
+               // width: getResponsiveHeight(36),
+                //height: getResponsiveHeight(36),
 
               }}
             >
               <Text style={{ 
-                color: '#76B1CC', 
+                color: '#f1f1f1', //
                 fontSize: getResponsiveHeight(15), 
                 fontFamily: 'Poppins-SemiBold', 
               }}>
                 {files.length}/{selectedStation.numDirections}
               </Text>
-              {/* <EcoCameraModeAlbum /> */}
+              <EcoCameraModeAlbum /> 
             </View>
             <TouchableOpacity
               onPress={() => __takePicture()}
