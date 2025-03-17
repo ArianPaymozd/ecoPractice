@@ -128,7 +128,8 @@ export default function GuidedCamera({ useUploadHelpers }) {
         )}
         {startCamera && <View
           style={{
-            width: deviceHeight - navBarHeight - StatusBar.currentHeight,
+            //width: deviceHeight - navBarHeight - StatusBar.currentHeight,
+            width: deviceHeight,
             height: deviceWidth,
             position: 'absolute',
             transform: [{rotate: '-270deg'}],
@@ -139,19 +140,21 @@ export default function GuidedCamera({ useUploadHelpers }) {
         >
           <View style={{
             flexDirection: 'row',
+            paddingHorizontal: getResponsiveHeight(20),
+            paddingVertical: getResponsiveWidth(16),
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
           }}>
             <TouchableOpacity
               style={{
                 height: getResponsiveHeight(44),
-                width: getResponsiveHeight(44),
-                position: 'absolute',//
-                top: getResponsiveHeight(32),//
-                left: getResponsiveWidth(32),//
+                width: getResponsiveWidth(44),
                 backgroundColor: 'rgba(30,30,30,0.75)',
                 borderRadius: 50,
                 justifyContent: 'center',
                 alignItems: 'center',
                 zIndex: 2,
+                marginLeft: getResponsiveWidth(16),
               }}
               onPress={async() => {
                 setNextUploadState('auto');
@@ -172,80 +175,67 @@ export default function GuidedCamera({ useUploadHelpers }) {
             >
               <EcoBackArrow width={getResponsiveWidth(8)} height={16} />
             </TouchableOpacity>
-            <View
-              style={{
-                marginTop: getResponsiveHeight(16), //c
-                width: "100%", //comment
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
-            >
+            <View style={{
+              marginLeft: getResponsiveWidth(108),
+            }}>
               <View
                 style={{
                   paddingHorizontal: getResponsiveWidth(24),
-                  paddingVertical: getResponsiveHeight(12),
+                  paddingVertical: getResponsiveHeight(8),
                   backgroundColor: 'rgba(30,30,30,0.75)',
                   borderRadius: 999,
-                  //width: '100%',
                 }}
               >
-                <Text style={{ textAlign: 'center', color: 'white', fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Medium' }}>
+                <Text style={{color: 'white', fontSize: getResponsiveHeight(13), fontFamily: 'Poppins-Medium' }}>
                   {displayText()}
                 </Text>
               </View>
             </View>
-            {/* <View
+            <TouchableOpacity
+              onPress={() => setUploadState('auto')}
               style={{
-                marginTop: getResponsiveHeight(16),
-                width: "100%",
-                justifyContent: 'center',
+                paddingHorizontal: getResponsiveWidth(12),
+                paddingVertical: getResponsiveHeight(8),
+                backgroundColor: 'rgba(30,30,30,0.75)',
+                borderRadius: 999,
                 alignItems: 'center',
+                justifyContent: 'space-between',
+                flexDirection: 'row',
+                zIndex: 2,
               }}
             >
+              <Text style={{
+                color: 'white',
+                fontSize: getResponsiveHeight(12),
+                fontFamily: 'Poppins-SemiBold',
+                marginRight: getResponsiveWidth(12),
+              }}>
+                Auto/Manual
+              </Text>
               <View
                 style={{
-                  paddingHorizontal: getResponsiveWidth(12),
-                  paddingVertical: getResponsiveHeight(8),
-                  backgroundColor: 'rgba(30,30,30,0.75)',
-                  borderRadius: 999,
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexDirection: 'row',
+                  height: getResponsiveHeight(16),
+                  width: getResponsiveWidth(28),
+                  borderWidth: 2,
+                  borderColor: '#F1F1F1',
+                  borderRadius: 25,
+                  justifyContent: 'center',
+                  alignItems: 'flex-end',
+                  paddingHorizontal: getResponsiveWidth(2),
+                  
                 }}
               >
-                <Text style={{
-                  color: '#f1f1f1',
-                  fontSize: getResponsiveHeight(12),
-                  fontFamily: 'Poppins-SemiBold',
-                  marginRight: getResponsiveWidth(12),
-                }}>
-                  Auto/Manual
-                </Text>
-                <TouchableOpacity
-                  //onPress={() => handleUpdatePermissions(selectedMember.email, 'edit', !selectedMember[`${modalProjectID}_edit`])}
+                <View
                   style={{
-                    height: getResponsiveHeight(16),
-                    width: getResponsiveWidth(28),
+                    height: getResponsiveHeight(8),
+                    width: getResponsiveWidth(8),
                     borderWidth: 2,
                     borderColor: '#F1F1F1',
                     borderRadius: 25,
-                    justifyContent: 'center',
-                    alignItems: 'flex-end',
-                    paddingHorizontal: getResponsiveWidth(2),
                   }}
-                >
-                  <View
-                    style={{
-                      height: getResponsiveHeight(8),
-                      width: getResponsiveWidth(8),
-                      borderWidth: 2,
-                      borderColor: '#F1F1F1',
-                      borderRadius: 25,
-                    }}
-                  />
-                </TouchableOpacity>
+                />
               </View>
-            </View> */}
+            </TouchableOpacity>
           </View>
           
           <View
@@ -256,7 +246,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
               top: 0,
               height: deviceWidth,
               width: getResponsiveWidth(90),
-              backgroundColor: 'rgba(30,30,30,0.9)', //
+              //backgroundColor: 'rgba(30,30,30,0.9)',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -265,24 +255,24 @@ export default function GuidedCamera({ useUploadHelpers }) {
             <View
               style={{
                 position: 'absolute',
-                top: getResponsiveHeight(100), //112
+                top: getResponsiveHeight(112),
                 alignItems: 'center',
-                //backgroundColor: '#f1f1f1',
+                backgroundColor: '#f1f1f1',
                 justifyContent: 'center',
-                //borderRadius: 999,
-               // width: getResponsiveHeight(36),
-                //height: getResponsiveHeight(36),
+                borderRadius: 999,
+                width: getResponsiveHeight(36),
+                height: getResponsiveHeight(36),
 
               }}
             >
               <Text style={{ 
-                color: '#f1f1f1', //
+                color: 'black', 
                 fontSize: getResponsiveHeight(15), 
-                fontFamily: 'Poppins-SemiBold', 
+                fontFamily: 'Poppins-Medium', 
               }}>
                 {files.length}/{selectedStation.numDirections}
               </Text>
-              <EcoCameraModeAlbum /> 
+              {/* <EcoCameraModeAlbum />  */}
             </View>
             <TouchableOpacity
               onPress={() => __takePicture()}
@@ -299,7 +289,17 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 backgroundColor:
                   !disableCamera() ? '#F1F1F1' : 'gray',
               }}
-            />
+            >
+              <View style={{
+                padding: getResponsiveHeight(4),
+                borderRadius: 50,
+                borderWidth: 2.25,
+                borderColor: '#1e1e1e',
+                width: '100%',
+                height: '100%',
+              }}
+              />
+            </TouchableOpacity>
 
             {files.length === selectedStation.numDirections &&
               <TouchableOpacity

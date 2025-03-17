@@ -190,6 +190,8 @@ const useProjectHelpers = () => {
     const project = returnUnsorted();
     handleGetUnsortedData(project.projectID);
 
+    setShowMainNav(true);
+
   }, [appState, projectID]);
 
 

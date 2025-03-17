@@ -28,6 +28,10 @@ import SvgButton from '../../ecoUI/SvgButton';
 import Picker from '../../universalComponents/Picker';
 import NameUnsortedStation from './popups/NameUnsortedStation';
 import UnsortedWarning from './popups/UnsortedWarning';
+import { replaceProjectID } from '../../slices/globalDataSlice';
+import { replaceAppState } from '../../slices/globalValuesSlice';
+import { useDispatch } from 'react-redux';
+
 
 const Upload = () => {
   const {
@@ -96,7 +100,7 @@ const Upload = () => {
     styles
   } = helpers
 
-
+  const dispatch = useDispatch();
 
   const renderPage = () => {
     switch (uploadState) {
@@ -129,7 +133,7 @@ const Upload = () => {
                 <View
                   style={{
                     flexDirection: 'row',
-                    marginTop: getResponsiveHeight(75),
+                    marginTop: getResponsiveHeight(60),
                     paddingBottom: getResponsiveHeight(20),
                     borderColor: '#rgba(204,204,204,0.6)',
                     borderBottomWidth: 1,
@@ -139,7 +143,15 @@ const Upload = () => {
                   <SvgButton
                     style={{ marginRight: getResponsiveWidth(15) }}
                     onPress={async () => {
-                      if (!selectedStationImages.length && openingShowed) {
+                      if (
+                        selectedStation.projectName === 'Unsorted' &&
+                        (files.length || !files.length)
+                      ) {
+                        clearPhotos();
+                        await handleDeleteOneOff();
+                        dispatch(replaceProjectID(''));
+                        dispatch(replaceAppState(0));
+                      } else if (!selectedStationImages.length && openingShowed) {
                         setLeaving(true)
                       } else {
                         if (selectedStation?.oneOff === true) {
@@ -162,7 +174,7 @@ const Upload = () => {
                   </SvgButton>
                   <Text
                     numberOfLines={1}
-                    style={{ fontSize: getResponsiveHeight(18), color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', maxWidth: getResponsiveWidth(331) }}
+                    style={{ fontSize: getResponsiveHeight(17), color: '#F1F1F1', fontFamily: 'Poppins-SemiBold', maxWidth: getResponsiveWidth(331) }}
                   >
                     {selectedStation &&
                       selectedStation.stationName}
@@ -177,7 +189,7 @@ const Upload = () => {
                     width: deviceWidth * 0.92,
                     position: 'absolute',
                     zIndex: 100000,
-                    top: getResponsiveHeight(110),
+                    top: getResponsiveHeight(92),
                     left: 0,
                   }}
                 ></View>

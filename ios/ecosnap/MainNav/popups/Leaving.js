@@ -12,6 +12,7 @@ const Leaving = ({useMainNavHelpers}) => {
   const {
     setLeaving,
     curStation,
+    setShowMainNav,
   } = useGlobalState();
 
   const { 
