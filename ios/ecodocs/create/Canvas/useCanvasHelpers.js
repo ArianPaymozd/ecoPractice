@@ -725,16 +725,16 @@ const useCanvasHelpers = (useCreateHelpers) => {
     let yBottomDiff = Infinity
 
 
-    if (x <= docInfo.marginLeft) {
+    if (x <= docInfo.marginLeft && !selected.marginLocked) {
       hitMarginV.value = "L"
     }
-    if (maxX >= docInfo.width - docInfo.marginRight) {
+    if (maxX >= docInfo.width - docInfo.marginRight && !selected.marginLocked) {
       hitMarginV.value = "R"
     }
-    if (y <= docInfo.marginTop) {
+    if (y <= docInfo.marginTop && !selected.marginLocked) {
       hitMarginH.value = "T"
     }
-    if (maxY >= docInfo.height - docInfo.marginBottom) {
+    if (maxY >= docInfo.height - docInfo.marginBottom && !selected.marginLocked) {
       hitMarginH.value = "B"
     }
 
@@ -915,6 +915,20 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (!moving || adjustingDimensions || !selected) return
     const newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, selected.height)
     if (newInvalid !== invalid.value) invalid.value = newInvalid
+    if (selected.marginLocked) {
+      let newY = selected.y + translationY
+      if (selected.y < docInfo.marginTop && newY + selected.height > docInfo.marginTop) {
+        const desiredY = docInfo.marginTop - resizeHeight.value
+        dragY.value = desiredY - selected.y
+        dragX.value = translationX
+        hitMarginH.value = "T"
+        return
+      }
+      if (newY <= 0) {
+        dragX.value = translationX
+        return
+      }
+    }
     if (!hitMarginV.value && !snappingXLeft.value && !snappingXRight.value) {
       dragX.value = translationX
     } else {
@@ -946,15 +960,15 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const endMove = () => {
     'worklet'
     if (!moving || adjustingDimensions) return
-    if (invalid.value) {
-      dragX.value = 0
-      dragY.value = 0
-      resizeHeight.value = selected.height
-      resizeWidth.value = selected.width
-      invalid.value = false
-      runOnJS(setMoving)(false)
-      return
-    }
+    // if (invalid.value) {
+    //   dragX.value = 0
+    //   dragY.value = 0
+    //   resizeHeight.value = selected.height
+    //   resizeWidth.value = selected.width
+    //   invalid.value = false
+    //   runOnJS(setMoving)(false)
+    //   return
+    // }
     runOnJS(addAction)(`edit`, selected)
     const newElement = { ...selected }
     let x = selected.x + dragX.value
@@ -2025,7 +2039,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
 
-  const handleAddElement = (elementType, rows = 0, columns = 0) => {
+  const handleAddElement = (elementType, rows = 0, columns = 0, marginLocked = true) => {
     const realType = elementType === "conditional" ? "radio" : elementType
     const element = elementTypes[realType]
     element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
@@ -2034,6 +2048,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     element.x = middleX
     element.y = middleY
     element.page = canvasPage
+    element.marginLocked = marginLocked
     if (elementType === "conditional") {
       element.radio_0_label = "Yes"
       element.radio_1_label = "No"
