@@ -100,8 +100,6 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		}
 
 		dispatch(replaceUnsortedMoveData(newSelectedItems));
-
-		//for the move picker, pass unsortedmovedata as the selected item?
 	}
 
 	const handleMultiItemMove = async (projectName) => {

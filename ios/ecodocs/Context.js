@@ -3,6 +3,7 @@ import { useUniversalState } from '../Context';
 import { createFetchHelpers } from './useFetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './slices/docsDataSlice';
+import { selectShowVersionSelection, } from './slices/docsRenderSlice';
 import { replaceForms } from '../slices/globalDataSlice';
 import { Keyboard } from 'react-native';
 
@@ -54,6 +55,8 @@ export function ContextProvider({ children }) {
   const shownPages = useSelector(selectShownPages)
   const previewElements = useSelector(selectPreviewElements)
   const clearedElements = useSelector(selectClearedElements)
+  const showVersionSelection = useSelector(selectShowVersionSelection)
+
 
   const fetchHelpers = createFetchHelpers({
     setForms: (f) => dispatch(replaceForms(f)),
@@ -108,6 +111,7 @@ export function ContextProvider({ children }) {
         clearedElements,
         replaceText, setReplaceText,
         replacedText, setReplacedText,
+        showVersionSelection,
         handleFavoriteTemplate,
         ...fetchHelpers,
       }}

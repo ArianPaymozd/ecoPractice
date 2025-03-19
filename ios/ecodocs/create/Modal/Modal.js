@@ -1,6 +1,7 @@
 import { Text, View, TouchableOpacity } from "react-native"
 import { useUniversalState } from '../../../Context';
 import SlideUp from "../../../universalComponents/SlideUp"
+import Picker from "../../../universalComponents/Picker";
 import useModalHelpers from "./useModalHelpers"
 import FindAndReplace from "./popups/FindAndReplace"
 import PageSetup from "./popups/PageSetup"
@@ -16,6 +17,7 @@ import Archive from "./popups/Archive"
 import ClearTags from "./popups/ClearTags"
 import ClearAll from "./popups/ClearAll"
 import Drawer from "../../../ecoUI/Drawer"
+import NewAssign from "./pages/NewAssign";
 
 import EcoFav from '../../assets/icons/EcoFav.svg'
 import EcoUpload from '../../assets/icons/EcoUpload.svg'
@@ -49,6 +51,7 @@ const Modal = ({useCanvasHelpers}) => {
     docInfo,
     setShowModal,
     showDocs,
+    showVersionSelection,
   } = useGlobalState()
 
 
@@ -74,6 +77,7 @@ const Modal = ({useCanvasHelpers}) => {
     showLoadVersion, setShowLoadVersion,
     showOverwrite, setShowOverwrite,
     showTeammateResponse, setShowTeammateResponse,
+    modalVersions, setModalVersions,
 
     handleSelectDocument,
     handleFavorite,
@@ -598,6 +602,27 @@ const Modal = ({useCanvasHelpers}) => {
         </SlideUp>
         : null
       }
+
+      {
+        <NewAssign useModalHelpers={helpers}/>
+      }
+
+      {/* {
+        showVersionSelection && 
+          <Picker
+            name='Select Version'
+            auto={true}
+            toggler={handleToggleVersionDropdown}
+            items={modalVersions[date].sort((a, b) => {
+              return docVersionDates === "newest" ? b.createdOn - a.createdOn : a.createdOn - b.createdOn
+            }).map(version => (
+              {
+                label: `${timeConverter(version.createdOn).date} ${timeConverter(version.createdOn).time}`,
+                value: version,
+              }
+            ))}
+          />
+      } */}
  
       {
         showClearAll && <ClearAll useModalHelpers={helpers}/>

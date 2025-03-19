@@ -11,6 +11,7 @@ import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from "react-redux";
 import { replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
+import { openVersionSelection, closeVersionSelection } from "../../slices/docsRenderSlice";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
 import { replaceForms, replaceSurveys } from "../../../slices/globalDataSlice";
 import { captureRef } from "react-native-view-shot";
@@ -49,6 +50,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     showDocs, setShowDocs,
     setShowCanvas,
     setShowTemplatePage,
+    showVersionSelection,
   } = useGlobalState();
 
   const {
@@ -262,6 +264,14 @@ const useModalHelpers = (useCanvasHelpers) => {
   
   
   // HANDLERS
+  const handleToggleVersionDropdown = (status) => {
+    if (status) {
+      dispatch(openVersionSelection())
+    } else {
+      dispatch(closeVersionSelection())
+    }
+  }
+
   const handleOpenAssign = async () => {
     if (!docInfo || docInfo.formID !== modalDoc.formID) setCameFromModal(true)
     const versions = await getVersions(modalDoc.formID)
@@ -906,6 +916,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     handleOpenAssign,
     handleLeaveCanvas,
     handleReplaceSurvey,
+    handleToggleVersionDropdown,
 
 
 
