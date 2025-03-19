@@ -61,6 +61,8 @@ import EditTable from "./tools/TableTools/popups/EditTable.js";
 import UnsortedWarning from "./popups/UnsortedWarning.js";
 import NameUnsortedDoc from "./popups/NameUnsortedDoc.js";
 import Picker from "../../../universalComponents/Picker.js";
+import PageComponents from "./popups/PageComponents.js";
+import PageNumber from "./elements/PageNumber.js";
 // import PlantSearch from "./elements/PlantSearch"
 
 
@@ -114,6 +116,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
 		unsortedName,
 		cameFromSave,
 		allProjectNames,
+    showPageComponents, setShowPageComponents,
 
 
 
@@ -224,6 +227,15 @@ const Canvas = ({useCreateHelpers, helpers}) => {
                   if (element.elementType === "text") {
                     return (
                       <TextComponent
+                        index={index}
+                        element={element}
+                        useCanvasHelpers={helpers}
+                      />
+                    )
+                  }
+                  if (element.elementType === "pageNumber") {
+                    return (
+                      <PageNumber
                         index={index}
                         element={element}
                         useCanvasHelpers={helpers}
@@ -928,8 +940,8 @@ const Canvas = ({useCreateHelpers, helpers}) => {
               Text
             </Text>
           </TouchableOpacity>
-          {/* <TouchableOpacity
-            onPress={() => setShowPageSlideup(true)}
+          <TouchableOpacity
+            onPress={() => setShowPageComponents(true)}
             style={{
               justifyContent: 'center',
               alignItems: 'center',
@@ -947,7 +959,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
             >
               Insert
             </Text>
-          </TouchableOpacity> */}
+          </TouchableOpacity>
           <TouchableOpacity
             onPress={() => {setShowPageControl(true); setShowCanvasContent(false)}}
             style={{
@@ -983,6 +995,9 @@ const Canvas = ({useCreateHelpers, helpers}) => {
         showComponentsSlideup && <Components useCanvasHelpers={helpers}/>
       }
       {
+        showPageComponents && <PageComponents useCanvasHelpers={helpers}/>
+      }
+      {
         showLeaveDoc && <LeaveDoc useCanvasHelpers={helpers}/>
       }
       {
@@ -992,7 +1007,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
         showPreviewMode && <Preview useCanvasHelpers={helpers} useCreateHelpers={useCreateHelpers}/>
       }
       {
-        selected && selected.elementType === "text" && !showPageControl && <TextTools useCanvasHelpers={helpers}/> 
+        selected && (selected.elementType === "text" || selected.elementType === "pageNumber") && !showPageControl && <TextTools useCanvasHelpers={helpers}/> 
       }
       {
         selected && selected.elementType === "table" && !showPageControl && <TableTools useCanvasHelpers={helpers}/> 

@@ -5,7 +5,7 @@ import { Keyboard } from "react-native";
 import { useDispatch } from "react-redux";
 import { editElement } from "../../../slices/docsDataSlice";
 
-const HighlightableText = ({input = true, style, handler, text, setSelectedText, highlighted=[], differentColor=[], focused, setFocused, height, isSelected, vAlign = "flex-start", canvas = true, useCanvasHelpers = {}}) => {
+const HighlightableText = ({input = true, style, handler, text, setSelectedText, highlighted=[], differentColor=[], focused, setFocused, height, isSelected, vAlign = "flex-start", canvas = true, useCanvasHelpers = {}, page = 0}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
@@ -29,11 +29,15 @@ const HighlightableText = ({input = true, style, handler, text, setSelectedText,
   }, [focused, isSelected]);
 
   const returnText = () => {
-    if (!text.length) return <Text style={{color: "rgba(0,0,0,0.3)"}}>Text</Text>
+    if (!text.length && page === 0) return <Text style={{color: "rgba(0,0,0,0.3)"}}>Text</Text>
     const result = text.split("").map((char, index) => {
       const highlightMatch = highlighted.find(item => item.start <= index && item.end > index);
       return <Text style={{backgroundColor: highlightMatch?.color, color: "black"}}>{char}</Text>
     })
+    if (page !== 0) {
+      result.push(<Text style={{color: "black"}}>{" "}</Text>)
+      result.push(<Text style={{color: "black"}}>{page}</Text>)
+    }
     return result
   }
 
