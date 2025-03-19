@@ -109,6 +109,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const [unsortedName, setUnsortedName] = useState('')
   const [cameFromSave, setCameFromSave] = useState(false)
   const [showCanvasContent, setShowCanvasContent] = useState(true)
+  const [showPageComponents, setShowPageComponents] = useState(false)
   const [allProjectNames, setAllProjectNames] = useState([
     {label: '(Optional) Select Project Location', value: ''},
     ...projects.map(project => ({label: project.projectName, value: project.projectName})), 
@@ -145,6 +146,86 @@ const useCanvasHelpers = (useCreateHelpers) => {
     "Roboto",
     "Aptos",
   ]
+
+  const pageElementTypes = {
+    text: {
+      elementType: "text",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 30,
+      width: 30,
+      rotation: 0,
+      linkID: null,
+      font: "Arial",
+      color: "black",
+      align: "left",
+      vAlign: "flex-start",
+      text: "",
+      fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
+      highlighted: [],
+      elementName: "Text"
+    },
+    pageNumber: {
+      elementType: "pageNumber",
+      x: 0,
+      y: 0,
+      height: 30,
+      width: 60,
+      rotation: 0,
+      linkID: null,
+      font: "Arial",
+      color: "black",
+      align: "left",
+      vAlign: "flex-start",
+      text: "",
+      fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(12),
+      highlighted: [],
+      elementName: "Page Number"
+    },
+    image: {
+      elementType: "image",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: isTablet ? getResponsiveTabletHeight(75) : 100,
+      width: isTablet ? getResponsiveTabletWidth(142.5) : 190,
+      rotation: 0,
+      image: null,
+      elementName: "Add your own photo"
+    },
+    horizontalLine: {
+      elementType: "horizontalLine",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 40,
+      width: isTablet ? 180 : 200,
+      rotation: 0,
+      elementName: "Horizontal Line"
+    },
+    verticalLine: {
+      elementType: "verticalLine",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 40,
+      width: 40,
+      rotation: 0,
+      elementName: "Vertical Line"
+    },
+    date: {
+      elementType: "date",
+      formID: docInfo.formID,
+      x: 0,
+      y: 0,
+      height: 30,
+      width: 200,
+      rotation: 0,
+      elementName: "Date"
+    },
+
+  }
 
 
   const elementTypes = {
@@ -725,16 +806,16 @@ const useCanvasHelpers = (useCreateHelpers) => {
     let yBottomDiff = Infinity
 
 
-    if (x <= docInfo.marginLeft && !selected.marginLocked) {
+    if (x <= docInfo.marginLeft && selected.pageLocation === undefined) {
       hitMarginV.value = "L"
     }
-    if (maxX >= docInfo.width - docInfo.marginRight && !selected.marginLocked) {
+    if (maxX >= docInfo.width - docInfo.marginRight && selected.pageLocation === undefined) {
       hitMarginV.value = "R"
     }
-    if (y <= docInfo.marginTop && !selected.marginLocked) {
+    if (y <= docInfo.marginTop && selected.pageLocation === undefined) {
       hitMarginH.value = "T"
     }
-    if (maxY >= docInfo.height - docInfo.marginBottom && !selected.marginLocked) {
+    if (maxY >= docInfo.height - docInfo.marginBottom && selected.pageLocation === undefined) {
       hitMarginH.value = "B"
     }
 
@@ -915,19 +996,53 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (!moving || adjustingDimensions || !selected) return
     const newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, selected.height)
     if (newInvalid !== invalid.value) invalid.value = newInvalid
-    if (selected.marginLocked) {
+    if (selected.pageLocation === "header") {
       let newY = selected.y + translationY
+      let newX = selected.x + translationX
+      dragX.value = translationX
+      dragY.value = translationY
+      if (newX <= 0) {
+        const desiredX = 0
+        dragX.value = desiredX - selected.x
+      }
+      if (newX + selected.width >= docInfo.width) {
+        const desiredX = docInfo.width - selected.width
+        dragX.value = desiredX - selected.x
+      }
       if (selected.y < docInfo.marginTop && newY + selected.height > docInfo.marginTop) {
         const desiredY = docInfo.marginTop - resizeHeight.value
         dragY.value = desiredY - selected.y
-        dragX.value = translationX
         hitMarginH.value = "T"
-        return
       }
       if (newY <= 0) {
-        dragX.value = translationX
-        return
+        const desiredY = 0
+        dragY.value = desiredY - selected.y
       }
+      return
+    }
+    if (selected.pageLocation === "footer") {
+      let newY = selected.y + translationY
+      let newX = selected.x + translationX
+      dragX.value = translationX
+      dragY.value = translationY
+      if (newX <= 0) {
+        const desiredX = 0
+        dragX.value = desiredX - selected.x
+      }
+      if (newX + selected.width >= docInfo.width) {
+        const desiredX = docInfo.width - selected.width
+        dragX.value = desiredX - selected.x
+      }
+      if (newY <= docInfo.height - docInfo.marginBottom) {
+        const desiredY = docInfo.height - docInfo.marginBottom
+        dragY.value = desiredY - selected.y
+        hitMarginH.value = "B"
+      }
+      if (newY + selected.height >= docInfo.height) {
+        const desiredY = docInfo.height - selected.height
+        dragY.value = desiredY - selected.y
+      }
+      return
     }
     if (!hitMarginV.value && !snappingXLeft.value && !snappingXRight.value) {
       dragX.value = translationX
@@ -975,18 +1090,38 @@ const useCanvasHelpers = (useCreateHelpers) => {
     let y = selected.y + dragY.value
     newElement.x = x
     newElement.y = y
-    const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
-    newDocInfo.push(newElement)
-    let newUsed = []
-    for (const doc of newDocInfo.filter(e => !e.cellID)) {
-      const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
-      newUsed = [...newUsed, range]
+    if (selected.pageLocation !== undefined) {
+      const newDocInfo = [...elements].map(element => {
+        if (element.pageGroupID === selected.pageGroupID) {
+          return { ...element, x, y }
+        } else {
+          return element
+        }
+      })
+      let newUsed = []
+      for (const doc of newDocInfo.filter(e => !e.cellID && e.page === canvasPage)) {
+        const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
+        newUsed = [...newUsed, range]
+      }
+      hitMarginV.value = null
+      hitMarginH.value = null
+      runOnJS(setUsed)(newUsed)
+      runOnJS(setSelected)(newElement)
+      runOnJS(placeElement)(newDocInfo)
+    }else {
+      const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
+      newDocInfo.push(newElement)
+      let newUsed = []
+      for (const doc of newDocInfo.filter(e => !e.cellID)) {
+        const range = { id: doc.elementID, xMin: doc.x, xMax: doc.x + doc.width, yMin: doc.y, yMax: doc.y + doc.height }
+        newUsed = [...newUsed, range]
+      }
+      hitMarginV.value = null
+      hitMarginH.value = null
+      runOnJS(setUsed)(newUsed)
+      runOnJS(setSelected)(newElement)
+      runOnJS(placeElement)(newDocInfo)
     }
-    hitMarginV.value = null
-    hitMarginH.value = null
-    runOnJS(setUsed)(newUsed)
-    runOnJS(setSelected)(newElement)
-    runOnJS(placeElement)(newDocInfo)
   }
 
   //resize
@@ -1039,7 +1174,23 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const newHeight = selected.height - translationY
     const newY = selected.y + translationY
     if (newHeight <= 0) return
-    if (newY <= docInfo.marginTop) {
+    if (selected.pageLocation === "header" && newY <= 0) {
+      const desiredY = 0
+      const desiredHeight = selected.height + selected.y
+      dragY.value = desiredY - selected.y
+      resizeHeight.value = desiredHeight
+      return
+    }
+    if (selected.pageLocation === "footer" && newY <= docInfo.height - docInfo.marginBottom) {
+      const desiredY = docInfo.height - docInfo.marginBottom
+      const desiredHeight = selected.height + (selected.y - desiredY)
+      dragY.value = desiredY - selected.y
+      resizeHeight.value = desiredHeight
+      hitMarginH.value = "B"
+      return
+
+    }
+    if (newY <= docInfo.marginTop && selected.pageLocation === undefined) {
       dragY.value = docInfo.marginTop - selected.y
     } else {
       dragY.value = translationY
@@ -1051,7 +1202,18 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (!adjustingDimensions.includes("B")) return
     const newHeight = selected.height + translationY
     if (newHeight <= 0) return
-    if (selected.y + newHeight >= docInfo.height - docInfo.marginBottom) {
+    if (selected.pageLocation === "header" && selected.y + newHeight >= docInfo.marginTop) {
+      const desiredHeight = docInfo.marginTop - selected.y
+      resizeHeight.value = desiredHeight
+      hitMarginH.value = "T"
+      return
+    }
+    if (selected.pageLocation === "footer" && selected.y + newHeight >= docInfo.height) {
+      const desiredHeight = docInfo.height - selected.y
+      resizeHeight.value = desiredHeight
+      return
+    }
+    if (selected.y + newHeight >= docInfo.height - docInfo.marginBottom && selected.pageLocation === undefined) {
       const desiredHeight = (docInfo.height - docInfo.marginBottom) - selected.y
       resizeHeight.value = desiredHeight
     } else {
@@ -1064,7 +1226,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (!adjustingDimensions.includes("R")) return
     const newWidth = selected.width + translationX
     if (newWidth <= 0) return
-    if (selected.x + newWidth >= docInfo.width - docInfo.marginRight) {
+    if (selected.pageGroupID && selected.x + newWidth >= docInfo.width) {
+      const desiredWidth = docInfo.width - selected.x
+      resizeWidth.value = desiredWidth
+      return
+    }
+    if (selected.x + newWidth >= docInfo.width - docInfo.marginRight && selected.pageLocation === undefined) {
       const desiredWidth = (docInfo.width - docInfo.marginRight) - selected.x
       resizeWidth.value = desiredWidth
     } else {
@@ -1078,7 +1245,14 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const newWidth = selected.width - translationX
     const newX = selected.x + translationX
     if (newWidth <= 0) return
-    if (newX <= docInfo.marginLeft) {
+    if (selected.pageGroupID && newX <= 0) {
+      const desiredX = 0
+      dragX.value = desiredX - selected.x
+      const desiredWidth = selected.width + selected.x
+      resizeWidth.value = desiredWidth
+      return
+    }
+    if (newX <= docInfo.marginLeft && selected.pageLocation === undefined) {
       dragX.value = docInfo.marginLeft - selected.x
     } else {
       dragX.value = translationX
@@ -1101,6 +1275,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
     resizeTable()
   }
 
+  const workletReplaceElements = (newDocInfo) => {
+    dispatch(replaceElements(newDocInfo))
+  }
+
   const endResize = () => {
     'worklet';
     if (!adjustingDimensions) return
@@ -1118,7 +1296,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     runOnJS(addAction)(`edit`, selected)
     let x = selected.x + dragX.value
     let y = selected.y + dragY.value
-    const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
+    let newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
     if (dragX.value !== 0) {
       newElement.x = x
     }
@@ -1136,6 +1314,21 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
     hitMarginV.value = null
     hitMarginH.value = null
+    if (newElement.pageGroupID) {
+      newDocInfo  = [...elements].map(doc => {
+        if (doc.pageGroupID === newElement.pageGroupID) {
+          return {
+            ...doc,
+            height: resizeHeight.value,
+            width: resizeWidth.value,
+            x: newElement.x,
+            y: newElement.y
+          }
+        } else {
+          return doc
+        }
+      })
+    }
     runOnJS(setUsed)(newUsed)
     runOnJS(placeElement)(newDocInfo)
     runOnJS(setSelected)(newElement)
@@ -1240,7 +1433,24 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const addPage = () => {
     const newInfo = {...docInfo}
+    let pageComponents = {}
+    const newElements = [...elements]
+    for (const element of newElements) {
+      if (element.pageGroupID) {
+        pageComponents[element.pageGroupID] = element
+      }
+    }
+    for (const key in pageComponents) {
+      const element = pageComponents[key]
+      const newElement = {
+        ...element,
+        page: newInfo.pages,
+        elementID: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
+      }
+      newElements.push(newElement)
+    }
     newInfo.pages += 1
+    dispatch(replaceElements(newElements))
     dispatch(replaceDocInfo(newInfo))
   }
 
@@ -1847,7 +2057,34 @@ const useCanvasHelpers = (useCreateHelpers) => {
     addAction(`edit`, prevValue)
     prevValue[fontKey] = font
     prevValue[key] = value
-    dispatch(editElement(replace ? newElement : prevValue))
+    if (prevValue.pageGroupID || newElement.pageGroupID) {
+      const newElements  = [...elements].map(doc => {
+        if (replace) {
+          if (doc.pageGroupID === newElement.pageGroupID) {
+            return {
+              ...newElement,
+              elementID: doc.elementID,
+              page: doc.page,
+            }
+          } else {
+            return doc
+          }
+        } else {
+          if (doc.pageGroupID === prevValue.pageGroupID) {
+            return {
+              ...prevValue,
+              elementID: doc.elementID,
+              page: doc.page,
+            }
+          } else {
+            return doc
+          }
+        }
+      })
+      dispatch(replaceElements(newElements))
+    } else {
+      dispatch(editElement(replace ? newElement : prevValue))
+    }
     if (selected && selected.elementID === elementID) setSelected(replace ? newElement : prevValue)
   }
 
@@ -1855,6 +2092,34 @@ const useCanvasHelpers = (useCreateHelpers) => {
     const prevValue = {...elements.find(doc => doc.elementID === elementID)}
     addAction(`edit`, prevValue)
     prevValue[key] = value
+    if (prevValue.pageGroupID || newElement.pageGroupID) {
+      const newElements  = [...elements].map(doc => {
+        if (replace) {
+          if (doc.pageGroupID === newElement.pageGroupID) {
+            return {
+              ...newElement,
+              elementID: doc.elementID,
+              page: doc.page,
+            }
+          } else {
+            return doc
+          }
+        } else {
+          if (doc.pageGroupID === prevValue.pageGroupID) {
+            return {
+              ...prevValue,
+              elementID: doc.elementID,
+              page: doc.page,
+            }
+          } else {
+            return doc
+          }
+        }
+      })
+      dispatch(replaceElements(newElements))
+    } else {
+      dispatch(editElement(replace ? newElement : prevValue))
+    }
     dispatch(editElement(replace ? newElement : prevValue))
     if (selected && selected.elementID === elementID) setSelected(replace ? newElement : prevValue)
   }
@@ -1873,7 +2138,23 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
     const newElement = {...prevValue, [key]: value}
     if (newElement.elementType === "text") newElement.highlighted = newHighlighted
-    dispatch(editElement(newElement))
+
+    if (newElement.pageGroupID) {
+      const newElements  = [...elements].map(doc => {
+        if (doc.pageGroupID === newElement.pageGroupID) {
+          return {
+            ...newElement,
+            elementID: doc.elementID,
+            page: doc.page,
+          }
+        } else {
+          return doc
+        }
+      })
+      dispatch(replaceElements(newElements))
+    } else {
+      dispatch(editElement(newElement))
+    }
     if (selected && selected.elementID === elementID) setSelected(newElement)
   }
 
@@ -2026,7 +2307,22 @@ const useCanvasHelpers = (useCreateHelpers) => {
     prevValue.image = result.assets[0]
     prevValue.width = result.assets[0].width * scale
     prevValue.height = result.assets[0].height * scale
-    dispatch(editElement(prevValue))
+    if (prevValue.pageGroupID) {
+      const newElements  = [...elements].map(doc => {
+        if (doc.pageGroupID === prevValue.pageGroupID) {
+          return {
+            ...prevValue,
+            elementID: doc.elementID,
+            page: doc.page,
+          }
+        } else {
+          return doc
+        }
+      })
+      dispatch(replaceElements(newElements))
+    } else {
+      dispatch(editElement(prevValue))
+    }
     resizeHeight.value = result.assets[0].height * scale
     resizeWidth.value = result.assets[0].width * scale
     setSelected(prevValue)
@@ -2039,7 +2335,32 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
 
-  const handleAddElement = (elementType, rows = 0, columns = 0, marginLocked = true) => {
+  const handleAddPageElement = (elementType, pageLocation) => {
+    const element = pageElementTypes[elementType]
+    const groupID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
+    const middleX = (docInfo.width / 2) - (element.width / 2)
+    const middleY = pageLocation === "header" ? 0 : docInfo.height - docInfo.marginBottom
+    element.pageLocation = pageLocation
+    element.x = middleX
+    element.y = middleY
+    const newElements = Array(docInfo.pages).fill(0).map((_, i) => {
+      return { 
+        ...element, 
+        page: i,
+        elementID: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+        pageGroupID: groupID
+      }
+    })
+    console.log(newElements)
+    addAction(`add`, newElements)
+    dispatch(replaceElements([...elements, ...newElements]))
+    const range = { id: newElements[canvasPage].elementID, xMin: middleX, xMax: middleX + element.width, yMin: middleY, yMax: middleY + element.height }
+    setUsed(prev => ([...prev, range]))
+    setShowPageComponents(false)
+  }
+
+
+  const handleAddElement = (elementType, rows = 0, columns = 0) => {
     const realType = elementType === "conditional" ? "radio" : elementType
     const element = elementTypes[realType]
     element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
@@ -2048,7 +2369,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
     element.x = middleX
     element.y = middleY
     element.page = canvasPage
-    element.marginLocked = marginLocked
     if (elementType === "conditional") {
       element.radio_0_label = "Yes"
       element.radio_1_label = "No"
@@ -2102,7 +2422,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const handleDeleteElement = () => {
     addAction(`delete`, selected)
-    const newElements = elements.filter(doc => doc.elementID !== selected.elementID)
+    const newElements = selected.pageGroupID ? elements.filter(doc => doc.pageGroupID !== selected.pageGroupID) : elements.filter(doc => doc.elementID !== selected.elementID)
     const newUsed = used.filter(range => range.id !== selected.elementID)
     setUsed(newUsed)
     dispatch(replaceElements(newElements))
@@ -2374,7 +2694,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const handleUnselectElement = () => {
     if (selected) {
-      dispatch(editElement({...selected, width: resizeWidth.value, height: resizeHeight.value}))
+      const newElement = { ...selected, height: resizeHeight.value, width: resizeWidth.value }
+      dispatch(editElement(newElement))
     }
     setFocused(false)
     setEditingTable(false)
@@ -2645,10 +2966,26 @@ const useCanvasHelpers = (useCreateHelpers) => {
   }
 
   const handleAddPage = async () => {
-    console.log("PAGES", docInfo.pages, typeof docInfo.pages)
-    const uri = await captureRef(screenshotRefs.current[docInfo.pages], { format: 'png', quality: 1 })
     const newInfo = {...docInfo}
+    let pageComponents = {}
+    const newElements = [...elements]
+    for (const element of newElements) {
+      if (element.pageGroupID) {
+        pageComponents[element.pageGroupID] = element
+      }
+    }
+    for (const key in pageComponents) {
+      const element = pageComponents[key]
+      const newElement = {
+        ...element,
+        page: newInfo.pages,
+        elementID: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
+      }
+      newElements.push(newElement)
+    }
     newInfo.pages += 1
+    const uri = await captureRef(screenshotRefs.current[docInfo.pages], { format: 'png', quality: 1 })
+    dispatch(replaceElements(newElements))
     dispatch(replaceDocInfo(newInfo))
     setPagePreviews([...pagePreviews, uri])
   }
@@ -2773,6 +3110,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     allProjectNames, setAllProjectNames,
     emptyTables, setEmptyTables,
     showCanvasContent, setShowCanvasContent,
+    showPageComponents, setShowPageComponents,
 
 
 
@@ -2791,6 +3129,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     elementTypes,
     nativeFonts,
     nonNativeFonts,
+    pageElementTypes,
 
 
 
@@ -2847,6 +3186,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     addAction,
     handleAddElement,
     // handleDropElement,
+    handleAddPageElement,
     handleBack,
     handleSave,
     handleUndo,
