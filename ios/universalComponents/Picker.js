@@ -1,5 +1,4 @@
-import { Text, TouchableOpacity, View, StyleSheet, Pressable } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
+import { Text, TouchableOpacity, View, StyleSheet, Pressable, ScrollView } from 'react-native';
 import { useUniversalState } from '../Context';
 
 import EcoBackArrow from '../assets/EcoBackArrow.svg';

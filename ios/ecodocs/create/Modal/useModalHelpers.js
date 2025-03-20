@@ -654,13 +654,10 @@ const useModalHelpers = (useCanvasHelpers) => {
     await updateForm(modalDoc.formID, 'lastModified', version.createdOn);
 
     const { template, elements } = await getTemplate(modalDoc.formID);
+    const docs = await getTemplates()
     
-    setModalDoc({
-      ...template,
-      currentVersion: version.versionID,
-      lastModified: version.createdOn,
-    });
     setModalElements(elements);
+    dispatch(replaceForms(docs));
     dispatch(replaceElements(elements));
     dispatch(replaceDocInfo(template));
 
