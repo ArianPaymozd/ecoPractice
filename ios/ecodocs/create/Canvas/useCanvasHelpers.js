@@ -1039,6 +1039,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     if (selected.pageLocation === "header") {
       let newY = selected.y + translationY
       let newX = selected.x + translationX
+      let middleX = docInfo.width / 2
       dragX.value = translationX
       dragY.value = translationY
       if (newX <= 0) {
@@ -1058,11 +1059,47 @@ const useCanvasHelpers = (useCreateHelpers) => {
         const desiredY = 0
         dragY.value = desiredY - selected.y
       }
+      if (newX >= docInfo.marginLeft - 5 && newX <= docInfo.marginLeft + 5) {
+        const desiredX = docInfo.marginLeft
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "L"
+      }
+      if (newX + selected.width >= docInfo.marginLeft - 5 && newX + selected.width <= docInfo.marginLeft + 5) {
+        const desiredX = docInfo.marginLeft - selected.width
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "L"
+      }
+      if (newX + selected.width >= docInfo.width - docInfo.marginRight - 5 && newX + selected.width <= docInfo.width - docInfo.marginRight + 5) {
+        const desiredX = docInfo.width - docInfo.marginRight - selected.width
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "R"
+      }
+      if (newX >= docInfo.width - docInfo.marginRight - 5 && newX <= docInfo.width - docInfo.marginRight + 5) {
+        const desiredX = docInfo.width - docInfo.marginRight
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "R"
+      }
+      if (newX >= middleX - 5 && newX <= middleX + 5) {
+        const desiredX = middleX
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "C"
+      }
+      if (newX + selected.width >= middleX - 5 && newX + selected.width <= middleX + 5) {
+        const desiredX = middleX - selected.width
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "C"
+      }
+      if (newX + (selected.width / 2) >= middleX - 5 && newX + (selected.width / 2) <= middleX + 5) {
+        const desiredX = middleX - (selected.width / 2)
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "C"
+      }
       return
     }
     if (selected.pageLocation === "footer") {
       let newY = selected.y + translationY
       let newX = selected.x + translationX
+      let middleX = docInfo.width / 2
       dragX.value = translationX
       dragY.value = translationY
       if (newX <= 0) {
@@ -1081,6 +1118,41 @@ const useCanvasHelpers = (useCreateHelpers) => {
       if (newY + selected.height >= docInfo.height) {
         const desiredY = docInfo.height - selected.height
         dragY.value = desiredY - selected.y
+      }
+      if (newX >= docInfo.marginLeft - 5 && newX <= docInfo.marginLeft + 5) {
+        const desiredX = docInfo.marginLeft
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "L"
+      }
+      if (newX + selected.width >= docInfo.marginLeft - 5 && newX + selected.width <= docInfo.marginLeft + 5) {
+        const desiredX = docInfo.marginLeft - selected.width
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "L"
+      }
+      if (newX + selected.width >= docInfo.width - docInfo.marginRight - 5 && newX + selected.width <= docInfo.width - docInfo.marginRight + 5) {
+        const desiredX = docInfo.width - docInfo.marginRight - selected.width
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "R"
+      }
+      if (newX >= docInfo.width - docInfo.marginRight - 5 && newX <= docInfo.width - docInfo.marginRight + 5) {
+        const desiredX = docInfo.width - docInfo.marginRight
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "R"
+      }
+      if (newX >= middleX - 5 && newX <= middleX + 5) {
+        const desiredX = middleX
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "C"
+      }
+      if (newX + selected.width >= middleX - 5 && newX + selected.width <= middleX + 5) {
+        const desiredX = middleX - selected.width
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "C"
+      }
+      if (newX + (selected.width / 2) >= middleX - 5 && newX + (selected.width / 2) <= middleX + 5) {
+        const desiredX = middleX - (selected.width / 2)
+        dragX.value = desiredX - selected.x
+        hitMarginV.value = "C"
       }
       return
     }
@@ -1115,15 +1187,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const endMove = () => {
     'worklet'
     if (!moving || adjustingDimensions) return
-    // if (invalid.value) {
-    //   dragX.value = 0
-    //   dragY.value = 0
-    //   resizeHeight.value = selected.height
-    //   resizeWidth.value = selected.width
-    //   invalid.value = false
-    //   runOnJS(setMoving)(false)
-    //   return
-    // }
     runOnJS(addAction)(`edit`, selected)
     const newElement = { ...selected }
     let x = selected.x + dragX.value
@@ -1322,15 +1385,15 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const endResize = () => {
     'worklet';
     if (!adjustingDimensions) return
-    if (invalid.value) {
-      dragX.value = 0
-      dragY.value = 0
-      resizeHeight.value = selected.height
-      resizeWidth.value = selected.width
-      if (selected.elementType === "table") tableData.value = selected
-      invalid.value = false
-      return
-    }
+    // if (invalid.value) {
+    //   dragX.value = 0
+    //   dragY.value = 0
+    //   resizeHeight.value = selected.height
+    //   resizeWidth.value = selected.width
+    //   if (selected.elementType === "table") tableData.value = selected
+    //   invalid.value = false
+    //   return
+    // }
 
     const newElement = selected.elementType === "table" ? tableData.value : { ...selected }
     runOnJS(addAction)(`edit`, selected)
@@ -1549,21 +1612,21 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const endCellResize = () => {
     "worklet";
     if (!cellAdjustment) return
-    if (invalid.value) {
-      dragX.value = 0
-      dragY.value = 0
-      resizeHeight.value = selected.height
-      resizeWidth.value = selected.width
-      invalid.value = false
-      tableData.value = selected
-      cellInfo.value = tableElements
-      let height = 0
-      for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
-        height += selected[`row_${i}_height`]
-      }
-      cellSelectHeight.value = height
-      return
-    }
+    // if (invalid.value) {
+    //   dragX.value = 0
+    //   dragY.value = 0
+    //   resizeHeight.value = selected.height
+    //   resizeWidth.value = selected.width
+    //   invalid.value = false
+    //   tableData.value = selected
+    //   cellInfo.value = tableElements
+    //   let height = 0
+    //   for (let i = cellSelect.value.topRow; i <= cellSelect.value.bottomRow; i++) {
+    //     height += selected[`row_${i}_height`]
+    //   }
+    //   cellSelectHeight.value = height
+    //   return
+    // }
     const newElement = tableData.value
     runOnJS(addAction)(`edit`, selected)
     const newDocInfo = elements.filter(doc => doc.elementID !== selected.elementID)
