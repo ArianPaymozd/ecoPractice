@@ -10,8 +10,7 @@ import { shareAsync } from 'expo-sharing';
 import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from "react-redux";
-import { replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions } from "../../slices/docsDataSlice";
-import { openVersionSelection, closeVersionSelection } from "../../slices/docsRenderSlice";
+import { replaceAssignList, openVersionSelection, closeVersionSelection, replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions, replaceSelectedVersion } from "../../slices/docsDataSlice";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
 import { replaceForms, replaceSurveys } from "../../../slices/globalDataSlice";
 import { captureRef } from "react-native-view-shot";
@@ -51,6 +50,8 @@ const useModalHelpers = (useCanvasHelpers) => {
     setShowCanvas,
     setShowTemplatePage,
     showVersionSelection,
+    selectedVersion,
+    assignList,
   } = useGlobalState();
 
   const {
@@ -180,10 +181,8 @@ const useModalHelpers = (useCanvasHelpers) => {
     if (modalDocID.length) {
       const doc = forms.find(form => form.formID === modalDocID)
       setModalDoc(doc)
-      //console.log(doc)
       setShared(doc.shared)
       const {elements : savedElements} = await getTemplate(modalDocID)
-      console.log("ELEMENTS", savedElements)
       if (elements.length || (savedElements.length && !elements.length)) {
         setModalElements(elements)
       } else {
@@ -264,6 +263,7 @@ const useModalHelpers = (useCanvasHelpers) => {
   
   
   // HANDLERS
+
   const handleToggleVersionDropdown = (status) => {
     if (status) {
       dispatch(openVersionSelection())
@@ -648,6 +648,27 @@ const useModalHelpers = (useCanvasHelpers) => {
     dispatch(triggerPopupMsgClear())
   }
 
+  const handleVersionSelection = async (version) => {
+    dispatch(replaceSelectedVersion(version))
+
+    const {elements, template} = await getFormVersion(version.formID, version.versionID)
+    dispatch(replaceElements(elements))
+    dispatch(replaceDocInfo(template))
+  }
+  
+  const handleAssignList = (role) => {
+    const exists = assignList.some((i) => i === role)
+    let newAssignList = [...assignList]
+
+    if (exists) {
+      newAssignList = assignList.filter((i) => i !== role)
+      dispatch(replaceAssignList(newAssignList))
+    } else {
+      newAssignList = [...assignList, role]
+      dispatch(replaceAssignList(newAssignList))
+    }
+  }
+
   const handleReplaceText = async () => {
     if (!findText.length) return
     let newElements = [...elements].map((element) => {
@@ -917,6 +938,8 @@ const useModalHelpers = (useCanvasHelpers) => {
     handleLeaveCanvas,
     handleReplaceSurvey,
     handleToggleVersionDropdown,
+    handleVersionSelection,
+    handleAssignList,
 
 
 

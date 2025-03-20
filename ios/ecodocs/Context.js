@@ -2,8 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useUniversalState } from '../Context';
 import { createFetchHelpers } from './useFetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
-import { replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './slices/docsDataSlice';
-import { selectShowVersionSelection, } from './slices/docsRenderSlice';
+import { selectShowAssignPopup, selectAssignList, selectShowVersionSelection, selectSelectedVersion, replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './slices/docsDataSlice';
 import { replaceForms } from '../slices/globalDataSlice';
 import { Keyboard } from 'react-native';
 
@@ -56,6 +55,10 @@ export function ContextProvider({ children }) {
   const previewElements = useSelector(selectPreviewElements)
   const clearedElements = useSelector(selectClearedElements)
   const showVersionSelection = useSelector(selectShowVersionSelection)
+  const selectedVersion = useSelector(selectSelectedVersion)
+  const assignList = useSelector(selectAssignList)
+  const showAssignPopup = useSelector(selectShowAssignPopup)
+
 
 
   const fetchHelpers = createFetchHelpers({
@@ -113,6 +116,9 @@ export function ContextProvider({ children }) {
         replacedText, setReplacedText,
         showVersionSelection,
         handleFavoriteTemplate,
+        selectedVersion,
+        assignList,
+        showAssignPopup,
         ...fetchHelpers,
       }}
     >

@@ -12,6 +12,10 @@ const docsDataSlice = createSlice({
     shownPages: [],
     previewElements: null,
     clearedElements: null,
+    selectedVersion: null, 
+    showVersionSelection: false,
+    assignList: [],
+    showAssignPopup: false,
   },
   reducers: {
     replaceDocInfo: (state, action) => {
@@ -32,8 +36,14 @@ const docsDataSlice = createSlice({
     replaceTags: (state, action) => {
       state.tags = action.payload
     },
+    replaceAssignList: (state, action) => {
+      state.assignList = action.payload
+    },
     replaceVersions: (state, action) => {
       state.versions = action.payload
+    },
+    replaceSelectedVersion: (state, action) => {
+      state.selectedVersion = action.payload
     },
     replaceSurveyInfo: (state, action) => {
       state.surveyInfo = action.payload
@@ -79,7 +89,19 @@ const docsDataSlice = createSlice({
           return element
         }
       })
-    }
+    },
+    openVersionSelection: state => {
+      state.showVersionSelection = true
+    },
+    closeVersionSelection: state => {
+      state.showVersionSelection = false
+    },
+    openAssignPopup: state => {
+      state.showAssignPopup = true
+    },
+    closeAssignPopup: state => {
+      state.showAssignPopup = false
+    },
   }
 })
     
@@ -94,7 +116,13 @@ export const {
   replacePreviewElements,
   replaceClearedElements,
   editSurveyElement,
-  editElement
+  editElement,
+  replaceSelectedVersion,
+  openVersionSelection,
+  closeVersionSelection,
+  replaceAssignList,
+  openAssignPopup,
+  closeAssignPopup,
 } = docsDataSlice.actions
 
 export const selectDocInfo = state => state.docsData.docInfo
@@ -106,6 +134,11 @@ export const selectSurveyElements = state => state.docsData.surveyElements
 export const selectShownPages = state => state.docsData.shownPages
 export const selectPreviewElements = state => state.docsData.previewElements
 export const selectClearedElements = state => state.docsData.clearedElements
+export const selectSelectedVersion = state => state.docsData.selectedVersion
+export const selectShowVersionSelection = state => state.docsData.showVersionSelection  
+export const selectAssignList = state => state.docsData.assignList
+export const selectShowAssignPopup = state => state.docsData.showAssignPopup
+
 
 
 export default docsDataSlice.reducer

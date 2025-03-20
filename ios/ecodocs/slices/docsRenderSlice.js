@@ -14,7 +14,6 @@ const docsDataSlice = createSlice({
     clearElements: false,
     replaceText: false,
     replacedText: null,
-    showVersionSelection: false,
   },
   reducers: {
     displayLoading: state => {
@@ -74,12 +73,6 @@ const docsDataSlice = createSlice({
     replaceReplacedText: (state, action) => {
       state.replacedText = action.payload
     },
-    openVersionSelection: state => {
-      state.showVersionSelection = true
-    },
-    closeVersionSelection: state => {
-      state.showVersionSelection = false
-    },
   }
 })
     
@@ -103,8 +96,6 @@ export const {
   replaceMostUsedTags,
   replaceUserState,
   replaceReplacedText,
-  openVersionSelection,
-  closeVersionSelection,
 } = docsDataSlice.actions
 
 export const selectShowLoading = state => state.docsData.showLoading
@@ -118,7 +109,6 @@ export const selectCameFromModal = state => state.docsData.cameFromModal
 export const selectClearElements = state => state.docsData.clearElements
 export const selectReplaceText = state => state.docsData.replaceText
 export const selectReplacedText = state => state.docsData.replacedText
-export const selectShowVersionSelection = state => state.docsData.showVersionSelection
 
 
 export default docsDataSlice.reducer

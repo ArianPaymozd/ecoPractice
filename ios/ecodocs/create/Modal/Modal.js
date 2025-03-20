@@ -16,6 +16,7 @@ import Rename from "./popups/Rename"
 import Archive from "./popups/Archive"
 import ClearTags from "./popups/ClearTags"
 import ClearAll from "./popups/ClearAll"
+import AssignPopup from './popups/Assign'
 import Drawer from "../../../ecoUI/Drawer"
 import NewAssign from "./pages/NewAssign";
 
@@ -52,6 +53,8 @@ const Modal = ({useCanvasHelpers}) => {
     setShowModal,
     showDocs,
     showVersionSelection,
+    selectedVersion,
+    showAssignPopup,
   } = useGlobalState()
 
 
@@ -82,6 +85,8 @@ const Modal = ({useCanvasHelpers}) => {
     handleSelectDocument,
     handleFavorite,
     handleOpenAssign,
+    handleVersionSelection,
+    handleToggleVersionDropdown,
 
     styles,
   } = helpers
@@ -605,24 +610,41 @@ const Modal = ({useCanvasHelpers}) => {
 
       {
         <NewAssign useModalHelpers={helpers}/>
+
       }
 
-      {/* {
+      {
         showVersionSelection && 
+        <>
           <Picker
-            name='Select Version'
+            name='Switch Version'
             auto={true}
             toggler={handleToggleVersionDropdown}
-            items={modalVersions[date].sort((a, b) => {
-              return docVersionDates === "newest" ? b.createdOn - a.createdOn : a.createdOn - b.createdOn
-            }).map(version => (
-              {
-                label: `${timeConverter(version.createdOn).date} ${timeConverter(version.createdOn).time}`,
-                value: version,
-              }
-            ))}
+            items={
+              Object.keys(modalVersions).sort((a, b) => {
+                let aInt = a.split("/")
+                const aDate = new Date(`${aInt[2]}-${aInt[0]}-${aInt[1]}`).getTime()
+                let bInt = b.split("/")
+                const bDate = new Date(`${bInt[2]}-${bInt[0]}-${bInt[1]}`).getTime()
+                return bDate - aDate
+              }).flatMap(date => {
+                return modalVersions[date]
+                  .sort((a, b) => b.createdOn - a.createdOn)
+                  .map(version => ({
+                    label: `${timeConverter(version.createdOn).date} ${timeConverter(version.createdOn).time}`,
+                    value: version,
+                  }));
+              })
+            }
+            selected={selectedVersion}
+            set={handleVersionSelection}
           />
-      } */}
+        </>
+      }
+
+      {
+        showAssignPopup && <AssignPopup useModalHelpers={helpers}/>
+      }
  
       {
         showClearAll && <ClearAll useModalHelpers={helpers}/>

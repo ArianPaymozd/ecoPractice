@@ -152,6 +152,7 @@ const Versions = ({useModalHelpers}) => {
                     )
                   }
                 </View>
+
                 {
                   modalVersions[date].sort((a, b) => {
                     return docVersionDates === "newest" ? b.createdOn - a.createdOn : a.createdOn - b.createdOn

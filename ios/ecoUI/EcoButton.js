@@ -11,8 +11,11 @@ const EcoButton = ({
   color='transparent', 
   borderColor='transparent', 
   width=Device.deviceType===2 ? 145 : 155, 
-  textColor='#f1f1f1', onPress, 
-  fontSize=Device.deviceType===2 ? 13.5 : 14
+  textColor='#f1f1f1', 
+  onPress, 
+  fontSize=Device.deviceType===2 ? 13.5 : 14,
+  borderRadius=9999,
+  paddingVertical=10,
 
 }) => {
   
@@ -30,10 +33,10 @@ const EcoButton = ({
       onPress={onPress}
       disabled={disabled}
       style={{
-				borderRadius: 9999,
+				borderRadius: borderRadius,
 				alignItems: 'center',
 				justifyContent: 'center',
-				paddingVertical: Device.deviceType===2 ? getResponsiveTabletHeight(8) : getResponsiveHeight(10),
+				paddingVertical: Device.deviceType===2 ? getResponsiveTabletHeight(8) : getResponsiveHeight(paddingVertical),
 				borderWidth: border ? (Device.deviceType===2 ? 2 : 1.3) : 0,
         width: Device.deviceType===2 ? getResponsiveTabletWidth(width) : getResponsiveWidth(width),
         backgroundColor: color,
