@@ -16,6 +16,7 @@ const docsDataSlice = createSlice({
     showVersionSelection: false,
     assignList: [],
     showAssignPopup: false,
+    showAssign: false,
   },
   reducers: {
     replaceDocInfo: (state, action) => {
@@ -102,6 +103,12 @@ const docsDataSlice = createSlice({
     closeAssignPopup: state => {
       state.showAssignPopup = false
     },
+    openAssign: state => {
+      state.showAssign = true
+    },
+    closeAssign: state => {
+      state.showAssign = false
+    },
   }
 })
     
@@ -123,6 +130,8 @@ export const {
   replaceAssignList,
   openAssignPopup,
   closeAssignPopup,
+  openAssign,
+  closeAssign,
 } = docsDataSlice.actions
 
 export const selectDocInfo = state => state.docsData.docInfo
@@ -138,6 +147,7 @@ export const selectSelectedVersion = state => state.docsData.selectedVersion
 export const selectShowVersionSelection = state => state.docsData.showVersionSelection  
 export const selectAssignList = state => state.docsData.assignList
 export const selectShowAssignPopup = state => state.docsData.showAssignPopup
+export const selectShowAssign = state => state.docsData.showAssign
 
 
 

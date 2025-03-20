@@ -87,6 +87,9 @@ const Modal = ({useCanvasHelpers}) => {
     handleOpenAssign,
     handleVersionSelection,
     handleToggleVersionDropdown,
+    handleLoadVersion,
+
+
 
     styles,
   } = helpers

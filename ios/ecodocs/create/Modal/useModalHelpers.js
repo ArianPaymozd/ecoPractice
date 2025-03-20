@@ -52,6 +52,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     showVersionSelection,
     selectedVersion,
     assignList,
+    showAssign,
   } = useGlobalState();
 
   const {
@@ -170,7 +171,7 @@ const useModalHelpers = (useCanvasHelpers) => {
   // useEffects
   useEffect(() => {
     fillModal()
-  }, [JSON.stringify(versions), JSON.stringify(elements), JSON.stringify(docInfo), modalDocID])
+  }, [JSON.stringify(versions), JSON.stringify(elements), JSON.stringify(docInfo), modalDocID,])
   
   
   
@@ -649,11 +650,21 @@ const useModalHelpers = (useCanvasHelpers) => {
   }
 
   const handleVersionSelection = async (version) => {
-    dispatch(replaceSelectedVersion(version))
+    await updateForm(modalDoc.formID, 'currentVersion', version.versionID);
+    await updateForm(modalDoc.formID, 'lastModified', version.createdOn);
 
-    const {elements, template} = await getFormVersion(version.formID, version.versionID)
-    dispatch(replaceElements(elements))
-    dispatch(replaceDocInfo(template))
+    const { template, elements } = await getTemplate(modalDoc.formID);
+    
+    setModalDoc({
+      ...template,
+      currentVersion: version.versionID,
+      lastModified: version.createdOn,
+    });
+    setModalElements(elements);
+    dispatch(replaceElements(elements));
+    dispatch(replaceDocInfo(template));
+
+    
   }
   
   const handleAssignList = (role) => {

@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useUniversalState } from '../Context';
 import { createFetchHelpers } from './useFetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectShowAssignPopup, selectAssignList, selectShowVersionSelection, selectSelectedVersion, replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './slices/docsDataSlice';
+import { selectShowAssign, selectShowAssignPopup, selectAssignList, selectShowVersionSelection, selectSelectedVersion, replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './slices/docsDataSlice';
 import { replaceForms } from '../slices/globalDataSlice';
 import { Keyboard } from 'react-native';
 
@@ -58,6 +58,8 @@ export function ContextProvider({ children }) {
   const selectedVersion = useSelector(selectSelectedVersion)
   const assignList = useSelector(selectAssignList)
   const showAssignPopup = useSelector(selectShowAssignPopup)
+  const showAssign = useSelector(selectShowAssign)
+
 
 
 
@@ -119,6 +121,7 @@ export function ContextProvider({ children }) {
         selectedVersion,
         assignList,
         showAssignPopup,
+        showAssign,
         ...fetchHelpers,
       }}
     >
