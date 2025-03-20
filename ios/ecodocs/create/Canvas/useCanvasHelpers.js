@@ -665,25 +665,37 @@ const useCanvasHelpers = (useCreateHelpers) => {
     opacity: canvasOpacity.value,
   }))
 
-  const horizontalMarginStyles = useAnimatedStyle(() => ({
+  const horizontalMarginStyles = useAnimatedStyle(() => {
+    let top = 0
+    if (hitMarginH.value === "T") top = docInfo.marginTop
+    if (hitMarginH.value === "B") top = docInfo.height - docInfo.marginBottom
+    if (hitMarginH.value === "C") top = docInfo.height / 2
+
+    return ({
     position: 'absolute',
     width: docInfo.width,
     height: 3,
-    top: hitMarginH.value === "T" ? docInfo.marginTop : docInfo.height - docInfo.marginBottom,
+    top: top,
     left: 0,
-    opacity: hitMarginH.value === "T" || hitMarginH.value === "B" ? .2 : 0,
+    opacity: hitMarginH.value === "T" || hitMarginH.value === "B" || hitMarginH.value === "C" ? .2 : 0,
     backgroundColor: "#007AFF"
-  }))
+  })})
 
-  const verticalMarginStyles = useAnimatedStyle(() => ({
-    position: 'absolute',
-    width: 3,
-    height: docInfo.height,
-    top: 0,
-    left: hitMarginV.value === "L" ? docInfo.marginLeft : docInfo.width - docInfo.marginRight,
-    opacity: hitMarginV.value === "L" || hitMarginV.value === "R" ? .2 : 0,
-    backgroundColor: "#007AFF"
-  }))
+  const verticalMarginStyles = useAnimatedStyle(() => {
+    let left = 0
+    if (hitMarginV.value === "L") left = docInfo.marginLeft
+    if (hitMarginV.value === "R") left = docInfo.width - docInfo.marginRight
+    if (hitMarginV.value === "C") left = docInfo.width / 2
+    return ({
+      position: 'absolute',
+      width: 3,
+      height: docInfo.height,
+      top: 0,
+      left: left,
+      opacity: hitMarginV.value === "L" || hitMarginV.value === "R" || hitMarginV.value === "C" ? .2 : 0,
+      backgroundColor: "#007AFF"
+    })
+  })
 
   const dragStyles = useAnimatedStyle(() => ({
     transform: [
@@ -788,6 +800,10 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const isInvalid = (x, y, width, height) => {
     'worklet';
+    const middleX = docInfo.width / 2
+    const middleY = docInfo.height / 2
+    const elementMiddleX = x + (width / 2)
+    const elementMiddleY = y + (height / 2)
     const maxX = x + width
     const maxY = y + height
     hitMarginV.value = null
@@ -817,6 +833,30 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
     if (maxY >= docInfo.height - docInfo.marginBottom && selected.pageLocation === undefined) {
       hitMarginH.value = "B"
+    }
+    if (x > middleX - 5 && x < middleX + 5) {
+      dragX.value = middleX - selected.x
+      hitMarginV.value = "C"
+    }
+    if (maxX > middleX - 5 && maxX < middleX + 5) {
+      dragX.value = (middleX - selected.width) - selected.x
+      hitMarginV.value = "C"
+    }
+    if (y > middleY - 5 && y < middleY + 5) {
+      dragY.value = middleY - selected.y
+      hitMarginH.value = "C"
+    }
+    if (maxY > middleY - 5 && maxY < middleY + 5) {
+      dragY.value = (middleY - selected.height) - selected.y
+      hitMarginH.value = "C"
+    }
+    if (elementMiddleX > middleX - 5 && elementMiddleX < middleX + 5) {
+      dragX.value = (middleX - (selected.width / 2)) - selected.x
+      hitMarginV.value = "C"
+    }
+    if (elementMiddleY > middleY - 5 && elementMiddleY < middleY + 5) {
+      dragY.value = (middleY - (selected.height / 2)) - selected.y
+      hitMarginH.value = "C"
     }
 
     // if (x < docInfo.marginLeft || maxX > docInfo.width - docInfo.marginRight || y < docInfo.marginTop || maxY > docInfo.height - docInfo.marginBottom) return false
