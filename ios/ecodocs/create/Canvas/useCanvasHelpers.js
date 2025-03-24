@@ -12,6 +12,8 @@ import { useDispatch } from "react-redux";
 import { editElement, replaceClearedElements, replaceDocInfo, replaceElements, replacePreviewElements, replaceShownPages, replaceVersions } from "../../slices/docsDataSlice";
 import { replaceAppState, replaceDocsCreateType, replacePopupMsg, selectDocsCreateType, startBuffering, stopBuffering, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
 import { replaceDocID, replaceDocUserState, replaceForms, replaceProjectID } from "../../../slices/globalDataSlice";
+import Config from "../../../Config";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const useCanvasHelpers = (useCreateHelpers) => {
 
@@ -115,6 +117,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     ...projects.map(project => ({label: project.projectName, value: project.projectName})), 
   ]);
   const [emptyTables, setEmptyTables] = useState({})
+  const [stationThumbnails , setStationThumbnails] = useState({})
+  const [stationImages, setStationImages] = useState([])
   
 
 
@@ -2134,6 +2138,39 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
   // HANDLERS
+
+  const handleGetStationThumbnails = async () => {
+    const data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/thumbnails`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        projectID: docInfo.projectID,
+      }),
+    });
+
+    const thumbnails = await data.json();
+    setStationThumbnails(thumbnails);
+  }
+
+  const handleGetStationImages = async (stationID) => {
+    const data = await fetch(`${Config.ECOSNAP_SERVER}/api/image/get-station`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        stationID: stationID,
+      }),
+    });
+
+    const images = await data.json();
+    setStationImages(images);
+  }
+
   const handleClearAll = () => {
     addAction(`clear`, elements)
     replaceElements(replaceElements([]))
@@ -3287,6 +3324,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
     addAction,
+    handleGetStationImages,
+    handleGetStationThumbnails,
     handleAddElement,
     // handleDropElement,
     handleAddPageElement,
