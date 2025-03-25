@@ -181,7 +181,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
             onPress={() => !editingTable && handleUnselectElement()}
             style={{
               height: isTablet ? '100%' : getResponsiveHeight(570),
-              width: isTablet ? '100%' : "100%",
+              width: isTablet ? deviceWidth : deviceWidth,
               //backgroundColor: 'red',
             }} 
             onLayout={(event) => {
@@ -196,7 +196,9 @@ const Canvas = ({useCreateHelpers, helpers}) => {
                 height: docInfo.height,
                 width: docInfo.width,
                 backgroundColor: "white",
-                position: "relative",
+                position: "absolute",
+                top: 0,
+                left: 0,
                 paddingHorizontal: getResponsiveWidth(16),
                 marginTop: isTablet ? getResponsiveTabletHeight(400) : getResponsiveHeight(0),
                 transform: [
