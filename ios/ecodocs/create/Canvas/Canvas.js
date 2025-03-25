@@ -130,6 +130,8 @@ const Canvas = ({useCreateHelpers, helpers}) => {
     dragX,
     dragY,
     initialScale,
+    initialZoomX,
+    initialZoomY,
 
 
 
@@ -203,7 +205,8 @@ const Canvas = ({useCreateHelpers, helpers}) => {
                 marginTop: isTablet ? getResponsiveTabletHeight(400) : getResponsiveHeight(0),
                 transform: [
                   {scale: initialScale},
-                  {translateY: -(getResponsiveHeight(436) * initialScale)}
+                  {translateY: initialZoomY},
+                  {translateX: initialZoomX},
                 ]
               }, zoomStyles] : {
                 height: docInfo.height,
@@ -214,7 +217,8 @@ const Canvas = ({useCreateHelpers, helpers}) => {
                 marginTop: isTablet ? getResponsiveTabletHeight(400) : getResponsiveHeight(0),
                 transform: [
                   {scale: initialScale},
-                  {translateY: -(getResponsiveHeight(436) * initialScale)}
+                  {translateY: initialZoomY},
+                  {translateX: initialZoomX},
                 ]
               }}
             >

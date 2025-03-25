@@ -590,6 +590,12 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const initialScale = docInfo.width > docInfo.height ? getResponsiveWidth(358) / docInfo.width : getResponsiveHeight(403) / docInfo.height
 
+  const widthDiff = deviceWidth - (docInfo.width * initialScale)
+  const heightDiff = getResponsiveHeight(570) - (docInfo.height * initialScale)
+
+  const initialZoomX = (-((docInfo.width - (docInfo.width * initialScale)) / 2) / initialScale) + (widthDiff)
+  const initialZoomY = (-((docInfo.height - (docInfo.height * initialScale)) / 2) / initialScale) + (heightDiff / 2)
+
 
 
 
@@ -620,13 +626,14 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const zoomDifference = useSharedValue({ x: 0, y: 0 })
   const zoomStart = useSharedValue({ x: 0, y: 0 })
   const canvasFocal = useSharedValue({ x: 0, y: 0 })
+  const canvasStartCoord = useSharedValue({ x: 0, y: 0 })
   const pageFocal = useSharedValue({ x: 0, y: 0 })
   const panStart = useSharedValue({ x: 0, y: 0 })
   const startScale = useSharedValue(0);
   const zooming = useSharedValue(false)
   const scale = useSharedValue(initialScale);
-  const zoomX = useSharedValue(-((docInfo.width - (docInfo.width * scale.value)) / 2) / initialScale);
-  const zoomY = useSharedValue(-((docInfo.height - (docInfo.height * scale.value)) / 2) / initialScale);
+  const zoomX = useSharedValue(initialZoomX);
+  const zoomY = useSharedValue(initialZoomY);
   const dragX = useSharedValue(0);
   const dragY = useSharedValue(0);
   const tableData = useSharedValue({})
@@ -1457,7 +1464,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const updatePan = (translationX, translationY) => {
     'worklet';
-    if (moving || adjustingDimensions || cellAdjustment || zooming.value) return
+    if (moving || adjustingDimensions || cellAdjustment) return
     if (inView) {
       pagesY.value = lastPageY.value + translationY
     } else {
@@ -1939,134 +1946,90 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
   }
 
-  // const zoom = Gesture.Pinch()
-  // .onStart((event) => {
-  //   zooming.value = true
-  //   const focalX = event.focalX 
-  //   const focalY = event.focalY 
-  //   const scaleHeight = (docInfo.height - (docInfo.height * scale.value)) / 2
-  //   const subFromHeight = scaleHeight / scale.value
-  //   const scaleWidth = (docInfo.width - (docInfo.width * scale.value)) / 2 
-  //   const subFromWidth = scaleWidth / scale.value
-
-  //   let canvasX = zoomX.value
-  //   if (zoomX.value < 0) {
-  //     canvasX += subFromWidth
-  //   } else {
-  //     canvasX -= subFromWidth
-  //   }
-  //   let canvasY = zoomY.value
-  //   if (zoomY.value < 0) {
-  //     canvasY += subFromHeight
-  //   } else {
-  //     canvasY -= subFromHeight
-  //   }
-  //   const realFocalX = focalX - canvasX
-  //   const realFocalY = focalY - canvasY
-  //   canvasFocal.value = { x: realFocalX, y: realFocalY }
-  //   pageFocal.value = { x: focalX, y: focalY }
-  //   startScale.value = scale.value
-  //   zoomStart.value = { x: zoomX.value, y: zoomY.value }
-
-  //   console.log("FOCAL POINT", focalX, focalY)
-  // })
-  // .onUpdate((event) => {
-  //   if (event.numberOfPointers !== 2) return
-  //   const newScale = startScale.value * event.scale
-  //   // if (newScale < (initialScale * .75)) {
-  //   //   runOnJS(setShowPageControl)(true)
-  //   // } else {
-  //   //   runOnJS(setShowPageControl)(false)
-  //   // }
-  //   if (newScale < (initialScale)) runOnJS(setInView)(true)
-  //   if (newScale >= (initialScale)) runOnJS(setInView)(false)
-  //   scale.value = newScale
-  //   const scaleHeight = (docInfo.height - (docInfo.height * newScale)) / 2
-  //   const subFromHeight = scaleHeight / newScale
-  //   const scaleWidth = (docInfo.width - (docInfo.width * newScale)) / 2 
-  //   const subFromWidth = scaleWidth / newScale
-
-  //   let canvasX = zoomStart.value.x
-  //   if (zoomStart.value.x < 0) {
-  //     canvasX += subFromWidth
-  //   } else {
-  //     canvasX -= subFromWidth
-  //   }
-  //   let canvasY = zoomStart.value.y
-  //   if (zoomStart.value.y < 0) {
-  //     canvasY += subFromHeight
-  //   } else {
-  //     canvasY -= subFromHeight
-  //   }
-  //   const heightDiff = ((docInfo.height * startScale.value) - (docInfo.height * newScale)) / 2
-  //   const widthDiff = ((docInfo.width * startScale.value) - (docInfo.width * newScale)) / 2
-  //   const newFocalX = canvasFocal.value.x + canvasX
-  //   const newFocalY = canvasFocal.value.y + canvasY
-  //   const xDiff = canvasFocal.value.x - newFocalX
-  //   const yDiff = canvasFocal.value.y - newFocalY
-  //   if (newFocalX > 0) {
-  //     zoomX.value = zoomStart.value.x + (xDiff) + widthDiff
-  //   } else {
-  //     zoomX.value = zoomStart.value.x + (xDiff) + (widthDiff / newScale)
-  //   }
-  //   if (newFocalY > 0) {
-  //     zoomY.value = zoomStart.value.y + (yDiff) + heightDiff
-  //   } else {
-  //     zoomY.value = zoomStart.value.y + (yDiff) + (heightDiff / newScale)
-  //   }
-  //   // zoomX.value = zoomStart.value.x + (xDiff) + (widthDiff / newScale)
-  //   // zoomY.value = zoomStart.value.y + (yDiff) + (heightDiff / newScale)
-  //   console.log("DIFF", xDiff, yDiff) 
-
-  // })
-  // .onEnd(() => {
-  //   panStart.value = { x: zoomX.value, y: zoomY.value }
-  //   zooming.value = false
-  //   // if (scale.value < (initialScale * .75)) {
-  //   //   scale.value = withTiming(0, {}, () => {runOnJS(setShowCanvasContent)(false)})
-  //   //   // canvasOpacity.value = 0
-  //   // }
-  // })
-
   const zoom = Gesture.Pinch()
-    .onStart((event) => {
-      zooming.value = true
-      const middleX = areaSize.width / 2
-      const middleY = areaSize.height / 2
-      startScale.value = scale.value;
-      zoomDifference.value = { x: middleX - event.focalX, y: middleY - event.focalY }
-      zoomStart.value = { x: zoomX.value, y: zoomY.value }
-    })
-    .onUpdate((event) => {
-      if (event.numberOfPointers !== 2) return
-      const newScale = startScale.value * event.scale
-      if (newScale < (initialScale * .75)) {
-        runOnJS(setShowPageControl)(true)
-      } else {
-        runOnJS(setShowPageControl)(false)
-      }
-      if (newScale < (initialScale)) runOnJS(setInView)(true)
-      if (newScale >= (initialScale)) runOnJS(setInView)(false)
-      scale.value = startScale.value * event.scale
+  .onStart((event) => {
+    zooming.value = true
+    const focalX = event.focalX 
+    const focalY = event.focalY
+
+    const curCanvasX = (((zoomX.value) - initialZoomX) + (widthDiff)) 
+    const curCanvasY = (((zoomY.value) - initialZoomY) + (heightDiff / 2))
+
+    const focalXDiff = focalX - curCanvasX
+    const focalYDiff = focalY - curCanvasY
+    startScale.value = scale.value
+    canvasFocal.value = { x: focalXDiff / scale.value, y: focalYDiff / scale.value }
+    canvasStartCoord.value = { x: curCanvasX, y: curCanvasY }
+    pageFocal.value = { x: focalX, y: focalY }
+    zoomStart.value = { x: zoomX.value, y: zoomY.value }
+  })
+  .onUpdate((event) => {
+    if (event.numberOfPointers !== 2) return
+    const nextScale = startScale.value * event.scale
+    const scaleAmount = nextScale / startScale.value
+    if (nextScale >= (initialScale)) runOnJS(setInView)(false)
+      console.log(canvasStartCoord.value, canvasFocal.value,)
+
+    const curCanvasX = canvasStartCoord.value.x / scaleAmount
+    const curCanvasY = canvasStartCoord.value.y / scaleAmount
+    const offsetX = (canvasStartCoord.value.x - curCanvasX) * nextScale
+    const offsetY = (canvasStartCoord.value.y - curCanvasY) * nextScale
+    if (canvasFocal.value.x < docInfo.width / 2) {
+      zoomX.value = zoomStart.value.x + offsetX
+    } else {
+      zoomX.value = zoomStart.value.x - offsetX
+    }
+    if (canvasFocal.value.y < docInfo.height / 2) {
+      zoomY.value = zoomStart.value.y + offsetY
+    } else {
+      zoomY.value = zoomStart.value.y - offsetY
+    }
+    scale.value = nextScale
+  })
+  .onEnd(() => {
+    panStart.value = { x: zoomX.value, y: zoomY.value }
+    zooming.value = false
+  })
+
+  // const zoom = Gesture.Pinch()
+  //   .onStart((event) => {
+  //     zooming.value = true
+  //     const middleX = areaSize.width / 2
+  //     const middleY = areaSize.height / 2
+  //     startScale.value = scale.value;
+  //     zoomDifference.value = { x: middleX - event.focalX, y: middleY - event.focalY }
+  //     zoomStart.value = { x: zoomX.value, y: zoomY.value }
+  //   })
+  //   .onUpdate((event) => {
+  //     if (event.numberOfPointers !== 2) return
+  //     const newScale = startScale.value * event.scale
+  //     if (newScale < (initialScale * .75)) {
+  //       runOnJS(setShowPageControl)(true)
+  //     } else {
+  //       runOnJS(setShowPageControl)(false)
+  //     }
+  //     if (newScale < (initialScale)) runOnJS(setInView)(true)
+  //     if (newScale >= (initialScale)) runOnJS(setInView)(false)
+  //     scale.value = startScale.value * event.scale
 
 
-      // Simple position adjustment based on focal point, with correct direction
-      const focusX = event.focalX 
-      const focusY = event.focalY 
+  //     // Simple position adjustment based on focal point, with correct direction
+  //     const focusX = event.focalX 
+  //     const focusY = event.focalY 
 
 
-      console.log("FOCUS POINT", focusX, focusY)
-      // zoomX.value = zoomStart.value.x + (focusX / scale.value)
-      // zoomY.value = zoomStart.value.y + (focusY / scale.value)
-    })
-    .onEnd(() => {
-      panStart.value = { x: zoomX.value, y: zoomY.value }
-      zooming.value = false
-      if (scale.value < (initialScale * .75)) {
-        scale.value = withTiming(0, {}, () => {runOnJS(setShowCanvasContent)(false)})
-        // canvasOpacity.value = 0
-      }
-    })
+  //     console.log("FOCUS POINT", focusX, focusY)
+  //     // zoomX.value = zoomStart.value.x + (focusX / scale.value)
+  //     // zoomY.value = zoomStart.value.y + (focusY / scale.value)
+  //   })
+  //   .onEnd(() => {
+  //     panStart.value = { x: zoomX.value, y: zoomY.value }
+  //     zooming.value = false
+  //     if (scale.value < (initialScale * .75)) {
+  //       scale.value = withTiming(0, {}, () => {runOnJS(setShowCanvasContent)(false)})
+  //       // canvasOpacity.value = 0
+  //     }
+  //   })
 
   const cellSelectGesture = Gesture.Pan()
     .minDistance(1)
@@ -2101,7 +2064,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     })
     .onUpdate((event) => {
       const { translationX, translationY } = event
-      if (zooming.value) return
+      // if (zooming.value) return
+      console.log("PANNING")
       updatePan(translationX, translationY)
       updateMove(translationX, translationY)
       updateSize(translationX, translationY)
@@ -3418,6 +3382,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
     pagesY,
     lastPageY,
     initialScale,
+    initialZoomX,
+    initialZoomY,
 
 
 
