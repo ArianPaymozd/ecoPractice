@@ -14,6 +14,7 @@ import { replaceAppState, replaceDocsCreateType, replacePopupMsg, selectDocsCrea
 import { replaceDocID, replaceDocUserState, replaceForms, replaceProjectID } from "../../../slices/globalDataSlice";
 import Config from "../../../Config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { ScreenWidth } from "@rneui/base";
 
 const useCanvasHelpers = (useCreateHelpers) => {
 
@@ -618,12 +619,14 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const cellInfo = useSharedValue([])
   const zoomDifference = useSharedValue({ x: 0, y: 0 })
   const zoomStart = useSharedValue({ x: 0, y: 0 })
+  const canvasFocal = useSharedValue({ x: 0, y: 0 })
+  const pageFocal = useSharedValue({ x: 0, y: 0 })
   const panStart = useSharedValue({ x: 0, y: 0 })
   const startScale = useSharedValue(0);
   const zooming = useSharedValue(false)
   const scale = useSharedValue(initialScale);
-  const zoomX = useSharedValue(0);
-  const zoomY = useSharedValue(-(getResponsiveHeight(436) * initialScale));
+  const zoomX = useSharedValue(-((docInfo.width - (docInfo.width * scale.value)) / 2) / initialScale);
+  const zoomY = useSharedValue(-((docInfo.height - (docInfo.height * scale.value)) / 2) / initialScale);
   const dragX = useSharedValue(0);
   const dragY = useSharedValue(0);
   const tableData = useSharedValue({})
@@ -1037,7 +1040,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     'worklet'
     translationX = (translationX / scale.value)
     translationY = (translationY / scale.value)
-    if (!moving || adjustingDimensions || !selected) return
+    if (!moving || adjustingDimensions || !selected || selected.locked === true) return
     const newInvalid = isInvalid(selected.x + translationX, selected.y + translationY, selected.width, selected.height)
     if (newInvalid !== invalid.value) invalid.value = newInvalid
     if (selected.pageLocation === "header") {
@@ -1190,8 +1193,9 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const endMove = () => {
     'worklet'
-    if (!moving || adjustingDimensions) return
+    if (!moving || adjustingDimensions || selected.locked === true) return
     runOnJS(addAction)(`edit`, selected)
+    invalid.value = false
     const newElement = { ...selected }
     let x = selected.x + dragX.value
     let y = selected.y + dragY.value
@@ -1370,7 +1374,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const updateSize = (translationX, translationY) => {
     'worklet';
-    if (!adjustingDimensions) return
+    if (!adjustingDimensions || selected.locked === true) return
     translationX = (translationX / scale.value)
     translationY = (translationY / scale.value)
     const newInvalid = isInvalid(selected.x + dragX.value, selected.y + dragY.value, resizeWidth.value, resizeHeight.value)
@@ -1388,7 +1392,8 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const endResize = () => {
     'worklet';
-    if (!adjustingDimensions) return
+    if (!adjustingDimensions || selected.locked === true) return
+    invalid.value = false
     // if (invalid.value) {
     //   dragX.value = 0
     //   dragY.value = 0
@@ -1934,6 +1939,95 @@ const useCanvasHelpers = (useCreateHelpers) => {
     }
   }
 
+  // const zoom = Gesture.Pinch()
+  // .onStart((event) => {
+  //   zooming.value = true
+  //   const focalX = event.focalX 
+  //   const focalY = event.focalY 
+  //   const scaleHeight = (docInfo.height - (docInfo.height * scale.value)) / 2
+  //   const subFromHeight = scaleHeight / scale.value
+  //   const scaleWidth = (docInfo.width - (docInfo.width * scale.value)) / 2 
+  //   const subFromWidth = scaleWidth / scale.value
+
+  //   let canvasX = zoomX.value
+  //   if (zoomX.value < 0) {
+  //     canvasX += subFromWidth
+  //   } else {
+  //     canvasX -= subFromWidth
+  //   }
+  //   let canvasY = zoomY.value
+  //   if (zoomY.value < 0) {
+  //     canvasY += subFromHeight
+  //   } else {
+  //     canvasY -= subFromHeight
+  //   }
+  //   const realFocalX = focalX - canvasX
+  //   const realFocalY = focalY - canvasY
+  //   canvasFocal.value = { x: realFocalX, y: realFocalY }
+  //   pageFocal.value = { x: focalX, y: focalY }
+  //   startScale.value = scale.value
+  //   zoomStart.value = { x: zoomX.value, y: zoomY.value }
+
+  //   console.log("FOCAL POINT", focalX, focalY)
+  // })
+  // .onUpdate((event) => {
+  //   if (event.numberOfPointers !== 2) return
+  //   const newScale = startScale.value * event.scale
+  //   // if (newScale < (initialScale * .75)) {
+  //   //   runOnJS(setShowPageControl)(true)
+  //   // } else {
+  //   //   runOnJS(setShowPageControl)(false)
+  //   // }
+  //   if (newScale < (initialScale)) runOnJS(setInView)(true)
+  //   if (newScale >= (initialScale)) runOnJS(setInView)(false)
+  //   scale.value = newScale
+  //   const scaleHeight = (docInfo.height - (docInfo.height * newScale)) / 2
+  //   const subFromHeight = scaleHeight / newScale
+  //   const scaleWidth = (docInfo.width - (docInfo.width * newScale)) / 2 
+  //   const subFromWidth = scaleWidth / newScale
+
+  //   let canvasX = zoomStart.value.x
+  //   if (zoomStart.value.x < 0) {
+  //     canvasX += subFromWidth
+  //   } else {
+  //     canvasX -= subFromWidth
+  //   }
+  //   let canvasY = zoomStart.value.y
+  //   if (zoomStart.value.y < 0) {
+  //     canvasY += subFromHeight
+  //   } else {
+  //     canvasY -= subFromHeight
+  //   }
+  //   const heightDiff = ((docInfo.height * startScale.value) - (docInfo.height * newScale)) / 2
+  //   const widthDiff = ((docInfo.width * startScale.value) - (docInfo.width * newScale)) / 2
+  //   const newFocalX = canvasFocal.value.x + canvasX
+  //   const newFocalY = canvasFocal.value.y + canvasY
+  //   const xDiff = canvasFocal.value.x - newFocalX
+  //   const yDiff = canvasFocal.value.y - newFocalY
+  //   if (newFocalX > 0) {
+  //     zoomX.value = zoomStart.value.x + (xDiff) + widthDiff
+  //   } else {
+  //     zoomX.value = zoomStart.value.x + (xDiff) + (widthDiff / newScale)
+  //   }
+  //   if (newFocalY > 0) {
+  //     zoomY.value = zoomStart.value.y + (yDiff) + heightDiff
+  //   } else {
+  //     zoomY.value = zoomStart.value.y + (yDiff) + (heightDiff / newScale)
+  //   }
+  //   // zoomX.value = zoomStart.value.x + (xDiff) + (widthDiff / newScale)
+  //   // zoomY.value = zoomStart.value.y + (yDiff) + (heightDiff / newScale)
+  //   console.log("DIFF", xDiff, yDiff) 
+
+  // })
+  // .onEnd(() => {
+  //   panStart.value = { x: zoomX.value, y: zoomY.value }
+  //   zooming.value = false
+  //   // if (scale.value < (initialScale * .75)) {
+  //   //   scale.value = withTiming(0, {}, () => {runOnJS(setShowCanvasContent)(false)})
+  //   //   // canvasOpacity.value = 0
+  //   // }
+  // })
+
   const zoom = Gesture.Pinch()
     .onStart((event) => {
       zooming.value = true
@@ -1957,11 +2051,13 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
 
       // Simple position adjustment based on focal point, with correct direction
-      const focusX = event.focalX - (areaSize.width / 2)
-      const focusY = event.focalY - (areaSize.height / 2)
+      const focusX = event.focalX 
+      const focusY = event.focalY 
 
-      zoomX.value = zoomStart.value.x + (focusX / scale.value)
-      zoomY.value = zoomStart.value.y + (focusY / scale.value)
+
+      console.log("FOCUS POINT", focusX, focusY)
+      // zoomX.value = zoomStart.value.x + (focusX / scale.value)
+      // zoomY.value = zoomStart.value.y + (focusY / scale.value)
     })
     .onEnd(() => {
       panStart.value = { x: zoomX.value, y: zoomY.value }
@@ -2477,6 +2573,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
 
   const handleAddPageElement = (elementType, pageLocation) => {
     const element = pageElementTypes[elementType]
+    element.locked = false
     const groupID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
     const middleX = (docInfo.width / 2) - (element.width / 2)
     const middleY = pageLocation === "header" ? 0 : docInfo.height - docInfo.marginBottom
@@ -2503,6 +2600,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
   const handleAddElement = (elementType, rows = 0, columns = 0) => {
     const realType = elementType === "conditional" ? "radio" : elementType
     const element = elementTypes[realType]
+    element.locked = false
     element.elementID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
     const middleX = (docInfo.width / 2) - (element.width / 2)
     const middleY = (docInfo.height / 2) - (element.height / 2)
@@ -2557,6 +2655,32 @@ const useCanvasHelpers = (useCreateHelpers) => {
       resizeHeight.value = element.height
       resizeWidth.value = element.width
     }
+  }
+
+  const handleLockElement = (elementID) => {
+    const prevValue = {...elements.find(doc => doc.elementID === elementID)}
+    addAction(`edit`, prevValue)
+    const newElement = {
+      ...prevValue,
+      locked: !prevValue.locked
+    }
+    if (newElement.pageGroupID) {
+      const newElements  = [...elements].map(doc => {
+        if (doc.pageGroupID === newElement.pageGroupID) {
+          return {
+            ...newElement,
+            elementID: doc.elementID,
+            page: doc.page,
+          }
+        } else {
+          return doc
+        }
+      })
+      dispatch(replaceElements(newElements))
+    } else {
+      dispatch(editElement(newElement))
+    }
+    if (selected && selected.elementID === elementID) setSelected(newElement)
   }
 
 
@@ -3357,6 +3481,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
     handleDeletePage,
     handleClosePageControl,
     handleMoveDoc,
+    handleLockElement,
 
 
 

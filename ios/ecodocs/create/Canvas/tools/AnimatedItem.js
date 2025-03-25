@@ -5,6 +5,7 @@ import { useUniversalState } from "../../../../Context"
 import DimentionAdjusters from "../tools/DimentionAdjusters"
 import HighlightableText from "../tools/HighlightableText"
 import EcoTrashCan from "../../../assets/icons/EcoTrashCan.svg"
+import EcoLocked from "../../../../assets/EcoLocked.svg"
 import { useGlobalState } from "../../../Context"
 
 const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
@@ -35,6 +36,7 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
     handleEditElement,
     handleSelectElement,
     handleDeleteElement,
+    handleLockElement,  
   } = useCanvasHelpers
 
   const tap = Gesture.Tap()
@@ -72,7 +74,8 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
                     width: getResponsiveHeight(41),
                     position: "absolute",
                     top: getResponsiveHeight(-49),
-                    left: (element.width / 2) - getResponsiveHeight(20.5),
+                    left: (element.width / 2) - getResponsiveHeight(49),
+                    // left: (element.width / 2) - getResponsiveHeight(20.5),
                     backgroundColor: "#1E1E1E",
                     borderRadius: 50,
                     justifyContent: "center",
@@ -80,6 +83,22 @@ const AnimatedItem = ({element, index, useCanvasHelpers, children}) => {
                   }}
                 >
                   <EcoTrashCan height={getResponsiveHeight(18)} width={getResponsiveWidth(16)} />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => handleLockElement(element.elementID)}
+                  style={{
+                    height: getResponsiveHeight(41),
+                    width: getResponsiveHeight(41),
+                    position: "absolute",
+                    top: getResponsiveHeight(-49),
+                    left: (element.width / 2) + getResponsiveHeight(8),
+                    backgroundColor: "#1E1E1E",
+                    borderRadius: 50,
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <EcoLocked stroke={element.locked ? "red" : "white"} height={getResponsiveHeight(18)} width={getResponsiveWidth(16)} />
                 </TouchableOpacity>
                 {children}
               </View>
