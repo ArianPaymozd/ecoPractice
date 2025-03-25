@@ -17,6 +17,8 @@ const docsDataSlice = createSlice({
     assignList: [],
     showAssignPopup: false,
     showAssign: false,
+    assigneeSearch: '',
+    filteredAssignees: [],
   },
   reducers: {
     replaceDocInfo: (state, action) => {
@@ -48,6 +50,12 @@ const docsDataSlice = createSlice({
     },
     replaceSurveyInfo: (state, action) => {
       state.surveyInfo = action.payload
+    },
+    replaceAssigneeSearch: (state, action) => {
+      state.assigneeSearch = action.payload
+    },
+    replaceFilteredAssignees: (state, action) => {
+      state.filteredAssignees = action.payload
     },
     replaceSurveyElements: (state, action) => {
       let els = []
@@ -132,6 +140,8 @@ export const {
   closeAssignPopup,
   openAssign,
   closeAssign,
+  replaceAssigneeSearch,
+  replaceFilteredAssignees,
 } = docsDataSlice.actions
 
 export const selectDocInfo = state => state.docsData.docInfo
@@ -148,6 +158,8 @@ export const selectShowVersionSelection = state => state.docsData.showVersionSel
 export const selectAssignList = state => state.docsData.assignList
 export const selectShowAssignPopup = state => state.docsData.showAssignPopup
 export const selectShowAssign = state => state.docsData.showAssign
+export const selectAssigneeSearch = state => state.docsData.assigneeSearch
+export const selectFilteredAssignees = state => state.docsData.filteredAssignees
 
 
 

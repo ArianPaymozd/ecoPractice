@@ -10,7 +10,7 @@ import { shareAsync } from 'expo-sharing';
 import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from "react-redux";
-import { replaceAssignList, openVersionSelection, closeVersionSelection, replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions, replaceSelectedVersion } from "../../slices/docsDataSlice";
+import { replaceFilteredAssignees, replaceAssigneeSearch, replaceAssignList, openVersionSelection, closeVersionSelection, replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions, replaceSelectedVersion } from "../../slices/docsDataSlice";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
 import { replaceForms, replaceSurveys } from "../../../slices/globalDataSlice";
 import { captureRef } from "react-native-view-shot";
@@ -53,6 +53,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     selectedVersion,
     assignList,
     showAssign,
+    
   } = useGlobalState();
 
   const {
@@ -677,6 +678,11 @@ const useModalHelpers = (useCanvasHelpers) => {
     }
   }
 
+  const handleRemoveAssignee = (role) => {
+    let newAssignList = assignList.filter((i) => i !== role)
+    dispatch(replaceAssignList(newAssignList))
+  }
+
   const handleReplaceText = async () => {
     if (!findText.length) return
     let newElements = [...elements].map((element) => {
@@ -948,6 +954,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     handleToggleVersionDropdown,
     handleVersionSelection,
     handleAssignList,
+    handleRemoveAssignee,
 
 
 

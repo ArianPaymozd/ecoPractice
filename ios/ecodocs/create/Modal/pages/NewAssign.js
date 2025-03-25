@@ -1,4 +1,4 @@
-import { Image, ScrollView, Pressable, Text, Touchable, TouchableOpacity, View } from "react-native"
+import { Image, ScrollView, Pressable, Text, Touchable, TouchableOpacity, View, TextInput } from "react-native"
 import { useUniversalState } from "../../../../Context"
 import EcoBackArrow from '../../../../assets/EcoBackArrow.svg';
 import EcoEdit from '../../../assets/icons/EcoEdit.svg';
@@ -12,9 +12,12 @@ import EcoButton from "../../../../ecoUI/EcoButton";
 import Popup from "../../../../ecoUI/Popup";
 import Reassign from "../popups/Reassign";
 import Picker from "../../../../universalComponents/Picker";
-import { openAssignPopup, openVersionSelection, closeVersionSelection } from "../../../slices/docsDataSlice";
+import { openAssignPopup, openVersionSelection, closeVersionSelection, replaceAssignList } from "../../../slices/docsDataSlice";
 import { useDispatch } from "react-redux";
 import EcoCameraModeAlbum from "../../../assets/icons/EcoCameraModeAlbum.svg";
+import EcoClear from "../../../assets/icons/EcoClear.svg";
+import EcoX from "../../../assets/icons/EcoX.svg";
+
 
 
 const NewAssign = ({useModalHelpers}) => {
@@ -37,6 +40,7 @@ const NewAssign = ({useModalHelpers}) => {
 		selectedVersion,
 		showVersionSelection,
 		assignList,
+		assigneeSearch,
    } = useGlobalState()
 
   
@@ -56,6 +60,7 @@ const NewAssign = ({useModalHelpers}) => {
     handleCreateSurvey,
     handleSetSurveyDate,
 		handleAssignList,
+		handleRemoveAssignee,
 
 
     styles,
@@ -114,12 +119,73 @@ const NewAssign = ({useModalHelpers}) => {
 
 			</View>
 
+			<View style={{
+				borderWidth: 1.5,
+				borderColor: '#5d5d5d',
+				borderRadius: 2,
+				padding: getResponsiveHeight(8),
+				marginTop: getResponsiveHeight(20),
+				flexDirection: 'row',
+				//justifyContent: 'space-between',
+				alignItems: 'center',
+				flexWrap: 'wrap',
+			}}>
+			{assignList.length > 0 ? (
+				assignList.map((assignee, index) => {
+					const [firstName, surname] = assignee.name.split(' ');
+					const formattedName = `${firstName} ${surname ? surname.charAt(0).toUpperCase() + '.' : ''}`;
+
+					return (
+						<View key={index} style={{
+							borderRadius: 2,
+							flexDirection: 'row',
+							alignItems: 'center',
+							justifyContent: 'space-between',
+							paddingHorizontal: getResponsiveWidth(12),
+							paddingVertical: getResponsiveHeight(5),
+							backgroundColor: '#3f3f3f',
+							marginRight: getResponsiveWidth(12),
+						}}>
+							<Text style={{
+								color: '#f1f1f1',
+								fontSize: getResponsiveHeight(14),
+								fontFamily: 'Lato-Regular',
+								marginRight: getResponsiveWidth(12),
+							}}>
+								{formattedName}
+							</Text>
+							<TouchableOpacity onPress={() => handleRemoveAssignee(assignee)}>
+								<EcoX 
+									width={getResponsiveWidth(12)}
+									height={getResponsiveHeight(12)}
+								/>
+							</TouchableOpacity>
+						</View>
+					);
+				})
+			) : null}
+				<TextInput 
+					keyboardAppearance="dark"
+					style={{
+						width: '100%',
+						fontFamily: 'Lato-Regular',
+						fontSize: getResponsiveHeight(14),
+						color: '#f1f1f1',
+					}}
+				/>
+				<TouchableOpacity 
+					onPress={() => dispatch(replaceAssignList([]))}
+				>
+					<EcoClear />
+				</TouchableOpacity>
+			</View>
+
 			<View>
 				<ScrollView 
 					showsVerticalScrollIndicator={true}
 					indicatorStyle="white"
 					style={{
-						marginTop: getResponsiveHeight(12),
+						marginTop: getResponsiveHeight(16),
 						height: getResponsiveHeight(617),
 					}}
 				>
@@ -141,6 +207,7 @@ const NewAssign = ({useModalHelpers}) => {
 								}}>
 									<View style={{
 										flexDirection: 'row',
+										alignItems: 'center',
 									}}>
 										{role.pfp ?
 											<Image 
