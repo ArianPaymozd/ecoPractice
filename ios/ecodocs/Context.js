@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useUniversalState } from '../Context';
 import { createFetchHelpers } from './useFetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectFilteredAssignees, selectAssigneeSearch, selectShowAssign, selectShowAssignPopup, selectAssignList, selectShowVersionSelection, selectSelectedVersion, replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './slices/docsDataSlice';
+import { selectShowCustomRepeat, selectSelectedRepeat, selectShowRepeatSelection, selectIsFocused, selectFilteredAssignees, selectAssigneeSearch, selectShowAssign, selectShowAssignPopup, selectAssignList, selectShowVersionSelection, selectSelectedVersion, replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './slices/docsDataSlice';
 import { replaceForms } from '../slices/globalDataSlice';
 import { Keyboard } from 'react-native';
 
@@ -61,6 +61,10 @@ export function ContextProvider({ children }) {
   const showAssign = useSelector(selectShowAssign)
   const assigneeSearch = useSelector(selectAssigneeSearch)
   const filteredAssignees = useSelector(selectFilteredAssignees)
+  const isFocused = useSelector(selectIsFocused)
+  const showRepeatSelection = useSelector(selectShowRepeatSelection)
+  const selectedRepeat = useSelector(selectSelectedRepeat)
+  const showCustomRepeat = useSelector(selectShowCustomRepeat)
 
 
 
@@ -126,6 +130,10 @@ export function ContextProvider({ children }) {
         showAssign,
         assigneeSearch,
         filteredAssignees,
+        isFocused,
+        showRepeatSelection,
+        selectedRepeat,
+        showCustomRepeat,
         ...fetchHelpers,
       }}
     >

@@ -12,7 +12,7 @@ import EcoButton from "../../../../ecoUI/EcoButton";
 import Popup from "../../../../ecoUI/Popup";
 import Reassign from "../popups/Reassign";
 import Picker from "../../../../universalComponents/Picker";
-import { openAssignPopup, openVersionSelection, closeVersionSelection, replaceAssignList } from "../../../slices/docsDataSlice";
+import { openFocus, closeFocus, openAssignPopup, openVersionSelection, closeVersionSelection, replaceAssignList, replaceAssigneeSearch } from "../../../slices/docsDataSlice";
 import { useDispatch } from "react-redux";
 import EcoCameraModeAlbum from "../../../assets/icons/EcoCameraModeAlbum.svg";
 import EcoClear from "../../../assets/icons/EcoClear.svg";
@@ -41,6 +41,7 @@ const NewAssign = ({useModalHelpers}) => {
 		showVersionSelection,
 		assignList,
 		assigneeSearch,
+		isFocused,
    } = useGlobalState()
 
   
@@ -61,6 +62,7 @@ const NewAssign = ({useModalHelpers}) => {
     handleSetSurveyDate,
 		handleAssignList,
 		handleRemoveAssignee,
+		handleAssigneeSearch,
 
 
     styles,
@@ -154,30 +156,66 @@ const NewAssign = ({useModalHelpers}) => {
 							}}>
 								{formattedName}
 							</Text>
-							<TouchableOpacity onPress={() => handleRemoveAssignee(assignee)}>
+							<SvgButton onPress={() => handleRemoveAssignee(assignee)}>
 								<EcoX 
 									width={getResponsiveWidth(12)}
 									height={getResponsiveHeight(12)}
 								/>
-							</TouchableOpacity>
+							</SvgButton>
 						</View>
 					);
 				})
-			) : null}
+			) : 
 				<TextInput 
 					keyboardAppearance="dark"
 					style={{
-						width: '100%',
+						flex: 1, 
+						fontFamily: 'Lato-Regular',
+						fontSize: getResponsiveHeight(14),
+						color: '#f1f1f1',
+						marginLeft: getResponsiveWidth(5),
+					}}
+					value={assigneeSearch}
+					onChangeText={handleAssigneeSearch}
+					onFocus={() => dispatch(openFocus())}
+					onBlur={() => dispatch(closeFocus())}
+					placeholder="Search for assignee"
+					placeholderTextColor='#7c7c7c'
+          placeholderStyle='Lato-Regular'
+				/>
+			}
+				<TextInput 
+					keyboardAppearance="dark"
+					style={{
+						flex: 1, 
 						fontFamily: 'Lato-Regular',
 						fontSize: getResponsiveHeight(14),
 						color: '#f1f1f1',
 					}}
+					value={assigneeSearch}
+					onChangeText={handleAssigneeSearch}
+					onFocus={() => dispatch(openFocus())}
+					onBlur={() => dispatch(closeFocus())}
 				/>
-				<TouchableOpacity 
-					onPress={() => dispatch(replaceAssignList([]))}
-				>
-					<EcoClear />
-				</TouchableOpacity>
+				{isFocused ?
+					<SvgButton 
+						onPress={() => dispatch(replaceAssigneeSearch(''))}
+					>
+						<EcoClear />
+					</SvgButton>
+				: assignList.length > 0 ?
+					<TouchableOpacity
+						onPress={() => dispatch(replaceAssignList([]))}
+					>
+						<Text style={{
+							color: '#93DDFF',
+							fontSize: getResponsiveHeight(14),
+							fontFamily: 'Poppins-Medium',
+						}}>
+							Clear
+						</Text>
+					</TouchableOpacity> : null
+				}
 			</View>
 
 			<View>
@@ -246,7 +284,18 @@ const NewAssign = ({useModalHelpers}) => {
 											}}>
 												{role.name}
 											</Text>
-											
+
+											{curSurvey !== undefined && Date.now() < curSurvey.dueOn && !curSurvey.completed &&
+												<Text style={{
+													marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
+													fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
+													color: '#CF6679',
+													fontFamily: 'Poppins-Italic',
+												}}>
+													Previously assigned, due {timeConverter(curSurvey.dueDate).date}
+												</Text>
+											}
+
 											{curSurvey !== undefined && !curSurvey.completed && Date.now() > curSurvey.dueOn &&
 												<Text style={{
 													marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
@@ -269,16 +318,6 @@ const NewAssign = ({useModalHelpers}) => {
 												</Text>
 											}
 
-											{curSurvey !== undefined && Date.now() < curSurvey.dueOn && !curSurvey.completed &&
-												<Text style={{
-													marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
-													fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
-													color: '#CF6679',
-													fontFamily: 'Poppins-Italic',
-												}}>
-													Previously assigned, due {timeConverter(curSurvey.dueDate).date}
-												</Text>
-											}
 										</View>
 									</View>
 									{curSurvey !== undefined && Date.now() > curSurvey.dueOn && !curSurvey.completed ||
@@ -312,7 +351,10 @@ const NewAssign = ({useModalHelpers}) => {
 										</TouchableOpacity>
 										:
 										<TouchableOpacity
-											onPress={() => handleAssignList(role)}
+											onPress={() => {
+												handleAssignList(role);
+												dispatch(replaceAssigneeSearch(''));
+											}}
 										>
 											<Text style={{
 												fontSize: getResponsiveHeight(12.5),
@@ -357,7 +399,8 @@ const NewAssign = ({useModalHelpers}) => {
 						width={171}
 						borderRadius={4}
 						paddingVertical={6}
-						onPress={() => dispatch(openAssignPopup)}
+						onPress={() => dispatch(openAssignPopup())}
+						//disabled={assignList.length === 0}
 					/>
 				</View>
 			</View>

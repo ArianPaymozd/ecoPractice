@@ -6,11 +6,12 @@ import { useUniversalState } from '../../../Context';
 import * as DocumentPicker from 'expo-document-picker';
 import useFetchHelpers from "../../useFetchHelpers";
 import * as Print from 'expo-print';
+import Fuse from 'fuse.js';
 import { shareAsync } from 'expo-sharing';
 import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from "react-redux";
-import { replaceFilteredAssignees, replaceAssigneeSearch, replaceAssignList, openVersionSelection, closeVersionSelection, replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions, replaceSelectedVersion } from "../../slices/docsDataSlice";
+import { openCustomRepeat, closeRepeatSelection, openRepeatSelection, replaceFilteredAssignees, replaceAssigneeSearch, replaceAssignList, openVersionSelection, closeVersionSelection, replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions, replaceSelectedVersion } from "../../slices/docsDataSlice";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
 import { replaceForms, replaceSurveys } from "../../../slices/globalDataSlice";
 import { captureRef } from "react-native-view-shot";
@@ -31,6 +32,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     isTablet, 
     getResponsiveTabletHeight,
     getResponsiveTabletWidth,
+    roles,
   } = useUniversalState();
 
   const {
@@ -53,6 +55,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     selectedVersion,
     assignList,
     showAssign,
+    showRepeatSelection,
     
   } = useGlobalState();
 
@@ -159,6 +162,27 @@ const useModalHelpers = (useCanvasHelpers) => {
     {label: 'No One', value: 0}
   ]
 
+  const repeatOptions = [
+    {label: 'Never', value: 'never'},
+    {label: 'Daily', value: 'daily'},
+    {label: 'Weekdays', value: 'weekdays'},
+    {label: 'Weekends', value: 'weekends'},
+    {label: 'Weekly', value: 'weekly'},
+    {label: 'Bi-Weekly', value: 'bi-weekly'},
+    {label: 'Monthly', value: 'monthly'},
+    {label: 'Quarterly', value: 'quarterly'},
+    {label: 'Yearly', value: 'yearly'},
+    {label: 'Custom', value: 'custom'},
+  ]
+
+  const fuseOptions = {
+    keys: ['name'],
+  };
+
+  const fuseAssignees = new Fuse(
+    roles,
+    fuseOptions
+  )
 
 
 
@@ -271,6 +295,14 @@ const useModalHelpers = (useCanvasHelpers) => {
       dispatch(openVersionSelection())
     } else {
       dispatch(closeVersionSelection())
+    }
+  }
+
+  const handleToggleRepeatDropdown = (status) => {
+    if (status) {
+      dispatch(openRepeatSelection())
+    } else {
+      dispatch(closeRepeatSelection())
     }
   }
 
@@ -431,6 +463,14 @@ const useModalHelpers = (useCanvasHelpers) => {
     setShowShareTemplate(false)
   }
 
+
+  const handleRepeatSelection = async (repeat) => {
+    if (repeat === 'custom') {
+      dispatch(openCustomRepeat())
+    }
+    //consider if custom
+  }
+
   const handleFavorite = async (formID, status) => {
     const docs = await handleFavoriteTemplate(formID, status)
     const doc = docs.find(doc => doc.formID === modalDoc.formID)
@@ -471,6 +511,22 @@ const useModalHelpers = (useCanvasHelpers) => {
   const handleSelectDocument = async() => {
     const doc = await DocumentPicker.getDocumentAsync()
     setNewDocument(doc)
+  }
+
+  const handleAssigneeSearch = (name) => {
+    if (name.length === 0) {
+      dispatch(replaceAssigneeSearch(''))
+      dispatch(replaceFilteredAssignees([]))
+      return
+    }
+
+    const result = fuseAssignees.search(name)
+    const filtered = [];
+    for (const i of result) {
+      filtered.push(i.item);
+    }
+    dispatch(replaceAssigneeSearch(name))
+    dispatch(replaceFilteredAssignees(filtered))
   }
   
 
@@ -661,7 +717,6 @@ const useModalHelpers = (useCanvasHelpers) => {
     dispatch(replaceForms(docs));
     dispatch(replaceElements(elements));
     dispatch(replaceDocInfo(template));
-
     
   }
   
@@ -918,6 +973,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     sharedWith,
     paperSizes,
     marginOptions,
+    repeatOptions,
 
 
     sorter,
@@ -955,6 +1011,9 @@ const useModalHelpers = (useCanvasHelpers) => {
     handleVersionSelection,
     handleAssignList,
     handleRemoveAssignee,
+    handleAssigneeSearch,
+    handleToggleRepeatDropdown,
+    handleRepeatSelection,
 
 
 

@@ -55,13 +55,16 @@ const Modal = ({useCanvasHelpers}) => {
     showVersionSelection,
     selectedVersion,
     showAssignPopup,
+    showRepeatSelection,
+    selectedRepeat,
+    showCustomRepeat,
   } = useGlobalState()
-
 
   const helpers = useModalHelpers(useCanvasHelpers)
 
   const {
     modalDoc,
+    repeatOptions,
     showClearAll, setShowClearAll,
     showFindAndReplace, setShowFindAndReplace,
     showPageSetup, setShowPageSetup,
@@ -88,6 +91,8 @@ const Modal = ({useCanvasHelpers}) => {
     handleVersionSelection,
     handleToggleVersionDropdown,
     handleLoadVersion,
+    handleToggleRepeatDropdown,
+    handleRepeatSelection,
 
 
 
@@ -643,6 +648,22 @@ const Modal = ({useCanvasHelpers}) => {
             set={handleVersionSelection}
           />
         </>
+      }
+
+      {showRepeatSelection &&
+        <Picker 
+          name='Repeat'
+          auto={true}
+          toggler={handleToggleRepeatDropdown}
+          items={
+            repeatOptions.map(item => ({
+              label: item.label,
+              value: item.value, //should vals be numbered
+            }))
+          }
+          selected={selectedRepeat}
+          set={handleRepeatSelection}
+        />
       }
 
       {

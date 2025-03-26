@@ -19,6 +19,10 @@ const docsDataSlice = createSlice({
     showAssign: false,
     assigneeSearch: '',
     filteredAssignees: [],
+    isFocused: false,
+    showRepeatSelection: false,
+    selectedRepeat: 'Never',
+    showCustomRepeat: false,
   },
   reducers: {
     replaceDocInfo: (state, action) => {
@@ -117,6 +121,27 @@ const docsDataSlice = createSlice({
     closeAssign: state => {
       state.showAssign = false
     },
+    openFocus: state => {
+      state.isFocused = true
+    },
+    closeFocus: state => {
+      state.isFocused = false
+    },
+    openRepeatSelection: state => {
+      state.showRepeatSelection = true
+    },
+    closeRepeatSelection: state => {
+      state.showRepeatSelection = false
+    },
+    replaceRepeat: (state, action) => {
+      state.selectedRepeat = action.payload
+    },
+    openCustomRepeat: state => {
+      state.showCustomRepeat = true
+    },
+    closeCustomRepeat: state => {
+      state.showCustomRepeat = false
+    },
   }
 })
     
@@ -142,6 +167,13 @@ export const {
   closeAssign,
   replaceAssigneeSearch,
   replaceFilteredAssignees,
+  openFocus,
+  closeFocus,
+  openRepeatSelection,
+  closeRepeatSelection,
+  replaceRepeat,
+  openCustomRepeat,
+  closeCustomRepeat,
 } = docsDataSlice.actions
 
 export const selectDocInfo = state => state.docsData.docInfo
@@ -160,6 +192,10 @@ export const selectShowAssignPopup = state => state.docsData.showAssignPopup
 export const selectShowAssign = state => state.docsData.showAssign
 export const selectAssigneeSearch = state => state.docsData.assigneeSearch
 export const selectFilteredAssignees = state => state.docsData.filteredAssignees
+export const selectIsFocused = state => state.docsData.isFocused
+export const selectShowRepeatSelection = state => state.docsData.showRepeatSelection
+export const selectSelectedRepeat = state => state.docsData.selectedRepeat
+export const selectShowCustomRepeat = state => state.docsData.showCustomRepeat
 
 
 

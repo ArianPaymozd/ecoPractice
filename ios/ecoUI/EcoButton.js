@@ -15,7 +15,7 @@ const EcoButton = ({
   onPress, 
   fontSize=Device.deviceType===2 ? 13.5 : 14,
   borderRadius=9999,
-  paddingVertical=10,
+  paddingVertical=7.5,
 
 }) => {
   
@@ -39,13 +39,13 @@ const EcoButton = ({
 				paddingVertical: Device.deviceType===2 ? getResponsiveTabletHeight(8) : getResponsiveHeight(paddingVertical),
 				borderWidth: border ? (Device.deviceType===2 ? 2 : 1.3) : 0,
         width: Device.deviceType===2 ? getResponsiveTabletWidth(width) : getResponsiveWidth(width),
-        backgroundColor: color,
+        backgroundColor: disabled ? '#3f3f3f' : color,
         borderColor: borderColor,
       }}
     >
 			<Text
 				style={{
-					color: textColor,
+					color: disabled ? '#727272' : textColor,
 					fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(fontSize) : getResponsiveHeight(fontSize),
 					fontFamily: 'Poppins-SemiBold',
 				}}
