@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useUniversalState } from '../Context';
 import { createFetchHelpers } from './useFetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectShowCustomRepeat, selectSelectedRepeat, selectShowRepeatSelection, selectIsFocused, selectFilteredAssignees, selectAssigneeSearch, selectShowAssign, selectShowAssignPopup, selectAssignList, selectShowVersionSelection, selectSelectedVersion, replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './slices/docsDataSlice';
+import { selectCustomEvery, selectCustomFrequency, selectShowReassign, selectShowCustomRepeat, selectSelectedRepeat, selectShowRepeatSelection, selectIsFocused, selectFilteredAssignees, selectAssigneeSearch, selectShowAssign, selectShowAssignPopup, selectAssignList, selectShowVersionSelection, selectSelectedVersion, replaceDocInfo, selectClearedElements, selectDocInfo, selectElements, selectPreviewElements, selectShownPages, selectSurveyElements, selectSurveyInfo, selectTags, selectVersions } from './slices/docsDataSlice';
 import { replaceForms } from '../slices/globalDataSlice';
 import { Keyboard } from 'react-native';
 
@@ -65,6 +65,9 @@ export function ContextProvider({ children }) {
   const showRepeatSelection = useSelector(selectShowRepeatSelection)
   const selectedRepeat = useSelector(selectSelectedRepeat)
   const showCustomRepeat = useSelector(selectShowCustomRepeat)
+  const showReassign = useSelector(selectShowReassign)
+  const customFrequency = useSelector(selectCustomFrequency)
+  const customEvery = useSelector(selectCustomEvery)
 
 
 
@@ -134,6 +137,9 @@ export function ContextProvider({ children }) {
         showRepeatSelection,
         selectedRepeat,
         showCustomRepeat,
+        showReassign,
+        customFrequency,
+        customEvery,
         ...fetchHelpers,
       }}
     >

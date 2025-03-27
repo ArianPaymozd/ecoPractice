@@ -19,6 +19,9 @@ import ClearAll from "./popups/ClearAll"
 import AssignPopup from './popups/Assign'
 import Drawer from "../../../ecoUI/Drawer"
 import NewAssign from "./pages/NewAssign";
+import NewReassign from "./popups/NewReassign";
+import CustomDaily from "./popups/CustomDaily";
+import CustomWeekly from "./popups/CustomWeekly";
 
 import EcoFav from '../../assets/icons/EcoFav.svg'
 import EcoUpload from '../../assets/icons/EcoUpload.svg'
@@ -58,6 +61,8 @@ const Modal = ({useCanvasHelpers}) => {
     showRepeatSelection,
     selectedRepeat,
     showCustomRepeat,
+    showReassign,
+    customFrequency,
   } = useGlobalState()
 
   const helpers = useModalHelpers(useCanvasHelpers)
@@ -616,10 +621,19 @@ const Modal = ({useCanvasHelpers}) => {
         : null
       }
 
-      {
-        <NewAssign useModalHelpers={helpers}/>
+      {/* { 
+      // selectedRepeat === 'custom' && customFrequency === 'Daily' && showCustomRepeat &&
+        <CustomDaily useModalHelpers={helpers}/>
+      } */}
 
+      {
+        //selectedRepeat === 'custom' && showCustomRepeat && customFrequency === 'Weekly' &&
+        <CustomWeekly useModalHelpers={helpers}/>
       }
+
+      {/* {
+        <NewAssign useModalHelpers={helpers}/>
+      } */}
 
       {
         showVersionSelection && 
@@ -662,8 +676,14 @@ const Modal = ({useCanvasHelpers}) => {
             }))
           }
           selected={selectedRepeat}
-          set={handleRepeatSelection}
+          set={handleRepeatSelection} 
+          //maybe have sep handler for selection/renders 
+          //and another for the actual setting (when assign is pressed)
         />
+      }
+      
+      {
+        showReassign && <NewReassign useModalHelpers={helpers}/>
       }
 
       {

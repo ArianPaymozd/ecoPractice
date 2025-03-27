@@ -11,10 +11,10 @@ import { shareAsync } from 'expo-sharing';
 import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from "react-redux";
-import { openCustomRepeat, closeRepeatSelection, openRepeatSelection, replaceFilteredAssignees, replaceAssigneeSearch, replaceAssignList, openVersionSelection, closeVersionSelection, replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions, replaceSelectedVersion } from "../../slices/docsDataSlice";
+import { replaceCustomEvery, replaceRepeat, replaceCustomFrequency, openCustomRepeat, closeRepeatSelection, openRepeatSelection, replaceFilteredAssignees, replaceAssigneeSearch, replaceAssignList, openVersionSelection, closeVersionSelection, replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions, replaceSelectedVersion } from "../../slices/docsDataSlice";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
 import { replaceForms, replaceSurveys } from "../../../slices/globalDataSlice";
-import { captureRef } from "react-native-view-shot";
+import { captureRef } from "react-native-view-shot"
 
 const useModalHelpers = (useCanvasHelpers) => {
 
@@ -56,6 +56,8 @@ const useModalHelpers = (useCanvasHelpers) => {
     assignList,
     showAssign,
     showRepeatSelection,
+    customFrequency,
+    customEvery,
     
   } = useGlobalState();
 
@@ -162,6 +164,13 @@ const useModalHelpers = (useCanvasHelpers) => {
     {label: 'No One', value: 0}
   ]
 
+  const frequencyOptions = [
+    {label: 'Daily', value: 'daily'},
+    {label: 'Weekly', value: 'weekly'},
+    {label: 'Monthly', value: 'monthly'},
+    {label: 'Yearly', value: 'yearly'},
+  ]
+
   const repeatOptions = [
     {label: 'Never', value: 'never'},
     {label: 'Daily', value: 'daily'},
@@ -177,6 +186,10 @@ const useModalHelpers = (useCanvasHelpers) => {
 
   const fuseOptions = {
     keys: ['name'],
+    threshold: 0.5,
+    includeScore: true,
+    ignoreLocation: true,  
+    minMatchCharLength: 1, 
   };
 
   const fuseAssignees = new Fuse(
@@ -464,12 +477,10 @@ const useModalHelpers = (useCanvasHelpers) => {
   }
 
 
-  const handleRepeatSelection = async (repeat) => {
-    if (repeat === 'custom') {
-      dispatch(openCustomRepeat())
-    }
-    //consider if custom
+  const handleRepeatSelection = async (data) => {
+
   }
+
 
   const handleFavorite = async (formID, status) => {
     const docs = await handleFavoriteTemplate(formID, status)
@@ -521,12 +532,14 @@ const useModalHelpers = (useCanvasHelpers) => {
     }
 
     const result = fuseAssignees.search(name)
-    const filtered = [];
-    for (const i of result) {
-      filtered.push(i.item);
-    }
+    console.log('results', result)
+    const sortedResults = result.sort((a, b) => a.score - b.score);
+  
+    const filteredResults = sortedResults.filter(result => result.score < 0.5);
+  
+    const filteredAssignees = filteredResults.map(result => result.item);
     dispatch(replaceAssigneeSearch(name))
-    dispatch(replaceFilteredAssignees(filtered))
+    dispatch(replaceFilteredAssignees(filteredAssignees))
   }
   
 
@@ -717,6 +730,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     dispatch(replaceForms(docs));
     dispatch(replaceElements(elements));
     dispatch(replaceDocInfo(template));
+		dispatch(replaceAssignList([]));
     
   }
   
@@ -974,6 +988,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     paperSizes,
     marginOptions,
     repeatOptions,
+    frequencyOptions,
 
 
     sorter,
@@ -1014,6 +1029,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     handleAssigneeSearch,
     handleToggleRepeatDropdown,
     handleRepeatSelection,
+    handleCustomRepeat,
 
 
 

@@ -39,6 +39,7 @@ const Assign = ({useModalHelpers}) => {
 		assignList,
 		assigneeSearch,
 		isFocused,
+    selectedRepeat,
    } = useGlobalState()
 
   
@@ -247,7 +248,7 @@ const Assign = ({useModalHelpers}) => {
               fontFamily: 'Poppins-Regular',
               paddingHorizontal: getResponsiveWidth(8),
             }}>
-
+              {/* wait for backend val */}
             </Text>
             <View style={{
               borderTopRightRadius: 2, 

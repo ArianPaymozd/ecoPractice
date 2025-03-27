@@ -23,6 +23,9 @@ const docsDataSlice = createSlice({
     showRepeatSelection: false,
     selectedRepeat: 'Never',
     showCustomRepeat: false,
+    showReassign: false,
+    customFrequency: null,
+    customEvery: null,
   },
   reducers: {
     replaceDocInfo: (state, action) => {
@@ -142,6 +145,18 @@ const docsDataSlice = createSlice({
     closeCustomRepeat: state => {
       state.showCustomRepeat = false
     },
+    openReassign: state => {
+      state.showReassign = true
+    },
+    closeReassign: state => {
+      state.showReassign = false
+    },
+    replaceCustomFrequency: (state, action) => {
+      state.customFrequency = action.payload
+    },
+    replaceCustomEvery: (state, action) => {
+      state.customEvery = action.payload
+    },
   }
 })
     
@@ -174,6 +189,10 @@ export const {
   replaceRepeat,
   openCustomRepeat,
   closeCustomRepeat,
+  openReassign,
+  closeReassign,
+  replaceCustomFrequency,
+  replaceCustomEvery,
 } = docsDataSlice.actions
 
 export const selectDocInfo = state => state.docsData.docInfo
@@ -196,6 +215,10 @@ export const selectIsFocused = state => state.docsData.isFocused
 export const selectShowRepeatSelection = state => state.docsData.showRepeatSelection
 export const selectSelectedRepeat = state => state.docsData.selectedRepeat
 export const selectShowCustomRepeat = state => state.docsData.showCustomRepeat
+export const selectShowReassign = state => state.docsData.showReassign
+export const selectCustomFrequency = state => state.docsData.customFrequency
+export const selectCustomEvery = state => state.docsData.customEvery
+
 
 
 

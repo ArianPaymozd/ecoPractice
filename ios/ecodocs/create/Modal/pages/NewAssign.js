@@ -12,7 +12,7 @@ import EcoButton from "../../../../ecoUI/EcoButton";
 import Popup from "../../../../ecoUI/Popup";
 import Reassign from "../popups/Reassign";
 import Picker from "../../../../universalComponents/Picker";
-import { openFocus, closeFocus, openAssignPopup, openVersionSelection, closeVersionSelection, replaceAssignList, replaceAssigneeSearch } from "../../../slices/docsDataSlice";
+import { openReassign, openFocus, closeFocus, openAssignPopup, openVersionSelection, closeVersionSelection, replaceAssignList, replaceAssigneeSearch } from "../../../slices/docsDataSlice";
 import { useDispatch } from "react-redux";
 import EcoCameraModeAlbum from "../../../assets/icons/EcoCameraModeAlbum.svg";
 import EcoClear from "../../../assets/icons/EcoClear.svg";
@@ -42,6 +42,8 @@ const NewAssign = ({useModalHelpers}) => {
 		assignList,
 		assigneeSearch,
 		isFocused,
+		filteredAssignees,
+
    } = useGlobalState()
 
   
@@ -133,89 +135,108 @@ const NewAssign = ({useModalHelpers}) => {
 				flexWrap: 'wrap',
 			}}>
 			{assignList.length > 0 ? (
-				assignList.map((assignee, index) => {
-					const [firstName, surname] = assignee.name.split(' ');
-					const formattedName = `${firstName} ${surname ? surname.charAt(0).toUpperCase() + '.' : ''}`;
+				<View style={{
+					flexDirection: 'row',
+					alignItems: 'center',
+				}}>
+					{assignList.map((assignee, index) => {
+						const [firstName, surname] = assignee.name.split(' ');
+						const formattedName = `${firstName} ${surname ? surname.charAt(0).toUpperCase() + '.' : ''}`;
 
-					return (
-						<View key={index} style={{
-							borderRadius: 2,
-							flexDirection: 'row',
-							alignItems: 'center',
-							justifyContent: 'space-between',
-							paddingHorizontal: getResponsiveWidth(12),
-							paddingVertical: getResponsiveHeight(5),
-							backgroundColor: '#3f3f3f',
-							marginRight: getResponsiveWidth(12),
-						}}>
-							<Text style={{
-								color: '#f1f1f1',
-								fontSize: getResponsiveHeight(14),
-								fontFamily: 'Lato-Regular',
+						return (
+							<View key={index} style={{
+								borderRadius: 2,
+								flexDirection: 'row',
+								alignItems: 'center',
+								justifyContent: 'space-between',
+								paddingHorizontal: getResponsiveWidth(12),
+								paddingVertical: getResponsiveHeight(5),
+								backgroundColor: '#3f3f3f',
 								marginRight: getResponsiveWidth(12),
 							}}>
-								{formattedName}
-							</Text>
-							<SvgButton onPress={() => handleRemoveAssignee(assignee)}>
-								<EcoX 
-									width={getResponsiveWidth(12)}
-									height={getResponsiveHeight(12)}
-								/>
-							</SvgButton>
-						</View>
-					);
-				})
-			) : 
-				<TextInput 
-					keyboardAppearance="dark"
-					style={{
-						flex: 1, 
-						fontFamily: 'Lato-Regular',
-						fontSize: getResponsiveHeight(14),
-						color: '#f1f1f1',
-						marginLeft: getResponsiveWidth(5),
-					}}
-					value={assigneeSearch}
-					onChangeText={handleAssigneeSearch}
-					onFocus={() => dispatch(openFocus())}
-					onBlur={() => dispatch(closeFocus())}
-					placeholder="Search for assignee"
-					placeholderTextColor='#7c7c7c'
-          placeholderStyle='Lato-Regular'
-				/>
-			}
-				<TextInput 
-					keyboardAppearance="dark"
-					style={{
-						flex: 1, 
-						fontFamily: 'Lato-Regular',
-						fontSize: getResponsiveHeight(14),
-						color: '#f1f1f1',
-					}}
-					value={assigneeSearch}
-					onChangeText={handleAssigneeSearch}
-					onFocus={() => dispatch(openFocus())}
-					onBlur={() => dispatch(closeFocus())}
-				/>
-				{isFocused ?
-					<SvgButton 
-						onPress={() => dispatch(replaceAssigneeSearch(''))}
-					>
-						<EcoClear />
-					</SvgButton>
-				: assignList.length > 0 ?
-					<TouchableOpacity
-						onPress={() => dispatch(replaceAssignList([]))}
-					>
-						<Text style={{
-							color: '#93DDFF',
+								<Text style={{
+									color: '#f1f1f1',
+									fontSize: getResponsiveHeight(14),
+									fontFamily: 'Lato-Regular',
+									marginRight: getResponsiveWidth(12),
+								}}>
+									{formattedName}
+								</Text>
+								<SvgButton onPress={() => handleRemoveAssignee(assignee)}>
+									<EcoX 
+										width={getResponsiveWidth(12)}
+										height={getResponsiveHeight(12)}
+									/>
+								</SvgButton>
+							</View>
+						);
+					})}
+					<TextInput 
+						keyboardAppearance="dark"
+						style={{
+							flex: 1, 
+							fontFamily: 'Lato-Regular',
 							fontSize: getResponsiveHeight(14),
-							fontFamily: 'Poppins-Medium',
-						}}>
-							Clear
-						</Text>
-					</TouchableOpacity> : null
-				}
+							color: '#f1f1f1',
+						}}
+						value={assigneeSearch}
+						onChangeText={handleAssigneeSearch}
+						onFocus={() => dispatch(openFocus())}
+						onBlur={() => dispatch(closeFocus())}
+					/>
+					{isFocused ?
+						<SvgButton 
+							onPress={() => dispatch(replaceAssigneeSearch(''))}
+						>
+							<EcoClear />
+						</SvgButton>
+					: assignList.length > 0 ?
+						<TouchableOpacity
+							onPress={() => dispatch(replaceAssignList([]))}
+						>
+							<Text style={{
+								color: '#93DDFF',
+								fontSize: getResponsiveHeight(14),
+								fontFamily: 'Poppins-Medium',
+							}}>
+								Clear
+							</Text>
+						</TouchableOpacity> : null
+					}
+				</View>
+			) : 
+				<View style={{
+					flexDirection: 'row',
+					alignItems: 'center',
+				}}>
+					<TextInput 
+						keyboardAppearance="dark"
+						style={{
+							flex: 1, 
+							fontFamily: 'Lato-Regular',
+							fontSize: getResponsiveHeight(14),
+							color: '#f1f1f1',
+							marginLeft: getResponsiveWidth(5),
+						}}
+						value={assigneeSearch}
+						onChangeText={handleAssigneeSearch}
+						onFocus={() => dispatch(openFocus())}
+						onBlur={() => dispatch(closeFocus())}
+						placeholder="Search for assignee"
+						placeholderTextColor='#7c7c7c'
+						placeholderStyle='Lato-Regular'
+					/>
+
+					{isFocused ?
+						<SvgButton 
+							onPress={() => dispatch(replaceAssigneeSearch(''))}
+						>
+							<EcoClear />
+						</SvgButton>
+						: null
+					}
+				</View>
+			}
 			</View>
 
 			<View>
@@ -228,146 +249,290 @@ const NewAssign = ({useModalHelpers}) => {
 					}}
 				>
 					<Pressable>
-						{roles.map((role, index) => {
+						{assigneeSearch.length === 0 ?
+							roles.map((role, index) => {
 
-							const curSurvey = surveys.find(survey => survey.userEmail === role.email && survey.formID === modalDoc.formID && survey.versionID === modalDoc.currentVersion)
-							const inAssignList = assignList.some(assign => assign === role)
+								const curSurvey = surveys.find(survey => survey.userEmail === role.email && survey.formID === modalDoc.formID && survey.versionID === modalDoc.currentVersion)
+								const inAssignList = assignList.some(assign => assign === role)
 
-							return <View style={{
-								borderBottomWidth: 1,
-								borderBottomColor: 'rgba(204,204,204,0.24)',
-							}}>
-								<View style={{
-									flexDirection: 'row',
-									justifyContent: 'space-between',
-									alignItems: 'center',
-									paddingVertical: getResponsiveHeight(12),
+								return <View style={{
+									borderBottomWidth: 1,
+									borderBottomColor: 'rgba(204,204,204,0.24)',
 								}}>
 									<View style={{
 										flexDirection: 'row',
+										justifyContent: 'space-between',
 										alignItems: 'center',
+										paddingVertical: getResponsiveHeight(12),
 									}}>
-										{role.pfp ?
-											<Image 
-												source={{uri: role.pfp}}
-												style={{
+										<View style={{
+											flexDirection: 'row',
+											alignItems: 'center',
+										}}>
+											{role.pfp ?
+												<Image 
+													source={{uri: role.pfp}}
+													style={{
+														borderRadius: 9999,
+														width: isTablet ? getResponsiveTabletWidth(42) : getResponsiveWidth(32),
+														height: isTablet ? getResponsiveTabletHeight(42) : getResponsiveHeight(32),
+													}}
+												/>
+												:
+												<View style={{
 													borderRadius: 9999,
 													width: isTablet ? getResponsiveTabletWidth(42) : getResponsiveWidth(32),
 													height: isTablet ? getResponsiveTabletHeight(42) : getResponsiveHeight(32),
-												}}
-											/>
-											:
+													backgroundColor: '#4b4b4b',
+													alignItems: 'center',
+													justifyContent: 'center',
+												}}>
+													<EcoCameraModeAlbum 
+														width={getResponsiveWidth(14)}
+														height={getResponsiveHeight(14)}
+														stroke={'#cccccc'}
+													/>
+												</View>
+											}
 											<View style={{
-												borderRadius: 9999,
-												width: isTablet ? getResponsiveTabletWidth(42) : getResponsiveWidth(32),
-												height: isTablet ? getResponsiveTabletHeight(42) : getResponsiveHeight(32),
-												backgroundColor: '#4b4b4b',
-												alignItems: 'center',
+												flexDirection: 'column',
 												justifyContent: 'center',
+												marginLeft: getResponsiveWidth(14),
 											}}>
-												<EcoCameraModeAlbum 
-													width={getResponsiveWidth(14)}
-													height={getResponsiveHeight(14)}
-													stroke={'#cccccc'}
-												/>
+												<Text style={{
+													fontSize: getResponsiveHeight(13),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+												}}>
+													{role.name}
+												</Text>
+
+												{curSurvey !== undefined && Date.now() < curSurvey.dueOn && !curSurvey.completed &&
+													<Text style={{
+														marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
+														fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
+														color: '#CF6679',
+														fontFamily: 'Poppins-Italic',
+													}}>
+														Previously assigned, due {timeConverter(curSurvey.dueDate).date}
+													</Text>
+												}
+
+												{curSurvey !== undefined && !curSurvey.completed && Date.now() > curSurvey.dueOn &&
+													<Text style={{
+														marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
+														fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
+														color: '#CF6679',
+														fontFamily: 'Poppins-Italic',
+													}}>
+														Past due, incomplete
+													</Text>
+												}
+
+												{curSurvey !== undefined && curSurvey.completed &&
+													<Text style={{
+														marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
+														fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
+														color: '#b1b1b1',
+														fontFamily: 'Poppins-Italic',
+													}}>
+														Completed: {timeConverter(curSurvey.completedOn).date}
+													</Text>
+												}
+
 											</View>
-										}
-										<View style={{
-											flexDirection: 'column',
-											justifyContent: 'center',
-											marginLeft: getResponsiveWidth(14),
-										}}>
-											<Text style={{
-												fontSize: getResponsiveHeight(13),
-												fontFamily: 'Poppins-Regular',
-												color: '#f1f1f1',
-											}}>
-												{role.name}
-											</Text>
-
-											{curSurvey !== undefined && Date.now() < curSurvey.dueOn && !curSurvey.completed &&
-												<Text style={{
-													marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
-													fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
-													color: '#CF6679',
-													fontFamily: 'Poppins-Italic',
-												}}>
-													Previously assigned, due {timeConverter(curSurvey.dueDate).date}
-												</Text>
-											}
-
-											{curSurvey !== undefined && !curSurvey.completed && Date.now() > curSurvey.dueOn &&
-												<Text style={{
-													marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
-													fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
-													color: '#CF6679',
-													fontFamily: 'Poppins-Italic',
-												}}>
-													Past due, incomplete
-												</Text>
-											}
-
-											{curSurvey !== undefined && curSurvey.completed &&
-												<Text style={{
-													marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
-													fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
-													color: '#b1b1b1',
-													fontFamily: 'Poppins-Italic',
-												}}>
-													Completed: {timeConverter(curSurvey.completedOn).date}
-												</Text>
-											}
-
 										</View>
+										{curSurvey !== undefined && Date.now() > curSurvey.dueOn && !curSurvey.completed && !inAssignList||
+											curSurvey !== undefined && curSurvey.completed && !inAssignList ||
+											curSurvey !== undefined && !curSurvey.completed && Date.now() < curSurvey.dueOn && !inAssignList ?
+											<TouchableOpacity onPress={() => {
+												setReplaceSurveyID(curSurvey.surveyID); 
+												setReplaceRole(role); 
+												dispatch(openReassign())} //update this to add to search box
+											}>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Medium',
+													color: '#76B1CC',
+												}}>
+													Reassign
+												</Text>
+											</TouchableOpacity>
+											: inAssignList ?
+											<TouchableOpacity
+												onPress={() => handleAssignList(role)}	
+											>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Italic',
+													color: '#c0c0c0',
+												}}>
+													Unassign
+												</Text>
+												{/* i think ima do an assign list then loop through assign handler */}
+											</TouchableOpacity>
+											:
+											<TouchableOpacity
+												onPress={() => {
+													handleAssignList(role);
+													dispatch(replaceAssigneeSearch(''));
+												}}
+											>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Medium',
+													color: '#76B1CC',
+												}}>
+													Assign
+												</Text>
+											</TouchableOpacity>
+										}
 									</View>
-									{curSurvey !== undefined && Date.now() > curSurvey.dueOn && !curSurvey.completed ||
-										curSurvey !== undefined && curSurvey.completed ||
-										curSurvey !== undefined && !curSurvey.completed && Date.now() < curSurvey.dueOn ?
-										<TouchableOpacity onPress={() => {
-											setReplaceSurveyID(curSurvey.surveyID); 
-											setReplaceRole(role); 
-											setShowReassign(true)} //update this to add to search box
-										}>
-											<Text style={{
-												fontSize: getResponsiveHeight(12.5),
-												fontFamily: 'Poppins-Medium',
-												color: '#76B1CC',
-											}}>
-												Reassign
-											</Text>
-										</TouchableOpacity>
-										: inAssignList ?
-										<TouchableOpacity
-											onPress={() => handleAssignList(role)}	
-										>
-											<Text style={{
-												fontSize: getResponsiveHeight(12.5),
-												fontFamily: 'Poppins-Italic',
-												color: '#c0c0c0',
-											}}>
-												Unassign
-											</Text>
-											{/* i think ima do an assign list then loop through assign handler */}
-										</TouchableOpacity>
-										:
-										<TouchableOpacity
-											onPress={() => {
-												handleAssignList(role);
-												dispatch(replaceAssigneeSearch(''));
-											}}
-										>
-											<Text style={{
-												fontSize: getResponsiveHeight(12.5),
-												fontFamily: 'Poppins-Medium',
-												color: '#76B1CC',
-											}}>
-												Assign
-											</Text>
-										</TouchableOpacity>
-									}
 								</View>
-							</View>
-						})}
+							})
+						: 
+							filteredAssignees.map((role, index) => {
+
+								const curSurvey = surveys.find(survey => survey.userEmail === role.email && survey.formID === modalDoc.formID && survey.versionID === modalDoc.currentVersion)
+								const inAssignList = assignList.some(assign => assign === role)
+
+								return <View style={{
+									borderBottomWidth: 1,
+									borderBottomColor: 'rgba(204,204,204,0.24)',
+								}}>
+									<View style={{
+										flexDirection: 'row',
+										justifyContent: 'space-between',
+										alignItems: 'center',
+										paddingVertical: getResponsiveHeight(12),
+									}}>
+										<View style={{
+											flexDirection: 'row',
+											alignItems: 'center',
+										}}>
+											{role.pfp ?
+												<Image 
+													source={{uri: role.pfp}}
+													style={{
+														borderRadius: 9999,
+														width: isTablet ? getResponsiveTabletWidth(42) : getResponsiveWidth(32),
+														height: isTablet ? getResponsiveTabletHeight(42) : getResponsiveHeight(32),
+													}}
+												/>
+												:
+												<View style={{
+													borderRadius: 9999,
+													width: isTablet ? getResponsiveTabletWidth(42) : getResponsiveWidth(32),
+													height: isTablet ? getResponsiveTabletHeight(42) : getResponsiveHeight(32),
+													backgroundColor: '#4b4b4b',
+													alignItems: 'center',
+													justifyContent: 'center',
+												}}>
+													<EcoCameraModeAlbum 
+														width={getResponsiveWidth(14)}
+														height={getResponsiveHeight(14)}
+														stroke={'#cccccc'}
+													/>
+												</View>
+											}
+											<View style={{
+												flexDirection: 'column',
+												justifyContent: 'center',
+												marginLeft: getResponsiveWidth(14),
+											}}>
+												<Text style={{
+													fontSize: getResponsiveHeight(13),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+												}}>
+													{role.name}
+												</Text>
+
+												{curSurvey !== undefined && Date.now() < curSurvey.dueOn && !curSurvey.completed &&
+													<Text style={{
+														marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
+														fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
+														color: '#CF6679',
+														fontFamily: 'Poppins-Italic',
+													}}>
+														Previously assigned, due {timeConverter(curSurvey.dueDate).date}
+													</Text>
+												}
+
+												{curSurvey !== undefined && !curSurvey.completed && Date.now() > curSurvey.dueOn &&
+													<Text style={{
+														marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
+														fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
+														color: '#CF6679',
+														fontFamily: 'Poppins-Italic',
+													}}>
+														Past due, incomplete
+													</Text>
+												}
+
+												{curSurvey !== undefined && curSurvey.completed &&
+													<Text style={{
+														marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
+														fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
+														color: '#b1b1b1',
+														fontFamily: 'Poppins-Italic',
+													}}>
+														Completed: {timeConverter(curSurvey.completedOn).date}
+													</Text>
+												}
+
+											</View>
+										</View>
+										{curSurvey !== undefined && Date.now() > curSurvey.dueOn && !curSurvey.completed ||
+											curSurvey !== undefined && curSurvey.completed ||
+											curSurvey !== undefined && !curSurvey.completed && Date.now() < curSurvey.dueOn ?
+											<TouchableOpacity onPress={() => {
+												setReplaceSurveyID(curSurvey.surveyID); 
+												setReplaceRole(role); 
+												dispatch(openReassign())} //update this to add to search box
+											}>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Medium',
+													color: '#76B1CC',
+												}}>
+													Reassign
+												</Text>
+											</TouchableOpacity>
+											: inAssignList ?
+											<TouchableOpacity
+												onPress={() => handleAssignList(role)}	
+											>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Italic',
+													color: '#c0c0c0',
+												}}>
+													Unassign
+												</Text>
+												{/* i think ima do an assign list then loop through assign handler */}
+											</TouchableOpacity>
+											:
+											<TouchableOpacity
+												onPress={() => {
+													handleAssignList(role);
+													dispatch(replaceAssigneeSearch(''));
+												}}
+											>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Medium',
+													color: '#76B1CC',
+												}}>
+													Assign
+												</Text>
+											</TouchableOpacity>
+										}
+									</View>
+								</View>
+							})
+						
+						}
 						
 					</Pressable>
 				</ScrollView>

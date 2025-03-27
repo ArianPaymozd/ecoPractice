@@ -7,11 +7,13 @@ import { useEffect, useState } from 'react';
 import SlideUp from './SlideUp';
 import SvgButton from '../ecoUI/SvgButton';
 import EcoButton from '../ecoUI/EcoButton';
+import { LinearGradient } from 'expo-linear-gradient';
+
 
 const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
   const [selectedOption, setSelectedOption] = useState(null);
   const { deviceHeight, deviceWidth, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
-  const titleHeight = getResponsiveHeight(70);
+  const titleHeight = getResponsiveHeight(48);
   const itemHeight = getResponsiveHeight(60);
   const maxModalHeight = getResponsiveHeight(700);
 
@@ -92,7 +94,7 @@ const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
                 </TouchableOpacity>
               );
             })
-          : <ScrollView style={{ width: deviceWidth, height: maxModalHeight - titleHeight - getResponsiveHeight(78) }}>
+          : <ScrollView style={{ width: deviceWidth, height: maxModalHeight - titleHeight }}>
               {items.map((item, idx) => {
                 return (
                   <TouchableOpacity 
@@ -156,7 +158,8 @@ const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
             />
           </View>
             :
-          <View style={{marginBottom: getResponsiveHeight(52)}}></View>
+
+            <View style={{marginBottom: getResponsiveHeight(16)}}/>
         }
       </SlideUp>
     </>
