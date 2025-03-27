@@ -98,6 +98,7 @@ const Modal = ({useCanvasHelpers}) => {
     handleLoadVersion,
     handleToggleRepeatDropdown,
     handleRepeatSelection,
+    handleSetRule,
 
 
 
@@ -621,19 +622,19 @@ const Modal = ({useCanvasHelpers}) => {
         : null
       }
 
-      {/* { 
-      // selectedRepeat === 'custom' && customFrequency === 'Daily' && showCustomRepeat &&
+      { 
+      selectedRepeat === 'custom' && customFrequency === 'Daily' && showCustomRepeat &&
         <CustomDaily useModalHelpers={helpers}/>
-      } */}
+      }
 
       {
-        //selectedRepeat === 'custom' && showCustomRepeat && customFrequency === 'Weekly' &&
+        selectedRepeat === 'custom' && showCustomRepeat && customFrequency === 'Weekly' &&
         <CustomWeekly useModalHelpers={helpers}/>
       }
 
-      {/* {
+      {
         <NewAssign useModalHelpers={helpers}/>
-      } */}
+      }
 
       {
         showVersionSelection && 
@@ -676,7 +677,7 @@ const Modal = ({useCanvasHelpers}) => {
             }))
           }
           selected={selectedRepeat}
-          set={handleRepeatSelection} 
+          set={handleSetRule} 
           //maybe have sep handler for selection/renders 
           //and another for the actual setting (when assign is pressed)
         />

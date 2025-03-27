@@ -11,10 +11,11 @@ import { shareAsync } from 'expo-sharing';
 import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from "react-redux";
-import { replaceCustomEvery, replaceRepeat, replaceCustomFrequency, openCustomRepeat, closeRepeatSelection, openRepeatSelection, replaceFilteredAssignees, replaceAssigneeSearch, replaceAssignList, openVersionSelection, closeVersionSelection, replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions, replaceSelectedVersion } from "../../slices/docsDataSlice";
+import { replaceCustomEvery, replaceRepeat, replaceCustomFrequency, openCustomRepeat, closeRepeatSelection, openRepeatSelection, replaceFilteredAssignees, replaceAssigneeSearch, replaceAssignList, openVersionSelection, closeVersionSelection, replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions, replaceSelectedVersion, selectSelectedRepeat } from "../../slices/docsDataSlice";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
 import { replaceForms, replaceSurveys } from "../../../slices/globalDataSlice";
 import { captureRef } from "react-native-view-shot"
+import { RRule } from "rrule";
 
 const useModalHelpers = (useCanvasHelpers) => {
 
@@ -56,8 +57,6 @@ const useModalHelpers = (useCanvasHelpers) => {
     assignList,
     showAssign,
     showRepeatSelection,
-    customFrequency,
-    customEvery,
     
   } = useGlobalState();
 
@@ -146,6 +145,8 @@ const useModalHelpers = (useCanvasHelpers) => {
   const [replaceRole, setReplaceRole] = useState(null)
   const [replaceSurveyID, setReplaceSurveyID] = useState(null)
   const hiddenTextInputRef = useRef(null);
+  const [selectedEvery, setSelectedEvery] = useState(1)
+  
 
   
   
@@ -216,6 +217,74 @@ const useModalHelpers = (useCanvasHelpers) => {
   
   
   // FUNCTIONS
+  const handleSetRule = (type) => {
+    let rule
+    const dtstart = new Date();
+    dispatch(replaceRepeat(type))
+
+    switch (type) {
+      case 'daily':
+        rule = {
+          freq: RRule.DAILY,
+          dtstart: dtstart,
+        }
+        break;
+      case 'weekdays':
+        rule = {
+          freq: RRule.WEEKLY,
+          byweekday: [RRule.MO, RRule.TU, RRule.WE, RRule.TH, RRule.FR],
+          dtstart: dtstart,
+        }
+        break;
+      case 'weekends':
+        rule = {
+          freq: RRule.WEEKLY,
+          byweekday: [RRule.SA, RRule.SU],
+          dtstart: dtstart,
+        }
+        break;
+      case 'weekly':
+        rule = {
+          freq: RRule.WEEKLY,
+          dtstart: dtstart,
+        }
+        break;
+      case 'bi-weekly':
+        rule = {
+          freq: RRule.WEEKLY,
+          interval: 2,
+          dtstart: dtstart,
+        }
+        break;
+      case 'monthly':
+        rule = {
+          freq: RRule.MONTHLY,
+          dtstart: dtstart,
+        }
+        break;
+      case 'quarterly':
+        rule = {
+          freq: RRule.MONTHLY,
+          interval: 3,
+          dtstart: dtstart,
+        }
+        break;
+      case 'yearly':
+        rule = {
+          freq: RRule.YEARLY,
+          dtstart: dtstart,
+        }
+        break;
+      case 'custom':
+        dispatch(replaceCustomFrequency('Daily'))
+        dispatch(openCustomRepeat())
+        return null;
+    }
+    
+    console.log("RULE", rule)
+}
+
+  
   const fillModal = async () => {
     if (modalDocID.length) {
       const doc = forms.find(form => form.formID === modalDocID)
@@ -982,6 +1051,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     showReassign, setShowReassign,
     replaceRole, setReplaceRole,
     replaceSurveyID, setReplaceSurveyID,
+    selectedEvery, setSelectedEvery,
     
 
     sharedWith,
@@ -1029,7 +1099,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     handleAssigneeSearch,
     handleToggleRepeatDropdown,
     handleRepeatSelection,
-    handleCustomRepeat,
+    handleSetRule,
 
 
 
