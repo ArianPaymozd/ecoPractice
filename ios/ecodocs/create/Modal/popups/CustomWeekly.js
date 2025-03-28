@@ -22,7 +22,7 @@ import {
 	import EcoArrow from '../../../assets/icons/EcoArrow.svg';
 	import { useDispatch } from "react-redux";
 	import { replaceCustomFrequency, closeCustomRepeat,} from "../../../slices/docsDataSlice";
-	import Picker from "../../../../universalComponents/Picker";
+	import {Picker} from '@react-native-picker/picker'
 
   
   const CustomWeekly = ({useModalHelpers}) => {
@@ -245,13 +245,27 @@ import {
 					/>
 				}
 				
+				
 				{showDay &&
-					<Picker 
-						name='Every'
-						toggler={setShowDay}
-						selected={customEvery}
-						set={handleCustomRepeat}
-					/>
+					<Picker
+						selectedValue={selectedEvery}
+						onValueChange={(itemValue, itemIndex) =>
+							setSelectedEvery(itemValue)
+						}
+						itemStyle={{
+							fontSize: getResponsiveHeight(14),
+							fontFamily: 'Poppins-Regular',
+							color: '#cccccc',
+						}}
+					>
+						{
+							Array(52).fill().map((_, i) => {
+								return (
+									<Picker.Item label={`${i + 1} day${i === 0 ? "" : "s"}`} value={i + 1} key={i} />
+								)
+							})
+						}
+					</Picker>
 				}
         
       </SlideUp>

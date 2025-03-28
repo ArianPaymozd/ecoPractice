@@ -146,6 +146,8 @@ const useModalHelpers = (useCanvasHelpers) => {
   const [replaceSurveyID, setReplaceSurveyID] = useState(null)
   const hiddenTextInputRef = useRef(null);
   const [selectedEvery, setSelectedEvery] = useState(1)
+  const [selectedFrequency, setSelectedFrequency] = useState('daily')
+  const [repeatRule, setRepeatRule] = useState({})
   
 
   
@@ -276,12 +278,15 @@ const useModalHelpers = (useCanvasHelpers) => {
         }
         break;
       case 'custom':
-        dispatch(replaceCustomFrequency('Daily'))
+        rule = {
+          freq: RRule.DAILY,
+          dtstart: dtstart,
+        }
+        setSelectedFrequency('daily')
         dispatch(openCustomRepeat())
-        return null;
+        break
     }
-    
-    console.log("RULE", rule)
+    setRepeatRule(rule)
 }
 
   
@@ -908,6 +913,24 @@ const useModalHelpers = (useCanvasHelpers) => {
     }
   }
 
+  const handleEditRule = (key, value) => {
+    let rule = repeatRule
+    if (key === "byweekday") {
+			if (!rule.byweekday || rule.byweekday === undefined) {
+				rule[key] =  [value]
+			} else {
+				rule[key] = rule.byweekday?.some(d => d.weekday === value.weekday) ? rule.byweekday.filter((d) => d.weekday !== value.weekday) : [...rule.byweekday, value]
+			}
+      if (!rule.byweekday.length) {
+        delete rule.byweekday
+      }
+    } else {
+      rule[key] = value
+    }
+    console.log("EDITED RULE", rule)
+    setRepeatRule(rule)
+  } 
+
   const handleLeaveCanvas = () => {
     dispatch(replaceDocInfo({}))
     dispatch(replaceElements([]))
@@ -1052,6 +1075,8 @@ const useModalHelpers = (useCanvasHelpers) => {
     replaceRole, setReplaceRole,
     replaceSurveyID, setReplaceSurveyID,
     selectedEvery, setSelectedEvery,
+    selectedFrequency, setSelectedFrequency,
+    repeatRule, setRepeatRule,
     
 
     sharedWith,
@@ -1100,6 +1125,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     handleToggleRepeatDropdown,
     handleRepeatSelection,
     handleSetRule,
+    handleEditRule,
 
 
 

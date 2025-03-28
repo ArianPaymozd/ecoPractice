@@ -623,15 +623,9 @@ const Modal = ({useCanvasHelpers}) => {
       }
 
       { 
-      selectedRepeat === 'custom' && customFrequency === 'Daily' && showCustomRepeat &&
+      selectedRepeat === 'custom' && showCustomRepeat &&
         <CustomDaily useModalHelpers={helpers}/>
       }
-
-      {
-        selectedRepeat === 'custom' && showCustomRepeat && customFrequency === 'Weekly' &&
-        <CustomWeekly useModalHelpers={helpers}/>
-      }
-
       {
         <NewAssign useModalHelpers={helpers}/>
       }

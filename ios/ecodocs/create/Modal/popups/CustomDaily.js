@@ -23,11 +23,12 @@ import {
 	import { useDispatch } from "react-redux";
 	import { replaceCustomFrequency, closeCustomRepeat,} from "../../../slices/docsDataSlice";
 	import {Picker} from '@react-native-picker/picker'
+import { RRule } from 'rrule';
 
   
   const CustomDaily = ({useModalHelpers}) => {
 		const [showFrequency, setShowFrequency] = useState(false)
-		const [showDay, setShowDay] = useState(false)
+		const [showEvery, setShowEvery] = useState(false)
 
     const {
       deviceWidth,
@@ -45,10 +46,13 @@ import {
     const {
 			frequencyOptions,
 			selectedEvery, setSelectedEvery,
+			selectedFrequency, setSelectedFrequency,
+			repeatRule,
 
 
 
 			handleCustomRepeat,
+			handleEditRule,
 
 
 		
@@ -56,7 +60,80 @@ import {
       styles,
     } = useModalHelpers
 
+		const [selectedDays, setSelectedDays] = useState([])
+		const [selectedWeekOccurance, setSelectedWeekOccurance] = useState(null)
+		const [selectedWeekDay, setSelectedWeekDay] = useState(null)
+		const [selectedMonthDay, setSelectedMonthDay] = useState(null)
+		const [selectedMonth, setSelectedMonth] = useState(null)
+		const [selectedWeekNumber, setSelectedWeekNumber] = useState(null)
+		const [selectedYearWeekDay, setSelectedYearWeekDay] = useState(null)
+		const [showWeekOccurance, setShowWeekOccurance] = useState(false)
+		const [showWeekDay, setShowWeekDay] = useState(false)
+		const [showMonthDay, setShowMonthDay] = useState(false)
+		const [showMonth, setShowMonth] = useState(false)
+		const [showWeekNumber, setShowWeekNumber] = useState(false)
+		const [showYearWeekDay, setShowYearWeekDay] = useState(false)
+
 		const dispatch = useDispatch()
+
+		const days = {
+			'Sunday': RRule.SU,
+			'Monday': RRule.MO,
+			'Tuesday': RRule.TU,
+			'Wednesday': RRule.WE,
+			'Thursday': RRule.TH,
+			'Friday': RRule.FR,
+			'Saturday': RRule.SA,
+		}
+
+		const weekOccurance = {
+			1: "First",
+			2: "Second",
+			3: "Third",
+			4: "Fourth",
+			[-1]: "Last",
+		}
+
+		const months = [
+			'January',
+			'February',
+			'March',
+			'April',
+			'May',
+			'June',
+			'July',
+			'August',
+			'September',
+			'October',
+			'November',
+			'December',
+		]
+
+		const returnFrequency = () => {
+			if (selectedFrequency === 'daily') {
+				return 'day'
+			} else if (selectedFrequency === 'weekly') {
+				return 'week'
+			} else if (selectedFrequency === 'monthly') {
+				return 'month'
+			} else if (selectedFrequency === 'yearly') {
+				return 'year'
+			}
+		}
+
+
+		const returnSuffix = (i) => {
+			if (i + 1 === 1) {
+				return 'st'
+			} else if (i + 1 === 2) {
+				return 'nd'
+			} else if (i + 1 === 3) {
+				return 'rd'
+			} else {
+				return 'th'
+			}
+		}
+
   
     return (
       <SlideUp 
@@ -68,7 +145,7 @@ import {
         <View
           style={{
             paddingHorizontal: getResponsiveWidth(16),
-						marginBottom: getResponsiveHeight(48),
+						marginBottom: showEvery || showFrequency ? 0 : getResponsiveHeight(48),
           }}
         >
           <View 
@@ -120,7 +197,7 @@ import {
 								Frequency
 							</Text>
 							<TouchableOpacity 
-								onPress={() => setShowFrequency(true)}
+								onPress={() => setShowFrequency(!showFrequency)}
 								style={{
 									flexDirection: 'row',
 									alignItems: 'center',
@@ -136,7 +213,7 @@ import {
 									color: '#cccccc',
 								}}>
 
-									{customFrequency}
+									{selectedFrequency.charAt(0).toUpperCase() + selectedFrequency.slice(1)}
 								</Text>
 								<EcoArrow 
 									transform={[{rotate: '270deg'}]}
@@ -158,7 +235,7 @@ import {
 								Every
 							</Text>
 							<TouchableOpacity 
-								onPress={() => setShowDay(true)}
+								onPress={() => setShowEvery(!showEvery)}
 								style={{
 									flexDirection: 'row',
 									alignItems: 'center',
@@ -173,7 +250,7 @@ import {
 									fontFamily: 'Poppins-Regular',
 									color: '#cccccc',
 								}}>
-									{customEvery > 1 ? 'days' : 'day'}
+									{`${selectedEvery} ${returnFrequency()}${selectedEvery === 1 ? "" : "s"}`}
 								</Text>
 								<EcoArrow 
 									transform={[{rotate: '270deg'}]}
@@ -194,22 +271,556 @@ import {
 						set={handleCustomRepeat}
 					/>
 				} */}
+				<View
+					style={{
+						flexDirection: 'row',
+						alignItems: 'center',
+						justifyContent: 'space-between',
+						height: showEvery || showFrequency ? getResponsiveHeight(200) : 0,
+					}}
+				>
 				
-				{showDay &&
+				{showFrequency &&
+					<Picker
+						selectedValue={selectedFrequency}
+						onValueChange={(itemValue, itemIndex) =>{
+							setSelectedFrequency(itemValue);
+							handleEditRule("freq", RRule[itemValue.toUpperCase()]);
+						}}
+						itemStyle={{
+							fontSize: getResponsiveHeight(14),
+							fontFamily: 'Poppins-Regular',
+							color: '#cccccc',
+						}}
+						style={{
+							width: getResponsiveWidth(171),
+							position: 'absolute',
+							left: getResponsiveWidth(16),
+						}}
+					>
+						<Picker.Item label={"Daily"} value={"daily"} />
+						<Picker.Item label={"Weekly"} value={"weekly"} />
+						<Picker.Item label={"Monthly"} value={"monthly"} />
+						<Picker.Item label={"Yearly"} value={"yearly"} />
+					</Picker>
+				}
+
+				{showEvery &&
 					<Picker
 						selectedValue={selectedEvery}
-						onValueChange={(itemValue, itemIndex) =>
-							setSelectedEvery(itemValue)
-						}
+						onValueChange={(itemValue, itemIndex) =>{
+							setSelectedEvery(itemValue);
+							handleEditRule("interval", parseInt(itemValue));
+						}}
+						itemStyle={{
+							fontSize: getResponsiveHeight(14),
+							fontFamily: 'Poppins-Regular',
+							color: '#cccccc',
+						}}
+						style={{
+							width: getResponsiveWidth(171),
+							position: 'absolute',
+							right: getResponsiveWidth(16),
+						}}
 					>
 						{
-							Array(52).fill().map((_, i) => {
+							selectedFrequency === "daily" && Array(365).fill().map((_, i) => {
 								return (
-									<Picker.Item label={`${i + 1} days`} value={i + 1} key={i} />
+									<Picker.Item label={`${i + 1} day${i === 0 ? "" : "s"}`} value={i + 1} key={i} />
+								)
+							})
+						}
+						{
+							selectedFrequency === "weekly" && Array(52).fill().map((_, i) => {
+								return (
+									<Picker.Item label={`${i + 1} week${i === 0 ? "" : "s"}`} value={i + 1} key={i} />
+								)
+							})
+						}
+						{
+							selectedFrequency === "monthly" && Array(12).fill().map((_, i) => {
+								return (
+									<Picker.Item label={`${i + 1} month${i === 0 ? "" : "s"}`} value={i + 1} key={i} />
+								)
+							})
+						}
+						{
+							selectedFrequency === "yearly" && Array(10).fill().map((_, i) => {
+								return (
+									<Picker.Item label={`${i + 1} year${i === 0 ? "" : "s"}`} value={i + 1} key={i} />
 								)
 							})
 						}
 					</Picker>
+				}
+				</View>
+
+				{
+					selectedFrequency === 'weekly' && <View 
+						style={{
+							flexDirection: 'column',
+							paddingHorizontal: getResponsiveWidth(16),
+							marginBottom: getResponsiveHeight(39)
+						}}
+					>
+						<Text style={{
+							fontSize: getResponsiveHeight(12.5),
+							fontFamily: 'Poppins-Medium',
+							color: '#ededed',
+							marginBottom: getResponsiveHeight(16),
+						}}>
+							Day of the week
+						</Text>
+						{
+							Object.keys(days).map((day, index) => {
+								const isSelected = selectedDays.includes(day)
+								return (
+									<TouchableOpacity
+										onPress={() => {
+											handleEditRule("byweekday", days[day]);
+											isSelected ? setSelectedDays(selectedDays.filter(d => d !== day)) : setSelectedDays([...selectedDays, day])
+										}}
+										style={{
+											flexDirection: 'row',
+											alignItems: 'center',
+											justifyContent: 'space-between',
+											paddingVertical: getResponsiveHeight(8),
+											borderWidth: 1,
+											borderColor: '#5d5d5d',
+											paddingHorizontal: getResponsiveWidth(12),
+											marginBottom: getResponsiveHeight(8),
+										}}
+									>
+										<Text style={{
+											fontSize: getResponsiveHeight(13),
+											fontFamily: 'Poppins-Regular',
+											color: '#f1f1f1',
+										}}>
+											{day}
+										</Text>
+										{isSelected && <EcoCheck stroke={"#93DDFF"} />}
+									</TouchableOpacity>)
+
+							})
+						}
+					</View>
+				}
+				{
+					selectedFrequency === 'monthly' && <>
+						<View style={{
+							flexDirection: 'column',
+							width: getResponsiveWidth(357),
+							marginLeft: getResponsiveWidth(16),
+							marginBottom: getResponsiveHeight(24)
+						}}>
+							<Text style={{
+								fontSize: getResponsiveHeight(12.5),
+								fontFamily: 'Poppins-Medium',
+								color: selectedMonthDay ? '#ededed' : '#717171',
+								marginBottom: getResponsiveHeight(16),
+							}}>
+								Day
+							</Text>
+							<TouchableOpacity 
+								onPress={() => setShowMonthDay(!showMonthDay)}
+								style={{
+									flexDirection: 'row',
+									alignItems: 'center',
+									justifyContent: 'space-between',
+									paddingBottom: getResponsiveHeight(8),
+									borderBottomWidth: 1,
+									borderBottomColor: '#717171',
+								}}
+							>
+								<Text style={{
+									fontSize: getResponsiveHeight(14),
+									fontFamily: 'Poppins-Regular',
+									color: selectedMonthDay ? '#cccccc' : '#717171',
+								}}>
+									{`${!selectedMonthDay ? "4" : selectedMonthDay}${returnSuffix(parseInt(selectedMonthDay) - 1)}`}
+								</Text>
+								{selectedMonthDay && <EcoCheck stroke={"#93DDFF"} />}
+							</TouchableOpacity>
+						</View>
+						<View
+							style={{
+								flexDirection: 'row',
+								alignItems: 'center',
+								justifyContent: 'space-between',
+								height: showMonthDay ? getResponsiveHeight(200) : 0,
+							}}
+						>
+							{showMonthDay &&
+								<Picker
+									selectedValue={selectedMonthDay}
+									onValueChange={(itemValue, itemIndex) =>{
+										setSelectedMonthDay(itemValue);
+										setSelectedWeekDay(null);
+										setSelectedWeekOccurance(null);
+										handleEditRule("bymonthday", parseInt(itemValue));
+									}}
+									itemStyle={{
+										fontSize: getResponsiveHeight(14),
+										fontFamily: 'Poppins-Regular',
+										color: '#cccccc',
+									}}
+									style={{
+										width: getResponsiveWidth(357),
+										position: 'absolute',
+										right: getResponsiveWidth(16),
+									}}
+								>
+									{
+										Array(31).fill().map((_, i) => {
+											return (
+												<Picker.Item label={`${i + 1}${returnSuffix(i)}`} value={i + 1} key={i} />
+											)
+										})
+									}
+								</Picker>
+							}
+						</View>
+						<View style={{
+							flexDirection: 'column',
+							width: getResponsiveWidth(357),
+							marginLeft: getResponsiveWidth(16),
+							marginBottom: showWeekDay || showWeekOccurance ? 0 : getResponsiveHeight(60),
+						}}>
+							<Text style={{
+								fontSize: getResponsiveHeight(12.5),
+								fontFamily: 'Poppins-Medium',
+								color: selectedWeekDay || selectedWeekOccurance ? '#ededed' : '#717171',
+								marginBottom: getResponsiveHeight(16),
+							}}>
+								On the ...
+							</Text>
+							<View
+								style={{
+									flexDirection: 'row',
+									alignItems: 'center',
+								}}
+							>
+								<TouchableOpacity 
+									onPress={() => setShowWeekOccurance(!showWeekOccurance)}
+									style={{
+										flexDirection: 'row',
+										alignItems: 'center',
+										justifyContent: 'space-between',
+										paddingBottom: getResponsiveHeight(8),
+										borderBottomWidth: 1,
+										borderBottomColor: '#717171',
+										width: getResponsiveWidth(171),
+									}}
+								>
+									<Text style={{
+										fontSize: getResponsiveHeight(14),
+										fontFamily: 'Poppins-Regular',
+										color: selectedWeekOccurance ? '#cccccc' : '#717171',
+									}}>
+										{selectedWeekOccurance ? weekOccurance[selectedWeekOccurance] : "None"}
+									</Text>
+									{selectedWeekOccurance && <EcoCheck stroke={"#93DDFF"} />}
+								</TouchableOpacity>
+								<TouchableOpacity 
+									onPress={() => setShowWeekDay(!showWeekDay)}
+									style={{
+										flexDirection: 'row',
+										alignItems: 'center',
+										justifyContent: 'space-between',
+										paddingBottom: getResponsiveHeight(8),
+										borderBottomWidth: 1,
+										borderBottomColor: '#717171',
+										width: getResponsiveWidth(171),
+										marginLeft: getResponsiveWidth(15),
+									}}
+								>
+									<Text style={{
+										fontSize: getResponsiveHeight(14),
+										fontFamily: 'Poppins-Regular',
+										color: selectedWeekDay ? '#cccccc' : '#717171',
+									}}>
+										{selectedWeekDay ? selectedWeekDay : "Sunday"}
+									</Text>
+									{selectedWeekDay && <EcoCheck stroke={"#93DDFF"} />}
+								</TouchableOpacity>
+							</View>
+						</View>
+						<View
+							style={{
+								flexDirection: 'row',
+								alignItems: 'center',
+								justifyContent: 'space-between',
+								height: showWeekDay || showWeekOccurance ? getResponsiveHeight(200) : 0,
+							}}
+						>
+						
+						{showWeekOccurance &&
+							<Picker
+								selectedValue={selectedWeekOccurance}
+								onValueChange={(itemValue, itemIndex) =>{
+									setSelectedWeekOccurance(itemValue);
+									setSelectedMonthDay(null);
+									handleEditRule("bysetpos", parseInt(itemValue));
+								}}
+								itemStyle={{
+									fontSize: getResponsiveHeight(14),
+									fontFamily: 'Poppins-Regular',
+									color: '#cccccc',
+								}}
+								style={{
+									width: getResponsiveWidth(171),
+									position: 'absolute',
+									left: getResponsiveWidth(16),
+								}}
+							>
+								<Picker.Item label={"First"} value={1} />
+								<Picker.Item label={"Second"} value={2} />
+								<Picker.Item label={"Third"} value={3} />
+								<Picker.Item label={"Fourth"} value={4} />
+								<Picker.Item label={"Last"} value={-1} />
+							</Picker>
+						}
+
+						{showWeekDay &&
+							<Picker
+								selectedValue={selectedWeekDay}
+								onValueChange={(itemValue, itemIndex) =>{
+									setSelectedWeekDay(itemValue);
+									setSelectedMonthDay(null);
+									handleEditRule("byweekday", [RRule[days[itemValue]]]);
+								}}
+								itemStyle={{
+									fontSize: getResponsiveHeight(14),
+									fontFamily: 'Poppins-Regular',
+									color: '#cccccc',
+								}}
+								style={{
+									width: getResponsiveWidth(171),
+									position: 'absolute',
+									right: getResponsiveWidth(16),
+								}}
+							>
+								{
+									Object.keys(days).map((day, index) => {
+										return (
+											<Picker.Item label={`${day}`} value={day} key={index} />
+										)
+									})
+								}
+							</Picker>
+						}
+						</View>
+					</>
+				}
+				
+				{
+					selectedFrequency === 'yearly' && <>
+						<View style={{
+							flexDirection: 'column',
+							width: getResponsiveWidth(357),
+							marginLeft: getResponsiveWidth(16),
+							marginBottom: getResponsiveHeight(24)
+						}}>
+							<Text style={{
+								fontSize: getResponsiveHeight(12.5),
+								fontFamily: 'Poppins-Medium',
+								color: selectedMonth ? '#ededed' : '#717171',
+								marginBottom: getResponsiveHeight(16),
+							}}>
+								Month to occur
+							</Text>
+							<TouchableOpacity 
+								onPress={() => setShowMonth(!showMonth)}
+								style={{
+									flexDirection: 'row',
+									alignItems: 'center',
+									justifyContent: 'space-between',
+									paddingBottom: getResponsiveHeight(8),
+									borderBottomWidth: 1,
+									borderBottomColor: '#717171',
+								}}
+							>
+								<Text style={{
+									fontSize: getResponsiveHeight(14),
+									fontFamily: 'Poppins-Regular',
+									color: selectedMonth ? '#cccccc' : '#717171',
+								}}>
+									{`${!selectedMonth ? "Month" : months[selectedMonth - 1]}`}
+								</Text>
+								{selectedMonth && <EcoCheck stroke={"#93DDFF"} />}
+							</TouchableOpacity>
+						</View>
+						<View
+							style={{
+								flexDirection: 'row',
+								alignItems: 'center',
+								justifyContent: 'space-between',
+								height: showMonth ? getResponsiveHeight(200) : 0,
+							}}
+						>
+							{showMonth &&
+								<Picker
+									selectedValue={selectedMonth}
+									onValueChange={(itemValue, itemIndex) =>{
+										setSelectedMonth(itemValue);
+										setSelectedWeekNumber(null);
+										setSelectedYearWeekDay(null);
+										handleEditRule("bymonth", parseInt(itemValue));
+									}}
+									itemStyle={{
+										fontSize: getResponsiveHeight(14),
+										fontFamily: 'Poppins-Regular',
+										color: '#cccccc',
+									}}
+									style={{
+										width: getResponsiveWidth(357),
+										position: 'absolute',
+										right: getResponsiveWidth(16),
+									}}
+								>
+									{
+										months.map((month, index) => {
+											return (
+												<Picker.Item label={month} value={index + 1} key={index} />
+											)
+										})
+									}
+								</Picker>
+							}
+						</View>
+						<View style={{
+							flexDirection: 'column',
+							width: getResponsiveWidth(357),
+							marginLeft: getResponsiveWidth(16),
+							marginBottom: showWeekNumber || showYearWeekDay ? 0 : getResponsiveHeight(60),
+						}}>
+							<Text style={{
+								fontSize: getResponsiveHeight(12.5),
+								fontFamily: 'Poppins-Medium',
+								color: showWeekNumber || showYearWeekDay  ? '#ededed' : '#717171',
+								marginBottom: getResponsiveHeight(16),
+							}}>
+								Day of the week (optional)
+							</Text>
+							<View
+								style={{
+									flexDirection: 'row',
+									alignItems: 'center',
+								}}
+							>
+								<TouchableOpacity 
+									onPress={() => setShowWeekNumber(!showWeekNumber)}
+									style={{
+										flexDirection: 'row',
+										alignItems: 'center',
+										justifyContent: 'space-between',
+										paddingBottom: getResponsiveHeight(8),
+										borderBottomWidth: 1,
+										borderBottomColor: '#717171',
+										width: getResponsiveWidth(171),
+									}}
+								>
+									<Text style={{
+										fontSize: getResponsiveHeight(14),
+										fontFamily: 'Poppins-Regular',
+										color: selectedWeekNumber ? '#cccccc' : '#717171',
+									}}>
+										{selectedWeekNumber ? selectedWeekNumber : "Week Number"}
+									</Text>
+									{selectedWeekNumber && <EcoCheck stroke={"#93DDFF"} />}
+								</TouchableOpacity>
+								<TouchableOpacity 
+									onPress={() => setShowYearWeekDay(!showYearWeekDay)}
+									style={{
+										flexDirection: 'row',
+										alignItems: 'center',
+										justifyContent: 'space-between',
+										paddingBottom: getResponsiveHeight(8),
+										borderBottomWidth: 1,
+										borderBottomColor: '#717171',
+										width: getResponsiveWidth(171),
+										marginLeft: getResponsiveWidth(15),
+									}}
+								>
+									<Text style={{
+										fontSize: getResponsiveHeight(14),
+										fontFamily: 'Poppins-Regular',
+										color: selectedYearWeekDay ? '#cccccc' : '#717171',
+									}}>
+										{selectedYearWeekDay ? selectedYearWeekDay : "Day"}
+									</Text>
+									{selectedYearWeekDay && <EcoCheck stroke={"#93DDFF"} />}
+								</TouchableOpacity>
+							</View>
+						</View>
+						<View
+							style={{
+								flexDirection: 'row',
+								alignItems: 'center',
+								justifyContent: 'space-between',
+								height: showWeekNumber || showYearWeekDay? getResponsiveHeight(200) : 0,
+							}}
+						>
+						
+						{showWeekNumber &&
+							<Picker
+								selectedValue={selectedWeekNumber}
+								onValueChange={(itemValue, itemIndex) =>{
+									setSelectedWeekNumber(itemValue);
+									setSelectedMonth(null);
+									handleEditRule("byweekno", parseInt(itemValue));
+								}}
+								itemStyle={{
+									fontSize: getResponsiveHeight(14),
+									fontFamily: 'Poppins-Regular',
+									color: '#cccccc',
+								}}
+								style={{
+									width: getResponsiveWidth(171),
+									position: 'absolute',
+									left: getResponsiveWidth(16),
+								}}
+							>
+								{
+									Array(52).fill().map((_, i) => {
+										return (
+											<Picker.Item label={`${i + 1}`} value={i + 1} key={i} />
+										)
+									})
+								}
+							</Picker>
+						}
+
+						{showYearWeekDay &&
+							<Picker
+								selectedValue={selectedYearWeekDay}
+								onValueChange={(itemValue, itemIndex) =>{
+									setSelectedYearWeekDay(itemValue);
+									setSelectedMonth(null);
+									handleEditRule("byweekday", [RRule[days[itemValue]]]);
+								}}
+								itemStyle={{
+									fontSize: getResponsiveHeight(14),
+									fontFamily: 'Poppins-Regular',
+									color: '#cccccc',
+								}}
+								style={{
+									width: getResponsiveWidth(171),
+									position: 'absolute',
+									right: getResponsiveWidth(16),
+								}}
+							>
+								{
+									Object.keys(days).map((day, index) => {
+										return (
+											<Picker.Item label={`${day}`} value={day} key={index} />
+										)
+									})
+								}
+							</Picker>
+						}
+						</View>
+					</>
 				}
         
       </SlideUp>
