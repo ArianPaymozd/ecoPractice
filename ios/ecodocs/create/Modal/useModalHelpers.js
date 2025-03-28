@@ -221,7 +221,7 @@ const useModalHelpers = (useCanvasHelpers) => {
   // FUNCTIONS
   const handleSetRule = (type) => {
     let rule
-    const dtstart = new Date();
+    const dtstart = new Date(assignDueDate);
     dispatch(replaceRepeat(type))
 
     switch (type) {
@@ -915,6 +915,15 @@ const useModalHelpers = (useCanvasHelpers) => {
 
   const handleEditRule = (key, value) => {
     let rule = repeatRule
+    if (key === "freq") {
+      const newRule = {
+        freq: value,
+        dtstart: rule.dtstart,
+        interval: rule.interval || 1, // Default interval to 1 if not set
+      }
+      setRepeatRule(newRule)
+      return
+    }
     if (key === "byweekday") {
 			if (!rule.byweekday || rule.byweekday === undefined) {
 				rule[key] =  [value]
@@ -927,9 +936,14 @@ const useModalHelpers = (useCanvasHelpers) => {
     } else {
       rule[key] = value
     }
-    console.log("EDITED RULE", rule)
     setRepeatRule(rule)
   } 
+
+  const handleRemoveKey = (key) => {
+    const rule = {...repeatRule}
+    delete rule[key]
+    setRepeatRule(rule)
+  }
 
   const handleLeaveCanvas = () => {
     dispatch(replaceDocInfo({}))
@@ -1126,6 +1140,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     handleRepeatSelection,
     handleSetRule,
     handleEditRule,
+    handleRemoveKey,
 
 
 

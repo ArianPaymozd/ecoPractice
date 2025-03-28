@@ -26,7 +26,7 @@ import {
 import { RRule } from 'rrule';
 
   
-  const CustomDaily = ({useModalHelpers}) => {
+  const CustomOptions = ({useModalHelpers}) => {
 		const [showFrequency, setShowFrequency] = useState(false)
 		const [showEvery, setShowEvery] = useState(false)
 
@@ -53,6 +53,7 @@ import { RRule } from 'rrule';
 
 			handleCustomRepeat,
 			handleEditRule,
+			handleRemoveKey,
 
 
 		
@@ -457,6 +458,8 @@ import { RRule } from 'rrule';
 										setSelectedMonthDay(itemValue);
 										setSelectedWeekDay(null);
 										setSelectedWeekOccurance(null);
+										handleRemoveKey("byweekday");
+										handleRemoveKey("bysetpos");
 										handleEditRule("bymonthday", parseInt(itemValue));
 									}}
 									itemStyle={{
@@ -560,6 +563,7 @@ import { RRule } from 'rrule';
 								onValueChange={(itemValue, itemIndex) =>{
 									setSelectedWeekOccurance(itemValue);
 									setSelectedMonthDay(null);
+									handleRemoveKey("bymonthday");
 									handleEditRule("bysetpos", parseInt(itemValue));
 								}}
 								itemStyle={{
@@ -587,6 +591,7 @@ import { RRule } from 'rrule';
 								onValueChange={(itemValue, itemIndex) =>{
 									setSelectedWeekDay(itemValue);
 									setSelectedMonthDay(null);
+									handleRemoveKey("bymonthday");
 									handleEditRule("byweekday", [RRule[days[itemValue]]]);
 								}}
 								itemStyle={{
@@ -665,6 +670,8 @@ import { RRule } from 'rrule';
 										setSelectedMonth(itemValue);
 										setSelectedWeekNumber(null);
 										setSelectedYearWeekDay(null);
+										handleRemoveKey("byweekday");
+										handleRemoveKey("byweekno");
 										handleEditRule("bymonth", parseInt(itemValue));
 									}}
 									itemStyle={{
@@ -768,6 +775,7 @@ import { RRule } from 'rrule';
 								onValueChange={(itemValue, itemIndex) =>{
 									setSelectedWeekNumber(itemValue);
 									setSelectedMonth(null);
+									handleRemoveKey("bymonth");
 									handleEditRule("byweekno", parseInt(itemValue));
 								}}
 								itemStyle={{
@@ -797,6 +805,7 @@ import { RRule } from 'rrule';
 								onValueChange={(itemValue, itemIndex) =>{
 									setSelectedYearWeekDay(itemValue);
 									setSelectedMonth(null);
+									handleRemoveKey("bymonth");
 									handleEditRule("byweekday", [RRule[days[itemValue]]]);
 								}}
 								itemStyle={{
@@ -828,4 +837,4 @@ import { RRule } from 'rrule';
     )
   }
   
-  export default CustomDaily
+  export default CustomOptions

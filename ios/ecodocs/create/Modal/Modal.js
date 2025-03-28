@@ -20,8 +20,7 @@ import AssignPopup from './popups/Assign'
 import Drawer from "../../../ecoUI/Drawer"
 import NewAssign from "./pages/NewAssign";
 import NewReassign from "./popups/NewReassign";
-import CustomDaily from "./popups/CustomDaily";
-import CustomWeekly from "./popups/CustomWeekly";
+import CustomOptions from "./popups/CustomOptions";
 
 import EcoFav from '../../assets/icons/EcoFav.svg'
 import EcoUpload from '../../assets/icons/EcoUpload.svg'
@@ -624,7 +623,7 @@ const Modal = ({useCanvasHelpers}) => {
 
       { 
       selectedRepeat === 'custom' && showCustomRepeat &&
-        <CustomDaily useModalHelpers={helpers}/>
+        <CustomOptions useModalHelpers={helpers}/>
       }
       {
         <NewAssign useModalHelpers={helpers}/>
