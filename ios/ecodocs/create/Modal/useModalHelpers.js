@@ -11,7 +11,7 @@ import { shareAsync } from 'expo-sharing';
 import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from "react-redux";
-import { replaceCustomEvery, replaceRepeat, replaceCustomFrequency, openCustomRepeat, closeRepeatSelection, openRepeatSelection, replaceFilteredAssignees, replaceAssigneeSearch, replaceAssignList, openVersionSelection, closeVersionSelection, replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions, replaceSelectedVersion, selectSelectedRepeat } from "../../slices/docsDataSlice";
+import { closeAssignPopup, closeAssign, replaceCustomEvery, replaceRepeat, replaceCustomFrequency, openCustomRepeat, closeRepeatSelection, openRepeatSelection, replaceFilteredAssignees, replaceAssigneeSearch, replaceAssignList, openVersionSelection, closeVersionSelection, replaceDocInfo, replaceElements, replacePreviewElements, replaceTags, replaceVersions, replaceSelectedVersion, selectSelectedRepeat } from "../../slices/docsDataSlice";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalValuesSlice";
 import { replaceForms, replaceSurveys } from "../../../slices/globalDataSlice";
 import { captureRef } from "react-native-view-shot"
@@ -585,6 +585,51 @@ const useModalHelpers = (useCanvasHelpers) => {
     setShowReassign(false)
   }
 
+  const handleMultiAssign = async () => {
+    let newSurvey = {}
+    for (const role of assignList) {
+      newSurvey = {
+        projectID: modalDoc.projectID,
+        formID: modalDoc.formID,
+        userEmail: role.email,
+        userName: role.name,
+        versionID: modalDoc.currentVersion,
+        elements: modalElements,
+        dueOn: assignDueDate,
+      }
+
+      await createSurvey(newSurvey)
+
+    }
+
+    const newSurveys = await getSurveys(modalDoc.projectID)
+    dispatch(replaceSurveys(newSurveys))
+    //clear due date
+    dispatch(replaceAssignList([]))
+    dispatch(replaceAssigneeSearch(''))
+    setSelectedFrequency('daily')
+    dispatch(closeAssignPopup())
+    dispatch(closeAssign())
+    dispatch(replacePopupMsg({ message: `Surveys assigned!`, success: true }));
+    dispatch(triggerPopupMsgClear())
+  }
+  
+  const handleAssignRepeats = async () => {
+    await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify(
+        {
+          formID: modalDoc.formID,
+          status: true,
+        }
+      ),
+    });
+  }
+
   const handleReplaceSurvey = async (surveyID) => {
     await replaceSurvey(surveyID, modalDoc.currentVersion, modalElements, assignDueDate)
     const newSurveys = await getSurveys(modalDoc.projectID)
@@ -1141,6 +1186,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     handleSetRule,
     handleEditRule,
     handleRemoveKey,
+    handleMultiAssign,
 
 
 

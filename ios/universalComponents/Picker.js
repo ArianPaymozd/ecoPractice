@@ -15,7 +15,7 @@ const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
   const { deviceHeight, deviceWidth, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
   const titleHeight = getResponsiveHeight(48);
   const itemHeight = getResponsiveHeight(60);
-  const maxModalHeight = getResponsiveHeight(700);
+  const maxModalHeight = getResponsiveHeight(760);
 
   useEffect(() => {
     setSelectedOption(selected);
@@ -144,7 +144,7 @@ const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
         </View>
         
         {!auto ?
-          <View style={{ height: getResponsiveHeight(48), flexDirection: 'row', justifyContent: 'center', marginVertical: getResponsiveHeight(30) }}>
+          <View style={{ height: getResponsiveHeight(40), flexDirection: 'row', justifyContent: 'center', marginVertical: getResponsiveHeight(30) }}>
             <EcoButton
               subtext='Apply'
               color= {JSON.stringify(selected) !== JSON.stringify(selectedOption) ? '#76b1cc' : '#3f3f3f'}
@@ -159,7 +159,7 @@ const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
           </View>
             :
 
-            <View style={{marginBottom: getResponsiveHeight(16)}}/>
+            <View style={{marginBottom: getResponsiveHeight(0)}}/>
         }
       </SlideUp>
     </>

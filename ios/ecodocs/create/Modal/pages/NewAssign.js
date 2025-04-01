@@ -448,7 +448,7 @@ const NewAssign = ({useModalHelpers}) => {
 													{role.name}
 												</Text>
 
-												{curSurvey !== undefined && Date.now() < curSurvey.dueOn && !curSurvey.completed &&
+												{curSurvey !== undefined && Date.now() / 1000 < curSurvey.dueOn && !curSurvey.completed &&
 													<Text style={{
 														marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
 														fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
@@ -459,7 +459,7 @@ const NewAssign = ({useModalHelpers}) => {
 													</Text>
 												}
 
-												{curSurvey !== undefined && !curSurvey.completed && Date.now() > curSurvey.dueOn &&
+												{curSurvey !== undefined && !curSurvey.completed && Date.now() / 1000 > curSurvey.dueOn &&
 													<Text style={{
 														marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
 														fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
@@ -516,7 +516,6 @@ const NewAssign = ({useModalHelpers}) => {
 											<TouchableOpacity
 												onPress={() => {
 													handleAssignList(role);
-													dispatch(replaceAssigneeSearch(''));
 												}}
 											>
 												<Text style={{
@@ -560,12 +559,16 @@ const NewAssign = ({useModalHelpers}) => {
 					/>
 					<EcoButton 
 						subtext={'Next'}
-						color={'#76B1CC'}
+						color={assignList.length ? '#76B1CC' : '#3f3f3f'}
+						textColor={assignList.length ? '#f1f1f1' : '#727272'}
 						width={171}
 						borderRadius={4}
 						paddingVertical={6}
-						onPress={() => dispatch(openAssignPopup())}
-						//disabled={assignList.length === 0}
+						onPress={() => {
+							handleSetSurveyDate(Date.now());
+							dispatch(openAssignPopup());
+						}}
+						disabled={assignList.length === 0}
 					/>
 				</View>
 			</View>

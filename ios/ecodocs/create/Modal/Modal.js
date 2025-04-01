@@ -39,6 +39,8 @@ import { useGlobalState } from "../../Context";
 import VersionPreview from "./pages/VersionPreview";
 import LoadVersion from "./popups/LoadVersion";
 import Overwrite from "./popups/Overwrite";
+import { useDispatch } from "react-redux";
+import { openAssign } from "../../slices/docsDataSlice";
 
 
 const Modal = ({useCanvasHelpers}) => {
@@ -62,6 +64,7 @@ const Modal = ({useCanvasHelpers}) => {
     showCustomRepeat,
     showReassign,
     customFrequency,
+    showAssign,
   } = useGlobalState()
 
   const helpers = useModalHelpers(useCanvasHelpers)
@@ -103,6 +106,8 @@ const Modal = ({useCanvasHelpers}) => {
 
     styles,
   } = helpers
+
+  const dispatch = useDispatch()
 
   return (
     <>
@@ -525,7 +530,8 @@ const Modal = ({useCanvasHelpers}) => {
 
             <TouchableOpacity 
               hitSlop={getResponsiveHeight(10)} 
-              onPress={() => handleOpenAssign()}
+              //onPress={() => handleOpenAssign()}
+              onPress = {() => dispatch(openAssign())}  
               style={{flexDirection: 'row', marginTop: getResponsiveHeight(20), alignItems: 'center'}}>
               <EcoAssign />
               <Text 
@@ -622,11 +628,12 @@ const Modal = ({useCanvasHelpers}) => {
       }
 
       { 
-      selectedRepeat === 'custom' && showCustomRepeat &&
-        <CustomOptions useModalHelpers={helpers}/>
+        selectedRepeat === 'custom' && showCustomRepeat &&
+          <CustomOptions useModalHelpers={helpers}/>
       }
       {
-        <NewAssign useModalHelpers={helpers}/>
+        showAssign &&
+          <NewAssign useModalHelpers={helpers}/>
       }
 
       {

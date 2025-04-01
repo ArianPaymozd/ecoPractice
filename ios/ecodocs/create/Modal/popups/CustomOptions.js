@@ -11,6 +11,7 @@ import {
   } from "react-native"
   import { useUniversalState } from "../../../../Context"
 	import { useGlobalState } from "../../../Context";
+	import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from "react-native-reanimated";
   // import { ScrollView } from 'react-native-gesture-handler';
   import SlideUp from "../../../../universalComponents/SlideUp"
   
@@ -137,11 +138,26 @@ import { RRule } from 'rrule';
 
   
     return (
+			<Animated.View
+      entering={FadeIn}
+      exiting={FadeOut}
+      style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: deviceWidth,
+        height: deviceHeight,
+        backgroundColor: 'rgba(0,0,0,0.83)',
+        zIndex: 101,
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
       <SlideUp 
         zIndex={35} 
         avoid={true} 
         offset={-50}
-        //toggler={() => setShowTags(false)}
+        toggler={() => dispatch(closeCustomRepeat())}
       >
         <View
           style={{
@@ -198,7 +214,15 @@ import { RRule } from 'rrule';
 								Frequency
 							</Text>
 							<TouchableOpacity 
-								onPress={() => setShowFrequency(!showFrequency)}
+								onPress={() => {
+									setShowFrequency(!showFrequency);
+									setShowMonthDay(false);
+									setShowWeekDay(false);
+									setShowWeekOccurance(false);
+									setShowMonth(false);
+									setShowYearWeekDay(false);
+									setShowWeekNumber(false);
+								}}
 								style={{
 									flexDirection: 'row',
 									alignItems: 'center',
@@ -236,7 +260,15 @@ import { RRule } from 'rrule';
 								Every
 							</Text>
 							<TouchableOpacity 
-								onPress={() => setShowEvery(!showEvery)}
+								onPress={() => {
+									setShowEvery(!showEvery);
+									setShowMonthDay(false);
+									setShowWeekDay(false);
+									setShowWeekOccurance(false);
+									setShowMonth(false);
+									setShowYearWeekDay(false);
+									setShowWeekNumber(false);
+								}}
 								style={{
 									flexDirection: 'row',
 									alignItems: 'center',
@@ -287,6 +319,8 @@ import { RRule } from 'rrule';
 						onValueChange={(itemValue, itemIndex) =>{
 							setSelectedFrequency(itemValue);
 							handleEditRule("freq", RRule[itemValue.toUpperCase()]);
+							setShowFrequency(false);
+							setShowEvery(false);
 						}}
 						itemStyle={{
 							fontSize: getResponsiveHeight(14),
@@ -361,7 +395,7 @@ import { RRule } from 'rrule';
 						style={{
 							flexDirection: 'column',
 							paddingHorizontal: getResponsiveWidth(16),
-							marginBottom: getResponsiveHeight(39)
+							marginBottom: getResponsiveHeight(40),
 						}}
 					>
 						<Text style={{
@@ -399,7 +433,7 @@ import { RRule } from 'rrule';
 										}}>
 											{day}
 										</Text>
-										{isSelected && <EcoCheck stroke={"#93DDFF"} />}
+										{isSelected && <EcoCheck stroke={"#93DDFF"} height={16} width={16}/>}
 									</TouchableOpacity>)
 
 							})
@@ -423,7 +457,12 @@ import { RRule } from 'rrule';
 								Day
 							</Text>
 							<TouchableOpacity 
-								onPress={() => setShowMonthDay(!showMonthDay)}
+								onPress={() => {
+									setShowMonthDay(!showMonthDay); 
+									setShowWeekDay(false); setShowWeekOccurance(false);
+									setShowFrequency(false);
+									setShowEvery(false);
+								}}
 								style={{
 									flexDirection: 'row',
 									alignItems: 'center',
@@ -440,7 +479,7 @@ import { RRule } from 'rrule';
 								}}>
 									{`${!selectedMonthDay ? "4" : selectedMonthDay}${returnSuffix(parseInt(selectedMonthDay) - 1)}`}
 								</Text>
-								{selectedMonthDay && <EcoCheck stroke={"#93DDFF"} />}
+								{selectedMonthDay && <EcoCheck stroke={"#93DDFF"} height={16} width={16}/>}
 							</TouchableOpacity>
 						</View>
 						<View
@@ -504,7 +543,12 @@ import { RRule } from 'rrule';
 								}}
 							>
 								<TouchableOpacity 
-									onPress={() => setShowWeekOccurance(!showWeekOccurance)}
+									onPress={() => {
+										setShowWeekOccurance(!showWeekOccurance); 
+										setShowMonthDay(false);
+										setShowFrequency(false);
+										setShowEvery(false);
+									}}
 									style={{
 										flexDirection: 'row',
 										alignItems: 'center',
@@ -522,10 +566,15 @@ import { RRule } from 'rrule';
 									}}>
 										{selectedWeekOccurance ? weekOccurance[selectedWeekOccurance] : "None"}
 									</Text>
-									{selectedWeekOccurance && <EcoCheck stroke={"#93DDFF"} />}
+									{selectedWeekOccurance && <EcoCheck stroke={"#93DDFF"} height={16} width={16}/>}
 								</TouchableOpacity>
 								<TouchableOpacity 
-									onPress={() => setShowWeekDay(!showWeekDay)}
+									onPress={() => {
+										setShowWeekDay(!showWeekDay); 
+										setShowMonthDay(false);
+										setShowFrequency(false);
+										setShowEvery(false);
+									}}
 									style={{
 										flexDirection: 'row',
 										alignItems: 'center',
@@ -544,7 +593,7 @@ import { RRule } from 'rrule';
 									}}>
 										{selectedWeekDay ? selectedWeekDay : "Sunday"}
 									</Text>
-									{selectedWeekDay && <EcoCheck stroke={"#93DDFF"} />}
+									{selectedWeekDay && <EcoCheck stroke={"#93DDFF"} height={16} width={16}/>}
 								</TouchableOpacity>
 							</View>
 						</View>
@@ -635,7 +684,12 @@ import { RRule } from 'rrule';
 								Month to occur
 							</Text>
 							<TouchableOpacity 
-								onPress={() => setShowMonth(!showMonth)}
+								onPress={() => {
+									setShowMonth(!showMonth); 
+									setShowYearWeekDay(false); setShowWeekNumber(false);
+									setShowFrequency(false);
+									setShowEvery(false);
+								}}
 								style={{
 									flexDirection: 'row',
 									alignItems: 'center',
@@ -652,7 +706,7 @@ import { RRule } from 'rrule';
 								}}>
 									{`${!selectedMonth ? "Month" : months[selectedMonth - 1]}`}
 								</Text>
-								{selectedMonth && <EcoCheck stroke={"#93DDFF"} />}
+								{selectedMonth && <EcoCheck stroke={"#93DDFF"} height={16} width={16}/>}
 							</TouchableOpacity>
 						</View>
 						<View
@@ -716,7 +770,12 @@ import { RRule } from 'rrule';
 								}}
 							>
 								<TouchableOpacity 
-									onPress={() => setShowWeekNumber(!showWeekNumber)}
+									onPress={() => {
+										setShowWeekNumber(!showWeekNumber); 
+										setShowMonth(false);
+										setShowFrequency(false);
+										setShowEvery(false);
+									}}
 									style={{
 										flexDirection: 'row',
 										alignItems: 'center',
@@ -734,10 +793,15 @@ import { RRule } from 'rrule';
 									}}>
 										{selectedWeekNumber ? selectedWeekNumber : "Week Number"}
 									</Text>
-									{selectedWeekNumber && <EcoCheck stroke={"#93DDFF"} />}
+									{selectedWeekNumber && <EcoCheck stroke={"#93DDFF"} height={16} width={16}/>}
 								</TouchableOpacity>
 								<TouchableOpacity 
-									onPress={() => setShowYearWeekDay(!showYearWeekDay)}
+									onPress={() => {
+										setShowYearWeekDay(!showYearWeekDay); 
+										setShowMonth(false);
+										setShowFrequency(false);
+										setShowEvery(false);
+									}}
 									style={{
 										flexDirection: 'row',
 										alignItems: 'center',
@@ -756,7 +820,7 @@ import { RRule } from 'rrule';
 									}}>
 										{selectedYearWeekDay ? selectedYearWeekDay : "Day"}
 									</Text>
-									{selectedYearWeekDay && <EcoCheck stroke={"#93DDFF"} />}
+									{selectedYearWeekDay && <EcoCheck stroke={"#93DDFF"} height={16} width={16} />}
 								</TouchableOpacity>
 							</View>
 						</View>
@@ -833,6 +897,7 @@ import { RRule } from 'rrule';
 				}
         
       </SlideUp>
+		</Animated.View>
   
     )
   }

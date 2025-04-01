@@ -53,6 +53,7 @@ const Assign = ({useModalHelpers}) => {
     replaceSurveyID, setReplaceSurveyID,
     replaceRole, setReplaceRole,
 		modalVersions, setModalVersions,
+    selectedFrequency,
 
 
 
@@ -61,6 +62,7 @@ const Assign = ({useModalHelpers}) => {
 		handleAssignList,
 		handleRemoveAssignee,
 		handleAssigneeSearch,
+    handleMultiAssign,
 
 
     styles,
@@ -198,7 +200,7 @@ const Assign = ({useModalHelpers}) => {
                 fontFamily: 'Poppins-Regular',
                 paddingHorizontal: getResponsiveWidth(8),
               }}>
-                {assignDueDate ? timeConverter(assignDueDate).date : `${new Date().getMonth() + 1}/${new Date().getDate()}/${new Date().getFullYear()}`}
+                {timeConverter(assignDueDate).date}
               </Text>
               <View style={{
                 borderTopRightRadius: 2, 
@@ -248,7 +250,7 @@ const Assign = ({useModalHelpers}) => {
               fontFamily: 'Poppins-Regular',
               paddingHorizontal: getResponsiveWidth(8),
             }}>
-              {/* wait for backend val */}
+              {selectedRepeat.charAt(0).toUpperCase() + selectedRepeat.slice(1)}
             </Text>
             <View style={{
               borderTopRightRadius: 2, 
@@ -281,8 +283,8 @@ const Assign = ({useModalHelpers}) => {
 					<EcoButton 
 						subtext={'Assign'}
 						color={'#76B1CC'}
-						//onPress={() => dispatch(openAssignPopup())}
-						//disabled={assignList.length === 0}
+            textColor={'#f1f1f1'}
+						onPress={() => handleMultiAssign()}
 					/>
         </View>
       </Animated.View>
