@@ -21,11 +21,11 @@ const NewReassign = ({useModalHelpers}) => {
   } = useGlobalState();
 
   const {
-    replaceSurveyID,
-    replaceRole,
+		replaceSurveyID, setReplaceSurveyID,
+    replaceRole, setReplaceRole,
     handleCreateSurvey,
     handleReplaceSurvey,
-	handleAssignList,
+		handleAssignList,
   } = useModalHelpers
 
 	const dispatch = useDispatch()
