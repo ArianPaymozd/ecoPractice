@@ -77,6 +77,7 @@ const useGalleryHelpers = () => {
   const [showLightbox, setShowLightbox] = useState(false);
   const [lightboxImage, setLightboxImage] = useState(null);
   const [showMore, setShowMore] = useState(0);
+  const [uniqueDates, setUniqueDates] = useState([]);
 
 
 
@@ -170,11 +171,24 @@ const useGalleryHelpers = () => {
     }
   }, [JSON.stringify(curStation), JSON.stringify(curImages)]);
   
+  useEffect(() => {
+    const unique = filterUniqueDates();
+    setUniqueDates(unique);
 
-
+  }, [JSON.stringify(curImages)]);
 
 
 // FUNCTIONS
+  const filterUniqueDates = () => {
+    let uDates = [];
+    curImages.forEach(image => {
+      if (!uDates.some(item => item.date === image.date)) {
+        uDates.push(image);
+      }
+    });
+    return uDates;
+  }
+
   const startEditing = () => {
     setEditing(true);
     setNewStationName(curStation.stationName);
@@ -628,6 +642,7 @@ const styles = StyleSheet.create({
     showLightbox, setShowLightbox,
     lightboxImage, setLightboxImage,
     showMore, setShowMore,
+    uniqueDates, setUniqueDates,
 
 
     dirMap,
@@ -644,6 +659,7 @@ const styles = StyleSheet.create({
     madeEdits,
     getPixelsFromRow,
     returnCoords,
+    filterUniqueDates,
 
 
 

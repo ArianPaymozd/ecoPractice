@@ -15,7 +15,7 @@ const Picker = ({ items, set, toggler, name, selected, auto=false}) => {
   const { deviceHeight, deviceWidth, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
   const titleHeight = getResponsiveHeight(48);
   const itemHeight = getResponsiveHeight(60);
-  const maxModalHeight = getResponsiveHeight(760);
+  const maxModalHeight = auto ? getResponsiveHeight(760) : getResponsiveHeight(660);
 
   useEffect(() => {
     setSelectedOption(selected);
