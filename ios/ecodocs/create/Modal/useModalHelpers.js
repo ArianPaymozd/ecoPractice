@@ -608,13 +608,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     }
 
     const newSurveys = await getSurveys(modalDoc.projectID)
-
-    for (const role of assignList) {
-      const updatedSurvey = newSurveys.find(survey => survey.formID === modalDoc.formID && survey.userEmail === role.userEmail && survey.versionID === modalDoc.currentVersion) 
-      await replaceSurvey(updatedSurvey.surveyID, modalDoc.currentVersion, modalElements, assignDueDate)
-      
-    }
-
+    
     dispatch(replaceSurveys(newSurveys))
     dispatch(replaceAssignList([]))
     dispatch(replaceAssigneeSearch(''))

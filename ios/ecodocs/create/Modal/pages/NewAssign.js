@@ -252,7 +252,9 @@ const NewAssign = ({useModalHelpers}) => {
 						{assigneeSearch.length === 0 ?
 							roles.map((role, index) => {
 
-								const curSurvey = surveys.find(survey => survey.userEmail === role.email && survey.formID === modalDoc.formID && survey.versionID === modalDoc.currentVersion)
+								//const curSurvey = surveys.find(survey => survey.userEmail === role.email && survey.formID === modalDoc.formID && survey.versionID === modalDoc.currentVersion)
+								let curSurvey = surveys.filter(survey => survey.userEmail === role.email && survey.formID === modalDoc.formID && survey.versionID === modalDoc.currentVersion)
+								curSurvey = curSurvey[curSurvey.length - 1]
 								const inAssignList = assignList.some(assign => assign === role)
 
 								return <View style={{
