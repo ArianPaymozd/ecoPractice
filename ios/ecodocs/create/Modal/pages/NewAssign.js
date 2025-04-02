@@ -12,7 +12,7 @@ import EcoButton from "../../../../ecoUI/EcoButton";
 import Popup from "../../../../ecoUI/Popup";
 import Reassign from "../popups/Reassign";
 import Picker from "../../../../universalComponents/Picker";
-import { openReassign, openFocus, closeFocus, openAssignPopup, openVersionSelection, closeVersionSelection, replaceAssignList, replaceAssigneeSearch } from "../../../slices/docsDataSlice";
+import { closeAssign, openReassign, openFocus, closeFocus, openAssignPopup, openVersionSelection, closeVersionSelection, replaceAssignList, replaceAssigneeSearch } from "../../../slices/docsDataSlice";
 import { useDispatch } from "react-redux";
 import EcoCameraModeAlbum from "../../../assets/icons/EcoCameraModeAlbum.svg";
 import EcoClear from "../../../assets/icons/EcoClear.svg";
@@ -184,7 +184,7 @@ const NewAssign = ({useModalHelpers}) => {
 						onFocus={() => dispatch(openFocus())}
 						onBlur={() => dispatch(closeFocus())}
 					/>
-					{isFocused ?
+					{isFocused || assigneeSearch.length > 0 ?
 						<SvgButton 
 							onPress={() => dispatch(replaceAssigneeSearch(''))}
 						>
@@ -227,7 +227,7 @@ const NewAssign = ({useModalHelpers}) => {
 						placeholderStyle='Lato-Regular'
 					/>
 
-					{isFocused ?
+					{isFocused || assigneeSearch.length > 0 ?
 						<SvgButton 
 							onPress={() => dispatch(replaceAssigneeSearch(''))}
 						>
@@ -307,18 +307,23 @@ const NewAssign = ({useModalHelpers}) => {
 													{role.name}
 												</Text>
 
-												{curSurvey !== undefined && Date.now() < curSurvey.dueOn && !curSurvey.completed &&
+												{curSurvey !== undefined && Date.now()/1000 < curSurvey.dueOn && !curSurvey.completed &&
 													<Text style={{
 														marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
 														fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
-														color: '#CF6679',
+														color: '#b1b1b1',
 														fontFamily: 'Poppins-Italic',
+														maxWidth: getResponsiveWidth(210),
 													}}>
-														Previously assigned, due {timeConverter(curSurvey.dueDate).date}
+														In progress, previously assigned. Due {timeConverter(curSurvey.dueOn).date}
 													</Text>
 												}
 
-												{curSurvey !== undefined && !curSurvey.completed && Date.now() > curSurvey.dueOn &&
+												{console.log('assign', assignDueDate)}
+												{console.log('date', Date.now()/1000)}
+												{console.log('currrr', curSurvey)}
+
+												{curSurvey !== undefined && !curSurvey.completed && Date.now()/1000 > curSurvey.dueOn &&
 													<Text style={{
 														marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
 														fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
@@ -342,13 +347,13 @@ const NewAssign = ({useModalHelpers}) => {
 
 											</View>
 										</View>
-										{curSurvey !== undefined && Date.now() > curSurvey.dueOn && !curSurvey.completed && !inAssignList||
+										{curSurvey !== undefined && Date.now()/1000 > curSurvey.dueOn && !curSurvey.completed && !inAssignList||
 											curSurvey !== undefined && curSurvey.completed && !inAssignList ||
-											curSurvey !== undefined && !curSurvey.completed && Date.now() < curSurvey.dueOn && !inAssignList ?
+											curSurvey !== undefined && !curSurvey.completed && Date.now()/1000 < curSurvey.dueOn && !inAssignList ?
 											<TouchableOpacity onPress={() => {
 												setReplaceSurveyID(curSurvey.surveyID); 
 												setReplaceRole(role); 
-												dispatch(openReassign())} //update this to add to search box
+												dispatch(openReassign())}
 											}>
 												<Text style={{
 													fontSize: getResponsiveHeight(12.5),
@@ -459,7 +464,7 @@ const NewAssign = ({useModalHelpers}) => {
 													</Text>
 												}
 
-												{curSurvey !== undefined && !curSurvey.completed && Date.now() / 1000 > curSurvey.dueOn &&
+												{curSurvey !== undefined && !curSurvey.completed && Date.now()/1000 > curSurvey.dueOn &&
 													<Text style={{
 														marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
 														fontSize: isTablet ? getResponsiveTabletHeight(14) : getResponsiveHeight(11.5),
@@ -483,13 +488,13 @@ const NewAssign = ({useModalHelpers}) => {
 
 											</View>
 										</View>
-										{curSurvey !== undefined && Date.now() > curSurvey.dueOn && !curSurvey.completed ||
+										{curSurvey !== undefined && Date.now()/1000 > curSurvey.dueOn && !curSurvey.completed ||
 											curSurvey !== undefined && curSurvey.completed ||
-											curSurvey !== undefined && !curSurvey.completed && Date.now() < curSurvey.dueOn ?
+											curSurvey !== undefined && !curSurvey.completed && Date.now()/1000 < curSurvey.dueOn ?
 											<TouchableOpacity onPress={() => {
 												setReplaceSurveyID(curSurvey.surveyID); 
 												setReplaceRole(role); 
-												dispatch(openReassign())} //update this to add to search box
+												dispatch(openReassign())}
 											}>
 												<Text style={{
 													fontSize: getResponsiveHeight(12.5),
@@ -510,12 +515,12 @@ const NewAssign = ({useModalHelpers}) => {
 												}}>
 													Unassign
 												</Text>
-												{/* i think ima do an assign list then loop through assign handler */}
 											</TouchableOpacity>
 											:
 											<TouchableOpacity
 												onPress={() => {
 													handleAssignList(role);
+													dispatch(replaceAssigneeSearch(''))
 												}}
 											>
 												<Text style={{
@@ -555,7 +560,12 @@ const NewAssign = ({useModalHelpers}) => {
 						width={171}
 						borderRadius={4}
 						paddingVertical={6}
-						onPress={() => {dispatch(closeVersionSelection()); setShowModal(false)}}
+						onPress={() => {
+							dispatch(closeVersionSelection());
+							dispatch(closeAssign())
+							setShowModal(false);
+							dispatch(replaceAssignList([]));
+						}}
 					/>
 					<EcoButton 
 						subtext={'Next'}

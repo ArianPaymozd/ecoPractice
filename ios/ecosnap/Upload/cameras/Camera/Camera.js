@@ -6,6 +6,7 @@ import { useUniversalState } from '../../../../Context';
 
 import EcoCameraModeAlbum from '../../../assets/icons/EcoCameraModeAlbum.svg';
 import EcoBackArrow from '../../../assets/icons/EcoBackArrow.svg';
+import EcoLineArrow from '../../../assets/icons/EcoLineArrow.svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import { gridArea } from '../../../../layoutHelpers';
 import useCameraHelpers from './useCameraHelpers';
@@ -257,7 +258,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                 position: 'absolute',
                 top: getResponsiveHeight(112),
                 alignItems: 'center',
-                backgroundColor: '#f1f1f1',
+                backgroundColor: 'rgba(30,30,30,0.75)',
                 justifyContent: 'center',
                 borderRadius: 999,
                 width: getResponsiveHeight(36),
@@ -266,7 +267,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
               }}
             >
               <Text style={{ 
-                color: 'black', 
+                color: '#f1f1f1', 
                 fontSize: getResponsiveHeight(15), 
                 fontFamily: 'Poppins-Medium', 
               }}>
@@ -305,9 +306,14 @@ export default function GuidedCamera({ useUploadHelpers }) {
               <TouchableOpacity
                 style={{
                   position: 'absolute',
-                  top: getResponsiveHeight(308),
+                  top: getResponsiveHeight(293),
                   flexDirection: 'column',
                   alignItems: 'center',
+                  height: getResponsiveHeight(46),
+                  width: getResponsiveWidth(46),
+                  borderRadius: 99999,
+                  backgroundColor: '#f1f1f1',
+                  justifyContent: 'center',
                 }}
                 onPress={() => {
                   selectedStation.oneOff === true && selectedStation.projectName !== 'Unsorted' 
@@ -315,16 +321,7 @@ export default function GuidedCamera({ useUploadHelpers }) {
                   : handleImgUpload(manualImageObj, manualStationObj, 'camera', true)
                 }}
               >
-                <Text
-                  style={{
-                    fontSize: getResponsiveHeight(14),
-                    fontFamily: 'Poppins-Bold',
-                    color: '#99CA3C',
-                    marginBottom: getResponsiveHeight(80),
-                  }}
-                >
-                  Upload
-                </Text>
+                <EcoLineArrow />
               </TouchableOpacity>
             }
           </View>

@@ -60,6 +60,7 @@ const GalleryEdit = ({useGalleryHelpers}) => {
     newCaption1, setNewCaption1,
     newCaption2, setNewCaption2,
     canceling, setCanceling,
+    uniqueDates,
 
 
 
@@ -217,69 +218,73 @@ const GalleryEdit = ({useGalleryHelpers}) => {
                   keyboardAppearance="dark"
                 />
               </View>
-              <View style={{ paddingVertical: getResponsiveHeight(32) }}>
-                <View style={{ ...styles.line }}></View>
-              </View>
-              <TouchableOpacity
-                hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10), right: getResponsiveHeight(10) }}
-                style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(12), alignSelf: 'flex-start' }}
-                onPress={() => setDropdown2(true)}
-              >
-                {date2 &&
-                  <Text style={{ ...styles.dateText }}>{timeConverter(date2).date} {timeConverter(date2).time}</Text>
-                }
-                {!date2 && 
-                  <Text style={{ ...styles.emptyDateText }}>Select a Date</Text>
-                }
-                <View style={{ marginLeft: getResponsiveWidth(10) }}>
-                  <EcoSnapDropDownArrow />
+              {uniqueDates.length > 1 &&
+                <>
+                <View style={{ paddingVertical: getResponsiveHeight(32) }}>
+                  <View style={{ ...styles.line }}></View>
                 </View>
-              </TouchableOpacity>
-              <TouchableOpacity disabled={!date2} onPress={() => handleImageSelect(2)}>
-                {date2 && newImage2 && newImage2 !== undefined &&
-                  <ImageLoader
-                    style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7 }}
-                    img={newImage2.uri}
-                  />
-                }
-                {(!date2 || !newImage2 || newImage2 === undefined) && 
-                  <>
-                    {!date2 &&
-                      <View
-                        style={{
-                          ...styles.emptyPic,
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          width: getResponsiveWidth(358),
-                        }}
-                      >
-                        <EcoSnapEmptyPic />
-                      </View>
-                    }
-                  </>
-                }
-              </TouchableOpacity>
-              {date2 && newImage2 && newImage2 !== undefined &&
-                <TouchableOpacity hitSlop={{ bottom: getResponsiveHeight(10), right: getResponsiveHeight(10) }} onPress={() => handleImageSelect(2)} style={{alignSelf: 'flex-start'}}>
-                  <Text style={{ justifyContent: 'flex-end', ...styles.replaceText, marginTop: getResponsiveHeight(12) }}>Replace</Text>
+                <TouchableOpacity
+                  hitSlop={{ top: getResponsiveHeight(10), bottom: getResponsiveHeight(10), right: getResponsiveHeight(10) }}
+                  style={{ flexDirection: 'row', alignItems: 'center', marginBottom: getResponsiveHeight(12), alignSelf: 'flex-start' }}
+                  onPress={() => setDropdown2(true)}
+                >
+                  {date2 &&
+                    <Text style={{ ...styles.dateText }}>{timeConverter(date2).date} {timeConverter(date2).time}</Text>
+                  }
+                  {!date2 && 
+                    <Text style={{ ...styles.emptyDateText }}>Select a Date</Text>
+                  }
+                  <View style={{ marginLeft: getResponsiveWidth(10) }}>
+                    <EcoSnapDropDownArrow />
+                  </View>
                 </TouchableOpacity>
-              }
-              
-              {date2 &&
-                <View style={{ marginTop: getResponsiveHeight(28) }}>
-                  <Text style={{ ...styles.captionHeader, marginBottom: getResponsiveHeight(8) }}>CAPTION</Text>
-                  <TextInput
-                    placeholder='Add caption (optional)'
-                    multiline={true}
-                    value={newCaption2}
-                    editable={date2 !== null && date2 ? true : false}
-                    onChangeText={setNewCaption2}
-                    style={{ ...styles.captionBox, ...styles.inputText }}
-                    placeholderTextColor={styles.captionPlaceHolderText.color}
-                    placeholderStyle={styles.captionPlaceHolderText.fontFamily}
-                    keyboardAppearance="dark"
-                  />
-                </View>
+                <TouchableOpacity disabled={!date2} onPress={() => handleImageSelect(2)}>
+                  {date2 && newImage2 && newImage2 !== undefined &&
+                    <ImageLoader
+                      style={{ height: getResponsiveHeight(159), width: getResponsiveWidth(358), borderRadius: 7 }}
+                      img={newImage2.uri}
+                    />
+                  }
+                  {(!date2 || !newImage2 || newImage2 === undefined) && 
+                    <>
+                      {!date2 &&
+                        <View
+                          style={{
+                            ...styles.emptyPic,
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            width: getResponsiveWidth(358),
+                          }}
+                        >
+                          <EcoSnapEmptyPic />
+                        </View>
+                      }
+                    </>
+                  }
+                </TouchableOpacity>
+                {date2 && newImage2 && newImage2 !== undefined &&
+                  <TouchableOpacity hitSlop={{ bottom: getResponsiveHeight(10), right: getResponsiveHeight(10) }} onPress={() => handleImageSelect(2)} style={{alignSelf: 'flex-start'}}>
+                    <Text style={{ justifyContent: 'flex-end', ...styles.replaceText, marginTop: getResponsiveHeight(12) }}>Replace</Text>
+                  </TouchableOpacity>
+                }
+                
+                {date2 &&
+                  <View style={{ marginTop: getResponsiveHeight(28) }}>
+                    <Text style={{ ...styles.captionHeader, marginBottom: getResponsiveHeight(8) }}>CAPTION</Text>
+                    <TextInput
+                      placeholder='Add caption (optional)'
+                      multiline={true}
+                      value={newCaption2}
+                      editable={date2 !== null && date2 ? true : false}
+                      onChangeText={setNewCaption2}
+                      style={{ ...styles.captionBox, ...styles.inputText }}
+                      placeholderTextColor={styles.captionPlaceHolderText.color}
+                      placeholderStyle={styles.captionPlaceHolderText.fontFamily}
+                      keyboardAppearance="dark"
+                    />
+                  </View>
+                }
+                </>
               }
               <View style={{ height: getResponsiveHeight(keyboardHeight > 0 ? 450 : 200) }}></View>
             </Pressable>

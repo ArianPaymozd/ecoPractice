@@ -77,6 +77,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     updateElements,
     createVersion,
     replaceSurvey,
+    updateSurvey,
   } = useFetchHelpers()
   
   const dispatch = useDispatch()
@@ -148,6 +149,7 @@ const useModalHelpers = (useCanvasHelpers) => {
   const [selectedEvery, setSelectedEvery] = useState(1)
   const [selectedFrequency, setSelectedFrequency] = useState('daily')
   const [repeatRule, setRepeatRule] = useState({})
+  const [unixAssignDueDate, setUnixAssignDueDate] = useState(null)
   
 
   
@@ -212,9 +214,9 @@ const useModalHelpers = (useCanvasHelpers) => {
   // useEffects
   useEffect(() => {
     fillModal()
-  }, [JSON.stringify(versions), JSON.stringify(elements), JSON.stringify(docInfo), modalDocID,])
+  }, [assignDueDate, JSON.stringify(versions), JSON.stringify(elements), JSON.stringify(docInfo), modalDocID,])
   
-  
+ 
   
   
   
@@ -596,38 +598,32 @@ const useModalHelpers = (useCanvasHelpers) => {
         versionID: modalDoc.currentVersion,
         elements: modalElements,
         dueOn: assignDueDate,
+        repeatType: selectedFrequency ? selectedFrequency : null,
+        repeatRule: repeatRule ? repeatRule : null,
       }
 
       await createSurvey(newSurvey)
+      
 
     }
 
     const newSurveys = await getSurveys(modalDoc.projectID)
+
+    for (const role of assignList) {
+      const updatedSurvey = newSurveys.find(survey => survey.formID === modalDoc.formID && survey.userEmail === role.userEmail && survey.versionID === modalDoc.currentVersion) 
+      await replaceSurvey(updatedSurvey.surveyID, modalDoc.currentVersion, modalElements, assignDueDate)
+      
+    }
+
     dispatch(replaceSurveys(newSurveys))
-    //clear due date
     dispatch(replaceAssignList([]))
     dispatch(replaceAssigneeSearch(''))
     setSelectedFrequency('daily')
     dispatch(closeAssignPopup())
     dispatch(closeAssign())
+    setShowModal(false);
     dispatch(replacePopupMsg({ message: `Surveys assigned!`, success: true }));
     dispatch(triggerPopupMsgClear())
-  }
-  
-  const handleAssignRepeats = async () => {
-    await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify(
-        {
-          formID: modalDoc.formID,
-          status: true,
-        }
-      ),
-    });
   }
 
   const handleReplaceSurvey = async (surveyID) => {
@@ -892,8 +888,9 @@ const useModalHelpers = (useCanvasHelpers) => {
   }
 
   const handleSetSurveyDate = (date) => {
-    let timestamp = (new Date(date).getTime() / 1000) + 43199
+    let timestamp = (new Date(date).getTime() / 1000)
     setAssignDueDate(timestamp)
+
   }
 
   const returnExportElements = (elements, surveyElements) => {
@@ -1136,6 +1133,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     selectedEvery, setSelectedEvery,
     selectedFrequency, setSelectedFrequency,
     repeatRule, setRepeatRule,
+    unixAssignDueDate, setUnixAssignDueDate,
     
 
     sharedWith,
