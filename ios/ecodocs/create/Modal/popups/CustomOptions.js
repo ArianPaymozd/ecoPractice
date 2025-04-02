@@ -722,10 +722,6 @@ import { RRule } from 'rrule';
 									selectedValue={selectedMonth}
 									onValueChange={(itemValue, itemIndex) =>{
 										setSelectedMonth(itemValue);
-										setSelectedWeekNumber(null);
-										setSelectedYearWeekDay(null);
-										handleRemoveKey("byweekday");
-										handleRemoveKey("byweekno");
 										handleEditRule("bymonth", parseInt(itemValue));
 									}}
 									itemStyle={{
@@ -770,6 +766,7 @@ import { RRule } from 'rrule';
 								}}
 							>
 								<TouchableOpacity 
+									disabled={!selectedMonth}
 									onPress={() => {
 										setShowWeekNumber(!showWeekNumber); 
 										setShowMonth(false);
@@ -791,11 +788,12 @@ import { RRule } from 'rrule';
 										fontFamily: 'Poppins-Regular',
 										color: selectedWeekNumber ? '#cccccc' : '#717171',
 									}}>
-										{selectedWeekNumber ? selectedWeekNumber : "Week Number"}
+										{selectedWeekNumber ? weekOccurance[selectedWeekNumber] : "Week Number"}
 									</Text>
 									{selectedWeekNumber && <EcoCheck stroke={"#93DDFF"} height={16} width={16}/>}
 								</TouchableOpacity>
 								<TouchableOpacity 
+									disabled={!selectedMonth}
 									onPress={() => {
 										setShowYearWeekDay(!showYearWeekDay); 
 										setShowMonth(false);
@@ -838,9 +836,7 @@ import { RRule } from 'rrule';
 								selectedValue={selectedWeekNumber}
 								onValueChange={(itemValue, itemIndex) =>{
 									setSelectedWeekNumber(itemValue);
-									setSelectedMonth(null);
-									handleRemoveKey("bymonth");
-									handleEditRule("byweekno", parseInt(itemValue));
+									handleEditRule("bysetpos", parseInt(itemValue));
 								}}
 								itemStyle={{
 									fontSize: getResponsiveHeight(14),
@@ -853,13 +849,11 @@ import { RRule } from 'rrule';
 									left: getResponsiveWidth(16),
 								}}
 							>
-								{
-									Array(52).fill().map((_, i) => {
-										return (
-											<Picker.Item label={`${i + 1}`} value={i + 1} key={i} />
-										)
-									})
-								}
+								<Picker.Item label={"First"} value={1} />
+								<Picker.Item label={"Second"} value={2} />
+								<Picker.Item label={"Third"} value={3} />
+								<Picker.Item label={"Fourth"} value={4} />
+								<Picker.Item label={"Last"} value={-1} />
 							</Picker>
 						}
 
@@ -868,8 +862,6 @@ import { RRule } from 'rrule';
 								selectedValue={selectedYearWeekDay}
 								onValueChange={(itemValue, itemIndex) =>{
 									setSelectedYearWeekDay(itemValue);
-									setSelectedMonth(null);
-									handleRemoveKey("bymonth");
 									handleEditRule("byweekday", [RRule[days[itemValue]]]);
 								}}
 								itemStyle={{
