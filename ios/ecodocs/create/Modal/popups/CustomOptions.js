@@ -75,6 +75,7 @@ import { RRule } from 'rrule';
 		const [showMonth, setShowMonth] = useState(false)
 		const [showWeekNumber, setShowWeekNumber] = useState(false)
 		const [showYearWeekDay, setShowYearWeekDay] = useState(false)
+		const [customYearlyToggle, setCustomYearlyToggle] = useState(false)
 
 		const dispatch = useDispatch()
 
@@ -751,76 +752,117 @@ import { RRule } from 'rrule';
 							marginLeft: getResponsiveWidth(16),
 							marginBottom: showWeekNumber || showYearWeekDay ? 0 : getResponsiveHeight(60),
 						}}>
-							<Text style={{
-								fontSize: getResponsiveHeight(12.5),
-								fontFamily: 'Poppins-Medium',
-								color: showWeekNumber || showYearWeekDay  ? '#ededed' : '#717171',
-								marginBottom: getResponsiveHeight(16),
+							{selectedMonth &&
+							<View style={{
+								flexDirection: 'row',
+								justifyContent: 'space-between',
+								alignItems: 'flex-start',
 							}}>
-								Day of the week (optional)
-							</Text>
-							<View
-								style={{
-									flexDirection: 'row',
-									alignItems: 'center',
-								}}
-							>
-								<TouchableOpacity 
-									disabled={!selectedMonth}
+								<Text style={{
+									fontSize: getResponsiveHeight(12.5),
+									fontFamily: 'Poppins-Medium',
+									color: showWeekNumber || (showYearWeekDay || customYearlyToggle)  ? '#ededed' : '#717171',
+									marginBottom: getResponsiveHeight(16),
+								}}>
+									Day of the week (optional)
+								</Text>
+								<TouchableOpacity
 									onPress={() => {
-										setShowWeekNumber(!showWeekNumber); 
-										setShowMonth(false);
-										setShowFrequency(false);
-										setShowEvery(false);
+										setCustomYearlyToggle(!customYearlyToggle);
+										setShowWeekNumber(false);
+										setShowYearWeekDay(false);
+										setSelectedYearWeekDay(null);
+										setSelectedWeekNumber(null);
 									}}
 									style={{
-										flexDirection: 'row',
-										alignItems: 'center',
-										justifyContent: 'space-between',
-										paddingBottom: getResponsiveHeight(8),
-										borderBottomWidth: 1,
-										borderBottomColor: '#717171',
-										width: getResponsiveWidth(171),
+										height: getResponsiveHeight(16),
+										width: getResponsiveWidth(28),
+										backgroundColor: customYearlyToggle ? '#7da632' : '#1E1E1E',
+										borderWidth: customYearlyToggle ? 0 : 2,
+										borderColor: customYearlyToggle ? '#F1F1F1' : '#717171',
+										borderRadius: 25,
+										justifyContent: 'center',
+										alignItems: customYearlyToggle ? 'flex-end' : 'flex-start',
+										paddingHorizontal: getResponsiveWidth(2),
 									}}
 								>
-									<Text style={{
-										fontSize: getResponsiveHeight(14),
-										fontFamily: 'Poppins-Regular',
-										color: selectedWeekNumber ? '#cccccc' : '#717171',
-									}}>
-										{selectedWeekNumber ? weekOccurance[selectedWeekNumber] : "Week Number"}
-									</Text>
-									{selectedWeekNumber && <EcoCheck stroke={"#93DDFF"} height={16} width={16}/>}
-								</TouchableOpacity>
-								<TouchableOpacity 
-									disabled={!selectedMonth}
-									onPress={() => {
-										setShowYearWeekDay(!showYearWeekDay); 
-										setShowMonth(false);
-										setShowFrequency(false);
-										setShowEvery(false);
-									}}
-									style={{
-										flexDirection: 'row',
-										alignItems: 'center',
-										justifyContent: 'space-between',
-										paddingBottom: getResponsiveHeight(8),
-										borderBottomWidth: 1,
-										borderBottomColor: '#717171',
-										width: getResponsiveWidth(171),
-										marginLeft: getResponsiveWidth(15),
-									}}
-								>
-									<Text style={{
-										fontSize: getResponsiveHeight(14),
-										fontFamily: 'Poppins-Regular',
-										color: selectedYearWeekDay ? '#cccccc' : '#717171',
-									}}>
-										{selectedYearWeekDay ? selectedYearWeekDay : "Day"}
-									</Text>
-									{selectedYearWeekDay && <EcoCheck stroke={"#93DDFF"} height={16} width={16} />}
+									<View
+										style={{
+											height: getResponsiveHeight(8),
+											width: getResponsiveWidth(8),
+											backgroundColor: customYearlyToggle ? '#F1F1F1' : '#1E1E1E',
+											borderWidth: 2,
+											borderColor: customYearlyToggle ? '#F1F1F1' : '#717171',
+											borderRadius: 25,
+										}}
+									/>
 								</TouchableOpacity>
 							</View>
+							}
+							{customYearlyToggle && selectedMonth &&	
+								<View
+									style={{
+										flexDirection: 'row',
+										alignItems: 'center',
+									}}
+								>
+									<TouchableOpacity 
+										disabled={!selectedMonth}
+										onPress={() => {
+											setShowWeekNumber(!showWeekNumber); 
+											setShowMonth(false);
+											setShowFrequency(false);
+											setShowEvery(false);
+										}}
+										style={{
+											flexDirection: 'row',
+											alignItems: 'center',
+											justifyContent: 'space-between',
+											paddingBottom: getResponsiveHeight(8),
+											borderBottomWidth: 1,
+											borderBottomColor: '#717171',
+											width: getResponsiveWidth(171),
+										}}
+									>
+										<Text style={{
+											fontSize: getResponsiveHeight(14),
+											fontFamily: 'Poppins-Regular',
+											color: selectedWeekNumber ? '#cccccc' : '#717171',
+										}}>
+											{selectedWeekNumber ? weekOccurance[selectedWeekNumber] : "Week Number"}
+										</Text>
+										{selectedWeekNumber && <EcoCheck stroke={"#93DDFF"} height={16} width={16}/>}
+									</TouchableOpacity>
+									<TouchableOpacity 
+										disabled={!selectedMonth}
+										onPress={() => {
+											setShowYearWeekDay(!showYearWeekDay); 
+											setShowMonth(false);
+											setShowFrequency(false);
+											setShowEvery(false);
+										}}
+										style={{
+											flexDirection: 'row',
+											alignItems: 'center',
+											justifyContent: 'space-between',
+											paddingBottom: getResponsiveHeight(8),
+											borderBottomWidth: 1,
+											borderBottomColor: '#717171',
+											width: getResponsiveWidth(171),
+											marginLeft: getResponsiveWidth(15),
+										}}
+									>
+										<Text style={{
+											fontSize: getResponsiveHeight(14),
+											fontFamily: 'Poppins-Regular',
+											color: selectedYearWeekDay ? '#cccccc' : '#717171',
+										}}>
+											{selectedYearWeekDay ? selectedYearWeekDay : "Day"}
+										</Text>
+										{selectedYearWeekDay && <EcoCheck stroke={"#93DDFF"} height={16} width={16} />}
+									</TouchableOpacity>
+								</View>
+							}
 						</View>
 						<View
 							style={{

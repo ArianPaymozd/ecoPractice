@@ -22,11 +22,13 @@ const LoadVersion = ({useModalHelpers}) => {
     setShowRename,
     renamedDoc, setRenamedDoc,
     showLoadVersion, setShowLoadVersion,
+    previewVersion,
 
 
 
     handleRename,
     handleLoadVersion,
+    handleVersionSelection,
 
 
     styles,
@@ -89,7 +91,7 @@ const LoadVersion = ({useModalHelpers}) => {
             <EcoButton 
               subtext={'Load'}
               color={'#76b1cc'}
-              onPress={ () => {handleLoadVersion()}}
+              onPress={ () => {handleLoadVersion(); handleVersionSelection(previewVersion)}}
             />
           </View>
 

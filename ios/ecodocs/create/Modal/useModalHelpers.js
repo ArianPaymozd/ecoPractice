@@ -149,8 +149,6 @@ const useModalHelpers = (useCanvasHelpers) => {
   const [selectedEvery, setSelectedEvery] = useState(1)
   const [selectedFrequency, setSelectedFrequency] = useState('daily')
   const [repeatRule, setRepeatRule] = useState({})
-  const [unixAssignDueDate, setUnixAssignDueDate] = useState(null)
-  
 
   
   
@@ -214,9 +212,7 @@ const useModalHelpers = (useCanvasHelpers) => {
   // useEffects
   useEffect(() => {
     fillModal()
-  }, [assignDueDate, JSON.stringify(versions), JSON.stringify(elements), JSON.stringify(docInfo), modalDocID,])
-  
- 
+  }, [assignDueDate, JSON.stringify(versions), JSON.stringify(elements), JSON.stringify(docInfo), modalDocID, forms])
   
   
   
@@ -291,6 +287,21 @@ const useModalHelpers = (useCanvasHelpers) => {
     setRepeatRule(rule)
 }
 
+  const updateVersion = async () => {
+    await updateForm(modalDoc.formID, 'currentVersion', docInfo.currentVertsion);
+    await updateForm(modalDoc.formID, 'lastModified', docInfo.lastModified);
+
+    // const { template, elements } = await getTemplate(modalDoc.formID);
+    // const docs = await getTemplates()
+    
+    // setModalElements(elements);
+    // dispatch(replaceForms(docs));
+    // dispatch(replaceElements(elements));
+    // dispatch(replaceDocInfo(template));
+    // dispatch(replaceAssignList([]));
+      
+  
+  }
   
   const fillModal = async () => {
     if (modalDocID.length) {
@@ -816,7 +827,7 @@ const useModalHelpers = (useCanvasHelpers) => {
 
   const handleLoadVersion = async () => {
     const {elements, template} = await getFormVersion(modalDocID, previewVersion.versionID)
-    console.log("DIMENSIONS", template.height, template.width)
+    //console.log("DIMENSIONS", template.height, template.width)
     dispatch(replaceElements(elements))
     dispatch(replaceDocInfo(template))
     if (showDocs) {
@@ -842,6 +853,7 @@ const useModalHelpers = (useCanvasHelpers) => {
 		dispatch(replaceAssignList([]));
     
   }
+  
   
   const handleAssignList = (role) => {
     const exists = assignList.some((i) => i === role)
@@ -1127,7 +1139,6 @@ const useModalHelpers = (useCanvasHelpers) => {
     selectedEvery, setSelectedEvery,
     selectedFrequency, setSelectedFrequency,
     repeatRule, setRepeatRule,
-    unixAssignDueDate, setUnixAssignDueDate,
     
 
     sharedWith,
