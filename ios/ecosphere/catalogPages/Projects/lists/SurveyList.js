@@ -114,7 +114,9 @@ const SurveyList = ({useProjectHelpers}) => {
     
     return (
       Date.now() / 1000 > survey.dueOn ? (
-        <View
+        <TouchableOpacity
+          key={idx}
+          onPress={() => {dispatch(replaceDocID(doc.formID)); dispatch(replaceDocUserState("consumer")); dispatch(replaceAppState(2)); dispatch(replaceDocsSurveyVersion(survey.surveyID))}}
           style={{
             width: isTablet ? getResponsiveTabletWidth(348) : getResponsiveWidth(358),
             height: isTablet ? getResponsiveTabletHeight(152) : getResponsiveHeight(150),
@@ -209,7 +211,7 @@ const SurveyList = ({useProjectHelpers}) => {
             }
           </View>
         </View>
-      </View>
+      </TouchableOpacity>
       ) : (
         <TouchableOpacity
           key={idx}
