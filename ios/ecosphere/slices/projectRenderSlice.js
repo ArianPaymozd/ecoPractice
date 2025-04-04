@@ -38,6 +38,7 @@ const projectRendersSlice = createSlice({
     unsortedSelectBlueFrame: false,
     unsortedMoveData:[],
     selectorMode: false,
+    showDCDrag: false,
   },
   reducers: {
     openDropdownAction: state => {
@@ -75,6 +76,12 @@ const projectRendersSlice = createSlice({
     },
     closeArchive: state => {
       state.showArchive = false
+    },
+    openDCDrag: state => {
+      state.showDCDrag = true
+    },
+    closeDCDrag: state => {
+      state.showDCDrag = false
     },
     openUnsortedSelectBlueFrame: state => {
       state.unsortedSelectBlueFrame = true
@@ -263,6 +270,8 @@ export const {
   replaceUnsortedMoveData,
   openSelectorMode,
   closeSelectorMode,
+  openDCDrag,
+  closeDCDrag,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -299,6 +308,7 @@ export const selectShowUnsortedArchive = state => state.projectRender.showUnsort
 export const selectUnsortedSelectBlueFrame = state => state.projectRender.unsortedSelectBlueFrame
 export const selectUnsortedMoveData = state => state.projectRender.unsortedMoveData
 export const selectSelectorMode = state => state.projectRender.selectorMode
+export const selectShowDCDrag = state => state.projectRender.showDCDrag
 
 
 export default projectRendersSlice.reducer

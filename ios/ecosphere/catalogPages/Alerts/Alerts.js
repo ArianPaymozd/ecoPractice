@@ -2,6 +2,8 @@
 import PreviewPage from './pages/PreviewPage';
 import RequestPage from './pages/RequestPage';
 import useAlertHelpers from './useAlertHelpers';
+import DataCenter from './pages/DataCenter';
+import useProjectHelpers from '../Projects/useProjectHelpers';
 
 
 const Alerts = () => {
@@ -15,8 +17,8 @@ const Alerts = () => {
 
   return (
     <>
-      <RequestPage useAlertHelpers={helpers} />
-      {showPreview && <PreviewPage useAlertHelpers={helpers} />}
+      <DataCenter useProjectHelpers={useProjectHelpers} />
+      {/* {showPreview && <PreviewPage useAlertHelpers={helpers} />} */}
     </>
   );
 };

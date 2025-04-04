@@ -126,7 +126,7 @@ const MainNav = ({ setOmnibarSelectionState, omnibarSelectionState }) => {
               : { ...styles.selected, fontSize: getResponsiveHeight(13) }
             }
           >
-            Alerts
+            Data
           </Text>
         </TouchableOpacity>
       </View>

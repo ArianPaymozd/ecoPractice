@@ -103,31 +103,31 @@ const ResponseList = ({useProjectHelpers}) => {
           onPress={() => {dispatch(replaceDocID(doc.formID)); dispatch(replaceDocUserState("consumer")); dispatch(replaceAppState(2)); dispatch(replaceDocsSurveyVersion(survey.surveyID))}}
           style={{
             width: isTablet ? getResponsiveTabletWidth(348) : getResponsiveWidth(358),
-            height: isTablet ? getResponsiveTabletHeight(152) : getResponsiveHeight(150),
-            backgroundColor: "rgba(90, 90, 90,0.62)",
-            marginBottom: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(12),
-            borderRadius: 5,
+            height: isTablet ? getResponsiveTabletHeight(152) : getResponsiveHeight(105),
+            backgroundColor: "#424242",
+            marginBottom: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(8),
+            borderRadius: 3,
             padding: isTablet ? getResponsiveTabletHeight(16) : getResponsiveHeight(16),
             flexDirection: 'row',
           }}
         >
           {!doc.image && <View 
             style={{
-              width: isTablet ? getResponsiveTabletWidth(93) : getResponsiveWidth(91),
-              height: isTablet ? getResponsiveTabletHeight(120) : getResponsiveHeight(111),
+              width: isTablet ? getResponsiveTabletWidth(93) : getResponsiveWidth(56),
+              height: isTablet ? getResponsiveTabletHeight(120) : getResponsiveHeight(73),
               backgroundColor: '#afafaf',
             }}
           />}
             {doc.image && <Image
               style={{
-                width: isTablet ? getResponsiveTabletWidth(93) : getResponsiveWidth(91),
-                height: isTablet ? getResponsiveTabletHeight(120) : getResponsiveHeight(111),
+                width: isTablet ? getResponsiveTabletWidth(93) : getResponsiveWidth(56),
+                height: isTablet ? getResponsiveTabletHeight(120) : getResponsiveHeight(73),
               }}
               source={{uri: doc.image}}
             />}
             <View
               style={{
-                marginLeft: isTablet ? getResponsiveTabletWidth(16) : getResponsiveWidth(16),
+                marginLeft: isTablet ? getResponsiveTabletWidth(16) : getResponsiveWidth(12),
                 justifyContent: 'space-between',
               }}
             >
@@ -135,10 +135,10 @@ const ResponseList = ({useProjectHelpers}) => {
               <Text
                 numberOfLines={2}
                 style={{
-                  fontFamily: 'Poppins-Medium',
+                  fontFamily: 'Poppins-SemiBold',
                   color: '#f1f1f1',
-                  fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(13.5),
-                  maxWidth: isTablet ? getResponsiveTabletWidth(186) : getResponsiveWidth(197),
+                  fontSize: isTablet ? getResponsiveTabletHeight(15) : getResponsiveHeight(14),
+                  maxWidth: isTablet ? getResponsiveTabletWidth(186) : getResponsiveWidth(248),
                 }}
               >
                 {doc.formName}
@@ -146,20 +146,20 @@ const ResponseList = ({useProjectHelpers}) => {
               <Text
                 numberOfLines={1}
                 style={{
-                  fontFamily: 'Poppins-Medium',
+                  fontFamily: 'Poppins-Regular',
                   color: '#CCCCCC',
-                  fontSize: isTablet ? getResponsiveTabletHeight(13) : getResponsiveHeight(11),
-                  marginTop: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(8),
-                  maxWidth: isTablet ? getResponsiveTabletWidth(207) : getResponsiveWidth(217),
+                  fontSize: isTablet ? getResponsiveTabletHeight(13) : getResponsiveHeight(10),
+                  marginTop: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(4),
+                  maxWidth: isTablet ? getResponsiveTabletWidth(207) : getResponsiveWidth(248),
                 }}
               >
                 Submitted by {survey.userName}
               </Text>
             </View>
               <Text style={{
-                fontFamily: 'Poppins-SemiBold',
+                fontFamily: 'Poppins-Medium',
                 color: '#7DA632',
-                fontSize: isTablet ? getResponsiveTabletHeight(13) : getResponsiveHeight(12),
+                fontSize: isTablet ? getResponsiveTabletHeight(13) : getResponsiveHeight(11.5),
               }}>
                 Submitted on: {timeConverter(survey.completedOn).date}
               </Text>

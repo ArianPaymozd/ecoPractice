@@ -2692,7 +2692,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
         dispatch(replaceVersions(versions))
         dispatch(replaceElements(elements))
         dispatch(replaceDocInfo(template))
-        console.log('hiiiiiiiiiiiii',docInfo)
         dispatch(replaceForms(docs))
         undo.current = []
         redo.current = []

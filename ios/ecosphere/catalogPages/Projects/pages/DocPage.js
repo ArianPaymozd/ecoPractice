@@ -354,7 +354,7 @@ const DocPage = ({useProjectHelpers}) => {
         paddingHorizontal: isTablet ? getResponsiveTabletHeight(24) : getResponsiveWidth(16),
       }}>
         <ScrollView style={{ 
-          height: isTablet ? getResponsiveTabletHeight(698) : !searching ? getResponsiveHeight(420) : getResponsiveHeight(deviceHeight),
+          height: isTablet ? getResponsiveTabletHeight(698) : !searching ? getResponsiveHeight(500) : getResponsiveHeight(deviceHeight),
           width: isTablet ? getResponsiveTabletWidth(720) : getResponsiveWidth(358),
         }}>
           <Pressable>
