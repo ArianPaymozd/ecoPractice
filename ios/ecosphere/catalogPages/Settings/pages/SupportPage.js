@@ -18,7 +18,6 @@ import { gridArea } from '../../../../layoutHelpers';
 import { useEffect, useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { editLogo, editProfilePicture } from '../../../helpers/awsHelpers';
 import { useUniversalState } from '../../../../Context';
 import { checkOrg, checkToken, updateLastOrg } from '../../../helpers/fetchHelpers';
 

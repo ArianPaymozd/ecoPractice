@@ -8,6 +8,7 @@ import permissionsSlice from './slices/permissionsSlice'
 import globalDataSlice from './slices/globalDataSlice'
 import devtoolsEnhancer from 'redux-devtools-expo-dev-plugin'
 import snapDataSlice from './ecosnap/slices/snapDataSlice'
+import sphereSlice from './ecosphere/LocalData/sphereSlice'
 
 export default configureStore({
   reducer: {
@@ -19,6 +20,7 @@ export default configureStore({
     orgData: orgDataSlice,
     permissions: permissionsSlice,
     snapData: snapDataSlice,
+    sphere: sphereSlice,
   },
   devTools: false,
   enhancers: (getDefaultEnhancers) => 

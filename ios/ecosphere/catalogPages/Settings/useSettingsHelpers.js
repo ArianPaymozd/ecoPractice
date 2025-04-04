@@ -48,6 +48,7 @@ import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalVal
 import { replaceLogo, replaceOrg, replaceOrgCode, replaceOrgs, replaceRoles } from '../../../slices/orgDataSlice';
 import { replacePermissions } from '../../../slices/permissionsSlice';
 import { editUserEmail, replaceAuthState, replaceFiltered, replaceFirstName, replaceLastName, replaceProfilePicture, replaceProjectID, replaceProjects, replaceUserRole } from '../../../slices/globalDataSlice';
+import { useUserControlers } from '../../LocalData/controllers/userController';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
@@ -81,6 +82,11 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     fillPermissionInfo,
     fillRoleInfo,
   } = useInfoHelpers()
+
+  const {
+    updateProfilePicture,
+    updateUserInfo,
+  } = useUserControlers();
       
       
   const dispatch = useDispatch();
@@ -368,6 +374,11 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     }
 
     try {
+      await updateUserInfo({
+        userEmail: userEmail,
+        firstName: newFirstName,
+        lastName: newLastName,
+      })
       const data = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/update`, {
         method: 'POST',
         headers: {
@@ -394,7 +405,8 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     }
 
     if (newProfilePicture) {
-      const link = await editProfilePicture(userEmail, newProfilePicture);
+      const link = await updateProfilePicture({image: newProfilePicture.uri});
+      await editProfilePicture(userEmail, newProfilePicture);
       dispatch(replaceProfilePicture(link));
     }
 
