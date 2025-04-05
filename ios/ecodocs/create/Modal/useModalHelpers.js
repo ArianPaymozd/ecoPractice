@@ -55,7 +55,6 @@ const useModalHelpers = (useCanvasHelpers) => {
     showVersionSelection,
     selectedVersion,
     assignList,
-    showAssign,
     showRepeatSelection,
     
   } = useGlobalState();
@@ -124,7 +123,8 @@ const useModalHelpers = (useCanvasHelpers) => {
   const [showExport, setShowExport] = useState(false)
   const [showPreview, setShowPreview] = useState(false) 
   const [showUpload, setShowUpload] = useState(false)
-  const [showAssignDocument, setShowAssignDocument] = useState(populateModal)
+  const [showAssignDocument, setShowAssignDocument] = useState(false)
+  const [showAssign, setShowAssign] = useState(populateModal)
   const [showShareTemplate, setShowShareTemplate] = useState(false)
   const [showTags, setShowTags] = useState(false)
   const [showRename, setShowRename] = useState(false)
@@ -625,7 +625,8 @@ const useModalHelpers = (useCanvasHelpers) => {
     dispatch(replaceAssigneeSearch(''))
     setSelectedFrequency('daily')
     dispatch(closeAssignPopup())
-    dispatch(closeAssign())
+    setShowAssign(false)
+    //dispatch(closeAssign())
     setShowModal(false);
     dispatch(replacePopupMsg({ message: `Surveys assigned!`, success: true }));
     dispatch(triggerPopupMsgClear())
@@ -1139,6 +1140,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     selectedEvery, setSelectedEvery,
     selectedFrequency, setSelectedFrequency,
     repeatRule, setRepeatRule,
+    showAssign, setShowAssign,
     
 
     sharedWith,

@@ -1,4 +1,4 @@
-import { Pressable, TouchableOpacity, View } from "react-native"
+import { Text, Pressable, TouchableOpacity, View } from "react-native"
 import Animated, { StretchInY, StretchOutY, useAnimatedStyle, useDerivedValue, useSharedValue, withSpring, withTiming } from "react-native-reanimated"
 import TextComponent from "../../../../global/elements/TextComponent"
 import SingleLineInput from "../../../../global/elements/SingleLineInput"
@@ -51,6 +51,9 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
     showAssignConditional, setShowAssignConditional,
     selectedConditional, setSelectedConditional,
     updateTop,
+    optionalQuestions, setOptionalQuestions,
+    requiredQuestions, setRequiredQuestions,
+    required, setRequired,
 
 
     dragY,
@@ -64,6 +67,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
     selectedHeight,
 
 		handleSelectElement,
+    handleRequirement
 	} = usePreviewHelpers
 
 	const {
@@ -122,6 +126,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
           zIndex: isSelected() ? 20 : 1,
           left: element.subID ? getResponsiveWidth(16) : 0,
           width: "100%",
+          //backgroundColor: 'red',
           transform: [
             {translateY: 0},
             {scaleY: 1}
@@ -207,6 +212,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
           }}
         />
       }
+    <View>
       <Pressable
         style={{
           position: "relative",
@@ -218,8 +224,9 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
           borderWidth: element.cellID ? 1 : 0,
           borderColor: "rgba(154, 154, 154, 0.75)",
           paddingVertical: element.cellID  ? getResponsiveHeight(1) : 0,
-          paddingLeft: element.elementType === "text" ? getResponsiveHeight(16) : 0,
-          backgroundColor: element.cellID && element.elementType === "text" ? "#D9D9D9" : "#F1F1F1",
+          //paddingLeft: element.elementType === "text" ? getResponsiveHeight(16) : 0,
+          //backgroundColor: element.cellID && element.elementType === "text" ? "#D9D9D9" : "#F1F1F1",
+          //backgroundColor: 'blue'
         }}
       >
         {element.elementType === "text" && <TextComponent element={element} />}
@@ -252,7 +259,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
             left: 0,
             width: "100%",
             height: "100%",
-            zIndex: 100
+            zIndex: 100,
           }}
         />
         {element.addHeight > 5 &&
@@ -272,6 +279,49 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
           </SvgButton>
         }
       </Pressable>
+      
+      {element.elementType !== "text" &&
+        <View style={{
+          flexDirection: 'row',
+          justifyContent: 'flex-end',
+        }}>
+          <Text style={{
+            fontSize: getResponsiveHeight(13),
+            color: '#1e1e1e',
+            fontFamily: 'Inter-Regular',
+            marginRight: getResponsiveWidth(8),
+          }}>
+            Required
+          </Text>
+
+          <TouchableOpacity
+            onPress={() => {handleRequirement(element.elementID)}}
+            style={{
+              height: getResponsiveHeight(16),
+              width: getResponsiveWidth(28),
+              backgroundColor: element.required ? '#76B1CC' : '#c2c2c2',
+              borderWidth: 2,
+              borderColor: element.required ? '#76B1CC' : '#c2c2c2',
+              borderRadius: 25,
+              justifyContent: 'center',
+              alignItems: element.required ? 'flex-end' : 'flex-start',
+              paddingHorizontal: getResponsiveWidth(2),
+            }}
+          >
+            <View
+              style={{
+                height: getResponsiveHeight(8),
+                width: getResponsiveWidth(8),
+                backgroundColor: '#F1F1F1',
+                borderWidth: 2,
+                borderColor: '#F1F1F1',
+                borderRadius: 25,
+              }}
+            />
+          </TouchableOpacity>
+        </View>
+      }
+      </View>
     </Animated.View>
     </>
   )

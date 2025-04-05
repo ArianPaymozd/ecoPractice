@@ -33,6 +33,8 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 	const {
 		setShowPreviewMode,
 		cameFromModal,
+		surveyElements,
+		previewElements,
 	} = useGlobalState()
 
 	const helpers = usePreviewHelpers({ useCanvasHelpers, useCreateHelpers })
@@ -188,6 +190,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 				paddingTop: isTablet ? getResponsiveTabletHeight(24) : getResponsiveHeight(16),
 			}}>
 				<Pressable>
+					{/* {console.log('hey',previewElements)} */}
 					{
 						!isStatic &&
 						<GestureDetector gesture={drag}>
@@ -199,44 +202,6 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 										return [<Animateditem element={found.value} useCanvasHelpers={useCanvasHelpers} usePreviewHelpers={helpers} idx={idx} />]
 									})
 								}
-								<View style={{
-									flexDirection: 'row',
-									justifyContent: 'space-between',
-								}}>
-									<Text style={{
-										fontSize: getResponsiveHeight(12.5),
-										color: '#1e1e1e',
-										fontFamily: 'Inter-Regular'
-									}}>
-										Required
-									</Text>
-
-									<TouchableOpacity
-										//onPress={() => handleUpdatePermissions(selectedMember.email, 'edit', !selectedMember[`${modalProjectID}_edit`])}
-										style={{
-											height: getResponsiveHeight(16),
-											width: getResponsiveWidth(28),
-											backgroundColor: '#76B1CC',
-											//borderWidth: selectedMember[`${modalProjectID}_edit`] ? 0 : 2,
-											borderColor: '#F1F1F1',
-											borderRadius: 25,
-											justifyContent: 'center',
-											alignItems: 'flex-end',
-											paddingHorizontal: getResponsiveWidth(2),
-										}}
-									>
-										<View
-											style={{
-												height: getResponsiveHeight(8),
-												width: getResponsiveWidth(8),
-												backgroundColor: '#F1F1F1',
-												borderWidth: 2,
-												borderColor: '#F1F1F1',
-												borderRadius: 25,
-											}}
-										/>
-									</TouchableOpacity>
-								</View>
 								{
 									listRef.current && listRef.current.seperators.flatMap((element, idx) => {
 										if (element.value.subID) {

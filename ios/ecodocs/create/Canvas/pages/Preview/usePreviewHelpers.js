@@ -55,6 +55,9 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   
 
   // STATE VALUES
+  const [requiredQuestions, setRequiredQuestions] = useState(0)
+  const [optionalQuestions, setOptionalQuestions] = useState(0)
+  const [required, setRequired] = useState(true)
   const [selectedElement, setSelectedElement] = useState(null)
   const [elementInfo, setElementInfo] = useState({})
   const [seperatorInfo, setSeperatorInfo] = useState({})
@@ -267,8 +270,8 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
         current.top = top;
         height += current.height
         animatedList.value[current.value.elementID] = top
-        top += current.height + getResponsiveHeight(4);
-        height += getResponsiveHeight(4)
+        top += current.height + getResponsiveHeight(40);
+        height += getResponsiveHeight(40)
         if (current.next?.value.elementType === "text" && !current.next?.value.subID) {
           top += getResponsiveHeight(92)
           height += getResponsiveHeight(92)
@@ -455,7 +458,11 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     addHeight(id, height) {
       const node = this.find(id);
       if (!node) return;
-      node.height = height;
+      if (node.value.elementType === "text") {
+        node.height = height;
+      } else {
+        node.height = height + getResponsiveHeight(8);
+      }
       setHeightsFound(prev => ({
         ...prev,
         [id]: height
@@ -672,6 +679,12 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     }
   }, [JSON.stringify(heightsFound)])
 
+  useEffect(() => {
+    for (let element in previewElements) {
+      element['required'] = true
+    }
+  }, [previewElements])
+
 
 
   
@@ -852,6 +865,19 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   
   
   // HANDLERS
+  // const handleRequirement = async (element) => {
+  //   await fetch(`${REACT_APP_ECODOCS_SERVER}/api/elements/update`, {
+  //     method: 'POST',
+  //     headers: {
+  //       Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //       'Content-Type': 'application/json',
+  //     },
+  //     body: JSON.stringify({
+  //       //elementID, versionID, key, value
+  //     }),
+  //   });
+  // };
+
   const handleSelectElement = (element, dragType) => {
     dragY.value = 0
     curNodeRef.current = element
@@ -1097,6 +1123,9 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     totalHeight, setTotalHeight,
     showAssignConditional, setShowAssignConditional,
     selectedConditional, setSelectedConditional,
+    optionalQuestions, setOptionalQuestions,
+    requiredQuestions, setRequiredQuestions,
+    required, setRequired,
 
 
     listRef,
@@ -1119,6 +1148,7 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
     handleBack,
     handleAssignConditional,
     handleToggleStatic,
+    handleRequirement,
   }
 }
 

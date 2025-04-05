@@ -78,7 +78,6 @@ const Radio = ({ element, index, useCanvasHelpers }) => {
 							const size = element[`radio_${idx}_size`]
 							const optionAmount = Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_label")).length
 							const circleWidth = selected && selected.elementID === element.elementID ? resizeHeight.value / (optionAmount * 2) + (circleMargin + 2) : element.height / (optionAmount * 2) + (circleMargin + 2)
-							console.log("CIRCLE WIDTH", circleWidth)
 
 							return (
 								<View style={{

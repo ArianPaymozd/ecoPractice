@@ -168,7 +168,7 @@ const StaticItem = memo(({element, idx, useCanvasHelpers, usePreviewHelpers}) =>
             {translateY: 0},
             {scaleY: 1}
           ],
-          marginBottom: isTablet ? getResponsiveTabletHeight(48) : getResponsiveHeight(60),
+          marginBottom: isTablet && element.elementType !== 'text' ? getResponsiveTabletHeight(48) : element.elementType !== 'text' ? getResponsiveHeight(28) : getResponsiveHeight(8),
           paddingHorizontal: isTablet ? getResponsiveTabletWidth(117) : getResponsiveWidth(0),
         }, 
       ]}

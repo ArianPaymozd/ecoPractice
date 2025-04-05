@@ -87,7 +87,7 @@ const useConsumeHelpers = () => {
     humidity: true, 
   }
   const [totalQuestions, setTotalQuestions] = useState(surveyElements.filter(element => inputs[element.elementType]).length)
-
+  //const [optionalQuestions, setOptionalQuestions] = useState(surveyElements.filter(element => element.optional === true && inputs[element.elementType]).length)
   
   
   

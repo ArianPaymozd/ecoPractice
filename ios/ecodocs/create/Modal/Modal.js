@@ -64,7 +64,6 @@ const Modal = ({useCanvasHelpers}) => {
     showCustomRepeat,
     showReassign,
     customFrequency,
-    showAssign,
   } = useGlobalState()
 
   const helpers = useModalHelpers(useCanvasHelpers)
@@ -91,6 +90,7 @@ const Modal = ({useCanvasHelpers}) => {
     showOverwrite, setShowOverwrite,
     showTeammateResponse, setShowTeammateResponse,
     modalVersions, setModalVersions,
+    showAssign, setShowAssign,
 
     handleSelectDocument,
     handleFavorite,
@@ -531,7 +531,7 @@ const Modal = ({useCanvasHelpers}) => {
             <TouchableOpacity 
               hitSlop={getResponsiveHeight(10)} 
               //onPress={() => handleOpenAssign()}
-              onPress = {() => dispatch(openAssign())}  
+              onPress = {() => setShowAssign(true)}  
               style={{flexDirection: 'row', marginTop: getResponsiveHeight(20), alignItems: 'center'}}>
               <EcoAssign />
               <Text 

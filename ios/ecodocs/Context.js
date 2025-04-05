@@ -42,6 +42,7 @@ export function ContextProvider({ children }) {
   const [showCanvas, setShowCanvas] = useState(false)
   const [showDocs, setShowDocs] = useState(false)
   const [modalDocID, setModalDocID] = useState(null)
+  
 
   const dispatch = useDispatch()
 
@@ -58,7 +59,6 @@ export function ContextProvider({ children }) {
   const selectedVersion = useSelector(selectSelectedVersion)
   const assignList = useSelector(selectAssignList)
   const showAssignPopup = useSelector(selectShowAssignPopup)
-  const showAssign = useSelector(selectShowAssign)
   const assigneeSearch = useSelector(selectAssigneeSearch)
   const filteredAssignees = useSelector(selectFilteredAssignees)
   const isFocused = useSelector(selectIsFocused)
@@ -130,7 +130,6 @@ export function ContextProvider({ children }) {
         selectedVersion,
         assignList,
         showAssignPopup,
-        showAssign,
         assigneeSearch,
         filteredAssignees,
         isFocused,

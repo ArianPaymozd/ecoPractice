@@ -57,6 +57,7 @@ const NewAssign = ({useModalHelpers}) => {
     replaceSurveyID, setReplaceSurveyID,
     replaceRole, setReplaceRole,
 		modalVersions, setModalVersions,
+		showAssign, setShowAssign,
 
 
 
@@ -558,7 +559,8 @@ const NewAssign = ({useModalHelpers}) => {
 						paddingVertical={6}
 						onPress={() => {
 							dispatch(closeVersionSelection());
-							dispatch(closeAssign())
+							//dispatch(closeAssign())
+							setShowAssign(false)
 							setShowModal(false);
 							dispatch(replaceAssignList([]));
 						}}
