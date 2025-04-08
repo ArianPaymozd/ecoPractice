@@ -57,6 +57,7 @@ export async function updateProject(req) {
     { projectID: req.body.projectID },
     { [`${req.key}`]: req.value },
   );
+  await AsyncStorage.setItem('Projects', JSON.stringify(project))
   return project;
 }
 
@@ -67,6 +68,7 @@ export async function moveProject(req) {
     { projectID: req.projectID },
     { folder : req.body.folder },
    );
+   await AsyncStorage.setItem('Projects', JSON.stringify(project))
   return project;
 }
 
@@ -77,6 +79,7 @@ export async function favoriteProject(req) {
     {projectID: req.body.projectID },
     { [`favorite`] : req.body.status },
   );
+  await AsyncStorage.setItem('Projects', JSON.stringify(project))
   return project;
 }
 
@@ -87,6 +90,7 @@ export async function archiveProject(req) {
     { projectID: req.body.projectID },
     { [`archived`] : req.body.status, archivedAt: Date.now() / 1000 },
   );
+  await AsyncStorage.setItem('Projects', JSON.stringify(project))
   return project;
 }
 
@@ -97,6 +101,7 @@ const deleteProject = async (req) => {
     Projects,
     { projectID: req.projectID },
   );
+  await AsyncStorage.setItem('Projects', JSON.stringify(project))
   // await Permissions.updateMany(
   //   { [`${projectID}_view`] : true },
   //   { 

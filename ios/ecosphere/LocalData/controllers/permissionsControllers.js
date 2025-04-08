@@ -19,6 +19,7 @@ export const addUserToProjectHelper = async (email, projectID, role = 2, creator
       [`${projectID}_view`] : true 
     },
   );
+  await AsyncStorage.setItem('Permissions', JSON.stringify(project))
   return project;
 }
 
@@ -27,11 +28,12 @@ export const addUserToProject = async (req) => {
 }
 
 export const removeUserFromProjectHelper = async (email, projectID) => {
-  await findOneAndUpdate(
+  const perm = await findOneAndUpdate(
     "Permissions",
      { email: email },
      { [`${projectID}_view`] : false },
   );
+  await AsyncStorage.setItem('Permissions', JSON.stringify(perm))
 }
 
 export const removeUserFromProject = async (req) => {
@@ -47,6 +49,7 @@ export const removeUserFromAllProjects = async (email, orgCode) => {
       { email: email },
       { [`${project.projectID}_view`] : false },
     );
+    await AsyncStorage.setItem('Permissions', JSON.stringify(newPerm))
   }
 }
 
@@ -56,6 +59,7 @@ export const updatePermissionsName = async (email, name) => {
      { email: email },
      { name : name },
   );
+  await AsyncStorage.setItem('Permissions', JSON.stringify(newPerm))
 }
 
 export const updateProjectUserHelper = async (email, key, value, projectID) => {
@@ -64,11 +68,11 @@ export const updateProjectUserHelper = async (email, key, value, projectID) => {
      { email: email },
      { [`${projectID}_${key}`] : value },
   );
+  await AsyncStorage.setItem('Permissions', JSON.stringify(newPerm))
 }
 
 export const updateProjectUser = async (req) => {
   await updateProjectUserHelper(req.email, req.key, req.value, req.projectID)
-  res.end()
 }
 
 export const addUserToAllProjects = async (email, orgCode, role) => {
@@ -97,5 +101,5 @@ export const addUserToAllProjects = async (email, orgCode, role) => {
 export const getUnassignedUsers = async (req) => {
   const Permissions = JSON.parse(await AsyncStorage.getItem('Permissions'))
   const users = await find(Permissions, {[`${req.body.projectID}_view`]: false});
-  res.json(users);
+  return users;
 }
