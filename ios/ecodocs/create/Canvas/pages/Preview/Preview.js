@@ -155,7 +155,7 @@ const Preview = ({ useCanvasHelpers, useCreateHelpers }) => {
 
 					<TouchableOpacity
 						hitSlop={getResponsiveHeight(10)}
-						onPress={() => handleSubmit()}
+						onPress={() => {handleSubmit(); handleBack()}}
 					>
 						<Text
 							style={{

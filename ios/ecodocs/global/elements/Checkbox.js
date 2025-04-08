@@ -15,6 +15,9 @@ const Checkbox = ({element, handler}) => {
       style={{
         width: "100%",
         backgroundColor: "#f1f1f1",
+        alignItems: "center",
+        flexDirection: "row",
+        justifyContent: "space-between",
       }}
     >
       {

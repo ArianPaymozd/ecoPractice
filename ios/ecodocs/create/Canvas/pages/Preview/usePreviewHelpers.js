@@ -663,7 +663,11 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   useEffect(() => {
     const list = new List()
     for (let i of previewElements) {
-      list.append(i)
+      const newElement = { ...i }
+      if (newElement.required === undefined) {
+        newElement['required'] = true
+      }
+      list.append(newElement)
     }
     list.print()
     listRef.current = list  
@@ -865,18 +869,17 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   
   
   // HANDLERS
-  // const handleRequirement = async (element) => {
-  //   await fetch(`${REACT_APP_ECODOCS_SERVER}/api/elements/update`, {
-  //     method: 'POST',
-  //     headers: {
-  //       Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-  //       'Content-Type': 'application/json',
-  //     },
-  //     body: JSON.stringify({
-  //       //elementID, versionID, key, value
-  //     }),
-  //   });
-  // };
+  const handleRequirement = (element) => {
+    const newElement = {...element}
+    if (newElement.required === undefined) {
+      newElement['required'] =  true;
+    } else {
+      newElement['required'] = !newElement.required;
+    }
+    listRef.current.editNodeValue(newElement)
+    setUpdateTop(prev => prev + 1)
+    console.log(listRef.current.find(element.elementID))
+  };
 
   const handleSelectElement = (element, dragType) => {
     dragY.value = 0

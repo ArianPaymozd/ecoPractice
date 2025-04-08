@@ -52,7 +52,8 @@ const useConsumeHelpers = () => {
   const [showWildlifeSearch, setShowWildlifeSearch] = useState(false)
   const [checkedItems, setCheckedItems] = useState({})
   const [selectedWildlife, setSelectedWildlife] = useState(null)
-  
+  const [answeredRequiredQuestions, setAnsweredRequiredQuestions] = useState(0)
+  const [answeredOptionalQuestions, setAnsweredOptionalQuestions] = useState(0)
   
   
   
@@ -87,7 +88,8 @@ const useConsumeHelpers = () => {
     humidity: true, 
   }
   const [totalQuestions, setTotalQuestions] = useState(surveyElements.filter(element => inputs[element.elementType]).length)
-  //const [optionalQuestions, setOptionalQuestions] = useState(surveyElements.filter(element => element.optional === true && inputs[element.elementType]).length)
+  const [optionalQuestions, setOptionalQuestions] = useState(surveyElements.filter(element => element.required === false && inputs[element.elementType]).length)
+  const [requiredQuestions, setRequiredQuestions] = useState(surveyElements.filter(element => element.required === true && inputs[element.elementType]).length)
   
   
   
@@ -100,6 +102,8 @@ const useConsumeHelpers = () => {
   // useEffects
   useEffect(() => {
     let count = 0
+    let required = 0
+    let optional = 0
 
     surveyElements.forEach((element) => {
       let found = false
@@ -109,8 +113,13 @@ const useConsumeHelpers = () => {
           if (element[key] === true) {
             found = true
             count++
+            if (element.required === true) {
+              required++
+            } else {
+              optional++
+            }
           }
-          return
+          //return
         })
       }
 
@@ -122,6 +131,24 @@ const useConsumeHelpers = () => {
         if (check) {
           found = true
           count++
+          if (element.required === true) {
+            required++
+          } else {
+            optional++
+          }
+        }
+      }
+
+      if (element.elementType === 'singleLineText' || element.elementType === 'multiLineText') {
+        if (found) return
+        if (element.answer === null || element.answer === "") {
+          found = false
+          count--
+          if (element.required === true) {
+            required--
+          } else {
+            optional--
+          }
         }
       }
 
@@ -133,10 +160,17 @@ const useConsumeHelpers = () => {
         if (found) return
         found = true
         count++
+        if (element.required === true) {
+          required++
+        } else {
+          optional++
+        }
       }) 
     })
 
     setAnsweredQuestions(count)
+    setAnsweredRequiredQuestions(required)
+    setAnsweredOptionalQuestions(optional) 
 
   }, [surveyElements]);
   
@@ -474,6 +508,10 @@ const useConsumeHelpers = () => {
         totalQuestions, setTotalQuestions,
         showWildlifeSearch, setShowWildlifeSearch,
         checkedItems, setCheckedItems,
+        answeredRequiredQuestions, setAnsweredRequiredQuestions,
+        requiredQuestions, setRequiredQuestions,
+        answeredOptionalQuestions, setAnsweredOptionalQuestions,
+        optionalQuestions, setOptionalQuestions,
 
 
 

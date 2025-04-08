@@ -284,6 +284,7 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
         <View style={{
           flexDirection: 'row',
           justifyContent: 'flex-end',
+          marginTop: getResponsiveHeight(16),
         }}>
           <Text style={{
             fontSize: getResponsiveHeight(13),
@@ -295,11 +296,11 @@ const Animateditem = memo(({element, useCanvasHelpers, usePreviewHelpers}) => {
           </Text>
 
           <TouchableOpacity
-            onPress={() => {handleRequirement(element.elementID)}}
+            onPress={() => {handleRequirement(element)}}
             style={{
               height: getResponsiveHeight(16),
               width: getResponsiveWidth(28),
-              backgroundColor: element.required ? '#76B1CC' : '#c2c2c2',
+              backgroundColor: listRef.current.find(element.elementID)?.value.required ? '#76B1CC' : '#c2c2c2',
               borderWidth: 2,
               borderColor: element.required ? '#76B1CC' : '#c2c2c2',
               borderRadius: 25,

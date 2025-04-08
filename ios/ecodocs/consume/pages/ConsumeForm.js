@@ -58,6 +58,10 @@ const ConsumeForm = ({useConsumeHelpers}) => {
     totalQuestions, setTotalQuestions,
     showWildlifeSearch, setShowWildlifeSearch,
     checkedItems, setCheckedItems,
+    answeredRequiredQuestions, setAnsweredRequiredQuestions,
+    requiredQuestions, setRequiredQuestions,
+    answeredOptionalQuestions, setAnsweredOptionalQuestions,
+    optionalQuestions, setOptionalQuestions,
 
 
 
@@ -104,7 +108,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
         style={{
           flexDirection: "row",
           alignItems: "center",
-          marginTop: getResponsiveHeight(70),
+          marginTop: getResponsiveHeight(52),
           paddingHorizontal: getResponsiveWidth(16),
         }}
       >
@@ -127,26 +131,26 @@ const ConsumeForm = ({useConsumeHelpers}) => {
           {docInfo.formName}
         </Text>
       </View>
-      { answeredQuestions !== totalQuestions ?
+      { answeredRequiredQuestions !== requiredQuestions ?
         <TouchableOpacity
           style={{
             position: "absolute",
-            right: getResponsiveWidth(17),
-            top: getResponsiveHeight(70)
+            right: getResponsiveWidth(16),
+            top: getResponsiveHeight(52)
           }}
           onPress={() => handleSave()}
         >
           <EcoSaveBlue
-            width={getResponsiveWidth(22)}
-            height={getResponsiveHeight(22)}
+            width={getResponsiveWidth(20)}
+            height={getResponsiveHeight(20)}
           />
         </TouchableOpacity>
         :
         <TouchableOpacity
         style={{
           position: "absolute",
-          right: getResponsiveWidth(17),
-          top: getResponsiveHeight(70)
+          right: getResponsiveWidth(16),
+          top: getResponsiveHeight(52)
         }}
         onPress={() => handleSave()}
         >
@@ -169,10 +173,13 @@ const ConsumeForm = ({useConsumeHelpers}) => {
         Due: {timeConverter(surveyInfo.dueOn).date}{' '}
           {/* ({Math.floor((surveyInfo.dueOn - (Date.now() / 1000)) / 86400)} days remaining)  */}
         <Text style={{
-          color: '#FBBB51',
+          color: '#f1f1f1',
           fontFamily: 'Poppins-SemiBold'
         }}>
-          ({answeredQuestions} out of {totalQuestions} questions completed)
+          ({answeredRequiredQuestions}/{requiredQuestions}{' '}
+          <Text style={{color: '#CF6679'}}>
+            REQUIRED
+          </Text>, {answeredOptionalQuestions}/{optionalQuestions} OPTIONAL)
         </Text>
       </Text>
       <ScrollView
@@ -186,6 +193,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
       >
         <View style={{paddingBottom: getResponsiveHeight(20)}}/>
         <Pressable>
+          {console.log('surveylementsnksdnfds', surveyElements)}
           {
             [...surveyElements].sort((a, b) => a.index - b.index).map((element) => {
               const elementInfo = elements.find(e => e.elementID === element.elementID)
