@@ -1,110 +1,84 @@
-import mongoose from 'mongoose';
-import ProjectSchema from '../models/projectModel.js';
 import * as dotenv from 'dotenv';
-import { addTimestamp } from './timestampController.js';
-import { getOrgUsers } from './orgController.js';
-import PermissionsSchema from '../models/pemissionsModel.js';
-import Project2Schema from '../models/project2Model.js';
-
-const Permissions = mongoose.model('Permissions', PermissionsSchema);
-const Project2 = mongoose.model('Project2', Project2Schema);
+import { findOneAndUpdate } from '../methods';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 dotenv.config({path: `.env.${process.env.NODE_ENV}`})
-
-export const createPermissionObjectHelper = async (email, name) => {
-  let newPermissions = new Permissions({
-    email: email,
-    name: name
-  });
-  await newPermissions.save();
-}
-
 
 
 // add new project to user object
 export const addUserToProjectHelper = async (email, projectID, role = 2, creator = false) => {
-  const project = await Permissions.findOneAndUpdate(
+  const project = await findOneAndUpdate(
+    "Permissions",
      { email: email },
      { 
-       $set: { 
-        [`${projectID}_merge`] : (role < 2 || creator), 
-        [`${projectID}_export`] : role < 2,
-        [`${projectID}_delete`] : role < 2, 
-        [`${projectID}_archive`] : role < 2, 
-        [`${projectID}_create`] : true, 
-        [`${projectID}_edit`] : true, 
-        [`${projectID}_view`] : true },
-     },
-     {
-       new: true
-     }
+      [`${projectID}_merge`] : (role < 2 || creator), 
+      [`${projectID}_export`] : role < 2,
+      [`${projectID}_delete`] : role < 2, 
+      [`${projectID}_archive`] : role < 2, 
+      [`${projectID}_create`] : true, 
+      [`${projectID}_edit`] : true, 
+      [`${projectID}_view`] : true 
+    },
   );
+  await AsyncStorage.setItem('Permissions', JSON.stringify(project))
   return project;
 }
 
-export const addUserToProject = async (req, res) => {
-  await addUserToProjectHelper(req.body.email, req.body.projectID)
-  res.end()
+export const addUserToProject = async (req) => {
+  await addUserToProjectHelper(req.email, req.projectID)
 }
 
 export const removeUserFromProjectHelper = async (email, projectID) => {
-  await Permissions.findOneAndUpdate(
+  const perm = await findOneAndUpdate(
+    "Permissions",
      { email: email },
-     { 
-       $set: { [`${projectID}_view`] : false },
-     },
-     {
-       new: true
-     }
+     { [`${projectID}_view`] : false },
   );
+  await AsyncStorage.setItem('Permissions', JSON.stringify(perm))
 }
 
-export const removeUserFromProject = async (req, res) => {
-  await removeUserFromProjectHelper(req.body.email, req.body.projectID)
-  res.end()
+export const removeUserFromProject = async (req) => {
+  await removeUserFromProjectHelper(req.email, req.projectID)
 }
 
 export const removeUserFromAllProjects = async (email, orgCode) => {
-  const projects = await Project2.find({ orgCode: orgCode });
+  const Projects = JSON.parse(await AsyncStorage.getItem('Projects'))
+  const projects = await find(Projects, { orgCode: orgCode });
   for (const project of projects) {
-    await Permissions.findOneAndUpdate(
-       { email: email },
-       { 
-         $set: { [`${project.projectID}_view`] : false },
-       },
-       {
-         new: true
-       }
+    const newPerm = await findOneAndUpdate(
+      "Permissions",
+      { email: email },
+      { [`${project.projectID}_view`] : false },
     );
-
+    await AsyncStorage.setItem('Permissions', JSON.stringify(newPerm))
   }
 }
 
 export const updatePermissionsName = async (email, name) => {
-  await Permissions.findOneAndUpdate(
+  const newPerm = await findOneAndUpdate(
+    "Permissions",
      { email: email },
-     { 
-       $set: { name : name },
-     }
+     { name : name },
   );
+  await AsyncStorage.setItem('Permissions', JSON.stringify(newPerm))
 }
 
 export const updateProjectUserHelper = async (email, key, value, projectID) => {
-  await Permissions.findOneAndUpdate(
+  const newPerm = await findOneAndUpdate(
+    "Permissions",
      { email: email },
-     { 
-       $set: { [`${projectID}_${key}`] : value },
-     }
+     { [`${projectID}_${key}`] : value },
   );
+  await AsyncStorage.setItem('Permissions', JSON.stringify(newPerm))
 }
 
-export const updateProjectUser = async (req, res) => {
-  await updateProjectUserHelper(req.body.email, req.body.key, req.body.value, req.body.projectID)
-  res.end()
+export const updateProjectUser = async (req) => {
+  await updateProjectUserHelper(req.email, req.key, req.value, req.projectID)
 }
 
 export const addUserToAllProjects = async (email, orgCode, role) => {
   try {
-    const projects = await Project2.find({ orgCode: orgCode });
+    const Projects = JSON.parse(await AsyncStorage.getItem('Projects'))
+    const projects = await find(Projects, { orgCode: orgCode });
     for (const project of projects) {
       await addUserToProjectHelper(email, project.projectID, role)
     }
@@ -114,17 +88,18 @@ export const addUserToAllProjects = async (email, orgCode, role) => {
   }
 }
 
-export const getProjectUser = async (req, res) => {
-  const user = await Permissions.findOne({ email: req.body.email });
-  res.json(user);
-}
+// export const getProjectUser = async (req, res) => {
+//   const user = await Permissions.findOne({ email: req.body.email });
+//   res.json(user);
+// }
 
-export const getProjectUsers = async (req, res) => {
-  const users = await Permissions.find({[`${req.body.projectID}_view`]: true});
-  res.json(users);
-}
+// export const getProjectUsers = async (req, res) => {
+//   const users = await Permissions.find({[`${req.body.projectID}_view`]: true});
+//   res.json(users);
+// }
 
-export const getUnassignedUsers = async (req, res) => {
-  const users = await Permissions.find({[`${req.body.projectID}_view`]: false});
-  res.json(users);
+export const getUnassignedUsers = async (req) => {
+  const Permissions = JSON.parse(await AsyncStorage.getItem('Permissions'))
+  const users = await find(Permissions, {[`${req.body.projectID}_view`]: false});
+  return users;
 }

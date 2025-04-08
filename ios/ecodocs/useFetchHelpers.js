@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useUniversalState } from "../Context";
 import Config from "../Config";
+import { updateUserAttribute, useUserControlers } from "../ecosphere/LocalData/controllers/userController";
 
 export const createFetchHelpers = (context) => {
   const {
@@ -11,6 +12,10 @@ export const createFetchHelpers = (context) => {
     firstName,
     lastName,
   } = useUniversalState();
+  const {
+    updateUserAttribute,
+    getShowPages: getPages,
+  } = useUserControlers();
 
   // FORMS
   const moveDoc = async (formID, projectID, projectName) => {
@@ -652,7 +657,12 @@ export const createFetchHelpers = (context) => {
   }
 
   const updateShowCanvasDelete = async (value) => {
-    const res = await fetch(`${Config.ECOSPHERE_SERVER}/api/user/update-attribute`, {
+    await updateUserAttribute({
+      userEmail: userEmail,
+      value: value,
+      key: 'show_canvas_delete'
+    })
+    await fetch(`${Config.ECOSPHERE_SERVER}/api/user/update-attribute`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -666,11 +676,16 @@ export const createFetchHelpers = (context) => {
         }
       ),
     });
-    const userJson = await res.json()
+    // const userJson = await res.json()
   }
 
   const updateShowSubmitResponse = async (value) => {
-    const res = await fetch(`${Config.ECOSPHERE_SERVER}/api/user/update-attribute`, {
+    await updateUserAttribute({
+      userEmail: userEmail,
+      value: value,
+      key: 'show_submit_response'
+    })
+    await fetch(`${Config.ECOSPHERE_SERVER}/api/user/update-attribute`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -684,10 +699,13 @@ export const createFetchHelpers = (context) => {
         }
       ),
     });
-    const userJson = await res.json()
+    // const userJson = await res.json()
   }
 
   const getShowPages = async () => {
+    await getPages({
+      userEmail: userEmail
+    })
     const data = await fetch(`${Config.ECOSPHERE_SERVER}/api/user/get-shown`, {
       method: 'POST',
       headers: {

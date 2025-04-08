@@ -524,6 +524,7 @@ export const getFolders = async (orgCode) => {
 };
 
 export const updateProfilePicture = async (userEmail, image, fileName) => {
+  
   let localUri = image.uri;
   let filename = localUri.split('/').pop();
 
