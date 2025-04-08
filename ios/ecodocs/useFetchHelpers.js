@@ -703,9 +703,9 @@ export const createFetchHelpers = (context) => {
   }
 
   const getShowPages = async () => {
-    await getPages({
-      userEmail: userEmail
-    })
+    // await getPages({
+    //   userEmail: userEmail
+    // })
     const data = await fetch(`${Config.ECOSPHERE_SERVER}/api/user/get-shown`, {
       method: 'POST',
       headers: {
