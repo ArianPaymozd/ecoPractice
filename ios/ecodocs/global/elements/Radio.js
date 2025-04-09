@@ -17,10 +17,25 @@ const Radio = ({element, handler}) => {
   return (
     <View
       style={{
-        width: "100%",
+        width: element.required ? "97%" : "100%",
         backgroundColor: "#f1f1f1",
+        flexDirection: "row",
       }}
     >
+      {/* {element.required &&
+        <Text style={{
+          fontSize: getResponsiveHeight(19),
+          color: "#B00020",
+          fontFamily: "Poppins-SemiBold",
+          marginRight: getResponsiveWidth(0),
+          marginTop: getResponsiveHeight(6),
+        }}>
+          *
+        </Text>
+      } */}
+      <View style={{
+        flexDirection: 'column'
+      }}>
       {
         Object.keys(element).filter(key => key.startsWith("radio_") && key.endsWith("_label")).map((key, i) => {
           const idx = key.split("_")[1]
@@ -30,10 +45,9 @@ const Radio = ({element, handler}) => {
             <View style={{
               flexDirection: "row",
               alignItems: "center",
-              marginBottom: getResponsiveHeight(12),
+              marginBottom: getResponsiveHeight(16),
               borderColor: "#6DC93C",
               borderWidth: element.toggler == idx && element.addHeight > 5 && docUserState !== "consumer" ? 1.5 : 0,
-              paddingVertical: getResponsiveHeight(8),
             }}>
               {!value ?
                 <TouchableOpacity 
@@ -88,6 +102,7 @@ const Radio = ({element, handler}) => {
           borderColor: "#c6c6c6",
         }}
         /> */}
+      </View>
     </View>
   )
 }

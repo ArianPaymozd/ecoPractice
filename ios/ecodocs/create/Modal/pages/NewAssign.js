@@ -120,7 +120,6 @@ const NewAssign = ({useModalHelpers}) => {
 						height={getResponsiveHeight(10)}
 						transform={[{rotate: '270deg'}]}
 					/>
-					{console.log("docinfo", docInfo)}
 				</TouchableOpacity>
 
 			</View>

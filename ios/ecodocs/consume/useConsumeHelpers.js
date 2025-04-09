@@ -35,6 +35,7 @@ const useConsumeHelpers = () => {
     updateShowSubmitResponse,
     getSurveys,
     updateSurveyElementImage,
+    updateSurvey,
   } = useFetchHelpers()
   
   
@@ -409,6 +410,10 @@ const useConsumeHelpers = () => {
     for (const image of newImages) {
       await updateSurveyElementImage(image.element, image.image)
     }
+
+    await updateSurvey(surveyInfo.formID, surveyInfo.versionID, 'answeredRequired', answeredRequiredQuestions)
+    await updateSurvey(surveyInfo.formID, surveyInfo.versionID, 'answeredOptional', answeredOptionalQuestions)
+
     dispatch(replacePopupMsg({ message: `Progress saved!`, success: true }));
     dispatch(triggerPopupMsgClear())
     const newSurveys = await getSurveys()

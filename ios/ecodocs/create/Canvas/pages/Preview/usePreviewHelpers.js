@@ -662,13 +662,22 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
 
   useEffect(() => {
     const list = new List()
+    let newOptional = 0 
+    let newRequired = 0
     for (let i of previewElements) {
       const newElement = { ...i }
       if (newElement.required === undefined) {
         newElement['required'] = true
+        newRequired++
+      } else if (newElement.required === true) {
+        newRequired++
+      } else if (newElement.required === false) {
+        newOptional++
       }
       list.append(newElement)
     }
+    setRequiredQuestions(newRequired)
+    setOptionalQuestions(newOptional)
     list.print()
     listRef.current = list  
     listDisplayRef.current = list
@@ -871,14 +880,16 @@ const usePreviewHelpers = ({useCanvasHelpers, useCreateHelpers}) => {
   // HANDLERS
   const handleRequirement = (element) => {
     const newElement = {...element}
-    if (newElement.required === undefined) {
+    if (newElement.required === undefined || newElement.required === false) {
       newElement['required'] =  true;
     } else {
       newElement['required'] = !newElement.required;
     }
     listRef.current.editNodeValue(newElement)
     setUpdateTop(prev => prev + 1)
-    console.log(listRef.current.find(element.elementID))
+    setRequiredQuestions(prev => prev + (newElement.required ? 1 : -1))
+    setOptionalQuestions(prev => prev + (newElement.required ? -1 : 1))
+    //console.log(listRef.current.find(element.elementID))
   };
 
   const handleSelectElement = (element, dragType) => {

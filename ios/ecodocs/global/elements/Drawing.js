@@ -26,7 +26,7 @@ const Drawing = ({element, handler}) => {
     <TouchableOpacity
       onPress={() => handler(element.elementID)}
       style={{
-        width: "100%",
+        width: element.required ? "97%" : "100%",
         height: getResponsiveHeight(390),
         justifyContent: "center",
         alignItems: "center",

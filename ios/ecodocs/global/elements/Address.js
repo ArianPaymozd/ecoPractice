@@ -45,7 +45,7 @@ const Address = ({element, handler}) => {
 				<View style={{
 					borderBottomColor: '#c8c8c8',
 					borderBottomWidth: 1.25,
-					width: '90%',
+					width: element.required ? "87%" : "90%",
 				}}>
 					<Text
 						style={{

@@ -58,7 +58,7 @@ const Map = ({element, handler}) => {
     <View style={{ opacity: 0, left: deviceWidth, position: 'absolute' }}>
       <MapView
         style={{
-          width: '100%',
+          width: element.required ? "97%" : "100%",
           height: '100%',
         }} provider={Platform.OS === 'ios' ? PROVIDER_DEFAULT : PROVIDER_GOOGLE} mapType='satellite' ref={(ref) => (mapRef.current = ref)}>
         <Marker coordinate={curMapCoord  ? { latitude: curMapCoord[0], longitude: curMapCoord[1] } : { latitude: 0, longitude: 0 }} />

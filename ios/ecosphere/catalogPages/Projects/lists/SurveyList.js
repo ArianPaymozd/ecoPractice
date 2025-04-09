@@ -235,7 +235,7 @@ const SurveyList = ({useProjectHelpers}) => {
                 color: '#f1f1f1',
                 fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(10),
               }}>
-                %
+                {survey.answeredRequired/survey.requiredQuestions}%
               </Text>
             </View>
             {survey.completed !== true && 
@@ -351,27 +351,89 @@ const SurveyList = ({useProjectHelpers}) => {
               }
               </View>
             <View>
+            {console.log('surveyyy', survey)}
+            <View>
               <View style={{
-                width: isTablet ? getResponsiveTabletWidth(93) : getResponsiveWidth(219),
-                backgroundColor: '#222222',
-                borderWidth: 0.5,
-                borderColor: '#9a9a9a',
-                borderRadius: 9999,
-                height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexDirection: 'row',
               }}>
-              </View> 
-              {survey.completed !== true && 
+                <View style={{
+                  width: isTablet ? getResponsiveTabletWidth(93) : getResponsiveWidth(219),
+                  backgroundColor: '#222222',
+                  borderWidth: 0.5,
+                  borderColor: '#9a9a9a',
+                  borderRadius: 9999,
+                  height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'space-between'
+                }}>
+                  <View style={{
+                    backgroundColor: '#76b1cc',
+                    borderWidth: 0.5,
+                    borderColor: '#9a9a9a',
+                    height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+                    flexDirection: 'row',
+                    width: 100,
+                    borderTopLeftRadius: 9999,
+                    borderBottomLeftRadius: 9999,
+                  }}/>
+                  <View style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                  }}>
+                  {(survey.optionalQuestions !== undefined && survey.optionalQuestions > 0) && (
+                    <View
+                      style={{
+                        borderWidth: 0.75,
+                        borderColor: '#cccccc',
+                        height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(12),
+                        borderRadius: 9999,
+                        zIndex: 5,
+                      }}
+                    />
+                  )}
+                    <Image 
+                      style={{
+                        backgroundColor: '#cccccc',
+                        borderWidth: 0.5,
+                        borderColor: '#9a9a9a',
+                        height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+                        flexDirection: 'row',
+                        borderTopRightRadius: 9999,
+                        borderBottomRightRadius: 9999,
+                        opacity: 1,
+                        width: survey.optionalQuestions > 0 
+                        ? getResponsiveWidth(Math.ceil(survey.optionalQuestions / (survey.optionalQuestions + survey.requiredQuestions)) * 100) 
+                        : 0, 
+                      }}
+                      source={NoiseTexture}
+                    />
+                  </View>
+                </View> 
                 <Text style={{
-                  fontFamily: survey.answeredQuestions === undefined || survey.totalQuestions === undefined ? 'Poppins-Italic' : 'Poppins-Medium',
+                  fontFamily: 'Poppins-SemiBold',
                   color: '#f1f1f1',
                   fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(10),
+                  marginLeft: getResponsiveHeight(8),
+                }}>
+                  {Math.ceil((survey.answeredRequired / survey.requiredQuestions) * 100)}%
+                </Text>
+              </View>
+            </View>
+              {survey.completed !== true && 
+                <Text style={{
+                  fontFamily: survey.answeredRequired === 0 && survey.answeredOptional === 0 ? 'Poppins-Italic' : 'Poppins-Medium',
+                  color: '#f1f1f1',
+                  fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(10.5),
                   marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
                 }}>
                   {
-                    survey.answeredQuestions === undefined || survey.totalQuestions === undefined ?
+                    survey.answeredRequired === 0 && survey.answeredOptional === 0 ?
                     `Not started`
                     :
-                    `Progress: ${survey.answeredQuestions} of ${survey.totalQuestions}`
+                    `${survey.answeredRequired}/${survey.requiredQuestions} REQUIRED, ${survey.answeredOptional}/${survey.optionalQuestions} OPTIONAL`
                   }
                 </Text>
               }

@@ -187,31 +187,45 @@ const ConsumeForm = ({useConsumeHelpers}) => {
           width: deviceWidth,
           height: getResponsiveHeight(709),
           backgroundColor: "#F1F1F1",
-          marginTop: getResponsiveHeight(16),
-          paddingHorizontal: getResponsiveWidth(16),
+          marginTop: getResponsiveHeight(12),
+          //paddingHorizontal: getResponsiveWidth(4),
         }}
       >
-        <View style={{paddingBottom: getResponsiveHeight(20)}}/>
+        <View style={{
+          paddingBottom: getResponsiveHeight(20),
+        }}/>
         <Pressable>
-          {console.log('surveylementsnksdnfds', surveyElements)}
           {
-            [...surveyElements].sort((a, b) => a.index - b.index).map((element) => {
+            [...surveyElements].sort((a, b) => a.index - b.index).map((element, idx) => {
               const elementInfo = elements.find(e => e.elementID === element.elementID)
               const parent = surveyElements.find(e => e.elementID === element.subID)
               if (element.subID && !parent[`radio_${parent.toggler}_value`]) return null
               return (
                 <View style={{
-                  marginVertical: elementInfo.cellID  ? 0 : getResponsiveHeight(4),
+                  marginTop: elementInfo.cellID || idx === 0  ? 0 : getResponsiveHeight(22),
                   pointerEvents: surveyInfo.userEmail === userEmail ? 'auto' : 'none',
                   marginLeft: elementInfo && elementInfo.subID ? getResponsiveWidth(20) : 0,
                   borderWidth: elementInfo.cellID ? 2 : 0,
                   borderColor: "rgba(154, 154, 154, 0.75)",
                   paddingVertical: elementInfo.cellID && elementInfo.elementType !== "text"  ? getResponsiveHeight(12) : 0,
-                  paddingLeft: elementInfo.elementType === "text" ? getResponsiveHeight(16) : 0,
+                  //paddingLeft: elementInfo.elementType === "text" ? getResponsiveHeight(16) : 0,
                   backgroundColor: elementInfo.cellID && elementInfo.elementType === "text" ? "#D9D9D9" : "#F1F1F1",
                   justifyContent: "center",
                   alignItems: element.elementType === "text" || !element.cellID ? "flex-start" : "center",
+                  paddingHorizontal: element.required ? getResponsiveWidth(6) : getResponsiveWidth(18),
+                  flexDirection: 'row',
                 }}>
+                  {element.required &&
+                    <Text style={{
+                      fontSize: getResponsiveHeight(19),
+                      color: "#B00020",
+                      fontFamily: "Poppins-SemiBold",
+                      marginRight: getResponsiveWidth(2),
+                      //marginTop: getResponsiveHeight(6),
+                    }}>
+                      *
+                    </Text>
+                  }
                   {element.elementType === "text" && <TextComponent element={elementInfo} />}
                   {element.elementType === "singleLineText" && <SingleLineInput element={element} handler={handleEditInput} />}
                   {element.elementType === "checkBox" && <Checkbox element={element} handler={handleCheckbox} />}
@@ -235,6 +249,7 @@ const ConsumeForm = ({useConsumeHelpers}) => {
                   {element.elementType === 'consumerImage' && <ConsumerImage element={element} handler={handleImageUpload}/>}
                   {element.elementType === 'multiLineText' && <MultiLineTextInput element={element} handler={handleEditInput}/>}
                   {element.elementType === 'image' && <ImageComponent element={element} />}
+                
                 </View>
               )
             })

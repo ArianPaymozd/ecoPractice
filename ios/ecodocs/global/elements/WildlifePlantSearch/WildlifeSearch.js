@@ -16,7 +16,7 @@ const WildlifeSearch = ({ element, handler, onPress, checkedItems }) => {
 			onPress={onPress}
 			style={{
 				flexDirection: 'row',
-				width: "100%",
+				width: element.required ? "97%" : "100%",
 				height: getResponsiveHeight(125),
 				borderWidth: 1.25,
 				borderColor: '#c8c8c8',

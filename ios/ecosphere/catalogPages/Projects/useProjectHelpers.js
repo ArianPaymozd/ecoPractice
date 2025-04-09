@@ -90,6 +90,8 @@ const useProjectHelpers = () => {
   // const [showArchive, setShowArchive] = useState(false);
   // const [stationState, setStationState] = useState('stations');
   // const [docState, setDocState] = useState("forms")
+  const [requiredWidth, setRequiredWidth] = useState(0);
+  const [optionalWidth, setOptionalWidth] = useState(0);
   const openDropdown = useSelector(selectOpenDropdown);
   const sortState = useSelector(selectSortState);
   const sortedProjects = useSelector(selectSortedProjects);
@@ -160,7 +162,7 @@ const useProjectHelpers = () => {
     getResponsiveHeight(154);
   const projectWidth = listView ? getResponsiveHeight(365) : getResponsiveHeight(171);
   const projectVerticalMargin = listView ? getResponsiveHeight(10) : isTablet ? getResponsiveTabletHeight(20) : getResponsiveHeight(20);
-      
+  
       
       
       
@@ -212,6 +214,10 @@ const useProjectHelpers = () => {
   const returnUnsorted = () => {
     const project = projects.find((project) => project.projectName === "Unsorted");
     return project
+  }
+
+  const progressBarWidth = (width) => {
+     
   }
       
       

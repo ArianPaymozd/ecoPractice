@@ -12,7 +12,7 @@ const MultiLineTextInput = ({element, handler}) => {
   return (
     <View
       style={{
-        width: "100%",
+        width: element.required ? "97%" : "100%",
         backgroundColor: "#f1f1f1",
       }}
     >
@@ -22,7 +22,7 @@ const MultiLineTextInput = ({element, handler}) => {
         onChangeText={(value) => handler(value, element.elementID)}
         placeholder="Enter Response Here"
         style={{
-          width: "100%",
+          width: element.required ? "97%" : "100%",
           borderBottomWidth: 1,
           borderColor: "rgba(200, 200, 200, 0.8)",
           paddingVertical: getResponsiveHeight(12),

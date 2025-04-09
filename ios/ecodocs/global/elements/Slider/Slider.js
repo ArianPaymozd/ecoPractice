@@ -31,7 +31,7 @@ const Slider = ({element, handler}) => {
   return (
     <GestureHandlerRootView
       style={{
-        width: "100%",
+        width: element.required ? "97%" : "100%",
 				height: getResponsiveHeight(50),
       }}
     >

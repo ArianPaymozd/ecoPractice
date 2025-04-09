@@ -23,7 +23,7 @@ const ImageComponent = ({element}) => {
 				<Image 
 					source={{ uri: typeof element.image === "string" ? element.image : element.image.uri }} 
 					style={{
-						width: "100%",
+						width: element.required ? "97%" : "100%",
 						height: getResponsiveHeight(168),
 					}}
 				/>

@@ -46,7 +46,7 @@ const LongitudeLatitude = ({element, handler}) => {
 				<View style={{
 					borderBottomColor: '#c8c8c8',
 					borderBottomWidth: 1.25,
-					width: '45%',
+					width: element.required ? "42%" : "45%",
 				}}>
 					<Text style={{
 						color: 'black',
@@ -61,7 +61,7 @@ const LongitudeLatitude = ({element, handler}) => {
 				<View style={{
 					borderBottomColor: '#c8c8c8',
 					borderBottomWidth: 1.25,
-					width: '45%',
+					width: element.required ? "42%" : "45%",
 				}}>
 					<Text style={{
 						color: 'black',

@@ -12,11 +12,9 @@ const SingleLineInput = ({element, handler}) => {
   return (
     <View
       style={{
-        width: element.required ? "100%" : "100%",
+        width: element.required ? "97%" : "100%",
         backgroundColor: "#f1f1f1",
-        alignItems: "center",
         flexDirection: "row",
-        justifyContent: "space-between",
       }}
     >
       <TextInput
@@ -32,15 +30,6 @@ const SingleLineInput = ({element, handler}) => {
         }}
         keyboardAppearance="dark"
       />
-      {element.required &&
-        <Text style={{
-          fontSize: getResponsiveHeight(19),
-          color: "#B00020",
-          fontFamily: "Poppins-SemiBold",
-        }}>
-          *
-        </Text>
-      }
     </View>
   )
 }

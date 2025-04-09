@@ -56,6 +56,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     selectedVersion,
     assignList,
     showRepeatSelection,
+    previewElements,
     
   } = useGlobalState();
 
@@ -583,6 +584,19 @@ const useModalHelpers = (useCanvasHelpers) => {
   }
 
   const handleCreateSurvey = async (role) => {
+    let newOptional = 0 
+    let newRequired = 0
+    for (let i of elements) {
+      const newElement = { ...i }
+      if (newElement.required === undefined) {
+        newElement['required'] = true
+        newRequired++
+      } else if (newElement.required === true) {
+        newRequired++
+      } else if (newElement.required === false) {
+        newOptional++
+      }
+    }
     const newSurvey = {
       projectID: modalDoc.projectID,
       formID: modalDoc.formID,
@@ -591,6 +605,10 @@ const useModalHelpers = (useCanvasHelpers) => {
       versionID: modalDoc.currentVersion,
       elements: modalElements,
       dueOn: assignDueDate,
+      requiredQuestions: newRequired,
+      optionalQuestions: newOptional,
+      answeredRequired: 0,
+      answeredOptional: 0,
     }
     await createSurvey(newSurvey)
     const newSurveys = await getSurveys(modalDoc.projectID)
@@ -600,6 +618,19 @@ const useModalHelpers = (useCanvasHelpers) => {
 
   const handleMultiAssign = async () => {
     let newSurvey = {}
+    let newOptional = 0 
+    let newRequired = 0
+    for (let i of elements) {
+      const newElement = { ...i }
+      if (newElement.required === undefined) {
+        newElement['required'] = true
+        newRequired++
+      } else if (newElement.required === true) {
+        newRequired++
+      } else if (newElement.required === false) {
+        newOptional++
+      }
+    }
     for (const role of assignList) {
       newSurvey = {
         projectID: modalDoc.projectID,
@@ -611,13 +642,16 @@ const useModalHelpers = (useCanvasHelpers) => {
         dueOn: assignDueDate,
         repeatType: selectedFrequency ? selectedFrequency : null,
         repeatRule: repeatRule ? repeatRule : null,
+        requiredQuestions: newRequired,
+        optionalQuestions: newOptional,
+        answeredRequired: 0,
+        answeredOptional: 0,
       }
 
       await createSurvey(newSurvey)
       
 
     }
-
     const newSurveys = await getSurveys(modalDoc.projectID)
     
     dispatch(replaceSurveys(newSurveys))
