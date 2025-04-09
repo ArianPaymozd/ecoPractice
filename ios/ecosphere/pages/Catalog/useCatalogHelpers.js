@@ -7,6 +7,7 @@ import useInfoHelpers from '../../../useFetchHelpers.js';
 import { replacePermissions } from '../../../slices/permissionsSlice.js';
 import { replaceFiltered, replaceProjects } from '../../../slices/globalDataSlice.js';
 import { useDispatch } from 'react-redux';
+import { replaceProjectsModel } from '../../LocalData/sphereSlice.js';
 
 
 const useCatalogHelpers = () => {
@@ -74,21 +75,21 @@ const useCatalogHelpers = () => {
       
   // FUNCTIONS
   const fillProjects = async () => {
-    if (isConnected) {
+    // if (isConnected) {
       await getOrgFolders(orgCode);
       const projectsArr = await getProjects(orgCode);
       dispatch(replaceProjects(projectsArr));
       dispatch(replaceFiltered(projectsArr));
       await fillPermissionInfo();
-    } else {
-      if (await AsyncStorage.getItem('offlineData')) {
-        const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;
-        const offlinePermissions = JSON.parse(await AsyncStorage.getItem('offlineData')).permissions;
-        dispatch(replacePermissions(offlinePermissions));
-        dispatch(replaceProjects(projectsArr));
-        dispatch(replaceFiltered(projectsArr));
-      }
-    }
+    // } else {
+    //   if (await AsyncStorage.getItem('offlineData')) {
+    //     const projectsArr = JSON.parse(await AsyncStorage.getItem('offlineData')).projects;
+    //     const offlinePermissions = JSON.parse(await AsyncStorage.getItem('offlineData')).permissions;
+    //     dispatch(replacePermissions(offlinePermissions));
+    //     dispatch(replaceProjects(projectsArr));
+    //     dispatch(replaceFiltered(projectsArr));
+    //   }
+    // }
   };
         
       

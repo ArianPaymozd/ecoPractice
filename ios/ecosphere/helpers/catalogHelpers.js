@@ -82,7 +82,7 @@ export const handleCreateProject = async (
     setProjects(projects);
     setFiltered(projects);
   } catch (error) {
-    console.log('An error occurred in one of the async/await calls.');
+    console.log(error);
   }
 };
 

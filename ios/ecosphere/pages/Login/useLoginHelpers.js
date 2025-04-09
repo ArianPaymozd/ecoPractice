@@ -16,7 +16,7 @@ import { useDispatch } from 'react-redux';
 import { openJoinOrg, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
 import { replaceInviteOrgCode, replaceInviteOrgName } from '../../../slices/orgDataSlice';
 import { editUserEmail, replaceAuthState, replaceFirstName, replaceLastName, replaceProfilePicture } from '../../../slices/globalDataSlice';
-import { replaceUser } from '../../LocalData/sphereSlice';
+import { replaceUser, replaceUserModel } from '../../LocalData/sphereSlice';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 
@@ -34,6 +34,7 @@ const useLoginHelpers = () => {
     getResponsiveHeight,
     getResponsiveWidth,
     orgs,
+    fillLocalData,
   } = useUniversalState();
 
   const {
@@ -199,10 +200,11 @@ const useLoginHelpers = () => {
       return;
     } else {
       if (authData.auth) {
+        await fillLocalData();
         await AsyncStorage.setItem('token', JSON.stringify(authData.token));
         dispatch(replaceFirstName(authData.user.firstName));
         dispatch(replaceLastName(authData.user.lastName));
-        dispatch(replaceUser(authData.user));
+        dispatch(replaceUserModel(authData.user));
 
         await fillOrgInfo(userEmail);
         await fillPermissionInfo(userEmail);

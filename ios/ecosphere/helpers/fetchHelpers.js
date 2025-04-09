@@ -2,6 +2,9 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from '../../Config';
+import { find } from '../LocalData/methods';
+import { getFoldersController } from '../LocalData/controllers/folderControler';
+import { addNewProject, getProjectsController } from '../LocalData/controllers/projectController';
 const REACT_APP_ECOSCAN_SERVER = Config.ECOSCAN_SERVER;
 const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
 const REACT_APP_ECODOCS_SERVER = Config.ECODOCS_SERVER;
@@ -54,18 +57,22 @@ export const createOrgInvite = async (recipientEmail, orgCode) => {
 };
 
 export const createProject = async (falsyObject, orgCode) => {
-  const projectIDData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project`, {
-    method: 'PUT',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      projObj: falsyObject,
-      orgCode: orgCode,
-    }),
+  // const projectIDData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/project`, {
+  //   method: 'PUT',
+  //   headers: {
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //     'Content-Type': 'application/json',
+  //   },
+  //   body: JSON.stringify({
+  //     projObj: falsyObject,
+  //     orgCode: orgCode,
+  //   }),
+  // });
+  // const projectID = await projectIDData.text();
+  const projectID = await addNewProject({
+    projObj: falsyObject,
+    orgCode: orgCode,
   });
-  const projectID = await projectIDData.text();
   return projectID;
 };
 
@@ -197,18 +204,19 @@ export const deleteStation = async (stationID) => {
 // READ
 
 export const getProjects = async (orgCode) => {
-  const projectData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/projects`, {
-    method: 'POST',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      orgCode: orgCode,
-    }),
-  });
+  // const projectData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/projects`, {
+  //   method: 'POST',
+  //   headers: {
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //     'Content-Type': 'application/json',
+  //   },
+  //   body: JSON.stringify({
+  //     orgCode: orgCode,
+  //   }),
+  // });
 
-  const project = await projectData.json();
+  // const project = await projectData.json();
+  const project = await getProjectsController({orgCode});
   
   return project;
 };
@@ -509,17 +517,18 @@ export const createFolder = async (orgCode, folder, setPopupMsgState, setClearPo
 };
 
 export const getFolders = async (orgCode) => {
-  const foldersData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/folder`, {
-    method: 'POST',
-    headers: {
-      Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      orgCode: orgCode,
-    }),
-  });
-  const folders = await foldersData.json();
+  // const foldersData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/folder`, {
+  //   method: 'POST',
+  //   headers: {
+  //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+  //     'Content-Type': 'application/json',
+  //   },
+  //   body: JSON.stringify({
+  //     orgCode: orgCode,
+  //   }),
+  // });
+  // const folders = await foldersData.json();
+  const folders = await getFoldersController({orgCode});
   return folders;
 };
 

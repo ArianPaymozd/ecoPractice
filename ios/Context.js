@@ -4,7 +4,7 @@ import * as Linking from 'expo-linking';
 import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from './Config';
-import { getProjects } from './ecosphere/helpers/fetchHelpers';
+import { checkToken, getProjects } from './ecosphere/helpers/fetchHelpers';
 import { Gesture } from 'react-native-gesture-handler';
 import * as Device from 'expo-device';
 import { KeyboardEvent } from 'react-native';
@@ -13,6 +13,7 @@ import { selectAppState, selectOrientation, selectBuffering, selectBufferProgres
 import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole, selectInviteOrgCode, selectInviteOrgName, selectInviteRole, selectLogo, selectOrg, selectOrgCode, selectOrgJoined, selectOrgName, selectOrgs, selectRoles } from './slices/orgDataSlice';
 import { selectPermissions, selectUserPermissions } from './slices/permissionsSlice';
 import { replaceFiltered, replaceImages, replaceProjects, replaceStationData, selectAaID, selectAuthState, selectDocID, selectDocsSurveyVersion, selectDocUserState, selectFiltered, selectFirstName, selectForms, selectImages, selectLastName, selectLocationQueue, selectOrgTier, selectProfilePicture, selectProjectClient, selectProjectID, selectProjectName, selectProjects, selectStationData, selectStationID, selectSurveys, selectTransferRequests, selectUserEmail, selectUserRole } from './slices/globalDataSlice';
+import { replaceFoldersModel, replaceOrgsModel, replacePermissionModel, replaceProjectsModel, replaceRolesModel } from './ecosphere/LocalData/sphereSlice';
 
 const GlobalContext = React.createContext();
 
@@ -93,6 +94,66 @@ export function ContextProvider({ children }) {
 
   let deviceHeight = Dimensions.get('screen').height - (Dimensions.get('screen').height -( Dimensions.get('window').height + StatusBar.currentHeight));
   let deviceWidth = Dimensions.get('screen').width;
+
+  const fillLocalData = async () => {
+    const tokenString = await AsyncStorage.getItem('token');
+    const userToken = JSON.parse(tokenString);
+    const {user} = await checkToken(userToken);
+    const orgData = await fetch(`${Config.ECOSPHERE_SERVER}/api/user/org`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ userEmail: user.userEmail }),
+    });
+    const rolesData = await fetch(`${Config.ECOSPHERE_SERVER}/api/roles/get`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ orgCode: user.lastOrg }),
+    });
+    const permsData = await fetch(`${Config.ECOSPHERE_SERVER}/api/permissions/get-user`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email: user.userEmail }),
+    });
+    const projectsData = await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: user.lastOrg,
+      }),
+    });
+    const foldersData = await fetch(`${Config.ECOSPHERE_SERVER}/api/folder`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: user.lastOrg,
+      }),
+    });
+    const {orgs} = await orgData.json();
+    const roles = await rolesData.json();
+    const permissions = await permsData.json();
+    const projects = await projectsData.json();
+    const folders = await foldersData.json();
+    dispatch(replaceOrgsModel(orgs));
+    dispatch(replaceRolesModel(roles));
+    dispatch(replacePermissionModel(permissions));
+    dispatch(replaceProjectsModel(projects));
+    dispatch(replaceFoldersModel(folders));
+  }
 
   const getResponsiveHeight = (height) => {
     const tabletScale = orientation === "landscape" 
@@ -540,6 +601,7 @@ const useKeyboard = (respond = true) => {
         useKeyboard,
         getResponsiveTabletHeight,
         getResponsiveTabletWidth,
+        fillLocalData,
       }}
     >
       {children}
