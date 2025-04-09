@@ -1,26 +1,38 @@
-import * as dotenv from 'dotenv';
+
+import store from '../../../store';
 import { findOneAndUpdate } from '../methods';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-dotenv.config({path: `.env.${process.env.NODE_ENV}`})
 
 
 // add new project to user object
 export const addUserToProjectHelper = async (email, projectID, role = 2, creator = false) => {
-  const project = await findOneAndUpdate(
-    "Permissions",
-     { email: email },
-     { 
-      [`${projectID}_merge`] : (role < 2 || creator), 
-      [`${projectID}_export`] : role < 2,
-      [`${projectID}_delete`] : role < 2, 
-      [`${projectID}_archive`] : role < 2, 
-      [`${projectID}_create`] : true, 
-      [`${projectID}_edit`] : true, 
-      [`${projectID}_view`] : true 
-    },
-  );
-  await AsyncStorage.setItem('Permissions', JSON.stringify(project))
-  return project;
+  // const project = await findOneAndUpdate(
+  //   "Permissions",
+  //    { email: email },
+  //    { 
+  //     [`${projectID}_merge`] : (role < 2 || creator), 
+  //     [`${projectID}_export`] : role < 2,
+  //     [`${projectID}_delete`] : role < 2, 
+  //     [`${projectID}_archive`] : role < 2, 
+  //     [`${projectID}_create`] : true, 
+  //     [`${projectID}_edit`] : true, 
+  //     [`${projectID}_view`] : true 
+  //   },
+  // );
+
+  const perms = JSON.parse(await AsyncStorage.getItem('Permissions'))
+  const newPerms = {
+    ...perms,
+    [`${projectID}_merge`] : (role < 2 || creator), 
+    [`${projectID}_export`] : role < 2,
+    [`${projectID}_delete`] : role < 2, 
+    [`${projectID}_archive`] : role < 2, 
+    [`${projectID}_create`] : true, 
+    [`${projectID}_edit`] : true, 
+    [`${projectID}_view`] : true 
+  }
+  store.dispatch({type: 'sphere/replacePermissionModel', payload: newPerms})
+  return newPerms;
 }
 
 export const addUserToProject = async (req) => {
@@ -88,10 +100,10 @@ export const addUserToAllProjects = async (email, orgCode, role) => {
   }
 }
 
-// export const getProjectUser = async (req, res) => {
-//   const user = await Permissions.findOne({ email: req.body.email });
-//   res.json(user);
-// }
+export const getProjectUser = async (req) => {
+  const user = JSON.parse(await AsyncStorage.getItem('Permissions'))
+  return user;
+}
 
 // export const getProjectUsers = async (req, res) => {
 //   const users = await Permissions.find({[`${req.body.projectID}_view`]: true});

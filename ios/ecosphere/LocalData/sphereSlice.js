@@ -8,57 +8,57 @@ const sphereSlice = createSlice({
     Roles: [],
     Projects: [],
     Permmission: [],
-    Org: {},
+    Orgs: {},
     MergeRequests: [],
     Folders: []
   },
   reducers: {
-    replaceUser: (state, action) => {
+    replaceUserModel: (state, action) => {
       AsyncStorage.setItem('User', JSON.stringify(action.payload))
       state.User = action.payload
     },
-    replaceRoles: (state, action) => {
+    replaceRolesModel: (state, action) => {
       AsyncStorage.setItem('Roles', JSON.stringify(action.payload))
       state.Roles = action.payload
     },
-    replaceProjects: (state, action) => {
+    replaceProjectsModel: (state, action) => {
       AsyncStorage.setItem('Projects', JSON.stringify(action.payload))
       state.Projects = action.payload
     },
-    replacePermission: (state, action) => {
+    replacePermissionModel: (state, action) => {
       AsyncStorage.setItem('Permissions', JSON.stringify(action.payload))
       state.Permmission = action.payload
     },
-    replaceOrg: (state, action) => {
-      AsyncStorage.setItem('Org', JSON.stringify(action.payload))
-      state.Org = action.payload
+    replaceOrgsModel: (state, action) => {
+      AsyncStorage.setItem('Orgs', JSON.stringify(action.payload))
+      state.Orgs = action.payload
     },
-    replaceMergeRequests: (state, action) => {
+    replaceMergeRequestsModel: (state, action) => {
       AsyncStorage.setItem('MergeRequests', JSON.stringify(action.payload))
       state.MergeRequests = action.payload
     },
-    replaceFolders: (state, action) => {
+    replaceFoldersModel: (state, action) => {
       AsyncStorage.setItem('Folders', JSON.stringify(action.payload))
       state.Folders = action.payload
     }
   }
 })
     
-export const { 
-  replaceUser,
-  replaceRoles,
-  replaceProjects,
-  replacePermission,
-  replaceOrg,
-  replaceMergeRequests,
-  replaceFolders
+export const {
+  replaceUserModel,
+  replaceRolesModel,
+  replaceProjectsModel,
+  replacePermissionModel,
+  replaceOrgsModel,
+  replaceMergeRequestsModel,
+  replaceFoldersModel
 } = sphereSlice.actions
 
 export const selectUser = (state) => state.globalValues.User
 export const selectRoles = (state) => state.globalValues.Roles
 export const selectProjects = (state) => state.globalValues.Projects
 export const selectPermission = (state) => state.globalValues.Permmission
-export const selectOrg = (state) => state.globalValues.Org
+export const selectOrgs = (state) => state.globalValues.Orgs
 export const selectMergeRequests = (state) => state.globalValues.MergeRequests
 export const selectFolders = (state) => state.globalValues.Folders
 

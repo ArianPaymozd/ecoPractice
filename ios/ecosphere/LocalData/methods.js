@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage"
 
-export const findOne = (data, match) => {
+export const findOne = async (collection, match) => {
+  const data = JSON.parse(await AsyncStorage.getItem(collection))
   for (const index in data) {
     let matched = true
     const i = data[index]
@@ -14,7 +15,8 @@ export const findOne = (data, match) => {
   return null
 }
 
-export const find = (data, match) => {
+export const find = async (collection, match) => {
+  const data = JSON.parse(await AsyncStorage.getItem(collection))
   const res = []
   for (const index in data) {
     let matched = true
@@ -106,7 +108,8 @@ export const deleteMany = (data, match) => {
   return found ? newData.filter(i => i !== null) : null
 }
 
-export const insert = (data, newData) => {
+export const insert = async (collection, newData) => {
+  const data = JSON.parse(await AsyncStorage.getItem(collection))
   const res = data
   res.push(newData)
   return res

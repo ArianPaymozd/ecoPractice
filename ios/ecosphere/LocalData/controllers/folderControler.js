@@ -1,8 +1,5 @@
-
-import * as dotenv from 'dotenv';
 import { find, insert } from '../methods';
 
-dotenv.config({path: `.env.${process.env.NODE_ENV}`})
 
 export async function addNewFolder(req) {
     let {orgCode, folder} = req;
@@ -13,8 +10,7 @@ export async function addNewFolder(req) {
     insert(newProject);
 }
 
-export const getFolders = async (req) => {
-    const Folder = JSON.parse(await AsyncStorage.getItem('Folder'))
-    const folder = await find(Folder, {orgCode: req.orgCode})
-    folder
+export const getFoldersController = async (req) => {
+    const folder = await find("Folders", {orgCode: req.orgCode})
+    return folder
 }

@@ -1,31 +1,23 @@
-import mongoose from 'mongoose';
-import * as dotenv from 'dotenv';
-import { addTimestamp } from './timestampController.js';
-import { getOrgUsers } from './orgController.js';
-import PermissionsSchema from '../models/pemissionsModel.js';
-import Project2Schema from '../models/project2Model.js';
+
 import { addUserToProjectHelper } from './permissionsControllers.js';
 import { find, findOne, findOneAndUpdate, insert } from '../methods.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import store from '../../../store.js';
+import { replaceProjectsModel } from '../sphereSlice.js';
 
-const Permissions = mongoose.model('Permissions', PermissionsSchema);
-const Project2 = mongoose.model('Project2', Project2Schema);
-dotenv.config({path: `.env.${process.env.NODE_ENV}`})
+
 
 // add new project to user object
 
 export async function addNewProject(req) {
   let newProjectID = req.projObj.projectID;
   req.projObj.orgCode = req.orgCode;
-  const Projects = JSON.parse(await AsyncStorage.getItem('Projects'))
-  const newProjects = await insert(Projects, req.projObj)
-
-  await AsyncStorage.setItem('Projects', JSON.stringify(newProjects))
-  const Roles = JSON.parse(await AsyncStorage.getItem('Roles'))
-  const users = find(Roles, { orgCode: req.orgCode })
-  for (const user of users) {
-    await addUserToProjectHelper(user.email, newProjectID, user.role, user.email === req.body.creatorEmail)
-  }
+  const newProjects = await insert("Projects", req.projObj)
+  store.dispatch({type: 'sphere/replaceProjectsModel', payload: newProjects})
+  const user = JSON.parse(await AsyncStorage.getItem('User'))
+  
+  await addUserToProjectHelper(user.email, newProjectID, user.role, user.email === req.creatorEmail)
+  
   return newProjectID
 }
 
@@ -37,9 +29,8 @@ export const getOrgProjectsHelper = async (orgCode) => {
 }
 
 // get all projects from the database
-export async function getProjects(req) {
-  const Projects = JSON.parse(await AsyncStorage.getItem('Projects'))
-  const projects = find(Projects, { orgCode: req.orgCode })
+export async function getProjectsController(req) {
+  const projects = await find("Projects", { orgCode: req.orgCode })
   return projects;
 }
 

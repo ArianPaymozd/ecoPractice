@@ -1,20 +1,15 @@
-import * as dotenv from 'dotenv';
-import { checkRole, userExists, getUserInfo, setUserOTP } from './userController.js';
-import { addTimestamp } from './timestampController.js';
-import { addUserToAllProjects, removeUserFromAllProjects } from './permissionsControllers.js';
-import { addRole } from './roleControllers.js';
+
 import { findOne, updateMany } from '../methods.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
-dotenv.config({path: `.env.${process.env.NODE_ENV}`})
 
 
   
 export const getCustomerID = async (req) => {
-  const Org = JSON.parse(await AsyncStorage.getItem('Org'))
+  const Orgs = JSON.parse(await AsyncStorage.getItem('Orgs'))
   const org = await findOne(
-    Org,
+    Orgs,
     { orgCode: req.body.orgCode }
   )
   return org.customerID
@@ -22,9 +17,9 @@ export const getCustomerID = async (req) => {
 
 
 export const getCustomerIDHelper = async (orgCode) => {
-  const Org = JSON.parse(await AsyncStorage.getItem('Org'))
+  const Orgs = JSON.parse(await AsyncStorage.getItem('Orgs'))
   const org = await findOne(
-    Org,
+    Orgs,
     { orgCode: orgCode }
   )
   return org.customerID
@@ -101,12 +96,12 @@ export const getCustomerIDHelper = async (orgCode) => {
 // }
 
 export const renameOrg = async (req) => {
-  const newOrg = await findOneAndUpdate(
-    "Org",
+  const newOrgs = await findOneAndUpdate(
+    "Orgs",
     { orgCode: req.body.orgCode },
     { orgName: req.body.orgName }
   )
-  await AsyncStorage.setItem('Org', JSON.stringify(newOrg))
+  await AsyncStorage.setItem('Orgs', JSON.stringify(newOrgs))
 }
 
 // export const deleteOrg = async (req, res) => {
@@ -165,19 +160,19 @@ export const renameOrg = async (req) => {
 // }
 
 export const updateMinimumHelper = async (orgCode, app, quantity) => {
-  const Org = JSON.parse(await AsyncStorage.getItem('Org'))
+  const Orgs = JSON.parse(await AsyncStorage.getItem('Orgs'))
   const org = await findOne(
-    Org,
+    Orgs,
     { orgCode: orgCode }
   )
   const newRemaining = (quantity - org[`minimumLicenses_${app}`]) + org[`licenses_available_${app}`]
   const newTotal = quantity + (org[`licenses_total_${app}`] - org[`minimumLicenses_${app}`])
-  const newOrg = await findOneAndUpdate(
-    "Org",
+  const newOrgs = await findOneAndUpdate(
+    "Orgs",
     { orgCode: orgCode },
     { $set: {[`minimumLicenses_${app}`]: quantity, [`licenses_total_${app}`]: newTotal, [`licenses_available_${app}`]: newRemaining} }
   )
-  await AsyncStorage.setItem('Org', JSON.stringify(newOrg))
+  await AsyncStorage.setItem('Orgs', JSON.stringify(newOrgs))
 }
 
 // export const updateMinimum = async (req, res) => {
@@ -318,13 +313,13 @@ export const updateMinimumHelper = async (orgCode, app, quantity) => {
 
   export async function updateOrgLogo(req) {
     const {orgCode, image} = JSON.parse(req.data)
-    const newOrg = await findOneAndUpdate(
-      "Org",
+    const newOrgs = await findOneAndUpdate(
+      "Orgs",
       { orgCode: orgCode },
       { logo: image }
     );
-    await AsyncStorage.setItem('Org', JSON.stringify(newOrg))
-    return newOrg
+    await AsyncStorage.setItem('Orgs', JSON.stringify(newOrgs))
+    return newOrgs
   }
 
   // export async function leaveOrg(req, res) {
@@ -353,65 +348,65 @@ export const updateMinimumHelper = async (orgCode, app, quantity) => {
   //   res.json('left')
   // }
 
-  export const updateLicense = async (customerID, quantity, app, nextPayment = 0, lastPayment = 0) => {
-    const Org = JSON.parse(await AsyncStorage.getItem('Org'))
-      const originalOrg = await findOne(
-        Org,
-        { customerID: customerID }
-      )
-    if (quantity === 0) {
-      const minimum = originalOrg[`minimumLicenses_${app}`] ? originalOrg[`minimumLicenses_${app}`] : 0
-      const available = originalOrg[`licenses_available${app}`] < minimum ? originalOrg[`licenses_available${app}`] : minimum
-      const updatedOrg = await findOneAndUpdate(
-        "Org",
-        { customerID: customerID },
-        { $set: { [`licenses_total_${app}`]: minimum, [`licenses_available_${app}`]: available, [`licenses_nextPayment_${app}`]: 0, [`licenses_lastPayment_${app}`]: 0 } },
-        { new: true }
-      );
-      const Roles = JSON.parse(await AsyncStorage.getItem('Roles'))
-      const newRoles = await updateMany(
-        Roles,
-        { orgCode: updatedOrg.orgCode },
-        { [`assignedUser_${app}`]: false }
-      )
-      await AsyncStorage.setItem('Roles', JSON.stringify(newRoles))
-      return updatedOrg
-    } else {
-      const newQuantity = originalOrg[`minimumLicenses_${app}`] ? originalOrg[`minimumLicenses_${app}`] + quantity : quantity
-      const org = await findOneAndUpdate(
-        'Org',
-        { customerID: customerID },
-        { [`licenses_total_${app}`]: newQuantity }
-      );
-      await AsyncStorage.setItem('Org', JSON.stringify(org))
-      if (nextPayment !== 0) {
-        const newOrg = await findOneAndUpdate(
-          'Org',
-          { customerID: customerID },
-          { [`licenses_nextPayment_${app}`]: nextPayment }
-        );
-        await AsyncStorage.setItem('Org', JSON.stringify(newOrg))
-      }
-      if (lastPayment !== 0) {
-        const newOrg = await findOneAndUpdate(
-          'Org',
-          { customerID: customerID },
-          { [`licenses_lastPayment_${app}`]: lastPayment }
-        );
-        await AsyncStorage.setItem('Org', JSON.stringify(newOrg))
-      }
-      const Roles = JSON.parse(await AsyncStorage.getItem('Roles'))
-      const assigned = await find(Roles, { orgCode: org.orgCode, [`assignedUser_${app}`]: true })
-      const updatedOrg = await findOneAndUpdate(
-        'Org',
-        { customerID: customerID },
-        { $set: { [`licenses_available_${app}`]: newQuantity - assigned.length } },
-        { new: true }
-      );
-      await AsyncStorage.setItem('Org', JSON.stringify(updatedOrg))
-      return updatedOrg
-    }
-  }
+  // export const updateLicense = async (customerID, quantity, app, nextPayment = 0, lastPayment = 0) => {
+  //   const Orgs = JSON.parse(await AsyncStorage.getItem('Orgs'))
+  //     const originalOrg = await findOne(
+  //       Orgs,
+  //       { customerID: customerID }
+  //     )
+  //   if (quantity === 0) {
+  //     const minimum = originalOrg[`minimumLicenses_${app}`] ? originalOrg[`minimumLicenses_${app}`] : 0
+  //     const available = originalOrg[`licenses_available${app}`] < minimum ? originalOrg[`licenses_available${app}`] : minimum
+  //     const updatedOrg = await findOneAndUpdate(
+  //       "Orgs",
+  //       { customerID: customerID },
+  //       { $set: { [`licenses_total_${app}`]: minimum, [`licenses_available_${app}`]: available, [`licenses_nextPayment_${app}`]: 0, [`licenses_lastPayment_${app}`]: 0 } },
+  //       { new: true }
+  //     );
+  //     const Roles = JSON.parse(await AsyncStorage.getItem('Roles'))
+  //     const newRoles = await updateMany(
+  //       Roles,
+  //       { orgCode: updatedOrg.orgCode },
+  //       { [`assignedUser_${app}`]: false }
+  //     )
+  //     await AsyncStorage.setItem('Roles', JSON.stringify(newRoles))
+  //     return updatedOrg
+  //   } else {
+  //     const newQuantity = originalOrg[`minimumLicenses_${app}`] ? originalOrg[`minimumLicenses_${app}`] + quantity : quantity
+  //     const org = await findOneAndUpdate(
+  //       'Org',
+  //       { customerID: customerID },
+  //       { [`licenses_total_${app}`]: newQuantity }
+  //     );
+  //     await AsyncStorage.setItem('Org', JSON.stringify(org))
+  //     if (nextPayment !== 0) {
+  //       const newOrg = await findOneAndUpdate(
+  //         'Org',
+  //         { customerID: customerID },
+  //         { [`licenses_nextPayment_${app}`]: nextPayment }
+  //       );
+  //       await AsyncStorage.setItem('Org', JSON.stringify(newOrg))
+  //     }
+  //     if (lastPayment !== 0) {
+  //       const newOrg = await findOneAndUpdate(
+  //         'Org',
+  //         { customerID: customerID },
+  //         { [`licenses_lastPayment_${app}`]: lastPayment }
+  //       );
+  //       await AsyncStorage.setItem('Org', JSON.stringify(newOrg))
+  //     }
+  //     const Roles = JSON.parse(await AsyncStorage.getItem('Roles'))
+  //     const assigned = await find(Roles, { orgCode: org.orgCode, [`assignedUser_${app}`]: true })
+  //     const updatedOrg = await findOneAndUpdate(
+  //       'Org',
+  //       { customerID: customerID },
+  //       { $set: { [`licenses_available_${app}`]: newQuantity - assigned.length } },
+  //       { new: true }
+  //     );
+  //     await AsyncStorage.setItem('Org', JSON.stringify(updatedOrg))
+  //     return updatedOrg
+  //   }
+  // }
 
   // export const getOrgLicenses = async (req, res) => {
   //   const org = await Org2.findOne({customerID: req.body.customerID})
@@ -465,8 +460,8 @@ export const updateMinimumHelper = async (orgCode, app, quantity) => {
     const Roles = JSON.parse(await AsyncStorage.getItem('Roles'))
     const roles = await find(Roles, { email: userEmail })
     for (const org of roles) {
-      const Org = JSON.parse(await AsyncStorage.getItem('Org'))
-      const orgInfo = await findOne(Org, { orgCode: org.orgCode })
+      const Orgs = JSON.parse(await AsyncStorage.getItem('Orgs'))
+      const orgInfo = await findOne(Orgs, { orgCode: org.orgCode })
       if (orgInfo) {
         orgs.push(orgInfo)
       }

@@ -9,7 +9,7 @@ import { openJoinOrg } from '../../../slices/globalValuesSlice';
 import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole } from '../../../slices/orgDataSlice';
 import { useDispatch } from 'react-redux';
 import { editUserEmail, replaceAuthState, replaceFirstName, replaceLastName, replaceProfilePicture } from '../../../slices/globalDataSlice';
-import { replaceUser } from '../../LocalData/sphereSlice';
+import { replaceUser, replaceUserModel } from '../../LocalData/sphereSlice';
 
 
 const useLoadingScreenHelpers = () => {
@@ -24,6 +24,7 @@ const useLoadingScreenHelpers = () => {
     userEmail,
     isConnected,
     orgs,
+    fillLocalData,
   } = useUniversalState();
 
   const {
@@ -95,7 +96,8 @@ const useLoadingScreenHelpers = () => {
       }, 2000);
     } else {
       setTimeout(async () => {
-        dispatch(replaceUser(matchToken.user));
+        await fillLocalData();
+        dispatch(replaceUserModel(matchToken.user));
         if (matchToken.user.profilePicture) dispatch(replaceProfilePicture(matchToken.user.profilePicture));
         await fillOrgInfo(matchToken.userEmail);
         await fillRoleInfo(matchToken.user.lastOrg, matchToken.userEmail);

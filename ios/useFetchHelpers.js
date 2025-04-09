@@ -7,6 +7,7 @@ import { replaceLogo, replaceOrg, replaceOrgCode, replaceOrgs, replaceRoles } fr
 import { useDispatch } from 'react-redux';
 import { replacePermissions } from './slices/permissionsSlice';
 import { replaceTransferRequests, replaceUserRole } from './slices/globalDataSlice';
+import { getProjectUser } from './ecosphere/LocalData/controllers/permissionsControllers';
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
 const useInfoHelpers = () => {
@@ -57,15 +58,16 @@ const useInfoHelpers = () => {
   };
 
   const fillPermissionInfo = async (email = userEmail) => {
-    const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-user`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ email: email }),
-    });
-    const permissions = await permissionsData.json();
+    // const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-user`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({ email: email }),
+    // });
+    // const permissions = await permissionsData.json();
+    const permissions = await getProjectUser({email});
     dispatch(replacePermissions(permissions));
   }
 
