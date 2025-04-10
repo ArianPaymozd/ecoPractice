@@ -348,7 +348,8 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
   };
 
   const handleUpdateLogo = async () => {
-    const link = await editLogo(orgCode, newLogo);
+    const link = updateOrgLogo({orgCode: orgCode, logo: newLogo});
+    await editLogo(orgCode, newLogo);
     if (link) {
       dispatch(replacePopupMsg({ message: `Success: Organization logo uploaded`, success: true }));
       dispatch(triggerPopupMsgClear());
