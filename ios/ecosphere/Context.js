@@ -10,7 +10,7 @@ import { replaceOrgJoined } from '../slices/orgDataSlice';
 import { useDispatch } from 'react-redux';
 import { replacePermissions } from '../slices/permissionsSlice';
 import { replaceFiltered, replaceForms, replaceProjectName, replaceProjects, replaceSurveys } from '../slices/globalDataSlice';
-import { useUserControlers } from './LocalData/controllers/userController';
+import { updateLastOrgHelper } from './LocalData/controllers/userController';
 
 const GlobalContext = React.createContext();
 
@@ -38,9 +38,6 @@ export function ContextProvider({ children }) {
     fillRoleInfo,
   } = useInfoHelpers()
 
-  const {
-    updateLastOrgHelper
-  } = useUserControlers()
 
   const dispatch = useDispatch();
 
@@ -171,7 +168,7 @@ export function ContextProvider({ children }) {
 
   const handleOrgJoined = async () => {
 
-    await updateLastOrgHelper(userEmail, inviteOrgCode);
+    await updateLastOrgHelper(inviteOrgCode);
     await updateLastOrg(userEmail, inviteOrgCode);
     await fillOrgInfo();
     await fillRoleInfo(inviteOrgCode);

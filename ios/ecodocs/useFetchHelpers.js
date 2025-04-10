@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useUniversalState } from "../Context";
 import Config from "../Config";
-import { updateUserAttribute, useUserControlers } from "../ecosphere/LocalData/controllers/userController";
+import { getShowPagesController, updateUserAttributeController } from "../ecosphere/LocalData/controllers/userController";
 
 export const createFetchHelpers = (context) => {
   const {
@@ -12,10 +12,6 @@ export const createFetchHelpers = (context) => {
     firstName,
     lastName,
   } = useUniversalState();
-  const {
-    updateUserAttribute,
-    getShowPages: getPages,
-  } = useUserControlers();
 
   // FORMS
   const moveDoc = async (formID, projectID, projectName) => {
@@ -657,8 +653,7 @@ export const createFetchHelpers = (context) => {
   }
 
   const updateShowCanvasDelete = async (value) => {
-    await updateUserAttribute({
-      userEmail: userEmail,
+    await updateUserAttributeController({
       value: value,
       key: 'show_canvas_delete'
     })
@@ -680,8 +675,7 @@ export const createFetchHelpers = (context) => {
   }
 
   const updateShowSubmitResponse = async (value) => {
-    await updateUserAttribute({
-      userEmail: userEmail,
+    await updateUserAttributeController({
       value: value,
       key: 'show_submit_response'
     })
@@ -703,20 +697,18 @@ export const createFetchHelpers = (context) => {
   }
 
   const getShowPages = async () => {
-    // await getPages({
-    //   userEmail: userEmail
-    // })
-    const data = await fetch(`${Config.ECOSPHERE_SERVER}/api/user/get-shown`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        userEmail: userEmail
-      })
-    });
-    const userJson = await data.json()
+    const userJson = await getShowPagesController()
+    // const data = await fetch(`${Config.ECOSPHERE_SERVER}/api/user/get-shown`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: JSON.stringify({
+    //     userEmail: userEmail
+    //   })
+    // });
+    // const userJson = await data.json()
     return userJson
   }
 

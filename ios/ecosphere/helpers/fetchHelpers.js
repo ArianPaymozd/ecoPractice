@@ -3,8 +3,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Config from '../../Config';
 import { find } from '../LocalData/methods';
-import { getFoldersController } from '../LocalData/controllers/folderControler';
-import { addNewProject, getProjectsController } from '../LocalData/controllers/projectController';
+import { addNewFolderController, getFoldersController } from '../LocalData/controllers/folderControler';
+import { addNewProject, archiveProjectController, favoriteProjectController, getProjectsController, moveProjectController, updateProject } from '../LocalData/controllers/projectController';
 const REACT_APP_ECOSCAN_SERVER = Config.ECOSCAN_SERVER;
 const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
 const REACT_APP_ECODOCS_SERVER = Config.ECODOCS_SERVER;
@@ -172,6 +172,10 @@ export const deleteProject = async (projectID) => {
       projectID: projectID,
       status: true,
     }),
+  });
+  await archiveProjectController({
+    projectID: projectID,
+    status: true,
   });
 };
 
@@ -446,6 +450,10 @@ export const favoriteProject = async (projectID, status) => {
       status: status,
     }),
   });
+  await favoriteProjectController({
+    projectID: projectID,
+    status: status,
+  })
 };
 
 export const favoriteAA = async (aaID, status) => {
@@ -487,6 +495,10 @@ export const moveProject = async (projectID, folder) => {
       folder: folder,
     }),
   });
+  await moveProjectController({
+    projectID: projectID,
+    folder: folder,
+  })
 };
 
 export const createFolder = async (orgCode, folder, setPopupMsgState, setClearPopupState) => {
@@ -501,6 +513,10 @@ export const createFolder = async (orgCode, folder, setPopupMsgState, setClearPo
         orgCode: orgCode,
         folder: folder,
       }),
+    });
+    await addNewFolderController({
+      orgCode: orgCode,
+      folder: folder,
     });
 
     if (!data.ok) {

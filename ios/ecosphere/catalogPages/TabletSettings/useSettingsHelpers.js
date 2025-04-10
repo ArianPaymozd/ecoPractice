@@ -1,46 +1,14 @@
 import {
-  Button,
-  Image,
-  ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
-  View,
-  TouchableOpacity,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  Keyboard,
 } from 'react-native';
 import { useGlobalState } from '../../Context';
-import User from './components/User';
-import { gridArea } from '../../../layoutHelpers';
 import { useEffect, useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useUniversalState } from '../../../Context';
-import { checkOrg, checkToken, updateLastOrg } from '../../helpers/fetchHelpers';
+import { checkToken, updateLastOrg } from '../../helpers/fetchHelpers';
 
-import EcoUserProfileEdit from '../../assets/icons/EcoUserProfileEdit.svg';
-import EcoUPArrow from '../../assets/icons/EcoUPArrow.svg';
-import EcoSupport from '../../assets/icons/EcoSupport.svg';
-import EcoUPSwitchOrganization from '../../assets/icons/EcoUPSwitchOrganization.svg';
-import EcoUPChangePass from '../../assets/icons/EcoUPChangePass.svg';
-import EcoUPDelete from '../../assets/icons/EcoUPDelete.svg';
-import EcoUPDisable from '../../assets/icons/EcoUPDisable.svg';
-import EcoUPDocs from '../../assets/icons/EcoUPDocs.svg';
-import EcoUPOrgLogo from '../../assets/icons/EcoUPOrgLogo.svg';
-import EcoUPCamera from '../../assets/icons/EcoUPCamera.svg';
-import EcoBack from '../../assets/icons/EcoBack.svg';
-import EcoEyeOpen from '../../assets/icons/EcoEyeOpen.svg';
-import EcoEyeClosed from '../../assets/icons/EcoEyeClosed.svg';
-import EcoError from '../../assets/icons/EcoError.svg';
-import EcoWarning from '../../assets/icons/EcoWarning.svg';
-import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
-
-import Picker from '../../../universalComponents/Picker';
 import Config from '../../../Config';
-import SlideUp from '../../../universalComponents/SlideUp';
 import useAWSHelpers from '../../helpers/awsHelpers';
 import useInfoHelpers from '../../../useFetchHelpers';
 import { useDispatch } from 'react-redux';
@@ -48,7 +16,8 @@ import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalVal
 import { replaceLogo, replaceOrg, replaceOrgCode, replaceOrgs, replaceRoles } from '../../../slices/orgDataSlice';
 import { replacePermissions } from '../../../slices/permissionsSlice';
 import { editUserEmail, replaceAuthState, replaceFiltered, replaceFirstName, replaceLastName, replaceProfilePicture, replaceProjectID, replaceProjects, replaceUserRole } from '../../../slices/globalDataSlice';
-import { useUserControlers } from '../../LocalData/controllers/userController';
+import { updateProfilePictureController, updateUserInfoController } from '../../LocalData/controllers/userController';
+import { updateOrgLogo } from '../../LocalData/controllers/orgController';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
@@ -81,11 +50,6 @@ const useSettingsHelpers = () => {
     fillPermissionInfo,
     fillRoleInfo,
   } = useInfoHelpers()
-
-  const {
-    updateProfilePicture,
-    updateUserInfo
-  } = useUserControlers()
 
   const dispatch = useDispatch();
       
@@ -342,7 +306,8 @@ const useSettingsHelpers = () => {
   };
 
   const handleUpdateLogo = async () => {
-    const link = await editLogo(orgCode, newLogo);
+    const link = updateOrgLogo({orgCode: orgCode, logo: newLogo});
+    await editLogo(orgCode, newLogo);
     if (link) {
       dispatch(replacePopupMsg({ message: `Success: Organization logo uploaded`, success: true }));
       dispatch(triggerPopupMsgClear());
@@ -364,8 +329,7 @@ const useSettingsHelpers = () => {
     }
 
     try {
-      await updateUserInfo({
-        userEmail: userEmail,
+      await updateUserInfoController({
         firstName: newFirstName,
         lastName: newLastName,
       })
@@ -395,7 +359,7 @@ const useSettingsHelpers = () => {
     }
 
     if (newProfilePicture) {
-      const link = await updateProfilePicture({image: newProfilePicture.uri});
+      const link = await updateProfilePictureController({image: newProfilePicture.uri});
 
       await editProfilePicture(userEmail, newProfilePicture);
       dispatch(replaceProfilePicture(link));

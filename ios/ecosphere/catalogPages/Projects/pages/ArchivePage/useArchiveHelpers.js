@@ -6,6 +6,7 @@ import { useDispatch } from "react-redux";
 import { replacePopupMsg, triggerPopupMsgClear } from "../../../../../slices/globalValuesSlice";
 import { useGlobalState } from "../../../../Context";
 import { replaceUnsortedData } from "../../../../slices/projectRenderSlice";
+import { archiveProjectController, deleteProjectController } from "../../../../LocalData/controllers/projectController";
 
 
 
@@ -113,6 +114,10 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
         status: false,
       }),
     });
+    await archiveProjectController({
+      projectID: selectedProject.projectID,
+      status: false,
+    })
     if (data.ok) {
       await fillProjects()
       setRestoringProject(false);
@@ -127,6 +132,9 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
 
 
   const handleDeleteProject = async () => {
+    await deleteProjectController({
+      projectID: selectedProject.projectID,
+    })
     const data = await fetch(`${Config.ECOSPHERE_SERVER}/api/project`, {
       method: 'Delete',
       headers: {
