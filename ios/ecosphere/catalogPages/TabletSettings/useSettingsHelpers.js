@@ -365,15 +365,14 @@ const useSettingsHelpers = () => {
       dispatch(replaceProfilePicture(link));
     }
 
-    const token = await getToken();
-    const matchToken = await checkToken(token);
+    const User = JSON.parse(await AsyncStorage.getItem('User'));
 
     await fillOrgInfo()
     await fillPermissionInfo()
     await fillRoleInfo()
 
-    dispatch(replaceFirstName(matchToken.user.firstName));
-    dispatch(replaceLastName(matchToken.user.lastName));
+    dispatch(replaceFirstName(User.firstName));
+    dispatch(replaceLastName(User.lastName));
     setNewProfilePicture(null);
     setSelectedSetting('');
   };

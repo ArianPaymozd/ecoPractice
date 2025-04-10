@@ -22,23 +22,25 @@ const useInfoHelpers = () => {
   const dispatch = useDispatch();
 
   const fillOrgInfo = async (email = userEmail) => {
-    const orgData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/org`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ userEmail: email }),
-    });
-    const { orgs, lastOrg } = await orgData.json();
-    dispatch(replaceOrgs(orgs));
-    if (orgs.length === 0) {
+    // const orgData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/user/org`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({ userEmail: email }),
+    // });
+    // const { orgs, lastOrg } = await orgData.json();
+    const User = JSON.parse(await AsyncStorage.getItem('User'));
+    const Orgs = JSON.parse(await AsyncStorage.getItem('Orgs'));
+    dispatch(replaceOrgs(Orgs));
+    if (Orgs.length === 0) {
       return
     } else {
       const curOrg =
-        lastOrg && orgs.filter((org) => org.orgCode === lastOrg).length ?
-          orgs.filter((org) => org.orgCode === lastOrg)[0]
-        : orgs[0];
+      User.lastOrg && Orgs.filter((org) => org.orgCode === User.lastOrg).length ?
+          Orgs.filter((org) => org.orgCode === User.lastOrg)[0]
+        : Orgs[0];
       const transferRequestsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/transfer/get`, {
         method: 'POST',
         headers: {
@@ -54,33 +56,33 @@ const useInfoHelpers = () => {
       if (curOrg.logo) dispatch(replaceLogo(curOrg.logo));
       if (curOrg.customerID) await AsyncStorage.setItem('customerID', JSON.stringify(curOrg.customerID));
     }
-    return lastOrg
+    return User.lastOrg
   };
 
   const fillPermissionInfo = async (email = userEmail) => {
-    const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-user`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ email: email }),
-    });
+    // const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-user`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({ email: email }),
+    // });
     // const permissions = await permissionsData.json();
     const permissions = await getProjectUser({email});
     dispatch(replacePermissions(permissions));
   }
 
   const fillRoleInfo = async (code = orgCode, email = userEmail) => {
-    const rolesData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/roles/get`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ orgCode: code }),
-    });
-    const roles = await rolesData.json();
+    // const rolesData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/roles/get`, {
+    //   method: 'POST',
+    //   headers: {
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({ orgCode: code }),
+    // });
+    const roles = JSON.parse(await AsyncStorage.getItem('Roles'));
     const role = roles.find((role) => role.email === email)
     // console.log("ROLES", roles)
     dispatch(replaceUserRole(role))
