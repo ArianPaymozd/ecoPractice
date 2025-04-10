@@ -9,7 +9,11 @@ import useAlertHelpers from '../useAlertHelpers';
 import DCCalendar from '../../../assets/icons/DCCalendar.svg';
 import EcoContinue from '../../../assets/icons/EcoContinue.svg';
 import DataCenterExpanded from './DataCenterExpanded';
+import SvgButton from '../../../../ecoUI/SvgButton';
 import EcoBack from '../../../assets/icons/EcoBack.svg';
+import EcoCalendar from '../../../assets/icons/EcoCalendar.svg';
+import EcoNewEvent from '../../../assets/icons/EcoNewEvent.svg';
+import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 
 
@@ -30,6 +34,8 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
   const {
 		showDCDrag, setShowDCDrag,
 		showDCCalendar, setShowDCCalendar,
+		gridCalendar, setGridCalendar,
+		showNewEvent, setShowNewEvent,
   } = useAlertHelpers
 
 	const dispatch = useDispatch();
@@ -47,6 +53,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 				alignItems: 'center',
 				paddingHorizontal: getResponsiveWidth(16),
 				marginTop: getResponsiveHeight(44),
+				justifyContent: 'space-between',
 			}}>
 				<TouchableOpacity 
 					onPress={() => setShowDCCalendar(false)}
@@ -68,20 +75,53 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 						Data Center
 					</Text>
 				</TouchableOpacity>
-			</View>
-			<View style={{
-				marginTop: getResponsiveHeight(20),
-			}}>
 
+				<SvgButton 
+					onPress={() => setGridCalendar(!gridCalendar)}
+					hitSlop={getResponsiveHeight(10)}
+				>
+					<EcoCalendar />
+				</SvgButton>
 			</View>
+
+
+				{!gridCalendar && (
+					<View style={{
+						marginTop: getResponsiveHeight(20),
+					}}>
+
+					</View>
+				)}
 
 			{/* //depends on role */}
 			<View style={{
 				position: 'absolute',
 				bottom: 0,
 				left: 0,
+				backgroundColor: '#2a2a2a',
+				borderTopLeftRadius: 4, 
+				borderTopRightRadius: 4,
+				paddingHorizontal: getResponsiveWidth(16),
+				paddingTop: getResponsiveHeight(12),
+				paddingBottom: getResponsiveHeight(24),
+				width: deviceWidth,
 			}}>
-
+				<TouchableOpacity style={{
+					flexDirection: 'row',
+					alignItems: 'center',
+				}}
+					onPress={() => setShowNewEvent(true)}
+				>
+					<EcoNewEvent />
+					<Text style={{
+						fontSize: getResponsiveHeight(14),
+						fontFamily: 'Poppins-Medium',
+						color: '#F1F1F1',
+						marginLeft: getResponsiveWidth(12),
+					}}>
+						New Event
+					</Text>
+				</TouchableOpacity>
 			</View>
     </View>
   );

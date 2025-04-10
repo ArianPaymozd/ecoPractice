@@ -40,6 +40,8 @@ const useAlertHelpers = () => {
   const [requests, setRequests] = useState([]);
   const [showDCDrag, setShowDCDrag] = useState(false);
   const [showDCCalendar, setShowDCCalendar] = useState(false);
+  const [gridCalendar, setGridCalendar] = useState(false);
+  const [showNewEvent, setShowNewEvent] = useState(false);
       
   
       
@@ -339,6 +341,8 @@ const useAlertHelpers = () => {
       requests, setRequests,
       showDCDrag, setShowDCDrag,
       showDCCalendar, setShowDCCalendar,
+      gridCalendar, setGridCalendar,
+      showNewEvent, setShowNewEvent,
 
 
 
