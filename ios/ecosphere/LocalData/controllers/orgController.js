@@ -318,7 +318,7 @@ export const updateMinimumHelper = async (orgCode, app, quantity) => {
       { orgCode: orgCode },
       { logo: image }
     );
-    await AsyncStorage.setItem('Orgs', JSON.stringify(newOrgs))
+    store.dispatch({type: "sphere/replaceOrgsModel", payload: newOrgs})
     return newOrgs
   }
 

@@ -48,7 +48,7 @@ import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalVal
 import { replaceLogo, replaceOrg, replaceOrgCode, replaceOrgs, replaceRoles } from '../../../slices/orgDataSlice';
 import { replacePermissions } from '../../../slices/permissionsSlice';
 import { editUserEmail, replaceAuthState, replaceFiltered, replaceFirstName, replaceLastName, replaceProfilePicture, replaceProjectID, replaceProjects, replaceUserRole } from '../../../slices/globalDataSlice';
-import { useUserControlers } from '../../LocalData/controllers/userController';
+import { updateProfilePictureController } from '../../LocalData/controllers/userController';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 
@@ -83,10 +83,6 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     fillRoleInfo,
   } = useInfoHelpers()
 
-  const {
-    updateProfilePicture,
-    updateUserInfo,
-  } = useUserControlers();
       
       
   const dispatch = useDispatch();
@@ -374,8 +370,7 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     }
 
     try {
-      await updateUserInfo({
-        userEmail: userEmail,
+      await updateUserInfoController({
         firstName: newFirstName,
         lastName: newLastName,
       })
@@ -405,20 +400,21 @@ const { editLogo, editProfilePicture } = useAWSHelpers();
     }
 
     if (newProfilePicture) {
-      const link = await updateProfilePicture({image: newProfilePicture.uri});
+      const link = await updateProfilePictureController({image: newProfilePicture.uri});
       await editProfilePicture(userEmail, newProfilePicture);
       dispatch(replaceProfilePicture(link));
     }
 
-    const token = await getToken();
-    const matchToken = await checkToken(token);
+    // const token = await getToken();
+    // const matchToken = await checkToken(token);
+    const User = JSON.parse(await AsyncStorage.getItem('User'));
 
     await fillOrgInfo()
     await fillPermissionInfo()
     await fillRoleInfo()
 
-    dispatch(replaceFirstName(matchToken.user.firstName));
-    dispatch(replaceLastName(matchToken.user.lastName));
+    dispatch(replaceFirstName(User.firstName));
+    dispatch(replaceLastName(User.lastName));
     setNewProfilePicture(null);
     setSelectedSetting('');
   };

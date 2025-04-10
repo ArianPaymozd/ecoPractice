@@ -46,6 +46,7 @@ import useAWSHelpers from '../../../helpers/awsHelpers';
 import { useDispatch } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../../slices/globalValuesSlice';
 import { replaceFiltered, replaceProjectID, replaceProjects } from '../../../../slices/globalDataSlice';
+import { updateProjectController } from '../../../LocalData/controllers/projectController';
 
 
 
@@ -287,45 +288,6 @@ const useModalHelpers = (useCatalogHelpers) => {
   const handleEditProject = async () => {
     try {
       if (newName !== selected.projectName) {
-        if (!isConnected) {
-          dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-          dispatch(triggerPopupMsgClear());
-          const action = {
-            action: 'edit-project',
-            projectID: modalProjectID,
-            key: "projectName",
-            value: newName,
-          };
-          const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
-          actionArray.push(action);
-          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
-          const curProjects = curData.projects.map((proj) => {
-            if (proj.projectID === modalProjectID) {
-              proj.projectName = newName;
-            }
-            return proj;
-          });
-          const curStations = curData.assets[projectID].stations.map((proj) => {
-            if (proj.projectID === modalProjectID) {
-              proj.projectName = newName;
-            }
-            return proj;
-          });
-          const curImages = curData.assets[projectID].images.map((proj) => {
-            if (proj.projectID === modalProjectID) {
-              proj.projectName = newName;
-            }
-            return proj;
-          });
-          curData.assets[projectID].stations = curStations;
-          curData.assets[projectID].images = curImages;
-          curData.projects = curProjects;
-          await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
-          await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-          dispatch(replaceProjects(curProjects));
-          dispatch(replaceFiltered(curProjects));
-          return
-        }
         await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
           method: 'PUT',
           headers: {
@@ -338,33 +300,13 @@ const useModalHelpers = (useCatalogHelpers) => {
             value: newName,
           }),
         });
+        await updateProjectController({
+          projectID: modalProjectID,
+          key: "projectName",
+          value: newName,
+        })
       }
       if (newClient !== selected.projectClient) {
-        if (!isConnected) {
-          dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-          dispatch(triggerPopupMsgClear());
-          const action = {
-            action: 'edit-project',
-            projectID: modalProjectID,
-            key: "projectClient",
-            value: newClient,
-          };
-          const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
-          actionArray.push(action);
-          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
-          const curProjects = curData.projects.map((proj) => {
-            if (proj.projectID === modalProjectID) {
-              proj.projectClient = newClient;
-            }
-            return proj;
-          });
-          curData.projects = curProjects;
-          await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
-          await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-          dispatch(replaceProjects(curProjects));
-          dispatch(replaceFiltered(curProjects));
-          return
-        }
         await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
           method: 'PUT',
           headers: {
@@ -377,33 +319,13 @@ const useModalHelpers = (useCatalogHelpers) => {
             value: newClient,
           }),
         });
+        await updateProjectController({
+          projectID: modalProjectID,
+          key: "projectClient",
+          value: newClient,
+        })
       }
       if (parseInt(newNumber) !== parseInt(selected.projectNumber)) {
-        if (!isConnected) {
-          dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-          dispatch(triggerPopupMsgClear());
-          const action = {
-            action: 'edit-project',
-            projectID: modalProjectID,
-            key: "projectNumber",
-            value: newNumber,
-          };
-          const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
-          actionArray.push(action);
-          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
-          const curProjects = curData.projects.map((proj) => {
-            if (proj.projectID === modalProjectID) {
-              proj.projectNumber = newNumber;
-            }
-            return proj;
-          });
-          curData.projects = curProjects;
-          await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
-          await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-          dispatch(replaceProjects(curProjects));
-          dispatch(replaceFiltered(curProjects));
-          return
-        }
         await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
           method: 'PUT',
           headers: {
@@ -416,6 +338,11 @@ const useModalHelpers = (useCatalogHelpers) => {
             value: newNumber,
           }),
         });
+        await updateProjectController({
+          projectID: modalProjectID,
+          key: "projectNumber",
+          value: newNumber,
+        })
       }
       setRenameProjectError(false);
       setNewProjectNumberError(false);
@@ -524,28 +451,28 @@ const useModalHelpers = (useCatalogHelpers) => {
     setDeleting(false);
     switch (app) {
       case 'ecosphere':
-        if (!isConnected) {
-          dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-          dispatch(triggerPopupMsgClear());
-          const action = {
-            action: 'archive-project',
-            deleteID: modalProjectID,
-          };
-          const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
-          actionArray.push(action);
-          const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
-          const curProjects = curData.projects.map((proj) => {
-            if (proj.projectID === modalProjectID) {
-              proj.archived = true;
-            }
-            return proj;
-          });
-          curData.projects = curProjects;
-          await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
-          await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-          dispatch(replaceProjects(curProjects));
-          dispatch(replaceFiltered(curProjects));
-        } else {
+        // if (!isConnected) {
+        //   dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
+        //   dispatch(triggerPopupMsgClear());
+        //   const action = {
+        //     action: 'archive-project',
+        //     deleteID: modalProjectID,
+        //   };
+        //   const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+        //   actionArray.push(action);
+        //   const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+        //   const curProjects = curData.projects.map((proj) => {
+        //     if (proj.projectID === modalProjectID) {
+        //       proj.archived = true;
+        //     }
+        //     return proj;
+        //   });
+        //   curData.projects = curProjects;
+        //   await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+        //   await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+        //   dispatch(replaceProjects(curProjects));
+        //   dispatch(replaceFiltered(curProjects));
+        // } else {
           await handleDeleteProject(
             modalProjectID,
             projectAAs,
@@ -559,7 +486,7 @@ const useModalHelpers = (useCatalogHelpers) => {
           await fillProjects();
           dispatch(replacePopupMsg({ message: `Success: project archived`, success: true }));
           dispatch(triggerPopupMsgClear());
-        }
+        // }
         break;
       case 'ecoscan':
         let index = 0;

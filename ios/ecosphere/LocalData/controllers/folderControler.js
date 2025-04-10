@@ -1,13 +1,16 @@
+import store from '../../../store';
 import { find, insert } from '../methods';
 
 
-export async function addNewFolder(req) {
+export async function addNewFolderController(req) {
     let {orgCode, folder} = req;
     let newProject = {
       orgCode: orgCode,
       folder: folder
     }
-    insert(newProject);
+    const newFolders = await insert("Folders", newProject);
+    store.dispatch({type: 'sphere/replaceFoldersModel', payload: newFolders})
+    return newFolders
 }
 
 export const getFoldersController = async (req) => {

@@ -1,6 +1,6 @@
 
 import { addUserToProjectHelper } from './permissionsControllers.js';
-import { find, findOne, findOneAndUpdate, insert } from '../methods.js';
+import { deleteOne, find, findOne, findOneAndUpdate, insert } from '../methods.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import store from '../../../store.js';
 import { replaceProjectsModel } from '../sphereSlice.js';
@@ -42,57 +42,66 @@ export async function getProject(req) {
 }
 
 // update the project information based on id
-export async function updateProject(req) {
-  const project = await findOneAndUpdate(
-    "Projects",
-    { projectID: req.body.projectID },
-    { [`${req.key}`]: req.value },
-  );
-  await AsyncStorage.setItem('Projects', JSON.stringify(project))
-  return project;
-}
-
-
-export async function moveProject(req) {
+export async function updateProjectController(req) {
   const project = await findOneAndUpdate(
     "Projects",
     { projectID: req.projectID },
-    { folder : req.body.folder },
-   );
-   await AsyncStorage.setItem('Projects', JSON.stringify(project))
-  return project;
-}
-
-
-export async function favoriteProject(req) {
- const project = await findOneAndUpdate(
-    "Projects",
-    {projectID: req.body.projectID },
-    { [`favorite`] : req.body.status },
+    { [`${req.key}`]: req.value },
   );
-  await AsyncStorage.setItem('Projects', JSON.stringify(project))
+  store.dispatch({type: 'sphere/replaceProjectsModel', payload: project})
   return project;
 }
 
 
-export async function archiveProject(req) {
+export async function moveProjectController(req) {
   const project = await findOneAndUpdate(
     "Projects",
-    { projectID: req.body.projectID },
-    { [`archived`] : req.body.status, archivedAt: Date.now() / 1000 },
+    { projectID: req.projectID },
+    { folder : req.folder },
+   );
+  store.dispatch({type: 'sphere/replaceProjectsModel', payload: project})
+  return project;
+}
+
+
+export async function favoriteProjectController(req) {
+ const project = await findOneAndUpdate(
+    "Projects",
+    {projectID: req.projectID },
+    { [`favorite`] : req.status },
   );
-  await AsyncStorage.setItem('Projects', JSON.stringify(project))
+  store.dispatch({type: 'sphere/replaceProjectsModel', payload: project})
+  return project;
+}
+
+
+export async function archiveProjectController(req) {
+  const project = await findOneAndUpdate(
+    "Projects",
+    { projectID: req.projectID },
+    { [`archived`] : req.status, archivedAt: Date.now() / 1000 },
+  );
+  store.dispatch({type: 'sphere/replaceProjectsModel', payload: project})
   return project;
 }
 
 // delete the project from the database.
-const deleteProject = async (req) => {
+export const deleteProjectController = async (req) => {
   const Projects = JSON.parse(await AsyncStorage.getItem('Projects'))
   const project = await deleteOne(
-    Projects,
+    "Projects",
     { projectID: req.projectID },
   );
   await AsyncStorage.setItem('Projects', JSON.stringify(project))
+  const perm = JSON.parse(await AsyncStorage.getItem('Permissions'))
+  const newPerm = { ...perm }
+  delete newPerm[req.projectID + '_view']
+  delete newPerm[req.projectID + '_create']
+  delete newPerm[req.projectID + '_edit']
+  delete newPerm[req.projectID + '_merge']
+  delete newPerm[req.projectID + '_delete']
+  delete newPerm[req.projectID + '_archive']
+
   // await Permissions.updateMany(
   //   { [`${projectID}_view`] : true },
   //   { 

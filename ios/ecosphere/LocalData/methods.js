@@ -72,7 +72,8 @@ export const updateMany = (data, match, update) => {
   return found ? newData : null
 }
 
-export const deleteOne = (data, match) => {
+export const deleteOne = async (collection, match) => {
+  const data = JSON.parse(await AsyncStorage.getItem(collection))
   const newData = [...data]
   let found = false
   for (const index in data) {
@@ -110,7 +111,7 @@ export const deleteMany = (data, match) => {
 
 export const insert = async (collection, newData) => {
   const data = JSON.parse(await AsyncStorage.getItem(collection))
-  const res = data
+  const res = [...data]
   res.push(newData)
   return res
 }

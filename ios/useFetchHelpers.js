@@ -58,14 +58,14 @@ const useInfoHelpers = () => {
   };
 
   const fillPermissionInfo = async (email = userEmail) => {
-    // const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-user`, {
-    //   method: 'POST',
-    //   headers: {
-    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-    //     'Content-Type': 'application/json',
-    //   },
-    //   body: JSON.stringify({ email: email }),
-    // });
+    const permissionsData = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/permissions/get-user`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email: email }),
+    });
     // const permissions = await permissionsData.json();
     const permissions = await getProjectUser({email});
     dispatch(replacePermissions(permissions));
