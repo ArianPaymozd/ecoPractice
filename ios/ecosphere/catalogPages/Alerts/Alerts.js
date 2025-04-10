@@ -4,20 +4,27 @@ import RequestPage from './pages/RequestPage';
 import useAlertHelpers from './useAlertHelpers';
 import DataCenter from './pages/DataCenter';
 import useProjectHelpers from '../Projects/useProjectHelpers';
+import DataCenterCalendar from './pages/DataCenterCalendar';
 
 
 const Alerts = () => {
+
   const helpers = useAlertHelpers()
 
   const {
     showPreview,
+    showDCDrag, setShowDCDrag,
+    showDCCalendar, setShowDCCalendar,
   } = helpers
 
 
 
   return (
     <>
-      <DataCenter useProjectHelpers={useProjectHelpers} />
+      <DataCenter useAlertHelpers={helpers} />
+
+      {showDCCalendar && <DataCenterCalendar useAlertHelpers={helpers} />}
+
       {/* {showPreview && <PreviewPage useAlertHelpers={helpers} />} */}
     </>
   );

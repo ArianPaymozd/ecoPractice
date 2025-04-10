@@ -381,7 +381,8 @@ const useConsumeHelpers = () => {
   }
 
   const handleSave = async () => {
-    let completed = answeredQuestions === totalQuestions
+    //let completed = answeredQuestions === totalQuestions
+    let completed = surveyInfo.requiredQuestions === surveyInfo.answeredRequired
     if (completed) {
       if (!showSubmitResponse && shownPages["show_send_response"]) {
         setShowSubmitResponse(true)

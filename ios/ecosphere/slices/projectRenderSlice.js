@@ -39,6 +39,7 @@ const projectRendersSlice = createSlice({
     unsortedMoveData:[],
     selectorMode: false,
     showDCDrag: false,
+    showDCCalendar: false,
   },
   reducers: {
     openDropdownAction: state => {
@@ -124,6 +125,12 @@ const projectRendersSlice = createSlice({
     },
     closeCollapseMap: (state, action) => {
       state.collapseMap = false
+    },
+    openDCCalendar: (state, action) => {
+      state.showDCCalendar = true
+    },
+    closeDCCalendar: (state, action) => {
+      state.showDCCalendar = false
     },
     focusSearch: state => {
       state.searchFocusState = true
@@ -272,6 +279,8 @@ export const {
   closeSelectorMode,
   openDCDrag,
   closeDCDrag,
+  openDCCalendar,
+  closeDCCalendar,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -309,6 +318,7 @@ export const selectUnsortedSelectBlueFrame = state => state.projectRender.unsort
 export const selectUnsortedMoveData = state => state.projectRender.unsortedMoveData
 export const selectSelectorMode = state => state.projectRender.selectorMode
 export const selectShowDCDrag = state => state.projectRender.showDCDrag
+export const selectShowDCCalendar = state => state.projectRender.showDCCalendar
 
 
 export default projectRendersSlice.reducer

@@ -6,11 +6,14 @@ import { useGlobalState } from '../../../Context';
 import EcoExpand from '../../../assets/icons/EcoExpand.svg';
 import { useDispatch } from 'react-redux';
 import useAlertHelpers from '../useAlertHelpers';
-import { openDCDrag, closeDCDrag } from '../../../slices/projectRenderSlice';
+import DCCalendar from '../../../assets/icons/DCCalendar.svg';
+import DataCenterExpanded from './DataCenterExpanded';
+import DataCenterCalendar from './DataCenterCalendar';
+import SvgButton from '../../../../ecoUI/SvgButton';
 
 
 
-const DataCenter = ({useProjectHelpers}) => {
+const DataCenter = ({useAlertHelpers}) => {
   const { 
     setShowMainNav, 
   } = useGlobalState();
@@ -23,14 +26,9 @@ const DataCenter = ({useProjectHelpers}) => {
   } = useUniversalState();
 
 	const {
-		showDCDrag,
-	} = useProjectHelpers;
-
-	const helpers = useAlertHelpers(useProjectHelpers);
-
-  const {
-
-  } = helpers
+		showDCDrag, setShowDCDrag,
+		showDCCalendar, setShowDCCalendar,
+  } = useAlertHelpers
 
 	const dispatch = useDispatch();
 
@@ -46,21 +44,23 @@ const DataCenter = ({useProjectHelpers}) => {
 				flexDirection: 'row',
 				alignItems: 'center',
 				paddingHorizontal: getResponsiveWidth(16),
-				marginTop: getResponsiveHeight(52),
+				marginTop: getResponsiveHeight(44),
 			}}>
 				<Text style={{
-					fontSize: getResponsiveHeight(17),
+					fontSize: getResponsiveHeight(16),
 					fontFamily: 'Poppins-SemiBold',
 					color: '#F1F1F1',
 					marginRight: getResponsiveWidth(8),
 				}}>
 					Data Center
 				</Text>
-				<TouchableOpacity onPress={() =>
-					showDCDrag ? dispatch(closeDCDrag()) : dispatch(openDCDrag())
-				}>
+				<SvgButton onPress={() =>
+					setShowDCDrag(!showDCDrag)
+				}
+				hitSlop={getResponsiveHeight(10)}
+				>
 					<EcoExpand />
-				</TouchableOpacity>
+				</SvgButton>
 			</View>
 			<View style={{
 				marginTop: getResponsiveHeight(24),
@@ -70,13 +70,10 @@ const DataCenter = ({useProjectHelpers}) => {
 					height: getResponsiveHeight(700)
 				}}>
 					<Pressable>
-						<View>
-
-						</View>
+						{ !showDCDrag && <DataCenterExpanded useAlertHelpers={useAlertHelpers} /> }
 					</Pressable>
 				</ScrollView>
 			</View>
-			
     </View>
   );
 };

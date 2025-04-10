@@ -1,4 +1,4 @@
-import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable, Image } from 'react-native';
+import { Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, Pressable, Image, ImageBackground } from 'react-native';
 import { useGlobalState } from '../../../Context';
 import { gridArea } from '../../../../layoutHelpers';
 import { useEffect, useState } from 'react';
@@ -115,9 +115,9 @@ const SurveyList = ({useProjectHelpers}) => {
     
     return (
       Date.now() / 1000 > survey.dueOn ? (
-        <TouchableOpacity
+        <View
           key={idx}
-          onPress={() => {dispatch(replaceDocID(doc.formID)); dispatch(replaceDocUserState("consumer")); dispatch(replaceAppState(2)); dispatch(replaceDocsSurveyVersion(survey.surveyID))}}
+          //onPress={() => {dispatch(replaceDocID(doc.formID)); dispatch(replaceDocUserState("consumer")); dispatch(replaceAppState(2)); dispatch(replaceDocsSurveyVersion(survey.surveyID))}}
           style={{
             width: isTablet ? getResponsiveTabletWidth(348) : getResponsiveWidth(358),
             height: isTablet ? getResponsiveTabletHeight(152) : getResponsiveHeight(116),
@@ -190,7 +190,7 @@ const SurveyList = ({useProjectHelpers}) => {
               flexDirection: 'row',
             }}>
               <View style={{
-                width: isTablet ? getResponsiveTabletWidth(93) : getResponsiveWidth(219),
+                width: isTablet ? getResponsiveTabletWidth(93) :getResponsiveWidth(219),
                 backgroundColor: '#222222',
                 borderWidth: 0.5,
                 borderColor: '#9a9a9a',
@@ -198,6 +198,7 @@ const SurveyList = ({useProjectHelpers}) => {
                 height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
                 flexDirection: 'row',
                 alignItems: 'center',
+                justifyContent: 'space-between'
               }}>
                 <View style={{
                   backgroundColor: '#76b1cc',
@@ -205,57 +206,87 @@ const SurveyList = ({useProjectHelpers}) => {
                   borderColor: '#9a9a9a',
                   height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
                   flexDirection: 'row',
-                  width: 100,
+                  width: isTablet 
+                    ? getResponsiveTabletWidth(93) 
+                    : (survey.requiredQuestions > 0 && survey.optionalQuestions >= 0 && survey.answeredRequired > 0
+                        ? (survey.answeredRequired / survey.requiredQuestions) * 
+                          ((survey.requiredQuestions / (survey.requiredQuestions + survey.optionalQuestions)) * getResponsiveWidth(219))
+                        : 0),
                   borderTopLeftRadius: 9999,
                   borderBottomLeftRadius: 9999,
                 }}/>
                 <View style={{
-                  borderWidth: 0.75, 
-                  borderColor: '#cccccc',
-                  height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(12),
-                  borderRadius: 9999,
-                }}/>
-                  <Image 
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                }}>
+                  {(survey.optionalQuestions !== undefined && survey.optionalQuestions > 0) && (
+                    <View
+                      style={{
+                        borderWidth: 0.75,
+                        borderColor: '#cccccc',
+                        height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(12),
+                        borderRadius: 9999,
+                        zIndex: 5,
+                      }}
+                    />
+                  )}
+                  <ImageBackground
                     style={{
                       backgroundColor: '#cccccc',
                       borderWidth: 0.5,
                       borderColor: '#9a9a9a',
                       height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
                       flexDirection: 'row',
-                      width: 100,
                       borderTopRightRadius: 9999,
                       borderBottomRightRadius: 9999,
-                      opacity: 1
+                      opacity: 1,
+                      width: survey.optionalQuestions > 0 
+                      ? (survey.optionalQuestions / (survey.requiredQuestions + survey.optionalQuestions)) * getResponsiveWidth(219) 
+                      : 0, 
                     }}
                     source={NoiseTexture}
-                  />
+                  >
+                    <View style={{
+                      backgroundColor: '#7DA632',
+                      height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+                      flexDirection: 'row',
+                      width: isTablet 
+                      ? getResponsiveTabletWidth(93) 
+                      : (survey.requiredQuestions + survey.optionalQuestions > 0 
+                          ? (survey.answeredOptional / survey.optionalQuestions) * ((survey.optionalQuestions / (survey.requiredQuestions + survey.optionalQuestions)) * getResponsiveWidth(219))
+                          : 0),
+                      borderTopRightRadius: 9999,
+                      borderBottomRightRadius: 9999,
+                    }}/>
+                  </ImageBackground>
+                </View>
               </View> 
               <Text style={{
                 fontFamily: 'Poppins-SemiBold',
                 color: '#f1f1f1',
                 fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(10),
+                marginLeft: getResponsiveHeight(8),
               }}>
-                {survey.answeredRequired/survey.requiredQuestions}%
+                {Math.ceil((survey.answeredRequired / survey.requiredQuestions) * 100)}%
               </Text>
             </View>
-            {survey.completed !== true && 
-              <Text style={{
-                fontFamily: survey.answeredQuestions === undefined || survey.totalQuestions === undefined ? 'Poppins-Italic' : 'Poppins-Medium',
-                color: '#9a9a9a',
-                fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(11),
-                marginTop:isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
-              }}>
-                {
-                  survey.answeredQuestions === undefined || survey.totalQuestions === undefined ?
-                  `Not started`
-                  :
-                  `Progress: ${survey.answeredQuestions} of ${survey.totalQuestions}`
-                }
-              </Text>
-            }
           </View>
+          <Text style={{
+            fontFamily: survey.answeredRequired === 0 && survey.answeredOptional === 0 ? 'Poppins-Italic' : 'Poppins-Medium',
+            color: '#9a9a9a',
+            fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(10.5),
+            marginTop: isTablet ? getResponsiveTabletHeight(4) : getResponsiveHeight(4),
+          }}>
+            {
+              survey.answeredRequired === 0 && survey.answeredOptional === 0 ?
+              `Not started`
+              :
+              `${survey.answeredRequired}/${survey.requiredQuestions} REQUIRED, ${survey.answeredOptional}/${survey.optionalQuestions} OPTIONAL`
+            }
+          </Text>
+        
         </View>
-      </TouchableOpacity>
+      </View>
       ) : (
         <TouchableOpacity
           key={idx}
@@ -346,7 +377,7 @@ const SurveyList = ({useProjectHelpers}) => {
                     fontSize: isTablet ? getResponsiveTabletHeight(13) : getResponsiveHeight(11.5),
                   }}
                 >
-                  Submitted: {timeConverter(survey.completedOn).date}
+                  Submitted: {timeConverter(survey.completedOn).date} 
                 </Text>
               }
               </View>
@@ -359,7 +390,7 @@ const SurveyList = ({useProjectHelpers}) => {
                 flexDirection: 'row',
               }}>
                 <View style={{
-                  width: isTablet ? getResponsiveTabletWidth(93) : getResponsiveWidth(219),
+                  width: isTablet ? getResponsiveTabletWidth(93) :getResponsiveWidth(219),
                   backgroundColor: '#222222',
                   borderWidth: 0.5,
                   borderColor: '#9a9a9a',
@@ -375,7 +406,12 @@ const SurveyList = ({useProjectHelpers}) => {
                     borderColor: '#9a9a9a',
                     height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
                     flexDirection: 'row',
-                    width: 100,
+                    width: isTablet 
+                      ? getResponsiveTabletWidth(93) 
+                      : (survey.requiredQuestions > 0 && survey.optionalQuestions >= 0 && survey.answeredRequired > 0
+                          ? (survey.answeredRequired / survey.requiredQuestions) * 
+                            ((survey.requiredQuestions / (survey.requiredQuestions + survey.optionalQuestions)) * getResponsiveWidth(219))
+                          : 0),
                     borderTopLeftRadius: 9999,
                     borderBottomLeftRadius: 9999,
                   }}/>
@@ -383,18 +419,18 @@ const SurveyList = ({useProjectHelpers}) => {
                     flexDirection: 'row',
                     alignItems: 'center',
                   }}>
-                  {(survey.optionalQuestions !== undefined && survey.optionalQuestions > 0) && (
-                    <View
-                      style={{
-                        borderWidth: 0.75,
-                        borderColor: '#cccccc',
-                        height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(12),
-                        borderRadius: 9999,
-                        zIndex: 5,
-                      }}
-                    />
-                  )}
-                    <Image 
+                    {(survey.optionalQuestions !== undefined && survey.optionalQuestions > 0) && (
+                      <View
+                        style={{
+                          borderWidth: 0.75,
+                          borderColor: '#cccccc',
+                          height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(12),
+                          borderRadius: 9999,
+                          zIndex: 5,
+                        }}
+                      />
+                    )}
+                    <ImageBackground
                       style={{
                         backgroundColor: '#cccccc',
                         borderWidth: 0.5,
@@ -405,11 +441,24 @@ const SurveyList = ({useProjectHelpers}) => {
                         borderBottomRightRadius: 9999,
                         opacity: 1,
                         width: survey.optionalQuestions > 0 
-                        ? getResponsiveWidth(Math.ceil(survey.optionalQuestions / (survey.optionalQuestions + survey.requiredQuestions)) * 100) 
+                        ? (survey.optionalQuestions / (survey.requiredQuestions + survey.optionalQuestions)) * getResponsiveWidth(219) 
                         : 0, 
                       }}
                       source={NoiseTexture}
-                    />
+                    >
+                      <View style={{
+                        backgroundColor: '#7DA632',
+                        height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+                        flexDirection: 'row',
+                        width: isTablet 
+                        ? getResponsiveTabletWidth(93) 
+                        : (survey.requiredQuestions + survey.optionalQuestions > 0 
+                            ? (survey.answeredOptional / survey.optionalQuestions) * ((survey.optionalQuestions / (survey.requiredQuestions + survey.optionalQuestions)) * getResponsiveWidth(219))
+                            : 0),
+                        borderTopRightRadius: 9999,
+                        borderBottomRightRadius: 9999,
+                      }}/>
+                    </ImageBackground>
                   </View>
                 </View> 
                 <Text style={{

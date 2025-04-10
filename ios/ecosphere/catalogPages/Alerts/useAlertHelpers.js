@@ -38,6 +38,8 @@ const useAlertHelpers = () => {
   const [denying, setDenying] = useState(false);
   const [requestState, setRequestState] = useState('incoming');
   const [requests, setRequests] = useState([]);
+  const [showDCDrag, setShowDCDrag] = useState(false);
+  const [showDCCalendar, setShowDCCalendar] = useState(false);
       
   
       
@@ -335,6 +337,8 @@ const useAlertHelpers = () => {
       denying, setDenying,
       requestState, setRequestState,
       requests, setRequests,
+      showDCDrag, setShowDCDrag,
+      showDCCalendar, setShowDCCalendar,
 
 
 

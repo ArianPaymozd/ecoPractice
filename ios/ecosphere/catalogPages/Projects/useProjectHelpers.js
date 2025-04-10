@@ -16,7 +16,7 @@ import Picker from '../../../universalComponents/Picker';
 import EcoClearAll from '../../../assets/EcoClearAll.svg';
 import EcoSnapDropDownArrow from '../../../ecosnap/assets/icons/EcoSnapDropDownArrow.svg';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectShowDCDrag, selectSelectorMode, selectUnsortedMoveData, selectUnsortedSelectBlueFrame, selectShowUnsortedArchive, openUnsortedRename, closeUnsortedRename, UnsortedRename, selectShowUnsortedRename, replaceNewUnsortedName, selectNewUnsortedName, selectOpenUnsortedSlideUp, replaceSelectedProjectLocation, selectSelectedProjectLocation, selectOpenMoveUnsortedData, selectSelectedUnsortedItemData, replaceSelectedUnsortedItemData, selectSelectedUnsortedItem, selectOpenUnsortedData, selectShowUnsorted, selectDocSort, replaceSort, selectSortedForms, selectCollapseMap, selectSortedSurveys, selectSortedResponses, choseSort, replaceForms, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, replaceResponses, selectUnsortedData, replaceUnsortedData, replaceSelectedUnsortedItem, } from '../../slices/projectRenderSlice';
+import { selectShowDCCalendar, selectShowDCDrag, selectSelectorMode, selectUnsortedMoveData, selectUnsortedSelectBlueFrame, selectShowUnsortedArchive, openUnsortedRename, closeUnsortedRename, UnsortedRename, selectShowUnsortedRename, replaceNewUnsortedName, selectNewUnsortedName, selectOpenUnsortedSlideUp, replaceSelectedProjectLocation, selectSelectedProjectLocation, selectOpenMoveUnsortedData, selectSelectedUnsortedItemData, replaceSelectedUnsortedItemData, selectSelectedUnsortedItem, selectOpenUnsortedData, selectShowUnsorted, selectDocSort, replaceSort, selectSortedForms, selectCollapseMap, selectSortedSurveys, selectSortedResponses, choseSort, replaceForms, closeDropdownAction, editDocsSearch, editProjectSearch, editStationSearch, openDropdownAction, replaceAAs, replaceProjects, replaceRenderedProjects, selectDocsSearch, selectDocState, selectExpantionMap, selectOpenDropdown, selectProjectSearch, selectRenderedProjects, selectSearchFocusState, selectShowArchive, selectSortedAAs, selectSortedProjects, selectSortState, selectStationSearch, selectStationState, selectOpenDocsStateDropdown, selectOpenDocsSortingDropdown, openDocsStateDropdownAction, closeDocsStateDropdownAction, openDocsSortingDropdownAction, closeDocsSortingDropdownAction, replaceResponses, selectUnsortedData, replaceUnsortedData, replaceSelectedUnsortedItem, } from '../../slices/projectRenderSlice';
 import { replaceFiltered } from '../../../slices/globalDataSlice';
 
 
@@ -90,9 +90,7 @@ const useProjectHelpers = () => {
   // const [showArchive, setShowArchive] = useState(false);
   // const [stationState, setStationState] = useState('stations');
   // const [docState, setDocState] = useState("forms")
-  const [requiredWidth, setRequiredWidth] = useState(0);
-  const [optionalWidth, setOptionalWidth] = useState(0);
-  const openDropdown = useSelector(selectOpenDropdown);
+	const openDropdown = useSelector(selectOpenDropdown);
   const sortState = useSelector(selectSortState);
   const sortedProjects = useSelector(selectSortedProjects);
   const sortedAAs = useSelector(selectSortedAAs)
@@ -127,6 +125,7 @@ const useProjectHelpers = () => {
   const unsortedMoveData = useSelector(selectUnsortedMoveData)
   const selectorMode = useSelector(selectSelectorMode)
   const showDCDrag = useSelector(selectShowDCDrag)
+  const showDCCalendar = useSelector(selectShowDCCalendar)
 
 
 
@@ -197,6 +196,8 @@ const useProjectHelpers = () => {
 
   }, [appState, projectID]);
 
+	
+
 
 
   // FUNCTIONS
@@ -216,9 +217,6 @@ const useProjectHelpers = () => {
     return project
   }
 
-  const progressBarWidth = (width) => {
-     
-  }
       
       
       
@@ -835,7 +833,7 @@ const useProjectHelpers = () => {
     unsortedMoveData,
     selectorMode,
     showDCDrag,
-
+    showDCCalendar,
 
 
     fuseOptions,
