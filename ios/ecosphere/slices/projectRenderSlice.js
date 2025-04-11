@@ -53,8 +53,17 @@ const projectRendersSlice = createSlice({
     eventDescription: '',
     eventLocation: '',
     eventColor: '#8C8C8C',
+    isFocused: false,
+    inviteSearch: '',
+    filteredGuests: [],
   },
   reducers: {
+    openFocus: state => {
+      state.isFocused = true
+    },
+    closeFocus: state => {
+      state.isFocused = false
+    },
     openDropdownAction: state => {
       state.openDropdown = true
     },
@@ -285,6 +294,12 @@ const projectRendersSlice = createSlice({
       if (typeof action.payload === 'string')
       state.eventColor = action.payload
     },
+    replaceInviteSearch: (state, action) => {
+      state.inviteSearch = action.payload
+    },
+    replaceFilteredGuests: (state, action) => {
+      state.filteredGuests = action.payload
+    },
   }
 })
     
@@ -354,6 +369,10 @@ export const {
   replaceEventDescription,
   replaceEventLocation,
   replaceEventColor,
+  openFocus,
+  closeFocus,
+  replaceInviteSearch,
+  replaceFilteredGuests,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -405,6 +424,9 @@ export const selectEventGuests = state => state.projectRender.eventGuests
 export const selectEventDescription = state => state.projectRender.eventDescription
 export const selectEventLocation = state => state.projectRender.eventLocation
 export const selectEventColor = state => state.projectRender.eventColor
+export const selectIsFocused = state => state.projectRender.isFocused
+export const selectInviteSearch = state => state.projectRender.inviteSearch
+export const selectFilteredGuests = state => state.projectRender.filteredGuests
 
 
 
