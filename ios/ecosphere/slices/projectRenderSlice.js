@@ -40,6 +40,19 @@ const projectRendersSlice = createSlice({
     selectorMode: false,
     showDCDrag: false,
     showDCCalendar: false,
+    events: [],
+    eventTitle: '',
+    eventAllDay: false,
+    eventDateStart: null,
+    eventDateEnd: null,
+    eventTimeStart: null,
+    eventTimeEnd: null,
+    eventReminder: null,
+    eventRecur: null,
+    eventGuests: [],
+    eventDescription: '',
+    eventLocation: '',
+    eventColor: '#8C8C8C',
   },
   reducers: {
     openDropdownAction: state => {
@@ -224,6 +237,54 @@ const projectRendersSlice = createSlice({
       if (typeof action.payload === 'string')
       state.docSearch = action.payload
     },
+    replaceEventTitle: (state, action) => {
+      if (typeof action.payload === 'string')
+      state.eventTitle = action.payload
+    },
+    replaceEventAllDay: (state, action) => {
+      if (typeof action.payload === 'boolean')
+      state.eventAllDay = action.payload
+    },
+    replaceEventDateStart: (state, action) => {
+      if (action.payload)
+      state.eventDateStart = action.payload
+    },
+    replaceEventDateEnd: (state, action) => {
+      if (action.payload)
+      state.eventDateEnd = action.payload
+    },
+    replaceEventTimeStart: (state, action) => {
+      if (action.payload)
+      state.eventTimeStart = action.payload
+    },
+    replaceEventTimeEnd: (state, action) => {
+      if (action.payload)
+      state.eventTimeEnd = action.payload
+    },
+    replaceEventReminder: (state, action) => {
+      if (action.payload)
+      state.eventReminder = action.payload
+    },
+    replaceEventRecur: (state, action) => {
+      if (action.payload)
+      state.eventRecur = action.payload
+    },
+    replaceEventGuests: (state, action) => {
+      if (Array.isArray(action.payload))
+      state.eventGuests = action.payload
+    },
+    replaceEventDescription: (state, action) => {
+      if (typeof action.payload === 'string')
+      state.eventDescription = action.payload
+    },
+    replaceEventLocation: (state, action) => {
+      if (typeof action.payload === 'string')
+      state.eventLocation = action.payload
+    },
+    replaceEventColor: (state, action) => {
+      if (typeof action.payload === 'string')
+      state.eventColor = action.payload
+    },
   }
 })
     
@@ -281,6 +342,18 @@ export const {
   closeDCDrag,
   openDCCalendar,
   closeDCCalendar,
+  replaceEventTitle,
+  replaceEventAllDay,
+  replaceEventDateStart,
+  replaceEventDateEnd,
+  replaceEventTimeStart,
+  replaceEventTimeEnd,
+  replaceEventReminder,
+  replaceEventRecur,
+  replaceEventGuests,
+  replaceEventDescription,
+  replaceEventLocation,
+  replaceEventColor,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -319,6 +392,20 @@ export const selectUnsortedMoveData = state => state.projectRender.unsortedMoveD
 export const selectSelectorMode = state => state.projectRender.selectorMode
 export const selectShowDCDrag = state => state.projectRender.showDCDrag
 export const selectShowDCCalendar = state => state.projectRender.showDCCalendar
+export const selectEvents = state => state.projectRender.events
+export const selectEventTitle = state => state.projectRender.eventTitle
+export const selectEventAllDay = state => state.projectRender.eventAllDay
+export const selectEventDateStart = state => state.projectRender.eventDateStart
+export const selectEventDateEnd = state => state.projectRender.eventDateEnd
+export const selectEventTimeStart = state => state.projectRender.eventTimeStart
+export const selectEventTimeEnd = state => state.projectRender.eventTimeEnd
+export const selectEventReminder = state => state.projectRender.eventReminder
+export const selectEventRecur = state => state.projectRender.eventRecur
+export const selectEventGuests = state => state.projectRender.eventGuests
+export const selectEventDescription = state => state.projectRender.eventDescription
+export const selectEventLocation = state => state.projectRender.eventLocation
+export const selectEventColor = state => state.projectRender.eventColor
+
 
 
 export default projectRendersSlice.reducer

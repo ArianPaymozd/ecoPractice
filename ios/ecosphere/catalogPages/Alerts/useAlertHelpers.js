@@ -4,8 +4,9 @@ import { useGlobalState } from '../../Context';
 import Config from '../../../Config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg } from '../../helpers/fetchHelpers';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
+import { selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventRecur, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEvents, selectEventTitle } from '../../slices/projectRenderSlice';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
@@ -42,7 +43,20 @@ const useAlertHelpers = () => {
   const [showDCCalendar, setShowDCCalendar] = useState(false);
   const [gridCalendar, setGridCalendar] = useState(false);
   const [showNewEvent, setShowNewEvent] = useState(false);
-      
+  
+  const eventTitle = useSelector(selectEventTitle);
+  const eventLocation = useSelector(selectEventLocation);
+  const eventDescription = useSelector(selectEventDescription);
+  const eventGuests = useSelector(selectEventGuests);
+  const eventRecur = useSelector(selectEventRecur);
+  const eventReminder = useSelector(selectEventReminder);
+  const eventTimeStart = useSelector(selectEventTimeStart);
+  const eventTimeEnd = useSelector(selectEventTimeEnd);
+  const eventDateStart = useSelector(selectEventDateStart);
+  const eventDateEnd = useSelector(selectEventDateEnd);
+  const eventAllDay = useSelector(selectEventAllDay);
+  const eventColor = useSelector(selectEventColor);
+  const events = useSelector(selectEvents);
   
       
       
@@ -122,6 +136,24 @@ const useAlertHelpers = () => {
       
       
   // HANDLERS
+  const handleCreateEvent = async () => {
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/create`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        event: {
+          eventID: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+
+        },
+      }),
+    });
+
+    //clear states
+  }
   const handleClearAll = async () => {
     try {
       for (const request of requests) {
@@ -343,6 +375,19 @@ const useAlertHelpers = () => {
       showDCCalendar, setShowDCCalendar,
       gridCalendar, setGridCalendar,
       showNewEvent, setShowNewEvent,
+      eventTitle,
+      eventLocation,
+      eventDescription,
+      eventGuests,
+      eventRecur,
+      eventReminder,
+      eventTimeStart,
+      eventTimeEnd,
+      eventDateStart,
+      eventDateEnd,
+      eventAllDay,
+      eventColor,
+      events,
 
 
 
@@ -361,6 +406,7 @@ const useAlertHelpers = () => {
       handleDenyRequest,
       handleWithdrawRequest,
       handleSelectRequest,
+      handleCreateEvent,
     }
   }
       
