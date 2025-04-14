@@ -6,7 +6,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg } from '../../helpers/fetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
-import { selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventRecur, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEvents, selectEventTitle } from '../../slices/projectRenderSlice';
+import { replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventRecur, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEvents, selectEventTitle } from '../../slices/projectRenderSlice';
+import Fuse from 'fuse.js';
+import { refresh } from '@react-native-community/netinfo';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
@@ -21,7 +23,8 @@ const useAlertHelpers = () => {
   const {
     orgs,
     userEmail,
-    orgCode
+    orgCode,
+    roles,
   } = useUniversalState();
 
   const dispatch = useDispatch();
@@ -43,6 +46,8 @@ const useAlertHelpers = () => {
   const [showDCCalendar, setShowDCCalendar] = useState(false);
   const [gridCalendar, setGridCalendar] = useState(false);
   const [showNewEvent, setShowNewEvent] = useState(false);
+  const [showInvite, setShowInvite] = useState(false);
+  const [showLocation, setShowLocation] = useState(false);
   
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
@@ -57,6 +62,9 @@ const useAlertHelpers = () => {
   const eventAllDay = useSelector(selectEventAllDay);
   const eventColor = useSelector(selectEventColor);
   const events = useSelector(selectEvents);
+  const inviteSearch = useSelector(selectInviteSearch);
+  const filteredGuests = useSelector(selectFilteredGuests);
+  const isFocused = useSelector(selectIsFocused);
   
       
       
@@ -76,6 +84,19 @@ const useAlertHelpers = () => {
     { label: 'West', value: 'W' },
     { label: 'North West', value: 'NW' },
   ];
+
+  const fuseOptions = {
+    keys: ['name'],
+    includeScore: true, 
+    threshold: 0.5,
+    ignoreLocation: true,
+    minMatchCharLength: 1,
+  }
+
+  const fuseGuests = new Fuse(
+    roles,
+    fuseOptions
+  )
       
       
       
@@ -130,12 +151,48 @@ const useAlertHelpers = () => {
     const requests = await requestsData.json();
     setRequests(requests);
   };
-        
+    
       
       
       
       
   // HANDLERS
+  const handleRemoveGuest = (guest) => {
+    const updatedGuests = eventGuests.filter((item) => item !== guest);
+    dispatch(replaceEventGuests(updatedGuests));
+
+    const updatedFilteredGuests = [...filteredGuests, guest];
+    dispatch(replaceFilteredGuests(updatedFilteredGuests));
+  }
+
+  const handleAddGuest = (guest) => {
+    const updatedGuests = [...eventGuests, guest];
+    dispatch(replaceEventGuests(updatedGuests));
+
+    const updatedFilteredGuests = filteredGuests.filter((item) => item !== guest);
+    dispatch(replaceFilteredGuests(updatedFilteredGuests));
+  }
+
+  const handleInviteSearch = (name) => {
+    if (name.length === 0) {
+      dispatch(replaceInviteSearch(''));
+      dispatch(replaceFilteredGuests([]));
+      return
+    }
+
+    const result = fuseGuests.search(name);
+    const sortedResults = result.sort((a, b) => a.score - b.score);
+    const filteredResults = sortedResults.filter((result) => result.score < 0.5);
+    const filteredGuests = filteredResults.map((result) => result.item);
+    const updatedGuests = filteredGuests.filter(fg => 
+      !eventGuests.some(eg => 
+        eg === fg
+      )
+    );
+    dispatch(replaceInviteSearch(name));
+    dispatch(replaceFilteredGuests(updatedGuests));
+  }
+
   const handleCreateEvent = async () => {
     await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/create`, {
       method: 'POST',
@@ -375,6 +432,8 @@ const useAlertHelpers = () => {
       showDCCalendar, setShowDCCalendar,
       gridCalendar, setGridCalendar,
       showNewEvent, setShowNewEvent,
+      showInvite, setShowInvite,
+      showLocation, setShowLocation,
       eventTitle,
       eventLocation,
       eventDescription,
@@ -388,6 +447,9 @@ const useAlertHelpers = () => {
       eventAllDay,
       eventColor,
       events,
+      inviteSearch,
+      filteredGuests,
+      isFocused,
 
 
 
@@ -407,6 +469,9 @@ const useAlertHelpers = () => {
       handleWithdrawRequest,
       handleSelectRequest,
       handleCreateEvent,
+      handleInviteSearch,
+      handleRemoveGuest,
+      handleAddGuest,
     }
   }
       

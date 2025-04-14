@@ -687,7 +687,7 @@ const useModalHelpers = (useCanvasHelpers) => {
     }
 
     const result = fuseAssignees.search(name)
-    console.log('results', result)
+
     const sortedResults = result.sort((a, b) => a.score - b.score);
   
     const filteredResults = sortedResults.filter(result => result.score < 0.5);

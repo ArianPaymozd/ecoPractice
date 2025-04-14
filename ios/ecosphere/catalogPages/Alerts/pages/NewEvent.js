@@ -1,4 +1,4 @@
-import { Pressable, Text, TouchableOpacity, View } from 'react-native';
+import { Pressable, Text, TouchableOpacity, View, TextInput } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { gridArea } from '../../../../layoutHelpers';
 import { useUniversalState } from '../../../../Context';
@@ -10,6 +10,7 @@ import DCCalendar from '../../../assets/icons/DCCalendar.svg';
 import DataCenterExpanded from './DataCenterExpanded';
 import DataCenterCalendar from './DataCenterCalendar';
 import SvgButton from '../../../../ecoUI/SvgButton';
+import { replaceEventTitle, replaceEventAllDay, replaceEventDateStart, replaceEventDateEnd, replaceEventTimeStart, replaceEventTimeEnd, replaceEventReminder, replaceEventRecur, replaceEventGuests, replaceEventDescription, replaceEventLocation, replaceEventColor, } from '../../../slices/projectRenderSlice';
 
 
 
@@ -31,6 +32,8 @@ const NewEvent = ({useAlertHelpers}) => {
     showDCDrag, setShowDCDrag,
     showDCCalendar, setShowDCCalendar,
     showNewEvent, setShowNewEvent,
+		showInvite, setShowInvite,
+		showLocation, setShowLocation,
 		eventTitle,
 		eventLocation,
 		eventDescription,
@@ -96,11 +99,198 @@ const NewEvent = ({useAlertHelpers}) => {
 				</TouchableOpacity>
 			</View>
 
-			<View>
-				<Text>
-					Event Title *
-				</Text>
-			</View>
+			<ScrollView style={{
+				height: getResponsiveHeight(776),
+				marginTop: getResponsiveHeight(8),
+			}}>
+				<Pressable>
+					<View style={{
+						marginTop: getResponsiveHeight(24),
+					}}>
+						<Text style={{
+							fontSize: getResponsiveHeight(12.5),
+							color: '#f1f1f1',
+							fontFamily: 'Poppins-Regular',
+							marginBottom: getResponsiveHeight(12),
+						}}>
+							Event Title *
+						</Text>
+						<TextInput 
+							placeholder='Enter event title'
+							placeholderTextColor= '#cccccc'
+							value = {eventTitle}
+							onChangeText={(text) => dispatch(replaceEventTitle(text))}
+							style={{
+								borderBottomColor: '#717171',
+								borderBottomWidth: 1,
+								paddingBottom: getResponsiveHeight(8),
+								fontFamily: 'Poppins-Regular',
+								fontSize: getResponsiveHeight(14),
+								color: '#f1f1f1',
+							}}
+							keyboardAppearance="dark"
+						/>
+					</View>
+
+					<View style={{
+						marginTop: getResponsiveHeight(28),
+					}}>
+						<Text style={{
+							fontSize: getResponsiveHeight(12.5),
+							color: '#f1f1f1',
+							fontFamily: 'Poppins-Regular',
+							marginBottom: getResponsiveHeight(12),
+						}}>
+							Timeframe *
+						</Text>
+						<View style={{
+							flexDirection: 'row',
+							justifyContent: 'space-between',
+							alignItems: 'center',
+						}}>
+							<Text style={{
+								fontSize: getResponsiveHeight(14),
+								color: '#cccccc',
+								fontFamily: 'Poppins-Regular',
+							}}>
+								All Day
+							</Text>
+							<TouchableOpacity
+								onPress={() => dispatch(replaceEventAllDay(!eventAllDay))}
+								style={{
+									height: getResponsiveHeight(14),
+									width: getResponsiveWidth(26),
+									backgroundColor: eventAllDay ? '#76B1CC' : '#1E1E1E',
+									borderWidth: eventAllDay ? 0 : 2,
+									borderColor: '#F1F1F1',
+									borderRadius: 25,
+									justifyContent: 'center',
+									alignItems: eventAllDay ? 'flex-end' : 'flex-start',
+									paddingHorizontal: getResponsiveWidth(2),
+								}}
+							>
+								<View
+									style={{
+										height: getResponsiveHeight(7),
+										width: getResponsiveWidth(7),
+										backgroundColor: eventAllDay ? '#F1F1F1' : '#1E1E1E',
+										borderWidth: 1.5,
+										borderColor: '#F1F1F1',
+										borderRadius: 25,
+									}}
+								/>
+							</TouchableOpacity>
+						</View>
+						<View>
+
+						</View>
+						
+					</View>
+
+					<View style={{
+						marginTop: getResponsiveHeight(24),
+					}}>
+						<Text style={{
+							fontSize: getResponsiveHeight(12.5),
+							color: '#f1f1f1',
+							fontFamily: 'Poppins-Regular',
+							marginBottom: getResponsiveHeight(20),
+						}}>
+							Invite
+						</Text>
+						<TouchableOpacity
+							onPress = {() => setShowInvite(true)}
+							style={{
+								borderBottomColor: '#717171',
+								borderBottomWidth: 1,
+								paddingBottom: getResponsiveHeight(12),
+								flexDirection: 'row',
+								flexWrap: 'wrap',
+							}}
+						>
+							{eventGuests.length > 0 ?
+								eventGuests.map((guest, index) => {
+									if (index !== eventGuests.length - 1) {
+										return (
+											<Text 
+											key={index}
+											style={{
+												fontSize: getResponsiveHeight(14),
+												color: '#f1f1f1',
+												fontFamily: 'Poppins-Regular',
+											}}>
+												{guest.name}, {' '}
+											</Text>
+										)
+									} else {
+										return (
+											<Text 
+												key={index}
+												style={{
+													fontSize: getResponsiveHeight(14),
+													color: '#f1f1f1',
+													fontFamily: 'Poppins-Regular',
+												}}>
+												{guest.name}
+											</Text>
+										)
+									}
+								})
+								:
+								<Text style={{
+									fontSize: getResponsiveHeight(14),
+									color: '#cccccc',
+									fontFamily: 'Poppins-Italic',
+								}}>
+									Add guests
+								</Text>
+							}
+						</TouchableOpacity>
+					</View>
+
+					<View style={{
+						marginTop: getResponsiveHeight(24),
+					}}>
+						<Text style={{
+							fontSize: getResponsiveHeight(12.5),
+							color: '#f1f1f1',
+							fontFamily: 'Poppins-Regular',
+							marginBottom: getResponsiveHeight(20),
+						}}>
+							Location
+						</Text>
+						<TouchableOpacity
+							onPress = {() => setShowLocation(true)}
+							style={{
+								borderBottomColor: '#717171',
+								borderBottomWidth: 1,
+								paddingBottom: getResponsiveHeight(12),
+								flexDirection: 'row',
+								justifyContent: 'space-between',
+								alignItems: 'center',
+							}}
+						>
+							{eventLocation ?
+								<Text style={{
+									fontSize: getResponsiveHeight(14),
+									color: '#cccccc',
+									fontFamily: 'Poppins-Italic',
+								}}>
+									{eventLocation}
+								</Text>
+								:
+								<Text style={{
+									fontSize: getResponsiveHeight(14),
+									color: '#cccccc',
+									fontFamily: 'Poppins-Italic',
+								}}>
+									Add location
+								</Text>
+							}
+						</TouchableOpacity>
+					</View>
+				</Pressable>
+			</ScrollView>
     </View>
   );
 };
