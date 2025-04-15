@@ -43,8 +43,8 @@ const SlideUp = ({ children, toggler, zIndex = 99999, padding = false, avoid = t
               width: deviceWidth,
               zIndex: zIndex,
               backgroundColor: '#1e1e1e',
-              borderTopLeftRadius: 14,
-              borderTopRightRadius: 14,
+              borderTopLeftRadius: 12,
+              borderTopRightRadius: 12,
               paddingHorizontal: padding ? getResponsiveWidth(16) : 0,
             }}
           >

@@ -4,6 +4,8 @@ import { gridArea } from '../../../../layoutHelpers';
 import { useUniversalState } from '../../../../Context';
 import { useGlobalState } from '../../../Context';
 import EcoExpand from '../../../assets/icons/EcoExpand.svg';
+import EcoPin from '../../../assets/icons/EcoPin.svg';
+import EcoBack from '../../../assets/icons/EcoBack.svg';
 import { useDispatch } from 'react-redux';
 import useAlertHelpers from '../useAlertHelpers';
 import DCCalendar from '../../../assets/icons/DCCalendar.svg';
@@ -34,6 +36,7 @@ const NewEvent = ({useAlertHelpers}) => {
     showNewEvent, setShowNewEvent,
 		showInvite, setShowInvite,
 		showLocation, setShowLocation,
+		showColorPicker, setShowColorPicker,
 		eventTitle,
 		eventLocation,
 		eventDescription,
@@ -64,6 +67,7 @@ const NewEvent = ({useAlertHelpers}) => {
 			position: 'absolute',
 			paddingHorizontal: getResponsiveWidth(16),
 		}}>
+
 			<View style={{
 				flexDirection: 'row',
 				alignItems: 'center',
@@ -273,8 +277,8 @@ const NewEvent = ({useAlertHelpers}) => {
 							{eventLocation ?
 								<Text style={{
 									fontSize: getResponsiveHeight(14),
-									color: '#cccccc',
-									fontFamily: 'Poppins-Italic',
+									color: '#f1f1f1',
+									fontFamily: 'Poppins-Regular',
 								}}>
 									{eventLocation}
 								</Text>
@@ -287,6 +291,52 @@ const NewEvent = ({useAlertHelpers}) => {
 									Add location
 								</Text>
 							}
+							<EcoPin />
+						</TouchableOpacity>
+					</View>
+
+					<View style={{
+						marginTop: getResponsiveHeight(24),
+					}}>
+						<Text style={{
+							fontSize: getResponsiveHeight(12.5),
+							color: '#f1f1f1',
+							fontFamily: 'Poppins-Regular',
+							marginBottom: getResponsiveHeight(20),
+						}}>
+							Color
+						</Text>
+						<TouchableOpacity
+							onPress = {() => setShowColorPicker(true)}
+							style={{
+								borderBottomColor: '#717171',
+								borderBottomWidth: 1,
+								paddingBottom: getResponsiveHeight(12),
+								flexDirection: 'row',
+								justifyContent: 'space-between',
+								alignItems: 'center',
+							}}
+						>
+							<View style={{
+								flexDirection: 'row',
+								alignItems: 'center',
+							}}>
+								<View style={{
+									height: getResponsiveHeight(22),
+									width: getResponsiveWidth(22),
+									borderRadius: 2, 
+									color: eventColor.color ? eventColor.color : '#8f8f8f',
+									marginRight: getResponsiveWidth(12),
+								}}/>
+								<Text style={{
+									fontSize: getResponsiveHeight(14),
+									color: eventColor.label ? '#f1f1f1' : '#cccccc',
+									fontFamily: eventColor.label ? 'Poppins-Regular' : 'Poppins-Italic',
+								}}>
+									{eventColor.label ? eventColor.label : 'None'}
+								</Text>
+							</View>
+							<EcoBack />
 						</TouchableOpacity>
 					</View>
 				</Pressable>

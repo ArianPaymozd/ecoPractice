@@ -48,7 +48,9 @@ const useAlertHelpers = () => {
   const [showNewEvent, setShowNewEvent] = useState(false);
   const [showInvite, setShowInvite] = useState(false);
   const [showLocation, setShowLocation] = useState(false);
-  
+  const [locationSearchValue, setLocationSearchValue] = useState('');
+  const [showColorPicker, setShowColorPicker] = useState(false);
+
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
   const eventDescription = useSelector(selectEventDescription);
@@ -84,6 +86,29 @@ const useAlertHelpers = () => {
     { label: 'West', value: 'W' },
     { label: 'North West', value: 'NW' },
   ];
+
+  const eventColors = [
+    {color: '#8f8f8f', label: 'None'},
+    {color: '#B89D9D', label: 'Pale Rose'},
+    {color: '#B89D9D', labe: 'Moonstone'},
+    {color: '#B89D9D', label: 'Dawn'},
+    {color: '#EAE6E2', label: 'Pearl'},
+    {color: '#C6A4D6', label: 'Lavender'}, 
+    {color: '#C6A4D6', label: 'Lilac'},
+    {color: '#A3C8FF', label: 'Blue'},
+    {color: '#B8E0F6', label: 'Aqua'},
+    {color: '#A7E3D4', label: 'Mint'},
+    {color: '#A9D6B7', label: 'Green'},
+    {color: '#B5C7A1', label: 'Sage'}, 
+    {color: '#F9E79F', label: 'Yellow'},
+    {color: '#FFD8B1', label: 'Peach'},
+    {color: '#FFB6A1', label: 'Coral'},
+    {color: '#D9A7A1', label: 'Blush'},
+    {color: '#E7C7C7', label: 'Rose Quartz'},
+    {color: '#F5C6D0', label: 'Cherry Blossom'},
+    {color: '#F7B8D1', label: 'Pink'},
+    {color: '#E4A7C1', label: 'Mauve'},
+  ]
 
   const fuseOptions = {
     keys: ['name'],
@@ -434,6 +459,8 @@ const useAlertHelpers = () => {
       showNewEvent, setShowNewEvent,
       showInvite, setShowInvite,
       showLocation, setShowLocation,
+      locationSearchValue, setLocationSearchValue,
+      showColorPicker, setShowColorPicker,
       eventTitle,
       eventLocation,
       eventDescription,
@@ -454,6 +481,7 @@ const useAlertHelpers = () => {
 
 
       dirs,
+      eventColors,
 
 
 
