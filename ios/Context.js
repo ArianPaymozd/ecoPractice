@@ -14,6 +14,9 @@ import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole, selectIn
 import { selectPermissions, selectUserPermissions } from './slices/permissionsSlice';
 import { replaceFiltered, replaceImages, replaceProjects, replaceStationData, selectAaID, selectAuthState, selectDocID, selectDocsSurveyVersion, selectDocUserState, selectFiltered, selectFirstName, selectForms, selectImages, selectLastName, selectLocationQueue, selectOrgTier, selectProfilePicture, selectProjectClient, selectProjectID, selectProjectName, selectProjects, selectStationData, selectStationID, selectSurveys, selectTransferRequests, selectUserEmail, selectUserRole } from './slices/globalDataSlice';
 import { replaceFoldersModel, replaceOrgsModel, replacePermissionModel, replaceProjectsModel, replaceRolesModel } from './ecosphere/LocalData/sphereSlice';
+import { replaceImagesModel, replaceStationsModel } from './ecosnap/LocalData/snapSlice';
+import { replaceFormsModel, replaceSurveysModel } from './ecodocs/LocalData/docsSlice';
+import { getStationsController } from './ecosnap/LocalData/controllers/stationController';
 
 const GlobalContext = React.createContext();
 
@@ -153,6 +156,76 @@ export function ContextProvider({ children }) {
     dispatch(replacePermissionModel(permissions));
     dispatch(replaceProjectsModel(projects));
     dispatch(replaceFoldersModel(folders));
+  }
+
+  const fillLocalAssetData = async (passedProjectID) => {
+    const stationData = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-stations`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        projectID: passedProjectID,
+      }),
+    });
+    const docsData = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+      }),
+    });
+    const surveyData = await fetch(`${Config.ECODOCS_SERVER}/api/surveys/get`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify(
+        {
+          projectID: passedProjectID,
+        }
+      ),
+    });
+    const surveys = await surveyData.json();
+    const docs = await docsData.json();
+    const {stations, images} = await stationData.json();
+    const curDocs = JSON.parse(await AsyncStorage.getItem('Forms'));
+    const curSurveys = JSON.parse(await AsyncStorage.getItem('Surveys'));
+    const curStations = JSON.parse(await AsyncStorage.getItem('Stations'));
+    const curImages = JSON.parse(await AsyncStorage.getItem('Images'));
+    const newDocs = [...curDocs]
+    const newSurveys = [...curSurveys]
+    const newStations = [...curStations]
+    const newImages = [...curImages]
+    for (const doc of docs) {
+      if (!newDocs.some((i) => i.docID === doc.docID)) {
+        newDocs.push(doc);
+      }
+    }
+    for (const survey of surveys) {
+      if (!newSurveys.some((i) => i.surveyID === survey.surveyID)) {
+        newSurveys.push(survey);
+      }
+    }
+    for (const station of stations) {
+      if (!newStations.some((i) => i.stationID === station.stationID)) {
+        newStations.push(station);
+      }
+    }
+    for (const image of images) {
+      if (!newImages.some((i) => i.imageID === image.imageID)) {
+        newImages.push(image);
+      }
+    }
+    dispatch(replaceFormsModel(newDocs));
+    dispatch(replaceSurveysModel(newSurveys));
+    dispatch(replaceStationsModel(newStations));
+    dispatch(replaceImagesModel(newImages));
   }
 
   const getResponsiveHeight = (height) => {
@@ -311,64 +384,67 @@ export function ContextProvider({ children }) {
   };
 
   const updateStations = async (passedProjectID = projectID, renew = false, connected = isConnected) => {
-    let data;
-    let stationsJson;
-    let stations = [];
-    let images = [];
-    if (connected) {
-      data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-stations`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        },
-        body: JSON.stringify({
-          projectID: passedProjectID,
-        }),
-      });
-      stationsJson = await data.json();
-      stations = stationsJson.stations.filter(i => i.archived !== true)
-      images = stationsJson.images.filter((i) => i => i.archived !== true)
-      if (renew) {
-        for (const image of images) {
-          const expiration = parseInt(image.imageLink.split('Expires=')[1].split('&')[0]);
-          if (Date.now() / 1000 > expiration) {
-            await fetch(`${Config.ECOSNAP_SERVER}/api/image/renew`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-              },
-              body: JSON.stringify(image),
-            });
-          }
-        }
-        data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-stations`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          },
-          body: JSON.stringify({
-            projectID: passedProjectID,
-          }),
-        });
-        stationsJson = await data.json();
-        stations = stationsJson.stations.filter(i => i.archived !== true)
-        images = stationsJson.images.filter((i) => i => i.archived !== true)
-      }
-    } else {
-      const offlineData = await AsyncStorage.getItem('offlineData');
+    // let data;
+    // let stationsJson;
+    // let stations = [];
+    // let images = [];
+    // if (connected) {
+    //   data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-stations`, {
+    //     method: 'POST',
+    //     headers: {
+    //       'Content-Type': 'application/json',
+    //       Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //     },
+    //     body: JSON.stringify({
+    //       projectID: passedProjectID,
+    //     }),
+    //   });
+    //   stationsJson = await data.json();
+    //   stations = stationsJson.stations.filter(i => i.archived !== true)
+    //   images = stationsJson.images.filter((i) => i => i.archived !== true)
+    //   if (renew) {
+    //     for (const image of images) {
+    //       const expiration = parseInt(image.imageLink.split('Expires=')[1].split('&')[0]);
+    //       if (Date.now() / 1000 > expiration) {
+    //         await fetch(`${Config.ECOSNAP_SERVER}/api/image/renew`, {
+    //           method: 'POST',
+    //           headers: {
+    //             'Content-Type': 'application/json',
+    //             Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //           },
+    //           body: JSON.stringify(image),
+    //         });
+    //       }
+    //     }
+    //     data = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-stations`, {
+    //       method: 'POST',
+    //       headers: {
+    //         'Content-Type': 'application/json',
+    //         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //       },
+    //       body: JSON.stringify({
+    //         projectID: passedProjectID,
+    //       }),
+    //     });
+    //     stationsJson = await data.json();
+    //     stations = stationsJson.stations.filter(i => i.archived !== true)
+    //     images = stationsJson.images.filter((i) => i => i.archived !== true)
+    //   }
+    // } else {
+    //   const offlineData = await AsyncStorage.getItem('offlineData');
 
-      data = JSON.parse(offlineData).assets[passedProjectID];
-      stations = data ? data.stations.filter((i) => i.archived !== true) : [];
-      images =
-        data ?
-          data.images.filter((i) => i.archived !== true)
-        : [];
-    }
-    dispatch(replaceStationData(stations));
-    dispatch(replaceImages(images));
+    //   data = JSON.parse(offlineData).assets[passedProjectID];
+    //   stations = data ? data.stations.filter((i) => i.archived !== true) : [];
+    //   images =
+    //     data ?
+    //       data.images.filter((i) => i.archived !== true)
+    //     : [];
+    // }
+    const {stations, images} = await getStationsController({projectID: passedProjectID});
+    const projectStations = stations.filter((i) => i.projectID === passedProjectID && i.archived !== true);
+    const projectImages = images.filter((i) => i.projectID === passedProjectID && i.archived !== true);
+    dispatch(replaceStationData(projectStations));
+    dispatch(replaceImages(projectImages));
     return {stations, images};
   };
 
@@ -602,6 +678,7 @@ const useKeyboard = (respond = true) => {
         getResponsiveTabletHeight,
         getResponsiveTabletWidth,
         fillLocalData,
+        fillLocalAssetData,
       }}
     >
       {children}

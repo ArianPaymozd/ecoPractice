@@ -22,6 +22,8 @@ import * as MediaLibrary from 'expo-media-library';
 import { useDispatch } from "react-redux";
 import { displayBufferProgress, editBufferProgress, hideBufferProgress, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from "../../slices/globalValuesSlice";
 import { replaceImages, replaceStationData, replaceProjectName, replaceProjects, replaceFiltered, replaceProjectID, } from "../../slices/globalDataSlice";
+import { uploadPhotoSetController } from "../LocalData/controllers/imageController";
+import { addNewStationController, assignUnsortedStationController, deleteStationController, markManualStationController, relocateStationController, renameStationController } from "../LocalData/controllers/stationController";
 
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
@@ -1066,65 +1068,77 @@ const useUploadHelpers = () => {
       let match = /\.(\w+)$/.exec(filename);
       let type = match ? `image/${match[1]}` : 'image';
 
-      formData.append('image', { uri: localUri, name: filename, type });
-      formData.append(
-        'data',
-        JSON.stringify({
-          stationID: uploadProjectID,
-          projectID: projectID,
-          stationObject: stationObject,
-          dir: img.dir,
-        })
-      );
-      const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/aws-upload`, {
-        method: 'POST',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        },
-        body: formData,
-      });
-      const imageLink = await imageLinkData.json();
-      img.imageLink = imageLink;
+      // formData.append('image', { uri: localUri, name: filename, type });
+      // formData.append(
+      //   'data',
+      //   JSON.stringify({
+      //     stationID: uploadProjectID,
+      //     projectID: projectID,
+      //     stationObject: stationObject,
+      //     dir: img.dir,
+      //   })
+      // );
+      // const imageLinkData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/aws-upload`, {
+      //   method: 'POST',
+      //   headers: {
+      //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      //   },
+      //   body: formData,
+      // });
+      // const imageLink = await imageLinkData.json();
+      img.imageLink = localUri;
       img.projectName = selectedStation.projectName;
       img.stationName = selectedStation.stationName;
+      img.stationID = uploadProjectID;
       dispatch(editBufferProgress(bufferProgress + (1 / selectedStation.numDirections)))
     }
-    await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/upload`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        stationID: uploadProjectID,
-        images: stationObject,
-      }),
-    });
+    // await fetch(`${REACT_APP_ECOSNAP_PROXY}/image/upload`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: JSON.stringify({
+    //     stationID: uploadProjectID,
+    //     images: stationObject,
+    //   }),
+    // });
+    await uploadPhotoSetController({
+      images: stationObject,
+    })
     if (relocate) {
-      await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/relocate`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        },
-        body: JSON.stringify({
-          lat: mode === "camera" ? location.latitude : imageObject.lat,
-          lng: mode === "camera" ? location.longitude : imageObject.lng,
-          stationID: uploadProjectID,
-        }),
-      });
+      // await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/relocate`, {
+      //   method: 'POST',
+      //   headers: {
+      //     'Content-Type': 'application/json',
+      //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      //   },
+      //   body: JSON.stringify({
+      //     lat: mode === "camera" ? location.latitude : imageObject.lat,
+      //     lng: mode === "camera" ? location.longitude : imageObject.lng,
+      //     stationID: uploadProjectID,
+      //   }),
+      // });
+      await relocateStationController({
+        lat: mode === "camera" ? location.latitude : imageObject.lat,
+        lng: mode === "camera" ? location.longitude : imageObject.lng,
+        stationID: uploadProjectID,
+      })
     }
     if (uploadState === "manual" && selectedStationImages.length === 0) {
-      await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/mark-manual`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        },
-        body: JSON.stringify({
-          stationID: uploadProjectID,
-        }),
-      });
+      // await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/mark-manual`, {
+      //   method: 'POST',
+      //   headers: {
+      //     'Content-Type': 'application/json',
+      //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      //   },
+      //   body: JSON.stringify({
+      //     stationID: uploadProjectID,
+      //   }),
+      // });
+      await markManualStationController({
+        stationID: uploadProjectID,
+      })
     }
     await getStations(uploadProjectID, true);
     setDate1(stationObject[0].date);
@@ -1151,17 +1165,21 @@ const useUploadHelpers = () => {
   const handleClearPhotoInstance = async() => {
     const filteredPhotos = images.filter(i => manualStationObj.some(j => j.date === i.date && j.dir === i.dir && j.stationID === i.stationID))
     for (const item of filteredPhotos) {
-      await fetch(`${Config.ECOSNAP_SERVER}/api/image/delete`, {
-        method: 'POST',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ...item, 
-          deleteAWS: true
-        }),
-      });
+      // await fetch(`${Config.ECOSNAP_SERVER}/api/image/delete`, {
+      //   method: 'POST',
+      //   headers: {
+      //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      //     'Content-Type': 'application/json',
+      //   },
+      //   body: JSON.stringify({
+      //     ...item, 
+      //     deleteAWS: true
+      //   }),
+      // });
+      await deletePhotoController({
+        ...item,
+        deleteAWS: true
+      })
     }
 
     await updateStations(selectedStation.projectID);
@@ -1196,24 +1214,30 @@ const useUploadHelpers = () => {
       await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
       await getStations();
     } else {
-      const stationIDData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/create`, {
-        method: 'POST',
-        headers: {
-          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          stationName: newStationName,
-          projectName: projectName,
-          creator: `${firstName} ${lastName}`,
-          projectID: projectID,
-          numDirections: uploadNumber,
-        }),
-      });
-      if (stationIDData.ok) {
-        dispatch(replacePopupMsg({ message: `Success: ${newStationName} created`, success: true }));
-        dispatch(triggerPopupMsgClear());
-      }
+      // const stationIDData = await fetch(`${REACT_APP_ECOSNAP_PROXY}/station/create`, {
+      //   method: 'POST',
+      //   headers: {
+      //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      //     'Content-Type': 'application/json',
+      //   },
+      //   body: JSON.stringify({
+      //     stationName: newStationName,
+      //     projectName: projectName,
+      //     creator: `${firstName} ${lastName}`,
+      //     projectID: projectID,
+      //     numDirections: uploadNumber,
+      //   }),
+      // });
+      await addNewStationController({
+        stationName: newStationName,
+        projectName: projectName,
+        creator: `${firstName} ${lastName}`,
+        projectID: projectID,
+        numDirections: uploadNumber,
+      })
+      dispatch(replacePopupMsg({ message: `Success: ${newStationName} created`, success: true }));
+      dispatch(triggerPopupMsgClear());
+      
       await getStations();
     }
     setCreatingStation(false);
@@ -1263,21 +1287,29 @@ const useUploadHelpers = () => {
         await getProjectStations(selectedProjectID);
       } else {
         const id = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
-        await fetch(`${Config.ECOSNAP_SERVER}/api/station/create`, {
-          method: 'POST',
-          headers: {
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            projectName: projects.filter((project) => project.projectID === projectID)[0].projectName,
-            creator: `${firstName} ${lastName}`,
-            projectID: projectID,
-            stationID: id,
-            numDirections: 1,
-            oneOff: true,
-          }),
-        });
+        // await fetch(`${Config.ECOSNAP_SERVER}/api/station/create`, {
+        //   method: 'POST',
+        //   headers: {
+        //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        //     'Content-Type': 'application/json',
+        //   },
+        //   body: JSON.stringify({
+        //     projectName: projects.filter((project) => project.projectID === projectID)[0].projectName,
+        //     creator: `${firstName} ${lastName}`,
+        //     projectID: projectID,
+        //     stationID: id,
+        //     numDirections: 1,
+        //     oneOff: true,
+        //   }),
+        // });
+        await addNewStationController({
+          projectName: projects.filter((project) => project.projectID === projectID)[0].projectName,
+          creator: `${firstName} ${lastName}`,
+          projectID: projectID,
+          stationID: id,
+          numDirections: 1,
+          oneOff: true,
+        })
         const stations = await getStations();
         setSelectedStation(stations.find((station) => station.stationID === id));
         setSelectedStationImages([]);
@@ -1293,33 +1325,41 @@ const useUploadHelpers = () => {
   }
 
   const handleNameOneOff = async () => {
-    await fetch(`${Config.ECOSNAP_SERVER}/api/station/rename`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        stationID: selectedStation.stationID,
-        newName: newStationName,
-      }),
-    });
+    // await fetch(`${Config.ECOSNAP_SERVER}/api/station/rename`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: JSON.stringify({
+    //     stationID: selectedStation.stationID,
+    //     newName: newStationName,
+    //   }),
+    // });
+    await renameStationController({
+      stationID: selectedStation.stationID,
+      newName: newStationName,
+    })
     setShowNameOneOff(false);
   }
 
   const handleNameUnsorted = async () => {
     
-    await fetch(`${Config.ECOSNAP_SERVER}/api/station/rename`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        stationID: uploadProjectID,
-        newName: unsortedName,
-      }),
-    });
+    // await fetch(`${Config.ECOSNAP_SERVER}/api/station/rename`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: JSON.stringify({
+    //     stationID: uploadProjectID,
+    //     newName: unsortedName,
+    //   }),
+    // });
+    await renameStationController({
+      stationID: uploadProjectID,
+      newName: unsortedName,
+    })
 
     await updateStations(projectID);
 
@@ -1327,36 +1367,42 @@ const useUploadHelpers = () => {
 
   const handleMoveUnsortedProject = async () => {
 
-    const projectInfo = projects.find((project) => project.projectName === selectedProject);
-    await fetch(`${Config.ECOSNAP_SERVER}/api/station/assign`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        stationID: selectedStation.stationID,
-        projectID: projectInfo.projectID,
-        projectName: projectInfo.projectName,
-      }),
-    });
-
+    // const projectInfo = projects.find((project) => project.projectName === selectedProject);
+    // await fetch(`${Config.ECOSNAP_SERVER}/api/station/assign`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: JSON.stringify({
+    //     stationID: selectedStation.stationID,
+    //     projectID: projectInfo.projectID,
+    //     projectName: projectInfo.projectName,
+    //   }),
+    // });
+    await assignUnsortedStationController({
+      stationID: selectedStation.stationID,
+      projectID: projectInfo.projectID,
+      projectName: projectInfo.projectName,
+    })
     await updateStations(projectID);
 
   }
 
   const handleDeleteOneOff = async () => {
-    await fetch(`${Config.ECOSNAP_SERVER}/api/station/delete`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        stationID: selectedStation.stationID,
-      }),
-    });
-
+    // await fetch(`${Config.ECOSNAP_SERVER}/api/station/delete`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: JSON.stringify({
+    //     stationID: selectedStation.stationID,
+    //   }),
+    // });
+    await deleteStationController({
+      stationID: selectedStation.stationID,
+    })
     await updateStations(selectedStation.projectID);
 
   }

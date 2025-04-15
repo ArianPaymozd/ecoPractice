@@ -4,7 +4,7 @@ import { archiveStationImages, assignUnsortedImages, deleteProjectImages, delete
 
 // add new project to user object
 
-export async function addNewStation(req) {
+export async function addNewStationController(req) {
   const {projectID, projectName, creator, stationName, stationID, numDirections, oneOff} = req.body
   const stationLength = await find('Stations', { projectID: projectID })
   const stationNumber = stationLength.filter(i => i.archived !== true).length + 1
@@ -27,7 +27,7 @@ export async function addNewStation(req) {
   return newStations
 }
 
-export const assignUnsortedStation = async (req) => {
+export const assignUnsortedStationController = async (req) => {
   const {projectID, stationID, projectName} = req
   const newStations = await findOneAndUpdate(
     "Stations",
@@ -38,7 +38,7 @@ export const assignUnsortedStation = async (req) => {
   await assignUnsortedImages(stationID, projectID, projectName)
 }
 
-export async function getStations(req) {
+export async function getStationsController(req) {
   const {projectID} = req
   const stations = await find('Stations', { projectID: projectID });
   const images = await getProjectImagesHelper(projectID)
@@ -77,7 +77,7 @@ export const getProjectThumbnails = async (req) => {
 }
 
 
-export async function relocateStation(req) {
+export async function relocateStationController(req) {
   const {lat, lng, stationID} = req
   const newStations = await findOneAndUpdate(
     "Stations",
@@ -100,7 +100,7 @@ export async function favoriteStation(req) {
 }
 
 
-export async function renameStation(req) {
+export async function renameStationController(req) {
   const newStations = await findOneAndUpdate(
     { stationID: req.stationID },
     { stationName: req.newName  }
@@ -135,7 +135,7 @@ export const restoreStation = async (req) => {
   await restoreStationImages(req.stationID)
 }
 
-export const markManualStation = async (req) => {
+export const markManualStationController = async (req) => {
   const newStations = await findOneAndUpdate(
     "Stations",
     { stationID: req.stationID },
@@ -155,7 +155,7 @@ export const deleteStationHelper = async (stationID) => {
 }
 
 
-export async function deleteStation(req) {
+export async function deleteStationController(req) {
   const newStations = await deleteStationHelper(req.stationID)
   return newStations
 }

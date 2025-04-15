@@ -18,7 +18,7 @@ export const getProjectImagesHelper = async (projectID) => {
   return images
 }
 
-export async function uploadPhotoSet(req) {
+export async function uploadPhotoSetController(req) {
   const {images} = req
   for (const image of images) {
     const newImages = insert("Images", image)
@@ -36,7 +36,7 @@ export const updateImageStationName = async (stationID, stationName) => {
 }
 
 
-export async function updateImage(req) {
+export async function updateImageController(req) {
   const {stationID, date, dir, image} = JSON.parse(req.data)
   const newImages = await findOneAndUpdate(
     "Images",
@@ -48,7 +48,7 @@ export async function updateImage(req) {
 }
 
 
-export async function updateCaption(req) {
+export async function updateCaptionController(req) {
   const {stationID, date, dir, caption} = req.body
   const newImages = await findOneAndUpdate(
     "Images",
@@ -135,7 +135,7 @@ export const restoreImage = async (req) => {
 
 
 
-export async function deleteImage(req) {
+export async function deleteImageController(req) {
   const {stationID, date, dir,} = req
   const newImages = await deleteMany(
     'Images',
