@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg } from '../../helpers/fetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
-import { replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventRecur, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEvents, selectEventTitle } from '../../slices/projectRenderSlice';
+import { replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventRecur, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEvents, selectEventTitle } from '../../slices/projectRenderSlice';
 import Fuse from 'fuse.js';
 import { refresh } from '@react-native-community/netinfo';
 
@@ -50,6 +50,7 @@ const useAlertHelpers = () => {
   const [showLocation, setShowLocation] = useState(false);
   const [locationSearchValue, setLocationSearchValue] = useState('');
   const [showColorPicker, setShowColorPicker] = useState(false);
+  const [mockEventColor, setMockEventColor] = useState({});
 
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
@@ -90,8 +91,8 @@ const useAlertHelpers = () => {
   const eventColors = [
     {color: '#8f8f8f', label: 'None'},
     {color: '#B89D9D', label: 'Pale Rose'},
-    {color: '#B89D9D', labe: 'Moonstone'},
-    {color: '#B89D9D', label: 'Dawn'},
+    {color: '#C7D3D6', label: 'Moonstone'},
+    {color: '#D1CBC1', label: 'Dawn'},
     {color: '#EAE6E2', label: 'Pearl'},
     {color: '#C6A4D6', label: 'Lavender'}, 
     {color: '#C6A4D6', label: 'Lilac'},
@@ -182,6 +183,11 @@ const useAlertHelpers = () => {
       
       
   // HANDLERS
+  const handleSelectedColor = (colorObj) => {
+    dispatch(replaceEventColor(colorObj));
+    setShowColorPicker(false);
+  }
+
   const handleRemoveGuest = (guest) => {
     const updatedGuests = eventGuests.filter((item) => item !== guest);
     dispatch(replaceEventGuests(updatedGuests));
@@ -461,6 +467,7 @@ const useAlertHelpers = () => {
       showLocation, setShowLocation,
       locationSearchValue, setLocationSearchValue,
       showColorPicker, setShowColorPicker,
+      mockEventColor, setMockEventColor,
       eventTitle,
       eventLocation,
       eventDescription,
@@ -500,6 +507,7 @@ const useAlertHelpers = () => {
       handleInviteSearch,
       handleRemoveGuest,
       handleAddGuest,
+      handleSelectedColor,
     }
   }
       

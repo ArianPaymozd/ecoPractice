@@ -52,7 +52,7 @@ const projectRendersSlice = createSlice({
     eventGuests: [],
     eventDescription: '',
     eventLocation: '',
-    eventColor: '#8C8C8C',
+    eventColor: {},
     isFocused: false,
     inviteSearch: '',
     filteredGuests: [],
@@ -291,7 +291,7 @@ const projectRendersSlice = createSlice({
       state.eventLocation = action.payload
     },
     replaceEventColor: (state, action) => {
-      if (typeof action.payload === 'string')
+      if (typeof action.payload === 'object')
       state.eventColor = action.payload
     },
     replaceInviteSearch: (state, action) => {

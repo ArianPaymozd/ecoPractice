@@ -104,6 +104,7 @@ const MapUI = ({useMapHelpers}) => {
           <View style={keyboardVisible ? { ...gridArea(844, 9, [0, 0, 844, 9]), marginTop: getResponsiveHeight(60) } : null}>
             <GooglePlacesAutocomplete
               placeholder='Search Location'
+              keepResultsAfterBlur={true}
               minLength={2}
               autoFocus={false}
               textInputProps={{

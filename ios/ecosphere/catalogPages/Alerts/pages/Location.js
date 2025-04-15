@@ -41,6 +41,7 @@ const Location = ({useAlertHelpers}) => {
 		showInvite, setShowInvite,
 		showLocation, setShowLocation,
 		locationSearchValue, setLocationSearchValue,
+		
 		eventTitle,
 		eventLocation,
 		eventDescription,
@@ -82,15 +83,27 @@ const Location = ({useAlertHelpers}) => {
 				style={{
 					marginTop: getResponsiveHeight(44),
 					paddingHorizontal: getResponsiveWidth(16),
+					marginBottom: getResponsiveHeight(16),
+					flexDirection: 'row',
+					alignItems: 'center',
 				}}
 			>
 				<EcoBack 
-					height={getResponsiveHeight(16)} 
-					width={getResponsiveWidth(11)}
+					height={getResponsiveHeight(17)} 
+					width={getResponsiveWidth(12)}
 				/>
+				<Text style={{
+					fontSize: getResponsiveHeight(12),
+					fontFamily: 'Poppins-Regular',
+					color: '#f1f1f1',
+					marginLeft: getResponsiveWidth(8),
+				}}>
+					Back
+				</Text>
 			</TouchableOpacity>
 			<GooglePlacesAutocomplete 
 				placeholder='Search locations'
+				keepResultsAfterBlur={true}
 				autoFocus={false}
 				fetchDetails={true}
 				onPress={(data, details = null) => {
@@ -130,14 +143,14 @@ const Location = ({useAlertHelpers}) => {
 					textInput: {
 						backgroundColor: '#0d0d0d',
 						color: '#f1f1f1',
-						fontSize: getResponsiveHeight(14),
+						fontSize: getResponsiveHeight(13.5),
 						borderColor: 'rgba(204,204,204,0.4)',
 						borderWidth: 1,
 						borderRadius: 3,
 						flex: 1,
-						//paddingVertical: getResponsiveHeight(13),
 						fontFamily: 'Lato-Regular',
 						height: getResponsiveHeight(32),
+						alignItems: 'center',
 					},
 					predefinedPlacesDescription: {
 						color: '#1faadb',
@@ -145,24 +158,37 @@ const Location = ({useAlertHelpers}) => {
 				}}
 				textInputProps={{
 					InputComp: Input,
-					placeholderTextColor: '#f1f1f1',
+					placeholderTextColor: '#cccccc',
 					errorStyle: { color: 'red' },
 					inputContainerStyle: {
 						borderBottomWidth: 0,
 					},
 					value: locationSearchValue,
 					onChange: setLocationSearchValue,
-					// inputStyle: {
-					// 	paddingHorizontal: getResponsiveWidth(16),
-					// },
-					rightIcon:
-						locationSearchValue.length > 0 ?
-							<Pressable onPress={() => setLocationSearchValue('')}>
-								<EcoClear />
-							</Pressable>
-						: null,
+					inputStyle: {
+						paddingLeft: getResponsiveWidth(40),
+					},
+					rightIcon: locationSearchValue ? (
+						<Pressable onPress={() => setLocationSearchValue('')}>
+							<EcoClear />
+						</Pressable>
+					) : null,
 					leftIcon: 
-						<EcoSearch />,
+						<EcoSearch 
+							height={getResponsiveHeight(18)} 
+							width={getResponsiveWidth(18)}
+						/>,
+					leftIconContainerStyle: {
+						position: 'absolute',
+						left: getResponsiveWidth(12),
+						bottom: getResponsiveHeight(1),
+						zIndex: 1000,
+					},
+					rightIconContainerStyle: {
+						position: 'absolute',
+						right: getResponsiveWidth(12),
+						bottom: getResponsiveHeight(1),
+					},
 				}}
 			/>
 

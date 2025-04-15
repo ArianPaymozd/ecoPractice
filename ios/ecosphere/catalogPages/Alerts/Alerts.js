@@ -1,4 +1,5 @@
 
+import { Pressable, Text, TouchableOpacity, View, TextInput } from 'react-native';
 import PreviewPage from './pages/PreviewPage';
 import RequestPage from './pages/RequestPage';
 import useAlertHelpers from './useAlertHelpers';
@@ -6,7 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useUniversalState } from '../../../Context';
 import { replaceEventColor } from '../../slices/projectRenderSlice';
 import Picker from '../../../universalComponents/Picker';
-import PickerV2 from '../../../universalComponents/PickerV2';
+import ColorPicker from '../../../universalComponents/ColorPicker';
 import DataCenter from './pages/DataCenter';
 import useProjectHelpers from '../Projects/useProjectHelpers';
 import DataCenterCalendar from './pages/DataCenterCalendar';
@@ -35,11 +36,16 @@ const Alerts = () => {
     showInvite,
     showLocation, setShowLocation,
     showColorPicker, setShowColorPicker,
+    mockEventColor, setMockEventColor,
     eventColor,
 
 
 
     eventColors,
+
+
+
+    handleSelectedColor,
 
 
 
@@ -61,26 +67,20 @@ const Alerts = () => {
       {showLocation && <Location useAlertHelpers={helpers} />}
 
       {showColorPicker && 
-        <PickerV2
+        <ColorPicker
           name='Select Color'
           selected={eventColor}
           toggler={setShowColorPicker}
           auto={true}
-          set={dispatch(replaceEventColor(eventColor))}
+          set={handleSelectedColor}
           items={eventColors.map(color => (
             {
               label: color.label,
-              value: color
+              value: color,
+              color: color.color,
             }
           ))}
-        >
-          <View style={{
-            height: getResponsiveHeight(18),
-            width: getResponsiveWidth(18),
-            borderRadius: 2, 
-            backgroundColor: eventColor.color,
-          }}/>
-        </PickerV2>
+        />
       }
 
       {/* {showPreview && <PreviewPage useAlertHelpers={helpers} />} */}

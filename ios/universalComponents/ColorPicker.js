@@ -10,7 +10,7 @@ import EcoButton from '../ecoUI/EcoButton';
 import { LinearGradient } from 'expo-linear-gradient';
 
 
-const PickerV2 = ({ 
+const ColorPicker = ({ 
 	items, 
 	set, 
 	toggler, 
@@ -23,7 +23,7 @@ const PickerV2 = ({
   const [selectedOption, setSelectedOption] = useState(null);
   const { deviceHeight, deviceWidth, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
   const titleHeight = getResponsiveHeight(48);
-  const itemHeight = getResponsiveHeight(60);
+  const itemHeight = getResponsiveHeight(46);
   const maxModalHeight = auto ? getResponsiveHeight(760) : getResponsiveHeight(660);
 
   useEffect(() => {
@@ -75,7 +75,7 @@ const PickerV2 = ({
                       setSelectedOption(item.value);
                     }
                   }}
-                  style={{ marginTop: getResponsiveHeight(0) }}
+                  style={{ marginTop: getResponsiveHeight(8) }}
                 >
                   <View
                     style={{
@@ -90,7 +90,12 @@ const PickerV2 = ({
 											flexDirection: 'row',
 											width: '90%',
 										}}>
-											{children}
+											<View style={{
+                        height: getResponsiveHeight(18),
+                        width: getResponsiveWidth(18),
+                        borderRadius: 2, 
+                        backgroundColor: item.color,
+                      }}/>
 											<Text
 												numberOfLines={1}
 												style={{
@@ -130,7 +135,7 @@ const PickerV2 = ({
                     style={{ marginTop: getResponsiveHeight(8) }}>
                     <View
                       style={{
-                        width: '90%',
+                        //width: '90%',
                         height: itemHeight,
                         width: deviceWidth * 0.92,
                         flexDirection: 'row',
@@ -138,19 +143,31 @@ const PickerV2 = ({
                         alignItems: 'center',
                       }}
                     >
-                      <Text
-                        numberOfLines={1}
-                        style={{
-                          color: JSON.stringify(item.value) === JSON.stringify(selectedOption) ? '#FFFFFF' : '#cccccc',
-                          fontSize: getResponsiveHeight(14.5),
-                          fontFamily:
-                            JSON.stringify(item.value) === JSON.stringify(selectedOption) ?
-                              'Poppins-SemiBold'
-                            : 'Poppins-Regular',
-                        }}
-                      >
-                        {item.label}
-                      </Text>
+                    <View style={{
+											flexDirection: 'row',
+											width: '90%',
+										}}>
+											<View style={{
+                        height: getResponsiveHeight(18),
+                        width: getResponsiveWidth(18),
+                        borderRadius: 2, 
+                        backgroundColor: item.color,
+                      }}/>
+											<Text
+												numberOfLines={1}
+												style={{
+													color: JSON.stringify(item.value) === JSON.stringify(selectedOption) ? '#f1f1f1' : '#cccccc',
+													fontSize: getResponsiveHeight(14),
+													fontFamily:
+														JSON.stringify(item.value) === JSON.stringify(selectedOption) ?
+															'Poppins-Medium'
+														: 'Poppins-Regular',
+													marginLeft: getResponsiveWidth(16),
+												}}
+											>
+												{item.label}
+											</Text>
+										</View>
                       {JSON.stringify(item.value) === JSON.stringify(selectedOption) ?
                         <EcoBlueCheck />
                       : null}
@@ -215,4 +232,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default PickerV2;
+export default ColorPicker;

@@ -325,7 +325,7 @@ const NewEvent = ({useAlertHelpers}) => {
 									height: getResponsiveHeight(22),
 									width: getResponsiveWidth(22),
 									borderRadius: 2, 
-									color: eventColor.color ? eventColor.color : '#8f8f8f',
+									backgroundColor: eventColor.color ? eventColor.color : '#8f8f8f',
 									marginRight: getResponsiveWidth(12),
 								}}/>
 								<Text style={{
@@ -336,8 +336,13 @@ const NewEvent = ({useAlertHelpers}) => {
 									{eventColor.label ? eventColor.label : 'None'}
 								</Text>
 							</View>
-							<EcoBack />
+							<EcoBack 
+								transform={[{rotate: '270deg'}]}
+								height= {getResponsiveHeight(15)}
+								width= {getResponsiveWidth(15)}
+							/>
 						</TouchableOpacity>
+						{console.log('collaaaaa', eventColor)}
 					</View>
 				</Pressable>
 			</ScrollView>
