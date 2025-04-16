@@ -46,6 +46,7 @@ const NewEvent = ({useAlertHelpers}) => {
 		showDateEndPicker, setShowDateEndPicker,
 		showTimeStartPicker, setShowTimeStartPicker,
 		showTimeEndPicker, setShowTimeEndPicker,
+		selectedStartTime, setSelectedStartTime,
 		eventTitle,
 		eventLocation,
 		eventDescription,
@@ -65,6 +66,8 @@ const NewEvent = ({useAlertHelpers}) => {
 		handleCreateEvent,
 		handleSetStartDate,
 		handleSetEndDate,
+		handleSetStartTime,
+		handleSetEndTime,
 
 
 
@@ -249,7 +252,7 @@ const NewEvent = ({useAlertHelpers}) => {
 										color: eventTimeStart ? '#f1f1f1' : '#cccccc',
 										fontFamily: eventTimeStart ? 'Poppins-Regular' : 'Poppins-Italic',
 									}}>
-										{eventTimeStart ? eventTimeStart : 'Start Date'}
+										{eventTimeStart ? timeConverter(eventTimeStart).time : 'None'}
 									</Text>
 								</TouchableOpacity>
 							}
@@ -284,8 +287,12 @@ const NewEvent = ({useAlertHelpers}) => {
 							}}>
 								<DateTimePicker
 									mode='time'
-									value={eventTimeStart}
-									
+									value={selectedStartTime}
+									textColor='#f1f1f1'
+									themeVariant='dark'
+									display='spinner'
+									minuteInterval={1}
+									onChange={handleSetStartTime}
 								/>
 							</View>
 						)}
@@ -339,7 +346,7 @@ const NewEvent = ({useAlertHelpers}) => {
 										color: eventTimeEnd ? '#f1f1f1' : '#cccccc',
 										fontFamily: eventTimeEnd ? 'Poppins-Regular' : 'Poppins-Italic',
 									}}>
-										{eventTimeEnd ? eventTimeEnd : 'Start Date'}
+										{eventTimeEnd ? timeConverter(eventTimeEnd).time : 'None'}
 									</Text>
 								</TouchableOpacity>
 							}

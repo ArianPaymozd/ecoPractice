@@ -56,7 +56,7 @@ const useAlertHelpers = () => {
   const [showDateEndPicker, setShowDateEndPicker] = useState(false);
   const [showTimeStartPicker, setShowTimeStartPicker] = useState(false);
   const [showTimeEndPicker, setShowTimeEndPicker] = useState(false);
-
+  const [selectedStartTime, setSelectedStartTime] = useState(new Date()); 
 
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
@@ -219,6 +219,21 @@ const useAlertHelpers = () => {
       
       
   // HANDLERS
+  const handleSetStartTime = (event, dateObj) => {
+    if (event.type === 'set' && dateObj) {
+      let timestamp = Math.floor(dateObj.getTime() / 1000);
+      dispatch(replaceEventTimeStart(timestamp));
+      setSelectedStartTime(dateObj)
+    }
+  }
+
+  const handleSetEndTime = (event, dateObj) => {
+    if (event.type === 'set' && dateObj) {
+      let timestamp = Math.floor(dateObj.getTime() / 1000);
+      dispatch(replaceEventTimeEnd(timestamp));
+    }
+  }
+
   const handleSetStartDate = (date) => {
     let timestamp = (new Date(date).getTime() / 1000)
     dispatch(replaceEventDateStart(timestamp));
@@ -525,6 +540,7 @@ const useAlertHelpers = () => {
       showDateEndPicker, setShowDateEndPicker,
       showTimeStartPicker, setShowTimeStartPicker,
       showTimeEndPicker, setShowTimeEndPicker,
+      selectedStartTime, setSelectedStartTime,
       eventTitle,
       eventLocation,
       eventDescription,
@@ -569,6 +585,8 @@ const useAlertHelpers = () => {
       handleSelectedReminder,
       handleSetStartDate,
       handleSetEndDate,
+      handleSetStartTime,
+      handleSetEndTime,
     }
   }
       
