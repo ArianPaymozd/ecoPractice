@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg } from '../../helpers/fetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
-import { replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventRecur, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEvents, selectEventTitle } from '../../slices/projectRenderSlice';
+import { replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventRecur, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEvents, selectEventTitle } from '../../slices/projectRenderSlice';
 import Fuse from 'fuse.js';
 import { refresh } from '@react-native-community/netinfo';
 
@@ -25,6 +25,7 @@ const useAlertHelpers = () => {
     userEmail,
     orgCode,
     roles,
+    timeConverter, 
   } = useUniversalState();
 
   const dispatch = useDispatch();
@@ -50,7 +51,12 @@ const useAlertHelpers = () => {
   const [showLocation, setShowLocation] = useState(false);
   const [locationSearchValue, setLocationSearchValue] = useState('');
   const [showColorPicker, setShowColorPicker] = useState(false);
-  const [mockEventColor, setMockEventColor] = useState({});
+  const [showReminder, setShowReminder] = useState(false);
+  const [showDateStartPicker, setShowDateStartPicker] = useState(false);
+  const [showDateEndPicker, setShowDateEndPicker] = useState(false);
+  const [showTimeStartPicker, setShowTimeStartPicker] = useState(false);
+  const [showTimeEndPicker, setShowTimeEndPicker] = useState(false);
+
 
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
@@ -110,6 +116,36 @@ const useAlertHelpers = () => {
     {color: '#F7B8D1', label: 'Pink'},
     {color: '#E4A7C1', label: 'Mauve'},
   ]
+
+  const eventReminders = [
+    {label: 'None', value: 0},
+    {label: '0 minutes', value: 0},
+    {label: '5 minutes', value: 300},
+    {label: '10 minutes', value: 600},
+    {label: '15 minutes', value: 900},
+    {label: '30 minutes', value: 1800},
+    {label: '1 hour', value: 3600},
+    {label: '2 hours', value: 7200},
+    {label: '3 hours', value: 10800},
+    {label: '4 hours', value: 14400},
+    {label: '5 hours', value: 18000},
+    {label: '6 hours', value: 21600},
+    {label: '7 hours', value: 25200},
+    {label: '8 hours', value: 28800},
+    {label: '9 hours', value: 32400},
+    {label: '10 hours', value: 36000},
+    {label: '11 hours', value: 39600},
+    {label: '12 hours', value: 43200},
+    {label: '18 hours', value: 64800},
+    {label: '1 day', value: 86400},
+    {label: '2 days', value: 172800},
+    {label: '3 days', value: 259200},
+    {label: '4 days', value: 345600},
+    {label: '1 week', value: 604800},
+    {label: '2 weeks', value: 1209600},
+  ]
+
+  //im turning them into seconds
 
   const fuseOptions = {
     keys: ['name'],
@@ -183,9 +219,26 @@ const useAlertHelpers = () => {
       
       
   // HANDLERS
+  const handleSetStartDate = (date) => {
+    let timestamp = (new Date(date).getTime() / 1000)
+    dispatch(replaceEventDateStart(timestamp));
+    setShowDateStartPicker(false);
+  }
+
+  const handleSetEndDate = (date) => {
+    let timestamp = (new Date(date).getTime() / 1000)
+    dispatch(replaceEventDateEnd(timestamp));
+    setShowDateEndPicker(false);
+  }
+
   const handleSelectedColor = (colorObj) => {
     dispatch(replaceEventColor(colorObj));
     setShowColorPicker(false);
+  }
+
+  const handleSelectedReminder = (time) => {
+    dispatch(replaceEventReminder(time));
+    setShowReminder(false);
   }
 
   const handleRemoveGuest = (guest) => {
@@ -235,7 +288,7 @@ const useAlertHelpers = () => {
         orgCode: orgCode,
         event: {
           eventID: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
-
+          //make sure data types match, ex i saved reminder as obj but it accepts num
         },
       }),
     });
@@ -467,7 +520,11 @@ const useAlertHelpers = () => {
       showLocation, setShowLocation,
       locationSearchValue, setLocationSearchValue,
       showColorPicker, setShowColorPicker,
-      mockEventColor, setMockEventColor,
+      showReminder, setShowReminder,
+      showDateStartPicker, setShowDateStartPicker,
+      showDateEndPicker, setShowDateEndPicker,
+      showTimeStartPicker, setShowTimeStartPicker,
+      showTimeEndPicker, setShowTimeEndPicker,
       eventTitle,
       eventLocation,
       eventDescription,
@@ -489,6 +546,7 @@ const useAlertHelpers = () => {
 
       dirs,
       eventColors,
+      eventReminders,
 
 
 
@@ -508,6 +566,9 @@ const useAlertHelpers = () => {
       handleRemoveGuest,
       handleAddGuest,
       handleSelectedColor,
+      handleSelectedReminder,
+      handleSetStartDate,
+      handleSetEndDate,
     }
   }
       

@@ -47,7 +47,7 @@ const projectRendersSlice = createSlice({
     eventDateEnd: null,
     eventTimeStart: null,
     eventTimeEnd: null,
-    eventReminder: null,
+    eventReminder: {},
     eventRecur: null,
     eventGuests: [],
     eventDescription: '',
@@ -271,7 +271,7 @@ const projectRendersSlice = createSlice({
       state.eventTimeEnd = action.payload
     },
     replaceEventReminder: (state, action) => {
-      if (action.payload)
+      if (typeof action.payload === 'object')
       state.eventReminder = action.payload
     },
     replaceEventRecur: (state, action) => {

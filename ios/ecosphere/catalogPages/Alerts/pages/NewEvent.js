@@ -13,6 +13,9 @@ import DataCenterExpanded from './DataCenterExpanded';
 import DataCenterCalendar from './DataCenterCalendar';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import { replaceEventTitle, replaceEventAllDay, replaceEventDateStart, replaceEventDateEnd, replaceEventTimeStart, replaceEventTimeEnd, replaceEventReminder, replaceEventRecur, replaceEventGuests, replaceEventDescription, replaceEventLocation, replaceEventColor, } from '../../../slices/projectRenderSlice';
+import CalendarPicker from "react-native-calendar-picker";
+import DateTimePicker from '@react-native-community/datetimepicker';
+import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from "react-native-reanimated";
 
 
 
@@ -27,6 +30,7 @@ const NewEvent = ({useAlertHelpers}) => {
 		deviceHeight,
 		deviceWidth,
 		orgCode,
+		timeConverter,
   } = useUniversalState();
 
 	const {
@@ -37,6 +41,11 @@ const NewEvent = ({useAlertHelpers}) => {
 		showInvite, setShowInvite,
 		showLocation, setShowLocation,
 		showColorPicker, setShowColorPicker,
+		showReminder, setShowReminder,
+		showDateStartPicker, setShowDateStartPicker,
+		showDateEndPicker, setShowDateEndPicker,
+		showTimeStartPicker, setShowTimeStartPicker,
+		showTimeEndPicker, setShowTimeEndPicker,
 		eventTitle,
 		eventLocation,
 		eventDescription,
@@ -54,6 +63,11 @@ const NewEvent = ({useAlertHelpers}) => {
 
 
 		handleCreateEvent,
+		handleSetStartDate,
+		handleSetEndDate,
+
+
+
   } = useAlertHelpers
 
 	const dispatch = useDispatch();
@@ -185,10 +199,211 @@ const NewEvent = ({useAlertHelpers}) => {
 								/>
 							</TouchableOpacity>
 						</View>
-						<View>
 
+						<View style={{
+							flexDirection: 'row',
+							justifyContent: 'space-between',
+							alignItems: 'center',
+							marginTop: getResponsiveHeight(20),
+						}}>
+							<TouchableOpacity 
+								onPress={() => {
+									setShowDateStartPicker(!showDateStartPicker);
+									setShowTimeStartPicker(false);
+									setShowDateEndPicker(false);
+									setShowTimeEndPicker(false);
+								}}
+								style={{
+									borderBottomColor: '#717171',
+									borderBottomWidth: 1,
+									paddingBottom: getResponsiveHeight(8),
+									width: eventAllDay===false ? getResponsiveWidth(265) : getResponsiveWidth(358),
+									alignItems: 'flex-start'
+							}}>
+								<Text style={{
+									fontSize: getResponsiveHeight(14),
+									color: eventDateStart ? '#f1f1f1' : '#cccccc',
+									fontFamily: eventDateStart ? 'Poppins-Regular' : 'Poppins-Italic',
+								}}>
+									{eventDateStart ? timeConverter(eventDateStart).date : 'Start Date'}
+								</Text>
+							</TouchableOpacity>
+
+							{eventAllDay===false &&
+								<TouchableOpacity 
+									onPress={() => {
+										setShowTimeStartPicker(!showTimeStartPicker);
+										setShowDateStartPicker(false);
+										setShowDateEndPicker(false);
+										setShowTimeEndPicker(false);
+									}}
+									style={{
+										borderBottomColor: '#717171',
+										borderBottomWidth: 1,
+										paddingBottom: getResponsiveHeight(8),
+										width: getResponsiveWidth(77), 
+										alignItems: 'center'
+								}}>
+									<Text style={{
+										fontSize: getResponsiveHeight(14),
+										color: eventTimeStart ? '#f1f1f1' : '#cccccc',
+										fontFamily: eventTimeStart ? 'Poppins-Regular' : 'Poppins-Italic',
+									}}>
+										{eventTimeStart ? eventTimeStart : 'Start Date'}
+									</Text>
+								</TouchableOpacity>
+							}
 						</View>
+
+						{showDateStartPicker && (
+							<View style={{
+								alignItems: 'center',
+								marginTop: getResponsiveHeight(20),
+							}}>
+								<CalendarPicker
+									onDateChange={handleSetStartDate}
+									textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(13), paddingHorizontal: getResponsiveWidth(8), }}
+									selectedDayStyle={{ backgroundColor: '#76b1cc' }}
+									selectedDayTextStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(13) }}
+									monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(13) }}
+									yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(13) }}
+									todayBackgroundColor='#1e1e1e'
+									todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(12) }}
+									style={{
+										paddingHorizontal: getResponsiveWidth(16),
+										width: '90%'
+									}}
+								/>
+							</View>
+						)}
+
+						{showTimeStartPicker && (
+							<View style={{
+								alignItems: 'center',
+								marginTop: getResponsiveHeight(20),
+							}}>
+								<DateTimePicker
+									mode='time'
+									value={eventTimeStart}
+									
+								/>
+							</View>
+						)}
+
+						<View style={{
+							flexDirection: 'row',
+							justifyContent: 'space-between',
+							alignItems: 'center',
+							marginTop: getResponsiveHeight(20),
+						}}>
+							<TouchableOpacity 
+								onPress={() => {
+									setShowDateEndPicker(!showDateEndPicker);
+									setShowTimeEndPicker(false);
+									setShowDateStartPicker(false);
+									setShowTimeStartPicker(false);
+								}}
+								style={{
+									borderBottomColor: '#717171',
+									borderBottomWidth: 1,
+									paddingBottom: getResponsiveHeight(8),
+									width: eventAllDay===false ? getResponsiveWidth(265) : getResponsiveWidth(358),
+									alignItems: 'flex-start'
+							}}>
+								<Text style={{
+									fontSize: getResponsiveHeight(14),
+									color: eventDateEnd ? '#f1f1f1' : '#cccccc',
+									fontFamily: eventDateEnd ? 'Poppins-Regular' : 'Poppins-Italic',
+								}}>
+									{eventDateEnd ? timeConverter(eventDateEnd).date : 'End Date'}
+								</Text>
+							</TouchableOpacity>
+
+							{eventAllDay===false &&
+								<TouchableOpacity 
+									onPress={() => {
+										setShowTimeEndPicker(!showTimeEndPicker);
+										setShowDateEndPicker(false);
+										setShowDateStartPicker(false);
+										setShowTimeStartPicker(false);
+									}}
+									style={{
+										borderBottomColor: '#717171',
+										borderBottomWidth: 1,
+										paddingBottom: getResponsiveHeight(8),
+										width: getResponsiveWidth(77), 
+										alignItems: 'center'
+								}}>
+									<Text style={{
+										fontSize: getResponsiveHeight(14),
+										color: eventTimeEnd ? '#f1f1f1' : '#cccccc',
+										fontFamily: eventTimeEnd ? 'Poppins-Regular' : 'Poppins-Italic',
+									}}>
+										{eventTimeEnd ? eventTimeEnd : 'Start Date'}
+									</Text>
+								</TouchableOpacity>
+							}
+						</View>
+
+						{showDateEndPicker && (
+							<View style={{
+								alignItems: 'center',
+								marginTop: getResponsiveHeight(20),
+							}}>
+								<CalendarPicker
+									onDateChange={handleSetEndDate}
+									textStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(13), paddingHorizontal: getResponsiveWidth(8), }}
+									selectedDayStyle={{ backgroundColor: '#76b1cc' }}
+									selectedDayTextStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(13) }}
+									monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(13) }}
+									yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(13) }}
+									todayBackgroundColor='#1e1e1e'
+									todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(12) }}
+									style={{
+										paddingHorizontal: getResponsiveWidth(16),
+										width: '90%'
+									}}
+								/>
+							</View>
+						)}
 						
+					</View>
+
+					<View style={{
+						marginTop: getResponsiveHeight(24),
+					}}>
+						<Text style={{
+							fontSize: getResponsiveHeight(12.5),
+							color: '#f1f1f1',
+							fontFamily: 'Poppins-Regular',
+							marginBottom: getResponsiveHeight(20),
+						}}>
+							Reminder
+						</Text>
+						<TouchableOpacity
+							onPress = {() => setShowReminder(true)}
+							style={{
+								borderBottomColor: '#717171',
+								borderBottomWidth: 1,
+								paddingBottom: getResponsiveHeight(10),
+								flexDirection: 'row',
+								justifyContent: 'space-between',
+								alignItems: 'center',
+							}}
+						>
+							<Text style={{
+								fontSize: getResponsiveHeight(14),
+								color: eventReminder.label ? '#f1f1f1' : '#cccccc',
+								fontFamily: eventReminder.label ? 'Poppins-Regular' : 'Poppins-Italic',
+							}}>
+								{eventReminder.label ? eventReminder.label : 'None'}
+							</Text>
+							<EcoBack 
+								transform={[{rotate: '270deg'}]}
+								height= {getResponsiveHeight(15)}
+								width= {getResponsiveWidth(15)}
+							/>
+						</TouchableOpacity>
 					</View>
 
 					<View style={{
@@ -207,7 +422,7 @@ const NewEvent = ({useAlertHelpers}) => {
 							style={{
 								borderBottomColor: '#717171',
 								borderBottomWidth: 1,
-								paddingBottom: getResponsiveHeight(12),
+								paddingBottom: getResponsiveHeight(10),
 								flexDirection: 'row',
 								flexWrap: 'wrap',
 							}}
@@ -268,7 +483,7 @@ const NewEvent = ({useAlertHelpers}) => {
 							style={{
 								borderBottomColor: '#717171',
 								borderBottomWidth: 1,
-								paddingBottom: getResponsiveHeight(12),
+								paddingBottom: getResponsiveHeight(10),
 								flexDirection: 'row',
 								justifyContent: 'space-between',
 								alignItems: 'center',
@@ -311,7 +526,7 @@ const NewEvent = ({useAlertHelpers}) => {
 							style={{
 								borderBottomColor: '#717171',
 								borderBottomWidth: 1,
-								paddingBottom: getResponsiveHeight(12),
+								paddingBottom: getResponsiveHeight(10),
 								flexDirection: 'row',
 								justifyContent: 'space-between',
 								alignItems: 'center',
@@ -342,7 +557,34 @@ const NewEvent = ({useAlertHelpers}) => {
 								width= {getResponsiveWidth(15)}
 							/>
 						</TouchableOpacity>
-						{console.log('collaaaaa', eventColor)}
+					</View>
+
+					<View style={{
+						marginTop: getResponsiveHeight(24),
+					}}>
+						<Text style={{
+							fontSize: getResponsiveHeight(12.5),
+							color: '#f1f1f1',
+							fontFamily: 'Poppins-Regular',
+							marginBottom: getResponsiveHeight(12),
+						}}>
+							Description
+						</Text>
+						<TextInput 
+							placeholder='Add description...'
+							placeholderTextColor= '#cccccc'
+							value = {eventDescription}
+							onChangeText={(text) => dispatch(replaceEventDescription(text))}
+							style={{
+								borderBottomColor: '#717171',
+								borderBottomWidth: 1,
+								paddingBottom: getResponsiveHeight(8),
+								fontFamily: 'Poppins-Regular',
+								fontSize: getResponsiveHeight(14),
+								color: '#f1f1f1',
+							}}
+							keyboardAppearance="dark"
+						/>
 					</View>
 				</Pressable>
 			</ScrollView>

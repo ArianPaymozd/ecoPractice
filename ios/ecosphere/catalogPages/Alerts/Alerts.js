@@ -35,17 +35,20 @@ const Alerts = () => {
     showNewEvent, setShowNewEvent,
     showInvite,
     showLocation, setShowLocation,
+    showReminder, setShowReminder,
     showColorPicker, setShowColorPicker,
-    mockEventColor, setMockEventColor,
     eventColor,
+    eventReminder,
 
 
 
     eventColors,
+    eventReminders,
 
 
 
     handleSelectedColor,
+    handleSelectedReminder
 
 
 
@@ -78,6 +81,22 @@ const Alerts = () => {
               label: color.label,
               value: color,
               color: color.color,
+            }
+          ))}
+        />
+      }
+
+      {showReminder &&
+        <Picker 
+          name='Set Reminder'
+          selected={eventReminder}
+          toggler={setShowReminder}
+          auto={true}
+          set={handleSelectedReminder}
+          items={eventReminders.map(reminder => (
+            {
+              label: reminder.label,
+              value: reminder,  
             }
           ))}
         />
