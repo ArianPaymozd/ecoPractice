@@ -16,6 +16,7 @@ import { replacePopupMsg, triggerPopupMsgClear } from "../../../slices/globalVal
 import { replaceForms, replaceSurveys } from "../../../slices/globalDataSlice";
 import { captureRef } from "react-native-view-shot"
 import { RRule } from "rrule";
+import { archiveFormController } from "../../LocalData/controllers/formControllers";
 
 const useModalHelpers = (useCanvasHelpers) => {
 
@@ -699,19 +700,25 @@ const useModalHelpers = (useCanvasHelpers) => {
   
 
   const handleArchive = async() => {
-    await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify(
-        {
-          formID: modalDoc.formID,
-          status: true,
-        }
-      ),
-    });
+    // await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+    //   },
+    //   body: JSON.stringify(
+    //     {
+    //       formID: modalDoc.formID,
+    //       status: true,
+    //     }
+    //   ),
+    // });
+    await archiveFormController(
+      {
+        formID: modalDoc.formID,
+        status: true,
+      }
+    )
     const templates = await getTemplates()
     dispatch(replaceForms(templates))
     const surveys = await getSurveys(projectID)

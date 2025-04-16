@@ -9,7 +9,8 @@ const sphereSlice = createSlice({
     Surveys: [],
     SurveyElements: [],
     Versions: [],
-    Tags: []
+    Tags: [],
+    Repeats: [],
   },
   reducers: {
     replaceFormsModel: (state, action) => {
@@ -36,6 +37,10 @@ const sphereSlice = createSlice({
       AsyncStorage.setItem('Tags', JSON.stringify(action.payload))
       state.Tags = action.payload
     },
+    replaceRepeatsModel: (state, action) => {
+      AsyncStorage.setItem('Repeats', JSON.stringify(action.payload))
+      state.Repeats = action.payload
+    },
   }
 })
     
@@ -45,7 +50,8 @@ export const {
   replaceSurveysModel,
   replaceSurveyElementsModel,
   replaceVersionsModel,
-  replaceTagsModel
+  replaceTagsModel,
+  replaceRepeatsModel,
 } = sphereSlice.actions
 
 export const selectFormsModel = (state) => state.sphere.Forms
@@ -54,6 +60,7 @@ export const selectSurveysModel = (state) => state.sphere.Surveys
 export const selectSurveyElementsModel = (state) => state.sphere.SurveyElements
 export const selectVersionsModel = (state) => state.sphere.Versions
 export const selectTagsModel = (state) => state.sphere.Tags
+export const selectRepeatsModel = (state) => state.sphere.Repeats
 
 
 

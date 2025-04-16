@@ -7,7 +7,7 @@ export const getStationImagesHelper = async (stationID) => {
   return images
 }
 
-export const getStationImages = async (req) => {
+export const getStationImagesController = async (req) => {
   const images = await getStationImagesHelper(req.stationID)
   return images
 }

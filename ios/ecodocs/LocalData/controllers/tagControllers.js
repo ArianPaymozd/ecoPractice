@@ -1,107 +1,107 @@
-import mongoose from "mongoose";
-import TagSchema from "../models/tagModel.js";
-import { getFormsByID, getProjectFormsHelper } from "./formControllers.js";
-import MostUsedTagsSchema from "../models/mostUsedTagsModel.js";
 
-const Tag = mongoose.model('Tag', TagSchema);
-const MostUsedTags = mongoose.model('MostUsedTags', MostUsedTagsSchema);
+import store from "../../../store.js";
+import { findOneAndUpdate, insert } from "../methods.js";
+import { getFormsByID, getProjectFormsHelper } from "./formControllers.js";
 
 export const createTagObjectHelper = async (formID) => {
-    const newTagArray = new Tag({
+    const newTagArray = {
       formID: formID,
       tags: [],
-    });
-    await newTagArray.save();
+    }
+    const newTags = await insert("Tags", newTagArray)
+    store.dispatch({type: 'docs/replaceTagsModel', payload: newTags})
 }
 
-export const createTagObject = async (req, res) => {
-    const {formID} = req.body;
+export const createTagObject = async (req) => {
+    const {formID} = req;
     await createTagObjectHelper(formID)
-    res.json("Added")
 }
 
-export const addTag = async (req, res) => {
-    const {formID, tag} = req.body;
-    const tagArray = await Tag.findOneAndUpdate(
-      {formID: formID},
-      {
-        $push: {
-          tags: tag,
-        },
-      }
-    )
-    res.json(tagArray)
+export const addTag = async (req) => {
+  const {formID, tag} = req;
+  const tagArray = await findOneAndUpdate(
+    "Tags",
+    {formID: formID},
+    {
+      tags: tag,
+    }
+  )
+  store.dispatch({type: 'docs/replaceTagsModel', payload: tagArray})
 }
 
-export const deleteTag = async (req, res) => {
-    const {formID, tag} = req.body;
-    await Tag.findOneAndUpdate(
-      {formID: formID},
-      {
-        $pull: {
-          tags: tag,
-        },
-      }
-    )
-    res.end()
+export const deleteTag = async (req) => {
+  const {formID, tag} = req;
+  const newTags = await findOneAndUpdate(
+    "Tags",
+    {formID: formID},
+    {
+      tags: tag,
+    }
+  )
+  store.dispatch({type: 'docs/replaceTagsModel', payload: newTags})
 }
 
-export const getTags = async (req, res) => {
-    const tags = await Tag.findOne({
+export const getTags = async (req) => {
+    const tags = await findOne(
+      "Tags",{
       formID: req.body.formID,
     })
-    res.json(tags)
+    return tags
 }
 
-export const getFormsByTag = async (req, res) => {
-    const tags = await Tag.find({
-      tags: req.body.tag,
+export const getFormsByTag = async (req) => {
+    const tags = await find(
+      "Tags",{
+      tags: req.tag,
     })
     const ids = tags.map(tag => tag.formID)
     const forms = await getFormsByID(ids)
-    res.json(forms)
+    return forms
 }
 
-export const getProjectTags = async (req, res) => {
-  const forms = await getProjectFormsHelper(req.body.projectID)
+export const getProjectTags = async (req) => {
+  const forms = await getProjectFormsHelper(req.projectID)
   const tags = []
   for (const form of forms) {
-    const tagArray = await Tag.findOne({
+    const tagArray = await findOne(
+      "Tags",{
       formID  : form.formID,
     })
     tags.push(tagArray)
   }
-  res.json(tags)
+  return tags
 }
 
-export const findMostUsedTags = async () => {
-    const tags = await Tag.find()
-    const tagObj = {}
-    for (const tag of tags) {
-      for (const t of tag.tags) {
-        if (tagObj[t]) {
-          tagObj[t] += 1
-        } else {
-          tagObj[t] = 1
-        }
-      }
-    }
-    const mostUsed = Object.keys(tagObj).sort((a, b) => tagObj[b] - tagObj[a]).slice(0, 3)
-    mostUsed.forEach(async (tag, index) => {
-      await MostUsedTags.findOneAndUpdate(
-        {index: index},
-        {$set: {tag: tag, uses: tagObj[tag]}},
-      )
-    })
-}
+// export const findMostUsedTags = async () => {
+//     const tags = JSON.parse(await AsyncStorage.getItem("Tags"))
+//     const tagObj = {}
+//     for (const tag of tags) {
+//       for (const t of tag.tags) {
+//         if (tagObj[t]) {
+//           tagObj[t] += 1
+//         } else {
+//           tagObj[t] = 1
+//         }
+//       }
+//     }
+//     const mostUsed = Object.keys(tagObj).sort((a, b) => tagObj[b] - tagObj[a]).slice(0, 3)
+//     mostUsed.forEach(async (tag, index) => {
+//       await MostUsedTags.findOneAndUpdate(
+//         {index: index},
+//         {$set: {tag: tag, uses: tagObj[tag]}},
+//       )
+//     })
+// }
 
-export const getMostUsedTags = async (req, res) => {
-    const mostUsed = await MostUsedTags.find()
-    res.json(mostUsed)
-}
+// export const getMostUsedTags = async (req, res) => {
+//     const mostUsed = await MostUsedTags.find()
+//     res.json(mostUsed)
+// }
 
 export const deleteTagObjectHelper = async (formID) => {
-    await Tag.deleteMany({
+    const newTags = await deleteMany(
+      "Tags",{
       formID: formID,
     })
+    store.dispatch({type: 'docs/replaceTagsModel', payload: newTags})
 }

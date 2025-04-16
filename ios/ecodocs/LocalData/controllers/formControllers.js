@@ -1,18 +1,17 @@
-import mongoose from "mongoose";
-import FormSchema from "../models/formModel.js";
+
 import { addNewVersionHelper, deleteAllVersionsHelper, getVersionHelper } from "./versionControllers.js";
 import { createTagObjectHelper, deleteTagObjectHelper } from "./tagControllers.js";
 import { deleteFormElementsHelper, getElementsHelper } from "./elementControllers.js";
 import { archiveFormSurveysHelper, deleteAllSurveysHelper, getArchivedSurveysHelper, moveSurvey } from "./surveyControllers.js";
+import { findOne, insert } from "../methods.js";
+import store from "../../../store.js";
 
-const Form = mongoose.model('Form', FormSchema);
-
-export const createForm = async (req, res) => {
-    const {orgCode, projectID, userEmail, userName, formName, projectName, shared, favorite, archived,} = req.body;
+export const createFormController = async (req) => {
+    const {orgCode, projectID, userEmail, userName, formName, projectName, shared, favorite, archived,} = req;
     const formID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
     const versionID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
 
-    const newForm = new Form({
+    const newForm = {
       formID: formID,
       orgCode: orgCode,
       projectID: projectID,
@@ -31,7 +30,7 @@ export const createForm = async (req, res) => {
       marginLeft: 72,
       marginRight: 72,
       marginBottom: 72,
-    });
+    };
     await addNewVersionHelper({
       formID: formID,
       versionID: versionID,
@@ -40,15 +39,17 @@ export const createForm = async (req, res) => {
       userName: userName,
     }, [], 792, 612, null, null, true)
     await createTagObjectHelper(formID)
-    await newForm.save();
-    res.json(formID)
+    const newForms = await insert("Forms", newForm)
+    store.dispatch({type: 'snap/replaceFormsModel', payload: newForms})
+    return formID
 }
 
-export const useTemplate = async (req, res) => {
-  const {formID, userEmail, userName, projectID, orgCode, projectName} = req.body;
+export const useTemplateController = async (req) => {
+  const {formID, userEmail, userName, projectID, orgCode, projectName} = req;
   const newFormID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
   const versionID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
-  const form = await Form.findOne({
+  const form = await findOne(
+    "Forms",{
     formID: formID,
   })
   const elements = await getElementsHelper(form.formID, form.currentVersion)
@@ -64,8 +65,8 @@ export const useTemplate = async (req, res) => {
   newFormData.favorite = false
   newFormData.projectID = projectID
   newFormData.projectName = projectName
-  const newForm = new Form(newFormData)
-  await newForm.save()
+  const newForms = await insert("Forms", newFormData)
+  store.dispatch({type: 'snap/replaceFormsModel', payload: newForms})
   await addNewVersionHelper({
     formID: newFormID,
     versionID: versionID,
@@ -75,61 +76,63 @@ export const useTemplate = async (req, res) => {
     image: newFormData.image,
   }, [...elements], form.height, form.width, null, null, true)
   await createTagObjectHelper(newFormID)
-  res.json(newFormID)
+  return newFormID
 }
 
-export const moveForm = async (req, res) => {
-  const {formID, projectID, projectName} = req.body
-  await Form.findOneAndUpdate(
+export const moveFormController = async (req) => {
+  const {formID, projectID, projectName} = req
+  const newForms = await findOneAndUpdate(
+    "Forms",
     {formID: formID},
     {
-      $set: {
-        projectID: projectID,
-        projectName: projectName,
-      },
+      projectID: projectID,
+      projectName: projectName,
     }
   )
   await moveSurvey(formID, projectID)
-  res.end()
+  store.dispatch({type: 'snap/replaceFormsModel', payload: newForms})
 }
 
-export const docUpload = async (req, res) => {
-  const {formID,} = req.body;
+export const docUploadController = async (req) => {
+  const {formID,} = req;
   //parse elements for differences
   //add new elements
   //create new version
-  await Form.findOneAndUpdate(
+  const newForms = await findOneAndUpdate(
+    "Forms",
     {formID: formID},
     {
-      $set: {
-        //replace 1 with new versionID
-        currentVersion: 1,
-        lastModified: Date.now() / 1000,
-      },
+      //replace 1 with new versionID
+      currentVersion: 1,
+      lastModified: Date.now() / 1000,
     }
   )
-  res.end()
+  store.dispatch({type: 'snap/replaceFormsModel', payload: newForms})
 }
 
 export const getProjectFormsHelper = async (projectID) => {
-  const forms = await Form.find({
+  const forms = await find(
+    "Forms", {
     projectID: projectID,
   })
   return forms
 }
 
-export const getForms = async (req, res) => {
-    const forms = await Form.find({
-      orgCode: req.body.orgCode,
+export const getFormsController = async (req) => {
+    const forms = await find(
+      "Forms", {
+      orgCode: req.orgCode,
     })
-    const global = await Form.find({
+    const global = await find(
+      "Forms", {
       shared: {$gt: 2},
     })
-    res.json([...forms, ...global.filter(form => !forms.some(f => f.formID === form.formID))])
+    return [...forms, ...global.filter(form => !forms.some(f => f.formID === form.formID))]
 }
 
 export const getFormHelper = async (formID) => {
-  const form = await Form.findOne({
+  const form = await findOne(
+    "Forms",{
     formID: formID,
   })
   if (!form) return null
@@ -138,98 +141,88 @@ export const getFormHelper = async (formID) => {
   return {form: form, elements: elements}
 }
 
-export const getForm = async (req, res) => {
-  const form = await getFormHelper(req.body.formID)
-  res.json(form)
+export const getFormController = async (req) => {
+  const form = await getFormHelper(req.formID)
+  return form
 }
 
-export const getFormVersion = async (req, res) => {
-    const form = await Form.findOne({
-      formID: req.body.formID,
+export const getFormVersionController = async (req) => {
+    const form = await findOne(
+      "Forms",{
+      formID: req.formID,
     })
-    const elements = await getElementsHelper(form.formID, req.body.versionID)
-    const version = await getVersionHelper(form.formID, req.body.versionID)
-    console.log("VERSION", version)
-    res.json({form: {...form, height: version.height ? version.height : form.height, width: version.width ? version.width : form.width}, elements: elements})
+    const elements = await getElementsHelper(form.formID, req.versionID)
+    const version = await getVersionHelper(form.formID, req.versionID)
+    return {form: {...form, height: version.height ? version.height : form.height, width: version.width ? version.width : form.width}, elements: elements}
 }
 
 export const getFormsByID = async (ids) => {
-    const forms = await Form.find({
+    const forms = await find(
+      "Forms", {
       formID: {$in: ids},
     })
     return forms
 }
 
 export const updateFormAttributeHelper = async (formID, key, value) => {
-  await Form.findOneAndUpdate(
+  const newForms = await findOneAndUpdate(
+    "Forms",
     {formID: formID},
     {
-      $set: {
-        [key]: value,
-      },
+      [key]: value,
     }
   )
+  store.dispatch({type: 'snap/replaceFormsModel', payload: newForms})
 }
 
-export const updateFormAttribute = async (req, res) => {
-    const {formID, key, value} = req.body;
+export const updateFormAttributeController = async (req) => {
+    const {formID, key, value} = req;
     await updateFormAttributeHelper(formID, key, value);
-    res.end()
 }
 
-export const archiveForm = async (req, res) => {
-    const {formID, status} = req.body;
+export const archiveFormController = async (req) => {
+    const {formID, status} = req;
     await updateFormAttributeHelper(formID, "archived", status);
     await updateFormAttributeHelper(formID, "archivedAt", Date.now() / 1000)
     await archiveFormSurveysHelper(formID, status)
-    res.end()
 }
 
 export const deleteFormHelper = async (formID) => {
-    await Form.findOneAndDelete({
+    const newForms = await findOneAndDelete(
+      "Forms", {
       formID: formID,
     })
+    store.dispatch({type: 'snap/replaceFormsModel', payload: newForms})
     await deleteTagObjectHelper(formID)
     await deleteAllSurveysHelper(formID)
     await deleteAllVersionsHelper(formID)
     await deleteFormElementsHelper(formID)
 }
 
-export const deleteForm = async (req, res) => {
-  const {formID} = req.body;
+export const deleteFormController = async (req) => {
+  const {formID} = req;
   await deleteFormHelper(formID)
-  res.end()
 }
 
-export const deleteAllForms = async (req, res) => {
-  const {projectID} = req.body;
+export const deleteAllForms = async (req) => {
+  const {projectID} = req;
   const forms = await getProjectFormsHelper(projectID)
   for (const form of forms) {
     await deleteFormHelper(form.formID)
   }
-  res.end()
 }
 
-export const getAllArchivedItems = async (req, res) => {
-  const {projectIDs} = req.body
+export const getAllArchivedItems = async (req) => {
+  const {projectIDs} = req
   const forms = []
   for (const id of projectIDs) {
-    const projectForms = await Form.find({
+    const projectForms = await find(
+      "Forms", {
       projectID: id,
       archived: true,
     })
     forms.push(...projectForms)
   }
-  res.json(forms)
+  return forms
 }
 
-export const archiveDelete = async () => {
-  const lowestTime = (Date.now() / 1000) - 2592000
-  const forms = await Form.find({
-    archived: true,
-    lastModified: {$lt: lowestTime},
-  })
-  for (const form of forms) {
-    await deleteFormHelper(form.formID)
-  }
-}

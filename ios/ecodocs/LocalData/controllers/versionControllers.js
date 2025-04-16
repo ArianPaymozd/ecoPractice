@@ -1,24 +1,6 @@
-import mongoose from "mongoose";
-import VersionSchema from "../models/versionModel.js";
+
 import { addElementsHelper } from "./elementControllers.js";
 import { getFormHelper, updateFormAttributeHelper } from "./formControllers.js";
-import { readFile } from 'fs/promises';
-import * as dotenv from 'dotenv';
-import AWS from 'aws-sdk';
-
-dotenv.config({path: `.env.${process.env.NODE_ENV}`})
-
-AWS.config.update({
-  accessKeyId: process.env.ACCESS_KEY_ID,
-  secretAccessKey: process.env.SECRET_ACCESS_KEY,
-});
-
-const myBucket = new AWS.S3({
-  params: { Bucket: process.env.DOCS_BUCKET },
-  region: process.env.DOCS_REGION,
-});
-
-const Version = mongoose.model('Version', VersionSchema);
 
 export const addNewVersionHelper = async (version, elements, height, width, image = null, imageData = null, first = false, create = true) => {
     // const {formID, userEmail, userName} = version;
@@ -90,7 +72,7 @@ export const renewFormImagesHelper = async () => {
 }
   
 
-export const addNewVersion = async (req, res) => {
+export const addNewVersionController = async (req, res) => {
     const {version, elements, create, height, width} = JSON.parse(req.body.data)
     const image = await readFile(req.file.path);
     const createVersion = create === false ? false : true

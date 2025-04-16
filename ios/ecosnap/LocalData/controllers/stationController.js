@@ -55,7 +55,7 @@ export async function getStation(req) {
   return {station: station, images: images}
 }
 
-export const getProjectThumbnails = async (req) => {
+export const getProjectThumbnailsController = async (req) => {
   const {projectID} = req
   const stations = await find(
     "Stations",
