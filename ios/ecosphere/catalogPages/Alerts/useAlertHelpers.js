@@ -57,6 +57,13 @@ const useAlertHelpers = () => {
   const [showTimeStartPicker, setShowTimeStartPicker] = useState(false);
   const [showTimeEndPicker, setShowTimeEndPicker] = useState(false);
   const [selectedStartTime, setSelectedStartTime] = useState(new Date()); 
+  const [selectedEndTime, setSelectedEndTime] = useState(new Date());
+  const [formattedStartTime, setFormattedStartTime] = useState('');
+  const [formattedEndTime, setFormattedEndTime] = useState('');
+  const [selectedEvery, setSelectedEvery] = useState(0)
+  const [selectedFrequency, setSelectedFrequency] = useState(null)
+  const [repeatRule, setRepeatRule] = useState({})
+  const [showRepeat, setShowRepeat] = useState(false);
 
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
@@ -178,8 +185,13 @@ const useAlertHelpers = () => {
       returnPendingRequests();
     }
   }, [requestState]);
-      
-      
+
+  useEffect(() => {
+    if (selectedFrequency === 'null') {
+      setSelectedFrequency(null);
+      setSelectedEvery(0);
+    }
+  }, [selectedFrequency])
       
       
   // FUNCTIONS
@@ -219,11 +231,48 @@ const useAlertHelpers = () => {
       
       
   // HANDLERS
+  const handleEditRule = (key, value) => {
+    let rule = repeatRule
+    if (key === "freq") {
+      const newRule = {
+        freq: value,
+        dtstart: rule.dtstart,
+        interval: rule.interval || 1,
+      }
+      setRepeatRule(newRule)
+      return
+    }
+    if (key === "byweekday") {
+			if (!rule.byweekday || rule.byweekday === undefined) {
+				rule[key] =  [value]
+			} else {
+				rule[key] = rule.byweekday?.some(d => d.weekday === value.weekday) ? rule.byweekday.filter((d) => d.weekday !== value.weekday) : [...rule.byweekday, value]
+			}
+      if (!rule.byweekday.length) {
+        delete rule.byweekday
+      }
+    } else {
+      rule[key] = value
+    }
+    setRepeatRule(rule)
+  } 
+
+  const handleRemoveKey = (key) => {
+    const rule = {...repeatRule}
+    delete rule[key]
+    setRepeatRule(rule)
+  }
+
   const handleSetStartTime = (event, dateObj) => {
     if (event.type === 'set' && dateObj) {
       let timestamp = Math.floor(dateObj.getTime() / 1000);
       dispatch(replaceEventTimeStart(timestamp));
       setSelectedStartTime(dateObj)
+
+      const [time, period] = timeConverter(timestamp).time.split(' ');
+      const [hours, minutes] = time.split(':');
+      const formattedTime = `${hours}:${minutes} ${period}`; 
+      setFormattedStartTime(formattedTime);
     }
   }
 
@@ -231,6 +280,12 @@ const useAlertHelpers = () => {
     if (event.type === 'set' && dateObj) {
       let timestamp = Math.floor(dateObj.getTime() / 1000);
       dispatch(replaceEventTimeEnd(timestamp));
+      setSelectedEndTime(dateObj)
+
+      const [time, period] = timeConverter(timestamp).time.split(' ');
+      const [hours, minutes] = time.split(':');
+      const formattedTime = `${hours}:${minutes} ${period}`; 
+      setFormattedEndTime(formattedTime);
     }
   }
 
@@ -293,6 +348,13 @@ const useAlertHelpers = () => {
   }
 
   const handleCreateEvent = async () => {
+    if (eventDateEnd < eventDateStart) {
+      return
+    }
+    if (eventTimeEnd < eventTimeStart) {
+      return
+    }
+
     await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/create`, {
       method: 'POST',
       headers: {
@@ -306,9 +368,12 @@ const useAlertHelpers = () => {
           //make sure data types match, ex i saved reminder as obj but it accepts num
         },
       }),
+
+      //add errors if date or time is past start time/date
     });
 
     //clear states
+    //pull 
   }
   const handleClearAll = async () => {
     try {
@@ -541,6 +606,13 @@ const useAlertHelpers = () => {
       showTimeStartPicker, setShowTimeStartPicker,
       showTimeEndPicker, setShowTimeEndPicker,
       selectedStartTime, setSelectedStartTime,
+      selectedEndTime, setSelectedEndTime,
+      formattedStartTime, setFormattedStartTime,
+      formattedEndTime, setFormattedEndTime,
+      selectedEvery, setSelectedEvery,
+      selectedFrequency, setSelectedFrequency,
+      repeatRule, setRepeatRule,
+      showRepeat, setShowRepeat,
       eventTitle,
       eventLocation,
       eventDescription,
@@ -587,6 +659,8 @@ const useAlertHelpers = () => {
       handleSetEndDate,
       handleSetStartTime,
       handleSetEndTime,
+      handleEditRule,
+      handleRemoveKey,
     }
   }
       

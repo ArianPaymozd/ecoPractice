@@ -16,6 +16,7 @@ import { replaceEventTitle, replaceEventAllDay, replaceEventDateStart, replaceEv
 import CalendarPicker from "react-native-calendar-picker";
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from "react-native-reanimated";
+import RepeatOptions from '../popups/RepeatOptions';
 
 
 
@@ -47,6 +48,12 @@ const NewEvent = ({useAlertHelpers}) => {
 		showTimeStartPicker, setShowTimeStartPicker,
 		showTimeEndPicker, setShowTimeEndPicker,
 		selectedStartTime, setSelectedStartTime,
+		selectedEndTime, setSelectedEndTime,
+		formattedStartTime, setFormattedStartTime,
+		formattedEndTime, setFormattedEndTime,
+		showRepeat, setShowRepeat,
+		selectedEvery, setSelectedEvery,
+		selectedFrequency, setSelectedFrequency,
 		eventTitle,
 		eventLocation,
 		eventDescription,
@@ -252,7 +259,7 @@ const NewEvent = ({useAlertHelpers}) => {
 										color: eventTimeStart ? '#f1f1f1' : '#cccccc',
 										fontFamily: eventTimeStart ? 'Poppins-Regular' : 'Poppins-Italic',
 									}}>
-										{eventTimeStart ? timeConverter(eventTimeStart).time : 'None'}
+										{eventTimeStart ? formattedStartTime : 'Time'}
 									</Text>
 								</TouchableOpacity>
 							}
@@ -319,8 +326,8 @@ const NewEvent = ({useAlertHelpers}) => {
 							}}>
 								<Text style={{
 									fontSize: getResponsiveHeight(14),
-									color: eventDateEnd ? '#f1f1f1' : '#cccccc',
-									fontFamily: eventDateEnd ? 'Poppins-Regular' : 'Poppins-Italic',
+									color: eventDateEnd < eventDateStart ? '#CF6679' : (eventDateEnd ? '#f1f1f1' : '#cccccc'),
+									fontFamily: eventDateEnd < eventDateStart ? 'Poppins-Medium' : (eventDateEnd ? 'Poppins-Regular' : 'Poppins-Italic'),
 								}}>
 									{eventDateEnd ? timeConverter(eventDateEnd).date : 'End Date'}
 								</Text>
@@ -343,10 +350,10 @@ const NewEvent = ({useAlertHelpers}) => {
 								}}>
 									<Text style={{
 										fontSize: getResponsiveHeight(14),
-										color: eventTimeEnd ? '#f1f1f1' : '#cccccc',
-										fontFamily: eventTimeEnd ? 'Poppins-Regular' : 'Poppins-Italic',
+										color: eventTimeEnd < eventTimeStart ? '#CF6679' : (eventTimeEnd ? '#f1f1f1' : '#cccccc'),
+										fontFamily: eventTimeEnd < eventTimeStart ? 'Poppins-Medium' : (eventTimeEnd ? 'Poppins-Regular' : 'Poppins-Italic'),
 									}}>
-										{eventTimeEnd ? timeConverter(eventTimeEnd).time : 'None'}
+										{eventTimeEnd ? formattedEndTime : 'Time'}
 									</Text>
 								</TouchableOpacity>
 							}
@@ -373,7 +380,66 @@ const NewEvent = ({useAlertHelpers}) => {
 								/>
 							</View>
 						)}
+
+						{showTimeEndPicker && (
+							<View style={{
+								alignItems: 'center',
+								marginTop: getResponsiveHeight(20),
+							}}>
+								<DateTimePicker
+									mode='time'
+									value={selectedEndTime}
+									textColor='#f1f1f1'
+									themeVariant='dark'
+									display='spinner'
+									minuteInterval={1}
+									onChange={handleSetEndTime}
+								/>
+							</View>
+						)}
 						
+					</View>
+
+					<View style={{
+						marginTop: getResponsiveHeight(24),
+					}}>
+						<Text style={{
+							fontSize: getResponsiveHeight(12.5),
+							color: '#f1f1f1',
+							fontFamily: 'Poppins-Regular',
+							marginBottom: getResponsiveHeight(20),
+						}}>
+							Repeat
+						</Text>
+						<TouchableOpacity
+							onPress = {() => setShowRepeat(!showRepeat)}
+							style={{
+								borderBottomColor: '#717171',
+								borderBottomWidth: 1,
+								paddingBottom: getResponsiveHeight(10),
+								flexDirection: 'row',
+								justifyContent: 'space-between',
+								alignItems: 'center',
+							}}
+						>
+							<Text style={{
+								fontSize: getResponsiveHeight(14),
+								color: selectedFrequency && selectedFrequency!==null ? '#f1f1f1' : '#cccccc',
+								fontFamily: selectedFrequency && selectedFrequency!==null ? 'Poppins-Regular' : 'Poppins-Italic',
+							}}>
+								{(selectedFrequency && selectedFrequency!==null) ? selectedFrequency.charAt(0).toUpperCase() + selectedFrequency.slice(1) : 'None'}
+							</Text>
+							<EcoBack 
+								transform={[{rotate: '270deg'}]}
+								height= {getResponsiveHeight(15)}
+								width= {getResponsiveWidth(15)}
+							/>
+						</TouchableOpacity>
+
+						{showRepeat &&
+							<RepeatOptions useAlertHelpers={useAlertHelpers} />
+						}
+
 					</View>
 
 					<View style={{
