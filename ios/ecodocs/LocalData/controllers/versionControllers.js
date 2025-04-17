@@ -1,4 +1,6 @@
 
+import store from "../../../store.js";
+import { deleteMany, deleteOne, findOne, insert } from "../methods.js";
 import { addElementsHelper } from "./elementControllers.js";
 import { getFormHelper, updateFormAttributeHelper } from "./formControllers.js";
 
@@ -6,7 +8,7 @@ export const addNewVersionHelper = async (version, elements, height, width, imag
     // const {formID, userEmail, userName} = version;
     const id = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
     if (!first) {
-        const prevVersion = await Version.findOne({formID: version.formID}).sort({versionNumber: -1})
+        const prevVersion = await findOne("Versions", {formID: version.formID}).sort({versionNumber: -1})
         version.versionNumber = prevVersion.versionNumber + 1
         if (!create) version.versionID = prevVersion.versionID
     } else {
@@ -19,24 +21,23 @@ export const addNewVersionHelper = async (version, elements, height, width, imag
         version.width = parseInt(width);
         console.log("DIMENTIONS", version.height, version.width)
         if (image !== null) {
-            const params = {
-                Body: image,
-                Bucket: process.env.ECODOCS_BUCKET,
-                Key: `${version.formID}/${id}/${imageData.originalname}`,
-            };
-            console.log(image)
-            const upload = new AWS.S3({ apiVersion: '2006-03-01' })
-                .putObject(params)
-                .promise();
-            await upload;
-            const signedParams = { Bucket: params.Bucket, Key: params.Key, Expires: 2628002 };
-            const url = myBucket.getSignedUrl('getObject', signedParams);
+            // const params = {
+            //     Body: image,
+            //     Bucket: process.env.ECODOCS_BUCKET,
+            //     Key: `${version.formID}/${id}/${imageData.originalname}`,
+            // };
+            // console.log(image)
+            // const upload = new AWS.S3({ apiVersion: '2006-03-01' })
+            //     .putObject(params)
+            //     .promise();
+            // await upload;
+            // const signedParams = { Bucket: params.Bucket, Key: params.Key, Expires: 2628002 };
+            // const url = myBucket.getSignedUrl('getObject', signedParams);
 
-            version.image = url;
+            version.image = image;
         }
-
-        const newVersion = new Version(version);
-        await newVersion.save();
+        const newVersions = await insert("Versions", version)
+        store.dispatch({type: "docs/replaceVersionModel", payload: newVersions})
         await updateFormAttributeHelper(version.formID, "lastModified", version.createdOn)
         await updateFormAttributeHelper(version.formID, "currentVersion", version.versionID)
         await updateFormAttributeHelper(version.formID, "image", version.image)
@@ -45,103 +46,32 @@ export const addNewVersionHelper = async (version, elements, height, width, imag
     return newElements
 }
 
-
-export const renewFormImagesHelper = async () => {
-  const versions = await Version.find()
-  for (const version of versions) {
-    if (version.image) {
-      const expiration = parseInt(version.image.split('Expires=')[1].split('&')[0]);
-      if (Date.now() / 1000 > expiration) {
-        const form = await getFormHelper(version.formID)
-        if (!form) continue
-        const fileName = version.image.split("/").pop().split("?")[0]
-        const signedParams = {
-          Bucket: process.env.ECODOCS_BUCKET,
-          Key: `${version.formID}/${version.versionID}/${fileName}`,
-          Expires: 2628002
-        };
-        const url = myBucket.getSignedUrl('getObject', signedParams);
-        await Version.findOneAndUpdate({formID: version.formID, versionID: version.versionID}, {image: url})
-        if (form.form.currentVersion === version.versionID) {
-          console.log("URL", url) 
-          await updateFormAttributeHelper(version.formID, "image", url)
-        }
-      }
-    }
-  }
-}
   
 
-export const addNewVersionController = async (req, res) => {
-    const {version, elements, create, height, width} = JSON.parse(req.body.data)
-    const image = await readFile(req.file.path);
+export const addNewVersionController = async (req) => {
+    const {version, elements, create, height, width, image} = JSON.parse(req)
     const createVersion = create === false ? false : true
     const newElements = await addNewVersionHelper(version, elements, height, width, image, req.file, false, createVersion)
-    res.json(newElements)
+    return newElements
 }
 
 export const getVersionHelper = async (formID, versionID) => {
-    const version = await Version.findOne({formID: formID, versionID: versionID})
+    const version = await findOne("Versions", {formID: formID, versionID: versionID})
     return version
 }
 
-export const getVersions = async (req, res) => {
-    const versions = await Version.find({formID: req.body.formID})
-    res.json(versions)
+export const getVersionsController = async (req) => {
+    const versions = await find("Versions", {formID: req.body.formID})
+    return versions
 }
 
-export const deleteVersion = async (req, res) => {
-    const {formID, versionID} = req.body;
-    await Version.findOneAndDelete({formID: formID, versionID: versionID})
-    AWS.config.update({ region: process.env.ECODOCS_REGION });
-    let bucketParams = {
-        Bucket: process.env.ECODOCS_BUCKET,
-        Prefix: `${formID}/${versionID}/`,
-    };
-    const deleteParams = {
-        Bucket: process.env.ECODOCS_BUCKET,
-        Delete: { Objects: [] },
-    };
-    try {
-        myBucket.listObjects(bucketParams, function (err, listedObjects) {
-            listedObjects.Contents.forEach(({ Key }) => {
-                deleteParams.Delete.Objects.push({ Key });
-            });
-            if (deleteParams.Delete.Objects.length) {
-                myBucket.deleteObjects(deleteParams, function (err, data) {
-                    if (err) console.log(err, err.stack); // an error occurred
-                });
-            }
-        });
-    } catch (error) {
-        console.log(error)
-    }
-    res.end()
+export const deleteVersionController = async (req) => {
+    const {formID, versionID} = req;
+    const newVersions = await deleteOne("Versions", {formID: formID, versionID: versionID})
+    store.dispatch({type: "docs/replaceVersionModel", payload: newVersions})
 }
 
 export const deleteAllVersionsHelper = async (formID) => {
-    await Version.deleteMany({formID: formID})
-    AWS.config.update({ region: process.env.ECODOCS_REGION });
-    let bucketParams = {
-        Bucket: process.env.ECODOCS_BUCKET,
-        Prefix: `${formID}/`,
-    };
-    const deleteParams = {
-        Bucket: process.env.ECODOCS_BUCKET,
-        Delete: { Objects: [] },
-    };
-    try {
-        myBucket.listObjects(bucketParams, function (err, listedObjects) {
-            listedObjects.Contents.forEach(({ Key }) => {
-                deleteParams.Delete.Objects.push({ Key });
-            });
-            if (deleteParams.Delete.Objects.length) {
-                myBucket.deleteObjects(deleteParams, function (err, data) {
-                    if (err) console.log(err, err.stack); // an error occurred
-                });
-            }
-        });
-    } catch (error) {
-        console.log(error)
-    }
+    const newVersions = await deleteMany({formID: formID})
+    store.dispatch({type: "docs/replaceVersionModel", payload: newVersions})
 }

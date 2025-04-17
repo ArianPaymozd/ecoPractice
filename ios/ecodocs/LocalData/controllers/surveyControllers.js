@@ -9,7 +9,7 @@ import { deleteMany, deleteOne, find, findOne, findOneAndUpdate, insert, updateM
 
 
 
-export const addNewSurvey = async (req) => {
+export const addNewSurveyController = async (req) => {
     req.surveyID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
     const elements = req.elements
     const version = await getVersionHelper(req.formID, req.versionID)
@@ -103,7 +103,7 @@ export const moveSurvey = async (formID, projectID) => {
   store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
 }
 
-export const replaceSurvey = async (req) => {
+export const replaceSurveyController = async (req) => {
   const {newVersion, surveyID, elements, date} = req;
   const newSurveys = await findOneAndUpdate(
     "Surveys",
@@ -128,7 +128,7 @@ export const replaceSurvey = async (req) => {
   store.dispatch({type: 'ecodocs/replaceSurveyElementsModel', payload: newElements})
 }
 
-export const updateSurvey = async (req) => {
+export const updateSurveyController = async (req) => {
   const {elements, answeredQuestions, totalQuestions} = req;
   const newSurveys = await findOneAndUpdate(
     "Surveys",
@@ -155,7 +155,7 @@ export const updateSurvey = async (req) => {
 }
 
 
-export const updateSurveyElementImage = async (req) => {
+export const updateSurveyElementImageController = async (req) => {
   const {element, key, image} = JSON.parse(req.data)
   const newElements = await findOneAndUpdate(
     "SurveyElements",
@@ -167,7 +167,7 @@ export const updateSurveyElementImage = async (req) => {
   store.dispatch({type: 'ecodocs/replaceSurveyElementsModel', payload: newElements})
 }
 
-export const completeSurvey = async (req) => {
+export const completeSurveyController = async (req) => {
   const {formID, versionID, userEmail} = req;
   const newSurveys =  await updateMany(
     "Surveys",
@@ -181,7 +181,7 @@ export const completeSurvey = async (req) => {
 }
 
 
-export const getSurvey = async (req) => {
+export const getSurveyController = async (req) => {
   const survey = await findOne(
     "Surveys",{
     formID: req.formID,
@@ -196,7 +196,7 @@ export const getSurvey = async (req) => {
   return {survey: survey, elements: elements}
 }
 
-export const getSurveys = async (req) => {
+export const getSurveysController = async (req) => {
   const surveys = await find(
     "Surveys",{
     projectID: req.projectID,
@@ -204,7 +204,7 @@ export const getSurveys = async (req) => {
   return surveys
 }
 
-export const updateSurveyAttribute = async (req) => {
+export const updateSurveyAttributeController = async (req) => {
     const {formID, versionID, key, value} = req;
     const newSurveys = await findOneAndUpdate(
       "Surveys",
@@ -228,7 +228,7 @@ export const archiveFormSurveysHelper = async (formID, status) => {
   store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
 }
 
-export const deleteSurvey = async (req) => {
+export const deleteSurveyController = async (req) => {
     const {surveyID} = req;
     const newSurveys = await deleteOne("Surveys", {surveyID: surveyID})
     const newElements = await deleteMany("SurveyElements", {surveyID: surveyID})
@@ -236,7 +236,7 @@ export const deleteSurvey = async (req) => {
     store.dispatch({type: 'ecodocs/replaceSurveyElementsModel', payload: newElements})
 }
 
-export const copySurvey = async (req) => {
+export const copySurveyController = async (req) => {
     const {formID, newProjectID} = req;
     const newFormID = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
     const survey = await findOne("Surveys", {formID: formID})

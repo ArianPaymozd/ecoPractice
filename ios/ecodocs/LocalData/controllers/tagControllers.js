@@ -17,7 +17,7 @@ export const createTagObject = async (req) => {
     await createTagObjectHelper(formID)
 }
 
-export const addTag = async (req) => {
+export const addTagController = async (req) => {
   const {formID, tag} = req;
   const tagArray = await findOneAndUpdate(
     "Tags",
@@ -29,7 +29,7 @@ export const addTag = async (req) => {
   store.dispatch({type: 'docs/replaceTagsModel', payload: tagArray})
 }
 
-export const deleteTag = async (req) => {
+export const deleteTagController = async (req) => {
   const {formID, tag} = req;
   const newTags = await findOneAndUpdate(
     "Tags",
@@ -41,7 +41,7 @@ export const deleteTag = async (req) => {
   store.dispatch({type: 'docs/replaceTagsModel', payload: newTags})
 }
 
-export const getTags = async (req) => {
+export const getTagsController = async (req) => {
     const tags = await findOne(
       "Tags",{
       formID: req.body.formID,
@@ -49,7 +49,7 @@ export const getTags = async (req) => {
     return tags
 }
 
-export const getFormsByTag = async (req) => {
+export const getFormsByTagController = async (req) => {
     const tags = await find(
       "Tags",{
       tags: req.tag,
@@ -59,7 +59,7 @@ export const getFormsByTag = async (req) => {
     return forms
 }
 
-export const getProjectTags = async (req) => {
+export const getProjectTagsController = async (req) => {
   const forms = await getProjectFormsHelper(req.projectID)
   const tags = []
   for (const form of forms) {
