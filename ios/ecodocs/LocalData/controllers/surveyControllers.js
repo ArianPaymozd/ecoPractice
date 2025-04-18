@@ -5,7 +5,7 @@ import { getFormHelper } from "./formControllers.js";
 import { addNewRepeat } from "./repeatAssignControllers.js";
 import store from "../../../store.js";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { deleteMany, deleteOne, find, findOne, findOneAndUpdate, insert, updateMany } from "../methods.js";
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 
 
 
@@ -28,7 +28,7 @@ export const addNewSurveyController = async (req) => {
       newElements.push(newElementInfo)
     }
     const SurveyElements = JSON.parse(await AsyncStorage.getItem("SurveyElements"));
-    store.dispatch({type: 'ecodocs/replaceSurveyElementsModel', payload: [...SurveyElements, ...newElements]})
+    store.dispatch({type: 'docs/replaceSurveyElementsModel', payload: [...SurveyElements, ...newElements]})
     delete req.elements
     const repeatType = req.repeatType
     delete req.repeatType
@@ -36,7 +36,7 @@ export const addNewSurveyController = async (req) => {
     delete req.repeatRule
     //get version number
     const newSurveys = await insert("Surveys", req)
-    store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
+    store.dispatch({type: 'docs/replaceSurveysModel', payload: newSurveys})
     if (req.repeatType) {
       const data = {
         formID: req.formID,
@@ -73,7 +73,7 @@ export const assignRepeatSurvey = async (data) => {
     newElements.push(newElementInfo)
   }
   const SurveyElements = JSON.parse(await AsyncStorage.getItem("SurveyElements"));
-  store.dispatch({type: 'ecodocs/replaceSurveyElementsModel', payload: [...SurveyElements, ...newElements]})
+  store.dispatch({type: 'docs/replaceSurveyElementsModel', payload: [...SurveyElements, ...newElements]})
   //get version number
     const surveyInfo = {
       projectID: form.projectID,
@@ -86,7 +86,7 @@ export const assignRepeatSurvey = async (data) => {
       versionNumber: data.versionNumber,
     }
     const newSurveys = await insert("Surveys", surveyInfo)
-    store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
+    store.dispatch({type: 'docs/replaceSurveysModel', payload: newSurveys})
 }
 
 
@@ -100,7 +100,7 @@ export const moveSurvey = async (formID, projectID) => {
       projectID: projectID,
     }
   )
-  store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
+  store.dispatch({type: 'docs/replaceSurveysModel', payload: newSurveys})
 }
 
 export const replaceSurveyController = async (req) => {
@@ -110,7 +110,7 @@ export const replaceSurveyController = async (req) => {
     {surveyID: surveyID},
     {versionID: newVersion, dueOn: date}
   )
-  store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
+  store.dispatch({type: 'docs/replaceSurveysModel', payload: newSurveys})
   const SurveyElements = JSON.parse(await AsyncStorage.getItem("SurveyElements"));
   const newElements = [...SurveyElements].map((element) => {
     if (elements.some((e) => e._id === element._id)) {
@@ -125,7 +125,7 @@ export const replaceSurveyController = async (req) => {
       return element;
     }
   })
-  store.dispatch({type: 'ecodocs/replaceSurveyElementsModel', payload: newElements})
+  store.dispatch({type: 'docs/replaceSurveyElementsModel', payload: newElements})
 }
 
 export const updateSurveyController = async (req) => {
@@ -141,7 +141,7 @@ export const updateSurveyController = async (req) => {
       totalQuestions: totalQuestions,
     }
   )
-  store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
+  store.dispatch({type: 'docs/replaceSurveysModel', payload: newSurveys})
   const SurveyElements = JSON.parse(await AsyncStorage.getItem("SurveyElements"));
   const newElements = [...SurveyElements].map((element) => {
     delete element._id
@@ -151,7 +151,7 @@ export const updateSurveyController = async (req) => {
       return element;
     }
   })
-  store.dispatch({type: 'ecodocs/replaceSurveyElementsModel', payload: newElements})
+  store.dispatch({type: 'docs/replaceSurveyElementsModel', payload: newElements})
 }
 
 
@@ -164,7 +164,7 @@ export const updateSurveyElementImageController = async (req) => {
         [key]: image,
       }
   )
-  store.dispatch({type: 'ecodocs/replaceSurveyElementsModel', payload: newElements})
+  store.dispatch({type: 'docs/replaceSurveyElementsModel', payload: newElements})
 }
 
 export const completeSurveyController = async (req) => {
@@ -177,7 +177,7 @@ export const completeSurveyController = async (req) => {
       completed: true,
     }
   )
-  store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
+  store.dispatch({type: 'docs/replaceSurveysModel', payload: newSurveys})
 }
 
 
@@ -213,7 +213,7 @@ export const updateSurveyAttributeController = async (req) => {
         [key]: value,
       }
     )
-    store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
+    store.dispatch({type: 'docs/replaceSurveysModel', payload: newSurveys})
 }
 
 export const archiveFormSurveysHelper = async (formID, status) => {
@@ -225,15 +225,15 @@ export const archiveFormSurveysHelper = async (formID, status) => {
       archivedAt: Date.now() / 1000,
     } 
   )
-  store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
+  store.dispatch({type: 'docs/replaceSurveysModel', payload: newSurveys})
 }
 
 export const deleteSurveyController = async (req) => {
     const {surveyID} = req;
     const newSurveys = await deleteOne("Surveys", {surveyID: surveyID})
     const newElements = await deleteMany("SurveyElements", {surveyID: surveyID})
-    store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
-    store.dispatch({type: 'ecodocs/replaceSurveyElementsModel', payload: newElements})
+    store.dispatch({type: 'docs/replaceSurveysModel', payload: newSurveys})
+    store.dispatch({type: 'docs/replaceSurveyElementsModel', payload: newElements})
 }
 
 export const copySurveyController = async (req) => {
@@ -250,7 +250,7 @@ export const copySurveyController = async (req) => {
         }
     }
     const newSurveys = await insert("Surveys", newSurveyObject)
-    store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
+    store.dispatch({type: 'docs/replaceSurveysModel', payload: newSurveys})
 }
 
 export const getArchivedSurveysHelper = async (projectIDs) => {
@@ -273,8 +273,8 @@ export const deleteAllSurveysHelper = async (projectID) => {
   const newElements = [...SurveyElements].filter((element) => {
     return !surveys.some((survey) => survey.surveyID === element.surveyID)
   })
-  store.dispatch({type: 'ecodocs/replaceSurveyElementsModel', payload: newElements})
-  store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
+  store.dispatch({type: 'docs/replaceSurveyElementsModel', payload: newElements})
+  store.dispatch({type: 'docs/replaceSurveysModel', payload: newSurveys})
 }
 
 export const deleteFormSurveysHelper = async (formID) => {
@@ -284,6 +284,6 @@ export const deleteFormSurveysHelper = async (formID) => {
   const newElements = [...SurveyElements].filter((element) => {
     return !surveys.some((survey) => survey.surveyID === element.surveyID)
   })
-  store.dispatch({type: 'ecodocs/replaceSurveyElementsModel', payload: newElements})
-  store.dispatch({type: 'ecodocs/replaceSurveysModel', payload: newSurveys})
+  store.dispatch({type: 'docs/replaceSurveyElementsModel', payload: newElements})
+  store.dispatch({type: 'docs/replaceSurveysModel', payload: newSurveys})
 }

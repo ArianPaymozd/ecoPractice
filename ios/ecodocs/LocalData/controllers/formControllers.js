@@ -3,7 +3,7 @@ import { addNewVersionHelper, deleteAllVersionsHelper, getVersionHelper } from "
 import { createTagObjectHelper, deleteTagObjectHelper } from "./tagControllers.js";
 import { deleteFormElementsHelper, getElementsHelper } from "./elementControllers.js";
 import { archiveFormSurveysHelper, deleteAllSurveysHelper, getArchivedSurveysHelper, moveSurvey } from "./surveyControllers.js";
-import { findOne, insert } from "../methods.js";
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 import store from "../../../store.js";
 
 export const createFormController = async (req) => {
@@ -40,7 +40,7 @@ export const createFormController = async (req) => {
     }, [], 792, 612, null, null, true)
     await createTagObjectHelper(formID)
     const newForms = await insert("Forms", newForm)
-    store.dispatch({type: 'snap/replaceFormsModel', payload: newForms})
+    store.dispatch({type: 'docs/replaceFormsModel', payload: newForms})
     return formID
 }
 
@@ -66,7 +66,7 @@ export const useTemplateController = async (req) => {
   newFormData.projectID = projectID
   newFormData.projectName = projectName
   const newForms = await insert("Forms", newFormData)
-  store.dispatch({type: 'snap/replaceFormsModel', payload: newForms})
+  store.dispatch({type: 'docs/replaceFormsModel', payload: newForms})
   await addNewVersionHelper({
     formID: newFormID,
     versionID: versionID,
@@ -90,7 +90,8 @@ export const moveFormController = async (req) => {
     }
   )
   await moveSurvey(formID, projectID)
-  store.dispatch({type: 'snap/replaceFormsModel', payload: newForms})
+  console.log("FORM MOVED", newForms.find(form => form.formID === formID))
+  store.dispatch({type: 'docs/replaceFormsModel', payload: newForms})
 }
 
 export const docUploadController = async (req) => {
@@ -107,7 +108,7 @@ export const docUploadController = async (req) => {
       lastModified: Date.now() / 1000,
     }
   )
-  store.dispatch({type: 'snap/replaceFormsModel', payload: newForms})
+  store.dispatch({type: 'docs/replaceFormsModel', payload: newForms})
 }
 
 export const getProjectFormsHelper = async (projectID) => {
@@ -123,11 +124,11 @@ export const getFormsController = async (req) => {
       "Forms", {
       orgCode: req.orgCode,
     })
-    const global = await find(
-      "Forms", {
-      shared: {$gt: 2},
-    })
-    return [...forms, ...global.filter(form => !forms.some(f => f.formID === form.formID))]
+    // const global = await find(
+    //   "Forms", {
+    //   shared: {$gt: 2},
+    // })
+    return [...forms,]
 }
 
 export const getFormHelper = async (formID) => {
@@ -172,7 +173,7 @@ export const updateFormAttributeHelper = async (formID, key, value) => {
       [key]: value,
     }
   )
-  store.dispatch({type: 'snap/replaceFormsModel', payload: newForms})
+  store.dispatch({type: 'docs/replaceFormsModel', payload: newForms})
 }
 
 export const updateFormAttributeController = async (req) => {
@@ -192,7 +193,7 @@ export const deleteFormHelper = async (formID) => {
       "Forms", {
       formID: formID,
     })
-    store.dispatch({type: 'snap/replaceFormsModel', payload: newForms})
+    store.dispatch({type: 'docs/replaceFormsModel', payload: newForms})
     await deleteTagObjectHelper(formID)
     await deleteAllSurveysHelper(formID)
     await deleteAllVersionsHelper(formID)
@@ -204,7 +205,7 @@ export const deleteFormController = async (req) => {
   await deleteFormHelper(formID)
 }
 
-export const deleteAllForms = async (req) => {
+export const deleteAllFormsController = async (req) => {
   const {projectID} = req;
   const forms = await getProjectFormsHelper(projectID)
   for (const form of forms) {
@@ -212,7 +213,7 @@ export const deleteAllForms = async (req) => {
   }
 }
 
-export const getAllArchivedItems = async (req) => {
+export const getAllDocsArchivedItemsController = async (req) => {
   const {projectIDs} = req
   const forms = []
   for (const id of projectIDs) {

@@ -54,6 +54,7 @@ export const findOneAndUpdate = async (collection, match, update) => {
 
 export const updateMany = async (collection, match, update) => {
   const data = JSON.parse(await AsyncStorage.getItem(collection))
+  if (!data || !data.length) return null
   const newData = [...data]
   let found = false
   for (const index in data) {

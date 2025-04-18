@@ -1,6 +1,6 @@
 
 import store from "../../../store.js";
-import { deleteMany, deleteOne, findOne, insert } from "../methods.js";
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 import { addElementsHelper } from "./elementControllers.js";
 import { getFormHelper, updateFormAttributeHelper } from "./formControllers.js";
 

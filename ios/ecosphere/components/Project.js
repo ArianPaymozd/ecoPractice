@@ -11,7 +11,7 @@ import { replaceProjectClient, replaceProjectID } from '../../slices/globalDataS
 
 const Project = ({ projectName, projectID, projObj, showMore = false }) => {
   const { getProjectStations, setIsModalVisible, setModalProjectID, setShowMainNav, listView, getProjectDocs } = useGlobalState();
-  const { updateStations, getResponsiveHeight, getResponsiveWidth, fillLocalAssetData } = useUniversalState();
+  const { updateStations, getResponsiveHeight, getResponsiveWidth } = useUniversalState();
   const [lines, setLines] = useState(1);
 
   const dispatch = useDispatch();
@@ -26,7 +26,6 @@ const Project = ({ projectName, projectID, projObj, showMore = false }) => {
     dispatch(startBuffering());
     dispatch(replaceProjectID(projectID));
     dispatch(replaceProjectClient(projObj.projectClient));
-    await fillLocalAssetData(projectID);
     await updateStations(projectID);
     await getProjectStations(projectID);
     await getProjectDocs(projectID)

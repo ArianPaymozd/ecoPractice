@@ -1,41 +1,29 @@
 
 import store from '../../../store';
-import { findOneAndUpdate } from '../methods';
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 // add new project to user object
 export const addUserToProjectHelper = async (email, projectID, role = 2, creator = false) => {
-  // const project = await findOneAndUpdate(
-  //   "Permissions",
-  //    { email: email },
-  //    { 
-  //     [`${projectID}_merge`] : (role < 2 || creator), 
-  //     [`${projectID}_export`] : role < 2,
-  //     [`${projectID}_delete`] : role < 2, 
-  //     [`${projectID}_archive`] : role < 2, 
-  //     [`${projectID}_create`] : true, 
-  //     [`${projectID}_edit`] : true, 
-  //     [`${projectID}_view`] : true 
-  //   },
-  // );
-
-  const perms = JSON.parse(await AsyncStorage.getItem('Permissions'))
-  const newPerms = {
-    ...perms,
-    [`${projectID}_merge`] : (role < 2 || creator), 
-    [`${projectID}_export`] : role < 2,
-    [`${projectID}_delete`] : role < 2, 
-    [`${projectID}_archive`] : role < 2, 
-    [`${projectID}_create`] : true, 
-    [`${projectID}_edit`] : true, 
-    [`${projectID}_view`] : true 
-  }
+  const newPerms = await findOneAndUpdate(
+    "Permissions",
+     { email: email },
+     { 
+      [`${projectID}_merge`] : (role < 2 || creator), 
+      [`${projectID}_export`] : role < 2,
+      [`${projectID}_delete`] : role < 2, 
+      [`${projectID}_archive`] : role < 2, 
+      [`${projectID}_create`] : true, 
+      [`${projectID}_edit`] : true, 
+      [`${projectID}_view`] : true 
+    },
+  );
   store.dispatch({type: 'sphere/replacePermissionModel', payload: newPerms})
   return newPerms;
 }
 
-export const addUserToProject = async (req) => {
+export const addUserToProjectController = async (req) => {
   await addUserToProjectHelper(req.email, req.projectID)
 }
 
@@ -45,7 +33,7 @@ export const removeUserFromProjectHelper = async (email, projectID) => {
      { email: email },
      { [`${projectID}_view`] : false },
   );
-  await AsyncStorage.setItem('Permissions', JSON.stringify(perm))
+  store.dispatch({type: 'sphere/replacePermissionModel', payload: perm})
 }
 
 export const removeUserFromProject = async (req) => {
@@ -80,17 +68,16 @@ export const updateProjectUserHelper = async (email, key, value, projectID) => {
      { email: email },
      { [`${projectID}_${key}`] : value },
   );
-  await AsyncStorage.setItem('Permissions', JSON.stringify(newPerm))
+  store.dispatch({type: 'sphere/replacePermissionModel', payload: newPerm})
 }
 
-export const updateProjectUser = async (req) => {
+export const updateProjectUserController = async (req) => {
   await updateProjectUserHelper(req.email, req.key, req.value, req.projectID)
 }
 
 export const addUserToAllProjects = async (email, orgCode, role) => {
   try {
-    const Projects = JSON.parse(await AsyncStorage.getItem('Projects'))
-    const projects = await find(Projects, { orgCode: orgCode });
+    const projects = await find("Projects", { orgCode: orgCode });
     for (const project of projects) {
       await addUserToProjectHelper(email, project.projectID, role)
     }
@@ -101,17 +88,19 @@ export const addUserToAllProjects = async (email, orgCode, role) => {
 }
 
 export const getProjectUser = async (req) => {
-  const user = JSON.parse(await AsyncStorage.getItem('Permissions'))
+  const user = await findOne(
+    "Permissions",
+     { email: req.email },
+  )
   return user;
 }
 
-// export const getProjectUsers = async (req, res) => {
-//   const users = await Permissions.find({[`${req.body.projectID}_view`]: true});
-//   res.json(users);
-// }
+export const getProjectUsersController = async (req) => {
+  const users = await find("Permissions", {[`${req.projectID}_view`]: true});
+  return users
+}
 
 export const getUnassignedUsers = async (req) => {
-  const Permissions = JSON.parse(await AsyncStorage.getItem('Permissions'))
-  const users = await find(Permissions, {[`${req.body.projectID}_view`]: false});
+  const users = await find("Permissions", {[`${req.body.projectID}_view`]: false});
   return users;
 }

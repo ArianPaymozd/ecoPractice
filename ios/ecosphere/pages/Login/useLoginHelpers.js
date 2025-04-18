@@ -201,7 +201,7 @@ const useLoginHelpers = () => {
     } else {
       if (authData.auth) {
         await AsyncStorage.setItem('token', JSON.stringify(authData.token));
-        await fillLocalData();
+        await fillLocalData(authData.user.userEmail, authData.user.lastOrg);
         dispatch(replaceFirstName(authData.user.firstName));
         dispatch(replaceLastName(authData.user.lastName));
         dispatch(replaceUserModel(authData.user));

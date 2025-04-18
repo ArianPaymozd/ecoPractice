@@ -23,6 +23,7 @@ import { useDispatch } from 'react-redux';
 import { replaceAppState, replacePopupMsg, startBuffering, stopBuffering, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
 import { replacePermissions } from '../../../slices/permissionsSlice';
 import { replaceFiltered, replaceProjectID, replaceProjects, replaceStationID } from '../../../slices/globalDataSlice';
+import { addNewStationController } from '../../../ecosnap/LocalData/controllers/stationController';
 
 
 const useCreatePageHelpers = () => {
@@ -585,22 +586,31 @@ const useCreatePageHelpers = () => {
         await getProjectStations(selectedProjectID);
       } else {
         const id = [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join('');
-        await fetch(`${Config.ECOSNAP_SERVER}/api/station/create`, {
-          method: 'POST',
-          headers: {
-            Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            stationName: `Untitled One-off Photo`,
-            projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
-            creator: `${firstName} ${lastName}`,
-            projectID: selectedProjectID,
-            stationID: id,
-            numDirections: 1,
-            oneOff: true,
-          }),
-        });
+        // await fetch(`${Config.ECOSNAP_SERVER}/api/station/create`, {
+        //   method: 'POST',
+        //   headers: {
+        //     Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        //     'Content-Type': 'application/json',
+        //   },
+        //   body: JSON.stringify({
+        //     stationName: `Untitled One-off Photo`,
+        //     projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
+        //     creator: `${firstName} ${lastName}`,
+        //     projectID: selectedProjectID,
+        //     stationID: id,
+        //     numDirections: 1,
+        //     oneOff: true,
+        //   }),
+        // });
+        await addNewStationController({
+          stationName: `Untitled One-off Photo`,
+          projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
+          creator: `${firstName} ${lastName}`,
+          projectID: selectedProjectID,
+          stationID: id,
+          numDirections: 1,
+          oneOff: true,
+        })
         await updateStations(selectedProjectID)
         dispatch(replaceProjectID(selectedProjectID))
         dispatch(replaceStationID(id));

@@ -10,6 +10,8 @@ import {
 	deleteStation,
 } from '../../../../helpers/fetchHelpers';
 import { replaceDocID, replaceDocUserState, replaceProjectID, replaceStationID } from "../../../../../slices/globalDataSlice";
+import { assignUnsortedStationController, renameStationController } from "../../../../../ecosnap/LocalData/controllers/stationController";
+import { archiveFormController, moveFormController, updateFormAttributeController } from "../../../../../ecodocs/LocalData/controllers/formControllers";
 
 
 const useUnsortedHelpers = (useProjectHelpers) => {
@@ -110,35 +112,45 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		for (const item of unsortedMoveData) {
 
 			if (item.stationID) {
-				await fetch(`${Config.ECOSNAP_SERVER}/api/station/assign`, {
-					method: 'POST',
-					headers: {
-						'Content-Type': 'application/json',
-						Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-					},
-					body: JSON.stringify({
-						stationID: item.stationID,
-						projectID: projectInfo.projectID,
-						projectName: projectInfo.projectName,
-					}),
-				});
+				// await fetch(`${Config.ECOSNAP_SERVER}/api/station/assign`, {
+				// 	method: 'POST',
+				// 	headers: {
+				// 		'Content-Type': 'application/json',
+				// 		Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+				// 	},
+				// 	body: JSON.stringify({
+				// 		stationID: item.stationID,
+				// 		projectID: projectInfo.projectID,
+				// 		projectName: projectInfo.projectName,
+				// 	}),
+				// });
+				await assignUnsortedStationController({
+					stationID: item.stationID,
+					projectID: projectInfo.projectID,
+					projectName: projectInfo.projectName,
+				})
 	
 				updatedData = updatedData.filter(data => data.stationID !== item.stationID);
 					
 			}
 	
 			if (item.formID) {
-				await fetch(`${Config.ECODOCS_SERVER}/api/forms/move`, {
-					method: 'POST',
-					headers: {
-						'Content-Type': 'application/json',
-						Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-					},
-					body: JSON.stringify({
-						formID: item.formID,
-						projectID: projectInfo.projectID,
-					}),
-				});
+			// 	await fetch(`${Config.ECODOCS_SERVER}/api/forms/move`, {
+			// 		method: 'POST',
+			// 		headers: {
+			// 			'Content-Type': 'application/json',
+			// 			Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+			// 		},
+			// 		body: JSON.stringify({
+			// 			formID: item.formID,
+			// 			projectID: projectInfo.projectID,
+			// 		}),
+			// 	});
+				await moveFormController({
+					formID: item.formID,
+					projectID: projectInfo.projectID,
+					projectName: projectInfo.projectName,
+				})
 
 				updatedData = updatedData.filter(data => data.formID !== item.formID);
 					
@@ -163,37 +175,47 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 
 		if (selectedUnsortedItem.stationID) {
 			
-			await fetch(`${Config.ECOSNAP_SERVER}/api/station/assign`, {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-					Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-				},
-				body: JSON.stringify({
-					stationID: selectedUnsortedItem.stationID,
-					projectID: projectInfo.projectID,
-					projectName: projectInfo.projectName,
-				}),
-			});
+			// await fetch(`${Config.ECOSNAP_SERVER}/api/station/assign`, {
+			// 	method: 'POST',
+			// 	headers: {
+			// 		'Content-Type': 'application/json',
+			// 		Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+			// 	},
+			// 	body: JSON.stringify({
+			// 		stationID: selectedUnsortedItem.stationID,
+			// 		projectID: projectInfo.projectID,
+			// 		projectName: projectInfo.projectName,
+			// 	}),
+			// });
+			await assignUnsortedStationController({
+				stationID: selectedUnsortedItem.stationID,
+				projectID: projectInfo.projectID,
+				projectName: projectInfo.projectName,
+			})
 
 			await updateStations(projectInfo.projectID);
 
 		}
 
 		if (selectedUnsortedItem.formID) {
-			await fetch(`${Config.ECODOCS_SERVER}/api/forms/move`, {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-					Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-				},
-				body: JSON.stringify({
-					formID: selectedUnsortedItem.formID,
-					projectID: projectInfo.projectID,
-					projectName: projectInfo.projectName,
-				}),
-			});
+			// await fetch(`${Config.ECODOCS_SERVER}/api/forms/move`, {
+			// 	method: 'POST',
+			// 	headers: {
+			// 		'Content-Type': 'application/json',
+			// 		Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+			// 	},
+			// 	body: JSON.stringify({
+			// 		formID: selectedUnsortedItem.formID,
+			// 		projectID: projectInfo.projectID,
+			// 		projectName: projectInfo.projectName,
+			// 	}),
+			// });
 
+			await moveFormController({
+				formID: selectedUnsortedItem.formID,
+				projectID: projectInfo.projectID,
+				projectName: projectInfo.projectName,
+			})
 			await getProjectDocs(projectInfo.projectID);
 
 		}
@@ -225,16 +247,20 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 					
 				} 
 				if (item.formID) {
-					await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
-						method: 'POST',
-						headers: {
-							Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-							'Content-Type': 'application/json',
-						},
-						body: JSON.stringify({
-							formID: item.formID,
-							status: true,
-						}),
+					// await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
+					// 	method: 'POST',
+					// 	headers: {
+					// 		Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+					// 		'Content-Type': 'application/json',
+					// 	},
+					// 	body: JSON.stringify({
+					// 		formID: item.formID,
+					// 		status: true,
+					// 	}),
+					// })
+					await archiveFormController({
+						formID: item.formID,
+						status: true,
 					})
 					updatedData = updatedData.filter(data => data.formID !== item.formID);
 				}
@@ -259,16 +285,20 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 				} 
 		
 				if (selectedUnsortedItem.formID) {
-					await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
-						method: 'POST',
-						headers: {
-							Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-							'Content-Type': 'application/json',
-						},
-						body: JSON.stringify({
-							formID: selectedUnsortedItem.formID,
-							status: true,
-						}),
+					// await fetch(`${Config.ECODOCS_SERVER}/api/forms/archive`, {
+					// 	method: 'POST',
+					// 	headers: {
+					// 		Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+					// 		'Content-Type': 'application/json',
+					// 	},
+					// 	body: JSON.stringify({
+					// 		formID: selectedUnsortedItem.formID,
+					// 		status: true,
+					// 	}),
+					// })
+					await archiveFormController({
+						formID: selectedUnsortedItem.formID,
+						status: true,
 					})
 					await getProjectDocs(selectedUnsortedItem.projectID);
 					await getProjectDocs(selectedUnsortedItem.projectID);
@@ -300,17 +330,21 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 		let newUnsortedData = null
 
 		if (selectedUnsortedItem.stationID) {
-			await fetch(`${Config.ECOSNAP_SERVER}/api/station/rename`, {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-					Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-				},
-				body: JSON.stringify({
-					stationID: selectedUnsortedItem.stationID,
-					newName: newUnsortedName,
-				}),
-			});
+			// await fetch(`${Config.ECOSNAP_SERVER}/api/station/rename`, {
+			// 	method: 'POST',
+			// 	headers: {
+			// 		'Content-Type': 'application/json',
+			// 		Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+			// 	},
+			// 	body: JSON.stringify({
+			// 		stationID: selectedUnsortedItem.stationID,
+			// 		newName: newUnsortedName,
+			// 	}),
+			// });
+			await renameStationController({
+				stationID: selectedUnsortedItem.stationID,
+				newName: newUnsortedName,
+			})
 
 			await updateStations(selectedUnsortedItem.projectID);
 			stationInfo = await getProjectStations(selectedUnsortedItem.projectID);
@@ -331,20 +365,25 @@ const useUnsortedHelpers = (useProjectHelpers) => {
 
 		}
 		if (selectedUnsortedItem.formID) {
-			await fetch(`${Config.ECODOCS_SERVER}/api/forms/update`, {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-					Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-				},
-				body: JSON.stringify(
-					{
-						formID: selectedUnsortedItem.formID,
-						key: "formName",
-						value: newUnsortedName
-					}
-				),
-			});
+			// await fetch(`${Config.ECODOCS_SERVER}/api/forms/update`, {
+			// 	method: 'POST',
+			// 	headers: {
+			// 		'Content-Type': 'application/json',
+			// 		Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+			// 	},
+			// 	body: JSON.stringify(
+			// 		{
+			// 			formID: selectedUnsortedItem.formID,
+			// 			key: "formName",
+			// 			value: newUnsortedName
+			// 		}
+			// 	),
+			// });
+			await updateFormAttributeController({
+				formID: selectedUnsortedItem.formID,
+				key: "formName",
+				value: newUnsortedName,
+			})
 
 			await getProjectDocs(selectedUnsortedItem.projectID);
 			docsInfo = await getProjectDocs(selectedUnsortedItem.projectID);

@@ -96,8 +96,7 @@ const useLoadingScreenHelpers = () => {
       }, 2000);
     } else {
       setTimeout(async () => {
-        await fillLocalData();
-        dispatch(replaceUserModel(matchToken.user));
+        await fillLocalData(matchToken.user.userEmail, matchToken.user.lastOrg);
         if (matchToken.user.profilePicture) dispatch(replaceProfilePicture(matchToken.user.profilePicture));
         await fillOrgInfo(matchToken.userEmail);
         await fillRoleInfo(matchToken.user.lastOrg, matchToken.userEmail);

@@ -1,9 +1,11 @@
 
 import { addUserToProjectHelper } from './permissionsControllers.js';
-import { deleteOne, find, findOne, findOneAndUpdate, insert } from '../methods.js';
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import store from '../../../store.js';
 import { replaceProjectsModel } from '../sphereSlice.js';
+import { deleteOrgStationsController, deleteProjectStationsController } from '../../../ecosnap/LocalData/controllers/stationController.js';
+import { deleteAllFormsController } from '../../../ecodocs/LocalData/controllers/formControllers.js';
 
 
 
@@ -122,6 +124,7 @@ export const deleteProjectController = async (req) => {
   //   },
   //   body: JSON.stringify({projects: [projectID]})
   // })
+  await deleteProjectStationsController({projectID: req.projectID})
   // await fetch(`${process.env.NODE_ECODOCS_SERVER}/forms/delete-all`, {
   //   method: 'POST',
   //   headers: {
@@ -130,6 +133,7 @@ export const deleteProjectController = async (req) => {
   //   },
   //   body: JSON.stringify({projects: projectID})
   // })
+  await deleteAllFormsController({projectID: req.projectID})
   return project;
 }
 

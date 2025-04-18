@@ -1,6 +1,6 @@
 
 import store from "../../../store.js";
-import { findOneAndUpdate, insert } from "../methods.js";
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 import { getFormsByID, getProjectFormsHelper } from "./formControllers.js";
 
 export const createTagObjectHelper = async (formID) => {

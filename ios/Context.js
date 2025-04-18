@@ -13,9 +13,9 @@ import { selectAppState, selectOrientation, selectBuffering, selectBufferProgres
 import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole, selectInviteOrgCode, selectInviteOrgName, selectInviteRole, selectLogo, selectOrg, selectOrgCode, selectOrgJoined, selectOrgName, selectOrgs, selectRoles } from './slices/orgDataSlice';
 import { selectPermissions, selectUserPermissions } from './slices/permissionsSlice';
 import { replaceFiltered, replaceImages, replaceProjects, replaceStationData, selectAaID, selectAuthState, selectDocID, selectDocsSurveyVersion, selectDocUserState, selectFiltered, selectFirstName, selectForms, selectImages, selectLastName, selectLocationQueue, selectOrgTier, selectProfilePicture, selectProjectClient, selectProjectID, selectProjectName, selectProjects, selectStationData, selectStationID, selectSurveys, selectTransferRequests, selectUserEmail, selectUserRole } from './slices/globalDataSlice';
-import { replaceFoldersModel, replaceOrgsModel, replacePermissionModel, replaceProjectsModel, replaceRolesModel } from './ecosphere/LocalData/sphereSlice';
+import { replaceFoldersModel, replaceOrgsModel, replacePermissionModel, replaceProjectsModel, replaceRolesModel, replaceUserModel } from './ecosphere/LocalData/sphereSlice';
 import { replaceImagesModel, replaceStationsModel } from './ecosnap/LocalData/snapSlice';
-import { replaceFormsModel, replaceSurveysModel } from './ecodocs/LocalData/docsSlice';
+import { replaceElementsModel, replaceFormsModel, replaceMostUsedTagsModel, replaceSurveyElementsModel, replaceSurveysModel, replaceTagsModel, replaceVersionsModel } from './ecodocs/LocalData/docsSlice';
 import { getStationsController } from './ecosnap/LocalData/controllers/stationController';
 
 const GlobalContext = React.createContext();
@@ -98,134 +98,54 @@ export function ContextProvider({ children }) {
   let deviceHeight = Dimensions.get('screen').height - (Dimensions.get('screen').height -( Dimensions.get('window').height + StatusBar.currentHeight));
   let deviceWidth = Dimensions.get('screen').width;
 
-  const fillLocalData = async () => {
-    const tokenString = await AsyncStorage.getItem('token');
-    const userToken = JSON.parse(tokenString);
-    const {user} = await checkToken(userToken);
-    const orgData = await fetch(`${Config.ECOSPHERE_SERVER}/api/user/org`, {
+  const fillLocalData = async (userEmail, orgCode) => {
+    const dataJson = await fetch(`${Config.ECOSPHERE_SERVER}/api/org/local`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ userEmail: user.userEmail }),
-    });
-    const rolesData = await fetch(`${Config.ECOSPHERE_SERVER}/api/roles/get`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ orgCode: user.lastOrg }),
-    });
-    const permsData = await fetch(`${Config.ECOSPHERE_SERVER}/api/permissions/get-user`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ email: user.userEmail }),
-    });
-    const projectsData = await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: user.lastOrg,
-      }),
-    });
-    const foldersData = await fetch(`${Config.ECOSPHERE_SERVER}/api/folder`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: user.lastOrg,
-      }),
-    });
-    const {orgs} = await orgData.json();
-    const roles = await rolesData.json();
-    const permissions = await permsData.json();
-    const projects = await projectsData.json();
-    const folders = await foldersData.json();
+      body: JSON.stringify({ orgCode, userEmail }),
+    })
+    const data = await dataJson.json();
+    const { sphere, snap, docs } = data;
+    const {
+      user,
+      orgs,
+      roles,
+      projects,
+      folders,
+      permissions
+    } = sphere;
+    const {
+      stations,
+      images
+    } = snap;
+    const {
+      forms,
+      elements,
+      surveys,
+      surveyElements,
+      versions,
+      tags,
+      mostUsedTags,
+    } = docs;
+    console.log("DOCS DATA", docs)
+    dispatch(replaceUserModel(user));
     dispatch(replaceOrgsModel(orgs));
     dispatch(replaceRolesModel(roles));
-    dispatch(replacePermissionModel(permissions));
     dispatch(replaceProjectsModel(projects));
     dispatch(replaceFoldersModel(folders));
-  }
-
-  const fillLocalAssetData = async (passedProjectID) => {
-    const stationData = await fetch(`${Config.ECOSNAP_SERVER}/api/station/get-stations`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        projectID: passedProjectID,
-      }),
-    });
-    const docsData = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-      }),
-    });
-    const surveyData = await fetch(`${Config.ECODOCS_SERVER}/api/surveys/get`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify(
-        {
-          projectID: passedProjectID,
-        }
-      ),
-    });
-    const surveys = await surveyData.json();
-    const docs = await docsData.json();
-    const {stations, images} = await stationData.json();
-    const curDocs = JSON.parse(await AsyncStorage.getItem('Forms'));
-    const curSurveys = JSON.parse(await AsyncStorage.getItem('Surveys'));
-    const curStations = JSON.parse(await AsyncStorage.getItem('Stations'));
-    const curImages = JSON.parse(await AsyncStorage.getItem('Images'));
-    const newDocs = [...curDocs]
-    const newSurveys = [...curSurveys]
-    const newStations = [...curStations]
-    const newImages = [...curImages]
-    for (const doc of docs) {
-      if (!newDocs.some((i) => i.docID === doc.docID)) {
-        newDocs.push(doc);
-      }
-    }
-    for (const survey of surveys) {
-      if (!newSurveys.some((i) => i.surveyID === survey.surveyID)) {
-        newSurveys.push(survey);
-      }
-    }
-    for (const station of stations) {
-      if (!newStations.some((i) => i.stationID === station.stationID)) {
-        newStations.push(station);
-      }
-    }
-    for (const image of images) {
-      if (!newImages.some((i) => i.imageID === image.imageID)) {
-        newImages.push(image);
-      }
-    }
-    dispatch(replaceFormsModel(newDocs));
-    dispatch(replaceSurveysModel(newSurveys));
-    dispatch(replaceStationsModel(newStations));
-    dispatch(replaceImagesModel(newImages));
+    dispatch(replacePermissionModel(permissions));
+    dispatch(replaceStationsModel(stations));
+    dispatch(replaceImagesModel(images));
+    dispatch(replaceFormsModel(forms));
+    dispatch(replaceElementsModel(elements));
+    dispatch(replaceSurveysModel(surveys));
+    dispatch(replaceSurveyElementsModel(surveyElements));
+    dispatch(replaceVersionsModel(versions));
+    dispatch(replaceTagsModel(tags));
+    dispatch(replaceMostUsedTagsModel(mostUsedTags));
   }
 
   const getResponsiveHeight = (height) => {
@@ -678,7 +598,6 @@ const useKeyboard = (respond = true) => {
         getResponsiveTabletHeight,
         getResponsiveTabletWidth,
         fillLocalData,
-        fillLocalAssetData,
       }}
     >
       {children}

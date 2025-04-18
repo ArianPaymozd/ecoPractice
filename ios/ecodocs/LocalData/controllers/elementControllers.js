@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import store from "../../../store";
-import { findOneAndUpdate } from "../../../ecosnap/LocalData/methods";
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 
 export const addElementsHelper = async (formID, versionID, versionNumber, elements, replace = false) => {
     if (replace) {
@@ -13,13 +13,13 @@ export const addElementsHelper = async (formID, versionID, versionNumber, elemen
             }
         })
         await AsyncStorage.setItem("Elements", JSON.stringify(newElements));
-        store.dispatch({type: 'ecodocs/replaceElementsModel', payload: newElements})
+        store.dispatch({type: 'docs/replaceElementsModel', payload: newElements})
         return newElements
     } else {
         const Elements = JSON.parse(await AsyncStorage.getItem("Elements"));
         const newElements = [...Elements, ...elements];
         await AsyncStorage.setItem("Elements", JSON.stringify(newElements));
-        store.dispatch({type: 'ecodocs/replaceElementsModel', payload: newElements})
+        store.dispatch({type: 'docs/replaceElementsModel', payload: newElements})
         return newElements
     }
     // const newEls = replace ? [...] : []
@@ -72,7 +72,7 @@ export const updateElementImageController = async (req) => {
             [key]: image,
         }
     )
-    store.dispatch({type: 'ecodocs/replaceElementsModel', payload: newElements})
+    store.dispatch({type: 'docs/replaceElementsModel', payload: newElements})
 }
 
 export const addElementsController = async (req) => {
@@ -102,7 +102,7 @@ export const updateElementAttributeHelper = async (elementID, versionID, key, va
             [key]: value,
         },
     )
-    store.dispatch({type: 'ecodocs/replaceElementsModel', payload: newElements})
+    store.dispatch({type: 'docs/replaceElementsModel', payload: newElements})
 }
 
 export const updateElementAttributeController = async (req) => {
@@ -113,10 +113,10 @@ export const updateElementAttributeController = async (req) => {
 export const deleteElementController = async (req) => {
     const {elementID, versionID} = req;
     const newElements = await deleteOne("Elements", {elementID: elementID, versionID: versionID})
-    store.dispatch({type: 'ecodocs/replaceElementsModel', payload: newElements})
+    store.dispatch({type: 'docs/replaceElementsModel', payload: newElements})
 }
 
 export const deleteFormElementsHelper = async (formID) => {
     const newElements = await deleteMany("Elements", {formID: formID})
-    store.dispatch({type: 'ecodocs/replaceElementsModel', payload: newElements})
+    store.dispatch({type: 'docs/replaceElementsModel', payload: newElements})
 }

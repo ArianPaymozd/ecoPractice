@@ -1,5 +1,5 @@
 import store from "../../../store"
-import { deleteMany, find, findOneAndUpdate, insert, updateMany } from "../methods"
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 
 // update the project information based on id
 export const getStationImagesHelper = async (stationID) => {
@@ -89,7 +89,7 @@ export const assignUnsortedImages = async (stationID, projectID, projectName) =>
     const newImages = await updateMany(
       "Images",
       { stationID: stationID, dir: image.dir, date: image.date },
-      { projectID: projectID, projectName: projectName, imageLink: url },
+      { projectID: projectID, projectName: projectName },
     )
     store.dispatch({type: 'snap/replaceImagesModel', payload: newImages})
   }
@@ -123,7 +123,7 @@ export async function archiveImage(req) {
   store.dispatch({type: 'snap/replaceImagesModel', payload: newImages})
 }
 
-export const restoreImage = async (req) => {
+export const restoreImageController = async (req) => {
   const {stationID, date, dir} = req
   const newImages = await findOneAndUpdate(
     "Images",

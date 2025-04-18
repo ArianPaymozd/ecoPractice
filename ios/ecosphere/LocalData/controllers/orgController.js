@@ -1,5 +1,5 @@
 
-import { findOne, updateMany } from '../methods.js';
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
@@ -10,16 +10,15 @@ export const getCustomerID = async (req) => {
   const Orgs = JSON.parse(await AsyncStorage.getItem('Orgs'))
   const org = await findOne(
     Orgs,
-    { orgCode: req.body.orgCode }
+    { orgCode: req.orgCode }
   )
   return org.customerID
 }
 
 
 export const getCustomerIDHelper = async (orgCode) => {
-  const Orgs = JSON.parse(await AsyncStorage.getItem('Orgs'))
   const org = await findOne(
-    Orgs,
+    "Orgs",
     { orgCode: orgCode }
   )
   return org.customerID
@@ -119,6 +118,7 @@ export const renameOrg = async (req) => {
 //     },
 //     body: JSON.stringify({projects: projectIDs})
 //   })
+
 //   AWS.config.update({ region: process.env.ECOSPHERE_REGION });
 //   let bucketParams = {
 //     Bucket: process.env.ECOSPHERE_BUCKET,

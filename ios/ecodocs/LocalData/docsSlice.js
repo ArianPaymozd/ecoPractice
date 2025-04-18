@@ -1,8 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import { createSlice } from "@reduxjs/toolkit"
 
-const sphereSlice = createSlice({
-  name: 'sphere',
+const docsSlice = createSlice({
+  name: 'docs',
   initialState: {
     Forms: [],
     Elements: [],
@@ -10,6 +10,7 @@ const sphereSlice = createSlice({
     SurveyElements: [],
     Versions: [],
     Tags: [],
+    MostUsedTags: [],
     Repeats: [],
   },
   reducers: {
@@ -41,6 +42,10 @@ const sphereSlice = createSlice({
       AsyncStorage.setItem('Repeats', JSON.stringify(action.payload))
       state.Repeats = action.payload
     },
+    replaceMostUsedTagsModel: (state, action) => {
+      AsyncStorage.setItem('MostUsedTags', JSON.stringify(action.payload))
+      state.MostUsedTags = action.payload
+    },
   }
 })
     
@@ -52,7 +57,8 @@ export const {
   replaceVersionsModel,
   replaceTagsModel,
   replaceRepeatsModel,
-} = sphereSlice.actions
+  replaceMostUsedTagsModel,
+} = docsSlice.actions
 
 export const selectFormsModel = (state) => state.sphere.Forms
 export const selectElementsModel = (state) => state.sphere.Elements
@@ -61,8 +67,9 @@ export const selectSurveyElementsModel = (state) => state.sphere.SurveyElements
 export const selectVersionsModel = (state) => state.sphere.Versions
 export const selectTagsModel = (state) => state.sphere.Tags
 export const selectRepeatsModel = (state) => state.sphere.Repeats
+export const selectMostUsedTagsModel = (state) => state.sphere.MostUsedTags
 
 
 
 
-export default sphereSlice.reducer
+export default docsSlice.reducer

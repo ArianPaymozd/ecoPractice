@@ -1,5 +1,5 @@
 import { getProjectFormsHelper } from "./formControllers.js";
-import { insert } from "../methods.js";
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 import store from "../../../store.js";
 
 
@@ -15,7 +15,7 @@ export const addNewRepeat = async (data) => {
         rule: rule,
     }
     const newRepeats = await insert("Repeats", newRepeat);
-    store.dispatch({type: 'ecodocs/replaceRepeatsModel', payload: newRepeats})
+    store.dispatch({type: 'docs/replaceRepeatsModel', payload: newRepeats})
     return newRepeat
 }
 
@@ -26,7 +26,7 @@ export const removeRepeat = async (req) => {
     "Repeats",
     {formID: formID, userEmail: userEmail, versionID: versionID}
   )
-  store.dispatch({type: 'ecodocs/replaceRepeatsModel', payload: newRepeats})
+  store.dispatch({type: 'docs/replaceRepeatsModel', payload: newRepeats})
 }
 
 export const getRepeats = async (req) => {

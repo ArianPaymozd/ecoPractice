@@ -1,5 +1,5 @@
 import store from '../../../store.js';
-import { deleteOne, findOneAndUpdate, insert } from '../methods.js';
+import { findOne, find, findOneAndUpdate, updateMany, deleteOne, deleteMany, insert } from "../methods.js";
 import { archiveStationImages, assignUnsortedImages, deleteProjectImages, deleteStationImages, getArchivedImages, getProjectImagesHelper, getStationImagesHelper, restoreStationImages, updateImageStationName } from './imageController.js';
 
 // add new project to user object
@@ -89,7 +89,7 @@ export async function relocateStationController(req) {
 }
 
 
-export async function favoriteStation(req) {
+export async function favoriteStationController(req) {
   const newStations = await findOneAndUpdate(
     "Stations",
     { stationID: req.stationID },
@@ -114,7 +114,7 @@ export async function renameStationController(req) {
 
 // delete the project from the database.
 
-export async function archiveStation(req) {
+export async function archiveStationController(req) {
   const newStations = await findOneAndUpdate(
     "Stations",
     { stationID: req.stationID },
@@ -125,7 +125,7 @@ export async function archiveStation(req) {
   return newStations
 }
 
-export const restoreStation = async (req) => {
+export const restoreStationController = async (req) => {
   const newStations = await findOneAndUpdate(
     "Stations",
     { stationID: req.stationID },
@@ -160,13 +160,13 @@ export async function deleteStationController(req) {
   return newStations
 }
 
-export const deleteProjectStations = async (req) => {
+export const deleteProjectStationsController = async (req) => {
   const newStations = await deleteMany('Stations', {projectID: req.projectID})
   store.dispatch({type: 'snap/replaceStationsModel', payload: newStations})
   await deleteProjectImages(req.projectID)
 }
 
-export const deleteOrgStations = async (req) => {
+export const deleteOrgStationsController = async (req) => {
   const {projects} = req
   for (const projectID of projects) {
     const newStations = await deleteMany(
@@ -178,7 +178,7 @@ export const deleteOrgStations = async (req) => {
   }
 }
 
-export const getAllArchivedItems = async (req) => {
+export const getAllArchivedItemsController = async (req) => {
   let stationsRes = []
   let imagesRes = []
   for (const projectID of req.projects) {

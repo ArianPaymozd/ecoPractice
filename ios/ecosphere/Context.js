@@ -11,6 +11,7 @@ import { useDispatch } from 'react-redux';
 import { replacePermissions } from '../slices/permissionsSlice';
 import { replaceFiltered, replaceForms, replaceProjectName, replaceProjects, replaceSurveys } from '../slices/globalDataSlice';
 import { updateLastOrgHelper } from './LocalData/controllers/userController';
+import { getSurveysController } from '../ecodocs/LocalData/controllers/surveyControllers';
 
 const GlobalContext = React.createContext();
 
@@ -111,19 +112,8 @@ export function ContextProvider({ children }) {
   const getProjectDocs = async (passedProjectID = projectID) => {
     const docs = await getDocs(orgCode);
     const projectDocs = docs.filter((doc) => doc.projectID === passedProjectID && doc.orgCode === orgCode);
-    const data = await fetch(`${Config.ECODOCS_SERVER}/api/surveys/get`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-      },
-      body: JSON.stringify(
-        {
-          projectID: passedProjectID,
-        }
-      ),
-    });
-    const surveysJson = await data.json()
+    console.log('projectDocs', projectDocs);
+    const surveysJson = await getSurveysController({projectID: passedProjectID});
     setProjectDocs(projectDocs);
     setProjectSurveys(surveysJson)
     dispatch(replaceSurveys(surveysJson));
