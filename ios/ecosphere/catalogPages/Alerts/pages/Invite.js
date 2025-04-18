@@ -14,7 +14,7 @@ import DCCalendar from '../../../assets/icons/DCCalendar.svg';
 import DataCenterExpanded from './DataCenterExpanded';
 import DataCenterCalendar from './DataCenterCalendar';
 import SvgButton from '../../../../ecoUI/SvgButton';
-import { replaceInviteSearch, replaceFilteredGuests, openFocus, closeFocus, replaceEventTitle, replaceEventAllDay, replaceEventDateStart, replaceEventDateEnd, replaceEventTimeStart, replaceEventTimeEnd, replaceEventReminder, replaceEventRecur, replaceEventGuests, replaceEventDescription, replaceEventLocation, replaceEventColor, } from '../../../slices/projectRenderSlice';
+import { replaceInviteSearch, replaceFilteredGuests, openFocus, closeFocus, replaceEventTitle, replaceEventAllDay, replaceEventDateStart, replaceEventDateEnd, replaceEventTimeStart, replaceEventTimeEnd, replaceEventReminder, replaceEventGuests, replaceEventDescription, replaceEventLocation, replaceEventColor, } from '../../../slices/projectRenderSlice';
 
 
 
@@ -42,7 +42,6 @@ const Invite = ({useAlertHelpers}) => {
 		eventLocation,
 		eventDescription,
 		eventGuests,
-		eventRecur,
 		eventReminder,
 		eventTimeStart,
 		eventTimeEnd,
@@ -50,7 +49,6 @@ const Invite = ({useAlertHelpers}) => {
 		eventDateEnd,
 		eventAllDay,
 		eventColor,
-		events,
 		inviteSearch,
 		filteredGuests,
 		isFocused,

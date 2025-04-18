@@ -211,7 +211,7 @@ export function ContextProvider({ children }) {
 
     // Format the date and time as needed
     const formattedDate = `${month}/${day}/${year}`;
-    const formattedTime = `${hours > 12 ? hours - 12 : hours}:${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds} ${hours >= 12 ? 'PM' : 'AM'}`;
+    const formattedTime = `${hours === 0 ? 12 : hours > 12 ? hours - 12 : hours}:${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds} ${hours >= 12 ? 'PM' : 'AM'}`;
 
     // Return formatted date and time
     return { date: formattedDate, time: formattedTime };

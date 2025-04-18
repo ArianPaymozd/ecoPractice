@@ -6,12 +6,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg } from '../../helpers/fetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
-import { replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventRecur, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEvents, selectEventTitle } from '../../slices/projectRenderSlice';
+import { replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
+import { replaceEvents, selectEvents } from '../../../slices/globalDataSlice';
 import Fuse from 'fuse.js';
 import { refresh } from '@react-native-community/netinfo';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
+
 const useAlertHelpers = () => {
 
   // CONTEXT VALUES
@@ -64,12 +66,12 @@ const useAlertHelpers = () => {
   const [selectedFrequency, setSelectedFrequency] = useState(null)
   const [repeatRule, setRepeatRule] = useState({})
   const [showRepeat, setShowRepeat] = useState(false);
+  const [showLeaveNewEvent, setShowLeaveNewEvent] = useState(false);
 
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
   const eventDescription = useSelector(selectEventDescription);
   const eventGuests = useSelector(selectEventGuests);
-  const eventRecur = useSelector(selectEventRecur);
   const eventReminder = useSelector(selectEventReminder);
   const eventTimeStart = useSelector(selectEventTimeStart);
   const eventTimeEnd = useSelector(selectEventTimeEnd);
@@ -77,10 +79,10 @@ const useAlertHelpers = () => {
   const eventDateEnd = useSelector(selectEventDateEnd);
   const eventAllDay = useSelector(selectEventAllDay);
   const eventColor = useSelector(selectEventColor);
-  const events = useSelector(selectEvents);
   const inviteSearch = useSelector(selectInviteSearch);
   const filteredGuests = useSelector(selectFilteredGuests);
   const isFocused = useSelector(selectIsFocused);
+  const events = useSelector(selectEvents);
   
       
       
@@ -125,7 +127,7 @@ const useAlertHelpers = () => {
   ]
 
   const eventReminders = [
-    {label: 'None', value: 0},
+    {label: 'None', value: null},
     {label: '0 minutes', value: 0},
     {label: '5 minutes', value: 300},
     {label: '10 minutes', value: 600},
@@ -152,7 +154,6 @@ const useAlertHelpers = () => {
     {label: '2 weeks', value: 1209600},
   ]
 
-  //im turning them into seconds
 
   const fuseOptions = {
     keys: ['name'],
@@ -347,11 +348,53 @@ const useAlertHelpers = () => {
     dispatch(replaceFilteredGuests(updatedGuests));
   }
 
+  const handleClearEventForm = () => {
+    dispatch(replaceEventTitle(''));
+    dispatch(replaceEventLocation(''));
+    dispatch(replaceEventDescription(''));
+    dispatch(replaceEventGuests([]));
+    dispatch(replaceEventReminder({}));
+    dispatch(replaceEventTimeStart(null));
+    dispatch(replaceEventTimeEnd(null));
+    dispatch(replaceEventDateStart(null));
+    dispatch(replaceEventDateEnd(null));
+    dispatch(replaceEventAllDay(false));
+    dispatch(replaceEventColor({}));
+    setRepeatRule({});
+    setSelectedFrequency(null);
+    setSelectedEvery(0);
+    setShowRepeat(false);
+    setShowDateEndPicker(false);
+    setShowDateStartPicker(false);
+    setShowTimeStartPicker(false);
+    setShowTimeEndPicker(false);
+  }
+
   const handleCreateEvent = async () => {
     if (eventDateEnd < eventDateStart) {
+      dispatch(replacePopupMsg({ message: `Select a later end date.`, success: false }));
+      dispatch(triggerPopupMsgClear());
       return
     }
     if (eventTimeEnd < eventTimeStart) {
+      dispatch(replacePopupMsg({ message: `Select a later end time.`, success: false }));
+      dispatch(triggerPopupMsgClear());
+      return
+    }
+
+    if (eventTitle.length === 0) {
+      dispatch(replacePopupMsg({ message: `Title is required.`, success: false }));
+      dispatch(triggerPopupMsgClear());
+      return
+    }
+
+    if (!eventDateStart || !eventDateEnd) {
+      dispatch(replacePopupMsg({ message: `Dates are required.`, success: false }));
+      dispatch(triggerPopupMsgClear());
+      return
+    } else if (eventAllDay===false && (!eventTimeStart || !eventTimeEnd)) {
+      dispatch(replacePopupMsg({ message: `Times are required.`, success: false }));
+      dispatch(triggerPopupMsgClear());
       return
     }
 
@@ -365,16 +408,45 @@ const useAlertHelpers = () => {
         orgCode: orgCode,
         event: {
           eventID: [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
-          //make sure data types match, ex i saved reminder as obj but it accepts num
+          orgCode: orgCode,
+          title: eventTitle,
+          dateFrameStart: eventDateStart,
+          dateFrameEnd: eventDateEnd,
+          timeFrameStart: eventAllDay===false && eventTimeStart ? eventTimeStart : null,
+          timeFrameEnd: eventAllDay===false && eventTimeEnd ? eventTimeEnd : null,
+          guests: eventGuests.length > 0 ? eventGuests : null,
+          color: Object.keys(eventColor).length > 0 ? eventColor.color : '#8f8f8f',
+          description: eventDescription ? eventDescription : null,
+          repeatType: selectedFrequency ? selectedFrequency : null,
+          repeatRule: repeatRule ? repeatRule : null,
+          reminder: eventReminder.value && eventReminder.value !== null ? eventReminder.value : null,
+          location: eventLocation ? eventLocation : null,
+          //add location for conditionals
         },
       }),
-
-      //add errors if date or time is past start time/date
     });
 
-    //clear states
-    //pull 
+    const newEvents = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/get`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+      })
+    })
+
+    // {console.log('text', await newEvents.text())}
+    const newEventsData = await newEvents.json();
+
+    dispatch(replaceEvents(newEventsData))
+    handleClearEventForm();
+    setShowNewEvent(false);
+    dispatch(replacePopupMsg({ message: `Event created!`, success: true }));
+    dispatch(triggerPopupMsgClear());
   }
+  
   const handleClearAll = async () => {
     try {
       for (const request of requests) {
@@ -611,13 +683,13 @@ const useAlertHelpers = () => {
       formattedEndTime, setFormattedEndTime,
       selectedEvery, setSelectedEvery,
       selectedFrequency, setSelectedFrequency,
+      showLeaveNewEvent, setShowLeaveNewEvent,
       repeatRule, setRepeatRule,
       showRepeat, setShowRepeat,
       eventTitle,
       eventLocation,
       eventDescription,
       eventGuests,
-      eventRecur,
       eventReminder,
       eventTimeStart,
       eventTimeEnd,
@@ -625,10 +697,10 @@ const useAlertHelpers = () => {
       eventDateEnd,
       eventAllDay,
       eventColor,
-      events,
       inviteSearch,
       filteredGuests,
       isFocused,
+      events,
 
 
 
@@ -661,6 +733,7 @@ const useAlertHelpers = () => {
       handleSetEndTime,
       handleEditRule,
       handleRemoveKey,
+      handleClearEventForm,
     }
   }
       

@@ -14,6 +14,7 @@ import DataCenterCalendar from './pages/DataCenterCalendar';
 import NewEvent from './pages/NewEvent';
 import Invite from './pages/Invite';
 import Location from './pages/Location';
+import LeaveNewEvent from './popups/LeaveNewEvent';
 
 
 const Alerts = () => {
@@ -37,6 +38,7 @@ const Alerts = () => {
     showLocation, setShowLocation,
     showReminder, setShowReminder,
     showColorPicker, setShowColorPicker,
+    showLeaveNewEvent, setShowLeaveNewEvent,
     eventColor,
     eventReminder,
 
@@ -88,7 +90,7 @@ const Alerts = () => {
 
       {showReminder &&
         <Picker 
-          name='Set Reminder'
+          name='Remind me before'
           selected={eventReminder}
           toggler={setShowReminder}
           auto={true}
@@ -102,6 +104,10 @@ const Alerts = () => {
         />
       }
 
+      {showLeaveNewEvent && 
+        <LeaveNewEvent useAlertHelpers={helpers} />
+      }
+      
       {/* {showPreview && <PreviewPage useAlertHelpers={helpers} />} */}
     </>
   );

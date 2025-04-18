@@ -1,4 +1,4 @@
-import { Pressable, Text, TouchableOpacity, View, TextInput } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, Text, TouchableOpacity, View, TextInput, Keyboard } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { gridArea } from '../../../../layoutHelpers';
 import { useUniversalState } from '../../../../Context';
@@ -12,7 +12,7 @@ import DCCalendar from '../../../assets/icons/DCCalendar.svg';
 import DataCenterExpanded from './DataCenterExpanded';
 import DataCenterCalendar from './DataCenterCalendar';
 import SvgButton from '../../../../ecoUI/SvgButton';
-import { replaceEventTitle, replaceEventAllDay, replaceEventDateStart, replaceEventDateEnd, replaceEventTimeStart, replaceEventTimeEnd, replaceEventReminder, replaceEventRecur, replaceEventGuests, replaceEventDescription, replaceEventLocation, replaceEventColor, } from '../../../slices/projectRenderSlice';
+import { replaceEventTitle, replaceEventAllDay, replaceEventDateStart, replaceEventDateEnd, replaceEventTimeStart, replaceEventTimeEnd, replaceEventReminder, replaceEventGuests, replaceEventDescription, replaceEventLocation, replaceEventColor, } from '../../../slices/projectRenderSlice';
 import CalendarPicker from "react-native-calendar-picker";
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from "react-native-reanimated";
@@ -54,11 +54,12 @@ const NewEvent = ({useAlertHelpers}) => {
 		showRepeat, setShowRepeat,
 		selectedEvery, setSelectedEvery,
 		selectedFrequency, setSelectedFrequency,
+		showLeaveNewEvent, setShowLeaveNewEvent,
+		repeatRule,
 		eventTitle,
 		eventLocation,
 		eventDescription,
 		eventGuests,
-		eventRecur,
 		eventReminder,
 		eventTimeStart,
 		eventTimeEnd,
@@ -66,7 +67,6 @@ const NewEvent = ({useAlertHelpers}) => {
 		eventDateEnd,
 		eventAllDay,
 		eventColor,
-		events,
 
 
 
@@ -75,6 +75,7 @@ const NewEvent = ({useAlertHelpers}) => {
 		handleSetEndDate,
 		handleSetStartTime,
 		handleSetEndTime,
+		handleClearEventForm,
 
 
 
@@ -83,7 +84,10 @@ const NewEvent = ({useAlertHelpers}) => {
 	const dispatch = useDispatch();
 
   return (
-    <View style={{
+    <KeyboardAvoidingView 
+		behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+		keyboardVerticalOffset={getResponsiveHeight(-100)	}
+		style={{
 			width: deviceWidth,
 			height: deviceHeight,
 			backgroundColor: '#1e1e1e',
@@ -98,8 +102,33 @@ const NewEvent = ({useAlertHelpers}) => {
 				justifyContent: 'space-between',
 				marginTop: getResponsiveHeight(48),
 			}}>
+				{console.log(
+					eventReminder.length > 0,
+					eventReminder
+				)}
 				<TouchableOpacity
-					onPress={() => setShowNewEvent(false)}
+					onPress={() => {
+						if (
+							eventTitle || 
+							eventLocation || 
+							eventDescription || 
+							eventGuests.length > 0 || 
+							(Object.keys(eventColor).length > 0)|| 
+							(Object.keys(eventReminder).length > 0 && eventReminder.value !== null) || 
+							eventTimeEnd || 
+							eventTimeStart || 
+							eventDateEnd || 
+							eventDateStart ||
+							selectedFrequency ||
+							Object.keys(repeatRule).length > 0 
+					) {
+							Keyboard.dismiss();
+							setShowLeaveNewEvent(true);
+						} else {
+								setShowNewEvent(false);
+								handleClearEventForm();
+						}
+					}}
 				>
 					<Text style={{
 						fontSize: getResponsiveHeight(12),
@@ -116,7 +145,11 @@ const NewEvent = ({useAlertHelpers}) => {
 				}}>
 					New Event
 				</Text>
-				<TouchableOpacity>
+				<TouchableOpacity
+					onPress={() => {
+						handleCreateEvent();
+					}}
+				>
 					<Text style={{
 						fontSize: getResponsiveHeight(13),
 						color: '#76B1CC',
@@ -127,7 +160,8 @@ const NewEvent = ({useAlertHelpers}) => {
 				</TouchableOpacity>
 			</View>
 
-			<ScrollView style={{
+			<ScrollView 
+			style={{
 				height: getResponsiveHeight(776),
 				marginTop: getResponsiveHeight(8),
 			}}>
@@ -139,7 +173,7 @@ const NewEvent = ({useAlertHelpers}) => {
 							fontSize: getResponsiveHeight(12.5),
 							color: '#f1f1f1',
 							fontFamily: 'Poppins-Regular',
-							marginBottom: getResponsiveHeight(12),
+							marginBottom: getResponsiveHeight(14),
 						}}>
 							Event Title *
 						</Text>
@@ -161,13 +195,13 @@ const NewEvent = ({useAlertHelpers}) => {
 					</View>
 
 					<View style={{
-						marginTop: getResponsiveHeight(28),
+						marginTop: getResponsiveHeight(32),
 					}}>
 						<Text style={{
 							fontSize: getResponsiveHeight(12.5),
 							color: '#f1f1f1',
 							fontFamily: 'Poppins-Regular',
-							marginBottom: getResponsiveHeight(12),
+							marginBottom: getResponsiveHeight(16),
 						}}>
 							Timeframe *
 						</Text>
@@ -177,7 +211,7 @@ const NewEvent = ({useAlertHelpers}) => {
 							alignItems: 'center',
 						}}>
 							<Text style={{
-								fontSize: getResponsiveHeight(14),
+								fontSize: getResponsiveHeight(13.5),
 								color: '#cccccc',
 								fontFamily: 'Poppins-Regular',
 							}}>
@@ -326,12 +360,13 @@ const NewEvent = ({useAlertHelpers}) => {
 							}}>
 								<Text style={{
 									fontSize: getResponsiveHeight(14),
-									color: eventDateEnd < eventDateStart ? '#CF6679' : (eventDateEnd ? '#f1f1f1' : '#cccccc'),
-									fontFamily: eventDateEnd < eventDateStart ? 'Poppins-Medium' : (eventDateEnd ? 'Poppins-Regular' : 'Poppins-Italic'),
+									color: eventDateEnd===null ? '#cccccc' : (eventDateEnd < eventDateStart)? '#CF6679' : (eventDateEnd ? '#f1f1f1' : '#cccccc'),
+									fontFamily: eventDateEnd===null ? 'Poppins-Italic' :(eventDateEnd < eventDateStart) ? 'Poppins-Medium' : (eventDateEnd ? 'Poppins-Regular' : 'Poppins-Italic'),
 								}}>
 									{eventDateEnd ? timeConverter(eventDateEnd).date : 'End Date'}
 								</Text>
 							</TouchableOpacity>
+
 
 							{eventAllDay===false &&
 								<TouchableOpacity 
@@ -350,8 +385,8 @@ const NewEvent = ({useAlertHelpers}) => {
 								}}>
 									<Text style={{
 										fontSize: getResponsiveHeight(14),
-										color: eventTimeEnd < eventTimeStart ? '#CF6679' : (eventTimeEnd ? '#f1f1f1' : '#cccccc'),
-										fontFamily: eventTimeEnd < eventTimeStart ? 'Poppins-Medium' : (eventTimeEnd ? 'Poppins-Regular' : 'Poppins-Italic'),
+										color: eventTimeEnd===null ? '#cccccc' : (eventTimeEnd < eventTimeStart) ? '#CF6679' : (eventTimeEnd ? '#f1f1f1' : '#cccccc'),
+										fontFamily: eventTimeEnd===null ? 'Poppins-Italic' : (eventTimeEnd < eventTimeStart) ? 'Poppins-Medium' : (eventTimeEnd ? 'Poppins-Regular' : 'Poppins-Italic'),
 									}}>
 										{eventTimeEnd ? formattedEndTime : 'Time'}
 									</Text>
@@ -401,13 +436,13 @@ const NewEvent = ({useAlertHelpers}) => {
 					</View>
 
 					<View style={{
-						marginTop: getResponsiveHeight(24),
+						marginTop: getResponsiveHeight(32),
 					}}>
 						<Text style={{
 							fontSize: getResponsiveHeight(12.5),
 							color: '#f1f1f1',
 							fontFamily: 'Poppins-Regular',
-							marginBottom: getResponsiveHeight(20),
+							marginBottom: getResponsiveHeight(14),
 						}}>
 							Repeat
 						</Text>
@@ -443,15 +478,15 @@ const NewEvent = ({useAlertHelpers}) => {
 					</View>
 
 					<View style={{
-						marginTop: getResponsiveHeight(24),
+						marginTop: getResponsiveHeight(32),
 					}}>
 						<Text style={{
 							fontSize: getResponsiveHeight(12.5),
 							color: '#f1f1f1',
 							fontFamily: 'Poppins-Regular',
-							marginBottom: getResponsiveHeight(20),
+							marginBottom: getResponsiveHeight(14),
 						}}>
-							Reminder
+							Remind me
 						</Text>
 						<TouchableOpacity
 							onPress = {() => setShowReminder(true)}
@@ -480,13 +515,13 @@ const NewEvent = ({useAlertHelpers}) => {
 					</View>
 
 					<View style={{
-						marginTop: getResponsiveHeight(24),
+						marginTop: getResponsiveHeight(32),
 					}}>
 						<Text style={{
 							fontSize: getResponsiveHeight(12.5),
 							color: '#f1f1f1',
 							fontFamily: 'Poppins-Regular',
-							marginBottom: getResponsiveHeight(20),
+							marginBottom: getResponsiveHeight(14),
 						}}>
 							Invite
 						</Text>
@@ -541,13 +576,13 @@ const NewEvent = ({useAlertHelpers}) => {
 					</View>
 
 					<View style={{
-						marginTop: getResponsiveHeight(24),
+						marginTop: getResponsiveHeight(32),
 					}}>
 						<Text style={{
 							fontSize: getResponsiveHeight(12.5),
 							color: '#f1f1f1',
 							fontFamily: 'Poppins-Regular',
-							marginBottom: getResponsiveHeight(20),
+							marginBottom: getResponsiveHeight(14),
 						}}>
 							Location
 						</Text>
@@ -584,13 +619,13 @@ const NewEvent = ({useAlertHelpers}) => {
 					</View>
 
 					<View style={{
-						marginTop: getResponsiveHeight(24),
+						marginTop: getResponsiveHeight(32),
 					}}>
 						<Text style={{
 							fontSize: getResponsiveHeight(12.5),
 							color: '#f1f1f1',
 							fontFamily: 'Poppins-Regular',
-							marginBottom: getResponsiveHeight(20),
+							marginBottom: getResponsiveHeight(14),
 						}}>
 							Color
 						</Text>
@@ -633,13 +668,14 @@ const NewEvent = ({useAlertHelpers}) => {
 					</View>
 
 					<View style={{
-						marginTop: getResponsiveHeight(24),
+						marginTop: getResponsiveHeight(32),
+						marginBottom: getResponsiveHeight(48),
 					}}>
 						<Text style={{
 							fontSize: getResponsiveHeight(12.5),
 							color: '#f1f1f1',
 							fontFamily: 'Poppins-Regular',
-							marginBottom: getResponsiveHeight(12),
+							marginBottom: getResponsiveHeight(14),
 						}}>
 							Description
 						</Text>
@@ -657,11 +693,12 @@ const NewEvent = ({useAlertHelpers}) => {
 								color: '#f1f1f1',
 							}}
 							keyboardAppearance="dark"
+							multiline={true}
 						/>
 					</View>
 				</Pressable>
 			</ScrollView>
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 

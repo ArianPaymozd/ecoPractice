@@ -36,6 +36,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 		showDCCalendar, setShowDCCalendar,
 		gridCalendar, setGridCalendar,
 		showNewEvent, setShowNewEvent,
+		events,
   } = useAlertHelpers
 
 	const dispatch = useDispatch();
@@ -94,6 +95,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 				)}
 
 			{/* //depends on role */}
+			{console.log('events', events)}
 			<View style={{
 				position: 'absolute',
 				bottom: 0,
