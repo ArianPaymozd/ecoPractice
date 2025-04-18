@@ -89,7 +89,7 @@ const MapUI = ({useMapHelpers}) => {
               {
                 ...gridArea(844, 9, [0, 0, 844, 9]),
                 zIndex: 101,
-                backgroundColor: '#1e1e1e',
+                backgroundColor: '#171717',
               }
             : {
                 position: 'absolute',
@@ -182,7 +182,7 @@ const MapUI = ({useMapHelpers}) => {
               query={{ key: 'AIzaSyB9lzomKWxCr-zWY5HSXVkDd7RN6srZaWY' }}
               styles={{
                 row: {
-                  backgroundColor: '#1e1e1e',
+                  backgroundColor: '#171717',
                   paddingBottom: getResponsiveHeight(12),
                 },
                 description: {
@@ -213,7 +213,7 @@ const MapUI = ({useMapHelpers}) => {
                 return (
                   <View
                     style={{
-                      backgroundColor: '#1e1e1e',
+                      backgroundColor: '#171717',
                       flex: 1,
                       height: getResponsiveHeight(56),
                       paddingVertical: getResponsiveHeight(4),

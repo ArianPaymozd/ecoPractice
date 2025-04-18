@@ -6,10 +6,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg } from '../../helpers/fetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
-import { replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
+import { selectStartTimeMath, selectEndTimeMath, replaceEndTimeMath, replaceStartTimeMath, replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
 import { replaceEvents, selectEvents } from '../../../slices/globalDataSlice';
 import Fuse from 'fuse.js';
 import { refresh } from '@react-native-community/netinfo';
+import { datetime } from 'rrule';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
@@ -67,6 +68,7 @@ const useAlertHelpers = () => {
   const [repeatRule, setRepeatRule] = useState({})
   const [showRepeat, setShowRepeat] = useState(false);
   const [showLeaveNewEvent, setShowLeaveNewEvent] = useState(false);
+  const [showEventDetails, setShowEventDetails] = useState(false); 
 
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
@@ -83,6 +85,8 @@ const useAlertHelpers = () => {
   const filteredGuests = useSelector(selectFilteredGuests);
   const isFocused = useSelector(selectIsFocused);
   const events = useSelector(selectEvents);
+  const startTimeMath = useSelector(selectStartTimeMath);
+  const endTimeMath = useSelector(selectEndTimeMath);
   
       
       
@@ -193,7 +197,21 @@ const useAlertHelpers = () => {
       setSelectedEvery(0);
     }
   }, [selectedFrequency])
-      
+
+  useEffect(() => {
+    if (eventDateEnd && eventDateStart) {
+      dispatch(replaceEndTimeMath(eventDateEnd + eventTimeEnd));
+      dispatch(replaceStartTimeMath(eventDateStart + eventTimeStart));
+    } else if (eventDateStart) {
+      dispatch(replaceStartTimeMath(eventDateStart + eventTimeStart));
+    } else if (eventTimeStart && eventTimeEnd) {
+      dispatch(replaceEndTimeMath(eventTimeEnd));
+      dispatch(replaceStartTimeMath(eventTimeStart));
+    }
+
+  }, [eventDateEnd, eventDateStart, eventTimeStart, eventTimeEnd]);
+
+
       
   // FUNCTIONS
   const returnIncomingRequests = async () => {
@@ -266,11 +284,20 @@ const useAlertHelpers = () => {
 
   const handleSetStartTime = (event, dateObj) => {
     if (event.type === 'set' && dateObj) {
-      let timestamp = Math.floor(dateObj.getTime() / 1000);
+      const dateTime = Math.floor(dateObj.getTime() / 1000);
+      const date = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const convertedDate = Math.floor(date.getTime() / 1000);
+      const timestamp = dateTime - convertedDate;
       dispatch(replaceEventTimeStart(timestamp));
       setSelectedStartTime(dateObj)
 
-      const [time, period] = timeConverter(timestamp).time.split(' ');
+      if (eventDateStart) {
+        dispatch(replaceStartTimeMath(eventDateStart + timestamp));
+      } else {
+        dispatch(replaceStartTimeMath(timestamp));
+      }
+
+      const [time, period] = timeConverter(dateTime).time.split(' ');
       const [hours, minutes] = time.split(':');
       const formattedTime = `${hours}:${minutes} ${period}`; 
       setFormattedStartTime(formattedTime);
@@ -279,14 +306,24 @@ const useAlertHelpers = () => {
 
   const handleSetEndTime = (event, dateObj) => {
     if (event.type === 'set' && dateObj) {
-      let timestamp = Math.floor(dateObj.getTime() / 1000);
+      const dateTime = Math.floor(dateObj.getTime() / 1000);
+      const date = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const convertedDate = Math.floor(date.getTime() / 1000);
+      const timestamp = dateTime - convertedDate;
       dispatch(replaceEventTimeEnd(timestamp));
       setSelectedEndTime(dateObj)
 
-      const [time, period] = timeConverter(timestamp).time.split(' ');
+      if (eventDateEnd && eventDateStart) {
+        dispatch(replaceEndTimeMath(eventDateEnd + timestamp));
+      } else if (eventTimeStart && eventTimeEnd) {
+        dispatch(replaceEndTimeMath(timestamp));
+      }
+
+      const [time, period] = timeConverter(dateTime).time.split(' ');
       const [hours, minutes] = time.split(':');
       const formattedTime = `${hours}:${minutes} ${period}`; 
       setFormattedEndTime(formattedTime);
+
     }
   }
 
@@ -376,7 +413,7 @@ const useAlertHelpers = () => {
       dispatch(triggerPopupMsgClear());
       return
     }
-    if (eventTimeEnd < eventTimeStart) {
+    if (endTimeMath < startTimeMath) {
       dispatch(replacePopupMsg({ message: `Select a later end time.`, success: false }));
       dispatch(triggerPopupMsgClear());
       return
@@ -421,7 +458,6 @@ const useAlertHelpers = () => {
           repeatRule: repeatRule ? repeatRule : null,
           reminder: eventReminder.value && eventReminder.value !== null ? eventReminder.value : null,
           location: eventLocation ? eventLocation : null,
-          //add location for conditionals
         },
       }),
     });
@@ -686,6 +722,7 @@ const useAlertHelpers = () => {
       showLeaveNewEvent, setShowLeaveNewEvent,
       repeatRule, setRepeatRule,
       showRepeat, setShowRepeat,
+      showEventDetails, setShowEventDetails,
       eventTitle,
       eventLocation,
       eventDescription,
@@ -701,6 +738,8 @@ const useAlertHelpers = () => {
       filteredGuests,
       isFocused,
       events,
+      startTimeMath,
+      endTimeMath,
 
 
 

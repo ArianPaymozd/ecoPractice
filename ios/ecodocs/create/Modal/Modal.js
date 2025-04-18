@@ -482,7 +482,7 @@ const Modal = ({useCanvasHelpers}) => {
               style={{flexDirection: 'row', marginTop: getResponsiveHeight(20), alignItems: 'center'}}>
               <EcoFav 
                 stroke={modalDoc.favorite === true ? '#FDCC0D' : '#c4c4c4'}
-                fill={modalDoc.favorite === true ? '#FDCC0D' : '#1e1e1e'}
+                fill={modalDoc.favorite === true ? '#FDCC0D' : '#171717'}
                 strokeWidth={1.5} />
               <Text style={{
                 marginLeft: getResponsiveWidth(22),

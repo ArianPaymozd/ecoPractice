@@ -45,7 +45,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
     <View style={{
 			width: deviceWidth,
 			height: deviceHeight,
-			backgroundColor: '#1e1e1e',
+			backgroundColor: '#171717',
 			zIndex: 15,
 			position: 'absolute',
 		}}>

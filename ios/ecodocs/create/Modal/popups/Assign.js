@@ -91,7 +91,7 @@ const Assign = ({useModalHelpers}) => {
         exiting={FadeOut}
         style={{
           width: getResponsiveWidth(358),
-          backgroundColor: '#1e1e1e',
+          backgroundColor: '#171717',
           borderRadius: 5,
           paddingHorizontal: getResponsiveWidth(16),
           flexDirection: 'column',
@@ -309,7 +309,7 @@ const Assign = ({useModalHelpers}) => {
             exiting={FadeOut}
             style={{
               width: getResponsiveWidth(358),
-              backgroundColor: '#1e1e1e',
+              backgroundColor: '#171717',
               borderRadius: 5,
               flexDirection: 'column',
               paddingVertical: getResponsiveHeight(24),
@@ -334,7 +334,7 @@ const Assign = ({useModalHelpers}) => {
                 selectedDayTextStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(13) }}
                 monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(13) }}
                 yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(13) }}
-                todayBackgroundColor='#1e1e1e'
+                todayBackgroundColor='#171717'
                 todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(12) }}
                 style={{
                   paddingHorizontal: getResponsiveWidth(16),

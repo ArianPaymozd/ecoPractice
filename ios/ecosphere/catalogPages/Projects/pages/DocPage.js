@@ -133,7 +133,7 @@ const DocPage = ({useProjectHelpers}) => {
       width: deviceWidth,
       height: deviceHeight,
       zIndex: 7, 
-      backgroundColor: '#1e1e1e'
+      backgroundColor: '#171717'
     }}>
       {!searching &&
         <View style={{ 

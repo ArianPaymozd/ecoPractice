@@ -105,7 +105,7 @@ const Dashboard = ({useOrgSettingshelpers}) => {
         left: 0,
         width: deviceWidth,
         height: deviceHeight,
-        backgroundColor: '#1e1e1e',
+        backgroundColor: '#171717',
       }}>
         <View style={{ 
           //...gridArea(844, 9, [68, 1, 844, 8]),

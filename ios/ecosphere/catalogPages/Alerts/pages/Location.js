@@ -71,7 +71,7 @@ const Location = ({useAlertHelpers}) => {
     <View style={{
 			width: deviceWidth,
 			height: deviceHeight,
-			backgroundColor: '#1e1e1e',
+			backgroundColor: '#171717',
 			zIndex: 20,
 			position: 'absolute',
 			//paddingHorizontal: getResponsiveWidth(16),
@@ -115,7 +115,7 @@ const Location = ({useAlertHelpers}) => {
 					return (
 						<View
 							style={{
-								backgroundColor: '#1e1e1e',
+								backgroundColor: '#171717',
 								flex: 1,
 								height: getResponsiveHeight(56),
 							}}
@@ -129,7 +129,7 @@ const Location = ({useAlertHelpers}) => {
 				}}
 				styles={{
 					row: {
-						backgroundColor: '#1e1e1e',
+						backgroundColor: '#171717',
 						paddingBottom: getResponsiveHeight(0),
 					},
 					description: {

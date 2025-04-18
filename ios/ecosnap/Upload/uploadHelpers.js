@@ -1372,7 +1372,7 @@ const styles = StyleSheet.create({
   datePicker: {
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    backgroundColor: '#1e1e1e',
+    backgroundColor: '#171717',
     paddingVertical: getResponsiveHeight(28),
   },
 
@@ -1477,7 +1477,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   slideUp: {
-    backgroundColor: '#1e1e1e',
+    backgroundColor: '#171717',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     zIndex: 100,
@@ -1503,7 +1503,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: '#1E1E1E',
+    backgroundColor: '#171717',
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -46,7 +46,7 @@ const EditTable = ({useCanvasHelpers}) => {
         style={{
           width: deviceWidth,
           height: getResponsiveHeight(343),
-          backgroundColor: "#1E1E1E",
+          backgroundColor: "#171717",
           borderTopRightRadius: getResponsiveHeight(14),
           borderTopLeftRadius: getResponsiveHeight(14),
         }}

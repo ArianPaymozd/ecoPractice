@@ -772,7 +772,7 @@ const useCreatePageHelpers = () => {
       borderWidth: 1.15,
     },
     slideUp: {
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
       borderTopLeftRadius: 24,
       borderTopRightRadius: 24,
       zIndex: 100,

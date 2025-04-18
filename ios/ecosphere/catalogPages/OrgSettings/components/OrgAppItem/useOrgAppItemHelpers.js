@@ -110,12 +110,12 @@ const useOrgAppItemHelpers = (appName) => {
 
   const styles = StyleSheet.create({
     appName: {
-      color: '#1e1e1e',
+      color: '#171717',
       fontSize: getResponsiveHeight(16),
       fontFamily: 'Poppins-SemiBold',
     },
     nextPayment: {
-      color: '#1e1e1e',
+      color: '#171717',
       fontSize: getResponsiveHeight(11),
       fontFamily: 'Poppins-Italic',
     },

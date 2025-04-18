@@ -53,7 +53,7 @@ const ImagePreview = ({useArchiveHelpers}) => {
         left: 0,
         height: deviceHeight,
         width: deviceWidth,
-        backgroundColor: "#1E1E1E",
+        backgroundColor: "#171717",
         zIndex: 10,
       }}
     >

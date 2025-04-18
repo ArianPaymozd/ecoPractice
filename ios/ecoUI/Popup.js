@@ -55,7 +55,7 @@ const Popup = ({
         exiting={FadeOut}
         style={{
           width: Device.deviceType===2 ? getResponsiveTabletWidth(width) : getResponsiveWidth(width),
-          backgroundColor: '#1e1e1e',
+          backgroundColor: '#171717',
           borderRadius: 5,
           paddingHorizontal: Device.deviceType===2 ? getResponsiveTabletWidth(16) : getResponsiveWidth(16),
           flexDirection: 'column',

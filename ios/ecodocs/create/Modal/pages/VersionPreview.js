@@ -46,7 +46,7 @@ const VersionPreview = ({useModalHelpers}) => {
         left: 0,
         // justifyContent: 'center',
         // alignItems: 'center',
-        backgroundColor: '#1E1E1E',
+        backgroundColor: '#171717',
         paddingHorizontal: getResponsiveWidth(16),
         zIndex: 30,
       }}

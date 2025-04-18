@@ -168,7 +168,7 @@ const RadioTools = ({useCanvasHelpers}) => {
 			{!editingRadio ? 
 				<View style={{
 					position: "absolute",
-					backgroundColor: '#1e1e1e',
+					backgroundColor: '#171717',
 					width: '100%',
 					height: getResponsiveHeight(198),
 					bottom: 0,
@@ -322,7 +322,7 @@ const RadioTools = ({useCanvasHelpers}) => {
                 }
                 <View
                   style={{
-                    backgroundColor: '#1e1e1e',
+                    backgroundColor: '#171717',
                     marginBottom: getResponsiveHeight(110),
                   }}
                 />
@@ -596,7 +596,7 @@ const RadioTools = ({useCanvasHelpers}) => {
             style={{
               height: getResponsiveHeight(480),
               width: deviceWidth,
-              backgroundColor: "#1E1E1E",
+              backgroundColor: "#171717",
               paddingHorizontal: getResponsiveWidth(16),
               paddingTop: getResponsiveHeight(20),
             }}

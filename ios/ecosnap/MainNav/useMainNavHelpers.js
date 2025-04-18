@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     },
     leavePopup: {
       borderRadius: 7,
-      backgroundColor: '#1E1E1E',
+      backgroundColor: '#171717',
     },
     leavePopupBodyText: {
       fontFamily: 'Poppins-Regular',

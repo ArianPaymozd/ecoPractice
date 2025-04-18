@@ -406,7 +406,7 @@ const Syncing = () => {
       <View
         style={{
           ...gridArea(844, 9, [331, 1, 512, 8]),
-          backgroundColor: '#1e1e1e',
+          backgroundColor: '#171717',
           zIndex: 999999999999999,
           paddingHorizontal: getResponsiveWidth(16),
           borderRadius: 7,

@@ -143,7 +143,7 @@ const TableTools = ({useCanvasHelpers}) => {
             left: 0,
             width: deviceHeight,
             height: getResponsiveHeight(146),
-            backgroundColor: "#1E1E1E",
+            backgroundColor: "#171717",
             borderTopWidth: 1,
             borderColor: 'rgba(204, 204, 204, 0.55)',
           }}
@@ -175,7 +175,7 @@ const TableTools = ({useCanvasHelpers}) => {
             top: 0,
             left: 0,
             height: getResponsiveHeight(146),
-            backgroundColor: "#1E1E1E",
+            backgroundColor: "#171717",
             borderTopWidth: 1,
             borderColor: 'rgba(204, 204, 204, 0.55)',
             paddingHorizontal: getResponsiveWidth(16),

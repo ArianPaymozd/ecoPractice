@@ -64,7 +64,7 @@ const {
 			<View style={{
 				paddingVertical: getResponsiveHeight(24),
 				paddingHorizontal: getResponsiveWidth(16),
-				backgroundColor: '#1E1E1E',
+				backgroundColor: '#171717',
 				borderRadius: 7, 
 			}}>
 				<Text style={{ 

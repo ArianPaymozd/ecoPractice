@@ -38,7 +38,7 @@ const Clearing = ({useAlertHelpers}) => {
       <View
         style={{
           ...gridArea(844, 9, [298, 1, 545, 8]),
-          backgroundColor: '#1E1E1E',
+          backgroundColor: '#171717',
           borderRadius: 7,
           paddingHorizontal: getResponsiveWidth(16),
           paddingVertical: getResponsiveHeight(24),

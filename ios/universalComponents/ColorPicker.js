@@ -204,7 +204,7 @@ const ColorPicker = ({
 
 const styles = StyleSheet.create({
   popup: {
-    backgroundColor: '#1e1e1e',
+    backgroundColor: '#171717',
     borderTopLeftRadius: 14,
     borderTopRightRadius: 14,
   },

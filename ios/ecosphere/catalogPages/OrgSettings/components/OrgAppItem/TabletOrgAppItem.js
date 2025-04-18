@@ -45,7 +45,7 @@ const TabletOrgAppItem = ({ appColor, appName, quantity, locked = false, onPress
                 <Text style={{ 
                   fontFamily: 'Poppins-SemiBold',
                   fontSize: getResponsiveTabletHeight(18),
-                  color: '#1E1E1E',
+                  color: '#171717',
                  }}>{appName}</Text>
                 <Text
                   style={{
@@ -68,7 +68,7 @@ const TabletOrgAppItem = ({ appColor, appName, quantity, locked = false, onPress
                     marginTop: getResponsiveTabletHeight(24),
                   }}
                 >
-                  <Text style={{ fontSize: getResponsiveTabletHeight(16), fontFamily: 'Poppins-Regular', color: '#1e1e1e' }}>
+                  <Text style={{ fontSize: getResponsiveTabletHeight(16), fontFamily: 'Poppins-Regular', color: '#171717' }}>
                     Quantity: <Text style={{ fontFamily: 'Poppins-Bold' }}>{quantity}</Text>
                   </Text>
                   <EcoAppPageArrow 

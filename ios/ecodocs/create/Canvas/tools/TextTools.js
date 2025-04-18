@@ -513,7 +513,7 @@ const TextTools = ({useCanvasHelpers}) => {
             style={{
               height: getResponsiveHeight(399),
               width: deviceWidth,
-              backgroundColor: "#1E1E1E",
+              backgroundColor: "#171717",
               paddingHorizontal: getResponsiveWidth(16),
               paddingTop: getResponsiveHeight(28),
             }}

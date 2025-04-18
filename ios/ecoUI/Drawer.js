@@ -49,7 +49,7 @@ const Drawer = ({
         exiting={isLeft ? SlideOutLeft : SlideOutRight}
         style={{
           width: getResponsiveTabletWidth(width),
-          backgroundColor: '#1e1e1e',
+          backgroundColor: '#171717',
           borderTopLeftRadius: isLeft ? 0 : 5,
 					borderTopRightRadius: isLeft ? 5 : 0,
 					borderBottomLeftRadius: isLeft ? 0 : 5,

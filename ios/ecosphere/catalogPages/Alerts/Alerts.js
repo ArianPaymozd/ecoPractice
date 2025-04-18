@@ -15,6 +15,7 @@ import NewEvent from './pages/NewEvent';
 import Invite from './pages/Invite';
 import Location from './pages/Location';
 import LeaveNewEvent from './popups/LeaveNewEvent';
+import EventDetails from './popups/EventDetails';
 
 
 const Alerts = () => {
@@ -39,6 +40,7 @@ const Alerts = () => {
     showReminder, setShowReminder,
     showColorPicker, setShowColorPicker,
     showLeaveNewEvent, setShowLeaveNewEvent,
+    showEventDetails, setShowEventDetails,
     eventColor,
     eventReminder,
 
@@ -106,6 +108,10 @@ const Alerts = () => {
 
       {showLeaveNewEvent && 
         <LeaveNewEvent useAlertHelpers={helpers} />
+      }
+
+      {showEventDetails &&
+        <EventDetails useAlertHelpers={helpers} />
       }
       
       {/* {showPreview && <PreviewPage useAlertHelpers={helpers} />} */}

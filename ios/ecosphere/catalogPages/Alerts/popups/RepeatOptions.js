@@ -723,7 +723,7 @@ import {
                                     style={{
                                         height: getResponsiveHeight(16),
                                         width: getResponsiveWidth(28),
-                                        backgroundColor: customYearlyToggle ? '#7da632' : '#1E1E1E',
+                                        backgroundColor: customYearlyToggle ? '#7da632' : '#171717',
                                         borderWidth: customYearlyToggle ? 0 : 2,
                                         borderColor: customYearlyToggle ? '#F1F1F1' : '#717171',
                                         borderRadius: 25,
@@ -736,7 +736,7 @@ import {
                                         style={{
                                             height: getResponsiveHeight(8),
                                             width: getResponsiveWidth(8),
-                                            backgroundColor: customYearlyToggle ? '#F1F1F1' : '#1E1E1E',
+                                            backgroundColor: customYearlyToggle ? '#F1F1F1' : '#171717',
                                             borderWidth: 2,
                                             borderColor: customYearlyToggle ? '#F1F1F1' : '#717171',
                                             borderRadius: 25,

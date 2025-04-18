@@ -338,7 +338,7 @@ const TableComponent = ({element, index, useCanvasHelpers}) => {
                     position: "absolute",
                     top: getResponsiveHeight(-49),
                     left: (element.width / 2) - getResponsiveHeight(20.5),
-                    backgroundColor: "#1E1E1E",
+                    backgroundColor: "#171717",
                     borderRadius: 50,
                     justifyContent: "center",
                     alignItems: "center",

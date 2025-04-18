@@ -132,7 +132,7 @@ const CheckTools = ({useCanvasHelpers, useTableToolHelpers}) => {
             }
             <View
               style={{
-                backgroundColor: '#1e1e1e',
+                backgroundColor: '#171717',
                 marginBottom: getResponsiveHeight(110),
               }}
             />

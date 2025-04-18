@@ -33,7 +33,7 @@ const Canceling = ({useGalleryHelpers}) => {
           style={{
             zIndex: 100,
             borderRadius: 7,
-            backgroundColor: '#1e1e1e',
+            backgroundColor: '#171717',
             paddingHorizontal: getResponsiveWidth(16),
             paddingVertical: getResponsiveHeight(24),
             justifyContent: 'center',

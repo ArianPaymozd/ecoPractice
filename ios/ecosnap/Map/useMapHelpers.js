@@ -275,7 +275,7 @@ const useMapHelpers = () => {
     },
 
     popup: {
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
       borderTopLeftRadius: 24,
       borderTopRightRadius: 24,
     },

@@ -67,7 +67,7 @@ const Invite = ({useAlertHelpers}) => {
     <View style={{
 			width: deviceWidth,
 			height: deviceHeight,
-			backgroundColor: '#1e1e1e',
+			backgroundColor: '#171717',
 			zIndex: 20,
 			position: 'absolute',
 			paddingHorizontal: getResponsiveWidth(16),
@@ -96,7 +96,7 @@ const Invite = ({useAlertHelpers}) => {
 			<View style={{
 				borderWidth: 1,
 				borderColor: isFocused ? '#3886C7' : '#5d5d5d',
-				borderRadius: 4,
+				borderRadius: 3,
 				paddingVertical: getResponsiveHeight(8),
 				marginTop: getResponsiveHeight(12),
 				flexDirection: 'row',

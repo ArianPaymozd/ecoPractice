@@ -491,7 +491,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
           position: 'absolute',
           top: 0,
           left: 0,
-          backgroundColor: '#1E1E1E',
+          backgroundColor: '#171717',
         }}
       >
         {!isTablet && !showPageControl &&
@@ -691,7 +691,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
           }}>
             <View style={{
               borderRadius: 5, 
-              backgroundColor: '#1E1E1E',
+              backgroundColor: '#171717',
               paddingHorizontal: getResponsiveTabletWidth(16),
               paddingVertical: getResponsiveTabletHeight(24),
               flexDirection: 'column',
@@ -748,7 +748,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
             <View
             style={{
               borderRadius: 5, 
-              backgroundColor: '#1E1E1E',
+              backgroundColor: '#171717',
               paddingHorizontal: getResponsiveTabletWidth(8),
               paddingVertical: getResponsiveTabletHeight(24),
               flexDirection: 'column',
@@ -846,7 +846,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
                 height: getResponsiveTabletHeight(46),
                 width: getResponsiveTabletWidth(46),
                 borderRadius: 50,
-                backgroundColor: '#1E1E1E',
+                backgroundColor: '#171717',
                 justifyContent: 'center',
                 alignItems: 'center',
                 borderWidth: 0.25, 
@@ -870,7 +870,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
               <TouchableOpacity 
                 onPress={() => setTabletNavOpened(true)}
                 style={{
-                  backgroundColor: '#1E1E1E',
+                  backgroundColor: '#171717',
                   paddingHorizontal: getResponsiveTabletWidth(8),
                   paddingVertical: getResponsiveTabletHeight(60),
                   justifyContent: 'center',

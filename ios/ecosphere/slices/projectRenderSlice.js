@@ -54,6 +54,8 @@ const projectRendersSlice = createSlice({
     isFocused: false,
     inviteSearch: '',
     filteredGuests: [],
+    startTimeMath: null,
+    endTimeMath: null,
   },
   reducers: {
     openFocus: state => {
@@ -253,22 +255,22 @@ const projectRendersSlice = createSlice({
       state.eventAllDay = action.payload
     },
     replaceEventDateStart: (state, action) => {
-      if (action.payload) {
+      if (action.payload !== undefined) {
         state.eventDateStart = action.payload
       }
     },
     replaceEventDateEnd: (state, action) => {
-      if (action.payload) {
+      if (action.payload !== undefined) {
         state.eventDateEnd = action.payload
       }
     },
     replaceEventTimeStart: (state, action) => {
-      if (action.payload) {
+      if (action.payload !== undefined) {
         state.eventTimeStart = action.payload
       }
     },
     replaceEventTimeEnd: (state, action) => {
-      if (action.payload) {
+      if (action.payload !== undefined) {
         state.eventTimeEnd = action.payload
       }
     },
@@ -297,6 +299,12 @@ const projectRendersSlice = createSlice({
     },
     replaceFilteredGuests: (state, action) => {
       state.filteredGuests = action.payload
+    },
+    replaceStartTimeMath: (state, action) => {
+      state.startTimeMath = action.payload
+    },
+    replaceEndTimeMath: (state, action) => {
+      state.endTimeMath = action.payload
     },
   }
 })
@@ -370,6 +378,8 @@ export const {
   closeFocus,
   replaceInviteSearch,
   replaceFilteredGuests,
+  replaceStartTimeMath,
+  replaceEndTimeMath,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -422,7 +432,8 @@ export const selectEventColor = state => state.projectRender.eventColor
 export const selectIsFocused = state => state.projectRender.isFocused
 export const selectInviteSearch = state => state.projectRender.inviteSearch
 export const selectFilteredGuests = state => state.projectRender.filteredGuests
-
+export const selectStartTimeMath = state => state.projectRender.startTimeMath
+export const selectEndTimeMath = state => state.projectRender.endTimeMath
 
 
 export default projectRendersSlice.reducer

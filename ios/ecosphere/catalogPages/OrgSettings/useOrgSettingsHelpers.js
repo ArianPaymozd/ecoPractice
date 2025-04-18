@@ -405,13 +405,13 @@ const useOrgSettingshelpers = () => {
     appText: {
       fontSize: getResponsiveHeight(16),
       fontFamily: 'Poppins-SemiBold',
-      color: '#1e1e1e',
+      color: '#171717',
     },
 
     popup: {
       borderRadius: 7,
       borderWidth: 2,
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
       paddingVertical: getResponsiveHeight(24),
       paddingHorizontal: getResponsiveWidth(16),
     },
@@ -513,7 +513,7 @@ const useOrgSettingshelpers = () => {
       justifyContent: 'center',
     },
     slideUp: {
-      backgroundColor: '#1e1e1e',
+      backgroundColor: '#171717',
       borderTopLeftRadius: 24,
       borderTopRightRadius: 24,
       zIndex: 100,

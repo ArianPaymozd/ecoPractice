@@ -124,7 +124,7 @@ const DrawPage = ({useConsumeHelpers}) => {
           position: "absolute",
           top: 0,
           left: 0,
-          backgroundColor: "#1E1E1E",
+          backgroundColor: "#171717",
         }}
       >
       {drawElement.elementType === "drawing" && <AnimatedTouchable

@@ -85,7 +85,7 @@ export default function App() {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#1E1E1E',
+    backgroundColor: '#171717',
     flex: 1,
   },
 });

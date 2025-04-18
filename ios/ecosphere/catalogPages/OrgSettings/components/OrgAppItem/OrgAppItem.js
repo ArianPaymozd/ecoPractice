@@ -80,7 +80,7 @@ const OrgAppItem = ({ appColor, appName, quantity, locked = false, onPress, next
                   <Text style={{ 
                     fontSize: getResponsiveHeight(13.5), 
                     fontFamily: 'Poppins-Regular', 
-                    color: '#1e1e1e' 
+                    color: '#171717' 
                   }}>
                     Quantity: <Text style={{ fontFamily: 'Poppins-Bold' }}>{quantity}</Text>
                   </Text>

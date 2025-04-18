@@ -67,6 +67,8 @@ const NewEvent = ({useAlertHelpers}) => {
 		eventDateEnd,
 		eventAllDay,
 		eventColor,
+		startTimeMath,
+		endTimeMath,
 
 
 
@@ -86,11 +88,11 @@ const NewEvent = ({useAlertHelpers}) => {
   return (
     <KeyboardAvoidingView 
 		behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-		keyboardVerticalOffset={getResponsiveHeight(-100)	}
+		//keyboardVerticalOffset={getResponsiveHeight(-100)	}
 		style={{
 			width: deviceWidth,
 			height: deviceHeight,
-			backgroundColor: '#1e1e1e',
+			backgroundColor: '#171717',
 			zIndex: 20,
 			position: 'absolute',
 			paddingHorizontal: getResponsiveWidth(16),
@@ -102,10 +104,6 @@ const NewEvent = ({useAlertHelpers}) => {
 				justifyContent: 'space-between',
 				marginTop: getResponsiveHeight(48),
 			}}>
-				{console.log(
-					eventReminder.length > 0,
-					eventReminder
-				)}
 				<TouchableOpacity
 					onPress={() => {
 						if (
@@ -222,7 +220,7 @@ const NewEvent = ({useAlertHelpers}) => {
 								style={{
 									height: getResponsiveHeight(14),
 									width: getResponsiveWidth(26),
-									backgroundColor: eventAllDay ? '#76B1CC' : '#1E1E1E',
+									backgroundColor: eventAllDay ? '#76B1CC' : '#171717',
 									borderWidth: eventAllDay ? 0 : 2,
 									borderColor: '#F1F1F1',
 									borderRadius: 25,
@@ -235,7 +233,7 @@ const NewEvent = ({useAlertHelpers}) => {
 									style={{
 										height: getResponsiveHeight(7),
 										width: getResponsiveWidth(7),
-										backgroundColor: eventAllDay ? '#F1F1F1' : '#1E1E1E',
+										backgroundColor: eventAllDay ? '#F1F1F1' : '#171717',
 										borderWidth: 1.5,
 										borderColor: '#F1F1F1',
 										borderRadius: 25,
@@ -311,7 +309,7 @@ const NewEvent = ({useAlertHelpers}) => {
 									selectedDayTextStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(13) }}
 									monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(13) }}
 									yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(13) }}
-									todayBackgroundColor='#1e1e1e'
+									todayBackgroundColor='#171717'
 									todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(12) }}
 									style={{
 										paddingHorizontal: getResponsiveWidth(16),
@@ -385,8 +383,8 @@ const NewEvent = ({useAlertHelpers}) => {
 								}}>
 									<Text style={{
 										fontSize: getResponsiveHeight(14),
-										color: eventTimeEnd===null ? '#cccccc' : (eventTimeEnd < eventTimeStart) ? '#CF6679' : (eventTimeEnd ? '#f1f1f1' : '#cccccc'),
-										fontFamily: eventTimeEnd===null ? 'Poppins-Italic' : (eventTimeEnd < eventTimeStart) ? 'Poppins-Medium' : (eventTimeEnd ? 'Poppins-Regular' : 'Poppins-Italic'),
+										color: eventTimeEnd===null ? '#cccccc' : (endTimeMath < startTimeMath) ? '#CF6679' : (eventTimeEnd ? '#f1f1f1' : '#cccccc'),
+										fontFamily: eventTimeEnd===null ? 'Poppins-Italic' : (endTimeMath < startTimeMath) ? 'Poppins-Medium' : (eventTimeEnd ? 'Poppins-Regular' : 'Poppins-Italic'),
 									}}>
 										{eventTimeEnd ? formattedEndTime : 'Time'}
 									</Text>
@@ -406,7 +404,7 @@ const NewEvent = ({useAlertHelpers}) => {
 									selectedDayTextStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(13) }}
 									monthTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(13) }}
 									yearTitleStyle={{ color: '#f1f1f1', fontFamily: 'Poppins-SemiBold', fontSize: getResponsiveHeight(13) }}
-									todayBackgroundColor='#1e1e1e'
+									todayBackgroundColor='#171717'
 									todayTextStyle={{ color: '#ededed', fontFamily: 'Poppins-Medium', fontSize: getResponsiveHeight(12) }}
 									style={{
 										paddingHorizontal: getResponsiveWidth(16),
@@ -666,10 +664,9 @@ const NewEvent = ({useAlertHelpers}) => {
 							/>
 						</TouchableOpacity>
 					</View>
-
 					<View style={{
 						marginTop: getResponsiveHeight(32),
-						marginBottom: getResponsiveHeight(48),
+						marginBottom: getResponsiveHeight(120),
 					}}>
 						<Text style={{
 							fontSize: getResponsiveHeight(12.5),
