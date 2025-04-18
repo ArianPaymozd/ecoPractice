@@ -99,6 +99,9 @@ export function ContextProvider({ children }) {
   let deviceWidth = Dimensions.get('screen').width;
 
   const fillLocalData = async (userEmail, orgCode) => {
+    const token = await AsyncStorage.getItem('token');
+    await AsyncStorage.clear();
+    await AsyncStorage.setItem('token', token);
     const dataJson = await fetch(`${Config.ECOSPHERE_SERVER}/api/org/local`, {
       method: 'POST',
       headers: {
@@ -130,7 +133,6 @@ export function ContextProvider({ children }) {
       tags,
       mostUsedTags,
     } = docs;
-    console.log("DOCS DATA", docs)
     dispatch(replaceUserModel(user));
     dispatch(replaceOrgsModel(orgs));
     dispatch(replaceRolesModel(roles));
@@ -361,11 +363,14 @@ export function ContextProvider({ children }) {
     //     : [];
     // }
     const {stations, images} = await getStationsController({projectID: passedProjectID});
-    const projectStations = stations.filter((i) => i.projectID === passedProjectID && i.archived !== true);
-    const projectImages = images.filter((i) => i.projectID === passedProjectID && i.archived !== true);
+    const res = {stations: [], images: []}
+    const projectStations = stations?.filter((i) => i.projectID === passedProjectID && i.archived !== true);
+    const projectImages = images?.filter((i) => i.projectID === passedProjectID && i.archived !== true);
+    if (stations && stations.length) res.stations = stations
+    if (images && images.length) res.images = images
     dispatch(replaceStationData(projectStations));
     dispatch(replaceImages(projectImages));
-    return {stations, images};
+    return res;
   };
 
   const handleOffline = async (state) => {

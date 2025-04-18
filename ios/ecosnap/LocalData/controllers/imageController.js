@@ -21,7 +21,7 @@ export const getProjectImagesHelper = async (projectID) => {
 export async function uploadPhotoSetController(req) {
   const {images} = req
   for (const image of images) {
-    const newImages = insert("Images", image)
+    const newImages = await insert("Images", image)
     store.dispatch({type: 'snap/replaceImagesModel', payload: newImages})
   }
 }

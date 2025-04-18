@@ -5,9 +5,9 @@ import { archiveStationImages, assignUnsortedImages, deleteProjectImages, delete
 // add new project to user object
 
 export async function addNewStationController(req) {
-  const {projectID, projectName, creator, stationName, stationID, numDirections, oneOff} = req.body
+  const {projectID, projectName, creator, stationName, stationID, numDirections, oneOff} = req
   const stationLength = await find('Stations', { projectID: projectID })
-  const stationNumber = stationLength.filter(i => i.archived !== true).length + 1
+  const stationNumber = stationLength === null ? 1 : stationLength.filter(i => i.archived !== true).length + 1
   const newStation = {
     projectID: projectID === undefined || projectID === null || !projectID.length ? `unsorted` : projectID,
     projectName: projectName,
@@ -22,7 +22,7 @@ export async function addNewStationController(req) {
     numDirections: numDirections,
     oneOff: oneOff && oneOff !== undefined ? oneOff : false
   }
-  const newStations = insert("Stations", newStation)
+  const newStations = await insert("Stations", newStation)
   store.dispatch({type: 'snap/replaceStationsModel', payload: newStations})
   return newStations
 }
@@ -102,6 +102,7 @@ export async function favoriteStationController(req) {
 
 export async function renameStationController(req) {
   const newStations = await findOneAndUpdate(
+    "Stations",
     { stationID: req.stationID },
     { stationName: req.newName  }
   );
@@ -120,6 +121,7 @@ export async function archiveStationController(req) {
     { stationID: req.stationID },
     { archived: true, archivedAt: Date.now() / 1000  }
   );
+  console.log("ARCHIVESTATION", newStations.find(i => i.stationID === req.stationID))
   store.dispatch({type: 'snap/replaceStationsModel', payload: newStations})
   await archiveStationImages(req.stationID)
   return newStations
@@ -187,8 +189,8 @@ export const getAllArchivedItemsController = async (req) => {
       { projectID: projectID, archived: true }
     );
     const images = await getArchivedImages(projectID)
-    stationsRes = [...stationsRes, ...stations]
-    imagesRes = [...imagesRes, ...images]
+    if (stations) stationsRes = [...stationsRes, ...stations]
+    if (images) imagesRes = [...imagesRes, ...images]
   }
   return {images: imagesRes, stations: stationsRes}
 }

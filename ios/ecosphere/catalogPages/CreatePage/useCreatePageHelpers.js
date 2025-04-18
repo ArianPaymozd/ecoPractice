@@ -489,34 +489,34 @@ const useCreatePageHelpers = () => {
 
         break;
       case 'ecosnap':
-        try {
-          if (!isConnected) {
-            dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
-            dispatch(triggerPopupMsgClear());
-            const newStation = {
-              stationName: `Untitled ${num} Photo(s)`,
-              stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
-              projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
-              name: `${firstName} ${lastName}`,
-              projectID: selectedProjectID,
-              numDirections: num,
-            };
-            const action = {
-              action: 'create-station',
-              uploadProjectID: selectedProjectID,
-              station: newStation,
-            };
-            const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
-            actionArray.push(action);
-            const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
-            curData.assets[selectedProjectID] = {
-              stations: [...curData.assets[selectedProjectID].stations, newStation],
-              images: [...curData.assets[selectedProjectID].images],
-            };
-            await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
-            await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
-            await getProjectStations(selectedProjectID);
-          } else {
+        // try {
+          // if (!isConnected) {
+          //   dispatch(replacePopupMsg({ message: 'Changes saved locally', success: true }));
+          //   dispatch(triggerPopupMsgClear());
+          //   const newStation = {
+          //     stationName: `Untitled ${num} Photo(s)`,
+          //     stationID: [...Array(64)].map(() => Math.floor(Math.random() * 16).toString(16)).join(''),
+          //     projectName: projects.filter((project) => project.projectID === selectedProjectID)[0].projectName,
+          //     name: `${firstName} ${lastName}`,
+          //     projectID: selectedProjectID,
+          //     numDirections: num,
+          //   };
+          //   const action = {
+          //     action: 'create-station',
+          //     uploadProjectID: selectedProjectID,
+          //     station: newStation,
+          //   };
+          //   const actionArray = JSON.parse(await AsyncStorage.getItem('offlineAction')) || [];
+          //   actionArray.push(action);
+          //   const curData = JSON.parse(await AsyncStorage.getItem('offlineData'));
+          //   curData.assets[selectedProjectID] = {
+          //     stations: [...curData.assets[selectedProjectID].stations, newStation],
+          //     images: [...curData.assets[selectedProjectID].images],
+          //   };
+          //   await AsyncStorage.setItem('offlineAction', JSON.stringify(actionArray));
+          //   await AsyncStorage.setItem('offlineData', JSON.stringify(curData));
+          //   await getProjectStations(selectedProjectID);
+          // } else {
             const newStationID = await handleCreateStation(
               `Untitled ${num} Photo(s)`,
               selectedProjectID,
@@ -533,12 +533,12 @@ const useCreatePageHelpers = () => {
             dispatch(replaceAppState(1))
             // dispatch(replacePopupMsg({ message: `${name} has been created.`, success: true }));
             // dispatch(triggerPopupMsgClear());
-          }
-        } catch (error) {
-          console.log(error);
-          dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
-          dispatch(triggerPopupMsgClear());
-        }
+          // }
+        // } catch (error) {
+        //   console.log(error);
+        //   dispatch(replacePopupMsg({ message: 'An error has occurred. Please try again.', success: false }));
+        //   dispatch(triggerPopupMsgClear());
+        // }
         break;
       case 'ecodocs':
         try {

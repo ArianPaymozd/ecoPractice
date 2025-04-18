@@ -9,8 +9,12 @@ const snapSlice = createSlice({
   },
   reducers: {
     replaceStationsModel: (state, action) => {
-      AsyncStorage.setItem('Stations', JSON.stringify(action.payload))
-      state.Stations = action.payload
+      if (!Array.isArray(action.payload)) {
+        return
+      }
+      const stations = action.payload.filter(i => typeof i === "object")
+      AsyncStorage.setItem('Stations', JSON.stringify(stations))
+      state.Stations = stations
     },
     replaceImagesModel: (state, action) => {
       AsyncStorage.setItem('Images', JSON.stringify(action.payload))

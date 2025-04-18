@@ -16,9 +16,11 @@ export async function addNewProject(req) {
   req.projObj.orgCode = req.orgCode;
   const newProjects = await insert("Projects", req.projObj)
   store.dispatch({type: 'sphere/replaceProjectsModel', payload: newProjects})
-  const user = JSON.parse(await AsyncStorage.getItem('User'))
+  const Roles = JSON.parse(await AsyncStorage.getItem('Roles'))
+  for (const user of Roles) {
+    await addUserToProjectHelper(user.email, newProjectID, user.role, user.email === req.creatorEmail)
+  }
   
-  await addUserToProjectHelper(user.email, newProjectID, user.role, user.email === req.creatorEmail)
   
   return newProjectID
 }
