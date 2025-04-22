@@ -56,6 +56,8 @@ const projectRendersSlice = createSlice({
     filteredGuests: [],
     startTimeMath: null,
     endTimeMath: null,
+    schedule: [],
+    allForms: [],
   },
   reducers: {
     openFocus: state => {
@@ -306,6 +308,14 @@ const projectRendersSlice = createSlice({
     replaceEndTimeMath: (state, action) => {
       state.endTimeMath = action.payload
     },
+    replaceSchedule: (state, action) => {
+      if (Array.isArray(action.payload))
+      state.schedule = action.payload
+    },
+    replaceAllForms: (state, action) => {
+      if (Array.isArray(action.payload))
+      state.allForms = action.payload
+    }
   }
 })
     
@@ -380,6 +390,8 @@ export const {
   replaceFilteredGuests,
   replaceStartTimeMath,
   replaceEndTimeMath,
+  replaceSchedule,
+  replaceAllForms,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -434,6 +446,7 @@ export const selectInviteSearch = state => state.projectRender.inviteSearch
 export const selectFilteredGuests = state => state.projectRender.filteredGuests
 export const selectStartTimeMath = state => state.projectRender.startTimeMath
 export const selectEndTimeMath = state => state.projectRender.endTimeMath
-
+export const selectSchedule = state => state.projectRender.schedule
+export const selectAllForms = state => state.projectRender.allForms
 
 export default projectRendersSlice.reducer

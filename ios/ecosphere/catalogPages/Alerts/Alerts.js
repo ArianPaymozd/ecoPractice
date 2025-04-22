@@ -16,6 +16,7 @@ import Invite from './pages/Invite';
 import Location from './pages/Location';
 import LeaveNewEvent from './popups/LeaveNewEvent';
 import EventDetails from './popups/EventDetails';
+import SurveyList from '../Projects/lists/SurveyList';
 
 
 const Alerts = () => {
@@ -41,6 +42,8 @@ const Alerts = () => {
     showColorPicker, setShowColorPicker,
     showLeaveNewEvent, setShowLeaveNewEvent,
     showEventDetails, setShowEventDetails,
+    showSurveySlideUp, setShowSurveySlideUp,
+		showEventSlideUp, setShowEventSlideUp,
     eventColor,
     eventReminder,
 
@@ -112,6 +115,10 @@ const Alerts = () => {
 
       {showEventDetails &&
         <EventDetails useAlertHelpers={helpers} />
+      }
+
+      {showSurveySlideUp &&
+        <SurveyList useAlertHelpers={helpers} />
       }
       
       {/* {showPreview && <PreviewPage useAlertHelpers={helpers} />} */}

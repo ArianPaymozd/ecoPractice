@@ -28,6 +28,7 @@ const DataCenter = ({useAlertHelpers}) => {
 	const {
 		showDCDrag, setShowDCDrag,
 		showDCCalendar, setShowDCCalendar,
+		schedule,
   } = useAlertHelpers
 
 	const dispatch = useDispatch();

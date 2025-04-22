@@ -6,11 +6,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg } from '../../helpers/fetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
-import { selectStartTimeMath, selectEndTimeMath, replaceEndTimeMath, replaceStartTimeMath, replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
+import { replaceAllForms, selectAllForms, replaceSchedule, selectSchedule, selectStartTimeMath, selectEndTimeMath, replaceEndTimeMath, replaceStartTimeMath, replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
 import { replaceEvents, selectEvents } from '../../../slices/globalDataSlice';
 import Fuse from 'fuse.js';
 import { refresh } from '@react-native-community/netinfo';
 import { datetime } from 'rrule';
+import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
@@ -20,7 +21,6 @@ const useAlertHelpers = () => {
   // CONTEXT VALUES
   const { 
     setShowMainNav, 
-    setHasRequest 
   } = useGlobalState();
 
   const {
@@ -29,6 +29,7 @@ const useAlertHelpers = () => {
     orgCode,
     roles,
     timeConverter, 
+    projects,
   } = useUniversalState();
 
   const dispatch = useDispatch();
@@ -69,6 +70,8 @@ const useAlertHelpers = () => {
   const [showRepeat, setShowRepeat] = useState(false);
   const [showLeaveNewEvent, setShowLeaveNewEvent] = useState(false);
   const [showEventDetails, setShowEventDetails] = useState(false); 
+  const [showSurveySlideUp, setShowSurveySlideUp] = useState(false);
+  const [showEventSlideUp, setShowEventSlideUp] = useState(false);
 
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
@@ -87,6 +90,8 @@ const useAlertHelpers = () => {
   const events = useSelector(selectEvents);
   const startTimeMath = useSelector(selectStartTimeMath);
   const endTimeMath = useSelector(selectEndTimeMath);
+  const schedule = useSelector(selectSchedule);
+  const allForms = useSelector(selectAllForms);
   
       
       
@@ -211,6 +216,10 @@ const useAlertHelpers = () => {
 
   }, [eventDateEnd, eventDateStart, eventTimeStart, eventTimeEnd]);
 
+  useEffect(() => {
+    returnSchedule();
+  }, [projects, events, schedule, allForms]);
+
 
       
   // FUNCTIONS
@@ -244,6 +253,72 @@ const useAlertHelpers = () => {
     const requests = await requestsData.json();
     setRequests(requests);
   };
+
+  const returnSchedule = async () => {
+    let surveys = []
+    let data = []
+    let forms = []
+
+    const projectForms = await fetch(`${Config.ECODOCS_SERVER}/api/forms/get`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+      }),
+    });
+
+    const formsJson = await projectForms.json()
+    forms.push(formsJson);
+    const formsData = forms.flat();
+    const finalForms = formsData.filter((form) =>
+      form.archived !== true
+    )
+    dispatch(replaceAllForms(finalForms));
+
+    for (const project of projects) {
+      const projectDocs = await fetch(`${Config.ECODOCS_SERVER}/api/surveys/get`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: JSON.stringify(
+          {
+            projectID: project.projectID,
+          }
+        ),
+      });
+      const surveysJson = await projectDocs.json()
+      surveys.push(surveysJson);
+    }
+
+    const surveyData = surveys.flat();
+
+    surveyData.filter((survey) => 
+      survey.archived !== true
+      && survey.userEmail === userEmail  
+      && survey.dueOn > (Date.now() / 1000)
+      && survey.completed !== true
+    ).map((survey) => {
+      data.push(survey)
+    })
+
+    events.map((event => {
+      data.push(event)
+    }))
+    
+    const sortedData = data.sort((a, b) => {
+      const aTimestamp = a.dueOn ?? a.eventDataStart;
+      const bTimestamp = b.dueOn ?? b.eventDataStart;
+      return aTimestamp - bTimestamp;
+    })
+
+    dispatch(replaceSchedule(sortedData));
+
+  }
     
       
       
@@ -723,6 +798,8 @@ const useAlertHelpers = () => {
       repeatRule, setRepeatRule,
       showRepeat, setShowRepeat,
       showEventDetails, setShowEventDetails,
+      showSurveySlideUp, setShowSurveySlideUp,
+      showEventSlideUp, setShowEventSlideUp,
       eventTitle,
       eventLocation,
       eventDescription,
@@ -740,6 +817,8 @@ const useAlertHelpers = () => {
       events,
       startTimeMath,
       endTimeMath,
+      schedule,
+      allForms,
 
 
 

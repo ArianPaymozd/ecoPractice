@@ -23,47 +23,6 @@ const EventDetails = ({useAlertHelpers}) => {
   } = useUniversalState();
 
     const {
-    showPreview,
-    showDCDrag, setShowDCDrag,
-    showDCCalendar, setShowDCCalendar,
-    showNewEvent, setShowNewEvent,
-		showInvite, setShowInvite,
-		showLocation, setShowLocation,
-		showColorPicker, setShowColorPicker,
-		showReminder, setShowReminder,
-		showDateStartPicker, setShowDateStartPicker,
-		showDateEndPicker, setShowDateEndPicker,
-		showTimeStartPicker, setShowTimeStartPicker,
-		showTimeEndPicker, setShowTimeEndPicker,
-		selectedStartTime, setSelectedStartTime,
-		selectedEndTime, setSelectedEndTime,
-		formattedStartTime, setFormattedStartTime,
-		formattedEndTime, setFormattedEndTime,
-		showRepeat, setShowRepeat,
-		selectedEvery, setSelectedEvery,
-		selectedFrequency, setSelectedFrequency,
-		showLeaveNewEvent, setShowLeaveNewEvent,
-		showEventDetails, setShowEventDetails,
-		eventTitle,
-		eventLocation,
-		eventDescription,
-		eventGuests,
-		eventReminder,
-		eventTimeStart,
-		eventTimeEnd,
-		eventDateStart,
-		eventDateEnd,
-		eventAllDay,
-		eventColor,
-
-
-
-		handleCreateEvent,
-		handleSetStartDate,
-		handleSetEndDate,
-		handleSetStartTime,
-		handleSetEndTime,
-		handleClearEventForm,
 
 
 

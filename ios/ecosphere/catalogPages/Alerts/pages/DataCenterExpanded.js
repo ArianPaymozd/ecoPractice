@@ -1,4 +1,4 @@
-import { Pressable, Text, Touchable, TouchableOpacity, View } from 'react-native';
+import { Pressable, Text, Touchable, TouchableOpacity, View, ImageBackground } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { gridArea } from '../../../../layoutHelpers';
 import { useUniversalState } from '../../../../Context';
@@ -8,14 +8,19 @@ import { useDispatch } from 'react-redux';
 import useAlertHelpers from '../useAlertHelpers';
 import DCCalendar from '../../../assets/icons/DCCalendar.svg';
 import EcoContinue from '../../../assets/icons/EcoContinue.svg';
-import EcoMore2 from '../../../assets/icons/EcoMore2.svg';
+import EcoMore from '../../../assets/icons/EcoMore.svg';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
+import SvgButton from '../../../../ecoUI/SvgButton';
+import Svg from 'react-native-svg';
+import NoiseTexture from '../../../assets/NoiseTexture.png';
 
 
 
 const DataCenterExpanded = ({useAlertHelpers}) => {
   const { 
     setShowMainNav, 
+		filteredSurveys,
+		projectSurveys,
   } = useGlobalState();
 
   const {
@@ -23,13 +28,20 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
     getResponsiveWidth,
 		deviceHeight,
 		deviceWidth,
+		surveys,
+		timeConverter,
+		isTablet,
   } = useUniversalState();
 
   const {
 		showDCDrag, setShowDCDrag,
 		showDCCalendar, setShowDCCalendar,
 		showEventDetails, setShowEventDetails,
+		showSurveySlideUp, setShowSurveySlideUp,
+		showEventSlideUp, setShowEventSlideUp,
 		events,
+		schedule,
+		allForms,
   } = useAlertHelpers
 
 	const dispatch = useDispatch();
@@ -38,13 +50,14 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 
   return (
     <>
-		{console.log('eventddddds', events)}
+		{console.log('schedule', schedule.filter(i => i.formID))}
 			<View>
 				<View style={{
 					flexDirection: 'row',
 					alignItems: 'center',
 					justifyContent: 'space-between', 
 					paddingHorizontal: getResponsiveWidth(16),
+					marginBottom: getResponsiveHeight(16),
 				}}>
 					<View style={{
 						flexDirection: 'row',
@@ -67,7 +80,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 							fontFamily: 'Poppins-SemiBold',
 							color: '#F1F1F1',
 						}}>
-							Events/Schedule
+							Schedule
 						</Text>
 					</View>
 					<TouchableOpacity 
@@ -83,122 +96,325 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 							color: '#F1F1F1',
 							marginRight: getResponsiveWidth(8),
 						}}>
-							{events.length}
+							{schedule.length}
 						</Text>
 						<EcoContinue />
 					</TouchableOpacity>
 				</View>
 				
-				{events.length > 0 ? (
-					events.sort((a,b) => a.eventDateStart - b.eventDateStart)
-					.slice(0, 3)
-					.map((event, index) => {
-						const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-						const date = new Date(event.eventDateStart * 1000);
-						const day = days[date.getDay()];
+				<View style={{
+					paddingHorizontal: getResponsiveWidth(16),
+				}}>
+					{schedule.length > 0 ? (
+						schedule.map((item, index) => {
+							const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+							const date = item.eventID ? new Date(item.eventDateStart * 1000) : new Date(item.dueOn * 1000);
+							const day = days[date.getDay()];
 
-						return (
-							<TouchableOpacity
-								key={index}
-								onPress = {() => {setShowEventDetails(true)}}
-								style={{
-									backgroundColor: '#2c2c2c',
-									padding: getResponsiveHeight(12),
-									borderRadius: 3,
-									justifyContent: 'space-between',
-									flexDirection: 'row',
-									alignItems: 'center',
-								}}
-							>
-								<View style={{
-									flexDirection: 'row',
-								}}>
-									<View style={{
-										flexDirection: 'column',
-										alignItems: 'flex-start',
-										marginRight: getResponsiveWidth(20),
-									}}>
-										<Text style={{
-											fontSize: getResponsiveHeight(13),
-											fontFamily: 'Poppins-Regular',
-											color: '#ededed',
+							if (item.eventID) {
+								return (
+									<TouchableOpacity
+										key={index}
+										onPress = {() => {setShowEventDetails(true)}}
+										style={{
+											backgroundColor: '#2c2c2c',
+											padding: getResponsiveHeight(12),
+											borderRadius: 3,
+											justifyContent: 'space-between',
+											flexDirection: 'row',
+											alignItems: 'center',
+											marginBottom: getResponsiveHeight(12),
+										}}
+									>
+										<View style={{
+											flexDirection: 'row',
 										}}>
-											{event.eventDateStart}
-										</Text>
-										<Text style={{
-											fontSize: getResponsiveHeight(12),
-											fontFamily: 'Poppins-Regular',
-											color: '#ededed',
-										}}>
-											{day}
-										</Text>
-									</View>
-
-									<View style={{
-										maxWidth: getResponsiveWidth(223),
-										flexDirection: 'column',
-										alignItems: 'flex-start',
-										backgroundColor: event.eventColor.color !== '#8f8f8f' ? event.eventColor.color : 'transparent',
-										borderRadius: 2, 
-										paddingVertical: getResponsiveHeight(4),
-										paddingHorizontal: getResponsiveWidth(8),
-									}}>
-										<Text style={{
-											fontSize: getResponsiveHeight(13),
-											fontFamily: 'Poppins-Medium',
-											color: event.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
-											maxWidth: getResponsiveWidth(207),
-										}}>
-											{event.eventTitle}
-										</Text>
-
-										{event.eventTimeStart && event.eventTimeEnd && (
-											<Text style={{
-												fontSize: getResponsiveHeight(11),
-												fontFamily: 'Poppins-Regular',
-												color: event.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
-												maxWidth: getResponsiveWidth(207),
+											<View style={{
+												flexDirection: 'column',
+												alignItems: 'flex-start',
+												marginRight: getResponsiveWidth(20),
 											}}>
-												{`${event.eventTimeStart} - ${event.eventTimeEnd}`}
-											</Text>
-										)}
-
-										{event.eventLocation && (
-											<Text style={{
-												fontSize: getResponsiveHeight(11),
-												fontFamily: 'Poppins-Regular',
-												color: event.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
-												maxWidth: getResponsiveWidth(207),
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+												}}>
+													{item.eventDateStart}
+												</Text>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+													marginTop: getResponsiveHeight(4),
+												}}>
+													{day}
+												</Text>
+											</View>
+		
+											<View style={{
+												maxWidth: getResponsiveWidth(223),
+												flexDirection: 'column',
+												alignItems: 'flex-start',
+												backgroundColor: item.eventColor.color !== '#8f8f8f' ? event.eventColor.color : 'transparent',
+												borderRadius: 2, 
+												paddingVertical: getResponsiveHeight(4),
+												paddingHorizontal: getResponsiveWidth(8),
 											}}>
-												{event.eventLocation}
-											</Text>
-										)}
+												<Text style={{
+													fontSize: getResponsiveHeight(13),
+													fontFamily: 'Poppins-Medium',
+													color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+													maxWidth: getResponsiveWidth(207),
+												}}>
+													{item.eventTitle}
+												</Text>
+		
+												{item.eventTimeStart && item.eventTimeEnd && (
+													<Text style={{
+														fontSize: getResponsiveHeight(11),
+														fontFamily: 'Poppins-Regular',
+														color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+														maxWidth: getResponsiveWidth(207),
+													}}>
+														{`${item.eventTimeStart} - ${item.eventTimeEnd}`}
+													</Text>
+												)}
+		
+												{item.eventLocation && (
+													<Text style={{
+														fontSize: getResponsiveHeight(11),
+														fontFamily: 'Poppins-Regular',
+														color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+														maxWidth: getResponsiveWidth(207),
+													}}>
+														{item.eventLocation}
+													</Text>
+												)}
+		
+											</View>
+										</View>
+		
+										<SvgButton>
+											<EcoMore 
+												height={getResponsiveHeight(15)}
+											/>
+										</SvgButton>
+									</TouchableOpacity>
+								)
+							} else if (item.formID) {
+								const doc = allForms.find(i => i.formID === item.formID)
+								
+								if (!doc || doc === undefined) return null;
+								
 
-									</View>
-								</View>
+								return (
+									<TouchableOpacity
+										key={index}
+										//onPress = {() => {}}
+										style={{
+											backgroundColor: '#2c2c2c',
+											padding: getResponsiveHeight(12),
+											borderRadius: 3,
+											justifyContent: 'space-between',
+											flexDirection: 'row',
+											alignItems: 'center',
+											marginBottom: getResponsiveHeight(12),
+										}}
+									>
+										<View style={{
+											flexDirection: 'row',
+										}}>
+											<View style={{
+												flexDirection: 'column',
+												alignItems: 'flex-start',
+												marginRight: getResponsiveWidth(20),
+											}}>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+												}}>
+													{timeConverter(item.dueOn).date}
+												</Text>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+													marginTop: getResponsiveHeight(4),
+												}}>
+													{day}
+												</Text>
+											</View>
+		
+											<View style={{
+												width: getResponsiveWidth(224),
+												flexDirection: 'column',
+												alignItems: 'flex-start',
+											}}>
+												<Text style={{
+													fontSize: getResponsiveHeight(13),
+													fontFamily: 'Poppins-Medium',
+													maxWidth: getResponsiveWidth(224),
+													color: '#f1f1f1',
+												}}>
+													{doc.formName} due
+												</Text>
 
-								<TouchableOpacity>
-									<EcoMore2 />
-								</TouchableOpacity>
-							</TouchableOpacity>
-						)
-					}
-				)) : (
-					<Text style={{
-						fontSize: getResponsiveHeight(14.5),
-						fontFamily: 'Poppins-Italic',
-						color: '#cccccc', 
-						marginTop: getResponsiveHeight(28),
-						textAlign: 'center',
-					}}>
-						No upcoming events...
-					</Text>
-				)}
+												<Text style={{
+													fontSize: getResponsiveHeight(11),
+													fontFamily: 'Poppins-Regular',
+													maxWidth: getResponsiveWidth(224),
+													color: '#cccccc',
+													marginTop: getResponsiveHeight(4),
+												}}>
+													{doc.projectName}
+												</Text>
+					
+												<View style={{
+													alignItems: 'center',
+													justifyContent: 'space-between',
+													flexDirection: 'row',
+													marginTop: getResponsiveHeight(16),
+													maxWidth: getResponsiveWidth(180),
+												}}>
+													<View style={{
+														width: isTablet ? getResponsiveTabletWidth(93) :getResponsiveWidth(180),
+														backgroundColor: '#222222',
+														borderWidth: 0.5,
+														borderColor: '#9a9a9a',
+														borderRadius: 9999,
+														height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+														flexDirection: 'row',
+														alignItems: 'center',
+														justifyContent: 'space-between'
+													}}>
+														<View style={{
+															backgroundColor: '#76b1cc',
+															borderWidth: 0.5,
+															borderColor: '#9a9a9a',
+															height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+															flexDirection: 'row',
+															width: isTablet 
+																? getResponsiveTabletWidth(93) 
+																: (item.requiredQuestions > 0 && item.optionalQuestions >= 0 && item.answeredRequired > 0
+																		? (item.answeredRequired / item.requiredQuestions) * 
+																			((item.requiredQuestions / (item.requiredQuestions + item.optionalQuestions)) * getResponsiveWidth(180))
+																		: 0),
+															borderTopLeftRadius: 9999,
+															borderBottomLeftRadius: 9999,
+														}}/>
+														<View style={{
+															flexDirection: 'row',
+															alignItems: 'center',
+														}}>
+															{(item.optionalQuestions !== undefined && item.optionalQuestions > 0) && (
+																<View
+																	style={{
+																		borderWidth: 0.75,
+																		borderColor: '#cccccc',
+																		height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(12),
+																		borderRadius: 9999,
+																		zIndex: 5,
+																	}}
+																/>
+															)}
+															<ImageBackground
+																style={{
+																	backgroundColor: '#cccccc',
+																	borderWidth: 0.5,
+																	borderColor: '#9a9a9a',
+																	height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+																	flexDirection: 'row',
+																	borderTopRightRadius: 9999,
+																	borderBottomRightRadius: 9999,
+																	opacity: 1,
+																	width: item.optionalQuestions > 0 
+																	? (item.optionalQuestions / (item.requiredQuestions + item.optionalQuestions)) * getResponsiveWidth(180) 
+																	: 0, 
+																}}
+																source={NoiseTexture}
+															>
+																<View style={{
+																	backgroundColor: '#7DA632',
+																	height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+																	flexDirection: 'row',
+																	width: isTablet 
+																	? getResponsiveTabletWidth(93) 
+																	: (item.requiredQuestions + item.optionalQuestions > 0 
+																			? (item.answeredOptional / item.optionalQuestions) * ((item.optionalQuestions / (item.requiredQuestions + item.optionalQuestions)) * getResponsiveWidth(180))
+																			: 0),
+																	borderTopRightRadius: 9999,
+																	borderBottomRightRadius: 9999,
+																}}/>
+															</ImageBackground>
+														</View>
+													</View> 
+													<Text style={{
+														fontFamily: 'Poppins-SemiBold',
+														color: '#f1f1f1',
+														fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(10),
+														marginLeft: getResponsiveHeight(8),
+													}}>
+														{item.answeredRequired && item.requiredQuestions ? Math.ceil((item.answeredRequired / item.requiredQuestions) * 100) : 0}%
+													</Text>
+												</View>
+												<Text style={{
+													fontFamily: (item.requiredQuestions || item.answeredRequired || item.answeredOptional || item.optionalQuestions) ? 'Poppins-Regular' : "Poppins-Italic",
+													color: (item.requiredQuestions || item.answeredRequired || item.answeredOptional || item.optionalQuestions) ? '#f1f1f1' : "#ededed",
+													fontSize:getResponsiveHeight(10.5),
+													marginTop: getResponsiveHeight(4),
+												}}>
+													{(item.requiredQuestions || item.answeredRequired || item.answeredOptional || item.optionalQuestions) ? `${item.answeredRequired}/${item.requiredQuestions} REQUIRED, ${item.answeredOptional}/${item.optionalQuestions} OPTIONAL` : 'Not Started'}
+												</Text>
+												{/* <View style={{
+													backgroundColor: '#DCC38C',
+													paddingVertical: getResponsiveHeight(1),
+													paddingHorizontal: getResponsiveWidth(8),
+													borderRadius: 99999,
+													marginTop: getResponsiveHeight(8),
+												}}>
+													<Text style={{
+														fontSize: getResponsiveHeight(11.5),
+														fontFamily: 'Poppins-Medium',
+														color: '#171717',
+													}}>
+														EcoDocs
+													</Text>
+												</View> */}
+											</View>
+										</View>
+		
+										<SvgButton
+											onPress={() => {setShowSurveySlideUp(true)}}
+										>
+											<EcoMore 
+												height={getResponsiveHeight(15)}
+											/>
+										</SvgButton>
+
+									</TouchableOpacity>
+								)
+							} else {
+								return null
+							}
+						}
+					)) : (
+						<Text style={{
+							fontSize: getResponsiveHeight(14.5),
+							fontFamily: 'Poppins-Italic',
+							color: '#cccccc', 
+							marginTop: getResponsiveHeight(28),
+							textAlign: 'center',
+						}}>
+							No upcoming events...
+						</Text>
+					)}
+				</View>
 
 				<View style={{
 					width: deviceWidth,
 					borderBottomColor: 'rgba(204,204,204,0.24)',
-					marginTop: getResponsiveHeight(24),
+					marginTop: getResponsiveHeight(12),
 					borderBottomWidth: 1,
 				}}/>
 			</View>
