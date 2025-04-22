@@ -17,8 +17,12 @@ const snapSlice = createSlice({
       state.Stations = stations
     },
     replaceImagesModel: (state, action) => {
-      AsyncStorage.setItem('Images', JSON.stringify(action.payload))
-      state.Images = action.payload
+      if (!Array.isArray(action.payload)) {
+        return
+      }
+      const images = action.payload.filter(i => typeof i === "object")
+      AsyncStorage.setItem('Images', JSON.stringify(images))
+      state.Images = images
     },
   }
 })

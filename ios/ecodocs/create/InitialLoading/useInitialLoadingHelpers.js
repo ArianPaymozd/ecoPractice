@@ -81,7 +81,7 @@ const useInitialLoadingHelpers = () => {
   
   // HANDLERS
   const handleLoad = async () => {
-    try {
+    // try {
       const interval = setInterval(() => {
         setLoadState(prev => prev + 1)
       }, 250) 
@@ -101,7 +101,6 @@ const useInitialLoadingHelpers = () => {
         dispatch(replaceDocInfo(template))
         setModalDocID(docID)
         const foundSurvey = surveys.find(i => i.surveyID === docsSurveyVersion)
-        console.log("FOUND SURVEY", foundSurvey, docsSurveyVersion)
         if (foundSurvey && foundSurvey !== undefined && docUserState === "consumer") {
           const perms = await ImagePicker.requestMediaLibraryPermissionsAsync()
           const camPerms = await ImagePicker.requestCameraPermissionsAsync()
@@ -128,13 +127,13 @@ const useInitialLoadingHelpers = () => {
           setShowLoading(false)
         }, 500)
       }
-    } catch (error) {
-      console.log(error)
-      setTimeout(() => {
-        setShowTemplatePage(true)
-        setShowLoading(false)
-      }, 500)
-    }
+    // } catch (error) {
+    //   console.log(error)
+    //   setTimeout(() => {
+    //     setShowTemplatePage(true)
+    //     setShowLoading(false)
+    //   }, 500)
+    // }
   }
   
   

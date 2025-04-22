@@ -44,7 +44,7 @@ export const deleteTagController = async (req) => {
 export const getTagsController = async (req) => {
     const tags = await findOne(
       "Tags",{
-      formID: req.body.formID,
+      formID: req.formID,
     })
     return tags
 }

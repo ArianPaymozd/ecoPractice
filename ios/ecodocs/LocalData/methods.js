@@ -28,7 +28,7 @@ export const find = async (collection, match) => {
       res.push(i)
     }
   }
-  return res.length > 0 ? res : null
+  return res
 }
 
 export const findOneAndUpdate = async (collection, match, update) => {

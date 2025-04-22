@@ -469,7 +469,7 @@ const useGalleryHelpers = () => {
   };
 
   const handleSave = async () => {
-    try {
+    // try {
       if (img1 && newImage1.uri !== img1.imageLink) {
         await handleSaveImage(date1, newImage1, img1);
       }
@@ -491,11 +491,11 @@ const useGalleryHelpers = () => {
       stopEditing();
       dispatch(replacePopupMsg({ message: `Success: Station updated`, success: true }));
       dispatch(triggerPopupMsgClear());
-    } catch (err) {
-      console.log(err);
-      dispatch(replacePopupMsg({ message: `Success: Please try again`, success: false }));
-      dispatch(triggerPopupMsgClear());
-    }
+    // } catch (err) {
+    //   console.log(err);
+    //   dispatch(replacePopupMsg({ message: `Success: Please try again`, success: false }));
+    //   dispatch(triggerPopupMsgClear());
+    // }
   };
 
   const handleCancelEdit = async () => {

@@ -8,7 +8,9 @@ export const addNewVersionHelper = async (version, elements, height, width, imag
     // const {formID, userEmail, userName} = version;
     const id = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
     if (!first) {
-        const prevVersion = await findOne("Versions", {formID: version.formID}).sort({versionNumber: -1})
+        const prevVersions = await find("Versions", {formID: version.formID})
+        const prevVersion = prevVersions.sort((a, b) => b.versionNumber - a.versionNumber)[0]
+        console.log("PREV VERSION", prevVersions)
         version.versionNumber = prevVersion.versionNumber + 1
         if (!create) version.versionID = prevVersion.versionID
     } else {
@@ -49,7 +51,7 @@ export const addNewVersionHelper = async (version, elements, height, width, imag
   
 
 export const addNewVersionController = async (req) => {
-    const {version, elements, create, height, width, image} = JSON.parse(req)
+    const {version, elements, create, height, width, image} = req
     const createVersion = create === false ? false : true
     const newElements = await addNewVersionHelper(version, elements, height, width, image, req.file, false, createVersion)
     return newElements
@@ -61,7 +63,7 @@ export const getVersionHelper = async (formID, versionID) => {
 }
 
 export const getVersionsController = async (req) => {
-    const versions = await find("Versions", {formID: req.body.formID})
+    const versions = await find("Versions", {formID: req.formID})
     return versions
 }
 

@@ -37,7 +37,7 @@ export const updateImageStationName = async (stationID, stationName) => {
 
 
 export async function updateImageController(req) {
-  const {stationID, date, dir, image} = JSON.parse(req.data)
+  const {stationID, date, dir, image} = req
   const newImages = await findOneAndUpdate(
     "Images",
     { stationID: stationID, date: date, dir: dir },
@@ -49,7 +49,7 @@ export async function updateImageController(req) {
 
 
 export async function updateCaptionController(req) {
-  const {stationID, date, dir, caption} = req.body
+  const {stationID, date, dir, caption} = req
   const newImages = await findOneAndUpdate(
     "Images",
     { stationID: stationID, date: date, dir: dir},

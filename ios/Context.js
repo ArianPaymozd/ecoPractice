@@ -145,8 +145,8 @@ export function ContextProvider({ children }) {
     dispatch(replaceElementsModel(elements));
     dispatch(replaceSurveysModel(surveys));
     dispatch(replaceSurveyElementsModel(surveyElements));
-    dispatch(replaceVersionsModel(versions));
-    dispatch(replaceTagsModel(tags));
+    dispatch(replaceVersionsModel(versions.flat()));
+    dispatch(replaceTagsModel(tags.flat()));
     dispatch(replaceMostUsedTagsModel(mostUsedTags));
   }
 

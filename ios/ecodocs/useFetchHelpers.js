@@ -2,11 +2,11 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useUniversalState } from "../Context";
 import Config from "../Config";
 import { getShowPagesController, updateUserAttributeController } from "../ecosphere/LocalData/controllers/userController";
-import { createFormController, deleteFormController, docUpload, docUploadController, getFormsController, getFormVersionController, moveFormController, updateFormAttributeController, useTemplateController } from "./LocalData/controllers/formControllers";
+import { createFormController, deleteFormController, docUpload, docUploadController, getFormController, getFormsController, getFormVersionController, moveFormController, updateFormAttributeController, useTemplateController } from "./LocalData/controllers/formControllers";
 import { addElementsController, deleteElementController, getElementsController, updateElementImageController, updateElementsController } from "./LocalData/controllers/elementControllers";
 import { addNewVersionController, deleteVersionController, getVersionsController } from "./LocalData/controllers/versionControllers";
 import { addNewSurveyController, completeSurveyController, copySurveyController, getSurveyController, getSurveysController, replaceSurveyController, updateSurveyController, updateSurveyElementImageController } from "./LocalData/controllers/surveyControllers";
-import { addTagController, deleteTagController, getFormsByTagController, getProjectTagsController } from "./LocalData/controllers/tagControllers";
+import { addTagController, deleteTagController, getFormsByTagController, getProjectTagsController, getTagsController } from "./LocalData/controllers/tagControllers";
 
 export const createFetchHelpers = (context) => {
   const {
@@ -95,7 +95,7 @@ export const createFetchHelpers = (context) => {
     // });
     // const {form, elements} = await data.json()
     // return {template: form, elements: elements}
-    const {form, elements} = await getFormsController({
+    const {form, elements} = await getFormController({
       formID: formID,
     })
     return {template: form, elements: elements}
