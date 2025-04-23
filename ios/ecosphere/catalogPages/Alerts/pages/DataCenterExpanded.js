@@ -111,7 +111,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 					{schedule.length > 0 ? (
 						schedule.map((item, index) => {
 							const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-							const date = item.eventID ? new Date(item.eventDateStart * 1000) : new Date(item.dueOn * 1000);
+							const date = item.eventID ? new Date(item.dateFrameStart * 1000) : new Date(item.dueOn * 1000);
 							const day = days[date.getDay()];
 
 							if (item.eventID) {

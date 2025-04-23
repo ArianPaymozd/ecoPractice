@@ -1,6 +1,7 @@
 import { Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useState } from 'react';
+import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native';
 import { gridArea } from '../../../../layoutHelpers';
 import { useUniversalState } from '../../../../Context';
 import { useGlobalState } from '../../../Context';
@@ -54,22 +55,26 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 
 	const [selectedDate, setSelectedDate] = useState(null);
   const [selectedEvents, setSelectedEvents] = useState([]);
-	const [convertedDate, setConvertedDate] = useState(0);
+	const [dateSelected, setDateSelected] = useState(false);
 
 	const getDateString = (timestamp) => {
-		const date = new Date(timestamp * 1000); 
-		return date.toISOString().split('T')[0];
+		const date = new Date(timestamp * 1000);
+		const year = date.getFullYear();
+		const month = String(date.getMonth() + 1).padStart(2, '0');
+		const day = String(date.getDate()).padStart(2, '0');
+		return `${year}-${month}-${day}`;
 	};
 
 	const handleDayPress = (day) => {
     const eventsOnDate = schedule.filter(event => {
-      const timestamp = event.dueOn || event.dateFrameStart;
-      return getDateString(timestamp) === day.dateString;
-    });
+			const timestamp = event.dueOn || event.dateFrameStart;
+			const eventDateStr = getDateString(timestamp);
+			return eventDateStr === day.dateString;
+		});
     
     setSelectedDate(day.dateString);
     setSelectedEvents(eventsOnDate);
-		setConvertedDate(day.timestamp);
+		setDateSelected(true);
   };
 
 	const processSchedule = () => {
@@ -84,17 +89,17 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 			}
 
 			markedDates[dateStr].dots.push({
-				key: event.eventID || event.surveyID, // Create unique key
-				color: event.color || '#cccccc', // Use color from your event object
+				key: event.eventID || event.surveyID,
+				color: event.color || '#cccccc', 
 			});
 		});
 	
 		if (selectedDate) {
 			markedDates[selectedDate] = {
-				...(markedDates[selectedDate] || {}), // Preserve existing dots
+				...(markedDates[selectedDate] || {}),
 				selected: true,
-				selectedColor: '#B3D9FF', // Light blue highlight
-				selectedTextColor: '#000000', // Black text
+				selectedColor: '#B3D9FF',
+				selectedTextColor: '#171717',
 			};
 		}
 		
@@ -120,7 +125,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 				justifyContent: 'space-between',
 			}}>
 				<TouchableOpacity 
-					onPress={() => setShowDCCalendar(false)}
+					onPress={() => dateSelected ? setDateSelected(false) : setShowDCCalendar(false)}
 					style={{
 						flexDirection: 'row',
 						alignItems: 'center'
@@ -129,20 +134,22 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 					<EcoBack 
 						height={getResponsiveHeight(16)}
 						width={getResponsiveWidth(12)}
+						stroke= {dateSelected ? '#76B1CC' : '#F1F1F1'}
 					/>
 					<Text style={{
 						fontSize: getResponsiveHeight(12),
 						fontFamily: 'Poppins-Regular',
-						color: '#F1F1F1',
+						color: dateSelected ? '#76B1CC' : '#F1F1F1',
 						marginLeft: getResponsiveWidth(8),
 					}}>
-						Data Center
+						{dateSelected ? 'Back' : 'Data Center'}
 					</Text>
 				</TouchableOpacity>
 				
 				<View style={{
 					flexDirection: 'row',
 					alignItems: 'center',
+					marginBottom: getResponsiveHeight(8),
 				}}>
 					<SvgButton
 						hitSlop={getResponsiveHeight(10)}
@@ -162,35 +169,53 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 				</View>
 
 			</View>
+			
+		
+			<Calendar
+				markedDates={processSchedule(schedule)}
+				markingType="multi-dot"
+				onDayPress={handleDayPress}
+				style={{
+					paddingBottom: getResponsiveHeight(12),
+					borderBottomColor: 'rgba(204,204,204,0.28)',
+					borderBottomWidth: 0.5,
+				}}
+				theme={{
+					calendarBackground: '#171717',
+					'stylesheet.calendar.header': {
+						header: {
+							monthText: {
+								color: '#F1F1F1',
+							},
+							dayHeader: {
+								color: '#F1F1F1',
+							},
+							flexDirection: 'row',
+							justifyContent: 'space-between',
+							alignItems: 'center',
+						},
+						arrowImage: {
+							tintColor: '#F1F1F1',
+						},
+						monthText: {
+							color: '#F1F1F1',
+						},
+					},
+					textDayStyle: { color: '#F1F1F1' },
+					textDisabledColor: '#555',
+					todayTextColor: '#97DBF8',
+					textMonthColor: '#F1F1F1',
+				}}
+			/>
 
-
-				{!gridCalendar && (
-					<View style={{
-						marginTop: getResponsiveHeight(20),
-					}}>
-
-					</View>
-				)}
-      <Calendar
-        markedDates={processSchedule(schedule)}
-        markingType="multi-dot"
-        onDayPress={handleDayPress}
-        theme={{
-          // Custom theme if needed
-        }}
-      />
-
-			{markedDates[selectedDate] ? (
-				<>
-				</>
-			) : (
+			{(selectedEvents.length > 0 && dateSelected) ? (
 				<ScrollView style={{
 					height: getResponsiveHeight(393),
 				}}>
 					<Pressable>
-						{schedule.map((item, index) => {
+						{selectedEvents.map((item, index) => {
 							const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-							const date = item.eventID ? new Date(item.eventDateStart * 1000) : new Date(item.dueOn * 1000);
+							const date = item.eventID ? new Date(item.dateFrameStart * 1000) : new Date(item.dueOn * 1000);
 							const day = days[date.getDay()];
 	
 							if (item.eventID) {
@@ -400,6 +425,250 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 								return null
 							}
 						})}
+
+						<View style={{
+							width: deviceWidth,
+							marginBottom: getResponsiveHeight(60),
+						}}/>
+						
+					</Pressable>
+				</ScrollView>
+			) : (selectedEvents.length === 0 && dateSelected) ? (
+				<Text style={{
+					fontSize: getResponsiveHeight(14.5),
+					fontFamily: 'Poppins-Italic',
+					color: '#cccccc', 
+					marginTop: getResponsiveHeight(28),
+					textAlign: 'center',
+					justifyContent: 'center',
+					alignItems: 'center',
+					marginTop: getResponsiveHeight(170),
+				}}>
+					Nothing to see here...
+				</Text>
+			)	:	(
+				<ScrollView style={{
+					height: getResponsiveHeight(393),
+				}}>
+					<Pressable>
+						{schedule.map((item, index) => {
+							const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+							const date = item.eventID ? new Date(item.dateFrameStart * 1000) : new Date(item.dueOn * 1000);
+							const day = days[date.getDay()];
+	
+							if (item.eventID) {
+								return (
+									<View
+										key={index}
+										style={{
+											paddingVertical: getResponsiveHeight(12),
+											justifyContent: 'space-between',
+											flexDirection: 'row',
+											alignItems: 'center',
+											borderTopColor: 'rgba(204,204,204,0.28)',
+											borderTopWidth: 1,
+										}}
+									>
+										<View style={{
+											flexDirection: 'row',
+											paddingHorizontal: getResponsiveWidth(16),
+										}}>
+											<View style={{
+												flexDirection: 'column',
+												alignItems: 'flex-start',
+												marginRight: getResponsiveWidth(24),
+											}}>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+												}}>
+													{item.eventDateStart}
+												</Text>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+													marginTop: getResponsiveHeight(4),
+												}}>
+													{day}
+												</Text>
+											</View>
+	
+											<View style={{
+												maxWidth: getResponsiveWidth(219),
+												flexDirection: 'column',
+												alignItems: 'flex-start',
+												backgroundColor: item.eventColor.color !== '#8f8f8f' ? event.eventColor.color : 'transparent',
+												borderRadius: 2, 
+												paddingVertical: getResponsiveHeight(4),
+												paddingHorizontal: getResponsiveWidth(8),
+											}}>
+												<Text style={{
+													fontSize: getResponsiveHeight(13),
+													fontFamily: 'Poppins-Medium',
+													color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+													maxWidth: getResponsiveWidth(203),
+												}}>
+													{item.eventTitle}
+												</Text>
+	
+												{item.eventTimeStart && item.eventTimeEnd && (
+													<Text style={{
+														fontSize: getResponsiveHeight(11),
+														fontFamily: 'Poppins-Regular',
+														color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+														maxWidth: getResponsiveWidth(203),
+													}}>
+														{`${item.eventTimeStart} - ${item.eventTimeEnd}`}
+													</Text>
+												)}
+	
+												{item.eventLocation && (
+													<Text style={{
+														fontSize: getResponsiveHeight(11),
+														fontFamily: 'Poppins-Regular',
+														color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+														maxWidth: getResponsiveWidth(203),
+													}}>
+														{item.eventLocation}
+													</Text>
+												)}
+	
+											</View>
+										</View>
+	
+										<SvgButton>
+											<EcoMore 
+												height={getResponsiveHeight(18)}
+											/>
+										</SvgButton>
+									</View>
+								)
+							} else if (item.formID) {
+								const doc = allForms.find(i => i.formID === item.formID)
+								
+								if (!doc || doc === undefined) return null;
+	
+								return (
+									<View
+										key={index}
+										style={{
+											paddingVertical: getResponsiveHeight(12),
+											justifyContent: 'space-between',
+											flexDirection: 'row',
+											alignItems: 'center',
+											borderTopColor: 'rgba(204,204,204,0.28)',
+											borderTopWidth: 1,
+										}}
+									>
+										<View style={{
+											flexDirection: 'row',
+											paddingHorizontal: getResponsiveWidth(16),
+										}}>
+											<View style={{
+												flexDirection: 'column',
+												alignItems: 'flex-start',
+												marginRight: getResponsiveWidth(24),
+											}}>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+												}}>
+													{timeConverter(item.dueOn).date}
+												</Text>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+													marginTop: getResponsiveHeight(4),
+												}}>
+													{day}
+												</Text>
+											</View>
+	
+											<View style={{
+												flexDirection: 'column',
+											}}>
+												<View style={{
+													flexDirection: 'column,'
+												}}>
+													<Text style={{
+														fontSize: getResponsiveHeight(13),
+														fontFamily: 'Poppins-Medium',
+														maxWidth: getResponsiveWidth(220),
+														color: '#f1f1f1',
+													}}>
+														{doc.formName}{' '}
+															<Text style={{
+																fontSize: getResponsiveHeight(13),
+																fontFamily: 'Poppins-Regular',
+																maxWidth: getResponsiveWidth(220),
+																color: '#f1f1f1',
+															}}>
+																due
+															</Text>
+													</Text>
+	
+													<Text style={{
+														fontSize: getResponsiveHeight(11.5),
+														fontFamily: 'Poppins-Regular',
+														maxWidth: getResponsiveWidth(220),
+														color: '#cccccc',
+														marginTop: getResponsiveHeight(4),
+													}}>
+														{doc.projectName}
+													</Text>
+												</View>
+	
+												<View style={{
+													backgroundColor: '#DCC38C',
+													paddingVertical: getResponsiveHeight(1),
+													paddingHorizontal: getResponsiveWidth(8),
+													borderRadius: 99999,
+													marginTop: getResponsiveHeight(16),
+													width: getResponsiveWidth(65),
+												}}>
+													<Text style={{
+														fontSize: getResponsiveHeight(11.5),
+														fontFamily: 'Poppins-Medium',
+														color: '#171717',
+													}}>
+														EcoDocs
+													</Text>
+												</View>
+											</View>
+	
+										</View>
+	
+										<SvgButton
+											onPress={() => {
+												setShowSurveySlideUp(true);
+												dispatch(replaceSelectedSurvey(item));
+												dispatch(replaceSelectedDoc(doc));
+											}}
+											style={{
+												marginRight: getResponsiveWidth(16),
+											}}
+										>
+											<EcoMore 
+												height={getResponsiveHeight(18)}
+											/>
+										</SvgButton>
+	
+									</View>
+								)
+							} else {
+								return null
+							}
+						})}
+
+						<View style={{
+							width: deviceWidth,
+							marginBottom: getResponsiveHeight(60),
+						}}/>
+
 					</Pressable>
 				</ScrollView>
 			)
