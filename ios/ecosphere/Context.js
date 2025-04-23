@@ -112,7 +112,6 @@ export function ContextProvider({ children }) {
   const getProjectDocs = async (passedProjectID = projectID) => {
     const docs = await getDocs(orgCode);
     const projectDocs = docs.filter((doc) => doc.projectID === passedProjectID && doc.orgCode === orgCode);
-    console.log('projectDocs', projectDocs);
     const surveysJson = await getSurveysController({projectID: passedProjectID});
     setProjectDocs(projectDocs);
     setProjectSurveys(surveysJson)

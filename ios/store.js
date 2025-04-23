@@ -26,6 +26,10 @@ export default configureStore({
     snap: snapSlice,
     docs: docsSlice,
   },
+  middleware: (getDefaultMiddleware) => 
+    getDefaultMiddleware({
+      serializableCheck: false,
+    }),
   devTools: false,
   enhancers: (getDefaultEnhancers) => 
     getDefaultEnhancers().concat(devtoolsEnhancer({trace: true})),

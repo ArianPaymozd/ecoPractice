@@ -2693,6 +2693,7 @@ const useCanvasHelpers = (useCreateHelpers) => {
           await updateELementImage(image.element, image.image)
         }
         const {template, elements} = await getTemplate(docInfo.formID)
+        console.log("ELEMENTS AFTER SAVE", elements)
         const versions = await getVersions(docInfo.formID)
         //doc['lastModified'] = Date.now()/1000
         dispatch(replaceVersions(versions))

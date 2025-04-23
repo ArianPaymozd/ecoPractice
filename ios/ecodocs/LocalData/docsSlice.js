@@ -15,6 +15,7 @@ const docsSlice = createSlice({
   },
   reducers: {
     replaceFormsModel: (state, action) => {
+      if (!Array.isArray(action.payload)) return
       AsyncStorage.setItem('Forms', JSON.stringify(action.payload))
       state.Forms = action.payload
     },

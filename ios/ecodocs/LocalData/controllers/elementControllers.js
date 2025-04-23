@@ -7,20 +7,32 @@ export const addElementsHelper = async (formID, versionID, versionNumber, elemen
         const Elements = JSON.parse(await AsyncStorage.getItem("Elements"));
         const newElements = [...Elements].map((element) => {
             if (elements.some((e) => e._id === element._id)) {
-                return elements.find((e) => e._id === element._id);
+                const newElement = elements.find((e) => e._id === element._id);
+                newElement.formID = formID;
+                newElement.versionID = versionID;
+                newElement.versionNumber = versionNumber;
+                return newElement
             } else {
                 return element;
             }
         })
-        await AsyncStorage.setItem("Elements", JSON.stringify(newElements));
         store.dispatch({type: 'docs/replaceElementsModel', payload: newElements})
         return newElements
+        // return newElements
     } else {
         const Elements = JSON.parse(await AsyncStorage.getItem("Elements"));
-        const newElements = [...Elements, ...elements];
-        await AsyncStorage.setItem("Elements", JSON.stringify(newElements));
-        store.dispatch({type: 'docs/replaceElementsModel', payload: newElements})
-        return newElements
+        const newElements = []
+        for (const element of elements) {
+            newElements.push({
+                ...element,
+                formID: formID,
+                versionID: versionID,
+                versionNumber: versionNumber,
+            })
+        }
+        store.dispatch({type: 'docs/replaceElementsModel', payload: [...Elements, ...newElements]})
+        const els = await find("Elements", {formID: formID, versionID: versionID})
+        return els
     }
     // const newEls = replace ? [...] : []
     // const Elements = JSON.parse(await AsyncS)
@@ -64,7 +76,7 @@ export const updateElementsController = async (req) => {
 }
 
 export const updateElementImageController = async (req) => {
-    const {element, key, image} = JSON.parse(req.data)
+    const {element, key, image} = req
     const newElements = await findOneAndUpdate(
         "Elements",
         {_id: element._id},

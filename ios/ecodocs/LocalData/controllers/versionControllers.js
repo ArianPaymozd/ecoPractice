@@ -9,9 +9,8 @@ export const addNewVersionHelper = async (version, elements, height, width, imag
     const id = [...Array(16)].map(() => Math.floor(Math.random() * 16).toString(16)).join('')
     if (!first) {
         const prevVersions = await find("Versions", {formID: version.formID})
-        const prevVersion = prevVersions.sort((a, b) => b.versionNumber - a.versionNumber)[0]
-        console.log("PREV VERSION", prevVersions)
-        version.versionNumber = prevVersion.versionNumber + 1
+        const prevVersion = prevVersions.sort((a, b) => b.versionNumber - a.versionNumber)
+        version.versionNumber = prevVersions.length
         if (!create) version.versionID = prevVersion.versionID
     } else {
         version.versionNumber = 0
@@ -21,7 +20,6 @@ export const addNewVersionHelper = async (version, elements, height, width, imag
         version.createdOn = Date.now() / 1000;
         version.height = parseInt(height);
         version.width = parseInt(width);
-        console.log("DIMENTIONS", version.height, version.width)
         if (image !== null) {
             // const params = {
             //     Body: image,
@@ -39,7 +37,7 @@ export const addNewVersionHelper = async (version, elements, height, width, imag
             version.image = image;
         }
         const newVersions = await insert("Versions", version)
-        store.dispatch({type: "docs/replaceVersionModel", payload: newVersions})
+        store.dispatch({type: "docs/replaceVersionsModel", payload: newVersions})
         await updateFormAttributeHelper(version.formID, "lastModified", version.createdOn)
         await updateFormAttributeHelper(version.formID, "currentVersion", version.versionID)
         await updateFormAttributeHelper(version.formID, "image", version.image)
@@ -53,7 +51,7 @@ export const addNewVersionHelper = async (version, elements, height, width, imag
 export const addNewVersionController = async (req) => {
     const {version, elements, create, height, width, image} = req
     const createVersion = create === false ? false : true
-    const newElements = await addNewVersionHelper(version, elements, height, width, image, req.file, false, createVersion)
+    const newElements = await addNewVersionHelper(version, elements, height, width, image, image, false, createVersion)
     return newElements
 }
 

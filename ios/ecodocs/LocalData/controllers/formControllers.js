@@ -124,7 +124,6 @@ export const getFormsController = async (req) => {
       "Forms", {
       orgCode: req.orgCode,
     })
-    console.log("FORMS CONTROLLER", forms)
     // const global = await find(
     //   "Forms", {
     //   shared: {$gt: 2},

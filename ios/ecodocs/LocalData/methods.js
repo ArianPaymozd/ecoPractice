@@ -114,7 +114,6 @@ export const deleteMany = async (collection, match) => {
 
 export const insert = async (collection, newData) => {
   const data = JSON.parse(await AsyncStorage.getItem(collection))
-  const res = [...data]
-  res.push(newData)
+  const res = [...data, newData]
   return res
 }

@@ -130,11 +130,13 @@ export const replaceSurveyController = async (req) => {
 
 export const updateSurveyController = async (req) => {
   const {elements, answeredQuestions, totalQuestions} = req;
+  const surveyID = elements[0].surveyID
+  const versionID = elements[0].versionID
   const newSurveys = await findOneAndUpdate(
     "Surveys",
     {
-      surveyID: elements[0].surveyID,
-      versionID: elements[0].versionID,
+      surveyID: surveyID,
+      versionID: versionID,
     },
     {
       answeredQuestions: answeredQuestions,

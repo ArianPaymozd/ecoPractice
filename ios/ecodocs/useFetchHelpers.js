@@ -3,7 +3,7 @@ import { useUniversalState } from "../Context";
 import Config from "../Config";
 import { getShowPagesController, updateUserAttributeController } from "../ecosphere/LocalData/controllers/userController";
 import { createFormController, deleteFormController, docUpload, docUploadController, getFormController, getFormsController, getFormVersionController, moveFormController, updateFormAttributeController, useTemplateController } from "./LocalData/controllers/formControllers";
-import { addElementsController, deleteElementController, getElementsController, updateElementImageController, updateElementsController } from "./LocalData/controllers/elementControllers";
+import { addElementsController, deleteElementController, getElementsController, updateElementAttributeController, updateElementImageController, updateElementsController } from "./LocalData/controllers/elementControllers";
 import { addNewVersionController, deleteVersionController, getVersionsController } from "./LocalData/controllers/versionControllers";
 import { addNewSurveyController, completeSurveyController, copySurveyController, getSurveyController, getSurveysController, replaceSurveyController, updateSurveyController, updateSurveyElementImageController } from "./LocalData/controllers/surveyControllers";
 import { addTagController, deleteTagController, getFormsByTagController, getProjectTagsController, getTagsController } from "./LocalData/controllers/tagControllers";
@@ -286,7 +286,7 @@ export const createFetchHelpers = (context) => {
     //     }
     //   ),
     // });
-    await updateUserAttributeController({
+    await updateElementAttributeController({
       elementID: elementID,
       versionID: versionID,
       key: key,
@@ -416,7 +416,7 @@ export const createFetchHelpers = (context) => {
     // });
     // const elementsRes = await data.json()
     // return elementsRes
-    await addNewVersionController({
+    const elementsRes = await addNewVersionController({
       version: {
         formID: formID,
         userEmail: userEmail,
@@ -428,6 +428,7 @@ export const createFetchHelpers = (context) => {
       image: uri,
       create: create
     })
+    return elementsRes
   }
 
   const getVersions = async(formID) => {
@@ -649,7 +650,7 @@ export const createFetchHelpers = (context) => {
     //     }
     //   ),
     // });
-    await updateUserAttributeController({
+    await updateSurveyController({
       formID: formID,
       versionID: versionID,
       key: key,
