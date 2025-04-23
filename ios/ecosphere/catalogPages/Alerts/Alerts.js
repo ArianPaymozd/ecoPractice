@@ -16,7 +16,7 @@ import Invite from './pages/Invite';
 import Location from './pages/Location';
 import LeaveNewEvent from './popups/LeaveNewEvent';
 import EventDetails from './popups/EventDetails';
-import SurveyList from '../Projects/lists/SurveyList';
+import SurveyOptions from './popups/SurveyOptions';
 
 
 const Alerts = () => {
@@ -118,7 +118,7 @@ const Alerts = () => {
       }
 
       {showSurveySlideUp &&
-        <SurveyList useAlertHelpers={helpers} />
+        <SurveyOptions useAlertHelpers={helpers} />
       }
       
       {/* {showPreview && <PreviewPage useAlertHelpers={helpers} />} */}

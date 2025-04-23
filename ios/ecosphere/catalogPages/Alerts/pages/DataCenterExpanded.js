@@ -13,6 +13,9 @@ import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import Svg from 'react-native-svg';
 import NoiseTexture from '../../../assets/NoiseTexture.png';
+import { replaceSelectedDoc, replaceSelectedSurvey } from '../../../slices/projectRenderSlice';
+import { replaceDocID, replaceDocUserState, replaceDocsSurveyVersion, replaceProjectID } from '../../../../slices/globalDataSlice';
+import { replaceAppState } from '../../../../slices/globalValuesSlice';
 
 
 
@@ -50,7 +53,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 
   return (
     <>
-		{console.log('schedule', schedule.filter(i => i.formID))}
+		{/* {console.log('schedule', schedule.filter(i => i.formID))} */}
 			<View>
 				<View style={{
 					flexDirection: 'row',
@@ -132,7 +135,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 											<View style={{
 												flexDirection: 'column',
 												alignItems: 'flex-start',
-												marginRight: getResponsiveWidth(20),
+												marginRight: getResponsiveWidth(24),
 											}}>
 												<Text style={{
 													fontSize: getResponsiveHeight(12.5),
@@ -152,7 +155,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 											</View>
 		
 											<View style={{
-												maxWidth: getResponsiveWidth(223),
+												maxWidth: getResponsiveWidth(219),
 												flexDirection: 'column',
 												alignItems: 'flex-start',
 												backgroundColor: item.eventColor.color !== '#8f8f8f' ? event.eventColor.color : 'transparent',
@@ -164,7 +167,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 													fontSize: getResponsiveHeight(13),
 													fontFamily: 'Poppins-Medium',
 													color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
-													maxWidth: getResponsiveWidth(207),
+													maxWidth: getResponsiveWidth(203),
 												}}>
 													{item.eventTitle}
 												</Text>
@@ -174,7 +177,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 														fontSize: getResponsiveHeight(11),
 														fontFamily: 'Poppins-Regular',
 														color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
-														maxWidth: getResponsiveWidth(207),
+														maxWidth: getResponsiveWidth(203),
 													}}>
 														{`${item.eventTimeStart} - ${item.eventTimeEnd}`}
 													</Text>
@@ -185,7 +188,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 														fontSize: getResponsiveHeight(11),
 														fontFamily: 'Poppins-Regular',
 														color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
-														maxWidth: getResponsiveWidth(207),
+														maxWidth: getResponsiveWidth(203),
 													}}>
 														{item.eventLocation}
 													</Text>
@@ -196,7 +199,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 		
 										<SvgButton>
 											<EcoMore 
-												height={getResponsiveHeight(15)}
+												height={getResponsiveHeight(18)}
 											/>
 										</SvgButton>
 									</TouchableOpacity>
@@ -205,194 +208,212 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 								const doc = allForms.find(i => i.formID === item.formID)
 								
 								if (!doc || doc === undefined) return null;
-								
 
 								return (
-									<TouchableOpacity
-										key={index}
-										//onPress = {() => {}}
-										style={{
-											backgroundColor: '#2c2c2c',
-											padding: getResponsiveHeight(12),
-											borderRadius: 3,
-											justifyContent: 'space-between',
-											flexDirection: 'row',
-											alignItems: 'center',
-											marginBottom: getResponsiveHeight(12),
-										}}
-									>
-										<View style={{
-											flexDirection: 'row',
-										}}>
+									<>
+										<TouchableOpacity
+											key={index}
+											onPress={() => {
+												dispatch(replaceProjectID(item.projectID));
+												dispatch(replaceDocID(doc.formID)); 
+												dispatch(replaceDocUserState("consumer")); 
+												dispatch(replaceAppState(2)); 
+												dispatch(replaceDocsSurveyVersion(item.surveyID))}}
+											style={{
+												backgroundColor: '#2c2c2c',
+												padding: getResponsiveHeight(12),
+												borderRadius: 3,
+												justifyContent: 'space-between',
+												flexDirection: 'row',
+												alignItems: 'center',
+												marginBottom: getResponsiveHeight(12),
+											}}
+										>
 											<View style={{
-												flexDirection: 'column',
-												alignItems: 'flex-start',
-												marginRight: getResponsiveWidth(20),
+												flexDirection: 'row',
 											}}>
-												<Text style={{
-													fontSize: getResponsiveHeight(12.5),
-													fontFamily: 'Poppins-Regular',
-													color: '#f1f1f1',
-												}}>
-													{timeConverter(item.dueOn).date}
-												</Text>
-												<Text style={{
-													fontSize: getResponsiveHeight(12.5),
-													fontFamily: 'Poppins-Regular',
-													color: '#f1f1f1',
-													marginTop: getResponsiveHeight(4),
-												}}>
-													{day}
-												</Text>
-											</View>
-		
-											<View style={{
-												width: getResponsiveWidth(224),
-												flexDirection: 'column',
-												alignItems: 'flex-start',
-											}}>
-												<Text style={{
-													fontSize: getResponsiveHeight(13),
-													fontFamily: 'Poppins-Medium',
-													maxWidth: getResponsiveWidth(224),
-													color: '#f1f1f1',
-												}}>
-													{doc.formName} due
-												</Text>
-
-												<Text style={{
-													fontSize: getResponsiveHeight(11),
-													fontFamily: 'Poppins-Regular',
-													maxWidth: getResponsiveWidth(224),
-													color: '#cccccc',
-													marginTop: getResponsiveHeight(4),
-												}}>
-													{doc.projectName}
-												</Text>
-					
 												<View style={{
-													alignItems: 'center',
-													justifyContent: 'space-between',
-													flexDirection: 'row',
-													marginTop: getResponsiveHeight(16),
-													maxWidth: getResponsiveWidth(180),
+													flexDirection: 'column',
+													alignItems: 'flex-start',
+													marginRight: getResponsiveWidth(24),
 												}}>
-													<View style={{
-														width: isTablet ? getResponsiveTabletWidth(93) :getResponsiveWidth(180),
-														backgroundColor: '#222222',
-														borderWidth: 0.5,
-														borderColor: '#9a9a9a',
-														borderRadius: 9999,
-														height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
-														flexDirection: 'row',
-														alignItems: 'center',
-														justifyContent: 'space-between'
-													}}>
-														<View style={{
-															backgroundColor: '#76b1cc',
-															borderWidth: 0.5,
-															borderColor: '#9a9a9a',
-															height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
-															flexDirection: 'row',
-															width: isTablet 
-																? getResponsiveTabletWidth(93) 
-																: (item.requiredQuestions > 0 && item.optionalQuestions >= 0 && item.answeredRequired > 0
-																		? (item.answeredRequired / item.requiredQuestions) * 
-																			((item.requiredQuestions / (item.requiredQuestions + item.optionalQuestions)) * getResponsiveWidth(180))
-																		: 0),
-															borderTopLeftRadius: 9999,
-															borderBottomLeftRadius: 9999,
-														}}/>
-														<View style={{
-															flexDirection: 'row',
-															alignItems: 'center',
-														}}>
-															{(item.optionalQuestions !== undefined && item.optionalQuestions > 0) && (
-																<View
-																	style={{
-																		borderWidth: 0.75,
-																		borderColor: '#cccccc',
-																		height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(12),
-																		borderRadius: 9999,
-																		zIndex: 5,
-																	}}
-																/>
-															)}
-															<ImageBackground
-																style={{
-																	backgroundColor: '#cccccc',
-																	borderWidth: 0.5,
-																	borderColor: '#9a9a9a',
-																	height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
-																	flexDirection: 'row',
-																	borderTopRightRadius: 9999,
-																	borderBottomRightRadius: 9999,
-																	opacity: 1,
-																	width: item.optionalQuestions > 0 
-																	? (item.optionalQuestions / (item.requiredQuestions + item.optionalQuestions)) * getResponsiveWidth(180) 
-																	: 0, 
-																}}
-																source={NoiseTexture}
-															>
-																<View style={{
-																	backgroundColor: '#7DA632',
-																	height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
-																	flexDirection: 'row',
-																	width: isTablet 
-																	? getResponsiveTabletWidth(93) 
-																	: (item.requiredQuestions + item.optionalQuestions > 0 
-																			? (item.answeredOptional / item.optionalQuestions) * ((item.optionalQuestions / (item.requiredQuestions + item.optionalQuestions)) * getResponsiveWidth(180))
-																			: 0),
-																	borderTopRightRadius: 9999,
-																	borderBottomRightRadius: 9999,
-																}}/>
-															</ImageBackground>
-														</View>
-													</View> 
 													<Text style={{
-														fontFamily: 'Poppins-SemiBold',
+														fontSize: getResponsiveHeight(12.5),
+														fontFamily: 'Poppins-Regular',
 														color: '#f1f1f1',
-														fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(10),
-														marginLeft: getResponsiveHeight(8),
 													}}>
-														{item.answeredRequired && item.requiredQuestions ? Math.ceil((item.answeredRequired / item.requiredQuestions) * 100) : 0}%
+														{timeConverter(item.dueOn).date}
+													</Text>
+													<Text style={{
+														fontSize: getResponsiveHeight(12.5),
+														fontFamily: 'Poppins-Regular',
+														color: '#f1f1f1',
+														marginTop: getResponsiveHeight(4),
+													}}>
+														{day}
 													</Text>
 												</View>
-												<Text style={{
-													fontFamily: (item.requiredQuestions || item.answeredRequired || item.answeredOptional || item.optionalQuestions) ? 'Poppins-Regular' : "Poppins-Italic",
-													color: (item.requiredQuestions || item.answeredRequired || item.answeredOptional || item.optionalQuestions) ? '#f1f1f1' : "#ededed",
-													fontSize:getResponsiveHeight(10.5),
-													marginTop: getResponsiveHeight(4),
-												}}>
-													{(item.requiredQuestions || item.answeredRequired || item.answeredOptional || item.optionalQuestions) ? `${item.answeredRequired}/${item.requiredQuestions} REQUIRED, ${item.answeredOptional}/${item.optionalQuestions} OPTIONAL` : 'Not Started'}
-												</Text>
-												{/* <View style={{
-													backgroundColor: '#DCC38C',
-													paddingVertical: getResponsiveHeight(1),
-													paddingHorizontal: getResponsiveWidth(8),
-													borderRadius: 99999,
-													marginTop: getResponsiveHeight(8),
+			
+												<View style={{
+													width: getResponsiveWidth(220),
+													flexDirection: 'column',
+													alignItems: 'flex-start',
 												}}>
 													<Text style={{
-														fontSize: getResponsiveHeight(11.5),
+														fontSize: getResponsiveHeight(13),
 														fontFamily: 'Poppins-Medium',
-														color: '#171717',
+														maxWidth: getResponsiveWidth(220),
+														color: '#f1f1f1',
 													}}>
-														EcoDocs
+														{doc.formName}{' '}
+															<Text style={{
+																fontSize: getResponsiveHeight(13),
+																fontFamily: 'Poppins-Regular',
+																maxWidth: getResponsiveWidth(220),
+																color: '#f1f1f1',
+															}}>
+																due
+															</Text>
 													</Text>
-												</View> */}
-											</View>
-										</View>
-		
-										<SvgButton
-											onPress={() => {setShowSurveySlideUp(true)}}
-										>
-											<EcoMore 
-												height={getResponsiveHeight(15)}
-											/>
-										</SvgButton>
 
-									</TouchableOpacity>
+													<Text style={{
+														fontSize: getResponsiveHeight(11.5),
+														fontFamily: 'Poppins-Regular',
+														maxWidth: getResponsiveWidth(220),
+														color: '#cccccc',
+														marginTop: getResponsiveHeight(4),
+													}}>
+														{doc.projectName}
+													</Text>
+						
+													<View style={{
+														alignItems: 'center',
+														justifyContent: 'space-between',
+														flexDirection: 'row',
+														marginTop: getResponsiveHeight(14),
+														maxWidth: getResponsiveWidth(180),
+													}}>
+														<View style={{
+															width: isTablet ? getResponsiveTabletWidth(93) :getResponsiveWidth(180),
+															backgroundColor: '#222222',
+															borderWidth: 0.5,
+															borderColor: '#9a9a9a',
+															borderRadius: 9999,
+															height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+															flexDirection: 'row',
+															alignItems: 'center',
+															justifyContent: 'space-between'
+														}}>
+															<View style={{
+																backgroundColor: '#76b1cc',
+																borderWidth: 0.5,
+																borderColor: '#9a9a9a',
+																height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+																flexDirection: 'row',
+																width: isTablet 
+																	? getResponsiveTabletWidth(93) 
+																	: (item.requiredQuestions > 0 && item.optionalQuestions >= 0 && item.answeredRequired > 0
+																			? (item.answeredRequired / item.requiredQuestions) * 
+																				((item.requiredQuestions / (item.requiredQuestions + item.optionalQuestions)) * getResponsiveWidth(180))
+																			: 0),
+																borderTopLeftRadius: 9999,
+																borderBottomLeftRadius: 9999,
+															}}/>
+															<View style={{
+																flexDirection: 'row',
+																alignItems: 'center',
+															}}>
+																{(item.optionalQuestions !== undefined && item.optionalQuestions > 0) && (
+																	<View
+																		style={{
+																			borderWidth: 0.75,
+																			borderColor: '#cccccc',
+																			height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(12),
+																			borderRadius: 9999,
+																			zIndex: 5,
+																		}}
+																	/>
+																)}
+																<ImageBackground
+																	style={{
+																		backgroundColor: '#cccccc',
+																		borderWidth: 0.5,
+																		borderColor: '#9a9a9a',
+																		height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+																		flexDirection: 'row',
+																		borderTopRightRadius: 9999,
+																		borderBottomRightRadius: 9999,
+																		opacity: 1,
+																		width: item.optionalQuestions > 0 
+																		? (item.optionalQuestions / (item.requiredQuestions + item.optionalQuestions)) * getResponsiveWidth(180) 
+																		: 0, 
+																	}}
+																	source={NoiseTexture}
+																>
+																	<View style={{
+																		backgroundColor: '#7DA632',
+																		height: isTablet ? getResponsiveTabletHeight(8) : getResponsiveHeight(6),
+																		flexDirection: 'row',
+																		width: isTablet 
+																		? getResponsiveTabletWidth(93) 
+																		: (item.requiredQuestions + item.optionalQuestions > 0 
+																				? (item.answeredOptional / item.optionalQuestions) * ((item.optionalQuestions / (item.requiredQuestions + item.optionalQuestions)) * getResponsiveWidth(180))
+																				: 0),
+																		borderTopRightRadius: 9999,
+																		borderBottomRightRadius: 9999,
+																	}}/>
+																</ImageBackground>
+															</View>
+														</View> 
+														<Text style={{
+															fontFamily: 'Poppins-SemiBold',
+															color: '#f1f1f1',
+															fontSize: isTablet ? getResponsiveTabletHeight(12) : getResponsiveHeight(10),
+															marginLeft: getResponsiveHeight(8),
+														}}>
+															{item.answeredRequired && item.requiredQuestions ? Math.ceil((item.answeredRequired / item.requiredQuestions) * 100) : 0}%
+														</Text>
+													</View>
+													<Text style={{
+														fontFamily: (item.answeredRequired===0 && item.answeredOptional === 0) ? 'Poppins-Italic' : "Poppins-Regular",
+														color: (item.answeredRequired===0 && item.answeredOptional === 0) ? '#ededed' : "#f1f1f1",
+														fontSize:getResponsiveHeight(11),
+														marginTop: getResponsiveHeight(4),
+													}}>
+														{(item.answeredRequired===0 && item.answeredOptional === 0) ? 'Not Started' : `${item.answeredRequired}/${item.requiredQuestions} REQUIRED, ${item.answeredOptional}/${item.optionalQuestions} OPTIONAL`}
+													</Text>
+													{/* <View style={{
+														backgroundColor: '#DCC38C',
+														paddingVertical: getResponsiveHeight(1),
+														paddingHorizontal: getResponsiveWidth(8),
+														borderRadius: 99999,
+														marginTop: getResponsiveHeight(8),
+													}}>
+														<Text style={{
+															fontSize: getResponsiveHeight(11.5),
+															fontFamily: 'Poppins-Medium',
+															color: '#171717',
+														}}>
+															EcoDocs
+														</Text>
+													</View> */}
+												</View>
+											</View>
+			
+											<SvgButton
+												onPress={() => {
+													setShowSurveySlideUp(true);
+													dispatch(replaceSelectedSurvey(item));
+													dispatch(replaceSelectedDoc(doc));
+												}}
+											>
+												<EcoMore 
+													height={getResponsiveHeight(18)}
+												/>
+											</SvgButton>
+
+										</TouchableOpacity>
+									</>
 								)
 							} else {
 								return null

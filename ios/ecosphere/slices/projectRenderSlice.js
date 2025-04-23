@@ -58,6 +58,8 @@ const projectRendersSlice = createSlice({
     endTimeMath: null,
     schedule: [],
     allForms: [],
+    selectedDoc: null, 
+    selectedSurvey: null,
   },
   reducers: {
     openFocus: state => {
@@ -315,7 +317,17 @@ const projectRendersSlice = createSlice({
     replaceAllForms: (state, action) => {
       if (Array.isArray(action.payload))
       state.allForms = action.payload
-    }
+    },
+    replaceSelectedDoc: (state, action) => {
+      if (action.payload) {
+        state.selectedDoc = action.payload
+      }
+    },
+    replaceSelectedSurvey: (state, action) => {
+      if (action.payload) {
+        state.selectedSurvey = action.payload
+      }
+    },
   }
 })
     
@@ -392,6 +404,8 @@ export const {
   replaceEndTimeMath,
   replaceSchedule,
   replaceAllForms,
+  replaceSelectedDoc,
+  replaceSelectedSurvey,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -448,5 +462,7 @@ export const selectStartTimeMath = state => state.projectRender.startTimeMath
 export const selectEndTimeMath = state => state.projectRender.endTimeMath
 export const selectSchedule = state => state.projectRender.schedule
 export const selectAllForms = state => state.projectRender.allForms
+export const selectSelectedDoc = state => state.projectRender.selectedDoc
+export const selectSelectedSurvey = state => state.projectRender.selectedSurvey
 
 export default projectRendersSlice.reducer

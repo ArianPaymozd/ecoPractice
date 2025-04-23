@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg } from '../../helpers/fetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
-import { replaceAllForms, selectAllForms, replaceSchedule, selectSchedule, selectStartTimeMath, selectEndTimeMath, replaceEndTimeMath, replaceStartTimeMath, replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
+import { selectSelectedSurvey, selectSelectedDoc, replaceAllForms, selectAllForms, replaceSchedule, selectSchedule, selectStartTimeMath, selectEndTimeMath, replaceEndTimeMath, replaceStartTimeMath, replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
 import { replaceEvents, selectEvents } from '../../../slices/globalDataSlice';
 import Fuse from 'fuse.js';
 import { refresh } from '@react-native-community/netinfo';
@@ -72,6 +72,7 @@ const useAlertHelpers = () => {
   const [showEventDetails, setShowEventDetails] = useState(false); 
   const [showSurveySlideUp, setShowSurveySlideUp] = useState(false);
   const [showEventSlideUp, setShowEventSlideUp] = useState(false);
+  const [showDeleteReminder, setShowDeleteReminder] = useState(false);
 
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
@@ -92,6 +93,8 @@ const useAlertHelpers = () => {
   const endTimeMath = useSelector(selectEndTimeMath);
   const schedule = useSelector(selectSchedule);
   const allForms = useSelector(selectAllForms);
+  const selectedSurvey = useSelector(selectSelectedSurvey);
+  const selectedDoc = useSelector(selectSelectedDoc);
   
       
       
@@ -325,6 +328,12 @@ const useAlertHelpers = () => {
       
       
   // HANDLERS
+  const handleRemoveSurveyReminder = async(survey) => {
+    const filteredSurveys = schedule.filter((item) => item.surveyID !== survey.surveyID);
+    const newSchedule = [...events, ...filteredSurveys];
+    dispatch(replaceSchedule(newSchedule));
+  }
+
   const handleEditRule = (key, value) => {
     let rule = repeatRule
     if (key === "freq") {
@@ -800,6 +809,7 @@ const useAlertHelpers = () => {
       showEventDetails, setShowEventDetails,
       showSurveySlideUp, setShowSurveySlideUp,
       showEventSlideUp, setShowEventSlideUp,
+      showDeleteReminder, setShowDeleteReminder,
       eventTitle,
       eventLocation,
       eventDescription,
@@ -819,6 +829,8 @@ const useAlertHelpers = () => {
       endTimeMath,
       schedule,
       allForms,
+      selectedSurvey,
+      selectedDoc,
 
 
 
@@ -852,6 +864,7 @@ const useAlertHelpers = () => {
       handleEditRule,
       handleRemoveKey,
       handleClearEventForm,
+      handleRemoveSurveyReminder,
     }
   }
       
