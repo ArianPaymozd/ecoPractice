@@ -5,7 +5,7 @@ import { getShowPagesController, updateUserAttributeController } from "../ecosph
 import { createFormController, deleteFormController, docUpload, docUploadController, getFormController, getFormsController, getFormVersionController, moveFormController, updateFormAttributeController, useTemplateController } from "./LocalData/controllers/formControllers";
 import { addElementsController, deleteElementController, getElementsController, updateElementAttributeController, updateElementImageController, updateElementsController } from "./LocalData/controllers/elementControllers";
 import { addNewVersionController, deleteVersionController, getVersionsController } from "./LocalData/controllers/versionControllers";
-import { addNewSurveyController, completeSurveyController, copySurveyController, getSurveyController, getSurveysController, replaceSurveyController, updateSurveyController, updateSurveyElementImageController } from "./LocalData/controllers/surveyControllers";
+import { addNewSurveyController, completeSurveyController, copySurveyController, getSurveyController, getSurveysController, replaceSurveyController, updateSurveyAttributeController, updateSurveyController, updateSurveyElementImageController } from "./LocalData/controllers/surveyControllers";
 import { addTagController, deleteTagController, getFormsByTagController, getProjectTagsController, getTagsController } from "./LocalData/controllers/tagControllers";
 
 export const createFetchHelpers = (context) => {
@@ -610,7 +610,9 @@ export const createFetchHelpers = (context) => {
     await updateSurveyController({
       elements: elements,
       answeredQuestions: answeredQuestions,
-      totalQuestions: totalQuestions
+      totalQuestions: totalQuestions,
+      surveyID: elements[0].surveyID,
+      versionID: elements[0].versionID
     })
   }
 
@@ -650,7 +652,7 @@ export const createFetchHelpers = (context) => {
     //     }
     //   ),
     // });
-    await updateSurveyController({
+    await updateSurveyAttributeController({
       formID: formID,
       versionID: versionID,
       key: key,

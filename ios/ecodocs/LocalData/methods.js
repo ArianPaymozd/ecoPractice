@@ -43,6 +43,7 @@ export const findOneAndUpdate = async (collection, match, update) => {
     if (matched) {
       for (const key of Object.keys(update)) {
         i[key] = update[key]
+        i.offlineEdited = true
       }
       data[index] = i
       found = true

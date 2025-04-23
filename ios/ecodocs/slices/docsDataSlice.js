@@ -76,7 +76,6 @@ const docsDataSlice = createSlice({
           els.push(e)
         }
       }
-      console.log("ELEMENTS", els)
       state.surveyElements = els
     },
     replaceShownPages: (state, action) => {

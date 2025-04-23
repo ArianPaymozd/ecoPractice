@@ -129,9 +129,9 @@ export const replaceSurveyController = async (req) => {
 }
 
 export const updateSurveyController = async (req) => {
-  const {elements, answeredQuestions, totalQuestions} = req;
-  const surveyID = elements[0].surveyID
-  const versionID = elements[0].versionID
+  const {elements, answeredQuestions, totalQuestions, surveyID, versionID} = req;
+  console.log("UPDATE SURVEY CONTROLLER")
+  // if (elements === undefined) return
   const newSurveys = await findOneAndUpdate(
     "Surveys",
     {
@@ -146,13 +146,13 @@ export const updateSurveyController = async (req) => {
   store.dispatch({type: 'docs/replaceSurveysModel', payload: newSurveys})
   const SurveyElements = JSON.parse(await AsyncStorage.getItem("SurveyElements"));
   const newElements = [...SurveyElements].map((element) => {
-    delete element._id
-    if (elements.some((e) => e._id === element._id)) {
-      return elements.find((e) => e._id === element._id);
+    if (elements.some((e) => e.elementID === element.elementID && e.versionID === element.versionID && e.surveyID === element.surveyID)) {
+      return elements.find((e) => e.elementID === element.elementID && e.versionID === element.versionID && e.surveyID === element.surveyID);
     } else {
       return element;
     }
   })
+  console.log("NEW ELEMENT LENGTHS", newElements.length, SurveyElements.length)
   store.dispatch({type: 'docs/replaceSurveyElementsModel', payload: newElements})
 }
 
