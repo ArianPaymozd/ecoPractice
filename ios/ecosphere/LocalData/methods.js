@@ -44,6 +44,7 @@ export const findOneAndUpdate = async (collection, match, update) => {
       for (const key of Object.keys(update)) {
         i[key] = update[key]
       }
+      i.offlineEdited = true
       data[index] = i
       found = true
       break
@@ -65,6 +66,7 @@ export const updateMany = (data, match, update) => {
       for (const key of Object.keys(update)) {
         i[key] = update[key]
       }
+      i.offlineEdited = true
       newData[index] = i
       found = true
     }

@@ -495,6 +495,62 @@ export function ContextProvider({ children }) {
     }
   }
 
+  const syncLocalData = async () => {
+    const Roles = JSON.parse(await AsyncStorage.getItem('Roles'))
+    const Projects = JSON.parse(await AsyncStorage.getItem('Projects'))
+    const Folders = JSON.parse(await AsyncStorage.getItem('Folders'))
+    const Permissions = JSON.parse(await AsyncStorage.getItem('Permissions'))
+    const Stations = JSON.parse(await AsyncStorage.getItem('Stations'))
+    const Images = JSON.parse(await AsyncStorage.getItem('Images'))
+    const Forms = JSON.parse(await AsyncStorage.getItem('Forms'))
+    const Elements = JSON.parse(await AsyncStorage.getItem('Elements'))
+    const Surveys = JSON.parse(await AsyncStorage.getItem('Surveys'))
+    const SurveyElements = JSON.parse(await AsyncStorage.getItem('SurveyElements'))
+    const Versions = JSON.parse(await AsyncStorage.getItem('Versions'))
+    const Tags = JSON.parse(await AsyncStorage.getItem('Tags'))
+
+    const roles = Roles.filter((i) => i.offlineEdited || i._id === undefined);
+    const projects = Projects.filter((i) => i.offlineEdited || i._id === undefined);
+    const folders = Folders.filter((i) => i.offlineEdited || i._id === undefined);
+    const permissions = Permissions.filter((i) => i.offlineEdited || i._id === undefined);
+    const stations = Stations.filter((i) => i.offlineEdited || i._id === undefined);
+    const images = Images.filter((i) => i.offlineEdited || i._id === undefined);
+    const forms = Forms.filter((i) => i.offlineEdited || i._id === undefined);
+    const elements = Elements.filter((i) => i.offlineEdited || i._id === undefined);
+    const surveys = Surveys.filter((i) => i.offlineEdited || i._id === undefined);
+    const surveyElements = SurveyElements.filter((i) => i.offlineEdited || i._id === undefined);
+    const versions = Versions.filter((i) => i.offlineEdited || i._id === undefined);
+    const tags = Tags.filter((i) => i.offlineEdited || i._id === undefined);
+
+    const reqBody = {
+      roles,
+      projects,
+      folders,
+      permissions,
+      stations,
+      images,
+      forms,
+      elements,
+      surveys,
+      surveyElements,
+      versions,
+      tags,
+      orgCode: orgCode,
+      syncVersion: org.syncVersion
+    }
+
+    await fetch(`${Config.ECOSPHERE_SERVER}/api/org/sync`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(reqBody),
+    })
+
+    await fillLocalData(userEmail, orgCode);
+  }
+
 
 const useKeyboard = (respond = true) => {
   const [keyboardHeight, setKeyboardHeight] = useState(0);
