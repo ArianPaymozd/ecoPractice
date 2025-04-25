@@ -538,8 +538,9 @@ export function ContextProvider({ children }) {
       orgCode: orgCode,
       syncVersion: org.syncVersion
     }
+    console.log("REQ BODY", reqBody)
 
-    await fetch(`${Config.ECOSPHERE_SERVER}/api/org/sync`, {
+    await fetch(`${Config.ECOSPHERE_SERVER}/api/org/sync-local`, {
       method: 'POST',
       headers: {
         Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -659,6 +660,7 @@ const useKeyboard = (respond = true) => {
         getResponsiveTabletHeight,
         getResponsiveTabletWidth,
         fillLocalData,
+        syncLocalData,
       }}
     >
       {children}

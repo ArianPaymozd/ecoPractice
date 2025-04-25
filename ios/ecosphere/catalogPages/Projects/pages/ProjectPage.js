@@ -68,6 +68,7 @@ const ProjectPage = ({ useProjectHelpers }) => {
     userRole,
     isTablet,
     images,
+    syncLocalData
   } = useUniversalState();
 
   const {
@@ -150,8 +151,9 @@ const ProjectPage = ({ useProjectHelpers }) => {
               {isConnected && userRole.role < 2 && <TouchableOpacity
                 hitSlop={getResponsiveHeight(10)}
                 onPress={() => {
-                  dispatch(openArchive())
-                  setShowMainNav(false)
+                  // dispatch(openArchive())
+                  // setShowMainNav(false)
+                  syncLocalData();
                 }}
               >
                 <View>
