@@ -14,6 +14,7 @@ import DataCenterExpanded from './DataCenterExpanded';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import EcoBack from '../../../assets/icons/EcoBack.svg';
 import EcoCalendar from '../../../assets/icons/EcoCalendar.svg';
+import EcoNormalCalendar from '../../../assets/icons/EcoNormalCalendar.svg';
 import EcoClock from '../../../assets/icons/EcoClock.svg';
 import EcoNewEvent from '../../../assets/icons/EcoNewEvent.svg';
 import EcoMore from '../../../assets/icons/EcoMore.svg';
@@ -47,6 +48,8 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 		gridCalendar, setGridCalendar,
 		showNewEvent, setShowNewEvent,
 		showSurveySlideUp, setShowSurveySlideUp,
+		selectedEvents, setSelectedEvents,
+		showProjectReminders, setShowProjectReminders,
 		events,
 		schedule,
 		allForms,
@@ -65,7 +68,6 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 	const dispatch = useDispatch();
 
 	const [selectedDate, setSelectedDate] = useState(null);
-  const [selectedEvents, setSelectedEvents] = useState([]);
 	const [dateSelected, setDateSelected] = useState(false);
 
 
@@ -135,7 +137,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 				paddingHorizontal: getResponsiveWidth(16),
 				marginTop: getResponsiveHeight(44),
 				justifyContent: 'space-between',
-				marginBottom: getResponsiveHeight(16),
+				marginBottom: getResponsiveHeight(24),
 			}}>
 				<TouchableOpacity 
 					onPress={() => dateSelected ? setDateSelected(false) : setShowDCCalendar(false)}
@@ -168,6 +170,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 						style={{
 							marginRight: getResponsiveWidth(20),
 						}}
+						onPress={() => setShowProjectReminders(true)}
 					>
 						<EcoClock />
 					</SvgButton>
@@ -175,11 +178,13 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 					<SvgButton 
 					onPress={() => {
 						setGridCalendar(!gridCalendar);
+						setSelectedDate(null);
+						setDateSelected(false);
 						handleGenerateCalendarArray(currentYear, currentMonth);
 					}}
 					hitSlop={getResponsiveHeight(10)}
 				>
-					<EcoCalendar />
+					{gridCalendar ? <EcoNormalCalendar/> : <EcoCalendar />}
 				</SvgButton>
 				</View>
 
@@ -290,7 +295,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 												maxWidth: getResponsiveWidth(219),
 												flexDirection: 'column',
 												alignItems: 'flex-start',
-												backgroundColor: item.eventColor.color !== '#8f8f8f' ? event.eventColor.color : 'transparent',
+												backgroundColor: item.color !== '#808080' ? item.color : 'transparent',
 												borderRadius: 2, 
 												paddingVertical: getResponsiveHeight(4),
 												paddingHorizontal: getResponsiveWidth(8),
@@ -298,7 +303,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 												<Text style={{
 													fontSize: getResponsiveHeight(13),
 													fontFamily: 'Poppins-Medium',
-													color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+													color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
 													maxWidth: getResponsiveWidth(203),
 												}}>
 													{item.eventTitle}
@@ -308,7 +313,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 													<Text style={{
 														fontSize: getResponsiveHeight(11),
 														fontFamily: 'Poppins-Regular',
-														color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+														color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
 														maxWidth: getResponsiveWidth(203),
 													}}>
 														{`${item.eventTimeStart} - ${item.eventTimeEnd}`}
@@ -319,7 +324,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 													<Text style={{
 														fontSize: getResponsiveHeight(11),
 														fontFamily: 'Poppins-Regular',
-														color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+														color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
 														maxWidth: getResponsiveWidth(203),
 													}}>
 														{item.eventLocation}
@@ -528,7 +533,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 												maxWidth: getResponsiveWidth(219),
 												flexDirection: 'column',
 												alignItems: 'flex-start',
-												backgroundColor: item.eventColor.color !== '#8f8f8f' ? event.eventColor.color : 'transparent',
+												backgroundColor: item.color !== '#808080' ? item.color : 'transparent',
 												borderRadius: 2, 
 												paddingVertical: getResponsiveHeight(4),
 												paddingHorizontal: getResponsiveWidth(8),
@@ -536,7 +541,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 												<Text style={{
 													fontSize: getResponsiveHeight(13),
 													fontFamily: 'Poppins-Medium',
-													color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+													color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
 													maxWidth: getResponsiveWidth(203),
 												}}>
 													{item.eventTitle}
@@ -546,7 +551,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 													<Text style={{
 														fontSize: getResponsiveHeight(11),
 														fontFamily: 'Poppins-Regular',
-														color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+														color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
 														maxWidth: getResponsiveWidth(203),
 													}}>
 														{`${item.eventTimeStart} - ${item.eventTimeEnd}`}
@@ -557,7 +562,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 													<Text style={{
 														fontSize: getResponsiveHeight(11),
 														fontFamily: 'Poppins-Regular',
-														color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+														color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
 														maxWidth: getResponsiveWidth(203),
 													}}>
 														{item.eventLocation}

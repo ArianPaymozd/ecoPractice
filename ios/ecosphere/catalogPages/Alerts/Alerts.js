@@ -17,6 +17,8 @@ import Location from './pages/Location';
 import LeaveNewEvent from './popups/LeaveNewEvent';
 import EventDetails from './popups/EventDetails';
 import SurveyOptions from './popups/SurveyOptions';
+import EventList from './pages/EventList';
+import ProjectReminders from './popups/ProjectReminders';
 
 
 const Alerts = () => {
@@ -43,7 +45,8 @@ const Alerts = () => {
     showLeaveNewEvent, setShowLeaveNewEvent,
     showEventDetails, setShowEventDetails,
     showSurveySlideUp, setShowSurveySlideUp,
-		showEventSlideUp, setShowEventSlideUp,
+		showEventList, setShowEventList,
+    showProjectReminders, setShowProjectReminders,
     eventColor,
     eventReminder,
 
@@ -119,6 +122,16 @@ const Alerts = () => {
 
       {showSurveySlideUp &&
         <SurveyOptions useAlertHelpers={helpers} />
+      }
+
+      {
+        showEventList &&
+          <EventList useAlertHelpers={helpers} />
+      }
+
+      {
+        showProjectReminders &&
+          <ProjectReminders useAlertHelpers={helpers} />
       }
       
       {/* {showPreview && <PreviewPage useAlertHelpers={helpers} />} */}

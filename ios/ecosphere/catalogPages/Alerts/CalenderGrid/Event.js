@@ -2,7 +2,7 @@ import { Pressable, Text, Touchable, TouchableOpacity, View, ImageBackground } f
 import { useUniversalState } from "../../../../Context"
 import { useDispatch } from 'react-redux';
 
-const Event = ({event}) => {
+const Event = ({useAlertHelpers, event}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
@@ -10,14 +10,28 @@ const Event = ({event}) => {
 		deviceWidth,
   } = useUniversalState();
 
+  const {
+    handleGenerateCalendarArray,
+    schedule, 
+    events,
+    allForms,
+    currentMonth,
+    currentYear,
+    calendarDays,
+  } = useAlertHelpers
+
   const dispatch = useDispatch();
+
+  const form = allForms.find(i => i.formID === event.formID)
   
   return (
     <View
       style={{
-        backgroundColor: event.color ? event.color : "#8f8f8f",
+        backgroundColor: event.color ? event.color : "#808080",
         padding: getResponsiveHeight(2),
-        width: "100%"
+        width: "100%",
+        marginBottom: getResponsiveHeight(0.5),
+        borderRadius: getResponsiveHeight(0),
       }}
     >
       <Text
@@ -26,8 +40,13 @@ const Event = ({event}) => {
           fontSize: getResponsiveHeight(11),
           fontFamily: "Poppins-Regular",
         }}
+        numberOfLines={1}
+        ellipsizeMode="tail"
       >
-        {event.eventID ? event.title : `${event.formName} due`}
+        {
+          event.eventID ? event.title :
+          `${form.formName} due`
+        }
       </Text>
     </View>
   )

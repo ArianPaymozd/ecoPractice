@@ -20,8 +20,6 @@ const CalenderGrid = ({useAlertHelpers}) => {
 		deviceWidth,
   } = useUniversalState();
 
-  //paras based on what's on the reg calendar
-
   const {
     handleGenerateCalendarArray,
     schedule, 
@@ -76,7 +74,7 @@ const CalenderGrid = ({useAlertHelpers}) => {
         width: "100%",
         paddingHorizontal: getResponsiveHeight(16),
         paddingBottom: getResponsiveHeight(8),
-        marginTop: getResponsiveHeight(20),
+        marginTop: getResponsiveHeight(8),
       }}>
         <SvgButton
           onPress={() => handlePrevMonth()}
@@ -88,7 +86,7 @@ const CalenderGrid = ({useAlertHelpers}) => {
         </SvgButton>
 
         <Text style={{
-          fontSize: getResponsiveHeight(15),
+          fontSize: getResponsiveHeight(13.5),
           color: "#f1f1f1",
           fontFamily: "Poppins-Regular",
         }}>
@@ -141,7 +139,8 @@ const CalenderGrid = ({useAlertHelpers}) => {
         height: "100%",
       }}>
         {calendarDays.map((i, index) => {
-          return <DateBox useAlertHelpers={useAlertHelpers} 
+          return <DateBox 
+            useAlertHelpers={useAlertHelpers}  
             date={i} 
             key={index}
           />

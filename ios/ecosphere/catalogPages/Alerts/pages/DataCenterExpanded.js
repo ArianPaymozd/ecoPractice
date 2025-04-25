@@ -13,10 +13,10 @@ import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import Svg from 'react-native-svg';
 import NoiseTexture from '../../../assets/NoiseTexture.png';
-import { replaceSelectedDoc, replaceSelectedSurvey } from '../../../slices/projectRenderSlice';
+import { replaceCurrentMonth, replaceCurrentYear,replaceSelectedDoc, replaceSelectedSurvey } from '../../../slices/projectRenderSlice';
 import { replaceDocID, replaceDocUserState, replaceDocsSurveyVersion, replaceProjectID } from '../../../../slices/globalDataSlice';
 import { replaceAppState } from '../../../../slices/globalValuesSlice';
-
+import CalendarNormal from './CalendarNormal';
 
 
 const DataCenterExpanded = ({useAlertHelpers}) => {
@@ -45,6 +45,8 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 		events,
 		schedule,
 		allForms,
+		currentMonth,
+		currentYear,
   } = useAlertHelpers
 
 	const dispatch = useDispatch();
@@ -60,7 +62,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 					alignItems: 'center',
 					justifyContent: 'space-between', 
 					paddingHorizontal: getResponsiveWidth(16),
-					marginBottom: getResponsiveHeight(16),
+					marginBottom: getResponsiveHeight(20),
 				}}>
 					<View style={{
 						flexDirection: 'row',
@@ -103,6 +105,14 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 						</Text>
 						<EcoContinue />
 					</TouchableOpacity>
+				</View>
+
+				<View style={{
+					marginBottom: getResponsiveHeight(12),
+				}}>
+					{
+						<CalendarNormal useAlertHelpers={useAlertHelpers} />
+					}
 				</View>
 				
 				<View style={{
@@ -158,7 +168,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 												maxWidth: getResponsiveWidth(219),
 												flexDirection: 'column',
 												alignItems: 'flex-start',
-												backgroundColor: item.eventColor.color !== '#8f8f8f' ? event.eventColor.color : 'transparent',
+												backgroundColor: item.eventColor.color !== '#808080' ? event.eventColor.color : 'transparent',
 												borderRadius: 2, 
 												paddingVertical: getResponsiveHeight(4),
 												paddingHorizontal: getResponsiveWidth(8),
@@ -166,7 +176,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 												<Text style={{
 													fontSize: getResponsiveHeight(13),
 													fontFamily: 'Poppins-Medium',
-													color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+													color: item.eventColor.color !== '#808080' ? '#171717' : '#f1f1f1',
 													maxWidth: getResponsiveWidth(203),
 												}}>
 													{item.eventTitle}
@@ -176,7 +186,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 													<Text style={{
 														fontSize: getResponsiveHeight(11),
 														fontFamily: 'Poppins-Regular',
-														color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+														color: item.eventColor.color !== '#808080' ? '#171717' : '#f1f1f1',
 														maxWidth: getResponsiveWidth(203),
 													}}>
 														{`${item.eventTimeStart} - ${item.eventTimeEnd}`}
@@ -187,7 +197,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 													<Text style={{
 														fontSize: getResponsiveHeight(11),
 														fontFamily: 'Poppins-Regular',
-														color: item.eventColor.color !== '#8f8f8f' ? '#171717' : '#f1f1f1',
+														color: item.eventColor.color !== '#808080' ? '#171717' : '#f1f1f1',
 														maxWidth: getResponsiveWidth(203),
 													}}>
 														{item.eventLocation}

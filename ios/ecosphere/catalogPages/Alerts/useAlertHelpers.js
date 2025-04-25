@@ -73,6 +73,9 @@ const useAlertHelpers = () => {
   const [showSurveySlideUp, setShowSurveySlideUp] = useState(false);
   const [showEventSlideUp, setShowEventSlideUp] = useState(false);
   const [showDeleteReminder, setShowDeleteReminder] = useState(false);
+  const [showEventList, setShowEventList] = useState(false);
+  const [selectedEvents, setSelectedEvents] = useState([]);
+  const [showProjectReminders, setShowProjectReminders] = useState(false);
 
 
   const eventTitle = useSelector(selectEventTitle);
@@ -120,7 +123,7 @@ const useAlertHelpers = () => {
   ];
 
   const eventColors = [
-    {color: '#8f8f8f', label: 'None'},
+    {color: '#808080', label: 'None'},
     {color: '#B89D9D', label: 'Pale Rose'},
     {color: '#C7D3D6', label: 'Moonstone'},
     {color: '#D1CBC1', label: 'Dawn'},
@@ -330,12 +333,22 @@ const useAlertHelpers = () => {
     dispatch(replaceSchedule(sortedData));
 
   }
-    
-      
       
       
       
   // HANDLERS
+	const handleGridDayPress = (day) => {
+    const eventsOnDate = schedule.filter(event => {
+			const timestamp = event.dueOn || event.dateFrameStart;
+      const dayStart = Math.floor(new Date(currentYear, currentMonth - 1, day).getTime() / 1000);
+			const nextDay = Math.floor(new Date(currentYear, currentMonth - 1, day + 1).getTime() / 1000) - 1;
+      return timestamp >= dayStart && timestamp <= nextDay;
+		});
+    
+    setSelectedEvents(eventsOnDate);
+    setShowEventList(true);
+  };
+
   const handleGenerateCalendarArray = (mockYear, mockMonth) => {
     const monthIndex   = mockMonth - 1;
     const daysInMonth  = new Date(mockYear, mockMonth, 0).getDate(); //1-31
@@ -558,7 +571,7 @@ const useAlertHelpers = () => {
           timeFrameStart: eventAllDay===false && eventTimeStart ? eventTimeStart : null,
           timeFrameEnd: eventAllDay===false && eventTimeEnd ? eventTimeEnd : null,
           guests: eventGuests.length > 0 ? eventGuests : null,
-          color: Object.keys(eventColor).length > 0 ? eventColor.color : '#8f8f8f',
+          color: Object.keys(eventColor).length > 0 ? eventColor.color : '#808080',
           description: eventDescription ? eventDescription : null,
           repeatType: selectedFrequency ? selectedFrequency : null,
           repeatRule: repeatRule ? repeatRule : null,
@@ -832,6 +845,9 @@ const useAlertHelpers = () => {
       showSurveySlideUp, setShowSurveySlideUp,
       showEventSlideUp, setShowEventSlideUp,
       showDeleteReminder, setShowDeleteReminder,
+      showEventList, setShowEventList,
+      selectedEvents, setSelectedEvents,
+      showProjectReminders, setShowProjectReminders,
       eventTitle,
       eventLocation,
       eventDescription,
@@ -891,6 +907,7 @@ const useAlertHelpers = () => {
       handleClearEventForm,
       handleRemoveSurveyReminder,
       handleGenerateCalendarArray,
+      handleGridDayPress,
     }
   }
       

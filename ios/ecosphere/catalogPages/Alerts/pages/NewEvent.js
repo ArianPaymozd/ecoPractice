@@ -646,7 +646,7 @@ const NewEvent = ({useAlertHelpers}) => {
 									height: getResponsiveHeight(22),
 									width: getResponsiveWidth(22),
 									borderRadius: 2, 
-									backgroundColor: eventColor.color ? eventColor.color : '#8f8f8f',
+									backgroundColor: eventColor.color ? eventColor.color : '#808080',
 									marginRight: getResponsiveWidth(12),
 								}}/>
 								<Text style={{
