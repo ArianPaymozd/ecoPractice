@@ -18,10 +18,11 @@ import EcoClock from '../../../assets/icons/EcoClock.svg';
 import EcoNewEvent from '../../../assets/icons/EcoNewEvent.svg';
 import EcoMore from '../../../assets/icons/EcoMore.svg';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
-import { replaceSelectedDoc, replaceSelectedSurvey } from '../../../slices/projectRenderSlice';
+import { replaceCurrentYear, replaceCurrentMonth, replaceSelectedDoc, replaceSelectedSurvey } from '../../../slices/projectRenderSlice';
 import { replaceDocID, replaceDocUserState, replaceDocsSurveyVersion } from '../../../../slices/globalDataSlice';
 import { replaceAppState } from '../../../../slices/globalValuesSlice';
 import {Calendar, CalendarList, Agenda} from 'react-native-calendars';
+import CalenderGrid from '../CalenderGrid/CalenderGrid';
 
 
 
@@ -49,6 +50,16 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 		events,
 		schedule,
 		allForms,
+		currentMonth,
+		currentYear,
+		calendarDays,
+
+
+
+		handleGenerateCalendarArray,
+
+
+
   } = useAlertHelpers
 
 	const dispatch = useDispatch();
@@ -56,6 +67,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 	const [selectedDate, setSelectedDate] = useState(null);
   const [selectedEvents, setSelectedEvents] = useState([]);
 	const [dateSelected, setDateSelected] = useState(false);
+
 
 	const getDateString = (timestamp) => {
 		const date = new Date(timestamp * 1000);
@@ -123,6 +135,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 				paddingHorizontal: getResponsiveWidth(16),
 				marginTop: getResponsiveHeight(44),
 				justifyContent: 'space-between',
+				marginBottom: getResponsiveHeight(16),
 			}}>
 				<TouchableOpacity 
 					onPress={() => dateSelected ? setDateSelected(false) : setShowDCCalendar(false)}
@@ -149,7 +162,6 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 				<View style={{
 					flexDirection: 'row',
 					alignItems: 'center',
-					marginBottom: getResponsiveHeight(8),
 				}}>
 					<SvgButton
 						hitSlop={getResponsiveHeight(10)}
@@ -161,7 +173,10 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 					</SvgButton>
 
 					<SvgButton 
-					onPress={() => setGridCalendar(!gridCalendar)}
+					onPress={() => {
+						setGridCalendar(!gridCalendar);
+						handleGenerateCalendarArray(currentYear, currentMonth);
+					}}
 					hitSlop={getResponsiveHeight(10)}
 				>
 					<EcoCalendar />
@@ -170,8 +185,21 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 
 			</View>
 			
-		
+			{gridCalendar ? (
+				<CalenderGrid 
+					year={currentYear} 
+					month={currentMonth} 
+				/>
+			) : (
+				<>
+				</>
+			)}
+
 			<Calendar
+				onMonthChange={(date) => {
+					dispatch(replaceCurrentMonth(date.month));
+					dispatch(replaceCurrentYear(date.year));
+				}}
 				markedDates={processSchedule(schedule)}
 				markingType="multi-dot"
 				onDayPress={handleDayPress}

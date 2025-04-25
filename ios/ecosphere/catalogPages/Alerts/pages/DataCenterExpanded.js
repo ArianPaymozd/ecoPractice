@@ -53,7 +53,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 
   return (
     <>
-		{/* {console.log('schedule', schedule.filter(i => i.formID))} */}
+		{/* {console.log('schedulllllllle', schedule.filter(i => i.formID))} */}
 			<View>
 				<View style={{
 					flexDirection: 'row',

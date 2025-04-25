@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg } from '../../helpers/fetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
-import { selectSelectedSurvey, selectSelectedDoc, replaceAllForms, selectAllForms, replaceSchedule, selectSchedule, selectStartTimeMath, selectEndTimeMath, replaceEndTimeMath, replaceStartTimeMath, replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
+import { selectCalendarDays, selectCurrentYear, selectCurrentMonth, replaceCalendarDays, replaceCurrentYear, replaceCurrentMonth, selectSelectedSurvey, selectSelectedDoc, replaceAllForms, selectAllForms, replaceSchedule, selectSchedule, selectStartTimeMath, selectEndTimeMath, replaceEndTimeMath, replaceStartTimeMath, replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
 import { replaceEvents, selectEvents } from '../../../slices/globalDataSlice';
 import Fuse from 'fuse.js';
 import { refresh } from '@react-native-community/netinfo';
@@ -74,6 +74,7 @@ const useAlertHelpers = () => {
   const [showEventSlideUp, setShowEventSlideUp] = useState(false);
   const [showDeleteReminder, setShowDeleteReminder] = useState(false);
 
+
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
   const eventDescription = useSelector(selectEventDescription);
@@ -95,6 +96,9 @@ const useAlertHelpers = () => {
   const allForms = useSelector(selectAllForms);
   const selectedSurvey = useSelector(selectSelectedSurvey);
   const selectedDoc = useSelector(selectSelectedDoc);
+  const currentYear = useSelector(selectCurrentYear);
+  const currentMonth = useSelector(selectCurrentMonth);
+  const calendarDays = useSelector(selectCalendarDays);
   
       
       
@@ -221,7 +225,11 @@ const useAlertHelpers = () => {
 
   useEffect(() => {
     returnSchedule();
-  }, [projects, events, schedule, allForms]);
+  }, [projects, events]);
+
+  useEffect(() => {
+    handleGenerateCalendarArray(currentYear, currentMonth);
+  }, [currentYear, currentMonth]);
 
 
       
@@ -328,6 +336,20 @@ const useAlertHelpers = () => {
       
       
   // HANDLERS
+  const handleGenerateCalendarArray = (mockYear, mockMonth) => {
+    const monthIndex   = mockMonth - 1;
+    const daysInMonth  = new Date(mockYear, mockMonth, 0).getDate(); //1-31
+    const firstDayIdx  = new Date(mockYear, monthIndex, 1).getDay(); //1-7 of exact month
+  
+    const cal = Array(42).fill(null); //[null, null, null]
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      cal[firstDayIdx + (d - 1)] = d;
+    }
+
+    dispatch(replaceCalendarDays(cal));
+  }
+
   const handleRemoveSurveyReminder = async(survey) => {
     const filteredSurveys = schedule.filter((item) => item.surveyID !== survey.surveyID);
     const newSchedule = [...events, ...filteredSurveys];
@@ -831,6 +853,9 @@ const useAlertHelpers = () => {
       allForms,
       selectedSurvey,
       selectedDoc,
+      currentMonth,
+      currentYear,
+      calendarDays,
 
 
 
@@ -865,6 +890,7 @@ const useAlertHelpers = () => {
       handleRemoveKey,
       handleClearEventForm,
       handleRemoveSurveyReminder,
+      handleGenerateCalendarArray,
     }
   }
       

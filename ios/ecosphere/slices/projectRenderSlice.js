@@ -60,6 +60,9 @@ const projectRendersSlice = createSlice({
     allForms: [],
     selectedDoc: null, 
     selectedSurvey: null,
+    currentMonth: new Date().getMonth() + 1,  
+    currentYear: new Date().getFullYear(),
+    calendarDays: [],
   },
   reducers: {
     openFocus: state => {
@@ -328,6 +331,18 @@ const projectRendersSlice = createSlice({
         state.selectedSurvey = action.payload
       }
     },
+    replaceCalendarDays: (state, action) => {
+      if (Array.isArray(action.payload))
+      state.calendarDays = action.payload
+    },
+    replaceCurrentMonth: (state, action) => {
+      if (typeof action.payload === 'number')
+      state.currentMonth = action.payload
+    },
+    replaceCurrentYear: (state, action) => {
+      if (typeof action.payload === 'number')
+      state.currentYear = action.payload
+    },
   }
 })
     
@@ -406,6 +421,9 @@ export const {
   replaceAllForms,
   replaceSelectedDoc,
   replaceSelectedSurvey,
+  replaceCurrentMonth,
+  replaceCurrentYear,
+  replaceCalendarDays,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -464,5 +482,9 @@ export const selectSchedule = state => state.projectRender.schedule
 export const selectAllForms = state => state.projectRender.allForms
 export const selectSelectedDoc = state => state.projectRender.selectedDoc
 export const selectSelectedSurvey = state => state.projectRender.selectedSurvey
+export const selectCurrentMonth = state => state.projectRender.currentMonth
+export const selectCurrentYear = state => state.projectRender.currentYear
+export const selectCalendarDays = state => state.projectRender.calendarDays
+
 
 export default projectRendersSlice.reducer

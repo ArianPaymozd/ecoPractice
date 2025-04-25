@@ -34,6 +34,7 @@ const DataCenter = ({useAlertHelpers}) => {
 	const dispatch = useDispatch();
 
   return (
+		
     <View style={{
 			width: deviceWidth,
 			height: deviceHeight,
