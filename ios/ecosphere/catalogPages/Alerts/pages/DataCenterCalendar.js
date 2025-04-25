@@ -188,7 +188,8 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 			{gridCalendar ? (
 				<CalenderGrid 
 					year={currentYear} 
-					month={currentMonth} 
+					month={currentMonth}
+					useAlertHelpers={useAlertHelpers}
 				/>
 			) : (
 				<>

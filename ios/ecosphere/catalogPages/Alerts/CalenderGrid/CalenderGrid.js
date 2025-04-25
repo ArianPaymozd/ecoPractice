@@ -12,7 +12,7 @@ import { replaceCalendarDays, replaceCurrentMonth, replaceCurrentYear } from '..
 import { useDispatch } from 'react-redux';
 
 
-const CalenderGrid = () => {
+const CalenderGrid = ({useAlertHelpers}) => {
   const {
     getResponsiveHeight,
     getResponsiveWidth,
@@ -21,7 +21,6 @@ const CalenderGrid = () => {
   } = useUniversalState();
 
   //paras based on what's on the reg calendar
-  const helpers = useAlertHelpers()
 
   const {
     handleGenerateCalendarArray,
@@ -30,7 +29,7 @@ const CalenderGrid = () => {
     currentMonth,
     currentYear,
     calendarDays,
-  } = helpers
+  } = useAlertHelpers
 
   const dispatch = useDispatch();
 
@@ -79,11 +78,12 @@ const CalenderGrid = () => {
         paddingBottom: getResponsiveHeight(8),
         marginTop: getResponsiveHeight(20),
       }}>
-        <SvgButton>
+        <SvgButton
+          onPress={() => handlePrevMonth()}
+        >
           <EcoBack
             width={getResponsiveHeight(16)}
             height={getResponsiveHeight(16)}
-            onPress={handlePrevMonth}
           />
         </SvgButton>
 
@@ -95,12 +95,13 @@ const CalenderGrid = () => {
           {months[currentMonth-1]} {currentYear}
         </Text>
 
-        <SvgButton>
+        <SvgButton
+          onPress={() => handleNextMonth()}
+        >
           <EcoBack
             width={getResponsiveHeight(16)}
             height={getResponsiveHeight(16)}
             transform={[{ rotate: "180deg" }]}
-            onPress={handleNextMonth}
           />
         </SvgButton>
       </View>
@@ -140,7 +141,7 @@ const CalenderGrid = () => {
         height: "100%",
       }}>
         {calendarDays.map((i, index) => {
-          return <DateBox useAlertHelpers={helpers} 
+          return <DateBox useAlertHelpers={useAlertHelpers} 
             date={i} 
             key={index}
           />
