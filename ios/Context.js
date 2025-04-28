@@ -509,17 +509,44 @@ export function ContextProvider({ children }) {
     const Versions = JSON.parse(await AsyncStorage.getItem('Versions'))
     const Tags = JSON.parse(await AsyncStorage.getItem('Tags'))
 
+    const imageUris = []
+    const elementUris = []
+    const surveyElementUris = []
+    const versionUris = []
+
     const roles = Roles.filter((i) => i.offlineEdited || i._id === undefined);
     const projects = Projects.filter((i) => i.offlineEdited || i._id === undefined);
     const folders = Folders.filter((i) => i.offlineEdited || i._id === undefined);
     const permissions = Permissions.filter((i) => i.offlineEdited || i._id === undefined);
     const stations = Stations.filter((i) => i.offlineEdited || i._id === undefined);
-    const images = Images.filter((i) => i.offlineEdited || i._id === undefined);
-    const forms = Forms.filter((i) => i.offlineEdited || i._id === undefined);
-    const elements = Elements.filter((i) => i.offlineEdited || i._id === undefined);
+    const images = Images.filter((i) => {
+      if (i.imageLink && !i.imageLink.includes('https://')) {
+        imageUris.push(i.imageLink);
+      }
+      return i.offlineEdited || i._id === undefined
+    });
+    const forms = Forms.filter((i) => {
+      return i.offlineEdited || i._id === undefined
+    });
+    const elements = Elements.filter((i) => {
+      if (i.image && !i.image.includes('https://')) {
+        elementUris.push(i.image);
+      }
+      return i.offlineEdited || i._id === undefined
+    });
     const surveys = Surveys.filter((i) => i.offlineEdited || i._id === undefined);
-    const surveyElements = SurveyElements.filter((i) => i.offlineEdited || i._id === undefined);
-    const versions = Versions.filter((i) => i.offlineEdited || i._id === undefined);
+    const surveyElements = SurveyElements.filter((i) => {
+      if (i.answer_image && !i.answer_image.includes('https://')) {
+        surveyElementUris.push(i.answer_image);
+      }
+      return i.offlineEdited || i._id === undefined
+    });
+    const versions = Versions.filter((i) => {
+      if (i.image && !i.image.includes('https://')) {
+        versionUris.push(i.image);
+      }
+      return i.offlineEdited || i._id === undefined
+    });
     const tags = Tags.filter((i) => i.offlineEdited || i._id === undefined);
 
     const reqBody = {
@@ -548,7 +575,114 @@ export function ContextProvider({ children }) {
       },
       body: JSON.stringify(reqBody),
     })
+    for (const image of imageUris) {
+      let localUri = image.uri;
+      let filename = localUri.split('/').pop();
 
+      // Infer the type of the image
+      let match = /\.(\w+)$/.exec(filename);
+      let type = match ? `image/${match[1]}` : image;
+
+      // Prepare the formData
+      let formData = new FormData();
+      formData.append('image', { uri: localUri, name: filename, type });
+      formData.append(
+        'data',
+        JSON.stringify({
+          projectID: projectID,
+          stationID: stationID,
+          date: image.date,
+          dir: image.dir,
+        })
+      );
+      await fetch(`${Config.ECOSNAP_SERVER}/api/image/update-image`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: formData,
+      });
+    }
+    for (const element of elementUris) {
+      let localUri = element.image;
+      let filename = localUri.split('/').pop();
+
+      // Infer the type of the image
+      let match = /\.(\w+)$/.exec(filename);
+      let type = match ? `image/${match[1]}` : element;
+
+      // Prepare the formData
+      let formData = new FormData();
+      formData.append('image', { uri: localUri, name: filename, type });
+      formData.append(
+        'data',
+        JSON.stringify({
+          formID: element.formID,
+          elementID: element.elementID,
+          versionID: element.versionID,
+        })
+      );
+      await fetch(`${Config.ECOSNAP_SERVER}/api/image/update-image`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: formData,
+      });
+    }
+    for (const surveyElement of surveyElementUris) {
+      let localUri = surveyElement.answer_image;
+      let filename = localUri.split('/').pop();
+
+      // Infer the type of the image
+      let match = /\.(\w+)$/.exec(filename);
+      let type = match ? `image/${match[1]}` : surveyElement;
+
+      // Prepare the formData
+      let formData = new FormData();
+      formData.append('image', { uri: localUri, name: filename, type });
+      formData.append(
+        'data',
+        JSON.stringify({
+          surveyID: surveyElement.surveyID,
+          elementID: surveyElement.elementID,
+          answerID: surveyElement.answerID,
+        })
+      );
+      await fetch(`${Config.ECOSNAP_SERVER}/api/image/update-image`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: formData,
+      });
+    }
+    for (const version of versionUris) {
+      let localUri = version.uri;
+      let filename = localUri.split('/').pop();
+
+      // Infer the type of the image
+      let match = /\.(\w+)$/.exec(filename);
+      let type = match ? `image/${match[1]}` : version;
+
+      // Prepare the formData
+      let formData = new FormData();
+      formData.append('image', { uri: localUri, name: filename, type });
+      formData.append(
+        'data',
+        JSON.stringify({
+          formID: version.formID,
+          versionID: version.versionID,
+        })
+      );
+      await fetch(`${Config.ECOSNAP_SERVER}/api/image/update-image`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        },
+        body: formData,
+      });
+    }
     await fillLocalData(userEmail, orgCode);
   }
 
