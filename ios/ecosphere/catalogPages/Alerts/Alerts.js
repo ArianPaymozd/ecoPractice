@@ -29,6 +29,7 @@ const Alerts = () => {
 		deviceWidth,
 		orgCode,
 		isTablet,
+    projects,
   } = useUniversalState();
 
   const helpers = useAlertHelpers()
@@ -47,8 +48,16 @@ const Alerts = () => {
     showSurveySlideUp, setShowSurveySlideUp,
 		showEventList, setShowEventList,
     showProjectReminders, setShowProjectReminders,
+    showProjectRemindersSlideUp, setShowProjectRemindersSlideUp,
+    showNewReminder, setShowNewReminder,
+    showReminderProject, setShowReminderProject,
+    showReminderColor, setShowReminderColor,
+    showReminderTime, setShowReminderTime,
     eventColor,
     eventReminder,
+    reminderProject,
+    reminderColor,
+    reminderTime,
 
 
 
@@ -58,7 +67,10 @@ const Alerts = () => {
 
 
     handleSelectedColor,
-    handleSelectedReminder
+    handleSelectedReminder,
+    handleSelectedReminderProject,
+    handleSelectedReminderColor,
+    handleSelectedReminderTime,
 
 
 
@@ -91,6 +103,55 @@ const Alerts = () => {
               label: color.label,
               value: color,
               color: color.color,
+            }
+          ))}
+        />
+      }
+
+      {showReminderColor &&
+        <ColorPicker
+          name='Select Color'
+          selected={reminderColor}
+          toggler={setShowReminderColor}
+          auto={true}
+          set={handleSelectedReminderColor}
+          items={eventColors.map(color => (
+            {
+              label: color.label,
+              value: color,
+              color: color.color,
+            }
+          ))}
+        />
+      }
+
+      {showReminderProject &&
+        <Picker 
+          name='Select project'
+          toggler={setShowReminderProject}
+          auto={true}
+          selected={reminderProject}
+          set={handleSelectedReminderProject}
+          items={projects.map(project => (
+            {
+              label: project.projectName,
+              value: project,
+            }
+          ))}
+        />
+      }
+
+      {showReminderTime &&
+        <Picker 
+          name='Remind me before'
+          selected={reminderTime}
+          toggler={setShowReminderTime}
+          auto={true}
+          set={handleSelectedReminderTime}
+          items={eventReminders.map(reminder => (
+            {
+              label: reminder.label,
+              value: reminder,  
             }
           ))}
         />

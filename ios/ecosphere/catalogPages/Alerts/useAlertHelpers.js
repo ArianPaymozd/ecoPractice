@@ -6,12 +6,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg } from '../../helpers/fetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
-import { selectCalendarDays, selectCurrentYear, selectCurrentMonth, replaceCalendarDays, replaceCurrentYear, replaceCurrentMonth, selectSelectedSurvey, selectSelectedDoc, replaceAllForms, selectAllForms, replaceSchedule, selectSchedule, selectStartTimeMath, selectEndTimeMath, replaceEndTimeMath, replaceStartTimeMath, replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
+import { replaceReminderProject, replaceReminderColor, replaceReminderTime, selectReminderTime, selectReminderColor, selectReminderProject, selectCalendarDays, selectCurrentYear, selectCurrentMonth, replaceCalendarDays, replaceCurrentYear, replaceCurrentMonth, selectSelectedSurvey, selectSelectedDoc, replaceAllForms, selectAllForms, replaceSchedule, selectSchedule, selectStartTimeMath, selectEndTimeMath, replaceEndTimeMath, replaceStartTimeMath, replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
 import { replaceEvents, selectEvents } from '../../../slices/globalDataSlice';
 import Fuse from 'fuse.js';
 import { refresh } from '@react-native-community/netinfo';
 import { datetime } from 'rrule';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
+import { replaceProjectsModel } from '../../LocalData/sphereSlice';
 
 const REACT_APP_ECOSPHERE_SERVER = Config.ECOSPHERE_SERVER;
 const REACT_APP_ECOSNAP_SERVER = Config.ECOSNAP_SERVER;
@@ -76,6 +77,11 @@ const useAlertHelpers = () => {
   const [showEventList, setShowEventList] = useState(false);
   const [selectedEvents, setSelectedEvents] = useState([]);
   const [showProjectReminders, setShowProjectReminders] = useState(false);
+  const [showProjectRemindersSlideUp, setShowProjectRemindersSlideUp] = useState(false);
+  const [showNewReminder, setShowNewReminder] = useState(false);
+  const [showReminderProject, setShowReminderProject] = useState(false);
+  const [showReminderColor, setShowReminderColor] = useState(false);
+  const [showReminderTime, setShowReminderTime] = useState(false);
 
 
   const eventTitle = useSelector(selectEventTitle);
@@ -102,6 +108,9 @@ const useAlertHelpers = () => {
   const currentYear = useSelector(selectCurrentYear);
   const currentMonth = useSelector(selectCurrentMonth);
   const calendarDays = useSelector(selectCalendarDays);
+  const reminderProject = useSelector(selectReminderProject);
+  const reminderColor = useSelector(selectReminderColor);
+  const reminderTime = useSelector(selectReminderTime);
   
       
       
@@ -463,9 +472,24 @@ const useAlertHelpers = () => {
     setShowColorPicker(false);
   }
 
+  const handleSelectedReminderColor = (colorObj) => {
+    dispatch(replaceReminderColor(colorObj));
+    setShowReminderColor(false);
+  }
+
   const handleSelectedReminder = (time) => {
     dispatch(replaceEventReminder(time));
     setShowReminder(false);
+  }
+
+  const handleSelectedReminderTime = (time) => {
+    dispatch(replaceReminderTime(time));
+    setShowReminderTime(false);
+  }
+
+  const handleSelectedReminderProject = (project) => {
+    dispatch(replaceReminderProject(project));
+    setShowReminderProject(false);
   }
 
   const handleRemoveGuest = (guest) => {
@@ -524,6 +548,64 @@ const useAlertHelpers = () => {
     setShowDateStartPicker(false);
     setShowTimeStartPicker(false);
     setShowTimeEndPicker(false);
+  }
+
+  const handleCreateReminder = async () => {
+    if (!reminderProject) {
+      dispatch(replacePopupMsg({ message: `Select a project.`, success: false }));
+      dispatch(triggerPopupMsgClear());
+      return
+    }
+    if (!reminderTime) {
+      dispatch(replacePopupMsg({ message: `Select a reminder time.`, success: false }));
+      dispatch(triggerPopupMsgClear());
+      return
+    }
+
+    const proj = projects.find((project) => project.projectID === reminderProject.projectID);
+    
+    await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
+      method: 'PUT',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        projectID: proj.projectID,
+        key: 'reminder',
+        value: reminderTime.value,
+      }),
+    });
+
+    await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
+      method: 'PUT',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        projectID: proj.projectID,
+        key: 'color',
+        value: Object.keys(reminderColor).length > 0 ? reminderColor.value : '#808080',
+      }),
+    });
+
+    const projectsData = await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+      }),
+    });
+    const projectsJson = await projectsData.json();
+    dispatch(replaceProjectsModel(projectsJson));
+
+    dispatch(replacePopupMsg({ message: `Reminder added!`, success: true }));
+    dispatch(triggerPopupMsgClear());
+    setShowNewReminder(false);
   }
 
   const handleCreateEvent = async () => {
@@ -848,6 +930,11 @@ const useAlertHelpers = () => {
       showEventList, setShowEventList,
       selectedEvents, setSelectedEvents,
       showProjectReminders, setShowProjectReminders,
+      showProjectRemindersSlideUp, setShowProjectRemindersSlideUp,
+      showNewReminder, setShowNewReminder,
+      showReminderProject, setShowReminderProject,
+      showReminderColor, setShowReminderColor,
+      showReminderTime, setShowReminderTime,
       eventTitle,
       eventLocation,
       eventDescription,
@@ -872,6 +959,9 @@ const useAlertHelpers = () => {
       currentMonth,
       currentYear,
       calendarDays,
+      reminderProject,
+      reminderColor,
+      reminderTime,
 
 
 
@@ -908,6 +998,10 @@ const useAlertHelpers = () => {
       handleRemoveSurveyReminder,
       handleGenerateCalendarArray,
       handleGridDayPress,
+      handleSelectedReminderProject,
+      handleSelectedReminderColor,
+      handleSelectedReminderTime,
+      handleCreateReminder,
     }
   }
       

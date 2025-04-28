@@ -125,7 +125,7 @@ const Syncing = () => {
   const syncEditProject = async (action, timestamps) => {
     const newChanges = timestamps.filter((i) => i.action === 'update' && i.key === action.key);
     if (!newChanges.length) {
-      await fetch(`${Config.ECOSPHERE_SERVER}/api/projects`, {
+      await fetch(`${Config.ECOSPHERE_SERVER}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

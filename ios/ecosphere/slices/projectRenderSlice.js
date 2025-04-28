@@ -63,6 +63,9 @@ const projectRendersSlice = createSlice({
     currentMonth: new Date().getMonth() + 1,  
     currentYear: new Date().getFullYear(),
     calendarDays: [],
+    reminderProject: {},
+    reminderColor: {},
+    reminderTime: {},
   },
   reducers: {
     openFocus: state => {
@@ -343,6 +346,18 @@ const projectRendersSlice = createSlice({
       if (typeof action.payload === 'number')
       state.currentYear = action.payload
     },
+    replaceReminderProject: (state, action) => {
+      if (typeof action.payload === 'object')
+      state.reminderProject = action.payload
+    },
+    replaceReminderColor: (state, action) => {
+      if (typeof action.payload === 'object')
+      state.reminderColor = action.payload
+    },
+    replaceReminderTime: (state, action) => {
+      if (typeof action.payload === 'object')
+      state.reminderTime = action.payload
+    },
   }
 })
     
@@ -424,6 +439,9 @@ export const {
   replaceCurrentMonth,
   replaceCurrentYear,
   replaceCalendarDays,
+  replaceReminderProject,
+  replaceReminderColor,
+  replaceReminderTime,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -485,6 +503,8 @@ export const selectSelectedSurvey = state => state.projectRender.selectedSurvey
 export const selectCurrentMonth = state => state.projectRender.currentMonth
 export const selectCurrentYear = state => state.projectRender.currentYear
 export const selectCalendarDays = state => state.projectRender.calendarDays
-
+export const selectReminderProject = state => state.projectRender.reminderProject
+export const selectReminderColor = state => state.projectRender.reminderColor
+export const selectReminderTime = state => state.projectRender.reminderTime
 
 export default projectRendersSlice.reducer
