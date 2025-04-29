@@ -70,7 +70,7 @@ const Popup = ({
           <Text
             style={{
               color: '#F1F1F1',
-              fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(17) : getResponsiveHeight(16),
+              fontSize: Device.deviceType===2 ? getResponsiveTabletHeight(17) : getResponsiveHeight(15.5),
               fontFamily: 'Poppins-SemiBold',
             }}
           >

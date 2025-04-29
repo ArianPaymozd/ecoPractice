@@ -65,7 +65,7 @@ const DataCenter = ({useAlertHelpers}) => {
 				</SvgButton>
 			</View>
 			<View style={{
-				marginTop: getResponsiveHeight(24),
+				marginTop: getResponsiveHeight(32),
 			}}>
 				<ScrollView style={{
 					width: deviceWidth,

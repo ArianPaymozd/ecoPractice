@@ -123,6 +123,7 @@ const CalendarNormal = ({useAlertHelpers}) => {
 
   return (
     <View style={{
+			paddingHorizontal: getResponsiveWidth(10),
         }}>
 
             <Calendar
@@ -134,9 +135,7 @@ const CalendarNormal = ({useAlertHelpers}) => {
                 markingType="multi-dot"
                 //onDayPress={handleDayPress}
                 style={{
-                    paddingBottom: getResponsiveHeight(8),
-                    borderBottomColor: 'rgba(204,204,204,0.28)',
-                    borderBottomWidth: 0.5,
+                    paddingBottom: getResponsiveHeight(10),
                 }}
                 theme={{
                     calendarBackground: '#171717',

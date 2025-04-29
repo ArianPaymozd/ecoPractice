@@ -19,6 +19,8 @@ import EventDetails from './popups/EventDetails';
 import SurveyOptions from './popups/SurveyOptions';
 import EventList from './pages/EventList';
 import ProjectReminders from './popups/ProjectReminders';
+import NewReminder from './popups/NewReminder';
+import EditReminder from './popups/EditReminder';
 
 
 const Alerts = () => {
@@ -48,11 +50,12 @@ const Alerts = () => {
     showSurveySlideUp, setShowSurveySlideUp,
 		showEventList, setShowEventList,
     showProjectReminders, setShowProjectReminders,
-    showProjectRemindersSlideUp, setShowProjectRemindersSlideUp,
     showNewReminder, setShowNewReminder,
     showReminderProject, setShowReminderProject,
     showReminderColor, setShowReminderColor,
     showReminderTime, setShowReminderTime,
+    showEditReminder, setShowEditReminder,
+    showRequests, setShowRequests,
     eventColor,
     eventReminder,
     reminderProject,
@@ -194,8 +197,23 @@ const Alerts = () => {
         showProjectReminders &&
           <ProjectReminders useAlertHelpers={helpers} />
       }
+
+      {
+        showNewReminder &&
+          <NewReminder useAlertHelpers={helpers} />
+      }
+
+      {
+        showEditReminder &&
+          <EditReminder useAlertHelpers={helpers} />
+      }
       
-      {/* {showPreview && <PreviewPage useAlertHelpers={helpers} />} */}
+      {
+        showRequests &&
+          <RequestPage useAlertHelpers={helpers} />
+      }
+
+      {showPreview && <PreviewPage useAlertHelpers={helpers} />}
     </>
   );
 };

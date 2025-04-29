@@ -25,7 +25,6 @@ const NewReminder = ({useAlertHelpers}) => {
 
 	const {
 		showProjectReminders, setShowProjectReminders,
-		showProjectRemindersSlideUp, setShowProjectRemindersSlideUp,
 		showNewReminder, setShowNewReminder,
 		showReminderProject, setShowReminderProject,
 		showReminderColor, setShowReminderColor,
@@ -49,6 +48,9 @@ const NewReminder = ({useAlertHelpers}) => {
 		>
 			<View style={{
 				flexDirection: 'column',
+				marginTop: getResponsiveHeight(24),
+				borderBottomColor: 'rgba(204,204,204,0.28)',
+				borderBottomWidth: 1,
 			}}>
 				<Text style={{
 					fontSize: getResponsiveHeight(13),
@@ -65,14 +67,14 @@ const NewReminder = ({useAlertHelpers}) => {
 						flexDirection: 'row',
 						justifyContent: 'space-between',
 						alignItems: 'center',
-						borderBottomColor: 'rgba(204,204,204,0.28)',
+						paddingBottom: getResponsiveHeight(10),
 					}}>
 					<Text style={{
-						fontSize: getResponsiveHeight(14),
-						color: reminderProject ? '#f1f1f1' : '#cccccc',
-						fontFamily: reminderProject ? 'Poppins-Regular' : 'Poppins-Italic',						
+						fontSize: getResponsiveHeight(13.5),
+						color: reminderProject.projectName ? '#f1f1f1' : '#cccccc',
+						fontFamily: reminderProject.projectName ? 'Poppins-Regular' : 'Poppins-Italic',						
 					}}>
-						{reminderProject ? reminderProject.projectName : 'Select project'}
+						{reminderProject.projectName ? reminderProject.projectName : 'Select project'}
 					</Text>
 
 					<EcoBack 
@@ -85,7 +87,9 @@ const NewReminder = ({useAlertHelpers}) => {
 
 			<View style={{
 				flexDirection: 'column',
-				marginTop: getResponsiveHeight(16),
+				marginTop: getResponsiveHeight(24),
+				borderBottomColor: 'rgba(204,204,204,0.28)',
+				borderBottomWidth: 1,
 			}}>
 				<Text style={{
 					fontSize: getResponsiveHeight(13),
@@ -102,21 +106,21 @@ const NewReminder = ({useAlertHelpers}) => {
 						flexDirection: 'row',
 						justifyContent: 'space-between',
 						alignItems: 'center',
-						borderBottomColor: 'rgba(204,204,204,0.28)',
+						paddingBottom: getResponsiveHeight(10),
 					}}>
 						<View style={{
 							flexDirection: 'row',
 							alignItems: 'center',
 						}}>
 							<View style={{
-								height: getResponsiveHeight(22),
-								width: getResponsiveWidth(22),
+								height: getResponsiveHeight(18),
+								width: getResponsiveWidth(18),
 								borderRadius: 2, 
-								backgroundColor: eventColor.color ? eventColor.color : '#808080',
-								marginRight: getResponsiveWidth(12),
+								backgroundColor: reminderColor.color ? reminderColor.color : '#808080',
+								marginRight: getResponsiveWidth(10),
 							}}/>
 							<Text style={{
-								fontSize: getResponsiveHeight(14),
+								fontSize: getResponsiveHeight(13.5),
 								color: reminderColor.label ? '#f1f1f1' : '#cccccc',
 								fontFamily: reminderColor.label ? 'Poppins-Regular' : 'Poppins-Italic',						
 							}}>
@@ -134,20 +138,21 @@ const NewReminder = ({useAlertHelpers}) => {
 
 			<View style={{
 				flexDirection: 'column',
-				marginTop: getResponsiveHeight(16),
+				marginTop: getResponsiveHeight(24),
+				marginBottom: getResponsiveHeight(40),
 			}}>
 				<Text style={{
 					color: '#ededed',
 					fontSize: getResponsiveHeight(13),
 					fontFamily: 'Poppins-Medium',
 				}}>
-					Remind every *
+					Remind before *
 				</Text>
 				<TouchableOpacity
 					onPress={() => setShowReminderTime(true)}
 					style={{
-						marginTop: getResponsiveHeight(8),
-						width: getResponsiveWidth(155),
+						marginTop: getResponsiveHeight(12),
+						width: getResponsiveWidth(326),
 						borderWidth: 1, 
 						borderColor: '#5d5d5d',
 						borderRadius: 2,
@@ -158,8 +163,8 @@ const NewReminder = ({useAlertHelpers}) => {
 					}}
 				>
 					<Text style={{
-						color: reminderTime.label ? '#f1f1f1' : "	#cccccc",
-						fontSize: getResponsiveHeight(13),
+						color: reminderTime.label ? '#f1f1f1' : "#cccccc",
+						fontSize: getResponsiveHeight(13.5),
 						fontFamily: reminderTime.label ? 'Poppins-Regular' : 'Poppins-Italic',	
 						paddingHorizontal: getResponsiveWidth(8),
 					}}>

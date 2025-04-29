@@ -24,7 +24,7 @@ const ColorPicker = ({
   const { deviceHeight, deviceWidth, getResponsiveWidth, getResponsiveHeight } = useUniversalState();
   const titleHeight = getResponsiveHeight(48);
   const itemHeight = getResponsiveHeight(46);
-  const maxModalHeight = auto ? getResponsiveHeight(760) : getResponsiveHeight(660);
+  const maxModalHeight = auto ? getResponsiveHeight(790) : getResponsiveHeight(660);
 
   useEffect(() => {
     setSelectedOption(selected);

@@ -8,6 +8,7 @@ const Event = ({useAlertHelpers, event}) => {
     getResponsiveWidth,
 		deviceHeight,
 		deviceWidth,
+    projects
   } = useUniversalState();
 
   const {
@@ -23,11 +24,12 @@ const Event = ({useAlertHelpers, event}) => {
   const dispatch = useDispatch();
 
   const form = allForms.find(i => i.formID === event.formID)
-  
+  const surveyColor = projects.find(i => i.projectID === event.projectID)
+
   return (
     <View
       style={{
-        backgroundColor: event.color ? event.color : "#808080",
+        backgroundColor: event.eventID ? event.color : event.formID ? surveyColor.color : "#808080",
         padding: getResponsiveHeight(2),
         width: "100%",
         marginBottom: getResponsiveHeight(0.5),

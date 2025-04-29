@@ -9,6 +9,10 @@ import useAlertHelpers from '../useAlertHelpers';
 import DCCalendar from '../../../assets/icons/DCCalendar.svg';
 import EcoContinue from '../../../assets/icons/EcoContinue.svg';
 import EcoMore from '../../../assets/icons/EcoMore.svg';
+import EcoMerge from '../../../assets/icons/EcoMerge.svg';
+import EcoTrashRed from '../../../assets/icons/EcoTrashRed.svg';
+import EcoCopy from '../../../assets/icons/EcoCopy.svg';
+import EcoRequests from '../../../assets/icons/EcoRequests.svg';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import Svg from 'react-native-svg';
@@ -34,6 +38,8 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 		surveys,
 		timeConverter,
 		isTablet,
+		userRole,
+		roles,
   } = useUniversalState();
 
   const {
@@ -42,11 +48,22 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 		showEventDetails, setShowEventDetails,
 		showSurveySlideUp, setShowSurveySlideUp,
 		showEventSlideUp, setShowEventSlideUp,
+		showPreview, setShowPreview,
+		showRequests, setShowRequests,
 		events,
 		schedule,
 		allForms,
 		currentMonth,
 		currentYear,
+		requests,
+		setSelectedRequest,
+    setWithdrawing,
+
+
+
+		handleSelectRequest,
+
+
   } = useAlertHelpers
 
 	const dispatch = useDispatch();
@@ -55,14 +72,13 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 
   return (
     <>
-		{/* {console.log('schedulllllllle', schedule.filter(i => i.formID))} */}
 			<View>
 				<View style={{
 					flexDirection: 'row',
 					alignItems: 'center',
 					justifyContent: 'space-between', 
 					paddingHorizontal: getResponsiveWidth(16),
-					marginBottom: getResponsiveHeight(20),
+					marginBottom: getResponsiveHeight(27),
 				}}>
 					<View style={{
 						flexDirection: 'row',
@@ -81,7 +97,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 							<DCCalendar />
 						</View>
 						<Text style={{
-							fontSize: getResponsiveHeight(14.5),
+							fontSize: getResponsiveHeight(15.5),
 							fontFamily: 'Poppins-SemiBold',
 							color: '#F1F1F1',
 						}}>
@@ -96,7 +112,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 							justifyContent: 'center',
 					}}>
 						<Text style={{
-							fontSize: getResponsiveHeight(14),
+							fontSize: getResponsiveHeight(15),
 							fontFamily: 'Poppins-Medium',
 							color: '#F1F1F1',
 							marginRight: getResponsiveWidth(8),
@@ -108,7 +124,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 				</View>
 
 				<View style={{
-					marginBottom: getResponsiveHeight(12),
+					marginBottom: getResponsiveHeight(10),
 				}}>
 					{
 						<CalendarNormal useAlertHelpers={useAlertHelpers} />
@@ -445,9 +461,181 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 				<View style={{
 					width: deviceWidth,
 					borderBottomColor: 'rgba(204,204,204,0.24)',
-					marginTop: getResponsiveHeight(12),
+					marginTop: getResponsiveHeight(4),
 					borderBottomWidth: 1,
 				}}/>
+			</View>
+
+			<View>
+				<View style={{
+					flexDirection: 'row',
+					alignItems: 'center',
+					justifyContent: 'space-between', 
+					paddingHorizontal: getResponsiveWidth(16),
+					marginBottom: getResponsiveHeight(16),
+					marginTop: getResponsiveHeight(20),
+				}}>
+					<View style={{
+						flexDirection: 'row',
+						alignItems: 'center',
+						justifyContent: 'center',
+					}}>
+						<View style={{
+							alignItems: 'center',
+							justifyContent: 'center',
+							borderRadius: 9999,
+							backgroundColor: '#4e4e4e',
+							width: getResponsiveWidth(22),
+							height: getResponsiveHeight(22),
+							marginRight: getResponsiveWidth(8),
+						}}>
+							<EcoRequests />
+						</View>
+						<Text style={{
+							fontSize: getResponsiveHeight(15.5),
+							fontFamily: 'Poppins-SemiBold',
+							color: '#F1F1F1',
+						}}>
+							Requests
+						</Text>
+					</View>
+					<TouchableOpacity 
+						onPress={() => setShowRequests(true)}
+						style={{
+							flexDirection: 'row',
+							alignItems: 'center',
+							justifyContent: 'center',
+					}}>
+						<Text style={{
+							fontSize: getResponsiveHeight(15),
+							fontFamily: 'Poppins-Medium',
+							color: '#F1F1F1',
+							marginRight: getResponsiveWidth(8),
+						}}>
+							{requests.length}
+						</Text>
+						<EcoContinue />
+					</TouchableOpacity>
+				</View>
+						{console.log("requests", requests)}
+				<View style={{
+					paddingHorizontal: getResponsiveWidth(16),
+				}}>
+					{roles.length && userRole.role < 2 ?
+						requests.map((request, index) => {
+							return (
+								<TouchableOpacity 
+									key={index}
+									onPress={() => handleSelectRequest(request)}
+									style={{
+										backgroundColor: '#2c2c2c',
+										padding: getResponsiveHeight(12),
+										borderRadius: 3,
+										flexDirection: 'row',
+										alignItems: 'center',
+										marginBottom: getResponsiveHeight(12),
+									}}
+								>
+									{request.destination === 'project' ?
+										<EcoCopy />
+										:
+										<EcoMerge />
+									}
+									<View style={{
+										flexDirection: 'column',
+										marginLeft: getResponsiveWidth(12),
+									}}>
+										<Text
+											style={{
+												color: '#F1F1F1',
+												fontFamily: 'Poppins-SemiBold',
+												fontSize: getResponsiveHeight(13),
+											}}
+										>
+											Incoming {request.destination === 'project' ? 'copy' : 'merge'} request
+										</Text>
+
+										<Text style={{
+											fontSize: getResponsiveHeight(12),
+											fontFamily: 'Poppins-Regular',
+											color: '#f1f1f1',
+											maxWidth: getResponsiveWidth(305),
+											marginTop: getResponsiveHeight(4),
+										}}>
+											{request.userName}
+										</Text>
+									</View>
+								</TouchableOpacity>
+							)
+						})
+						:
+						requests.filter(i => i.userEmail === userEmail).map((request, index) => {
+							return (
+								<View 
+									key={index}
+									onPress={() => handleSelectRequest(request)}
+									style={{
+										backgroundColor: '#2c2c2c',
+										padding: getResponsiveHeight(12),
+										borderRadius: 3,
+										flexDirection: 'row',
+										alignItems: 'center',
+										marginBottom: getResponsiveHeight(12),
+										justifyContent: 'space-between',
+									}}
+								>
+									<View style={{
+										flexDirection: 'row',
+									}}>
+										{request.destination === 'project' ?
+											<EcoCopy />
+											:
+											<EcoMerge />
+										}
+										<View style={{
+											flexDirection: 'column',
+											marginLeft: getResponsiveWidth(12),
+										}}>
+											<Text
+												style={{
+													color: '#F1F1F1',
+													fontFamily: 'Poppins-SemiBold',
+													fontSize: getResponsiveHeight(13),
+												}}
+											>
+												Pending {request.destination === 'project' ? 'copy' : 'merge'} request
+											</Text>
+
+											<Text style={{
+												fontSize: getResponsiveHeight(12),
+												fontFamily: 'Poppins-Regular',
+												color: '#f1f1f1',
+												maxWidth: getResponsiveWidth(305),
+												marginTop: getResponsiveHeight(4),
+											}}>
+												{request.assetName} ➞ {request.destination === 'project' ? request.projectName : request.newAssetName}
+											</Text>
+										</View>
+									</View>
+
+									<SvgButton
+										onPress={() => {
+											setSelectedRequest(request);
+											setShowMainNav(false);
+											setWithdrawing(true);
+										}}
+									>
+										<EcoTrashRed 
+											height={getResponsiveHeight(18)}
+											width={getResponsiveWidth(18)}
+										/>
+									</SvgButton>
+								</View>
+							)
+						})
+					}
+
+				</View>
 			</View>
 		</>
   );
