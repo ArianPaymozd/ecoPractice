@@ -100,6 +100,7 @@ const useInitialLoadingHelpers = () => {
         dispatch(replaceElements(elements))
         dispatch(replaceDocInfo(template))
         setModalDocID(docID)
+        console.log("ELEMENTS", elements)
         const foundSurvey = surveys.find(i => i.surveyID === docsSurveyVersion)
         if (foundSurvey && foundSurvey !== undefined && docUserState === "consumer") {
           const perms = await ImagePicker.requestMediaLibraryPermissionsAsync()

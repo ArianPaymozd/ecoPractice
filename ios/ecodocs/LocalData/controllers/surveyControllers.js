@@ -158,7 +158,7 @@ export const updateSurveyController = async (req) => {
 
 
 export const updateSurveyElementImageController = async (req) => {
-  const {element, key, image} = JSON.parse(req.data)
+  const {element, key, image} = req
   const newElements = await findOneAndUpdate(
     "SurveyElements",
       {_id: element._id},

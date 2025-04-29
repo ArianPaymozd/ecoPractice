@@ -311,7 +311,6 @@ const useCanvasHelpers = (useCreateHelpers) => {
       height: isTablet ? getResponsiveTabletHeight(75) : 100,
       width: isTablet ? getResponsiveTabletWidth(142.5) : 190,
       rotation: 0,
-      image: null,
       elementName: "Image"
     },
     multiLineText: {

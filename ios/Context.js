@@ -520,8 +520,8 @@ export function ContextProvider({ children }) {
     const permissions = Permissions.filter((i) => i.offlineEdited || i._id === undefined);
     const stations = Stations.filter((i) => i.offlineEdited || i._id === undefined);
     const images = Images.filter((i) => {
-      if (i.imageLink && !i.imageLink.includes('https://')) {
-        imageUris.push(i.imageLink);
+      if ((i.offlineEdited || i._id === undefined) && i.imageLink !== undefined && !i.imageLink.startsWith('https://')) {
+        imageUris.push(i);
       }
       return i.offlineEdited || i._id === undefined
     });
@@ -529,21 +529,21 @@ export function ContextProvider({ children }) {
       return i.offlineEdited || i._id === undefined
     });
     const elements = Elements.filter((i) => {
-      if (i.image && !i.image.includes('https://')) {
-        elementUris.push(i.image);
+      if ((i.offlineEdited || i._id === undefined) && i.image !== undefined && !i.image.startsWith('https://')) {
+        elementUris.push(i);
       }
       return i.offlineEdited || i._id === undefined
     });
     const surveys = Surveys.filter((i) => i.offlineEdited || i._id === undefined);
     const surveyElements = SurveyElements.filter((i) => {
-      if (i.answer_image && !i.answer_image.includes('https://')) {
-        surveyElementUris.push(i.answer_image);
+      if ((i.offlineEdited || i._id === undefined) && i.answer_image !== undefined && !i.answer_image.startsWith('https://')) {
+        surveyElementUris.push(i);
       }
       return i.offlineEdited || i._id === undefined
     });
     const versions = Versions.filter((i) => {
-      if (i.image && !i.image.includes('https://')) {
-        versionUris.push(i.image);
+      if ((i.offlineEdited || i._id === undefined) && i.image !== undefined && !i.image.startsWith('https://')) {
+        versionUris.push(i);
       }
       return i.offlineEdited || i._id === undefined
     });
@@ -565,7 +565,6 @@ export function ContextProvider({ children }) {
       orgCode: orgCode,
       syncVersion: org.syncVersion
     }
-    console.log("REQ BODY", reqBody)
 
     await fetch(`${Config.ECOSPHERE_SERVER}/api/org/sync-local`, {
       method: 'POST',
@@ -576,7 +575,7 @@ export function ContextProvider({ children }) {
       body: JSON.stringify(reqBody),
     })
     for (const image of imageUris) {
-      let localUri = image.uri;
+      let localUri = image.imageLink;
       let filename = localUri.split('/').pop();
 
       // Infer the type of the image
@@ -589,8 +588,8 @@ export function ContextProvider({ children }) {
       formData.append(
         'data',
         JSON.stringify({
-          projectID: projectID,
-          stationID: stationID,
+          projectID: image.projectID,
+          stationID: image.stationID,
           date: image.date,
           dir: image.dir,
         })
@@ -604,6 +603,7 @@ export function ContextProvider({ children }) {
       });
     }
     for (const element of elementUris) {
+      console.log("SYNC ELEMENTS", element)
       let localUri = element.image;
       let filename = localUri.split('/').pop();
 
@@ -617,12 +617,12 @@ export function ContextProvider({ children }) {
       formData.append(
         'data',
         JSON.stringify({
-          formID: element.formID,
-          elementID: element.elementID,
-          versionID: element.versionID,
+          element: element,
+          key: "image",
+          updateSurvey: true
         })
       );
-      await fetch(`${Config.ECOSNAP_SERVER}/api/image/update-image`, {
+      await fetch(`${Config.ECODOCS_SERVER}/api/elements/image`, {
         method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -631,6 +631,7 @@ export function ContextProvider({ children }) {
       });
     }
     for (const surveyElement of surveyElementUris) {
+      console.log("SYNC SURVEY ELEMENTS", surveyElement)
       let localUri = surveyElement.answer_image;
       let filename = localUri.split('/').pop();
 
@@ -644,12 +645,11 @@ export function ContextProvider({ children }) {
       formData.append(
         'data',
         JSON.stringify({
-          surveyID: surveyElement.surveyID,
-          elementID: surveyElement.elementID,
-          answerID: surveyElement.answerID,
+          element: surveyElement,
+          key: "answer_image",
         })
       );
-      await fetch(`${Config.ECOSNAP_SERVER}/api/image/update-image`, {
+      await fetch(`${Config.ECODOCS_SERVER}/api/surveys/image`, {
         method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
@@ -658,7 +658,7 @@ export function ContextProvider({ children }) {
       });
     }
     for (const version of versionUris) {
-      let localUri = version.uri;
+      let localUri = version.image;
       let filename = localUri.split('/').pop();
 
       // Infer the type of the image
@@ -671,8 +671,7 @@ export function ContextProvider({ children }) {
       formData.append(
         'data',
         JSON.stringify({
-          formID: version.formID,
-          versionID: version.versionID,
+          version: version,
         })
       );
       await fetch(`${Config.ECOSNAP_SERVER}/api/image/update-image`, {
