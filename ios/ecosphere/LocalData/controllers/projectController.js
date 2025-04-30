@@ -91,7 +91,6 @@ export async function archiveProjectController(req) {
 
 // delete the project from the database.
 export const deleteProjectController = async (req) => {
-  const Projects = JSON.parse(await AsyncStorage.getItem('Projects'))
   const project = await deleteOne(
     "Projects",
     { projectID: req.projectID },

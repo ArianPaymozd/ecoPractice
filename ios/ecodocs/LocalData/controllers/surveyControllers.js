@@ -270,7 +270,8 @@ export const getArchivedSurveysHelper = async (projectIDs) => {
 
 export const deleteAllSurveysHelper = async (projectID) => {
   const surveys = await find("Surveys", {projectID: projectID})
-  const newSurveys = await deleteMany("Surveys", {projectID: projectID})
+  const Surveys = JSON.parse(await AsyncStorage.getItem("Surveys"));
+  const newSurveys = Surveys.filter((survey) => {survey.projectID !== projectID})
   const SurveyElements = JSON.parse(await AsyncStorage.getItem("SurveyElements"));
   const newElements = [...SurveyElements].filter((element) => {
     return !surveys.some((survey) => survey.surveyID === element.surveyID)

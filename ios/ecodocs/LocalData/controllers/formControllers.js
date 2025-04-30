@@ -189,7 +189,7 @@ export const archiveFormController = async (req) => {
 }
 
 export const deleteFormHelper = async (formID) => {
-    const newForms = await findOneAndDelete(
+    const newForms = await deleteOne(
       "Forms", {
       formID: formID,
     })

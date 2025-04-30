@@ -148,7 +148,7 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
     //     projectID: selectedProject.projectID,
     //   }),
     // });
-    if (data.ok) {
+    // if (data.ok) {
 
       // await fetch(`${Config.ECOSNAP_SERVER}/api/station/delete-project`, {
       //   method: 'Delete',
@@ -160,19 +160,16 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
       //     projectID: selectedProject.projectID,
       //   }),
       // });
-      await deleteProjectStationsController({
-        projectID: selectedProject.projectID,
-      })
       await handleDeleteAssociatedRequests(selectedProject.projectID);
       await fillProjects()
       setDeletingProject(false);
       setShowProjectOptions(false);
       dispatch(replacePopupMsg({ message: `${selectedProject.projectName} has been deleted!`, success: true }));
       dispatch(triggerPopupMsgClear());
-    } else {
-      dispatch(replacePopupMsg({ message: `Failed to delete ${selectedProject.projectName}.`, success: false }));
-      dispatch(triggerPopupMsgClear());
-    }
+    // } else {
+    //   dispatch(replacePopupMsg({ message: `Failed to delete ${selectedProject.projectName}.`, success: false }));
+    //   dispatch(triggerPopupMsgClear());
+    // }
   }
 
 

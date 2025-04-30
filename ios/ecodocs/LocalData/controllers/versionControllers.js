@@ -72,6 +72,6 @@ export const deleteVersionController = async (req) => {
 }
 
 export const deleteAllVersionsHelper = async (formID) => {
-    const newVersions = await deleteMany({formID: formID})
+    const newVersions = await deleteMany("Versions", {formID: formID})
     store.dispatch({type: "docs/replaceVersionModel", payload: newVersions})
 }

@@ -98,7 +98,7 @@ export const deleteOne = async (collection, match) => {
 
 export const deleteMany = async (collection, match) => {
   const data = JSON.parse(await AsyncStorage.getItem(collection))
-  const newData = [...data]
+  const newData = [...data].filter(i => i !== null)
   let found = false
   for (const index in data) {
     let matched = true
