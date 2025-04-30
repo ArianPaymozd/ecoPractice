@@ -148,12 +148,27 @@ const ProjectPage = ({ useProjectHelpers }) => {
               flexDirection: 'row',
               alignItems: 'center',
             }}>
+              <TouchableOpacity
+                hitSlop={getResponsiveHeight(10)}
+                onPress={() => {
+                  syncLocalData();
+                }}
+                style={{
+                  marginRight: isTablet ? getResponsiveTabletWidth(24) : getResponsiveWidth(20),
+                }}
+              >
+                <View>
+                  <EcoClearAll
+                    height={getResponsiveHeight(21)}
+                    width={getResponsiveWidth(19)}
+                  />
+                </View>
+              </TouchableOpacity>
               {isConnected && userRole.role < 2 && <TouchableOpacity
                 hitSlop={getResponsiveHeight(10)}
                 onPress={() => {
-                  // dispatch(openArchive())
-                  // setShowMainNav(false)
-                  syncLocalData();
+                  dispatch(openArchive())
+                  setShowMainNav(false)
                 }}
               >
                 <View>
