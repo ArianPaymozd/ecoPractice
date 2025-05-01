@@ -47,6 +47,8 @@ import { useDispatch } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../../slices/globalValuesSlice';
 import { replaceFiltered, replaceProjectID, replaceProjects } from '../../../../slices/globalDataSlice';
 import { updateProjectController } from '../../../LocalData/controllers/projectController';
+import { assignUnsortedStationController } from '../../../../ecosnap/LocalData/controllers/stationController';
+import { moveFormController } from '../../../../ecodocs/LocalData/controllers/formControllers';
 
 
 
@@ -120,6 +122,8 @@ const useModalHelpers = (useCatalogHelpers) => {
   const [renameProjectError, setRenameProjectError] = useState(false);
   const [newProjectNumberError, setNewProjectNumberError] = useState(false);
   const [renameStationError, setRenameStationError] = useState(false);
+  const [movingAsset, setMovingAsset] = useState(false);
+  const [selectedProject, setSelectedProject] = useState(null);
       
   
       
@@ -250,6 +254,27 @@ const useModalHelpers = (useCatalogHelpers) => {
     setNewClient('');
     setNewNumber('');
   };
+
+  const handleMoveAsset = async (id) => {
+    const newProject = projects.find((proj) => proj.projectID === id);
+    if (app === "ecosnap") {
+      await assignUnsortedStationController({
+        projectID: newProject.projectID,
+        stationID: modalProjectID,
+        projectName: newProject.projectName,
+      })
+    }
+    if (app === "ecodocs") {
+      await moveFormController({
+        formID: modalProjectID,
+        projectID: newProject.projectID,
+        projectName: newProject.projectName,
+      })
+    }
+
+    await getProjectStations(projectID);
+    await getProjectDocs(projectID);
+  }
 
   const handleSelectedProject = async (modalProjectID) => {
     dispatch(replaceProjectID(modalProjectID));
@@ -626,6 +651,8 @@ const styles = StyleSheet.create({
     renameProjectError, setRenameProjectError,
     newProjectNumberError, setNewProjectNumberError,
     renameStationError, setRenameStationError,
+    movingAsset, setMovingAsset,
+    selectedProject, setSelectedProject,
 
 
     names,
@@ -646,6 +673,7 @@ const styles = StyleSheet.create({
     handleFavoriteProject,
     handleSubmit,
     handleDelete,
+    handleMoveAsset,
 
 
 

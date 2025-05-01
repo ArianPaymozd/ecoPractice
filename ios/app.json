@@ -62,7 +62,9 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      ["react-native-compressor"],
+      [
+        "react-native-compressor"
+      ],
       [
         "expo-media-library",
         {
@@ -131,7 +133,8 @@
         }
       ],
       "expo-router",
-      "react-native-compressor"
+      "react-native-compressor",
+      "react-native-image-marker"
     ],
     "extra": {
       "eas": {

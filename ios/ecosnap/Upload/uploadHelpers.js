@@ -24,6 +24,7 @@ import { displayBufferProgress, editBufferProgress, hideBufferProgress, replaceP
 import { replaceImages, replaceStationData, replaceProjectName, replaceProjects, replaceFiltered, replaceProjectID, } from "../../slices/globalDataSlice";
 import { uploadPhotoSetController } from "../LocalData/controllers/imageController";
 import { addNewStationController, assignUnsortedStationController, deleteStationController, markManualStationController, relocateStationController, renameStationController } from "../LocalData/controllers/stationController";
+import Marker, { ImageFormat, Position, TextBackgroundType } from "react-native-image-marker"
 
 
 const REACT_APP_ECOSNAP_PROXY = `${Config.ECOSNAP_SERVER}/api`;
@@ -1061,6 +1062,36 @@ const useUploadHelpers = () => {
     }
     for (const img of stnObj) {
       let formData = new FormData();
+      const options = {
+        // background image
+        backgroundImage: {
+          src: progress[img.dir].image,
+          scale: 1,
+        },
+        watermarkTexts: [{
+          text: 'text marker \n multiline text',
+          position: {
+            position: Position.topLeft,
+          },
+          style: {
+            color: '#ff00ff',
+            fontSize: 30,
+            fontName: 'Arial',
+            shadowStyle: {
+              dx: 10,
+              dy: 10,
+              radius: 10,
+              color: '#008F6D',
+            },
+          },
+        }],
+        scale: 1,
+        quality: 100,
+        filename: 'test',
+        saveFormat: ImageFormat.png,
+      };
+      const newUri = await Marker.markText(options);
+      console.log("MARKED", newUri)
       let localUri = progress[img.dir].image;
       let filename = localUri.split('/').pop();
 

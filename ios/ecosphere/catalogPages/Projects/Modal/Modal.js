@@ -78,6 +78,8 @@ const Modal = ({useCatalogHelpers}) => {
     copying, setCopying,
     renamingAsset, setRenamingAsset,
     newAssetName, setNewAssetName,
+    movingAsset, setMovingAsset,
+    selectedProject, setSelectedProject,
 
 
     names,
@@ -97,6 +99,7 @@ const Modal = ({useCatalogHelpers}) => {
     handleFavoriteProject,
     handleSubmit,
     handleDelete,
+    handleMoveAsset,
 
 
 
@@ -345,6 +348,28 @@ const Modal = ({useCatalogHelpers}) => {
                   </Text>
                 </Pressable>
               }
+              {app !== 'ecosphere' &&
+                <Pressable
+                  style={{ flexDirection: 'row', marginTop: getResponsiveHeight(28), alignItems: 'center', marginBottom: (permissions[`${projectID}_delete`] || permissions[`${modalProjectID}_delete`]) ? getResponsiveHeight(0) : getResponsiveHeight(20) }}
+                  onPress={() => {
+                    setMovingAsset(true);
+                  }}
+                  disabled={!isConnected}
+                >
+                  <View style={{ width: getResponsiveHeight(40), justifyContent: 'center' }}>
+                    <EcoMove />
+                  </View>
+                  <Text
+                    style={{
+                      color: isConnected ? '#F1F1F1' : '#A7A7A7',
+                      fontFamily: isConnected ? 'Poppins-SemiBold' : 'Poppins-Medium',
+                      fontSize: getResponsiveHeight(15),
+                    }}
+                  >
+                    Move
+                  </Text>
+                </Pressable>
+              }
               {(permissions[`${projectID}_delete`] || permissions[`${modalProjectID}_delete`])
                 &&
                 <Pressable
@@ -397,6 +422,17 @@ const Modal = ({useCatalogHelpers}) => {
           })}
           selected={selected && selected.folder}
           set={handleMove}
+        />
+      }
+      {movingAsset &&
+        <Picker
+          name='Select folder to move to'
+          toggler={setMovingAsset}
+          items={projects.map((project) => {
+            return { label: project.projectName, value: project.projectID };
+          })}
+          selected={selected.projectID}
+          set={handleMoveAsset}
         />
       }
       {managingAccess && <ManageAccess toggler={setManagingAccess} />}
