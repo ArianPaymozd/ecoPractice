@@ -901,7 +901,7 @@ const Canvas = ({useCreateHelpers, helpers}) => {
             justifyContent: 'center',
             flexDirection: 'row',
             width: "100%",
-            backgroundColor: "#2A2A2A",
+            backgroundColor: "#282828",
             height: getResponsiveHeight(88),
             paddingHorizontal: getResponsiveWidth(16),
             paddingBottom: getResponsiveHeight(8),

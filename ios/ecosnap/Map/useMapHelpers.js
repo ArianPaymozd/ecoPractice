@@ -270,7 +270,7 @@ const useMapHelpers = () => {
     },
 
     mapBubble: {
-      backgroundColor: '#2a2a2a',
+      backgroundColor: '#282828',
       borderRadius: 11,
     },
 

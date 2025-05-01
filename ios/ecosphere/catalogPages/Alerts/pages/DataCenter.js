@@ -56,13 +56,13 @@ const DataCenter = ({useAlertHelpers}) => {
 				}}>
 					Data Center
 				</Text>
-				<SvgButton onPress={() =>
+				{/* <SvgButton onPress={() =>
 					setShowDCDrag(!showDCDrag)
 				}
 				hitSlop={getResponsiveHeight(10)}
 				>
 					<EcoExpand />
-				</SvgButton>
+				</SvgButton> */}
 			</View>
 			<View style={{
 				marginTop: getResponsiveHeight(32),

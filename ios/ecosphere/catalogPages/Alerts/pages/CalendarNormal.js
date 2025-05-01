@@ -639,7 +639,7 @@ const CalendarNormal = ({useAlertHelpers}) => {
                 position: 'absolute',
                 bottom: 0,
                 left: 0,
-                backgroundColor: '#2a2a2a',
+                backgroundColor: '#282828',
                 borderTopLeftRadius: 4, 
                 borderTopRightRadius: 4,
                 paddingHorizontal: getResponsiveWidth(16),

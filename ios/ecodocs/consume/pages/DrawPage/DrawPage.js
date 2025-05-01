@@ -134,7 +134,7 @@ const DrawPage = ({useConsumeHelpers}) => {
           bottom: getResponsiveHeight(91),
           height: getResponsiveHeight(40),
           width: getResponsiveWidth(40),
-          backgroundColor: "#2A2A2A",
+          backgroundColor: "#282828",
           borderRadius: 50,
           justifyContent: "center",
           alignItems: "center",
@@ -443,7 +443,7 @@ const DrawPage = ({useConsumeHelpers}) => {
               position: "absolute",
               bottom: 0,
               left: 0,
-              backgroundColor: "#2A2A2A",
+              backgroundColor: "#282828",
               flexDirection: "row",
               alignItems: "center",
             }}

@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
       borderTopRightRadius: 5,
       borderTopLeftRadius: 5,
       zIndex: 15,
-      backgroundColor: '#2A2A2A',
+      backgroundColor: '#282828',
       display: 'flex',
       flexDirection: 'row',
       justifyContent: 'flex-start',

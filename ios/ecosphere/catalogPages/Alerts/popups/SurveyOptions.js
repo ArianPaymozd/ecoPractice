@@ -47,7 +47,7 @@ const SurveyOptions = ({useAlertHelpers}) => {
         dispatch(replaceSelectedSurvey(null));
       }}
       padding={true}
-      zIndex={15}
+      zIndex={25}
     >
       <TouchableOpacity
         onPress={() => {

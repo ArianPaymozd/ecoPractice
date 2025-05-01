@@ -50,6 +50,8 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 		showSurveySlideUp, setShowSurveySlideUp,
 		selectedEvents, setSelectedEvents,
 		showProjectReminders, setShowProjectReminders,
+		selectedEvent, setSelectedEvent,
+		showEventOptions, setShowEventOptions,
 		events,
 		schedule,
 		allForms,
@@ -478,9 +480,22 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 					alignItems: 'center',
 					marginTop: getResponsiveHeight(170),
 				}}>
-					Nothing to see here...
+					No scheduled events on this day
 				</Text>
-			)	:	(
+			)	:	(schedule.length === 0) ? (
+				<Text style={{
+					fontSize: getResponsiveHeight(14.5),
+					fontFamily: 'Poppins-Italic',
+					color: '#cccccc', 
+					marginTop: getResponsiveHeight(28),
+					textAlign: 'center',
+					justifyContent: 'center',
+					alignItems: 'center',
+					marginTop: getResponsiveHeight(170),
+				}}>
+					No upcoming events
+				</Text>
+			) : (
 				<ScrollView style={{
 					height: getResponsiveHeight(393),
 				}}>
@@ -491,9 +506,24 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 							const day = days[date.getDay()];
 	
 							if (item.eventID) {
+								const formatTimeWithPeriod = (time) => {
+									if (!time) return null;
+									const fullTime = timeConverter(time).time;
+									const [timePart, period] = fullTime.split(' ');
+									
+									return `${timePart.split(':').slice(0, 2).join(':')}${period ? ` ${period}` : ''}`;
+								};
+							
+								const convertedStartTime = formatTimeWithPeriod(item.timeFrameStart);
+								const convertedEndTime = formatTimeWithPeriod(item.timeFrameEnd);
+
 								return (
-									<View
+									<TouchableOpacity
 										key={index}
+										onPress = {() => {
+											setSelectedEvent(item);
+											setShowEventDetails(true);
+										}}
 										style={{
 											paddingVertical: getResponsiveHeight(12),
 											justifyContent: 'space-between',
@@ -577,7 +607,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 												height={getResponsiveHeight(18)}
 											/>
 										</SvgButton>
-									</View>
+									</TouchableOpacity>
 								)
 							} else if (item.formID) {
 								const doc = allForms.find(i => i.formID === item.formID)
@@ -716,7 +746,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 				position: 'absolute',
 				bottom: 0,
 				left: 0,
-				backgroundColor: '#2a2a2a',
+				backgroundColor: '#282828',
 				borderTopLeftRadius: 4, 
 				borderTopRightRadius: 4,
 				paddingHorizontal: getResponsiveWidth(16),

@@ -213,7 +213,7 @@ const TableTools = ({useCanvasHelpers}) => {
               left: 0,
               height: getResponsiveHeight(81),
               width: getResponsiveWidth(390),
-              backgroundColor: "#2A2A2A",
+              backgroundColor: "#282828",
             }, heightStyle]}
           />
           <Animated.ScrollView
@@ -466,7 +466,7 @@ const TableTools = ({useCanvasHelpers}) => {
                 hitSlop={getResponsiveHeight(5)}
                 style={{
                   marginLeft: getResponsiveWidth(24),
-                  backgroundColor: activeBorders.top ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                  backgroundColor: activeBorders.top ? "rgba(72, 114, 130, .6)" : "#282828",
                   padding: getResponsiveHeight(5),
                   height: getResponsiveHeight(28),
                   borderRadius: 5,
@@ -487,7 +487,7 @@ const TableTools = ({useCanvasHelpers}) => {
                 hitSlop={getResponsiveHeight(5)}
                 style={{
                   marginLeft: getResponsiveWidth(24),
-                  backgroundColor: activeBorders.bottom ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                  backgroundColor: activeBorders.bottom ? "rgba(72, 114, 130, .6)" : "#282828",
                   padding: getResponsiveHeight(5),
                   height: getResponsiveHeight(28),
                   borderRadius: 5,
@@ -507,7 +507,7 @@ const TableTools = ({useCanvasHelpers}) => {
                 hitSlop={getResponsiveHeight(5)}
                 style={{
                   marginLeft: getResponsiveWidth(24),
-                  backgroundColor: activeBorders.left ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                  backgroundColor: activeBorders.left ? "rgba(72, 114, 130, .6)" : "#282828",
                   padding: getResponsiveHeight(5),
                   height: getResponsiveHeight(28),
                   borderRadius: 5,
@@ -527,7 +527,7 @@ const TableTools = ({useCanvasHelpers}) => {
                 hitSlop={getResponsiveHeight(5)}
                 style={{
                   marginLeft: getResponsiveWidth(24),
-                  backgroundColor: activeBorders.right ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                  backgroundColor: activeBorders.right ? "rgba(72, 114, 130, .6)" : "#282828",
                   padding: getResponsiveHeight(5),
                   height: getResponsiveHeight(28),
                   borderRadius: 5,
@@ -554,7 +554,7 @@ const TableTools = ({useCanvasHelpers}) => {
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
-                    backgroundColor: activeBorders.inner ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    backgroundColor: activeBorders.inner ? "rgba(72, 114, 130, .6)" : "#282828",
                     padding: getResponsiveHeight(5),
                     height: getResponsiveHeight(28),
                     borderRadius: 5,
@@ -588,7 +588,7 @@ const TableTools = ({useCanvasHelpers}) => {
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
-                    backgroundColor: activeBorders.all ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    backgroundColor: activeBorders.all ? "rgba(72, 114, 130, .6)" : "#282828",
                     padding: getResponsiveHeight(5),
                     height: getResponsiveHeight(28),
                     borderRadius: 5,
@@ -608,7 +608,7 @@ const TableTools = ({useCanvasHelpers}) => {
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
-                    backgroundColor: activeBorders.outside ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    backgroundColor: activeBorders.outside ? "rgba(72, 114, 130, .6)" : "#282828",
                     padding: getResponsiveHeight(5),
                     height: getResponsiveHeight(28),
                     borderRadius: 5,
@@ -628,7 +628,7 @@ const TableTools = ({useCanvasHelpers}) => {
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
-                    backgroundColor: activeBorders.top ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    backgroundColor: activeBorders.top ? "rgba(72, 114, 130, .6)" : "#282828",
                     padding: getResponsiveHeight(5),
                     height: getResponsiveHeight(28),
                     borderRadius: 5,
@@ -648,7 +648,7 @@ const TableTools = ({useCanvasHelpers}) => {
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
-                    backgroundColor: activeBorders.bottom ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    backgroundColor: activeBorders.bottom ? "rgba(72, 114, 130, .6)" : "#282828",
                     padding: getResponsiveHeight(5),
                     height: getResponsiveHeight(28),
                     borderRadius: 5,
@@ -668,7 +668,7 @@ const TableTools = ({useCanvasHelpers}) => {
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
-                    backgroundColor: activeBorders.left ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    backgroundColor: activeBorders.left ? "rgba(72, 114, 130, .6)" : "#282828",
                     padding: getResponsiveHeight(5),
                     height: getResponsiveHeight(28),
                     borderRadius: 5,
@@ -688,7 +688,7 @@ const TableTools = ({useCanvasHelpers}) => {
                   hitSlop={getResponsiveHeight(5)}
                   style={{
                     marginLeft: getResponsiveWidth(24),
-                    backgroundColor: activeBorders.right ? "rgba(72, 114, 130, .6)" : "#2A2A2A",
+                    backgroundColor: activeBorders.right ? "rgba(72, 114, 130, .6)" : "#282828",
                     padding: getResponsiveHeight(5),
                     height: getResponsiveHeight(28),
                     borderRadius: 5,

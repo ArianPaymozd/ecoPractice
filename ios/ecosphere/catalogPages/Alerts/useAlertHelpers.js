@@ -85,6 +85,9 @@ const useAlertHelpers = () => {
   const [showReminderTime, setShowReminderTime] = useState(false);
   const [showEditReminder, setShowEditReminder] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [showEventOptions, setShowEventOptions] = useState(false);
+  const [showMore, setShowMore] = useState(0);
 
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
@@ -1022,6 +1025,9 @@ const useAlertHelpers = () => {
       showEditReminder, setShowEditReminder,
       selectedProject, setSelectedProject,
       showRequests, setShowRequests,
+      selectedEvent, setSelectedEvent,
+      showEventOptions, setShowEventOptions,
+      showMore, setShowMore,
       eventTitle,
       eventLocation,
       eventDescription,

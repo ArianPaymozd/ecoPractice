@@ -17,7 +17,7 @@ import EcoCalendar from '../../../assets/icons/EcoCalendar.svg';
 import EcoClock from '../../../assets/icons/EcoClock.svg';
 import EcoNewEvent from '../../../assets/icons/EcoNewEvent.svg';
 import EcoMore from '../../../assets/icons/EcoMore.svg';
-
+import { replaceSelectedSurvey, replaceSelectedDoc } from '../../../slices/projectRenderSlice';
 
 const EventList = ({useAlertHelpers, day}) => {
 	const { 
@@ -37,6 +37,8 @@ const EventList = ({useAlertHelpers, day}) => {
 	const {
 		showEventList, setShowEventList,
 		selectedEvents, setSelectedEvents,
+		showSurveySlideUp, setShowSurveySlideUp,
+
 		events,
 		schedule,
 		allForms,
@@ -68,7 +70,7 @@ const EventList = ({useAlertHelpers, day}) => {
 				paddingHorizontal: getResponsiveWidth(16),
 				marginTop: getResponsiveHeight(44),
 				justifyContent: 'space-between',
-				marginBottom: getResponsiveHeight(24),
+				marginBottom: getResponsiveHeight(16),
 			}}>
 				<TouchableOpacity 
 					onPress={() => {

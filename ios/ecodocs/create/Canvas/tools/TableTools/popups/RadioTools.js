@@ -144,7 +144,7 @@ const RadioTools = ({useCanvasHelpers, useTableToolHelpers}) => {
           left: 0,
           width: getResponsiveWidth(390),
           height: getResponsiveHeight(75),
-          backgroundColor: "#2A2A2A",
+          backgroundColor: "#282828",
           zIndex: 20,
           paddingTop: getResponsiveHeight(20),
         }}
@@ -224,7 +224,7 @@ const RadioTools = ({useCanvasHelpers, useTableToolHelpers}) => {
             left: 0,
             width: getResponsiveWidth(390),
             height: getResponsiveHeight(224),
-            backgroundColor: "#2A2A2A",
+            backgroundColor: "#282828",
             zIndex: 20,
             paddingTop: getResponsiveHeight(28),
             paddingHorizontal: getResponsiveWidth(16),

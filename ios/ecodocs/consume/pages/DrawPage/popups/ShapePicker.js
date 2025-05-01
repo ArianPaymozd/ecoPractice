@@ -39,7 +39,7 @@ const ShapePicker = ({useDrawHelpers}) => {
           justifyContent: "space-evenly",
           alignItems: "center",
           flexDirection: "row",
-          backgroundColor: "#2A2A2A",
+          backgroundColor: "#282828",
         }}
       >
         <TouchableOpacity

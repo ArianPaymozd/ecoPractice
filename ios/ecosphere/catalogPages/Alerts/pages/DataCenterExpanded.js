@@ -50,6 +50,8 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 		showEventSlideUp, setShowEventSlideUp,
 		showPreview, setShowPreview,
 		showRequests, setShowRequests,
+		selectedEvent, setSelectedEvent,
+		showEventOptions, setShowEventOptions,
 		events,
 		schedule,
 		allForms,
@@ -134,6 +136,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 				<View style={{
 					paddingHorizontal: getResponsiveWidth(16),
 				}}>
+					{console.log("schedule", schedule.slice(0,3))}
 					{schedule.length > 0 ? (
 						schedule.map((item, index) => {
 							const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -141,10 +144,24 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 							const day = days[date.getDay()];
 
 							if (item.eventID) {
+								const formatTimeWithPeriod = (time) => {
+									if (!time) return null;
+									const fullTime = timeConverter(time).time;
+									const [timePart, period] = fullTime.split(' ');
+									
+									return `${timePart.split(':').slice(0, 2).join(':')}${period ? ` ${period}` : ''}`;
+								};
+							
+								const convertedStartTime = formatTimeWithPeriod(item.timeFrameStart);
+								const convertedEndTime = formatTimeWithPeriod(item.timeFrameEnd);
+
 								return (
 									<TouchableOpacity
 										key={index}
-										onPress = {() => {setShowEventDetails(true)}}
+										onPress = {() => {
+											setSelectedEvent(item);
+											setShowEventDetails(true);
+										}}
 										style={{
 											backgroundColor: '#2c2c2c',
 											padding: getResponsiveHeight(12),
@@ -167,8 +184,9 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 													fontSize: getResponsiveHeight(12.5),
 													fontFamily: 'Poppins-Regular',
 													color: '#f1f1f1',
+													width: getResponsiveWidth(65),
 												}}>
-													{item.eventDateStart}
+													{timeConverter(item.dateFrameStart).date}
 												</Text>
 												<Text style={{
 													fontSize: getResponsiveHeight(12.5),
@@ -181,49 +199,61 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 											</View>
 		
 											<View style={{
-												maxWidth: getResponsiveWidth(219),
+												maxWidth: getResponsiveWidth(224),
 												flexDirection: 'column',
 												alignItems: 'flex-start',
-												backgroundColor: item.eventColor.color !== '#808080' ? event.eventColor.color : 'transparent',
+												backgroundColor: item.color !== '#808080' ? item.color : 'transparent',
 												borderRadius: 2, 
 												paddingVertical: getResponsiveHeight(4),
 												paddingHorizontal: getResponsiveWidth(8),
 											}}>
 												<Text style={{
-													fontSize: getResponsiveHeight(13),
+													fontSize: getResponsiveHeight(13.5),
 													fontFamily: 'Poppins-Medium',
-													color: item.eventColor.color !== '#808080' ? '#171717' : '#f1f1f1',
-													maxWidth: getResponsiveWidth(203),
-												}}>
-													{item.eventTitle}
+													color: item.color === '#808080' ? '#f1f1f1' : '#171717',
+													maxWidth: item.color === '#808080' ? getResponsiveWidth(224) : getResponsiveWidth(206),
+												}}
+												numberOfLines={2}
+												ellipsizeMode='tail'
+												>
+													{item.title}
 												</Text>
 		
-												{item.eventTimeStart && item.eventTimeEnd && (
+												{(item.timeFrameStart && item.timeFrameEnd) && (
 													<Text style={{
-														fontSize: getResponsiveHeight(11),
+														fontSize: getResponsiveHeight(12.5),
 														fontFamily: 'Poppins-Regular',
-														color: item.eventColor.color !== '#808080' ? '#171717' : '#f1f1f1',
-														maxWidth: getResponsiveWidth(203),
+														color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
+														maxWidth: getResponsiveWidth(206),
+														marginTop: getResponsiveHeight(6),
 													}}>
-														{`${item.eventTimeStart} - ${item.eventTimeEnd}`}
+														{convertedStartTime} - {convertedEndTime}
 													</Text>
 												)}
 		
-												{item.eventLocation && (
+												{item.location && (
 													<Text style={{
-														fontSize: getResponsiveHeight(11),
-														fontFamily: 'Poppins-Regular',
-														color: item.eventColor.color !== '#808080' ? '#171717' : '#f1f1f1',
-														maxWidth: getResponsiveWidth(203),
-													}}>
-														{item.eventLocation}
+														fontSize: getResponsiveHeight(11.5),
+														fontFamily: 'Poppins-Italic',
+														color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
+														maxWidth: getResponsiveWidth(206),
+														marginTop: (item.timeFrameStart && item.timeFrameEnd) ? getResponsiveHeight(1) : getResponsiveHeight(4),
+													}}
+													numberOfLines={1}
+													ellipsizeMode='tail'
+													>
+														{item.location}
 													</Text>
 												)}
 		
 											</View>
 										</View>
 		
-										<SvgButton>
+										<SvgButton
+											onPress={() => {
+												setShowEventOptions(true);
+											}}
+										>
 											<EcoMore 
 												height={getResponsiveHeight(18)}
 											/>
@@ -446,15 +476,16 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 							}
 						}
 					)) : (
-						<Text style={{
-							fontSize: getResponsiveHeight(14.5),
-							fontFamily: 'Poppins-Italic',
-							color: '#cccccc', 
-							marginTop: getResponsiveHeight(28),
-							textAlign: 'center',
-						}}>
-							No upcoming events...
-						</Text>
+						// <Text style={{
+						// 	fontSize: getResponsiveHeight(14.5),
+						// 	fontFamily: 'Poppins-Italic',
+						// 	color: '#cccccc', 
+						// 	marginTop: getResponsiveHeight(28),
+						// 	textAlign: 'center',
+						// }}>
+						// 	No upcoming events...
+						// </Text>
+						null
 					)}
 				</View>
 
@@ -472,7 +503,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 					alignItems: 'center',
 					justifyContent: 'space-between', 
 					paddingHorizontal: getResponsiveWidth(16),
-					marginBottom: getResponsiveHeight(16),
+					marginBottom: getResponsiveHeight(20),
 					marginTop: getResponsiveHeight(20),
 				}}>
 					<View style={{
@@ -517,7 +548,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 						<EcoContinue />
 					</TouchableOpacity>
 				</View>
-						{console.log("requests", requests)}
+
 				<View style={{
 					paddingHorizontal: getResponsiveWidth(16),
 				}}>

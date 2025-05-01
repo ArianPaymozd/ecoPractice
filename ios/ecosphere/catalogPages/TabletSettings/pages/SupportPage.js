@@ -118,7 +118,7 @@ const SupportPage = ({useSettingsHelpers}) => {
           marginTop: getResponsiveHeight(12),
           ...styles.supportInputLine,
           borderColor: supportError ? '#CF6679' : 'rgba(204,204,204,0.5)',
-          backgroundColor: '#2a2a2a',
+          backgroundColor: '#282828',
         }}
       >
         <TextInput
@@ -150,7 +150,7 @@ const SupportPage = ({useSettingsHelpers}) => {
         style={{
           marginTop: getResponsiveHeight(12),
           ...styles.supportInputLine,
-          backgroundColor: '#2a2a2a',
+          backgroundColor: '#282828',
           borderColor: appSelectionError ? '#CF6679' : 'rgba(204,204,204,0.5)',
         }}
       >
@@ -183,7 +183,7 @@ const SupportPage = ({useSettingsHelpers}) => {
             }}
             style={{
               marginTop: getResponsiveHeight(12),
-              backgroundColor: '#2a2a2a',
+              backgroundColor: '#282828',
               ...styles.supportInputLine,
               borderColor: categoryError ? '#CF6679' : 'rgba(204,204,204,0.5)',
             }}
@@ -216,7 +216,7 @@ const SupportPage = ({useSettingsHelpers}) => {
           marginTop: getResponsiveHeight(12),
           ...styles.supportInputLine,
           borderColor: messageError ? '#CF6679' : 'rgba(204,204,204,0.5)',
-          backgroundColor: '#2a2a2a',
+          backgroundColor: '#282828',
           paddingVertical: getResponsiveHeight(15),
           height: getResponsiveHeight(147),
         }}

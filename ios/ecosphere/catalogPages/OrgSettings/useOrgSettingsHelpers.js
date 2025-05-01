@@ -521,7 +521,7 @@ const useOrgSettingshelpers = () => {
     inputBox: {
       borderColor: 'rgba(204, 204, 204, 0.4)',
       borderRadius: 9,
-      backgroundColor: '#2a2a2a',
+      backgroundColor: '#282828',
       paddingBottom: getResponsiveHeight(15),
       paddingTop: getResponsiveHeight(15),
       paddingLeft: getResponsiveWidth(24),

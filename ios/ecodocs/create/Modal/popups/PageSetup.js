@@ -704,7 +704,7 @@ const PageSetup = ({useModalHelpers}) => {
               <View 
                 zIndex={35} 
                 style={{
-                  backgroundColor: '#2a2a2a',
+                  backgroundColor: '#282828',
                   borderTopLeftRadius: 6, 
                   borderTopRightRadius: 6,
                   paddingHorizontal: getResponsiveWidth(16),

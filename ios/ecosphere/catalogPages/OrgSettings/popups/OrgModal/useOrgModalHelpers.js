@@ -562,7 +562,7 @@ const useOrgModalHelpers = (toggler) => {
     inputBox: {
       borderColor: 'rgba(204, 204, 204, 0.55)',
       borderWidth: 0.5,
-      backgroundColor: '#2a2a2a',
+      backgroundColor: '#282828',
       borderRadius: 9,
       width: '99%',
       paddingVertical: getResponsiveHeight(15),
