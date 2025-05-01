@@ -21,6 +21,9 @@ import EventList from './pages/EventList';
 import ProjectReminders from './popups/ProjectReminders';
 import NewReminder from './popups/NewReminder';
 import EditReminder from './popups/EditReminder';
+import EventOptions from './popups/EventOptions';
+import DeleteEvent from './popups/DeleteEvent';
+import EditEvent from './pages/EditEvent';
 
 
 const Alerts = () => {
@@ -56,6 +59,9 @@ const Alerts = () => {
     showReminderTime, setShowReminderTime,
     showEditReminder, setShowEditReminder,
     showRequests, setShowRequests,
+    showDeleteEvent, setShowDeleteEvent,
+    showEventOptions, setShowEventOptions,
+    showEditEvent, setShowEditEvent,
     eventColor,
     eventReminder,
     reminderProject,
@@ -211,6 +217,21 @@ const Alerts = () => {
       {
         showRequests &&
           <RequestPage useAlertHelpers={helpers} />
+      }
+
+      {
+        showDeleteEvent &&
+          <DeleteEvent useAlertHelpers={helpers} />
+      }
+
+      {
+        showEventOptions &&
+          <EventOptions useAlertHelpers={helpers} />
+      }
+
+      {
+        showEditEvent &&
+          <EditEvent useAlertHelpers={helpers} />
       }
 
       {showPreview && <PreviewPage useAlertHelpers={helpers} />}

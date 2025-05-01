@@ -66,6 +66,7 @@ const projectRendersSlice = createSlice({
     reminderProject: {},
     reminderColor: {},
     reminderTime: {},
+    selectedEvent: null,
   },
   reducers: {
     openFocus: state => {
@@ -358,6 +359,11 @@ const projectRendersSlice = createSlice({
       if (typeof action.payload === 'object')
       state.reminderTime = action.payload
     },
+    replaceSelectedEvent: (state, action) => {
+      if (action.payload) {
+        state.selectedEvent = action.payload
+      }
+    },
   }
 })
     
@@ -442,6 +448,7 @@ export const {
   replaceReminderProject,
   replaceReminderColor,
   replaceReminderTime,
+  replaceSelectedEvent,
 } = projectRendersSlice.actions
 
 export const selectOpenDropdown = state => state.projectRender.openDropdown
@@ -506,5 +513,7 @@ export const selectCalendarDays = state => state.projectRender.calendarDays
 export const selectReminderProject = state => state.projectRender.reminderProject
 export const selectReminderColor = state => state.projectRender.reminderColor
 export const selectReminderTime = state => state.projectRender.reminderTime
+export const selectSelectedEvent = state => state.projectRender.selectedEvent
+
 
 export default projectRendersSlice.reducer

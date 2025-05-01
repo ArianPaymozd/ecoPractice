@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg } from '../../helpers/fetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
-import { replaceReminderProject, replaceReminderColor, replaceReminderTime, selectReminderTime, selectReminderColor, selectReminderProject, selectCalendarDays, selectCurrentYear, selectCurrentMonth, replaceCalendarDays, replaceCurrentYear, replaceCurrentMonth, selectSelectedSurvey, selectSelectedDoc, replaceAllForms, selectAllForms, replaceSchedule, selectSchedule, selectStartTimeMath, selectEndTimeMath, replaceEndTimeMath, replaceStartTimeMath, replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
+import { replaceSelectedEvent, selectSelectedEvent, replaceReminderProject, replaceReminderColor, replaceReminderTime, selectReminderTime, selectReminderColor, selectReminderProject, selectCalendarDays, selectCurrentYear, selectCurrentMonth, replaceCalendarDays, replaceCurrentYear, replaceCurrentMonth, selectSelectedSurvey, selectSelectedDoc, replaceAllForms, selectAllForms, replaceSchedule, selectSchedule, selectStartTimeMath, selectEndTimeMath, replaceEndTimeMath, replaceStartTimeMath, replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
 import { replaceEvents, selectEvents, replaceProjects } from '../../../slices/globalDataSlice';
 import Fuse from 'fuse.js';
 import { refresh } from '@react-native-community/netinfo';
@@ -85,9 +85,10 @@ const useAlertHelpers = () => {
   const [showReminderTime, setShowReminderTime] = useState(false);
   const [showEditReminder, setShowEditReminder] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [selectedEvent, setSelectedEvent] = useState(null);
   const [showEventOptions, setShowEventOptions] = useState(false);
   const [showMore, setShowMore] = useState(0);
+  const [showDeleteEvent, setShowDeleteEvent] = useState(false);
+  const [showEditEvent, setShowEditEvent] = useState(false);
 
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
@@ -116,7 +117,7 @@ const useAlertHelpers = () => {
   const reminderProject = useSelector(selectReminderProject);
   const reminderColor = useSelector(selectReminderColor);
   const reminderTime = useSelector(selectReminderTime);
-  
+  const selectedEvent = useSelector(selectSelectedEvent);
       
       
   // REFS
@@ -348,6 +349,23 @@ const useAlertHelpers = () => {
 
   }
       
+  const getFormattedStartTime = () => {
+    if (eventTimeStart !== null) {
+      const [time, period] = timeConverter(eventTimeStart).time.split(' ')
+      const [hours, minutes] = time.split(':');
+      const formattedTime = `${hours}:${minutes} ${period}`;
+      setFormattedStartTime(formattedTime);
+    }
+  }
+
+  const getFormattedEndTime = () => {
+    if (eventTimeEnd !== null) {
+      const [time, period] = timeConverter(eventTimeEnd).time.split(' ')
+      const [hours, minutes] = time.split(':');
+      const formattedTime = `${hours}:${minutes} ${period}`;
+      setFormattedEndTime(formattedTime);
+    }
+  }
       
       
   // HANDLERS
@@ -378,9 +396,46 @@ const useAlertHelpers = () => {
   }
 
   const handleRemoveSurveyReminder = async(survey) => {
-    const filteredSurveys = schedule.filter((item) => item.surveyID !== survey.surveyID);
-    const newSchedule = [...events, ...filteredSurveys];
-    dispatch(replaceSchedule(newSchedule));
+
+  }
+
+  const handleDeleteEvent = async (event) => {
+    {console.log('event', event)}
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/delete`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify(
+        {
+          eventID: event.eventID,
+        }
+      ),
+    });
+
+    const newEvents = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/get`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+      },
+      body: JSON.stringify(
+        {
+          orgCode: orgCode,
+        }
+      ),
+    });
+
+    const eventsJson = await newEvents.json();
+    dispatch(replaceEvents(eventsJson));
+    
+    setShowDeleteEvent(false);
+    setShowEventOptions(false);
+    dispatch(replaceSelectedEvent(null));
+    dispatch(replacePopupMsg({ message: `Event deleted.`, success: false }));
+    dispatch(triggerPopupMsgClear());
+
   }
 
   const handleEditRule = (key, value) => {
@@ -531,6 +586,23 @@ const useAlertHelpers = () => {
     );
     dispatch(replaceInviteSearch(name));
     dispatch(replaceFilteredGuests(updatedGuests));
+  }
+
+  const handleLoadForm = (event) => {
+    dispatch(replaceEventTitle(event.title));
+    dispatch(replaceEventLocation(event.location));
+    dispatch(replaceEventDescription(event.description));
+    dispatch(replaceEventGuests(event.guests));
+    dispatch(replaceEventReminder(eventReminders.find(reminder => reminder.value === event.reminder)));
+    dispatch(replaceEventTimeStart(event.timeFrameStart));
+    dispatch(replaceEventTimeEnd(event.timeFrameEnd));
+    dispatch(replaceEventDateStart(event.dateFrameStart));
+    dispatch(replaceEventDateEnd(event.dateFrameEnd));
+    dispatch(replaceEventAllDay(false));
+    dispatch(replaceEventColor(eventColors.find(color => color.color === event.color)));
+    setRepeatRule(event.repeatRule);
+    setSelectedFrequency(event.repeatType);
+
   }
 
   const handleClearEventForm = () => {
@@ -694,6 +766,252 @@ const useAlertHelpers = () => {
     dispatch(replaceReminderColor({}));
     dispatch(replaceReminderTime({}));
     setShowNewReminder(false);
+  }
+
+  const handleUpdateEvent = async () => {
+    if (eventDateEnd < eventDateStart) {
+      dispatch(replacePopupMsg({ message: `Select a later end date.`, success: false }));
+      dispatch(triggerPopupMsgClear());
+      return
+    }
+    if (endTimeMath < startTimeMath) {
+      dispatch(replacePopupMsg({ message: `Select a later end time.`, success: false }));
+      dispatch(triggerPopupMsgClear());
+      return
+    }
+
+    if (eventTitle.length === 0) {
+      dispatch(replacePopupMsg({ message: `Title is required.`, success: false }));
+      dispatch(triggerPopupMsgClear());
+      return
+    }
+
+    if (!eventDateStart || !eventDateEnd) {
+      dispatch(replacePopupMsg({ message: `Dates are required.`, success: false }));
+      dispatch(triggerPopupMsgClear());
+      return
+    } else if (eventAllDay===false && (!eventTimeStart || !eventTimeEnd)) {
+      dispatch(replacePopupMsg({ message: `Times are required.`, success: false }));
+      dispatch(triggerPopupMsgClear());
+      return
+    }
+
+    {console.log('eventitle', eventTitle)}
+
+    const event = events.find((event) => event.eventID === selectedEvent.eventID);
+
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        event: {
+          eventID: event.eventID,
+          title: 'title',
+          value: eventTitle,
+        },
+      }),
+    });
+
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        event: {
+          eventID: event.eventID,
+          key: 'dateFrameStart',
+          value: eventDateStart,
+        },
+      }),
+    });
+
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        event: {
+          eventID: event.eventID,
+          key: 'dateFrameEnd',
+          value: eventDateEnd,
+
+        },
+      }),
+    });
+
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        event: {
+          eventID: event.eventID,
+          key: 'timeFrameStart',
+          value: eventAllDay===false && eventTimeStart ? eventTimeStart : null,
+        },
+      }),
+    });
+
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        event: {
+          eventID: event.eventID,
+          key: 'timeFrameEnd',
+          value: eventAllDay===false && eventTimeEnd ? eventTimeEnd : null,
+        },
+      }),
+    });
+
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        event: {
+          eventID: event.eventID,
+          key: 'guests',
+          value: eventGuests.length > 0 ? eventGuests : null,
+        },
+      }),
+    });
+    
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        event: {
+          eventID: event.eventID,
+          key: 'color',
+          value: Object.keys(eventColor).length > 0 ? eventColor.color : '#808080',
+        },
+      }),
+    });
+    
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        event: {
+          eventID: event.eventID,
+          key: 'description',
+          value: eventDescription ? eventDescription : null,
+        },
+      }),
+    });
+    
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        event: {
+          eventID: event.eventID,
+          key: 'location',
+          value: eventLocation ? eventLocation : null,
+        },
+      }),
+    });
+
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        event: {
+          eventID: event.eventID,
+          key: 'repeatType',
+          value: selectedFrequency ? selectedFrequency : null,
+        },
+      }),
+    });
+
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        event: {
+          eventID: event.eventID,
+          key: 'repeatRule',
+          value: repeatRule ? repeatRule : null,
+        },
+      }),
+    });
+
+    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+        event: {
+          eventID: event.eventID,
+          key: 'reminder',
+          value: eventReminder.value && eventReminder.value !== null ? eventReminder.value : null,
+        },
+      }),
+    });
+
+    const newEvents = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/get`, {
+      method: 'POST',
+      headers: {
+        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        orgCode: orgCode,
+      })
+    })
+
+    const newEventsData = await newEvents.json();
+    dispatch(replaceEvents(newEventsData))
+    setShowEditEvent(false);
+    handleClearEventForm();
+    dispatch(replaceSelectedEvent(null));
+    dispatch(replacePopupMsg({ message: `Changes saved!`, success: true }));
+    dispatch(triggerPopupMsgClear());
+
   }
 
   const handleCreateEvent = async () => {
@@ -1025,9 +1343,10 @@ const useAlertHelpers = () => {
       showEditReminder, setShowEditReminder,
       selectedProject, setSelectedProject,
       showRequests, setShowRequests,
-      selectedEvent, setSelectedEvent,
       showEventOptions, setShowEventOptions,
       showMore, setShowMore,
+      showDeleteEvent, setShowDeleteEvent,
+      showEditEvent, setShowEditEvent,
       eventTitle,
       eventLocation,
       eventDescription,
@@ -1055,6 +1374,7 @@ const useAlertHelpers = () => {
       reminderProject,
       reminderColor,
       reminderTime,
+      selectedEvent,
 
 
 
@@ -1066,6 +1386,8 @@ const useAlertHelpers = () => {
 
       returnIncomingRequests,
       returnPendingRequests,
+      getFormattedStartTime,
+      getFormattedEndTime,
 
 
 
@@ -1097,6 +1419,9 @@ const useAlertHelpers = () => {
       handleCreateReminder,
       handleDeleteReminder,
       handleEditReminder,
+      handleDeleteEvent,
+      handleLoadForm,
+      handleUpdateEvent,
     }
   }
       

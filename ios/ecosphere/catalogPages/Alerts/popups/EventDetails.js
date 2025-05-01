@@ -10,7 +10,7 @@ import EcoPin from '../../../assets/icons/EcoPin.svg';
 import EcoGuests from '../../../assets/icons/EcoGuests.svg';
 import EcoDescription from '../../../assets/icons/EcoDescription.svg';
 import EcoCameraModeAlbum from '../../../assets/icons/EcoCameraModeAlbum.svg';
-
+import { replaceSelectedEvent } from '../../../slices/projectRenderSlice';
 
 
 const EventDetails = ({useAlertHelpers}) => {
@@ -32,8 +32,8 @@ const EventDetails = ({useAlertHelpers}) => {
 
     const {
       setShowEventDetails,
-      selectedEvent, setSelectedEvent,
       showMore, setShowMore,
+      selectedEvent,
 
 
   } = useAlertHelpers
@@ -62,7 +62,7 @@ const EventDetails = ({useAlertHelpers}) => {
 		<SlideUp
       toggler={() => {
         setShowEventDetails(false);
-        setSelectedEvent(null);
+        dispatch(replaceSelectedEvent(null));
         setShowMore(0);
       }}
       padding={true}
@@ -114,7 +114,7 @@ const EventDetails = ({useAlertHelpers}) => {
           
           <View style={{
             flexDirection: 'column',
-            marginLeft: getResponsiveWidth(19),
+            marginLeft: getResponsiveWidth(20),
           }}>
             <Text style={{
               fontSize: getResponsiveHeight(13),

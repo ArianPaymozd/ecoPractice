@@ -17,7 +17,7 @@ import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 import SvgButton from '../../../../ecoUI/SvgButton';
 import Svg from 'react-native-svg';
 import NoiseTexture from '../../../assets/NoiseTexture.png';
-import { replaceCurrentMonth, replaceCurrentYear,replaceSelectedDoc, replaceSelectedSurvey } from '../../../slices/projectRenderSlice';
+import { replaceSelectedEvent, replaceCurrentMonth, replaceCurrentYear,replaceSelectedDoc, replaceSelectedSurvey } from '../../../slices/projectRenderSlice';
 import { replaceDocID, replaceDocUserState, replaceDocsSurveyVersion, replaceProjectID } from '../../../../slices/globalDataSlice';
 import { replaceAppState } from '../../../../slices/globalValuesSlice';
 import CalendarNormal from './CalendarNormal';
@@ -50,7 +50,6 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 		showEventSlideUp, setShowEventSlideUp,
 		showPreview, setShowPreview,
 		showRequests, setShowRequests,
-		selectedEvent, setSelectedEvent,
 		showEventOptions, setShowEventOptions,
 		events,
 		schedule,
@@ -136,7 +135,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 				<View style={{
 					paddingHorizontal: getResponsiveWidth(16),
 				}}>
-					{console.log("schedule", schedule.slice(0,3))}
+					{/* {console.log("schedule", schedule.slice(0,3))} */}
 					{schedule.length > 0 ? (
 						schedule.map((item, index) => {
 							const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -159,7 +158,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 									<TouchableOpacity
 										key={index}
 										onPress = {() => {
-											setSelectedEvent(item);
+											dispatch(replaceSelectedEvent(item));
 											setShowEventDetails(true);
 										}}
 										style={{
@@ -251,6 +250,7 @@ const DataCenterExpanded = ({useAlertHelpers}) => {
 		
 										<SvgButton
 											onPress={() => {
+												dispatch(replaceSelectedEvent(item));
 												setShowEventOptions(true);
 											}}
 										>

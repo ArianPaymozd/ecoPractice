@@ -68,7 +68,7 @@ const Invite = ({useAlertHelpers}) => {
 			width: deviceWidth,
 			height: deviceHeight,
 			backgroundColor: '#171717',
-			zIndex: 20,
+			zIndex: 30,
 			position: 'absolute',
 			paddingHorizontal: getResponsiveWidth(16),
 		}}>

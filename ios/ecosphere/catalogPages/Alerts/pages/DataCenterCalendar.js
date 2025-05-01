@@ -19,7 +19,7 @@ import EcoClock from '../../../assets/icons/EcoClock.svg';
 import EcoNewEvent from '../../../assets/icons/EcoNewEvent.svg';
 import EcoMore from '../../../assets/icons/EcoMore.svg';
 import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
-import { replaceCurrentYear, replaceCurrentMonth, replaceSelectedDoc, replaceSelectedSurvey } from '../../../slices/projectRenderSlice';
+import { replaceSelectedEvent, replaceCurrentYear, replaceCurrentMonth, replaceSelectedDoc, replaceSelectedSurvey } from '../../../slices/projectRenderSlice';
 import { replaceDocID, replaceDocUserState, replaceDocsSurveyVersion } from '../../../../slices/globalDataSlice';
 import { replaceAppState } from '../../../../slices/globalValuesSlice';
 import {Calendar, CalendarList, Agenda} from 'react-native-calendars';
@@ -50,7 +50,6 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 		showSurveySlideUp, setShowSurveySlideUp,
 		selectedEvents, setSelectedEvents,
 		showProjectReminders, setShowProjectReminders,
-		selectedEvent, setSelectedEvent,
 		showEventOptions, setShowEventOptions,
 		events,
 		schedule,
@@ -58,6 +57,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 		currentMonth,
 		currentYear,
 		calendarDays,
+		
 
 
 
@@ -521,7 +521,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 									<TouchableOpacity
 										key={index}
 										onPress = {() => {
-											setSelectedEvent(item);
+											dispatch(replaceSelectedEvent(item));
 											setShowEventDetails(true);
 										}}
 										style={{
@@ -602,7 +602,12 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 											</View>
 										</View>
 	
-										<SvgButton>
+										<SvgButton
+											onPress={() => {
+												dispatch(replaceSelectedEvent(item));
+												setShowEventDetails(true);
+											}}
+										>
 											<EcoMore 
 												height={getResponsiveHeight(18)}
 											/>

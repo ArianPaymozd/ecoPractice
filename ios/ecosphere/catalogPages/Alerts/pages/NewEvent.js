@@ -484,7 +484,7 @@ const NewEvent = ({useAlertHelpers}) => {
 							fontFamily: 'Poppins-Regular',
 							marginBottom: getResponsiveHeight(14),
 						}}>
-							Remind me
+							Remind me before
 						</Text>
 						<TouchableOpacity
 							onPress = {() => setShowReminder(true)}
