@@ -520,7 +520,7 @@ export function ContextProvider({ children }) {
     const permissions = Permissions.filter((i) => i.offlineEdited || i._id === undefined);
     const stations = Stations.filter((i) => i.offlineEdited || i._id === undefined);
     const images = Images.filter((i) => {
-      if ((i.offlineEdited || i._id === undefined) && i.imageLink !== undefined && !i.imageLink.startsWith('https://')) {
+      if ((i.offlineEdited || i._id === undefined) && i.imageLink !== undefined && !i.imageLink?.startsWith('https://')) {
         imageUris.push(i);
       }
       return i.offlineEdited || i._id === undefined
@@ -529,20 +529,20 @@ export function ContextProvider({ children }) {
       return i.offlineEdited || i._id === undefined
     });
     const elements = Elements.filter((i) => {
-      if ((i.offlineEdited || i._id === undefined) && i.image !== undefined && !i.image.startsWith('https://')) {
+      if ((i.offlineEdited || i._id === undefined) && i.image !== undefined && !i.image?.startsWith('https://')) {
         elementUris.push(i);
       }
       return i.offlineEdited || i._id === undefined
     });
     const surveys = Surveys.filter((i) => i.offlineEdited || i._id === undefined);
     const surveyElements = SurveyElements.filter((i) => {
-      if ((i.offlineEdited || i._id === undefined) && i.answer_image !== undefined && !i.answer_image.startsWith('https://')) {
+      if ((i.offlineEdited || i._id === undefined) && i.answer_image !== undefined && !i.answer_image?.startsWith('https://')) {
         surveyElementUris.push(i);
       }
       return i.offlineEdited || i._id === undefined
     });
     const versions = Versions.filter((i) => {
-      if ((i.offlineEdited || i._id === undefined) && i.image !== undefined && !i.image.startsWith('https://')) {
+      if ((i.offlineEdited || i._id === undefined) && i.image !== undefined && !i.image?.startsWith('https://')) {
         versionUris.push(i);
       }
       return i.offlineEdited || i._id === undefined
@@ -674,7 +674,7 @@ export function ContextProvider({ children }) {
           version: version,
         })
       );
-      await fetch(`${Config.ECOSNAP_SERVER}/api/image/update-image`, {
+      await fetch(`${Config.ECODOCS_SERVER}/api/versions/update-image`, {
         method: 'POST',
         headers: {
           Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,

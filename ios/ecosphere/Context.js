@@ -84,7 +84,7 @@ export function ContextProvider({ children }) {
   const getProjectStations = async (projectID) => {
     const {stations} = await updateStations(projectID);
     const newList = [...stations];
-    await newList.sort((a, b) => {
+    newList.sort((a, b) => {
       if (!a.stationName) a.stationName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
       if (!b.stationName) b.stationName = 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz';
       if (a.stationName.toLowerCase() < b.stationName.toLowerCase()) {

@@ -278,7 +278,7 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
     const newSnapItems = await getAllArchivedItemsController({
       projects: projectIDs,
     })
-    setSnapItems(newSnapItems);
+    setSnapItems(newSnapItems.filter(item => item.DELETE_ME !== true));
   }
 
   const handleGetDocsInfo = async () => {
@@ -297,7 +297,7 @@ const useArchiveHelpers = ({useCatalogHelpers, useProjectHelpers}) => {
     const newDocItems = await getAllDocsArchivedItemsController({
       projectIDs: projectIDs,
     })
-    setDocItems(newDocItems);
+    setDocItems(newDocItems.filter(item => item.DELETE_ME !== true));
   }
 
   const handleRestoreDocItem = async () => {

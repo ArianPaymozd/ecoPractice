@@ -50,6 +50,7 @@ export const addNewVersionHelper = async (version, elements, height, width, imag
 
 export const addNewVersionController = async (req) => {
     const {version, elements, create, height, width, image} = req
+    console.log("VERSION IMAGE", image)
     const createVersion = create === false ? false : true
     const newElements = await addNewVersionHelper(version, elements, height, width, image, image, false, createVersion)
     return newElements

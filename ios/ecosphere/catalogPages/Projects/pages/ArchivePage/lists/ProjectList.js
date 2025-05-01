@@ -33,7 +33,7 @@ const ProjectList = ({useArchiveHelpers}) => {
   return (
     <>
       {
-        projects.filter((project) => project.archived === true).map((project) => {
+        projects.filter((project) => project.archived === true && project.DELETE_ME !== true).map((project) => {
           return (
             <View
               style={{
