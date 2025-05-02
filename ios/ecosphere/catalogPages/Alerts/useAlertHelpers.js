@@ -796,202 +796,38 @@ const useAlertHelpers = () => {
       return
     }
 
-    {console.log('eventitle', eventTitle)}
+    const updates = [
+      {key: 'title', value: eventTitle},
+      {key: 'dateFrameStart', value: eventDateStart},
+      {key: 'dateFrameEnd', value: eventDateEnd},
+      {key: 'timeFrameStart', value: eventAllDay===false && eventTimeStart ? eventTimeStart : null},
+      {key: 'timeFrameEnd', value: eventAllDay===false && eventTimeEnd ? eventTimeEnd : null},
+      {key: 'guests', value: eventGuests.length > 0 ? eventGuests : null},
+      {key: 'color', value: Object.keys(eventColor).length > 0 ? eventColor.color : '#808080'},
+      {key: 'description', value: eventDescription ? eventDescription : null},
+      {key: 'location', value: eventLocation ? eventLocation : null},
+      {key: 'repeatType', value: selectedFrequency ? selectedFrequency : null},
+      {key: 'repeatRule', value: repeatRule ? repeatRule : null,},
+      {key: 'reminder', value: eventReminder.value && eventReminder.value !== null ? eventReminder.value : null,},
+    ]
 
-    const event = events.find((event) => event.eventID === selectedEvent.eventID);
 
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        event: {
-          eventID: event.eventID,
-          title: 'title',
-          value: eventTitle,
+    const event = events.find((i) => i.eventID === selectedEvent.eventID);
+   
+    for (const update of updates) {
+      await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
+        method: 'POST',
+        headers: {
+          Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
+          'Content-Type': 'application/json',
         },
-      }),
-    });
-
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        event: {
+        body: JSON.stringify({
           eventID: event.eventID,
-          key: 'dateFrameStart',
-          value: eventDateStart,
-        },
-      }),
-    });
-
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        event: {
-          eventID: event.eventID,
-          key: 'dateFrameEnd',
-          value: eventDateEnd,
-
-        },
-      }),
-    });
-
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        event: {
-          eventID: event.eventID,
-          key: 'timeFrameStart',
-          value: eventAllDay===false && eventTimeStart ? eventTimeStart : null,
-        },
-      }),
-    });
-
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        event: {
-          eventID: event.eventID,
-          key: 'timeFrameEnd',
-          value: eventAllDay===false && eventTimeEnd ? eventTimeEnd : null,
-        },
-      }),
-    });
-
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        event: {
-          eventID: event.eventID,
-          key: 'guests',
-          value: eventGuests.length > 0 ? eventGuests : null,
-        },
-      }),
-    });
-    
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        event: {
-          eventID: event.eventID,
-          key: 'color',
-          value: Object.keys(eventColor).length > 0 ? eventColor.color : '#808080',
-        },
-      }),
-    });
-    
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        event: {
-          eventID: event.eventID,
-          key: 'description',
-          value: eventDescription ? eventDescription : null,
-        },
-      }),
-    });
-    
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        event: {
-          eventID: event.eventID,
-          key: 'location',
-          value: eventLocation ? eventLocation : null,
-        },
-      }),
-    });
-
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        event: {
-          eventID: event.eventID,
-          key: 'repeatType',
-          value: selectedFrequency ? selectedFrequency : null,
-        },
-      }),
-    });
-
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        event: {
-          eventID: event.eventID,
-          key: 'repeatRule',
-          value: repeatRule ? repeatRule : null,
-        },
-      }),
-    });
-
-    await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/update`, {
-      method: 'POST',
-      headers: {
-        Authorization: `JWT ${JSON.parse(await AsyncStorage.getItem('token'))}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        orgCode: orgCode,
-        event: {
-          eventID: event.eventID,
-          key: 'reminder',
-          value: eventReminder.value && eventReminder.value !== null ? eventReminder.value : null,
-        },
-      }),
-    });
+          key:  update.key,
+          value: update.value,
+        }),
+      });
+    }
 
     const newEvents = await fetch(`${REACT_APP_ECOSPHERE_SERVER}/api/event/get`, {
       method: 'POST',
@@ -1006,6 +842,7 @@ const useAlertHelpers = () => {
 
     const newEventsData = await newEvents.json();
     dispatch(replaceEvents(newEventsData))
+
     setShowEditEvent(false);
     handleClearEventForm();
     dispatch(replaceSelectedEvent(null));

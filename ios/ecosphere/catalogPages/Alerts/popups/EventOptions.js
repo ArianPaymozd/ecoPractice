@@ -57,7 +57,7 @@ const EventOptions = ({useAlertHelpers}) => {
       padding={true}
       zIndex={25}
     >
-      {/* {console.log('selectedEvent', selectedEvent)} */}
+      {console.log('selectedEvent', selectedEvent)}
       <TouchableOpacity
         onPress={() => {
           handleLoadForm(selectedEvent);
