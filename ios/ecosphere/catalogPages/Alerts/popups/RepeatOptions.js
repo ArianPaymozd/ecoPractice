@@ -695,7 +695,8 @@ import {
                         <View style={{
                             flexDirection: 'column',
                             width: getResponsiveWidth(357),
-                            marginLeft: getResponsiveWidth(16),
+														marginTop: getResponsiveHeight(20),
+                            //marginLeft: getResponsiveWidth(16),
                             //marginBottom: showWeekNumber || showYearWeekDay ? 0 : getResponsiveHeight(60),
                         }}>
                             {selectedMonth &&

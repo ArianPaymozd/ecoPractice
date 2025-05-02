@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { checkOrg } from '../../helpers/fetchHelpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { replacePopupMsg, triggerPopupMsgClear } from '../../../slices/globalValuesSlice';
-import { replaceSelectedEvent, selectSelectedEvent, replaceReminderProject, replaceReminderColor, replaceReminderTime, selectReminderTime, selectReminderColor, selectReminderProject, selectCalendarDays, selectCurrentYear, selectCurrentMonth, replaceCalendarDays, replaceCurrentYear, replaceCurrentMonth, selectSelectedSurvey, selectSelectedDoc, replaceAllForms, selectAllForms, replaceSchedule, selectSchedule, selectStartTimeMath, selectEndTimeMath, replaceEndTimeMath, replaceStartTimeMath, replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
+import { replaceLocalStartTime, replaceLocalEndTime, selectLocalEndTime, selectLocalStartTime, replaceSelectedEvent, selectSelectedEvent, replaceReminderProject, replaceReminderColor, replaceReminderTime, selectReminderTime, selectReminderColor, selectReminderProject, selectCalendarDays, selectCurrentYear, selectCurrentMonth, replaceCalendarDays, replaceCurrentYear, replaceCurrentMonth, selectSelectedSurvey, selectSelectedDoc, replaceAllForms, selectAllForms, replaceSchedule, selectSchedule, selectStartTimeMath, selectEndTimeMath, replaceEndTimeMath, replaceStartTimeMath, replaceEventDescription, replaceEventLocation, replaceEventTitle, replaceEventAllDay, replaceEventTimeEnd, replaceEventTimeStart, replaceEventDateEnd, replaceEventDateStart, replaceEventReminder, replaceEventColor, replaceEventGuests, openFocus, closeFocus, replaceInviteSearch, replaceFilteredGuests,selectIsFocused, selectInviteSearch, selectFilteredGuests, selectEventColor, selectEventLocation, selectEventDescription, selectEventGuests, selectEventReminder, selectEventTimeEnd, selectEventTimeStart, selectEventDateEnd, selectEventDateStart, selectEventAllDay, selectEventTitle } from '../../slices/projectRenderSlice';
 import { replaceEvents, selectEvents, replaceProjects } from '../../../slices/globalDataSlice';
 import Fuse from 'fuse.js';
 import { refresh } from '@react-native-community/netinfo';
@@ -89,6 +89,8 @@ const useAlertHelpers = () => {
   const [showMore, setShowMore] = useState(0);
   const [showDeleteEvent, setShowDeleteEvent] = useState(false);
   const [showEditEvent, setShowEditEvent] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [dateSelected, setDateSelected] = useState(false);
 
   const eventTitle = useSelector(selectEventTitle);
   const eventLocation = useSelector(selectEventLocation);
@@ -118,6 +120,8 @@ const useAlertHelpers = () => {
   const reminderColor = useSelector(selectReminderColor);
   const reminderTime = useSelector(selectReminderTime);
   const selectedEvent = useSelector(selectSelectedEvent);
+  const localStartTime = useSelector(selectLocalStartTime);
+  const localEndTime = useSelector(selectLocalEndTime);
       
       
   // REFS
@@ -243,6 +247,7 @@ const useAlertHelpers = () => {
 
   useEffect(() => {
     returnSchedule();
+    
   }, [projects, events]);
 
   useEffect(() => {
@@ -340,43 +345,57 @@ const useAlertHelpers = () => {
     }))
     
     const sortedData = data.sort((a, b) => {
-      const aTimestamp = a.dueOn ?? a.eventDataStart;
-      const bTimestamp = b.dueOn ?? b.eventDataStart;
+      const aTimestamp = a.dueOn ?? a.dateFrameStart;
+      const bTimestamp = b.dueOn ?? b.dateFrameStart;
       return aTimestamp - bTimestamp;
     })
 
     dispatch(replaceSchedule(sortedData));
 
+    if (selectedEvents.length > 0) {
+      const selectedEventIDs = selectedEvents.map(event => event.eventID);
+      const filteredEvents = sortedData.filter(event => selectedEventIDs.includes(event.eventID));
+      setSelectedEvents(filteredEvents);
+    }
+
   }
       
-  const getFormattedStartTime = () => {
-    if (eventTimeStart !== null) {
-      const [time, period] = timeConverter(eventTimeStart).time.split(' ')
-      const [hours, minutes] = time.split(':');
-      const formattedTime = `${hours}:${minutes} ${period}`;
-      setFormattedStartTime(formattedTime);
-    }
-  }
-
-  const getFormattedEndTime = () => {
-    if (eventTimeEnd !== null) {
-      const [time, period] = timeConverter(eventTimeEnd).time.split(' ')
-      const [hours, minutes] = time.split(':');
-      const formattedTime = `${hours}:${minutes} ${period}`;
-      setFormattedEndTime(formattedTime);
-    }
-  }
+  const getUTCTime = (time) => {
+    if (!time) return null;
+    const date = new Date(time * 1000);
+    const hours = date.getUTCHours();
+    const minutes = String(date.getUTCMinutes()).padStart(2, '0');
+    const period = hours >= 12 ? 'PM' : 'AM';
+    const adjustedHours = hours % 12 || 12; 
+    return `${adjustedHours}:${minutes} ${period}`;
+    
+  };
       
       
   // HANDLERS
-	const handleGridDayPress = (day) => {
+  const handleGridDayPress = (day) => {
+    const dayStart = Math.floor(
+      new Date(currentYear, currentMonth - 1, day).getTime() / 1000
+    );
+    const nextDay = Math.floor(
+      new Date(currentYear, currentMonth - 1, day + 1).getTime() / 1000
+    ) - 1;
+  
     const eventsOnDate = schedule.filter(event => {
-			const timestamp = event.dueOn || event.dateFrameStart;
-      const dayStart = Math.floor(new Date(currentYear, currentMonth - 1, day).getTime() / 1000);
-			const nextDay = Math.floor(new Date(currentYear, currentMonth - 1, day + 1).getTime() / 1000) - 1;
-      return timestamp >= dayStart && timestamp <= nextDay;
-		});
-    
+      if (event.dueOn) {
+        return event.dueOn >= dayStart && event.dueOn <= nextDay;
+      }
+
+      if (event.dateFrameStart !== undefined && event.dateFrameEnd !== undefined) {
+        return (
+          event.dateFrameStart <= nextDay && 
+          event.dateFrameEnd >= dayStart
+        );
+      }
+  
+      return false;
+    });
+  
     setSelectedEvents(eventsOnDate);
     setShowEventList(true);
   };
@@ -472,12 +491,18 @@ const useAlertHelpers = () => {
 
   const handleSetStartTime = (event, dateObj) => {
     if (event.type === 'set' && dateObj) {
-      const dateTime = Math.floor(dateObj.getTime() / 1000);
-      const date = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-      const convertedDate = Math.floor(date.getTime() / 1000);
-      const timestamp = dateTime - convertedDate;
+      const dateTime = Math.floor(dateObj.getTime() / 1000); //local time in seconds + current day
+      const date = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()); //date obj at mdnight of local time zone
+      const convertedDate = Math.floor(date.getTime() / 1000); //local time in seconds at midnight
+      const timestamp = dateTime - convertedDate; //seconds in UTC time from midnight
       dispatch(replaceEventTimeStart(timestamp));
-      setSelectedStartTime(dateObj)
+      setSelectedStartTime(dateObj);
+      dispatch(replaceLocalStartTime(dateTime));
+
+      // LOG  dateTime 1746216737
+      // LOG  date 2025-05-02T07:00:00.000Z
+      // LOG  convertedDate 1746169200
+      // LOG  timestamp 47537
 
       if (eventDateStart) {
         dispatch(replaceStartTimeMath(eventDateStart + timestamp));
@@ -490,6 +515,7 @@ const useAlertHelpers = () => {
       const formattedTime = `${hours}:${minutes} ${period}`; 
       setFormattedStartTime(formattedTime);
     }
+
   }
 
   const handleSetEndTime = (event, dateObj) => {
@@ -499,7 +525,8 @@ const useAlertHelpers = () => {
       const convertedDate = Math.floor(date.getTime() / 1000);
       const timestamp = dateTime - convertedDate;
       dispatch(replaceEventTimeEnd(timestamp));
-      setSelectedEndTime(dateObj)
+      setSelectedEndTime(dateObj);
+      dispatch(replaceLocalEndTime(dateTime));
 
       if (eventDateEnd && eventDateStart) {
         dispatch(replaceEndTimeMath(eventDateEnd + timestamp));
@@ -625,6 +652,8 @@ const useAlertHelpers = () => {
     setShowDateStartPicker(false);
     setShowTimeStartPicker(false);
     setShowTimeEndPicker(false);
+    setFormattedEndTime('');
+    setFormattedStartTime('');
   }
 
   const handleEditReminder = async (project) => {
@@ -769,6 +798,7 @@ const useAlertHelpers = () => {
   }
 
   const handleUpdateEvent = async () => {
+    {console.log('color', eventColor)}
     if (eventDateEnd < eventDateStart) {
       dispatch(replacePopupMsg({ message: `Select a later end date.`, success: false }));
       dispatch(triggerPopupMsgClear());
@@ -844,6 +874,7 @@ const useAlertHelpers = () => {
     dispatch(replaceEvents(newEventsData))
 
     setShowEditEvent(false);
+    setShowEventOptions(false);
     handleClearEventForm();
     dispatch(replaceSelectedEvent(null));
     dispatch(replacePopupMsg({ message: `Changes saved!`, success: true }));
@@ -1184,6 +1215,8 @@ const useAlertHelpers = () => {
       showMore, setShowMore,
       showDeleteEvent, setShowDeleteEvent,
       showEditEvent, setShowEditEvent,
+      selectedDate, setSelectedDate,
+      dateSelected, setDateSelected,
       eventTitle,
       eventLocation,
       eventDescription,
@@ -1212,6 +1245,8 @@ const useAlertHelpers = () => {
       reminderColor,
       reminderTime,
       selectedEvent,
+      localEndTime,
+      localStartTime,
 
 
 
@@ -1223,8 +1258,7 @@ const useAlertHelpers = () => {
 
       returnIncomingRequests,
       returnPendingRequests,
-      getFormattedStartTime,
-      getFormattedEndTime,
+      getUTCTime,
 
 
 

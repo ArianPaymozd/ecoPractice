@@ -51,6 +51,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 		selectedEvents, setSelectedEvents,
 		showProjectReminders, setShowProjectReminders,
 		showEventOptions, setShowEventOptions,
+		showEventDetails, setShowEventDetails,
 		events,
 		schedule,
 		allForms,
@@ -62,6 +63,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 
 
 		handleGenerateCalendarArray,
+		getUTCTime,
 
 
 
@@ -82,43 +84,83 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 	};
 
 	const handleDayPress = (day) => {
-    const eventsOnDate = schedule.filter(event => {
-			const timestamp = event.dueOn || event.dateFrameStart;
-			const eventDateStr = getDateString(timestamp);
-			return eventDateStr === day.dateString;
-		});
-    
-    setSelectedDate(day.dateString);
-    setSelectedEvents(eventsOnDate);
-		setDateSelected(true);
+		if (dateSelected && selectedDate === day.dateString) {
+			setDateSelected(false);
+			setSelectedEvents([]);
+		} else {
+			const selectedDayStart = new Date(day.dateString);
+			selectedDayStart.setUTCHours(0, 0, 0, 0);
+			const startUTC = Math.floor(selectedDayStart.getTime() / 1000);
+
+			const selectedDayEnd = new Date(day.dateString);
+			selectedDayEnd.setUTCHours(23, 59, 59, 999);
+			const endUTC = Math.floor(selectedDayEnd.getTime() / 1000);
+
+			const eventsOnDate = schedule.filter(event => {
+				if (event.dateFrameStart !== undefined && event.dateFrameEnd !== undefined) {
+					return (
+						event.dateFrameStart <= endUTC && 
+						event.dateFrameEnd >= startUTC
+					);
+				}
+				else if (event.dueOn || event.dateFrameStart) {
+					const timestamp = event.dueOn || event.dateFrameStart;
+					return timestamp >= startUTC && timestamp <= endUTC;
+				}
+				return false;
+			});
+			
+			setSelectedDate(day.dateString);
+			setSelectedEvents(eventsOnDate);
+			setDateSelected(true);
+		}
   };
 
 	const processSchedule = () => {
 		const markedDates = {};
+		const MAX_DOTS = 6;
 	
 		schedule.forEach(event => {
-			const timestamp = event.dueOn || event.dateFrameStart;
-			const dateStr = getDateString(timestamp);
+			const addMarkedDate = (timestamp) => {
+				const dateStr = getDateString(timestamp);
+				if (!markedDates[dateStr]) markedDates[dateStr] = { dots: [] };
 	
-			if (!markedDates[dateStr]) {
-				markedDates[dateStr] = { dots: [] };
+				// Add dot only if under limit
+				if (markedDates[dateStr].dots.length < MAX_DOTS) {
+					markedDates[dateStr].dots.push({
+						key: event.eventID || event.formID,
+						color: event.color || '#cccccc',
+					});
+				}
+			};
+	
+			// Multi-day event handling
+			if (event.dateFrameStart && event.dateFrameEnd) {
+				const start = new Date(event.dateFrameStart * 1000);
+				const end = new Date(event.dateFrameEnd * 1000);
+				let current = start;
+	
+				while (current <= end) {
+					addMarkedDate(Math.floor(current.getTime() / 1000));
+					current.setDate(current.getDate() + 1);
+				}
+			} 
+			// Single-day event
+			else if (event.dueOn || event.dateFrameStart) {
+				addMarkedDate(event.dueOn || event.dateFrameStart);
 			}
-
-			markedDates[dateStr].dots.push({
-				key: event.eventID || event.surveyID,
-				color: event.color || '#cccccc', 
-			});
 		});
 	
+		// Selected date styling
 		if (selectedDate) {
 			markedDates[selectedDate] = {
-				...(markedDates[selectedDate] || {}),
+				...markedDates[selectedDate],
 				selected: true,
 				selectedColor: '#B3D9FF',
 				selectedTextColor: '#171717',
 			};
 		}
-		
+	
 		return markedDates;
 	};
 
@@ -142,7 +184,11 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 				marginBottom: getResponsiveHeight(24),
 			}}>
 				<TouchableOpacity 
-					onPress={() => dateSelected ? setDateSelected(false) : setShowDCCalendar(false)}
+					onPress={() => {
+						setGridCalendar(false);
+						dateSelected ? setDateSelected(false) : setShowDCCalendar(false);
+						setSelectedEvents([]);
+					}}
 					style={{
 						flexDirection: 'row',
 						alignItems: 'center'
@@ -186,7 +232,18 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 					}}
 					hitSlop={getResponsiveHeight(10)}
 				>
-					{gridCalendar ? <EcoNormalCalendar/> : <EcoCalendar />}
+					{gridCalendar ? 
+						<View style={{
+							padding: getResponsiveHeight(3),
+							backgroundColor: '#76B1CC',
+							borderRadius: 3.5,
+						}}>
+							<EcoNormalCalendar
+								stroke={'#171717'}
+							/> 
+						</View>
+					: 
+					<EcoCalendar />}
 				</SvgButton>
 				</View>
 
@@ -255,267 +312,6 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 							const day = days[date.getDay()];
 	
 							if (item.eventID) {
-								return (
-									<View
-										key={index}
-										style={{
-											paddingVertical: getResponsiveHeight(12),
-											justifyContent: 'space-between',
-											flexDirection: 'row',
-											alignItems: 'center',
-											borderTopColor: 'rgba(204,204,204,0.28)',
-											borderTopWidth: 1,
-										}}
-									>
-										<View style={{
-											flexDirection: 'row',
-											paddingHorizontal: getResponsiveWidth(16),
-										}}>
-											<View style={{
-												flexDirection: 'column',
-												alignItems: 'flex-start',
-												marginRight: getResponsiveWidth(24),
-											}}>
-												<Text style={{
-													fontSize: getResponsiveHeight(12.5),
-													fontFamily: 'Poppins-Regular',
-													color: '#f1f1f1',
-												}}>
-													{item.eventDateStart}
-												</Text>
-												<Text style={{
-													fontSize: getResponsiveHeight(12.5),
-													fontFamily: 'Poppins-Regular',
-													color: '#f1f1f1',
-													marginTop: getResponsiveHeight(4),
-												}}>
-													{day}
-												</Text>
-											</View>
-	
-											<View style={{
-												maxWidth: getResponsiveWidth(219),
-												flexDirection: 'column',
-												alignItems: 'flex-start',
-												backgroundColor: item.color !== '#808080' ? item.color : 'transparent',
-												borderRadius: 2, 
-												paddingVertical: getResponsiveHeight(4),
-												paddingHorizontal: getResponsiveWidth(8),
-											}}>
-												<Text style={{
-													fontSize: getResponsiveHeight(13),
-													fontFamily: 'Poppins-Medium',
-													color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
-													maxWidth: getResponsiveWidth(203),
-												}}>
-													{item.eventTitle}
-												</Text>
-	
-												{item.eventTimeStart && item.eventTimeEnd && (
-													<Text style={{
-														fontSize: getResponsiveHeight(11),
-														fontFamily: 'Poppins-Regular',
-														color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
-														maxWidth: getResponsiveWidth(203),
-													}}>
-														{`${item.eventTimeStart} - ${item.eventTimeEnd}`}
-													</Text>
-												)}
-	
-												{item.eventLocation && (
-													<Text style={{
-														fontSize: getResponsiveHeight(11),
-														fontFamily: 'Poppins-Regular',
-														color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
-														maxWidth: getResponsiveWidth(203),
-													}}>
-														{item.eventLocation}
-													</Text>
-												)}
-	
-											</View>
-										</View>
-	
-										<SvgButton>
-											<EcoMore 
-												height={getResponsiveHeight(18)}
-											/>
-										</SvgButton>
-									</View>
-								)
-							} else if (item.formID) {
-								const doc = allForms.find(i => i.formID === item.formID)
-								
-								if (!doc || doc === undefined) return null;
-	
-								return (
-									<View
-										key={index}
-										style={{
-											paddingVertical: getResponsiveHeight(12),
-											justifyContent: 'space-between',
-											flexDirection: 'row',
-											alignItems: 'center',
-											borderTopColor: 'rgba(204,204,204,0.28)',
-											borderTopWidth: 1,
-										}}
-									>
-										<View style={{
-											flexDirection: 'row',
-											paddingHorizontal: getResponsiveWidth(16),
-										}}>
-											<View style={{
-												flexDirection: 'column',
-												alignItems: 'flex-start',
-												marginRight: getResponsiveWidth(24),
-											}}>
-												<Text style={{
-													fontSize: getResponsiveHeight(12.5),
-													fontFamily: 'Poppins-Regular',
-													color: '#f1f1f1',
-												}}>
-													{timeConverter(item.dueOn).date}
-												</Text>
-												<Text style={{
-													fontSize: getResponsiveHeight(12.5),
-													fontFamily: 'Poppins-Regular',
-													color: '#f1f1f1',
-													marginTop: getResponsiveHeight(4),
-												}}>
-													{day}
-												</Text>
-											</View>
-	
-											<View style={{
-												flexDirection: 'column',
-											}}>
-												<View style={{
-													flexDirection: 'column,'
-												}}>
-													<Text style={{
-														fontSize: getResponsiveHeight(13),
-														fontFamily: 'Poppins-Medium',
-														maxWidth: getResponsiveWidth(220),
-														color: '#f1f1f1',
-													}}>
-														{doc.formName}{' '}
-															<Text style={{
-																fontSize: getResponsiveHeight(13),
-																fontFamily: 'Poppins-Regular',
-																maxWidth: getResponsiveWidth(220),
-																color: '#f1f1f1',
-															}}>
-																due
-															</Text>
-													</Text>
-	
-													<Text style={{
-														fontSize: getResponsiveHeight(11.5),
-														fontFamily: 'Poppins-Regular',
-														maxWidth: getResponsiveWidth(220),
-														color: '#cccccc',
-														marginTop: getResponsiveHeight(4),
-													}}>
-														{doc.projectName}
-													</Text>
-												</View>
-	
-												<View style={{
-													backgroundColor: '#DCC38C',
-													paddingVertical: getResponsiveHeight(1),
-													paddingHorizontal: getResponsiveWidth(8),
-													borderRadius: 99999,
-													marginTop: getResponsiveHeight(16),
-													width: getResponsiveWidth(65),
-												}}>
-													<Text style={{
-														fontSize: getResponsiveHeight(11.5),
-														fontFamily: 'Poppins-Medium',
-														color: '#171717',
-													}}>
-														EcoDocs
-													</Text>
-												</View>
-											</View>
-	
-										</View>
-	
-										<SvgButton
-											onPress={() => {
-												setShowSurveySlideUp(true);
-												dispatch(replaceSelectedSurvey(item));
-												dispatch(replaceSelectedDoc(doc));
-											}}
-											style={{
-												marginRight: getResponsiveWidth(16),
-											}}
-										>
-											<EcoMore 
-												height={getResponsiveHeight(18)}
-											/>
-										</SvgButton>
-	
-									</View>
-								)
-							} else {
-								return null
-							}
-						})}
-
-						<View style={{
-							width: deviceWidth,
-							marginBottom: getResponsiveHeight(60),
-						}}/>
-						
-					</Pressable>
-				</ScrollView>
-			) : (selectedEvents.length === 0 && dateSelected) ? (
-				<Text style={{
-					fontSize: getResponsiveHeight(14.5),
-					fontFamily: 'Poppins-Italic',
-					color: '#cccccc', 
-					marginTop: getResponsiveHeight(28),
-					textAlign: 'center',
-					justifyContent: 'center',
-					alignItems: 'center',
-					marginTop: getResponsiveHeight(170),
-				}}>
-					No scheduled events on this day
-				</Text>
-			)	:	(schedule.length === 0) ? (
-				<Text style={{
-					fontSize: getResponsiveHeight(14.5),
-					fontFamily: 'Poppins-Italic',
-					color: '#cccccc', 
-					marginTop: getResponsiveHeight(28),
-					textAlign: 'center',
-					justifyContent: 'center',
-					alignItems: 'center',
-					marginTop: getResponsiveHeight(170),
-				}}>
-					No upcoming events
-				</Text>
-			) : (
-				<ScrollView style={{
-					height: getResponsiveHeight(393),
-				}}>
-					<Pressable>
-						{schedule.map((item, index) => {
-							const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-							const date = item.eventID ? new Date(item.dateFrameStart * 1000) : new Date(item.dueOn * 1000);
-							const day = days[date.getDay()];
-	
-							if (item.eventID) {
-								const formatTimeWithPeriod = (time) => {
-									if (!time) return null;
-									const fullTime = timeConverter(time).time;
-									const [timePart, period] = fullTime.split(' ');
-									
-									return `${timePart.split(':').slice(0, 2).join(':')}${period ? ` ${period}` : ''}`;
-								};
-							
-								const convertedStartTime = formatTimeWithPeriod(item.timeFrameStart);
-								const convertedEndTime = formatTimeWithPeriod(item.timeFrameEnd);
 
 								return (
 									<TouchableOpacity
@@ -535,7 +331,7 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 									>
 										<View style={{
 											flexDirection: 'row',
-											paddingHorizontal: getResponsiveWidth(16),
+											marginLeft: getResponsiveWidth(16),
 										}}>
 											<View style={{
 												flexDirection: 'column',
@@ -546,9 +342,11 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 													fontSize: getResponsiveHeight(12.5),
 													fontFamily: 'Poppins-Regular',
 													color: '#f1f1f1',
+													width: getResponsiveWidth(66),
 												}}>
-													{item.eventDateStart}
+													{item.dateFrameStart === item.dateFrameEnd ? timeConverter(item.dateFrameStart).date : `${timeConverter(item.dateFrameStart).date} - ${timeConverter(item.dateFrameEnd).date}`}
 												</Text>
+
 												<Text style={{
 													fontSize: getResponsiveHeight(12.5),
 													fontFamily: 'Poppins-Regular',
@@ -558,60 +356,71 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 													{day}
 												</Text>
 											</View>
-	
-											<View style={{
-												maxWidth: getResponsiveWidth(219),
-												flexDirection: 'column',
-												alignItems: 'flex-start',
-												backgroundColor: item.color !== '#808080' ? item.color : 'transparent',
-												borderRadius: 2, 
-												paddingVertical: getResponsiveHeight(4),
-												paddingHorizontal: getResponsiveWidth(8),
-											}}>
-												<Text style={{
-													fontSize: getResponsiveHeight(13),
-													fontFamily: 'Poppins-Medium',
-													color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
-													maxWidth: getResponsiveWidth(203),
+											
+											<View>
+												<View style={{
+													maxWidth: getResponsiveWidth(240),
+													flexDirection: 'column',
+													alignItems: 'flex-start',
+													backgroundColor: item.color !== '#808080' ? item.color : 'transparent',
+													borderRadius: 2, 
+													paddingVertical: item.color === '#808080' ? getResponsiveHeight(0) : getResponsiveHeight(4),
+													paddingHorizontal: item.color === '#808080' ? getResponsiveHeight(0) : getResponsiveWidth(8),
 												}}>
-													{item.eventTitle}
-												</Text>
-	
-												{item.eventTimeStart && item.eventTimeEnd && (
 													<Text style={{
-														fontSize: getResponsiveHeight(11),
-														fontFamily: 'Poppins-Regular',
+														fontSize: getResponsiveHeight(13.5),
+														fontFamily: 'Poppins-Medium',
 														color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
-														maxWidth: getResponsiveWidth(203),
+														maxWidth: item.color === '#808080' ? getResponsiveWidth(240) : getResponsiveWidth(222),
 													}}>
-														{`${item.eventTimeStart} - ${item.eventTimeEnd}`}
+														{item.title}
 													</Text>
-												)}
-	
-												{item.eventLocation && (
-													<Text style={{
-														fontSize: getResponsiveHeight(11),
-														fontFamily: 'Poppins-Regular',
-														color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
-														maxWidth: getResponsiveWidth(203),
-													}}>
-														{item.eventLocation}
-													</Text>
-												)}
-	
+		
+													{(item.timeFrameStart && item.timeFrameEnd) && (
+														<Text style={{
+															fontSize: getResponsiveHeight(12.5),
+															fontFamily: 'Poppins-Regular',
+															color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
+															maxWidth: getResponsiveWidth(203),
+															marginTop: getResponsiveHeight(6),
+														}}>
+															{getUTCTime(item.timeFrameStart)} - {getUTCTime(item.timeFrameEnd)}
+														</Text>
+													)}
+		
+													{item.location && (
+														<Text style={{
+															fontSize: getResponsiveHeight(11.5),
+															fontFamily: 'Poppins-Italic',
+															color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
+															maxWidth: getResponsiveWidth(206),
+															marginTop: (item.timeFrameStart && item.timeFrameEnd) ? getResponsiveHeight(1) : getResponsiveHeight(4),
+														}}
+															numberOfLines={1}
+															ellipsizeMode='tail'
+														>
+															{item.location}
+														</Text>
+													)}
+		
+												</View>
 											</View>
 										</View>
 	
-										<SvgButton
-											onPress={() => {
-												dispatch(replaceSelectedEvent(item));
-												setShowEventDetails(true);
-											}}
-										>
-											<EcoMore 
-												height={getResponsiveHeight(18)}
-											/>
-										</SvgButton>
+										<View style={{
+											marginRight: getResponsiveWidth(16),
+										}}>
+											<SvgButton
+												onPress={() => {
+													dispatch(replaceSelectedEvent(item));
+													setShowEventOptions(true);
+												}}
+											>
+												<EcoMore 
+													height={getResponsiveHeight(18)}
+												/>
+											</SvgButton>
+										</View>
 									</TouchableOpacity>
 								)
 							} else if (item.formID) {
@@ -697,7 +506,280 @@ const DataCenterCalendar = ({useAlertHelpers}) => {
 													paddingHorizontal: getResponsiveWidth(8),
 													borderRadius: 99999,
 													marginTop: getResponsiveHeight(16),
-													width: getResponsiveWidth(65),
+													width: getResponsiveWidth(66),
+												}}>
+													<Text style={{
+														fontSize: getResponsiveHeight(11.5),
+														fontFamily: 'Poppins-Medium',
+														color: '#171717',
+													}}>
+														EcoDocs
+													</Text>
+												</View>
+											</View>
+	
+										</View>
+	
+										<SvgButton
+											onPress={() => {
+												setShowSurveySlideUp(true);
+												dispatch(replaceSelectedSurvey(item));
+												dispatch(replaceSelectedDoc(doc));
+											}}
+											style={{
+												marginRight: getResponsiveWidth(16),
+											}}
+										>
+											<EcoMore 
+												height={getResponsiveHeight(18)}
+											/>
+										</SvgButton>
+	
+									</View>
+								)
+							} else {
+								return null
+							}
+						})}
+
+						<View style={{
+							width: deviceWidth,
+							marginBottom: getResponsiveHeight(60),
+						}}/>
+						
+					</Pressable>
+				</ScrollView>
+			) : (selectedEvents.length === 0 && dateSelected) ? (
+				<Text style={{
+					fontSize: getResponsiveHeight(14.5),
+					fontFamily: 'Poppins-Italic',
+					color: '#cccccc', 
+					marginTop: getResponsiveHeight(28),
+					textAlign: 'center',
+					justifyContent: 'center',
+					alignItems: 'center',
+					marginTop: getResponsiveHeight(170),
+				}}>
+					No scheduled events on this day
+				</Text>
+			)	:	(schedule.length === 0) ? (
+				<Text style={{
+					fontSize: getResponsiveHeight(14.5),
+					fontFamily: 'Poppins-Italic',
+					color: '#cccccc', 
+					marginTop: getResponsiveHeight(28),
+					textAlign: 'center',
+					justifyContent: 'center',
+					alignItems: 'center',
+					marginTop: getResponsiveHeight(170),
+				}}>
+					No upcoming events
+				</Text>
+			) : (
+				<ScrollView style={{
+					height: getResponsiveHeight(393),
+				}}>
+					<Pressable>
+						{schedule.map((item, index) => {
+							const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+							const date = item.eventID ? new Date(item.dateFrameStart * 1000) : new Date(item.dueOn * 1000);
+							const day = days[date.getDay()];
+	
+							if (item.eventID) {
+								return (
+									<TouchableOpacity
+										key={index}
+										onPress = {() => {
+											dispatch(replaceSelectedEvent(item));
+											setShowEventDetails(true);
+										}}
+										style={{
+											paddingVertical: getResponsiveHeight(12),
+											justifyContent: 'space-between',
+											flexDirection: 'row',
+											alignItems: 'center',
+											borderTopColor: 'rgba(204,204,204,0.28)',
+											borderTopWidth: 1,
+										}}
+									>
+										<View style={{
+											flexDirection: 'row',
+											marginLeft: getResponsiveWidth(16),
+										}}>
+											<View style={{
+												flexDirection: 'column',
+												alignItems: 'flex-start',
+												marginRight: getResponsiveWidth(24),
+											}}>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+													width: getResponsiveWidth(66),
+												}}>
+													{item.dateFrameStart === item.dateFrameEnd ? timeConverter(item.dateFrameStart).date : `${timeConverter(item.dateFrameStart).date} - ${timeConverter(item.dateFrameEnd).date}`}
+												</Text>
+
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+													marginTop: getResponsiveHeight(4),
+												}}>
+													{day}
+												</Text>
+											</View>
+											
+											<View>
+												<View style={{
+													maxWidth: getResponsiveWidth(240),
+													flexDirection: 'column',
+													alignItems: 'flex-start',
+													backgroundColor: item.color !== '#808080' ? item.color : 'transparent',
+													borderRadius: 2, 
+													paddingVertical: item.color === '#808080' ? getResponsiveHeight(0) : getResponsiveHeight(4),
+													paddingHorizontal: item.color === '#808080' ? getResponsiveHeight(0) : getResponsiveWidth(8),
+												}}>
+													<Text style={{
+														fontSize: getResponsiveHeight(13.5),
+														fontFamily: 'Poppins-Medium',
+														color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
+														maxWidth: item.color === '#808080' ? getResponsiveWidth(240) : getResponsiveWidth(222),
+													}}>
+														{item.title}
+													</Text>
+		
+													{(item.timeFrameStart && item.timeFrameEnd) && (
+														<Text style={{
+															fontSize: getResponsiveHeight(12.5),
+															fontFamily: 'Poppins-Regular',
+															color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
+															maxWidth: getResponsiveWidth(203),
+															marginTop: getResponsiveHeight(6),
+														}}>
+															{getUTCTime(item.timeFrameStart)} - {getUTCTime(item.timeFrameEnd)}
+														</Text>
+													)}
+		
+													{item.location && (
+														<Text style={{
+															fontSize: getResponsiveHeight(11.5),
+															fontFamily: 'Poppins-Italic',
+															color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
+															maxWidth: getResponsiveWidth(206),
+															marginTop: (item.timeFrameStart && item.timeFrameEnd) ? getResponsiveHeight(1) : getResponsiveHeight(4),
+														}}
+															numberOfLines={1}
+															ellipsizeMode='tail'
+														>
+															{item.location}
+														</Text>
+													)}
+		
+												</View>
+											</View>
+										</View>
+	
+										<View style={{
+											marginRight: getResponsiveWidth(16),
+										}}>
+											<SvgButton
+												onPress={() => {
+													dispatch(replaceSelectedEvent(item));
+													setShowEventOptions(true);
+												}}
+											>
+												<EcoMore 
+													height={getResponsiveHeight(18)}
+												/>
+											</SvgButton>
+										</View>
+									</TouchableOpacity>
+								)
+							} else if (item.formID) {
+								const doc = allForms.find(i => i.formID === item.formID)
+								
+								if (!doc || doc === undefined) return null;
+	
+								return (
+									<View
+										key={index}
+										style={{
+											paddingVertical: getResponsiveHeight(12),
+											justifyContent: 'space-between',
+											flexDirection: 'row',
+											alignItems: 'center',
+											borderTopColor: 'rgba(204,204,204,0.28)',
+											borderTopWidth: 1,
+										}}
+									>
+										<View style={{
+											flexDirection: 'row',
+											paddingHorizontal: getResponsiveWidth(16),
+										}}>
+											<View style={{
+												flexDirection: 'column',
+												alignItems: 'flex-start',
+												marginRight: getResponsiveWidth(24),
+											}}>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+												}}>
+													{timeConverter(item.dueOn).date}
+												</Text>
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Regular',
+													color: '#f1f1f1',
+													marginTop: getResponsiveHeight(4),
+												}}>
+													{day}
+												</Text>
+											</View>
+	
+											<View style={{
+												flexDirection: 'column',
+											}}>
+												<View style={{
+													flexDirection: 'column,'
+												}}>
+													<Text style={{
+														fontSize: getResponsiveHeight(13),
+														fontFamily: 'Poppins-Medium',
+														maxWidth: getResponsiveWidth(220),
+														color: '#f1f1f1',
+													}}>
+														{doc.formName}{' '}
+															<Text style={{
+																fontSize: getResponsiveHeight(13),
+																fontFamily: 'Poppins-Regular',
+																maxWidth: getResponsiveWidth(220),
+																color: '#f1f1f1',
+															}}>
+																due
+															</Text>
+													</Text>
+	
+													<Text style={{
+														fontSize: getResponsiveHeight(11.5),
+														fontFamily: 'Poppins-Regular',
+														maxWidth: getResponsiveWidth(220),
+														color: '#cccccc',
+														marginTop: getResponsiveHeight(4),
+													}}>
+														{doc.projectName}
+													</Text>
+												</View>
+	
+												<View style={{
+													backgroundColor: '#DCC38C',
+													paddingVertical: getResponsiveHeight(1),
+													paddingHorizontal: getResponsiveWidth(8),
+													borderRadius: 99999,
+													marginTop: getResponsiveHeight(16),
+													width: getResponsiveWidth(66),
 												}}>
 													<Text style={{
 														fontSize: getResponsiveHeight(11.5),

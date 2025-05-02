@@ -75,8 +75,7 @@ const EditEvent = ({useAlertHelpers}) => {
 
 
 
-		getFormattedStartTime,
-		getFormattedEndTime,
+		getUTCTime,
 
 
 
@@ -94,10 +93,6 @@ const EditEvent = ({useAlertHelpers}) => {
 
   } = useAlertHelpers
 
-	useEffect(() => {
-		getFormattedStartTime();
-		getFormattedEndTime();
-	}, [])
 
 	const dispatch = useDispatch();
 
@@ -291,7 +286,7 @@ const EditEvent = ({useAlertHelpers}) => {
 										color: eventTimeStart ? '#f1f1f1' : '#cccccc',
 										fontFamily: eventTimeStart ? 'Poppins-Regular' : 'Poppins-Italic',
 									}}>
-										{eventTimeStart ? formattedStartTime : 'Time'}
+										{formattedStartTime ? formattedStartTime : eventTimeStart ? getUTCTime(eventTimeStart) : 'Time'}
 									</Text>
 								</TouchableOpacity>
 							}
@@ -386,7 +381,7 @@ const EditEvent = ({useAlertHelpers}) => {
 										color: eventTimeEnd===null ? '#cccccc' : (endTimeMath < startTimeMath) ? '#CF6679' : (eventTimeEnd ? '#f1f1f1' : '#cccccc'),
 										fontFamily: eventTimeEnd===null ? 'Poppins-Italic' : (endTimeMath < startTimeMath) ? 'Poppins-Medium' : (eventTimeEnd ? 'Poppins-Regular' : 'Poppins-Italic'),
 									}}>
-										{eventTimeEnd ? formattedEndTime : 'Time'}
+										{formattedEndTime ? formattedEndTime : eventTimeEnd ? getUTCTime(eventTimeEnd) : 'Time'}
 									</Text>
 								</TouchableOpacity>
 							}

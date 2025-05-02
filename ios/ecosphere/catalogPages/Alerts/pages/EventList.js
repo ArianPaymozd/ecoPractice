@@ -17,7 +17,7 @@ import EcoCalendar from '../../../assets/icons/EcoCalendar.svg';
 import EcoClock from '../../../assets/icons/EcoClock.svg';
 import EcoNewEvent from '../../../assets/icons/EcoNewEvent.svg';
 import EcoMore from '../../../assets/icons/EcoMore.svg';
-import { replaceSelectedSurvey, replaceSelectedDoc } from '../../../slices/projectRenderSlice';
+import { replaceSelectedEvent, replaceSelectedSurvey, replaceSelectedDoc } from '../../../slices/projectRenderSlice';
 
 const EventList = ({useAlertHelpers, day}) => {
 	const { 
@@ -38,6 +38,8 @@ const EventList = ({useAlertHelpers, day}) => {
 		showEventList, setShowEventList,
 		selectedEvents, setSelectedEvents,
 		showSurveySlideUp, setShowSurveySlideUp,
+		showEventOptions, setShowEventOptions,
+		showProjectReminders, setShowProjectReminders,
 
 		events,
 		schedule,
@@ -49,6 +51,7 @@ const EventList = ({useAlertHelpers, day}) => {
 	
 	
 		handleGenerateCalendarArray,
+		getUTCTime,
 	
 	
 	
@@ -108,9 +111,14 @@ const EventList = ({useAlertHelpers, day}) => {
 							const day = days[date.getDay()];
 	
 							if (item.eventID) {
+							
 								return (
-									<View
+									<TouchableOpacity
 										key={index}
+										onPress = {() => {
+											dispatch(replaceSelectedEvent(item));
+											setShowEventDetails(true);
+										}}
 										style={{
 											paddingVertical: getResponsiveHeight(12),
 											justifyContent: 'space-between',
@@ -122,7 +130,7 @@ const EventList = ({useAlertHelpers, day}) => {
 									>
 										<View style={{
 											flexDirection: 'row',
-											paddingHorizontal: getResponsiveWidth(16),
+											marginLeft: getResponsiveWidth(16),
 										}}>
 											<View style={{
 												flexDirection: 'column',
@@ -133,9 +141,11 @@ const EventList = ({useAlertHelpers, day}) => {
 													fontSize: getResponsiveHeight(12.5),
 													fontFamily: 'Poppins-Regular',
 													color: '#f1f1f1',
+													width: getResponsiveWidth(66),
 												}}>
-													{item.eventDateStart}
+													{item.dateFrameStart === item.dateFrameEnd ? timeConverter(item.dateFrameStart).date : `${timeConverter(item.dateFrameStart).date} - ${timeConverter(item.dateFrameEnd).date}`}
 												</Text>
+
 												<Text style={{
 													fontSize: getResponsiveHeight(12.5),
 													fontFamily: 'Poppins-Regular',
@@ -145,56 +155,72 @@ const EventList = ({useAlertHelpers, day}) => {
 													{day}
 												</Text>
 											</View>
-	
-											<View style={{
-												maxWidth: getResponsiveWidth(219),
-												flexDirection: 'column',
-												alignItems: 'flex-start',
-												backgroundColor: item.color !== '#808080' ? item.color : 'transparent',
-												borderRadius: 2, 
-												paddingVertical: getResponsiveHeight(4),
-												paddingHorizontal: getResponsiveWidth(8),
-											}}>
-												<Text style={{
-													fontSize: getResponsiveHeight(13),
-													fontFamily: 'Poppins-Medium',
-													color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
-													maxWidth: getResponsiveWidth(203),
+											
+											<View>
+												<View style={{
+													maxWidth: getResponsiveWidth(240),
+													flexDirection: 'column',
+													alignItems: 'flex-start',
+													backgroundColor: item.color !== '#808080' ? item.color : 'transparent',
+													borderRadius: 2, 
+													paddingVertical: item.color === '#808080' ? getResponsiveHeight(0) : getResponsiveHeight(4),
+													paddingHorizontal: item.color === '#808080' ? getResponsiveHeight(0) : getResponsiveWidth(8),
 												}}>
-													{item.eventTitle}
-												</Text>
-	
-												{item.eventTimeStart && item.eventTimeEnd && (
 													<Text style={{
-														fontSize: getResponsiveHeight(11),
-														fontFamily: 'Poppins-Regular',
+														fontSize: getResponsiveHeight(13.5),
+														fontFamily: 'Poppins-Medium',
 														color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
-														maxWidth: getResponsiveWidth(203),
+														maxWidth: item.color === '#808080' ? getResponsiveWidth(240) : getResponsiveWidth(222),
 													}}>
-														{`${item.eventTimeStart} - ${item.eventTimeEnd}`}
+														{item.title}
 													</Text>
-												)}
-	
-												{item.eventLocation && (
-													<Text style={{
-														fontSize: getResponsiveHeight(11),
-														fontFamily: 'Poppins-Regular',
-														color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
-														maxWidth: getResponsiveWidth(203),
-													}}>
-														{item.eventLocation}
-													</Text>
-												)}
-	
+		
+													{(item.timeFrameStart && item.timeFrameEnd) && (
+														<Text style={{
+															fontSize: getResponsiveHeight(12.5),
+															fontFamily: 'Poppins-Regular',
+															color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
+															maxWidth: getResponsiveWidth(203),
+															marginTop: getResponsiveHeight(6),
+														}}>
+															{getUTCTime(item.timeFrameStart)} - {getUTCTime(item.timeFrameEnd)}
+														</Text>
+													)}
+		
+													{item.location && (
+														<Text style={{
+															fontSize: getResponsiveHeight(11.5),
+															fontFamily: 'Poppins-Italic',
+															color: item.color !== '#808080' ? '#171717' : '#f1f1f1',
+															maxWidth: getResponsiveWidth(206),
+															marginTop: (item.timeFrameStart && item.timeFrameEnd) ? getResponsiveHeight(1) : getResponsiveHeight(4),
+														}}
+															numberOfLines={1}
+															ellipsizeMode='tail'
+														>
+															{item.location}
+														</Text>
+													)}
+		
+												</View>
 											</View>
 										</View>
 	
-										<SvgButton>
-											<EcoMore 
-												height={getResponsiveHeight(18)}
-											/>
-										</SvgButton>
-									</View>
+										<View style={{
+											marginRight: getResponsiveWidth(16),
+										}}>
+											<SvgButton
+												onPress={() => {
+													dispatch(replaceSelectedEvent(item));
+													setShowEventOptions(true);
+												}}
+											>
+												<EcoMore 
+													height={getResponsiveHeight(18)}
+												/>
+											</SvgButton>
+										</View>
+									</TouchableOpacity>
 								)
 							} else if (item.formID) {
 								const doc = allForms.find(i => i.formID === item.formID)
@@ -279,7 +305,7 @@ const EventList = ({useAlertHelpers, day}) => {
 													paddingHorizontal: getResponsiveWidth(8),
 													borderRadius: 99999,
 													marginTop: getResponsiveHeight(16),
-													width: getResponsiveWidth(65),
+													width: getResponsiveWidth(66),
 												}}>
 													<Text style={{
 														fontSize: getResponsiveHeight(11.5),

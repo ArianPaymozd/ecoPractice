@@ -69,7 +69,7 @@ const DataCenter = ({useAlertHelpers}) => {
 			}}>
 				<ScrollView style={{
 					width: deviceWidth,
-					height: getResponsiveHeight(700)
+					height: getResponsiveHeight(640)
 				}}>
 					<Pressable>
 						{ !showDCDrag && <DataCenterExpanded useAlertHelpers={useAlertHelpers} /> }

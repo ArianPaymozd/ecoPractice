@@ -48,6 +48,8 @@ const CalendarNormal = ({useAlertHelpers}) => {
         showNewEvent, setShowNewEvent,
         showSurveySlideUp, setShowSurveySlideUp,
         selectedEvents, setSelectedEvents,
+				selectedDate, setSelectedDate,
+				dateSelected, setDateSelected,
         events,
         schedule,
         allForms,
@@ -65,9 +67,6 @@ const CalendarNormal = ({useAlertHelpers}) => {
 
     const dispatch = useDispatch();
 
-    const [selectedDate, setSelectedDate] = useState(null);
-    const [dateSelected, setDateSelected] = useState(false);
-
 
     const getDateString = (timestamp) => {
         const date = new Date(timestamp * 1000);
@@ -78,45 +77,85 @@ const CalendarNormal = ({useAlertHelpers}) => {
     };
 
     const handleDayPress = (day) => {
-    const eventsOnDate = schedule.filter(event => {
-            const timestamp = event.dueOn || event.dateFrameStart;
-            const eventDateStr = getDateString(timestamp);
-            return eventDateStr === day.dateString;
-        });
-    
-    setSelectedDate(day.dateString);
-    setSelectedEvents(eventsOnDate);
-        setDateSelected(true);
-  };
+			if (dateSelected && selectedDate === day.dateString) {
+				setDateSelected(false);
+				setSelectedEvents([]);
+			} else {
+				const selectedDayStart = new Date(day.dateString);
+				selectedDayStart.setUTCHours(0, 0, 0, 0);
+				const startUTC = Math.floor(selectedDayStart.getTime() / 1000);
+		
+				const selectedDayEnd = new Date(day.dateString);
+				selectedDayEnd.setUTCHours(23, 59, 59, 999);
+				const endUTC = Math.floor(selectedDayEnd.getTime() / 1000);
+		
+				const eventsOnDate = schedule.filter(event => {
+					if (event.dateFrameStart !== undefined && event.dateFrameEnd !== undefined) {
+						return (
+							event.dateFrameStart <= endUTC && 
+							event.dateFrameEnd >= startUTC
+						);
+					}
+					else if (event.dueOn || event.dateFrameStart) {
+						const timestamp = event.dueOn || event.dateFrameStart;
+						return timestamp >= startUTC && timestamp <= endUTC;
+					}
+					return false;
+				});
+				
+				setSelectedDate(day.dateString);
+				setSelectedEvents(eventsOnDate);
+				setDateSelected(true);
+			}
+		};
 
-    const processSchedule = () => {
-        const markedDates = {};
-    
-        schedule.forEach(event => {
-            const timestamp = event.dueOn || event.dateFrameStart;
-            const dateStr = getDateString(timestamp);
-    
-            if (!markedDates[dateStr]) {
-                markedDates[dateStr] = { dots: [] };
-            }
-
-            markedDates[dateStr].dots.push({
-                key: event.eventID || event.surveyID,
-                color: event.color || '#cccccc', 
-            });
-        });
-    
-        if (selectedDate) {
-            markedDates[selectedDate] = {
-                ...(markedDates[selectedDate] || {}),
-                selected: true,
-                selectedColor: '#B3D9FF',
-                selectedTextColor: '#171717',
-            };
-        }
-        
-        return markedDates;
-    };
+		const processSchedule = () => {
+			const markedDates = {};
+			const MAX_DOTS = 6;
+		
+			schedule.forEach(event => {
+				const addMarkedDate = (timestamp) => {
+					const dateStr = getDateString(timestamp);
+					if (!markedDates[dateStr]) markedDates[dateStr] = { dots: [] };
+		
+					// Add dot only if under limit
+					if (markedDates[dateStr].dots.length < MAX_DOTS) {
+						markedDates[dateStr].dots.push({
+							key: event.eventID || event.formID,
+							color: event.color || '#cccccc',
+						});
+					}
+				};
+		
+				// Multi-day event handling
+				if (event.dateFrameStart && event.dateFrameEnd) {
+					const start = new Date(event.dateFrameStart * 1000);
+					const end = new Date(event.dateFrameEnd * 1000);
+					let current = start;
+		
+					while (current <= end) {
+						addMarkedDate(Math.floor(current.getTime() / 1000));
+						current.setDate(current.getDate() + 1);
+					}
+				} 
+				// Single-day event
+				else if (event.dueOn || event.dateFrameStart) {
+					addMarkedDate(event.dueOn || event.dateFrameStart);
+				}
+			});
+		
+			// Selected date styling
+			if (selectedDate) {
+				markedDates[selectedDate] = {
+					...markedDates[selectedDate],
+					selected: true,
+					selectedColor: '#B3D9FF',
+					selectedTextColor: '#171717',
+				};
+			}
+		
+			return markedDates;
+		};
 
     const markedDates = processSchedule(schedule);
 
@@ -127,6 +166,7 @@ const CalendarNormal = ({useAlertHelpers}) => {
         }}>
 
             <Calendar
+								onDayPress={handleDayPress}
                 onMonthChange={(date) => {
                     dispatch(replaceCurrentMonth(date.month));
                     dispatch(replaceCurrentYear(date.year));
