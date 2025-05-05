@@ -12,7 +12,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { selectAppState, selectOrientation, selectBuffering, selectBufferProgress, selectShowBufferProgress, selectPopupMsgState, selectKeyboardVisible, selectClearPopupState, selectShowJoinOrg, selectIsConnected, selectSyncing, selectCurSyncing, selectShowOfflineMessage, selectOfflinePopupClosed, selectNavBarHeight, replaceOrientation, showKeyboard, hideKeyboard, replacePopupMsg, triggerPopupMsgClear, openJoinOrg, disconnected, connected, startSync, displayOfflineMessage, hideOfflineMessage, openOfflinePopup, replaceNavBarHeight, selectDocsCreateType } from './slices/globalValuesSlice';
 import { replaceInviteOrgCode, replaceInviteOrgName, replaceInviteRole, selectInviteOrgCode, selectInviteOrgName, selectInviteRole, selectLogo, selectOrg, selectOrgCode, selectOrgJoined, selectOrgName, selectOrgs, selectRoles } from './slices/orgDataSlice';
 import { selectPermissions, selectUserPermissions } from './slices/permissionsSlice';
-import { replaceFiltered, replaceImages, replaceProjects, replaceStationData, selectAaID, selectAuthState, selectDocID, selectDocsSurveyVersion, selectDocUserState, selectFiltered, selectFirstName, selectForms, selectImages, selectLastName, selectLocationQueue, selectOrgTier, selectProfilePicture, selectProjectClient, selectProjectID, selectProjectName, selectProjects, selectStationData, selectStationID, selectSurveys, selectTransferRequests, selectUserEmail, selectUserRole } from './slices/globalDataSlice';
+import { replaceFiltered, replaceImages, replaceProjects, replaceStationData, selectAaID, selectAuthState, selectDocID, selectDocsSurveyVersion, selectDocUserState, selectFiltered, selectFirstName, selectForms, selectImages, selectLastName, selectLocationQueue, selectOrgTier, selectProfilePicture, selectProjectClient, selectProjectID, selectProjectName, selectNotifications, selectProjects, selectStationData, selectStationID, selectSurveys, selectTransferRequests, selectUserEmail, selectUserRole } from './slices/globalDataSlice';
 import { replaceFoldersModel, replaceOrgsModel, replacePermissionModel, replaceProjectsModel, replaceRolesModel } from './ecosphere/LocalData/sphereSlice';
 
 const GlobalContext = React.createContext();
@@ -66,6 +66,7 @@ export function ContextProvider({ children }) {
   const transferRequests = useSelector(selectTransferRequests)
   const forms = useSelector(selectForms)
   const surveys = useSelector(selectSurveys)
+  const notifications = useSelector(selectNotifications)
 
   const org = useSelector(selectOrg)
   const roles = useSelector(selectRoles)
@@ -602,6 +603,7 @@ const useKeyboard = (respond = true) => {
         getResponsiveTabletHeight,
         getResponsiveTabletWidth,
         fillLocalData,
+        notifications,
       }}
     >
       {children}

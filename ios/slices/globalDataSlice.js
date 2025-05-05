@@ -27,6 +27,7 @@ const globalDataSlice = createSlice({
     forms: [],
     surveys: [],
     events: [],
+    notifications: [],
   },
   reducers: {
     replaceUserRole: (state, action) => {
@@ -151,6 +152,11 @@ const globalDataSlice = createSlice({
         state.events = action.payload
       }
     },
+    replaceNotifications: (state, action) => {
+      if (action.payload && Array.isArray(action.payload)) {
+        state.notifications = action.payload
+      }
+    },
     editUserEmail: (state, action) => {
       // if (action.payload && typeof action.payload === "string") {
       //   state.userEmail = action.payload
@@ -193,6 +199,7 @@ export const {
   editUserEmail,
   pushLocationQueue,
   replaceEvents,
+  replaceNotifications,
 } = globalDataSlice.actions
 
 export const selectUserRole = state => state.globalData.userRole
@@ -219,7 +226,7 @@ export const selectForms = state => state.globalData.forms
 export const selectSurveys = state => state.globalData.surveys
 export const selectLocationQueue = state => state.globalData.locationQueue
 export const selectEvents = state => state.globalData.events
-
+export const selectNotifications = state => state.globalData.notifications
 
 
 

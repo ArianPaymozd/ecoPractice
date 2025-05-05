@@ -160,6 +160,14 @@ const Invite = ({useAlertHelpers}) => {
 							marginTop: getResponsiveHeight(8),
 						}}>
 							{filteredGuests.map((guest, index) => {
+								if (!guest.name) return '';
+
+								const parts = guest.name.trim().split(/\s+/);
+								const firstNameInitial = parts[0]?.charAt(0) || '';
+								const lastNameInitial = parts.length > 1 ? parts[parts.length - 1].charAt(0) : '';
+							
+								const initials = (firstNameInitial + lastNameInitial).toUpperCase();
+							
 								return (
 									<View
 										key={index}
@@ -194,11 +202,18 @@ const Invite = ({useAlertHelpers}) => {
 												alignItems: 'center',
 												justifyContent: 'center',
 											}}>
-												<EcoCameraModeAlbum 
+												{/* <EcoCameraModeAlbum 
 													width={getResponsiveWidth(14)}
 													height={getResponsiveHeight(14)}
 													stroke={'#cccccc'}
-												/>
+												/> */}
+												<Text style={{
+													fontSize: getResponsiveHeight(12.5),
+													fontFamily: 'Poppins-Medium',
+													color: '#f1f1f1',
+												}}>
+													{initials}
+												</Text>
 											</View>
 										}
 										<Text style={{
